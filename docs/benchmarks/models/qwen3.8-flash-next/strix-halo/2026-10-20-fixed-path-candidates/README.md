@@ -1,14 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
-[R727 selected phase intake](CURRENT-PHASE-COSTS-R727.md) and
 [R728 private complete-chunk implementation](ATTENTION-CHUNK2048-PREPARATION-R728.md)
-are newer CPU/static work;R728actual GPU/operator tests remain open.
+is now GPU-qualified by [R730](ATTENTION-CHUNK2048-R730.md):29full pairs,
+176615424exact values,nine graph replays and96timings pass. Operator results
+are mixed;normalR718 stays selected pending the original-model gate.
 
 The current original-model result is [R720](ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md):
 normalR718 selected,all128contexts through256K measured. The latest actual
-operator result is [R726](HC-UP-SUBWAVE-COMPONENT-R726.md):complete GPU numerics
-pass,but HC-up subwave latency+11.410540%,so it stays excluded. Earlier pending
+operator result is [R730](ATTENTION-CHUNK2048-R730.md). The preceding
+[R726 HC-up test](HC-UP-SUBWAVE-COMPONENT-R726.md) regressed+11.410540%
+and stays excluded. Earlier pending
 or selected-build statements below are historical snapshots.
 
 [R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)

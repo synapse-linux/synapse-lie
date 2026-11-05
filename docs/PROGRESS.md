@@ -1,3 +1,18 @@
+## 2026-11-05 — R730 closes the latest candidate GPU test gap
+
+R729builds only the host/C17 qualifier over both exact R728 numerical objects:
+seven CTests including sanitizers,643artifact hashes/two external scans pass.
+R730actually runs29full GPU comparisons/176615424bit-exact values,nine changed-
+input graph replays,96event/wall samples;independent review,37artifact hashes,
+complete saved-array CPU replay and two external scans pass. All original23
+cases/FP64 witnesses and96timings remain;new full-chunk graphs add bounded
+first/middle/last FP64 witnesses. No numerical recompilation or oracle change
+to existing cases. Both256K mask/order strata improve;128K real-mask strata
+regress. Every cell/sample/order stays published. Mixed candidate retained
+for shared-core original-model comparison,normalR718 unchanged,MTPpaused;
+no new modelPP/TG or quality claim. R728failed static gate remains failed.
+[Complete measured matrix and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730.md).
+
 ## 2026-11-05 — R727 selected phase intake and R728 private chunk specialization
 
 R727replays both closed R720 traces:198kernel rows/58family rows,zero unknown

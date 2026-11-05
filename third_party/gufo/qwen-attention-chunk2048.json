@@ -1,0 +1,25 @@
+{
+  "schema": "lie.numerical-port-provenance.v1",
+  "license": "MIT",
+  "SPDX_License_Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-attention-port.json",
+  "reference": "Actual selected R718 tagged body from independently fetched pinned Gufo-derived attention;one compile-time parameter specialization.",
+  "source_sha256": {
+    "tools/qualification/attention-chunk2048.hip": "ed4e75fd9d4f07a7548109dd8a6883a308d0ec76ed4eeacace3c064925bb5c94",
+    "tools/qualification/attention-chunk2048-compose.py": "1e7e0633f14edddee0d515c81716b91bf094197b3db0aa5d72854a244df98477",
+    "tools/qualification/attention-chunk2048-plan.c": "0d6b6a41135fa3d8caa38eb5f404cc9bb9a77f1a39a5e3fc6302b4bce989ba66",
+    "tools/qualification/attention-chunk2048-entry.inc": "e3f2c64abda413de9663ee25abae8e2933c0eb28e68f9e3a86d6283dfc4e4dfb",
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384"
+  },
+  "candidate": "WmmaTaggedChunk2048Kernel",
+  "caller": "Private C17 borrowed-view plan -> lie_diag_attention_chunk2048_submit;ordinary-prefill model caller not connected.",
+  "target": "gfx1151/wave32",
+  "no_arithmetic_or_precision_change": true,
+  "actual_GPU_numerics": true,
+  "operator_timing": true,
+  "model_performance": false,
+  "default_enabled": false,
+  "GPU_qualification": "docs/development/validation/qwen-attention-chunk2048-component-r730-2026-11-05.json",
+  "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE"
+}

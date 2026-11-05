@@ -17361,3 +17361,26 @@ exact. CPU100C,owner-waived leases=[]/ports=[];no waived-lock/portscan claim.
 No installation,tuning,model payload access/hash/conversion,foreign cleanup,
 deployment or futuregrant. No owned job/waiter/reservation remains;any actual
 GPU test needs a new frozen fresh scope. R727is local saved-trace analysis only.
+
+## 2026-11-05 — R729 host qualifier and R730 actual GPU comparison closed
+
+R729plan8064939e03a3aa83979b0b265635302422f86357ce4b7ab766237a9a6f3b114a,
+strongd338acf54021897f371ea51eb077fd8526bb9cf1b2228ec4ea4a62fa7cc8ad7e,
+release1a699c84fba90f33dd0b6087aff5c330d7b9bac847e029ae45ecd453f11f043f.
+GPU-masked host-only build/review/driver0;sevenCTests/643hashes/twoexternal
+scans pass. Numerical objects/images unchanged,no GPU forward in R729.
+
+R730run`lie-attention-chunk2048-20261105-r730`,plan`1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c`:
+actual GPU fixture/review/driver0,29fullpairs/176615424exact values,nine changed
+graph replays,96timings,37hashes/full saved CPUreplay/external verification pass.
+Strong`8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29`;release`171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b`
+at2026-11-05T11:29:51.571837+00:00.
+Fresh predecessor/boot/registry/KFD/modelstat/SDK/resources checked before
+stage and repeated by keeper. Two external scans verify owned PID/start/groups
+absent,KFDempty,boot/model metadata and receipt/registry links unchanged.
+CPU100C,900s/command,2400s window,stopfirstfailure. Owner-waived leases=[]/
+ports=[];no waived-lock/port check claimed. Scans precede saved CPUreplay;
+no later live scan asserted. No owned job/waiter/reservation/futuregrant remains.
+No model inference,remote numerical build,install,tuning,model payload/hash/
+conversion,foreign cleanup,deployment or merge. New model scope needs fresh
+bounded admission. NormalR718 retained,MTPpaused;operator result mixed.

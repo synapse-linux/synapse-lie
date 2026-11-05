@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R728: private complete-chunk attention specialization
 
+Subsequent [R729/R730 actual GPU qualification](ATTENTION-CHUNK2048-R730.md)
+closes numerical/graph/operator gates with mixed timings. Original-model
+qualification remains open. The following preparation checkpoint is historical.
+
 Implementation, actual HIP compilation and three CTests pass. The original
 frozen build still exits1 in its static audit, which incorrectly counts13
 hidden AMD runtime fields as C parameters. Independent post-release audit of

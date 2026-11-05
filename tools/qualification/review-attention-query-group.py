@@ -65,7 +65,10 @@ def masks(s, root):
 
 
 def oracle_rows(s):
-    return [0,s['n']//2,s['n']-1] if s['timed'] else list(range(s['n']))
+    bounded = s.get('bounded_FP64',False)
+    assert type(bounded) is bool
+    assert not bounded or (s['n']==2048 and s['graph'] and not s['timed'])
+    return [0,s['n']//2,s['n']-1] if s['timed'] or bounded else list(range(s['n']))
 
 
 def fp64(s, mask, rows):
@@ -169,8 +172,11 @@ def check_archive(path, expected=None, *, exact_pair=False, candidate_queries=1)
 
 
 def check_log(path, expected=None, *, wave_staging=False,
-              candidate_stem='WmmaWaveOwnedKAttentionKernel'):
-    assert candidate_stem in ('WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel','WmmaQkTaggedAttentionKernel')
+              candidate_stem='WmmaWaveOwnedKAttentionKernel', complete_chunk=False):
+    assert candidate_stem in ('WmmaWaveOwnedKAttentionKernel','WmmaQkPrunedAttentionKernel','WmmaQkTaggedAttentionKernel','WmmaTaggedChunk2048Kernel')
+    assert type(complete_chunk) is bool
+    assert complete_chunk == (candidate_stem=='WmmaTaggedChunk2048Kernel')
+    assert not complete_chunk or wave_staging
     assert wave_staging or candidate_stem=='WmmaWaveOwnedKAttentionKernel'
     expected = specs() if expected is None else expected
     arm_field = 'arm' if wave_staging else 'width'
@@ -199,16 +205,24 @@ def check_log(path, expected=None, *, wave_staging=False,
             assert events.index(next(n for n in numeric if n['index']==s['index'])) < events.index(e)
     graphs = [e for e in events if e['event']=='graph']
     graph_cases = [s for s in expected if s['graph']]
-    assert len(graphs)==(2 if graph_cases else 0)
-    for e,width in zip(graphs,(4,1)):
-        s=graph_cases[0]
-        stem = candidate_stem if wave_staging and width==1 else 'WmmaCausalAttentionKernel'
+    graph_groups = []
+    for s in graph_cases:
+        if not graph_groups or (s['n'],s['start']) != (graph_groups[-1][0]['n'],graph_groups[-1][0]['start']):
+            graph_groups.append([])
+        graph_groups[-1].append(s)
+    assert len(graphs)==2*len(graph_groups)
+    expected_graphs = [(group[0],width) for group in graph_groups for width in (4,1)]
+    for e,(s,width) in zip(graphs,expected_graphs,strict=True):
+        parent = 'WmmaQkTaggedAttentionKernel' if complete_chunk else 'WmmaCausalAttentionKernel'
+        specialized = width==1 and (not complete_chunk or s['n']==2048)
+        stem = candidate_stem if wave_staging and specialized else parent
         query_rows = 4 if wave_staging else width
         symbol = ('_ZN3lie8qwen_hip9attention'+str(len(stem))+stem+'ILj'+str(query_rows)+
                   'ELj16ELb1ELb'+str(int(s['start']>=65536))+'ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj')
         assert e[arm_field]==width and e['symbol']==symbol and e['nodes']==1 and e['edges']==0
         assert e['grid']==[(s['n']+query_rows-1)//query_rows,2,1]
         assert e['block']==[256,1,1] and e['arguments_exact'] is True
+        assert events.index(e) < events.index(next(n for n in numeric if n['index']==s['index']))
     final = [e for e in events if e['event']=='final']
     assert len(final)==1 and events[-1] is final[0]
     f=final[0]

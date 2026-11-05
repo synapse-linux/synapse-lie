@@ -1,7 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-## R727/R728: newer private candidate, GPU tests still open
+## R729/R730 complete: actual GPU test of the latest attention candidate
+
+R729 imports the exact R728 numerical objects and builds only the host/C17
+qualifier:seven CTests,normal/ASan/UBSan/LSan,643build hashes and two external
+scans pass. R730 then actually runs29 GPU cases:176615424bit-exact values,
+nine changed-input graph replays,96timings,37artifact hashes,independent full
+saved-array CPU replay and two external scans pass. All original23cases/FP64
+witnesses and96timings remain;the six added full-chunk graph cases use three
+FP64 witness rows each. This is GPU operator qualification,not model throughput.
+
+| Context | Mask | Parent ms | Candidate ms | Latency change |
+|---:|---|---:|---:|---:|
+| 8192 | retained-actual-ordinal0 | 10.342055 | 10.339294 | -0.026694% |
+| 8192 | identical | 6.007956 | 6.010676 | +0.045271% |
+| 32768 | retained-actual-ordinal0 | 14.084378 | 14.094178 | +0.069579% |
+| 32768 | identical | 6.023986 | 6.005546 | -0.306108% |
+| 131072 | retained-actual-ordinal0 | 17.240588 | 17.256657 | +0.093204% |
+| 131072 | identical | 6.273199 | 6.258909 | -0.227792% |
+| 262144 | retained-actual-ordinal0 | 16.520806 | 16.486607 | -0.207010% |
+| 262144 | identical | 6.458415 | 6.379037 | -1.229063% |
+
+Both256K masks improve in both order strata;the128K retained-real mask loses
+in both. Every sample/order/loss remains. No fitted context cutoff or static-
+packet speed inference. Retain the mixed operator result for the shared-core
+original-model gate;normalR718 stays selected,MTPoptimization paused.
+[Complete checks,AB/BA strata and closure](ATTENTION-CHUNK2048-R730.md),
+[all96event/wall samples](ATTENTION-CHUNK2048-R730-SAMPLES.csv).
+
+## R727/R728: earlier CPU/static checkpoint, superseded by R730
 
 [R727](CURRENT-PHASE-COSTS-R727.md) re-attributes all selected R720 phase costs
 without a new hardware run. [R728](ATTENTION-CHUNK2048-PREPARATION-R728.md)
@@ -9,9 +37,9 @@ implements complete2048-row attention parameter specialization. Actual HIP
 compile,three CTests and local source-entry/sanitizer checks pass. The original
 build's hidden-argument audit fails;that failure stays retained. Independent
 post-release full-byte/ABI audit verifies the compiled object and selected
-parent. Actual GPU numerical/graph/operator/model tests for R728 are still open;
+parent. At this earlier checkpoint actual GPU numerical/graph/operator/model tests were open;
 no new performance number or normal-default change is claimed. Latest completed
-GPU operator result remains R726 below;latest full model curve remains R720.
+GPU operator result at that checkpoint was R726;latest full model curve remains R720.
 
 ## R726 complete: actual HC-up GPU correctness and operator performance
 

@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "raw_deleted": false,
+  "original_frozen_bytes_unchanged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/lie-attention-chunk2048-qualifier-build-20261105-r729/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/lie-attention-chunk2048-qualifier-build-20261105-r729/owned-build-helpers.py.raw.json"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/owned-build-helpers.py",
+      "sha256": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+      "wrapper": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/owned-build-helpers.py.raw.json"
+    }
+  ],
+  "binary_archives_omitted_from_Git_but_retained": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/collected.tar.zst",
+      "bytes": 2982055,
+      "sha256": "ca5d615c445da6bc6ac0ee2475b23a4bfa18101557dc19a98f7278c6d7465b8c",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/lie-attention-chunk2048-qualifier-build-20261105-r729/independent-images-normal/co00.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/lie-attention-chunk2048-qualifier-build-20261105-r729/independent-images-normal/co01.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/lie-attention-chunk2048-qualifier-build-20261105-r729/independent-images-sanitized/co00.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/lie-attention-chunk2048-qualifier-build-20261105-r729/independent-images-sanitized/co01.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/lie-attention-chunk2048-qualifier-build-20261105-r729/workspace.tar.gz",
+      "bytes": 706853,
+      "sha256": "5f4a2f21466b0950fb01ad40e62fdee96c00b6bbb56d4d382a9f17aec989caf9",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r729-attention-chunk2048-qualifier/workspace.tar.gz",
+      "bytes": 706853,
+      "sha256": "5f4a2f21466b0950fb01ad40e62fdee96c00b6bbb56d4d382a9f17aec989caf9",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/CURRENT-before.json",
+      "bytes": 927193,
+      "sha256": "f582230b1ff408fe557c8eb1f10f56c8d65733649d37b88538e9f8bc2c8bb0a3",
+      "reason": "Already versioned historical CURRENT snapshot; avoid duplicating full history",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/expected-candidate.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/mask-131072.bin",
+      "bytes": 16793600,
+      "sha256": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/mask-262144.bin",
+      "bytes": 16793600,
+      "sha256": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/mask-32768.bin",
+      "bytes": 16793600,
+      "sha256": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/mask-8192.bin",
+      "bytes": 16793600,
+      "sha256": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/expected-candidate.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/expected-parent.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/loaded-candidate-storage.hsaco",
+      "bytes": 253280,
+      "sha256": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/loaded-parent-storage.hsaco",
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/mask-131072.bin",
+      "bytes": 16793600,
+      "sha256": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/mask-262144.bin",
+      "bytes": 16793600,
+      "sha256": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/mask-32768.bin",
+      "bytes": 16793600,
+      "sha256": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/lie-attention-chunk2048-20261105-r730/numerical/mask-8192.bin",
+      "bytes": 16793600,
+      "sha256": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+      "retained_locally": true
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/metadata.tar.gz",
+      "bytes": 7568160,
+      "sha256": "c4f09dc542c15f74927f2bfa3b0184e6f9b9123d5a70eadd716e3dbd6a604065",
+      "retained_locally": true
+    }
+  ],
+  "raw_arrays_retained_remote": {
+    "numerical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-20261105-r730/numerical/arrays.bin"
+  },
+  "raw_array_bytes": 1894500292,
+  "R729_all643_artifact_hashes_verified": true,
+  "R730_all37_artifact_hashes_verified": true,
+  "generated_build_tree_and_duplicate_input_copies_excluded": true,
+  "clean_checkout_full_numerical_replay_without_raw_archive": false,
+  "all96_timing_samples_committed": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}

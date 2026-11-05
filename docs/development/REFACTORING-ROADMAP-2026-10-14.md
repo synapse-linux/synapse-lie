@@ -41,8 +41,12 @@
       shared C17 view owner/fallback,normal/sanitizer entry tests,3actual CTests,
       privateHIPcompile and whole selected-parent/ABI/function audit. Frozen
       build metadata-count failure retained;post-release audit is separate.
-- [ ] Complete R728actual GPU fixture/bit/FP64/mask/tail/image/changed-graph
-      qualification and all operator timings through256K. No speed claim yet.
+- [x] Complete R728actual GPU fixture/bit/FP64/mask/tail/image/changed-graph
+      qualification and all operator timings through256K: R729host qualifier
+      seven CTests;R73029pairs/176615424exact values,nine graphs,96timings,
+      37hashes/full saved CPUreplay/two external scans. Mixed operator result:
+      both256K cells improve,both128K real-mask orders regress;all retained.
+      [Full matrix](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730.md).
 - [ ] If supported,bind the exact object through the ordinary-prefill shared
       C17model owner and measure original-model PP2048/TG128 before admission.
       Broader PP2300/AR37 remains open;Q8/IQ2/dense families are not finished.

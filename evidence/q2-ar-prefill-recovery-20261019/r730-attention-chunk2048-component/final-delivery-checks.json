@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "new_GPU_work": false,
+  "actual_R730_GPU_numerics": true,
+  "operator_timing_verified": true,
+  "published_samples": 96,
+  "cells": 8,
+  "all_order_strata_preserved": true,
+  "independent_Decimal_recomputation": true,
+  "R729_masked_build_hashes": 643,
+  "R730_hashes": 37,
+  "all_local_and_remote_replay_hashes_verified": true,
+  "normal_R718_exact": true,
+  "model_throughput_test_for_new_candidate": false,
+  "model_quality_assessed": false,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/verify-delivery.py": "2c7fc41018995b3ae5f0704c1c115f84e2073a8f24f94e06a290269e4a41ac3b",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730.md": "be453d3b82b81f2cb4dd06edac314254e51b64181e3fe9edcd41e8d168ef1339",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730-SAMPLES.csv": "4d6ce3df27678521350c0ba7fee51a2cf5927bb5fde0313f807622159835e0b3"
+  },
+  "future_grant": false
+}

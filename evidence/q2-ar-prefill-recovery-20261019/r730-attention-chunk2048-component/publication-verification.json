@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "result_sha256": "b8a26f79ff37f2126f8f9b61836d980f1cf76378afaa1697c410c862a2526bbe",
+  "report_sha256": "be453d3b82b81f2cb4dd06edac314254e51b64181e3fe9edcd41e8d168ef1339",
+  "validation_sha256": "b8a26f79ff37f2126f8f9b61836d980f1cf76378afaa1697c410c862a2526bbe",
+  "exact_Fraction_recomputation": true
+}

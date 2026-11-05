@@ -5,14 +5,14 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R714 shared-core compact-tag model caller built and linked;16 CPU/sanitizer tests and actual HIP key interceptor pass. R713 operator positives retained;new model GPU gate pending,normalR654 selected.",
-  "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
+  "latest_completed_block": "R729 host qualifier and R730 actual GPU chunk specialization:29fullpairs/176615424exact values,ninegraphs,96timings,37hashes/replay/two scans. Mixed operator result retained,shared-core model gate open.",
+  "selected": "R718 normal already selected by R720; R730 private operator candidate retained for model gate. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-attention-qk-tagged-20261101-r713",
-    "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
-    "strong_sha256": "0c6bce6d7e1fffeaa0c75b435fd6db1313f889b4f72841ade4a2c3c7e23d10ff",
-    "release_sha256": "34de3b1fd1dcfc6dfce168906e615f903311f9df7d7f709039847d626d640bc0",
-    "released_at": "2026-11-01T04:54:33.037421+00:00",
+    "label": "lie-attention-chunk2048-20261105-r730",
+    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
+    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
+    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
+    "released_at": "2026-11-05T11:29:51.571837+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -20,8 +20,8 @@
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Observe the same R715 keeper/launcher through all8 frozen commands and retirement. Do not restart on observation timeout or begin another GPU window. Publish actual model results only after terminal review/hash/replay/external verification.",
+  "owned_gpu_work_remaining": false,
+  "next": "Integrate only the exact qualified object behind explicit shared-core ordinary-prefill semantics, then one canonical original-Q2 PP2048/chunk2048/TG128 comparison through256K. Retain every loss and order. No default promotion from static packets/operator timing or fitted context cutoff.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -48,11 +48,11 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-qk-tagged-20261101-r713",
-    "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
-    "strong_sha256": "0c6bce6d7e1fffeaa0c75b435fd6db1313f889b4f72841ade4a2c3c7e23d10ff",
-    "release_sha256": "34de3b1fd1dcfc6dfce168906e615f903311f9df7d7f709039847d626d640bc0",
-    "released_at": "2026-11-01T04:54:33.037421+00:00",
+    "label": "lie-attention-chunk2048-20261105-r730",
+    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
+    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
+    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
+    "released_at": "2026-11-05T11:29:51.571837+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -460,7 +460,7 @@
     "artifact_hashes": 31,
     "external_passed": true
   },
-  "optimization_status": "active_goal;R715_full256K_model_window_admitted_and_running;normalR654selected;MTPpaused",
+  "optimization_status": "active_goal;normalR718selected;R730GPUoperator_complete_mixed;model_gate_open;MTPpaused",
   "r79": {
     "report": "r79-planar-decode-balanced/REPORT.md",
     "jobs": 48,
@@ -3212,7 +3212,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Observe the same R715 keeper/launcher through all8 frozen commands and retirement. Do not restart on observation timeout or begin another GPU window. Publish actual model results only after terminal review/hash/replay/external verification.",
+  "next_action": "Integrate only the exact qualified object behind explicit shared-core ordinary-prefill semantics, then one canonical original-Q2 PP2048/chunk2048/TG128 comparison through256K. Retain every loss and order. No default promotion from static packets/operator timing or fitted context cutoff.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3753,18 +3753,17 @@
     "admission_commit": "01220f5b"
   },
   "selected_artifacts": {
-    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench",
-    "binary_sha256": "72acd8d6267d699579eab0dbe3503d6ce377375ff1f5b2a5ef6cd98f332c5cf2",
-    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-server",
-    "server_binary_sha256": "853d329a36b23279f056f8d470074fddd34b6d106cdadce0125c3f2cfe5fde25",
-    "captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench-captured",
-    "captured_binary_sha256": "056dd3e93555e37409962a367b802be9fae4b8e66185fc1f564773cbe73de94d",
-    "qualification_captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal8k-r649/synapse-lie-bench-captured",
-    "qualification_captured_binary_sha256": "b3fd9b2f73dcff76139f1dafc1ac2ecf548e03e9fb4d67f9f134b3bf8a26f794",
-    "hip_fatbin_sha256": "807fd389374c03ef55248097cee4b83a8de118f4936215439140236e90fa2486",
-    "normal_qualification": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
-    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r649-hc-up-panel-normal8k/decision.json",
-    "reference_for_future_experiments": "R648 automatic HC accepted by R649normal8K;R627 retained. Full256Ksame numerical-body evidence is R647,not a fresh normal256Kcurve."
+    "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-normal-r718/synapse-lie-bench",
+    "binary_sha256": "0ca0fd9c24be96caa1abbc8f3e638d601e65f8fac21e7c5ae2a5319894f89318",
+    "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-normal-r718/synapse-lie-server",
+    "server_binary_sha256": "5aad02af0bd2d3a2a26d6964f079733957e71e14e1d6c796817b7e0b3208826e",
+    "captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-normal-r718/synapse-lie-bench-captured",
+    "captured_binary_sha256": "1cbd16d96778f6d14fa31f34bb171ebf595ecb720365f24362126394a71f8bc4",
+    "qualification_captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/attention-tagged-normal-r718/synapse-lie-bench-captured",
+    "qualification_captured_binary_sha256": "1cbd16d96778f6d14fa31f34bb171ebf595ecb720365f24362126394a71f8bc4",
+    "normal_qualification": "docs/development/validation/qwen-attention-tagged-normal-model256k-r720-2026-11-05.json",
+    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r720-attention-tagged-normal-model256k/normal-admission.json",
+    "reference_for_future_experiments": "R718 automatic normal qualified by R720 through256K;R654 retained;R730 private operator candidate not selected."
   },
   "latest_canonical_C1_AR_points": [
     {
@@ -6094,44 +6093,29 @@
     "next_source_intake": "evidence/q2-ar-prefill-recovery-20261019/r272-request-retention/model-scope-intake.json"
   },
   "selected_normal_build": {
-    "build_root": "build/ssm-grid4-normal-r654",
+    "build_root": "build/attention-tagged-normal-r718",
     "binaries": {
       "bench": {
-        "path": "build/ssm-grid4-normal-r654/synapse-lie-bench",
-        "sha256": "4254184f12603242e7eed57b681599d727806259672b72665e1c54f36aa30359"
+        "path": "build/attention-tagged-normal-r718/synapse-lie-bench",
+        "sha256": "0ca0fd9c24be96caa1abbc8f3e638d601e65f8fac21e7c5ae2a5319894f89318"
       },
       "server": {
-        "path": "build/ssm-grid4-normal-r654/synapse-lie-server",
-        "sha256": "3c63437d380072ff9826103a2043232ca3d5a851f865dd91908ec6b204192c63"
+        "path": "build/attention-tagged-normal-r718/synapse-lie-server",
+        "sha256": "5aad02af0bd2d3a2a26d6964f079733957e71e14e1d6c796817b7e0b3208826e"
       },
       "captured": {
-        "path": "build/ssm-grid4-normal-r654/synapse-lie-bench-captured",
-        "sha256": "a03dda7bf1aeaf8b42cf60e0a2d69360241668e8babb719e4ea718078aba4d9c"
+        "path": "build/attention-tagged-normal-r718/synapse-lie-bench-captured",
+        "sha256": "1cbd16d96778f6d14fa31f34bb171ebf595ecb720365f24362126394a71f8bc4"
       }
     },
-    "hip_fatbin_sha256": "36ff024cf22693392c05bd5e467184e74e34eb173208f55f1595df4e1f68ed22",
-    "preparation": "docs/development/validation/qwen-ssm-grid4-normal-preparation-r654-2026-10-31.json",
-    "qualification": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
-    "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r655-ssm-grid4-normal8k/decision.json",
-    "normal_GPU_delivery_measured_through": 8192,
-    "fresh_normal_256K_curve": false,
-    "accepted_same_body_model_envelope_through": 262144,
-    "full_256K_envelope_evidence": "R647 HC and R653 SSM same-body complete comparisons;not a fresh normal R654256Kcurve.",
-    "ordinary_AR_dispatch_changed": false,
+    "admission": "evidence/q2-ar-prefill-recovery-20261019/r720-attention-tagged-normal-model256k/normal-admission.json",
+    "admission_sha256": "9197a38f3d3fa4da06bb374183ea73d7713db9d45ca1cd1fb265852a17bcae22",
+    "normal_GPU_delivery_measured_through": 262144,
+    "fresh_normal_256K_curve": true,
     "all_context_PP_noninferiority_proven": false,
     "all_context_AR_noninferiority_proven": false,
     "HTTP_qualification_new": false,
-    "MTP_optimization_paused": true,
-    "root_build_policy": {
-      "include/lie/qwen_f16_projection.h": "4d28a9c43dea06425bb079331f58da9a2335d9dd69621872763fd54578fbec14",
-      "include/lie/qwen_ssm_component.h": "8b7cfaace43c9e6467cbae3541bab60d4dd1984e5a9e6b379321e126cf8751e0",
-      "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
-      "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "8bbbd607792ce51eaa72bbdd5bef7df45a17d5bfb50cc663e4a0dfcac0843dad",
-      "kernels/hip/qwen_flash/f16_projection.hip": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
-      "cmake/qwen-ssm-delivery.cmake": "3b85c7ef1b5ef428b493778a285324683fdf32fd655568935f452b413c1bbe49",
-      "cmake/gufo-runtime/CMakeLists.txt": "19bb32a33a51bbdc21f7dc1b180a269cfc4a16e30820945d9ef0603a5e46cb1a",
-      "cmake/qwen-matrix.cmake": "ecfa21f7268bde626069d3f1ee61a485ae79420339920d3af7db2bdc7a5cbead"
-    }
+    "MTP_optimization_paused": true
   },
   "r334": {
     "status": "CPU_qualified_normal_shared_delivery",
@@ -8164,7 +8148,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Observe the same R715 keeper/launcher through all8 frozen commands and retirement. Do not restart on observation timeout or begin another GPU window. Publish actual model results only after terminal review/hash/replay/external verification.",
+  "next_available_safe_action": "Integrate only the exact qualified object behind explicit shared-core ordinary-prefill semantics, then one canonical original-Q2 PP2048/chunk2048/TG128 comparison through256K. Retain every loss and order. No default promotion from static packets/operator timing or fitted context cutoff.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -9881,7 +9865,7 @@
     },
     "actual_GPU_numeric_and_timing_pending": true
   },
-  "selected_build": "build/ssm-grid4-normal-r654",
+  "selected_build": "build/attention-tagged-normal-r718",
   "r416": {
     "report": "docs/development/validation/qwen-hc-moe-rounded-sums-model256k-2026-10-26.json",
     "decision": "docs/development/validation/qwen-hc-moe-rounded-sums-model256k-delivery-2026-10-26.json",
@@ -14161,24 +14145,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-q2-attention-tagged-model256k-20261101-r715",
-    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
-    "admitted_at": "2026-11-01T05:28:30.890289+00:00",
-    "remote_supervisor_pid": 202954,
-    "remote_supervisor_start_ticks": 91207935,
-    "observation_sha256": "4cf0d3ed81d6d6a12ac1a828ac5e1c14fabb916b49fd8808159621fefbfc61f2",
-    "observed_at": "2026-11-01T05:36:28.921874+00:00",
-    "tool_session_id": 48485,
-    "status": "admitted_and_running_at_observation",
-    "model_GPU_client_owned": true,
-    "current_case": "control-warmup",
-    "completed_commands": 2,
-    "model_PP_TG_result_complete": false,
-    "future_grant": false,
-    "actual_control_and_candidate_profile_case_reviews_passed": true,
-    "warmup_frontier_at_observation": 14336
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -17533,11 +17500,11 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-attention-qk-tagged-20261101-r713",
-    "plan_sha256": "1d5d62d1e7f89c5f8f1be82869f8b49dbec92bb6687621b0c18676363d93717d",
-    "strong_sha256": "0c6bce6d7e1fffeaa0c75b435fd6db1313f889b4f72841ade4a2c3c7e23d10ff",
-    "release_sha256": "34de3b1fd1dcfc6dfce168906e615f903311f9df7d7f709039847d626d640bc0",
-    "released_at": "2026-11-01T04:54:33.037421+00:00",
+    "label": "lie-attention-chunk2048-20261105-r730",
+    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
+    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
+    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
+    "released_at": "2026-11-05T11:29:51.571837+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
@@ -19183,14 +19150,11 @@
     "reference_for_future_experiments": "R584automatic normal selected after R586 canonical PP2048/chunk2048/TG1288Kdelivery;R509retained historicalcontrol. R580full256Ksame-body evidence remains separate;no all-cell noninferiority claim."
   },
   "normal_delivery": {
-    "candidate": "R647 qualified lossless original-F16 HC panel",
-    "prepared_by": "R648",
-    "phase": "ordinary_prefill2048_rows",
-    "status": "DELIVERED",
-    "source_and_shared_build_verified": true,
-    "actual_normal_GPU_launch_verified": true,
-    "normal_delivery_receipt": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
-    "remaining": null
+    "status": "NORMAL_PREFILL_DELIVERED",
+    "selected": "R718",
+    "qualified_by": "R720",
+    "fresh_contexts_through": 262144,
+    "new_promotion_in_R730": false
   },
   "r629": {
     "status": "CLOSED_PROFILE_CPU_ANALYSIS",
@@ -23414,24 +23378,7 @@
     "physical_bandwidth_measured": false,
     "diagnostic_times_are_not_PP_TG": true
   },
-  "active_window": {
-    "label": "lie-q2-attention-tagged-model256k-20261101-r715",
-    "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
-    "admitted_at": "2026-11-01T05:28:30.890289+00:00",
-    "remote_supervisor_pid": 202954,
-    "remote_supervisor_start_ticks": 91207935,
-    "observation_sha256": "4cf0d3ed81d6d6a12ac1a828ac5e1c14fabb916b49fd8808159621fefbfc61f2",
-    "observed_at": "2026-11-01T05:36:28.921874+00:00",
-    "tool_session_id": 48485,
-    "status": "admitted_and_running_at_observation",
-    "model_GPU_client_owned": true,
-    "current_case": "control-warmup",
-    "completed_commands": 2,
-    "model_PP_TG_result_complete": false,
-    "future_grant": false,
-    "actual_control_and_candidate_profile_case_reviews_passed": true,
-    "warmup_frontier_at_observation": 14336
-  },
+  "active_window": null,
   "latest_postprocessing_preparation": {
     "label": "R702",
     "validation": "docs/development/validation/qwen-ssm-group8-full256k-analysis-preparation-r702-2026-11-01.json",
@@ -24876,12 +24823,12 @@
     "next": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs."
   },
   "latest_actual_operator_result": {
-    "label": "R713",
+    "label": "R730",
     "passed": true,
-    "result": "evidence/q2-ar-prefill-recovery-20261019/r713-attention-qk-tagged-component/result.json",
-    "result_sha256": "f8a3f010f9b792c0a8460e66fef7f74d47f94c8e856441758a473b2db4579def",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-R713.md",
-    "decision": "RETAIN_OPERATOR_POSITIVE_WITH_DENSE256K_COUNTEREVIDENCE_FOR_MODEL_GATE",
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r730-attention-chunk2048-component/result.json",
+    "result_sha256": "b8a26f79ff37f2126f8f9b61836d980f1cf76378afaa1697c410c862a2526bbe",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730.md",
+    "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
     "model_performance_measured": false
   },
   "historical_latest_actual_release_before_R713": {
@@ -25030,5 +24977,99 @@
     "CPU_only": true,
     "validation": "docs/development/validation/qwen-attention-qk-tagged-model-preparation-r714-2026-11-01.json",
     "model_caller_GPU_execution_verified": false
+  },
+  "historical_stale_selected_fields_before_R730_ledger_reconciliation": {
+    "selected": "R654 automatic normal retained. R683 isolated complete-tile positive and R685 model regression both preserved; output private OFF. R680 packed HC OFF; R677 IQ2 model counterevidence retained. MTP optimization paused.",
+    "selected_normal_build": {
+      "build_root": "build/ssm-grid4-normal-r654",
+      "binaries": {
+        "bench": {
+          "path": "build/ssm-grid4-normal-r654/synapse-lie-bench",
+          "sha256": "4254184f12603242e7eed57b681599d727806259672b72665e1c54f36aa30359"
+        },
+        "server": {
+          "path": "build/ssm-grid4-normal-r654/synapse-lie-server",
+          "sha256": "3c63437d380072ff9826103a2043232ca3d5a851f865dd91908ec6b204192c63"
+        },
+        "captured": {
+          "path": "build/ssm-grid4-normal-r654/synapse-lie-bench-captured",
+          "sha256": "a03dda7bf1aeaf8b42cf60e0a2d69360241668e8babb719e4ea718078aba4d9c"
+        }
+      },
+      "hip_fatbin_sha256": "36ff024cf22693392c05bd5e467184e74e34eb173208f55f1595df4e1f68ed22",
+      "preparation": "docs/development/validation/qwen-ssm-grid4-normal-preparation-r654-2026-10-31.json",
+      "qualification": "docs/development/validation/qwen-ssm-grid4-normal8k-r655-2026-10-31.json",
+      "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r655-ssm-grid4-normal8k/decision.json",
+      "normal_GPU_delivery_measured_through": 8192,
+      "fresh_normal_256K_curve": false,
+      "accepted_same_body_model_envelope_through": 262144,
+      "full_256K_envelope_evidence": "R647 HC and R653 SSM same-body complete comparisons;not a fresh normal R654256Kcurve.",
+      "ordinary_AR_dispatch_changed": false,
+      "all_context_PP_noninferiority_proven": false,
+      "all_context_AR_noninferiority_proven": false,
+      "HTTP_qualification_new": false,
+      "MTP_optimization_paused": true,
+      "root_build_policy": {
+        "include/lie/qwen_f16_projection.h": "4d28a9c43dea06425bb079331f58da9a2335d9dd69621872763fd54578fbec14",
+        "include/lie/qwen_ssm_component.h": "8b7cfaace43c9e6467cbae3541bab60d4dd1984e5a9e6b379321e126cf8751e0",
+        "src/models/qwen_ssm_component.c": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882",
+        "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": "8bbbd607792ce51eaa72bbdd5bef7df45a17d5bfb50cc663e4a0dfcac0843dad",
+        "kernels/hip/qwen_flash/f16_projection.hip": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+        "cmake/qwen-ssm-delivery.cmake": "3b85c7ef1b5ef428b493778a285324683fdf32fd655568935f452b413c1bbe49",
+        "cmake/gufo-runtime/CMakeLists.txt": "19bb32a33a51bbdc21f7dc1b180a269cfc4a16e30820945d9ef0603a5e46cb1a",
+        "cmake/qwen-matrix.cmake": "ecfa21f7268bde626069d3f1ee61a485ae79420339920d3af7db2bdc7a5cbead"
+      }
+    },
+    "selected_artifacts": {
+      "binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench",
+      "binary_sha256": "72acd8d6267d699579eab0dbe3503d6ce377375ff1f5b2a5ef6cd98f332c5cf2",
+      "server_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-server",
+      "server_binary_sha256": "853d329a36b23279f056f8d470074fddd34b6d106cdadce0125c3f2cfe5fde25",
+      "captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal-r648/synapse-lie-bench-captured",
+      "captured_binary_sha256": "056dd3e93555e37409962a367b802be9fae4b8e66185fc1f564773cbe73de94d",
+      "qualification_captured_binary": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-up-panel-normal8k-r649/synapse-lie-bench-captured",
+      "qualification_captured_binary_sha256": "b3fd9b2f73dcff76139f1dafc1ac2ecf548e03e9fb4d67f9f134b3bf8a26f794",
+      "hip_fatbin_sha256": "807fd389374c03ef55248097cee4b83a8de118f4936215439140236e90fa2486",
+      "normal_qualification": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
+      "delivery_decision": "evidence/q2-ar-prefill-recovery-20261019/r649-hc-up-panel-normal8k/decision.json",
+      "reference_for_future_experiments": "R648 automatic HC accepted by R649normal8K;R627 retained. Full256Ksame numerical-body evidence is R647,not a fresh normal256Kcurve."
+    },
+    "selected_build": "build/ssm-grid4-normal-r654",
+    "normal_delivery": {
+      "candidate": "R647 qualified lossless original-F16 HC panel",
+      "prepared_by": "R648",
+      "phase": "ordinary_prefill2048_rows",
+      "status": "DELIVERED",
+      "source_and_shared_build_verified": true,
+      "actual_normal_GPU_launch_verified": true,
+      "normal_delivery_receipt": "docs/development/validation/qwen-hc-up-panel-normal8k-r649-2026-10-31.json",
+      "remaining": null
+    },
+    "active_gpu_window": {
+      "label": "lie-q2-attention-tagged-model256k-20261101-r715",
+      "plan_sha256": "56ac4ce9f4188d10974d13789199ef47566231bd8ea7748a328c560f69439483",
+      "admitted_at": "2026-11-01T05:28:30.890289+00:00",
+      "remote_supervisor_pid": 202954,
+      "remote_supervisor_start_ticks": 91207935,
+      "observation_sha256": "4cf0d3ed81d6d6a12ac1a828ac5e1c14fabb916b49fd8808159621fefbfc61f2",
+      "observed_at": "2026-11-01T05:36:28.921874+00:00",
+      "tool_session_id": 48485,
+      "status": "admitted_and_running_at_observation",
+      "model_GPU_client_owned": true,
+      "current_case": "control-warmup",
+      "completed_commands": 2,
+      "model_PP_TG_result_complete": false,
+      "future_grant": false,
+      "actual_control_and_candidate_profile_case_reviews_passed": true,
+      "warmup_frontier_at_observation": 14336
+    },
+    "active_runtime": null
+  },
+  "latest_actual_model_result": {
+    "label": "R720",
+    "passed": true,
+    "normal_selected": "R718",
+    "admission_sha256": "9197a38f3d3fa4da06bb374183ea73d7713db9d45ca1cd1fb265852a17bcae22",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md"
   }
 }

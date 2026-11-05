@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "plan_sha256": "8064939e03a3aa83979b0b265635302422f86357ce4b7ab766237a9a6f3b114a",
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_CTests": 7,
+  "all_inputs_verified": 542,
+  "no_numerical_recompilation": true,
+  "full_images_verified_twice": true,
+  "binaries": {
+    "normal": {
+      "path": "build/lie-attention-chunk2048-qualify-normal",
+      "sha256": "5393476c80b999e4499b4e8ab62f7da0400fbeb9e58a450bf935f65141e2bea4",
+      "images": {
+        "parent": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+        "candidate": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc"
+      }
+    },
+    "sanitized": {
+      "path": "build/lie-attention-chunk2048-qualify-sanitized",
+      "sha256": "9ae5d869ec28ba06d1d3986498535f409c201494850ad86101f41760742f6ae8",
+      "images": {
+        "parent": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+        "candidate": "e554410a8b4dfa9decd251499097975d5704742d3bdc4697819da75c29743dfc"
+      }
+    }
+  },
+  "build_info": {
+    "synthetic": true,
+    "model_inference": false,
+    "target": "gfx1151",
+    "operator": "attention-tagged-chunk2048",
+    "records": 29,
+    "graph_replays": 9,
+    "timed_cases": 8,
+    "timing_samples_per_case": 12,
+    "exactness_class": "exact-to-parent",
+    "parent_queries_per_CTA": 4,
+    "candidate_queries_per_CTA": 4,
+    "pair_abs": 0,
+    "pair_rel": 0,
+    "FP64_abs": 0.001,
+    "FP64_rel": 0.001,
+    "model_performance_assessed": false
+  },
+  "actual_GPU_numerics": false,
+  "operator_performance_assessed": false,
+  "future_grant": false
+}

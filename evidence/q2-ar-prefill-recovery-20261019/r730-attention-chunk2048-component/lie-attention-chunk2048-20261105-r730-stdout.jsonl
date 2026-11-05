@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-attention-chunk2048-20261105-r730", "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-chunk2048-20261105-r730", "error": null}
