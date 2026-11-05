@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R735: frozen complete original-Q2 model comparison
 
+## Terminal result — 2026-11-05
+
+This scope is complete:all8commands,review,147hashes,768full output streams,
+exact saved CPU replay,independent integer-time publication verification and
+two external retirement scans pass. PP-0.108879%,negative in both orders and
+both pre-existing early/late envelopes;private candidate stays OFF,normalR718
+selected,MTPpaused. No owned GPU job remains. Strong
+`a0d8ceb717bac7a36a78674060a419a341ce19bcbcbbd34deb60d44cf770ed49`;
+release `a0897a480c3dabf9055f15cc6b65fd1d49a3ad216e5d12092db1d146c5d138cc`
+at2026-11-05T13:48:34.458875Z. Leases=[]/ports=[] owner-waived;no future grant.
+[Every context/sample](ATTENTION-CHUNK2048-MODEL256K-R735.md),
+[existing-envelope decision](ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md).
+The original admission and observation checkpoints below retain their earlier
+scope;their pending/live statements are superseded by these terminal receipts.
+
+## Retained admission checkpoint
+
 The model test is admitted and its supervisor and descendant GPU client were
 verified live at the observation below. This is not a completed result. No new
 PP/TG, model quality or default promotion is claimed.

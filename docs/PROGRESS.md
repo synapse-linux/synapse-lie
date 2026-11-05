@@ -1,4 +1,32 @@
-## 2026-11-05 — shared C17 chunk caller linked; full model scope R735 live
+## 2026-11-05 — R735 full-model gate complete; chunk specialization stays OFF
+
+All8 original-Q2 C1AR/noMTP PP2048/chunk2048/TG128 commands through256K,
+frozen review,147artifact hashes,exact saved CPU replay and independent
+integer-time publication verification pass. All128contexts/768full output
+streams,actual target launches and loaded images pass. PP1398.563002to
+1397.040264tok/s(-0.108879%);AB-0.164325%/BA-0.053372%. Both existing
+early/late kernel envelopes also lose in both orders. Three isolated positive
+PP contexts remain scoped evidence;no context-fitted selector or gain floor.
+AR26.592321to26.596298 has unchanged dispatch/opposing orders,not an ARgain.
+NormalR718 stays selected,MTPpaused;this implementation/test instance is closed
+with a negative performance decision,not a completed2300PP/37AR objective.
+
+Signed diagnostic target+1021.886514ms,other kernels+4762.202297ms and full
+prefill span+5802.323223ms close exactly. No hardware cause inferred. Strong
+`a0d8ceb717bac7a36a78674060a419a341ce19bcbcbbd34deb60d44cf770ed49`;
+release `a0897a480c3dabf9055f15cc6b65fd1d49a3ad216e5d12092db1d146c5d138cc`
+at2026-11-05T13:48:34.458875Z. Two external scans verify owned identities/groups
+absent,KFD empty,boot/model metadata unchanged and receipt/registry links.
+Owner-waived leases=[]/ports=[];no lock or port-scan claim. No owned GPU job,
+waiter,reservation or future grant remains. No model/precision/default change,
+deployment,merge,push or new Terminal Bench run.
+
+[All128 rates and every sample](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md),
+[existing-envelope decision](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md).
+Next work uses the selected R718 cost/shape evidence for a distinct lossless
+ordinary-AR Q8 delivery axis;no unchanged negative GPU retry.
+
+## Earlier build checkpoint — shared C17 chunk caller linked; R735 not yet complete
 
 The exact R730 numerical candidate is imported through the existing C17
 ordinary-prefill request/view owner. The R718executor and every other original

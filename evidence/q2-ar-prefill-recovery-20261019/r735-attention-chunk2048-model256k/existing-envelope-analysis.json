@@ -1,0 +1,287 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_result_sha256": "0c9cb97f030d1665e455db211a9d0fa605430ccc51768bcc5c5448fb4095f8f0",
+  "source_review_sha256": "284f0e7451e61084428b030e82805158179666e2cb7b8d644aa20db3dcbbaa66",
+  "analyzer_sha256": "1d6f6936e7eaa50470dcf271ba6d6a5d1f8b135262947de444966760f7039de8",
+  "grouping_basis": "Existing traced early/late kernel predicates, fixed before timings; dense first chunk is unchanged.",
+  "groups": [
+    {
+      "envelope": "unchanged_dense",
+      "contexts": [
+        2048
+      ],
+      "frontiers_per_run": 1,
+      "phases": {
+        "PP": {
+          "control_ns": 2393903904,
+          "candidate_ns": 2390429735,
+          "control_tps": 1711.01270738393,
+          "candidate_tps": 1713.499434862075,
+          "delta_percent": 0.14533658735633156,
+          "order_delta_percent": {
+            "a": 0.40819564300682454,
+            "b": -0.11716862127033027
+          },
+          "run_times_ns": {
+            "control-a": 1199285387,
+            "candidate-a": 1194409858,
+            "candidate-b": 1196019877,
+            "control-b": 1194618517
+          }
+        },
+        "AR": {
+          "control_ns": 9224882191,
+          "candidate_ns": 9214335712,
+          "control_tps": 27.751031904749883,
+          "candidate_tps": 27.78279498397334,
+          "delta_percent": 0.11445729057022662,
+          "order_delta_percent": {
+            "a": 0.19500180315595883,
+            "b": 0.033950914263503267
+          },
+          "run_times_ns": {
+            "control-a": 4615058828,
+            "candidate-a": 4606076895,
+            "candidate-b": 4608258817,
+            "control-b": 4609823363
+          }
+        }
+      }
+    },
+    {
+      "envelope": "existing_early_variant",
+      "contexts": [
+        4096,
+        6144,
+        8192,
+        10240,
+        12288,
+        14336,
+        16384,
+        18432,
+        20480,
+        22528,
+        24576,
+        26624,
+        28672,
+        30720,
+        32768,
+        34816,
+        36864,
+        38912,
+        40960,
+        43008,
+        45056,
+        47104,
+        49152,
+        51200,
+        53248,
+        55296,
+        57344,
+        59392,
+        61440,
+        63488,
+        65536
+      ],
+      "frontiers_per_run": 31,
+      "phases": {
+        "PP": {
+          "control_ns": 84293039181,
+          "candidate_ns": 84387283564,
+          "control_tps": 1506.3640038811284,
+          "candidate_tps": 1504.6816846960166,
+          "delta_percent": -0.11168078769655418,
+          "order_delta_percent": {
+            "a": -0.0928378212800805,
+            "b": -0.13053501684128802
+          },
+          "run_times_ns": {
+            "control-a": 42167064545,
+            "candidate-a": 42206247906,
+            "candidate-b": 42181035658,
+            "control-b": 42125974636
+          }
+        },
+        "AR": {
+          "control_ns": 288181600442,
+          "candidate_ns": 288134862512,
+          "control_tps": 27.53819115387006,
+          "candidate_tps": 27.542658083138026,
+          "delta_percent": 0.01622085213588255,
+          "order_delta_percent": {
+            "a": 0.06252814655903999,
+            "b": -0.030060108089614006
+          },
+          "run_times_ns": {
+            "control-a": 144116512287,
+            "candidate-a": 144026455214,
+            "candidate-b": 144108407298,
+            "control-b": 144065088155
+          }
+        }
+      }
+    },
+    {
+      "envelope": "existing_late_variant",
+      "contexts": [
+        67584,
+        69632,
+        71680,
+        73728,
+        75776,
+        77824,
+        79872,
+        81920,
+        83968,
+        86016,
+        88064,
+        90112,
+        92160,
+        94208,
+        96256,
+        98304,
+        100352,
+        102400,
+        104448,
+        106496,
+        108544,
+        110592,
+        112640,
+        114688,
+        116736,
+        118784,
+        120832,
+        122880,
+        124928,
+        126976,
+        129024,
+        131072,
+        133120,
+        135168,
+        137216,
+        139264,
+        141312,
+        143360,
+        145408,
+        147456,
+        149504,
+        151552,
+        153600,
+        155648,
+        157696,
+        159744,
+        161792,
+        163840,
+        165888,
+        167936,
+        169984,
+        172032,
+        174080,
+        176128,
+        178176,
+        180224,
+        182272,
+        184320,
+        186368,
+        188416,
+        190464,
+        192512,
+        194560,
+        196608,
+        198656,
+        200704,
+        202752,
+        204800,
+        206848,
+        208896,
+        210944,
+        212992,
+        215040,
+        217088,
+        219136,
+        221184,
+        223232,
+        225280,
+        227328,
+        229376,
+        231424,
+        233472,
+        235520,
+        237568,
+        239616,
+        241664,
+        243712,
+        245760,
+        247808,
+        249856,
+        251904,
+        253952,
+        256000,
+        258048,
+        260096,
+        262144
+      ],
+      "frontiers_per_run": 96,
+      "phases": {
+        "PP": {
+          "control_ns": 288189268714,
+          "candidate_ns": 288507103835,
+          "control_tps": 1364.436648715844,
+          "candidate_tps": 1362.9335110752907,
+          "delta_percent": -0.11016544021798956,
+          "order_delta_percent": {
+            "a": -0.18996602358480297,
+            "b": -0.030266120169490006
+          },
+          "run_times_ns": {
+            "control-a": 144068536517,
+            "candidate-a": 144342738678,
+            "candidate-b": 144164365157,
+            "control-b": 144120732197
+          }
+        },
+        "AR": {
+          "control_ns": 934828937939,
+          "candidate_ns": 934701949041,
+          "control_tps": 26.28930171351162,
+          "candidate_tps": 26.292873386232763,
+          "delta_percent": 0.013586031154668077,
+          "order_delta_percent": {
+            "a": 0.05876500748734354,
+            "b": -0.03155965798716154
+          },
+          "run_times_ns": {
+            "control-a": 467453280107,
+            "candidate-a": 467178742484,
+            "candidate-b": 467523206557,
+            "control-b": 467375657832
+          }
+        }
+      }
+    }
+  ],
+  "exact_full_curve_time_partition_verified": true,
+  "both_existing_specialized_envelopes_PP_negative_in_both_orders": true,
+  "positive_PP_contexts_in_both_pairs": [
+    20480,
+    208896,
+    225280
+  ],
+  "isolated_positive_cells_retained": true,
+  "new_selector_admitted": false,
+  "frozen_global_decision_unchanged": {
+    "state": "FULL_CONTEXT_MODEL_PP_NEGATIVE",
+    "retain_PP_positive": false,
+    "AR_guard_negative_both_orders": false,
+    "retain_for_normal_delivery": false,
+    "normal_artifact_promoted": false,
+    "minimum_gain_threshold": null,
+    "post_hoc_context_selector": false,
+    "all_signed_samples_retained": true
+  },
+  "normal_default_changed": false,
+  "new_model_requests": 0,
+  "new_GPU_work": false,
+  "quality_assessed": false
+}

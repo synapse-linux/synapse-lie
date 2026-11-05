@@ -1,0 +1,1 @@
+{"passed": true, "both_existing_envelopes_PP_negative": true, "source_group_sizes": [1, 31, 96], "isolated_positive_contexts": [20480, 208896, 225280], "new_selector_admitted": false, "new_GPU_work": false}

@@ -1,3 +1,29 @@
+## 2026-11-05 — R735 FINE: complete model comparison reviewed and released
+
+Run `lie-q2-attention-chunk2048-model256k-20261105-r735`,plan
+`a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f`.
+All8commands,masked preflights,frozen review and driver exit0;147hashes,
+exact saved CPU replay and independent publication verification pass. Driver
+5647.248s,CPU/GPU sampled peaks87.125/85C,CPU100C bound. Original-Q2 C1AR
+PP2048/chunk2048/TG128,noMTP,all128frontiers2K..256K,cache/snapshot policy
+unchanged. No model hash/conversion,remote build/install/tuning,foreign kill,
+cleanup,deployment or second GPU workload. Source/build failures and transient
+read-only observer failures stay preserved;none restarted the admitted keeper.
+
+Strong `a0d8ceb717bac7a36a78674060a419a341ce19bcbcbbd34deb60d44cf770ed49`;
+release `a0897a480c3dabf9055f15cc6b65fd1d49a3ad216e5d12092db1d146c5d138cc`
+at `2026-11-05T13:48:34.458875+00:00`. Two external scans verify owned PID/start
+identities and groups absent,KFD empty,boot/model metadata unchanged,and exact
+receipt/registry links. These are release-time scans preceding CPU replay;
+no later live scan is claimed. Owner-waived leases=[]/ports=[];no waived-lock
+reacquisition or port-scan claim. No owned GPU job,waiter,reservation or future
+grant remains. A later scope requires fresh frozen admission/live checks.
+
+PP regresses0.108879% in both orders;both existing early/late envelopes also
+lose. Private candidate stays OFF,normalR718 unchanged,MTPpaused. The small
+AR guard has unchanged dispatch/opposing order signs. Every768sample and
+128context/order/loss remains published;no quality or precision claim changes.
+
 ## 2026-11-05 — R720 admitted; actual automatic256K profile gate passes
 
 Run `lie-q2-attention-tagged-normal-model256k-20261105-r720`,plan

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "new_admission": false,
+  "artifact_promotion": false,
+  "plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
+  "steps": [
+    "collect.py",
+    "replay.py",
+    "analyze-result.py",
+    "per-call-attribution.py",
+    "publish-result.py",
+    "verify-result.py"
+  ],
+  "elapsed_s": 420.08853968400217,
+  "future_grant": false
+}

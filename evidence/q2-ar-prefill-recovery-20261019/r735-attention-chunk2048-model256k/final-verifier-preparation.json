@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "current_model_outputs_read": false,
+  "unchanged_independent_integer_arithmetic": true,
+  "identical_AST_sections": 4,
+  "qualified_reference_source_sha256": "cb919958a9ced7735e88ff2f3356a219162ef78a6f850f4b82606e894400f78b",
+  "qualified_reference_publication_sha256": "7b038f2e5e3786de397bd6dd974bd3b1cc3b428bbe19ef95d103bd92b30c96f2",
+  "tested_source_sha256": "741c082c146b0a9d456cb359f82c1c70f2d30ff8bdb1a2dae31b406a7c5157c3",
+  "checker_sha256": "005f976b183f22d0278c0f8386be78df748ef1bde06b6ec85de332680d82d871",
+  "frozen_plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
+  "premature_verification_refused": true,
+  "actual_empty_replica_exit_code": 1,
+  "no_partial_publication": true,
+  "full_current_model_qualification": false,
+  "new_GPU_work": false
+}

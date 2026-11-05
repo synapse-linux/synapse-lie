@@ -1,20 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
-[R733 shared C17 binding](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) is complete;
-[R735 full-model scope](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md) is admitted
-and observed live. Final model results are pending.
-[R728 private complete-chunk implementation](ATTENTION-CHUNK2048-PREPARATION-R728.md)
-is now GPU-qualified by [R730](ATTENTION-CHUNK2048-R730.md):29full pairs,
-176615424exact values,nine graph replays and96timings pass. Operator results
-are mixed;normalR718 stays selected pending the original-model gate.
+[R735 full original-model comparison](ATTENTION-CHUNK2048-MODEL256K-R735.md)
+is complete:8commands/review,147hashes,all128contexts/768samples,exact CPU
+replay/publication verification and two external retirement scans pass.
+PP1398.563 to1397.040tok/s(-0.108879%),negative in both orders and both existing
+early/late envelopes. The complete-chunk specialization stays private OFF.
+[All context/order decisions](ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md).
 
-The current original-model result is [R720](ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md):
-normalR718 selected,all128contexts through256K measured. The latest actual
-operator result is [R730](ATTENTION-CHUNK2048-R730.md). The preceding
-[R726 HC-up test](HC-UP-SUBWAVE-COMPONENT-R726.md) regressed+11.410540%
-and stays excluded. Earlier pending
-or selected-build statements below are historical snapshots.
+The selected automatic normal build remains R718,qualified by
+[R720](ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md). R735uses the same private
+executable OFF/ON;its control rates do not replace that normal-artifact curve.
+The latest operator result remains [R730](ATTENTION-CHUNK2048-R730.md),whose
+mixed cells and exact GPU checks are preserved beside the negative model gate.
+[R733 shared C17 binding](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) and
+its original build/review failures remain explicit. MTP optimization paused;
+no deployment,normal promotion or new Terminal Bench test.
+
+Earlier pending or selected-build statements below are historical snapshots.
 
 [R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)
 completes16 normal/sanitizer CTests,actual saved-handle interception and all

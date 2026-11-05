@@ -1,0 +1,868 @@
+{
+  "performance_assessed": false,
+  "complete_signed_ledgers": [
+    {
+      "depth": 262144,
+      "kernel_delta_ns": {
+        "(anonymous namespace)::IndexerQueryFloatCarry4Score(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 445369581,
+        "Attention complete early/late sparse": 1021886514,
+        "__amd_rocclr_copyBuffer": 21064828,
+        "__amd_rocclr_fillBufferAligned": 636508,
+        "lie::qwen_hip::activations::(anonymous namespace)::SiluScaleKernel(float*, float, unsigned long)": 4842,
+        "lie::qwen_hip::attention::PoolBlocksKernel(float const*, float const*, __half*, unsigned int const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, float, float, unsigned int, lie_qwen_device_rope const*)": 490956,
+        "lie::qwen_hip::attention::RopeKernel(float*, unsigned int, unsigned int, unsigned int, unsigned int const*, float, lie_qwen_device_rope const*)": 350456,
+        "lie::qwen_hip::attention::SelectMarkKernel(unsigned int*, float const*, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 65877530,
+        "lie::qwen_hip::attention::SelectScoreKernel(float const*, __half const*, float*, unsigned int, unsigned int const*, unsigned int, unsigned int, unsigned int, unsigned int)": 566581,
+        "lie::qwen_hip::attention::StoreRowsKernel(float const*, float*, unsigned int, unsigned int const*, unsigned int)": 235190,
+        "lie::qwen_hip::f16_projection::(anonymous namespace)::SsmConvBoundaryKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int)": -1482750,
+        "lie::qwen_hip::hc::HcCombineMoeHalfDeferredNormKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*)": 38810,
+        "lie::qwen_hip::hc::HcMixDeferredPanelKernel(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, float const*, __half*, void*, float const*, float const*)": 114744580,
+        "lie::qwen_hip::hc::HcMoeHalfIssueFenceKernel(float*, __half const*, float const*, float const*, float const*, unsigned int, unsigned int, float const*, unsigned int, float const*, float*, unsigned int, float, __half*, float const*, float*)": 19338464,
+        "lie::qwen_hip::hc::HcQ8NormViewRegisterEvenProducer(float*, float const*, float const*, unsigned int, float const*, float*, __half*, unsigned int, float, float const*, float*, float*)": 21518196,
+        "lie::qwen_hip::hc_down::(anonymous namespace)::HcDownFixedSurfaceKernel(unsigned short const*, unsigned short const*, float*, __half*)": 154879054,
+        "lie::qwen_hip::q8_stage::(anonymous namespace)::QuantizeQ8TiledVec4Kernel(float const*, void*, unsigned long, unsigned long)": 1618913,
+        "lie::qwen_hip::recurrent::CopyKernel(float const*, float*, unsigned long)": 198208,
+        "lie::qwen_hip::recurrent::GdnPrepAbKernel(float const*, float const*, float const*, float*, unsigned long, unsigned int)": 1818092,
+        "lie::qwen_hip::recurrent::GdnPrepKqKernel(float const*, float*, unsigned int, unsigned int, unsigned int, float)": 2235786,
+        "lie::qwen_hip::recurrent::HistoryShiftKernel(float const*, unsigned int, float const*, float*, unsigned int, unsigned int, unsigned int)": -51959,
+        "lie::qwen_hip::recurrent::PleConvKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int)": 3403063,
+        "lie::qwen_hip::recurrent::PleGateKernel(float const*, float const*, float const*, float*, unsigned int, unsigned int)": -1058041,
+        "lie::qwen_hip::recurrent::PleInjectKernel(float*, float const*, float const*, unsigned long)": 2087526,
+        "lie::qwen_hip::routed::PackQ2ScaledWaveRowsKernel(float const*, __half*, float*, unsigned int)": -12221249,
+        "lie::qwen_hip::routed::RoutedPadBoundsKernel(unsigned int const*, int*, int*, unsigned int)": 1195701,
+        "lie::qwen_hip::routed::RoutedScatterKernel(int const*, int const*, int*, int*, int*, unsigned int, unsigned int)": 2626702,
+        "lie::qwen_hip::small::(anonymous namespace)::HcDownF16VecKernel(__half const*, float const*, float*)": 75477,
+        "lie::qwen_hip::token_ops::EmbedKernel(void const*, lie::qwen_hip::token_ops::WeightType, int const*, float*, unsigned int, unsigned int)": 544976,
+        "lie::qwen_hip::token_ops::ExpertCountsKernel(int const*, unsigned int*, unsigned long)": 672877,
+        "lie::qwen_hip::token_ops::RmsNormKernel(float const*, float const*, float*, unsigned int, unsigned int, float)": 4450332,
+        "void gufo::models::qwen38_flash_next::rocm::HcScalarUpMixKernel<false>(__half const*, float const*, float const*, float const*, float*, float*, float*)": 200797,
+        "void lie::qwen_hip::activations::(anonymous namespace)::NarrowKernel<__half>(float const*, __half*, unsigned long)": 2683828,
+        "void lie::qwen_hip::attention::WmmaCausalAttentionKernel<16u, 16u, false, false, 2048u>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)": 625259,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionFixedShapeKernel<256, 128, 2, 8, 1, 1, false, false, true, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, __half const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 237480577,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 94639012,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 2664181,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<256, 128, 2, 8, 1, 1, false, false, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 213619563,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16GEMMKernel<64, 64, 2, 2, 4, 1, false, false, false, true, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<true, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 142084026,
+        "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)": 863529624,
+        "void lie::qwen_hip::f16_projection::HcQ8NormViewPanelMix<256, 128, 1, 4, 2, 8, true, false, false, true, true, false, false, false>(void const*, __half const*, float*, unsigned long, float const*, __half*, void*, float const*, float const*)": 120237603,
+        "void lie::qwen_hip::hc::HcCombineVec4Kernel<float>(float*, float const*, float const*, unsigned int, float const*, float*, void*, unsigned int, float)": 68188,
+        "void lie::qwen_hip::hc_mix::HcMixEpilogueVec4Kernel<float, false>(float const*, float const*, float const*, float*, float*, unsigned int)": -103732,
+        "void lie::qwen_hip::q8_gemm::(anonymous namespace)::SharedQ8PairKernel<128, 128, 2, 4, 2>(void const*, void const*, void const*, __half*, unsigned long, unsigned long, unsigned long)": 134223699,
+        "void lie::qwen_hip::q8_gemm::(anonymous namespace)::W8A8BlockedWmmaGEMMKernel<64, 128, 4, 2, 4, false>(void const*, void const*, std::conditional<false, __half, float>::type*, unsigned long, unsigned long, unsigned long)": 9495666,
+        "void lie::qwen_hip::q8_wave64::WKQuantA8BlockedWmmaGEMMKernel<128, 128, 2, 4, 1, (lie::qwen_hip::q8_wave64::WeightFormat)0, 64>(void const*, void const*, float*, unsigned long, unsigned long, unsigned long)": 144884529,
+        "void lie::qwen_hip::recurrent::GdnEpilogueKernel<false>(float const*, float const*, unsigned int, float const*, float*, void*, __half*, unsigned int, unsigned int, float, lie_qwen_gdn_batch_item const*, unsigned int)": -7812765,
+        "void lie::qwen_hip::recurrent::GdnRowSplitKernel<4>(float const*, float const*, float const*, float*, float*, unsigned int, unsigned int, unsigned int)": 413428195,
+        "void lie::qwen_hip::routed::RoutedIq2DirectCommitKernel<(lie::qwen_hip::routed::WeightType)16, 128, 128, 2, true, false, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 859356032,
+        "void lie::qwen_hip::routed::RoutedIq2FeatureWideKernel<128>(void const*, __half const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 2542549,
+        "void lie::qwen_hip::routed::RoutedIq2FixedBoundsKernel<(lie::qwen_hip::routed::WeightType)16, 128, 64, 2, true, false, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)16)==((lie::qwen_hip::routed::WeightType)10))&&(!(false)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 141679545,
+        "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)": 519499301,
+        "void lie::qwen_hip::token_ops::MoeEpilogueVec4Kernel<__half>(__half const*, float const*, float const*, float const*, unsigned int, float*, unsigned int, unsigned int)": -142125,
+        "void lie::qwen_hip::token_ops::RouterTopKKernel<512u>(float const*, unsigned int, int*, float*, unsigned int, unsigned int)": 16069722,
+        "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)": 14636,
+        "void lie::qwen_hip::vector::quantize_q8_1<true>(float const*, void*, long, long, long, long, long, unsigned int, HIP_vector_type<unsigned int, 3u>)": 5157
+      },
+      "interval_deltas_ns": {
+        "kernel_ns": 5784088811,
+        "union_ns": 5784100140,
+        "span_ns": 5802323223,
+        "gap_ns": 18223083,
+        "overlap_ns": -11329
+      },
+      "closure_residual_ns": 0,
+      "complete_operator": true,
+      "performance_assessed": false
+    }
+  ],
+  "complete_profile_operator_times_ns": {
+    "profile-control-262144": 26435583753,
+    "profile-candidate-262144": 27457470267
+  },
+  "all_prefill_interval_totals": {
+    "profile-control-262144": {
+      "kernel_ns": 189781363954,
+      "union_ns": 189781351634,
+      "span_ns": 191522992656,
+      "gap_ns": 1741641022,
+      "overlap_ns": 12320
+    },
+    "profile-candidate-262144": {
+      "kernel_ns": 195565452765,
+      "union_ns": 195565451774,
+      "span_ns": 197325315879,
+      "gap_ns": 1759864105,
+      "overlap_ns": 991
+    }
+  },
+  "per_chunk_operator_delta_ns": [
+    {
+      "frontier": 2048,
+      "control_ns": 0,
+      "candidate_ns": 0,
+      "delta_ns": 0
+    },
+    {
+      "frontier": 4096,
+      "control_ns": 91651588,
+      "candidate_ns": 92364521,
+      "delta_ns": 712933
+    },
+    {
+      "frontier": 6144,
+      "control_ns": 112953611,
+      "candidate_ns": 113893412,
+      "delta_ns": 939801
+    },
+    {
+      "frontier": 8192,
+      "control_ns": 127182846,
+      "candidate_ns": 128388479,
+      "delta_ns": 1205633
+    },
+    {
+      "frontier": 10240,
+      "control_ns": 138202926,
+      "candidate_ns": 139786149,
+      "delta_ns": 1583223
+    },
+    {
+      "frontier": 12288,
+      "control_ns": 146634232,
+      "candidate_ns": 148645364,
+      "delta_ns": 2011132
+    },
+    {
+      "frontier": 14336,
+      "control_ns": 151951457,
+      "candidate_ns": 153041694,
+      "delta_ns": 1090237
+    },
+    {
+      "frontier": 16384,
+      "control_ns": 158630132,
+      "candidate_ns": 162785083,
+      "delta_ns": 4154951
+    },
+    {
+      "frontier": 18432,
+      "control_ns": 161699331,
+      "candidate_ns": 163745659,
+      "delta_ns": 2046328
+    },
+    {
+      "frontier": 20480,
+      "control_ns": 166089500,
+      "candidate_ns": 168485777,
+      "delta_ns": 2396277
+    },
+    {
+      "frontier": 22528,
+      "control_ns": 169740327,
+      "candidate_ns": 171771454,
+      "delta_ns": 2031127
+    },
+    {
+      "frontier": 24576,
+      "control_ns": 173497189,
+      "candidate_ns": 175582436,
+      "delta_ns": 2085247
+    },
+    {
+      "frontier": 26624,
+      "control_ns": 174717400,
+      "candidate_ns": 175905709,
+      "delta_ns": 1188309
+    },
+    {
+      "frontier": 28672,
+      "control_ns": 177534730,
+      "candidate_ns": 179315062,
+      "delta_ns": 1780332
+    },
+    {
+      "frontier": 30720,
+      "control_ns": 180742408,
+      "candidate_ns": 182869408,
+      "delta_ns": 2127000
+    },
+    {
+      "frontier": 32768,
+      "control_ns": 182980827,
+      "candidate_ns": 184926315,
+      "delta_ns": 1945488
+    },
+    {
+      "frontier": 34816,
+      "control_ns": 181754380,
+      "candidate_ns": 182969128,
+      "delta_ns": 1214748
+    },
+    {
+      "frontier": 36864,
+      "control_ns": 184257034,
+      "candidate_ns": 186065045,
+      "delta_ns": 1808011
+    },
+    {
+      "frontier": 38912,
+      "control_ns": 187657670,
+      "candidate_ns": 188919777,
+      "delta_ns": 1262107
+    },
+    {
+      "frontier": 40960,
+      "control_ns": 189696576,
+      "candidate_ns": 190940085,
+      "delta_ns": 1243509
+    },
+    {
+      "frontier": 43008,
+      "control_ns": 189288309,
+      "candidate_ns": 189771471,
+      "delta_ns": 483162
+    },
+    {
+      "frontier": 45056,
+      "control_ns": 191052223,
+      "candidate_ns": 191407311,
+      "delta_ns": 355088
+    },
+    {
+      "frontier": 47104,
+      "control_ns": 191532251,
+      "candidate_ns": 195233133,
+      "delta_ns": 3700882
+    },
+    {
+      "frontier": 49152,
+      "control_ns": 194442177,
+      "candidate_ns": 200331883,
+      "delta_ns": 5889706
+    },
+    {
+      "frontier": 51200,
+      "control_ns": 191580050,
+      "candidate_ns": 197939705,
+      "delta_ns": 6359655
+    },
+    {
+      "frontier": 53248,
+      "control_ns": 194986771,
+      "candidate_ns": 201659249,
+      "delta_ns": 6672478
+    },
+    {
+      "frontier": 55296,
+      "control_ns": 195693663,
+      "candidate_ns": 203285568,
+      "delta_ns": 7591905
+    },
+    {
+      "frontier": 57344,
+      "control_ns": 196838245,
+      "candidate_ns": 204390739,
+      "delta_ns": 7552494
+    },
+    {
+      "frontier": 59392,
+      "control_ns": 196272849,
+      "candidate_ns": 203755915,
+      "delta_ns": 7483066
+    },
+    {
+      "frontier": 61440,
+      "control_ns": 196520960,
+      "candidate_ns": 204997283,
+      "delta_ns": 8476323
+    },
+    {
+      "frontier": 63488,
+      "control_ns": 197639413,
+      "candidate_ns": 206029936,
+      "delta_ns": 8390523
+    },
+    {
+      "frontier": 65536,
+      "control_ns": 199708522,
+      "candidate_ns": 207895329,
+      "delta_ns": 8186807
+    },
+    {
+      "frontier": 67584,
+      "control_ns": 207055735,
+      "candidate_ns": 216986775,
+      "delta_ns": 9931040
+    },
+    {
+      "frontier": 69632,
+      "control_ns": 210113258,
+      "candidate_ns": 219386395,
+      "delta_ns": 9273137
+    },
+    {
+      "frontier": 71680,
+      "control_ns": 213099059,
+      "candidate_ns": 222520153,
+      "delta_ns": 9421094
+    },
+    {
+      "frontier": 73728,
+      "control_ns": 210753562,
+      "candidate_ns": 220834398,
+      "delta_ns": 10080836
+    },
+    {
+      "frontier": 75776,
+      "control_ns": 210017299,
+      "candidate_ns": 219417032,
+      "delta_ns": 9399733
+    },
+    {
+      "frontier": 77824,
+      "control_ns": 210047339,
+      "candidate_ns": 219608231,
+      "delta_ns": 9560892
+    },
+    {
+      "frontier": 79872,
+      "control_ns": 212254480,
+      "candidate_ns": 222227563,
+      "delta_ns": 9973083
+    },
+    {
+      "frontier": 81920,
+      "control_ns": 212773269,
+      "candidate_ns": 223165101,
+      "delta_ns": 10391832
+    },
+    {
+      "frontier": 83968,
+      "control_ns": 211053713,
+      "candidate_ns": 220959556,
+      "delta_ns": 9905843
+    },
+    {
+      "frontier": 86016,
+      "control_ns": 212795546,
+      "candidate_ns": 222577997,
+      "delta_ns": 9782451
+    },
+    {
+      "frontier": 88064,
+      "control_ns": 212509835,
+      "candidate_ns": 222487921,
+      "delta_ns": 9978086
+    },
+    {
+      "frontier": 90112,
+      "control_ns": 214148672,
+      "candidate_ns": 224341988,
+      "delta_ns": 10193316
+    },
+    {
+      "frontier": 92160,
+      "control_ns": 213549528,
+      "candidate_ns": 223362655,
+      "delta_ns": 9813127
+    },
+    {
+      "frontier": 94208,
+      "control_ns": 215452040,
+      "candidate_ns": 225553555,
+      "delta_ns": 10101515
+    },
+    {
+      "frontier": 96256,
+      "control_ns": 213789723,
+      "candidate_ns": 223869960,
+      "delta_ns": 10080237
+    },
+    {
+      "frontier": 98304,
+      "control_ns": 214444069,
+      "candidate_ns": 224779816,
+      "delta_ns": 10335747
+    },
+    {
+      "frontier": 100352,
+      "control_ns": 213085779,
+      "candidate_ns": 223059740,
+      "delta_ns": 9973961
+    },
+    {
+      "frontier": 102400,
+      "control_ns": 212728748,
+      "candidate_ns": 222021529,
+      "delta_ns": 9292781
+    },
+    {
+      "frontier": 104448,
+      "control_ns": 215391120,
+      "candidate_ns": 225323565,
+      "delta_ns": 9932445
+    },
+    {
+      "frontier": 106496,
+      "control_ns": 215548756,
+      "candidate_ns": 225047451,
+      "delta_ns": 9498695
+    },
+    {
+      "frontier": 108544,
+      "control_ns": 214490464,
+      "candidate_ns": 223751882,
+      "delta_ns": 9261418
+    },
+    {
+      "frontier": 110592,
+      "control_ns": 217084676,
+      "candidate_ns": 225870591,
+      "delta_ns": 8785915
+    },
+    {
+      "frontier": 112640,
+      "control_ns": 217254799,
+      "candidate_ns": 226908805,
+      "delta_ns": 9654006
+    },
+    {
+      "frontier": 114688,
+      "control_ns": 218258044,
+      "candidate_ns": 227277794,
+      "delta_ns": 9019750
+    },
+    {
+      "frontier": 116736,
+      "control_ns": 215375760,
+      "candidate_ns": 224835618,
+      "delta_ns": 9459858
+    },
+    {
+      "frontier": 118784,
+      "control_ns": 215283245,
+      "candidate_ns": 224954653,
+      "delta_ns": 9671408
+    },
+    {
+      "frontier": 120832,
+      "control_ns": 215969582,
+      "candidate_ns": 225606917,
+      "delta_ns": 9637335
+    },
+    {
+      "frontier": 122880,
+      "control_ns": 216732526,
+      "candidate_ns": 226248860,
+      "delta_ns": 9516334
+    },
+    {
+      "frontier": 124928,
+      "control_ns": 215873706,
+      "candidate_ns": 225683913,
+      "delta_ns": 9810207
+    },
+    {
+      "frontier": 126976,
+      "control_ns": 217087918,
+      "candidate_ns": 227281714,
+      "delta_ns": 10193796
+    },
+    {
+      "frontier": 129024,
+      "control_ns": 219197343,
+      "candidate_ns": 228242007,
+      "delta_ns": 9044664
+    },
+    {
+      "frontier": 131072,
+      "control_ns": 218004494,
+      "candidate_ns": 228053975,
+      "delta_ns": 10049481
+    },
+    {
+      "frontier": 133120,
+      "control_ns": 218249407,
+      "candidate_ns": 227044601,
+      "delta_ns": 8795194
+    },
+    {
+      "frontier": 135168,
+      "control_ns": 219262980,
+      "candidate_ns": 228639519,
+      "delta_ns": 9376539
+    },
+    {
+      "frontier": 137216,
+      "control_ns": 220181315,
+      "candidate_ns": 229353180,
+      "delta_ns": 9171865
+    },
+    {
+      "frontier": 139264,
+      "control_ns": 221053657,
+      "candidate_ns": 230152318,
+      "delta_ns": 9098661
+    },
+    {
+      "frontier": 141312,
+      "control_ns": 219528212,
+      "candidate_ns": 229164226,
+      "delta_ns": 9636014
+    },
+    {
+      "frontier": 143360,
+      "control_ns": 219981682,
+      "candidate_ns": 229844770,
+      "delta_ns": 9863088
+    },
+    {
+      "frontier": 145408,
+      "control_ns": 220872781,
+      "candidate_ns": 230838021,
+      "delta_ns": 9965240
+    },
+    {
+      "frontier": 147456,
+      "control_ns": 220527587,
+      "candidate_ns": 230394274,
+      "delta_ns": 9866687
+    },
+    {
+      "frontier": 149504,
+      "control_ns": 220172078,
+      "candidate_ns": 230562507,
+      "delta_ns": 10390429
+    },
+    {
+      "frontier": 151552,
+      "control_ns": 219365499,
+      "candidate_ns": 229379139,
+      "delta_ns": 10013640
+    },
+    {
+      "frontier": 153600,
+      "control_ns": 221411529,
+      "candidate_ns": 231740116,
+      "delta_ns": 10328587
+    },
+    {
+      "frontier": 155648,
+      "control_ns": 221563523,
+      "candidate_ns": 232040550,
+      "delta_ns": 10477027
+    },
+    {
+      "frontier": 157696,
+      "control_ns": 218265606,
+      "candidate_ns": 228717395,
+      "delta_ns": 10451789
+    },
+    {
+      "frontier": 159744,
+      "control_ns": 220531147,
+      "candidate_ns": 230483390,
+      "delta_ns": 9952243
+    },
+    {
+      "frontier": 161792,
+      "control_ns": 222038869,
+      "candidate_ns": 232732413,
+      "delta_ns": 10693544
+    },
+    {
+      "frontier": 163840,
+      "control_ns": 221299166,
+      "candidate_ns": 231602440,
+      "delta_ns": 10303274
+    },
+    {
+      "frontier": 165888,
+      "control_ns": 220213157,
+      "candidate_ns": 230843221,
+      "delta_ns": 10630064
+    },
+    {
+      "frontier": 167936,
+      "control_ns": 219892884,
+      "candidate_ns": 230798463,
+      "delta_ns": 10905579
+    },
+    {
+      "frontier": 169984,
+      "control_ns": 220848500,
+      "candidate_ns": 232382097,
+      "delta_ns": 11533597
+    },
+    {
+      "frontier": 172032,
+      "control_ns": 222071268,
+      "candidate_ns": 232800171,
+      "delta_ns": 10728903
+    },
+    {
+      "frontier": 174080,
+      "control_ns": 220561628,
+      "candidate_ns": 231118854,
+      "delta_ns": 10557226
+    },
+    {
+      "frontier": 176128,
+      "control_ns": 220614029,
+      "candidate_ns": 230965057,
+      "delta_ns": 10351028
+    },
+    {
+      "frontier": 178176,
+      "control_ns": 222183307,
+      "candidate_ns": 231886071,
+      "delta_ns": 9702764
+    },
+    {
+      "frontier": 180224,
+      "control_ns": 222027791,
+      "candidate_ns": 232542454,
+      "delta_ns": 10514663
+    },
+    {
+      "frontier": 182272,
+      "control_ns": 222080468,
+      "candidate_ns": 232197747,
+      "delta_ns": 10117279
+    },
+    {
+      "frontier": 184320,
+      "control_ns": 221544842,
+      "candidate_ns": 231726678,
+      "delta_ns": 10181836
+    },
+    {
+      "frontier": 186368,
+      "control_ns": 223580391,
+      "candidate_ns": 233828345,
+      "delta_ns": 10247954
+    },
+    {
+      "frontier": 188416,
+      "control_ns": 221262970,
+      "candidate_ns": 230941215,
+      "delta_ns": 9678245
+    },
+    {
+      "frontier": 190464,
+      "control_ns": 218811191,
+      "candidate_ns": 228485719,
+      "delta_ns": 9674528
+    },
+    {
+      "frontier": 192512,
+      "control_ns": 220108119,
+      "candidate_ns": 229742886,
+      "delta_ns": 9634767
+    },
+    {
+      "frontier": 194560,
+      "control_ns": 221896274,
+      "candidate_ns": 231224648,
+      "delta_ns": 9328374
+    },
+    {
+      "frontier": 196608,
+      "control_ns": 220740181,
+      "candidate_ns": 230464509,
+      "delta_ns": 9724328
+    },
+    {
+      "frontier": 198656,
+      "control_ns": 219450095,
+      "candidate_ns": 229206739,
+      "delta_ns": 9756644
+    },
+    {
+      "frontier": 200704,
+      "control_ns": 220698382,
+      "candidate_ns": 230424029,
+      "delta_ns": 9725647
+    },
+    {
+      "frontier": 202752,
+      "control_ns": 222096867,
+      "candidate_ns": 231706279,
+      "delta_ns": 9609412
+    },
+    {
+      "frontier": 204800,
+      "control_ns": 220586469,
+      "candidate_ns": 230082037,
+      "delta_ns": 9495568
+    },
+    {
+      "frontier": 206848,
+      "control_ns": 219935366,
+      "candidate_ns": 229617290,
+      "delta_ns": 9681924
+    },
+    {
+      "frontier": 208896,
+      "control_ns": 219402856,
+      "candidate_ns": 229651651,
+      "delta_ns": 10248795
+    },
+    {
+      "frontier": 210944,
+      "control_ns": 220481190,
+      "candidate_ns": 230807258,
+      "delta_ns": 10326068
+    },
+    {
+      "frontier": 212992,
+      "control_ns": 219957882,
+      "candidate_ns": 229929721,
+      "delta_ns": 9971839
+    },
+    {
+      "frontier": 215040,
+      "control_ns": 219772566,
+      "candidate_ns": 229378255,
+      "delta_ns": 9605689
+    },
+    {
+      "frontier": 217088,
+      "control_ns": 221686718,
+      "candidate_ns": 231754036,
+      "delta_ns": 10067318
+    },
+    {
+      "frontier": 219136,
+      "control_ns": 222796451,
+      "candidate_ns": 232368142,
+      "delta_ns": 9571691
+    },
+    {
+      "frontier": 221184,
+      "control_ns": 222132585,
+      "candidate_ns": 232226025,
+      "delta_ns": 10093440
+    },
+    {
+      "frontier": 223232,
+      "control_ns": 220214434,
+      "candidate_ns": 229766287,
+      "delta_ns": 9551853
+    },
+    {
+      "frontier": 225280,
+      "control_ns": 220409230,
+      "candidate_ns": 230184638,
+      "delta_ns": 9775408
+    },
+    {
+      "frontier": 227328,
+      "control_ns": 221425403,
+      "candidate_ns": 231250048,
+      "delta_ns": 9824645
+    },
+    {
+      "frontier": 229376,
+      "control_ns": 221485803,
+      "candidate_ns": 231386444,
+      "delta_ns": 9900641
+    },
+    {
+      "frontier": 231424,
+      "control_ns": 222213144,
+      "candidate_ns": 231948310,
+      "delta_ns": 9735166
+    },
+    {
+      "frontier": 233472,
+      "control_ns": 221857753,
+      "candidate_ns": 231996749,
+      "delta_ns": 10138996
+    },
+    {
+      "frontier": 235520,
+      "control_ns": 225048232,
+      "candidate_ns": 235077031,
+      "delta_ns": 10028799
+    },
+    {
+      "frontier": 237568,
+      "control_ns": 223131719,
+      "candidate_ns": 233080283,
+      "delta_ns": 9948564
+    },
+    {
+      "frontier": 239616,
+      "control_ns": 221626316,
+      "candidate_ns": 231345285,
+      "delta_ns": 9718969
+    },
+    {
+      "frontier": 241664,
+      "control_ns": 221225250,
+      "candidate_ns": 231165772,
+      "delta_ns": 9940522
+    },
+    {
+      "frontier": 243712,
+      "control_ns": 221788832,
+      "candidate_ns": 231489163,
+      "delta_ns": 9700331
+    },
+    {
+      "frontier": 245760,
+      "control_ns": 222263584,
+      "candidate_ns": 232528296,
+      "delta_ns": 10264712
+    },
+    {
+      "frontier": 247808,
+      "control_ns": 222040904,
+      "candidate_ns": 232148865,
+      "delta_ns": 10107961
+    },
+    {
+      "frontier": 249856,
+      "control_ns": 222493055,
+      "candidate_ns": 232617814,
+      "delta_ns": 10124759
+    },
+    {
+      "frontier": 251904,
+      "control_ns": 223987018,
+      "candidate_ns": 233991537,
+      "delta_ns": 10004519
+    },
+    {
+      "frontier": 253952,
+      "control_ns": 229813790,
+      "candidate_ns": 235193626,
+      "delta_ns": 5379836
+    },
+    {
+      "frontier": 256000,
+      "control_ns": 229412521,
+      "candidate_ns": 233611507,
+      "delta_ns": 4198986
+    },
+    {
+      "frontier": 258048,
+      "control_ns": 229189285,
+      "candidate_ns": 232713891,
+      "delta_ns": 3524606
+    },
+    {
+      "frontier": 260096,
+      "control_ns": 230837602,
+      "candidate_ns": 233592429,
+      "delta_ns": 2754827
+    },
+    {
+      "frontier": 262144,
+      "control_ns": 229026729,
+      "candidate_ns": 231247647,
+      "delta_ns": 2220918
+    }
+  ],
+  "causal_resource_explanation_established": false,
+  "profile_timing_is_not_throughput": true
+}

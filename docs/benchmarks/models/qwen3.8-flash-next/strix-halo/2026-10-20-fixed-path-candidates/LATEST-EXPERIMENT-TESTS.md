@@ -1,48 +1,53 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-## Latest test checkpoint — 2026-11-05 13:19:48 UTC
+## R735 complete — original-model test, exact replay and release pass
 
-The latest candidate has completed GPU operator tests. Its full original-model
-throughput comparison is still running; no new PP/TG result is available yet.
+**All eight original-model commands,final review,147 artifact hashes,exact saved
+CPU replay and independent integer-time publication verification pass.** The
+complete-chunk candidate regresses prefill in both orders and stays private OFF.
+Normal R718 remains selected;MTP optimization stays paused.
 
-| Experiment | Test actually executed | Result | Still pending |
+| Context | Matched control PP tok/s | Candidate PP tok/s | PP change |
+|---|---:|---:|---:|
+| 2K | 1711.013 | 1713.499 | +0.145337% |
+| 8K | 1576.371 | 1572.810 | -0.225926% |
+| 32K | 1495.530 | 1496.292 | +0.050985% |
+| 128K | 1390.435 | 1388.632 | -0.129703% |
+| 256K | 1287.740 | 1286.967 | -0.060061% |
+| All128 frontiers | 1398.563 | 1397.040 | -0.108879% |
+
+Whole-curve PP AB/BA:-0.164325%/-0.053372%.
+AR 26.5923 to26.5963tok/s has unchanged
+GPU dispatch and opposing order signs;it is a guard,not a decode improvement.
+Both existing early and late variant envelopes also lose PP in both orders.
+Every768 sample,128-context mean,AB/BA stratum and1524target interval pair
+remains published. No context-fitted selector or minimum gain floor.
+
+| Experiment | Test actually executed | Result | Decision |
 |---|---|---|---|
-| [R726 HC-up](HC-UP-SUBWAVE-COMPONENT-R726.md) | GPU:263 complete output pairs,FP64,changed-input graphs,1344 timed arrays | Numerical checks pass;operator latency33.643192 to37.482062us,+11.410540%;candidate OFF | No model run for this slower variant |
-| [R730 complete-chunk attention](ATTENTION-CHUNK2048-R730.md) | GPU:29 full cases,176615424 exact values,nine changed-input graphs,96 timing samples | Numerical checks pass;timing is mixed,including256K real-mask16.520806 to16.486607ms,-0.207010% | Full-model result is R735 below |
-| [R733 shared model caller](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) | Actual compile/link and18 host/sanitizer/handle CTests;GPU masked | Tests exit0;frozen review remains exit1 from CTest spacing;independent post-release artifact audit passes | This build checkpoint alone proves no GPU speedup |
-| [R735 original-model comparison](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md) | GPU:both full256K model profiles,both full warmups and measured control-a/candidate-a have completed,with case reviews exit0 | 6/8 commands complete;same supervisor and owned GPU client verified live;1524 actual candidate target launches verified;all256 measured A-pair output streams match reference;candidate-b active | Two measured walks,final review/release/external verification and saved CPU replay |
+| [R726 HC-up](HC-UP-SUBWAVE-COMPONENT-R726.md) | GPU:263full pairs,FP64,graphs,1344timed arrays | Numerics pass;latency+11.410540% | OFF,no unchanged model retry |
+| [R730 complete-chunk operator](ATTENTION-CHUNK2048-R730.md) | GPU:29full pairs/176615424exact values,nine graphs,96timings | Numerics pass;timing mixed | All cells retained;model follow-up R735 complete |
+| [R733 shared C17 caller](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) | Actual18host/sanitizer/handle CTests;GPU masked | Tests0;original review1 retained;independent797hash audit passes | Build evidence,not a speed result |
+| [R735 full original model](ATTENTION-CHUNK2048-MODEL256K-R735.md) | Two256K profiles,two full warmups,four measured ABBA walks;review/replay/publication/two external scans | PP-0.108879%,negative in both orders;all768output streams match reference | Private OFF;normalR718 unchanged |
 
-R731's link failure,R732's incomplete build package,R733's original review
-failure and R734's local E2BIG launcher failure remain recorded. They are not
-counted as successful GPU tests. R734 never started SSH or remote work.
+[All128 contexts](ATTENTION-CHUNK2048-MODEL256K-R735.md),[all768 samples](ATTENTION-CHUNK2048-MODEL256K-R735-SAMPLES.csv),
+[all orders](ATTENTION-CHUNK2048-MODEL256K-R735-ORDERS.csv),[all target intervals](ATTENTION-CHUNK2048-MODEL256K-R735-PROFILE-CALLS.csv),
+[existing-envelope decision](ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md).
 
-R735 keeps C1 ordinary AR,PP2048/chunk2048/TG128,noMTP and all128 frontiers
-from2K through256K. The latest observation is retained as
-`evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-25.stdout.json`.
-Its profile launch proof is `actual-model-launch-proof.json` in the same
-directory. Diagnostic profiles and warmups are not throughput samples.
-The latest completed full-model measurement remains R720;normalR718 stays
-selected until the new comparison is qualified.
+C1 ordinary AR,PP2048/chunk2048/TG128,noMTP,capacity262273/Yarn2,
+RAM0/liveOFF/SSD0,unchanged restore/temporary-snapshot policy,2K..256K.
+The control here is the selected numerical path inside the same private R733
+executable. This does not replace [R720's automatic normal-build curve](ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md).
 
-The two closed diagnostic profiles retain negative counterevidence:target
-attention+1021.886514ms,other kernels+4762.202297ms,and complete prefill span
-+5802.323223ms,with exact signed closure. All127 sparse-attention chunk totals
-increase in this one instrumented pair. These are not unprofiled PP/TG results
-or a kernel-specific causal finding. [Diagnostic details and all128 frontier
-totals](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md#closed-profile-counterevidence).
+R731link/R732package/R733review-format/R734local-launch failures and transient
+observation errors remain. No failed attempt is relabeled as a successful GPU
+test. No second GPU job or unchanged model retry occurred. Strong/release and
+two external retirement scans pass;no owned GPU job remains from this scope.
 
-## R733 binding complete; R735 full-model comparison in progress
-
-[R733](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) links the qualified
-R730 candidate through the shared C17 phase/view owner. The executor and all
-38 selected images stay exact;three frontends share39images. All18host/
-sanitizer/actual handle tests pass;the original CTest-format review failure
-is retained separately from the independent post-release797hash/static pass.
-[R735](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md) is admitted and observed
-live under the canonical full128frontier model scope. No completed new model
-PP/TG or promotion yet;normalR718 selected,MTPpaused. R730below remains the
-latest completed GPU operator result,R720the latest completed model curve.
+The instrumented pair also retains negative counterevidence:target
++1021.886514ms,other kernels+4762.202297ms,prefill span+5802.323223ms,
+with exact signed closure. No hardware resource cause is inferred from it.
 
 ## R729/R730 complete: actual GPU test of the latest attention candidate
 
@@ -67,8 +72,8 @@ FP64 witness rows each. This is GPU operator qualification,not model throughput.
 
 Both256K masks improve in both order strata;the128K retained-real mask loses
 in both. Every sample/order/loss remains. No fitted context cutoff or static-
-packet speed inference. Retain the mixed operator result for the shared-core
-original-model gate;normalR718 stays selected,MTPoptimization paused.
+packet speed inference. The subsequent R735full-model gate is complete and negative in both existing
+variant envelopes;candidate stays private OFF,normalR718 selected,MTPpaused.
 [Complete checks,AB/BA strata and closure](ATTENTION-CHUNK2048-R730.md),
 [all96event/wall samples](ATTENTION-CHUNK2048-R730-SAMPLES.csv).
 

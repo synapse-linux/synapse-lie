@@ -5,23 +5,25 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R733shared C17model binding complete;18actualCTests/797hash/post-release static audit pass,original failures retained. R735full256K model gate is live,not completed.",
-  "selected": "R718 normal already selected by R720; R730 private operator candidate retained for model gate. MTP optimization paused.",
+  "latest_completed_block": "R735 complete original-Q2 C1AR2K..256K model test:8commands/review/147hashes/768streams/replay/publication/two scans pass. PP-0.108879%,both orders and both existing early/late envelopes negative. Private OFF;normalR718 selected;broader2300PP/37AR target open.",
+  "selected": "Normal R718 selected by completed R720 automatic delivery. R735 complete-chunk variant tested and excluded for PP regression;MTP optimization paused.",
   "latest_release": {
-    "label": "lie-attention-chunk2048-20261105-r730",
-    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
-    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
-    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
-    "released_at": "2026-11-05T11:29:51.571837+00:00",
+    "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
+    "plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
+    "strong_sha256": "a0d8ceb717bac7a36a78674060a419a341ce19bcbcbbd34deb60d44cf770ed49",
+    "release_sha256": "a0897a480c3dabf9055f15cc6b65fd1d49a3ad216e5d12092db1d146c5d138cc",
+    "released_at": "2026-11-05T13:48:34.458875+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
-    "external_scans": 2
+    "external_scans": 2,
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/verification.json",
+    "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/external-check.json"
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Observe the same R735keeper/launcher through all8 frozen commands,collection/review/retirement/release,then external verification and exact CPU replay. Re-poll observation failures;never restart on timeout or begin another GPU scope. Publish every sample/context/order before admission.",
+  "owned_gpu_work_remaining": false,
+  "next": "Use retained selected R718/R727 cost and actual shape evidence to audit dominant ordinary-AR Q8K2560 delivery/ISA and historical attempts,then choose one distinct lossless axis. No unchanged negative retry,post-hoc context fit,precision change or unmeasured bandwidth ceiling. No successor GPU window is frozen or admitted.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -48,17 +50,19 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-chunk2048-20261105-r730",
-    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
-    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
-    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
-    "released_at": "2026-11-05T11:29:51.571837+00:00",
+    "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
+    "plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
+    "strong_sha256": "a0d8ceb717bac7a36a78674060a419a341ce19bcbcbbd34deb60d44cf770ed49",
+    "release_sha256": "a0897a480c3dabf9055f15cc6b65fd1d49a3ad216e5d12092db1d146c5d138cc",
+    "released_at": "2026-11-05T13:48:34.458875+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
-    "external_scans": 2
+    "external_scans": 2,
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/verification.json",
+    "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/external-check.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3212,7 +3216,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Observe the same R735keeper/launcher through all8 frozen commands,collection/review/retirement/release,then external verification and exact CPU replay. Re-poll observation failures;never restart on timeout or begin another GPU scope. Publish every sample/context/order before admission.",
+  "next_action": "Use retained selected R718/R727 cost and actual shape evidence to audit dominant ordinary-AR Q8K2560 delivery/ISA and historical attempts,then choose one distinct lossless axis. No unchanged negative retry,post-hoc context fit,precision change or unmeasured bandwidth ceiling. No successor GPU window is frozen or admitted.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3672,7 +3676,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Re-audit current dominant ordinary-AR Q8 delivery/layout and its historical evidence for a distinct lossless reduction. Keep HC rowpair and fixed6144 OFF, normal R654 and MTP pause; no unchanged retry or unmeasured hardware ceiling.",
+  "current_work": "Close and retain the completed R735 negative qualification;all samples and existing-envelope counterevidence remain. Selected normalR718 and MTP pause preserved.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -3768,23 +3772,643 @@
   "latest_canonical_C1_AR_points": [
     {
       "context": 2048,
-      "PP_tps": 1708.4571660814347,
-      "AR_tps": 27.76241162033634
+      "PP_tps": 1706.6943286261205,
+      "AR_tps": 27.77800249747767
     },
     {
       "context": 4096,
-      "PP_tps": 1604.6298391015682,
-      "AR_tps": 27.768949469505635
+      "PP_tps": 1603.907043628188,
+      "AR_tps": 27.760263732204198
     },
     {
       "context": 6144,
-      "PP_tps": 1577.2314764017906,
-      "AR_tps": 27.78173467634827
+      "PP_tps": 1577.207104278188,
+      "AR_tps": 27.8047819684769
     },
     {
       "context": 8192,
-      "PP_tps": 1573.6124886543394,
-      "AR_tps": 27.75980031903714
+      "PP_tps": 1574.2633069876308,
+      "AR_tps": 27.785759731712165
+    },
+    {
+      "context": 10240,
+      "PP_tps": 1561.726042331067,
+      "AR_tps": 27.723410944585122
+    },
+    {
+      "context": 12288,
+      "PP_tps": 1548.661232839375,
+      "AR_tps": 27.76403678177467
+    },
+    {
+      "context": 14336,
+      "PP_tps": 1540.1026206547497,
+      "AR_tps": 27.755018572200207
+    },
+    {
+      "context": 16384,
+      "PP_tps": 1532.8969050598168,
+      "AR_tps": 27.736673400186188
+    },
+    {
+      "context": 18432,
+      "PP_tps": 1531.2922883973806,
+      "AR_tps": 27.71380220651809
+    },
+    {
+      "context": 20480,
+      "PP_tps": 1526.2926560318651,
+      "AR_tps": 27.69941140312106
+    },
+    {
+      "context": 22528,
+      "PP_tps": 1519.861776141084,
+      "AR_tps": 27.681851942746366
+    },
+    {
+      "context": 24576,
+      "PP_tps": 1515.8658493259627,
+      "AR_tps": 27.66683471321949
+    },
+    {
+      "context": 26624,
+      "PP_tps": 1510.8722942032086,
+      "AR_tps": 27.63511900838602
+    },
+    {
+      "context": 28672,
+      "PP_tps": 1506.8388543590127,
+      "AR_tps": 27.62314917946154
+    },
+    {
+      "context": 30720,
+      "PP_tps": 1502.2138638429956,
+      "AR_tps": 27.614110482064156
+    },
+    {
+      "context": 32768,
+      "PP_tps": 1494.4526183328517,
+      "AR_tps": 27.583355693055125
+    },
+    {
+      "context": 34816,
+      "PP_tps": 1499.4873486683716,
+      "AR_tps": 27.55129848398553
+    },
+    {
+      "context": 36864,
+      "PP_tps": 1493.5445841687572,
+      "AR_tps": 27.546458387122925
+    },
+    {
+      "context": 38912,
+      "PP_tps": 1489.9040007310714,
+      "AR_tps": 27.52668288010439
+    },
+    {
+      "context": 40960,
+      "PP_tps": 1484.9277378459847,
+      "AR_tps": 27.51267780646766
+    },
+    {
+      "context": 43008,
+      "PP_tps": 1485.1350242958408,
+      "AR_tps": 27.46954385922472
+    },
+    {
+      "context": 45056,
+      "PP_tps": 1478.988374508291,
+      "AR_tps": 27.471252888231756
+    },
+    {
+      "context": 47104,
+      "PP_tps": 1478.1837000537598,
+      "AR_tps": 27.460472491898553
+    },
+    {
+      "context": 49152,
+      "PP_tps": 1472.8326075997404,
+      "AR_tps": 27.435883923532245
+    },
+    {
+      "context": 51200,
+      "PP_tps": 1477.182211790126,
+      "AR_tps": 27.424903220435787
+    },
+    {
+      "context": 53248,
+      "PP_tps": 1470.7145371714887,
+      "AR_tps": 27.390330655157946
+    },
+    {
+      "context": 55296,
+      "PP_tps": 1468.1780734560652,
+      "AR_tps": 27.38054510171038
+    },
+    {
+      "context": 57344,
+      "PP_tps": 1465.2165921245655,
+      "AR_tps": 27.35096853434033
+    },
+    {
+      "context": 59392,
+      "PP_tps": 1465.5232698958425,
+      "AR_tps": 27.3446113794587
+    },
+    {
+      "context": 61440,
+      "PP_tps": 1465.0631365596496,
+      "AR_tps": 27.32597557701481
+    },
+    {
+      "context": 63488,
+      "PP_tps": 1459.4602127255189,
+      "AR_tps": 27.29654505826133
+    },
+    {
+      "context": 65536,
+      "PP_tps": 1455.373232181568,
+      "AR_tps": 27.266857096024978
+    },
+    {
+      "context": 67584,
+      "PP_tps": 1450.5789766592347,
+      "AR_tps": 27.259444475321562
+    },
+    {
+      "context": 69632,
+      "PP_tps": 1445.4822587109868,
+      "AR_tps": 27.24731926749143
+    },
+    {
+      "context": 71680,
+      "PP_tps": 1439.1501473770738,
+      "AR_tps": 27.22637329223067
+    },
+    {
+      "context": 73728,
+      "PP_tps": 1441.3149616914652,
+      "AR_tps": 27.21509671150176
+    },
+    {
+      "context": 75776,
+      "PP_tps": 1439.0570743786845,
+      "AR_tps": 27.198902049171497
+    },
+    {
+      "context": 77824,
+      "PP_tps": 1437.07010993633,
+      "AR_tps": 27.174679988014805
+    },
+    {
+      "context": 79872,
+      "PP_tps": 1434.8716712326798,
+      "AR_tps": 27.160796164702315
+    },
+    {
+      "context": 81920,
+      "PP_tps": 1430.7842492908158,
+      "AR_tps": 27.137120243878687
+    },
+    {
+      "context": 83968,
+      "PP_tps": 1431.6021515966754,
+      "AR_tps": 27.1159003149753
+    },
+    {
+      "context": 86016,
+      "PP_tps": 1428.6804920231352,
+      "AR_tps": 27.083576556987055
+    },
+    {
+      "context": 88064,
+      "PP_tps": 1426.9102143449934,
+      "AR_tps": 27.041447758348
+    },
+    {
+      "context": 90112,
+      "PP_tps": 1424.625989697344,
+      "AR_tps": 27.002032623466185
+    },
+    {
+      "context": 92160,
+      "PP_tps": 1422.6634375763292,
+      "AR_tps": 26.982492377778968
+    },
+    {
+      "context": 94208,
+      "PP_tps": 1419.599458494757,
+      "AR_tps": 26.961426665172656
+    },
+    {
+      "context": 96256,
+      "PP_tps": 1420.5531659692574,
+      "AR_tps": 26.94905425743773
+    },
+    {
+      "context": 98304,
+      "PP_tps": 1415.7487014532392,
+      "AR_tps": 26.914229661004853
+    },
+    {
+      "context": 100352,
+      "PP_tps": 1416.8081192419638,
+      "AR_tps": 26.9266681084488
+    },
+    {
+      "context": 102400,
+      "PP_tps": 1419.0563587295983,
+      "AR_tps": 26.870056172919885
+    },
+    {
+      "context": 104448,
+      "PP_tps": 1410.6972474502516,
+      "AR_tps": 26.885823714077464
+    },
+    {
+      "context": 106496,
+      "PP_tps": 1409.1532651237098,
+      "AR_tps": 26.861743683716945
+    },
+    {
+      "context": 108544,
+      "PP_tps": 1409.5325287777177,
+      "AR_tps": 26.848510698318663
+    },
+    {
+      "context": 110592,
+      "PP_tps": 1405.6724739002639,
+      "AR_tps": 26.830388458333562
+    },
+    {
+      "context": 112640,
+      "PP_tps": 1404.3513731295839,
+      "AR_tps": 26.810795675663766
+    },
+    {
+      "context": 114688,
+      "PP_tps": 1402.9965983682966,
+      "AR_tps": 26.782285673958825
+    },
+    {
+      "context": 116736,
+      "PP_tps": 1401.6492280474538,
+      "AR_tps": 26.755362683893875
+    },
+    {
+      "context": 118784,
+      "PP_tps": 1401.2668865552957,
+      "AR_tps": 26.743281292492338
+    },
+    {
+      "context": 120832,
+      "PP_tps": 1400.5858465948759,
+      "AR_tps": 26.734723824469814
+    },
+    {
+      "context": 122880,
+      "PP_tps": 1398.381610355396,
+      "AR_tps": 26.709436247658008
+    },
+    {
+      "context": 124928,
+      "PP_tps": 1394.5373073605067,
+      "AR_tps": 26.69419827862917
+    },
+    {
+      "context": 126976,
+      "PP_tps": 1392.5740896911468,
+      "AR_tps": 26.668527185353867
+    },
+    {
+      "context": 129024,
+      "PP_tps": 1391.4965884680519,
+      "AR_tps": 26.66122579367609
+    },
+    {
+      "context": 131072,
+      "PP_tps": 1386.2935042533945,
+      "AR_tps": 26.625974630631376
+    },
+    {
+      "context": 133120,
+      "PP_tps": 1385.512859833461,
+      "AR_tps": 26.617863537543744
+    },
+    {
+      "context": 135168,
+      "PP_tps": 1386.671737082429,
+      "AR_tps": 26.588597973102363
+    },
+    {
+      "context": 137216,
+      "PP_tps": 1382.6270639689553,
+      "AR_tps": 26.577918633142296
+    },
+    {
+      "context": 139264,
+      "PP_tps": 1381.5632517782885,
+      "AR_tps": 26.546188042120523
+    },
+    {
+      "context": 141312,
+      "PP_tps": 1381.9788372506198,
+      "AR_tps": 26.533645926492387
+    },
+    {
+      "context": 143360,
+      "PP_tps": 1378.4955975752416,
+      "AR_tps": 26.502773380805195
+    },
+    {
+      "context": 145408,
+      "PP_tps": 1375.2435893912343,
+      "AR_tps": 26.495721010815018
+    },
+    {
+      "context": 147456,
+      "PP_tps": 1374.2151354025227,
+      "AR_tps": 26.467302898611507
+    },
+    {
+      "context": 149504,
+      "PP_tps": 1374.1408985837452,
+      "AR_tps": 26.44654626316213
+    },
+    {
+      "context": 151552,
+      "PP_tps": 1371.8281715016174,
+      "AR_tps": 26.410604712009867
+    },
+    {
+      "context": 153600,
+      "PP_tps": 1369.1640677321466,
+      "AR_tps": 26.39074592544217
+    },
+    {
+      "context": 155648,
+      "PP_tps": 1367.0073646283586,
+      "AR_tps": 26.35694832487619
+    },
+    {
+      "context": 157696,
+      "PP_tps": 1366.919610279352,
+      "AR_tps": 26.343583527663423
+    },
+    {
+      "context": 159744,
+      "PP_tps": 1362.473561730256,
+      "AR_tps": 26.323735301844195
+    },
+    {
+      "context": 161792,
+      "PP_tps": 1362.8212644303803,
+      "AR_tps": 26.30733127726084
+    },
+    {
+      "context": 163840,
+      "PP_tps": 1362.8937893399514,
+      "AR_tps": 26.282116039339876
+    },
+    {
+      "context": 165888,
+      "PP_tps": 1359.5807559073962,
+      "AR_tps": 26.275529474304427
+    },
+    {
+      "context": 167936,
+      "PP_tps": 1360.6928595154347,
+      "AR_tps": 26.24553981950711
+    },
+    {
+      "context": 169984,
+      "PP_tps": 1358.5095845211001,
+      "AR_tps": 26.235712751933086
+    },
+    {
+      "context": 172032,
+      "PP_tps": 1356.625221156739,
+      "AR_tps": 26.193324343962452
+    },
+    {
+      "context": 174080,
+      "PP_tps": 1354.8058998925917,
+      "AR_tps": 26.204313474230247
+    },
+    {
+      "context": 176128,
+      "PP_tps": 1355.5002283339472,
+      "AR_tps": 26.181128025862495
+    },
+    {
+      "context": 178176,
+      "PP_tps": 1351.4218330221192,
+      "AR_tps": 26.160765820415637
+    },
+    {
+      "context": 180224,
+      "PP_tps": 1350.0795517730614,
+      "AR_tps": 26.14320007529209
+    },
+    {
+      "context": 182272,
+      "PP_tps": 1348.00647996588,
+      "AR_tps": 26.12574752316787
+    },
+    {
+      "context": 184320,
+      "PP_tps": 1346.5969220110883,
+      "AR_tps": 26.10681062973415
+    },
+    {
+      "context": 186368,
+      "PP_tps": 1344.8608854623958,
+      "AR_tps": 26.0832004859385
+    },
+    {
+      "context": 188416,
+      "PP_tps": 1345.4934409775037,
+      "AR_tps": 26.072151781565484
+    },
+    {
+      "context": 190464,
+      "PP_tps": 1345.8572734691834,
+      "AR_tps": 26.060663581870532
+    },
+    {
+      "context": 192512,
+      "PP_tps": 1343.5916842716076,
+      "AR_tps": 26.036176506714956
+    },
+    {
+      "context": 194560,
+      "PP_tps": 1339.789827176353,
+      "AR_tps": 26.02791110733963
+    },
+    {
+      "context": 196608,
+      "PP_tps": 1341.9654206236085,
+      "AR_tps": 25.999340729639123
+    },
+    {
+      "context": 198656,
+      "PP_tps": 1340.3463316305038,
+      "AR_tps": 25.999772335634145
+    },
+    {
+      "context": 200704,
+      "PP_tps": 1336.6656669477854,
+      "AR_tps": 25.970372904853328
+    },
+    {
+      "context": 202752,
+      "PP_tps": 1332.3444618090846,
+      "AR_tps": 25.94771197439789
+    },
+    {
+      "context": 204800,
+      "PP_tps": 1332.553219287458,
+      "AR_tps": 25.930290860471665
+    },
+    {
+      "context": 206848,
+      "PP_tps": 1332.3514258965156,
+      "AR_tps": 25.91792173862682
+    },
+    {
+      "context": 208896,
+      "PP_tps": 1331.1821983666978,
+      "AR_tps": 25.88663098222967
+    },
+    {
+      "context": 210944,
+      "PP_tps": 1330.4899878763908,
+      "AR_tps": 25.868542540412395
+    },
+    {
+      "context": 212992,
+      "PP_tps": 1330.5986857881437,
+      "AR_tps": 25.85119609311778
+    },
+    {
+      "context": 215040,
+      "PP_tps": 1326.5148337744747,
+      "AR_tps": 25.835985579669273
+    },
+    {
+      "context": 217088,
+      "PP_tps": 1324.0321099082364,
+      "AR_tps": 25.80253971638766
+    },
+    {
+      "context": 219136,
+      "PP_tps": 1322.3364908015835,
+      "AR_tps": 25.809725920072054
+    },
+    {
+      "context": 221184,
+      "PP_tps": 1321.7467805830306,
+      "AR_tps": 25.79274065218574
+    },
+    {
+      "context": 223232,
+      "PP_tps": 1322.088329978859,
+      "AR_tps": 25.775797109590815
+    },
+    {
+      "context": 225280,
+      "PP_tps": 1319.7302851621746,
+      "AR_tps": 25.757534629823834
+    },
+    {
+      "context": 227328,
+      "PP_tps": 1317.470968717455,
+      "AR_tps": 25.74177549797723
+    },
+    {
+      "context": 229376,
+      "PP_tps": 1315.6717924516981,
+      "AR_tps": 25.720714579624044
+    },
+    {
+      "context": 231424,
+      "PP_tps": 1314.4347461185093,
+      "AR_tps": 25.71170360152956
+    },
+    {
+      "context": 233472,
+      "PP_tps": 1312.0832233989809,
+      "AR_tps": 25.690425439487544
+    },
+    {
+      "context": 235520,
+      "PP_tps": 1307.5447553871177,
+      "AR_tps": 25.666198492714816
+    },
+    {
+      "context": 237568,
+      "PP_tps": 1307.7678093758307,
+      "AR_tps": 25.63753551066811
+    },
+    {
+      "context": 239616,
+      "PP_tps": 1309.294629383902,
+      "AR_tps": 25.625621159739094
+    },
+    {
+      "context": 241664,
+      "PP_tps": 1307.2023248184846,
+      "AR_tps": 25.598084646354614
+    },
+    {
+      "context": 243712,
+      "PP_tps": 1303.4893157684296,
+      "AR_tps": 25.584187493363064
+    },
+    {
+      "context": 245760,
+      "PP_tps": 1301.602910128871,
+      "AR_tps": 25.554867035675468
+    },
+    {
+      "context": 247808,
+      "PP_tps": 1298.5336045189306,
+      "AR_tps": 25.551792353231683
+    },
+    {
+      "context": 249856,
+      "PP_tps": 1298.552008780938,
+      "AR_tps": 25.518182213446316
+    },
+    {
+      "context": 251904,
+      "PP_tps": 1293.9025980759586,
+      "AR_tps": 25.51118986927419
+    },
+    {
+      "context": 253952,
+      "PP_tps": 1292.2187989728861,
+      "AR_tps": 25.48260867034528
+    },
+    {
+      "context": 256000,
+      "PP_tps": 1293.0344389144293,
+      "AR_tps": 25.47684331653296
+    },
+    {
+      "context": 258048,
+      "PP_tps": 1291.1836118709023,
+      "AR_tps": 25.451935611983203
+    },
+    {
+      "context": 260096,
+      "PP_tps": 1290.1268214571746,
+      "AR_tps": 25.457167931208822
+    },
+    {
+      "context": 262144,
+      "PP_tps": 1288.0746910764099,
+      "AR_tps": 25.431609975873425
     }
   ],
   "last_goal_turn": {
@@ -4010,20 +4634,24 @@
     "commit": "19edb410"
   },
   "latest_canonical_C1_AR_points_scope": {
-    "label": "lie-hc-up-panel-normal8k-20261031-r649",
-    "build": "build/hc-up-panel-normal-r648",
+    "label": "lie-q2-attention-tagged-normal-model256k-20261105-r720",
+    "build": "build/attention-tagged-normal-r718",
     "PP": 2048,
     "TG": 128,
     "chunk": 2048,
     "C": 1,
     "mode": "AR",
     "MTP": false,
-    "ctx_max": 8192,
+    "ctx_start": 2048,
+    "ctx_max": 262144,
     "capacity": 262273,
     "rope": "yarn2",
     "cache": "RAM0/liveOFF/SSD0;temporary snapshotsauto",
-    "rates": "total tokens / summed phase time;four ABBAwalks/two repetitions per arm",
-    "fresh_normal256K_curve": false
+    "rates": "total actual tokens / summed integer phase time;four ABBA walks,two repetitions per arm",
+    "fresh_normal256K_curve": true,
+    "actual_model_frontend": "synapse-lie-bench-captured",
+    "source_result": "evidence/q2-ar-prefill-recovery-20261019/r720-attention-tagged-normal-model256k/result.json",
+    "source_result_sha256": "6acd2a16504a3c796c8ce07768797fb0544edc2372ef30af60d14daf2b302233"
   },
   "r228": {
     "status": "closed_verified_negative",
@@ -6343,8 +6971,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: measured control-a/candidate-a and their frozen reviews complete exit0. Source-bound read-only CPU inspection confirms every128-frontier full output stream and command/loaded images. Same admitted R735 keeper confirmed live with candidate-b active; transient observation timeout retained, no restart.",
-  "last_completed_block": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
+  "current_goal_turn_classification": "progress: R735 full8command GPU scope,147hashes,768streams,exact replay and independent publication complete;both existing variant envelopes lose PP in both orders. NormalR718/canonicalR720 pointers reconciled;negative kept private OFF, no new GPU work.",
+  "last_completed_block": "R735 complete original-Q2 C1AR2K..256K model test:8commands/review/147hashes/768streams/replay/publication/two scans pass. PP-0.108879%,both orders and both existing early/late envelopes negative. Private OFF;normalR718 selected;broader2300PP/37AR target open.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8148,7 +8776,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Observe the same R735keeper/launcher through all8 frozen commands,collection/review/retirement/release,then external verification and exact CPU replay. Re-poll observation failures;never restart on timeout or begin another GPU scope. Publish every sample/context/order before admission.",
+  "next_available_safe_action": "Use retained selected R718/R727 cost and actual shape evidence to audit dominant ordinary-AR Q8K2560 delivery/ISA and historical attempts,then choose one distinct lossless axis. No unchanged negative retry,post-hoc context fit,precision change or unmeasured bandwidth ceiling. No successor GPU window is frozen or admitted.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -8709,9 +9337,12 @@
     "active_gpu_window",
     "runtime",
     "latest_actual_release",
-    "r663",
-    "r664",
-    "r665"
+    "latest_actual_model_result",
+    "latest_model_qualification",
+    "latest_accepted_normal_model_result",
+    "active_window",
+    "active_CPU_completion_worker",
+    "current_state_semantics"
   ],
   "r363": {
     "state": "current_saved_trace_attribution_complete",
@@ -11570,7 +12201,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-05T13:20:50.926152+00:00",
+  "updated_at": "2026-11-05T13:48:34.458875+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -11697,13 +12328,7 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": {
-    "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
-    "pid": 254679,
-    "start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:24:34.346030+00:00",
-    "tool_session_id": 41070
-  },
+  "active_runtime": null,
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14151,28 +14776,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
-    "plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
-    "admitted_at": "2026-11-05T12:14:37.197252+00:00",
-    "remote_supervisor_pid": 254679,
-    "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T13:19:48.996245+00:00",
-    "observation_sha256": "34a4a398b1685ed6a7a05bc2b8222d21ea0e2312b8063fc263138cc07fb91a25",
-    "tool_session_id": 41070,
-    "status": "admitted_and_running_at_observation",
-    "model_GPU_client_owned": true,
-    "current_case": "candidate-b",
-    "completed_commands": 6,
-    "model_PP_TG_result_complete": false,
-    "future_grant": false,
-    "completed_case_reviews_passed": true,
-    "actual_model_control_and_candidate_profile_reviews_passed": true,
-    "actual_candidate_model_GPU_launch_verified": true,
-    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-25.stdout.json",
-    "current_case_basis": "Current frozen command record and live owned GPU ancestry; bounded progress-only tail.",
-    "last_observed_completed_frontier": 4096
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -17527,17 +18131,19 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-attention-chunk2048-20261105-r730",
-    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
-    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
-    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
-    "released_at": "2026-11-05T11:29:51.571837+00:00",
+    "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
+    "plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
+    "strong_sha256": "a0d8ceb717bac7a36a78674060a419a341ce19bcbcbbd34deb60d44cf770ed49",
+    "release_sha256": "a0897a480c3dabf9055f15cc6b65fd1d49a3ad216e5d12092db1d146c5d138cc",
+    "released_at": "2026-11-05T13:48:34.458875+00:00",
     "passed": true,
     "future_grant": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
-    "external_scans": 2
+    "external_scans": 2,
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/verification.json",
+    "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/external-check.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22195,11 +22801,12 @@
     "no_historical_measurements_changed": true
   },
   "current_state_semantics": {
-    "active_operation": "active_window/active_gpu_window/runtime are null after verified R702 retirement; historical observations are not current liveness",
-    "last_completed_release": "R702: latest_release/latest_actual_release/latest_remote_window; leases and ports owner-waived empty sets",
-    "canonical_rates": "selected normal R654 qualified by R655;R662 private comparison and R665 operator result do not replace canonical rates",
-    "historical_records": "checkpoint-time rNNN objects and explicitly historical/previous fields retain their original scope",
-    "latest_model_result": "R702 full256K private comparison mixed; canonical selected normal R654 rates remain distinct"
+    "active_operation": "All R735 model and CPU completion handles are terminal0;active window/runtime/CPU worker are null. Historical observations are not current liveness.",
+    "last_completed_release": "R735: latest_release/latest_actual_release/latest_remote_window;leases and ports owner-waived empty sets.",
+    "canonical_rates": "Automatic normal R718 qualified by R720;all128context candidate rates below are from that actual normal-artifact run. R735 is a separate same-binary private comparison and does not replace canonical normal rates.",
+    "historical_records": "Earlier rNNN/checkpoint/previous objects preserve their original scope;the listed authoritative fields and linked terminal receipts define current state.",
+    "latest_model_result": "R735 full256K private comparison has negative PP in both orders and both pre-existing variant envelopes;normalR718 unchanged.",
+    "future_GPU_qualification": "Broader P01/P05 optimization remains open;R735 itself has no pending gate and no successor scope is admitted."
   },
   "metadata_reconciliation_R647_completion": {
     "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
@@ -23213,18 +23820,24 @@
     "passed": true,
     "aggregate": {
       "PP": {
-        "control_tps": 1394.4407285664404,
-        "candidate_tps": 1394.5168962578919,
-        "delta_percent": 0.005462239440601202
+        "control_tps": 1398.56300159454,
+        "candidate_tps": 1397.0402639891413,
+        "delta_percent": -0.1088787279273551,
+        "control_ns": 374876211799,
+        "candidate_ns": 375284817134,
+        "tokens_per_arm": 524288
       },
       "AR": {
-        "control_tps": 26.590234759244062,
-        "candidate_tps": 26.581525913073573,
-        "delta_percent": -0.03275204694257461
+        "control_tps": 26.5923211205771,
+        "candidate_tps": 26.59629843512656,
+        "delta_percent": 0.014956628010863329,
+        "control_ns": 1232235420572,
+        "candidate_ns": 1232051147265,
+        "tokens_per_arm": 32768
       }
     },
     "decision": {
-      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+      "state": "FULL_CONTEXT_MODEL_PP_NEGATIVE",
       "retain_PP_positive": false,
       "AR_guard_negative_both_orders": false,
       "retain_for_normal_delivery": false,
@@ -23233,46 +23846,50 @@
       "post_hoc_context_selector": false,
       "all_signed_samples_retained": true
     },
-    "normal_promotion": false,
-    "context_order_sign_counts": {
-      "PP": {
-        "both_positive": 27,
-        "both_negative": 36,
-        "opposed": 65,
-        "includes_tie": 0
-      },
-      "AR": {
-        "both_positive": 1,
-        "both_negative": 4,
-        "opposed": 123,
-        "includes_tie": 0
-      }
-    },
     "order_pair_delta_percent": {
       "PP": {
-        "a": -0.010202747866583373,
-        "b": 0.021116850755498184
+        "a": -0.16432534983743555,
+        "b": -0.05337239188583676
       },
       "AR": {
-        "a": -0.15449735189311253,
-        "b": 0.0891216564371744
+        "a": 0.06066414247561529,
+        "b": -0.03071909663670183
+      }
+    },
+    "context_order_sign_counts": {
+      "PP": {
+        "both_positive": 3,
+        "both_negative": 73,
+        "opposed": 52,
+        "includes_tie": 0
+      },
+      "AR": {
+        "both_positive": 24,
+        "both_negative": 11,
+        "opposed": 93,
+        "includes_tie": 0
       }
     },
     "artifact_hashes_verified": 147,
     "full_output_ID_streams": 768,
     "complete_physical_frontiers": 128,
     "quality_assessed": false,
-    "driver_elapsed_s": 5657.962284273002,
-    "CPU_peak_C": 86.25,
+    "driver_elapsed_s": 5647.2482207099965,
+    "CPU_peak_C": 87.125,
     "GPU_peak_C": 85.0,
-    "label": "R702",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702.md",
-    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-GROUP8-MODEL256K-R702-POST-REVIEW.md",
-    "full_context_gate_pending": false,
-    "all_context_noninferiority_proven": false,
-    "actual_model_test": true,
     "exact_CPU_replay": true,
-    "external_retirement_passed": true
+    "external_retirement_passed": true,
+    "label": "R735",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md",
+    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md",
+    "result_sha256": "0c9cb97f030d1665e455db211a9d0fa605430ccc51768bcc5c5448fb4095f8f0",
+    "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/publication-verification.json",
+    "publication_verification_sha256": "c93b0eac038f217269b866c840d7180895cf52ae340eabe6007c2c5024eba652",
+    "model_gate_pending": false,
+    "actual_model_test": true,
+    "normal_selected": "R718",
+    "candidate_default_enabled": false,
+    "both_existing_variant_envelopes_PP_negative": true
   },
   "latest_model_origin_capture": {
     "label": "R690",
@@ -23405,28 +24022,7 @@
     "physical_bandwidth_measured": false,
     "diagnostic_times_are_not_PP_TG": true
   },
-  "active_window": {
-    "label": "lie-q2-attention-chunk2048-model256k-20261105-r735",
-    "plan_sha256": "a6ee004f277c2f8960f032399dd80239f4f8463083ce9290a61eee712fab070f",
-    "admitted_at": "2026-11-05T12:14:37.197252+00:00",
-    "remote_supervisor_pid": 254679,
-    "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T13:19:48.996245+00:00",
-    "observation_sha256": "34a4a398b1685ed6a7a05bc2b8222d21ea0e2312b8063fc263138cc07fb91a25",
-    "tool_session_id": 41070,
-    "status": "admitted_and_running_at_observation",
-    "model_GPU_client_owned": true,
-    "current_case": "candidate-b",
-    "completed_commands": 6,
-    "model_PP_TG_result_complete": false,
-    "future_grant": false,
-    "completed_case_reviews_passed": true,
-    "actual_model_control_and_candidate_profile_reviews_passed": true,
-    "actual_candidate_model_GPU_launch_verified": true,
-    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-25.stdout.json",
-    "current_case_basis": "Current frozen command record and live owned GPU ancestry; bounded progress-only tail.",
-    "last_observed_completed_frontier": 4096
-  },
+  "active_window": null,
   "latest_postprocessing_preparation": {
     "label": "R735",
     "passed": true,
@@ -25112,23 +25708,91 @@
     "active_runtime": null
   },
   "latest_actual_model_result": {
-    "label": "R720",
     "passed": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1398.56300159454,
+        "candidate_tps": 1397.0402639891413,
+        "delta_percent": -0.1088787279273551,
+        "control_ns": 374876211799,
+        "candidate_ns": 375284817134,
+        "tokens_per_arm": 524288
+      },
+      "AR": {
+        "control_tps": 26.5923211205771,
+        "candidate_tps": 26.59629843512656,
+        "delta_percent": 0.014956628010863329,
+        "control_ns": 1232235420572,
+        "candidate_ns": 1232051147265,
+        "tokens_per_arm": 32768
+      }
+    },
+    "decision": {
+      "state": "FULL_CONTEXT_MODEL_PP_NEGATIVE",
+      "retain_PP_positive": false,
+      "AR_guard_negative_both_orders": false,
+      "retain_for_normal_delivery": false,
+      "normal_artifact_promoted": false,
+      "minimum_gain_threshold": null,
+      "post_hoc_context_selector": false,
+      "all_signed_samples_retained": true
+    },
+    "order_pair_delta_percent": {
+      "PP": {
+        "a": -0.16432534983743555,
+        "b": -0.05337239188583676
+      },
+      "AR": {
+        "a": 0.06066414247561529,
+        "b": -0.03071909663670183
+      }
+    },
+    "context_order_sign_counts": {
+      "PP": {
+        "both_positive": 3,
+        "both_negative": 73,
+        "opposed": 52,
+        "includes_tie": 0
+      },
+      "AR": {
+        "both_positive": 24,
+        "both_negative": 11,
+        "opposed": 93,
+        "includes_tie": 0
+      }
+    },
+    "artifact_hashes_verified": 147,
+    "full_output_ID_streams": 768,
+    "complete_physical_frontiers": 128,
+    "quality_assessed": false,
+    "driver_elapsed_s": 5647.2482207099965,
+    "CPU_peak_C": 87.125,
+    "GPU_peak_C": 85.0,
+    "exact_CPU_replay": true,
+    "external_retirement_passed": true,
+    "label": "R735",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md",
+    "post_review": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-POST-REVIEW.md",
+    "result_sha256": "0c9cb97f030d1665e455db211a9d0fa605430ccc51768bcc5c5448fb4095f8f0",
+    "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/publication-verification.json",
+    "publication_verification_sha256": "c93b0eac038f217269b866c840d7180895cf52ae340eabe6007c2c5024eba652",
+    "model_gate_pending": false,
+    "actual_model_test": true,
     "normal_selected": "R718",
-    "admission_sha256": "9197a38f3d3fa4da06bb374183ea73d7713db9d45ca1cd1fb265852a17bcae22",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md"
+    "candidate_default_enabled": false,
+    "both_existing_variant_envelopes_PP_negative": true
   },
   "latest_chunk_model_preparation": {
     "passed": true,
     "record": "docs/development/validation/qwen-attention-chunk2048-model-preparation-r733-2026-11-05.json",
     "sha256": "b51a049b0b68cfa25d2e942c8e7a4c98143d532bf4dcf7b6a45b0f8074714ec8",
-    "actual_model_benchmark_complete": false
+    "actual_model_benchmark_complete": true
   },
   "latest_chunk_model_launch_proof": {
     "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/actual-model-launch-proof.json",
     "sha256": "e12c168844358f68bb63a36000d00a9a0a8993c9d7852bdf7f92dce3be79711a",
     "passed": true,
-    "model_PP_TG_complete": false
+    "model_PP_TG_complete": true
   },
   "latest_chunk_model_profile_counterevidence": {
     "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/closed-profile-analysis.json",
@@ -25164,5 +25828,74 @@
     "full_ABBA_qualification_complete": false,
     "quality_assessed": false,
     "new_GPU_work": false
+  },
+  "latest_accepted_normal_model_result": {
+    "label": "R720",
+    "passed": true,
+    "normal_selected": "R718",
+    "admission_sha256": "9197a38f3d3fa4da06bb374183ea73d7713db9d45ca1cd1fb265852a17bcae22",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md"
+  },
+  "historical_latest_release_before_R735": {
+    "label": "lie-attention-chunk2048-20261105-r730",
+    "plan_sha256": "1084323ec9679f7ef59042af1de1009246f5a022a7a30e3d039cd4782508184c",
+    "strong_sha256": "8373ecfd3253c1e6d54ddeb07b806d0c8476184f88d743f204eb78ebf71cbb29",
+    "release_sha256": "171295fa4edab7be3d933f495a52ad3ec4084879b80f54995297edd4d9bca01b",
+    "released_at": "2026-11-05T11:29:51.571837+00:00",
+    "passed": true,
+    "future_grant": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  },
+  "latest_CPU_completion_result": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/finish-closed-result.json",
+    "sha256": "dea63f6b49630acbb587f636b59bcaf246134d3dc40b7011a390f6d4a5177d73",
+    "passed": true,
+    "all_six_steps_exit0": true,
+    "new_GPU_work": false,
+    "artifact_promotion": false
+  },
+  "historical_canonical_points_before_R735_reconciliation": {
+    "points": [
+      {
+        "context": 2048,
+        "PP_tps": 1708.4571660814347,
+        "AR_tps": 27.76241162033634
+      },
+      {
+        "context": 4096,
+        "PP_tps": 1604.6298391015682,
+        "AR_tps": 27.768949469505635
+      },
+      {
+        "context": 6144,
+        "PP_tps": 1577.2314764017906,
+        "AR_tps": 27.78173467634827
+      },
+      {
+        "context": 8192,
+        "PP_tps": 1573.6124886543394,
+        "AR_tps": 27.75980031903714
+      }
+    ],
+    "scope": {
+      "label": "lie-hc-up-panel-normal8k-20261031-r649",
+      "build": "build/hc-up-panel-normal-r648",
+      "PP": 2048,
+      "TG": 128,
+      "chunk": 2048,
+      "C": 1,
+      "mode": "AR",
+      "MTP": false,
+      "ctx_max": 8192,
+      "capacity": 262273,
+      "rope": "yarn2",
+      "cache": "RAM0/liveOFF/SSD0;temporary snapshotsauto",
+      "rates": "total tokens / summed phase time;four ABBAwalks/two repetitions per arm",
+      "fresh_normal256K_curve": false
+    },
+    "notice": "Stale R649 canonical pointers;superseded by already qualified normalR718/R720 evidence,not by privateR735 timings."
   }
 }

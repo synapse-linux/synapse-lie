@@ -47,15 +47,20 @@
       37hashes/full saved CPUreplay/two external scans. Mixed operator result:
       both256K cells improve,both128K real-mask orders regress;all retained.
       [Full matrix](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-R730.md).
-- [ ] Bind the exact object through the ordinary-prefill shared C17model
+- [x] Bind the exact object through the ordinary-prefill shared C17model
       owner and measure original-model PP2048/TG128 before admission. Binding
       is complete:R73318host/sanitizer/actual handle CTests,unchanged executor
       and all38selected images;original review-format failure retained,
-      independent797hash/post-release artifact audit passes. R735complete
-      128frontier model scope is admitted and observed live;final PP/TG,
-      review/release/replay are still pending.
-      [Scope and checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md).
-      Broader PP2300/AR37 remains open;Q8/IQ2/dense families are not finished.
+      independent797hash/post-release artifact audit passes. R735all8commands,
+      review/147hashes/exact replay/publication/two scans pass;all128contexts
+      and768full output streams retained. PP-0.108879%,negative in both orders
+      and both pre-existing early/late envelopes. Candidate OFF,normalR718
+      unchanged;original failures and scoped positive cells remain.
+      [Complete model result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md).
+- [ ] Continue existing P01/P05 dominant-cost optimization toward PP2300/AR37;
+      Q8/IQ2/dense families remain open. Next distinct ordinary-AR Q8 source/
+      ISA hypothesis uses the selected R718 cost/shape evidence;no unchanged
+      negative retry or post-hoc context-fitted selector.
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged
 negative retry. Broader2300PP/37ordinaryAR remains open;MTP work stays paused.
