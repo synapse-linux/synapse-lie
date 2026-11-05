@@ -44,8 +44,8 @@ EDITS = (
     ('''  sum = native_q8::warp_reduce_sum<32>(sum);
   if (lane == 0)
     output[row] = sum;''',
-     '''  const float low = native_q8::warp_reduce_sum<16>(sum[0]);
-  const float high = native_q8::warp_reduce_sum<16>(sum[1]);
+     '''  const float low = Q8Materialize(native_q8::warp_reduce_sum<16>(sum[0]));
+  const float high = Q8Materialize(native_q8::warp_reduce_sum<16>(sum[1]));
   if ((physical_lane & 15) == 0)
     output[row] = Q8Materialize(low + high);'''),
 )
@@ -76,6 +76,7 @@ def compose(raw, vector_raw):
         reverse_projection_exact=True, physical_threads=32, logical_rows=2,
         logical_lanes_per_row=32, original_K8_products_and_ten_FMAs_preserved=True,
         native_butterfly_graph_mapping='logical16/8/4/2 via physical8/4/2/1,then original even+odd',
+        final_partial_rounding_boundaries_explicit=True,
         original_Q8_bytes_unchanged=True, new_precision_narrowing=False,
         mirror_required=False, intended_LDS_bytes=0, GPU_numerics_verified=False,
         emitted_resources_and_performance_verified=False)

@@ -1,3 +1,20 @@
+## 2026-11-05 — R738/R739 actual Q8 test and complete compiler diagnosis
+
+R738links both exact R737numerical objects without recompilation:five CTests,
+615hashes,independent review and external retirement pass. R739actually runs
+the first M16384 GPU comparison and stops on4320/16384 bit differences. No
+qualified cases,graphs or timing samples. The whole first failed record and
+both actual loaded modules remain. Strict C17 replay matches every16384native
+row with the intended F32 tree and every16384candidate row with the emitted
+reassociated additions;ASan/UBSan/LSan replay agrees exactly. Both guards intact.
+No tolerance is relaxed. The private composer now materializes low/high final
+partials separately;source/negative-anchor tests pass,corrected HIP/GPU tests
+remain open. NativeR718 and algorithms/precision/cache/MTP are unchanged.
+All failed statuses remain,including the pre-admission local mask-template
+test and R737reviewer. Strong/release links and two external retirement scans
+pass after the failed GPU command;no job remains from the scope.
+[Actual test,diagnosis and source correction](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-COMPONENT-R739.md).
+
 ## 2026-11-05 — R737 actual Q8 HIP/static artifact gate; GPU execution open
 
 One private HIP TU compiles for gfx1151;the selected R718 native object/image

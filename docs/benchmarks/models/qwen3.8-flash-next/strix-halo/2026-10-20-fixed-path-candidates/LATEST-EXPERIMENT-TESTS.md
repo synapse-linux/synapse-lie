@@ -1,7 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-## R736/R737 new Q8 prototype: host/HIP/static tests complete; GPU execution NOT RUN
+## R739 actual Q8 GPU test fails; compiler diagnosis and source correction complete
+
+The first complete M16384 comparison fails:4320/16384 values differ. Scope
+stops with zero qualified cases/graphs/timings. The full failed record and
+both loaded modules are retained. Strict C17 replay reproduces every native
+row with the intended F32 tree and every candidate row with its emitted
+reassociated tree;normal/sanitizer outputs agree. The private source now
+materializes both final partials separately. Corrected HIP/ISA and full GPU
+requalification/timings remain **NOT RUN**. No precision/algorithm change,
+relaxed gate,performance claim or normal selection;R718 remains selected.
+[Actual failure,all-row diagnosis and remaining checks](Q8-SUBWAVE-PAIRS-COMPONENT-R739.md).
+
+R738's exact-object qualifier link,five CTests,615hashes and external closure
+pass. R739's failed workload/driver exit1 and release remain failed;two external
+retirement scans pass. R735 remains the latest completed model PP/TG test.
+
+## Earlier R736/R737 checkpoint: host/HIP/static tests before actual GPU execution
 
 The two-row/one-wave Q8 mapping remains private and unregistered. Actual
 C17/C++20 compilation,640 C17 coordinates,5120 covered weight positions,

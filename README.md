@@ -11,7 +11,10 @@ orders negative;candidate stays OFF and normalR718 remains selected.
 passes C17/C++20 host contracts and ASan/UBSan/LSan. Its HIP compilation,
 [R737 actual code-object audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-BUILD-R737.md)
 and five CTests now pass;the frozen reviewer-format failure remains retained.
-GPU numerical tests and performance measurement have **not run**.
+[R739 actual GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-COMPONENT-R739.md)
+now fails its first output comparison. All16384 saved rows prove compiler
+reassociation of the final F32 additions;the private source is corrected.
+Corrected HIP/GPU requalification and performance measurement remain pending.
 
 [R720 actual normal-artifact model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md)
 is complete through256K:8/8commands,148hashes,exact CPU replay,publication

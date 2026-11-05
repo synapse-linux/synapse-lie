@@ -1,0 +1,1 @@
+{"passed": true, "failed_GPU_case_remains_failed": true, "complete_compiler_diagnosis": true, "source_corrected": true, "corrected_HIP_compiled": false, "corrected_GPU_tested": false, "files_to_retain": 174, "retained_bytes": 833234, "performance_measured": false}

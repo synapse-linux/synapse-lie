@@ -1,0 +1,10 @@
+[1/10] Building HIP object CMakeFiles/lie-q8-subwave-pairs-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/tools/qualification/capture-loaded-main.cpp.o
+[2/10] Building C object CMakeFiles/lie-q8-subwave-pairs-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/src/models/qwen_vector.c.o
+[3/10] Building C object CMakeFiles/q8-subwave-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/tools/qualification/test-q8-subwave-pairs-graph.c.o
+[4/10] Building C object CMakeFiles/q8-subwave-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/src/models/qwen_vector.c.o
+[5/10] Building HIP object CMakeFiles/lie-q8-subwave-pairs-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/tools/qualification/q8-k-row-pairs-gpu.cpp.o
+[6/10] Building C object CMakeFiles/q8-subwave-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/tools/qualification/test-q8-subwave-pairs-graph.c.o
+[7/10] Linking HIP executable lie-q8-subwave-pairs-qualify
+[8/10] Linking C executable q8-subwave-graph-normal
+[9/10] Building C object CMakeFiles/q8-subwave-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/src/models/qwen_vector.c.o
+[10/10] Linking C executable q8-subwave-graph-sanitized

@@ -1,0 +1,46 @@
+[
+  {
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/tools/qualification/q8_subwave_pairs_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/native.o",
+      "-DLIE_NATIVE_OBJECT_SHA256=a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+      "-DLIE_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/candidate.o",
+      "-DLIE_CANDIDATE_OBJECT_SHA256=e8b9062a5d2ba4ffc7d7b961318e7f875a0bf4c40589765c246eb21e839e0393",
+      "-DLIE_Q8_SUBWAVE_PAIRS_SYMBOL=_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-qualifier-build-20261105-r738/workspace/ctest.xml"
+    ],
+    "actual_exit_code": 0
+  }
+]

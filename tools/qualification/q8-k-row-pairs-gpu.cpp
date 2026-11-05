@@ -2,6 +2,13 @@
 // Complete selected two-wave operator versus shared-input output-row pairs.
 #include "lie/hip_qwen_vector.h"
 #include "q8-k-row-pairs-probe.h"
+#ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
+#include "q8-subwave-pairs-graph.h"
+#define LIE_Q8_ONE_ROW_CONDITIONED_QUALIFICATION 1
+#ifndef LIE_Q8_SUBWAVE_PAIRS_SYMBOL
+#error "The independently audited subwave-pair symbol is required"
+#endif
+#endif
 #if defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION) || defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION) || defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION) || defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
 #define LIE_Q8_ONE_ROW_CONDITIONED_QUALIFICATION 1
 #include "q8-compact-scales-graph.h"
@@ -44,7 +51,9 @@
 static constexpr unsigned G=16,K=2560,MaxM=16384,Stride=80;
 static constexpr const char *Names[]={
  "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
-#ifdef LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION
+#ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
+ LIE_Q8_SUBWAVE_PAIRS_SYMBOL};
+#elif defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
  LIE_Q8_PAIRED_TRANSPORT_SYMBOL};
 #elif defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION)
  LIE_Q8_AR_WEIGHT_ADDRESS_SYMBOL};
@@ -59,7 +68,9 @@ static constexpr const char *Names[]={
 #endif
 static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
  const lie_qwen_dense_request *r,void *stream) {
-#ifdef LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION
+#ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
+ return lie_qualify_q8_subwave_pairs(io,r,true,stream);
+#elif defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
  return lie_qualify_q8_k_paired_transport(io,r,stream);
 #elif defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION)
  return lie_qualify_q8_ar_weight_buffer(io,r,stream);
@@ -80,7 +91,9 @@ static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
 static bool candidate_graph_check(const lie_q8_k_row_pairs_binding *io,
  const lie_qwen_dense_request *r,unsigned arm,void *const *args,size_t count,
  const uint32_t grid[3],const uint32_t block[3],size_t lds) {
-#ifdef LIE_Q8_ONE_ROW_CONDITIONED_QUALIFICATION
+#ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
+ return lie_q8_subwave_pairs_graph_node(io,r,arm,args,count,grid,block,lds);
+#elif defined(LIE_Q8_ONE_ROW_CONDITIONED_QUALIFICATION)
  return lie_q8_compact_scales_graph_node(io,r,arm,args,count,grid,block,lds);
 #elif defined(LIE_Q8_K_PARALLEL_PAIRS_QUALIFICATION)
  return lie_q8_k_parallel_pairs_graph_node(io,r,arm,args,count,grid,block,lds);
@@ -125,7 +138,9 @@ static void graph_check(hipGraph_t graph,hipStream_t stream,const char*label,
 }
 int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
-#ifdef LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION
+#ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-subwave-pairs\",\"native_threads\":64,\"candidate_threads\":32,\"native_output_rows\":1,\"candidate_output_rows\":2,\"conditioning_replays\":8,\"original_Q8_bytes\":true}");
+#elif defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-paired-transport\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8,\"paired_LDS_bits\":64}");
 #elif defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION)
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-ar-weight-address\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8,\"original_AoS_bytes\":true,\"buffer_weight_addresses\":true}");
@@ -162,7 +177,12 @@ int main(int argc,char**argv){
   auto run=[&](const Binding&v,unsigned arm){int rc=arm?candidate_submit(&v.io,&v.request,own.stream):lie_hip_qwen_q8_vector_k_cooperative(v.io.weights,v.io.input,v.io.output,&v.request,own.stream);require(rc==0,"Consumer refused");};
   auto launch=[&](unsigned m){run(binding(w+G,x+G,a+G,m),0);run(binding(w+G,x+G,b+G,m),1);};
   auto verify=[&](unsigned m,bool changed){
-   auto av=get(a,blank.size()),bv=get(b,blank.size());require(!diff(av,bv),"Complete output differs");
+   auto av=get(a,blank.size()),bv=get(b,blank.size());
+#ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
+   // Preserve the complete first failing pair without relaxing the gate.
+   if(diff(av,bv)){record(archive,records++,m,0,0,hw,hx,av,bv);std::printf("{\"failed_numerical_case\":%u,\"m\":%u,\"record\":%u}\n",cases,m,records-1);}
+#endif
+   require(!diff(av,bv),"Complete output differs");
    for(size_t i=0;i<av.size();++i)if(i<G||i>=G+m)require(av[i]==blank[i],"Output guard/inactive tail changed");else require(std::isfinite(av[i]),"Nonfinite output");
    double error=0;require(!oracle(hw,hx,bv,1,m,K,G,error),"Encoded FP64 witness differs");
    auto bad=bv;bad[G+m/2]=std::bit_cast<float>(std::bit_cast<uint32_t>(bad[G+m/2])^1u);require(diff(av,bad)==1,"One-bit defect accepted");

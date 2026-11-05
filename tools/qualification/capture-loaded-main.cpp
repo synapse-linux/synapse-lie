@@ -10,12 +10,15 @@ extern "C" int __real_main(int, char**);
 extern "C" int __wrap_main(int argc, char** argv) {
     const int result=__real_main(argc,argv);
     const char* path=std::getenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
-    if(result!=0 || !path || !*path) return result;
+    if(!path || !*path) return result;
+#ifndef LIE_CAPTURE_FAILED_QUALIFICATION
+    if(result!=0) return result;
+#endif
     try {
         lie::qualify::capture_loaded_images(std::filesystem::path(path));
         return result;
     } catch(const std::exception& error) {
         std::fprintf(stderr,"Loaded-image qualification failed: %s\n",error.what());
-        return 1;
+        return result!=0 ? result : 1;
     }
 }

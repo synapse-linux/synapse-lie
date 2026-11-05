@@ -1,3 +1,26 @@
+## 2026-11-05 — R739 GPU failure released; R738 masked qualifier also closed
+
+R738 `lie-q8-subwave-pairs-qualifier-build-20261105-r738`,plan
+`7837f093fea5e0a707714fa9d3badfd6733abae7e1a0c6f0a409c7f78a8a01b4`:
+masked build/five CTests/review0,615hashes,two external scans pass. Exact
+native/private objects imported without numerical recompilation. Strong
+`e6bb320457573980019afc6cf65a3c6c93207900009e42df940418519bd25819`;
+release `759959d746b3911cf76e5668eb197e7ad07a8aad6da3d714d2ef6415f6b6a6ca`.
+
+R739 `lie-q8-subwave-pairs-20261105-r739`,plan
+`f55bc4a5939537fee10e04c56e7b78909f5478e5e06bf4256c1eafe2252870ba`:
+first complete synthetic Q8 GPU output fails bit parity;workload/driver1,
+zero timing samples. Full failed record and loaded images retained. Strong
+`43386a48d1b572fbfa5a4fedff6e0ddc5f8f768c05ef48325007688b201e7496`;
+release `97d5051e298e2c92fad079a9b469a26e4b9b0c06b95bfe28dd5274c9303fcad5`.
+Two external scans verify owned PID/start/groups absent,KFD empty,unchanged
+boot/modelstat and exact registry/receipt links. CPU100C,owner-waived leases=[]/
+ports=[];no waived-lock or port-scan claim. No owned job/waiter/reservation or
+future grant remains. Later CPU-only diagnosis reads the saved synthetic
+record without GPU/model access or remote mutation. Neither failed scope nor
+partial numerical case is relabeled as a pass. A corrected candidate requires
+fresh compilation and coordinated bounded GPU admission.
+
 ## 2026-11-05 — R737 masked build released; reviewer failure retained
 
 Run `lie-q8-subwave-pairs-build-20261105-r737`,plan

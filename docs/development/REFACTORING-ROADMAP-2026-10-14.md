@@ -65,7 +65,12 @@
       five actual CTests and independent618hash/full-code-object/ISA audit
       pass;original frozen CTest-summary reviewer exit1 remains. Private
      91VGPR/zeroLDS/zero barriers/zero spill;selected native image exact.
-      Actual GPU full arrays/graphs/timings and model gates remain **NOT RUN**. No default change,
+      R738actual qualifier/five CTests/615hashes pass. R739first GPU comparison
+      fails4320/16384values;zero qualified cases/timings. Full-record strict
+      C17/sanitizer replay proves all16384native rows follow the intended F32
+      tree and all16384candidate rows follow the reassociated emitted tree.
+      The private source now materializes both final partials separately.
+      Corrected HIP/GPU full arrays/graphs/timings and model gates remain open. No default change,
       unchanged negative retry or post-hoc context-fitted selector.
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
 

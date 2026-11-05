@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"q8-subwave-pairs","native_threads":64,"candidate_threads":32,"native_output_rows":1,"candidate_output_rows":2,"conditioning_replays":8,"original_Q8_bytes":true}

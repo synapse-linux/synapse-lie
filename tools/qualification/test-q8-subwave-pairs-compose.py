@@ -19,6 +19,8 @@ assert proof['canonical_sha256'] == hashlib.sha256(raw).hexdigest()
 assert helper.decode().strip() == module.MATERIALIZE
 assert b'__shared__' not in body and b'__syncthreads' not in body
 assert body.count(b'warp_reduce_sum<16>') == 2 and b'warp_reduce_sum<32>' not in body
+assert body.count(b'Q8Materialize(native_q8::warp_reduce_sum<16>') == 2
+assert proof['final_partial_rounding_boundaries_explicit']
 assert body.count(b'__builtin_fmaf') == raw.count(b'__builtin_fmaf') == 1
 refused = []
 for index, (before, _) in enumerate(module.EDITS):

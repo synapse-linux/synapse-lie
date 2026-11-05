@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "plan_sha256": "7837f093fea5e0a707714fa9d3badfd6733abae7e1a0c6f0a409c7f78a8a01b4",
+  "model_inference": false,
+  "actual_CTests": 5,
+  "original_inputs_verified": 541,
+  "numerical_objects_recompiled": false,
+  "actual_complete_images_reverified": true,
+  "binary": {
+    "path": "build/lie-q8-subwave-pairs-qualify",
+    "bytes": 1640312,
+    "sha256": "933cc1c37077fc63e32da317e49fa2c1345a15b9b0c94fb397b342b1510d654a",
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "q8-subwave-pairs",
+      "native_threads": 64,
+      "candidate_threads": 32,
+      "native_output_rows": 1,
+      "candidate_output_rows": 2,
+      "conditioning_replays": 8,
+      "original_Q8_bytes": true
+    }
+  },
+  "graph_symbols": {
+    "native": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+    "candidate": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_subwave_pairsEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf"
+  },
+  "actual_GPU_numerics": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

@@ -1,0 +1,7 @@
+{"synthetic_fixture_CPU_replay":true,"GPU_used":false,"model_forward":false,"examples":[
+{"row":8,"parent_bits":1212780355,"candidate_bits":1212780356,"ordered_bits":1212780355,"emitted_bits":1212780356,"ULP":1},
+{"row":12,"parent_bits":3374834574,"candidate_bits":3374834575,"ordered_bits":3374834574,"emitted_bits":3374834575,"ULP":1},
+{"row":14,"parent_bits":1219063899,"candidate_bits":1219063898,"ordered_bits":1219063899,"emitted_bits":1219063898,"ULP":1},
+{"row":15,"parent_bits":3370689067,"candidate_bits":3370689066,"ordered_bits":3370689067,"emitted_bits":3370689066,"ULP":1},
+{"row":16,"parent_bits":1227078294,"candidate_bits":1227078293,"ordered_bits":1227078294,"emitted_bits":1227078293,"ULP":1},
+{"row":21,"parent_bits":1220500136,"candidate_bits":1220500135,"ordered_bits":1220500136,"emitted_bits":1220500135,"ULP":1}],"rows":16384,"ordered_replay_matches_parent":16384,"emitted_replay_matches_candidate":16384,"parent_candidate_different":4320,"max_ULP":1024,"mismatches_by_row_mod32":[147,135,130,134,124,140,145,145,127,146,124,147,128,145,142,131,127,138,127,133,152,123,143,139,131,126,143,121,124,130,138,135],"guards_unchanged":true,"compiler_reassociation_explains_all_rows":true}

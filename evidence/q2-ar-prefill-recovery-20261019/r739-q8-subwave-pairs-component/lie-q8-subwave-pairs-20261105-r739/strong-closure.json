@@ -1,0 +1,63 @@
+{
+  "artifact_hashes": {
+    "admission.json": "fb439a754b63c2d6ab7ff8e699ac7cd536aae65ded652f175fd4ca0acea37151",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "9f6c80a6fc58f2e019df068932afa853fa3e4ac8ec7004ba30a3f5cd5c09f5db",
+    "case-0-numerical.usage.json": "23d3a71529d809d41fdecb9f14a9cc8a87533f312c29f3d2a4f251df0f79f035",
+    "core-case.py": "79e96185bb3420d6a23e0f2d77c9156e31e6aaab0e24a7f1907e586265a1d4fd",
+    "expected-candidate.hsaco": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6",
+    "expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "fixture-numerical": "933cc1c37077fc63e32da317e49fa2c1345a15b9b0c94fb397b342b1510d654a",
+    "fixture-numerical-preflight.log": "b743ddd8753d66774c84ad160cb6c1ebdb4b4afb22da005049a0475bd3891922",
+    "numerical/arrays.bin.gz": "640c18c42f47b066eab8df57c4da28e14b86254a4b46ffb7472b21778f23c26a",
+    "numerical/expected-candidate.hsaco": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6",
+    "numerical/expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "numerical/fixture-exit.json": "942ac67a13d72326154457aa7ad46078da2992e955f8be2fc2951cfce5a773e8",
+    "numerical/fixture.stderr.log": "1627adb6c78fe5f9c08187588a8bd1423f41cfdfb74e4122071dc3646d6d8cfc",
+    "numerical/fixture.stdout.jsonl": "da21f833e16088d6cf456ea9d4e9f07c1c49fac16718f1da9f452284519931d2",
+    "numerical/loaded-candidate-storage.hsaco": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6",
+    "numerical/loaded-codeobjects.json": "2298ab0301080911de76fd675c269cd16b3ee8650ff1e6cb6b05e522c8810fe9",
+    "numerical/loaded-parent-storage.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "numerical/plan.json": "7a751de56884235ac11a76d5d87349f3f66532e57f0f86b58708fc0b21d9209d",
+    "plan.json": "f55bc4a5939537fee10e04c56e7b78909f5478e5e06bf4256c1eafe2252870ba",
+    "review-q8-fixed-k.py": "7cf35adba71292847e75af1bd1c650c96cab02bd0661d798531e40c2d86b4ee3",
+    "review-q8-k-row-pairs.py": "954eae6ba7dbc4f02cf68e9511a776e027144154264e5860895e6cfedf067380",
+    "review-q8-subwave-pairs.py": "70c88cc594d3d58efe908f6a00b9a3681db44a768c09bd72b4202ac21fa89e04",
+    "review.py": "648aafde662ab4565ddb3036a31ed2e22cae4199aba5013a05dd8a983cd50f3c"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "error": "RuntimeError('case 0/numerical exited 1')",
+  "future_grant": false,
+  "label": "lie-q8-subwave-pairs-20261105-r739",
+  "owned_identities": [
+    {
+      "pid": 257650,
+      "process_group": 257650,
+      "start_ticks": 129428671
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "f55bc4a5939537fee10e04c56e7b78909f5478e5e06bf4256c1eafe2252870ba",
+  "scans": [
+    {
+      "groups": {
+        "257650": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "257650": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T15:38:38.351730+00:00"
+}

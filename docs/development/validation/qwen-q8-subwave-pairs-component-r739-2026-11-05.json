@@ -1,0 +1,144 @@
+{
+  "schema": "lie.qualification.v1",
+  "experiment": "R739",
+  "scope": "Actual failed first synthetic Q8 GPU case and exact CPU compiler diagnosis",
+  "passed": false,
+  "GPU_used": true,
+  "numerical_test_executed": true,
+  "numerical_test_passed": false,
+  "qualified_cases": 0,
+  "qualified_graph_replays": 0,
+  "measured_timing_samples": 0,
+  "first_failed_output_rows": 16384,
+  "different_output_rows": 4320,
+  "complete_failure_diagnosis": {
+    "synthetic_fixture_CPU_replay": true,
+    "GPU_used": false,
+    "model_forward": false,
+    "examples": [
+      {
+        "row": 8,
+        "parent_bits": 1212780355,
+        "candidate_bits": 1212780356,
+        "ordered_bits": 1212780355,
+        "emitted_bits": 1212780356,
+        "ULP": 1
+      },
+      {
+        "row": 12,
+        "parent_bits": 3374834574,
+        "candidate_bits": 3374834575,
+        "ordered_bits": 3374834574,
+        "emitted_bits": 3374834575,
+        "ULP": 1
+      },
+      {
+        "row": 14,
+        "parent_bits": 1219063899,
+        "candidate_bits": 1219063898,
+        "ordered_bits": 1219063899,
+        "emitted_bits": 1219063898,
+        "ULP": 1
+      },
+      {
+        "row": 15,
+        "parent_bits": 3370689067,
+        "candidate_bits": 3370689066,
+        "ordered_bits": 3370689067,
+        "emitted_bits": 3370689066,
+        "ULP": 1
+      },
+      {
+        "row": 16,
+        "parent_bits": 1227078294,
+        "candidate_bits": 1227078293,
+        "ordered_bits": 1227078294,
+        "emitted_bits": 1227078293,
+        "ULP": 1
+      },
+      {
+        "row": 21,
+        "parent_bits": 1220500136,
+        "candidate_bits": 1220500135,
+        "ordered_bits": 1220500136,
+        "emitted_bits": 1220500135,
+        "ULP": 1
+      }
+    ],
+    "rows": 16384,
+    "ordered_replay_matches_parent": 16384,
+    "emitted_replay_matches_candidate": 16384,
+    "parent_candidate_different": 4320,
+    "max_ULP": 1024,
+    "mismatches_by_row_mod32": [
+      147,
+      135,
+      130,
+      134,
+      124,
+      140,
+      145,
+      145,
+      127,
+      146,
+      124,
+      147,
+      128,
+      145,
+      142,
+      131,
+      127,
+      138,
+      127,
+      133,
+      152,
+      123,
+      143,
+      139,
+      131,
+      126,
+      143,
+      121,
+      124,
+      130,
+      138,
+      135
+    ],
+    "guards_unchanged": true,
+    "compiler_reassociation_explains_all_rows": true
+  },
+  "failure_replay_sha256": "3c3a18598b0f098164d94a48c31cf2bd757963940070e9606470dd390cad1543",
+  "exact_loaded_modules": {
+    "parent": {
+      "expected_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "actual_storage_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+      "actual_storage_bytes": 1245528
+    },
+    "candidate": {
+      "expected_sha256": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6",
+      "actual_storage_sha256": "71a2fd835c2b297a34c50f98ef21c40ecdbad491098aa51a1f01acdf3189e6f6",
+      "actual_storage_bytes": 72072
+    }
+  },
+  "artifact_hashes_verified": 25,
+  "strong_sha256": "43386a48d1b572fbfa5a4fedff6e0ddc5f8f768c05ef48325007688b201e7496",
+  "release_sha256": "97d5051e298e2c92fad079a9b469a26e4b9b0c06b95bfe28dd5274c9303fcad5",
+  "external_retirement_passed": true,
+  "planned_checks_not_relabelled": true,
+  "source_correction": {
+    "final_partial_materialization": true,
+    "composer_sha256": "a7715c19e0e741c79e146dd77bc21392e0ebd3649f52024f5ae7647d055781b7",
+    "CPU_source_checks_passed": true,
+    "HIP_compiled": false,
+    "GPU_retested": false
+  },
+  "model_inference": false,
+  "quality_assessed": false,
+  "operator_performance_measured": false,
+  "model_performance_measured": false,
+  "normal_default_changed": false,
+  "normal_selected": "R718",
+  "MTP_optimization_paused": true,
+  "future_grant": false,
+  "goal_complete": false
+}
