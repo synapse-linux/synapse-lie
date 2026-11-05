@@ -1,0 +1,96 @@
+[
+  {
+    "name": "numerical-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/ssm_cu_mode",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/numerical-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "numerical-build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/numerical-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "numerical-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/numerical-build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/numerical-CTest.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/ssm_cu_mode_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_SSM_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/candidate.o",
+      "-DLIE_SSM_OBJECT_SHA256=b280979f807b30d0f43e19450254177e568b0f6712e414667fd38badc028eedf",
+      "-DLIE_SSM_NATIVE_ARCHIVE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/native-control.a",
+      "-DLIE_SSM_NATIVE_ARCHIVE_SHA256=d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d",
+      "-DLIE_SSM_MATRIX_ARCHIVE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/native-matrix.a",
+      "-DLIE_SSM_MATRIX_ARCHIVE_SHA256=3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf",
+      "-DLIE_SSM_NATIVE_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "-DLIE_SSM_CANDIDATE_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_123DenseF16SsmCuModeKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "-DLIE_SSM_BOUNDARY_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+      "-DLIE_SSM_CANDIDATE_BOUNDARY_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_123SsmCuModeBoundaryKernelEPKfS4_S4_Pfjjj"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/qualifier-CTest.xml"
+    ],
+    "actual_exit_code": 0
+  }
+]

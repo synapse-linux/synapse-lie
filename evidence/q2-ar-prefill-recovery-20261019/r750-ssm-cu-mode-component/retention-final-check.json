@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "text_files_reverified": 233,
+  "actual_timing_CSV_recomputed": true,
+  "validation_and_provenance_hashes_match": true,
+  "original_failed_window_preserved": true,
+  "frozen_extra_EOF_bytes_preserved": true
+}

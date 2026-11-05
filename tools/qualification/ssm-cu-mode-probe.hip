@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse execution-mode qualification.
 // Exact selected grid4 numerical body; compiler CU mode applies to this TU only.
+#include <hip/hip_runtime.h>
 #include "lie/qwen_ssm_grid.h"
 #include "ssm-cu-mode-probe.h"
 #if defined(__HIP_DEVICE_COMPILE__) && __HIP_DEVICE_COMPILE__

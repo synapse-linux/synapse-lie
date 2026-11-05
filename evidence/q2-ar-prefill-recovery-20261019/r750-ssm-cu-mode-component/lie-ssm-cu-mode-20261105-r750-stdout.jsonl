@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-ssm-cu-mode-20261105-r750", "plan_sha256": "e81cbe4e2fd0cd2ccca42b69f8e52304119f6737bc6928e41ef2b6897124a279"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": false, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-20261105-r750", "error": "RuntimeError('independent reviewer exited 1')"}

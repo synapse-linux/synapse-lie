@@ -1,0 +1,11 @@
+[1/3] Building HIP object CMakeFiles/lie-ssm-cu-mode-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/capture-loaded-main.cpp.o
+[2/3] Building HIP object CMakeFiles/lie-ssm-cu-mode-qualify.dir/ssm-cu-mode-gpu.cpp.o
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build/ssm-cu-mode-gpu.cpp:548:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  548 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for gfx1151.
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/client-build/ssm-cu-mode-gpu.cpp:548:45: warning: ignoring return value of type 'hipError_t' declared with 'nodiscard' attribute [-Wunused-value]
+  548 |     try{events.push_back(value);}catch(...){hipEventDestroy(value);throw;}
+      |                                             ^~~~~~~~~~~~~~~~~~~~~~
+1 warning generated when compiling for host.
+[3/3] Linking HIP executable lie-ssm-cu-mode-qualify

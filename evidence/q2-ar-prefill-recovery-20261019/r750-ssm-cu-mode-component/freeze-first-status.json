@@ -1,0 +1,8 @@
+{
+  "actual_local_freeze_exit_code": 1,
+  "SSH_exit_code": 255,
+  "admission": false,
+  "stage": false,
+  "GPU_work_started": false,
+  "cause": "SSH connect timeout before live query"
+}

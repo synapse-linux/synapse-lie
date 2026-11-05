@@ -11,13 +11,13 @@
   "actual_model_runtime_caller": "Not registered;private qualification entry only",
   "C17_owner": "lie_qwen_ssm_lds_layout_plan",
   "host_tests_passed": true,
-  "HIP_compiled": false,
-  "GPU_numerics_verified": false,
-  "performance_measured": false,
+  "HIP_compiled": true,
+  "GPU_numerics_verified": true,
+  "performance_measured": true,
   "default_enabled": false,
   "native_image_sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
-  "qualification": "docs/development/validation/qwen-ssm-cu-mode-preparation-r747-2026-11-05.json",
-  "qualification_sha256": "57df288fa5ba351a6ad9b51d369c0e89901bb07b00fed555d31e40d690354e2e",
+  "qualification": "docs/development/validation/qwen-ssm-cu-mode-component-r750-2026-11-05.json",
+  "qualification_sha256": "65411d1794a64ac9eb70c39a021845dc1eeadae9fee0038c4f9312f41f7cf9b0",
   "normal_selected": "R718",
   "MTP_optimization_paused": true,
   "future_grant": false,
@@ -39,5 +39,15 @@
     "HIP_compiled": false,
     "GPU_tested": false,
     "remote_stage": false
-  }
+  },
+  "historical_preparation_qualification": {
+    "record": "docs/development/validation/qwen-ssm-cu-mode-preparation-r747-2026-11-05.json",
+    "sha256": "57df288fa5ba351a6ad9b51d369c0e89901bb07b00fed555d31e40d690354e2e"
+  },
+  "decision": "NUMERICAL_GPU_PASS_COMPLETE_OPERATOR_SLOWER_KEEP_OFF",
+  "candidate_image_sha256": "f37d83fbfb66793494b7bc57e2ec96596ebd8edaff08b3e333b87d869fdf5b92",
+  "latency_delta_pct": 3.995354530222839,
+  "original_frozen_review_exit_code": 1,
+  "corrected_saved_CPU_replay_passed": true,
+  "numerical_oracles_modified": false
 }

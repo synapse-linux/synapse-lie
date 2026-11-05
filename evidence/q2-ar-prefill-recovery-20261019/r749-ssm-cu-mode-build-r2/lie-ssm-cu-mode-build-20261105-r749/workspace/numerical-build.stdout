@@ -1,0 +1,9 @@
+[1/9] Building C object CMakeFiles/ssm-cu-mode-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/src/models/qwen_f16_projection.c.o
+[2/9] Building C object CMakeFiles/ssm-cu-mode-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/src/models/qwen_ssm_component.c.o
+[3/9] Building CXX object CMakeFiles/ssm-cu-mode-entry-normal.dir/test-entry.cpp.o
+[4/9] Building C object CMakeFiles/ssm-cu-mode-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/src/models/qwen_f16_projection.c.o
+[5/9] Building C object CMakeFiles/ssm-cu-mode-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/src/models/qwen_ssm_component.c.o
+[6/9] Building CXX object CMakeFiles/ssm-cu-mode-entry-sanitized.dir/test-entry.cpp.o
+[7/9] Linking CXX executable ssm-cu-mode-entry-normal
+[8/9] Linking CXX executable ssm-cu-mode-entry-sanitized
+[9/9] Building HIP object CMakeFiles/ssm_cu_mode.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-cu-mode-build-20261105-r749/workspace/tools/qualification/ssm-cu-mode-probe.hip.o

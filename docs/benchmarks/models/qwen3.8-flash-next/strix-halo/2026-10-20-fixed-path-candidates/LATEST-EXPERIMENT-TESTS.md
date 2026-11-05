@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-05 — R748/R749 build and R750 actual SSM GPU test complete
+
+The complete SSM CU-mode operator is exact on22full-array pairs/44FP64
+witnesses/guards/threegraphs, but slower4.621908to4.806569ms/call(+3.995355%),
+zero faster pairs out ofsix;both orders lose. Candidate stays OFF. R749 actual
+HIP build/six CTests/independent image audit/257hashes pass;native archives
+unchanged. R748 include-order compile failure is retained. R750 GPUfixture
+exits0;frozen review exits1 for log/image path layout. Separate saved CPU
+replay uses temporary aliases and the unchanged numerical readers,checks all31
+hashes before/after and passes. Original failed review/receipts remain failed.
+No GPU rerun or model PP/TG claim. External retirement passes;no GPUjob remains.
+Q8 R746 small decode gain remains retained;automatic normal delivery is next.
+
+[Full SSM GPU record and all timing pairs](SSM-CU-MODE-COMPONENT-R750.md).
+
 ## R746 complete: actual Q8 CU-mode model test through256K
 
 All eight original-model commands,all reviews,147hashes,exact saved CPU replay,
@@ -33,7 +48,7 @@ Actual source/host/sanitizer and separate-image qualifier tests pass. Native
 implicit ABI is inspected;three new reader methods reject33 corrupt metadata
 envelopes. Both composers and CPU tests pass from the isolated112-input export.
 The first export's missing C++ input was caught locally and corrected;failure
-retained. No candidate HIP compile,GPU test or performance result yet.
+retained. That historical preparation is superseded by the actual R749 build and R750 GPU result above. SSM CU mode is slower and stays OFF.
 [Actual preparation tests and remaining gates](SSM-CU-MODE-PREPARATION-R747.md).
 
 Earlier experiment entries below retain their original scopes. R746 above

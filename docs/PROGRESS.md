@@ -1,3 +1,18 @@
+## 2026-11-05 — R748/R749 build and R750 actual SSM GPU test complete
+
+The complete SSM CU-mode operator is exact on22full-array pairs/44FP64
+witnesses/guards/threegraphs, but slower4.621908to4.806569ms/call(+3.995355%),
+zero faster pairs out ofsix;both orders lose. Candidate stays OFF. R749 actual
+HIP build/six CTests/independent image audit/257hashes pass;native archives
+unchanged. R748 include-order compile failure is retained. R750 GPUfixture
+exits0;frozen review exits1 for log/image path layout. Separate saved CPU
+replay uses temporary aliases and the unchanged numerical readers,checks all31
+hashes before/after and passes. Original failed review/receipts remain failed.
+No GPU rerun or model PP/TG claim. External retirement passes;no GPUjob remains.
+Q8 R746 small decode gain remains retained;automatic normal delivery is next.
+
+[All actual tests, failures and timings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md).
+
 ## 2026-11-05 — R746 full256K model result and retirement complete
 
 All eight original-model commands,all reviews,147hashes,exact saved CPU replay,

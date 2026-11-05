@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R747: prefill SSM CU-mode source and host preparation
 
-Actual source/host tests pass. The candidate HIP object has NOT been compiled,
-run on GPU or timed. No model speedup, default admission or task-quality claim.
-The separately frozen R746 comparison is now closed;this SSM preparation
-creates no new GPU admission or model result.
+This is the retained CPU-preparation checkpoint. The later R749 actual HIP
+build and R750 GPU numerical/timing test are now complete:exact full outputs,
+but complete-operator latency+3.995355%;candidate stays OFF. The original
+reviewer path failure remains recorded separately.
+[Actual GPU result and all timings](SSM-CU-MODE-COMPONENT-R750.md).
 
 ## Measured target and actual current object
 

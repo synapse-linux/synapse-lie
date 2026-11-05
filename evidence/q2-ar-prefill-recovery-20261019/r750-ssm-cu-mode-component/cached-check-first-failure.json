@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 2,
+  "cause": "Derived CSV used CRLF;four exact frozen helper files retain an extra EOF newline",
+  "correction": "Use LF for derived CSV;store exact frozen helpers in raw text envelopes without changing them",
+  "numeric_artifacts_unchanged": true
+}

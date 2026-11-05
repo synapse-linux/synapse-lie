@@ -97,18 +97,16 @@
       orders. Retain the small gain for automatic normal delivery;that gate
       remains open,normalR718selected,MTPpaused.
       [Complete result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746.md).
-      While R746 runs,R747 prepares a distinct prefill SSM CU-mode source.
-      Current object/source audit andnormal/sanitizer C17/C++20 enqueue tests
-      pass;ten source refusals,456invalid views and16sticky errors per mode.
-      Separate-image complete-operator binding is prepared:four audited kernel
-      symbols,unchanged native archive,26CPU reader methods pass. Numerical/
-      timing oracle bodies remain shared;this is not GPU qualification.
-      The one-TU masked build package now passes its isolated112-input source
-      replay;native boundary implicit ABI is inspected and three new CPU reader
-      methods pass. HIP configuration/compilation and GPU gates remain open.
-      Candidate HIP compile/GPU numerics/operator timings/model admission
-      remain open. No second GPU scope,no original arithmetic/format change.
-      [Preparation and actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md).
+      R747 source/CPU preparation led to actual R749 one-TU HIP build andsix
+      CTests,independent image audit and257hashes,allpassed;native archives
+      unchanged. R748 include-order failure remains. R750 GPUfixture exits0:
+      22full-array pairs/44FP64/guards/threegraphs pass under saved CPU replay.
+      Frozen reviewer exits1 for path layout;original failure remains and
+      temporary aliases let unchanged numerical readers validate all31hashes.
+      Complete SSM4.621908to4.806569ms(+3.995355%),all6measuredpairs slower.
+      SSM CU-mode GPU/timing gate closed as negative;candidateOFF,no model retry.
+      Q8 positive remains retained;normal automatic delivery stays open.
+      [Actual SSM GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md).
       [Actual model tests and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md).
       [Complete CU result andremaining checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md).
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).

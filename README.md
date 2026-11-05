@@ -3,6 +3,12 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R750 latest actual SSM GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md):
+exact complete arrays, but4.621908to4.806569ms per full operator(+3.995355%);
+candidate stays OFF. Actual HIP build/six CTests and saved-output GPU numerical
+review pass;the original reviewer path failure is retained separately. No new
+model PP/TG claim. Q8 positive below remains retained for normal delivery.
+
 [R746 completed original-model Q8 CU-mode test through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746.md):
 All eight original-model commands,all reviews,147hashes,exact saved CPU replay,
 integer-time publication and two external retirement scans pass. Ordinary AR

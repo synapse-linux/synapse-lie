@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "archive_sha256": "71c1b99a1b7129522b0bdc3890c0237563c3e1a03f51179d3c3fba7fa4e7bb38",
+  "manifest_sha256": "32ee61ccfa807eab8a83eb333474ac608f2fe2a059adef31cbbc954ef5a40c96",
+  "original_package_unchanged": false,
+  "source_delta": "Include hip/hip_runtime.h before qwen_ssm_grid.h; no numerical body/values changed",
+  "one_candidate_HIP_compile_planned": true,
+  "native_numerical_recompile_planned": false
+}

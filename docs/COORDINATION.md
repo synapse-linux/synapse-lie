@@ -17585,3 +17585,23 @@ by keeper. Owner-waived leases=[]/ports=[];no waived operation or peer grant
 claimed. Keeper owns bounded groups through review/strong closure/release;
 external verification follows. No second window or futuregrant. This snapshot
 is not final PP/TG,quality,retirement or release evidence.
+
+
+## 2026-11-05 — R748 SSM CU-mode masked build frozen
+
+One bounded GPU-masked build, label `lie-ssm-cu-mode-build-20261105-r748`, plan `69e8d540f4dfb4214f4eecff42a3c9d00f835d8b5ae6f398f16106311443ffec`. Exact R747 source package and selected native R718 archives are unchanged. Compile one candidate HIP translation unit, run six CPU CTests, independently inspect all four complete SSM kernel roles and qualifier linkage. No model/GPU forward, normal default change, install, tuning, cleanup or future grant. Fresh R746 strong/release/registry/KFD/model-stat/tool/resource gates pass and repeat before stage. CPU100C/build1800s/review300s/whole2400s. Standing owner-waived leases=[] and ports=[]; no waived operation claimed. Numerical GPU and full-model benchmarks remain unexecuted under this build scope.
+
+
+## 2026-11-05 — R748 failed build released; R749 include-order correction frozen
+
+R748 build exit1: missing __forceinline__ before HIP runtime include. No GPU/model forward. All171 collected hashes and two external retirement scans pass; strong `b399478f32c55621c2344c6a9841aa1c4215843e360b37864f971ad89e0b3d4c`, release `be273f08a131ec2b13bf9cde0a17e3b3c60acb053e5e5d8fdae11c34ee9a4d84`. R749 plan `e89beb1bd6b4a1a47ff29de1be244408d72e98f13abfcb09f92904b9c92fa261` changes only private TU header order and scope identity. Native archives, numerical body, arithmetic, six CTest gates and limits remain. Fresh R748 registry/KFD/model/tool checks pass; not admission or future grant.
+
+
+## 2026-11-05 — R749 build FINE; R750 full SSM GPU fixture frozen
+
+R749 passed one actual HIP candidate compile, six CTests, independent static/linked-image review and257 hashes; strong `fb0e2caa9c24a8deb9c009013fd888baca59f1f481015a7af832e26880ee445e`, release `58ebada9378dc9f0c4053afa67055199c1a6df6b06395259ab2628f9d9047ee3`. Native numerical archives unchanged. Two external scans pass. R750 plan `e81cbe4e2fd0cd2ccca42b69f8e52304119f6737bc6928e41ef2b6897124a279`: exactly one complete SSM synthetic fixture, 22 full-array pairs,44 FP64 witnesses, three graphs, all argument/dependency checks, eight timing pairs with two predeclared warmups and three distinct weight banks; separate native tail controls. Both projection and boundary images required. CPU100C,900s command/2400s whole. No model inference or new build, no install/tuning/cleanup/default/future grant. Initial read-only SSH freeze timeout retained; retry passed before admission. Owner-waived leases=[]/ports=[] unchanged.
+
+
+## 2026-11-05 — R750 GPU fixture closed; saved CPU review recovered
+
+GPU fixture exit0;frozen reviewer exit1 because Q8-style log/image paths differed from the SSM reader. Failed original window/receipts preserved. Strong `b6ee9559ca239060b28c6d9d4725ac4466dfa2211d51950d1b27a1e095f3d040`;release `b43d441bd6c55290511f84d0f50917fa1b35323f3a01c51f86bfcfdc2f340304` at `2026-11-05T19:34:07.889928+00:00`. Both external retirement scans pass before replay. Separate GPU-masked CPU replay aliases only file paths,uses unchanged frozen readers,checks all31hashes before/after:22pairs/44FP64/guards/graphs pass. No GPU restart. Full SSM latency+3.995355%,all6pairs slower,candidateOFF. CPU/GPU69.750/62C;CPUreplay72.125C. No model benchmark,normal default change,new lease or future grant. Q8 R746 benefit unchanged.

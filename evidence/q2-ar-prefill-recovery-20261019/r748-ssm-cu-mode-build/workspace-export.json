@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "archive_sha256": "636fd33471ef2d909ebe13168f3fe890aa8032c392b53c9cee1516a5511abc30",
+  "manifest_sha256": "9ba61bfd5d83fba74660efd122e88a49dc9902e5c375f04a04076fd81e0523e7",
+  "original_package_unchanged": true,
+  "one_candidate_HIP_compile_planned": true,
+  "native_numerical_recompile_planned": false,
+  "original_export": "evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/masked-build-export.json",
+  "original_export_sha256": "720364fd6d68549393d649d21f9450634fa9bd14e1c5fc89a0659ca4e3c373b1"
+}
