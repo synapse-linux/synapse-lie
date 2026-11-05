@@ -64,3 +64,23 @@ sample. Candidate warmup and all four measured ABBA walks remain pending at
 this checkpoint;release is absent. No restart,new workload,PP/TG result or
 default promotion is inferred. The exact observation is retained in
 `r735-attention-chunk2048-model256k/live-7.stdout.json` under the evidence root.
+
+## Postprocessing prepared while the same model scope runs
+
+The separate post-scope scripts are ready to calculate all128 context rates,
+all768 unprofiled samples,both AB/BA orders and the complete signed profile
+ledger. They do not edit the frozen workload or reviewer. The unchanged rate
+calculator reproduces the closed R720 result,including every context/order
+cell;15 malformed-input refusals and all9 sign combinations pass. An independent
+unequal-duration witness checks token-count divided by summed-time arithmetic.
+These are CPU checks of future reporting,not R735 model results.
+
+Five actual premature-publication attempts in an empty CPU replica fail as
+expected:collection,replay,analysis,attribution and publication write no partial
+result. Both local thermal-guarded checks exit0,with CPU peaks49.5/48.5C and
+GPU visibility masked. Source hashes bind the scripts and the unchanged common
+calculator in `postprocessing-checks.json` and `publication-guard-checks.json`
+under the R735 evidence directory. The full analysis/publication path must still
+run on the final R735 collection after successful review,strong/release,external
+verification and exact saved CPU replay. No current PP/TG or promotion follows
+from preparing these scripts.

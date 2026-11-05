@@ -6343,7 +6343,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R707 actual GPU numeric/operator/replay/retirement qualification completed and negative result retained; next distinct dominant Q8 delivery audit, no new normal selection.",
+  "current_goal_turn_classification": "progress: R735 complete-context rate/attribution/publication scripts prepared; saved CPU checks/source identities verified; same admitted keeper confirmed live. Full model comparison remains active.",
   "last_completed_block": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -11570,7 +11570,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-05T12:40:55.506814+00:00",
+  "updated_at": "2026-11-05T12:46:12.948374+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14157,8 +14157,8 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:40:55.506814+00:00",
-    "observation_sha256": "bd55f9ce2083e4a5a6b348f17df0727d86b5ef5e61719ba1344cfc0def893d27",
+    "observed_at": "2026-11-05T12:46:12.948374+00:00",
+    "observation_sha256": "24fcf4e98f0372c4230ad4070f884f1071b1b22de74a72171b5eff3e7d38625e",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
@@ -14169,7 +14169,7 @@
     "completed_case_reviews_passed": true,
     "actual_model_control_and_candidate_profile_reviews_passed": true,
     "actual_candidate_model_GPU_launch_verified": true,
-    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-7.stdout.json",
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-8.stdout.json",
     "current_case_basis": "Sequential frozen protocol; first three case exits are present and the next owned GPU client is live."
   },
   "r508_publication_preparation": {
@@ -23410,8 +23410,8 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:40:55.506814+00:00",
-    "observation_sha256": "bd55f9ce2083e4a5a6b348f17df0727d86b5ef5e61719ba1344cfc0def893d27",
+    "observed_at": "2026-11-05T12:46:12.948374+00:00",
+    "observation_sha256": "24fcf4e98f0372c4230ad4070f884f1071b1b22de74a72171b5eff3e7d38625e",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
@@ -23422,24 +23422,22 @@
     "completed_case_reviews_passed": true,
     "actual_model_control_and_candidate_profile_reviews_passed": true,
     "actual_candidate_model_GPU_launch_verified": true,
-    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-7.stdout.json",
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-8.stdout.json",
     "current_case_basis": "Sequential frozen protocol; first three case exits are present and the next owned GPU client is live."
   },
   "latest_postprocessing_preparation": {
-    "label": "R702",
-    "validation": "docs/development/validation/qwen-ssm-group8-full256k-analysis-preparation-r702-2026-11-01.json",
+    "label": "R735",
     "passed": true,
     "CPU_only": true,
-    "arithmetic_comparisons": 1288,
-    "actual_R702_qualification": true,
-    "final_model_PP_TG_available": true,
-    "dependency_order_correction": {
-      "validation": "docs/development/validation/qwen-ssm-group8-completion-order-r702-2026-11-01.json",
-      "actual_source_dependency_edges": 15,
-      "passed": true,
-      "original_order_rejected": true
-    },
-    "completed_all8_CPU_stages_exit0": true
+    "rate_reference": "closed R720; all128 contexts/all768 samples/all orders reproduced",
+    "rate_checks": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/postprocessing-checks.json",
+    "rate_checks_sha256": "fc499e0c5abdede0d06b9305460266f35160b3a4ce20b08d26fad6574e47cc8c",
+    "publication_guards": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/publication-guard-checks.json",
+    "publication_guards_sha256": "eb017d287a5ac2747d062f65cf2c3fb5b689c93502c6b46b28497f8af0ee2ed6",
+    "current_model_outputs_read": false,
+    "full_current_model_analysis_executed": false,
+    "frozen_workload_or_reviewer_changed": false,
+    "new_GPU_work": false
   },
   "active_CPU_completion_worker": null,
   "latest_current_decode_source_price": {
