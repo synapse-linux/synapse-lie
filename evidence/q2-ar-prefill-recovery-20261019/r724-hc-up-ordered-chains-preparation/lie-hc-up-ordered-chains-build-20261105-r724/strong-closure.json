@@ -1,0 +1,81 @@
+{
+  "GPU_masked": true,
+  "artifact_hashes": {
+    "admission.json": "f00f0092a21595728d67a858532e880ae664a6074cc53d5c80abf69ec2a2431c",
+    "build-case-result.json": "1d3f19f3b8fc14b7062d68a6df75977955770bdad4d72d164b480943c9580875",
+    "build-case.py": "1b5b6ad623038fad4771a20f6270ed3ca80c73adb2c3f0e61f5f235a9eb55939",
+    "build-controller.py": "1b1a467bb02e0d93d4ecb6c2f543a224e882157f18ac655d52712a1b49d443bc",
+    "build-review.py": "41908223bac0022310cad169c9410c9ebe764b2ceea8d6339c3d4b9d7c50f48d",
+    "build.log": "b3114ab0a1af39182d82d3a36a0d5eddaa3789dd4ea235e84adad6fa28fc5f60",
+    "build.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.observations.json": "373f5fb81179bd2148b8518401248dccc5a6cff8b830dc68fc4abfc12e125bfd",
+    "build.stderr.log": "8ea0abca187f29224b2be186f272866fd265b739eb6fb0e0f2fa6d1346fa5c37",
+    "build.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.usage.json": "49a4a8f469d3fbb4a8988126b19dd32d1ea6eb323cd8f6929ef55421391579e7",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "plan.json": "b989b4fdd0c25dbd1f8820165dc8e92255505a0da761b1f28d6adfe5701b725e",
+    "workspace-inputs.json": "8ac368d0a1f48c1cdcb86dd6ef428242645f140779c9c64a8c0736d20c41f031",
+    "workspace.tar.gz": "6180cd12bcac6e241212b660d58ce75e6d66bc3ac0464207c6a52fbbe1a95dac",
+    "workspace/amdgpu_function_isa.py": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d",
+    "workspace/audit-ordered.py": "ec927ab34efa0ca408975f91b2e71e527ac401caa45b46010661fced62dc1fac",
+    "workspace/build-ordered.py": "6e8368c9360c3f6652633de22502da7218620d9ee1897b1abda775a3099be47c",
+    "workspace/candidate.o": "8293bff5adc5b7146afbb9c5b442cf76d082b7fea8f42ec464e819572dcde14c",
+    "workspace/capture.o": "d8db95a92ae1b78b0c33c19e2b14558975e05776f557ce8325eebce06178bd45",
+    "workspace/command-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-2.stdout": "53a57c2b68d78f98828500a40c4c0eff21d88fb7e4036598818cb206da4f7a05",
+    "workspace/commands.json": "471296dffc57482c3577c390fc559b853322779975662cf02c368586545105ae",
+    "workspace/contract.json": "3e60bfd6b0232348429472ba36eee27cf15299576e74885b85ab7cd078c6b16a",
+    "workspace/entry.o": "e783566f2f6f1709919734f0d79380348addfea0f192f8324869a80a1f8538f8",
+    "workspace/fixture": "38662ad82e59883a3343bfcaedafcc29842437b5b83763c5f805f6bba305df4b",
+    "workspace/fixture.o": "7289d877a86db966543f932428ab44d7f9609b9a73e0510bc22d1099555ebd0f",
+    "workspace/hc-up-scalar-parent.inc": "232c4e2e421296d1e6b9b724ceb4dac0136d7cd0f7ec28eab6c81e42111a01f0",
+    "workspace/hc-up-subwave-candidate.inc": "ae8f391263bb50fb94ddec951375614987e217c1bc5ae59d5a185e115a4b77e7",
+    "workspace/hc-up-subwave-map.h": "b93c43157749bd66bdc5d430c39702900e15e906df3d67161d97703da63d0549",
+    "workspace/hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+    "workspace/native.o": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280",
+    "workspace/numerical-images/candidate-notes.txt": "cea1468d65c2d12507151740c5c5cc3f6d5d6b5279ddea3b576d70d0eece85f2",
+    "workspace/numerical-images/co00.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "workspace/numerical-images/co01.hsaco": "86bf8ced3f64625cad9b7910ebbbab437c225ee154188d9de717944f7ec84f8f",
+    "workspace/numerical-images/normal-ISA.txt": "40811fde88cce1a52725891f417dac99b370c7a96dc46b7c07a1482afb02ecb5",
+    "workspace/probe.hip": "5d463f823969a47c73627bddc481e6fc6f1edec30aa1a720919ef4ed77fd6e21",
+    "workspace/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 1,
+      "role": "build"
+    }
+  ],
+  "error": "AssertionError('build failed')",
+  "future_grant": false,
+  "label": "lie-hc-up-ordered-chains-build-20261105-r724",
+  "model_inference": false,
+  "owned_identities": [
+    {
+      "pid": 251926,
+      "process_group": 251926,
+      "start_ticks": 127519706
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "b989b4fdd0c25dbd1f8820165dc8e92255505a0da761b1f28d6adfe5701b725e",
+  "scans": [
+    {
+      "groups": {
+        "251926": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "251926": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T10:20:30.183707+00:00"
+}

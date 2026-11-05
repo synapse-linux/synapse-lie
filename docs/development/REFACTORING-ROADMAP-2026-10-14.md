@@ -23,10 +23,20 @@
 - [x] Run the first actual HC-up GPU parity gate:R721 exits1 at the first
       complete-output comparison. Zero qualified cases/timings. All21failure
       hashes and independent retirement pass;private candidate stays excluded.
-- [ ] Preserve full failed input/output arrays and actual loaded modules before
-      refusal,then diagnose the same HC-up objects. Do not relax the oracle.
-- [ ] Complete HC-up GPU numerics/graphs/images/operator timings;only supported
-      evidence warrants a shared C17ordinary-AR caller/model throughput test.
+- [x] Preserve full failed input/output arrays and both actual loaded modules:
+      R722host-only retention build and R723actual failing GPU data. Explain
+      all10240gate values by actual compiler reassociation;strict oracle intact.
+- [x] Correct the private compiler boundary;R724pragma-only build fails,R725
+      compile/link/preflight0 but original prefix heuristic fails. Independent
+      register-dependency/ELF-byte audit passes both actual corrected functions
+      and refuses both actual old failures;no retrospective build pass.
+- [x] R726full GPU numerics/graphs/images/operator timings:263fullpairs,
+      39operands,threegraphs/238args,1344timedarrays,29hashes/exactCPUreplay/
+      twoexternal scans. Latency+11.410540%,bothorders/all12pairs slower.
+- [x] Keep this regressing HC-up subwave variant excluded;no unchanged model
+      retry or default admission. Allsamples/failures remain;normalR718 selected.
+- [ ] Re-attribute the selected ordinary-AR critical path and implement a
+      distinct measured-family hypothesis. Broader PP2300/AR37 remains open.
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged
 negative retry. Broader2300PP/37ordinaryAR remains open;MTP work stays paused.

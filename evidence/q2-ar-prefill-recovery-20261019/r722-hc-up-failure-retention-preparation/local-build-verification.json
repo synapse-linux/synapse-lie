@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "numerical_objects_unchanged": true,
+  "complete_images_exact": true,
+  "host_translation_units_compiled": 1,
+  "numerical_translation_units_compiled": 0,
+  "binary": {
+    "path": "build/hc-up-failure-retention-r722/fixture",
+    "sha256": "bd898bde05639f0871185db665e274e43d8ab81b54cea130b289b97e225c21d3"
+  },
+  "inputs_verified": 47,
+  "strong_sha256": "09b4d9daf42a19054717a4922b2f04c3fe83e5aee756d98ac9f3badc11e8aa4d",
+  "release_sha256": "6100bd22c9dbaa721da92dee7defb1a7cbe41293aa79d350e5cdc12dd89e47c9",
+  "external_retirement_passed": true,
+  "actual_GPU_numerics": false,
+  "actual_operator_timing": false,
+  "normal_default_changed": false,
+  "source_sha256": {
+    "tools/qualification/hc-up-subwave-gpu.cpp": "d53fd7d09a1626b723bab3af8f43562af31ef30a060b1d9a6cda33f365682715",
+    "tools/qualification/hc-up-subwave-binding.h": "3fc86ba57fc32bf0dfb3ad41765df99a3d2a1c42b0fb81986889ba531172f703",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+    "evidence/q2-ar-prefill-recovery-20261019/r722-hc-up-failure-retention-preparation/build-diagnostic.py": "0faa1bd5a574f41ea213b2d5b169fe5b32f5fd81b8d6ea9d8bd30ff1d8a77b76",
+    "evidence/q2-ar-prefill-recovery-20261019/r716-hc-up-subwave-preparation/selected-hc_scalar_up_mix.hip.o": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280",
+    "build/hc-up-subwave-imported-r716/CMakeFiles/hc_up_subwave.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-probe.hip.o": "4f9410871d545c7281f2553b560d2e7ec9c5e92d73f68489626e6e8bf11dc52b",
+    "build/hc-up-subwave-qualifier-r717/CMakeFiles/lie-hc-up-subwave-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-up-subwave-entry.c.o": "e783566f2f6f1709919734f0d79380348addfea0f192f8324869a80a1f8538f8",
+    "build/hc-up-subwave-qualifier-r717/CMakeFiles/lie-hc-up-subwave-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/capture-loaded-main.cpp.o": "d8db95a92ae1b78b0c33c19e2b14558975e05776f557ce8325eebce06178bd45",
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/binary-images/co00.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/binary-images/co01.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72"
+  },
+  "future_grant": false
+}

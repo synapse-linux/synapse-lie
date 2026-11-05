@@ -29,4 +29,7 @@ target_include_directories(hc_up_subwave PRIVATE "${LIE_ROOT}/tools/qualificatio
 if(LIE_HCU_IMPORTED_CONTROL)
     target_compile_definitions(hc_up_subwave PRIVATE LIE_HCU_IMPORTED_CONTROL=1)
 endif()
-target_compile_options(hc_up_subwave PRIVATE -O3 -g -ffast-math -fno-finite-math-only -include chrono)
+# HIP math intrinsics are parsed before the kernel-local FP pragma. Keep the
+# original low/high rounding boundary in both the intrinsics and their caller.
+target_compile_options(hc_up_subwave PRIVATE -O3 -g -ffast-math
+    -fno-finite-math-only -fno-associative-math -include chrono)

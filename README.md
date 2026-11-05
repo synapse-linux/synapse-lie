@@ -11,10 +11,11 @@ Normal R718 is selected by the separate artifact-admission receipt;R654 remains
 retained. The2K PP loss and every other signed sample remain;no fitted cutoff
 or gain floor. No deployment or new task-quality result;MTP optimization paused.
 
-[R721 actual HC-up GPU failure](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-COMPONENT-R721.md):
-first exact comparison exits1,zero qualified numerical/timing cases. All21
-failure artifacts and two external scans verify retirement. Private HC-up stays
-excluded;normal R718 is independent. Diagnostic failure retention is next.
+[R726 actual HC-up GPU result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-COMPONENT-R726.md):
+263 complete output pairs/FP64/graphs/images/replay pass, but latency worsens
+33.643192to37.482062us/call (+11.410540%),all12measured pairs slower.
+Private HC-up stays excluded;normalR718 remains selected. The earlier R721/R723
+numerical failures and compiler-reassociation diagnosis remain retained.
 
 The earlier [R715 full256K result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md)
 retains its private same-binary PP+0.181577%scope;it is not substituted for the

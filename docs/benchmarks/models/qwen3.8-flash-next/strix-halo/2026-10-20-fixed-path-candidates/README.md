@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).
+
+The current original-model result is [R720](ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md):
+normalR718 selected,all128contexts through256K measured. The latest actual
+operator result is [R726](HC-UP-SUBWAVE-COMPONENT-R726.md):complete GPU numerics
+pass,but HC-up subwave latency+11.410540%,so it stays excluded. Earlier pending
+or selected-build statements below are historical snapshots.
+
 [R714 shared-core model binding](ATTENTION-QK-TAGGED-MODEL-PREPARATION-R714.md)
 completes16 normal/sanitizer CTests,actual saved-handle interception and all
 three frontend links. Normal HC-panel/source/flags,37 selected GPU images and

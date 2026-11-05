@@ -2,9 +2,11 @@
 // Synthetic original-F16/F32 C1 HC up/mix only. No model inference.
 #include "hc-up-subwave-binding.h"
 #include "q8-qualification-common.hpp"
+#include "capture-loaded-hip-code.hpp"
 #include <array>
 #include <climits>
 #include <cstdio>
+#include <cstdlib>
 #include <fcntl.h>
 #include <string>
 #include <unistd.h>
@@ -88,7 +90,27 @@ static void record(gzFile f,unsigned id,unsigned kind,unsigned ref,unsigned patt
     for(unsigned slot=0;slot<3;++slot){bytes(f,a[slot].data(),a[slot].size()*4);bytes(f,b[slot].data(),b[slot].size()*4);}
 }
 static void exact(const Outputs& a,const Outputs& b,unsigned origin,bool injected,bool witness) {
-    require(difference(a,b)==0,"Complete output bits differ");
+    if(difference(a,b)!=0) {
+        // Preserve the real failing location and modules. Never turn a failed
+        // comparison into success, or depend on the post-success main wrapper.
+        for(unsigned slot=0;slot<3;++slot) {
+            const auto count=diff(a[slot],b[slot]);
+            if(!count)continue;
+            std::size_t first=0;
+            while(std::bit_cast<uint32_t>(a[slot][first])==std::bit_cast<uint32_t>(b[slot][first]))++first;
+            std::fprintf(stderr,"{\"output_slot\":%u,\"different_elements\":%llu,\"first_index\":%zu,\"native_bits\":%u,\"candidate_bits\":%u}\n",
+                slot,static_cast<unsigned long long>(count),first,
+                std::bit_cast<uint32_t>(a[slot][first]),std::bit_cast<uint32_t>(b[slot][first]));
+        }
+        const char* directory=std::getenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+        if(directory&&*directory) {
+            try {lie::qualify::capture_loaded_images(std::filesystem::path(directory));}
+            catch(const std::exception& error) {
+                std::fprintf(stderr,"Failed-output module capture: %s\n",error.what());
+            }
+        }
+        require(false,"Complete output bits differ");
+    }
     for(unsigned slot=0;slot<3;++slot)for(unsigned i=0;i<Count[slot];++i){
         const bool active=(slot==0||(slot==1?injected:witness))&&i>=origin&&i<origin+Payload[slot];
         require(active?std::isfinite(a[slot][i]):std::bit_cast<uint32_t>(a[slot][i])==std::bit_cast<uint32_t>(-83.125f),"Output finite/guard failure");
@@ -149,8 +171,8 @@ int main(int argc,char** argv) {
         bytes(archive,"LIEHCUSW",8);check(hipStreamCreateWithFlags(&own.stream,hipStreamNonBlocking));
         const auto input=take_inputs(own);const auto a=take_outputs(own),b=take_outputs(own);Inputs h;
         auto verify=[&](unsigned pattern,unsigned origin,bool injection,bool witness,bool changed){const auto av=download(a),bv=download(b);
-            exact(av,bv,origin,injection,witness);double maximum=0;oracle(h,av,origin,injection,witness,maximum);require(immutable(input,h),"Original fixture input changed");
             record(archive,records++,0,0,pattern,origin,injection,witness,&h,av,bv);
+            exact(av,bv,origin,injection,witness);double maximum=0;oracle(h,av,origin,injection,witness,maximum);require(immutable(input,h),"Original fixture input changed");
             if(!detector){auto wrong=bv;wrong[0][origin]=std::bit_cast<float>(std::bit_cast<uint32_t>(wrong[0][origin])^1U);detector=difference(av,wrong)>0;require(detector,"One-bit detector failed");}
             std::printf("{\"case\":%u,\"pattern\":%u,\"origin\":%u,\"injected\":%s,\"witness\":%s,\"changed_graph\":%s,\"fp64_max_abs\":%.9g}\n",cases++,pattern,origin,injection?"true":"false",witness?"true":"false",changed?"true":"false",maximum);};
         auto eager=[&](unsigned pattern,unsigned origin,bool injection,bool witness){h=prepare(pattern);upload(input,h);const auto empty=blank(origin,injection,witness);upload(a,empty);upload(b,empty);
@@ -170,8 +192,9 @@ int main(int argc,char** argv) {
         const auto time_empty=blank(G,true,false);
         for(unsigned bank=0;bank<Banks;++bank){banks[bank]=take_inputs(own);outa[bank]=take_outputs(own);outb[bank]=take_outputs(own);host[bank]=prepare(0,bank+23);upload(banks[bank],host[bank]);upload(outa[bank],time_empty);upload(outb[bank],time_empty);
             launch(binding(banks[bank],outa[bank],G,true,false),0,own.stream);launch(binding(banks[bank],outb[bank],G,true,false),1,own.stream);check(hipStreamSynchronize(own.stream));
-            references[bank]=download(outa[bank]);auto value=download(outb[bank]);exact(references[bank],value,G,true,false);double maximum=0;oracle(host[bank],references[bank],G,true,false,maximum);
-            reference_ids[bank]=records;record(archive,records++,1,bank,0,G,true,false,&host[bank],references[bank],value);}
+            references[bank]=download(outa[bank]);auto value=download(outb[bank]);
+            reference_ids[bank]=records;record(archive,records++,1,bank,0,G,true,false,&host[bank],references[bank],value);
+            exact(references[bank],value,G,true,false);double maximum=0;oracle(host[bank],references[bank],G,true,false,maximum);}
         std::array<hipGraphExec_t,2> chains;
         for(unsigned arm=0;arm<2;++arm){std::vector<lie_hcu_binding> bindings;for(unsigned bank=0;bank<Banks;++bank)bindings.push_back(binding(banks[bank],arm?outb[bank]:outa[bank],G,true,false));
             hipGraph_t g=nullptr;check(hipStreamBeginCapture(own.stream,hipStreamCaptureModeThreadLocal));for(const auto& io:bindings)launch(io,arm,own.stream);check(hipStreamEndCapture(own.stream,&g));own.graphs.push_back(g);
@@ -180,8 +203,9 @@ int main(int argc,char** argv) {
         for(unsigned round=0;round<14;++round){float ms[2]{};
             for(unsigned order=0;order<2;++order){const unsigned arm=(round+order)%2;for(unsigned repeat=0;repeat<128;++repeat)check(hipGraphLaunch(chains[arm],own.stream));check(hipStreamSynchronize(own.stream));
                 check(hipEventRecord(begin,own.stream));for(unsigned repeat=0;repeat<12;++repeat)check(hipGraphLaunch(chains[arm],own.stream));check(hipEventRecord(end,own.stream));check(hipEventSynchronize(end));check(hipEventElapsedTime(&ms[arm],begin,end));require(ms[arm]>0,"Invalid GPU event timing");}
-            for(unsigned bank=0;bank<Banks;++bank){const auto av=download(outa[bank]),bv=download(outb[bank]);require(!difference(references[bank],av)&&!difference(references[bank],bv),"Timed full output differs");
-                record(archive,records++,2,reference_ids[bank],0,G,true,false,nullptr,av,bv);timed+=6;}
+            for(unsigned bank=0;bank<Banks;++bank){const auto av=download(outa[bank]),bv=download(outb[bank]);
+                record(archive,records++,2,reference_ids[bank],0,G,true,false,nullptr,av,bv);
+                exact(references[bank],av,G,true,false);exact(references[bank],bv,G,true,false);timed+=6;}
             std::printf("{\"timing_round\":%u,\"warmup\":%s,\"first\":%u,\"calls\":192,\"conditioning_replays\":128,\"native_ms\":%.9g,\"candidate_ms\":%.9g}\n",round,round<2?"true":"false",round%2,ms[0],ms[1]);}
         for(unsigned bank=0;bank<Banks;++bank)require(immutable(banks[bank],host[bank]),"Timed input mutated");
         auto valid=binding(input,b,G,true,true);const auto canary=blank(G,false,false);Outputs no_write=canary;std::fill(no_write[0].begin(),no_write[0].end(),-83.125f);upload(b,no_write);

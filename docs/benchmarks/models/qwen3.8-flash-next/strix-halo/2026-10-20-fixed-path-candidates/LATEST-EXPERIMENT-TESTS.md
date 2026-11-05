@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R726 complete: actual HC-up GPU correctness and operator performance
+
+All263 complete output pairs match bit for bit. Full-row FP64,39operand sets,
+three changed-input graphs/238arguments,1344timed arrays,actual loaded images,
+29hashes,unchanged saved CPU replay and two external scans pass. No precision
+conversion or oracle relaxation. This is a synthetic complete-operator test,
+not original-model throughput or task quality.
+
+| Measured operator | Native | Candidate | Latency change | Decision |
+|---|---:|---:|---:|---|
+| HC-up + mix + injection,mean per call | 33.643192us | 37.482062us | +11.410540% | Excluded |
+| Native-first order | 33.650710us | 37.423209us | +11.210758% | Slower |
+| Candidate-first order | 33.635675us | 37.540915us | +11.610412% | Slower |
+
+Zero of12measured pairs improve;all14pairs including two declared warmups
+remain. [Full result and failure/correction history](HC-UP-SUBWAVE-COMPONENT-R726.md),
+[every timing sample](HC-UP-SUBWAVE-COMPONENT-R726-SAMPLES.csv).
+R721/R723 stay failed numerical attempts. R722 only improves host failure
+retention. R724/R725 are GPU-masked builds with failed original static gates;
+R725's actual artifact subsequently passes a schedule-aware byte/chain audit.
+R726 then independently passes the full unchanged GPU oracle before timing.
+NormalR718 remains selected;the full original-model result is R720 below.
+No new Terminal Bench or MTP test is claimed.
+
 ## R720 complete: actual normal automatic attention through256K
 
 **All8 original-model commands pass.** Both complete256K profiles,both full

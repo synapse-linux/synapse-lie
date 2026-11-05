@@ -1,0 +1,56 @@
+[
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/clang++",
+      "-DLIE_HCU_IMPORTED_CONTROL=1",
+      "-D__HIP_ROCclr__=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace",
+      "--rocm-path=/opt/rocm",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "--offload-arch=gfx1151",
+      "-g",
+      "-ffast-math",
+      "-fno-finite-math-only",
+      "-fno-associative-math",
+      "-include",
+      "chrono",
+      "-x",
+      "hip",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/probe.hip",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/candidate.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/c++",
+      "-no-pie",
+      "-Wl,--wrap=main",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/fixture.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/entry.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/capture.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/native.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/candidate.o",
+      "-L/opt/rocm/lib",
+      "-Wl,-rpath,/opt/rocm/lib",
+      "-lz",
+      "-ldl",
+      "-lamdhip64",
+      "-lhsa-runtime64",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/fixture"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-intrinsics-build-20261105-r725/workspace/fixture",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

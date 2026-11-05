@@ -1,0 +1,96 @@
+{
+  "GPU_masked": true,
+  "artifact_hashes": {
+    "admission.json": "e8d40ae4e3f2822163e39f5534e5219d73c815e4d15a7a095e91ce0003eef5eb",
+    "build-case-result.json": "e8440e8fc5b50171a108756bb17e863db6eb2b377fdca7ebc297303d45c703dc",
+    "build-case.py": "b456861ddd3507f2f06320cfa8efac803402325061ed87ad459c93b0fadff2ea",
+    "build-controller.py": "131b175467e3451b866cfa4a6c1921fd122d6c823e5aca5d79d227306a7a892f",
+    "build-review.py": "23f22f3ceb1c50ab93cf1fc082442f8bd332c8a90cb1b1095c4b1efe044ef6da",
+    "build.log": "fd6243bc34328c883f711fed1ae84870325145c9a0b26a6f28983fe51ce96ee0",
+    "build.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.observations.json": "6290f84ed709b0447efba2ca6ad6f56499e6ba8eaebdcdbbf947b3563a74fe83",
+    "build.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.stdout.log": "9c77e1bc731ea62f9ce345db1e670f46b2747f7480f6238e1daea277ba79618a",
+    "build.usage.json": "c4cfcd112bd5910c53c8b0a9313cf849a23be0fd70864d6765fb7c799c2e5aad",
+    "independent-numerical-images/co00.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "independent-numerical-images/co01.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+    "independent-review.json": "d4de744dfadc9316ef0e7b9fea421b90a6c250e54428a321db1dbcf871518626",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "plan.json": "de72604d23378e2b5c5d0e53aed9228dc90f8aaee36321b427c1fa387248f98a",
+    "review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "review.observations.json": "0fb4e5c9e5231c53bb4b111c5ebd8c5a68cc66cba2b52ba96f42c78b0fb4593f",
+    "review.usage.json": "545f3c6e6faf8e4a2a8e681de76604cd03bbff98c9d4a4c3153cc2c641530cf8",
+    "workspace-inputs.json": "31df49e7478d345f09c9b21f6869aa853e3195e8f3ea50a55f297f53d6438f3e",
+    "workspace.tar.gz": "1ad457a49de8d3de0dcf2c99662228662f433ef0ffb286d97713b7ed7b9e4730",
+    "workspace/build-diagnostic.py": "0faa1bd5a574f41ea213b2d5b169fe5b32f5fd81b8d6ea9d8bd30ff1d8a77b76",
+    "workspace/build-receipt.json": "e1a379ec4dc2e32729a8114e760095266b1644f87d8cc06e9e4f1299882163aa",
+    "workspace/candidate.o": "4f9410871d545c7281f2553b560d2e7ec9c5e92d73f68489626e6e8bf11dc52b",
+    "workspace/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "workspace/capture.o": "d8db95a92ae1b78b0c33c19e2b14558975e05776f557ce8325eebce06178bd45",
+    "workspace/command-0.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-0.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-1.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-1.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-2.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workspace/command-2.stdout": "53a57c2b68d78f98828500a40c4c0eff21d88fb7e4036598818cb206da4f7a05",
+    "workspace/commands.json": "808c9c0ecaa1bf912425c471732cd46b169903b72732fbfafd9baf7ae5aca1d9",
+    "workspace/contract.json": "0c5d77dfe34b1f71e1085dea702a12e6d3a04767f5a523579f23225fe79ae572",
+    "workspace/entry.o": "e783566f2f6f1709919734f0d79380348addfea0f192f8324869a80a1f8538f8",
+    "workspace/expected-candidate.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+    "workspace/expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "workspace/fixture": "bd898bde05639f0871185db665e274e43d8ab81b54cea130b289b97e225c21d3",
+    "workspace/fixture.cpp": "d53fd7d09a1626b723bab3af8f43562af31ef30a060b1d9a6cda33f365682715",
+    "workspace/fixture.o": "7289d877a86db966543f932428ab44d7f9609b9a73e0510bc22d1099555ebd0f",
+    "workspace/hc-up-subwave-binding.h": "3fc86ba57fc32bf0dfb3ad41765df99a3d2a1c42b0fb81986889ba531172f703",
+    "workspace/hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+    "workspace/native.o": "cf8556d3a00fb3e6e40fad6bf4fd2fd0f3989ba9c41de2881c90fd4b33fba280",
+    "workspace/numerical-images/co00.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "workspace/numerical-images/co01.hsaco": "ad5786b7509bcf3a13461baf60f00fa8b11f6940087c1fcf6a8b4096c84fbb72",
+    "workspace/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "role": "build"
+    },
+    {
+      "actual_exit_code": 0,
+      "role": "review"
+    }
+  ],
+  "future_grant": false,
+  "label": "lie-hc-up-failure-diagnostic-build-20261105-r722",
+  "model_inference": false,
+  "owned_identities": [
+    {
+      "pid": 251617,
+      "process_group": 251617,
+      "start_ticks": 127348071
+    },
+    {
+      "pid": 251628,
+      "process_group": 251628,
+      "start_ticks": 127348273
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "de72604d23378e2b5c5d0e53aed9228dc90f8aaee36321b427c1fa387248f98a",
+  "scans": [
+    {
+      "groups": {
+        "251617": [],
+        "251628": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "251617": [],
+        "251628": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-05T09:51:53.857259+00:00"
+}

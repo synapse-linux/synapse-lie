@@ -1,0 +1,54 @@
+[
+  {
+    "argv": [
+      "/usr/bin/c++",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DLIE_HCU_NATIVE_NORMAL=\"_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_\"",
+      "-DLIE_HCU_NATIVE_WITNESS=\"_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_\"",
+      "-DLIE_HCU_PRIVATE_NORMAL=\"_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_\"",
+      "-DLIE_HCU_PRIVATE_WITNESS=\"_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_\"",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace",
+      "-I/opt/rocm/include",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-Wformat",
+      "-Werror=format",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/fixture.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/fixture.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/usr/bin/c++",
+      "-no-pie",
+      "-Wl,--wrap=main",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/fixture.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/entry.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/capture.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/native.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/candidate.o",
+      "-L/opt/rocm/lib",
+      "-Wl,-rpath,/opt/rocm/lib",
+      "-lz",
+      "-ldl",
+      "-lamdhip64",
+      "-lhsa-runtime64",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/fixture"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/fixture",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

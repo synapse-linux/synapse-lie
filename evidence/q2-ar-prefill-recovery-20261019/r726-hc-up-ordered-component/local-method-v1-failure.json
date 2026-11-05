@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "reason": "CPU-generated reviewer fixture still bound the original R717 image extent; new plan correctly refused it",
+  "GPU_used": false,
+  "numerical_oracle_changed": false
+}

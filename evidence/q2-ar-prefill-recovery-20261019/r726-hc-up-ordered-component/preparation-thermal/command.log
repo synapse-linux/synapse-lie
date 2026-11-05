@@ -1,0 +1,1 @@
+{"passed": true, "local_fixture_sha256": "dc33e6be39d6542c5add51a968569e20cab7405479de967ffddcb54800473d1a", "candidate_image": {"path": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/binary-images/co01.hsaco", "sha256": "4e92ba01a9e483efa364176b8c790dfaf0f4f976228a482fb78e0822bd70db26", "bytes": 74168}, "GPU_used": false}

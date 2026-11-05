@@ -1,3 +1,23 @@
+## 2026-11-05 — R726 actual HC-up numerics complete; operator slower, excluded
+
+After preserving the actual R721/R723 failures, all263 full native/candidate
+GPU output pairs now match bit for bit. Full-row FP64 checks,39operand sets,
+three changed-input graphs/238arguments,1344complete timed arrays,exact loaded
+images,29artifact hashes,unchanged saved CPU replay and two external retirement
+scans pass. Complete HC-up/mix/injection latency33.643192to37.482062us/call
+(+11.410540%);AB+11.210758%,BA+11.610412%;zero of12measured pairs improve.
+All14pairs including two declared warmups remain. Private subwave staysOFF;
+normalR718 selected,MTP optimization paused. No new modelPP/TG or quality claim.
+
+R723's saved arrays and loaded ISA identify compiler reassociation of the
+intended12/8term chains into20terms. R724's local pragma is ineffective;R725
+private-TU no-associative-math corrects the chains. The frozen prefix-count
+static gate still fails on scheduling interleaving;the independent byte-checked
+register-dependency audit passes the actual artifact and refuses both actual
+old bad functions. No retrospective pass of either failed build is asserted.
+R726 performs the full unchanged GPU oracle before timing. [All times,failures
+and exact evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-COMPONENT-R726.md). No owned GPU job remains from these windows.
+
 ## 2026-11-05 — R720 normal delivery complete; first HC-up GPU parity test fails
 
 All8 original-Q2 C1AR PP2048/chunk2048/TG128 full2K..256K commands/reviews pass.

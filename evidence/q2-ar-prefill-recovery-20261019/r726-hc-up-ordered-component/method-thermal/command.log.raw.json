@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/method-thermal/command.log",
+  "sha256": "fb9232800a2301747357d3cee760539bb7df93e28525caf265b784f5959b576b",
+  "utf8": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/test-method.py\", line 91, in <module>\n    result=review();assert result.returncode==0,result.stderr.decode()+result.stdout.decode()\n                           ^^^^^^^^^^^^^^^^^^^^\nAssertionError: {\"passed\": false, \"error\": \"ValueError('Expected image extent differs')\"}\n\n",
+  "unchanged_frozen_source": true
+}

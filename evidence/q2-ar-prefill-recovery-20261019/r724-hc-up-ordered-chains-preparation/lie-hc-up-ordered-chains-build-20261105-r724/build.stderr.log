@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-chains-build-20261105-r724/workspace/build-ordered.py", line 46, in <module>
+    audit = module.audit(W, W / 'numerical-images')
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-chains-build-20261105-r724/workspace/audit-ordered.py", line 50, in audit
+    assert (fma, mul, add) == (72, 8, 4), (kind, fma, mul, add)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('normal', 76, 4, 0)

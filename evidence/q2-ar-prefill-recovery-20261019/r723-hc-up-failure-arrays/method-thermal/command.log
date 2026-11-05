@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r723-hc-up-failure-arrays/test-method.py", line 102, in <module>
+    source_sha256={n:sha(H/n)for n in ['prepare-method.py','test-method.py','window-runner.py','core-case.py','review.py','launch-window.py','drive-window.py','external-check.py']})
+                     ~~~^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r723-hc-up-failure-arrays/test-method.py", line 8, in sha
+    with p.open('rb')as f:return hashlib.file_digest(f,'sha256').hexdigest()
+         ~~~~~~^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r723-hc-up-failure-arrays/prepare-method.py'

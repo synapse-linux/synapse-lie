@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "plan_sha256": "de72604d23378e2b5c5d0e53aed9228dc90f8aaee36321b427c1fa387248f98a",
+  "GPU_used": false,
+  "model_inference": false,
+  "inputs_verified": 13,
+  "host_translation_units_compiled": 1,
+  "numerical_translation_units_compiled": 0,
+  "both_whole_numerical_images_exact": true,
+  "all_four_numerical_functions_present": true,
+  "source_failure_retention_only": true,
+  "actual_GPU_numerics": false,
+  "performance_assessed": false,
+  "future_grant": false
+}

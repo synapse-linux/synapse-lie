@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_compile_commands_exit0": true,
+  "frozen_build_gate_passed": false,
+  "original_failed_build_retained": true,
+  "independent_post_release_static_audit_passed": true,
+  "native_image_exact": true,
+  "candidate_recompiled_with_ordered_chains": true,
+  "binary": {
+    "path": "build/hc-up-ordered-intrinsics-r725/fixture",
+    "sha256": "dc33e6be39d6542c5add51a968569e20cab7405479de967ffddcb54800473d1a"
+  },
+  "numerical_object": {
+    "path": "build/hc-up-ordered-intrinsics-r725/candidate.o",
+    "sha256": "fbff26ca79b5a7cf04a90ff33dc6082e28ec9f782737bb2a53848953fc5efbfb"
+  },
+  "images": {
+    "parent": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/binary-images/co00.hsaco",
+      "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+      "bytes": 13296
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/binary-images/co01.hsaco",
+      "sha256": "4e92ba01a9e483efa364176b8c790dfaf0f4f976228a482fb78e0822bd70db26",
+      "bytes": 74168
+    }
+  },
+  "compiler_chain_audit_sha256": "8c266624405a3f2d027674801e402117252279e7d0cbd7ea2272417c7e6860ae",
+  "original_build_verification_sha256": "f4cc17a0fbfcc8fb3a0c98ebc9ffb6fca619f2b7dace95fefb8e10ec5d21e896",
+  "actual_GPU_numerics": false,
+  "actual_operator_timing": false,
+  "normal_default_changed": false
+}

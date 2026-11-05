@@ -17322,3 +17322,25 @@ GPU scope. Owned identities/groups absent,KFD empty,boot/model metadata and
 exact registry/receipt links verified for each release. Owner-waived leases=[]/
 ports=[];no waived-lock or port-scan claim,no future grant. A diagnostic retry
 must preserve actual failed arrays/modules and use a new frozen fresh scope.
+
+## 2026-11-05 — R722–R726 closed; actual HC-up full GPU test complete
+
+R722masked host diagnostic build/review/driver0;47hashes/twoexternal scans pass.
+R723actual GPU comparison stays exit1,24hashes/external scans pass,full first
+failed arrays/modules recovered. R724/R725masked build static gates exit1;
+42hashes/twoexternal scans each pass,failures retained. R725actual compile/link/
+build-info0;separate post-release byte/chain audit accepts the compiled artifact
+and rejects old bad functions. No GPU forward in these build scopes.
+
+R726run`lie-hc-up-ordered-component-20261105-r726`,plan`2df5d1f9242dbfd3203d32688d64e66734124469d6222cbd29bc587e93a96bf6`:
+fixture/review/driver0,29hashes,unchanged exact CPU replay/publication/twoexternal
+scans pass. Strong`ffd679b7024172bd480c032a577fade1ec8dbe826cb7b30e094e042775c18659`;
+release`8ded86dd932a19ba063e253f7e684386a46026e7d760e3d42898864584747abb`
+at2026-11-05T10:34:26.703024Z. All263output pairs,FP64,threegraphs/238arguments,
+loaded images and1344timedarrays pass. Operator latency+11.410540%;privateOFF,
+normalR718 unchanged,MTPpaused,no modelthroughput/quality inference. Owned
+identities/groups absent,KFDempty,boot/model metadata/registry receipt links
+verify. Owner-waived leases=[]/ports=[];no waived-lock/portcheck claim. Scans
+precede CPU replay,no later live scan claimed. No ownedjob/waiter/reservation/
+futuregrant remains. No install,tuning,model hash/conversion,foreign cleanup,
+deployment or remote GPU build;numeric build was masked CPU compilation only.

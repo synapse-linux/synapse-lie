@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-hc-up-ordered-component-20261105-r726", "plan_sha256": "2df5d1f9242dbfd3203d32688d64e66734124469d6222cbd29bc587e93a96bf6"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-ordered-component-20261105-r726", "error": null}

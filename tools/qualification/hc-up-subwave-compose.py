@@ -57,7 +57,12 @@ def compose(source):
     acc[s] = value;
   }
 '''
-    edits = [(old, new), ('  if (lane == 0) {', '  if (map.store_owner) {'),
+    opening = 'float* mixed, float* inject, float* gates) {'
+    # The fast-math build otherwise flattens low12/high8 into one20-term FMA
+    # chain. Preserve the original per-lane rounding boundary in this kernel.
+    ordered_opening = opening + '\n#pragma clang fp reassociate(off)'
+    edits = [(old, new), (opening, ordered_opening),
+             ('  if (lane == 0) {', '  if (map.store_owner) {'),
              ('HcScalarUpMixKernel', 'HcSubwaveUpMixKernel')]
     result = kernel
     for before, after in edits:

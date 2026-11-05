@@ -1,0 +1,1 @@
+{"actual_exit_code": 0, "timed_out": false, "argv": ["/usr/bin/python3", "-B", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-up-failure-diagnostic-build-20261105-r722/workspace/build-diagnostic.py"], "GPU_masked": true, "model_inference": false, "future_grant": false}

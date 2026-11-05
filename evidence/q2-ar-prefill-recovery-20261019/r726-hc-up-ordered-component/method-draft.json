@@ -1,0 +1,288 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "array_archive_uncompressed_bytes": 292432200,
+  "authorization": "Standing user authorization for all necessary .157 tests and CPU100C. Five-FD/GLM-off waivers remain leases=[]/owner-waived-five-fds; no waived-lock claim. Fresh boot/registry/KFD/model/storage/CPU gates, bounded owned groups, collection/hash/independent review/replay/strong closure/release/external retirement remain mandatory. No remote build/install/tuning/foreign cleanup/model mutation or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "9c4e93b2672d335f6244bb71bf200d422969c644b4deb59a30a9c8dfd291239f",
+  "case_image_files": {
+    "numerical": {
+      "candidate": "expected-candidate.hsaco",
+      "parent": "expected-parent.hsaco"
+    }
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "e27e040a8189bbd3474f0da3a893a479898b717f928b20c01fc566576f95f71a"
+  },
+  "child_plans": {
+    "numerical": {
+      "graph_symbols": [
+        [
+          "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+          "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+        ],
+        [
+          "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+          "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+        ]
+      ],
+      "loaded_images": {
+        "candidate": {
+          "bytes": 74168,
+          "sha256": "4e92ba01a9e483efa364176b8c790dfaf0f4f976228a482fb78e0822bd70db26"
+        },
+        "parent": {
+          "bytes": 13296,
+          "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+        }
+      },
+      "model_inference": false,
+      "normal_default_changed": false,
+      "schema": "synapse-lie.hc-up-subwave-component.v1"
+    }
+  },
+  "comparison_contract": {
+    "calls_per_timing_arm": 192,
+    "conditioning_graph_replays_per_arm": 128,
+    "discard_slow_samples": false,
+    "distinct_weight_banks": 16,
+    "hidden": 2560,
+    "measured_pairs": 12,
+    "minimum_gain_threshold": null,
+    "original_weight_bytes_per_bank": 6553600,
+    "predeclared_warmups": 2,
+    "rank": 320,
+    "rounds": 14,
+    "rows": 1,
+    "streams": 4,
+    "timing_scope": "GPU events over12sixteen-bank graph replays/192complete HC-up plus mix and injection calls per arm;equal128graph conditioning. Original F16 weights and F32 low/norm/injection,full destinations consumed. Copies/archive/CPU oracle/graph construction excluded. Not modelPP/TG or physical bandwidth/clock cause."
+  },
+  "cpu_limit_mc": 100000,
+  "diagnostic_failure_recovery": false,
+  "expected_image_sha256": {
+    "expected-candidate.hsaco": "4e92ba01a9e483efa364176b8c790dfaf0f4f976228a482fb78e0822bd70db26",
+    "expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+  },
+  "external_checker_sha256": "e2bd9e20a56d25a0a0aee7dd5490ea4dd40ccaab4eca899f1163061071afc4c8",
+  "fixed_environment": {},
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "arrays.bin.gz"
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": [
+    [
+      "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+      "_ZN4gufo6models17qwen38_flash_next4rocm19HcScalarUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+    ],
+    [
+      "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb0EEEvPK6__halfPKfS8_S8_PfS9_S9_",
+      "_ZN4gufo6models17qwen38_flash_next4rocm20HcSubwaveUpMixKernelILb1EEEvPK6__halfPKfS8_S8_PfS9_S9_"
+    ]
+  ],
+  "hypothesis": "Preserve the original separate twelve/eight F32 FMA chains in the two-hidden-per-wave HC-up candidate using a private no-associative-math compile. Require the unchanged complete exact output, FP64, guards and changed-input graph oracle before any timing claim.",
+  "image_role_purpose": {
+    "numerical": "Byte-exact selected native object versus the actual R725 compiler-order-corrected private subwave image. No normal/model caller change."
+  },
+  "installed_files": [
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    }
+  ],
+  "label": "lie-hc-up-ordered-component-20261105-r726",
+  "launcher_sha256": "ddcae63f5286f21a79729b0f63f0581e86b335e5b7a3fd7f96061f2cef7adb53",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 74168,
+        "sha256": "4e92ba01a9e483efa364176b8c790dfaf0f4f976228a482fb78e0822bd70db26"
+      },
+      "parent": {
+        "bytes": 13296,
+        "sha256": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/binary-images/co01.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/binary-images/co00.hsaco",
+    "fixture-numerical": "build/hc-up-ordered-intrinsics-r725/fixture",
+    "hc_up_subwave_arrays.py": "tools/qualification/hc_up_subwave_arrays.py",
+    "review-hc-up-subwave.py": "tools/qualification/review-hc-up-subwave.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/review.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "F32_outputs": true,
+    "borrowed_origins": [
+      4,
+      16,
+      128
+    ],
+    "candidate_blocks": 160,
+    "candidate_threads": 256,
+    "exact_original_ordered_FMA_and_reduction": true,
+    "explicit_ordinary_non_MTP_gate": true,
+    "hidden": 2560,
+    "native_blocks": 320,
+    "native_threads": 256,
+    "new_quantization": false,
+    "numerical_object_recompiled": true,
+    "operator": "hc-up-subwave",
+    "original_F16_weights": true,
+    "original_F32_inputs": true,
+    "rank": 320,
+    "rows": 1,
+    "streams": 4,
+    "target": "gfx1151"
+  },
+  "operation_contract": {
+    "FP64_rows_by_destination": [
+      99840,
+      1480,
+      215040
+    ],
+    "actual_graph_argument_values": 238,
+    "calls_per_timing_arm": 192,
+    "captured_edges": 31,
+    "captured_graphs": 3,
+    "captured_nodes": 34,
+    "conditioning_graph_replays_per_arm": 128,
+    "distinct_timing_weight_banks": 16,
+    "encoded_operand_cases": 39,
+    "full_output_pairs": 263,
+    "graph_replays": 3,
+    "invalid_bindings_refused": 54,
+    "measured_pairs": 12,
+    "numerical_cases": 23,
+    "original_model_inference": false,
+    "predeclared_warmup_pairs": 2,
+    "timed_complete_arrays": 1344,
+    "timing_pairs": 14
+  },
+  "operator_performance_planned": true,
+  "original_failure_plan_sha256": "88db1cf20363e0b701b6eecc1a9559d0c43b16cd9fee53aeafa8465336e18be9",
+  "original_failure_retained": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-hc-up-ordered-intrinsics-build-20261105-r725",
+  "preflight_identities": {
+    "fixture-numerical": {
+      "banks": 16,
+      "hidden": 2560,
+      "model_inference": false,
+      "operator": "hc-up-subwave",
+      "rank": 320,
+      "rows": 1,
+      "streams": 4,
+      "synthetic": true,
+      "target": "gfx1151",
+      "timing_rounds": 14
+    }
+  },
+  "prior_CPU_static_preparation_sha256": "91eaa39caa23b434a51c20eaacb8aa11a9880d66e5d445c141cc3c3bdea90e65",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full gzip arrays retained/hash-verified on .157 and independently replayed there after release with GPU masked; collect all metadata and loaded images locally, no local raw-array copy claim",
+  "reader_verification_sha256": "126bea1ddd7709fdeea45f21f5496dc753e727f57a411dabcb10d1b07190100f",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "19da8d15f2e8ec4752f3b03b4a5990e7584cec22831f5cbd56bf9a0e35953b9c",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.hc-up-subwave-window.v1",
+  "source_commit": "1d0c02d7c1b8e1aff8c048201002b20efd71f5f9",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/audit-binary.py": "b1b4fb7602bf42dbfeae68eeb23a4047c6d1d22fe4d2decb3ee70b7fc307e4c4",
+    "evidence/q2-ar-prefill-recovery-20261019/r717-hc-up-subwave-qualifier/build.py": "10a5a12f979bb95bb80799b6999c0fefb8bb0e63d7dcad11a559378847ddf09a",
+    "evidence/q2-ar-prefill-recovery-20261019/r722-hc-up-failure-retention-preparation/build-diagnostic.py": "0faa1bd5a574f41ea213b2d5b169fe5b32f5fd81b8d6ea9d8bd30ff1d8a77b76",
+    "evidence/q2-ar-prefill-recovery-20261019/r725-hc-up-ordered-intrinsics-preparation/build-ordered.py": "e065065dc60ca06d9438d2b3a278c3cf14e6995c5a1234660db5cd167afbfa6b",
+    "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/compiler-chain-audit.json": "8c266624405a3f2d027674801e402117252279e7d0cbd7ea2272417c7e6860ae",
+    "evidence/q2-ar-prefill-recovery-20261019/r726-hc-up-ordered-component/local-build-verification.json": "9c4e93b2672d335f6244bb71bf200d422969c644b4deb59a30a9c8dfd291239f",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/hc-up-subwave-binding.h": "3fc86ba57fc32bf0dfb3ad41765df99a3d2a1c42b0fb81986889ba531172f703",
+    "tools/qualification/hc-up-subwave-compose.py": "e0f254281279112bfe8ecd1d7a46bf739feffb987df403529879a5ac7a71be10",
+    "tools/qualification/hc-up-subwave-entry.c": "7e41359176fcace279d520da253c4ea7ec577fd10c2f7730b653f348d137ba24",
+    "tools/qualification/hc-up-subwave-gpu.cpp": "d53fd7d09a1626b723bab3af8f43562af31ef30a060b1d9a6cda33f365682715",
+    "tools/qualification/hc_up_chain_isa.py": "7f78dbb91bca3a75a8691a48b9d3aa9ec6bc397d64746618025a4974db3c4b0f",
+    "tools/qualification/hc_up_subwave_arrays.py": "1bc8a3db3aaf2b2d0018ca229618f7926372e56db8e9e010403ce01622252ef5",
+    "tools/qualification/hc_up_subwave_component/CMakeLists.txt": "5b8ad5c019508f49ce71072da8a55a9fa8e55f7e13539121e39f1d80c3e42a97",
+    "tools/qualification/hc_up_subwave_kernel/CMakeLists.txt": "1813acb9da539fd0dc05145f2ec0023fb03f48c6695e28d450ec1d1a9d11afa0",
+    "tools/qualification/hip_codeobjects.py": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9",
+    "tools/qualification/q8-qualification-common.hpp": "c81f5074c3293178674275ebd96e71a70d32734e18c78e5d7dbc08136fb05754",
+    "tools/qualification/review-hc-up-subwave.py": "786399e488c0866d4a7e652fcc84ace3bcdfb2bd680d65f0be1b88163465a82a",
+    "tools/qualification/test_hc_up_subwave_arrays.py": "59012b26340f74559ab292d5f0753bff9d23a2f81438d23128922d54c0df2f52",
+    "tools/qualification/test_hc_up_subwave_review.py": "093fb886cf8fe6f42c74465f8523a33dcf4ed056e928f3426afd6b731cb5363f"
+  },
+  "staged_sha256": {
+    "core-case.py": "782d65bcbb5ae6024168f091bea43a42f4c9ea7dfc87566b1ff1fee785aeddbd",
+    "expected-candidate.hsaco": "4e92ba01a9e483efa364176b8c790dfaf0f4f976228a482fb78e0822bd70db26",
+    "expected-parent.hsaco": "279c540541f81c64d6c8b7a3151fe6040588ac98770510f0ab7be6a50b2c365a",
+    "fixture-numerical": "dc33e6be39d6542c5add51a968569e20cab7405479de967ffddcb54800473d1a",
+    "hc_up_subwave_arrays.py": "1bc8a3db3aaf2b2d0018ca229618f7926372e56db8e9e010403ce01622252ef5",
+    "review-hc-up-subwave.py": "786399e488c0866d4a7e652fcc84ace3bcdfb2bd680d65f0be1b88163465a82a",
+    "review.py": "3ff24ff22592f0c15d20f72ea59ce5701186b9964e6ac44b1a90327787a46c76"
+  },
+  "staged_sizes": {
+    "core-case.py": 1553,
+    "expected-candidate.hsaco": 74168,
+    "expected-parent.hsaco": 13296,
+    "fixture-numerical": 1738952,
+    "hc_up_subwave_arrays.py": 18235,
+    "review-hc-up-subwave.py": 2404,
+    "review.py": 2175
+  },
+  "whole_seconds": 2400
+}

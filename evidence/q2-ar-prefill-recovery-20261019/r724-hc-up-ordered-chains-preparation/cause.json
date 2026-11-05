@@ -1,0 +1,6 @@
+{
+  "verified_cause_path": "evidence/q2-ar-prefill-recovery-20261019/r723-hc-up-failure-arrays/compiler-reassociation-checks.json",
+  "verified_cause_sha256": "51f9e9619590424d4341b3ee3382a2c5f56c4a3a52ad3a35db9c5f22f86e1dea",
+  "original_composer_sha256": "8c3d1d3d920379fdd2901790a363496968e0416f40547c5b18ee9ad3789dbb97",
+  "new_GPU_work": false
+}
