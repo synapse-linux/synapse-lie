@@ -70,7 +70,8 @@ lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *o,const char 
         if(hc_down_binding(entry,type)&&o->max_half_cols>=k)
             o->allowed_routes[index]|=UINT64_C(1)<<LIE_QWEN_DENSE_HC_DOWN_SILU_HALF;
         if(q8_input_binding(entry,type))
-            o->allowed_routes[index]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_COOPERATIVE;
+            o->allowed_routes[index]|=(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_COOPERATIVE)|
+                (UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_CU_MODE);
         const uint32_t facts[]={role_id,phase,source_type,type,k,m,entry->selected_variant};
         for(size_t f=0;f<sizeof(facts)/sizeof(*facts);++f)hash=word(hash,facts[f]);
         indices[phase]=(uint16_t)index;
@@ -110,7 +111,7 @@ void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
     if(!o||o->failed)return;
     /* Selection already occurred once at the numerical boundary. Do not
      * repeat shape resolution, allocation or synchronization while observing. */
-    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_K_COOPERATIVE||
+    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_K_CU_MODE||
        !(o->allowed_routes[index]&(UINT64_C(1)<<route))){o->failed=true;return;}
     lie_kernel_plan_entry *entry=&o->plan.entries[index];
     if(r->storage_type!=o->device_type[index]||r->k!=entry->k||r->m!=entry->m||
@@ -119,7 +120,7 @@ void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
        (!hc_down_binding(entry,r->storage_type)||!r->prefill||r->rows!=2048)){
         o->failed=true;return;
     }
-    if(route==LIE_QWEN_DENSE_Q8_K_COOPERATIVE&&
+    if((route==LIE_QWEN_DENSE_Q8_K_COOPERATIVE||route==LIE_QWEN_DENSE_Q8_K_CU_MODE)&&
        (!q8_input_binding(entry,r->storage_type)||r->prefill||r->rows!=1)){
         o->failed=true;return;
     }

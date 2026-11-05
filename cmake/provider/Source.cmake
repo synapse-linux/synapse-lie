@@ -352,6 +352,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # Actual stacked-input session semantics; numerical candidate remains
       # separately compiled and opt-in until original-model qualification.
       list(APPEND manifests qwen-q8-k-cooperative-candidate-edits.json)
+      list(APPEND manifests qwen-q8-cu-mode-owned-edits.json)
       if(LIE_QWEN_MTP_NATIVE_CANDIDATE)
         list(APPEND manifests qwen-q8-k-cooperative-native-signature-edits.json)
       else()

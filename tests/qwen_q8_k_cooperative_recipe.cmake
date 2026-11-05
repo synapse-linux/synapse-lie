@@ -20,6 +20,9 @@ string(JSON declaration GET "${changed}" "${header}")
 foreach(fragment
     "lie_qwen_vector_k_cooperative_eligible(&request, ordinary_decode)"
     "lie_hip_qwen_q8_vector_k_cooperative(w.data, q.data, out, &request, stream_)"
+    "lie_hip_qwen_q8_vector_k_cooperative_automatic(w.data, q.data, out, &request, stream_)"
+    "LIE_QWEN_Q8_CU_MODE_ENABLED"
+    "LIE_QWEN_DENSE_Q8_K_CU_MODE"
     "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC"
     "LIE_QWEN_Q8_K_COOPERATIVE_ENABLED"
     "std::getenv(\"LIE_DIAG_Q8_K_COOPERATIVE\")"

@@ -619,6 +619,8 @@ if(LIE_QWEN_HC_MIX_PARALLEL_DIAGNOSTIC)
 endif()
 include("${LIE_ROOT}/cmake/qwen-attention-tagged-model.cmake")
 lie_qwen_attention_tagged_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")
+include("${LIE_ROOT}/cmake/qwen-q8-cu-mode.cmake")
+lie_qwen_q8_cu_mode_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")
 if(LIE_QWEN_ATTENTION_WAVE_STAGING_MODEL_DIAGNOSTIC)
   include("${LIE_ROOT}/cmake/qwen-attention-wave-model.cmake")
   lie_qwen_attention_wave_model_check("${LIE_QWEN_Q2_OPTIMIZED}"

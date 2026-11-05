@@ -1144,6 +1144,17 @@ if(BUILD_TESTING)
   add_executable(test-qwen-vector tests/test_qwen_vector.c)
   target_link_libraries(test-qwen-vector PRIVATE lie_qwen_matrix)
   add_test(NAME qwen-q8-vector-policy COMMAND test-qwen-vector)
+  add_executable(test-qwen-q8-cu-automatic tests/test_qwen_q8_cu_automatic.c
+    src/models/qwen_q8_cu_submit.c)
+  target_compile_definitions(test-qwen-q8-cu-automatic PRIVATE LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1)
+  target_compile_options(test-qwen-q8-cu-automatic PRIVATE -UNDEBUG)
+  target_include_directories(test-qwen-q8-cu-automatic PRIVATE tools/qualification)
+  target_link_libraries(test-qwen-q8-cu-automatic PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-q8-cu-automatic COMMAND test-qwen-q8-cu-automatic)
+  add_test(NAME qwen-q8-cu-sticky-residency COMMAND test-qwen-q8-cu-automatic failed-residency)
+  add_test(NAME qwen-q8-cu-automatic-policy COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_cu_default.cmake)
   add_executable(test-qwen-q8-fixed6144 tests/test_qwen_q8_fixed6144.cpp)
   target_compile_features(test-qwen-q8-fixed6144 PRIVATE cxx_std_20)
   target_compile_definitions(test-qwen-q8-fixed6144 PRIVATE LIE_QWEN_Q8_FIXED6144_DIAGNOSTIC=1)

@@ -39,5 +39,19 @@
     "both_actual_profiles_passed": true,
     "whole_model_performance_pending": true,
     "normal_default_changed": false
+  },
+  "normal_delivery_preparation": {
+    "record": "docs/development/validation/qwen-q8-cu-normal-preparation-r751-2026-11-05.json",
+    "sha256": "fc2c7ad3af1051b21cba918a8df434063c929fe42d12155ab8b2028de24720d3",
+    "source": "src/models/qwen_q8_cu_submit.c",
+    "shared_bench_server_provider": true,
+    "normal_automatic_source": true,
+    "no_runtime_selector": true,
+    "actual_host_tests_passed": true,
+    "CMake_policy_test_executed": false,
+    "HIP_build_verified": false,
+    "actual_normal_clients_linked": false,
+    "actual_normal_model_qualified": false,
+    "default_artifact_changed": false
   }
 }

@@ -107,6 +107,13 @@
       SSM CU-mode GPU/timing gate closed as negative;candidateOFF,no model retry.
       Q8 positive remains retained;normal automatic delivery stays open.
       [Actual SSM GPU result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md).
+      R751 normal delivery source is now explicit through one C17 owner;
+      no user switch/linker wrapper. Actual16normal/sanitizer entry runs with
+      eight threads andtwo complete matrix/observer runs pass;CU route distinct.
+      Both caller edits reverse exactly over hash-bound R718;four refusals pass.
+      Actual canonical CMake/HIP/host-key/three-client link andnormal256K model
+      qualification remain open;R718 remains selected. No new GPU window yet.
+      [Normal-delivery checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-PREPARATION-R751.md).
       [Actual model tests and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md).
       [Complete CU result andremaining checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md).
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).

@@ -189,7 +189,8 @@ static int hc_down_observation(void) {
     return 0;
 }
 static int q8_input_observation(void) {
-    for(unsigned i=0;i<2;++i){
+    for(unsigned i=0;i<2;++i)for(unsigned variant=0;variant<2;++variant){
+      const lie_qwen_dense_route route=variant?LIE_QWEN_DENSE_Q8_K_CU_MODE:LIE_QWEN_DENSE_Q8_K_COOPERATIVE;
       lie_qwen_matrix_observer o;lie_error error={0};uint16_t index[2];
       const char *role=i?"attn.qkv.stack":"ssm.input.stack";
       uint32_t m=i?13312:16384;
@@ -197,22 +198,22 @@ static int q8_input_observation(void) {
       CHECK(lie_qwen_matrix_observer_bind(&o,role,8,8,2560,m,index,&error)==LIE_OK);
       const lie_qwen_matrix_observer prepared=o;
       lie_qwen_dense_request r={8,2560,m,1,false,4096};
-      lie_qwen_matrix_observer_record(&o,index[1],&r,LIE_QWEN_DENSE_Q8_K_COOPERATIVE);
+      lie_qwen_matrix_observer_record(&o,index[1],&r,route);
       CHECK(!o.failed&&o.plan.entries[index[1]].dispatch_count==1);
       CHECK(o.plan.entries[index[1]].observed_route_mask==
-            (UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_COOPERATIVE));
+            (UINT64_C(1)<<route));
       o=prepared;
-      lie_qwen_matrix_observer_record(&o,index[0],&r,LIE_QWEN_DENSE_Q8_K_COOPERATIVE);
+      lie_qwen_matrix_observer_record(&o,index[0],&r,route);
       CHECK(o.failed); /* Semantic prefill catalog must reject it. */
       o=prepared;r.prefill=true;
-      lie_qwen_matrix_observer_record(&o,index[1],&r,LIE_QWEN_DENSE_Q8_K_COOPERATIVE);
+      lie_qwen_matrix_observer_record(&o,index[1],&r,route);
       CHECK(o.failed);
       o=prepared;r.prefill=false;r.rows=2;
-      lie_qwen_matrix_observer_record(&o,index[1],&r,LIE_QWEN_DENSE_Q8_K_COOPERATIVE);
+      lie_qwen_matrix_observer_record(&o,index[1],&r,route);
       CHECK(o.failed);
       lie_qwen_matrix_observer_init(&o,4096);r.rows=1;
       CHECK(lie_qwen_matrix_observer_bind(&o,"wrong.role",8,8,2560,m,index,&error)==LIE_OK);
-      lie_qwen_matrix_observer_record(&o,index[1],&r,LIE_QWEN_DENSE_Q8_K_COOPERATIVE);
+      lie_qwen_matrix_observer_record(&o,index[1],&r,route);
       CHECK(o.failed); /* A matching shape alone is insufficient. */
     }
     return 0;

@@ -27,7 +27,7 @@
     "qualified_saved_result": "evidence/q2-ar-prefill-recovery-20261019/r750-ssm-cu-mode-component/result.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "SSM CU-mode full GPU/timing gate closed negative;do not repeat unchanged. Retain R746 small positive and deliver Q8 CU through normal shared core/bench/server with correct unsupported fallback and sticky errors. MTP optimization paused.",
+  "next": "R751 normal Q8 CU source and real C17 host gates complete. Next canonical CMake/host-key/HIP build and bench/server/captured link qualification, then actual normal2K..256K corpus-walk. R746 positive retained;R750 SSM CU negative OFF. MTP optimization paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3224,7 +3224,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "SSM CU-mode full GPU/timing gate closed negative;do not repeat unchanged. Retain R746 small positive and deliver Q8 CU through normal shared core/bench/server with correct unsupported fallback and sticky errors. MTP optimization paused.",
+  "next_action": "R751 normal Q8 CU source and real C17 host gates complete. Next canonical CMake/host-key/HIP build and bench/server/captured link qualification, then actual normal2K..256K corpus-walk. R746 positive retained;R750 SSM CU negative OFF. MTP optimization paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -36668,5 +36668,14 @@
     "future_grant": false,
     "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md",
     "record": "docs/development/validation/qwen-ssm-cu-mode-component-r750-2026-11-05.json"
+  },
+  "latest_normal_delivery_preparation": {
+    "record": "docs/development/validation/qwen-q8-cu-normal-preparation-r751-2026-11-05.json",
+    "passed": true,
+    "host_tests_passed": true,
+    "actual_HIP_build": false,
+    "normal_clients_linked": false,
+    "normal_artifact_model_tested": false,
+    "selected_normal_unchanged": "R718"
   }
 }

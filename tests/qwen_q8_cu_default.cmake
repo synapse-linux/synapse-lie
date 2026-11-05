@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+include("${REPOSITORY}/cmake/qwen-q8-cu-mode.cmake")
+function(check expected optimized architecture)
+  lie_qwen_q8_cu_mode_default(actual "${optimized}" "${architecture}")
+  if(NOT actual STREQUAL expected)
+    message(FATAL_ERROR "Unexpected automatic Q8 CU-mode policy")
+  endif()
+endfunction()
+check(ON ON gfx1151)
+check(OFF OFF gfx1151)
+foreach(architecture IN ITEMS gfx1100 gfx1150 gfx1030 "gfx1151;gfx1100" "")
+  check(OFF ON "${architecture}")
+endforeach()
+foreach(diagnostic IN ITEMS LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC
+    LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC
+    LIE_QWEN_SSM_GROUP8_MODEL_SCREEN LIE_QWEN_OUTPUT_COMPLETE_TILE_MODEL_SCREEN)
+  set(${diagnostic} ON)
+  check(OFF ON gfx1151)
+  set(${diagnostic} OFF)
+  check(ON ON gfx1151)
+endforeach()
+message(STATUS "Automatic Q8 CU-mode architecture/profile isolation PASS; NOT-INFERENCE")

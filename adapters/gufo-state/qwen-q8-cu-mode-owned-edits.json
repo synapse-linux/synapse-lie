@@ -1,0 +1,17 @@
+{
+  "license": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Automatic qualified CU leaf through the shared C17 Q8 owner; existing ordinary/non-MTP semantics and native fallback remain. Distinct observed route, no runtime switch.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        ? lie_hip_qwen_q8_vector_k_cooperative(w.data, q.data, out, &request, stream_)",
+      "new": "#if defined(LIE_QWEN_Q8_CU_MODE_ENABLED) && LIE_QWEN_Q8_CU_MODE_ENABLED\n        ? lie_hip_qwen_q8_vector_k_cooperative_automatic(w.data, q.data, out, &request, stream_)\n#else\n        ? lie_hip_qwen_q8_vector_k_cooperative(w.data, q.data, out, &request, stream_)\n#endif"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        k_cooperative ? LIE_QWEN_DENSE_Q8_K_COOPERATIVE : LIE_QWEN_DENSE_Q8_VEC);",
+      "new": "#if defined(LIE_QWEN_Q8_CU_MODE_ENABLED) && LIE_QWEN_Q8_CU_MODE_ENABLED\n        k_cooperative ? LIE_QWEN_DENSE_Q8_K_CU_MODE : LIE_QWEN_DENSE_Q8_VEC);\n#else\n        k_cooperative ? LIE_QWEN_DENSE_Q8_K_COOPERATIVE : LIE_QWEN_DENSE_Q8_VEC);\n#endif"
+    }
+  ]
+}

@@ -1,3 +1,17 @@
+## 2026-11-05 — R751 normal Q8 CU delivery source and actual C17 tests
+
+Normal provider source now calls one automatic C17 owner explicitly,without a
+runtime switch or linker wrapper. Existing ordinary/non-MTP session and shape
+gates remain;unsupported requests retain native behavior. Once/error/borrowed
+arguments pass16actual C17 process runs with eight threads,normal+sanitizers;
+full matrix/observer tests pass in both modes. Distinct CU observed route added.
+Two caller edits reverse exactly over hash-bound R718 source;four corruptions
+rejected. Local CPU79.875C/98C,GPUmasked,no remote work. Canonical CMake/HIP/key
+composition,three normal client links and normal256K model gate remain open.
+R718 selected,R746positive retained,R750SSMnegativeOFF,MTPpaused.
+
+[Source boundary, tests and remaining checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-PREPARATION-R751.md).
+
 ## 2026-11-05 — R748/R749 build and R750 actual SSM GPU test complete
 
 The complete SSM CU-mode operator is exact on22full-array pairs/44FP64

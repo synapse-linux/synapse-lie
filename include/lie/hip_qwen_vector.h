@@ -40,6 +40,10 @@ int lie_hip_qwen_q8_vector_fixed_k(const void *weights,const void *input,
     (defined(LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC) && LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC)
 int lie_hip_qwen_q8_vector_k_cooperative(const void *weights,const void *input,
     float *output,const lie_qwen_dense_request *,void *stream);
+/* Normal qualified CU delivery. The shared semantic caller still excludes
+ * MTP, prefill and multiple rows; unsupported shapes retain the native entry. */
+int lie_hip_qwen_q8_vector_k_cooperative_automatic(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,void *stream);
 #endif
 /* Diagnostic8-row group, same borrowed spans/status. shared=false is its
  * geometry-matched global-input control; shared=true stages exact input bits. */

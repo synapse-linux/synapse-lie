@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "CPU_source_only": true,
+  "actual_CMake_recipe_executed": false,
+  "source_edits": 2,
+  "refused_source_mutations": 4,
+  "reverse_projection_exact": true,
+  "parent_source_sha256": "0fd8298010aa42ec0fa442175fee30dff493d26f21658d70f2a4863c85f95ff6",
+  "candidate_source_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+  "manifest_sha256": "cb4d88b387a50de9a983e98330ee16d325c89f31fe5a6d2c908b4c094072a770",
+  "ordinary_non_MTP_gates_preserved": 2,
+  "shared_C17_call_explicit": true,
+  "distinct_observed_route": true,
+  "original_numeric_source_unchanged": true,
+  "HIP_compiled": false,
+  "GPU_tested": false,
+  "normal_model_gate_passed": false,
+  "future_grant": false
+}

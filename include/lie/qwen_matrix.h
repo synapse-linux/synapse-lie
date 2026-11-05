@@ -36,7 +36,8 @@ typedef enum {
     LIE_QWEN_DENSE_BF16_BLASLT,
     LIE_QWEN_DENSE_Q8_PLANAR,
     LIE_QWEN_DENSE_HC_DOWN_SILU_HALF,
-    LIE_QWEN_DENSE_Q8_K_COOPERATIVE
+    LIE_QWEN_DENSE_Q8_K_COOPERATIVE,
+    LIE_QWEN_DENSE_Q8_K_CU_MODE
 } lie_qwen_dense_route;
 typedef struct {
     uint32_t storage_type, k, m, rows;
