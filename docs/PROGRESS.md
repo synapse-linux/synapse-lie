@@ -3,17 +3,20 @@
 The normal R654 versus automatic R718 full256K C1AR comparison is admitted
 under plan8930a6e0. Both256K diagnostic commands and independent case reviews
 exit0: actual372early+1152late tagged calls,12native dense calls,exact loaded
-modules and unchanged unrelated geometry. Same keeper/KFD identities live;
-2/8commands complete at the saved observation. Full warmups/ABBA/final PP/TG
-remain pending;no warmup/profile rate is a throughput claim. R719's control
+modules and unchanged unrelated geometry. At the saved08:58:42UTC checkpoint,
+6/8commands pass:both profiles,both full warmups and first measured pair.
+Same keeper identity and owned KFD client live;candidate-b/control-b/final
+PP/TG remain pending. No warmup/profile rate is a throughput claim. R719's control
 model completed,but its post-main capture failed from a missing expected role
 file;30hashes and independent release pass while the workload stays failed.
 R720 corrects only that role mapping,not either binary or numerical algorithm.
 
 HC-up independently adds seven passing full saved-reviewer CPU tests and
 re-executes all15 reader tests with existing Python/NumPy,no installation.
-Complete synthetic arrays/events are checker evidence,not GPU qualification;
-frozen CLI/lifecycle and actual operator GPU work remain open. NormalR654
+Complete synthetic arrays/events are checker evidence,not GPU qualification.
+R721 staged reviewer CLI/owned-lifecycle CPU checks now pass68method and28
+fresh-state refusals,including actual child exit7 and timeout124 preservation.
+No R721 GPU scope admitted;actual operator GPU work remains open. NormalR654
 selected,MTP optimization paused;no second GPU window.
 [Current actual-test checkpoint](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md).
 

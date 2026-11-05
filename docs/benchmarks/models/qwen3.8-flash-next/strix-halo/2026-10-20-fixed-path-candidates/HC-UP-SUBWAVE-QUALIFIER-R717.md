@@ -13,7 +13,8 @@ and a full-module one-bit change are discriminated. All15 reader tests also
 pass again with the existing Python3.14/NumPy2.4.6 package cache;no dependency
 installation occurs. The earlier missing-NumPy import failure is retained.
 These CPU-generated arrays and synthetic times are not GPU execution or speed
-evidence. The frozen CLI/owned-lifecycle gates and actual GPU run remain open.
+evidence. R721 subsequently closes the staged-reviewer CLI/owned-lifecycle
+CPU checks described below;the actual GPU run remains open.
 
 The GPU-masked configure,host build and build-info commands exit0. The fixture
 imports the unchanged selected native HC-up object and R716 private object;
@@ -27,8 +28,7 @@ zero corruption,shared wrong outputs,invalid headers,truncation,nonfinite data,
 19 graph defects,8 timing defects and9 loaded-image defects are rejected.
 These generated CPU arrays discriminate the checker;they do not qualify the
 GPU numerical objects. R716 separately retains four CPU/sanitizer schedule and
-actual-object entry CTests. The full frozen-reviewer entry/lifecycle gates are
-still to be qualified before GPU admission.
+actual-object entry CTests.
 
 The prepared GPU fixture covers23 eager/changed-graph cases at payload origins
 4,16,128,all optional injection/witness combinations,extreme finite half values,
@@ -47,8 +47,17 @@ timing protocol have not yet run on the GPU. Timing copies,archive writes and
 CPU oracles remain outside GPU events. Component latency cannot establish a
 model throughput gain,physical bandwidth ceiling or task quality.
 
-Remaining:qualify the frozen reviewer/owned lifecycle,freeze a fresh bounded
-scope against the latest released registry state,then actual GPU numerical/
+R721 exercises the actual staged reviewer CLI on the complete CPU-generated
+archive,with the actual pinned native/private images. All68 method refusals
+and28 fresh-state refusals pass. Tests preserve actual child exit7 and owned
+timeout124,and refuse invalid plan hashes,missing images,changed SDK files,
+malformed stage frames and an incomplete predecessor before network access.
+The fresh-state checker also re-verifies all147 artifacts of the closed R715
+reference. These are CPU checks;no R721 stage,admission or GPU measurement has
+occurred. The existing R720 model window must release first.
+
+Remaining:freeze a fresh bounded scope against the latest released registry
+state,then actual GPU numerical/
 graph/image/operator testing. Only supported GPU evidence warrants a shared
 C17 ordinary-AR model caller and the canonical PP2048/TG128 model comparison.
 There is no remote stage,job,waiter,reservation or future grant from this

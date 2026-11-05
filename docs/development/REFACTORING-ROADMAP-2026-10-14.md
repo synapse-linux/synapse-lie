@@ -17,14 +17,16 @@
       R718: 19 focused CPU/sanitizer CTests pass and match current sources.
       Public bench/server/captured build and complete image audit now pass;
       1,246 collected hashes/external retirement pass. Actual default GPU
-      launch now passes both R720256K profile/case gates;full warmups/ABBA
-      and final model PP/TG remain open. R719 failure remains retained.
+      launch now passes both R720256K profile/case gates. At the saved Nov5
+      checkpoint6/8commands pass:profiles,warmups and first measured pair.
+      Second pair and final model PP/TG remain open;R719 failure stays failed.
 - [x] R716 distinct HC-up subwave scheduling,exact selected native object,
       C17 span/entry owner,four CPU/sanitizer CTests and static image/ISA gate.
 - [ ] Complete HC-up GPU numerics,changed-input graphs,full loaded images and
       operator timing. R717's compiled fixture and tested saved-array reader
-      are preparation only. Seven full-reviewer CPU tests now pass too;frozen
-      CLI/lifecycle and actual GPU evidence are still required for model delivery.
+      are preparation only. Seven full-reviewer CPU tests pass;R721 staged CLI/
+      lifecycle tests now pass68method/28fresh-state refusals. Actual GPU
+      arrays/timings still required;no overlapping GPU scope or model claim.
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged
 negative retry. Broader2300PP/37ordinaryAR remains open;MTP work stays paused.

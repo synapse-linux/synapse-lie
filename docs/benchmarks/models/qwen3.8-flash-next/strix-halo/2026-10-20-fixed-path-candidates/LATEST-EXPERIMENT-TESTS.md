@@ -4,11 +4,14 @@
 ## Current GPU/model test: R720 normal automatic delivery
 
 [R720 full256K comparison](ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md)
-is admitted and live at its saved checkpoint. Both control and automatic
-candidate256K profiles and independent case reviews pass: **2/8 commands**,
-actual372early+1152late tagged calls in the candidate,complete loaded modules
-and unchanged unrelated geometry. Full warmups,ABBA and final PP/TG are pending;
-normalR654 remains selected. The earlier R719 capture failure stays failed.
+is admitted and live at the saved 2026-11-05T08:58:42Z checkpoint: **6/8
+commands pass**, including both 256K profiles, both complete warmups and the
+first measured control/candidate pair. Every completed case's independent
+review exits0. Candidate-b is running; control-b and final review/publication
+remain pending. Actual372early+1152late tagged calls,complete loaded modules,
+unchanged unrelated geometry and the signed diagnostic ledger also pass.
+No partial PP/TG is published; normalR654 remains selected. The earlier R719
+capture failure stays failed.
 
 ## Latest unmeasured work: R716/R717 and R718
 
@@ -58,7 +61,7 @@ the following actual evidence:
 | Experiment | Completed tests | Still missing |
 |---|---|---|
 | [R718 automatic attention delivery](ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md) | 19 focused normal/sanitizer CTests; actual bench/server/captured builds and independent audit pass; 38 images each with all37 native images preserved; 1,246 collected hashes and external retirement pass. | R720 profiles now verify actual automatic GPU launch;complete unprofiled original-model PP/TG remains pending. No new throughput result exists. |
-| [R716](HC-UP-SUBWAVE-PREPARATION-R716.md) / [R717 HC-up fixture](HC-UP-SUBWAVE-QUALIFIER-R717.md) | Four normal/sanitizer schedule/entry CTests;16 intercepted calls/54 rejected bindings per mode. Fixture build/build-info,15 independent-reader tests,both complete embedded images/four functions and seven complete-reviewer CPU tests pass. | Frozen CLI/lifecycle gate and actual GPU arrays/graphs/images/operator timings;model PP/TG if supported. No GPU speed result exists yet. |
+| [R716](HC-UP-SUBWAVE-PREPARATION-R716.md) / [R717 HC-up fixture](HC-UP-SUBWAVE-QUALIFIER-R717.md) | Four normal/sanitizer schedule/entry CTests;16 intercepted calls/54 rejected bindings per mode. Fixture build/build-info,15 independent-reader tests,both complete embedded images/four functions and seven complete-reviewer CPU tests pass. R721 now tests the actual staged reviewer CLI and owned child-exit/timeout handling:68 method and28 fresh-state refusals pass. | Actual GPU arrays/graphs/images/operator timings;model PP/TG if supported. R721 is not admitted and waits for R720 release;CPU-generated fixtures are not GPU evidence. |
 | R715 compact-tag attention in the original model | Both 256K diagnostic commands,both full warmups,all four measured walks,review/hash/replay/external retirement and publication verification pass. **8/8 commands complete.** | Automatic normal-source/artifact delivery qualification. The model comparison and PP/TG report are complete. |
 | R713 compact-tag attention operator | GPU numerics, all 23 full arrays, graphs/images, 96 timing samples, independent replay and external retirement pass. | Its component timings are not a model PP/TG result; that follow-up is R715. |
 
@@ -76,8 +79,9 @@ explicitly open;normalR654 unchanged,R715 is now closed as reported above.
 [R717 fixture and independent-reader preparation](HC-UP-SUBWAVE-QUALIFIER-R717.md)
 adds15 passing CPU reader tests,including a complete synthetic263-record
 archive,and verifies both exact embedded native/private images/four functions.
-Those synthetic arrays do not qualify the GPU objects;actual numerics/timing
-and frozen reviewer/lifecycle qualification remain open.
+Those synthetic arrays do not qualify the GPU objects. R721's actual staged
+reviewer CLI,68 method refusals and28 fresh-state refusals now pass on CPU;
+actual GPU numerics/timing remain open until the current R720 scope releases.
 
 [R715 frozen full256K scope](ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md)
 is now closed. The complete result above uses the same R714 binary,canonical

@@ -1,12 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R720: automatic normal-attention model test is running
 
-At the saved checkpoint 2026-11-05T07:56:35.512593+00:00,both complete256K diagnostic
-commands and their independent case reviews exit0. The same supervisor and
-its current owned KFD process are live. The actual normal R718 candidate's
-native/tagged module bytes and372early+1152late sparse attention calls pass;
-all12dense calls remain native. This is actual default-path GPU/model
-execution,not an unprofiled throughput result. **2/8 commands complete.**
+At the saved checkpoint 2026-11-05T08:58:42.247947+00:00,**6/8 commands pass**:
+both complete256K diagnostic commands,both complete128-frontier warmups and
+the first measured control/candidate pair. Every completed case's independent
+review exits0. The same supervisor250050/start126611805 and current owned KFD
+client250944/group250943/start127004510 are live;candidate-b is running.
+The actual normal R718 candidate's native/tagged module bytes and372early+
+1152late sparse attention calls pass;all12dense calls remain native. A separate
+read-only comparison of the two completed diagnostic reviews verifies equal
+normalized prefill counts,unrelated geometry,ordinary-decode counts and exact
+signed-ledger closure. This is actual default-path GPU/model execution,not a
+completed unprofiled throughput result.
 
 Run `lie-q2-attention-tagged-normal-model256k-20261105-r720`,plan
 `8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee`.
@@ -33,7 +38,7 @@ owned retirement/strong closure,release,external scans and exact CPU replay
 remain required. No model hash/conversion,installation,tuning,cleanup,
 deployment or future grant. NormalR654 selected until final qualification.
 
-The remaining two warmups,four measured walks and final review/publication
-are pending at this checkpoint. **No R720 PP/TG gain is published yet.**
+Candidate-b,control-b and final review/publication are pending at this
+checkpoint. **No R720 PP/TG gain is published yet.**
 MTP optimization remains paused. HC-up CPU review work does not create a
 second GPU window.

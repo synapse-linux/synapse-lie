@@ -4,9 +4,10 @@
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
 [R720 actual normal-artifact model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md)
-is running: both256K profiles pass,including automatic tagged GPU dispatch;
-2/8 commands complete at the saved checkpoint. Full warmups/ABBA and new PP/TG
-remain pending. R719 capture failure is preserved;normalR654 still selected.
+is running:6/8commands pass at the saved Nov5 checkpoint,both256K profiles,
+both full warmups and first measured control/candidate pair. Automatic tagged
+GPU dispatch and each completed case review pass. Candidate-b/control-b and
+final PP/TG remain pending. R719 capture failure is preserved;normalR654 still selected.
 
 **Latest preparation is not benchmarked:** R716/R717 HC-up has no GPU timings;
 [R718 automatic attention delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md)
@@ -27,6 +28,8 @@ entry interception;GPU numerics and timing remain untested. It does not alter R7
 [R717 compiled GPU fixture and independent reader](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-QUALIFIER-R717.md)
 adds15 passing CPU reader tests,seven full-reviewer CPU tests and exact
 embedded native/private images. Synthetic arrays are not GPU/performance evidence.
+R721 adds68 passing staged-CLI/lifecycle method refusals and28 fresh-state
+refusals on CPU;no new HC-up GPU scope is admitted while R720 runs.
 
 [R715 frozen admission and earlier live checkpoint](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
 both masked preflights and both256K model diagnostic/case reviews exit0;

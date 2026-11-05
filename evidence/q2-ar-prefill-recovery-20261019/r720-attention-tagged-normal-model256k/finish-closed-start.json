@@ -1,0 +1,16 @@
+{
+  "plan_sha256": "8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee",
+  "source_sha256": {
+    "collect-closed.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+    "replay-closed.py": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+    "analyze-normal.py": "a7d4e54f0873569c51efa93066642d3d5b94607a210b1af403c93274c6953d22",
+    "per-call-attribution.py": "7fae8e4aabbc74d10b0adcd86d9cf8fbf8906d0ecda8efa4c0418f407ae38c24",
+    "publish-normal.py": "2c0f4dafbb3f3ef8385f09018b95b764f3933544a35da26f782b3680d7e0fc3e",
+    "verify-normal.py": "cb919958a9ced7735e88ff2f3356a219162ef78a6f850f4b82606e894400f78b",
+    "drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "thermal-run.py": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670"
+  },
+  "GPU_used": false,
+  "new_admission": false,
+  "artifact_promotion": false
+}
