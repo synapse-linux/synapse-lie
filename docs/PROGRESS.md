@@ -1,3 +1,18 @@
+## 2026-11-05 — R736 Q8 host contracts pass; GPU gates explicitly untested
+
+The private two-row/one-wave original-Q8 K2560 mapping passes strict C17/C++20
+compilation,640 C17 coordinates,5120 unique weight positions,two exact symbolic
+reduction graphs,8192 synthetic FP32 bit comparisons,42 pre-enqueue refusals,
+actual shared-entry recordings and source-anchor negative controls. Exact
+sanitizer binaries pass ASan/UBSan/LSan outside sandbox ptrace;the initial
+LSan ptrace failure remains retained. No numerical recompilation or disabled
+leak detection. This is host evidence only:HIP compile/ISA,GPU numerics/graphs,
+operator timings and original-model performance remain NOT RUN. No normal
+selector changed;R718 remains selected,MTP paused,R735 latest completed GPU
+model/release. README,benchmark entry and latest-test index now expose both
+completed measurements and these open gates directly.
+[Test details and checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
+
 ## 2026-11-05 — R735 full-model gate complete; chunk specialization stays OFF
 
 All8 original-Q2 C1AR/noMTP PP2048/chunk2048/TG128 commands through256K,

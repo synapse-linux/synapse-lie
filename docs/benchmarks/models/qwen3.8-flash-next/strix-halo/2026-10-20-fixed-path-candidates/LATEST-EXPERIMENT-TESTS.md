@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R736 new Q8 prototype: host tests complete; GPU tests NOT RUN
+
+The proposed two-row/one-wave Q8 mapping is private and unregistered. Actual
+C17/C++20 compilation,640 C17 coordinates,5120 covered weight positions,
+two exact symbolic reduction trees,8192 bit-exact synthetic FP32 reductions,
+42 invalid-view/phase refusals and the actual enqueue-body recorder pass.
+The source composer refuses eight changed anchors and one changed rounding
+helper. ASan/UBSan/LSan pass on the exact compiled binaries outside sandbox
+ptrace;the original LSan ptrace failure is retained. These are host fixtures,
+not GPU operator correctness, original-weight inference or performance tests.
+
+| Required gate | Status |
+|---|---|
+| C17/C++20 host/source/entry tests and sanitizers | Executed,pass |
+| HIP compilation and actual ISA/resources/ABI | **NOT RUN** |
+| GPU full outputs,FP64 oracle,changed-input graphs and loaded-image proof | **NOT RUN** |
+| Per-shape operator AB/BA timings | **NOT RUN** |
+| Shared-core original-model PP2048/TG128 comparison | **NOT RUN** |
+
+[R736 test details and reproducible logs](Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
+Latest completed model throughput remains R735 below;normalR718 is unchanged.
+
 ## R735 complete — original-model test, exact replay and release pass
 
 **All eight original-model commands,final review,147 artifact hashes,exact saved

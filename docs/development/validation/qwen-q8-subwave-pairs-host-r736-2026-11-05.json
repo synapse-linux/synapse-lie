@@ -1,0 +1,15 @@
+{
+  "schema": "lie.qualification.v1",
+  "experiment": "R736",
+  "scope": "CPU-only private Q8 subwave-pair preparation; no HIP/GPU/model qualification",
+  "passed": true,
+  "state": "HOST_CONTRACTS_PASSED_GPU_UNVERIFIED",
+  "verification": "evidence/q2-ar-prefill-recovery-20261019/r736-q8-subwave-pairs-preparation/host-verification.json",
+  "verification_sha256": "b307c7148c734abe44af0ca48c3ce75d1ad6157b4b106b90e8ed7778a0927380",
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "GPU_numerics_verified": false,
+  "performance_measured": false,
+  "default_changed": false,
+  "future_grant": false
+}

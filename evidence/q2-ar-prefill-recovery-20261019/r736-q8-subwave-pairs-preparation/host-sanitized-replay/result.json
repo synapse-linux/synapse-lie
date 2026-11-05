@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "steps": [
+    {
+      "binary": "build/q8-subwave-pairs-host-r736-sanitized/map-c17",
+      "sha256": "4bfdce33799676d685adbf914a8177171e4aec83c3f77deeb65bdcd459571f75",
+      "exit_code": 0
+    },
+    {
+      "binary": "build/q8-subwave-pairs-host-r736-sanitized/mapping-and-entry-cxx20",
+      "sha256": "c031c66b64a298f0bf60ed8dd87dcc6fabfdcaecac5797c145d9bbc6bfb1997f",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r736-q8-subwave-pairs-preparation/run-host-checks.py": "55598cb532e7562874b7e68aa653e5e66ddc529d36241c14f010222ee0eaf688",
+    "include/lie/qwen_vector.h": "c2b8ce0aa8690c4f6b6854d1e929b8b6e35bc96ec5069e331deaa9dbc0ea0afd",
+    "kernels/hip/qwen_flash/q8_ahead_body.inc": "8fc0ac3d4844e826c61bfd13533459f528fddecedd9fb219815f4ea2464331ad",
+    "kernels/hip/qwen_flash/q8_native_math.hpp": "21d7bf1fe1eee0855fc85259a59515292d3249a4736f0ccd99c8e3db527e7f52",
+    "kernels/hip/qwen_flash/vector.hip": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "tools/qualification/q8-subwave-pairs-binding.h": "41692b7962f4878fa181bb9166e49ba2dc1259c118f3124c65e04dd023dbf368",
+    "tools/qualification/q8-subwave-pairs-compose.py": "9225582f65448f4fa20c2e5456d9bd098e88b3369add7597df58a7f55bfe0368",
+    "tools/qualification/q8-subwave-pairs-entry.inc": "26a81ab95b82920320ad1ca9de4ebef583706d0b3200369eba4d1f4cebd2bc8d",
+    "tools/qualification/q8-subwave-pairs-map.h": "f2ba4d6a6fb48a0c319e82d984c10436649df52dc8bfde8f2c836bbeb6cda17f",
+    "tools/qualification/q8-subwave-pairs-probe.hip": "698dc69678867f734a6c76e7cfe97044a52aacbdbdb1bae2e2ee0b5f2a21ff92",
+    "tools/qualification/test-q8-subwave-pairs-compose.py": "7e48a63cac2df005cdb685baa71f6344e4f73061c85a0cebb56cfffacbb43c64",
+    "tools/qualification/test-q8-subwave-pairs-map.c": "2c9ca3ca7e5eb69f9ef39ca6484f6d25eada10165433499cce1c2400619bb1ff",
+    "tools/qualification/test-q8-subwave-pairs.cpp": "f9e7c7f86210eab8310c2ef1f3a34acf6be426de1faa1b554465dfe62d1f19b1"
+  },
+  "original_sandbox_failure_retained": true,
+  "numerical_recompilation": false,
+  "ASan": true,
+  "UBSan": true,
+  "LSan": true,
+  "leak_detection_disabled": false,
+  "CPU_only": true,
+  "GPU_used": false,
+  "performance_measured": false
+}

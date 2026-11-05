@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-ar-prefill-recovery-20261019/r736-q8-subwave-pairs-preparation/run-host-checks.py",
+    "--mode",
+    "normal",
+    "--output",
+    "evidence/q2-ar-prefill-recovery-20261019/r736-q8-subwave-pairs-preparation/host-normal",
+    "--build",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q8-subwave-pairs-host-r736-normal"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 33.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 33.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 55.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 87.625
+  },
+  "elapsed_s": 1.2141375329956645
+}

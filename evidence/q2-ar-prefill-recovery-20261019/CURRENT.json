@@ -23,7 +23,7 @@
     "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/external-check.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use retained selected R718/R727 cost and actual shape evidence to audit dominant ordinary-AR Q8K2560 delivery/ISA and historical attempts,then choose one distinct lossless axis. No unchanged negative retry,post-hoc context fit,precision change or unmeasured bandwidth ceiling. No successor GPU window is frozen or admitted.",
+  "next": "R736 private ordinary-AR Q8 subwave-pair host contracts and ASan/UBSan/LSan pass. Next gate is a fresh bounded gfx1151 HIP build and actual ISA/resource audit, then full GPU numerics/graphs/operator AB/BA before any shared-core model/default selection. No successor GPU scope is frozen or admitted;R735 remains latest model test/release,normalR718 selected,MTP optimization paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3216,7 +3216,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use retained selected R718/R727 cost and actual shape evidence to audit dominant ordinary-AR Q8K2560 delivery/ISA and historical attempts,then choose one distinct lossless axis. No unchanged negative retry,post-hoc context fit,precision change or unmeasured bandwidth ceiling. No successor GPU window is frozen or admitted.",
+  "next_action": "R736 private ordinary-AR Q8 subwave-pair host contracts and ASan/UBSan/LSan pass. Next gate is a fresh bounded gfx1151 HIP build and actual ISA/resource audit, then full GPU numerics/graphs/operator AB/BA before any shared-core model/default selection. No successor GPU scope is frozen or admitted;R735 remains latest model test/release,normalR718 selected,MTP optimization paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -25897,5 +25897,19 @@
       "fresh_normal256K_curve": false
     },
     "notice": "Stale R649 canonical pointers;superseded by already qualified normalR718/R720 evidence,not by privateR735 timings."
+  },
+  "latest_q8_subwave_preparation": {
+    "label": "R736",
+    "state": "HOST_CONTRACTS_PASSED_GPU_UNVERIFIED",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md",
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r736-q8-subwave-pairs-preparation/host-verification.json",
+    "HIP_compiled": false,
+    "GPU_used": false,
+    "GPU_numerics_verified": false,
+    "operator_performance_measured": false,
+    "model_performance_measured": false,
+    "default_changed": false,
+    "original_sanitizer_sandbox_failure_retained": true,
+    "exact_sanitizer_replay_passed": true
   }
 }

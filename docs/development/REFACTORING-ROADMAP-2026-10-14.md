@@ -58,9 +58,13 @@
       unchanged;original failures and scoped positive cells remain.
       [Complete model result](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md).
 - [ ] Continue existing P01/P05 dominant-cost optimization toward PP2300/AR37;
-      Q8/IQ2/dense families remain open. Next distinct ordinary-AR Q8 source/
-      ISA hypothesis uses the selected R718 cost/shape evidence;no unchanged
-      negative retry or post-hoc context-fitted selector.
+      Q8/IQ2/dense families remain open. R736 implements a distinct ordinary-AR
+      Q8 two-row/one-wave mapping over original bytes/arithmetic. C17/C++20
+      coordinate/reduction/actual-entry/source tests and ASan/UBSan/LSan pass;
+      original LSan sandbox failure retained. HIP/ISA,actual GPU full arrays/
+      graphs/timings and model gates remain **NOT RUN**. No default change,
+      unchanged negative retry or post-hoc context-fitted selector.
+      [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged
 negative retry. Broader2300PP/37ordinaryAR remains open;MTP work stays paused.

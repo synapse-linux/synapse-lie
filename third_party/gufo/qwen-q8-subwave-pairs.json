@@ -1,0 +1,28 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "upstream": "gufo-org/gufo and ggml Q8_0/Q8_1 numerical contract",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "ggml_source_pin": "5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a",
+  "native_wave_helper_pin": "gufo a38917ab common.hpp, via kernels/hip/qwen_flash/q8_native_math.hpp",
+  "source_notice": "third_party/gufo/LICENSE; original copyright and embedded MIT notice in vector_math.hpp retained",
+  "reference_files": [
+    "kernels/hip/qwen_flash/q8_ahead_body.inc",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc",
+    "kernels/hip/qwen_flash/vector.hip",
+    "kernels/hip/qwen_flash/q8_native_math.hpp"
+  ],
+  "candidate_file": "tools/qualification/q8-subwave-pairs-probe.hip",
+  "candidate_function": "mul_mat_vec_q8_subwave_pairs",
+  "adaptation": "Private reversible physical-lane mapping: two rows per wave32, two adjacent original logical lanes per thread. Original stored Q8 bytes, rounded products, ten ordered FMA updates and reduction operand tree retained in source.",
+  "actual_runtime_caller": "Qualification-only shared entry lie_qualify_q8_subwave_pairs; CPU launch recorder exercised. No HIP compilation, GPU execution or model registration yet.",
+  "phase": "ordinary AR singleton K2560/M16384-or13312 only",
+  "model_selector": false,
+  "default_enabled": false,
+  "HIP_compiled": false,
+  "GPU_numerics_verified": false,
+  "operator_performance_measured": false,
+  "model_performance_measured": false,
+  "CPU_qualification": "docs/development/validation/qwen-q8-subwave-pairs-host-r736-2026-11-05.json",
+  "normal_selected": "R718",
+  "MTP_optimization_paused": true
+}
