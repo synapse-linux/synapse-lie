@@ -17,10 +17,11 @@ composition-length/snapshot-path failures remain. No candidate HIP compilation,
 GPU test,timing or normal admission yet. No second remote workload was started.
 [Actual preparation tests and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md).
 
-R746 remains the sole live GPU window. At17:57:12Z both256K profiles and the
-first complete256Kcontrol warmup pass;candidate warmup and measured ABBA remain.
+R746 remains the sole live GPU window. At18:08:32Z both256K profiles and both
+complete256K warmups pass:4/8 commands complete;four measured ABBA walks remain.
 Supervisor260333/start130077534 and observer68901 still refer to that same run.
 NormalR718 selected,MTPpaused;no complete256Kperformance result is claimed.
+[Current test coverage,measured results and missing gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
 ## 2026-11-05 — R746 full-context Q8 CU-mode comparison admitted
 

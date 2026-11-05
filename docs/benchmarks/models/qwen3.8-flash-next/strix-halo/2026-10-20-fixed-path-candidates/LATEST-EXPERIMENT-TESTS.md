@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+Latest verified checkpoint: **2026-11-05 18:08:32 UTC**. A passed source or
+host test does not mean that a candidate has GPU numerical or model timing
+coverage. The newest preparation is still missing those tests.
+
+| Experiment | Tests actually completed | Performance evidence | Still required |
+|---|---|---|---|
+| [R747 SSM CU-mode](SSM-CU-MODE-PREPARATION-R747.md) | Native-image audit,10 source refusals; actual C17/C++20 enqueue tests in normal and ASan/UBSan/LSan modes,456 refusals and16 sticky-error cases per mode | **Not measured**; no candidate HIP compile or GPU execution | HIP/ISA/ABI audit,full GPU outputs/FP64/graphs/images,full-operator timings,then eligible model comparison |
+| [R746 Q8 through256K](Q8-CU-MODE-MODEL256K-R746-PLAN.md) | Both actual masked preflights,both256K profiles and both full256K warmups exit0 with per-case review;4/8 commands complete | **Running**; no final ABBA result yet | Four measured ABBA walks,final review/hash/replay,publication and external retirement |
+| [R745 Q8 through8K](Q8-CU-MODE-MODEL8K-R745.md) | Eight model commands,all reviews,147 hashes,exact CPU replay and two external retirement scans | AR27.7685 to27.7892tok/s,+0.074536%;PP1619.488 to1619.912tok/s,unchanged-path guard | Full256K/default admission,covered by the running R746 scope |
+| [R743 Q8 operator](Q8-CU-MODE-COMPONENT-R743.md) | Actual GPU103 full pairs,76 FP64 witnesses,guards,graphs,loaded images and replay | Latency -0.834707%/-0.684132% for the two reached shapes;all24 measured pairs faster | Operator gate complete;model follow-up is R745/R746 |
+
+R746 is the only active GPU workload. R747 is private and is not selected by
+the normal build. Its preparation must not be counted as a performance test.
+
 ## R746 active: same Q8 CU-mode binary through256K
 
 Both actual masked preflights and both256K profiles/per-case reviews pass.
@@ -14,7 +28,8 @@ MTP optimization paused. No additional GPU window or normal promotion.
 Parallel [R747 SSM prefill preparation](SSM-CU-MODE-PREPARATION-R747.md) passes
 actual source/host normal/sanitizer tests and a fresh selected-image audit.
 Its HIP/GPU numerical/performance gates remain untested. R746 has now also
-passed its first full256Kcontrol warmup;final performance remains pending.
+passed both full256K warmups;four measured ABBA walks and final performance
+remain pending at the verified checkpoint above.
 
 ## R745-r2 complete: latest Q8 tested on the original model
 

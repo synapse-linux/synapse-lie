@@ -1,7 +1,7 @@
 ## 2026-11-05 — R746 START: one full-context Q8 CU-mode comparison active
 
-At17:57:12Z the same supervisor identity remains live;both profiles and the
-full256Kcontrol warmup have exited0. Candidate warmup and four measured ABBA
+At18:08:32Z the same supervisor identity remains live;both profiles and both
+full256K warmups have exited0:4/8 commands complete. Four measured ABBA
 walks/final review/retirement remain pending. R747 work is local GPU-masked
 source/host preparation only:it creates no .157 stage,lease,build or job.
 
