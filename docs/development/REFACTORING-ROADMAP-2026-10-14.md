@@ -91,6 +91,12 @@
       768streams and full ABBA/replay/retirement are required. No final result
       yet;long-context/default gates stay open,normalR718/MTPpause unchanged.
       [Frozen long-context scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746-PLAN.md).
+      While R746 runs,R747 prepares a distinct prefill SSM CU-mode source.
+      Current object/source audit andnormal/sanitizer C17/C++20 enqueue tests
+      pass;ten source refusals,456invalid views and16sticky errors per mode.
+      Candidate HIP compile/GPU numerics/operator timings/model admission
+      remain open. No second GPU scope,no original arithmetic/format change.
+      [Preparation and actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md).
       [Actual model tests and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md).
       [Complete CU result andremaining checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md).
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).

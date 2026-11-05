@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "new_remote_work": false,
+  "actual_selected_native_image": {
+    "archive_sha256": "d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d",
+    "member": "f16_projection.hip.o",
+    "image_sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "image_bytes": 2303728,
+    "symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "function_sha256": "5191cbe2afcc10f95829ec25097ccce70c860e225bd383abab7033f5ffee8176",
+    "function_bytes": 19936,
+    "used_VGPR": 211,
+    "reserved_VGPR": 248,
+    "LDS_bytes": 49152,
+    "kernarg_bytes": 160,
+    "static_WMMA_packets": 64,
+    "static_block_barriers": 2,
+    "private_scratch": 0,
+    "image_embedded_in_R746_binary": true,
+    "runtime_loaded_module_census_claimed": false
+  },
+  "retained_phase_cost": {
+    "arm": "ON",
+    "phase": "prefill",
+    "name": "void lie::qwen_hip::f16_projection::(anonymous namespace)::DenseF16SsmGrid4FixedKernel<256, 128, 2, 8, 1, 1, false, true, false, false, false, false, false, false>(void const*, __half const*, float*, unsigned long, unsigned long, unsigned long, std::conditional<false, float, __half>::type const*, __half*, void*, float const*, float*, lie::qwen_hip::f16_projection::(anonymous namespace)::AttentionProjectionOutput)",
+    "short_name": "DenseF16SsmGrid4FixedKernel",
+    "family": "dense Q8/F16 matrix projection",
+    "calls": "4608",
+    "calls_per_unit": "36.0",
+    "ms_per_unit": "156.9170445625",
+    "share_percent": "10.27201734853143",
+    "mean_us": "4358.806793402778",
+    "p95_us": "4502.284"
+  },
+  "phase_cost_source_sha256": "53f35808128655b0b281a57d7ccb8e3a2513740af84b3cb45ca4f770e498dd01",
+  "source_exactly_matches_selected_snapshot": true,
+  "source_composition": {
+    "passed": true,
+    "numerical_source_values_or_order_changed": false,
+    "body_proof": {
+      "canonical_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+      "reversible_coordinate_edits": 1,
+      "reverse_projection_exact": true,
+      "numerical_values_or_order_changed": false,
+      "no_guard_removed": true,
+      "no_persistent_numerical_copy": true,
+      "grid": [
+        16,
+        64,
+        1
+      ],
+      "rows": 2048
+    },
+    "complete_two_launch_entry_preserved": true,
+    "original_C17_owner_and_borrowed_arguments_preserved": true,
+    "mode_scope": "Complete SSM projection and convolution-boundary kernels only",
+    "native_exports_recompiled": false,
+    "normal_default_changed": false,
+    "HIP_compiled": false,
+    "GPU_tested": false,
+    "performance_measured": false,
+    "source_sha256": {
+      "owner": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+      "body": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+      "declaration": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+      "entry": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+      "test": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3"
+    },
+    "generated_sha256": {
+      "ssm-cu-mode-preamble.inc": "2a577f5f309814b8a0cf4e09f733a18e05b8a5eaebfd29b3af0f73c6ea841b9c",
+      "ssm-cu-mode-body.inc": "42f80424b6e5a522bd6a8d9bb8f466f669c4ef2d0a606f7a2ddd77708a11478f",
+      "ssm-cu-mode-kernel.inc": "e748d6053505c9c1fd0bd5f4ea2ca2eaf1c4507c0014b9d5e5fb0893c34fb477",
+      "ssm-cu-mode-entry.inc": "ef97bd3650c88effe29df04910ed350cd859c437f244df1d9e3f40b48463b473",
+      "test-entry.cpp": "428919654df6f1d813571a4cfdec3f367bb59e85dccd27c3f2d1b129ac86d532"
+    }
+  },
+  "actual_C17_CXX20_host_tests": [
+    {
+      "GPU_used": false,
+      "checked_entries": 1,
+      "valid_shape_alignment_arms": 8,
+      "pre_enqueue_refusals": 456,
+      "sticky_failure_checks": 16,
+      "explicit_kernel_arguments": 12,
+      "kernarg_bytes": 160
+    },
+    {
+      "GPU_used": false,
+      "checked_entries": 1,
+      "valid_shape_alignment_arms": 8,
+      "pre_enqueue_refusals": 456,
+      "sticky_failure_checks": 16,
+      "explicit_kernel_arguments": 12,
+      "kernarg_bytes": 160
+    }
+  ],
+  "ASan_UBSan_LSan": true,
+  "candidate_HIP_compiled": false,
+  "candidate_GPU_tested": false,
+  "candidate_performance_measured": false,
+  "new_precision_narrowing": false,
+  "new_quantization": false,
+  "normal_default_changed": false,
+  "current_R746_frozen_sources_changed": false,
+  "physical_bandwidth_or_occupancy_measured": false,
+  "next": "After R746 retirement,compile only this isolated CU-mode TU and import the exact native object;prove actual mode/resources/ABI/ISA,then full-operator numerics/graphs/images/timings before model admission.",
+  "future_grant": false
+}

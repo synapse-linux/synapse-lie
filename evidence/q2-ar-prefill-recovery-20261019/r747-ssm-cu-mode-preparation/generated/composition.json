@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "numerical_source_values_or_order_changed": false,
+  "body_proof": {
+    "canonical_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "reversible_coordinate_edits": 1,
+    "reverse_projection_exact": true,
+    "numerical_values_or_order_changed": false,
+    "no_guard_removed": true,
+    "no_persistent_numerical_copy": true,
+    "grid": [
+      16,
+      64,
+      1
+    ],
+    "rows": 2048
+  },
+  "complete_two_launch_entry_preserved": true,
+  "original_C17_owner_and_borrowed_arguments_preserved": true,
+  "mode_scope": "Complete SSM projection and convolution-boundary kernels only",
+  "native_exports_recompiled": false,
+  "normal_default_changed": false,
+  "HIP_compiled": false,
+  "GPU_tested": false,
+  "performance_measured": false,
+  "source_sha256": {
+    "owner": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+    "body": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "declaration": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+    "entry": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+    "test": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3"
+  },
+  "generated_sha256": {
+    "ssm-cu-mode-preamble.inc": "2a577f5f309814b8a0cf4e09f733a18e05b8a5eaebfd29b3af0f73c6ea841b9c",
+    "ssm-cu-mode-body.inc": "42f80424b6e5a522bd6a8d9bb8f466f669c4ef2d0a606f7a2ddd77708a11478f",
+    "ssm-cu-mode-kernel.inc": "e748d6053505c9c1fd0bd5f4ea2ca2eaf1c4507c0014b9d5e5fb0893c34fb477",
+    "ssm-cu-mode-entry.inc": "ef97bd3650c88effe29df04910ed350cd859c437f244df1d9e3f40b48463b473",
+    "test-entry.cpp": "428919654df6f1d813571a4cfdec3f367bb59e85dccd27c3f2d1b129ac86d532"
+  }
+}

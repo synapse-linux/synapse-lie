@@ -11,6 +11,11 @@ all768complete output streams and the unchanged cache/snapshot protocol.
 R745 below remains the latest completed model test. NormalR718 selected;
 MTP optimization paused. No additional GPU window or normal promotion.
 
+Parallel [R747 SSM prefill preparation](SSM-CU-MODE-PREPARATION-R747.md) passes
+actual source/host normal/sanitizer tests and a fresh selected-image audit.
+Its HIP/GPU numerical/performance gates remain untested. R746 has now also
+passed its first full256Kcontrol warmup;final performance remains pending.
+
 ## R745-r2 complete: latest Q8 tested on the original model
 
 Eight commands, two masked preflights, every per-case/final review, 147 hashes,

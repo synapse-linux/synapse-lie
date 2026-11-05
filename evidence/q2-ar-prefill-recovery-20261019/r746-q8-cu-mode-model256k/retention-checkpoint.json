@@ -7,9 +7,14 @@
       "sha256": "efb8f55b2bbfe7750504bee5a125931cf955c158953840ddd154102edea6039c"
     },
     {
-      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint-before-warmup.json",
       "bytes": 2314,
       "sha256": "18139271a69ec9c67e1cfdf9d9c9479524fd06b2bd45703703648c5f9c5987d9"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
+      "bytes": 2437,
+      "sha256": "86ac6fd00b971914e4623ddf54db8dcf5f319ecc97348db1ac9027170f214dcd"
     },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/binding.json",
@@ -177,6 +182,11 @@
       "sha256": "5103620c0bc66d552205c7a3be9f305915345f0e59195df940635a07124cc05c"
     },
     {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T175712777933Z.json",
+      "bytes": 3458,
+      "sha256": "9edea9513276b9155495bf08c2d4ec798717f2bd573f0041a212bc6fedff1ca0"
+    },
+    {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observe.py",
       "bytes": 2173,
       "sha256": "9eff268db4ca11ba11669b91b776a4fa0881d8411743ce9673345e49fc1444c3"
@@ -268,8 +278,8 @@
     },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/retain-checkpoint.py",
-      "bytes": 4571,
-      "sha256": "9661f50eafe5d2a38ea44e69103992e0748e8c5d64e797b1fe929c13631e576a"
+      "bytes": 4634,
+      "sha256": "4dabd8696e2260b050d0c1f21768ee4380a0e8380675126ef380de75bfafeda6"
     },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/review.py",
@@ -317,8 +327,8 @@
       "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
     }
   ],
-  "text_files": 63,
-  "retained_bytes": 1934434,
+  "text_files": 65,
+  "retained_bytes": 1940392,
   "live_transcripts_excluded": true,
   "frozen_inputs_unchanged": true,
   "binaries_or_raw_arrays_in_Git": false,

@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "source_controls": 10, "host_modes": 2, "used_VGPR": 211, "reserved_VGPR": 248, "LDS_bytes": 49152, "candidate_HIP_compiled": false}

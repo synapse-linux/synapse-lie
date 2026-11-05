@@ -24,7 +24,9 @@ for field,name in [('runner_source_sha256','window-runner.py'),('launcher_sha256
                    ('local_driver_sha256','drive-window.py'),('external_checker_sha256','external-check.py')]:
     assert sha(H/name)==plan[field],name
 assert checkpoint['remote_supervisor_identity_verified'] and checkpoint['local_launch_child_verified_live']
-assert checkpoint['completed_commands']==[dict(actual_exit_code=0,case=s['name'],event='case_complete',index=i)for i,s in enumerate(plan['case_specs'][:2])]
+done=len(checkpoint['completed_commands'])
+assert 2<=done<8
+assert checkpoint['completed_commands']==[dict(actual_exit_code=0,case=s['name'],event='case_complete',index=i)for i,s in enumerate(plan['case_specs'][:done])]
 assert checkpoint['full_context_performance_complete'] is False
 allowed={'.py','.json','.sha256','.log','.stdout','.stderr'}
 selected=[]

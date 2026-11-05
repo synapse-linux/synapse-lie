@@ -12205,7 +12205,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "20261105T173541476759Z",
+  "updated_at": "20261105T175712777933Z",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14785,11 +14785,11 @@
     "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
     "status": "admitted;not terminal",
     "checkpoint": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
-    "observed_at": "20261105T173541476759Z",
+    "observed_at": "20261105T175712777933Z",
     "supervisor_pid": 260333,
     "supervisor_start_ticks": 130077534,
     "local_tool_session_id": 68901,
-    "completed_commands": 2,
+    "completed_commands": 3,
     "total_commands": 8,
     "whole_seconds": 12000,
     "CPU_limit_C": 100,
@@ -22807,11 +22807,11 @@
       "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
       "status": "admitted;not terminal",
       "checkpoint": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
-      "observed_at": "20261105T173541476759Z",
+      "observed_at": "20261105T175712777933Z",
       "supervisor_pid": 260333,
       "supervisor_start_ticks": 130077534,
       "local_tool_session_id": 68901,
-      "completed_commands": 2,
+      "completed_commands": 3,
       "total_commands": 8,
       "whole_seconds": 12000,
       "CPU_limit_C": 100,
@@ -22820,7 +22820,7 @@
       "lease_policy": "owner-waived-five-fds",
       "future_grant": false
     },
-    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T173541476759Z.json"
+    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T175712777933Z.json"
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -24328,11 +24328,11 @@
     "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
     "status": "admitted;not terminal",
     "checkpoint": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
-    "observed_at": "20261105T173541476759Z",
+    "observed_at": "20261105T175712777933Z",
     "supervisor_pid": 260333,
     "supervisor_start_ticks": 130077534,
     "local_tool_session_id": 68901,
-    "completed_commands": 2,
+    "completed_commands": 3,
     "total_commands": 8,
     "whole_seconds": 12000,
     "CPU_limit_C": 100,
@@ -26735,5 +26735,15 @@
     "latest_completed_block": "R742native-CU compile/eight CTests702hashes;R743full103pairs/76FP64/graphs/31hashes/exact CPU replay pass. CU improves all24pairs,latency-0.834707%/-0.684132%. R744shared C17bench/server/captured link,13CTests,all38native+exactCU images,861hashes pass. Model rates unmeasured;normalR718 selected,MTPpaused.",
     "last_completed_block": "R735 complete original-Q2 C1AR2K..256K model test:8commands/review/147hashes/768streams/replay/publication/two scans pass. PP-0.108879%,both orders and both existing early/late envelopes negative. Private OFF;normalR718 selected;broader2300PP/37AR target open.",
     "current_work": "Close and retain the completed R735 negative qualification;all samples and existing-envelope counterevidence remain. Selected normalR718 and MTP pause preserved."
+  },
+  "latest_prefill_CPU_preparation": {
+    "record": "docs/development/validation/qwen-ssm-cu-mode-preparation-r747-2026-11-05.json",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md",
+    "source_host_tests_passed": true,
+    "candidate_HIP_compiled": false,
+    "candidate_GPU_tested": false,
+    "performance_measured": false,
+    "new_remote_work": false,
+    "normal_default_changed": false
   }
 }

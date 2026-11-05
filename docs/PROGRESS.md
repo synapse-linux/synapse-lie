@@ -1,3 +1,27 @@
+## 2026-11-05 — R747 prefill SSM source/host preparation; R746 remains active
+
+The selected SSM fixed4 Q8 input projection remains156.917ms/chunk and10.272%
+of prefill kernel time in the retained R720/R727 diagnostic. A fresh local
+full-image/function/descriptor audit binds it to the exact R718 archive and
+R746 executable:211used/248reserved VGPR,49152LDS,zero scratch,64static WMMA
+and2block barriers. The source files match the accepted R718 input inventory.
+Used/reserved differences do not prove occupancy or a bandwidth ceiling.
+
+R747 prepares one distinct,unregistered CU-mode complete-SSM source from the
+exact selected numerical body/helpers/entry. No tile,precision,reduction,
+Q8 format or arithmetic change. Ten source refusals pass;actual generated
+C17/C++20 enqueue tests pass normal andASan/UBSan/LSan:456pre-enqueue refusals,
+16sticky errors,8alignment cases,all160argument bytes/grids/borrowed values.
+Actual sanitizer links and unchanged R746 frozen inputs are verified. Local
+composition-length/snapshot-path failures remain. No candidate HIP compilation,
+GPU test,timing or normal admission yet. No second remote workload was started.
+[Actual preparation tests and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md).
+
+R746 remains the sole live GPU window. At17:57:12Z both256K profiles and the
+first complete256Kcontrol warmup pass;candidate warmup and measured ABBA remain.
+Supervisor260333/start130077534 and observer68901 still refer to that same run.
+NormalR718 selected,MTPpaused;no complete256Kperformance result is claimed.
+
 ## 2026-11-05 — R746 full-context Q8 CU-mode comparison admitted
 
 The exact R744/R745 executable now runs the full2K..256K C1 ordinary-AR

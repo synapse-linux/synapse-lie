@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "executed_host_tests": [
+    {
+      "mode": "normal",
+      "executable_sha256": "0fa730fe1c106eef968d95931810afe5e1081f16170d0dc5f8507a0a09661213",
+      "bytes": 184344,
+      "actual_result": {
+        "GPU_used": false,
+        "checked_entries": 1,
+        "valid_shape_alignment_arms": 8,
+        "pre_enqueue_refusals": 456,
+        "sticky_failure_checks": 16,
+        "explicit_kernel_arguments": 12,
+        "kernarg_bytes": 160
+      }
+    },
+    {
+      "mode": "sanitized",
+      "executable_sha256": "3479b19fed552f07c2fd69f341814d33fbfadb2af388e155e7e2c7a9c2398209",
+      "bytes": 364048,
+      "actual_result": {
+        "GPU_used": false,
+        "checked_entries": 1,
+        "valid_shape_alignment_arms": 8,
+        "pre_enqueue_refusals": 456,
+        "sticky_failure_checks": 16,
+        "explicit_kernel_arguments": 12,
+        "kernarg_bytes": 160
+      }
+    }
+  ],
+  "actual_ASan_and_UBSan_runtime_links_verified": true,
+  "all_generated_sources_exact": true,
+  "active_R746_frozen_inputs_unchanged": true,
+  "normal_default_changed": false,
+  "candidate_HIP_compiled": false,
+  "candidate_GPU_tested": false,
+  "performance_claim": false
+}
