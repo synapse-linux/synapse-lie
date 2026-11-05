@@ -128,3 +128,20 @@ kernel times prevents interpreting the whole span change as the isolated
 attention effect. Neither a clock/cache/bandwidth cause nor model tok/s is
 inferred. Preserve this counterevidence beside R730's mixed operator results;
 finish the already admitted unprofiled ABBA scope before deciding admission.
+
+## First measured walk completed
+
+Observation `2026-11-05T13:04:58.878697+00:00` verifies the same admitted
+supervisor,an owned GPU descendant,and5/8 completed commands. The first measured
+full128-frontier control-a walk and its independent case review exit0;candidate-a
+is active. The final three measured walks,full review,release,external verification
+and saved CPU replay remain pending. No complete model PP/TG result or promotion
+is published at this checkpoint.
+
+The read-only observer now reports only the last completed frontier from at
+most64KiB of the active output tail,discarding incomplete lines. It reports no
+partial timings or token content and never changes the workload. Its first
+extended invocation has a retained remote Python string-escaping failure
+(`live-10` and `observe-window-frontier-v1.raw.json`);corrected observations
+`live-11` through `live-15` verify continued progress of the same keeper.
+No benchmark command failed or restarted because of that observer error.

@@ -1,0 +1,4 @@
+  File "<stdin>", line 35
+    size=path.stat().st_size;offset=max(0,size-65536);stream.seek(offset);lines=stream.read(65536).split(b'
+                                                                                                         ^
+SyntaxError: unterminated string literal (detected at line 35)

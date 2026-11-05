@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-## Latest test checkpoint — 2026-11-05 12:51:01 UTC
+## Latest test checkpoint — 2026-11-05 13:04:58 UTC
 
 The latest candidate has completed GPU operator tests. Its full original-model
 throughput comparison is still running; no new PP/TG result is available yet.
@@ -11,7 +11,7 @@ throughput comparison is still running; no new PP/TG result is available yet.
 | [R726 HC-up](HC-UP-SUBWAVE-COMPONENT-R726.md) | GPU:263 complete output pairs,FP64,changed-input graphs,1344 timed arrays | Numerical checks pass;operator latency33.643192 to37.482062us,+11.410540%;candidate OFF | No model run for this slower variant |
 | [R730 complete-chunk attention](ATTENTION-CHUNK2048-R730.md) | GPU:29 full cases,176615424 exact values,nine changed-input graphs,96 timing samples | Numerical checks pass;timing is mixed,including256K real-mask16.520806 to16.486607ms,-0.207010% | Full-model result is R735 below |
 | [R733 shared model caller](ATTENTION-CHUNK2048-MODEL-PREPARATION-R733.md) | Actual compile/link and18 host/sanitizer/handle CTests;GPU masked | Tests exit0;frozen review remains exit1 from CTest spacing;independent post-release artifact audit passes | This build checkpoint alone proves no GPU speedup |
-| [R735 original-model comparison](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md) | GPU:both full256K model profiles and both full warmups have completed,with case reviews exit0 | 4/8 commands complete;same supervisor and owned GPU client verified live;1524 actual candidate target launches verified;measured ABBA underway | Four measured ABBA walks,final review/release/external verification and saved CPU replay |
+| [R735 original-model comparison](ATTENTION-CHUNK2048-MODEL256K-R735-PLAN.md) | GPU:both full256K model profiles,both full warmups and measured control-a have completed,with case reviews exit0 | 5/8 commands complete;same supervisor and owned GPU client verified live;1524 actual candidate target launches verified;candidate-a active | Three measured ABBA walks,final review/release/external verification and saved CPU replay |
 
 R731's link failure,R732's incomplete build package,R733's original review
 failure and R734's local E2BIG launcher failure remain recorded. They are not
@@ -19,7 +19,7 @@ counted as successful GPU tests. R734 never started SSH or remote work.
 
 R735 keeps C1 ordinary AR,PP2048/chunk2048/TG128,noMTP and all128 frontiers
 from2K through256K. The latest observation is retained as
-`evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-9.stdout.json`.
+`evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-15.stdout.json`.
 Its profile launch proof is `actual-model-launch-proof.json` in the same
 directory. Diagnostic profiles and warmups are not throughput samples.
 The latest completed full-model measurement remains R720;normalR718 stays
