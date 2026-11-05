@@ -55,3 +55,12 @@ exact unrelated counts/geometry and loaded target images. The profile ledger
 closes and profile outputIDs match. The same keeper and owned KFD client are
 live during control warmup. Full ABBA throughput/output-stream qualification
 remains pending;no PP/TG result is inferred from these diagnostic traces.
+
+At `2026-11-05T12:40:55.506814+00:00`,the same supervisor is live and its
+GPU client belongs to the owned descendant chain. Both profile commands and
+the full control warmup have completed with model/command/case-review exit0:
+3/8 frozen commands complete. The warmup took864.681s and is not a throughput
+sample. Candidate warmup and all four measured ABBA walks remain pending at
+this checkpoint;release is absent. No restart,new workload,PP/TG result or
+default promotion is inferred. The exact observation is retained in
+`r735-attention-chunk2048-model256k/live-7.stdout.json` under the evidence root.

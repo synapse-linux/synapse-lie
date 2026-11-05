@@ -11570,7 +11570,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-01T03:36:33.763697+00:00",
+  "updated_at": "2026-11-05T12:40:55.506814+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14157,18 +14157,20 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:24:34.346030+00:00",
-    "observation_sha256": "07e090d07b0a1e825221d18f4e0441c15a5c9de84276216b867f115d2d4f844e",
+    "observed_at": "2026-11-05T12:40:55.506814+00:00",
+    "observation_sha256": "bd55f9ce2083e4a5a6b348f17df0727d86b5ef5e61719ba1344cfc0def893d27",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
-    "current_case": "control-warmup",
-    "completed_commands": 2,
+    "current_case": "candidate-warmup",
+    "completed_commands": 3,
     "model_PP_TG_result_complete": false,
     "future_grant": false,
     "completed_case_reviews_passed": true,
     "actual_model_control_and_candidate_profile_reviews_passed": true,
-    "actual_candidate_model_GPU_launch_verified": true
+    "actual_candidate_model_GPU_launch_verified": true,
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-7.stdout.json",
+    "current_case_basis": "Sequential frozen protocol; first three case exits are present and the next owned GPU client is live."
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23408,18 +23410,20 @@
     "admitted_at": "2026-11-05T12:14:37.197252+00:00",
     "remote_supervisor_pid": 254679,
     "remote_supervisor_start_ticks": 128203742,
-    "observed_at": "2026-11-05T12:24:34.346030+00:00",
-    "observation_sha256": "07e090d07b0a1e825221d18f4e0441c15a5c9de84276216b867f115d2d4f844e",
+    "observed_at": "2026-11-05T12:40:55.506814+00:00",
+    "observation_sha256": "bd55f9ce2083e4a5a6b348f17df0727d86b5ef5e61719ba1344cfc0def893d27",
     "tool_session_id": 41070,
     "status": "admitted_and_running_at_observation",
     "model_GPU_client_owned": true,
-    "current_case": "control-warmup",
-    "completed_commands": 2,
+    "current_case": "candidate-warmup",
+    "completed_commands": 3,
     "model_PP_TG_result_complete": false,
     "future_grant": false,
     "completed_case_reviews_passed": true,
     "actual_model_control_and_candidate_profile_reviews_passed": true,
-    "actual_candidate_model_GPU_launch_verified": true
+    "actual_candidate_model_GPU_launch_verified": true,
+    "observation_path": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/live-7.stdout.json",
+    "current_case_basis": "Sequential frozen protocol; first three case exits are present and the next owned GPU client is live."
   },
   "latest_postprocessing_preparation": {
     "label": "R702",
