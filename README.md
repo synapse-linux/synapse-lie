@@ -3,10 +3,12 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
-[R751 normal Q8 delivery preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-PREPARATION-R751.md):
-explicit shared C17 automatic call and observed CU route;normal/sanitizer host
-tests pass. Actual CMake/HIP/client links and normal-model qualification remain
-open. The measured selected artifact remains R718;no new performance claim.
+[R757 normal Q8 integration tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md):
+actual HIP compile, 26/26 CTests, normal/sanitizer lifetime checks and shared
+bench/server/captured links pass. All 38 native numerical images and the
+qualified CU function/metadata remain exact; 7,364 hashes and external retirement
+pass. Earlier source-signature failures remain preserved. GPU-masked build;
+the new normal-artifact model benchmark is pending. R718 remains selected.
 
 [R750 latest actual SSM GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md):
 exact complete arrays, but4.621908to4.806569ms per full operator(+3.995355%);

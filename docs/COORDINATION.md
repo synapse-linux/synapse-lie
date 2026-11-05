@@ -17605,3 +17605,38 @@ R749 passed one actual HIP candidate compile, six CTests, independent static/lin
 ## 2026-11-05 — R750 GPU fixture closed; saved CPU review recovered
 
 GPU fixture exit0;frozen reviewer exit1 because Q8-style log/image paths differed from the SSM reader. Failed original window/receipts preserved. Strong `b6ee9559ca239060b28c6d9d4725ac4466dfa2211d51950d1b27a1e095f3d040`;release `b43d441bd6c55290511f84d0f50917fa1b35323f3a01c51f86bfcfdc2f340304` at `2026-11-05T19:34:07.889928+00:00`. Both external retirement scans pass before replay. Separate GPU-masked CPU replay aliases only file paths,uses unchanged frozen readers,checks all31hashes before/after:22pairs/44FP64/guards/graphs pass. No GPU restart. Full SSM latency+3.995355%,all6pairs slower,candidateOFF. CPU/GPU69.750/62C;CPUreplay72.125C. No model benchmark,normal default change,new lease or future grant. Q8 R746 benefit unchanged.
+
+
+## 2026-11-05 — R752 normal Q8 CU masked build frozen
+
+Plan `5d2b67ff6ede26a65707f495776db0d4720fc66874704f790156b655f512add9`,label `lie-q8-cu-normal-build-20261105-r752`. Fresh R750 failed-original-review receipt and successful independent saved CPU result are retained;release/strong/registry/KFD/model-stat/tool/resource gates pass and repeat before stage. Compile one public CU TU and host-only C17/shared executor glue,retain all38 native numerical images. Actual canonical provider-source inversion and24 CTests,three normal clients,independent image/key/link review required. CPU100C,build1800s/review300s/whole2400s. Owner-waived leases=[]/ports=[];no waived operation claimed. No GPU/model forward,install/tuning/cleanup/deployment or future grant.
+
+
+## 2026-11-05 — R752 export rejection closed; R753 corrected package frozen
+
+R752 guard rejects four upstream .agents metadata paths before extraction/compilation;no GPU/model work. Twelve hashes and two external retirement scans pass;strong `7939a41db320c3af6636271aed9fe87ef6590eac06e7fc7ff627a37869aee3f2`,release `a63a8dc7351031b44e9796a216a58d785fd0ce5c0e56197c8c23556e1c23abf3`. Guard unchanged. R753 plan `1a06966cf03419390afe7f6ddf37a64e3a35bf8aa7783bddd29202d066379576` excludes policy metadata and passes extraction/hash checks of all6951 actual package files locally before freeze. Same normal source/numerical scope,24planned CTests and CPU100C/build1800s/review300s/whole2400s bounds. Fresh R752 live gates pass;not admission or future grant. Owner-waived leases=[]/ports=[] unchanged.
+
+
+## 2026-11-05 — R753 provenance-input rejection closed; R754 complete export frozen
+
+R753 canonical CMake source recipe refuses missing original config/q2-prefill-chunks-source.json before compile. All6969 collected hashes and two external retirement scans pass;strong `d862010defb17e84d3fa53b94421f3f075e6c960a336fc193fcc0d8e683ef88a`,release `fe1e5bc0c3c873adf74f0229f86f69d69d733ded0edfd95878c28e31601fecd1`. Original provenance/hash guards remain unchanged. R754 plan `c052cfa18d729adf3d678fdd2e2b6edac5f4461d773823737e596de5a946877f` adds the exact original manifest and verifies its expected digest locally,all1014 non-policy/non-logo pristine files and full actual-package extraction. Local validator failures on excluded policy/logo metadata and early freeze refusal are retained,no remote stage from those checks. Same24 CTests,one public CU TU,three normal clients and bounds;no GPU/model forward,install/tuning/cleanup/default change/future grant. Owner-waived leases=[]/ports=[] unchanged.
+
+
+## 2026-11-05 — R754 CTest failure closed; R755 signature correction frozen
+
+R754 actual canonical source/public CU numerical compile and full function/metadata comparison pass;23/24 CTests pass. Base-signature caller composition fails before the three client links. Workload exit8 remains failed. All7081hashes and two external retirement scans pass;strong `ccab6d70d10173d26406ea0a21a08d78d0fbd6d6793cb7423a67e58cfca055f9`,release `79a48b8806b5bc240266413797a70d516448b8e341fdad83f35507c9ce9f8ba3`. R755 plan `71635c9011959fefa21373a89d1cf0a6400bbf4d7fe1c160df7f1697f8f1f96b` corrects only signature-dependent source recipe arity and adds replay-only coverage:25required CTests. Selected normal/native replay source and qualified numerical function stay exact. Fresh live gates pass and repeat before stage. Same CPU100C/build1800s/review300s/whole2400s;owner-waived leases=[]/ports=[] unchanged. GPUmasked,no model/GPU forward,install/tuning/cleanup/default promotion or future grant.
+
+
+## 2026-11-05 — R755 signature failure closed; R756 borrowed-scope correction frozen
+
+R755 actual normal CU module/function/metadata pass;23/25 CTests pass. Base/replay-only caller composition exposes the IQ2 prefill scope recipe assuming optional exact-down parameters. Build exit8 and failed receipts preserved. All7081hashes and two external retirement scans pass;strong `94e48b94308c50ed8f3dd328a9dca82ffcdc89eb2e9c7c9d2620a902ad9614ee`,release `8265668ca813f99f273308f9c9718e76d0f7d4f4556c105f9e1ef65f2d8e06ab`. R756 plan `1f3b60ce3c68d843efcb237d7005b883bb266be65eb7aa6f46932006b2576418` adapts only borrowed scope coordinates for actual base/grouped/exact-down signatures and adds grouped-only coverage:26required CTests. Selected normal source must stay byte-identical. Same numerical body,all38nativeimages and CPU100C/build1800s/review300s/whole2400s limits. Fresh live gate repeated before stage;owner-waived leases=[]/ports=[],GPUmasked,no model/GPU forward,installation/tuning/cleanup/default change/future grant.
+
+
+## 2026-11-05 — R756 ambiguous-anchor refusal closed; R757 full anchors frozen
+
+R75624/26 CTests pass,including grouped-only;the strict count guard refuses the base MoeExperts suffix matching11functions. Failure/receipts preserved;all7081hashes and two external scans pass. Strong `4f35629b5157b61e0eb75d0a9833d239c7fc20f615ca72c823009459694bc040`,release `ea77ea5f2d39d7dea8bbeaa79f5a125f9dd11173afab06a2e063067727e67e73`. R757 plan `432ee1b372a535915ef75147ff0d457df83bdd247617254ecb075ad3595c98c2` uses full named definition/declaration anchors. Same26CTests,normal source bytes,qualified CU numeric body,38nativeimages,three client links and CPU100C/build1800s/review300s/whole2400s bounds. Fresh live gates repeat before stage. Owner-waived leases=[]/ports=[];GPUmasked,no model/GPU forward,installation/tuning/cleanup/default selection or future grant.
+
+
+## 2026-11-05 — R757 normal build FINE, all tests and links passed
+
+Plan `432ee1b372a535915ef75147ff0d457df83bdd247617254ecb075ad3595c98c2`;strong `7fef1f10a4b0ff7a1adc5191a291f6c5e2eee6682d70f6144968dcf5a0d0d001`;release `fdae192682fc05d57e7030b8c9c5743d0b67fdbc48244234fde665c871b62cbf` at `2026-11-05T20:44:32.220942+00:00`. Build/review/driver exit0. All26 actual CTests pass,none skipped;three normal clients linked without private interposition. Original38nativeimages and complete qualified CU function/metadata exact. All7364 collected hashes and two external retirement scans pass;owned PID/start/groups absent,KFD empty,boot/model metadata unchanged,registry/receipt links exact. CPU68C under100C,GPU observed37C with visibility masked. Owner-waived leases=[]/ports=[];no waived check claimed. No model/GPU inference,quality claim,normal-artifact selection,deployment or future grant. R752..R756 failures remain. Original-model normal2K..256K comparison is a distinct pending scope;R718selected,R746positive retained,R750SSMnegativeOFF,MTPpaused.

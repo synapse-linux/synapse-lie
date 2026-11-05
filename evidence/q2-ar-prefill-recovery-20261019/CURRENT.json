@@ -5,29 +5,29 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R746 closes original-Q2 C1AR 2K..256K PP2048/TG128:8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass.All768samples and128context means retained. Decision=POSITIVE_AR_FULL_CONTEXT_RETAIN_NORMAL_DELIVERY_PENDING;normalR718 selected,MTPpaused,normal default admission pending.",
+  "latest_completed_block": "R757 canonical normal CU build/source and all26CTests pass;three normal clients linked with38nativeimages exact plus qualified CU function/metadata.7364hashes/independentreview/two external scans pass. R752..R756failures preserved. Normal-artifact original-model qualification remains open;R718selected,R746positive retained,MTPpaused.",
   "selected": "Normal R718 selected by completed R720 automatic delivery. R735 complete-chunk variant tested and excluded for PP regression;MTP optimization paused.",
   "latest_release": {
-    "label": "lie-ssm-cu-mode-20261105-r750",
-    "plan_sha256": "e81cbe4e2fd0cd2ccca42b69f8e52304119f6737bc6928e41ef2b6897124a279",
-    "strong_sha256": "b6ee9559ca239060b28c6d9d4725ac4466dfa2211d51950d1b27a1e095f3d040",
-    "release_sha256": "b43d441bd6c55290511f84d0f50917fa1b35323f3a01c51f86bfcfdc2f340304",
-    "released_at": "2026-11-05T19:34:07.889928+00:00",
-    "passed": false,
+    "label": "lie-q8-cu-normal-build-20261105-r757",
+    "plan_sha256": "432ee1b372a535915ef75147ff0d457df83bdd247617254ecb075ad3595c98c2",
+    "strong_sha256": "7fef1f10a4b0ff7a1adc5191a291f6c5e2eee6682d70f6144968dcf5a0d0d001",
+    "release_sha256": "fdae192682fc05d57e7030b8c9c5743d0b67fdbc48244234fde665c871b62cbf",
+    "released_at": "2026-11-05T20:44:32.220942+00:00",
+    "passed": true,
     "retirement_passed": true,
-    "actual_launch_exit": 1,
-    "actual_GPU_fixture_exit": 0,
-    "GPU_used": true,
+    "actual_launch_exit": 0,
+    "actual_build_exit": 0,
+    "GPU_used": false,
+    "GPU_masked": true,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2,
     "future_grant": false,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r750-ssm-cu-mode-component/verification.json",
-    "qualified_saved_result": "evidence/q2-ar-prefill-recovery-20261019/r750-ssm-cu-mode-component/result.json"
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/verification.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "R751 normal Q8 CU source and real C17 host gates complete. Next canonical CMake/host-key/HIP build and bench/server/captured link qualification, then actual normal2K..256K corpus-walk. R746 positive retained;R750 SSM CU negative OFF. MTP optimization paused.",
+  "next": "Qualify the R757 normal automatic artifact on original-model corpus-walk-core PP2048/chunk2048/TG128 C1AR2K..256K before artifact selection. No GPU/model run under R757;R746 remains latest completed model test,R750SSMnegativeOFF,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -54,23 +54,23 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-cu-mode-20261105-r750",
-    "plan_sha256": "e81cbe4e2fd0cd2ccca42b69f8e52304119f6737bc6928e41ef2b6897124a279",
-    "strong_sha256": "b6ee9559ca239060b28c6d9d4725ac4466dfa2211d51950d1b27a1e095f3d040",
-    "release_sha256": "b43d441bd6c55290511f84d0f50917fa1b35323f3a01c51f86bfcfdc2f340304",
-    "released_at": "2026-11-05T19:34:07.889928+00:00",
-    "passed": false,
+    "label": "lie-q8-cu-normal-build-20261105-r757",
+    "plan_sha256": "432ee1b372a535915ef75147ff0d457df83bdd247617254ecb075ad3595c98c2",
+    "strong_sha256": "7fef1f10a4b0ff7a1adc5191a291f6c5e2eee6682d70f6144968dcf5a0d0d001",
+    "release_sha256": "fdae192682fc05d57e7030b8c9c5743d0b67fdbc48244234fde665c871b62cbf",
+    "released_at": "2026-11-05T20:44:32.220942+00:00",
+    "passed": true,
     "retirement_passed": true,
-    "actual_launch_exit": 1,
-    "actual_GPU_fixture_exit": 0,
-    "GPU_used": true,
+    "actual_launch_exit": 0,
+    "actual_build_exit": 0,
+    "GPU_used": false,
+    "GPU_masked": true,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2,
     "future_grant": false,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r750-ssm-cu-mode-component/verification.json",
-    "qualified_saved_result": "evidence/q2-ar-prefill-recovery-20261019/r750-ssm-cu-mode-component/result.json"
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/verification.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -36677,5 +36677,20 @@
     "normal_clients_linked": false,
     "normal_artifact_model_tested": false,
     "selected_normal_unchanged": "R718"
+  },
+  "latest_normal_delivery_build_failure": {
+    "label": "R752",
+    "failed_before_compile": true,
+    "cause": "Non-source upstream metadata rejected;guard preserved",
+    "external_retirement_passed": true,
+    "correction": "R753 complete actual-package extraction verified"
+  },
+  "normal_Q8_CU_build": {
+    "record": "docs/development/validation/qwen-q8-cu-normal-build-r757-2026-11-05.json",
+    "passed": true,
+    "actual_CTests": 26,
+    "normal_client_links": 3,
+    "normal_model_qualified": false,
+    "normal_selected": "R718"
   }
 }

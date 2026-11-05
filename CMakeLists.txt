@@ -2126,6 +2126,14 @@ if(BUILD_TESTING)
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
   set_tests_properties(qwen-q8-k-cooperative-native-source-contract PROPERTIES TIMEOUT 180
     LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  foreach(signature IN ITEMS replay grouped)
+    string(TOUPPER "${signature}" signature_option)
+    add_test(NAME qwen-q8-k-cooperative-${signature}-source-contract COMMAND ${CMAKE_COMMAND}
+      -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DQ8_${signature_option}_SIGNATURE=ON
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_k_cooperative_recipe.cmake)
+    set_tests_properties(qwen-q8-k-cooperative-${signature}-source-contract PROPERTIES TIMEOUT 180
+      LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
+  endforeach()
   foreach(q2_entry IN ITEMS live_act fixed_surface)
     add_test(NAME qwen-q2-${q2_entry}-source-contract COMMAND ${CMAKE_COMMAND}
       -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}

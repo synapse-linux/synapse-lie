@@ -1,0 +1,7 @@
+[1/7] Building HIP object CMakeFiles/lie_qwen_q8_cu_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/tools/qualification/q8-cu-mode-probe.hip.o
+[2/7] Generating lie-q8-cu-mode/q8-cu-mode-bound.o
+[3/7] Building C object CMakeFiles/gufo_core.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/src/models/qwen_kernel_plan.c.o
+[4/7] Building HIP object CMakeFiles/lie_attention_tagged_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/tools/qualification/attention-qk-tagged.hip.o
+[5/7] Generating lie-attention-tagged/attention-qk-tagged-qualified.o
+[6/7] Building C object src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/src/models/qwen_q8_cu_submit.c.o
+[7/7] Building HIP object src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r754/workspace/kernels/hip/qwen_flash/q8_cu_residency.hip.o

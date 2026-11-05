@@ -3,8 +3,9 @@
 
 The normal source now calls one C17 automatic owner explicitly from the shared
 Qwen provider. Bench and server use that provider; no client switch or linker
-interposition is added. Actual C17 host tests pass. Normal CMake/HIP composition,
-all three linked clients and their original-model comparison remain open.
+interposition is added. Actual C17 host tests pass. The later [R757 build and test record](Q8-CU-NORMAL-TESTS.md)
+closes normal CMake/HIP composition and all three client links. Their new
+original-model comparison remains open.
 The selected measured normal artifact remains R718, qualified by R720.
 
 This delivers the small R746 ordinary-AR positive through the normal path.
@@ -52,9 +53,9 @@ check qualifies the private predecessor only.
   ASan/UBSan/LSan modes. Verify actual sanitizer runtime links and leak checking.
 - [x] Reverse-project both exact caller edits over the retained R718 source;
   preserve ordinary session semantics and reject four broken source envelopes.
-- [ ] Execute actual CMake automatic-policy and provider-recipe CTests.
-- [ ] Compile/audit the normal CU module and actual linked host-key bridge.
-- [ ] Link the same provider into normal bench, server and captured client;
+- [x] Execute actual CMake automatic-policy and provider-recipe CTests (R757).
+- [x] Compile/audit the normal CU module and actual linked host-key bridge (R757).
+- [x] Link the same provider into normal bench, server and captured client (R757);
   verify original native modules and the newly loaded CU image.
 - [ ] Run the normal artifact with original-model corpus-walk,
   PP2048/chunk2048/TG128, C1 AR, through256K before artifact selection.

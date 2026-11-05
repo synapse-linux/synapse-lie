@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "actual_build_exit_code": 1,
+  "failed_before_compile": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "cause": "Four upstream .agents metadata files rejected by unchanged safe_name guard before workspace extraction",
+  "guard_preserved": true,
+  "external_release_verified": true,
+  "correction": "Exclude non-source policy metadata;validate complete actual package locally before freeze",
+  "next_scope": "R753"
+}

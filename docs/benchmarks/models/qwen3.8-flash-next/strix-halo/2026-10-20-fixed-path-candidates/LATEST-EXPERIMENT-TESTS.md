@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-05 — R757 normal integration: actual 26/26 CTests and three links PASS
+
+The public normal CU module compiles, all 26 CTests execute and pass with none
+skipped, and bench/server/captured link the same provider. This includes the
+actual linked HIP key, normal/sanitizer lifetime and matrix checks, automatic
+policy and base/replay/grouped/native caller composition. The complete qualified
+CU function/metadata and all 38 original numerical images remain exact.
+Independent review exits 0; all 7,364 collection hashes and two external scans
+pass. CPU peak 68 C; GPU-masked, no model inference.
+
+R752–R756 failures remain visible in the
+[full integration test record](Q8-CU-NORMAL-TESTS.md), including the source-signature
+errors that these tests found and the exact corrections. The selected artifact
+remains R718. The original-model benchmark of this new normal artifact is still
+pending; it has no new PP/TG result. R746 below remains the latest model test,
+and SSM R750 is a separately measured GPU negative. MTP optimization stays paused.
+
 ## 2026-11-05 — R751 normal Q8 CU delivery source and actual C17 tests
 
 Normal provider source now calls one automatic C17 owner explicitly,without a

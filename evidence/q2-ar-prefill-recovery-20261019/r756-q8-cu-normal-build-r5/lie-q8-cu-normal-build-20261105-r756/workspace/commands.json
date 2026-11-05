@@ -1,0 +1,105 @@
+[
+  {
+    "label": "canonical-provider-source",
+    "argv": [
+      "/usr/bin/cmake",
+      "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace",
+      "-DQ8_NATIVE_SIGNATURE=ON",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DOUTPUT_EXECUTOR=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/canonical-executor.cpp",
+      "-DOUTPUT_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/canonical-executor.hpp",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/tests/qwen_q8_k_cooperative_recipe.cmake"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "configure-public-runtime",
+    "argv": [
+      "/usr/bin/cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/cmake/gufo-runtime",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/build/runtime",
+      "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/vendor-selected",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DENGINE_ENABLE_HIP=ON",
+      "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-public-objects",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/build/runtime",
+      "--parallel",
+      "2",
+      "--target",
+      "lie_qwen_q8_cu_bound",
+      "src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/src/models/qwen_q8_cu_submit.c.o",
+      "src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/kernels/hip/qwen_flash/q8_cu_residency.hip.o",
+      "CMakeFiles/gufo_core.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/src/models/qwen_kernel_plan.c.o"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "configure-contracts",
+    "argv": [
+      "/usr/bin/cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/tools/qualification/q8_cu_normal",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/build/contracts",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DLIE_Q8_CU_BOUND=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/build/runtime/lie-q8-cu-mode/q8-cu-mode-bound.o",
+      "-DLIE_Q8_CU_BOUND_SHA256=aa3e1aa12fd3e7aa0dd730256cb3a1c5dd4f328d9c253e529dcca633a4cc7e10",
+      "-DLIE_Q8_CU_RESIDENCY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/build/runtime/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/kernels/hip/qwen_flash/q8_cu_residency.hip.o",
+      "-DLIE_Q8_CU_RESIDENCY_SHA256=d66b7e97335e0922373c3b0bbb240b6722ee3150797d04a9d494e090d5138419"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-contracts",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/build/contracts",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/build/contracts",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/CTest.xml"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace",
+    "actual_exit_code": 8
+  }
+]

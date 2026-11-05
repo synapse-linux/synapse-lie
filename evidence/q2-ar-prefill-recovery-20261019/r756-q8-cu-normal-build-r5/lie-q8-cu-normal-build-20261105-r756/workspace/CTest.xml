@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="26"
+	failures="2"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="121"
+	timestamp="2026-11-05T21:36:33"
+	>
+	<testcase name="q8-cu-normal-actual-key" classname="q8-cu-normal-actual-key" time="0.0131827" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_linked_key_address":true,"old_stored_value_refused":true,"sticky_errors":3}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-unset-ready" classname="q8-cu-normal-unset-ready" time="0.00839957" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-unset-failed" classname="q8-cu-normal-unset-failed" time="0.00562997" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-0-ready" classname="q8-cu-normal-0-ready" time="0.00515962" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-0-failed" classname="q8-cu-normal-0-failed" time="0.00520477" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-1-ready" classname="q8-cu-normal-1-ready" time="0.0061025" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-1-failed" classname="q8-cu-normal-1-failed" time="0.00542709" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-invalid-ready" classname="q8-cu-normal-invalid-ready" time="0.00470209" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-normal-invalid-failed" classname="q8-cu-normal-invalid-failed" time="0.00524012" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-matrix-normal" classname="q8-cu-matrix-normal" time="0.000589555" status="run">
+		<properties/>
+		<system-out>Qwen output binding: actual storage, tied fallback, shape and format pass
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-unset-ready" classname="q8-cu-sanitized-unset-ready" time="0.00859452" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-unset-failed" classname="q8-cu-sanitized-unset-failed" time="0.00897852" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-0-ready" classname="q8-cu-sanitized-0-ready" time="0.00926249" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-0-failed" classname="q8-cu-sanitized-0-failed" time="0.0107698" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-1-ready" classname="q8-cu-sanitized-1-ready" time="0.00985927" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-1-failed" classname="q8-cu-sanitized-1-failed" time="0.0105512" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-invalid-ready" classname="q8-cu-sanitized-invalid-ready" time="0.00906017" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-sanitized-invalid-failed" classname="q8-cu-sanitized-invalid-failed" time="0.0100844" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"automatic":true,"fallbacks":13,"threads":8,"once_queries":1,"no_error_fallback":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-matrix-sanitized" classname="q8-cu-matrix-sanitized" time="0.00556876" status="run">
+		<properties/>
+		<system-out>Qwen output binding: actual storage, tied fallback, shape and format pass
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-policy" classname="q8-cu-policy" time="0.0170544" status="run">
+		<properties/>
+		<system-out>-- Automatic Q8 CU-mode architecture/profile isolation PASS; NOT-INFERENCE
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-caller-ON" classname="q8-cu-caller-ON" time="22.9067" status="run">
+		<properties/>
+		<system-out>-- Q8 stacked-input session/caller gates and native defaults PASS; NOT-INFERENCE
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-caller-OFF" classname="q8-cu-caller-OFF" time="17.942" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>CMake Error at /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/cmake/provider/Source.cmake:615 (message):
+  State replacement count mismatch in
+  qwen-iq2-direct-commit-candidate-edits.json:
+  src/models/qwen38_flash_next/kernels/rocm/executor.cpp: 11 != 1
+Call Stack (most recent call first):
+  /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/tests/qwen_q8_k_cooperative_recipe.cmake:23 (lie_variant_files)
+
+
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-caller-REPLAY" classname="q8-cu-caller-REPLAY" time="18.6932" status="fail">
+		<failure message="Failed"/>
+		<properties/>
+		<system-out>CMake Error at /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/cmake/provider/Source.cmake:615 (message):
+  State replacement count mismatch in
+  qwen-iq2-direct-commit-candidate-edits.json:
+  src/models/qwen38_flash_next/kernels/rocm/executor.cpp: 11 != 1
+Call Stack (most recent call first):
+  /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-normal-build-20261105-r756/workspace/tests/qwen_q8_k_cooperative_recipe.cmake:23 (lie_variant_files)
+
+
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-caller-GROUPED" classname="q8-cu-caller-GROUPED" time="21.6662" status="run">
+		<properties/>
+		<system-out>-- Q8 stacked-input session/caller gates and native defaults PASS; NOT-INFERENCE
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-attention-policy" classname="q8-cu-attention-policy" time="0.0170886" status="run">
+		<properties/>
+		<system-out>-- Compact-tag normal gfx1151 policy and isolated comparisons PASS; CPU only
+</system-out>
+	</testcase>
+	<testcase name="q8-cu-attention-caller" classname="q8-cu-attention-caller" time="40.0551" status="run">
+		<properties/>
+		<system-out>-- Attention shared provider composition PASS; 8 invalid envelopes refused; CPU only
+</system-out>
+	</testcase>
+</testsuite>

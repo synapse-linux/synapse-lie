@@ -353,7 +353,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # separately compiled and opt-in until original-model qualification.
       list(APPEND manifests qwen-q8-k-cooperative-candidate-edits.json)
       list(APPEND manifests qwen-q8-cu-mode-owned-edits.json)
-      if(LIE_QWEN_MTP_NATIVE_CANDIDATE)
+      if(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
         list(APPEND manifests qwen-q8-k-cooperative-native-signature-edits.json)
       else()
         list(APPEND manifests qwen-q8-k-cooperative-base-signature-edits.json)
@@ -456,6 +456,44 @@ function(lie_variant_files state_access kvc out_files out_changed)
           "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}")
       endif()
       file(READ "${LIE_SOURCE_ROOT}/adapters/gufo-state/${edit_manifest}" edits)
+      if(edit_manifest STREQUAL "qwen-indexer-pair-candidate-edits.json" AND
+          NOT LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+        # Replay introduces indexer_ready; the base attention signature lacks
+        # that parameter. Keep the same indexer recipe with its exact base
+        # declaration and call arity. Replacement counts remain mandatory.
+        string(REPLACE "bool project_output = true, bool indexer_ready = false,"
+          "bool project_output = true," edits "${edits}")
+        string(REPLACE "sparse, error_msg, false, false, true, false,"
+          "sparse, error_msg, false, false, true," edits "${edits}")
+      endif()
+      if(edit_manifest STREQUAL "qwen-iq2-direct-commit-candidate-edits.json" AND
+          NOT LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE)
+        # The borrowed prefill scope is shared by every MoeExperts signature.
+        # Only exact-down introduces down_ready; grouped-gate introduces the
+        # preceding gated_ready. Do not require either MTP feature for prefill.
+        if(LIE_QWEN_MTP_GROUPED_GATE_CANDIDATE)
+          set(scope_call "  return MoeExperts(l, x, out, n_tokens, error_msg, false,\n                    iq2_scope);")
+          set(scope_old "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg, bool gated_ready) const {")
+          set(scope_new "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg, bool gated_ready,\n                          const lie_qwen_iq2_prefill_scope* iq2_scope) const {")
+          set(scope_decl_old "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  bool gated_ready = false) const;")
+          set(scope_decl_new "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  bool gated_ready = false,\n                  const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;")
+        else()
+          set(scope_call "  return MoeExperts(l, x, out, n_tokens, error_msg,\n                    iq2_scope);")
+          set(scope_old "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg) const {")
+          set(scope_new "bool Executor::MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                          std::uint32_t n_tokens,\n                          std::string* error_msg,\n                          const lie_qwen_iq2_prefill_scope* iq2_scope) const {")
+          set(scope_decl_old "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg) const;")
+          set(scope_decl_new "  bool MoeExperts(const DeviceLayer& l, const float* x, float* out,\n                  std::uint32_t n_tokens, std::string* error_msg,\n                  const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;")
+        endif()
+        foreach(coordinate IN ITEMS "5|new|scope_call" "6|old|scope_old"
+            "6|new|scope_new" "7|old|scope_decl_old" "7|new|scope_decl_new")
+          string(REPLACE "|" ";" fields "${coordinate}")
+          list(GET fields 0 index)
+          list(GET fields 1 member)
+          list(GET fields 2 value)
+          lie_json_quote(quoted "${${value}}")
+          string(JSON edits SET "${edits}" edits ${index} ${member} "${quoted}")
+        endforeach()
+      endif()
       if(edit_manifest STREQUAL "qwen-iq2-feature-wide-candidate-edits.json" AND
           feature_tile_rows STREQUAL "64")
         string(REPLACE "lie_qwen_iq2_feature_wide_select(&feature_choice,128)"

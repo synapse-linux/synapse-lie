@@ -7308,3 +7308,25 @@ P01/P05/E/F and2300PP/37AR remain open.
 
 [Preparation](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-BUFFER-STAGE-PREPARATION-R617.md).
 P01/P05/E/F and2300PP/37AR stay open;R584selected,MTPpaused.
+
+
+### P05 normal Q8 CU delivery — R751–R757 tested checkpoint
+
+- [x] Retain R743 operator and R746 original-model positive through 256K,
+  including every sample and local loss; no minimum gain threshold.
+- [x] Use one explicit automatic C17 provider entry for bench/server/captured,
+  preserving borrowed arguments, once initialization, sticky errors and native
+  shape/phase fallbacks. R751 normal/sanitizer tests pass.
+- [x] Execute canonical CMake/HIP/key tests and all three normal client links:
+  R757 26/26 CTests, independent review, 7,364 hashes and two external scans pass.
+  All 38 native numerical images and qualified CU function/metadata stay exact.
+- [x] Preserve R752–R756 failed exits; correct exact base/replay/grouped signature
+  dependencies without changing selected normal source or numerical algorithms.
+- [ ] Measure the new R757 normal artifact with the original shared-core
+  corpus-walk PP2048/chunk2048/TG128, C1 AR, through 256K before selection.
+
+This closes the source/build/test block only. R718 remains selected; R746 is the
+latest completed model comparison, R750 SSM CU is negative OFF, MTP optimization
+paused. Broader P01/P05 and the 2300 PP/37 AR targets remain open. Existing phase
+identifiers and earlier task checklists are unchanged.
+[Tests and remaining gate](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md).

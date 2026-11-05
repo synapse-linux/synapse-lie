@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "failure_preserved": true,
+  "actual_CTests": 24,
+  "passed_CTests": 23,
+  "failed_CTests": [
+    "q8-cu-caller-OFF"
+  ],
+  "failed_before_compile": false,
+  "numerical_compile_passed": true,
+  "qualified_CU_function_and_metadata_exact": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "cause": "Base attention lacks replay-only indexer_ready; shared indexer manifest assumed the replay signature. Replay-only selection also used the wrong option predicate.",
+  "fix": "Select signature by the option that introduces it; adapt only the two exact base-arity manifest coordinates. Add replay-only composition coverage. Normal native/replay source remains byte-identical.",
+  "verification": "verification.json",
+  "future_grant": false
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "actual_stage_decoder_used": true,
+  "complete_actual_package_extracted": true,
+  "files_verified": 6951,
+  "package_sha256": "e9a340471ff7ace8a9aeba46d0eaa6c087ee91dfc1dffd76ac571352d80d538f",
+  "manifest_sha256": "2365c878b2a6b69f8b4a7deb708f40654680a8934cb0091d8cadf93c422627bb",
+  "safe_name_gate_unchanged": true,
+  "non_source_policy_directories_excluded": true,
+  "actual_CMake_executed": false,
+  "source_sha256": "faf61e2ab337cea80f9a32dc469e2102d3ffe0d98db990243ba01e1cb771dc08"
+}

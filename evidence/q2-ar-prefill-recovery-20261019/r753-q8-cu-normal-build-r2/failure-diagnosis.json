@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "actual_build_exit_code": 1,
+  "failed_before_compile": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "cause": "Canonical provider recipe rejected omitted config/q2-prefill-chunks-source.json provenance input",
+  "guard_preserved": true,
+  "expected_provenance_hash_unchanged": true,
+  "external_release_verified": true,
+  "correction": "Add original manifest and reverify all retained/pristine source provenance before freeze",
+  "next_scope": "R754"
+}

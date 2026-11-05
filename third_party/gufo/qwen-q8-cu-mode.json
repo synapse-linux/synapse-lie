@@ -53,5 +53,21 @@
     "actual_normal_clients_linked": false,
     "actual_normal_model_qualified": false,
     "default_artifact_changed": false
+  },
+  "normal_delivery_build": {
+    "record": "docs/development/validation/qwen-q8-cu-normal-build-r757-2026-11-05.json",
+    "sha256": "331ac02dc9cad189ee3c61a692f1f2298f104114b375735dc23149a27a957954",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md",
+    "passed": true,
+    "actual_CTests": 26,
+    "HIP_build_verified": true,
+    "actual_normal_clients_linked": true,
+    "all38_native_images_exact": true,
+    "qualified_CU_function_and_metadata_exact": true,
+    "normal_CU_image_sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+    "qualified_CU_function_sha256": "ceebbfbd80a04fcbc8d9d3ee1c90d21a179e91d2c38c0ef10380600bbed27f8f",
+    "actual_normal_model_qualified": false,
+    "actual_normal_GPU_launch_verified": false,
+    "default_artifact_changed": false
   }
 }

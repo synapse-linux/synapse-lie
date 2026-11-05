@@ -1,0 +1,3 @@
+{"event": "admitted", "label": "lie-q8-cu-normal-build-20261105-r753", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 1}
+{"event": "released", "passed": false, "future_grant": false}

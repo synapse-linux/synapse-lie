@@ -1,3 +1,23 @@
+## 2026-11-05 — R757 normal Q8 build, all 26 CTests and three client links complete
+
+Actual canonical provider composition and public HIP compilation pass. All
+26 CTests execute with zero failures/skips: real linked key, 16 normal/sanitizer
+lifetime cases, two matrix fixtures, automatic policy, base/replay/grouped/native
+caller variants and both attention checks. The shared normal provider links into
+bench/server/captured. All 38 native numerical images and the qualified complete
+CU function/metadata remain exact. Independent review exits 0; 7,364 hashes and
+two external retirement scans pass. CPU peak 68 C, GPU masked, no inference.
+
+R752–R756 failures are retained. Tests exposed independent source-signature
+assumptions tying ordinary prefill recipes to optional MTP features; exact
+base/replay/grouped arities and full named anchors now compose correctly.
+The selected normal/native source still matches the frozen R751 source byte for
+byte. No numerical algorithm, precision, model payload or selected artifact
+changed. R718 selected; R746 small AR positive retained; R750 SSM negative OFF;
+MTP optimization paused. New normal-artifact corpus-walk 2K..256K remains open.
+
+[Actual test log, failures and remaining gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md).
+
 ## 2026-11-05 — R751 normal Q8 CU delivery source and actual C17 tests
 
 Normal provider source now calls one automatic C17 owner explicitly,without a
