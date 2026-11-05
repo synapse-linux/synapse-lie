@@ -1,0 +1,1 @@
+{"passed": true, "diagnostic_target_delta_ns": 1021886514, "diagnostic_other_kernel_delta_ns": 4762202297, "diagnostic_prefill_span_delta_ns": 5802323223, "closure_residual_ns": 0, "model_throughput_assessed": false, "live_walk_samples_read": false, "new_GPU_work": false}

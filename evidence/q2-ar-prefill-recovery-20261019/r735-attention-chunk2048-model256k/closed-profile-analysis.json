@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_sha256": "779d3f085655a686f22deeb094d645bcb4c9abc4b48359dd1db49eb37c94641a",
+  "extractor_sha256": "e7e777c7fef39e4c5ae1b4e3874c2037daa9e6e3404d22e81e7856b81b5f78c5",
+  "analyzer_sha256": "e4f58b84bd6ff8079f2917d88917bf751b7bf97fa2fb61a53f364f476f396a38",
+  "groups": [
+    {
+      "late_V": false,
+      "calls": 372,
+      "control_ns": 5393129597,
+      "candidate_ns": 5497098079,
+      "delta_ns": 103968482,
+      "latency_delta_percent": 1.9277949867519195
+    },
+    {
+      "late_V": true,
+      "calls": 1152,
+      "control_ns": 21042454156,
+      "candidate_ns": 21960372188,
+      "delta_ns": 917918032,
+      "latency_delta_percent": 4.362219469245068
+    }
+  ],
+  "actual_frontiers": 128,
+  "actual_target_calls_per_arm": 1524,
+  "faster_contexts": 0,
+  "slower_contexts": 127,
+  "target_delta_ns": 1021886514,
+  "other_kernel_delta_ns": 4762202297,
+  "signed_interval_deltas_ns": {
+    "kernel_ns": 5784088811,
+    "union_ns": 5784100140,
+    "span_ns": 5802323223,
+    "gap_ns": 18223083,
+    "overlap_ns": -11329
+  },
+  "closure_residual_ns": 0,
+  "model_throughput_assessed": false,
+  "full_model_qualification_complete": false,
+  "one_instrumented_run_per_arm": true,
+  "cause_identified": false,
+  "new_GPU_work": false
+}

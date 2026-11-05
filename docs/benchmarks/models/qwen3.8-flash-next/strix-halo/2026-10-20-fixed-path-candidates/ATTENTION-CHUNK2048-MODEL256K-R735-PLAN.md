@@ -84,3 +84,47 @@ under the R735 evidence directory. The full analysis/publication path must still
 run on the final R735 collection after successful review,strong/release,external
 verification and exact saved CPU replay. No current PP/TG or promotion follows
 from preparing these scripts.
+
+## Closed profile counterevidence
+
+At `2026-11-05T12:51:01.330256+00:00`,both full warmups have completed with
+model/command/case-review exit0:4/8 frozen commands complete. The same exact
+supervisor and an owned GPU descendant are live as measured ABBA begins.
+Release is absent;the full model result is still pending.
+
+A separate read-only CPU extraction verifies the exact two closed profile
+case-review hashes against the earlier launch proof and the frozen profile
+reviewer's identity. It reads no live walk samples and starts no GPU work.
+Both profiles contain128 chunks and1524 target calls per arm,with other
+dispatch counts/geometry already checked equal by the frozen reviewer.
+
+| Instrumented target calls | Calls per arm | Parent total ms | Candidate total ms | Latency change |
+|---|---:|---:|---:|---:|
+| Early attention | 372 | 5393.129597 | 5497.098079 | +1.927795% |
+| Late attention | 1152 | 21042.454156 | 21960.372188 | +4.362219% |
+| All sparse attention | 1524 | 26435.583753 | 27457.470267 | +1021.886514ms |
+
+All127 sparse-attention chunk totals increase;the first dense chunk has no
+sparse target call. The complete signed ledger is:
+
+```text
+target delta               = 1021886514 ns
+other-kernel delta         = 4762202297 ns
+total kernel delta         = 5784088811 ns
+overlap delta              =     -11329 ns
+gap delta                  =   18223083 ns
+span = kernels-overlap+gap = 5802323223 ns
+closure residual           =          0 ns
+```
+
+Every128 context total is retained in
+`r735-attention-chunk2048-model256k/closed-profile-contexts.csv`;all per-kernel
+durations and signed deltas remain in `closed-profile-costs.json` under the
+evidence root. `closed-profile-analysis.json` binds the extractor,analyzer and
+input hashes. Both CPU extractions exit0 under local thermal guards.
+
+This is one instrumented run per arm,control first. The increase in unrelated
+kernel times prevents interpreting the whole span change as the isolated
+attention effect. Neither a clock/cache/bandwidth cause nor model tok/s is
+inferred. Preserve this counterevidence beside R730's mixed operator results;
+finish the already admitted unprofiled ABBA scope before deciding admission.
