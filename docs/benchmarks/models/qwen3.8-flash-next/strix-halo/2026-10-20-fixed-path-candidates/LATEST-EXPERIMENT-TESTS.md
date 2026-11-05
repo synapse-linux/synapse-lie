@@ -1,16 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## Current GPU/model test: R720 normal automatic delivery
+
+[R720 full256K comparison](ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md)
+is admitted and live at its saved checkpoint. Both control and automatic
+candidate256K profiles and independent case reviews pass: **2/8 commands**,
+actual372early+1152late tagged calls in the candidate,complete loaded modules
+and unchanged unrelated geometry. Full warmups,ABBA and final PP/TG are pending;
+normalR654 remains selected. The earlier R719 capture failure stays failed.
+
 ## Latest unmeasured work: R716/R717 and R718
 
-Checked 2026-11-05: **there is no R716/R717 GPU timing result and no R718
-normal-artifact benchmark**. R716/R717 have CPU/static preparation only.
+Checked 2026-11-05: **there is no R716/R717 GPU timing result and no R718/R720
+completed normal-artifact throughput benchmark**. R716/R717 have CPU/static preparation only.
 [R718 automatic attention delivery](ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md)
 has 19 passing focused CTests including sanitizers, and its actual public
 bench/server/captured build, complete image audit and independent review now
 pass. All1,246 collected hashes and external release checks pass. Actual default
-GPU dispatch and original-model PP/TG remain open. The R715 measurements below
+GPU dispatch now passes the R720 profile case;complete unprofiled PP/TG remains open. The R715 measurements below
 are the latest completed model result and must not be relabelled as R718 tests.
+
+R719 attempted that normal-artifact model gate. Its first control256K model
+client completes, but the post-main image wrapper exits1 because the control
+had only one of its two required expected role files. No candidate or measured
+ABBA runs. All30 hashes and independent release checks pass;the experiment
+remains failed. The corrected retry must bind both control role names to the
+same native module;no numerical/client code or benchmark protocol changes.
 
 ## Measured results at a glance
 
@@ -41,8 +57,8 @@ the following actual evidence:
 
 | Experiment | Completed tests | Still missing |
 |---|---|---|
-| [R718 automatic attention delivery](ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md) | 19 focused normal/sanitizer CTests; actual bench/server/captured builds and independent audit pass; 38 images each with all37 native images preserved; 1,246 collected hashes and external retirement pass. | Actual default GPU launch and canonical original-model PP/TG. No new performance measurement exists. |
-| [R716](HC-UP-SUBWAVE-PREPARATION-R716.md) / [R717 HC-up fixture](HC-UP-SUBWAVE-QUALIFIER-R717.md) | Four normal/sanitizer schedule/entry CTests;16 intercepted calls/54 rejected bindings per mode. Fixture build/build-info,15 independent-reader tests and both complete embedded images/four functions pass. | Frozen reviewer/lifecycle gate,then actual GPU arrays/graphs/images/operator timings;model PP/TG if supported. No GPU speed result exists yet. |
+| [R718 automatic attention delivery](ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md) | 19 focused normal/sanitizer CTests; actual bench/server/captured builds and independent audit pass; 38 images each with all37 native images preserved; 1,246 collected hashes and external retirement pass. | R720 profiles now verify actual automatic GPU launch;complete unprofiled original-model PP/TG remains pending. No new throughput result exists. |
+| [R716](HC-UP-SUBWAVE-PREPARATION-R716.md) / [R717 HC-up fixture](HC-UP-SUBWAVE-QUALIFIER-R717.md) | Four normal/sanitizer schedule/entry CTests;16 intercepted calls/54 rejected bindings per mode. Fixture build/build-info,15 independent-reader tests,both complete embedded images/four functions and seven complete-reviewer CPU tests pass. | Frozen CLI/lifecycle gate and actual GPU arrays/graphs/images/operator timings;model PP/TG if supported. No GPU speed result exists yet. |
 | R715 compact-tag attention in the original model | Both 256K diagnostic commands,both full warmups,all four measured walks,review/hash/replay/external retirement and publication verification pass. **8/8 commands complete.** | Automatic normal-source/artifact delivery qualification. The model comparison and PP/TG report are complete. |
 | R713 compact-tag attention operator | GPU numerics, all 23 full arrays, graphs/images, 96 timing samples, independent replay and external retirement pass. | Its component timings are not a model PP/TG result; that follow-up is R715. |
 

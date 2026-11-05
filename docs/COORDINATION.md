@@ -1,3 +1,37 @@
+## 2026-11-05 — R720 admitted; actual automatic256K profile gate passes
+
+Run `lie-q2-attention-tagged-normal-model256k-20261105-r720`,plan
+`8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee`.
+Fresh R719 release/strong,boot,registry,KFD,model/source metadata,CPU/RAM/disk
+and profiler gates pass;172method refusals/22unchanged helpers pass. Same
+normal R654/R718 binaries;only corrected expected image-role mapping versus
+R719. Two256K profiles pass,with actual automatic early/late GPU dispatch and
+exact loaded images;2/8commands at the saved checkpoint,keeper250050/start
+126611805 live with owned KFD client. Full warmups/ABBA/review/strong release
+and external verification remain pending. C1AR PP2048/TG128,noMTP,all128
+frontiers through256K,unchanged cache/snapshot policy. CPU100C,12000s whole,
+stop first failure,owned groups only;owner-waived leases=[]/ports=[]. No new
+build,model hash/conversion,install,tuning,cleanup,deployment or future grant.
+No second GPU workload;local HC reviewer tests remain CPU-only.
+
+## 2026-11-05 — R719 FINE: control capture failure retained and released
+
+Run `lie-q2-attention-tagged-normal-model256k-20261105-r719`, plan
+`e5d436539d93ee58767a4f2869a53885ad86072e9836ec0c581ee623b47ad03c`.
+Only the normal-R654 control256K diagnostic runs. Its original-model client
+writes complete exit0, but the post-main two-role image capture exits1 because
+one required expected role file was absent. Wrapped command/driver stay exit1;
+no candidate or unprofiled comparison, no new performance/quality claim.
+All30 collected hashes and two independent external retirement scans pass.
+Strong `59953d5c3d4ff20d9fa4c7135b6a591ad5b24233c5462270f2a1ba7f05d56ad4`;
+release `9709f1be3d2b98c264856cdaf627cd07e1aec9bf2a6f073e18fb3513b40d4e95`
+at2026-11-05T07:41:41Z. Owned groups/identities absent,KFDempty,boot/model
+metadata unchanged,registry receipt exact. Owner-waived leases=[]/ports=[];
+no owned job,waiter,reservation or future grant remains. The corrected normal
+control must provide both legacy role names,aliasing the same native module;
+that does not claim private candidate residency in the control or change the
+client,wrapper or numerical code. A retry needs a new frozen live admission.
+
 ## 2026-11-05 — R718 r2 FINE: masked build released; no GPU/model execution
 
 Run `lie-attention-tagged-normal-build-20261105-r718-r2`, plan

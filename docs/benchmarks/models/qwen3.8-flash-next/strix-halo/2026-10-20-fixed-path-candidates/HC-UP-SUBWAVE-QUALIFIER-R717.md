@@ -5,6 +5,16 @@ This is CPU/static preparation. No R716/R717 GPU kernel executes and no
 operator speed or model PP/TG result is available. Normal R654 is unchanged;
 MTP work remains paused. R715's separate original-model window is now closed.
 
+On2026-11-05,the complete saved-reviewer `check()` is exercised by seven
+additional CPU tests using a complete synthetic263-record archive,the actual
+expected numerical image bytes and all137 events. Plan hash/scope,actual exit/
+timeout,completion/closure markers,optional outputs,late graph/timing checks
+and a full-module one-bit change are discriminated. All15 reader tests also
+pass again with the existing Python3.14/NumPy2.4.6 package cache;no dependency
+installation occurs. The earlier missing-NumPy import failure is retained.
+These CPU-generated arrays and synthetic times are not GPU execution or speed
+evidence. The frozen CLI/owned-lifecycle gates and actual GPU run remain open.
+
 The GPU-masked configure,host build and build-info commands exit0. The fixture
 imports the unchanged selected native HC-up object and R716 private object;
 no numerical recompilation occurs. Both complete embedded images and all four

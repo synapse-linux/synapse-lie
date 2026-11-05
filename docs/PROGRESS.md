@@ -1,3 +1,22 @@
+## 2026-11-05 — R720 actual automatic GPU path passes; throughput comparison live
+
+The normal R654 versus automatic R718 full256K C1AR comparison is admitted
+under plan8930a6e0. Both256K diagnostic commands and independent case reviews
+exit0: actual372early+1152late tagged calls,12native dense calls,exact loaded
+modules and unchanged unrelated geometry. Same keeper/KFD identities live;
+2/8commands complete at the saved observation. Full warmups/ABBA/final PP/TG
+remain pending;no warmup/profile rate is a throughput claim. R719's control
+model completed,but its post-main capture failed from a missing expected role
+file;30hashes and independent release pass while the workload stays failed.
+R720 corrects only that role mapping,not either binary or numerical algorithm.
+
+HC-up independently adds seven passing full saved-reviewer CPU tests and
+re-executes all15 reader tests with existing Python/NumPy,no installation.
+Complete synthetic arrays/events are checker evidence,not GPU qualification;
+frozen CLI/lifecycle and actual operator GPU work remain open. NormalR654
+selected,MTP optimization paused;no second GPU window.
+[Current actual-test checkpoint](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md).
+
 ## 2026-11-05 — R718 build passes; latest missing GPU tests remain explicit
 
 R718 automatic shared-C17 attention delivery passes19 focused normal/sanitizer

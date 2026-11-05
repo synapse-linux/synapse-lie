@@ -3,10 +3,15 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R720 actual normal-artifact model test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md)
+is running: both256K profiles pass,including automatic tagged GPU dispatch;
+2/8 commands complete at the saved checkpoint. Full warmups/ABBA and new PP/TG
+remain pending. R719 capture failure is preserved;normalR654 still selected.
+
 **Latest preparation is not benchmarked:** R716/R717 HC-up has no GPU timings;
 [R718 automatic attention delivery](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-PREPARATION-R718.md)
 has 19 passing CPU/sanitizer CTests and passing three-frontend build/image audits;
-actual default GPU launch and model PP/TG are still untested. R715 below remains the latest completed model performance test.
+actual default GPU launch now passes in R720;full unprofiled PP/TG remains open. R715 below remains the latest completed model performance test.
 
 [R715 complete original-model comparison through256K](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715.md):
 all8 commands,147 hashes,exact CPU replay,publication verification and external
@@ -20,8 +25,8 @@ MTP optimization paused. This completed result supersedes the earlier live check
 passes four CPU/sanitizer tests,local HIP compilation and actual native-object
 entry interception;GPU numerics and timing remain untested. It does not alter R715 or normal selection.
 [R717 compiled GPU fixture and independent reader](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-UP-SUBWAVE-QUALIFIER-R717.md)
-adds15 passing CPU reader tests and exact embedded native/private images. The
-synthetic reader archive is not a GPU numerical or performance result.
+adds15 passing CPU reader tests,seven full-reviewer CPU tests and exact
+embedded native/private images. Synthetic arrays are not GPU/performance evidence.
 
 [R715 frozen admission and earlier live checkpoint](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md):
 both masked preflights and both256K model diagnostic/case reviews exit0;

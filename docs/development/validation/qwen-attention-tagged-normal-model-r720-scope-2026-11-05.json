@@ -1,0 +1,82 @@
+{
+  "schema": "lie.qwen.attention-tagged-normal-model-checkpoint.v1",
+  "scope_complete": false,
+  "at": "2026-11-05T07:56:35.512593+00:00",
+  "plan_sha256": "8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee",
+  "label": "lie-q2-attention-tagged-normal-model256k-20261105-r720",
+  "completed_cases": 2,
+  "total_cases": 8,
+  "profiled_case_exits": {
+    "0-profile-control-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 205.24727284093387
+    },
+    "1-profile-candidate-262144-exit.json": {
+      "actual_exit_code": 0,
+      "model_exit_code": 0,
+      "model_timed_out": false,
+      "error": null,
+      "independent_case_review_exit": 0,
+      "elapsed_s": 212.2804973879829
+    }
+  },
+  "observation": {
+    "supervisor_pid": 250050,
+    "supervisor_start_ticks": 126611805,
+    "supervisor_live": true,
+    "KFD": [
+      {
+        "pid": 250246,
+        "group": 250245,
+        "start_ticks": 126655428
+      }
+    ],
+    "progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q2-attention-tagged-normal-model256k-20261105-r720",
+        "plan_sha256": "8930a6e0cff7f7caf4ea10ea3920a995cbb79f71a488186dcfc09cd5b601e0ee"
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-control-262144",
+        "event": "case_complete",
+        "index": 0
+      },
+      {
+        "actual_exit_code": 0,
+        "case": "profile-candidate-262144",
+        "event": "case_complete",
+        "index": 1
+      }
+    ],
+    "case_exits": {
+      "0-profile-control-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 205.24727284093387
+      },
+      "1-profile-candidate-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 212.2804973879829
+      }
+    },
+    "released": false
+  },
+  "normal_artifact_promoted": false,
+  "PP_TG_result_available": false,
+  "CPU_method_controls": 172,
+  "unchanged_owned_helpers": 22,
+  "future_grant": false
+}

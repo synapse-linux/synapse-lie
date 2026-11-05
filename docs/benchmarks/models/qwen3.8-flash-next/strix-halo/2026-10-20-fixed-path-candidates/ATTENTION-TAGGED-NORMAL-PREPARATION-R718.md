@@ -1,5 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
-# R718: automatic attention builds pass; default GPU/model benchmark remains open
+# R718: automatic attention builds pass; throughput benchmark remains open
+
+Subsequent [R720 actual-model qualification](ATTENTION-TAGGED-NORMAL-MODEL256K-R720-PLAN.md)
+passes both256K profile cases,including automatic early/late dispatch and the
+selected native/tagged whole images. Unprofiled warmups/ABBA/final PP/TG remain
+pending. The R718 table below describes the earlier CPU/build scope itself.
 
 Status checked on 2026-11-05. The shared normal bench/server/captured build and
 independent static review now pass. This is CPU/build evidence, not a new GPU
