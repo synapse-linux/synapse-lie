@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
-## R736 new Q8 prototype: host tests complete; GPU tests NOT RUN
+## R736/R737 new Q8 prototype: host/HIP/static tests complete; GPU execution NOT RUN
 
-The proposed two-row/one-wave Q8 mapping is private and unregistered. Actual
+The two-row/one-wave Q8 mapping remains private and unregistered. Actual
 C17/C++20 compilation,640 C17 coordinates,5120 covered weight positions,
 two exact symbolic reduction trees,8192 bit-exact synthetic FP32 reductions,
 42 invalid-view/phase refusals and the actual enqueue-body recorder pass.
@@ -15,12 +15,16 @@ not GPU operator correctness, original-weight inference or performance tests.
 | Required gate | Status |
 |---|---|
 | C17/C++20 host/source/entry tests and sanitizers | Executed,pass |
-| HIP compilation and actual ISA/resources/ABI | **NOT RUN** |
+| HIP compilation and actual ISA/resources/ABI | R737 executed;five CTests and independent artifact audit pass;original reviewer exit1 retained |
 | GPU full outputs,FP64 oracle,changed-input graphs and loaded-image proof | **NOT RUN** |
 | Per-shape operator AB/BA timings | **NOT RUN** |
 | Shared-core original-model PP2048/TG128 comparison | **NOT RUN** |
 
 [R736 test details and reproducible logs](Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
+[R737 actual compilation and machine-code audit](Q8-SUBWAVE-PAIRS-BUILD-R737.md):
+native36VGPR/2560LDS/one barrier versus private91VGPR/zeroLDS/zero barriers;
+both zero scratch/spills. This is not a speed result. The remote window's
+review-format failure remains distinct from the successful post-release audit.
 Latest completed model throughput remains R735 below;normalR718 is unchanged.
 
 ## R735 complete — original-model test, exact replay and release pass

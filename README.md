@@ -9,6 +9,8 @@ replay pass. Chunk-attention PP1398.563 to1397.040tok/s(-0.108879%),both
 orders negative;candidate stays OFF and normalR718 remains selected.
 [R736 new Q8 prototype](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md)
 passes C17/C++20 host contracts and ASan/UBSan/LSan. Its HIP compilation,
+[R737 actual code-object audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-BUILD-R737.md)
+and five CTests now pass;the frozen reviewer-format failure remains retained.
 GPU numerical tests and performance measurement have **not run**.
 
 [R720 actual normal-artifact model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md)

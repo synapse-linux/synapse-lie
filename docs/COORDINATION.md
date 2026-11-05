@@ -1,3 +1,22 @@
+## 2026-11-05 — R737 masked build released; reviewer failure retained
+
+Run `lie-q8-subwave-pairs-build-20261105-r737`,plan
+`1d644cdced2267d8115b03b3d78ad2a8c17017cbbbaeb315ea27cf8958874936`.
+One GPU-masked private HIP build and five CTests exit0;frozen reviewer exit1
+from CTest summary format is retained. Independent post-release618hash/actual
+five-record/full image and ISA audit passes without a rebuild;this does not
+reclassify the original window as passed. No GPU or model forward occurs.
+No model hash/conversion,install,tuning,foreign cleanup or product replacement.
+CPU100C,bounded owned groups,owner-waived leases=[]/ports=[].
+
+Strong `001415242dca7ee3f3efd690ce394c5500d8f1e7afe352295b92786000aadcd7`;
+release `9b7560bb768fbbdcf1bebb8ff7857642912ffc6f59e1785af9514665cedda098`
+at2026-11-05T14:57:19.170606Z. Two external scans verify owned PID/start/groups
+absent,KFD empty,unchanged boot/modelstat and receipt/registry links. These are
+release-time observations;no later live scan,waived-lock reacquisition or port
+scan is claimed. No owned build/job/waiter/reservation or future grant remains
+from this scope. Actual GPU qualification requires a fresh bounded admission.
+
 ## 2026-11-05 — R735 FINE: complete model comparison reviewed and released
 
 Run `lie-q2-attention-chunk2048-model256k-20261105-r735`,plan

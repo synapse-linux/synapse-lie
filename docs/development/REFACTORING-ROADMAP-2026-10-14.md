@@ -61,8 +61,11 @@
       Q8/IQ2/dense families remain open. R736 implements a distinct ordinary-AR
       Q8 two-row/one-wave mapping over original bytes/arithmetic. C17/C++20
       coordinate/reduction/actual-entry/source tests and ASan/UBSan/LSan pass;
-      original LSan sandbox failure retained. HIP/ISA,actual GPU full arrays/
-      graphs/timings and model gates remain **NOT RUN**. No default change,
+      original LSan sandbox failure retained. R737one private HIP compile,
+      five actual CTests and independent618hash/full-code-object/ISA audit
+      pass;original frozen CTest-summary reviewer exit1 remains. Private
+     91VGPR/zeroLDS/zero barriers/zero spill;selected native image exact.
+      Actual GPU full arrays/graphs/timings and model gates remain **NOT RUN**. No default change,
       unchanged negative retry or post-hoc context-fitted selector.
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
 

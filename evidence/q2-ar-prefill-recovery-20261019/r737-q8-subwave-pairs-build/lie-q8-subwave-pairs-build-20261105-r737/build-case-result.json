@@ -1,0 +1,12 @@
+{
+  "actual_exit_code": 0,
+  "timed_out": false,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-build-20261105-r737/workspace/build-q8.py"
+  ],
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

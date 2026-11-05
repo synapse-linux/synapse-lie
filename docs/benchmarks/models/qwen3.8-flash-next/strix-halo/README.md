@@ -8,7 +8,7 @@
 completed GPU tests, measured regressions and explicit pending gates.
 [R735](2026-10-20-fixed-path-candidates/ATTENTION-CHUNK2048-MODEL256K-R735.md)
 completes an ordinary-AR comparison through256K;the latest Q8 prototype has
-host tests only and no GPU performance result. The original October20 Q2
+host/HIP/static checks and no GPU execution or performance result. The original October20 Q2
 [shared-core AR/MTP corpus walk through256K](2026-10-20-core-256k/README.md)
 uses PP2048/TG128 with all128 frontiers. The October9 Q2 comparison below and
 the existing context/concurrency tables retain their recorded builds.

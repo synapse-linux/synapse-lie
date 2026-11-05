@@ -1,0 +1,4 @@
+{"event": "admitted", "label": "lie-q8-subwave-pairs-build-20261105-r737", "GPU_masked": true}
+{"event": "build_complete", "actual_exit_code": 0}
+{"event": "review_complete", "actual_exit_code": 1}
+{"event": "released", "passed": false, "future_grant": false}

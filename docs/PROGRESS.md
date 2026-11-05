@@ -1,3 +1,20 @@
+## 2026-11-05 — R737 actual Q8 HIP/static artifact gate; GPU execution open
+
+One private HIP TU compiles for gfx1151;the selected R718 native object/image
+is imported exactly without rebuilding96functions. Five actual CTests pass,
+including normal/ASan/UBSan/LSan. Frozen review exits1 because installed CTest
+omits the expected failure-count phrase;the window stays failed. Separate
+post-release verification checks618hashes,five complete executed test records,
+ten rejecting reader controls and complete image/metadata/packet bytes. Local
+missing-PyYAML and disassembler-name mismatch failures remain;existing cached
+PyYAML and byte-checked LLVM23 opcode alias resolve the independent audit,
+without installation,recompilation or GPU work. Actual candidate91VGPR,
+zeroLDS/zero barriers/zero spills versus native36VGPR/2560LDS/one barrier.
+No speed inference. Strong/release receipt bindings and two external retirement
+scans pass;original review failure is not hidden. GPU numerical,
+graph and operator/model timing gates remain open;normalR718 selected,MTPpaused.
+[Actual build/static checks and retained failure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-BUILD-R737.md).
+
 ## 2026-11-05 — R736 Q8 host contracts pass; GPU gates explicitly untested
 
 The private two-row/one-wave original-Q8 K2560 mapping passes strict C17/C++20

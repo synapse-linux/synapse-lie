@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R736: private Q8 subwave-pair host preparation
 
+This is the earlier host-only checkpoint. [R737](Q8-SUBWAVE-PAIRS-BUILD-R737.md)
+subsequently compiles the private HIP object and verifies its actual ISA;
+GPU numerical and performance execution remains pending there as well.
+
 Host tests pass. HIP compilation, actual device numerical qualification and
 performance tests have not run. This is an implementation/preparation record,
 not an accepted kernel or a speed result. Normal R718 remains selected.
