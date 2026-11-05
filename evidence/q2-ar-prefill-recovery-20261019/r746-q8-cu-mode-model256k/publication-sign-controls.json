@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "actual_publisher_branch_executed": true,
+  "cases": [
+    {
+      "aggregate": 1,
+      "AB": 1,
+      "BA": 1,
+      "decision": "POSITIVE_AR_FULL_CONTEXT_RETAIN_NORMAL_DELIVERY_PENDING"
+    },
+    {
+      "aggregate": -1,
+      "AB": -1,
+      "BA": -1,
+      "decision": "NEGATIVE_AR_FULL_CONTEXT_RETAIN_POSITIVE_COMPONENT"
+    },
+    {
+      "aggregate": 1,
+      "AB": 1,
+      "BA": -1,
+      "decision": "MIXED_AR_FULL_CONTEXT_RETAIN_ALL_ORDER_EVIDENCE"
+    },
+    {
+      "aggregate": -1,
+      "AB": 1,
+      "BA": -1,
+      "decision": "MIXED_AR_FULL_CONTEXT_RETAIN_ALL_ORDER_EVIDENCE"
+    },
+    {
+      "aggregate": 0,
+      "AB": 0,
+      "BA": 0,
+      "decision": "MIXED_AR_FULL_CONTEXT_RETAIN_ALL_ORDER_EVIDENCE"
+    },
+    {
+      "aggregate": 1,
+      "AB": 0,
+      "BA": 1,
+      "decision": "MIXED_AR_FULL_CONTEXT_RETAIN_ALL_ORDER_EVIDENCE"
+    }
+  ]
+}

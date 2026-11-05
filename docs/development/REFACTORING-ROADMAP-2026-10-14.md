@@ -85,7 +85,12 @@
       scans pass,all24full output streams match. AR27.7685to27.7892tok/s
       (+0.074536%),whole-curve AB+0.138678%/BA+0.010531%;small gain retained,
       two losing individual AR cells remain. Prefill dispatch unchanged,
-      guard order signs mixed. Long-context/default gates remain open.
+      guard order signs mixed. R746 full2K..256K is now admitted using the exact
+      same binary:212method/22fresh-state refusals pass,both actual masked
+      preflights and both256K profiles/per-case reviews pass. All128frontiers/
+      768streams and full ABBA/replay/retirement are required. No final result
+      yet;long-context/default gates stay open,normalR718/MTPpause unchanged.
+      [Frozen long-context scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746-PLAN.md).
       [Actual model tests and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md).
       [Complete CU result andremaining checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md).
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).

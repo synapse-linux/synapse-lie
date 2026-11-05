@@ -3,6 +3,11 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R746 full-context Q8 validation is running](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746-PLAN.md):
+same qualified binary through256K, PP2048/TG128; both256K profiles pass.
+Final ABBA performance and retirement remain pending. R745 below stays the
+latest completed model result; normalR718 unchanged, MTP optimization paused.
+
 [R745 latest original-model test: Q8 CU-mode](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL8K-R745.md):
 all eight commands, review, 147 hashes, exact CPU replay and external retirement
 pass. Canonical C1 corpus-walk, PP2048/chunk2048/TG128, 2K/4K/6K/8K, no MTP.

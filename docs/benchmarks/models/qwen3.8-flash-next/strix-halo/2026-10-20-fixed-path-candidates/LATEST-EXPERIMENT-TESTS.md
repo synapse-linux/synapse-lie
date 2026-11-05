@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R746 active: same Q8 CU-mode binary through256K
+
+Both actual masked preflights and both256K profiles/per-case reviews pass.
+The full comparison is still running; no final speed result yet. It requires
+all128contexts with PP2048/chunk2048/TG128, two warmups, four ABBA walks,
+all768complete output streams and the unchanged cache/snapshot protocol.
+[Frozen scope and live checkpoint](Q8-CU-MODE-MODEL256K-R746-PLAN.md).
+R745 below remains the latest completed model test. NormalR718 selected;
+MTP optimization paused. No additional GPU window or normal promotion.
+
 ## R745-r2 complete: latest Q8 tested on the original model
 
 Eight commands, two masked preflights, every per-case/final review, 147 hashes,

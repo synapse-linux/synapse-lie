@@ -24,8 +24,8 @@
     "future_grant": false,
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r745-q8-cu-mode-model8k-r2/verification.json"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Retain the small positive. Qualify the same supported AR path through256K before automatic normal admission; no fitted context selector or unchanged negative retry.",
+  "owned_gpu_work_remaining": true,
+  "next": "Poll the existing R746 tool session68901 or verify its exact PID/start;never restart on observation timeout. After terminal keeper status,collect/hash,exact replay,integer-time publication and two external scans. Decide normal admission from all128 contexts/orders;normalR718 selected,MTPpaused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3220,7 +3220,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain the small positive. Qualify the same supported AR path through256K before automatic normal admission; no fitted context selector or unchanged negative retry.",
+  "next_action": "Poll the existing R746 tool session68901 or verify its exact PID/start;never restart on observation timeout. After terminal keeper status,collect/hash,exact replay,integer-time publication and two external scans. Decide normal admission from all128 contexts/orders;normalR718 selected,MTPpaused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3680,7 +3680,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Completed and retained the R745-r2 small positive model comparison; no GPU job remains.",
+  "current_work": "R746 exact Q8 CU-mode full2K..256K comparison is admitted and live; no final performance result yet.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6975,7 +6975,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: R735 full8command GPU scope,147hashes,768streams,exact replay and independent publication complete;both existing variant envelopes lose PP in both orders. NormalR718/canonicalR720 pointers reconciled;negative kept private OFF, no new GPU work.",
+  "current_goal_turn_classification": "progress:212full-context method refusals,22fresh-state controls,fresh freeze,actual remote preflights/admission and first256Kprofile pass;window still live",
   "last_completed_block": "R745-r2 closes original-Q2 C1AR 2K..8K PP2048/TG128:8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass. AR+0.074536%,both whole-curve orders positive;all24samples/local losses retained. Long-context/default gate pending, normalR718 selected, MTPpaused.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -12205,7 +12205,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-05T17:07:04.625025+00:00",
+  "updated_at": "20261105T173541476759Z",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -14780,7 +14780,24 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-q8-cu-mode-model256k-20261105-r746",
+    "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
+    "status": "admitted;not terminal",
+    "checkpoint": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
+    "observed_at": "20261105T173541476759Z",
+    "supervisor_pid": 260333,
+    "supervisor_start_ticks": 130077534,
+    "local_tool_session_id": 68901,
+    "completed_commands": 2,
+    "total_commands": 8,
+    "whole_seconds": 12000,
+    "CPU_limit_C": 100,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -22784,7 +22801,27 @@
       "future_grant": false
     }
   },
-  "runtime": null,
+  "runtime": {
+    "active_window": {
+      "label": "lie-q8-cu-mode-model256k-20261105-r746",
+      "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
+      "status": "admitted;not terminal",
+      "checkpoint": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
+      "observed_at": "20261105T173541476759Z",
+      "supervisor_pid": 260333,
+      "supervisor_start_ticks": 130077534,
+      "local_tool_session_id": 68901,
+      "completed_commands": 2,
+      "total_commands": 8,
+      "whole_seconds": 12000,
+      "CPU_limit_C": 100,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "future_grant": false
+    },
+    "last_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T173541476759Z.json"
+  },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
     "previous_latest_release": {
@@ -23678,7 +23715,7 @@
     "ports": [],
     "future_grant": false
   },
-  "owned_GPU_work_remaining": false,
+  "owned_GPU_work_remaining": true,
   "r678_current_phase_intake": {
     "record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PHASE-COSTS-R678.md",
     "GPU_used": false,
@@ -24286,7 +24323,24 @@
     "physical_bandwidth_measured": false,
     "diagnostic_times_are_not_PP_TG": true
   },
-  "active_window": null,
+  "active_window": {
+    "label": "lie-q8-cu-mode-model256k-20261105-r746",
+    "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
+    "status": "admitted;not terminal",
+    "checkpoint": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
+    "observed_at": "20261105T173541476759Z",
+    "supervisor_pid": 260333,
+    "supervisor_start_ticks": 130077534,
+    "local_tool_session_id": 68901,
+    "completed_commands": 2,
+    "total_commands": 8,
+    "whole_seconds": 12000,
+    "CPU_limit_C": 100,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "future_grant": false
+  },
   "latest_postprocessing_preparation": {
     "label": "R735",
     "passed": true,

@@ -1,0 +1,32 @@
+{
+  "observed_at": "20261105T172820710433Z",
+  "actual_exit_code": 0,
+  "stdout": "{\"admission\": {\"at\": \"2026-11-05T17:26:55.044432+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 260333, \"supervisor_start_ticks\": 130077534}, \"progress\": [{\"event\": \"admitted\", \"label\": \"lie-q8-cu-mode-model256k-20261105-r746\", \"plan_sha256\": \"ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139\"}], \"release_exists\": false, \"KFD_PIDs\": [\"260354\"]}\n",
+  "stderr": "",
+  "workload_started_or_restarted": false,
+  "read_only": true,
+  "observed": {
+    "admission": {
+      "at": "2026-11-05T17:26:55.044432+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 260333,
+      "supervisor_start_ticks": 130077534
+    },
+    "progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q8-cu-mode-model256k-20261105-r746",
+        "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139"
+      }
+    ],
+    "release_exists": false,
+    "KFD_PIDs": [
+      "260354"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "error": "FileNotFoundError: R745-r2 binding.json is supplied from its pinned local_inputs path, not its method directory",
+  "source": "prepare-method-second-attempt.py",
+  "GPU_used": false,
+  "SSH_used": false,
+  "stage_or_admission": false
+}

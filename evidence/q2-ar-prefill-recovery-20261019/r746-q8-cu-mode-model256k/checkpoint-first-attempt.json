@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "error": "Sandbox /proc cannot address the escalated host PID1216386; the verified live tool session68901 remains active",
+  "GPU_work_restarted": false,
+  "checkpoint_written": false,
+  "source": "checkpoint.py"
+}

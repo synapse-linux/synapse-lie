@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "error": "AST identity assertion includes the deliberately changed publication artifact name",
+  "GPU_work_changed": false,
+  "frozen_inputs_changed": false
+}

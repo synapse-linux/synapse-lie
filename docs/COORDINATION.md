@@ -1,3 +1,21 @@
+## 2026-11-05 — R746 START: one full-context Q8 CU-mode comparison active
+
+Run `lie-q8-cu-mode-model256k-20261105-r746`, plan
+`ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139`.
+Fresh registry/KFD/modelstat/storage/tool/CPU/RAM/disk checks and both masked
+preflights pass. Admission2026-11-05T17:26:55.044432Z,supervisor260333/
+start130077534. Verified live at17:35:41Z; both256K profiles/per-case reviews0.
+Only this frozen scope is admitted:two profiles,two full warmups,four full ABBA
+walks,then collection/review/strong closure/release/external checks. CPU100C,
+whole12000s,owner-waived leases=[]/ports=[];no lock orport-scan claim.
+
+No separate stage or second job. Existing local observer session68901 and
+launch-child1216386/start12336360 remain the handles to poll. No restart merely
+because an observer times out. Final performance,review/release and external
+retirement remain pending;the last closed release below is R745,not a claim
+that the machine is free during R746. No future grant,build,install,tuning,
+model hash/conversion,foreign cleanup,deployment ormerge.
+
 ## 2026-11-05 — R745-r2 FINE: model comparison and external retirement pass
 
 Run `lie-q8-cu-mode-model8k-20261105-r745-r2`, plan

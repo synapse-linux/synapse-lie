@@ -1,3 +1,21 @@
+## 2026-11-05 — R746 full-context Q8 CU-mode comparison admitted
+
+The exact R744/R745 executable now runs the full2K..256K C1 ordinary-AR
+corpus-walk, PP2048/chunk2048/TG128, with the same physical IDs, capacity,
+cache and snapshot protocol. No numerical/kernel rebuild. The prepared method
+passes212 corrupted scope/data/trace refusals,22fresh-state refusals and full
+synthetic128-frontier/output checks. Both actual remote masked preflights pass.
+At17:35:41Z both256K profiles and their per-case reviews pass:128prefill
+chunks each,48native OFF versus48CU ON target AR calls. Warmups/ABBA/final
+review/retirement are pending; no final performance result or normal promotion is claimed.
+
+One live window,plan `ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139`,
+supervisor260333/start130077534,admission17:26:55Z. Whole12000s,CPU100C,
+owner-waived leases=[]/ports=[];other live checks unchanged. Keep and poll the
+same observer session68901;never restart on an observation timeout. All local
+preparation failures/metadata corrections remain. NormalR718 and MTPpause stay.
+[Frozen scope and verified live checkpoint](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746-PLAN.md).
+
 ## 2026-11-05 — R745-r2 actual Q8 CU-mode model test complete
 
 All eight original-model commands, both masked preflights, per-case/final

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "new_GPU_work": false,
+  "frozen_workload_changed": false,
+  "numerical_code_changed": false,
+  "inherited_integer_time_and_CSV_functions": [
+    "sha",
+    "write_csv",
+    "rate",
+    "compare"
+  ],
+  "all768_samples_and128_contexts_required": true,
+  "all_three_result_signs_publishable": true,
+  "source_sha256": "45bf7f79e647dffefdd8d43397b389f54d8658110fe9f2ab263cba79f12e8d9d"
+}

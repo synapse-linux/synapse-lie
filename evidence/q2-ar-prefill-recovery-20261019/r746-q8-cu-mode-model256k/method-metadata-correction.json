@@ -1,0 +1,12 @@
+{
+  "first_method_actual_exit_code": 0,
+  "full_synthetic_gate_passed": true,
+  "correction": "Profile ledger depth label8192 must be262144; numerical trace selection and all arrays unchanged",
+  "first_sources": {
+    "test-method.py": "18dab9b9f78081ed9ca451b09bfdcc0f829bc93f6b35bbbb79f8ea78ae814c2e",
+    "profile-review.py": "26debd928e2b8893a335eba30e70695f3c654da0414b124b68f1e37bec28a8ce",
+    "prepare-method.py": "d6b14e05e12ba414c3d8d42750dd09c9764aa5e68d6e1bfe560d5b3f0893611b",
+    "method-checks.json": "153d794593ebdfb2e26abb1474c6f84e24b4ea83582588af3c61e8891dcc6f1f"
+  },
+  "GPU_used": false
+}
