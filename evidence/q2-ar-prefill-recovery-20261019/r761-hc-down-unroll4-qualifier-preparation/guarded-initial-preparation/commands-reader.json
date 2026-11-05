@@ -1,0 +1,13 @@
+[
+  {
+    "name": "reader",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-unroll4-review.py",
+      "--reader",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4.py"
+    ],
+    "actual_exit_code": 0
+  }
+]

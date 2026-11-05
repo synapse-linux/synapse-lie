@@ -1,0 +1,16 @@
+[
+  {
+    "name": "graph-sanitized",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "origin-sanitized",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/hc-down-unroll4-qualifier-host-r761/hc-payload-origin-sanitized"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -15,6 +15,13 @@ set(CMAKE_HIP_STANDARD_REQUIRED ON)
 set(CMAKE_HIP_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if(NOT IS_ABSOLUTE "${LIE_HCD_REFERENCE_RECORD}" OR NOT EXISTS "${LIE_HCD_REFERENCE_RECORD}")
+  message(FATAL_ERROR "Pin the retained real HC metadata record")
+endif()
+file(SHA256 "${LIE_HCD_REFERENCE_RECORD}" reference_actual)
+if(NOT reference_actual STREQUAL LIE_HCD_REFERENCE_RECORD_SHA256)
+  message(FATAL_ERROR "Retained HC metadata SHA256 mismatch")
+endif()
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   "${LIE_ROOT}/kernels/hip/qwen_flash/hc_down_f16_body.inc"
   "${CMAKE_CURRENT_LIST_DIR}/../hc-down-unroll4-compose.py")
@@ -50,3 +57,6 @@ foreach(mode IN ITEMS normal sanitized)
 endforeach()
 add_test(NAME hc-down-unroll4-composition COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../test-hc-down-unroll4-compose.py")
+add_test(NAME hc-down-unroll4-audit-controls COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../test-hc-down-unroll4-audit.py"
+  --native-metadata "${LIE_HCD_REFERENCE_RECORD}")

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "composition",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-unroll4-fixture-compose.py"
+    ],
+    "actual_exit_code": 1
+  }
+]

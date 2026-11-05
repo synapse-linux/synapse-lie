@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-05 — R761 complete HC fixture/reader construction tested on CPU
+
+Actual C17/C++20 normal and ASan/UBSan/LSan graph/allocation tests pass; the
+real reader consumes120CPU array pairs and216FP64 witnesses, with36array faults
+and98graph/protocol refusals.31composition refusals and48static-metadata controls
+pass. Both arms now use a declared256-byte-aligned payload envelope, retaining
+all guards; a consistent misaligned graph is explicitly refused. Initial guarded
+checks and an AST indentation failure are retained. This is still not a HIP
+compile or an actual GPU correctness/timing result. No second GPU job.
+[Exact coverage and remaining gates](HC-DOWN-UNROLL4-QUALIFIER-R761.md).
+
+R758 has completed its two profiles, two warmups and first AB pair at the
+22:25:16UTC observation. Candidate-b is active. The first pair has aggregate
+AR26.5967to26.6278tok/s(+0.116921%) andPP1397.842to1395.296(-0.182139%). Both
+signs are retained; reverse order/final review remain. No promotion or causal
+claim follows from this partial pair.
+[Partial control table and source receipt](Q8-CU-NORMAL-MODEL256K-R758-PLAN.md).
+
 ## 2026-11-05 — R759 current costs and R760 actually tested private preparation
 
 All57 current prefill names and213756calls per arm are accounted for with zero

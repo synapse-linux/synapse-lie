@@ -16,5 +16,12 @@
   "new_arithmetic_or_precision": false,
   "first_party_glue_license": "MIT",
   "normal_model_integrated": false,
-  "GPU_qualified": false
+  "GPU_qualified": false,
+  "qualifier_source": "tools/qualification/hc_down_unroll4_component/CMakeLists.txt",
+  "qualifier_reader": "tools/qualification/test-hc-down-unroll4-review.py",
+  "allocation_envelope": "256-byte aligned logical payload, original16guards and owned raw bases retained; applies equally to both fixture arms",
+  "actual_model_HC_pointer_origins_captured": false,
+  "qualified_numeric_oracle_changed": false,
+  "actual_GPU_qualified": false,
+  "current_qualifier_preparation": "docs/development/validation/qwen-hc-down-unroll4-qualifier-preparation-r761-2026-11-05.json"
 }

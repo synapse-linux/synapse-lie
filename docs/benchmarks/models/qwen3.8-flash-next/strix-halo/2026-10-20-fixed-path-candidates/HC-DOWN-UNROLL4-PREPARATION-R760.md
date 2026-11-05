@@ -6,6 +6,12 @@ audit, GPU outputs/graphs and operator timings are not yet executed. There is
 no model selector, default change or performance claim. R758 remains the sole
 active GPU window; normal R718 remains selected and MTP optimization is paused.
 
+[R761](HC-DOWN-UNROLL4-QUALIFIER-R761.md) completes the subsequent fixture/reader
+source and CPU tests, including aligned payload views and a mandatory pinned
+metadata CMake test. Its new records supersede the preparation target's old
+test-interface hashes; R760's executed entry and source tests remain historical
+evidence. HIP compilation and actual GPU qualification are still pending.
+
 ## One hypothesis over a currently reached operation
 
 [R759's current diagnostic](CURRENT-PREFILL-COSTS-R759.md) attributes

@@ -1,0 +1,1 @@
+{"passed": true, "GPU_used": false, "kinds": 4, "reversible_protocol_edits": 8, "refused_controls": 24, "full_array_FP64_graph_and_timing_oracles_preserved": true}

@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R759 complete current prefill map and source pricing; R760 private single-unroll source and actual C17/C++20/ASan/UBSan/LSan entry checks pass. HIP/GPU correctness/timing remain open. R758 alone is active; no artifact promotion.",
+  "latest_completed_block": "R761 complete HC unroll4 fixture/reader/graph/allocation/static-audit source and affected CPU/sanitizer gates pass; no HIP or GPU claim. R758 same supervisor has6/8commands complete and candidate-b active, full comparison pending.",
   "selected": "Normal R718 selected by completed R720 automatic delivery. R735 complete-chunk variant tested and excluded for PP regression;MTP optimization paused.",
   "latest_release": {
     "label": "lie-q8-cu-normal-build-20261105-r757",
@@ -56,20 +56,22 @@
   "latest_remote_window": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "measured_ABBA_active",
+    "state": "candidate_b_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "confirmed_live_at_observation": "20261105T215027486154Z",
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "confirmed_live_at_observation": "20261105T222516637348Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T222516637348Z.json",
     "completed_case_indices": [
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
     "completed_warmups": 2,
-    "measured_walks_completed": 0,
+    "measured_walks_completed": 2,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -3255,7 +3257,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Complete the same R758 supervisor without restart; collect, replay exact frozen review, publish all integer-time cells/orders and retire. Admit normal artifact only if qualified. Then compile/audit R760 and construct its complete GPU qualifier before numerical/performance testing; preserve all original types and selected fallbacks.",
+  "next_action": "Complete the same R758 candidate-b/control-b and final review without restart; collect/replay/publish all cells and audit both AR benefit and PP guard before normal admission. After strong closure/release, compile/audit the exact R760/R761 HC unroll4 fixture and execute actual GPU qualification in a fresh frozen scope.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3715,7 +3717,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R758 automatic normal Q8 original-model ABBA remains active after both profiles and warmups. CPU-only R759 cost analysis and R760 private HC-down unroll preparation complete; no competing remote work.",
+  "current_work": "R761 complete HC unroll4 fixture/reader/graph/allocation/static-audit source and affected CPU/sanitizer gates pass; no HIP or GPU claim. R758 same supervisor has6/8commands complete and candidate-b active, full comparison pending.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4452,7 +4454,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R759 complete current prefill map and source pricing; R760 private single-unroll source and actual C17/C++20/ASan/UBSan/LSan entry checks pass. HIP/GPU correctness/timing remain open. R758 alone is active; no artifact promotion.",
+    "closed": "R761 complete HC unroll4 fixture/reader/graph/allocation/static-audit source and affected CPU/sanitizer gates pass; no HIP or GPU claim. R758 same supervisor has6/8commands complete and candidate-b active, full comparison pending.",
     "goal_complete": false
   },
   "r225": {
@@ -5654,7 +5656,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "verified_wait: read-only R758 supervisor identity matched and active KFD client was observed; no restart",
+  "previous_goal_turn_classification": "progress: R759 complete current attribution/source pricing and R760 private canonical-body source with actual host/sanitizer tests committed cb276c13f",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -7010,8 +7012,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: complete current 57-name attribution, source-priced BK160 warning, distinct canonical-body unroll preparation and actual host/sanitizer tests; same R758 profiles and warmups complete, ABBA active",
-  "last_completed_block": "R759 complete current prefill map and source pricing; R760 private single-unroll source and actual C17/C++20/ASan/UBSan/LSan entry checks pass. HIP/GPU correctness/timing remain open. R758 alone is active; no artifact promotion.",
+  "current_goal_turn_classification": "progress: R761 complete aligned fixture and strict reader/graph/audit tests; actual R758 first unprofiled AB pair retained with positive AR and negative PP, reverse order and final gate pending",
+  "last_completed_block": "R761 complete HC unroll4 fixture/reader/graph/allocation/static-audit source and affected CPU/sanitizer gates pass; no HIP or GPU claim. R758 same supervisor has6/8commands complete and candidate-b active, full comparison pending.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8761,7 +8763,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: complete current 57-name attribution, source-priced BK160 warning, distinct canonical-body unroll preparation and actual host/sanitizer tests; same R758 profiles and warmups complete, ABBA active",
+  "last_goal_turn_classification": "progress: R761 complete aligned fixture and strict reader/graph/audit tests; actual R758 first unprofiled AB pair retained with positive AR and negative PP, reverse order and final gate pending",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -9385,7 +9387,9 @@
     "latest_remote_window",
     "pending_normal_Q8_model",
     "latest_current_phase_attribution",
-    "latest_prefill_CPU_preparation"
+    "latest_prefill_CPU_preparation",
+    "latest_local_qualifier_preparation",
+    "pending_normal_Q8_model_partial_walks"
   ],
   "r363": {
     "state": "current_saved_trace_attribution_complete",
@@ -12374,20 +12378,22 @@
   "active_runtime": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "measured_ABBA_active",
+    "state": "candidate_b_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "confirmed_live_at_observation": "20261105T215027486154Z",
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "confirmed_live_at_observation": "20261105T222516637348Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T222516637348Z.json",
     "completed_case_indices": [
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
     "completed_warmups": 2,
-    "measured_walks_completed": 0,
+    "measured_walks_completed": 2,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -14871,20 +14877,22 @@
   "active_gpu_window": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "measured_ABBA_active",
+    "state": "candidate_b_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "confirmed_live_at_observation": "20261105T215027486154Z",
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "confirmed_live_at_observation": "20261105T222516637348Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T222516637348Z.json",
     "completed_case_indices": [
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
     "completed_warmups": 2,
-    "measured_walks_completed": 0,
+    "measured_walks_completed": 2,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -22926,20 +22934,22 @@
   "runtime": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "measured_ABBA_active",
+    "state": "candidate_b_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "confirmed_live_at_observation": "20261105T215027486154Z",
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "confirmed_live_at_observation": "20261105T222516637348Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T222516637348Z.json",
     "completed_case_indices": [
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
     "completed_warmups": 2,
-    "measured_walks_completed": 0,
+    "measured_walks_completed": 2,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -30680,20 +30690,22 @@
   "active_window": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "measured_ABBA_active",
+    "state": "candidate_b_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "confirmed_live_at_observation": "20261105T215027486154Z",
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "confirmed_live_at_observation": "20261105T222516637348Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T222516637348Z.json",
     "completed_case_indices": [
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
     "completed_warmups": 2,
-    "measured_walks_completed": 0,
+    "measured_walks_completed": 2,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -36908,20 +36920,22 @@
   "pending_normal_Q8_model": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "measured_ABBA_active",
+    "state": "candidate_b_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "confirmed_live_at_observation": "20261105T215027486154Z",
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "confirmed_live_at_observation": "20261105T222516637348Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T222516637348Z.json",
     "completed_case_indices": [
       0,
       1,
       2,
-      3
+      3,
+      4,
+      5
     ],
     "completed_warmups": 2,
-    "measured_walks_completed": 0,
+    "measured_walks_completed": 2,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -37088,5 +37102,31 @@
       "latest_frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/frontier-observation-20261105T212336060611Z.json",
       "last_complete_warmup_context": 155648
     }
+  },
+  "pending_normal_Q8_model_partial_walks": {
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T222519285402Z.json",
+    "comparison_complete": false,
+    "aggregate_first_AB_pair": {
+      "PP": {
+        "control_tps": 1397.842228947383,
+        "candidate_tps": 1395.2962137885283,
+        "delta_percent": -0.1821389500281434
+      },
+      "AR": {
+        "control_tps": 26.596725888788626,
+        "candidate_tps": 26.62782292656795,
+        "delta_percent": 0.11692054845153788
+      }
+    },
+    "normal_default_changed": false
+  },
+  "latest_local_qualifier_preparation": {
+    "label": "R761",
+    "record": "docs/development/validation/qwen-hc-down-unroll4-qualifier-preparation-r761-2026-11-05.json",
+    "CPU_tests_passed": true,
+    "HIP_compiled": false,
+    "GPU_tested": false,
+    "operator_timing_measured": false,
+    "normal_default_changed": false
   }
 }

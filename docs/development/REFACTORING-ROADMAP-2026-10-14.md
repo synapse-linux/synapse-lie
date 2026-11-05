@@ -7361,3 +7361,15 @@ active; both profiles and both full warmups pass, measured ABBA is in progress
 at21:50:27UTC. NormalR718 selected,MTPpaused,P01/P05/E/F and2300PP/37AR stay open.
 [Current costs and retained negatives](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md).
 [Actual preparation tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md).
+
+R761 closes the qualifier's source/CPU construction above: all complete-array,
+FP64 and timing oracles remain; the actual CPU reader checks120pairs and rejects
+36array faults/98graph-protocol faults. Actual C17 graph/C++20 allocation tests
+pass normal andASan/UBSan/LSan,31composition and48metadata controls pass. Both arms
+use the declared256-byte-aligned payload envelope, preserving guards/raw owners;
+a consistent misaligned graph is refused. Initial guarded checks and AST failure
+are retained. Four numerical and six qualifier CTests are defined, not executed.
+The HIP/ISA/GPU numerical/timing/model checkboxes above remain open. R758 still
+owns the sole GPU window, with its first measured control complete. No scope,
+algorithm, selected artifact or performance target is redefined.
+[Full qualifier record](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-QUALIFIER-R761.md).

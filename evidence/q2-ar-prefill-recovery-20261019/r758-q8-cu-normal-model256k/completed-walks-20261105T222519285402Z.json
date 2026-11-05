@@ -1,0 +1,119 @@
+{
+  "schema": "lie.active-normal-q8.completed-walk-scalars.v1",
+  "observed_at": "20261105T222519285402Z",
+  "actual_exit_code": 0,
+  "stderr": "",
+  "stdout": "{\"walks\": [{\"case\": \"control-a\", \"case_index\": 4, \"source_review_sha256\": \"c68cec9c3f7021fdb42d61944579bceeeb9689f78d8be3d4c4a4bb45a7d59628\", \"source_exit_sha256\": \"d0ff1e0ad514ad69827471ab47d8ef5ccad37510e323bc4602938aef64f953fd\", \"validated_frontiers\": 128, \"aggregate\": {\"prefill_ns\": 187534755047, \"decode_ns\": 616015673076, \"PP_tps\": 1397.842228947383, \"AR_tps\": 26.596725888788626}, \"selected_contexts\": [{\"context\": 2048, \"prefill_ns\": 1198163683, \"decode_ns\": 4606626099, \"PP_tps\": 1709.282320151912, \"AR_tps\": 27.786062347839792}, {\"context\": 8192, \"prefill_ns\": 1299024929, \"decode_ns\": 4608451047, \"PP_tps\": 1576.5671268345613, \"AR_tps\": 27.77505905879703}, {\"context\": 32768, \"prefill_ns\": 1370552631, \"decode_ns\": 4641602745, \"PP_tps\": 1494.2877447221506, \"AR_tps\": 27.576681381853156}, {\"context\": 131072, \"prefill_ns\": 1475538006, \"decode_ns\": 4808676558, \"PP_tps\": 1387.968315063516, \"AR_tps\": 26.61855054215522}, {\"context\": 262144, \"prefill_ns\": 1589126378, \"decode_ns\": 5035189800, \"PP_tps\": 1288.7584199423566, \"AR_tps\": 25.42108740369628}]}, {\"case\": \"candidate-a\", \"case_index\": 5, \"source_review_sha256\": \"9b9d30b1a3841f84dfd36762cf22cdf57501ca30dcebd234eb569bcf49a54d97\", \"source_exit_sha256\": \"ee9ea3b483abda66899df38675c4482ddd18fdd5059d1571f61a639ab301e3e2\", \"validated_frontiers\": 128, \"aggregate\": {\"prefill_ns\": 187876952155, \"decode_ns\": 615296265308, \"PP_tps\": 1395.2962137885283, \"AR_tps\": 26.62782292656795}, \"selected_contexts\": [{\"context\": 2048, \"prefill_ns\": 1199371855, \"decode_ns\": 4602691090, \"PP_tps\": 1707.5604963233025, \"AR_tps\": 27.8098176690802}, {\"context\": 8192, \"prefill_ns\": 1303488007, \"decode_ns\": 4602780536, \"PP_tps\": 1571.1690395322526, \"AR_tps\": 27.809277239891415}, {\"context\": 32768, \"prefill_ns\": 1371363082, \"decode_ns\": 4637663820, \"PP_tps\": 1493.4046474498866, \"AR_tps\": 27.600103191610813}, {\"context\": 131072, \"prefill_ns\": 1482246238, \"decode_ns\": 4802088525, \"PP_tps\": 1381.686758580257, \"AR_tps\": 26.655068796342107}, {\"context\": 262144, \"prefill_ns\": 1594554071, \"decode_ns\": 5028766852, \"PP_tps\": 1284.3716229175147, \"AR_tps\": 25.45355626282274}]}], \"completed_measured_walks\": 2, \"read_only\": true, \"workload_started_or_restarted\": false, \"comparison_complete\": false}\n",
+  "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+  "provisional_until_final_review": true,
+  "artifact_promoted": false,
+  "source_sha256": "8f6807ba7a05748e578c41e1c23eca8f15e4096837e795acda59bd18c845f32f",
+  "observed": {
+    "walks": [
+      {
+        "case": "control-a",
+        "case_index": 4,
+        "source_review_sha256": "c68cec9c3f7021fdb42d61944579bceeeb9689f78d8be3d4c4a4bb45a7d59628",
+        "source_exit_sha256": "d0ff1e0ad514ad69827471ab47d8ef5ccad37510e323bc4602938aef64f953fd",
+        "validated_frontiers": 128,
+        "aggregate": {
+          "prefill_ns": 187534755047,
+          "decode_ns": 616015673076,
+          "PP_tps": 1397.842228947383,
+          "AR_tps": 26.596725888788626
+        },
+        "selected_contexts": [
+          {
+            "context": 2048,
+            "prefill_ns": 1198163683,
+            "decode_ns": 4606626099,
+            "PP_tps": 1709.282320151912,
+            "AR_tps": 27.786062347839792
+          },
+          {
+            "context": 8192,
+            "prefill_ns": 1299024929,
+            "decode_ns": 4608451047,
+            "PP_tps": 1576.5671268345613,
+            "AR_tps": 27.77505905879703
+          },
+          {
+            "context": 32768,
+            "prefill_ns": 1370552631,
+            "decode_ns": 4641602745,
+            "PP_tps": 1494.2877447221506,
+            "AR_tps": 27.576681381853156
+          },
+          {
+            "context": 131072,
+            "prefill_ns": 1475538006,
+            "decode_ns": 4808676558,
+            "PP_tps": 1387.968315063516,
+            "AR_tps": 26.61855054215522
+          },
+          {
+            "context": 262144,
+            "prefill_ns": 1589126378,
+            "decode_ns": 5035189800,
+            "PP_tps": 1288.7584199423566,
+            "AR_tps": 25.42108740369628
+          }
+        ]
+      },
+      {
+        "case": "candidate-a",
+        "case_index": 5,
+        "source_review_sha256": "9b9d30b1a3841f84dfd36762cf22cdf57501ca30dcebd234eb569bcf49a54d97",
+        "source_exit_sha256": "ee9ea3b483abda66899df38675c4482ddd18fdd5059d1571f61a639ab301e3e2",
+        "validated_frontiers": 128,
+        "aggregate": {
+          "prefill_ns": 187876952155,
+          "decode_ns": 615296265308,
+          "PP_tps": 1395.2962137885283,
+          "AR_tps": 26.62782292656795
+        },
+        "selected_contexts": [
+          {
+            "context": 2048,
+            "prefill_ns": 1199371855,
+            "decode_ns": 4602691090,
+            "PP_tps": 1707.5604963233025,
+            "AR_tps": 27.8098176690802
+          },
+          {
+            "context": 8192,
+            "prefill_ns": 1303488007,
+            "decode_ns": 4602780536,
+            "PP_tps": 1571.1690395322526,
+            "AR_tps": 27.809277239891415
+          },
+          {
+            "context": 32768,
+            "prefill_ns": 1371363082,
+            "decode_ns": 4637663820,
+            "PP_tps": 1493.4046474498866,
+            "AR_tps": 27.600103191610813
+          },
+          {
+            "context": 131072,
+            "prefill_ns": 1482246238,
+            "decode_ns": 4802088525,
+            "PP_tps": 1381.686758580257,
+            "AR_tps": 26.655068796342107
+          },
+          {
+            "context": 262144,
+            "prefill_ns": 1594554071,
+            "decode_ns": 5028766852,
+            "PP_tps": 1284.3716229175147,
+            "AR_tps": 25.45355626282274
+          }
+        ]
+      }
+    ],
+    "completed_measured_walks": 2,
+    "read_only": true,
+    "workload_started_or_restarted": false,
+    "comparison_complete": false
+  }
+}

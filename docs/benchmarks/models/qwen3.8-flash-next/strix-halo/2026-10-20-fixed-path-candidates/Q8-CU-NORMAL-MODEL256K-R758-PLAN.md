@@ -73,3 +73,54 @@ R746 measured samples exactly and positive/negative/mixed signs all publish.
 Evidence: `evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k`.
 [Completed normal build tests](Q8-CU-NORMAL-TESTS.md).
 [Preceding private model result](Q8-CU-MODE-MODEL256K-R746.md).
+
+## Partial checkpoint: first measured control complete
+
+The22:09:02UTC observation confirms the same supervisor live, with cases0..4
+complete and candidate-a active. Both profiles, both warmups and control-a exit0.
+The22:12:01UTC read-only extraction validates all128control-a frontiers and
+retotals its integer times. These are single-arm unprofiled measurements, not
+the four-walk comparison, a new accepted result or artifact promotion.
+
+| Context | Control-a PP tok/s | Control-a ordinary AR tok/s |
+|---|---:|---:|
+| 2K | 1709.282 | 27.7861 |
+| 8K | 1576.567 | 27.7751 |
+| 32K | 1494.288 | 27.5767 |
+| 128K | 1387.968 | 26.6186 |
+| 256K | 1288.758 | 25.4211 |
+| All128frontiers | 1397.842 | 26.5967 |
+
+Source completed-case review SHA256:
+`c68cec9c3f7021fdb42d61944579bceeeb9689f78d8be3d4c4a4bb45a7d59628`.
+Retained local extraction:
+`completed-walks-20261105T221201474940Z.json`. Full measured candidate/control
+walks, final review/replay and retirement still determine admission. No output
+vector, slow sample or signed context/order cell is dropped.
+
+## Partial checkpoint: first AB pair complete, reverse order pending
+
+At22:25:16UTC the same supervisor is live, cases0..5 exit0 and candidate-b
+is active. The22:25:19UTC scalar extraction retains the following first pair.
+These are two of the four measured walks, with one sample per arm/context.
+No complete-comparison or promotion claim follows.
+
+| Context | Control-a PP | Candidate-a PP | Control-a AR | Candidate-a AR |
+|---|---:|---:|---:|---:|
+| 2K | 1709.282 | 1707.560 | 27.7861 | 27.8098 |
+| 8K | 1576.567 | 1571.169 | 27.7751 | 27.8093 |
+| 32K | 1494.288 | 1493.405 | 27.5767 | 27.6001 |
+| 128K | 1387.968 | 1381.687 | 26.6186 | 26.6551 |
+| 256K | 1288.758 | 1284.372 | 25.4211 | 25.4536 |
+| All128frontiers | 1397.842 | 1395.296 | 26.5967 | 26.6278 |
+
+Rates are tok/s, retotalled from integer phase times. This first AB order has
+AR+0.116921% and PP-0.182139%. Prefill remains an unchanged-dispatch guard, but
+the negative observation is retained and must be reviewed with the reverse
+order before artifact admission. No causal explanation is established here.
+
+Candidate-a source review SHA256:
+`9b9d30b1a3841f84dfd36762cf22cdf57501ca30dcebd234eb569bcf49a54d97`.
+Local records: `completed-walks-20261105T222519285402Z.json` and
+`first-AB-pair-provisional.json`. Final collection/review/replay, all samples
+and retirement remain pending. No additional model request was started.

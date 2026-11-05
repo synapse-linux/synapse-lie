@@ -1,0 +1,10 @@
+{
+  "schema": "lie.hc-down-unroll4-fixture-composition.v1",
+  "kind": "fixture",
+  "canonical_sha256": "9999d737f1c541962837d22c30888c7c20327764e5ed1ac37b7f4e84b4d869cd",
+  "reversible_protocol_edits": 1,
+  "reverse_projection_exact": true,
+  "numerical_array_oracles_changed": false,
+  "timing_conditions_changed": false,
+  "original_full_raw_arrays_retained": true
+}

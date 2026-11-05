@@ -15,6 +15,16 @@ accounts for all 57 reached kernels and all duration. The next private
 passes actual C17/C++20 and sanitizer entry tests; HIP/GPU timing remains open.
 No second GPU workload is started while R758 runs.
 
+[R761 complete HC fixture and reader construction](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-QUALIFIER-R761.md)
+now passes actual CPU full-array-reader, graph, aligned-allocation and sanitizer
+checks. HIP/loaded-image/GPU timing gates remain open. R758 has completed its
+first measured control walk; its partial unprofiled rates are retained separately
+from the pending four-walk decision.
+
+R758's first AB pair is now complete: aggregate ordinary AR+0.116921%,
+prefill guard-0.182139%. Both signs remain provisional; candidate-b/control-b,
+final review and retirement are pending. No artifact promotion.
+
 [R757 normal Q8 integration tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md):
 actual HIP compile, 26/26 CTests, normal/sanitizer lifetime checks and shared
 bench/server/captured links pass. All 38 native numerical images and the

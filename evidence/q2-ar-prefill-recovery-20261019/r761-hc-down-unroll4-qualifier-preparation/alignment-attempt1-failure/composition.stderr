@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-hc-down-unroll4-fixture-compose.py", line 17, in <module>
+    body, proof = m.compose(kind, raw)
+                  ~~~~~~~~~^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-unroll4-fixture-compose.py", line 61, in compose
+    before, after = functions(source), functions(result)
+                                       ~~~~~~~~~^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hc-down-unroll4-fixture-compose.py", line 60, in functions
+    for n in ast.parse(s).body if isinstance(n, ast.FunctionDef)}
+             ~~~~~~~~~^^^
+  File "/usr/lib/python3.14/ast.py", line 46, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "<unknown>", line 26
+    banks=[row for row in logs if 'graph_bank' in row]
+                                                      ^
+IndentationError: unindent does not match any outer indentation level

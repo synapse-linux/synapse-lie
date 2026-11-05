@@ -1,3 +1,26 @@
+## 2026-11-05 — R761 complete HC qualifier source and affected CPU gates pass
+
+The unroll4 fixture retains complete F32/F16 arrays, all guards, FP64 witnesses,
+changed-input graphs, three banks and balanced conditioning. Actual CPU reader
+checks120pairs/216witnesses/36array faults/98graph-protocol refusals. C17 graph
+and C++20 typed-allocation tests pass normal andASan/UBSan/LSan;31composition and
+48metadata controls pass. A consistent misaligned graph is refused by the new
+full reader. Raw allocation ownership and original16guards remain unchanged.
+The aligned-envelope preparation's AST indentation failure and initial guarded
+checks are retained; no numerical oracle is relaxed. Final peak91.125C/98C.
+
+Both private CMake targets are prepared, with ten mandatory CTests, but not yet
+executed. HIP/ISA/full GPU outputs/timing and model qualification remain open.
+R758 alone remains active: two profiles, two warmups andcontrol-a exit0; its
+single-arm2K PP1709.282/AR27.7861 and256K PP1288.758/AR25.4211 are preliminary,
+not a completed ABBA comparison. NormalR718selected,MTPpaused,no future grant.
+[Exact coverage and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-QUALIFIER-R761.md).
+
+R758 update22:25:16UTC:control-a andcandidate-a complete,6/8commands exit0,
+same supervisor live,candidate-b active. First AB aggregateAR+0.116921%,
+PPguard-0.182139%; both signs remain and need reverse-order/final review.
+No artifact promotion or second GPU scope.
+
 ## 2026-11-05 — R759 complete current costs; R760 private loop-control host tests pass
 
 Read-only analysis of the two completed R758 profiles accounts for all57prefill

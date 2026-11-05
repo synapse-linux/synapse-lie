@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "action": "sanitized",
+  "actual_commands": 1,
+  "HIP_compiled": false,
+  "actual_GPU_tested": false,
+  "model_or_operator_throughput_claimed": false,
+  "command_record_sha256": "aab64f8193131355f65ab5207ebdb4217629df05695c9fd87ab77c9a57fc47e3",
+  "generated_files": {
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-buffer-fixture-body.inc": "06671fca99f3779776d47208977549da4f3404229b1b3c7c428e4d952d90d94c",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-buffer-fixture-body.composition.json": "3527e8b59a6628c426385357574c925cce44e3e58c7d5e75edacff0da8f96907",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4-base.py": "c5268b74a24d2b4919d3424793bfaabab9340448a44cd8700d4a89a07ed735e3",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4-base.composition.json": "a88d236db2e39ef4cf2ade2765e2a56f8b638fbe972de709bb563369bcdc6eb6",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4.py": "f65731fb08de8d2591b8c81f029a1b0e64fe4648243339dfd2df18b591bf572e",
+    "build/hc-down-unroll4-qualifier-host-r761/review-hc-down-unroll4.composition.json": "a44cccff34f77e6c60ba7a33caa44483e85c507b41086a7f9e61e19780d0b115",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-gpu.cpp": "06bb53e8f23f3a32f10293cc7ca2a14db1813916363141e2987d6882510235db",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-gpu.composition.json": "541b6936169de7bc438585069bdc3f14a2f20f6911d92e106076f82a0e7e5f39",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-normal": "0e5607cc91dcb347c23f391edf68d6be0381d23ba8ec5746e3ed0d78a3e2f96c",
+    "build/hc-down-unroll4-qualifier-host-r761/hc-down-unroll4-graph-sanitized": "89be8d8e12288499b8311e1cfc06c21f84a4b846fb7e48fcba5e97878835d071"
+  }
+}
