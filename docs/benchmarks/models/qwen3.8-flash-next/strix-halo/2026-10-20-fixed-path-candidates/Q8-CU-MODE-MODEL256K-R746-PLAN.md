@@ -5,12 +5,12 @@ This is an admitted, running comparison, not a completed performance result.
 The last completed model result remains [R745 through8K](Q8-CU-MODE-MODEL8K-R745.md).
 NormalR718 remains selected and MTP optimization remains paused.
 
-At the verified2026-11-05T18:19:58Z checkpoint, both actual GPU-masked
-preflights pass; both256K profiles,both full256K warmups and measured control-a,
-including their frozen per-case reviews, exit0:5/8 model commands complete.
+At the verified2026-11-05T18:48:31Z checkpoint, both actual GPU-masked
+preflights pass; both256K profiles,both full256K warmups and measured control-a/
+candidate-a/candidate-b,including their frozen per-case reviews, exit0:7/8 model commands complete.
 Each proves128 prefill chunks and48ordinary-AR target calls, including
 36M16384 and12M13312. OFF uses native48/CU0 andON native0/CU48.
-Two candidate walks and the final control walk remain at that checkpoint. The supervisor PID/start260333/130077534
+The final control walk remains at that checkpoint. The supervisor PID/start260333/130077534
 and the local launch-child PID/start1216386/12336360 match their live processes.
 Existing observer/tool session68901 is retained; no second job or restart.
 

@@ -112,11 +112,43 @@ The new CMake recipe has not yet been configured or compiled with HIP.
 
 [Qualification preparation record](../../../../../development/validation/qwen-ssm-cu-mode-qualification-preparation-r747-2026-11-05.json).
 
+## Masked-build input and machine-audit preparation
+
+The new auditor reads the actual selected native image and compares both full
+kernel ABIs. Projection metadata has12 explicit arguments and160kernarg bytes.
+Boundary metadata has7 explicit plus13 hidden HIP arguments and304kernarg bytes;
+the seven host values alone occupy44bytes. Its declared maximum workgroup is
+1024,while the retained actual launch is256. No metadata was rewritten to make
+these different properties agree. Both native functions have complete ELF-byte
+disassembly coverage. Candidate compilation and mode/resource measurements
+remain pending;no candidate metadata is inferred from the native image.
+
+Three new CPU methods reject33 corrupt mode/ABI/function envelopes. Their
+candidate metadata is deliberately synthetic;these are reader tests,not a
+compiled CU image. Resource differences are reported rather than called an
+occupancy gain or used as an arbitrary rejection floor.
+
+The local build export contains109 source files and the two unchanged native
+archives,112 inputs total,7,991,142compressed bytes. Both composers and three
+CPU test programs execute successfully from that exact isolated export.
+The first79-input export omitted the canonical qualifier C++ file and failed
+locally;its inventory,source,archive and actual exit1 remain. The corrected
+dependency closure includes quoted non-Python source inputs as well.
+
+The build driver will compile one private HIP TU,run six named CTests,inspect
+both code objects and link the complete operator against the original archives.
+It checks the embedded images and a masked build-info result. **That driver
+has not run:**no HIP configure,compile,link or new remote stage is claimed.
+R746 must retire first,followed by a fresh frozen build scope/live checks.
+
+[Build preparation and actual CPU export evidence](../../../../../development/validation/qwen-ssm-cu-mode-build-preparation-r747-2026-11-05.json).
+
 ## Remaining gates
 
 - [x] Current phase/shape/caller and actual native descriptor/full-function audit.
 - [x] Reversible source,actual C17/C++20 entry and sanitizer tests.
 - [x] Separate-image complete-operator qualifier and26 CPU reader controls.
+- [x] Actual native implicit ABI audit,three additional reader methods and isolated build-export CPU replay.
 - [ ] Actual HIP compile,full module/ABI/mode/ISA/resource audit.
 - [ ] Complete GPU arrays/FP64/guards/tails/history,changed graphs and loaded images.
 - [ ] Warm/marked full-operator AB/BA timings,including convolution boundary.

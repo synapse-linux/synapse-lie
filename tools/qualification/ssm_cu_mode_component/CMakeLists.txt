@@ -60,3 +60,5 @@ set_source_files_properties("${CMAKE_CURRENT_BINARY_DIR}/ssm-cu-mode-gpu.cpp"
 enable_testing()
 add_test(NAME ssm-cu-mode-qualification-composition COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-ssm-cu-mode-qualification.py")
+add_test(NAME ssm-cu-mode-audit-controls COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/test-ssm-cu-mode-audit.py")

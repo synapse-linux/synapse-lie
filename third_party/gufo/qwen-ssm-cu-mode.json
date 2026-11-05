@@ -31,5 +31,13 @@
     "CMake_configured": false,
     "HIP_compiled": false,
     "GPU_tested": false
+  },
+  "masked_build_preparation": {
+    "record": "docs/development/validation/qwen-ssm-cu-mode-build-preparation-r747-2026-11-05.json",
+    "sha256": "db406a6500685cc39fcf6b6446cd76b65270c2e558e48859b3315412c695880f",
+    "isolated_export_checked": true,
+    "HIP_compiled": false,
+    "GPU_tested": false,
+    "remote_stage": false
   }
 }

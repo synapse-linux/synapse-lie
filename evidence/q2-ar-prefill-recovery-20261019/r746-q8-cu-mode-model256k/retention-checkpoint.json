@@ -13,8 +13,8 @@
     },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
-      "bytes": 2680,
-      "sha256": "8df60aa683420fd715721b48bdcfea25cfc5d6d5d38e819b0940d21783210734"
+      "bytes": 2920,
+      "sha256": "935dac168d1fafe28aafabf314ee26228a47c72775c237947ba7f0993e364d5c"
     },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/binding.json",
@@ -197,6 +197,16 @@
       "sha256": "0ec59a6355976dcf672883a1c23b635e89b4985f3f8e5efc69dd40625a6bc416"
     },
     {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T184116770961Z.json",
+      "bytes": 4154,
+      "sha256": "eac3e79153173aa79989ccd3856a9236e62ba9ec7d2199d0fa96d5cc61eba0a6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T184831296952Z.json",
+      "bytes": 4384,
+      "sha256": "84ab2e681d3197f7e4e07451e723c04436fbe32aac1868e528e14de84d61c8fe"
+    },
+    {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observe.py",
       "bytes": 2173,
       "sha256": "9eff268db4ca11ba11669b91b776a4fa0881d8411743ce9673345e49fc1444c3"
@@ -337,8 +347,8 @@
       "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
     }
   ],
-  "text_files": 67,
-  "retained_bytes": 1948257,
+  "text_files": 69,
+  "retained_bytes": 1957035,
   "live_transcripts_excluded": true,
   "frozen_inputs_unchanged": true,
   "binaries_or_raw_arrays_in_Git": false,

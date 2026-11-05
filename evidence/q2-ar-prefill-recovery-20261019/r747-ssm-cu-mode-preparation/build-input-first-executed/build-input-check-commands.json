@@ -1,0 +1,26 @@
+[
+  {
+    "name": "source-composer",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-07dbf702/tools/qualification/ssm-cu-mode-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-07dbf702/source-generated"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "{\"passed\": true, \"CPU_source_composition\": true, \"HIP_compiled\": false, \"GPU_tested\": false}\n",
+    "stderr": ""
+  },
+  {
+    "name": "qualification-composer",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-07dbf702/tools/qualification/ssm-cu-mode-qualification-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-07dbf702/qualifier-generated"
+    ],
+    "actual_exit_code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-07dbf702/tools/qualification/ssm-cu-mode-qualification-compose.py\", line 134, in <module>\n    files, proof = compose(inputs())\n                           ~~~~~~^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-07dbf702/tools/qualification/ssm-cu-mode-qualification-compose.py\", line 125, in inputs\n    return {name: (Q / name).read_bytes() for name in [\n                  ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 777, in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.14/pathlib/__init__.py\", line 771, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-07dbf702/tools/qualification/ssm-wave16-gpu.cpp'\n"
+  }
+]

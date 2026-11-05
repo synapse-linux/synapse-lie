@@ -1,0 +1,59 @@
+[
+  {
+    "name": "source-composer",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-zf8ogxzt/tools/qualification/ssm-cu-mode-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-zf8ogxzt/source-generated"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "{\"passed\": true, \"CPU_source_composition\": true, \"HIP_compiled\": false, \"GPU_tested\": false}\n",
+    "stderr": ""
+  },
+  {
+    "name": "qualification-composer",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-zf8ogxzt/tools/qualification/ssm-cu-mode-qualification-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-zf8ogxzt/qualifier-generated"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "{\"passed\": true, \"generated_files\": 4, \"GPU_tested\": false}\n",
+    "stderr": ""
+  },
+  {
+    "name": "test-ssm-cu-mode-compose",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-zf8ogxzt/tools/qualification/test-ssm-cu-mode-compose.py"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "{\"passed\": true, \"CPU_only\": true, \"GPU_used\": false, \"full_numerical_source_reverse_projection_exact\": true, \"complete_native_entry_preserved\": true, \"negative_source_controls\": 10}\n",
+    "stderr": ""
+  },
+  {
+    "name": "test-ssm-cu-mode-qualification",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-zf8ogxzt/tools/qualification/test-ssm-cu-mode-qualification.py"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.027s\n\nOK\n"
+  },
+  {
+    "name": "test-ssm-cu-mode-audit",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r747-ssm-cu-mode-preparation/ssm-export-check-zf8ogxzt/tools/qualification/test-ssm-cu-mode-audit.py"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.002s\n\nOK\n"
+  }
+]

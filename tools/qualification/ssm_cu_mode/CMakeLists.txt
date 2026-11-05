@@ -44,3 +44,5 @@ foreach(mode IN ITEMS normal sanitized)
 endforeach()
 add_test(NAME ssm-cu-mode-composition COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-ssm-cu-mode-compose.py")
+add_test(NAME ssm-cu-mode-audit-controls COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/test-ssm-cu-mode-audit.py")

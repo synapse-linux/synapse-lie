@@ -24,9 +24,18 @@ conditioning and timing oracles. Five CPU programs/26methods pass,including
 17wrong graph/selection records and eight anchor refusals. The initial negative
 dependency-test mutation failure is retained. This is still no HIP/GPU result.
 
-R746 remains the sole live GPU window. At18:19:58Z both256K profiles,both
-complete256K warmups and measured control-a pass:5/8 commands complete;
-two candidate walks and the final control remain.
+The SSM masked-build export is now independently replayed from its isolated
+112-input workspace:both composers and three CPU programs pass. New native ABI
+inspection checks the boundary's304kernarg bytes/13hidden arguments as well as
+the projection's160bytes. Three new reader methods reject33 corrupt metadata
+envelopes;they do not create a compiled candidate. A missing C++ input in the
+first79-input export was caught locally;all original failures remain. One-TU
+HIP compile,six CTests,static audit and original-archive linking are prepared
+but not executed. No second remote workload or normal promotion.
+
+R746 remains the sole live GPU window. At18:48:31Z both256K profiles,both
+complete256K warmups and measured control-a/candidate-a/candidate-b pass:
+7/8 commands complete;the final control remains.
 Supervisor260333/start130077534 and observer68901 still refer to that same run.
 NormalR718 selected,MTPpaused;no complete256Kperformance result is claimed.
 [Current test coverage,measured results and missing gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).

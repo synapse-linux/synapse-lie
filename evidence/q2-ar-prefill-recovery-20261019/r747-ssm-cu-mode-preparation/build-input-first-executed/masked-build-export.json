@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "scope": "Local-only masked build source/archive export",
+  "source_files": 76,
+  "input_files": 79,
+  "input_bytes": 27004310,
+  "package_bytes": 7965114,
+  "package_sha256": "9ca975cb23ca4f92a9e16c5235d70f7be39a194710b5c0b72891f5eec6edac27",
+  "inventory_sha256": "ed17fefcaaf262fb58ff51924b65d35b293a489b95253893df188bf4a931416b",
+  "original_archive_hashes": {
+    "native-control.a": "d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d",
+    "native-matrix.a": "3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf"
+  },
+  "numerical_source_or_values_changed": false,
+  "native_numerical_recompile": false,
+  "candidate_HIP_compiled": false,
+  "GPU_tested": false,
+  "remote_stage": false,
+  "GPU_admission": false,
+  "six_CTests_planned_not_executed": true,
+  "R746_frozen_sources_unchanged": true,
+  "future_grant": false
+}
