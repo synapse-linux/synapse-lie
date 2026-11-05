@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "GPU_used": false,
+  "plan_sha256": "75b6d84efab8a067d926294dcc6a38f0bbeb0372b3d27b82fa6f1c4e2f0ab857",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/build-review.py\", line 68, in <module>\n    result.update(check(root))\n                  ~~~~~^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/build-review.py\", line 27, in check\n    assert commands[2]['argv'] == ['/usr/bin/ctest', '--test-dir', str(workspace / 'build'),\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        '--output-on-failure', '--output-junit', str(workspace / 'ctest.xml')]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

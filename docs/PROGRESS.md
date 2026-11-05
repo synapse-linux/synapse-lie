@@ -1,3 +1,18 @@
+## 2026-11-05 — R741 corrected Q8 GPU and timing qualification complete
+
+Corrected final F32 partial materialization now passes actual gfx1151 tests:
+103 full pairs,76FP64 witnesses,three changed-input graph replays,168timed
+complete arrays and exact loaded modules. All30hashes,exact saved CPU replay
+and two external retirement scans pass. Both shapes lose all12pairs each:
+191.774to202.968us(+5.837054%),156.785to166.710us(+6.330370%). PrivateOFF,
+normalR718 unchanged;no model speed claim or unchanged retry. R735 latest
+model corpus-walk. R740 compiles one candidate and links the unchanged native;
+five actual CTests pass. Its frozen review fails on this author's stale build
+pathname;separate682hash/JUnit/full image/ISA audit passes without recompiling.
+Original R739/R740 failures retained. BroaderP01/P05/PP2300/AR37 remain open,
+MTP optimization paused. No owned work or future grant remains.
+[Full actual test,all samples and exact receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-COMPONENT-R741.md).
+
 ## 2026-11-05 — R738/R739 actual Q8 test and complete compiler diagnosis
 
 R738links both exact R737numerical objects without recompilation:five CTests,

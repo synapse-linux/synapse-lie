@@ -1,3 +1,25 @@
+## 2026-11-05 — R741 FINE: actual Q8 GPU checks/timings pass;slower candidate OFF
+
+Run `lie-q8-subwave-pairs-ordered-20261105-r741`,plan
+`5bcb78738cc17369b5f2916e224fba9ebb7e34964637f93c667af4fc55ff41d5`.
+Masked preflight,one synthetic fixture,frozen review,driver and exact saved
+CPU replay pass;30hashes verified. Strong
+`3cebb6026b2f36a30a839a867119e92bf59b86e7276e438cbc0705d31a8a88ba`;
+release `80f4cdc0153896b08ecd40d77867735878f3c9dfdb5583fab23d53c6d8c0a62d`
+at2026-11-05T16:11:59.212465Z. Two external scans verify owned PID/start/groups
+absent,KFDempty,boot/modelstat unchanged and receipt/registry links exact.
+CPU100C,owner-waived leases=[]/ports=[];no waived-lock or port-scan claim.
+No model payload access,build,install,tuning,cleanup or second workload. No
+owned job/waiter/reservation/future grant remains. Both operator shapes slower;
+normalR718 unchanged,MTPpaused. A later scope needs fresh live admission.
+
+Preceding R740 masked compile/link/five CTests pass;frozen review-path error
+remains exit1. Separate682hash artifact audit qualifies the unchanged object
+for R741. R740 strong
+`f06089bc38f3a5a94e52cf67353f6a6ca68ac479f2239d77af5775b58ad39f76`,
+release `9e0056fcaeef12d2a37e97ba4bd0857b57727711ab53d60e51017cbfa2f08527`;
+two external scans pass. Failed review is not relabeled a passed window.
+
 ## 2026-11-05 — R739 GPU failure released; R738 masked qualifier also closed
 
 R738 `lie-q8-subwave-pairs-qualifier-build-20261105-r738`,plan

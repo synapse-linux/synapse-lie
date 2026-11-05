@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "full_saved_replay_identical": true,
+  "artifact_hashes_verified": 30,
+  "build_artifact_hashes_verified": 682,
+  "complete_CSV_pairs": 28,
+  "measured_CSV_pairs": 24,
+  "all_slow_samples_retained": true,
+  "CSV_sha256": "f085c14276fba2bea14f8d79782e239d8bac42ba27914d85bd7df0a478ff40f7",
+  "validation_sha256": "ca4239dc5644f0f154cf5203de5a68af2478388d3a79c949cffbd9e94c6ed5b4",
+  "no_model_speed_claim": true,
+  "frozen_build_review_failure_preserved": true,
+  "normal_default_changed": false,
+  "future_grant": false
+}

@@ -1,3 +1,6 @@
+[Latest actual Q8 GPU test and all timing samples](Q8-SUBWAVE-PAIRS-COMPONENT-R741.md):R741 full
+correctness pass,both shapes slower,privateOFF. R735 remains latest model test.
+
 <!-- SPDX-License-Identifier: MIT -->
 
 **Current tests and results:** [latest experiment test ledger](LATEST-EXPERIMENT-TESTS.md).

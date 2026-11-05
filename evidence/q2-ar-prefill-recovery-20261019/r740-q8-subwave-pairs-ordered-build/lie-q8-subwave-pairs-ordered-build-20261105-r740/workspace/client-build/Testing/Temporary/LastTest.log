@@ -1,0 +1,91 @@
+Start testing: Nov 05 17:09 CET
+----------------------------------------------------------
+1/5 Testing: q8-subwave-reader
+1/5 Test: q8-subwave-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/tools/qualification/test-q8-subwave-pairs-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build
+"q8-subwave-reader" start time: Nov 05 17:09 CET
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-reader" end time: Nov 05 17:09 CET
+"q8-subwave-reader" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: q8-original-array-reader
+2/5 Test: q8-original-array-reader
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/tools/qualification/test-q8-k-row-pairs-review.py"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build
+"q8-original-array-reader" start time: Nov 05 17:09 CET
+Output:
+----------------------------------------------------------
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.318s
+
+OK
+<end of output>
+Test time =   1.36 sec
+----------------------------------------------------------
+Test Passed.
+"q8-original-array-reader" end time: Nov 05 17:09 CET
+"q8-original-array-reader" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/5 Testing: q8-subwave-client-CLI
+3/5 Test: q8-subwave-client-CLI
+Command: "/usr/bin/python3" "-B" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/tools/qualification/test-q8-subwave-qualifier-cli.py" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build/lie-q8-subwave-pairs-qualify"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build
+"q8-subwave-client-CLI" start time: Nov 05 17:09 CET
+Output:
+----------------------------------------------------------
+{"passed": true, "GPU_used": false, "exact_identity": true, "invalid_CLI_exit_code": 2}
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-client-CLI" end time: Nov 05 17:09 CET
+"q8-subwave-client-CLI" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: q8-subwave-graph-normal
+4/5 Test: q8-subwave-graph-normal
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build/q8-subwave-graph-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build
+"q8-subwave-graph-normal" start time: Nov 05 17:09 CET
+Output:
+----------------------------------------------------------
+{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-graph-normal" end time: Nov 05 17:09 CET
+"q8-subwave-graph-normal" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: q8-subwave-graph-sanitized
+5/5 Test: q8-subwave-graph-sanitized
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build/q8-subwave-graph-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-subwave-pairs-ordered-build-20261105-r740/workspace/client-build
+"q8-subwave-graph-sanitized" start time: Nov 05 17:09 CET
+Output:
+----------------------------------------------------------
+{"CPU_only":true,"graph_views_accepted":4,"wrong_graph_views_refused":52}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-subwave-graph-sanitized" end time: Nov 05 17:09 CET
+"q8-subwave-graph-sanitized" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 05 17:09 CET

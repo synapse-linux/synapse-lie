@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R738/R739: actual Q8 GPU failure and exact compiler diagnosis
 
+Subsequent qualification:the corrected source now passes the complete
+[R741 GPU test and timing comparison](Q8-SUBWAVE-PAIRS-COMPONENT-R741.md). Both shapes are slower;
+privateOFF. The original R739 failure below remains unchanged.
+
 The private kernel has now executed on gfx1151. R739 stops at its first full
 output comparison:4320 of16384 output values differ from the exact selected
 native control. Zero cases qualify,zero changed-input graphs run and no timing

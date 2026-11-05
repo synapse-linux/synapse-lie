@@ -70,8 +70,13 @@
       C17/sanitizer replay proves all16384native rows follow the intended F32
       tree and all16384candidate rows follow the reassociated emitted tree.
       The private source now materializes both final partials separately.
-      Corrected HIP/GPU full arrays/graphs/timings and model gates remain open. No default change,
-      unchanged negative retry or post-hoc context-fitted selector.
+      R740 corrected HIP/client build andfive CTests pass;stale review-path
+      failure retained,separate682hash artifact audit passes. R741actual GPU
+      full103pairs/76FP64/guards/graphs/modules,30hashes/exact saved CPU replay
+      andtwo external scans pass. Both shapes slower5.837054%/6.330370%,
+      zero faster pairs out of24. Corrected GPU/timing gate is closed;candidate
+      privateOFF,no unchanged model retry or post-hoc context-fitted selector.
+      [Actual GPU timings](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-COMPONENT-R741.md).
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged

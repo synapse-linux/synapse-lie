@@ -1,0 +1,1 @@
+{"passed": true, "CPU_only": true, "GPU_used": false, "reversible_body": true, "single_canonical_arithmetic_owner": true, "anchor_refusals": [0, 1, 2, 3, 4, 5, 6, 7, "rounding-helper"], "original_helper_exact": true, "actual_GPU_numerics": false, "performance_measured": false}

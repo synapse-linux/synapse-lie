@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R741 complete: latest corrected Q8 is actually GPU-tested and timed
+
+The correction compiles and passes the full GPU exact-output/FP64/guard/graph/
+loaded-module gate:103 full pairs,76 FP64 witnesses,168 timed arrays. All30
+hashes,exact saved CPU replay and two external retirement scans pass. Both
+real shapes are slower in every measured pair;privateOFF,normalR718 unchanged.
+
+| Q8 shape, K2560 | Native us/call | Candidate us/call | Latency change | Faster pairs |
+|---|---:|---:|---:|---:|
+| M16384 | 191.774312 | 202.968283 | +5.837054% | 0/12 |
+| M13312 | 156.784922 | 166.709988 | +6.330370% | 0/12 |
+
+[Complete actual test and all28 timing pairs](Q8-SUBWAVE-PAIRS-COMPONENT-R741.md).
+These are operator timings,not model PP/TG. R735 below remains the latest
+original-model corpus-walk;no unchanged model retry follows this operator loss.
+R740 compile/link/five CTests pass;its frozen review-path failure remains1,
+with separate682hash artifact audit passed. R739's numeric failure remains
+failed and is superseded only by the corrected R741 image/test.
+
 ## R739 actual Q8 GPU test fails; compiler diagnosis and source correction complete
 
 The first complete M16384 comparison fails:4320/16384 values differ. Scope
@@ -8,8 +27,8 @@ stops with zero qualified cases/graphs/timings. The full failed record and
 both loaded modules are retained. Strict C17 replay reproduces every native
 row with the intended F32 tree and every candidate row with its emitted
 reassociated tree;normal/sanitizer outputs agree. The private source now
-materializes both final partials separately. Corrected HIP/ISA and full GPU
-requalification/timings remain **NOT RUN**. No precision/algorithm change,
+materializes both final partials separately. At that R739 checkpoint,corrected HIP/GPU tests were still pending.
+The later corrected R741 test above now completes those checks. No precision/algorithm change,
 relaxed gate,performance claim or normal selection;R718 remains selected.
 [Actual failure,all-row diagnosis and remaining checks](Q8-SUBWAVE-PAIRS-COMPONENT-R739.md).
 
@@ -32,9 +51,9 @@ not GPU operator correctness, original-weight inference or performance tests.
 |---|---|
 | C17/C++20 host/source/entry tests and sanitizers | Executed,pass |
 | HIP compilation and actual ISA/resources/ABI | R737 executed;five CTests and independent artifact audit pass;original reviewer exit1 retained |
-| GPU full outputs,FP64 oracle,changed-input graphs and loaded-image proof | **NOT RUN** |
-| Per-shape operator AB/BA timings | **NOT RUN** |
-| Shared-core original-model PP2048/TG128 comparison | **NOT RUN** |
+| GPU full outputs,FP64 oracle,changed-input graphs and loaded-image proof | R739 first case fails;corrected R741 complete pass |
+| Per-shape operator AB/BA timings | R741 complete:both shapes slower,all24pairs negative |
+| Shared-core original-model PP2048/TG128 comparison | Not run for this slower Q8 candidate;R735 latest model comparison |
 
 [R736 test details and reproducible logs](Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
 [R737 actual compilation and machine-code audit](Q8-SUBWAVE-PAIRS-BUILD-R737.md):
