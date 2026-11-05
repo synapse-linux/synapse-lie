@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## R743 complete: Q8 CU-mode positive; shared model link tested
+
+| Q8 shape, K2560 | Native us/call | CU candidate us/call | Latency change | Faster pairs |
+|---|---:|---:|---:|---:|
+| M16384 | 191.692372 | 190.092302 | -0.834707% | 12/12 |
+| M13312 | 156.555447 | 155.484401 | -0.684132% | 12/12 |
+
+R742one native-body CU-mode compile/eight CTests/702hashes passes.
+R743full GPU103pairs/76FP64/guards/graphs/loaded images,31hashes andexact saved
+CPU replay pass. Latency191.692to190.092us(-0.834707%) and156.555to155.484us
+(-0.684132%);all24pairs andboth orders improve. Retain the small positive.
+R744shared C17bench/server/captured link passes13CTest cases and861hashes;
+all38selected images plus the exact qualified CU image agree. No numerical
+recompile ororiginal archive replacement. Actual model PP2048/TG128 remains
+pending;normalR718 unchanged,MTP optimization paused.
+
+[Complete actual tests andall28pairs](Q8-CU-MODE-COMPONENT-R743.md).
+The following R741 negative is another geometry axis andstays excluded.
+
 ## R741 complete: latest corrected Q8 is actually GPU-tested and timed
 
 The correction compiles and passes the full GPU exact-output/FP64/guard/graph/

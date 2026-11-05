@@ -7,13 +7,15 @@
 eight commands through256K, review,147 hashes,768 output streams and saved
 replay pass. Chunk-attention PP1398.563 to1397.040tok/s(-0.108879%),both
 orders negative;candidate stays OFF and normalR718 remains selected.
-[R741 latest actual Q8 GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-COMPONENT-R741.md)
-passes103 full output pairs,76FP64,graphs,loaded images and exact saved CPU
-replay. Both shapes regress:191.774to202.968us(+5.837%) and156.785to166.710us
-(+6.330%);zero faster pairs out of24. PrivateOFF,normalR718 unchanged.
-The earlier R739 numeric failure and R740 review-path failure remain retained;
-R740 compiled artifacts/five CTests independently verify. All timing samples
-are published;operator times are separate from R735model PP/TG.
+[R743 latest actual Q8 GPU test](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md)
+R742one native-body CU-mode compile/eight CTests/702hashes passes.
+R743full GPU103pairs/76FP64/guards/graphs/loaded images,31hashes andexact saved
+CPU replay pass. Latency191.692to190.092us(-0.834707%) and156.555to155.484us
+(-0.684132%);all24pairs andboth orders improve. Retain the small positive.
+R744shared C17bench/server/captured link passes13CTest cases and861hashes;
+all38selected images plus the exact qualified CU image agree. No numerical
+recompile ororiginal archive replacement. Actual model PP2048/TG128 remains
+pending;normalR718 unchanged,MTP optimization paused.
 
 [R720 actual normal-artifact model result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-TAGGED-NORMAL-MODEL256K-R720.md)
 is complete through256K:8/8commands,148hashes,exact CPU replay,publication

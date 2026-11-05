@@ -1,0 +1,71 @@
+{
+  "schema": "lie.next-model-screen-intake.v1",
+  "frozen": false,
+  "admitted": false,
+  "GPU_work_active": false,
+  "proposed_run": "R745 original-Q2 CU-mode model8K",
+  "base": "R744 same shared bench/server/captured composition",
+  "captured_binary": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r744-q8-cu-mode-model-build/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/synapse-lie-bench-captured",
+    "sha256": "7d03d7ef86f30a40b21b8cf1b29316e70da9000dd0ca7caa68d81eedd610d167"
+  },
+  "kernel_candidate_image_sha256": "dd5eb3a45b3947eb3df5ecd1c59ba95c4c259f30cffd96359a244c7b93813b0c",
+  "selector": "LIE_DIAG_Q8_CU_MODE OFF/ON",
+  "parent_model_benchmark": "R735 normalR718 control",
+  "current_reference_frontiers_path": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/reference-frontiers.json",
+  "current_reference_frontiers_sha256": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+  "current_8K_reference_must_be_sliced_from_current_256K_reference": true,
+  "legacy_R701_reference_differs_from_current_reference": true,
+  "protocol": {
+    "physical_contexts": [
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "prefill_chunk": 2048,
+    "prompt_tokens_per_point": 2048,
+    "TG": 128,
+    "users": 1,
+    "MTP": false,
+    "capacity": 262273,
+    "rope": "yarn2",
+    "RAM_cache_MB": 0,
+    "live_cache": false,
+    "SSD_quota": 0,
+    "restore": "auto",
+    "diagnostic_profiles": 2,
+    "process_warmups": 2,
+    "measured_order": [
+      "control-a",
+      "candidate-a",
+      "candidate-b",
+      "control-b"
+    ]
+  },
+  "method_reuse": "R701 qualified ownership/walk methods;adapt only Cu selector,binary/images,current witnesses,and AR-target profile gate",
+  "profile_gate": {
+    "target_phase": "decode",
+    "native_calls": 48,
+    "candidate_calls": 48,
+    "shapes": [
+      {
+        "m": 16384,
+        "k": 2560,
+        "calls": 36
+      },
+      {
+        "m": 13312,
+        "k": 2560,
+        "calls": 12
+      }
+    ],
+    "no_prefill_target_dispatch_change": true,
+    "all_unrelated_counts_and_geometry_equal": true
+  },
+  "source_readiness": "R744 13 actual CTests;actual linked key/old-value refusal/sticky failures;no numerical recompilation",
+  "model_launch_verified": false,
+  "model_PP_TG_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

@@ -1,0 +1,31 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+      Start  1: q8-cu-model-actual-key
+ 1/13 Test  #1: q8-cu-model-actual-key ...........   Passed    0.01 sec
+      Start  2: q8-cu-model-normal-unset
+ 2/13 Test  #2: q8-cu-model-normal-unset .........   Passed    0.01 sec
+      Start  3: q8-cu-model-normal-0
+ 3/13 Test  #3: q8-cu-model-normal-0 .............   Passed    0.01 sec
+      Start  4: q8-cu-model-normal-1
+ 4/13 Test  #4: q8-cu-model-normal-1 .............   Passed    0.01 sec
+      Start  5: q8-cu-model-normal-invalid
+ 5/13 Test  #5: q8-cu-model-normal-invalid .......   Passed    0.01 sec
+      Start  6: q8-cu-model-normal-empty
+ 6/13 Test  #6: q8-cu-model-normal-empty .........   Passed    0.01 sec
+      Start  7: q8-cu-model-normal-failed
+ 7/13 Test  #7: q8-cu-model-normal-failed ........   Passed    0.01 sec
+      Start  8: q8-cu-model-sanitized-unset
+ 8/13 Test  #8: q8-cu-model-sanitized-unset ......   Passed    0.01 sec
+      Start  9: q8-cu-model-sanitized-0
+ 9/13 Test  #9: q8-cu-model-sanitized-0 ..........   Passed    0.01 sec
+      Start 10: q8-cu-model-sanitized-1
+10/13 Test #10: q8-cu-model-sanitized-1 ..........   Passed    0.01 sec
+      Start 11: q8-cu-model-sanitized-invalid
+11/13 Test #11: q8-cu-model-sanitized-invalid ....   Passed    0.01 sec
+      Start 12: q8-cu-model-sanitized-empty
+12/13 Test #12: q8-cu-model-sanitized-empty ......   Passed    0.01 sec
+      Start 13: q8-cu-model-sanitized-failed
+13/13 Test #13: q8-cu-model-sanitized-failed .....   Passed    0.01 sec
+
+100% tests passed out of 13
+
+Total Test time (real) =   0.11 sec

@@ -1,3 +1,6 @@
+[Latest actual Q8 CU-mode result](Q8-CU-MODE-COMPONENT-R743.md):
+full correctness pass,all24pairs faster;shared model link tested,model PP/TG pending.
+
 [Latest actual Q8 GPU test and all timing samples](Q8-SUBWAVE-PAIRS-COMPONENT-R741.md):R741 full
 correctness pass,both shapes slower,privateOFF. R735 remains latest model test.
 

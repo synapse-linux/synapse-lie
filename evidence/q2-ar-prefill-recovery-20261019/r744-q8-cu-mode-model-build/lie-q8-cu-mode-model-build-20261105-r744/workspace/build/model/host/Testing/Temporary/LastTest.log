@@ -1,0 +1,211 @@
+Start testing: Nov 05 17:37 CET
+----------------------------------------------------------
+1/13 Testing: q8-cu-model-actual-key
+1/13 Test: q8-cu-model-actual-key
+Command: "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-key"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-actual-key" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_linked_key_address":true,"old_stored_value_refused":true,"sticky_errors":3}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-actual-key" end time: Nov 05 17:37 CET
+"q8-cu-model-actual-key" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/13 Testing: q8-cu-model-normal-unset
+2/13 Test: q8-cu-model-normal-unset
+Command: "/usr/bin/cmake" "-E" "env" "--unset=LIE_DIAG_Q8_CU_MODE" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-normal-unset" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-normal-unset" end time: Nov 05 17:37 CET
+"q8-cu-model-normal-unset" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/13 Testing: q8-cu-model-normal-0
+3/13 Test: q8-cu-model-normal-0
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=0" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-normal-0" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-normal-0" end time: Nov 05 17:37 CET
+"q8-cu-model-normal-0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/13 Testing: q8-cu-model-normal-1
+4/13 Test: q8-cu-model-normal-1
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=1" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-normal-1" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-normal-1" end time: Nov 05 17:37 CET
+"q8-cu-model-normal-1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/13 Testing: q8-cu-model-normal-invalid
+5/13 Test: q8-cu-model-normal-invalid
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=invalid" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-normal-invalid" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-normal-invalid" end time: Nov 05 17:37 CET
+"q8-cu-model-normal-invalid" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/13 Testing: q8-cu-model-normal-empty
+6/13 Test: q8-cu-model-normal-empty
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-normal-empty" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-normal-empty" end time: Nov 05 17:37 CET
+"q8-cu-model-normal-empty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/13 Testing: q8-cu-model-normal-failed
+7/13 Test: q8-cu-model-normal-failed
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=1" "LIE_TEST_RESIDENCY_FAIL=1" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-normal"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-normal-failed" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":true,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-normal-failed" end time: Nov 05 17:37 CET
+"q8-cu-model-normal-failed" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/13 Testing: q8-cu-model-sanitized-unset
+8/13 Test: q8-cu-model-sanitized-unset
+Command: "/usr/bin/cmake" "-E" "env" "--unset=LIE_DIAG_Q8_CU_MODE" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-sanitized-unset" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-sanitized-unset" end time: Nov 05 17:37 CET
+"q8-cu-model-sanitized-unset" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/13 Testing: q8-cu-model-sanitized-0
+9/13 Test: q8-cu-model-sanitized-0
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=0" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-sanitized-0" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-sanitized-0" end time: Nov 05 17:37 CET
+"q8-cu-model-sanitized-0" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/13 Testing: q8-cu-model-sanitized-1
+10/13 Test: q8-cu-model-sanitized-1
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=1" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-sanitized-1" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-sanitized-1" end time: Nov 05 17:37 CET
+"q8-cu-model-sanitized-1" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/13 Testing: q8-cu-model-sanitized-invalid
+11/13 Test: q8-cu-model-sanitized-invalid
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=invalid" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-sanitized-invalid" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-sanitized-invalid" end time: Nov 05 17:37 CET
+"q8-cu-model-sanitized-invalid" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/13 Testing: q8-cu-model-sanitized-empty
+12/13 Test: q8-cu-model-sanitized-empty
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-sanitized-empty" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":false,"residency_failure":false,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-sanitized-empty" end time: Nov 05 17:37 CET
+"q8-cu-model-sanitized-empty" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/13 Testing: q8-cu-model-sanitized-failed
+13/13 Test: q8-cu-model-sanitized-failed
+Command: "/usr/bin/cmake" "-E" "env" "LIE_DIAG_Q8_CU_MODE=1" "LIE_TEST_RESIDENCY_FAIL=1" "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/q8-cu-model-sanitized"
+Directory: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host
+"q8-cu-model-sanitized-failed" start time: Nov 05 17:37 CET
+Output:
+----------------------------------------------------------
+{"passed":true,"GPU_used":false,"actual_C17_entry_checks":19,"once_queries":1,"selected":true,"residency_failure":true,"sticky_errors":true}
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"q8-cu-model-sanitized-failed" end time: Nov 05 17:37 CET
+"q8-cu-model-sanitized-failed" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 05 17:37 CET

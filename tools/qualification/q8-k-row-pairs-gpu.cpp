@@ -9,9 +9,15 @@
 #error "The independently audited subwave-pair symbol is required"
 #endif
 #endif
-#if defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION) || defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION) || defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION) || defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
+#if defined(LIE_Q8_COMPACT_SCALES_QUALIFICATION) || defined(LIE_Q8_LOCAL_OWNER_QUALIFICATION) || defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION) || defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION) || defined(LIE_Q8_CU_MODE_QUALIFICATION)
 #define LIE_Q8_ONE_ROW_CONDITIONED_QUALIFICATION 1
 #include "q8-compact-scales-graph.h"
+#endif
+#ifdef LIE_Q8_CU_MODE_QUALIFICATION
+#include "q8-cu-mode-probe.h"
+#ifndef LIE_Q8_CU_MODE_SYMBOL
+#error "The independently audited CU-mode symbol is required"
+#endif
 #endif
 #ifdef LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION
 #include "q8-k-paired-transport-probe.h"
@@ -53,6 +59,8 @@ static constexpr const char *Names[]={
  "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_cooperativeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
 #ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
  LIE_Q8_SUBWAVE_PAIRS_SYMBOL};
+#elif defined(LIE_Q8_CU_MODE_QUALIFICATION)
+ LIE_Q8_CU_MODE_SYMBOL};
 #elif defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
  LIE_Q8_PAIRED_TRANSPORT_SYMBOL};
 #elif defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION)
@@ -70,6 +78,8 @@ static int candidate_submit(const lie_q8_k_row_pairs_binding *io,
  const lie_qwen_dense_request *r,void *stream) {
 #ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
  return lie_qualify_q8_subwave_pairs(io,r,true,stream);
+#elif defined(LIE_Q8_CU_MODE_QUALIFICATION)
+ return lie_qualify_q8_cu_mode(io,r,stream);
 #elif defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
  return lie_qualify_q8_k_paired_transport(io,r,stream);
 #elif defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION)
@@ -140,6 +150,8 @@ int main(int argc,char**argv){
  if(argc==2&&!std::strcmp(argv[1],"--build-info")){
 #ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-subwave-pairs\",\"native_threads\":64,\"candidate_threads\":32,\"native_output_rows\":1,\"candidate_output_rows\":2,\"conditioning_replays\":8,\"original_Q8_bytes\":true}");
+#elif defined(LIE_Q8_CU_MODE_QUALIFICATION)
+  std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-cu-mode\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8,\"candidate_CU_mode\":true}");
 #elif defined(LIE_Q8_PAIRED_TRANSPORT_QUALIFICATION)
   std::puts("{\"synthetic\":true,\"model_inference\":false,\"target\":\"gfx1151\",\"operator\":\"q8-k-paired-transport\",\"native_threads\":64,\"candidate_threads\":64,\"native_output_rows\":1,\"candidate_output_rows\":1,\"conditioning_replays\":8,\"paired_LDS_bits\":64}");
 #elif defined(LIE_Q8_AR_WEIGHT_ADDRESS_QUALIFICATION)
@@ -178,7 +190,7 @@ int main(int argc,char**argv){
   auto launch=[&](unsigned m){run(binding(w+G,x+G,a+G,m),0);run(binding(w+G,x+G,b+G,m),1);};
   auto verify=[&](unsigned m,bool changed){
    auto av=get(a,blank.size()),bv=get(b,blank.size());
-#ifdef LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION
+#if defined(LIE_Q8_SUBWAVE_PAIRS_QUALIFICATION) || defined(LIE_Q8_CU_MODE_QUALIFICATION)
    // Preserve the complete first failing pair without relaxing the gate.
    if(diff(av,bv)){record(archive,records++,m,0,0,hw,hx,av,bv);std::printf("{\"failed_numerical_case\":%u,\"m\":%u,\"record\":%u}\n",cases,m,records-1);}
 #endif

@@ -1,0 +1,62 @@
+[
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -o CMakeFiles/q8_cu_submit.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8_cu_submit.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/opt/rocm/llvm/bin/clang++  -D__HIP_ROCclr__=1 -O3 -DNDEBUG -std=gnu++20 --offload-arch=gfx1151 --offload-host-only -o CMakeFiles/q8_cu_residency.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-residency.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-residency.hip",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-residency.hip",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8_cu_residency.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-residency.hip.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/opt/rocm/llvm/bin/clang++  -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=gnu++20 --offload-arch=gfx1151 --offload-host-only -o CMakeFiles/q8-cu-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model-key.cpp.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model-key.cpp",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model-key.cpp",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model-key.cpp.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -o CMakeFiles/q8-cu-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o"
+},
+{
+  "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host",
+  "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/include -O3 -DNDEBUG -std=c17 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c",
+  "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c",
+  "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/build/model/host/CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o"
+}
+]

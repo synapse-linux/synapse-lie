@@ -1,3 +1,21 @@
+## 2026-11-05 — Q8 CU-mode positive and shared model linkage tested
+
+R742one native-body CU-mode compile/eight CTests/702hashes passes.
+R743full GPU103pairs/76FP64/guards/graphs/loaded images,31hashes andexact saved
+CPU replay pass. Latency191.692to190.092us(-0.834707%) and156.555to155.484us
+(-0.684132%);all24pairs andboth orders improve. Retain the small positive.
+R744shared C17bench/server/captured link passes13CTest cases and861hashes;
+all38selected images plus the exact qualified CU image agree. No numerical
+recompile ororiginal archive replacement. Actual model PP2048/TG128 remains
+pending;normalR718 unchanged,MTP optimization paused.
+
+Only the compiler execution mode changes over the canonical native body.
+Descriptors andmode-dependent coherence/barrier instructions are verified;
+all other instruction words match. A local reader equal-offset assumption
+failed andis retained;the corrected reader accounts for the4byte sequence
+difference. No candidate rebuild orGPU rerun was used for that reader.
+[Tests,samples andremaining model gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md).
+
 ## 2026-11-05 — R741 corrected Q8 GPU and timing qualification complete
 
 Corrected final F32 partial materialization now passes actual gfx1151 tests:

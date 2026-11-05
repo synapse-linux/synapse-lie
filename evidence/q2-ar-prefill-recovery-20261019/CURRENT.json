@@ -5,28 +5,27 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R740 corrected compile/client-five-CTest pass;frozen review-path failure retained,independent682hash artifact audit passes. R741 full GPU103pairs/76FP64/graphs/modules/timings/30hashes/exact CPUreplay/two external scans pass. Candidate slower5.837054%/6.330370%,0/24fasterpairs;privateOFF,normalR718 selected.",
+  "latest_completed_block": "R742native-CU compile/eight CTests702hashes;R743full103pairs/76FP64/graphs/31hashes/exact CPU replay pass. CU improves all24pairs,latency-0.834707%/-0.684132%. R744shared C17bench/server/captured link,13CTests,all38native+exactCU images,861hashes pass. Model rates unmeasured;normalR718 selected,MTPpaused.",
   "selected": "Normal R718 selected by completed R720 automatic delivery. R735 complete-chunk variant tested and excluded for PP regression;MTP optimization paused.",
   "latest_release": {
-    "label": "lie-q8-subwave-pairs-ordered-20261105-r741",
-    "plan_sha256": "5bcb78738cc17369b5f2916e224fba9ebb7e34964637f93c667af4fc55ff41d5",
-    "strong_sha256": "3cebb6026b2f36a30a839a867119e92bf59b86e7276e438cbc0705d31a8a88ba",
-    "release_sha256": "80f4cdc0153896b08ecd40d77867735878f3c9dfdb5583fab23d53c6d8c0a62d",
-    "released_at": "2026-11-05T16:11:59.212465+00:00",
+    "label": "lie-q8-cu-mode-model-build-20261105-r744",
+    "plan_sha256": "fb3cb7b3a7c2e2e29cc71b111d0d3f76636bd29d76c4d8968486e899a9bc0cff",
+    "strong_sha256": "1d4c8a35b70252ed0f699b6d5ac1e74063643c0220b9baf11f8b662e3bdd386b",
+    "release_sha256": "e8dcc829c1fb0dd255cfe3ce7b4124b65203bf269fd0528699c11e27ab2efe91",
+    "released_at": "2026-11-05T16:37:03.328925+00:00",
     "passed": true,
     "retirement_passed": true,
     "actual_launch_exit": 0,
-    "GPU_used": true,
+    "GPU_used": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2,
     "future_grant": false,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r741-q8-subwave-pairs-ordered-component/verification.json",
-    "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r741-q8-subwave-pairs-ordered-component/external-check.json"
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r744-q8-cu-mode-model-build/verification.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Continue existing P01/P05 measured dominant-cost work with a distinct hypothesis. R741 subwave Q8 is correct but loses both shapes/all24pairs:keep it OFF,no unchanged model retry. R735 latest model throughput;normalR718 selected,MTP paused.",
+  "next": "Freeze and run one canonical same-binary Q8-CU model2K..8K scope using exact R744captured artifact. Reuse qualified ownership/walk gates;adapt profile target to48ordinary-AR Q8calls,not SSMprefill. Bind current R735reference prefixes and R718ON trace counts;unchanged RAM0/liveOFF/SSD0/restoreauto/PP2048/TG128/C1AR/noMTP. No numerical rebuild or gain floor;normalR718/MTPpause remain until model evidence.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -53,22 +52,21 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-subwave-pairs-ordered-20261105-r741",
-    "plan_sha256": "5bcb78738cc17369b5f2916e224fba9ebb7e34964637f93c667af4fc55ff41d5",
-    "strong_sha256": "3cebb6026b2f36a30a839a867119e92bf59b86e7276e438cbc0705d31a8a88ba",
-    "release_sha256": "80f4cdc0153896b08ecd40d77867735878f3c9dfdb5583fab23d53c6d8c0a62d",
-    "released_at": "2026-11-05T16:11:59.212465+00:00",
+    "label": "lie-q8-cu-mode-model-build-20261105-r744",
+    "plan_sha256": "fb3cb7b3a7c2e2e29cc71b111d0d3f76636bd29d76c4d8968486e899a9bc0cff",
+    "strong_sha256": "1d4c8a35b70252ed0f699b6d5ac1e74063643c0220b9baf11f8b662e3bdd386b",
+    "release_sha256": "e8dcc829c1fb0dd255cfe3ce7b4124b65203bf269fd0528699c11e27ab2efe91",
+    "released_at": "2026-11-05T16:37:03.328925+00:00",
     "passed": true,
     "retirement_passed": true,
     "actual_launch_exit": 0,
-    "GPU_used": true,
+    "GPU_used": false,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2,
     "future_grant": false,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r741-q8-subwave-pairs-ordered-component/verification.json",
-    "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r741-q8-subwave-pairs-ordered-component/external-check.json"
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r744-q8-cu-mode-model-build/verification.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -470,7 +468,7 @@
     "artifact_hashes": 31,
     "external_passed": true
   },
-  "optimization_status": "active_goal;R741_corrected_Q8_operator_test_complete_and_released;candidate_slower_OFF;normalR718selected;MTPpaused",
+  "optimization_status": "active_goal;Q8_CU_component_positive_and_shared_model_link_ready;model_gate_pending;normalR718selected;MTPpaused",
   "r79": {
     "report": "r79-planar-decode-balanced/REPORT.md",
     "jobs": 48,
@@ -3222,7 +3220,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue existing P01/P05 measured dominant-cost work with a distinct hypothesis. R741 subwave Q8 is correct but loses both shapes/all24pairs:keep it OFF,no unchanged model retry. R735 latest model throughput;normalR718 selected,MTP paused.",
+  "next_action": "Freeze and run one canonical same-binary Q8-CU model2K..8K scope using exact R744captured artifact. Reuse qualified ownership/walk gates;adapt profile target to48ordinary-AR Q8calls,not SSMprefill. Bind current R735reference prefixes and R718ON trace counts;unchanged RAM0/liveOFF/SSD0/restoreauto/PP2048/TG128/C1AR/noMTP. No numerical rebuild or gain floor;normalR718/MTPpause remain until model evidence.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -26026,5 +26024,68 @@
     "future_grant": false,
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/verification.json",
     "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r739-q8-subwave-pairs-component/external-check.json"
+  },
+  "historical_latest_release_before_R742": {
+    "label": "lie-q8-subwave-pairs-ordered-20261105-r741",
+    "plan_sha256": "5bcb78738cc17369b5f2916e224fba9ebb7e34964637f93c667af4fc55ff41d5",
+    "strong_sha256": "3cebb6026b2f36a30a839a867119e92bf59b86e7276e438cbc0705d31a8a88ba",
+    "release_sha256": "80f4cdc0153896b08ecd40d77867735878f3c9dfdb5583fab23d53c6d8c0a62d",
+    "released_at": "2026-11-05T16:11:59.212465+00:00",
+    "passed": true,
+    "retirement_passed": true,
+    "actual_launch_exit": 0,
+    "GPU_used": true,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2,
+    "future_grant": false,
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r741-q8-subwave-pairs-ordered-component/verification.json",
+    "external_verification": "evidence/q2-ar-prefill-recovery-20261019/r741-q8-subwave-pairs-ordered-component/external-check.json"
+  },
+  "latest_q8_cu_mode_result": {
+    "record": "docs/development/validation/qwen-q8-cu-mode-component-r743-2026-11-05.json",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md",
+    "component_positive_retained": true,
+    "timing": {
+      "16384": {
+        "native_us": 191.6923720486111,
+        "candidate_us": 190.0923019097222,
+        "latency_delta_percent": -0.8347072561046552,
+        "improving_pairs": 12,
+        "measured_pairs": 12,
+        "order_strata": [
+          {
+            "first_arm": 0,
+            "latency_delta_percent": -0.8803797528570523
+          },
+          {
+            "first_arm": 1,
+            "latency_delta_percent": -0.7889826421723534
+          }
+        ]
+      },
+      "13312": {
+        "native_us": 156.55544739583334,
+        "candidate_us": 155.48440078125,
+        "latency_delta_percent": -0.6841324478957983,
+        "improving_pairs": 12,
+        "measured_pairs": 12,
+        "order_strata": [
+          {
+            "first_arm": 0,
+            "latency_delta_percent": -0.6958240495701928
+          },
+          {
+            "first_arm": 1,
+            "latency_delta_percent": -0.6724379935801772
+          }
+        ]
+      }
+    },
+    "actual_GPU_test": true,
+    "model_link_built": true,
+    "model_performance_measured": false,
+    "default_enabled": false
   }
 }

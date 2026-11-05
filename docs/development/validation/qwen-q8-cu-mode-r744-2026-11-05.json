@@ -1,0 +1,16 @@
+{
+  "schema": "lie.qualification.v1",
+  "experiment": "R744",
+  "passed": true,
+  "GPU_used": false,
+  "actual_CTests": 13,
+  "artifact_hashes_verified": 861,
+  "strong_sha256": "1d4c8a35b70252ed0f699b6d5ac1e74063643c0220b9baf11f8b662e3bdd386b",
+  "release_sha256": "e8dcc829c1fb0dd255cfe3ce7b4124b65203bf269fd0528699c11e27ab2efe91",
+  "external_retirement_passed": true,
+  "numerical_objects_recompiled": false,
+  "normal_default_changed": false,
+  "model_GPU_execution": false,
+  "model_performance_measured": false,
+  "future_grant": false
+}

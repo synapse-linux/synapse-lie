@@ -1,3 +1,29 @@
+## 2026-11-05 — R742/R743/R744 terminal and independently released
+
+R742masked CU compile/eight CTests/review0;702hashes. Strong
+`83cddf4055bde9838e4c5dd965d3a3e4335e7982a61d1a53d81501eed38a7a51`,
+release `092094ad45bc36bede7035f1150756297a5e55e694784dc33d5ad202727bb21e`.
+
+R743synthetic GPU qualification/timings/review/driver0;31hashes andexact saved
+CPU replay. Plan `eb9c090d5ef393357a4a708ab762f31aaa80b3978f841fdd4ca228e968e57861`,
+strong `f07b8c97ce42e16b1e04a76f6752ce08bef4c44bdf1c53f8490c90647a96405f`,
+release `890d8aa3bb760ecf336be0f5463a2007a3d649c511f81e15282fbff5d3b738c9`.
+No model inference orpayload access in this synthetic scope.
+
+R744masked shared C17model link/13CTests/review0;861hashes. Plan
+`fb3cb7b3a7c2e2e29cc71b111d0d3f76636bd29d76c4d8968486e899a9bc0cff`,
+strong `1d4c8a35b70252ed0f699b6d5ac1e74063643c0220b9baf11f8b662e3bdd386b`,
+release `e8dcc829c1fb0dd255cfe3ce7b4124b65203bf269fd0528699c11e27ab2efe91`.
+No GPU/model forward or numerical recompilation. Original archives andall
+38selected images remain exact. This is not normal model admission.
+
+Each scope has two external scans:owned PID/start/groups absent,KFDempty,
+unchanged boot/modelstat andexact registry/receipt links. CPU100C,
+owner-waived leases=[]/ports=[];no waived-lock orport-scan claim. No owned
+job/waiter/reservation/future grant remains. A new model benchmark needs a
+fresh frozen admission against R744. No model hash/conversion,install,tuning,
+foreign cleanup,deployment ormerge. NormalR718 unchanged,MTPpaused.
+
 ## 2026-11-05 — R741 FINE: actual Q8 GPU checks/timings pass;slower candidate OFF
 
 Run `lie-q8-subwave-pairs-ordered-20261105-r741`,plan

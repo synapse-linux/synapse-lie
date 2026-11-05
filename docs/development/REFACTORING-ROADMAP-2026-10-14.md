@@ -77,6 +77,12 @@
       zero faster pairs out of24. Corrected GPU/timing gate is closed;candidate
       privateOFF,no unchanged model retry or post-hoc context-fitted selector.
       [Actual GPU timings](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-COMPONENT-R741.md).
+      R742/R743distinct native-body CU-mode compile/GPU gates pass;all24pairs
+      improve,latency-0.834707%/-0.684132%. Small positive retained. R744shared
+      C17bench/server/captured linkage,13normal/sanitizer/key CTests and861hashes
+      pass;all38native+qualifiedCU images exact. Original-model2K..8K PP2048/
+      TG128 andlong-context/default gates remain open;no claimed model gain.
+      [Complete CU result andremaining checks](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-COMPONENT-R743.md).
       [Explicit test checklist](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SUBWAVE-PAIRS-PREPARATION-R736.md).
 
 No phase renumbering,context-fitted selector,small-gain floor or unchanged

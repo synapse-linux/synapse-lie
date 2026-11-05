@@ -1,0 +1,9 @@
+{
+  "native_body_sha256": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+  "helper_sha256": "e86384e09884b0dc6121d2237716550c29306deaf0bff7e69ee827c04e3e26bc",
+  "vector_sha256": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+  "numerical_body_included_without_transformation": true,
+  "explicit_compiler_flag": "-mcumode",
+  "GPU_numerics_verified": false,
+  "performance_measured": false
+}

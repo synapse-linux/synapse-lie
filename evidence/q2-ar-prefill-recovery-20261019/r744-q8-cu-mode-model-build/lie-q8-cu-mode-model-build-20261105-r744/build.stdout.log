@@ -1,0 +1,14 @@
+{"label": "bind-exact-host-key", "actual_exit_code": 0}
+{"label": "configure-host", "actual_exit_code": 0}
+{"label": "build-host", "actual_exit_code": 0}
+{"label": "ctest-host", "actual_exit_code": 0}
+{"label": "link-bench", "actual_exit_code": 0}
+{"label": "fatbin-bench", "actual_exit_code": 0}
+{"label": "masked-bench", "actual_exit_code": 0}
+{"label": "link-server", "actual_exit_code": 0}
+{"label": "fatbin-server", "actual_exit_code": 0}
+{"label": "masked-server", "actual_exit_code": 0}
+{"label": "link-captured", "actual_exit_code": 0}
+{"label": "fatbin-captured", "actual_exit_code": 0}
+{"label": "masked-captured", "actual_exit_code": 0}
+{"passed": true, "actual_CTests": 13, "binaries": {"bench": {"path": "build/model/synapse-lie-bench", "sha256": "c23e0228743a0b51f39097713cf1333c9718ea4dfb67a29332617cb54dde9fc6"}, "server": {"path": "build/model/synapse-lie-server", "sha256": "f55ba49cd57e86deb100c060aae5c5d2788e0e90c3b13e2080b3378c982f84f0"}, "captured": {"path": "build/model/synapse-lie-bench-captured", "sha256": "7d03d7ef86f30a40b21b8cf1b29316e70da9000dd0ca7caa68d81eedd610d167"}}, "GPU_used": false}

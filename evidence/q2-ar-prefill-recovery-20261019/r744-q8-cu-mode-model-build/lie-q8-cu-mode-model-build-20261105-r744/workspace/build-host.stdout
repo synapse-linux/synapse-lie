@@ -1,0 +1,13 @@
+[1/13] Building HIP object CMakeFiles/q8_cu_residency.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-residency.hip.o
+[2/13] Building HIP object CMakeFiles/q8-cu-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model-key.cpp.o
+[3/13] Building C object CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c.o
+[4/13] Building C object CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o
+[5/13] Building C object CMakeFiles/q8-cu-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o
+[6/13] Building C object CMakeFiles/q8-cu-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o
+[7/13] Building C object CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/test-q8-cu-mode-model.c.o
+[8/13] Building C object CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o
+[9/13] Building C object CMakeFiles/q8_cu_submit.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/tools/qualification/q8-cu-mode-model-submit.c.o
+[10/13] Linking HIP executable q8-cu-model-key
+[11/13] Linking C executable q8-cu-model-normal
+[12/13] Building C object CMakeFiles/q8-cu-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-cu-mode-model-build-20261105-r744/workspace/src/models/qwen_vector.c.o
+[13/13] Linking C executable q8-cu-model-sanitized
