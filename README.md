@@ -5,7 +5,7 @@
 
 [R746 full-context Q8 validation is running](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-MODE-MODEL256K-R746-PLAN.md):
 same qualified binary through256K, PP2048/TG128; both256K profiles and both
-full256K warmups pass at18:08:32UTC:4/8 commands complete.
+full256K warmups and measured control-a pass at18:19:58UTC:5/8 commands complete.
 Final ABBA performance and retirement remain pending. R745 below stays the
 latest completed model result; normalR718 unchanged, MTP optimization paused.
 

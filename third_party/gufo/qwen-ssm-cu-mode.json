@@ -20,5 +20,16 @@
   "qualification_sha256": "57df288fa5ba351a6ad9b51d369c0e89901bb07b00fed555d31e40d690354e2e",
   "normal_selected": "R718",
   "MTP_optimization_paused": true,
-  "future_grant": false
+  "future_grant": false,
+  "qualification_harness": {
+    "record": "docs/development/validation/qwen-ssm-cu-mode-qualification-preparation-r747-2026-11-05.json",
+    "sha256": "2e9d8ebbede92ad8a069041656a5ef3222cefca8e7f0e930cb6a5e1adca34266",
+    "source": "tools/qualification/ssm-cu-mode-qualification-compose.py",
+    "CPU_tests_passed": true,
+    "four_distinct_projection_and_boundary_symbols": true,
+    "two_distinct_complete_images": true,
+    "CMake_configured": false,
+    "HIP_compiled": false,
+    "GPU_tested": false
+  }
 }

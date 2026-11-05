@@ -1,0 +1,47 @@
+[
+  {
+    "name": "test-ssm-cu-mode-qualification",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-cu-mode-qualification.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-ssm-grid4-fixed-review",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-grid4-fixed-review.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-ssm-full-tokens-review",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-full-tokens-review.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-ssm-register-b-review",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-register-b-review.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-ssm-reviewer-dispatch",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-reviewer-dispatch.py"
+    ],
+    "actual_exit_code": 0
+  }
+]

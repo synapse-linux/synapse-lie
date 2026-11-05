@@ -17,8 +17,16 @@ composition-length/snapshot-path failures remain. No candidate HIP compilation,
 GPU test,timing or normal admission yet. No second remote workload was started.
 [Actual preparation tests and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md).
 
-R746 remains the sole live GPU window. At18:08:32Z both256K profiles and both
-complete256K warmups pass:4/8 commands complete;four measured ABBA walks remain.
+The complete-operator SSM qualifier now binds four separate projection/boundary
+symbols and two distinct complete images,using the selected native archive
+unchanged. Reversible fixture/reader composition preserves the full numerical,
+conditioning and timing oracles. Five CPU programs/26methods pass,including
+17wrong graph/selection records and eight anchor refusals. The initial negative
+dependency-test mutation failure is retained. This is still no HIP/GPU result.
+
+R746 remains the sole live GPU window. At18:19:58Z both256K profiles,both
+complete256K warmups and measured control-a pass:5/8 commands complete;
+two candidate walks and the final control remain.
 Supervisor260333/start130077534 and observer68901 still refer to that same run.
 NormalR718 selected,MTPpaused;no complete256Kperformance result is claimed.
 [Current test coverage,measured results and missing gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).

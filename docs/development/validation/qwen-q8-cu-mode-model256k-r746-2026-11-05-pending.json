@@ -1,9 +1,9 @@
 {
   "passed": true,
   "scope": "Live admission and preparation only; full-model performance pending",
-  "observation": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T180832886045Z.json",
-  "observation_sha256": "1b567d0877ba1898611395b2bf090111b91fdb5e5457b8fdc491c5d3d89306e7",
-  "observed_at": "20261105T180832886045Z",
+  "observation": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T181958858480Z.json",
+  "observation_sha256": "0ec59a6355976dcf672883a1c23b635e89b4985f3f8e5efc69dd40625a6bc416",
+  "observed_at": "20261105T181958858480Z",
   "label": "lie-q8-cu-mode-model256k-20261105-r746",
   "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
   "admission": {
@@ -41,6 +41,12 @@
       "case": "candidate-warmup",
       "event": "case_complete",
       "index": 3
+    },
+    {
+      "actual_exit_code": 0,
+      "case": "control-a",
+      "event": "case_complete",
+      "index": 4
     }
   ],
   "completed_profile_proofs": [

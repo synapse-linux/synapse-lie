@@ -1,8 +1,8 @@
 ## 2026-11-05 — R746 START: one full-context Q8 CU-mode comparison active
 
-At18:08:32Z the same supervisor identity remains live;both profiles and both
-full256K warmups have exited0:4/8 commands complete. Four measured ABBA
-walks/final review/retirement remain pending. R747 work is local GPU-masked
+At18:19:58Z the same supervisor identity remains live;both profiles,both
+full256K warmups and measured control-a have exited0:5/8 commands complete.
+Three measured walks/final review/retirement remain pending. R747 work is local GPU-masked
 source/host preparation only:it creates no .157 stage,lease,build or job.
 
 Run `lie-q8-cu-mode-model256k-20261105-r746`, plan

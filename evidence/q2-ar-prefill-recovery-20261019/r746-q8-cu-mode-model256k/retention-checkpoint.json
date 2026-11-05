@@ -13,8 +13,8 @@
     },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/active-checkpoint.json",
-      "bytes": 2562,
-      "sha256": "99b8b7708bf75ac1ab0ac16fd2fc7957ab4cec2928d314aaf6a7856709592a5b"
+      "bytes": 2680,
+      "sha256": "8df60aa683420fd715721b48bdcfea25cfc5d6d5d38e819b0940d21783210734"
     },
     {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/binding.json",
@@ -192,6 +192,11 @@
       "sha256": "1b567d0877ba1898611395b2bf090111b91fdb5e5457b8fdc491c5d3d89306e7"
     },
     {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observation-20261105T181958858480Z.json",
+      "bytes": 3924,
+      "sha256": "0ec59a6355976dcf672883a1c23b635e89b4985f3f8e5efc69dd40625a6bc416"
+    },
+    {
       "path": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/observe.py",
       "bytes": 2173,
       "sha256": "9eff268db4ca11ba11669b91b776a4fa0881d8411743ce9673345e49fc1444c3"
@@ -332,8 +337,8 @@
       "sha256": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
     }
   ],
-  "text_files": 66,
-  "retained_bytes": 1944215,
+  "text_files": 67,
+  "retained_bytes": 1948257,
   "live_transcripts_excluded": true,
   "frozen_inputs_unchanged": true,
   "binaries_or_raw_arrays_in_Git": false,

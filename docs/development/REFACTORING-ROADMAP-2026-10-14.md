@@ -94,6 +94,9 @@
       While R746 runs,R747 prepares a distinct prefill SSM CU-mode source.
       Current object/source audit andnormal/sanitizer C17/C++20 enqueue tests
       pass;ten source refusals,456invalid views and16sticky errors per mode.
+      Separate-image complete-operator binding is prepared:four audited kernel
+      symbols,unchanged native archive,26CPU reader methods pass. Numerical/
+      timing oracle bodies remain shared;this is not GPU qualification.
       Candidate HIP compile/GPU numerics/operator timings/model admission
       remain open. No second GPU scope,no original arithmetic/format change.
       [Preparation and actual tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md).

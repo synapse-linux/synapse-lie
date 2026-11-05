@@ -78,10 +78,45 @@ exact source/failure remain. The first audit used an absent snapshot directory
 and failed; the corrected audit verifies the actual accepted source inventory.
 No source gate was removed. Initial failures and actual exit codes remain.
 
+## Complete-operator qualification binding
+
+The next private fixture now imports the selected native numerical archive
+and its original matrix-owner archive unchanged. A separately compiled CU
+object supplies only the candidate. No native HIP numerical source is rebuilt.
+Four audited symbols are required: native projection/boundary and candidate
+projection/boundary. The native graph must reach the selected fixed4 function;
+an older LDS-colour control is rejected. Both complete loaded images must be
+verified independently, with distinct expected digests.
+
+A static dependency audit checks both archive digests against the retained
+R744 link contract. The operator resolves through11 original objects,four HIP
+and seven C17,with no unresolved LIE symbol. The nine remaining symbols belong
+to HIP/libc runtime linkage. This is archive inspection,not a successful HIP
+link or loaded-module proof;those checks still require the later build/run.
+
+The qualifier and readers are generated through reversible coordinate edits
+over the existing complete SSM fixture. Full-array/guard/store/FP64 functions,
+conditioning, event times, buffer spans and dependency-edge oracles remain
+unchanged. The candidate is admitted only for2048 rows; all six native tail
+controls remain separate. Whole-operator timings retain both kernel launches.
+
+Five actual CPU test programs pass,26 unittest methods:four new methods plus
+22 inherited regressions. Seventeen deliberately wrong graph/selection/timing
+records and eight changed composition anchors are rejected. Separate wrong
+module prefixes,wrong function roles and changed graph inputs are also refused.
+These checks use synthetic CPU records;they do not establish GPU numerics.
+The first negative dependency test assigned its existing value and failed;
+the original source/log/exit1 remain. Corrected mutation and the complete suite
+pass,local peak62.375C under98C. No frozen R746 input or normal default changes.
+The new CMake recipe has not yet been configured or compiled with HIP.
+
+[Qualification preparation record](../../../../../development/validation/qwen-ssm-cu-mode-qualification-preparation-r747-2026-11-05.json).
+
 ## Remaining gates
 
 - [x] Current phase/shape/caller and actual native descriptor/full-function audit.
 - [x] Reversible source,actual C17/C++20 entry and sanitizer tests.
+- [x] Separate-image complete-operator qualifier and26 CPU reader controls.
 - [ ] Actual HIP compile,full module/ABI/mode/ISA/resource audit.
 - [ ] Complete GPU arrays/FP64/guards/tails/history,changed graphs and loaded images.
 - [ ] Warm/marked full-operator AB/BA timings,including convolution boundary.
