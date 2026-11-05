@@ -12,7 +12,9 @@ The read-only observation at `20261105T211645542205Z` confirms the same supervis
 live and a KFD client active, with no release. Both 256K profiles and their
 case reviews exit 0: all 128 prefill chunks and 48 target calls each; control
 native48/CU0 versus candidate native0/CU48, with 36 M16384 and 12 M13312 calls.
-The first full process warmup is active. The unchanged frozen profile-pair
+Both full process warmups exit0; measured ABBA is active at the retained
+20261105T215027486154Z read-only observation, with the same supervisor and an
+active KFD client, no release. The unchanged frozen profile-pair
 reader also passes in a separate read-only check: every prefill chunk and all
 other normalized decode counts/geometries agree, with zero interval-closure
 residuals. These diagnostic observations are not new unprofiled PP/TG rates.
@@ -49,7 +51,8 @@ expected full loaded native/CU images.
   and fresh registry/boot/KFD/model-stat/tool/resource checks pass.
 - [x] Both actual masked preflights and both 256K profile/case reviews pass.
 - [x] Read-only frozen profile-pair geometry and signed interval closure pass.
-- [ ] Two full warmups and four measured ABBA walks.
+- [x] Two full warmups, both actual exit0.
+- [ ] Four measured ABBA walks.
 - [ ] Collection/hash, independent final review, exact saved CPU replay and
   complete integer-time publication of every context/order sample.
 - [ ] Strong owned closure, release, two external scans and artifact admission.

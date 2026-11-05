@@ -1,13 +1,32 @@
-## 2026-11-05 — R758 normal model admitted; both profiles and pair comparison passed
+## 2026-11-05 — R759 complete current costs; R760 private loop-control host tests pass
+
+Read-only analysis of the two completed R758 profiles accounts for all57prefill
+names and213756calls/arm,zero unknown duration; signed ledgers and seven
+accounting corruptions pass. HC remains20.5494% of summed prefill kernel time.
+Current HC-down whole-image/function/metadata match the retained native ISA.
+Source pricing shows BK160 would add6.6667% logical operand requests; it is not
+implemented. No new trace or GPU job was started.
+
+R760 changes only the HC-down compiler unroll hint2to4 through reversible
+composition of the sole canonical body. Actual C17/C++20 entry tests and
+ASan/UBSan/LSan pass:4enqueues/164refusals per mode,sticky errors/borrowed streams,
+five source-anchor controls and640ordered K16 updates. CPU peak63.75C/98C,
+GPUmasked. HIP/ISA,full GPU arrays/graphs and timings remain open; no model
+selector or artifact promotion. R758 alone remains active,normalR718 selected,
+MTPpaused. P01/P05 and2300PP/37AR stay open.
+[Current costs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md).
+[Preparation and actual tests](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md).
+
+## 2026-11-05 — R758 normal model admitted; profiles and both warmups pass
 
 The exact prebuilt R757 normal artifact is admitted against selected R718 under
 plan `bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2`.
 Supervisor267075/start131405154 is confirmed live. Both masked preflights exit0;
 both256Kprofiles/case reviews0,128prefill chunks/native48/CU0 versus native0/CU48.
 The frozen pair reader confirms unchanged other geometry and zero interval
-closure residuals. First warmup active;two warmups/four full original-Q2 C1AR
+closure residuals. Both warmups exit0;four full original-Q2 C1AR
 PP2048/TG128 ABBA walks through
-256K,final review/replay/publication/retirement are pending. No new throughput
+256K are active at21:50:27UTC;final review/replay/publication/retirement are pending. No new throughput
 or quality claim. R718selected,MTPpaused,no second window/future grant.
 
 [Exact scope and open checks](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md).

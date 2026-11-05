@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "action": "build",
+  "actual_commands": 11,
+  "C_standard": 17,
+  "CXX_standard": 20,
+  "HIP_compiled": false,
+  "GPU_numerical_qualified": false,
+  "performance_measured": false,
+  "commands_sha256": "53535b3bf888c762cd57b85a373c050f54cf015e7abc4f6d179ee205f995b6ad"
+}

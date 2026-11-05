@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R757 canonical normal CU build/source and all26CTests pass;three normal clients linked with38nativeimages exact plus qualified CU function/metadata.7364hashes/independentreview/two external scans pass. R752..R756failures preserved. Normal-artifact original-model qualification remains open;R718selected,R746positive retained,MTPpaused.",
+  "latest_completed_block": "R759 complete current prefill map and source pricing; R760 private single-unroll source and actual C17/C++20/ASan/UBSan/LSan entry checks pass. HIP/GPU correctness/timing remain open. R758 alone is active; no artifact promotion.",
   "selected": "Normal R718 selected by completed R720 automatic delivery. R735 complete-chunk variant tested and excluded for PP regression;MTP optimization paused.",
   "latest_release": {
     "label": "lie-q8-cu-normal-build-20261105-r757",
@@ -56,15 +56,20 @@
   "latest_remote_window": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "control_warmup_active",
+    "state": "measured_ABBA_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T211645542205Z.json",
+    "confirmed_live_at_observation": "20261105T215027486154Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
     "completed_case_indices": [
       0,
-      1
+      1,
+      2,
+      3
     ],
+    "completed_warmups": 2,
+    "measured_walks_completed": 0,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -91,14 +96,12 @@
         }
       }
     ],
+    "actual_normal_CU_calls_verified": 48,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "final_review_and_retirement_pending": true,
     "normal_selected": "R718",
     "MTP_optimization_paused": true,
-    "future_grant": false,
-    "actual_normal_CU_calls_verified": 48,
-    "early_profile_pair_geometry_and_interval_closure_verified": true,
-    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
-    "latest_frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/frontier-observation-20261105T212336060611Z.json",
-    "last_complete_warmup_context": 155648
+    "future_grant": false
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3252,7 +3255,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "R751 normal Q8 CU source and real C17 host gates complete. Next canonical CMake/host-key/HIP build and bench/server/captured link qualification, then actual normal2K..256K corpus-walk. R746 positive retained;R750 SSM CU negative OFF. MTP optimization paused.",
+  "next_action": "Complete the same R758 supervisor without restart; collect, replay exact frozen review, publish all integer-time cells/orders and retire. Admit normal artifact only if qualified. Then compile/audit R760 and construct its complete GPU qualifier before numerical/performance testing; preserve all original types and selected fallbacks.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3712,7 +3715,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Completed and retained the full R746 256K model comparison;no owned GPU job remains.",
+  "current_work": "R758 automatic normal Q8 original-model ABBA remains active after both profiles and warmups. CPU-only R759 cost analysis and R760 private HC-down unroll preparation complete; no competing remote work.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -4449,7 +4452,7 @@
   ],
   "last_goal_turn": {
     "classification": "progress",
-    "closed": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
+    "closed": "R759 complete current prefill map and source pricing; R760 private single-unroll source and actual C17/C++20/ASan/UBSan/LSan entry checks pass. HIP/GPU correctness/timing remain open. R758 alone is active; no artifact promotion.",
     "goal_complete": false
   },
   "r225": {
@@ -5651,7 +5654,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "no_progress:previous turn verified/reported already completed R677;this turn implements distinct R679 and completes actual R680 GPU gate",
+  "previous_goal_turn_classification": "verified_wait: read-only R758 supervisor identity matched and active KFD client was observed; no restart",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -7007,8 +7010,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:full R746 model comparison complete;8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass;small AR positive retained for normal delivery",
-  "last_completed_block": "R746 closes original-Q2 C1AR 2K..256K PP2048/TG128:8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass.All768samples and128context means retained. Decision=POSITIVE_AR_FULL_CONTEXT_RETAIN_NORMAL_DELIVERY_PENDING;normalR718 selected,MTPpaused,normal default admission pending.",
+  "current_goal_turn_classification": "progress: complete current 57-name attribution, source-priced BK160 warning, distinct canonical-body unroll preparation and actual host/sanitizer tests; same R758 profiles and warmups complete, ABBA active",
+  "last_completed_block": "R759 complete current prefill map and source pricing; R760 private single-unroll source and actual C17/C++20/ASan/UBSan/LSan entry checks pass. HIP/GPU correctness/timing remain open. R758 alone is active; no artifact promotion.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -8758,7 +8761,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: R702 actual complete full256K model test, independent publication, raw evidence and release reconciled; R703 remains source analysis only",
+  "last_goal_turn_classification": "progress: complete current 57-name attribution, source-priced BK160 warning, distinct canonical-body unroll preparation and actual host/sanitizer tests; same R758 profiles and warmups complete, ABBA active",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -9378,7 +9381,11 @@
     "latest_accepted_normal_model_result",
     "active_window",
     "active_CPU_completion_worker",
-    "current_state_semantics"
+    "current_state_semantics",
+    "latest_remote_window",
+    "pending_normal_Q8_model",
+    "latest_current_phase_attribution",
+    "latest_prefill_CPU_preparation"
   ],
   "r363": {
     "state": "current_saved_trace_attribution_complete",
@@ -12237,7 +12244,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-05T19:00:58.116378+00:00",
+  "updated_at": "2026-11-05T21:55:36.113072+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12364,7 +12371,56 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": null,
+  "active_runtime": {
+    "label": "lie-q8-cu-normal-model256k-20261105-r758",
+    "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+    "state": "measured_ABBA_active",
+    "admitted_at": "2026-11-05T21:08:11.773472+00:00",
+    "supervisor_pid": 267075,
+    "supervisor_start_ticks": 131405154,
+    "confirmed_live_at_observation": "20261105T215027486154Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "completed_case_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "completed_warmups": 2,
+    "measured_walks_completed": 0,
+    "completed_profile_proofs": [
+      {
+        "case": "profile-control-262144",
+        "depth": 262144,
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 0,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      },
+      {
+        "case": "profile-candidate-262144",
+        "depth": 262144,
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 48,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      }
+    ],
+    "actual_normal_CU_calls_verified": 48,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "final_review_and_retirement_pending": true,
+    "normal_selected": "R718",
+    "MTP_optimization_paused": true,
+    "future_grant": false
+  },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14812,7 +14868,56 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "label": "lie-q8-cu-normal-model256k-20261105-r758",
+    "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+    "state": "measured_ABBA_active",
+    "admitted_at": "2026-11-05T21:08:11.773472+00:00",
+    "supervisor_pid": 267075,
+    "supervisor_start_ticks": 131405154,
+    "confirmed_live_at_observation": "20261105T215027486154Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "completed_case_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "completed_warmups": 2,
+    "measured_walks_completed": 0,
+    "completed_profile_proofs": [
+      {
+        "case": "profile-control-262144",
+        "depth": 262144,
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 0,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      },
+      {
+        "case": "profile-candidate-262144",
+        "depth": 262144,
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 48,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      }
+    ],
+    "actual_normal_CU_calls_verified": 48,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "final_review_and_retirement_pending": true,
+    "normal_selected": "R718",
+    "MTP_optimization_paused": true,
+    "future_grant": false
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -18167,21 +18272,23 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q8-cu-mode-model256k-20261105-r746",
-    "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
-    "strong_sha256": "bfd75a7486cc952c70525e4eb3e40cb336b9a690702e96e837a64e44278bac28",
-    "release_sha256": "b5194fd2f0d357d58f039d1e4ff9adaf66dc0952cfbf314f8161c26d6781e00a",
-    "released_at": "2026-11-05T19:00:58.116378+00:00",
+    "label": "lie-q8-cu-normal-build-20261105-r757",
+    "plan_sha256": "432ee1b372a535915ef75147ff0d457df83bdd247617254ecb075ad3595c98c2",
+    "strong_sha256": "7fef1f10a4b0ff7a1adc5191a291f6c5e2eee6682d70f6144968dcf5a0d0d001",
+    "release_sha256": "fdae192682fc05d57e7030b8c9c5743d0b67fdbc48244234fde665c871b62cbf",
+    "released_at": "2026-11-05T20:44:32.220942+00:00",
     "passed": true,
     "retirement_passed": true,
     "actual_launch_exit": 0,
-    "GPU_used": true,
+    "actual_build_exit": 0,
+    "GPU_used": false,
+    "GPU_masked": true,
     "leases": [],
     "ports": [],
     "lease_policy": "owner-waived-five-fds",
     "external_scans": 2,
     "future_grant": false,
-    "verification": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/verification.json"
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/verification.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22816,7 +22923,56 @@
       "future_grant": false
     }
   },
-  "runtime": null,
+  "runtime": {
+    "label": "lie-q8-cu-normal-model256k-20261105-r758",
+    "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+    "state": "measured_ABBA_active",
+    "admitted_at": "2026-11-05T21:08:11.773472+00:00",
+    "supervisor_pid": 267075,
+    "supervisor_start_ticks": 131405154,
+    "confirmed_live_at_observation": "20261105T215027486154Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "completed_case_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "completed_warmups": 2,
+    "measured_walks_completed": 0,
+    "completed_profile_proofs": [
+      {
+        "case": "profile-control-262144",
+        "depth": 262144,
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 0,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      },
+      {
+        "case": "profile-candidate-262144",
+        "depth": 262144,
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 48,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      }
+    ],
+    "actual_normal_CU_calls_verified": 48,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "final_review_and_retirement_pending": true,
+    "normal_selected": "R718",
+    "MTP_optimization_paused": true,
+    "future_grant": false
+  },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
     "previous_latest_release": {
@@ -22839,12 +22995,12 @@
     "no_historical_measurements_changed": true
   },
   "current_state_semantics": {
-    "active_operation": "All R735 model and CPU completion handles are terminal0;active window/runtime/CPU worker are null. Historical observations are not current liveness.",
-    "last_completed_release": "R735: latest_release/latest_actual_release/latest_remote_window;leases and ports owner-waived empty sets.",
-    "canonical_rates": "Automatic normal R718 qualified by R720;all128context candidate rates below are from that actual normal-artifact run. R735 is a separate same-binary private comparison and does not replace canonical normal rates.",
-    "historical_records": "Earlier rNNN/checkpoint/previous objects preserve their original scope;the listed authoritative fields and linked terminal receipts define current state.",
-    "latest_model_result": "R735 full256K private comparison has negative PP in both orders and both pre-existing variant envelopes;normalR718 unchanged.",
-    "future_GPU_qualification": "Broader P01/P05 optimization remains open;R735 itself has no pending gate and no successor scope is admitted."
+    "active_operation": "R758 model window is confirmed live at the linked observation; no release exists. All active aliases identify this same window, not another job.",
+    "last_completed_release": "R757 masked build is the latest closed/released scope; it does not make the machine free during R758.",
+    "canonical_rates": "Normal R718 remains selected and R720 remains its normal-artifact qualification. R746 is a private model comparison; R758 normal-artifact final rates remain pending.",
+    "latest_model_result": "R746 is the latest completed model comparison. R759 is diagnostic analysis and R760 host preparation, not new throughput.",
+    "historical_records": "Previous conflicting top-level status strings are preserved under historical_before_R759_status_reconciliation. Named old snapshots retain their original scopes.",
+    "future_GPU_qualification": "R760 has no frozen/admitted remote scope. No second GPU work or future grant is inferred."
   },
   "metadata_reconciliation_R647_completion": {
     "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
@@ -30510,15 +30666,67 @@
     "future_grant": false
   },
   "latest_current_phase_attribution": {
-    "label": "R702",
-    "source": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/intake.json",
-    "kernel_rows": 198,
-    "family_rows": 58,
+    "label": "R759",
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis.json",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md",
+    "diagnostic_only": true,
+    "source_R758_final_review_pending": true,
+    "kernel_names_per_arm": 57,
+    "kernel_calls_per_arm": 213756,
     "unclassified_ns": 0,
     "physical_bandwidth_measured": false,
     "diagnostic_times_are_not_PP_TG": true
   },
-  "active_window": null,
+  "active_window": {
+    "label": "lie-q8-cu-normal-model256k-20261105-r758",
+    "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+    "state": "measured_ABBA_active",
+    "admitted_at": "2026-11-05T21:08:11.773472+00:00",
+    "supervisor_pid": 267075,
+    "supervisor_start_ticks": 131405154,
+    "confirmed_live_at_observation": "20261105T215027486154Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
+    "completed_case_indices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "completed_warmups": 2,
+    "measured_walks_completed": 0,
+    "completed_profile_proofs": [
+      {
+        "case": "profile-control-262144",
+        "depth": 262144,
+        "candidate": false,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 0,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      },
+      {
+        "case": "profile-candidate-262144",
+        "depth": 262144,
+        "candidate": true,
+        "actual_prefill_chunks": 128,
+        "target_calls": 48,
+        "actual_CU_mode_calls": 48,
+        "reached_shape_calls": {
+          "16384": 36,
+          "13312": 12
+        }
+      }
+    ],
+    "actual_normal_CU_calls_verified": 48,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "final_review_and_retirement_pending": true,
+    "normal_selected": "R718",
+    "MTP_optimization_paused": true,
+    "future_grant": false
+  },
   "latest_postprocessing_preparation": {
     "label": "R735",
     "passed": true,
@@ -36017,41 +36225,17 @@
     "current_work": "Close and retain the completed R735 negative qualification;all samples and existing-envelope counterevidence remain. Selected normalR718 and MTP pause preserved."
   },
   "latest_prefill_CPU_preparation": {
-    "record": "docs/development/validation/qwen-ssm-cu-mode-preparation-r747-2026-11-05.json",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md",
+    "label": "R760",
+    "record": "docs/development/validation/qwen-hc-down-unroll4-preparation-r760-2026-11-05.json",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md",
     "source_host_tests_passed": true,
+    "actual_C17_CXX20_compilation": true,
+    "actual_ASan_UBSan_LSan": true,
     "candidate_HIP_compiled": false,
     "candidate_GPU_tested": false,
     "performance_measured": false,
     "new_remote_work": false,
-    "normal_default_changed": false,
-    "qualification_harness": {
-      "record": "docs/development/validation/qwen-ssm-cu-mode-qualification-preparation-r747-2026-11-05.json",
-      "CPU_unittest_methods": 26,
-      "passed": true,
-      "HIP_compiled": false,
-      "GPU_tested": false,
-      "performance_measured": false
-    },
-    "masked_build": {
-      "record": "docs/development/validation/qwen-ssm-cu-mode-build-preparation-r747-2026-11-05.json",
-      "passed": true,
-      "isolated_export_checked": true,
-      "candidate_HIP_compiled": false,
-      "candidate_GPU_tested": false,
-      "performance_measured": false,
-      "new_remote_work": false,
-      "next_scope": "R748 actual masked candidate build and full native/CU object audit; GPU numerical gate separate"
-    },
-    "actual_followup": {
-      "HIP_compiled": true,
-      "GPU_numerics_verified": true,
-      "performance_measured": true,
-      "operator_latency_delta_pct": 3.995354530222839,
-      "decision": "NUMERICAL_GPU_PASS_COMPLETE_OPERATOR_SLOWER_KEEP_OFF",
-      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md"
-    },
-    "historical_preparation_only": true
+    "normal_default_changed": false
   },
   "historical_latest_model_checkpoint_before_R746": {
     "latest_actual_model_result": {
@@ -36724,15 +36908,20 @@
   "pending_normal_Q8_model": {
     "label": "lie-q8-cu-normal-model256k-20261105-r758",
     "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
-    "state": "control_warmup_active",
+    "state": "measured_ABBA_active",
     "admitted_at": "2026-11-05T21:08:11.773472+00:00",
     "supervisor_pid": 267075,
     "supervisor_start_ticks": 131405154,
-    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T211645542205Z.json",
+    "confirmed_live_at_observation": "20261105T215027486154Z",
+    "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T215027486154Z.json",
     "completed_case_indices": [
       0,
-      1
+      1,
+      2,
+      3
     ],
+    "completed_warmups": 2,
+    "measured_walks_completed": 0,
     "completed_profile_proofs": [
       {
         "case": "profile-control-262144",
@@ -36759,13 +36948,145 @@
         }
       }
     ],
+    "actual_normal_CU_calls_verified": 48,
+    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+    "final_review_and_retirement_pending": true,
     "normal_selected": "R718",
     "MTP_optimization_paused": true,
-    "future_grant": false,
-    "actual_normal_CU_calls_verified": 48,
-    "early_profile_pair_geometry_and_interval_closure_verified": true,
-    "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
-    "latest_frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/frontier-observation-20261105T212336060611Z.json",
-    "last_complete_warmup_context": 155648
+    "future_grant": false
+  },
+  "historical_before_R759_status_reconciliation": {
+    "active_window": null,
+    "active_gpu_window": null,
+    "active_runtime": null,
+    "runtime": null,
+    "current_work": "Completed and retained the full R746 256K model comparison;no owned GPU job remains.",
+    "current_state_semantics": {
+      "active_operation": "All R735 model and CPU completion handles are terminal0;active window/runtime/CPU worker are null. Historical observations are not current liveness.",
+      "last_completed_release": "R735: latest_release/latest_actual_release/latest_remote_window;leases and ports owner-waived empty sets.",
+      "canonical_rates": "Automatic normal R718 qualified by R720;all128context candidate rates below are from that actual normal-artifact run. R735 is a separate same-binary private comparison and does not replace canonical normal rates.",
+      "historical_records": "Earlier rNNN/checkpoint/previous objects preserve their original scope;the listed authoritative fields and linked terminal receipts define current state.",
+      "latest_model_result": "R735 full256K private comparison has negative PP in both orders and both pre-existing variant envelopes;normalR718 unchanged.",
+      "future_GPU_qualification": "Broader P01/P05 optimization remains open;R735 itself has no pending gate and no successor scope is admitted."
+    },
+    "next_action": "R751 normal Q8 CU source and real C17 host gates complete. Next canonical CMake/host-key/HIP build and bench/server/captured link qualification, then actual normal2K..256K corpus-walk. R746 positive retained;R750 SSM CU negative OFF. MTP optimization paused.",
+    "last_completed_block": "R746 closes original-Q2 C1AR 2K..256K PP2048/TG128:8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass.All768samples and128context means retained. Decision=POSITIVE_AR_FULL_CONTEXT_RETAIN_NORMAL_DELIVERY_PENDING;normalR718 selected,MTPpaused,normal default admission pending.",
+    "last_goal_turn": {
+      "classification": "progress",
+      "closed": "R704 private fixed6144 implementation, six CPU/source/sanitizer CTests,96 native functions exact, actual executor OFF/ON compilation; no new GPU result",
+      "goal_complete": false
+    },
+    "current_goal_turn_classification": "progress:full R746 model comparison complete;8commands/review/147hashes/exact CPU replay/integer-time publication/two external scans pass;small AR positive retained for normal delivery",
+    "last_goal_turn_classification": "progress: R702 actual complete full256K model test, independent publication, raw evidence and release reconciled; R703 remains source analysis only",
+    "latest_actual_release": {
+      "label": "lie-q8-cu-mode-model256k-20261105-r746",
+      "plan_sha256": "ac5f30ff4deeb759a61f78cc89cd092174136cac491e4021260bda181c030139",
+      "strong_sha256": "bfd75a7486cc952c70525e4eb3e40cb336b9a690702e96e837a64e44278bac28",
+      "release_sha256": "b5194fd2f0d357d58f039d1e4ff9adaf66dc0952cfbf314f8161c26d6781e00a",
+      "released_at": "2026-11-05T19:00:58.116378+00:00",
+      "passed": true,
+      "retirement_passed": true,
+      "actual_launch_exit": 0,
+      "GPU_used": true,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "external_scans": 2,
+      "future_grant": false,
+      "verification": "evidence/q2-ar-prefill-recovery-20261019/r746-q8-cu-mode-model256k/verification.json"
+    },
+    "latest_current_phase_attribution": {
+      "label": "R702",
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r702-ssm-group8-model256k/intake.json",
+      "kernel_rows": 198,
+      "family_rows": 58,
+      "unclassified_ns": 0,
+      "physical_bandwidth_measured": false,
+      "diagnostic_times_are_not_PP_TG": true
+    },
+    "latest_prefill_CPU_preparation": {
+      "record": "docs/development/validation/qwen-ssm-cu-mode-preparation-r747-2026-11-05.json",
+      "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-PREPARATION-R747.md",
+      "source_host_tests_passed": true,
+      "candidate_HIP_compiled": false,
+      "candidate_GPU_tested": false,
+      "performance_measured": false,
+      "new_remote_work": false,
+      "normal_default_changed": false,
+      "qualification_harness": {
+        "record": "docs/development/validation/qwen-ssm-cu-mode-qualification-preparation-r747-2026-11-05.json",
+        "CPU_unittest_methods": 26,
+        "passed": true,
+        "HIP_compiled": false,
+        "GPU_tested": false,
+        "performance_measured": false
+      },
+      "masked_build": {
+        "record": "docs/development/validation/qwen-ssm-cu-mode-build-preparation-r747-2026-11-05.json",
+        "passed": true,
+        "isolated_export_checked": true,
+        "candidate_HIP_compiled": false,
+        "candidate_GPU_tested": false,
+        "performance_measured": false,
+        "new_remote_work": false,
+        "next_scope": "R748 actual masked candidate build and full native/CU object audit; GPU numerical gate separate"
+      },
+      "actual_followup": {
+        "HIP_compiled": true,
+        "GPU_numerics_verified": true,
+        "performance_measured": true,
+        "operator_latency_delta_pct": 3.995354530222839,
+        "decision": "NUMERICAL_GPU_PASS_COMPLETE_OPERATOR_SLOWER_KEEP_OFF",
+        "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-CU-MODE-COMPONENT-R750.md"
+      },
+      "historical_preparation_only": true
+    },
+    "latest_remote_window": {
+      "label": "lie-q8-cu-normal-model256k-20261105-r758",
+      "plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+      "state": "control_warmup_active",
+      "admitted_at": "2026-11-05T21:08:11.773472+00:00",
+      "supervisor_pid": 267075,
+      "supervisor_start_ticks": 131405154,
+      "actual_live_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/observation-20261105T211645542205Z.json",
+      "completed_case_indices": [
+        0,
+        1
+      ],
+      "completed_profile_proofs": [
+        {
+          "case": "profile-control-262144",
+          "depth": 262144,
+          "candidate": false,
+          "actual_prefill_chunks": 128,
+          "target_calls": 48,
+          "actual_CU_mode_calls": 0,
+          "reached_shape_calls": {
+            "16384": 36,
+            "13312": 12
+          }
+        },
+        {
+          "case": "profile-candidate-262144",
+          "depth": 262144,
+          "candidate": true,
+          "actual_prefill_chunks": 128,
+          "target_calls": 48,
+          "actual_CU_mode_calls": 48,
+          "reached_shape_calls": {
+            "16384": 36,
+            "13312": 12
+          }
+        }
+      ],
+      "normal_selected": "R718",
+      "MTP_optimization_paused": true,
+      "future_grant": false,
+      "actual_normal_CU_calls_verified": 48,
+      "early_profile_pair_geometry_and_interval_closure_verified": true,
+      "profile_pair_evidence": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/profile-pair-live.json",
+      "latest_frontier_observation": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/frontier-observation-20261105T212336060611Z.json",
+      "last_complete_warmup_context": 155648
+    }
   }
 }

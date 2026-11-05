@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-05 — R759 current costs and R760 actually tested private preparation
+
+All57 current prefill names and213756calls per arm are accounted for with zero
+unknown duration. Exact integer/signed ledgers and seven deliberate accounting
+faults pass; no new GPU workload. The BK160 proposal would add6.6667% logical
+operand requests in the existing loader, so it is not implemented.
+[Complete current costs and source budgets](CURRENT-PREFILL-COSTS-R759.md).
+
+R760 instead changes only the HC-down K16 loop's compiler hint2to4, using the
+sole original body. Actual C17/C++20 normal and ASan/UBSan/LSan entry tests pass:
+four enqueues/164pre-enqueue refusals per mode, source reversal/five corruptions
+and640ordered K16 updates. HIP compilation, full GPU outputs and timing remain
+open. This is host preparation, not another measured speedup.
+[Exact tests and remaining gates](HC-DOWN-UNROLL4-PREPARATION-R760.md).
+R758 remains active; both profiles and both complete warmups pass, measured
+ABBA is in progress at21:50:27UTC. R718 stays selected, MTP stays paused.
+
 ## 2026-11-05 — R758 actual normal-model comparison admitted
 
 The new normal artifact is now being measured against selected R718, with the
@@ -8,7 +25,7 @@ same original Q2 C1AR PP2048/chunk2048/TG128 full 2K..256K corpus-walk protocol.
 Both actual masked preflights and both 256K profile/case reviews pass:
 control native48/CU0 versus candidate native0/CU48. All 128 prefill chunks and
 other decode geometry agree; signed interval closure residuals are zero. The
-same supervisor is live in the first warmup. Two warmups/four ABBA walks,
+same supervisor is live in measured ABBA after both warmups pass. Four ABBA walks,
 final review/replay and external retirement remain. No new PP/TG result yet.
 [Exact scope and live checkpoint](Q8-CU-NORMAL-MODEL256K-R758-PLAN.md).
 

@@ -1,0 +1,7 @@
+{
+  "observed_at": "2026-11-05T21:38:09.158923+00:00",
+  "actual_exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 9, in <module>\nAssertionError\n",
+  "read_only": true
+}

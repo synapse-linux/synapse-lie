@@ -6,8 +6,14 @@
 [R758 normal-model qualification is running](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md):
 original Q2 C1AR PP2048/TG128, 2K..256K, selected R718 versus automatic R757.
 Both masked preflights/profiles pass; CU0/48 and other geometry are verified.
-Warmups and full ABBA are pending.
+Both full warmups pass; measured ABBA is active at the 21:50:27 UTC observation.
 No new normal PP/TG result or artifact promotion is claimed.
+
+[R759 current prefill attribution](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md)
+accounts for all 57 reached kernels and all duration. The next private
+[HC-down loop-control preparation R760](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md)
+passes actual C17/C++20 and sanitizer entry tests; HIP/GPU timing remains open.
+No second GPU workload is started while R758 runs.
 
 [R757 normal Q8 integration tests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-TESTS.md):
 actual HIP compile, 26/26 CTests, normal/sanitizer lifetime checks and shared

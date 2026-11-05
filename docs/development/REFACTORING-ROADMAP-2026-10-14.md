@@ -7338,3 +7338,26 @@ supervisor267075/start131405154 live;CU0/48 and other geometry/interval closure
 verified. Full warmups/ABBA/closure remain;
 no checklist item or selected artifact is prematurely closed.
 [R758 scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758-PLAN.md).
+
+### P01/P05 current prefill costs and single-axis HC preparation — R759/R760
+
+- [x] Reconcile all57current prefill names/213756calls per diagnostic arm;
+  zero unknown duration, seven accounting refusals and exact signed ledgers.
+- [x] Rebind the current normal HC-down whole image/function/metadata to the
+  retained ISA. Source-price the BK160 proposal before implementation: it adds
+  6.6667% logical operand requests with the current loader; leave it unimplemented.
+- [x] Prepare instead one private compiler-unroll2to4 variant over the sole
+  canonical HC-down body. Actual C17/C++20 and ASan/UBSan/LSan entry tests pass,
+  including borrowed streams, sticky errors,164pre-enqueue refusals per mode,
+  complete reversal and640unchanged ordered K16 updates. No math/type change.
+- [ ] HIP compile and actual new ISA/resource/ABI audit after R758 closes.
+- [ ] Exact-object complete-array/FP64/guard/graph qualification and balanced
+  full-operator timings with model-aligned origins. Keep every sample.
+- [ ] Shared-core original-model qualification through256K if useful, before
+  normal admission; no minimum gain floor or fitted context cutoff.
+
+These are source/CPU checks, not a new GPU speed result. R758 alone remains
+active; both profiles and both full warmups pass, measured ABBA is in progress
+at21:50:27UTC. NormalR718 selected,MTPpaused,P01/P05/E/F and2300PP/37AR stay open.
+[Current costs and retained negatives](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PREFILL-COSTS-R759.md).
+[Actual preparation tests](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-UNROLL4-PREPARATION-R760.md).

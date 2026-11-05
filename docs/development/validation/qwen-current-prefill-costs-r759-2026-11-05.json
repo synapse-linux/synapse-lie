@@ -1,0 +1,33 @@
+{
+  "schema": "lie.current-prefill-costs-validation.v1",
+  "passed": true,
+  "CPU_only": true,
+  "GPU_work_started": false,
+  "provisional_until_R758_final_review": true,
+  "source_plan_sha256": "bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2",
+  "analysis_sha256": "383a23ed7e1f32b613f4d536cd9a6e5851458c3493aafc6cf1e524fa7997e8af",
+  "HC_ISA_binding_sha256": "a89cf90b3178ceffb930ee3b6be889c8b1cb04bfe58c520ba3756d9508395963",
+  "all57_names_and213756_calls_accounted": true,
+  "unknown_duration_ns": 0,
+  "signed_closure_residual_ns": 0,
+  "negative_controls": [
+    "chunk_divisor",
+    "missing_count",
+    "zero_count",
+    "float_count",
+    "negative_time",
+    "wrong_sum",
+    "unknown_family"
+  ],
+  "bandwidth_ceiling_claimed": false,
+  "normal_selected": "R718",
+  "MTP_paused": true,
+  "artifacts": {
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/collection.json": "955e588fbbb61935e3d6833b3169cacade6fb5ed3b92388e8630fbfb2dad2b2f",
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analyze.py": "17033a4454c1509fc061c28ff88cd7a5bb00bef0ffdebaac631dafe2107475ac",
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/current-hc-ISA-binding.json": "a89cf90b3178ceffb930ee3b6be889c8b1cb04bfe58c520ba3756d9508395963",
+    "evidence/q2-ar-prefill-recovery-20261019/r759-current-prefill-costs/analysis-thermal/result.json": "013fa45d15837a665ea54f507da387972cc3d567add0471c1de04b41ce8c50cd"
+  },
+  "source_request_warning": "BK160 canonical clamped B loads add 6.6667 percent logical operand requests",
+  "future_grant": false
+}

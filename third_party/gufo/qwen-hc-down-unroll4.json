@@ -1,0 +1,20 @@
+{
+  "SPDX_License_Identifier": "MIT",
+  "schema": "lie.numerical-qualification-provenance.v1",
+  "source_project": "Aristo94/GSQHalo.cpp",
+  "source_pin": "5fc881b114c1ea130f5df6a30a98be2f8d397de6",
+  "source_path": "ggml/src/ggml-cuda/mmb.cu",
+  "source_function": "mmb_hcd_kernel",
+  "license_notice": "kernels/hip/qwen_flash/hc_down_f16.hip",
+  "canonical_body": "kernels/hip/qwen_flash/hc_down_f16_body.inc",
+  "canonical_body_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+  "candidate": "tools/qualification/hc-down-unroll4-probe.hip:HcDownUnroll4Kernel",
+  "runtime_caller": "lie_qualify_hc_down_unroll4",
+  "changes": [
+    "one compiler loop-unroll pragma"
+  ],
+  "new_arithmetic_or_precision": false,
+  "first_party_glue_license": "MIT",
+  "normal_model_integrated": false,
+  "GPU_qualified": false
+}
