@@ -5,24 +5,26 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R774host/source/sanitizer tests;R775include-path failure preserved;R776ten actual CTests/full ABI/ISA/images;R777GPU29fullpairs/176615424exact values/9graphs/96timings/37hashes/exact CPUreplay/retirement. Mixed candidate retained for shared-core model gate.",
+  "latest_completed_block": "R778 host/sanitizer bridge; R779 build and 19/19 CTests pass. Frozen reviewer exit1 preserved; independent same-artifact post-review passes 820 hashes and 40 images per client. R780 original-model comparison now admitted; final performance pending.",
   "selected": "NormalR757selected afterR758full256K qualification,R718control retained. R777mixed operator candidate retained for shared-core model gate,not default. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-attention-uniform-keys-20261106-r777",
-    "state": "closed_verified",
-    "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
-    "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
-    "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
-    "released_at": "2026-11-06T00:44:51.395762+00:00",
-    "actual_GPU_workload_exit_code": 0,
-    "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 37,
+    "label": "lie-attention-uniform-keys-model-build-20261106-r779",
+    "state": "closed_failed_frozen_review_post_release_artifacts_qualified",
+    "plan_sha256": "31ee7419f230bb538b44fd32c351710844a3dd4f76de983dd65e35571dc7026a",
+    "strong_sha256": "ab716e5b9d1d072fa3287f54aa7e9897f170648fa04acb47508c6d20f5712b22",
+    "release_sha256": "13a202988a5d75fe0b995c1d1f32ba822af699cfa47ce30609e3bdf3f0398836",
+    "released_at": "2026-11-06T01:03:37.695485+00:00",
+    "actual_build_exit_code": 0,
+    "actual_frozen_review_exit_code": 1,
+    "artifact_hashes_verified": 820,
     "external_retirement_passed": true,
+    "post_release_static_review_passed": true,
+    "original_failed_review_preserved": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test.",
+  "owned_gpu_work_remaining": true,
+  "next": "Complete the admitted R780 same-binary original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128, all128 frontiers 2K..256K, independent review, saved CPU replay and strong closure/release/external checks before another kernel axis. No model throughput or default promotion yet.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,17 +51,22 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-uniform-keys-20261106-r777",
-    "state": "closed_verified",
-    "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
-    "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
-    "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
-    "released_at": "2026-11-06T00:44:51.395762+00:00",
-    "actual_GPU_workload_exit_code": 0,
-    "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 37,
-    "external_retirement_passed": true,
-    "owned_GPU_work_remaining": false,
+    "label": "lie-q2-attention-uniform-keys-model256k-20261106-r780",
+    "state": "admitted_model_comparison_running",
+    "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
+    "admission": {
+      "at": "2026-11-06T01:17:29.163262+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 273945,
+      "supervisor_start_ticks": 132901109
+    },
+    "last_saved_observation": "2026-11-06T01:22:42.036984+00:00",
+    "owned_GPU_work_remaining": true,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -36874,12 +36881,14 @@
     }
   },
   "latest_local_qualifier_preparation": {
-    "experiment": "R776",
+    "label": "R778/R779 attention uniform integer key shared-core integration",
     "passed": true,
-    "actual_CTests": 10,
-    "complete_pair_images_bound": true,
-    "source_unchanged_after_R775_include_path_fix": true,
-    "GPU_followup": "R777"
+    "actual_CTests": 19,
+    "original_frozen_review_exit_code": 1,
+    "corrected_post_release_artifact_review_passed": true,
+    "model_benchmark_started": true,
+    "model_benchmark_complete": false,
+    "model_gate": "R780"
   },
   "completed_R758_first_pair": {
     "source": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T222519285402Z.json",
@@ -36903,7 +36912,7 @@
     "owned_gpu_work_remaining": true,
     "pending_normal_Q8_model": null
   },
-  "latest_experiment_test_record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md",
+  "latest_experiment_test_record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md",
   "pending_normal_Q8_model_partial_walks": null,
   "r770_SSM_stage32_preparation": {
     "actual_host_and_sanitizer_tests_passed": true,
@@ -37376,5 +37385,75 @@
     "all_warmups_and_slow_samples_retained": true,
     "cause_of_timing_delta_identified": false,
     "next": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test."
+  },
+  "r779_attention_uniform_model_integration": {
+    "passed": true,
+    "plan_sha256": "31ee7419f230bb538b44fd32c351710844a3dd4f76de983dd65e35571dc7026a",
+    "GPU_used": false,
+    "model_inference": false,
+    "actual_CTests": 19,
+    "all39_selected_images_exact": true,
+    "exact_R777_candidate_imported": true,
+    "all_three_frontends_share_same_fatbin": true,
+    "retained_link_inputs_verified": 105,
+    "executor_unchanged": true,
+    "all_other_archive_members_reverified": true,
+    "model_GPU_execution_verified": false,
+    "model_performance_assessed": false,
+    "binaries": {
+      "bench": {
+        "path": "build/model/synapse-lie-bench",
+        "sha256": "1d270fdc347731fc9a983b4c1844b141382b5f9300ca9ef9d15bd874c7a470c9",
+        "bytes": 56903832
+      },
+      "server": {
+        "path": "build/model/synapse-lie-server",
+        "sha256": "c110016101814e7ee8b91cef073cd96ad441c0ac17bd23a9531f317e4baf813b",
+        "bytes": 57000792
+      },
+      "captured": {
+        "path": "build/model/synapse-lie-bench-captured",
+        "sha256": "dd1b3849e47daea5238ea4ce0988486c8c5c8b983a6b21cfde860b04f45061e7",
+        "bytes": 56921096
+      }
+    },
+    "future_grant": false,
+    "original_frozen_build_gate_passed": false,
+    "original_review_failure_preserved": true,
+    "actual_compile_link_commands_exit0": true,
+    "artifact_hashes_verified": 820,
+    "artifact_hashes_reverified_after_review": true,
+    "corrected_source_sha256": "f7de1974f9b9d61d556fefed420af0a107e433e7e69e2f9097ceaa23032791ad",
+    "build_receipt_sha256": "53e284fda541062728234cf8fd74e2adf76922c5ef794c3429adafad9071345f",
+    "original_strong_sha256": "ab716e5b9d1d072fa3287f54aa7e9897f170648fa04acb47508c6d20f5712b22",
+    "original_release_sha256": "13a202988a5d75fe0b995c1d1f32ba822af699cfa47ce30609e3bdf3f0398836",
+    "source_or_binary_changed_for_review": false,
+    "CPU_peak_mc": 38000,
+    "registry_unchanged": true,
+    "KFD_empty": true,
+    "model_metadata_unchanged": true,
+    "normal_default_changed": false
+  },
+  "r780_attention_uniform_model_test": {
+    "state": "running",
+    "scope": "Original Q2 C1 AR noMTP PP2048/chunk2048/TG128, profiles/full warmups/ABBA through256K",
+    "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
+    "actual_model_throughput_complete": false,
+    "model_gate_passed": false,
+    "normal_default_changed": false,
+    "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-2.json",
+    "completed_cases": {
+      "0-profile-control-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 204.98937112698331
+      }
+    },
+    "observed_CPU_mC": [
+      77000
+    ]
   }
 }

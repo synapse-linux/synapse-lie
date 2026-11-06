@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "plan_sha256": "31ee7419f230bb538b44fd32c351710844a3dd4f76de983dd65e35571dc7026a",
+  "GPU_used": false,
+  "error": "KeyError('commands')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-model-build-20261106-r779/build-review.py\", line 43, in <module>\n    try:out.update(check(root))\n                   ~~~~~^^^^^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-model-build-20261106-r779/build-review.py\", line 14, in check\n    assert len(r['commands'])==18 and all(a['actual_exit_code']==0 for a in r['commands'])\n               ~^^^^^^^^^^^^\nKeyError: 'commands'\n"
+}

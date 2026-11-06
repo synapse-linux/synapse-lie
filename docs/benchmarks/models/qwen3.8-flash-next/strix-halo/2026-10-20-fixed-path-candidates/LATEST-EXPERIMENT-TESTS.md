@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R779 integration tested; R780 model comparison started
+
+The latest integration has **19/19 actual CTests**, normal and sanitizer entry
+tests, three linked clients and a successful independent saved-artifact audit.
+The original frozen review still records exit 1 (`KeyError('commands')`);
+the separate successful audit uses the existing `commands.json`, verifies all
+820 artifacts and changes no binary or original failed receipt.
+
+The actual R780 original-model test was admitted at 01:17:29 UTC. Its saved
+01:18:39 UTC observation confirms both preflights exit 0, a live supervisor
+and its GPU client in the first 256K control profile. Full C1 AR/noMTP
+corpus-walk, PP2048/chunk2048/TG128, all 128 frontiers 2K–256K: profiles,
+full warmups, then four ABBA walks. **New model PP/TG and final review are
+pending.** R777 below is already GPU-tested at operator level; R758 remains
+the latest completed model curve. No new kernel axis before this model gate.
+
+[Executed tests, retained failure and exact R780 scope](ATTENTION-UNIFORM-KEYS-MODEL-R780.md).
+
 ## 2026-11-06 — R777: attention integer state actually GPU-tested
 
 R774normal/sanitized real C17/C++20 entry tests and R77610/10CTests pass.

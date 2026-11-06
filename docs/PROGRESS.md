@@ -1,3 +1,24 @@
+## 2026-11-06 — R778–R780: integration tested and original-model test started
+
+The existing shared C17 attention owner and private handle bridge pass normal
+and ASan/UBSan/LSan tests. R779 builds and links all three clients, with 19/19
+actual CTests. All 39 selected GPU images remain exact and the qualified R777
+image is added; the executor and unrelated archive members are unchanged.
+The frozen independent reviewer exits 1 on a missing `commands` receipt key.
+Keep this failed status. A separate CPU-only audit reads the existing hashed
+command journal, rechecks all 820 artifacts and passes without rebuilding.
+The first post-review stat-reader failure also remains preserved.
+
+R780 passes 53 scope, six stage, eight trace and 19 live-state defect controls.
+Its original-model eight-command scope is admitted at 01:17:29 UTC, with both
+masked preflights exit 0. The saved 01:18:39 observation proves a live keeper
+and its own GPU client in the first 256K control profile. Same executable
+OFF/ON, canonical corpus-walk-core C1 AR/noMTP, PP2048/chunk2048/TG128, all 128
+frontiers 2K–256K, profiles/full warmups/ABBA. No final PP/TG result yet.
+Normal R757 remains selected, R758 is the latest completed model curve, MTP
+optimization paused. P01/P05/E/F and the overall target remain open.
+[Tests, failure and full scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL-R780.md).
+
 ## 2026-11-06 — R774–R777: measured dominant attention follow-up
 
 Use current selectedR757/R759tagged-attention cost171.435248ms/chunk,11.235668%.

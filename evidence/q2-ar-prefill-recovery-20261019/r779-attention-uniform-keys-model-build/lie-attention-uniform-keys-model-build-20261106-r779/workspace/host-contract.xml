@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="19"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="0"
+	timestamp="2026-11-06T02:03:34"
+	>
+	<testcase name="uniform_model_composition" classname="uniform_model_composition" time="0.018818" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_used": false, "shared_C17_owner_preserved": true, "original_device_object_import_required": true}
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_normal_normal" classname="uniform_residency_normal_normal" time="0.00116156" status="run">
+		<properties/>
+		<system-out>Actual wave-uniform attention residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_null_early_normal" classname="uniform_residency_null_early_normal" time="0.00123853" status="run">
+		<properties/>
+		<system-out>Actual wave-uniform attention residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_null_late_normal" classname="uniform_residency_null_late_normal" time="0.00118335" status="run">
+		<properties/>
+		<system-out>Actual wave-uniform attention residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_linked_normal" classname="uniform_residency_linked_normal" time="0.012105" status="run">
+		<properties/>
+		<system-out>Actual linked early/late HIP bridge: saved handle addresses and both errors verified; CPU interception only
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_normal_unset" classname="uniform_model_normal_unset" time="0.00419437" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_normal_0" classname="uniform_model_normal_0" time="0.00396281" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_normal_1" classname="uniform_model_normal_1" time="0.00394756" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_normal_invalid" classname="uniform_model_normal_invalid" time="0.00364651" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_normal_empty" classname="uniform_model_normal_empty" time="0.0034288" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_normal_sanitized" classname="uniform_residency_normal_sanitized" time="0.00400927" status="run">
+		<properties/>
+		<system-out>Actual wave-uniform attention residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_null_early_sanitized" classname="uniform_residency_null_early_sanitized" time="0.00378972" status="run">
+		<properties/>
+		<system-out>Actual wave-uniform attention residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_null_late_sanitized" classname="uniform_residency_null_late_sanitized" time="0.00472025" status="run">
+		<properties/>
+		<system-out>Actual wave-uniform attention residency bridge: early/late object addresses, null keys and both errors checked; CPU only
+</system-out>
+	</testcase>
+	<testcase name="uniform_residency_linked_sanitized" classname="uniform_residency_linked_sanitized" time="0.0223988" status="run">
+		<properties/>
+		<system-out>Actual linked early/late HIP bridge: saved handle addresses and both errors verified; CPU interception only
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_sanitized_unset" classname="uniform_model_sanitized_unset" time="0.00921829" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_sanitized_0" classname="uniform_model_sanitized_0" time="0.00905715" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_sanitized_1" classname="uniform_model_sanitized_1" time="0.00800811" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_sanitized_invalid" classname="uniform_model_sanitized_invalid" time="0.00755544" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+	<testcase name="uniform_model_sanitized_empty" classname="uniform_model_sanitized_empty" time="0.0107569" status="run">
+		<properties/>
+		<system-out>Wave-uniform attention shared C17 model owner: 192 accepted, 144 refused, 6 sticky failures; GPU used: false
+</system-out>
+	</testcase>
+</testsuite>

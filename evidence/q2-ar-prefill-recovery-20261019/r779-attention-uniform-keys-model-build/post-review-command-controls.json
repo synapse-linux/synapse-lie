@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "negative_controls": [
+    "missing",
+    "duplicate",
+    "failed",
+    "wrong-label",
+    "bool-exit",
+    "str-exit"
+  ]
+}

@@ -1,5 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## November 6 — existing P01/P05: attention model test now running
+
+- [x] R777 complete GPU attention operator correctness, graphs, FP64, images,
+  96 timings and saved CPU replay; retain mixed gains and regressions.
+- [x] R778 shared C17 phase/view binding, handle bridge and sanitizer checks.
+- [x] R779 actual host integration and three client links: 19/19 CTests;
+  39 selected GPU images retained plus the exact candidate. Original frozen
+  review exit 1 remains failed; separate same-artifact audit passes 820 hashes.
+- [x] R780 CPU scope/trace/stage/live-state controls and fresh admission.
+  Both masked preflights pass; an owned GPU client is verified live.
+- [ ] Finish R780 canonical original-model C1 AR/noMTP PP2048/chunk2048/TG128
+  profiles, full warmups and ABBA walks across all 128 frontiers 2K–256K.
+- [ ] Verify actual early/late model dispatch, full output streams, PP/TG,
+  saved review replay, strong closure/release and external retirement.
+- [ ] Decide normal delivery from the complete model evidence. R757 remains
+  selected and R758 remains the latest completed model curve; MTP stays paused.
+
+These are checkpoints within P01/P05, not new roadmap phases or closure of
+the broader performance target. [Tests and frozen R780 scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL-R780.md).
+
 ## November1 — existing P01/P05: full-context attention result and HC-up GPU gate
 
 - [x] R712/R713 compact-tag attention implementation and actual GPU operator

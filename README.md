@@ -3,6 +3,14 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[Latest shared-core integration and actual model test R780](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL-R780.md):
+19/19 actual CTests and three client links pass. The original independent
+review failed on a missing receipt key; a separate saved-artifact audit
+passes all 820 hashes without rewriting that failure or recompiling numerics.
+R780 is admitted on `.157`: original Q2 C1 AR/noMTP, PP2048/chunk2048/TG128,
+all 128 frontiers 2K–256K, full warmups and ABBA. Actual model throughput and
+final review are pending. Normal R757 remains selected; MTP stays paused.
+
 [Latest attention experiment R777 is GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md):
 10/10CTests,29full GPU output pairs/176615424exact values,nine changed graphs,
 37hashes/full saved CPUreplay/two scans pass. Integer key-state scalarization

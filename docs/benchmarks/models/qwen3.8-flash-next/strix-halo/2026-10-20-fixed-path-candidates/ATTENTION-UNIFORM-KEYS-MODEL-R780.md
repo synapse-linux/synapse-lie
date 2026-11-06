@@ -1,0 +1,97 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R778–R780: shared-core attention integration and model test
+
+The latest integration has passed its host and artifact checks. Its actual
+original-model benchmark R780 was admitted on `.157` at
+`2026-11-06T01:17:29.163262+00:00`. At the saved observation at 01:18:39 UTC,
+both masked preflights passed, the keeper was alive and its owned GPU client
+was executing the first 256K control profile. No new model throughput result
+or completed comparison is claimed at this checkpoint.
+
+At the second saved observation, `2026-11-06T01:22:42.036984+00:00`, the
+complete control profile and its independent case review both exit 0; the
+candidate profile is next in the same admitted keeper. CPU is 77 C. The
+control's 204.989-second elapsed case includes instrumentation and review;
+it is not an unprofiled throughput measurement. Final warmups/ABBA remain.
+
+## Tests executed and tests pending
+
+| Block | Executed evidence | Status |
+|---|---|---|
+| R777 numerical operator | 29 full GPU output pairs, 176,615,424 bit-exact values, nine changed-input graphs, FP64 witnesses, 96 timings, 37 hashes and exact saved-array replay | Passed; timings mixed |
+| R778 shared C17 entry and handle bridge | Normal and ASan/UBSan/LSan programs; accepted/refused views, selector parsing, sticky failures and actual saved-handle address interception | Passed |
+| R779 actual build | 18 compile/link/preflight commands; **19/19 CTests**; bench, server and captured bench linked | Passed build and tests |
+| R779 frozen independent review | Reviewer reads missing `commands` key from build receipt | **Failed**, original exit 1 retained |
+| R779 separate post-release review | Reads the existing hash-bound `commands.json`; rechecks 820 artifacts, 105 retained linker inputs, archive members and all 40 GPU images in each client | Passed on the same saved artifacts; no rebuild or GPU execution |
+| R780 method controls | 53 scope, six streaming-stage, eight trace and 19 live-state defect refusals; saved full-256K walk/trace reader replay; 22 lifecycle helpers unchanged | Passed CPU checks, not new inference |
+| R780 actual model | Two diagnostic profiles, two full process warmups and four complete ABBA walks | Started; final review and PP/TG pending |
+
+[R777 timings, including losses and both orders](ATTENTION-UNIFORM-KEYS-R777.md)
+remain operator milliseconds, not model tok/s. Normal R757 remains selected;
+[R758](Q8-CU-NORMAL-MODEL256K-R758.md) remains the latest completed model curve.
+
+## One shared implementation
+
+The generated private binding includes the existing
+`src/models/qwen_attention_tagged_submit.c` phase/view owner and
+`kernels/hip/qwen_flash/attention_tagged_residency.hip` handle bridge.
+The R757 executor and all unrelated archive members remain exact. All 39
+selected GPU images remain, with the exact qualified R777 image added.
+Bench, server and captured bench have the same GPU image inventory.
+No numerical object or executor was recompiled in R779.
+
+Both arms materialize both complete attention images. Only the internal
+`LIE_DIAG_ATTENTION_UNIFORM_KEYS` selector differs. The candidate preserves
+floating-point expressions, precision, key order, mask semantics and barriers.
+Tail, other phase and unsupported-shape fallback remain native. Source and
+handle tests do not establish actual model dispatch; R780's saved traces must
+verify that separately.
+
+## Frozen model comparison
+
+Run: `lie-q2-attention-uniform-keys-model256k-20261106-r780`.
+Plan SHA256:
+`f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82`.
+
+- Same captured executable/path in both arms, original read-only Qwen Q2 GGUF.
+- `synapse-lie-bench --suite corpus-walk-core`, C1 AR, no MTP.
+- PP2048, chunk2048, TG128; all 128 physical frontiers from 2K through 256K.
+- Identical physical input IDs, context capacity 262273, Yarn2, RAM0/liveOFF/
+  SSD0, restore-auto and unchanged snapshot protocol.
+- Separate 256K/TG1 OFF/ON profiles, then complete OFF/ON process warmups,
+  followed by OFF/ON/ON/OFF measured walks. Profile rates are excluded from
+  throughput comparisons. Keep all samples, both order strata and losses.
+- Require the expected early/late attention launches, unchanged non-target
+  geometry and decode dispatch, resident image identities and all full
+  128-output-ID streams against the retained reference.
+- CPU limit 100 C, at most 900 seconds/profile, 1500 seconds/walk and 12000
+  seconds for the scope. Bounded keeper owns retirement, strong closure and
+  release; external checks and saved CPU replay follow.
+
+The owner waived the original lock/port checks: `leases=[]`, `ports=[]`,
+`lease_policy="owner-waived-five-fds"`. Fresh registry, boot, KFD, model stat,
+storage, SDK, CPU and memory checks passed and repeat in the runner. No model
+payload hash, conversion, installation, tuning, remote build or foreign
+cleanup. No new quality qualification, normal promotion, deployment or future
+grant follows from admission.
+
+## Retained records
+
+Under `evidence/q2-ar-prefill-recovery-20261019/`:
+
+- `r778-attention-uniform-keys-model-preparation/local-checks.json` and
+  `local-commands.json` retain actual host/sanitizer commands and exits.
+- `r779-attention-uniform-keys-model-build/verification.json` remains failed;
+  `post-release-static-review.json` records the separate successful audit.
+- `r780-attention-uniform-keys-model256k/window-plan.json`, method controls
+  and `live-observation-1.json` retain the new scope and actual live identity.
+
+R779 strong closure:
+`ab716e5b9d1d072fa3287f54aa7e9897f170648fa04acb47508c6d20f5712b22`.
+Release: `13a202988a5d75fe0b995c1d1f32ba822af699cfa47ce30609e3bdf3f0398836`.
+Both failed-review statuses and two clean external retirement scans remain
+explicit. The first post-review model-stat reader failure is retained beside
+the corrected successful CPU-only audit.
+
+MTP optimization stays paused. P01/P05 and the overall 2300 PP / 37 ordinary-AR
+objective remain open. No additional kernel experiment precedes this model gate.

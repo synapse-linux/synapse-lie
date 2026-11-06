@@ -17741,3 +17741,31 @@ CPUreplay,no later live scan asserted. No ownedjob/lease/waiter/reservation,
 model hash/conversion,installation,tuning,foreign cleanup,deployment or future
 grant. Mixed small positives retained;fresh shared-core model plan is next.
 NormalR757 unchanged,MTPpaused. No other GPU scope is frozen or granted.
+
+
+## 2026-11-06 — R779 released; R780 original-model comparison admitted
+
+R779 masked host build and 19/19 actual CTests pass; frozen independent
+review exits 1 (`KeyError('commands')`). Strong
+`ab716e5b9d1d072fa3287f54aa7e9897f170648fa04acb47508c6d20f5712b22`, release
+`13a202988a5d75fe0b995c1d1f32ba822af699cfa47ce30609e3bdf3f0398836`
+at 01:03:37 UTC retain the failed status. All 820 hashes and two external
+retirement scans pass. A separate CPU-only review reads the existing hashed
+command journal and qualifies the unchanged saved artifacts; its own earlier
+model-stat reader failure is preserved. No rebuild or GPU run in that audit.
+
+R780 `lie-q2-attention-uniform-keys-model256k-20261106-r780`, plan
+`f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82`,
+admitted at 01:17:29 UTC after fresh boot/registry/KFD/model-stat/storage/SDK/
+CPU/resource gates. Both masked preflights exit 0. Supervisor PID273945,
+start132901109; at saved observation 01:18:39 UTC its GPU client PID273966,
+start132901901 belongs to its owned child group. First control profile active.
+Same saved R779 captured binary OFF/ON; original Q2, C1 AR/noMTP,
+PP2048/chunk2048/TG128, all 128 frontiers 2K–256K. Two separate diagnostic
+profiles, two full process warmups and four ABBA walks; no final result yet.
+CPU100C, 900s/profile, 1500s/walk, 300s/review and 12000s whole. Keeper owns
+bounded child groups, collection/review/retirement/strong closure/release;
+external scans and saved replay follow. Owner-waived leases=[]/ports=[],
+no waived-lock or port-check claim. No remote build/install/tuning/foreign
+cleanup, model payload hash, default change, deployment or future grant.
+Normal R757 selected, MTP paused; no other GPU scope started.
