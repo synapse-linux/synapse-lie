@@ -15,7 +15,7 @@ from pathlib import Path
 from hip_codeobjects import codeobject_spans
 
 
-def function_extent(codeobject, symbol):
+def _symbol_extent(codeobject, symbol, symbol_type, required_flags):
     raw = Path(codeobject).read_bytes()
     spans = codeobject_spans(raw)
     if len(spans) != 1 or spans[0][0] != 0:
@@ -36,8 +36,10 @@ def function_extent(codeobject, symbol):
         names = raw[strings[4]:strings[4] + strings[5]]
         for at in range(table[4], table[4] + table[5], 24):
             name, info, _, index, address, size = struct.unpack_from('<IBBHQQ', raw, at)
-            if info & 15 != 2 or not size or not 0 < index < count:
+            if info & 15 != symbol_type or not size or not 0 < index < count:
                 continue
+            if name >= len(names):
+                raise ValueError('ELF symbol name exceeds string table')
             end = names.find(b'\0', name)
             if end < name:
                 raise ValueError('Unterminated ELF symbol')
@@ -45,13 +47,35 @@ def function_extent(codeobject, symbol):
                 continue
             section = sections[index]
             start = section[4] + address - section[3]
-            if (section[1] != 1 or not section[2] & 4 or
+            if (section[1] != 1 or section[2] & required_flags != required_flags or
                     start < section[4] or start + size > section[4] + section[5]):
-                raise ValueError('Function exceeds executable section')
+                raise ValueError('Symbol exceeds required ELF section')
             found.append((address, size, raw[start:start + size]))
     if not found or any(row != found[0] for row in found):
-        raise ValueError('Missing or ambiguous ELF function: ' + symbol)
+        raise ValueError('Missing or ambiguous ELF symbol: ' + symbol)
     return found[0]
+
+
+def function_extent(codeobject, symbol):
+    return _symbol_extent(codeobject, symbol, 2, 4)  # STT_FUNC, SHF_EXECINSTR
+
+
+def kernel_descriptor(codeobject, symbol):
+    """Read a code-object V3+ descriptor and validate its relative entry address.
+
+    LLVM AMDGPUUsage's kernel-descriptor ABI specifies 64 bytes and a signed
+    entry offset at bytes16..23. Only that address field may be normalized when
+    comparing relocated descriptors. Other bytes include numerical mode bits.
+    This is static inspection, not a runtime loader or device qualification.
+    """
+    entry, _, _ = function_extent(codeobject, symbol)
+    address, size, body = _symbol_extent(codeobject, symbol + '.kd', 1, 2)
+    if size != 64 or address % 64 or entry % 256:
+        raise ValueError('Invalid kernel descriptor size or entry alignment')
+    relative = struct.unpack_from('<q', body, 16)[0]
+    if address + relative != entry:
+        raise ValueError('Kernel descriptor does not point to its exact function')
+    return address, body
 
 
 _INSTRUCTION = re.compile(

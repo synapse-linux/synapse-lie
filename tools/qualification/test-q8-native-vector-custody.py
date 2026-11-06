@@ -66,9 +66,12 @@ def main():
         assert ['-D' + value for value in definitions] == shlex.split(variables['DEFINES'])
         assert flags == shlex.split(variables['FLAGS'])
     candidate = (parent / 'tools/qualification/q8_generic_cu/CMakeLists.txt').read_text()
-    assert 'target_compile_definitions(q8_generic_cu PRIVATE ${LIE_GENERIC_Q8_NATIVE_DEFINITIONS})' in candidate
-    assert ('target_compile_options(q8_generic_cu PRIVATE ${LIE_GENERIC_Q8_NATIVE_OPTIONS}\n'
-            '  -mcumode -Wall -Wextra -Werror)') in candidate
+    assert 'foreach(target q8_generic_cu q8_generic_wgp)' in candidate
+    assert 'target_compile_definitions(${target} PRIVATE ${LIE_GENERIC_Q8_NATIVE_DEFINITIONS})' in candidate
+    assert 'target_compile_options(${target} PRIVATE ${LIE_GENERIC_Q8_NATIVE_OPTIONS} -Wall -Wextra -Werror)' in candidate
+    assert 'target_compile_options(q8_generic_cu PRIVATE -mcumode)' in candidate
+    assert 'target_compile_options(q8_generic_wgp PRIVATE -mno-cumode)' in candidate
+    assert 'target_compile_definitions(q8_generic_wgp PRIVATE LIE_GENERIC_Q8_EXPECT_CUMODE=0)' in candidate
     print(json.dumps(dict(passed=True, invalid_build_metadata_refusals=len(cases),
                           native_definitions=len(definitions), native_options=len(flags),
                           requested_candidate_options_match_original=len(sys.argv) == 2,

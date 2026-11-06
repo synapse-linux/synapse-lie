@@ -5,7 +5,7 @@ import struct
 import unittest
 from pathlib import Path
 
-from amdgpu_function_isa import count_function
+from amdgpu_function_isa import count_function, kernel_descriptor
 
 
 def fixture(root, instructions=None):
@@ -36,6 +36,33 @@ def fixture(root, instructions=None):
         lines.append(f'\t{name}  // {at:016X}: ' + ' '.join(f'{word:08X}' for word in words))
         at += 4 * len(words)
     return path, '\n'.join(lines) + '\n'
+
+
+def descriptor_fixture(root, descriptor_address=0x2000):
+    path, text = fixture(root)
+    old = path.read_bytes()
+    shoff = struct.unpack_from('<Q', old, 40)[0]
+    # Existing null/text plus separate allocated descriptor, symtab and strings.
+    sections = [old[shoff + i * 64:shoff + (i + 1) * 64] for i in range(2)]
+    symbols = shoff + 5 * 64
+    strings = symbols + 3 * 24
+    descriptor = (strings + 14 + 63) // 64 * 64
+    raw = bytearray(descriptor + 64)
+    raw[:shoff] = old[:shoff]
+    struct.pack_into('<HH', raw, 58, 64, 5)
+    raw[shoff:shoff + 128] = b''.join(sections)
+    struct.pack_into('<IIQQQQIIQQ', raw, shoff + 128,
+                     0, 1, 2, descriptor_address, descriptor, 64, 0, 0, 64, 0)
+    struct.pack_into('<IIQQQQIIQQ', raw, shoff + 192,
+                     0, 2, 0, 0, symbols, 72, 4, 1, 8, 24)
+    struct.pack_into('<IIQQQQIIQQ', raw, shoff + 256,
+                     0, 3, 0, 0, strings, 14, 0, 0, 1, 0)
+    struct.pack_into('<IBBHQQ', raw, symbols + 24, 1, 0x12, 0, 1, 0x1000, 12)
+    struct.pack_into('<IBBHQQ', raw, symbols + 48, 6, 0x11, 0, 2, descriptor_address, 64)
+    raw[strings:strings + 14] = b'\0kern\0kern.kd\0'
+    struct.pack_into('<q', raw, descriptor + 16, 0x1000 - descriptor_address)
+    path.write_bytes(raw)
+    return path, text, symbols, descriptor
 
 
 class Parser(unittest.TestCase):
@@ -91,6 +118,36 @@ class Parser(unittest.TestCase):
         path.write_bytes(b'not-an-ELF')
         with self.assertRaises(ValueError):
             count_function(path, 'kern', text)
+
+    def test_descriptor_relative_entry_both_signs(self):
+        for at in [0x2000, 0x800]:
+            path, _, _, _ = descriptor_fixture(self.root, at)
+            address, raw = kernel_descriptor(path, 'kern')
+            self.assertEqual(address, at)
+            self.assertEqual(len(raw), 64)
+            self.assertEqual(address + struct.unpack_from('<q', raw, 16)[0], 0x1000)
+
+    def test_descriptor_rejects_wrong_type_size_bounds_alignment_and_entry(self):
+        path, _, symbols, descriptor = descriptor_fixture(self.root)
+        original = path.read_bytes()
+        shoff = struct.unpack_from('<Q', original, 40)[0]
+        cases = [
+            (symbols + 48 + 4, '<B', 0x12),
+            (symbols + 48 + 16, '<Q', 63),
+            (symbols + 48 + 8, '<Q', 0x2040),
+            (symbols + 48 + 8, '<Q', 0x2001),
+            (symbols + 48 + 0, '<I', 99),
+            (symbols + 24 + 8, '<Q', 0x1001),
+            (descriptor + 16, '<q', 0x1000 - 0x2000 + 256),
+            (shoff + 128 + 8, '<Q', 0),
+            (shoff + 128 + 4, '<I', 8),
+        ]
+        for offset, fmt, value in cases:
+            raw = bytearray(original)
+            struct.pack_into(fmt, raw, offset, value)
+            path.write_bytes(raw)
+            with self.subTest(offset=offset, value=value), self.assertRaises(ValueError):
+                kernel_descriptor(path, 'kern')
 
 
 if __name__ == '__main__':

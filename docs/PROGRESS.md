@@ -38970,3 +38970,22 @@ The latest server counter has nine failed requests; the earlier zero-failure
 snapshot is historical. No causal attribution, restart or benchmark changes.
 Final collection, independent review, strong closure and release remain open.
 [Per-task wall times and retained read-only evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
+## 2026-11-06 — R799 generic Q8 extraction-neutrality gate prepared
+
+The unchanged selected native object remains control. The private source recipe
+now produces a WGP sentinel plus the CU candidate, with two-role compiler-option
+guards. New static audit requires exact WGP instruction bytes, complete metadata
+and hardware descriptor equality except validated entry displacement; CU may
+also change only the descriptor mode bit. Exact object/image containment binds
+the later component import; the sentinel is excluded from that link recipe.
+
+Four actual CPU check programs plus source composition pass: seven ELF reader
+methods, six image-contract methods, native command custody and paired compiler
+controls. The actual retained native 464-byte / 82-packet function and object
+match; synthetic checks do not establish new private compilation or neutrality.
+First batch's missing-argument exit2 remains; final peak76.875C<98C.
+Actual CMake/Ninja/HIP, linked/loaded images, numerical arrays and timing remain.
+Original Mini R792 alone owns .157; keeper/server/runner7 live11:13:18UTC,
+6/19terminal tasks,4passes,cobol-modernization active. No overlap or restart.
+[Source, evidence and remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-EXTRACTION-NEUTRALITY-R799.md).

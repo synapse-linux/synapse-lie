@@ -1,0 +1,12 @@
+{"passed": true, "synthetic_checker_test_methods": 6, "metadata_mutants": 24, "descriptor_byte_mutants": 112, "actual_retained_native_control": {"native_image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e", "selected_control_bytes_unchanged": true, "native_function_bytes": 464, "native_instruction_packets": 82, "actual_descriptor_entry_mutants_refused": 8, "GPU_used": false, "native_object_binding": {"object_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-hc-recovery-r372b/src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/vector.hip.o", "object_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa", "object_bytes": 1507528}, "actual_new_WGP_or_CU_compile": false, "extraction_neutrality_verified": false}, "GPU_used": false, "new_HIP_compile": false}
+test_all_non_address_descriptor_bytes_and_wrong_modes_refused (__main__.ImageContracts.test_all_non_address_descriptor_bytes_and_wrong_modes_refused) ... ok
+test_changed_WGP_machine_bytes_refused (__main__.ImageContracts.test_changed_WGP_machine_bytes_refused) ... ok
+test_complete_metadata_and_renamed_single_kernel (__main__.ImageContracts.test_complete_metadata_and_renamed_single_kernel) ... ok
+test_full_metadata_comparison_retains_unlisted_fields (__main__.ImageContracts.test_full_metadata_comparison_retains_unlisted_fields) ... ok
+test_object_image_binding_refuses_changed_missing_and_extra_images (__main__.ImageContracts.test_object_image_binding_refuses_changed_missing_and_extra_images) ... ok
+test_reject_metadata_mutants (__main__.ImageContracts.test_reject_metadata_mutants) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.050s
+
+OK

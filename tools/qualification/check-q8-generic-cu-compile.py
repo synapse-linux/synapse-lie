@@ -15,7 +15,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def check(database, native, root, build):
+def check(database, native, root, build, *, sentinel=False):
     require(type(native) is dict and type(native.get('command')) is dict and
             type(native['command'].get('variables')) is dict and
             all(type(native['command']['variables'].get(key)) is str for key in ('DEFINES', 'FLAGS')),
@@ -35,6 +35,9 @@ def check(database, native, root, build):
             'Unexpected candidate compiler')
     expected_defs = {v for v in shlex.split(native['command']['variables']['DEFINES'])}
     expected_defs.update(v for v in shlex.split(native['command']['variables']['FLAGS']) if v.startswith('-D'))
+    if sentinel:
+        expected_defs.add('-DLIE_GENERIC_Q8_EXPECT_CUMODE=0')
+    mode_flag = '-mno-cumode' if sentinel else '-mcumode'
     include_paths = {str(root / 'include'), str(root / 'kernels/hip/qwen_flash'), str(build)}
     includes, definitions, options, chrono = set(), set(), [], 0
     output, compiled, language = None, None, None
@@ -64,16 +67,16 @@ def check(database, native, root, build):
                 require(path.is_relative_to(build) and '..' not in path.parts, 'Wrong dependency-file path')
         else:
             require(token in ('-MD', '-MMD', '-O2', '-g', '-std=c++20', '--offload-arch=gfx1151',
-                              '-O3', '-ffast-math', '-fno-finite-math-only', '-mcumode',
+                              '-O3', '-ffast-math', '-fno-finite-math-only', mode_flag,
                               '-Wall', '-Wextra', '-Werror', '-Wno-unused-command-line-argument'),
                     'Unqualified code-generation option: ' + token)
             options.append(token)
     require(definitions == expected_defs and includes == include_paths and chrono == 1,
             'Missing native definitions, includes or forced header')
     required = {'-O2', '-g', '-std=c++20', '--offload-arch=gfx1151', '-O3', '-ffast-math',
-                '-fno-finite-math-only', '-mcumode', '-Wall', '-Wextra', '-Werror',
+                '-fno-finite-math-only', mode_flag, '-Wall', '-Wextra', '-Werror',
                 '-Wno-unused-command-line-argument'}
-    require(required.issubset(options) and options.count('-mcumode') == 1, 'Incomplete CU compile options')
+    require(required.issubset(options) and options.count(mode_flag) == 1, 'Incomplete mode compile options')
     require([v for v in options if v in ('-ffast-math', '-fno-finite-math-only')] ==
             ['-ffast-math', '-fno-finite-math-only'], 'Wrong floating-point option order')
     require([v for v in options if v in ('-O2', '-O3')][-1] == '-O3', 'Wrong effective optimization')
@@ -85,10 +88,35 @@ def check(database, native, root, build):
         require(declared == output_path, 'Compiler output differs from database')
     return dict(passed=True, configured_compiler=argv[0], candidate_argv=argv,
                 native_definitions_exact=True, native_codegen_options_preserved=True,
-                forced_header='chrono', compiler_axis='-mcumode',
+                forced_header='chrono', compiler_axis=mode_flag,
                 source_and_include_relocation=True, diagnostic_only_flags=['-Wall', '-Wextra', '-Werror'],
                 actual_HIP_compile=False, actual_loaded_image=False, model_inference=False,
                 GPU_work=False, future_grant=False)
+
+
+def check_pair(database, native, root, build):
+    """Both exact-source targets must have an admitted command before either
+    object compiles. The WGP sentinel is never a linked/executed control."""
+    require(type(database) is list and 0 < len(database) <= 1000, 'Invalid compile database')
+    source = str(root / 'tools/qualification/q8-generic-cu-probe.hip')
+    rows = [row for row in database if type(row) is dict and row.get('file') == source]
+    require(len(rows) == 2, 'Both private compiler-mode targets are required')
+    result = {}
+    for role, target, sentinel in [('candidate', 'q8_generic_cu.dir', False),
+                                    ('extraction_sentinel', 'q8_generic_wgp.dir', True)]:
+        selected = []
+        for row in rows:
+            require(type(row.get('command')) is str, 'Invalid target command')
+            args = shlex.split(row['command'])
+            require(args.count('-o') == 1 and args.index('-o') + 1 < len(args), 'Missing object output')
+            if target in Path(args[args.index('-o') + 1]).parts:
+                selected.append(row)
+        require(len(selected) == 1, 'Missing or ambiguous private mode target')
+        result[role] = check(selected, native, root, build, sentinel=sentinel)
+    require(result['candidate']['compiler_axis'] != result['extraction_sentinel']['compiler_axis'],
+            'Compiler modes are identical')
+    return dict(passed=True, targets=result, selected_control_recompiled=False,
+                sentinel_linked_or_executed=False, actual_HIP_compile=False, GPU_work=False, future_grant=False)
 
 
 def main():
@@ -103,7 +131,7 @@ def main():
                     'Missing or excessive build input')
         raw = a.native_custody.read_bytes()
         require(hashlib.sha256(raw).hexdigest() == a.native_sha256, 'Native custody evidence hash differs')
-        result.update(check(json.loads(a.compile_db.read_bytes()), json.loads(raw), a.root.resolve(), a.build.resolve()))
+        result.update(check_pair(json.loads(a.compile_db.read_bytes()), json.loads(raw), a.root.resolve(), a.build.resolve()))
         result['input_sha256'] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
                                   for path in (a.compile_db, a.native_custody)}
     except (OSError, ValueError, TypeError, KeyError) as error:

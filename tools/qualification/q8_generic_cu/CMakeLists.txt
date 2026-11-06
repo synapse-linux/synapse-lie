@@ -29,6 +29,7 @@ if(NOT composed EQUAL 0)
   message(FATAL_ERROR "Canonical generic Q8 source changed")
 endif()
 add_library(q8_generic_cu OBJECT ../q8-generic-cu-probe.hip)
+add_library(q8_generic_wgp OBJECT ../q8-generic-cu-probe.hip)
 set(flag_gate "${CMAKE_CURRENT_BINARY_DIR}/generic-cu-compile-contract.json")
 add_custom_command(OUTPUT "${flag_gate}"
   COMMAND "${Python3_EXECUTABLE}" -B "${LIE_ROOT}/tools/qualification/check-q8-generic-cu-compile.py"
@@ -39,13 +40,25 @@ add_custom_command(OUTPUT "${flag_gate}"
     "${LIE_ROOT}/tools/qualification/check-q8-generic-cu-compile.py"
   VERBATIM)
 set_source_files_properties(../q8-generic-cu-probe.hip PROPERTIES OBJECT_DEPENDS "${flag_gate}")
-target_include_directories(q8_generic_cu PRIVATE "${LIE_ROOT}/include"
-  "${LIE_ROOT}/kernels/hip/qwen_flash" "${CMAKE_CURRENT_BINARY_DIR}")
 include("${CMAKE_CURRENT_LIST_DIR}/../q8-generic-cu-native-options.cmake")
-target_compile_definitions(q8_generic_cu PRIVATE ${LIE_GENERIC_Q8_NATIVE_DEFINITIONS})
-target_compile_options(q8_generic_cu PRIVATE ${LIE_GENERIC_Q8_NATIVE_OPTIONS}
-  -mcumode -Wall -Wextra -Werror)
+foreach(target q8_generic_cu q8_generic_wgp)
+  target_include_directories(${target} PRIVATE "${LIE_ROOT}/include"
+    "${LIE_ROOT}/kernels/hip/qwen_flash" "${CMAKE_CURRENT_BINARY_DIR}")
+  target_compile_definitions(${target} PRIVATE ${LIE_GENERIC_Q8_NATIVE_DEFINITIONS})
+  target_compile_options(${target} PRIVATE ${LIE_GENERIC_Q8_NATIVE_OPTIONS} -Wall -Wextra -Werror)
+endforeach()
+target_compile_options(q8_generic_cu PRIVATE -mcumode)
+target_compile_options(q8_generic_wgp PRIVATE -mno-cumode)
+target_compile_definitions(q8_generic_wgp PRIVATE LIE_GENERIC_Q8_EXPECT_CUMODE=0)
 enable_testing()
+add_test(NAME amdgpu-function-descriptor-reader COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/test-amdgpu-function-isa.py")
+add_test(NAME q8-generic-cu-image-contracts COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/test-q8-generic-cu-images.py")
+add_test(NAME q8-generic-cu-native-custody COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/test-q8-native-vector-custody.py" "${LIE_Q8_NATIVE_CUSTODY}")
+add_test(NAME q8-generic-cu-command-contracts COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/test-q8-generic-cu-compile.py" "${LIE_Q8_NATIVE_CUSTODY}")
 add_test(NAME q8-generic-cu-composition COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-q8-generic-cu-compose.py")
 foreach(mode plain sanitized)

@@ -3,6 +3,12 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R799 Q8 extraction-neutrality preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-EXTRACTION-NEUTRALITY-R799.md):
+the unchanged native object is control; a private WGP sentinel must match its
+code and hardware settings before the CU candidate can be measured. CPU audit
+checks pass; actual private HIP compilation, device qualification and speed
+remain pending. The sentinel is excluded from the client link recipe.
+
 [Original Mini, thinking off and embedded MTP](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md):
 at 11:00:51 UTC, 6/19 tasks have terminal receipts: four passes, one agent
 timeout and one context-budget exception. Task 7 is active; final review and

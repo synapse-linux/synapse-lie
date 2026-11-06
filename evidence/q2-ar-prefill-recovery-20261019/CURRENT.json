@@ -3383,7 +3383,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare the bounded generic-Q8 build/component input composition and remaining image/ABI/link review against the recovered R797 native control; use the R798 metadata-safe wrapper. No remote stage/build or GPU overlap while original Mini owns .157. Preserve remaining original task outcomes and strong/release/keeper closure; only then freeze a fresh actual HIP/build/operator scope, with generated-command/Ninja checks and complete arrays/graphs/loaded-image/timing review. Model promotion and matched AR/MTP/cache exact-request diagnosis remain open.",
+  "next_action": "Package the complete bounded generic Q8 build/component inputs and driver using R797 native command custody, R798 metadata-safe capture and R799 WGP extraction sentinel audit. Do not stage/build/run anything else on .157 while original Mini R792 is active. After its terminal collection/review/strong closure/release/external check, freeze a fresh build scope; qualify actual WGP neutrality, native/CU import/link, complete arrays/graphs/loaded images and matched operator timing before any model comparison or promotion.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3843,7 +3843,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R798 fixes the common qualification wrapper attempting image capture after --build-info with inherited capture inputs. Original typed-mock reproduction exits-6; four actual C++20 default/failed-capture normal/sanitized host builds/runs pass, original metadata exit0/9 and workload failure codes preserved, no real HSA/HIP library/fatbin. No numerical/model/default change. R792 Mini alone owns .157: keeper/server and runner07 live at 11:00:51UTC. Six of 19 original tasks terminal: four passes, one agent timeout and one context_budget_exceeded exception; cobol-modernization active. Thinking off, embedded MTP on, reasoning zero; nine failed server requests retained. No restart or harness change; final review/release pending.",
+  "current_work": "R799 prepares a genuine extraction-neutrality discriminator for the generic Q8 CU candidate: unchanged selected native object plus private WGP sentinel/CU source recipe, full descriptor/function/metadata/object-image audit and object-bound component link prerequisite. Four actual CPU programs and source composition pass; 24 metadata/112 descriptor byte/8 actual entry mutants refused. First missing-argument exit2 retained. No actual new HIP compile, WGP neutrality, device/link/loaded-image/timing result or model promotion. Original Mini R792 alone owns .157: keeper/server/runner07 live11:13:18UTC,6/19terminal tasks,4passes,cobol-modernization active,thinkingOFF/MTPON.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -5768,7 +5768,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: verified six original Mini/Harbor interface sources, exact original task-config bytes and unchanged retained-current LIE defaults, including both normal/summary calls; established missing raw HTTP/ID witness limits without modifying the live workload",
+  "previous_goal_turn_classification": "progress: Mini read-only poll yielded five new original task receipts and changed the authoritative run status to six terminal tasks / four passes.",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -7132,7 +7132,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: implemented actual private operator-client and immutable native-object link spine, common C17 fixture producer with exact inverse proof, changed-input/bank data checks, full graph argument recording and source-level host type checks against exact SDK headers; live Mini keeper/server revalidated, no parallel GPU run",
+  "current_goal_turn_classification": "progress",
   "last_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -8978,7 +8978,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: selected native generic-Q8 ISA/control archive identity qualified; independently verified both closed measured A-pair model walks at all128frontiers and all256full128-ID streams without publishing partial rates. Mini handover remains active with no overlap.",
+  "last_goal_turn_classification": "progress",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -12463,7 +12463,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T11:00:51.570951+00:00",
+  "updated_at": "2026-11-06T11:17:16.221869+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -15248,7 +15248,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T11:00:51.570951+00:00",
+    "observed_at": "2026-11-06T11:13:18.104290+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -15261,7 +15261,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T111318122692Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23464,7 +23464,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T11:00:51.570951+00:00",
+    "observed_at": "2026-11-06T11:13:18.104290+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -23477,7 +23477,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T111318122692Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -39406,5 +39406,25 @@
     "new_GPU_scope": false,
     "model_selector_changed": false,
     "future_grant": false
+  },
+  "r799_q8_extraction_neutrality_preparation": {
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation",
+    "qualification_path": "evidence/q2-ar-prefill-recovery-20261019/r799-q8-extraction-neutrality-preparation/final-preparation-qualification.json",
+    "qualification_sha256": "8407a14734ae7dd82d6ea1516b557a545cde8ba92f557233f9dfa8b981a5233f",
+    "CPU_preparation_verified": true,
+    "actual_HIP_compilation": false,
+    "actual_extraction_neutrality_verified": false,
+    "actual_component_link_verified": false,
+    "actual_GPU_qualification": false,
+    "performance_gain_claimed": false,
+    "planned_private_numerical_compilations": 2,
+    "selected_native_recompiled": false,
+    "remaining": [
+      "Package bounded build inputs and driver",
+      "Actual pinned-compiler HIP compile of private WGP sentinel and CU candidate",
+      "Actual extraction-neutrality audit and generated native/CU link verification",
+      "Complete eager/graph arrays and loaded-image review",
+      "Matched operator timing and subsequent model qualification"
+    ]
   }
 }

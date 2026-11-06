@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R799 extraction-neutrality audit prepared
+
+Four CPU programs and the source-composition check pass. Native function and
+descriptor reader, full metadata comparison, original object/image binding
+and two-role compiler guards reject retained mutations. The exact native
+control is not rebuilt; WGP sentinel and CU numerical compiles remain planned.
+The component recipe now requires their static audit before importing the
+native/CU objects; sentinel stays outside the executable source list.
+No new GPU scope, model promotion or speed claim. Local peak 76.875 C <98 C.
+The initial missing-argument exit2 is retained; corrected batches exit0.
+[Actual checks and remaining gates](Q8-EXTRACTION-NEUTRALITY-R799.md).
+
 ## 2026-11-06 — original Mini R792: six terminal tasks, four passes
 
 Read-only observation at 11:00:51 UTC verifies the original keeper/server and
