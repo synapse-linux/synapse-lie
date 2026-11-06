@@ -82,6 +82,22 @@ review exit 0 (867.714 seconds). Inspection of both closed reviews at
 and storage metadata. The first measured `control-a` walk is now active.
 The four measured walks and their final comparison remain pending.
 
+At `2026-11-06T02:10:20.263361+00:00`, the first measured `control-a` walk
+has completed all 128 frontiers with model and independent case review exit 0
+(867.074 seconds). The same keeper is running `candidate-a`, last observed
+at frontier 45056. Three measured walks and the complete paired decision
+remain pending; one successful control is not a comparative result.
+
+A separate CPU-only completion observer waits for the existing local GPU
+driver to terminate successfully. It pins ten source files, then performs
+collection/external retirement checks, exact saved-review replay, retention
+or inspection of the closed first pair, integer-time analysis, signed profile
+attribution, publication and independent final verification. It cannot start
+another GPU workload, restart this one or promote an artifact. It stops at
+the first failed driver/helper. Its retained-pair guard refuses 11 malformed
+or changed fixtures; check-plan and CPU thermal checks pass. No active walk
+measurement was read by those CPU fixtures.
+
 ## Tests executed and tests pending
 
 | Block | Executed evidence | Status |
@@ -170,6 +186,9 @@ Under `evidence/q2-ar-prefill-recovery-20261019/`:
 - `publication-preparation-tests.json` records the closed-data calculator
   and premature-publication tests. These do not start inference or change
   the frozen workload/reviewer. Independent rate/order arithmetic is retained.
+- `finish-preparation-tests.json`, `finish-closed-start.json` and
+  `postprocessing-observer-start.json` retain the tested completion observer,
+  its exact source pins and live tool handle. Final observer result is pending.
 
 R779 strong closure:
 `ab716e5b9d1d072fa3287f54aa7e9897f170648fa04acb47508c6d20f5712b22`.

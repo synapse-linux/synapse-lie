@@ -1,5 +1,12 @@
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
+First measured R780 control-a now completes all128frontiers with model and
+independent review exit0,elapsed867.074s. Same keeper runs candidate-a at the
+saved02:10:20UTC observation. No paired/full-ABBA result yet. CPU-only finish
+observer is live on the existing driver;11retained-pair defect controls and
+check-plan pass,with exact source pins. It starts no new inference and gates
+collection/replay/integer-time publication on successful driver termination.
+
 Both complete process warmups now pass model and independent case review:
 control864.726s/candidate867.714s. Read-only inspection at01:55:01UTC checks
 all256full128-ID streams against the fixed reference,OFF/ON commands,loaded

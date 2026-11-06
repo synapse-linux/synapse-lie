@@ -17800,3 +17800,16 @@ start133116981 now active. CPU75.5C at the saved observation. No restart,new
 GPU scope,phase/result promotion or release is inferred. Frozen workload and
 reviewer unchanged;owner-waived leases=[]/ports=[] remain. Local masked CPU
 inspection of saved descriptors introduces no remote build or GPU activity.
+
+
+R780 first measured control-a completes all128frontiers with model and
+independent review exit0,elapsed867.074s. At02:10:20UTC the same supervisor
+273945/start132901109 owns candidate-a client274862/start133203737,frontier
+45056,CPU79.125C. No final ABBA or release claim. A separate masked CPU-only
+finish observer is live on tool handle96754,waiting on the already-running
+GPU driver handle92775. Ten source files are pinned after11defect controls
+and successful check-plan. Only after driver success it collects,externally
+checks retirement,replays the saved reviewer and verifies publication. It
+stops on first failure,starts no GPU work/admission,changes no benchmark or
+kernel,promotes no artifact and grants no future window. The original keeper
+still owns bounded GPU retirement,strong closure and release.

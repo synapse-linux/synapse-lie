@@ -37,6 +37,11 @@ with the fixed reference. OFF/ON selectors, target images and storage metadata
 also verify. The first measured `control-a` is active; all four ABBA walks and
 the final PP/TG result remain pending.
 
+First measured `control-a` now completes 2K–256K with model/review exit 0;
+`candidate-a` is active. A tested CPU-only observer is waiting for the existing
+GPU driver, then handles collection, exact replay and independently checked
+publication. It performs no new inference or promotion. Final ABBA pending.
+
 Static follow-up on the exact model-resident images: used VGPR decreases
 219→210 early and 215→210 late. Actual descriptor VGPR request codes change
 27→26 early and stay 26→26 late; all late resource words, LDS and scratch

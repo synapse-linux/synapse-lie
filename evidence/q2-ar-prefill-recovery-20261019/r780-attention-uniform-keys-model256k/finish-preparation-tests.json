@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "SSH_started": false,
+  "active_model_outputs_read": false,
+  "retained_pair_defects_refused": [
+    "passed",
+    "plan_sha256",
+    "complete_original_model_walks",
+    "frontiers_per_walk",
+    "full_output_streams",
+    "output_IDs_per_stream",
+    "all_output_streams_match_fixed_reference",
+    "new_GPU_work",
+    "model_throughput_assessed",
+    "closed_case_reviews_sha256",
+    "changed-collected-review"
+  ],
+  "actual_check_plan_exit": 0,
+  "source_sha256": "48ec1c22b4ae2844ebb8cc57afd0f03cc9838a6912419bf7892cbafca964c532"
+}

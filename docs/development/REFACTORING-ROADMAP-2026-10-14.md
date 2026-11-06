@@ -19,8 +19,11 @@
   full 128-ID output streams agree with the fixed reference.
 - [x] R780 complete candidate warmup: model/review exit 0; both warmups together
   verify 256 output streams, OFF/ON bindings, target images and source storage.
+- [x] R780 first measured `control-a`: all 128 frontiers, model/review exit 0.
+- [x] CPU-only completion observer prepared/tested and running on the existing
+  driver handle; collection/replay/publication are gated on successful closure.
 - [ ] Finish R780 canonical original-model C1 AR/noMTP PP2048/chunk2048/TG128
-  four measured ABBA walks across all 128 frontiers 2K–256K; `control-a` active.
+  remaining three measured ABBA walks across all 128 frontiers; `candidate-a` active.
 - [ ] Reconcile the verified early/late model dispatch with full output streams, PP/TG,
   saved review replay, strong closure/release and external retirement.
 - [ ] Decide normal delivery from the complete model evidence. R757 remains
