@@ -132,3 +132,30 @@ Score so far:1/19terminal receipts,0passes,1timeout;18tasks remain without a
 terminal receipt. Whole-suite review/closure/release remain pending.
 
 Evidence: `evidence/halo-q2-mini-nothink-mtp-20261106-r792/first-task-terminal-20261106T100253834929Z/first-task-reconciliation.json`.
+
+## Live update at 11:00:51 UTC: six terminal tasks
+
+The same original keeper/server remain live; runner 7, PID542711/start136391429,
+is executing `cobol-modernization`. Six of the original 19 tasks have terminal
+receipts: four passes and two exceptions. Thirteen tasks have no terminal
+receipt yet, including the active task. Thinking remains off, embedded MTP is
+active and the accumulated reasoning-token counter is zero.
+
+| Original task | Result | Original trial wall seconds |
+| --- | --- | ---: |
+| break-filter-js-from-html | AgentTimeoutError, reward 0 | 10871.345589 |
+| fix-ocaml-gc | BadRequestError: context_budget_exceeded, reward absent | 2848.364434 |
+| pypi-server | PASS, reward 1 | 268.194507 |
+| nginx-request-logging | PASS, reward 1 | 155.173057 |
+| git-leak-recovery | PASS, reward 1 | 151.140433 |
+| fix-git | PASS, reward 1 | 157.975136 |
+
+The context-budget error is retained verbatim; this observation does not prove
+its cause or establish a new kernel, cache or MTP defect. The server snapshot
+now has nine failed requests, so the earlier zero-failure observation must not
+be presented as current. No live settings, prompts, task code, retry policy or
+harness were changed. This is a partial read-only report, not the independent
+whole-suite review or final release.
+
+Evidence: `evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json`
+binds the compact report to the saved status snapshot by SHA256.

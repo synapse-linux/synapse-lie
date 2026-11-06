@@ -38958,3 +38958,15 @@ Original Mini R792unchanged:keeper/server/runner02live10:26:32UTC,fix-ocaml-gc
 active,1/19receipts(first reward0/timeout). This qualification-only fix does
 not resolve or attribute Mini repetition. No GPU scope/default/performance gain.
 [Exact reproduction and verification](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md).
+
+## 2026-11-06 — original Mini R792 advances to task 7
+
+Read-only check at 11:00:51 UTC: same original keeper/server live, thinking off,
+embedded MTP active, reasoning tokens zero. Six of 19 terminal task receipts:
+four passes (pypi-server, nginx-request-logging, git-leak-recovery, fix-git),
+the retained break-filter agent timeout, and fix-ocaml-gc BadRequestError with
+context_budget_exceeded. Original runner 7 executes cobol-modernization.
+The latest server counter has nine failed requests; the earlier zero-failure
+snapshot is historical. No causal attribution, restart or benchmark changes.
+Final collection, independent review, strong closure and release remain open.
+[Per-task wall times and retained read-only evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).

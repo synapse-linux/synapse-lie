@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — original Mini R792: six terminal tasks, four passes
+
+Read-only observation at 11:00:51 UTC verifies the original keeper/server and
+runner 7 live. `pypi-server`, `nginx-request-logging`, `git-leak-recovery` and
+`fix-git` pass. `break-filter-js-from-html` times out; `fix-ocaml-gc` reports
+`BadRequestError: context_budget_exceeded`. Task 7, `cobol-modernization`, is
+active. Thinking remains off, embedded MTP is active and reasoning tokens are
+zero. The suite has not finished; no restart or harness change was made.
+[Per-task times, evidence and limits](MINI-NOTHINK-MTP-R792.md).
+
 ## 2026-11-06 — R798 metadata wrapper host regression fixed
 
 Actual original wrapper plus typed mock loader reproduces a metadata-only

@@ -3,6 +3,11 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[Original Mini, thinking off and embedded MTP](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md):
+at 11:00:51 UTC, 6/19 tasks have terminal receipts: four passes, one agent
+timeout and one context-budget exception. Task 7 is active; final review and
+release remain pending. The original harness and tasks are unchanged.
+
 [R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):
 `--build-info` preserves the client exit without attempting image capture;
 four normal/sanitized host checks pass. No kernel or model default changes.

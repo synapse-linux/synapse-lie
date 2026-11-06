@@ -52,7 +52,7 @@
   },
   "latest_remote_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-01",
+    "state": "RUNNER-07",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -80,20 +80,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T08:43:25.370375+00:00",
+    "observed_at": "2026-11-06T11:00:51.570951+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 0,
-    "active_task": "break-filter-js-from-html",
+    "tasks_completed": 6,
+    "active_task": "cobol-modernization",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T084325389867Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -114,7 +114,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -123,7 +123,7 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 15436,
+        "observed_tokens": 151610,
         "detected_jobs": 1,
         "episodes": 1,
         "stopped_jobs": 0,
@@ -142,17 +142,94 @@
           "stopped": false
         }
       },
-      "executor_failed": 0,
+      "executor_failed": 9,
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 0,
+    "current_original_task_receipts": 6,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 0,
+      "executor_failed": 9,
       "token_loop_episodes": 1
-    }
+    },
+    "tasks_passed": 4,
+    "task_exceptions": 2,
+    "task_quality_assessed": 6,
+    "active_commands": [
+      {
+        "name": "runner-07",
+        "live_identity": {
+          "pid": 542711,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 136391429
+        },
+        "started_at": "2026-11-06T10:59:04.464924+00:00"
+      }
+    ],
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_task_results": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 10800.0 seconds",
+        "original_trial_wall_seconds": 10871.345589
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": false,
+        "rewards": {},
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+        "original_trial_wall_seconds": 2848.364434
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 268.194507
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 155.173057
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 151.140433
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 157.975136
+      }
+    ]
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3766,7 +3843,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R798 fixes the common qualification wrapper attempting image capture after --build-info with inherited capture inputs. Original typed-mock reproduction exits-6; four actual C++20 default/failed-capture normal/sanitized host builds/runs pass, original metadata exit0/9 and workload failure codes preserved, no real HSA/HIP library/fatbin. No numerical/model/default change. R792Mini alone owns .157: same keeper/server/runner02live10:26:32UTC,1/19terminal receipt (first task reward0/timeout),fix-ocaml-gc active.",
+  "current_work": "R798 fixes the common qualification wrapper attempting image capture after --build-info with inherited capture inputs. Original typed-mock reproduction exits-6; four actual C++20 default/failed-capture normal/sanitized host builds/runs pass, original metadata exit0/9 and workload failure codes preserved, no real HSA/HIP library/fatbin. No numerical/model/default change. R792 Mini alone owns .157: keeper/server and runner07 live at 11:00:51UTC. Six of 19 original tasks terminal: four passes, one agent timeout and one context_budget_exceeded exception; cobol-modernization active. Thinking off, embedded MTP on, reasoning zero; nine failed server requests retained. No restart or harness change; final review/release pending.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -12386,7 +12463,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T08:43:25.370375+00:00",
+  "updated_at": "2026-11-06T11:00:51.570951+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12515,7 +12592,7 @@
   },
   "active_runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-01",
+    "state": "RUNNER-07",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -12543,20 +12620,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T08:43:25.370375+00:00",
+    "observed_at": "2026-11-06T11:00:51.570951+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 0,
-    "active_task": "break-filter-js-from-html",
+    "tasks_completed": 6,
+    "active_task": "cobol-modernization",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T084325389867Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -12577,7 +12654,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -12586,7 +12663,7 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 15436,
+        "observed_tokens": 151610,
         "detected_jobs": 1,
         "episodes": 1,
         "stopped_jobs": 0,
@@ -12605,17 +12682,94 @@
           "stopped": false
         }
       },
-      "executor_failed": 0,
+      "executor_failed": 9,
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 0,
+    "current_original_task_receipts": 6,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 0,
+      "executor_failed": 9,
       "token_loop_episodes": 1
-    }
+    },
+    "tasks_passed": 4,
+    "task_exceptions": 2,
+    "task_quality_assessed": 6,
+    "active_commands": [
+      {
+        "name": "runner-07",
+        "live_identity": {
+          "pid": 542711,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 136391429
+        },
+        "started_at": "2026-11-06T10:59:04.464924+00:00"
+      }
+    ],
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_task_results": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 10800.0 seconds",
+        "original_trial_wall_seconds": 10871.345589
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": false,
+        "rewards": {},
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+        "original_trial_wall_seconds": 2848.364434
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 268.194507
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 155.173057
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 151.140433
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 157.975136
+      }
+    ]
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -15066,7 +15220,7 @@
   },
   "active_gpu_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-02",
+    "state": "RUNNER-07",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -15094,20 +15248,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T10:26:32.261592+00:00",
+    "observed_at": "2026-11-06T11:00:51.570951+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 1,
-    "active_task": "fix-ocaml-gc",
+    "tasks_completed": 6,
+    "active_task": "cobol-modernization",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T102632283327Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -15128,7 +15282,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T09:20:37.862233+00:00",
+      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -15137,7 +15291,7 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 85109,
+        "observed_tokens": 151610,
         "detected_jobs": 1,
         "episodes": 1,
         "stopped_jobs": 0,
@@ -15156,7 +15310,7 @@
           "stopped": false
         }
       },
-      "executor_failed": 0,
+      "executor_failed": 9,
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false,
@@ -15174,15 +15328,15 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 1,
+    "current_original_task_receipts": 6,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 0,
+      "executor_failed": 9,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 0,
-    "task_exceptions": 1,
-    "task_quality_assessed": 1,
+    "tasks_passed": 4,
+    "task_exceptions": 2,
+    "task_quality_assessed": 6,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -15202,7 +15356,81 @@
       ],
       "partial_reconciliation": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/first-task-terminal-20261106T100253834929Z/first-task-reconciliation.json",
       "whole_suite_closed": false
-    }
+    },
+    "active_commands": [
+      {
+        "name": "runner-07",
+        "live_identity": {
+          "pid": 542711,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 136391429
+        },
+        "started_at": "2026-11-06T10:59:04.464924+00:00"
+      }
+    ],
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_task_results": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 10800.0 seconds",
+        "original_trial_wall_seconds": 10871.345589
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": false,
+        "rewards": {},
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+        "original_trial_wall_seconds": 2848.364434
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 268.194507
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 155.173057
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 151.140433
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 157.975136
+      }
+    ]
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23208,7 +23436,7 @@
   },
   "runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-02",
+    "state": "RUNNER-07",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -23236,20 +23464,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T10:26:32.261592+00:00",
+    "observed_at": "2026-11-06T11:00:51.570951+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 1,
-    "active_task": "fix-ocaml-gc",
+    "tasks_completed": 6,
+    "active_task": "cobol-modernization",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T102632283327Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23270,7 +23498,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T09:20:37.862233+00:00",
+      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -23279,7 +23507,7 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 85109,
+        "observed_tokens": 151610,
         "detected_jobs": 1,
         "episodes": 1,
         "stopped_jobs": 0,
@@ -23298,7 +23526,7 @@
           "stopped": false
         }
       },
-      "executor_failed": 0,
+      "executor_failed": 9,
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false,
@@ -23316,15 +23544,15 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 1,
+    "current_original_task_receipts": 6,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 0,
+      "executor_failed": 9,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 0,
-    "task_exceptions": 1,
-    "task_quality_assessed": 1,
+    "tasks_passed": 4,
+    "task_exceptions": 2,
+    "task_quality_assessed": 6,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -23344,7 +23572,81 @@
       ],
       "partial_reconciliation": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/first-task-terminal-20261106T100253834929Z/first-task-reconciliation.json",
       "whole_suite_closed": false
-    }
+    },
+    "active_commands": [
+      {
+        "name": "runner-07",
+        "live_identity": {
+          "pid": 542711,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 136391429
+        },
+        "started_at": "2026-11-06T10:59:04.464924+00:00"
+      }
+    ],
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_task_results": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 10800.0 seconds",
+        "original_trial_wall_seconds": 10871.345589
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": false,
+        "rewards": {},
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+        "original_trial_wall_seconds": 2848.364434
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 268.194507
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 155.173057
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 151.140433
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 157.975136
+      }
+    ]
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -38765,7 +39067,7 @@
   },
   "terminal_mini_r792": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-01",
+    "state": "RUNNER-07",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -38793,20 +39095,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T08:43:25.370375+00:00",
+    "observed_at": "2026-11-06T11:00:51.570951+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 0,
-    "active_task": "break-filter-js-from-html",
+    "tasks_completed": 6,
+    "active_task": "cobol-modernization",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T084325389867Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -38827,7 +39129,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -38836,7 +39138,7 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 15436,
+        "observed_tokens": 151610,
         "detected_jobs": 1,
         "episodes": 1,
         "stopped_jobs": 0,
@@ -38855,17 +39157,94 @@
           "stopped": false
         }
       },
-      "executor_failed": 0,
+      "executor_failed": 9,
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 0,
+    "current_original_task_receipts": 6,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 0,
+      "executor_failed": 9,
       "token_loop_episodes": 1
-    }
+    },
+    "tasks_passed": 4,
+    "task_exceptions": 2,
+    "task_quality_assessed": 6,
+    "active_commands": [
+      {
+        "name": "runner-07",
+        "live_identity": {
+          "pid": 542711,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 136391429
+        },
+        "started_at": "2026-11-06T10:59:04.464924+00:00"
+      }
+    ],
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_task_results": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 10800.0 seconds",
+        "original_trial_wall_seconds": 10871.345589
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": false,
+        "rewards": {},
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+        "original_trial_wall_seconds": 2848.364434
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 268.194507
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 155.173057
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 151.140433
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 157.975136
+      }
+    ]
   },
   "r789_mtp_view_build_failure": {
     "state": "FAILED_FIXTURE_LINK_RETAINED",
