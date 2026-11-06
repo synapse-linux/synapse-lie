@@ -52,7 +52,7 @@
   },
   "latest_remote_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-10",
+    "state": "RUNNER-13",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -80,20 +80,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:05:44.474451+00:00",
+    "observed_at": "2026-11-06T12:31:10.266529+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 9,
-    "active_task": "mailman",
+    "tasks_completed": 12,
+    "active_task": "llm-inference-batching-scheduler",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T120544494401Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -147,29 +147,31 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 9,
+    "current_original_task_receipts": 12,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 9,
+      "server_failed_requests": 9,
+      "executor_prefill_failed_calls": 0,
+      "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 5,
+    "tasks_passed": 7,
     "task_exceptions": 3,
-    "task_quality_assessed": 9,
+    "task_quality_assessed": 12,
     "active_commands": [
       {
-        "name": "runner-10",
+        "name": "runner-13",
         "live_identity": {
-          "pid": 605330,
+          "pid": 640341,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136771625
+          "start_ticks": 136942203
         },
-        "started_at": "2026-11-06T12:02:26.425949+00:00"
+        "started_at": "2026-11-06T12:30:52.203784+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T120544.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -256,9 +258,39 @@
         "exception_type": "VerifierTimeoutError",
         "exception_message": "Verifier execution timed out after 900.0 seconds",
         "original_trial_wall_seconds": 1203.824157
+      },
+      {
+        "task": "mailman",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 791.243294
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 311.087869
+      },
+      {
+        "task": "sparql-university",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 587.751327
       }
     ],
-    "tasks_reward_zero_without_exception": 1
+    "tasks_reward_zero_without_exception": 2
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -300,13 +332,13 @@
     "source": "Owner asks to attack largest problems; kernel-specialization requires descending measured cost.",
     "small_positive_preserved": true,
     "r60_status": "Deferred before freeze/admission; preserve R59 integration for a composed milestone, not the next dedicated GPU window.",
-    "attribution": "r55-dominant-cost-audit/audit.json",
-    "prefill_top3_share_percent": 82.084,
+    "attribution": "evidence/q2-ar-prefill-recovery-20261019/r802-current-selected-prefill-reconciliation/analysis.json",
+    "prefill_top3_share_percent": 66.79979410774993,
     "counts_are_not_performance_evidence": true,
     "fusion_boundary_audit": "fusion-boundary-audit/audit.json",
-    "next_distinct_hypothesis": "P02 source/ISA intake for actual paired gate/up operand/fragment reuse; no new GPU plan or speed claim.",
-    "current_attribution": "r417-selected-context-costs/analysis.json",
-    "current_trace": "Selected R406, three closed R407 traces; complete per-chunk/source attribution through256K. Physical bandwidth unmeasured.",
+    "next_distinct_hypothesis": "R786 generic ordinary-AR Q8 CU operator, actual build/device validation pending via R801 after Mini release; does not address the largest prefill families. Reuse R802 selected-source costs and retained negatives before another prefill candidate.",
+    "current_attribution": "evidence/q2-ar-prefill-recovery-20261019/r802-current-selected-prefill-reconciliation/analysis.json",
+    "current_trace": "R785 closed control trace, exact selected R757 numeric control; physical256K,128chunks2048,TG1,AR/noMTP. Local replay of all57names/213756calls,complete geometry and intervals; no new model throughput.",
     "next_measured_families": {
       "prefill": [
         "routed experts",
@@ -317,7 +349,17 @@
         "non-vocabulary Q8 dense projection",
         "HC projection and mixing"
       ]
-    }
+    },
+    "historical_direction_before_r802": {
+      "attribution": "r55-dominant-cost-audit/audit.json",
+      "prefill_top3_share_percent": 82.084,
+      "current_attribution": "r417-selected-context-costs/analysis.json",
+      "current_trace": "Selected R406, three closed R407 traces; complete per-chunk/source attribution through256K. Physical bandwidth unmeasured.",
+      "next_distinct_hypothesis": "P02 source/ISA intake for actual paired gate/up operand/fragment reuse; no new GPU plan or speed claim."
+    },
+    "prefill_top4_share_percent": 87.32203703752707,
+    "current_attribution_scope": "prefill only; one closed diagnostic profile; all unknown names/time zero",
+    "decode_current_attribution": "r786-q8-generic-cu-preparation/closed-decode-attribution.json"
   },
   "r61": {
     "numerical_remote_review": true,
@@ -3872,7 +3914,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R801 completes local owned build/review/freeze/collection preparation for the final R800 generic Q8 capsule. Exact 18 lifecycle and two bounded extraction helpers plus worker/launcher/foreground driver reused; five CPU check programs pass (48 scope/transport,17 command/log,19 closure,11 archive refusals; actual own two-process retirement). Real missing-build/freezer/collector CLI exits1 are expected refusals, not positive GPU evidence. No actual admission plan, remote stage, HIP compile or positive actual build/device/timing result. Original Mini R792 remains sole .157scope: keeper/server/runner10 live12:05:44UTC,9/19terminal,5passes; regex passes,headless verifier timeout,mailman active.",
+  "current_work": "R802 reconciles the complete closed R785 selected-R757 control prefill trace locally:57names/213756calls/128chunks and all geometry/duration/interval maps match;13families,87.3220% in top4. Historical priority pointers corrected,not relabeled. No GPU/build/performance change. R801 real Q8 build remains pending Mini closure. Original Mini R792sole .157scope at12:31:10UTC:12/19terminal,7passes;mailman/SQLite pass,sparql reward0/no exception,runner13llm-inference-batching-scheduler active. Thinking off,MTP on.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -12621,7 +12663,7 @@
   },
   "active_runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-10",
+    "state": "RUNNER-13",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -12649,20 +12691,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:05:44.474451+00:00",
+    "observed_at": "2026-11-06T12:31:10.266529+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 9,
-    "active_task": "mailman",
+    "tasks_completed": 12,
+    "active_task": "llm-inference-batching-scheduler",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T120544494401Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -12716,29 +12758,31 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 9,
+    "current_original_task_receipts": 12,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 9,
+      "server_failed_requests": 9,
+      "executor_prefill_failed_calls": 0,
+      "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 5,
+    "tasks_passed": 7,
     "task_exceptions": 3,
-    "task_quality_assessed": 9,
+    "task_quality_assessed": 12,
     "active_commands": [
       {
-        "name": "runner-10",
+        "name": "runner-13",
         "live_identity": {
-          "pid": 605330,
+          "pid": 640341,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136771625
+          "start_ticks": 136942203
         },
-        "started_at": "2026-11-06T12:02:26.425949+00:00"
+        "started_at": "2026-11-06T12:30:52.203784+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T120544.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -12825,9 +12869,39 @@
         "exception_type": "VerifierTimeoutError",
         "exception_message": "Verifier execution timed out after 900.0 seconds",
         "original_trial_wall_seconds": 1203.824157
+      },
+      {
+        "task": "mailman",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 791.243294
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 311.087869
+      },
+      {
+        "task": "sparql-university",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 587.751327
       }
     ],
-    "tasks_reward_zero_without_exception": 1
+    "tasks_reward_zero_without_exception": 2
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -15278,7 +15352,7 @@
   },
   "active_gpu_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-10",
+    "state": "RUNNER-13",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -15306,20 +15380,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:05:44.474451+00:00",
+    "observed_at": "2026-11-06T12:31:10.266529+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 9,
-    "active_task": "mailman",
+    "tasks_completed": 12,
+    "active_task": "llm-inference-batching-scheduler",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T120544494401Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -15386,15 +15460,17 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 9,
+    "current_original_task_receipts": 12,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 9,
+      "server_failed_requests": 9,
+      "executor_prefill_failed_calls": 0,
+      "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 5,
+    "tasks_passed": 7,
     "task_exceptions": 3,
-    "task_quality_assessed": 9,
+    "task_quality_assessed": 12,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -15417,18 +15493,18 @@
     },
     "active_commands": [
       {
-        "name": "runner-10",
+        "name": "runner-13",
         "live_identity": {
-          "pid": 605330,
+          "pid": 640341,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136771625
+          "start_ticks": 136942203
         },
-        "started_at": "2026-11-06T12:02:26.425949+00:00"
+        "started_at": "2026-11-06T12:30:52.203784+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T120544.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -15515,9 +15591,39 @@
         "exception_type": "VerifierTimeoutError",
         "exception_message": "Verifier execution timed out after 900.0 seconds",
         "original_trial_wall_seconds": 1203.824157
+      },
+      {
+        "task": "mailman",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 791.243294
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 311.087869
+      },
+      {
+        "task": "sparql-university",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 587.751327
       }
     ],
-    "tasks_reward_zero_without_exception": 1
+    "tasks_reward_zero_without_exception": 2
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23523,7 +23629,7 @@
   },
   "runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-10",
+    "state": "RUNNER-13",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -23551,20 +23657,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:05:44.474451+00:00",
+    "observed_at": "2026-11-06T12:31:10.266529+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 9,
-    "active_task": "mailman",
+    "tasks_completed": 12,
+    "active_task": "llm-inference-batching-scheduler",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T120544494401Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23631,15 +23737,17 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 9,
+    "current_original_task_receipts": 12,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 9,
+      "server_failed_requests": 9,
+      "executor_prefill_failed_calls": 0,
+      "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 5,
+    "tasks_passed": 7,
     "task_exceptions": 3,
-    "task_quality_assessed": 9,
+    "task_quality_assessed": 12,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -23662,18 +23770,18 @@
     },
     "active_commands": [
       {
-        "name": "runner-10",
+        "name": "runner-13",
         "live_identity": {
-          "pid": 605330,
+          "pid": 640341,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136771625
+          "start_ticks": 136942203
         },
-        "started_at": "2026-11-06T12:02:26.425949+00:00"
+        "started_at": "2026-11-06T12:30:52.203784+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T120544.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -23760,9 +23868,39 @@
         "exception_type": "VerifierTimeoutError",
         "exception_message": "Verifier execution timed out after 900.0 seconds",
         "original_trial_wall_seconds": 1203.824157
+      },
+      {
+        "task": "mailman",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 791.243294
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 311.087869
+      },
+      {
+        "task": "sparql-university",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 587.751327
       }
     ],
-    "tasks_reward_zero_without_exception": 1
+    "tasks_reward_zero_without_exception": 2
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -39183,7 +39321,7 @@
   },
   "terminal_mini_r792": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-10",
+    "state": "RUNNER-13",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -39211,20 +39349,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:05:44.474451+00:00",
+    "observed_at": "2026-11-06T12:31:10.266529+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 9,
-    "active_task": "mailman",
+    "tasks_completed": 12,
+    "active_task": "llm-inference-batching-scheduler",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T120544494401Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -39278,29 +39416,31 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 9,
+    "current_original_task_receipts": 12,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 9,
+      "server_failed_requests": 9,
+      "executor_prefill_failed_calls": 0,
+      "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 5,
+    "tasks_passed": 7,
     "task_exceptions": 3,
-    "task_quality_assessed": 9,
+    "task_quality_assessed": 12,
     "active_commands": [
       {
-        "name": "runner-10",
+        "name": "runner-13",
         "live_identity": {
-          "pid": 605330,
+          "pid": 640341,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136771625
+          "start_ticks": 136942203
         },
-        "started_at": "2026-11-06T12:02:26.425949+00:00"
+        "started_at": "2026-11-06T12:30:52.203784+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T120544.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -39387,9 +39527,39 @@
         "exception_type": "VerifierTimeoutError",
         "exception_message": "Verifier execution timed out after 900.0 seconds",
         "original_trial_wall_seconds": 1203.824157
+      },
+      {
+        "task": "mailman",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 791.243294
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 311.087869
+      },
+      {
+        "task": "sparql-university",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 587.751327
       }
     ],
-    "tasks_reward_zero_without_exception": 1
+    "tasks_reward_zero_without_exception": 2
   },
   "r789_mtp_view_build_failure": {
     "state": "FAILED_FIXTURE_LINK_RETAINED",
@@ -39611,5 +39781,18 @@
     "performance_gain_claimed": false,
     "original_Mini_closure_pending": true,
     "future_grant": false
+  },
+  "selected_prefill_source_r802": {
+    "status": "closed retained-trace CPU reconciliation passed",
+    "analysis": "evidence/q2-ar-prefill-recovery-20261019/r802-current-selected-prefill-reconciliation/analysis.json",
+    "analysis_sha256": "88d6b9a31b5e1f3a7824cd3b50b78f04d6029aa158a167b83f63b070cd18462f",
+    "new_GPU_work": false,
+    "current_numeric_control": "R757",
+    "names": 57,
+    "calls": 213756,
+    "chunks": 128,
+    "original_R785_whole_review_failure_preserved": true,
+    "model_throughput_measured": false,
+    "selected_normal_changed": false
   }
 }

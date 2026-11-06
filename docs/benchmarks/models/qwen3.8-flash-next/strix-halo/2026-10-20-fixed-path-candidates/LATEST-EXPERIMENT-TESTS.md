@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R802 current-control prefill source reconciliation
+
+Actual local replay of the closed R785 control CSV matches all128chunks,
+57names,213756calls,complete geometry/count/duration and signed interval maps.
+The exact control is R757; original R785 full-review/driver failure1 remains
+preserved separately from its successful case and corrected CPU reviews.
+The old live priority pointer referred to R406/R407; it now points to this
+source-bound intake. Historical R629/R669/R759 records remain unchanged.
+Top four families cover87.3220%; no new throughput, GPU run or kernel change.
+Local analysis exit0,peak63.25C. [Complete table and scope](SELECTED-PREFILL-SOURCE-R802.md).
+
+Original Mini at12:31:10UTC:12/19terminal tasks,7passes. Mailman and SQLite
+pass; sparql-university reward0/no exception. Task13,
+llm-inference-batching-scheduler,is active. Same keeper/server;no restart.
+
 ## 2026-11-06 — R801 owned Q8 build method prepared
 
 Exact 18 lifecycle helpers reused; separate artifact reviewer and Mini-to-build

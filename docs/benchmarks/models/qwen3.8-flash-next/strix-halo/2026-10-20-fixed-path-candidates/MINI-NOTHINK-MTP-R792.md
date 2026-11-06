@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini Core-19, thinking off and embedded MTP: R792
 
+Latest read-only observation, 2026-11-06 at12:31:10UTC: **12/19terminal tasks,
+7passes**. Original keeper292953/start134940193 and server292958/start134940212
+remain live. Task13 `llm-inference-batching-scheduler` runs under
+PID640341/start136942203,started12:30:52UTC. Seven tasks have no terminal
+receipt yet,including the active task. Thinking is off; embedded MTP is active.
+The suite has not released and has no final quality verdict.
+
+| Newly terminal original task | Result | Original trial wall seconds |
+| --- | --- | ---: |
+| mailman | PASS, reward1 | 791.243294 |
+| sqlite-with-gcov | PASS, reward1 | 311.087869 |
+| sparql-university | FAIL, reward0, no exception | 587.751327 |
+
+The twelve results include three task exceptions and two reward0 results
+without exception. The latest server counter records nine failed requests;
+that is distinct from the currently zero per-phase executor failed-call
+counters. One report-only within-response token-loop episode remains recorded.
+No prompt, harness, task, retry, timeout or MTP/cache setting is changed.
+Compact status: `live-progress-20261106T123110.json` in the R792 evidence directory.
+
 R792 is admitted on `.157` at 2026-11-06T06:57:12.233246Z. The original
 Mini doctor exits 0 and `break-filter-js-from-html` starts at 06:57:40Z.
 This is an active quality run, not a completed score or a performance

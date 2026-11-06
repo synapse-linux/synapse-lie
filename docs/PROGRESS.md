@@ -39023,3 +39023,21 @@ Original Mini R792still sole .157scope at12:05:44UTC:keeper/server/runner10live,
 9/19terminal tasks,5passes;regex passes,headless verifier timeout,mailman active.
 No cause inferred or original task/harness/settings change.
 [Method, evidence and remaining actual runs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-METHOD-R801.md).
+
+## 2026-11-06 — R802 selected-control source reconciliation; Mini12/19
+
+Local replay of the already closed R785 selected-R757 control CSV accounts
+for128actual chunks,57kernel names and213756calls. Frozen per-chunk geometry,
+counts,durations and full signed interval ledger match;13families classify
+all time. Four largest families cover87.3220%. Exact control binary/inventory,
+case review and original failed whole-review plus separate CPU recovery stay
+distinct. No new GPU work,model/kernel change,throughput or physical ceiling
+claim. Analysis exit0,2.34s,peak63.25C. Old R406/R407 live priority reference
+corrected;historical R629/R669/R759 records preserved.
+[Current source and complete cost table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-SOURCE-R802.md).
+
+Mini R792still sole .157owner at12:31:10UTC:12/19terminal tasks,7passes.
+Mailman and sqlite-with-gcov pass; sparql-university reward0/no exception.
+Original keeper/server remain live;runner13llm-inference-batching-scheduler
+active. Three task exceptions,two nonexception reward0 results. Thinking off,
+MTP on,zero reasoning tokens. No restart or new GPU/build scope.
