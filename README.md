@@ -7,19 +7,20 @@
 19/19 actual CTests and three client links pass. The original independent
 review failed on a missing receipt key; a separate saved-artifact audit
 passes all 820 hashes without rewriting that failure or recompiling numerics.
-R780 is admitted on `.157`: original Q2 C1 AR/noMTP, PP2048/chunk2048/TG128,
-all 128 frontiers 2K–256K, full warmups and ABBA. Actual model throughput and
-final review are pending. Normal R757 remains selected; MTP stays paused.
-Both actual 256K profiles now pass: 1,524 target launches per arm with exact
-early/late selection and unchanged other dispatch. Their unfavorable signed
-timing deltas are retained separately; full unprofiled warmups/ABBA continue.
+[R780 is complete](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL256K-R780.md):
+original Q2 C1 AR/noMTP, PP2048/chunk2048/TG128,all128frontiers2K–256K.
+All8commands/reviews,147hashes,768full output streams,exact replay/publication
+and external retirement pass. PP+0.466166%,both orders positive;retain for
+automatic normal delivery. Normal R757 remains selected;MTP stays paused.
+Local losses and unfavorable profiles remain in the
+[existing-envelope decision](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL256K-R780-POST-REVIEW.md).
 
 [Latest attention experiment R777 is GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md):
 10/10CTests,29full GPU output pairs/176615424exact values,nine changed graphs,
 37hashes/full saved CPUreplay/two scans pass. Integer key-state scalarization
 has mixed operator timings:128K real-mask latency-0.567565%,identical+0.593717%.
-All cells/orders retained;shared-core original-model gate is next,not a new
-normal default or modelt/s claim. NormalR757/MTPpause stay.
+All cells/orders retained;R780above completes the shared-core model gate.
+Normal default delivery remains separate. NormalR757/MTPpause stay.
 
 [Latest SSM candidate R773 is now GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-STAGE32-COMPONENT-R773.md):
 8/8 CTests;22 full GPU array pairs,44 FP64 witnesses,three changed graphs,
@@ -34,7 +35,8 @@ changed-input graphs,loaded images,30 hashes and saved CPU replay pass.
 Original-F32 coefficient addressing is slower: 1.702921 to 1.718017 ms/call
 (+0.886492% latency),all6pairs lose. Private OFF; no unchanged model rerun.
 R767 include-order failure is preserved;R768 links the same numerical object.
-The latest model t/s remain R758 below;normal R757 and MTP pause are unchanged.
+The latest same-binary model result is R780above;the qualified normal-artifact
+curve is R758below. Normal R757 and MTP pause are unchanged.
 
 [R758 normal-model comparison is complete](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CU-NORMAL-MODEL256K-R758.md):
 original Q2 C1AR PP2048/chunk2048/TG128,full2K..256K ABBA. All8commands,

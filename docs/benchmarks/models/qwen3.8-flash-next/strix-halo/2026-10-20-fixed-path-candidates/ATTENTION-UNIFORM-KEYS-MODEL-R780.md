@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R778–R780: shared-core attention integration and model test
 
+R780 is now closed: all eight model commands/reviews, 147 hashes, exact CPU
+replay/publication verification and external retirement pass. Whole-curve
+PP is +0.466166%, positive in both orders; both existing early/late envelopes
+are positive in both orders. Retain for normal delivery; normal R757 stays
+selected until the default artifact is qualified. Local losses, unfavorable
+profiles and the original R779 review failure remain.
+[Final complete table](ATTENTION-UNIFORM-KEYS-MODEL256K-R780.md) and
+[existing-envelope decision](ATTENTION-UNIFORM-KEYS-MODEL256K-R780-POST-REVIEW.md).
+
+The checkpoint entries below preserve their original observation times.
+
 The latest integration has passed its host and artifact checks. Its actual
 original-model benchmark R780 was admitted on `.157` at
 `2026-11-06T01:17:29.163262+00:00`. At the saved observation at 01:18:39 UTC,
@@ -125,11 +136,12 @@ pending. No partial throughput decision is published.
 | R779 separate post-release review | Reads the existing hash-bound `commands.json`; rechecks 820 artifacts, 105 retained linker inputs, archive members and all 40 GPU images in each client | Passed on the same saved artifacts; no rebuild or GPU execution |
 | R780 method controls | 53 scope, six streaming-stage, eight trace and 19 live-state defect refusals; saved full-256K walk/trace reader replay; 22 lifecycle helpers unchanged | Passed CPU checks, not new inference |
 | R780 publication preparation | Independent calculator reproduces all 128 historical contexts and 768 saved samples; 15 malformed inputs refused; all nine order-sign combinations; five premature collection/publication refusals and final-verifier guard | Passed CPU checks without reading active walk measurements |
-| R780 actual model | Both diagnostic profiles and both full process warmups pass; all 256 warmup output streams match | First measured control walk active; final ABBA PP/TG pending |
+| R780 actual model | All eight commands/case reviews/final review; 768 full output streams, 147 hashes, exact replay/publication and two external scans | Complete; PP +0.466166%, retained for normal delivery |
 
 [R777 timings, including losses and both orders](ATTENTION-UNIFORM-KEYS-R777.md)
 remain operator milliseconds, not model tok/s. Normal R757 remains selected;
-[R758](Q8-CU-NORMAL-MODEL256K-R758.md) remains the latest completed model curve.
+[R758](Q8-CU-NORMAL-MODEL256K-R758.md) is its last qualified normal-artifact curve.
+The complete R780 curve above compares the private same-binary OFF/ON binding.
 
 ## One shared implementation
 

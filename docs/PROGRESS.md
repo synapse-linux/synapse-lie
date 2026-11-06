@@ -1,3 +1,25 @@
+## 2026-11-06 — R780 full256K comparison closed and positive
+
+All8original-model commands/preflights/reviews,147hashes,exact saved CPU
+replay,integer-time publication and two external retirement scans pass.
+Full128physical frontiers/768full output streams verify. PP1391.030152to
+1397.514656tok/s,+0.466166%;whole-curve AB+0.877881%/BA+0.054633%.
+Existing active early/late envelopes+0.293081%/+0.521330%,both orders positive.
+Retain for automatic shared-core normal delivery;normalR757still selected.
+No post-hoc cutoff,gain floor,discarded sample,new precision or MTPchange.
+2K/8K losses and unfavorable profiles remain. AR+0.017259% is unchanged-
+dispatch guard,not an isolated decode gain. Normal default artifact/launch
+qualification is next;larger P01/P05/E/F and2300PP/37AR remain open.
+
+Strong`cb0f4c41344e9637a22e5beb510b04393a4c83958a64e3f88bfdacf45df5b872`;
+release`e5de2c7c45226837ba2ebf3fccff11829264c4145fb1a65acb83f8eba3f74c79`
+at02:51:25UTC. External two scans find owned PID/start/groups absent,KFD
+empty,unchanged boot/model stat and exact registry/receipts. CPU/GPU88/87C,
+CPUbound100C;owner-waived leases=[]/ports=[],no waived check claimed. No own
+GPUjob or future grant. The final live-only observation refused the already
+retired keeper;driver actual0 and independent terminal receipts prove closure.
+[Complete table and all samples](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL256K-R780.md).
+
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
 At02:37:31UTC,candidate-b also completes all128frontiers with model and

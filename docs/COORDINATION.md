@@ -17824,3 +17824,26 @@ Unchanged CPU inspection succeeds at02:26:13UTC,verifying256full128-ID
 streams and command/image/storage bindings. No GPU restart,new stage or
 admission. Reverse-order pair/final qualification remain pending;the CPU
 finish observer still waits on the existing driver. No future grant.
+
+## 2026-11-06 — R780 full256K model window closed and released
+
+Run `lie-q2-attention-uniform-keys-model256k-20261106-r780`,plan
+`f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82`.
+All eight model commands,two masked preflights,frozen review and driver exit0.
+All147hashes,exact saved CPUreplay and independent integer-time publication
+pass. Strong `cb0f4c41344e9637a22e5beb510b04393a4c83958a64e3f88bfdacf45df5b872`;
+release `e5de2c7c45226837ba2ebf3fccff11829264c4145fb1a65acb83f8eba3f74c79`
+at `2026-11-06T02:51:25.772294+00:00`. External checker two scans find all9
+owned PID/start identities and groups absent,KFD empty,unchanged boot/model
+metadata and exact registry/receipt links. Scans precede saved CPUreplay;
+no later live scan is claimed. CPU/GPUpeaks88/87C,CPUbound100C.
+
+Owner-waived original leases=[]/ports=[] remain;no waived-lock/port check
+claimed. No model payload hash/conversion,installation,tuning,foreign cleanup,
+deployment or future grant. The final live-only observer refuses the already
+retired keeper;its exit1/empty stdout are preserved beside successful driver
+and terminal receipts. It triggers no restart. No owned GPUjob remains.
+PP+0.466166%,both orders and existing early/late envelopes positive;retain
+for automatic normal delivery,not an implicit normal-artifact promotion.
+NormalR757selected,MTPoptimization paused. Any successor requires its own
+frozen scope and fresh live gates;this release is not admission for one.

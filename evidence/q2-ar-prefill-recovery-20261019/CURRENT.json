@@ -5,26 +5,26 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R780 profiles,both warmups and three measured arms pass model/case review0. Seven of eight commands complete;control-b active. Closed diagnostic decode intake accounts for all36names,Q8/small-dense50.5566%,HC19.0188%;no new model rates.",
-  "selected": "NormalR757selected afterR758full256K qualification,R718control retained. R777mixed operator candidate retained for shared-core model gate,not default. MTP optimization paused.",
+  "latest_completed_block": "R780full2K..256K original-model ABBA,all8commands/reviews,147hashes,exact CPUreplay/publication and two external scans pass. PP+0.466166%,both orders and existing early/late envelopes positive;retain for normal delivery. All losses/unfavorable profiles remain.",
+  "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
-    "label": "lie-attention-uniform-keys-model-build-20261106-r779",
-    "state": "closed_failed_frozen_review_post_release_artifacts_qualified",
-    "plan_sha256": "31ee7419f230bb538b44fd32c351710844a3dd4f76de983dd65e35571dc7026a",
-    "strong_sha256": "ab716e5b9d1d072fa3287f54aa7e9897f170648fa04acb47508c6d20f5712b22",
-    "release_sha256": "13a202988a5d75fe0b995c1d1f32ba822af699cfa47ce30609e3bdf3f0398836",
-    "released_at": "2026-11-06T01:03:37.695485+00:00",
-    "actual_build_exit_code": 0,
-    "actual_frozen_review_exit_code": 1,
-    "artifact_hashes_verified": 820,
+    "label": "lie-q2-attention-uniform-keys-model256k-20261106-r780",
+    "state": "closed_passed_model_comparison_positive_retained",
+    "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
+    "strong_sha256": "cb0f4c41344e9637a22e5beb510b04393a4c83958a64e3f88bfdacf45df5b872",
+    "release_sha256": "e5de2c7c45226837ba2ebf3fccff11829264c4145fb1a65acb83f8eba3f74c79",
+    "released_at": "2026-11-06T02:51:25.772294+00:00",
+    "actual_workload_exit_code": 0,
+    "actual_frozen_review_exit_code": 0,
+    "artifact_hashes_verified": 147,
     "external_retirement_passed": true,
-    "post_release_static_review_passed": true,
-    "original_failed_review_preserved": true,
+    "exact_CPU_replay_passed": true,
+    "independent_publication_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Finish admitted candidate-b/control-b,then existing CPU observer collects,replays,qualifies and publishes full128-context integer-time results before another kernel axis or normal promotion.",
+  "owned_gpu_work_remaining": false,
+  "next": "Deliver exact qualified R777uniform-key image through shared C17 automatic normal-prefill policy;qualify normal artifact/default launch before selection. Preserve native AR/MTP/tails/wide-mask fallback;no fitted cutoff or gain floor.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -52,7 +52,7 @@
   },
   "latest_remote_window": {
     "label": "lie-q2-attention-uniform-keys-model256k-20261106-r780",
-    "state": "admitted_model_comparison_running",
+    "state": "closed_released_externally_verified",
     "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
     "admission": {
       "at": "2026-11-06T01:17:29.163262+00:00",
@@ -65,8 +65,10 @@
       "supervisor_pid": 273945,
       "supervisor_start_ticks": 132901109
     },
-    "last_saved_observation": "2026-11-06T02:37:31.320435+00:00",
-    "owned_GPU_work_remaining": true,
+    "released_at": "2026-11-06T02:51:25.772294+00:00",
+    "strong_sha256": "cb0f4c41344e9637a22e5beb510b04393a4c83958a64e3f88bfdacf45df5b872",
+    "release_sha256": "e5de2c7c45226837ba2ebf3fccff11829264c4145fb1a65acb83f8eba3f74c79",
+    "owned_GPU_work_remaining": false,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -37552,5 +37554,44 @@
     "HC_share_percent": 19.018758516938565,
     "new_model_throughput_measured": false,
     "new_GPU_work": false
+  },
+  "latest_completed_model_comparison": {
+    "experiment": "R780",
+    "source": "r780-attention-uniform-keys-model256k/result.json",
+    "source_sha256": "0eca07e05347d07d6cc04fc5684059b54a1d05f4b655ee0e2f28a81f0c5dd29f",
+    "aggregate": {
+      "PP": {
+        "control_tps": 1391.0301524173476,
+        "candidate_tps": 1397.5146564644006,
+        "delta_percent": 0.466165599342629,
+        "control_ns": 376906279917,
+        "candidate_ns": 375157425058,
+        "tokens_per_arm": 524288
+      },
+      "AR": {
+        "control_tps": 26.61774175160956,
+        "candidate_tps": 26.622335740667914,
+        "delta_percent": 0.017259124012942353,
+        "control_ns": 1231058603911,
+        "candidate_ns": 1230846170644,
+        "tokens_per_arm": 32768
+      }
+    },
+    "order_pair_delta_percent": {
+      "PP": {
+        "a": 0.8778808830602994,
+        "b": 0.054633326879926405
+      },
+      "AR": {
+        "a": 0.023973524955535,
+        "b": 0.010544786140854072
+      }
+    },
+    "private_same_binary_OFF_ON": true,
+    "normal_artifact_promoted": false,
+    "all128_contexts_verified": true,
+    "all768_samples_retained": true,
+    "minimum_gain_threshold": null,
+    "context_fit": false
   }
 }

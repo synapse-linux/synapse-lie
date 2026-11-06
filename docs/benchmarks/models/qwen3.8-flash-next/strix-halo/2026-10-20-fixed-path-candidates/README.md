@@ -1,9 +1,12 @@
 [Current test status](LATEST-EXPERIMENT-TESTS.md): R779 shared-core integration
 passes 19 actual CTests and independent saved-artifact review. The original
-failed frozen review remains retained. [R780](ATTENTION-UNIFORM-KEYS-MODEL-R780.md)
-is now admitted for canonical original-Q2 C1 AR PP2048/chunk2048/TG128 through
-256K; its final PP/TG comparison is pending. Normal R757 remains selected and
-[R758](Q8-CU-NORMAL-MODEL256K-R758.md) is the latest completed model curve.
+failed frozen review remains retained. [R780](ATTENTION-UNIFORM-KEYS-MODEL256K-R780.md)
+completes canonical original-Q2 C1 AR PP2048/chunk2048/TG128 through256K:
+8commands/review,147hashes,exact replay/publication and retirement pass.
+PP+0.466166%,both orders positive;retain for normal delivery. All local losses
+remain in the [existing-envelope decision](ATTENTION-UNIFORM-KEYS-MODEL256K-R780-POST-REVIEW.md).
+Normal R757 remains selected;[R758](Q8-CU-NORMAL-MODEL256K-R758.md) is its last
+qualified normal-artifact curve. No new normal promotion or MTPoptimization.
 Statements below are historical at their recorded publication time.
 
 [Earlier original-model Q8 CU-mode result through256K](Q8-CU-MODE-MODEL256K-R746.md):

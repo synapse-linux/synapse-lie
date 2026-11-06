@@ -77,3 +77,9 @@ Evidence:
 The inspector is `inspect-closed-decode.py`; it reuses the retained R606
 family rules and verified R727 role aliases. Current normal R757 selection,
 MTP pause and the open 2300 PP / 37 AR objective are unchanged.
+
+After R780 closes, `closed-decode-final-reconciliation.json` checks both
+original reviews and complete trace hashes against the final strong inventory,
+reproduces both decode maps from the collected CSV files, and verifies all
+family integer sums. This separate CPU reconciliation exits 0, peak 63.625 C;
+it starts no new GPU or model work.

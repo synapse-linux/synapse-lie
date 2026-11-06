@@ -35,6 +35,7 @@ for path in sorted(H.rglob('*')):
         continue
     raw_sample = path.name in {'tokens.json', 'reference-frontiers.json', 'independent-review.json'}
     raw_sample |= path.name.endswith('-case-review.json')
+    raw_sample |= path.name.endswith('.observations.json')
     raw_sample |= path.suffix == '.jsonl' and path.name != 'keeper-progress.jsonl' and 'temperatures' not in path.name
     raw_sample |= any(part.endswith('-profile') for part in rel.parts)
     if raw_sample or path.suffix in binary_suffixes or path.stat().st_size > 4 * 1024**2:

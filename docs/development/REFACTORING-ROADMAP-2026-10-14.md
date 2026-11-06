@@ -7479,10 +7479,15 @@ target remain open. Earlier live/pending notes above are historical.
   C17 ordinary-prefill boundary,with bench/server/captured parity. All19CTests
   and three links pass. Failed frozen review1 is retained;separate saved
   820-artifact audit passes without rebuilding. No default promotion.
-- [ ] Then one canonical original-Q2 C1AR PP2048/chunk2048/TG128 ABBA through
+- [x] R780canonical original-Q2 C1AR PP2048/chunk2048/TG128 ABBA through
   256K,full outputs/actual dispatch/cache protocol/gap ledger and qualification.
-  R780seven of eight commands pass at02:37:31UTC;control-b/final gate pending.
-  This precedes another kernel axis. P01/P05/E/F and2300PP/37AR stay open.
+  All8commands/reviews,147hashes,768fullstreams,exact replay/publication and
+  two retirement scans pass. PP+0.466166%,both orders and existing early/late
+  envelopes positive. Preserve all local losses and unfavorable profiles.
+- [ ] Deliver the qualified uniform-integer image as automatic shared-core
+  normal prefill default,then qualify actual artifact/default dispatch.
+  Native AR/MTP/tails/mask fallbacks stay;no new cutoff or gain floor.
+  NormalR757stays selected until this gate. P01/P05/E/F and2300PP/37AR open.
 - [x] Read-only current decode intake:both closed R780diagnostics,all36names,
   integer duration closure/nine corruptions refused. Q8/small-dense50.5566%,
   HC19.0188%;not new ARt/s,bandwidth evidence or a new kernel variant.

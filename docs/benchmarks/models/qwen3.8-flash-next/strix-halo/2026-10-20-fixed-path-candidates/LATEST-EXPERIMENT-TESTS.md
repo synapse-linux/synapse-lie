@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R780 full256K model comparison closed and positive
+
+All8commands/preflights/reviews,147hashes,exact CPUreplay,independent
+publication and two external retirement scans pass. All768full output
+streams agree with the fixed reference;all128contexts and signed samples stay.
+PP1391.030to1397.515tok/s,+0.466166%,AB+0.877881%/BA+0.054633%.
+AR26.61774to26.62234 is unchanged-dispatch guard,not a decode-kernel gain.
+Existing active early/late PP envelopes also improve in both orders. Retain
+the small positive for automatic normal delivery;normalR757remains selected.
+2K/8K losses and unfavorable diagnostic profiles remain visible. No fitted
+cutoff,gain floor,precision change or MTPoptimization. Broader target open.
+[All128contexts](ATTENTION-UNIFORM-KEYS-MODEL256K-R780.md),
+[existing-envelope decision](ATTENTION-UNIFORM-KEYS-MODEL256K-R780-POST-REVIEW.md).
+
+Earlier checkpoint entries below retain their original status at publication.
+
 ## 2026-11-06 — R779 integration tested; R780 model comparison started
 
 R780candidate-b now also passes model and independent case review0;seven of
