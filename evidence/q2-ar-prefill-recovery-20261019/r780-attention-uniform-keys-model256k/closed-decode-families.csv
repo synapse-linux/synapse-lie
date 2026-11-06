@@ -1,0 +1,25 @@
+arm,family,kernel_ns,calls,ms_per_diagnostic_step,share_percent
+control,Q8 and small dense projection,18840892,303,18.840892,50.556622453719804
+control,HC projection and mixing,7087704,290,7.087704,19.018758516938565
+control,routed experts and preparation,4818997,96,4.818997,12.931033835054539
+control,attention and indexer,4067258,96,4.067258,10.913858384617432
+control,GDN and PLE recurrent state,1260611,149,1.260611,3.382654833327752
+control,Q8 activation quantization,450551,314,0.450551,1.2089839909461777
+control,expert router,287915,48,0.287915,0.7725754148881453
+control,expert counts and combine,174755,48,0.174755,0.46892803997283167
+control,activation and casts,138076,109,0.138076,0.3705056109827399
+control,normalization,125835,18,0.125835,0.33765877891895096
+control,embedding,7199,1,0.007199,0.019317404135872594
+control,runtime buffer operations,7119,1,0.007119,0.01910273649719086
+candidate,Q8 and small dense projection,18917879,303,18.917879,50.64140976007388
+candidate,HC projection and mixing,7066983,290,7.066983,18.917658891383976
+candidate,routed experts and preparation,4813684,96,4.813684,12.88578618668147
+candidate,attention and indexer,4062818,96,4.062818,10.875787455803255
+candidate,GDN and PLE recurrent state,1313411,149,1.313411,3.515879588530426
+candidate,Q8 activation quantization,460063,314,0.460063,1.2315460363420692
+candidate,expert router,286236,48,0.286236,0.7662272585676495
+candidate,expert counts and combine,149553,48,0.149553,0.40033952822345087
+candidate,activation and casts,141278,109,0.141278,0.37818811971911426
+candidate,normalization,128916,18,0.128916,0.3450961907849016
+candidate,runtime buffer operations,7960,1,0.00796,0.02130818268211717
+candidate,embedding,7760,1,0.00776,0.020772801207692114

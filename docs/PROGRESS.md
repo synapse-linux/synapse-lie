@@ -1,5 +1,18 @@
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
+At02:37:31UTC,candidate-b also completes all128frontiers with model and
+independent review0. Seven of eight admitted commands pass;the same keeper
+is in the last control-b. Final ABBA/replay/publication/release remain pending.
+
+Separate read-only analysis of both closed diagnostic decode steps classifies
+all36names with zero unknown duration. Selected-control kernel shares are
+Q8/small-dense50.5566%,HC19.0188%,routed12.9310%,attention10.9139%.
+Integer sums and nine accounting-defect refusals pass;these instrumented
+one-step costs are not new ARt/s or a measured bandwidth ceiling. The initial
+CSV size-cap refusal is preserved,corrected CPU-only reader passes,peak54.25C.
+No new kernel axis or GPU window while the R780 model gate remains active.
+[Current decode costs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-DECODE-COSTS-R780.md).
+
 The first measured A-pair now passes model and independent case review0 in
 both arms. Read-only inspection verifies256full128-ID streams against the
 fixed reference,OFF/ON commands,loaded images and storage metadata. One SSH

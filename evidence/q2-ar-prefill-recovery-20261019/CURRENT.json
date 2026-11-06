@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R780 profiles,both full warmups and first measured A-pair pass model/case review0. First-pair read-only inspection verifies256full128-ID streams/geometry/images;SSHtimeout255preserved,readonly retry0,noGPUrestart. candidate-b running;fullABBApending.",
+  "latest_completed_block": "R780 profiles,both warmups and three measured arms pass model/case review0. Seven of eight commands complete;control-b active. Closed diagnostic decode intake accounts for all36names,Q8/small-dense50.5566%,HC19.0188%;no new model rates.",
   "selected": "NormalR757selected afterR758full256K qualification,R718control retained. R777mixed operator candidate retained for shared-core model gate,not default. MTP optimization paused.",
   "latest_release": {
     "label": "lie-attention-uniform-keys-model-build-20261106-r779",
@@ -65,7 +65,7 @@
       "supervisor_pid": 273945,
       "supervisor_start_ticks": 132901109
     },
-    "last_saved_observation": "2026-11-06T02:25:46.651795+00:00",
+    "last_saved_observation": "2026-11-06T02:37:31.320435+00:00",
     "owned_GPU_work_remaining": true,
     "future_grant": false
   },
@@ -37541,5 +37541,16 @@
     "first_measured_pair_all_output_IDs_match": true,
     "readonly_SSH_timeout_preserved": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-pair-readonly-transport-timeout",
     "GPU_restarted": false
+  },
+  "current_decode_attribution": {
+    "source": "r780-attention-uniform-keys-model256k/closed-decode-attribution.json",
+    "sha256": "71f49e141c5f032b58dc2ac2ff83e4dc3c45ad35339dfc57ba049eb18e5a9dbc",
+    "diagnostic_steps_per_arm": 1,
+    "kernel_names_per_arm": 36,
+    "unknown_duration_ns": 0,
+    "Q8_small_dense_share_percent": 50.556622453719804,
+    "HC_share_percent": 19.018758516938565,
+    "new_model_throughput_measured": false,
+    "new_GPU_work": false
   }
 }

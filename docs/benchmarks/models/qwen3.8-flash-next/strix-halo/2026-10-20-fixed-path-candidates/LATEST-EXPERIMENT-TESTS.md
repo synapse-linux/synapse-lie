@@ -3,6 +3,15 @@
 
 ## 2026-11-06 — R779 integration tested; R780 model comparison started
 
+R780candidate-b now also passes model and independent case review0;seven of
+eight commands are complete at02:37:31UTC. Final control-b is active. The
+whole-curve throughput comparison and final closure remain pending.
+
+[Current decode intake](CURRENT-DECODE-COSTS-R780.md) reuses both closed
+diagnostic profiles:all36names accounted,Q8/small-dense50.5566%,HC19.0188%.
+Nine accounting-defect controls pass. These are instrumented one-step costs,
+not a new modelt/s measurement or a new GPU window;the CSV cap refusal remains.
+
 The latest integration has **19/19 actual CTests**, normal and sanitizer entry
 tests, three linked clients and a successful independent saved-artifact audit.
 The original frozen review still records exit 1 (`KeyError('commands')`);

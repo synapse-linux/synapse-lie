@@ -7475,10 +7475,16 @@ target remain open. Earlier live/pending notes above are historical.
   saved CPUreplay/twoexternal scans. Publish all eight cells and both orders.
 - [x] Retain mixed small positives without a gain floor or fitted cutoff:
  128K real-0.567565%,identical+0.593717%;256K identical-0.282441%.
-- [ ] Next:connect the exact qualified object through the existing shared C17
-  ordinary-prefill boundary,with bench/server/captured parity. No default yet.
+- [x] R778/R779connect the exact qualified object through the existing shared
+  C17 ordinary-prefill boundary,with bench/server/captured parity. All19CTests
+  and three links pass. Failed frozen review1 is retained;separate saved
+  820-artifact audit passes without rebuilding. No default promotion.
 - [ ] Then one canonical original-Q2 C1AR PP2048/chunk2048/TG128 ABBA through
   256K,full outputs/actual dispatch/cache protocol/gap ledger and qualification.
+  R780seven of eight commands pass at02:37:31UTC;control-b/final gate pending.
   This precedes another kernel axis. P01/P05/E/F and2300PP/37AR stay open.
+- [x] Read-only current decode intake:both closed R780diagnostics,all36names,
+  integer duration closure/nine corruptions refused. Q8/small-dense50.5566%,
+  HC19.0188%;not new ARt/s,bandwidth evidence or a new kernel variant.
 
 [Tests and every measured cell](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md).

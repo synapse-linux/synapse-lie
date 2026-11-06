@@ -50,7 +50,7 @@ for path in sorted(H.rglob('*')):
     check = subprocess.run(['git', 'diff', '--no-index', '--check', '/dev/null', str(path)],
         cwd=R, capture_output=True)
     assert not check.stderr
-    if check.stdout:
+    if check.stdout or (path.suffix == '.json' and not raw):
         target = path.with_name(path.name + '.raw.json')
         envelope = dict(schema='lie.frozen-text.v1', original_path=str(path.relative_to(R)),
             sha256=sha(path), utf8=text, unchanged_frozen_source=True)

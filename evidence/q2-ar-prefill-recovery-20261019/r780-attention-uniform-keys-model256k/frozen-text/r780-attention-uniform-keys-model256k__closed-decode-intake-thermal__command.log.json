@@ -1,0 +1,7 @@
+{
+  "schema": "lie.frozen-text.v1",
+  "original_path": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-decode-intake-thermal/command.log",
+  "sha256": "3eaff34a43de5caa8c0429cc9c91da57c0ed19189cc4de0836aeaadfb0d8745b",
+  "utf8": "Traceback (most recent call last):\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/inspect-closed-decode.py\", line 179, in <module>\n    main()\n    ~~~~^^\n  File \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/inspect-closed-decode.py\", line 109, in main\n    assert child.returncode == 0, child.stderr.decode(errors='replace')\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Traceback (most recent call last):\n  File \"<stdin>\", line 19, in <module>\nAssertionError\n\n",
+  "unchanged_frozen_source": true
+}
