@@ -1,0 +1,165 @@
+{
+  "passed": true,
+  "selected": "R757",
+  "selected_executable_sha256": "be8402bb348ce016494a765a4c3269476310a727d9c663e1fe8a3e68eb4e6896",
+  "selected_fatbin_sha256": "17defab8f5db6d342d1dfcd5ee4c484b192205b75b117f42f23265b5680d80ea",
+  "selected_build_receipt_sha256": "f7f67503273f8a7f4855a4023865f5f47865edde428bbcf3f627ca22f1c6a759",
+  "native_control_archive_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model/libgufo_qwen38_flash_next.a",
+  "native_control_archive_sha256": "05af46b251f86e4590f77205c4a3b2a376bd6493493755e248ef96d9595a39aa",
+  "native_control_member": "vector.hip.o",
+  "native_control_member_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+  "native_control_member_bytes": 1507528,
+  "all_three_selected_frontends_same_image": true,
+  "module_kernel_count": 96,
+  "only_inspected_existing_artifacts": true,
+  "complete_image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+  "image_inside_exact_selected_fatbin": [
+    {
+      "index": 2,
+      "offset": 2662400,
+      "size": 1245528
+    }
+  ],
+  "native_symbol": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+  "demangled_symbol": "void lie::qwen_hip::vector::mul_mat_vec_q8<1, false, 1, false, false, true, 1, false>(void const*, void const*, lie::hip_formats::block_q8_1 const*, float*, unsigned int, unsigned int, unsigned int, unsigned int)",
+  "native_metadata": {
+    "fields": {
+      ".group_segment_fixed_size": 0,
+      ".kernarg_segment_align": 8,
+      ".kernarg_segment_size": 48,
+      ".max_flat_workgroup_size": 32,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 12,
+      ".sgpr_spill_count": 0,
+      ".uniform_work_group_size": 1,
+      ".vgpr_count": 14,
+      ".vgpr_spill_count": 0,
+      ".wavefront_size": 32,
+      ".workgroup_processor_mode": 1,
+      ".uses_dynamic_stack": false,
+      ".symbol": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj.kd"
+    },
+    "explicit_arguments": 8,
+    "arguments": [
+      {
+        "offset": 0,
+        "size": 8,
+        "value_kind": "global_buffer"
+      },
+      {
+        "offset": 8,
+        "size": 8,
+        "value_kind": "global_buffer"
+      },
+      {
+        "offset": 16,
+        "size": 8,
+        "value_kind": "global_buffer"
+      },
+      {
+        "offset": 24,
+        "size": 8,
+        "value_kind": "global_buffer"
+      },
+      {
+        "offset": 32,
+        "size": 4,
+        "value_kind": "by_value"
+      },
+      {
+        "offset": 36,
+        "size": 4,
+        "value_kind": "by_value"
+      },
+      {
+        "offset": 40,
+        "size": 4,
+        "value_kind": "by_value"
+      },
+      {
+        "offset": 44,
+        "size": 4,
+        "value_kind": "by_value"
+      }
+    ]
+  },
+  "ISA": {
+    "symbol": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj",
+    "address": 274944,
+    "byte_size": 464,
+    "code_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+    "instruction_packets": 82,
+    "instructions": {
+      "v_lshrrev_b32_e32": 1,
+      "v_mov_b32_e32": 4,
+      "s_clause": 2,
+      "s_load_b32": 1,
+      "s_load_b64": 3,
+      "s_waitcnt": 5,
+      "s_lshr_b32": 1,
+      "s_mov_b32": 5,
+      "v_cmpx_gt_u32_e64": 1,
+      "s_cbranch_execz": 2,
+      "v_mad_u64_u32": 2,
+      "v_and_b32_e32": 1,
+      "s_delay_alu": 11,
+      "v_dual_mov_b32": 1,
+      "v_mad_i64_i32": 1,
+      "s_set_inst_prefetch_distance": 2,
+      "s_nop": 1,
+      "v_add_co_u32": 4,
+      "v_add_co_ci_u32_e64": 4,
+      "global_load_b64": 2,
+      "global_load_d16_b16": 1,
+      "global_load_b32": 1,
+      "v_add_nc_u32_e32": 1,
+      "v_cmp_le_u32_e32": 1,
+      "s_or_b32": 3,
+      "v_dot4_i32_i8": 2,
+      "v_cvt_f32_f16_e32": 1,
+      "v_cvt_f32_i32_e32": 1,
+      "v_mul_f32_e32": 1,
+      "v_fma_mix_f32": 1,
+      "s_and_not1_b32": 1,
+      "s_cbranch_execnz": 1,
+      "v_permlanex16_b32": 1,
+      "v_add_f32_e32": 2,
+      "v_add_f32_dpp": 3,
+      "v_mov_b32_dpp": 1,
+      "v_cmpx_eq_u32_e32": 1,
+      "s_lshl_b64": 1,
+      "s_add_u32": 1,
+      "s_addc_u32": 1,
+      "global_store_b32": 1,
+      "s_endpgm": 1
+    },
+    "excluded_padding_packets": 0,
+    "excluded_padding": {},
+    "full_function_byte_coverage": true,
+    "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+  },
+  "both_current_closed_profile_symbol_counts": 122,
+  "source_matches_selected_native": true,
+  "actual_loaded_vector_module_capture_claimed": false,
+  "static_source_and_unique_embedded_image_link_to_trace": true,
+  "negative_controls": [
+    "missing_metadata",
+    "wrong_symbol",
+    "missing_WGP",
+    "wrong_mode",
+    "boolean_mode",
+    "wrong_argument",
+    "wrong_size",
+    "wrong_function",
+    "changed_code_byte",
+    "missing_instruction"
+  ],
+  "GPU_used": false,
+  "new_build": false,
+  "model_read": false,
+  "new_performance_measured": false,
+  "physical_bandwidth_or_occupancy_measured": false,
+  "candidate_GPU_compile_verified": false,
+  "selected_artifact_changed": false,
+  "future_grant": false
+}

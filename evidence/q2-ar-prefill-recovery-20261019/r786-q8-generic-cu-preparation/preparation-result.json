@@ -24,5 +24,30 @@
   "normal_default_changed": false,
   "prior_composition_failure": "composition-test-thermal: repeated diagnostic preprocessor marker; retained exit1, unique function-boundary anchor corrected",
   "private_component_GPU_gate": "Deferred behind current R785 and owner-requested Mini; requires its own frozen scope",
-  "future_grant": false
+  "future_grant": false,
+  "selected_native_ISA_audit": {
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/selected-generic-ISA-audit.json",
+    "sha256": "19d2b71887335762e89f4cdb4c31c94ac47fa8b2268d93fd6b4e81d481d850ed",
+    "native_function_bytes": 464,
+    "native_function_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+    "native_resources": {
+      ".group_segment_fixed_size": 0,
+      ".kernarg_segment_align": 8,
+      ".kernarg_segment_size": 48,
+      ".max_flat_workgroup_size": 32,
+      ".private_segment_fixed_size": 0,
+      ".sgpr_count": 12,
+      ".sgpr_spill_count": 0,
+      ".uniform_work_group_size": 1,
+      ".vgpr_count": 14,
+      ".vgpr_spill_count": 0,
+      ".wavefront_size": 32,
+      ".workgroup_processor_mode": 1,
+      ".uses_dynamic_stack": false,
+      ".symbol": "_ZN3lie8qwen_hip6vectorL14mul_mat_vec_q8ILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj.kd"
+    },
+    "all_three_selected_frontends_same_image": true,
+    "actual_native_control_member_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+    "candidate_GPU_compile_still_open": true
+  }
 }

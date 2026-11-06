@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Exclusive CPU helper creation refused because the prepared helper already existed; no overwrite or new source file",
+  "existing_reader_sha256": "50c878639675c48beca2155d5b8fdfea38df16fcbf43c3736d58084842b44a55",
+  "existing_unchanged_reader_subsequently_exited": 0,
+  "GPU_work_started_or_restarted": false
+}

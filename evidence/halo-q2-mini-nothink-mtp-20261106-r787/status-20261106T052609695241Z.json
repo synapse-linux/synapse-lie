@@ -1,0 +1,34 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"observed_at\": \"2026-11-06T05:26:09.687989+00:00\", \"label\": \"halo-q2-mini-nothink-mtp-20261106-r787\", \"registry_tail\": {\"at\": \"2026-11-06T04:15:05.416815+00:00\", \"boot_id\": \"eb0ad9dd-3e32-48aa-9916-c7e71fc3a597\", \"event\": \"window_admit\", \"future_grant\": false, \"label\": \"lie-q2-attention-uniform-keys-normal-model256k-20261106-r785\", \"owner\": \"synapse-lie-root\", \"receipt\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/admission.json\", \"receipt_sha256\": \"77d1c101589bfdf996ee037b19c4159b024b7a6aad2fe4e117904f104ed3ff88\"}, \"stage_present\": false, \"new_GPU_work\": false, \"new_task\": false, \"restart_attempted\": false, \"state\": \"NOT_STAGED_WAITING_FOR_PREDECESSOR\", \"current_owner_live\": {\"pid\": 278480, \"state\": \"S\", \"parent\": 278477, \"group\": 278477, \"start_ticks\": 133965570}}\n",
+  "stderr": "",
+  "read_only": true,
+  "new_GPU_work": false,
+  "source_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "observed": {
+    "observed_at": "2026-11-06T05:26:09.687989+00:00",
+    "label": "halo-q2-mini-nothink-mtp-20261106-r787",
+    "registry_tail": {
+      "at": "2026-11-06T04:15:05.416815+00:00",
+      "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+      "event": "window_admit",
+      "future_grant": false,
+      "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-attention-uniform-keys-normal-model256k-20261106-r785/admission.json",
+      "receipt_sha256": "77d1c101589bfdf996ee037b19c4159b024b7a6aad2fe4e117904f104ed3ff88"
+    },
+    "stage_present": false,
+    "new_GPU_work": false,
+    "new_task": false,
+    "restart_attempted": false,
+    "state": "NOT_STAGED_WAITING_FOR_PREDECESSOR",
+    "current_owner_live": {
+      "pid": 278480,
+      "state": "S",
+      "parent": 278477,
+      "group": 278477,
+      "start_ticks": 133965570
+    }
+  }
+}

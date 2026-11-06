@@ -38700,3 +38700,28 @@ new live admission. R785 first measured control-a closes review0; candidate-a
 is active at160K at the retained observation. No overlapping GPU test, early
 normal promotion or future grant. Further GPU optimization deferred behind
 this requested Mini window. Evidence `evidence/halo-q2-mini-nothink-mtp-20261106-r787/`.
+
+
+R786 selected generic-Q8 native ISA now closes read-only: full464bytes/
+82static packets,14VGPR/12SGPR,48byte/eight-argument ABI,wave32,zeroLDS/
+scratch/spills/barriers. WGPmode1 confirms the proposed CU axis differs from
+this leaf; actual candidate remains uncompiled/unmeasured. Whole selected
+fatbin/39images,three normal frontends and retained `vector.hip.o` control
+member bind exactly; all96native kernel metadata records preserved. Both
+closed current profiles select this symbol122times. Ten malformed metadata/
+code-byte/coverage controls refuse; no new GPU/model/build/timing or bandwidth
+ceiling claim. The lower-register result is not an acceleration prediction.
+
+R787 read-only status at2026-11-06T05:26:09UTC confirms no Mini stage yet and
+R785keeper278480/start133965570still actually live. The queued CPU observer
+continues waiting on its verified full closure, with no overlapping GPU run.
+
+
+R785 first measured A-pair is independently inspected after both actual model/
+case reviews close0: all256complete128-ID streams at128physical frontiers
+match the frozen reference; normal commands,loaded target images and storage
+bindings verify. Local CPU-only inspector exits0,peak51.875C. An attempted
+exclusive helper creation finds the already-prepared file and refuses1;
+no overwrite occurs,then the existing unchanged helper passes. No new GPU
+work,partial throughput publication or complete ABBA/quality claim. Reverse
+candidate-b is active at148K on the same keeper; R787 remains queued.

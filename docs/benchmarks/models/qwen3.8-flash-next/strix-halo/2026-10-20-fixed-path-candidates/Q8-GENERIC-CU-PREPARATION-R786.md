@@ -78,3 +78,42 @@ The owner-requested Terminal Bench Mini nothink+MTP window takes priority
 after current R785 closes; this preparation grants no later GPU window.
 Normal R757 remains selected, MTP optimization paused, 2300 PP/37 AR open.
 Evidence: `evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/`.
+
+
+## Selected native machine-code baseline, read-only CPU audit
+
+The exact selected R757 captured binary and all39embedded images are verified
+against its strong-bound build receipt. Reuse an existing identical full
+vector image instead of extracting another module copy. Its complete bytes
+also match the sole code object inside the original selected archive member
+`vector.hip.o`; the member SHA is retained for later control import without
+recompilation. Bench/server/captured use the same exact fatbin. All96native
+kernel metadata records remain; the selected generic symbol occurs uniquely
+and matches the actual122calls in both current closed profiles.
+
+| Actual selected generic kernel property | Value |
+|---|---:|
+| Whole function, byte-checked | 464 bytes / 82 static instruction packets |
+| VGPR / SGPR | 14 / 12 |
+| LDS / scratch / spills | 0 / 0 / 0 |
+| Explicit device arguments / kernarg bytes | 8 / 48 |
+| Wave / maximum workgroup | 32 / 32 |
+| WGP mode descriptor | 1 |
+| CTA barriers / DS operations | 0 / 0 |
+
+Full function hash`228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96`;
+whole native module hash`c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e`.
+The inventory includes the full loop and return, not just a prefix or first
+end instruction. Two integer dot4 packets, one F32 multiply and one mixed
+F32 FMA packet implement its original quantized scale/accumulator path.
+Five static load/dependency wait packets remain; these are distinct from
+block barriers and cannot be removed without preserving the actual data
+dependencies. Static packet counts are not dynamic executions or timings.
+
+Ten wrong metadata/symbol/argument/mode/code-byte/coverage controls fail.
+This audit performs no GPU API, model payload read, compilation or new timing.
+The unique embedded image plus matching trace symbol is the stated binding;
+a new live capture of the vector module is not claimed. CU candidate emitted
+bytes/resources/numerics/performance remain unverified. The native WGP flag
+confirms the proposed compiler-mode axis is distinct; low native registers
+and absent barriers alone predict neither a CU gain nor a hardware ceiling.
