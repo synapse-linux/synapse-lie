@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R787: owner-requested original Mini, nothink and embedded MTP
 
+Current checkpoint: **admitted and first original task running** at
+2026-11-06T05:59:48UTC. Plan SHA256
+`77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d`;
+admission05:59:02UTC, keeper280205/start134591243,
+server280210/start134591261. Original doctor exits0 and runner-01 starts
+`break-filter-js-from-html`. No scored task result exists at this checkpoint.
+
+The actual model admission probe produced84drafted/82accepted MTP tokens,
+110output tokens and zero reasoning tokens; backend MTP and thinking-off
+response are verified. These probe counts are not a task score or benchmark.
+
+The original queued handover stopped before stage on R785's final review1.
+All eight R785 model/per-case reviews exited0; the final reviewer contains
+contradictory False/True normal-artifact assertions. Preserve that failure,
+strong/release passed=false and driver1. Collection verifies148artifacts and
+the independent external checker passes two empty owned process/group/KFD
+scans with unchanged boot/modelstat and exact registry receipts. The separate
+`freeze-released-predecessor.py` checks that recorded failure, all eight
+successful commands, retirement and seven invalid-retirement refusals, then
+reuses the original freezer's unchanged fresh live checks and exclusive plan
+creation. It changes no server, task, harness or keeper input. Selected R757
+is already qualified; no R784 promotion or successful R785 replay is claimed.
+The historical preparation checkpoints below remain as originally recorded.
+
 Prepared from the current selected **normal R757 server**, SHA256
 `de71fc030a77f3edbe5c1b982e2a388d51334c6ae541005683c9d38bf7d117d3`.
 The original Mini pin07034484346dc724d0e2c47c821fd196add1d6fb is reused:

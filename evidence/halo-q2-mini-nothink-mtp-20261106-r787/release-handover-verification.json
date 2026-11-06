@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "readiness_kind": "verified_retirement_not_performance_acceptance",
+  "predecessor_review_passed": false,
+  "predecessor_failure_preserved": true,
+  "prior_plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+  "strong_sha256": "56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f",
+  "release_sha256": "29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738",
+  "artifact_hashes_verified": 148,
+  "external_two_scans_passed": true,
+  "original_model_commands": [
+    {
+      "name": "0-profile-control-262144",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    },
+    {
+      "name": "1-profile-candidate-262144",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    },
+    {
+      "name": "2-control-warmup",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    },
+    {
+      "name": "3-candidate-warmup",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    },
+    {
+      "name": "4-control-a",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    },
+    {
+      "name": "5-candidate-a",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    },
+    {
+      "name": "6-candidate-b",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    },
+    {
+      "name": "7-control-b",
+      "actual_exit_code": 0,
+      "case_review_passed": true
+    }
+  ],
+  "refusal_controls": [
+    "unverified_release",
+    "missing_inventory",
+    "failed_external",
+    "changed_model",
+    "observer_failure",
+    "different_failure",
+    "wrong_release"
+  ],
+  "selected_server": "R757 already qualified; no R784 promotion",
+  "GPU_used": false,
+  "future_grant": false,
+  "source_sha256": "064ac24bfc6bf92309f40ba73fc4d1f6b38bc38aaabffb8de09fff628bdd6a7e"
+}

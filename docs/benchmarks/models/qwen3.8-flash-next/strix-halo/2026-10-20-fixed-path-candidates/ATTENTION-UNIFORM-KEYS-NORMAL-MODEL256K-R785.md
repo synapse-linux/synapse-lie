@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R785: automatic-normal attention model comparison admitted
 
+Terminal update: all eight model commands and their independent per-case
+reviews exit0. The original final reviewer exits1 at line118: it requires
+`candidate_is_normal_default` False and later True in the same unconditional
+function. Original review failure, driver1 and failed performance-acceptance
+receipts remain preserved; no normal candidate is selected. Corrected CPU
+analysis of saved results is pending, without a GPU rerun.
+
+All148collected artifact hashes verify. Strong SHA256
+`56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f`;
+release SHA256
+`29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738`
+at2026-11-06T05:48:32.703381UTC. Independent external checker passes two
+empty owned PID/start/group scans, KFDempty, unchanged boot/modelstat and
+exact registry/receipt links. Its safety verdict is separate from the failed
+final performance reviewer. No R785 workload remains. The selected R757
+server is subsequently used for owner-requested original Mini nothink+MTP
+R787; this does not promote R784 or relabel R785 pass. Earlier live entries
+below are historical checkpoints.
+
 R784 now qualifies the actual normal-source HIP artifact and three frontend
 links with18 CTests, exact function/resource bytes and every unrelated image
 preserved. This scope measures that artifact through the real normal shared

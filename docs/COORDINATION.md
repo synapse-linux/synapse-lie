@@ -1,3 +1,32 @@
+## 2026-11-06 — R787 original Mini nothink+MTP START; R785 failed review retained
+
+R785 releases at05:48:32.703381UTC: all eight model/per-case commands0,
+original final review1/driver1 on contradictory normal-artifact metadata.
+Strong `56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f`;
+release `29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738`.
+Both receipts retain passed=false. Collection148hashes and independent
+external safety checker0: two empty owned PID/start/group/KFD scans,
+unchanged boot/modelstat, exact registry receipts. No R785 workload remains.
+
+Original queued Mini handover stops before stage on that review failure.
+Separate retirement-only verification with seven refusal controls reuses
+the unchanged freezer live checks and selects already-qualified R757, with
+no R784 promotion. New frozen Mini plan
+`77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d`,
+label `halo-q2-mini-nothink-mtp-20261106-r787`, admits05:59:02.735600UTC;
+keeper280205/start134591243, server280210/start134591261.
+Both masked preflights0; actual model probe verifies MTP84drafts/82accepted
+and zero reasoning tokens; original Mini doctor0, first task active.
+
+Only the requested original Core-19 C1/one-attempt suite is admitted:
+thinkingOFF, embeddedMTPON, context256K/Yarn2/chunk2048/RAMauto/liveKV,
+original task/Harbor/verifier sources unchanged. Whole218700s,
+agent10800s/task, CPU100C. Owner-waived leases=[]/ports=[] remain; actual
+HTTP binds still reject occupied listeners. Keeper owns bounded process/
+group/container retirement, review/strong closure/release and two external
+scans. No second GPU window, foreign cleanup, build/install/tuning/model
+payload hash/conversion/deployment/merge or future grant.
+
 ## 2026-11-05 — R758 model and R764 HC FINE, externally retired
 
 R758 normal original-Q2C1AR full256K scope plan

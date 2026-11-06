@@ -1,3 +1,25 @@
+## 2026-11-06 — original Mini nothink+MTP R787 admitted, first task active
+
+Owner-requested original Core-19 starts on .157 with selected normal R757,
+`--thinking off --mtp`, unchanged Qwen Q2 embedded predictor, context256K/
+Yarn2, chunk2048, C1, RAMauto/liveKV and one attempt per task. Original Mini
+and Harbor/task/verifier sources stay unchanged. Admission05:59:02UTC,
+keeper280205/start134591243; original doctor0 and first task
+break-filter-js-from-html active at05:59:48UTC. Model probe verifies actual
+84drafted/82accepted MTP tokens and zero reasoning tokens. No task score yet.
+
+R785 completes all eight model/per-case commands0 but frozen final review1:
+the same function unconditionally demands both False and True for normal
+artifact metadata. Original failure/driver1/strong+release passed=false are
+preserved. All148hashes and independent two-scan retirement pass. The queued
+handover correctly stops before stage; a separate retirement-only freezer
+uses the already-qualified R757 and fresh live gates, with seven refusal
+controls. No candidate promotion or silent review repair. Mini plan
+`77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d`.
+R786 GPU qualification waits until Mini closes; no concurrent GPU window.
+
+Evidence: `evidence/halo-q2-mini-nothink-mtp-20261106-r787/`.
+
 ## 2026-11-06 — R785 actual normal launches verified; full warmups continue
 
 Both256K diagnostic profiles/model/case reviews exit0. Closed-review audit
