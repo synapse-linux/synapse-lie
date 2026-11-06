@@ -1,0 +1,34 @@
+[
+  {
+    "label": "descriptor-methods",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-audit.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "actual-static-audit",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-audit.py",
+      "--native-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r830-indexer-word-build/lie-indexer-word-build-20261106-r830/workspace/inputs/native.hsaco",
+      "--sentinel-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r830-indexer-word-build/lie-indexer-word-build-20261106-r830/workspace/build/sentinel.o",
+      "--candidate-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r830-indexer-word-build/lie-indexer-word-build-20261106-r830/workspace/build/candidate.o",
+      "--contract",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r830-indexer-word-build/lie-indexer-word-build-20261106-r830/workspace/input-contract.json",
+      "--readelf",
+      "/usr/bin/llvm-readelf",
+      "--objdump",
+      "/usr/bin/llvm-objdump",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/numerical-images"
+    ],
+    "actual_exit_code": 0
+  }
+]

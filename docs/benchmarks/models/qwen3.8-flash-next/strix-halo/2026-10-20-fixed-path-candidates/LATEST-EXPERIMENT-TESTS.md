@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R830 actual2HIP/7CTest;R832 complete offline static audit passes
+
+Original objcopy/descriptor-policy failures preserved. Exact compiled objects
+reused;native sentinel machine bytes exact,full ABI/numerical controls checked,
+45VGPR/32SGPR/17456LDS/no scratch unchanged. Candidate static atomicOR2to0,
+barriers13unchanged,code+256bytes;no dynamic speed claim.109hashes/external
+retirement pass. Full GPU arrays/graphs/score+mark timing remain open.
+[Actual build,current checklist and field-spec reference](INDEXER-WORD-ACTUAL-BUILD-R832.md).
+
 ## 2026-11-06 — R822 actual full2K..256K Q8 test complete;AR regresses
 
 All768samples/512measured frontiers,full outputs,CU0/228routes,148hashes,

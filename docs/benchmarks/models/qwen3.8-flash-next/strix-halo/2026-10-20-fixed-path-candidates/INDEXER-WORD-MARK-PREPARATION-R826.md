@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Private exact indexer mask word publication: R824–R826
 
+Continuation: the [R830–R832 actual build report](INDEXER-WORD-ACTUAL-BUILD-R832.md)
+closes compiler/CTest/static gates and identifies the remaining device checks.
+
 The next private candidate removes redundant mask initialization and per-bit
 atomic publication, without changing the actual score/rank algorithm. Every
 wave owns one complete32-key word. It combines above-threshold bits with the

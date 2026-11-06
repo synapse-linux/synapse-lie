@@ -1,0 +1,25 @@
+-- The C compiler identification is GNU 16.2.1
+-- The CXX compiler identification is GNU 16.2.1
+-- The HIP compiler identification is Clang 22.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /opt/rocm/llvm/bin/clang++ - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Found Python3: /usr/bin/python3 (found suitable version "3.14.7", minimum required is "3.11") found components: Interpreter
+{"passed": true, "parent_sha256": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e", "generated_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89", "changes": 3, "inverse_exact": true, "histogram_and_score_arithmetic_changed": false, "block_barriers_preserved": true, "existing_C17_plan_validation_reused": true, "numerical_control_rebuilt": false, "provider_or_selector_changed": false, "private_default_off": true, "GPU_used": false, "numerical_GPU_qualified": false, "performance_assessed": false, "future_grant": false}
+{"passed": true, "source_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89", "entry_sha256": "631eda39c7ebc7502f744b422abca195dcd38047ccafa7993ca1a916951bb333", "actual_HIP_compilation": false, "GPU_used": false}
+{"passed": true, "native_numerical_body_exact": true, "inherited_composition": {"passed": true, "parent_sha256": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e", "generated_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89", "changes": 3, "inverse_exact": true, "histogram_and_score_arithmetic_changed": false, "block_barriers_preserved": true, "existing_C17_plan_validation_reused": true, "numerical_control_rebuilt": false, "provider_or_selector_changed": false, "private_default_off": true, "GPU_used": false, "numerical_GPU_qualified": false, "performance_assessed": false, "future_grant": false}, "generated_sha256": "b5fe7607fa904bfb375a6b696a8da8cb7079f889494d4cb8d27ca7ff44204724", "extraction_sentinel_only": true, "native_control_rebuilt": false, "sentinel_linked": false, "actual_HIP_compilation": false, "GPU_used": false}
+-- Configuring done (1.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-build-20261106-r830/workspace/build/private

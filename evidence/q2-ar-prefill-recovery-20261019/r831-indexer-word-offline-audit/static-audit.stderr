@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-audit.py", line 127, in <module>
+    audit(ap.parse_args())
+    ~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-audit.py", line 107, in audit
+    descriptor_controls(descriptors['native'], descriptors[role], sentinel=role == 'sentinel')
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-audit.py", line 65, in descriptor_controls
+    raise ValueError('Mark numerical/ABI descriptor controls differ')
+ValueError: Mark numerical/ABI descriptor controls differ

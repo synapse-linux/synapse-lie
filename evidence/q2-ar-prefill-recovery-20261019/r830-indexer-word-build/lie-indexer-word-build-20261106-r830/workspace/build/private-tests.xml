@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="7"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-06T23:09:31"
+	>
+	<testcase name="indexer-word-sentinel-composition" classname="indexer-word-sentinel-composition" time="0.0484212" status="run">
+		<properties/>
+		<system-out>..
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-static-audit-controls" classname="indexer-word-static-audit-controls" time="0.058713" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.023s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-normal" classname="indexer-word-normal" time="0.192994" status="run">
+		<properties/>
+		<system-out>{"passed":true,"word_cases":2162688,"row_cases":512,"synthetic_score_values":4664320,"mutation_controls":3,"GPU_used":false,"model_scoring":false,"GPU_threshold_qualification":false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-sanitized" classname="indexer-word-sanitized" time="0.283476" status="run">
+		<properties/>
+		<system-out>{"passed":true,"word_cases":2162688,"row_cases":512,"synthetic_score_values":4664320,"mutation_controls":3,"GPU_used":false,"model_scoring":false,"GPU_threshold_qualification":false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-cxx20" classname="indexer-word-cxx20" time="0.00236844" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="indexer-word-entry-normal" classname="indexer-word-entry-normal" time="0.00258564" status="run">
+		<properties/>
+		<system-out>{"passed":true,"accepted_bindings":41,"refused_bindings":32,"actual_C17_validation":true,"enqueue_forwarding_only":true,"GPU_used":false,"model_selection_qualified":false}
+</system-out>
+	</testcase>
+	<testcase name="indexer-word-entry-sanitized" classname="indexer-word-entry-sanitized" time="0.00736026" status="run">
+		<properties/>
+		<system-out>{"passed":true,"accepted_bindings":41,"refused_bindings":32,"actual_C17_validation":true,"enqueue_forwarding_only":true,"GPU_used":false,"model_selection_qualified":false}
+</system-out>
+	</testcase>
+</testsuite>

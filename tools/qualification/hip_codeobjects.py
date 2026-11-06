@@ -53,16 +53,25 @@ def extract_codeobjects(binary, destination):
     """
     binary, destination = Path(binary), Path(destination)
     destination.mkdir(parents=True, exist_ok=False)
-    with tempfile.TemporaryDirectory(prefix="hip-extract-", dir=destination) as temporary:
-        raw = Path(temporary) / "fatbin.bin"
-        result = subprocess.run(
-            ["objcopy", "-O", "binary", "--only-section=.hip_fatbin", str(binary), str(raw)],
-            capture_output=True, check=False)
-        if result.returncode:
-            raise ValueError("Cannot read HIP fatbin: " + result.stderr.decode(errors="replace"))
-        data = raw.read_bytes()
-        if not data:
-            data = binary.read_bytes()  # A standalone AMDGPU ELF is also accepted.
+    with binary.open('rb') as stream:
+        header = stream.read(64)
+    if (len(header) == 64 and header[:6] == b'\x7fELF\x02\x01' and
+            struct.unpack_from('<H', header, 18)[0] == 224):
+        # GNU objcopy may support the enclosing host object but not EM_AMDGPU.
+        # A standalone device ELF needs no section extraction. It still passes
+        # the same bounded section-table/span validation below.
+        data = binary.read_bytes()
+    else:
+        with tempfile.TemporaryDirectory(prefix="hip-extract-", dir=destination) as temporary:
+            raw = Path(temporary) / "fatbin.bin"
+            result = subprocess.run(
+                ["objcopy", "-O", "binary", "--only-section=.hip_fatbin", str(binary), str(raw)],
+                capture_output=True, check=False)
+            if result.returncode:
+                raise ValueError("Cannot read HIP fatbin: " + result.stderr.decode(errors="replace"))
+            data = raw.read_bytes()
+            if not data:
+                data = binary.read_bytes()
     spans = codeobject_spans(data)
     if not spans:
         raise ValueError("No AMDGPU code objects")

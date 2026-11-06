@@ -1,3 +1,33 @@
+## 2026-11-06 — R830 failed masked build retired;R831/R832 local audit only
+
+R830 plan`90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f`
+compiles both HIP objects/passes7CTests,then exits1 on standalone device-ELF
+intake. Original workload/driver/collector failure codes remain. All109hashes
+and two independent external scans verify owned PID/start/groups absent,KFD
+empty,model/boot/registry receipt links exact. Strong
+`b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c`;
+release`7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79`
+at`2026-11-06T22:09:33.475988+00:00`. Workload verdict is failed;external
+retirement passed. Owner-waived leases=[]/ports=[];no owned job or future grant.
+R831 failure/R832 corrected static success reuse exact collected objects on
+local CPU only. They create no new .157 admission or release. Next link/device
+scope must pin the actual failed-but-retired R830 receipts and fresh live gates.
+
+## 2026-11-06 — R830 private indexer masked-build plan frozen
+
+Run`lie-indexer-word-build-20261106-r830`,plan
+`90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f`.
+Fresh read-only preflight verifies R822 strongf9593be5/release59aa4cb6,
+registry,KFD,boot,model metadata,SDK,resources and temperature. Two private HIP
+objects(unlinked native extraction sentinel and candidate),seven focused CPU
+CTests and independent complete image/function/ABI/resource/descriptor audit.
+Exact native image imported;no native-control recompilation. GPU visibility
+masked throughout. CPU100C;build2700s/review600s/whole3600s. Original18lifecycle
+helpers exact and48negative transport/scope controls pass. Owner-waived
+leases=[]/ports=[];strong closure,release and two external scans still required.
+Frozen plan is not admission;runtime repeats the live gates before stage.
+No model forward,payload hash,installation,tuning,cleanup or future grant.
+
 ## 2026-11-06 — R822 full model comparison strongly closed and externally retired
 
 Plan`3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc`:

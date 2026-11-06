@@ -1,3 +1,16 @@
+## 2026-11-06 — R830 actual indexer HIP/7CTest pass;R832 offline static gate complete
+
+Two private HIP objects and7actual focused CTests pass. R830 final audit exits1
+on GNU objcopy standalone-AMDGPU intake;109hashes and independent external
+retirement pass. R831 retains a separate offline descriptor-policy failure.
+Reader corrections reuse both objects and all original tests,with no remote
+rebuild. R832 full audit passes:sentinel6328bytes exact;candidate6584bytes,
+packets1270to1325,45VGPR/32SGPR/17456LDS/no scratch unchanged,13barriers retained,
+global atomicOR sites2to0. The only other descriptor difference is documented
+instruction prefetch48to50;numeric/ABI controls remain exact. Original failures
+stay failed. No GPU arrays,graphs or timing yet;R757 selected,MTP paused.
+[Current completed/open checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-ACTUAL-BUILD-R832.md).
+
 ## 2026-11-06 — R822 actual Q8 full256K comparison complete;keep native
 
 All eight commands,remote review,148hashes,two external retirement scans and

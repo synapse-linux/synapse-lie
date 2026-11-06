@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Indexer word-publication private build method: R828–R829
 
+Continuation: the actual two-object compile,seven CTests and independent
+static gate are now complete in [R830–R832](INDEXER-WORD-ACTUAL-BUILD-R832.md).
+That report holds the current checklist and preserves both intervening failures.
+
 The next build compiles only a private candidate and an unlinked extraction
 sentinel. The retained native control image is imported without recompilation.
 The sentinel restores all three publication edits to the exact original mark

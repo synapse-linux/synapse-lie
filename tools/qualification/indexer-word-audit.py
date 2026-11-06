@@ -60,6 +60,12 @@ def descriptor_controls(native, other, *, sentinel):
         if not sentinel:
             value = struct.unpack_from('<I', out, 48)[0]
             struct.pack_into('<I', out, 48, value & ~0x3ff)
+            # AMDHSA gfx11 RSRC3 bits9:4 encode instruction prefetch size,
+            # not floating-point/ABI controls. A changed function can require
+            # a different compiler allocation. The sentinel remains exact.
+            # https://llvm.org/docs/AMDGPUUsage.html#kernel-descriptor
+            value = struct.unpack_from('<I', out, 44)[0]
+            struct.pack_into('<I', out, 44, value & ~0x3f0)
         return out
     if normalized(native) != normalized(other):
         raise ValueError('Mark numerical/ABI descriptor controls differ')
@@ -101,7 +107,8 @@ def audit(a):
         if atomic_or != expected:
             raise ValueError('Mark publication atomic-OR packets differ')
         result[role] = dict(input_sha256=sha(source), image_sha256=sha(image),
-                            full_metadata=notes[role], ISA=isa)
+            full_metadata=notes[role], ISA=isa,
+            instruction_prefetch_blocks_128B=(struct.unpack_from('<I', descriptors[role], 44)[0] >> 4) & 63)
     for role in ('sentinel', 'candidate'):
         validate_metadata(notes['native'], notes[role], sentinel=role == 'sentinel')
         descriptor_controls(descriptors['native'], descriptors[role], sentinel=role == 'sentinel')
@@ -112,6 +119,7 @@ def audit(a):
     out = dict(passed=True, roles=result, native_control_recompiled=False,
         extraction_sentinel_machine_bytes_exact=True, sentinel_linked=False,
         candidate_full_ABI_and_numerical_descriptor_controls_exact=True,
+        candidate_register_and_instruction_prefetch_allocation_only=True,
         GPU_used=False, numerical_GPU_qualified=False, performance_measured=False,
         normal_default_changed=False, future_grant=False)
     (a.output/'ISA-audit.json').write_text(json.dumps(out, indent=2)+'\n')

@@ -1,0 +1,10 @@
+{
+  "tool_session_id": 29309,
+  "local_launcher_child_pid": 3353713,
+  "start_ticks": 22672692,
+  "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
+  "actual_initial_heartbeat_observed": true,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

@@ -66,10 +66,11 @@ class Audit(unittest.TestCase):
     def test_every_protected_descriptor_bit_and_extent(self):
         raw = bytes.fromhex(fixture()['native_descriptor_hex'])
         self.assertEqual(len(raw), 64)
-        for sentinel, expected in ((True, 448), (False, 438)):
+        for sentinel, expected in ((True, 448), (False, 432)):
             allowed = set(range(16*8, 24*8))
             if not sentinel:
                 allowed |= set(range(48*8, 48*8+10))
+                allowed |= set(range(44*8+4, 44*8+10))
             rejected = 0
             for bit in range(512):
                 bad = bytearray(raw)

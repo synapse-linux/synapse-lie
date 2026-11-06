@@ -1,6 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Indexer word-publication enqueue contract: R827
 
+Continuation: [R830–R832](INDEXER-WORD-ACTUAL-BUILD-R832.md) records the actual
+HIP build,seven CTests,corrected static gate and remaining device/timing work.
+
 The private R826 numerical source is unchanged. Its enqueue-only suffix is
 extracted verbatim and compiled as C++20 with the actual shared C17 indexer
 span/shape validator. A recorder replaces only the HIP launch macro; it checks
