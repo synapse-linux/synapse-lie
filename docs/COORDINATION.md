@@ -1,3 +1,17 @@
+## 2026-11-06 — Q2 feature64 GPU R810 complete and externally retired
+
+Plan`b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17`:one saved-client complete synthetic Q2 consumer.
+Client/review/driver0;33full pairs/1056FP64witnesses/3graph replays/actual loaded
+images pass.37hashes and complete local replay agree. Both measured loads
+regress;native retained,no model/default promotion. Strong
+`0a986f9e88b2dc0c6031cf317199a77669f9ba3488dd502bc4141441ca66e1a2`;release
+`2f0997fba254ed4f8b83fe38dbad258c3fed291064b14a5e7382c4e7648964fd`at`2026-11-06T16:58:13.970656+00:00`.
+Two external owned PID/start/group/KFD scans are empty;boot/modelstat and
+registry receipts exact. Owner-waived leases=[]/ports=[]remain,no waived
+lock/port claim. No owned job,waiter,reservation or future grant. No build,
+model inference/payload hash,installation,tuning,foreign cleanup or deployment.
+A later window requires a new frozen scope and fresh live admission.
+
 ## 2026-11-06 — Q2 R807/R808 failures retained;R809 link strongly closed
 
 All three GPU-masked build/link scopes are externally retired. R807 exits1 on

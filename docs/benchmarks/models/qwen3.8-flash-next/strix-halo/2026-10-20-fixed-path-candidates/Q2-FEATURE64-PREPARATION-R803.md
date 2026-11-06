@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R803: private four-wave Q2-down source and CPU qualification
 
-**HIP/static/host-link gates completed in R808/R809; GPU numerical/timing
-qualification remains open.** No speedup, model run, normal selector or
-production default change. The original Mini R792 is closed11/19PASS. MTP
-optimization remains paused. Earlier preparation observations below are historical.
+**R810 completes GPU numerical/graph/loaded-image/timing qualification:correct,
+but2.38%/2.62%slower. Native selection remains.** No speedup,model run,normal
+selector or production default change. Original Mini R792 is closed11/19PASS;
+MTPoptimization remains paused. [Complete R810 result](Q2-FEATURE64-OPERATOR-R810.md).
+Earlier preparation and build-gate observations below are historical.
 
 ## R807–R809: actual build, preserved failures and exact extraction proof
 
@@ -178,7 +179,7 @@ non-whitespace bytes,thresholds and output checks remain identical. A separate
 earlier positive CPU checkpoint is retained before the final explicit graph
 pointer guard;it is not substituted for the final source-bound result.
 
-## Remaining gates
+## Historical remaining gates before R810
 
 Generic-Q8 qualification and this candidate's actual build/ISA/ABI/link gates are now closed,as recorded above.
 Full saved GPU arrays/FP64/changed-input graphs and actual loaded-image proof

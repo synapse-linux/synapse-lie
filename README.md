@@ -1,3 +1,7 @@
+Q2 feature64 GPU qualification passes,but both measured expert distributions
+regress(+2.38%/+2.62%latency). Native selection is retained;no model gain.
+[Actual correctness,timing and closure](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-OPERATOR-R810.md).
+
 Q2 prefill feature64 now has actual HIP compilation,8CPU CTests,exact native
 extraction proof and a linked saved qualifier. It changes no selected model
 path;full GPU numerical/graph/loaded-image/timing gates remain open.

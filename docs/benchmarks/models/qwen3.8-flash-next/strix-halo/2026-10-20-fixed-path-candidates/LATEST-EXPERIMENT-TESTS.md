@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — Q2 feature64 GPU R810 passes correctness,regresses both loads
+
+Saved R809 qualifier executes without a rebuild. All33complete array pairs
+(1,903,382,658bytes per arm),1056encoded FP64 witnesses,three changed-input
+graph replays,twelve borrowed arguments per arm,per-arm geometry and exact
+complete loaded images pass. Remote review/client/driver0,37artifact hashes,
+independent complete local CPU replay and two external retirement scans agree.
+
+Complete consumer timings:balanced512expert load2.927596to2.997253ms
+(+2.379329%latency);skewed512expert load2.938072to3.015013ms(+2.618753%).
+Every measured pair loses:0/6faster in each load,both orders slower. All16
+samples,including declared warmups,remain. Keep nativeBM128;no production
+selection or normal-model PP/TG test for this losing variant. Reduced LDS
+alone did not improve either measured envelope;actual hardware cause remains
+unisolated. No new precision narrowing or model-quality claim.
+
+Next source target is the current dense-F16 SSM prefill leaf,149.622449ms/chunk
+in the existing R802 trace. Preserve the four small positive R806 Q8 cells.
+The old BM256/512expert/model negatives are already recorded;do not repeat
+that unchanged alternative as a new hypothesis.
+[Complete result,all samples and closure](Q2-FEATURE64-OPERATOR-R810.md).
+
 ## 2026-11-06 — Q2 feature64 actual build/static/client gates complete
 
 R808 compiles both private HIP objects and passes8actual CPU CTests,including
