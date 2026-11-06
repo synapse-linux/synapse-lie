@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/intake.py", line 141, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/intake.py", line 99, in main
+    matching=[(a,b)for a,b in codeobject_spans(raw) if raw[a:a+b]==image]
+                              ~~~~~~~~~~~~~~~~^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/hip_codeobjects.py", line 26, in codeobject_spans
+    raise ValueError("Expected little-endian ELF64")
+ValueError: Expected little-endian ELF64

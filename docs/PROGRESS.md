@@ -1,3 +1,25 @@
+## 2026-11-06 — SSM vector-epilogue R811 source and real host checks pass
+
+Current selected SSM is149.622449ms/chunk2048,10.089214%of the existing
+prefill trace. Its originalQ8_0 storage,F16 operands,orderedF32 WMMA and
+F32 convolution are explicit;the family label is not a weight-storage claim.
+Actual R757 archive member,image and full functions match retained native;
+the complete image is present in the selected captured executable.
+
+One private generated pragma edit bounds the four-vector convolution loop,
+leaving matrix/prefetch/math/tail/history/barrier statements exact. Four
+composition test methods and three full-metadata/descriptor methods pass,
+including438forbidden bit mutations. Real C17/C++20 enqueue passes normally
+and underASan/UBSan/LSan:8valid/456refused/16sticky-error cases each.
+No HIP compile,CTest,GPU array/timing/model/default change is claimed.
+Local peak57.375C<98C;initial preparation/checker failures retained.
+
+Next:actual masked extraction-sentinel/candidate build,resource/ISA checks,
+then complete existing GPU oracle/graph/loaded-image/operator comparison.
+R810 remains the latest actual release;no .157 stage/admission occurred.
+NormalR757 stays selected;R806 selective gains retained,MTP optimization paused.
+[Exact scope and complete remaining checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-EPILOGUE-VECTOR-PREPARATION-R811.md).
+
 ## 2026-11-06 — Q2 feature64 GPU R810 passes correctness,regresses both loads
 
 Saved R809 qualifier executes without a rebuild. All33complete array pairs

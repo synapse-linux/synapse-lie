@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "mode": "normal",
+  "actual_programs_run": 1,
+  "commands": [
+    {
+      "name": "compose",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-epilogue-vector-compose.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "composition-tests",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-epilogue-vector-compose.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-qwen_f16_projection-normal",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811/qwen_f16_projection-normal.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-qwen_ssm_component-normal",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811/qwen_ssm_component-normal.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-entry-normal",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++20",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811/test-entry.cpp",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811/qwen_f16_projection-normal.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811/qwen_ssm_component-normal.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811/entry-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "run-entry-normal",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-epilogue-vector-host-r811/entry-normal"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "C17_and_CXX20": true,
+  "source_sha256": "84205d35a079095d3518bb27decad6258aba7d38fe88ccb41e1495e072d1cee6",
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "numerical_GPU_qualified": false
+}

@@ -1,0 +1,11 @@
+{
+  "actual_exit_code": 1,
+  "observed_from": "Initial direct exec_command result retained in conversation",
+  "tests_run": 4,
+  "errors": 2,
+  "exception": "ValueError: SSM computation preceding epilogue changed",
+  "cause": "The prefix check replaced all earlier pragmas sharing indentation; corrected to compare exact anchor sides",
+  "original_failure_retained": true,
+  "HIP_compiled": false,
+  "GPU_used": false
+}

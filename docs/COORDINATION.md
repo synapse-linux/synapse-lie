@@ -18121,3 +18121,12 @@ boot/model metadata and exact registry/receipt links verify. CPU/GPUpeaks57/49C
 underCPU100C. Owner-waived leases=[]/ports=[] remain;no waived check claimed.
 No model inference,payload hash/conversion,install,tuning,foreign cleanup,
 deployment,new normal default or future grant. Any next scope needs fresh gates.
+# 2026-11-06 — R811 local SSM source/host preparation only
+
+`r811-ssm-epilogue-vector-preparation` performs only local GPU-masked native
+archive/image/ISA/source reads,one private source composition,and actual
+C17/C++20 normal/sanitized enqueue checks. No .157 admission,stage,FD,model
+request or GPU work occurs. R810 remains the latest actual release;its
+strong/release/external receipts are unchanged. A later masked HIP build and
+GPU operator window each require fresh predecessor-bound live checks and
+bounded owned closure. Owner-waived leases/ports remain empty. No future grant.

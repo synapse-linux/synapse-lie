@@ -28,7 +28,7 @@
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r810-q2-feature64-operator/analysis.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use retained R802 current prefill attribution to audit the actual dense-F16 SSM leaf(149.622449ms/chunk2048),its source/ABI/ISA and already-tested variants before a distinct hypothesis. Do not repeat unchanged BM256512expert/model or now-negativeBM64. Preserve all four small positive R806 Q8 cells and their shared-C17/capture-context/model gates. NormalR757 unchanged;MTPoptimization paused.",
+  "next": "R811 SSM epilogue vector loop source/host preparation passes. Next: one fresh R810-predecessor-bound GPU-masked sentinel/candidate HIP build, exact native extraction/ABI/math-control/resource/ISA audit and actual CTest. Then unchanged complete numerical/graph/loaded-image/operator gate before normal integration. Preserve R806 selective small positives; R757 selected and MTP optimization paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -39960,5 +39960,19 @@
       "verification.json": "672167dc0a9338b30314fe521e8d6f23800e8dcaedd0c70cca0650d305104fa9",
       "local-full-array-replay.json": "4fbdb7ce6bee1164d0729d0ff469de601ea24bbfddaa6b7cdf9665164913ecbf"
     }
+  },
+  "ssm_epilogue_vector_r811": {
+    "state": "SOURCE_AND_REAL_HOST_CHECKS_PASSED_HIP_AND_GPU_UNEXECUTED",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/verification.json",
+    "normal_default_changed": false,
+    "measured_current_leaf_ms_per_chunk": 149.6224486328125,
+    "source_single_axis": "Bound the four-vector convolution epilogue loop; preserve matrix and math",
+    "latest_actual_release_remains": "R810",
+    "remaining": [
+      "admitted masked sentinel/candidate HIP build and real CTest",
+      "exact extraction sentinel and candidate code/metadata/descriptor audit",
+      "unchanged complete GPU numerical/FP64/graph/loaded-image reader and matched operator timing",
+      "shared-core normal integration and model comparison only if benefit remains"
+    ]
   }
 }

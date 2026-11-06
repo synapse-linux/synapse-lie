@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/intake.py", line 126, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/intake.py", line 72, in main
+    assert sha(p.read_bytes())==digest,name
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: include/lie/qwen_matrix.h

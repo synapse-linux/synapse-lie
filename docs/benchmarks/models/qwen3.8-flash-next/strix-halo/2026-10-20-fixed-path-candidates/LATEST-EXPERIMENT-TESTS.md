@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — SSM vector epilogue R811 prepared; no new GPU timing
+
+Selected native SSM image/ISA/source binding passes for the actual
+149.622449ms/chunk2048 leaf. One private reversible loop-unroll change preserves
+the matrix,convolution and numerical formats. Real C17/C++20 enqueue normal
+and ASan/UBSan/LSan checks,source-composition tests and438forbidden descriptor
+bit controls pass. Actual HIP,complete GPU arrays/graphs/images and timing
+are still open;R810 is the latest released runtime,normalR757 unchanged.
+[Complete checklist,prices and retained failures](SSM-EPILOGUE-VECTOR-PREPARATION-R811.md).
+
 ## 2026-11-06 — Q2 feature64 GPU R810 passes correctness,regresses both loads
 
 Saved R809 qualifier executes without a rebuild. All33complete array pairs

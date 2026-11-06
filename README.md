@@ -1,3 +1,9 @@
+[SSM vector-epilogue candidate R811](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-EPILOGUE-VECTOR-PREPARATION-R811.md):
+actual selected native image/source binding and real C17/C++20 normal and
+ASan/UBSan/LSan checks pass. One reversible unroll-policy change is prepared;
+HIP compilation, GPU arrays and timing remain unexecuted. Normal R757 and
+MTP remain unchanged; this preparation claims no new throughput gain.
+
 Q2 feature64 GPU qualification passes,but both measured expert distributions
 regress(+2.38%/+2.62%latency). Native selection is retained;no model gain.
 [Actual correctness,timing and closure](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-OPERATOR-R810.md).
