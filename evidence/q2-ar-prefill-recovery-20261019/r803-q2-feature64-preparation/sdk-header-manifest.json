@@ -1,0 +1,31 @@
+{
+  "read_only": true,
+  "new_GPU_work": false,
+  "root": "/opt/rocm/include",
+  "files": {
+    "hip/hip_fp16.h": {
+      "bytes": 1838,
+      "sha256": "7a51400439793542dd4c114e1f6b878a44dbd2b69ab76fe02fc26d0fe95a1769"
+    },
+    "hip/amd_detail/amd_hip_fp16.h": {
+      "bytes": 41987,
+      "sha256": "88974edff5806b025ff5f6b47e246672acec64072d9d8882e024053b416bed21"
+    },
+    "hip/amd_detail/hip_fp16_gcc.h": {
+      "bytes": 5544,
+      "sha256": "74432a292e28bb240b99410eebd380aef43f44c7db7b3931842f316b2d1b4881"
+    }
+  },
+  "expanded_bytes": 49369,
+  "conditional_or_system_includes": [
+    "algorithm",
+    "assert.h",
+    "cstring",
+    "cuda_fp16.h",
+    "type_traits",
+    "utility"
+  ],
+  "actual_exit_code": 0,
+  "source_sha256": "c5bbc1e7360b3899b00f39c4eeab4c87b98fe4d3e2a8db2c21026183eef01838",
+  "prior_manifest_sha256": "e41ff3dfde74e30ffc55c88c037d300a30145091dadce9667ae3bdcc956faeec"
+}

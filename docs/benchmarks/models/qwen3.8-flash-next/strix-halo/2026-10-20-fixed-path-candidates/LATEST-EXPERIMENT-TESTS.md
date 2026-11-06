@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R803 private four-wave Q2 source and CPU checks
+
+Private BM64/block128 Q2-down instance preserves original encoding,rounding and
+ordered WMMA. Source LDS18560to12416bytes;full-descriptor activation requests
+double,so no speedup or occupancy claim. Normal/sanitized C17 tests cover29
+refusals,51200weight-address pairs and122880output owners each. Three source
+composition methods and actual C++20 host-client compilation pass. No HIP
+compile,device arrays or timing;native product/selector remains unchanged.
+Four CPU preparation failures retained;final batch2.226s,peak63.625C.
+[Source tradeoff,actual checks and remaining gates](Q2-FEATURE64-PREPARATION-R803.md).
+
+Mini at12:58:23UTC:14/19terminal tasks,8passes. LLM batching scheduler passes;
+configure-git-webserver reward0/no exception. Build-cython-ext is active.
+Same keeper/server;no restart or overlapping GPU/build window.
+
 ## 2026-11-06 — R802 current-control prefill source reconciliation
 
 Actual local replay of the closed R785 control CSV matches all128chunks,

@@ -1,0 +1,5 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp:4:
+tools/qualification/q2-probe-common.hpp:7:10: fatal error: hip/hip_fp16.h: No such file or directory
+    7 | #include <hip/hip_fp16.h>
+      |          ^~~~~~~~~~~~~~~~
+compilation terminated.

@@ -3,6 +3,10 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[Private four-wave Q2 prefill preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md):
+source composition, C17 normal/sanitizer checks and host client compilation
+pass. Actual HIP/device/performance gates remain; normal R757 stays selected.
+
 [Selected-control prefill attribution reconciled](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-SOURCE-R802.md):
 the closed R785 control trace matches the exact selected R757 numeric control.
 All 57 names and 128 chunks reconcile locally; no new GPU work or speed claim.
@@ -23,9 +27,9 @@ checks pass; actual private HIP compilation, device qualification and speed
 remain pending. The sentinel is excluded from the client link recipe.
 
 [Original Mini, thinking off and embedded MTP](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md):
-at 12:31:10 UTC, 12/19 tasks have terminal receipts: seven passes, one agent
-timeout, one context-budget exception, one verifier timeout and two reward0
-results without exception. Task 13 is active; final review and
+at 12:58:23 UTC, 14/19 tasks have terminal receipts: eight passes, one agent
+timeout, one context-budget exception, one verifier timeout and three reward0
+results without exception. Task 15 is active; final review and
 release remain pending. The original harness and tasks are unchanged.
 
 [R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):

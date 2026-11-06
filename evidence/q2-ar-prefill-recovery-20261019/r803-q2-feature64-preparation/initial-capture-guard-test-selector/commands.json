@@ -1,0 +1,13 @@
+[
+  {
+    "label": "composition-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-compose.py"
+    ],
+    "actual_exit_code": 1,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stderr"
+  }
+]

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/check-local.py", line 123, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/check-local.py", line 88, in main
+    run('compile-host-fixture', ['c++', '-std=c++20', '-O2', '-g', '-Wall', '-Wextra',
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-Werror', '-fno-fast-math', '-ffp-contract=off', '-D__HIP_PLATFORM_AMD__=1',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-DLIE_Q2_CANDIDATE_FEATURE64=1', '-DLIE_Q2_TIMING_CONDITIONED=1', '-include', 'array',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-isystem', sdk_root / 'sdk-headers', '-Iinclude', '-Itools/qualification',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-Itests/hip', '-c', H / 'q2-feature64-gpu.cpp', '-o', host_object])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/check-local.py", line 38, in run
+    assert child.returncode == 0, (label, child.stderr.decode(errors='replace'))
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('compile-host-fixture', 'In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp:4:\ntools/qualification/q2-probe-common.hpp:7:10: fatal error: hip/hip_fp16.h: No such file or directory\n    7 | #include <hip/hip_fp16.h>\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\n')

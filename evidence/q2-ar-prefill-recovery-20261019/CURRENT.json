@@ -52,7 +52,7 @@
   },
   "latest_remote_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-13",
+    "state": "RUNNER-15",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -80,20 +80,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:31:10.266529+00:00",
+    "observed_at": "2026-11-06T12:58:23.270494+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 12,
-    "active_task": "llm-inference-batching-scheduler",
+    "tasks_completed": 14,
+    "active_task": "build-cython-ext",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T125823372898Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -147,7 +147,7 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 12,
+    "current_original_task_receipts": 14,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "server_failed_requests": 9,
@@ -155,23 +155,23 @@
       "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 7,
+    "tasks_passed": 8,
     "task_exceptions": 3,
-    "task_quality_assessed": 12,
+    "task_quality_assessed": 14,
     "active_commands": [
       {
-        "name": "runner-13",
+        "name": "runner-15",
         "live_identity": {
-          "pid": 640341,
+          "pid": 657016,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136942203
+          "start_ticks": 137053732
         },
-        "started_at": "2026-11-06T12:30:52.203784+00:00"
+        "started_at": "2026-11-06T12:49:27.496415+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T125823.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -288,9 +288,29 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 587.751327
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 825.761032
+      },
+      {
+        "task": "configure-git-webserver",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 278.989819
       }
     ],
-    "tasks_reward_zero_without_exception": 2
+    "tasks_reward_zero_without_exception": 3
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -359,7 +379,15 @@
     },
     "prefill_top4_share_percent": 87.32203703752707,
     "current_attribution_scope": "prefill only; one closed diagnostic profile; all unknown names/time zero",
-    "decode_current_attribution": "r786-q8-generic-cu-preparation/closed-decode-attribution.json"
+    "decode_current_attribution": "r786-q8-generic-cu-preparation/closed-decode-attribution.json",
+    "queued_prefill_hypothesis": {
+      "experiment": "R803",
+      "axis": "feature/workgroup ownership:BM128/block256 to BM64/block128, same token tile and arithmetic",
+      "source_current_cost_ms_per_chunk": 143.682726125,
+      "actual_HIP_or_GPU_qualified": false,
+      "source_tradeoff": "LDS18560to12416;full48-live-descriptor logical activation requests double;no physical traffic,occupancy or speed claim",
+      "after": "Finish current Mini,then existing R801/Q8 actual qualification before this next prefill instance;no future grant"
+    }
   },
   "r61": {
     "numerical_remote_review": true,
@@ -3454,7 +3482,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue read-only observation of the original Mini R792 without restart or overlapping GPU/build work. On terminal release, run its existing bounded collector and original task-summary reconciliation, preserving all failures and strong/release/external evidence. Then use the prepared R801 freezer for a fresh predecessor/SDK/KFD/model/resource check, run only that frozen masked Q8 build, collect/review/strong-close/external-check it, and qualify actual arrays/graphs/loaded images plus matched operator timing in a later fresh scope before model promotion. Local numerical source and other current dominant-stage evidence may be analyzed meanwhile; no future GPU grant.",
+  "next_action": "Observe the original live Mini R792 without restart or overlapping GPU/build work. After terminal release,collect/reconcile all original results and strong/release/external retirement. Then freeze and execute the prepared R801 actual masked Q8 build,complete independent image/full-array/graph/operator gates before any model promotion. R803 is the next private prefill source hypothesis;its exact-native-object build recipe and independent different-geometry GPU reader still need completion before a later separately frozen qualification. Preserve all negatives and the 2300PP/37ordinaryAR objective;no future grant.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3914,7 +3942,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R802 reconciles the complete closed R785 selected-R757 control prefill trace locally:57names/213756calls/128chunks and all geometry/duration/interval maps match;13families,87.3220% in top4. Historical priority pointers corrected,not relabeled. No GPU/build/performance change. R801 real Q8 build remains pending Mini closure. Original Mini R792sole .157scope at12:31:10UTC:12/19terminal,7passes;mailman/SQLite pass,sparql reward0/no exception,runner13llm-inference-batching-scheduler active. Thinking off,MTP on.",
+  "current_work": "R803 implements a private four-wave Q2-down source and C17 plan;normal/sanitized CPU ownership/address/tail/refusal tests,three composition methods and C++20 host-client compile pass. Eight final commands0;exact source/generated/SDK/oracle-token verification passes. Four CPU prep failures preserved. Source LDS18560to12416 trades for doubled full-descriptor activation requests;no HIP/device/performance result or product/default change. Mini R792sole .157scope12:58:23UTC:14/19terminal,8passes;runner15build-cython-ext active,thinking off,MTP on.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -12663,7 +12691,7 @@
   },
   "active_runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-13",
+    "state": "RUNNER-15",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -12691,20 +12719,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:31:10.266529+00:00",
+    "observed_at": "2026-11-06T12:58:23.270494+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 12,
-    "active_task": "llm-inference-batching-scheduler",
+    "tasks_completed": 14,
+    "active_task": "build-cython-ext",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T125823372898Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -12758,7 +12786,7 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 12,
+    "current_original_task_receipts": 14,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "server_failed_requests": 9,
@@ -12766,23 +12794,23 @@
       "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 7,
+    "tasks_passed": 8,
     "task_exceptions": 3,
-    "task_quality_assessed": 12,
+    "task_quality_assessed": 14,
     "active_commands": [
       {
-        "name": "runner-13",
+        "name": "runner-15",
         "live_identity": {
-          "pid": 640341,
+          "pid": 657016,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136942203
+          "start_ticks": 137053732
         },
-        "started_at": "2026-11-06T12:30:52.203784+00:00"
+        "started_at": "2026-11-06T12:49:27.496415+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T125823.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -12899,9 +12927,29 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 587.751327
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 825.761032
+      },
+      {
+        "task": "configure-git-webserver",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 278.989819
       }
     ],
-    "tasks_reward_zero_without_exception": 2
+    "tasks_reward_zero_without_exception": 3
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -15352,7 +15400,7 @@
   },
   "active_gpu_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-13",
+    "state": "RUNNER-15",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -15380,20 +15428,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:31:10.266529+00:00",
+    "observed_at": "2026-11-06T12:58:23.270494+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 12,
-    "active_task": "llm-inference-batching-scheduler",
+    "tasks_completed": 14,
+    "active_task": "build-cython-ext",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T125823372898Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -15460,7 +15508,7 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 12,
+    "current_original_task_receipts": 14,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "server_failed_requests": 9,
@@ -15468,9 +15516,9 @@
       "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 7,
+    "tasks_passed": 8,
     "task_exceptions": 3,
-    "task_quality_assessed": 12,
+    "task_quality_assessed": 14,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -15493,18 +15541,18 @@
     },
     "active_commands": [
       {
-        "name": "runner-13",
+        "name": "runner-15",
         "live_identity": {
-          "pid": 640341,
+          "pid": 657016,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136942203
+          "start_ticks": 137053732
         },
-        "started_at": "2026-11-06T12:30:52.203784+00:00"
+        "started_at": "2026-11-06T12:49:27.496415+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T125823.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -15621,9 +15669,29 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 587.751327
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 825.761032
+      },
+      {
+        "task": "configure-git-webserver",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 278.989819
       }
     ],
-    "tasks_reward_zero_without_exception": 2
+    "tasks_reward_zero_without_exception": 3
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23629,7 +23697,7 @@
   },
   "runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-13",
+    "state": "RUNNER-15",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -23657,20 +23725,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:31:10.266529+00:00",
+    "observed_at": "2026-11-06T12:58:23.270494+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 12,
-    "active_task": "llm-inference-batching-scheduler",
+    "tasks_completed": 14,
+    "active_task": "build-cython-ext",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T125823372898Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23737,7 +23805,7 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 12,
+    "current_original_task_receipts": 14,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "server_failed_requests": 9,
@@ -23745,9 +23813,9 @@
       "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 7,
+    "tasks_passed": 8,
     "task_exceptions": 3,
-    "task_quality_assessed": 12,
+    "task_quality_assessed": 14,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -23770,18 +23838,18 @@
     },
     "active_commands": [
       {
-        "name": "runner-13",
+        "name": "runner-15",
         "live_identity": {
-          "pid": 640341,
+          "pid": 657016,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136942203
+          "start_ticks": 137053732
         },
-        "started_at": "2026-11-06T12:30:52.203784+00:00"
+        "started_at": "2026-11-06T12:49:27.496415+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T125823.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -23898,9 +23966,29 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 587.751327
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 825.761032
+      },
+      {
+        "task": "configure-git-webserver",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 278.989819
       }
     ],
-    "tasks_reward_zero_without_exception": 2
+    "tasks_reward_zero_without_exception": 3
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -39321,7 +39409,7 @@
   },
   "terminal_mini_r792": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-13",
+    "state": "RUNNER-15",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -39349,20 +39437,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T12:31:10.266529+00:00",
+    "observed_at": "2026-11-06T12:58:23.270494+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 12,
-    "active_task": "llm-inference-batching-scheduler",
+    "tasks_completed": 14,
+    "active_task": "build-cython-ext",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T123110284801Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T125823372898Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -39416,7 +39504,7 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 12,
+    "current_original_task_receipts": 14,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "server_failed_requests": 9,
@@ -39424,23 +39512,23 @@
       "executor_decode_failed_calls": 0,
       "token_loop_episodes": 1
     },
-    "tasks_passed": 7,
+    "tasks_passed": 8,
     "task_exceptions": 3,
-    "task_quality_assessed": 12,
+    "task_quality_assessed": 14,
     "active_commands": [
       {
-        "name": "runner-13",
+        "name": "runner-15",
         "live_identity": {
-          "pid": 640341,
+          "pid": 657016,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136942203
+          "start_ticks": 137053732
         },
-        "started_at": "2026-11-06T12:30:52.203784+00:00"
+        "started_at": "2026-11-06T12:49:27.496415+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T123110.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T125823.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -39557,9 +39645,29 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 587.751327
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 825.761032
+      },
+      {
+        "task": "configure-git-webserver",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 278.989819
       }
     ],
-    "tasks_reward_zero_without_exception": 2
+    "tasks_reward_zero_without_exception": 3
   },
   "r789_mtp_view_build_failure": {
     "state": "FAILED_FIXTURE_LINK_RETAINED",
@@ -39794,5 +39902,34 @@
     "original_R785_whole_review_failure_preserved": true,
     "model_throughput_measured": false,
     "selected_normal_changed": false
+  },
+  "q2_feature64_preparation_r803": {
+    "status": "private source and CPU preparation complete; no actual HIP/device result",
+    "preparation": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/preparation.json",
+    "preparation_sha256": "3cadbbd0032848c92e45b33e6205d9e557a2e9cd5ba22beee4d84aba33521c43",
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/verification.json",
+    "verification_sha256": "238f0e4a82faf3fbb71b82119912a886a0058dab8c9203876311d43b9bc064df",
+    "current_numeric_control": "R757",
+    "prefill_only_hypothesis": true,
+    "actual_C17_test_modes": [
+      "normal",
+      "ASan/UBSan/LSan"
+    ],
+    "actual_composition_methods": 3,
+    "actual_host_CXX_compile": true,
+    "actual_HIP_compile_or_link": false,
+    "actual_CMake_or_CTest_execution": false,
+    "device_numerics_or_timing": false,
+    "source_static_LDS_bytes": [
+      18560,
+      12416
+    ],
+    "full_live_descriptor_logical_activation_load_bytes": [
+      1228800,
+      2457600
+    ],
+    "normal_default_changed": false,
+    "new_GPU_work": false,
+    "future_grant": false
   }
 }

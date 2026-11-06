@@ -1,0 +1,106 @@
+{
+  "actual_host_compile_exit_code": 1,
+  "reason": "Retained SDK header subset lacks hip/hip_fp16.h",
+  "successful_CPU_units": [
+    {
+      "CPU_only": true,
+      "refusals": 29,
+      "weight_address_pairs": 51200,
+      "output_owners": 122880,
+      "LDS_code_slots": 256,
+      "activation_slots": 384
+    },
+    {
+      "CPU_only": true,
+      "refusals": 29,
+      "weight_address_pairs": 51200,
+      "output_owners": 122880,
+      "LDS_code_slots": 256,
+      "activation_slots": 384
+    }
+  ],
+  "composition_test_methods_passed": 3,
+  "files": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/check-local.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/check-local.py",
+      "sha256": "979cfffec209ac4d6396b67114d595bb9b9b53d3c8af400cf892d1f5cb9e5143"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/commands.json",
+      "sha256": "3607770d1f93199f6d232d34a5d23639f2b4e7889f5dab9f9ddeb1eef185fb37"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/composition-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/composition-controls.stderr",
+      "sha256": "edb4e2159c923ea45a32656078835cdf531c3d7b414c670dd786978875cb0678"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/actual-composition.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/actual-composition.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/actual-composition.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/actual-composition.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-normal.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/compile-normal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-normal.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/compile-normal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-normal.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/run-normal.stdout",
+      "sha256": "3962d28b7cc9030b7829d7848b86b478ea2a3d15cb1cb35737b8caa30e78a119"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-normal.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/run-normal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-sanitized.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/compile-sanitized.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-sanitized.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/compile-sanitized.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-sanitized.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/run-sanitized.stdout",
+      "sha256": "3962d28b7cc9030b7829d7848b86b478ea2a3d15cb1cb35737b8caa30e78a119"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-sanitized.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/run-sanitized.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-host-fixture.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/compile-host-fixture.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-host-fixture.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-missing-SDK-header/compile-host-fixture.stderr",
+      "sha256": "848f8ec02c51d018d808e57d8cc0868a8752c2d1fd3a46a7de1261bc01fa9c62"
+    }
+  ],
+  "actual_HIP_or_GPU_work": false
+}

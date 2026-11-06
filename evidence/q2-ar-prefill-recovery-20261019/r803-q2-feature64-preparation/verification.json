@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "CPU_preparation_only": true,
+  "GPU_qualified": false,
+  "source_sha256": "1ee00b91113451f250c2cadd4f398cbc4c67d792307190d67eeb6ab5917efeac",
+  "preparation_sha256": "3cadbbd0032848c92e45b33e6205d9e557a2e9cd5ba22beee4d84aba33521c43",
+  "composition_sha256": "8b4ed31a43bd20a409e7ba2f5312700454faf7cdda666461b29313652d3e0f87",
+  "all_current_sources_and_generated_outputs_match": true,
+  "all_source_byte_budgets_recomputed": true,
+  "original_oracle_base_commit": "c8945385e201c4712846248b89fa9cb88e96467e",
+  "original_oracle_nonwhitespace_bytes_exact": true,
+  "all46_SDK_headers_exact": true,
+  "actual_final_commands": 8,
+  "final_peak_C": 63.625,
+  "no_selected_product_change": true,
+  "new_GPU_work": false,
+  "future_grant": false
+}

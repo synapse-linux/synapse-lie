@@ -1,0 +1,131 @@
+[
+  {
+    "label": "composition-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-compose.py"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stderr"
+  },
+  {
+    "label": "actual-composition",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-feature64-compose.py",
+      "--canonical",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-generated.hpp",
+      "--fixture",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-wave-gpu.cpp",
+      "--fixture-output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/actual-composition.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/actual-composition.stderr"
+  },
+  {
+    "label": "compile-normal",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-UNDEBUG",
+      "-Iinclude",
+      "-Itools/qualification",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-plan.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-normal.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-normal.stderr"
+  },
+  {
+    "label": "run-normal",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-normal.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-normal.stderr"
+  },
+  {
+    "label": "compile-sanitized",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-UNDEBUG",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-plan.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-sanitized.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-sanitized.stderr"
+  },
+  {
+    "label": "run-sanitized",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-sanitized.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-sanitized.stderr"
+  },
+  {
+    "label": "compile-host-fixture",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DLIE_Q2_CANDIDATE_FEATURE64=1",
+      "-DLIE_Q2_TIMING_CONDITIONED=1",
+      "-include",
+      "array",
+      "-isystem",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-Itests/hip",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/fixture-host-only.o"
+    ],
+    "actual_exit_code": 1,
+    "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-host-fixture.stdout",
+    "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-host-fixture.stderr"
+  }
+]

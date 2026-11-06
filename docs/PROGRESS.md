@@ -39041,3 +39041,27 @@ Mailman and sqlite-with-gcov pass; sparql-university reward0/no exception.
 Original keeper/server remain live;runner13llm-inference-batching-scheduler
 active. Three task exceptions,two nonexception reward0 results. Thinking off,
 MTP on,zero reasoning tokens. No restart or new GPU/build scope.
+
+## 2026-11-06 — R803 private Q2 feature ownership implemented locally
+
+Current Q2-down143.683ms/chunk motivates a distinct BM64/block128 private
+instance. Native complete image is byte-bound to the selected R757 captured
+control. Original Q2_K/F32 affine,F16 operand rounding,ordered WMMA/F32
+accumulation and output rounding remain. C17 owns the exact-shape private plan;
+production stays native20feature blocks/256threads. Candidate40blocks/128threads
+reduces source LDS18560to12416bytes but doubles full-descriptor activation
+requests. No barrier removal,physical bandwidth,occupancy or speed claim.
+
+Two actual C17 normal/sanitizer runs,three composition methods and C++20 host
+client compilation pass. Each C17 mode checks29refusals,51200weight addresses,
+122880output owners,code/affine/activation ownership and tail producers.
+No HIP compile/device execution;three CTest registrations are not CTest runs.
+Four CPU preparation failures preserved;46SDK headers exact after bounded
+read-only intake of three missing headers. Original FP64 oracle changes only
+by two newlines,all non-whitespace bytes/thresholds exact. Final batch2.226s,
+peak63.625C<98C. [Remaining actual build/device/model gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md).
+
+Mini R792sole .157owner at12:58:23UTC:14/19terminal,8passes. LLM batching
+scheduler passes;configure-git-webserver reward0/no exception;build-cython-ext
+active. Original keeper/server live;whole review/release pending. No restart,
+new GPU build/admission,normal default change or future grant.

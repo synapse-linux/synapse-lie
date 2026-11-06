@@ -1,0 +1,23 @@
+{
+  "actual_exit_code": 1,
+  "reason": "HIP half-header __noinline__ macro meets GCC16 chrono; original compressed oracle line also triggers misleading-indentation",
+  "files": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-host-preinclude/check-local.py",
+      "sha256": "9bdaec4fcc96e9b4a89ec9a59efac6ab1da4364c847d0fceb7c90b89659b8c9e"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-host-preinclude/commands.json",
+      "sha256": "dcfa43733ed0cb7244b05c9b66453c233ba8339363948d86382ad99226785b34"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-host-preinclude/compile-host-fixture.stderr",
+      "sha256": "3f1d6a1231ba696e3ca1598dde04305b5d3a19ec7af5e5bd554797a05f62c95d"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/initial-host-preinclude/compile-host-fixture.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "actual_GPU_work": false
+}

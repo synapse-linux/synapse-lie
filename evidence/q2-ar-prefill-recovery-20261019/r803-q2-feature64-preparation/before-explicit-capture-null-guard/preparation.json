@@ -1,0 +1,252 @@
+{
+  "passed": true,
+  "source_sha256": "8b174414a880a6fbc3ff27b70305effc88698c6f530a0d93a8f5bc22abd350b9",
+  "input_sha256": {
+    "tools/qualification/q2-feature64-plan.h": "5cf71d1b638cdab3919d2300977db2144cef874a03d322ffeaecc5b877e4d318",
+    "tools/qualification/q2-feature64-probe.h": "6294df2c9091a3b07aba565a0678b89f6bbebf70196364c3d701dfc5ef9c612e",
+    "tools/qualification/q2-feature64-probe.hip": "3231f4f017e64d41a95e297458ea9360163f3b0e971ae7246d442ffc7e333441",
+    "tools/qualification/q2-feature64-compose.py": "e3f5a43bad7a28906d07b639ac931f679309b4b42dad8375cc084606eee4634a",
+    "tools/qualification/test-q2-feature64-plan.c": "56f618627f55eead100050de6a37dfa58d4b63f82419b6108a6e8fb210629fbe",
+    "tools/qualification/test-q2-feature64-compose.py": "09c1eb5359a58f5011640d695386044efeba4388e371ad9d5325c95c8fc5956e",
+    "tools/qualification/q2_feature64/CMakeLists.txt": "448320a625a3bfbf8978d26b57fc31ede9146ed8da920f557522b5f2ee212704",
+    "tools/qualification/q2-code-address-compose.py": "ea0b993a651cbe1957d417a858a3bca90318d7d9da332fd9d3faa0d97d75925a",
+    "tools/qualification/q2-wave-gpu.cpp": "feb7228428890b7b185dd1c589e2ca505595d2d865e775017002f2170962aa0e",
+    "tools/qualification/q2-probe-common.hpp": "9cbd559f7e65e1af679f07d2283c457a94b1093655e430cd63c80b09b4b3a38c",
+    "tools/qualification/q2-full-array-proof.hpp": "2beb9c61bb9eddd7625539f27c2c69a425eb01d6e839dc5bc16a5fc80e0330e7",
+    "src/models/qwen_routed.c": "4be7e6963316a06f4cf5afc3c9e08d2f9ce5ccd1d8a0bca4210fc8752a49ab23",
+    "include/lie/qwen_routed.h": "cef564896ed55a16f699840c5dabb16b3bf1f11d68625fa5f78090568f9abdfa",
+    "kernels/hip/qwen_flash/routed.hpp": "1effd52a9ab81e0467cbfe7cec175a5505c63db55b7faf589942b4a186501ec4"
+  },
+  "measured_current_prefill_source": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r802-current-selected-prefill-reconciliation/analysis.json",
+    "sha256": "88d6b9a31b5e1f3a7824cd3b50b78f04d6029aa158a167b83f63b070cd18462f",
+    "target": {
+      "name": "void lie::qwen_hip::routed::RoutedQ2HalfStorageKernel<(lie::qwen_hip::routed::WeightType)10, 128, 48, 2, false, false, true, false>(void const*, std::conditional<(((lie::qwen_hip::routed::WeightType)10)==((lie::qwen_hip::routed::WeightType)10))&&(!(true)), float, __half>::type const*, int const*, int const*, int const*, int const*, float const*, float*, __half*, unsigned long, unsigned long, void const*)",
+      "family": "routed experts and preparation",
+      "kernel_ns": 18391388944,
+      "calls": 6144,
+      "kernel_ms_per_chunk": 143.682726125
+    }
+  },
+  "native_control": {
+    "binary_sha256": "be8402bb348ce016494a765a4c3269476310a727d9c663e1fe8a3e68eb4e6896",
+    "image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0",
+    "exact_complete_image_occurrences": 1,
+    "current_metadata_and_ISA_record": "evidence/q2-ar-prefill-recovery-20261019/r629-selected-kernel-costs/q2-current.json",
+    "metadata_and_ISA_record_sha256": "9404e9bf2d61b6788f1c02eee7e43805c10f60626372def40940bd696fb8cbd5",
+    "runtime_Q2_capture": false
+  },
+  "actual_CPU_units": [
+    {
+      "mode": "normal",
+      "result": {
+        "CPU_only": true,
+        "refusals": 29,
+        "weight_address_pairs": 51200,
+        "output_owners": 122880,
+        "LDS_code_slots": 256,
+        "activation_slots": 384
+      },
+      "executable_sha256": "9847e5cc7592eeb98242bebc5048f3553491d62a0e22a724ac75ac769c49445a"
+    },
+    {
+      "mode": "sanitized",
+      "result": {
+        "CPU_only": true,
+        "refusals": 29,
+        "weight_address_pairs": 51200,
+        "output_owners": 122880,
+        "LDS_code_slots": 256,
+        "activation_slots": 384
+      },
+      "executable_sha256": "e58d6e4f12636e13cd17831029577029a73749128dcdaa49f103d2af90f6a4a8"
+    }
+  ],
+  "actual_composition_test_methods": 3,
+  "actual_host_fixture_object": {
+    "bytes": 774744,
+    "sha256": "e91aaccffc0cf4a4457959e723df06c3ca614a720649ab5573aa765c06150ef3",
+    "AMDGPU_images": 0,
+    "linked": false,
+    "executed": false
+  },
+  "retained_SDK_manifest_sha256": "e41ff3dfde74e30ffc55c88c037d300a30145091dadce9667ae3bdcc956faeec",
+  "additional_SDK_manifest_sha256": "6b68c3180c3824434eacc1d1e5e9dd06fb22afad1d3652a15923b45979d9d564",
+  "SDK_headers_unchanged": true,
+  "sanitizer_leak_detection_enabled": true,
+  "commands": [
+    {
+      "label": "composition-controls",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-compose.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/composition-controls.stderr"
+    },
+    {
+      "label": "actual-composition",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-feature64-compose.py",
+        "--canonical",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/kernels/hip/qwen_flash/routed.hpp",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-generated.hpp",
+        "--fixture",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q2-wave-gpu.cpp",
+        "--fixture-output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/actual-composition.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/actual-composition.stderr"
+    },
+    {
+      "label": "compile-normal",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-Itools/qualification",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-plan.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-normal.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-normal.stderr"
+    },
+    {
+      "label": "run-normal",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-normal.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-normal.stderr"
+    },
+    {
+      "label": "compile-sanitized",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q2-feature64-plan.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_routed.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-sanitized.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-sanitized.stderr"
+    },
+    {
+      "label": "run-sanitized",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/plan-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-sanitized.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/run-sanitized.stderr"
+    },
+    {
+      "label": "compile-host-fixture",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-D__HIP_PLATFORM_AMD__=1",
+        "-DLIE_Q2_CANDIDATE_FEATURE64=1",
+        "-DLIE_Q2_TIMING_CONDITIONED=1",
+        "-include",
+        "chrono",
+        "-include",
+        "array",
+        "-isystem",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/sdk-headers",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-Itests/hip",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/fixture-host-only.o"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-host-fixture.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/compile-host-fixture.stderr"
+    },
+    {
+      "label": "inspect-host-fixture",
+      "argv": [
+        "readelf",
+        "-hSW",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/fixture-host-only.o"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/inspect-host-fixture.stdout",
+      "stderr": "evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/inspect-host-fixture.stderr"
+    }
+  ],
+  "original_oracle_nonwhitespace_bytes_unchanged": true,
+  "oracle_formatting_proof_sha256": "6d53705bc99f83a1c3be9f42d78b6c3249987694e43234c9b1852ffa6516c8d6",
+  "source_full48_live_descriptor_budget": {
+    "native": {
+      "feature_rows": 128,
+      "threads": 256,
+      "feature_CTAs": 20,
+      "static_LDS_bytes": 18560,
+      "activation_fetch_slots_per_thread": 2,
+      "logical_weight_load_bytes": 1945600,
+      "logical_activation_load_bytes": 1228800,
+      "stage_barriers_per_CTA": 20
+    },
+    "candidate": {
+      "feature_rows": 64,
+      "threads": 128,
+      "feature_CTAs": 40,
+      "static_LDS_bytes": 12416,
+      "activation_fetch_slots_per_thread": 3,
+      "logical_weight_load_bytes": 1945600,
+      "logical_activation_load_bytes": 2457600,
+      "stage_barriers_per_CTA": 20
+    }
+  },
+  "actual_CMake_or_CTest_execution": false,
+  "actual_HIP_compile_or_link": false,
+  "candidate_ISA_or_device_numerics_qualified": false,
+  "performance_measured": false,
+  "new_GPU_work": false,
+  "production_default_changed": false,
+  "future_grant": false
+}

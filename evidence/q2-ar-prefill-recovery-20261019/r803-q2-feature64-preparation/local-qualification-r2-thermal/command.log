@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/check-local.py", line 136, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/check-local.py", line 96, in main
+    run('compile-host-fixture', ['c++', '-std=c++20', '-O2', '-g', '-Wall', '-Wextra',
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-Werror', '-fno-fast-math', '-ffp-contract=off', '-D__HIP_PLATFORM_AMD__=1',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        '-Iinclude', '-Itools/qualification',
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        '-Itests/hip', '-c', H / 'q2-feature64-gpu.cpp', '-o', host_object])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/check-local.py", line 38, in run
+    assert child.returncode == 0, (label, child.stderr.decode(errors='replace'))
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('compile-host-fixture', 'In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/sdk-headers/hip/hip_fp16.h:29,\n                 from tools/qualification/q2-probe-common.hpp:7,\n                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp:4:\n/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/sdk-headers/hip/amd_detail/amd_hip_fp16.h:31:10: fatal error: amd_hip_common.h: No such file or directory\n   31 | #include "amd_hip_common.h"\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\n')

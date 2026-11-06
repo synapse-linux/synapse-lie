@@ -1,0 +1,135 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R803: private four-wave Q2-down source and CPU qualification
+
+Implemented, but **not HIP-compiled or GPU-qualified**. No speedup, model run,
+normal selector or production default changes. The original Mini R792 remains
+the sole `.157` workload. This prefill preparation does not restart MTP
+optimization or bypass the Mini closure gates.
+
+## Current cost and the one changed axis
+
+[R802](SELECTED-PREFILL-SOURCE-R802.md) binds the selected R757 control to a
+closed physical256K profile: original Q2-down is 143.682726 ms per chunk2048,
+48 calls/chunk, about9.69% of all prefill kernel time. The complete native
+2,173,616-byte image occurs exactly once in the current captured control and
+matches the retained R629 image SHA. Its known native metadata/ISA remains
+96 used VGPR,38 SGPR,18560 LDS bytes,zero scratch; this is not a new runtime
+Q2 module capture or occupancy measurement.
+
+The source review found no prior BM64/four-wave Q2-down instance in the retained
+Q2 experiment index. Prior token-width BN32,paired-code transport,half-wave
+palette,stage-depth,grid4 and reuse4 experiments are different axes; their
+negative and mixed results remain. This finding is scoped to that inspected
+index and source set,not a claim about every possible implementation.
+
+The private instance partitions the same2560 output features into40 blocks
+of64 features/128threads instead of20 blocks of128features/256threads. Each
+wave still owns the same logical16feature WMMA tile. BN48,BK2,logicalK640,
+physicalK768,original Q2_K bytes and descriptor/token order remain. No new
+precision narrowing: original F32 affine reconstruction,F16 operand rounding,
+ordered WMMA/F32 accumulations,inverse product and RN-half output remain.
+The C17 private plan reuses native shape/binding validation. It preserves the
+native misaligned-half fallback and refuses invalid shapes/pointers without
+changing the returned plan. The production plan still returns20/256.
+
+Reference file/function: `kernels/hip/qwen_flash/routed.hpp`,
+`RoutedQ2HalfStorageKernel<kQ2_K,128,48,2,...>`, launched by the retained
+`lie_hip_qwen_routed` entry in `routed.hip` after C17
+`lie_qwen_routed_plan_make`. Candidate: composed
+`RoutedQ2Feature64Kernel<kQ2_K,64,48,2,...>` through
+`tools/qualification/q2-feature64-probe.hip::lie_qualify_q2_feature64`.
+Its sole prepared caller is the generated private fixture's `route(true)`;
+that caller has not executed. Format differences between arms are none.
+
+## Price the tradeoff before a GPU test
+
+Source budgets below assume a full48-live-token descriptor. Tail descriptors
+perform fewer valid activation loads. These are logical requests,not measured
+DRAM traffic or an achieved-bandwidth ceiling.
+
+| Source property | Selected native | Private candidate |
+| --- | ---: | ---: |
+| Feature rows per CTA | 128 | 64 |
+| Threads / wave32 groups per CTA | 256 / 8 | 128 / 4 |
+| Feature CTAs per descriptor | 20 | 40 |
+| Static LDS source bytes per CTA | 18560 | 12416 |
+| Prefetch vector slots per thread | 2 | 3 |
+| Logical weight-load bytes per descriptor | 1945600 | 1945600 |
+| Logical activation-load bytes per descriptor | 1228800 | 2457600 |
+| Source stage barriers per CTA | 20 | 20 |
+
+LDS decreases33.1034%,but activation requests double across feature CTAs. The
+total of these two source-load budgets rises38.7097%. No synchronization site
+is removed. Register allocation,actual instruction stream,occupancy and
+complete-operator latency are unknown until actual HIP compilation and GPU
+qualification. The hypothesis is smaller workgroup ownership,not fewer
+barriers or a guaranteed benefit from less LDS.
+
+## Actual local checks
+
+All eight final commands exit0. Two C17 executables run in normal and
+ASan/UBSan/LeakSanitizer modes,with leak detection enabled. Each checks:
+
+- 29 refusal cases plus the null output-plan boundary;
+- 51200 parent/private encoded-weight address pairs;
+- all122880 logical output owners of a complete48x2560 tile,once each;
+- 256 unique code and affine slots,384 activation slots,and padding boundaries;
+- unchanged native plan and required zero-padding producer coverage for every
+  last live16-token fragment.
+
+Three Python composition methods pass,including nine changed geometry anchors.
+The generated numerical body reverses exactly to the canonical body. Only
+feature/thread ownership,activation-fetch enumeration and corresponding
+store enumeration change. Existing full-array,FP64,guard/immutability,33-case,
+three changed-input graph and16-timing fixture logic is reused. Those device
+checks are **planned**,not executed results.
+
+The actual generated client compiles as a C++20 x86-64 object against installed
+SDK headers retained read-only. The object has zero AMDGPU images and is not
+linked or executed. Its graph checks identify the arm first,then require the
+full native20xY/block256 or private40xY/block128 plan. The explicit function
+pointer guard remains before name inspection. All12 borrowed argument checks
+and the native-to-private graph dependency remain.
+
+Final local batch:2.225632s,peak63.625C<98C. Host-only CMake registers three
+tests; **CMake/CTest is not run here** because those tools are unavailable
+locally. Manual compiler/test commands are retained with actual exit codes.
+
+## Preserved preparation failures
+
+Four CPU preparation failures remain recorded: missing`hip_fp16.h`,the split
+SDK tree's quoted relative include,the HIP half macro meeting GCC16 chrono
+plus a compressed-line indentation warning,and a text guard check selecting
+an inactive weight-panel branch. No failure involved GPU execution.
+
+Three additional installed headers,49369bytes,were read without remote
+mutation. The existing43header pins remain exact; one local46-header tree
+resolves relative includes. The client uses the native pre-include-chrono
+convention. The existing FP64 oracle gains only two newlines: all
+non-whitespace bytes,thresholds and output checks remain identical. A separate
+earlier positive CPU checkpoint is retained before the final explicit graph
+pointer guard;it is not substituted for the final source-bound result.
+
+## Remaining gates
+
+Finish the already prepared generic-Q8 qualification after Mini closure first.
+This candidate then still needs a bounded build recipe importing the exact
+native control object,actual private HIP compile and complete ISA/ABI/resources
+audit,an independent reader for the two different legal launch geometries,
+full saved GPU arrays/FP64/changed-input graphs and actual loaded-image proof.
+Only then compare complete operator timings in both routing distributions and
+orders. No unchanged historical negative is being rerun.
+
+Any later model integration must use the shared C17 ordinary-prefill2048-row
+gate;this private fixture entry is not a model selector. AR,MTP and other shapes
+retain the native path. A beneficial operator would still need actual shared
+bench/server delivery and the matched original corpus-walk PP2048/TG128 curve,
+including local losses. The2300PP/37ordinary-AR objective remains open.
+
+Sources: `tools/qualification/q2-feature64-*`,
+`tools/qualification/test-q2-feature64-*` and
+`tools/qualification/q2_feature64/CMakeLists.txt`.
+Evidence: `evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/`:
+`preparation.json`,`commands.json`,source-composition proofs,SDK pins,actual
+CPU logs/thermal records and preserved failed attempts. Generated headers,
+SDK bytes,host objects and executables stay local,not versioned product code.

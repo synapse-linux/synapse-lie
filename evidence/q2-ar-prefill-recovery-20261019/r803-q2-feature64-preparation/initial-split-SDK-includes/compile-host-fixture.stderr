@@ -1,0 +1,7 @@
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/sdk-headers/hip/hip_fp16.h:29,
+                 from tools/qualification/q2-probe-common.hpp:7,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/q2-feature64-gpu.cpp:4:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparation/sdk-headers/hip/amd_detail/amd_hip_fp16.h:31:10: fatal error: amd_hip_common.h: No such file or directory
+   31 | #include "amd_hip_common.h"
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
