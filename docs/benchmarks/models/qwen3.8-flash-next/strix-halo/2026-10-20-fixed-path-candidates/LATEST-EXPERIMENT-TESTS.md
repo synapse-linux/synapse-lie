@@ -42,6 +42,13 @@ First measured `control-a` now completes 2K–256K with model/review exit 0;
 GPU driver, then handles collection, exact replay and independently checked
 publication. It performs no new inference or promotion. Final ABBA pending.
 
+The first measured A-pair is now complete and passes model/case review 0 in
+both arms. Read-only inspection verifies all 256 full output streams against
+the fixed reference, OFF/ON commands, target images and storage metadata.
+One SSH connection timeout (255) is preserved; the same read-only inspection
+then succeeds without restarting inference. `candidate-b` is active. The
+reverse-order pair and final throughput qualification remain pending.
+
 Static follow-up on the exact model-resident images: used VGPR decreases
 219→210 early and 215→210 late. Actual descriptor VGPR request codes change
 27→26 early and stay 26→26 late; all late resource words, LDS and scratch

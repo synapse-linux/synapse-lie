@@ -98,6 +98,22 @@ the first failed driver/helper. Its retained-pair guard refuses 11 malformed
 or changed fixtures; check-plan and CPU thermal checks pass. No active walk
 measurement was read by those CPU fixtures.
 
+The first measured `candidate-a` also completes with model and independent
+case review exit 0 (865.272 seconds). The saved 02:22:50 UTC observation shows
+the same keeper running `candidate-b`. A subsequent read-only first-pair
+inspection initially exits 255 at SSH connection establishment; the local
+wrapper exits 1. That failed transport and empty stdout are preserved under
+`first-pair-readonly-transport-timeout`. It started no GPU work and the
+existing inference process was not restarted. Fresh observation restores
+access to the same supervisor; repeating only the unchanged CPU inspection
+at 02:26:13 UTC succeeds.
+
+That inspection verifies all 256 full 128-ID measured A-pair output streams
+against the fixed reference, OFF/ON command geometry, complete loaded target
+images and source storage metadata. The first pair is functionally complete.
+`candidate-b` and `control-b`, final ABBA qualification and publication remain
+pending. No partial throughput decision is published.
+
 ## Tests executed and tests pending
 
 | Block | Executed evidence | Status |

@@ -22,13 +22,14 @@ for n in ['r778-attention-uniform-keys-model-preparation','r779-attention-unifor
 files.update(p for p in H.iterdir()if p.is_file()and p.suffix in allowed and not(p.name.startswith(('actual-window-', 'lie-q2-attention-uniform-keys-model256k-', 'pre-test-')))and p.name!='retained-text-inventory.json')
 for sub in [H/'method-thermal',H/'fresh-state-tests-thermal']:
  files.update(p for p in sub.rglob('*')if p.is_file()and p.suffix in allowed)
+files.update(p for p in (H/'first-pair-readonly-transport-timeout').iterdir()if p.is_file()and p.suffix in allowed)
 files.add(H/'kernel-descriptor-layout.cpp')
 files.update(p for p in (H/'descriptor-resource-check').iterdir()if p.is_file()and p.suffix in allowed)
 rows=[]
 for p in sorted(files):
  assert p.stat().st_size<2*1024**2,p
  raw=p.read_bytes();value=raw.decode();target=p
- if '\r'in value or any(line.rstrip(' \t')!=line for line in value.splitlines())or value.endswith('\n\n'):
+ if '\r'in value or any(line.rstrip(' \t')!=line for line in value.splitlines())or value.endswith('\n\n')or(p.suffix=='.json'and not raw):
   target=H/'frozen-text'/(str(p.relative_to(E)).replace('/','__')+'.json');target.parent.mkdir(exist_ok=True)
   target.write_text(json.dumps(dict(schema='lie.frozen-text.v1',original_path=str(p.relative_to(R)),sha256=sha(p),utf8=value,unchanged_frozen_source=True),indent=2)+'\n')
   assert json.loads(target.read_bytes())['utf8'].encode()==raw

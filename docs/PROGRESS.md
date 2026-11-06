@@ -1,5 +1,13 @@
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
+The first measured A-pair now passes model and independent case review0 in
+both arms. Read-only inspection verifies256full128-ID streams against the
+fixed reference,OFF/ON commands,loaded images and storage metadata. One SSH
+connect timeout255/wrapper1 is preserved;fresh observation finds the same
+supervisor alive,and the unchanged CPU inspection succeeds at02:26:13UTC.
+No inference restart. Candidate-b is active;reverse-order pair/final ABBA
+and CPU completion remain pending. No partial throughput selection or claim.
+
 First measured R780 control-a now completes all128frontiers with model and
 independent review exit0,elapsed867.074s. Same keeper runs candidate-a at the
 saved02:10:20UTC observation. No paired/full-ABBA result yet. CPU-only finish

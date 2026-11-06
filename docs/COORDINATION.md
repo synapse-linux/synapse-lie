@@ -17813,3 +17813,14 @@ checks retirement,replays the saved reviewer and verifies publication. It
 stops on first failure,starts no GPU work/admission,changes no benchmark or
 kernel,promotes no artifact and grants no future window. The original keeper
 still owns bounded GPU retirement,strong closure and release.
+
+
+R780 first measured A-pair completes with model/case review0 in both arms;
+candidate-a elapsed865.272s. At02:22:50UTC the same supervisor owns candidate-b
+client275009/start133290313;fresh observation at02:25:46UTC confirms the same
+identities at64K. Read-only first-pair inspection initially returns SSH255/
+wrapper1 on connect timeout;transport failure/empty stdout are preserved.
+Unchanged CPU inspection succeeds at02:26:13UTC,verifying256full128-ID
+streams and command/image/storage bindings. No GPU restart,new stage or
+admission. Reverse-order pair/final qualification remain pending;the CPU
+finish observer still waits on the existing driver. No future grant.
