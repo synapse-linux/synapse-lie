@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — Q8 R805 actual HIP build and 16 CTests pass
+
+Strict-standard generation is corrected without changing guard/kernel/native
+control bytes. Both private HIP objects,13build commands,16/16actual CTests,
+full native/WGP/CU instruction/descriptor/resource comparison and independent
+build review pass. The linked qualifier contains native and CU images only.
+All243hashes and external retirement verify;CPUpeak68.875C<100C. Model remains
+unchanged. This closes build/static/host gates,not GPU arrays,loaded modules,
+graphs or speed. NormalR757 stays selected;next is fresh R806 operator scope
+using this saved binary,no unchanged rebuild.
+[Actual build evidence and remaining gates](Q8-GENERIC-CU-BUILD-METHOD-R801.md).
+
+
 ## 2026-11-06 — Q8 real build refusal retained; strict-standard retry prepared
 
 R801 fresh freeze/live admission pass and actual CMake configure exits0. Its

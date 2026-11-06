@@ -18043,3 +18043,31 @@ group/container closure, release and two external scans. No Mini stage or
 GPU admission is claimed here. All232Mini and five Harbor source hashes are
 verified read-only; the original direct Mini CLI is used without a custom
 Harbor agent entry or configuration. No later optimization scope is granted.
+
+
+## 2026-11-06 — original Mini retired; Q8 masked build attempts R801/R805
+
+Original Mini R792 completes19tasks,11passes;original task failures are preserved.
+Strong`cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb`,
+release`1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228`,
+795collected hashes and external process/group/container/KFD retirement verify.
+
+R801 plan`1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2`
+passes fresh live admission,but strict command guard refuses CMake's extra
+GNU-standard option before HIP compilation. Build/driver1preserved.122hashes
+and external retirement pass;strong`8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc`,
+release`ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1`.
+
+R805 plan`5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b`
+freezes/passes fresh live checks against that exact release. One private CMake
+HIP-extensions setting changes;original numerical source/native object/strict
+guard remain exact. Both private HIP objects,16actual CTests,13build commands,
+static image/function/descriptor/resource checks and independent review pass.
+Client links native/CU images only. All243hashes and two external empty owned
+PID/group/KFD scans pass,boot/model metadata and release/registry links exact.
+Strong`60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392`,
+release`9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697`
+at15:30:45UTC. CPU68.875C<100C. Owner-waived leases=[]/ports=[]stay waived;
+no waived lock/port action is claimed. GPUmasked,no model/GPU forward,model
+payload hash,conversion,install,tuning,foreign cleanup,deployment,promotion or
+future grant. Fresh GPU operator qualification is a separate pending scope.

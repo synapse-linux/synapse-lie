@@ -1,0 +1,238 @@
+[
+  {
+    "label": "configure-private",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8_generic_cu",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_Q8_NATIVE_CUSTODY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/actual-command-audit.json",
+      "-DLIE_Q8_NATIVE_CUSTODY_SHA256=b52fb3568b17ccb449f091ba1740787d0cf2577f7d5ab6d6b7ac21447aefbf30"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/configure-private.stdout",
+    "stderr": "build/configure-private.stderr"
+  },
+  {
+    "label": "Ninja-query-candidate",
+    "argv": [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private",
+      "-t",
+      "query",
+      "CMakeFiles/q8_generic_cu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-probe.hip.o"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/Ninja-query-candidate.stdout",
+    "stderr": "build/Ninja-query-candidate.stderr"
+  },
+  {
+    "label": "Ninja-query-extraction_sentinel",
+    "argv": [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private",
+      "-t",
+      "query",
+      "CMakeFiles/q8_generic_wgp.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-probe.hip.o"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/Ninja-query-extraction_sentinel.stdout",
+    "stderr": "build/Ninja-query-extraction_sentinel.stderr"
+  },
+  {
+    "label": "build-private-and-host-checks",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/build-private-and-host-checks.stdout",
+    "stderr": "build/build-private-and-host-checks.stderr"
+  },
+  {
+    "label": "CTest-private-host",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private-tests.xml"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/CTest-private-host.stdout",
+    "stderr": "build/CTest-private-host.stderr"
+  },
+  {
+    "label": "audit-extraction-and-CU-images",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-images.py",
+      "--native-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/inputs/native-vector.hsaco",
+      "--native-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/inputs/native-vector.hip.o",
+      "--wgp-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/images-extraction_sentinel/co00.hsaco",
+      "--wgp-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private/CMakeFiles/q8_generic_wgp.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-probe.hip.o",
+      "--cu-image",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/images-candidate/co00.hsaco",
+      "--cu-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private/CMakeFiles/q8_generic_cu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-probe.hip.o",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/static-audit.json"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/audit-extraction-and-CU-images.stdout",
+    "stderr": "build/audit-extraction-and-CU-images.stderr"
+  },
+  {
+    "label": "configure-component",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8_generic_cu_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/component",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_NATIVE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/inputs/native-vector.hip.o",
+      "-DLIE_NATIVE_OBJECT_SHA256=a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+      "-DLIE_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private/CMakeFiles/q8_generic_cu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-probe.hip.o",
+      "-DLIE_CANDIDATE_OBJECT_SHA256=ef053cae165cd4809cfca259a59e0a4f2a82c5c4409f0c4bb6cc7d78e71401a8",
+      "-DLIE_Q8_STATIC_AUDIT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/static-audit.json",
+      "-DLIE_Q8_STATIC_AUDIT_SHA256=f30fbf9c7fdff10b986594dd0f7caf61ccaa94dcb86d99a39ee427820cc3b0be",
+      "-DLIE_GENERIC_Q8_CU_SYMBOL=_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/configure-component.stdout",
+    "stderr": "build/configure-component.stderr"
+  },
+  {
+    "label": "Ninja-component-commands",
+    "argv": [
+      "/usr/bin/ninja",
+      "-C",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/component",
+      "-t",
+      "commands",
+      "lie-q8-generic-cu-qualify"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/Ninja-component-commands.stdout",
+    "stderr": "build/Ninja-component-commands.stderr"
+  },
+  {
+    "label": "build-component",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/component",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/build-component.stdout",
+    "stderr": "build/build-component.stderr"
+  },
+  {
+    "label": "masked-build-info",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/component/lie-q8-generic-cu-qualify",
+      "--build-info"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/masked-build-info.stdout",
+    "stderr": "build/masked-build-info.stderr"
+  },
+  {
+    "label": "configure-reader",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8_generic_cu_review",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/review",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/configure-reader.stdout",
+    "stderr": "build/configure-reader.stderr"
+  },
+  {
+    "label": "build-reader",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/review",
+      "--parallel",
+      "2"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/build-reader.stdout",
+    "stderr": "build/build-reader.stderr"
+  },
+  {
+    "label": "CTest-independent-reader",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/review",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/review-tests.xml"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/CTest-independent-reader.stdout",
+    "stderr": "build/CTest-independent-reader.stderr"
+  }
+]

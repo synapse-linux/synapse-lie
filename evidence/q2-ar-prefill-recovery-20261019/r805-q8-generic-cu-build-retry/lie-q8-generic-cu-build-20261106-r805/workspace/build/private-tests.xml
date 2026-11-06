@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="12"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="4"
+	timestamp="2026-11-06T16:30:26"
+	>
+	<testcase name="q8-generic-cu-build-driver" classname="q8-generic-cu-build-driver" time="0.138576" status="run">
+		<properties/>
+		<system-out>test_actual_query_input_guard_required_not_order_only (__main__.Driver.test_actual_query_input_guard_required_not_order_only) ... ok
+test_ctest_fixtures_reject_failure_skip_duplicate_and_missing (__main__.Driver.test_ctest_fixtures_reject_failure_skip_duplicate_and_missing) ... ok
+test_log_preserves_spawn_and_timeout_without_fabricated_exit (__main__.Driver.test_log_preserves_spawn_and_timeout_without_fabricated_exit) ... ok
+test_log_preserves_success_failure_and_refuses_duplicate_command (__main__.Driver.test_log_preserves_success_failure_and_refuses_duplicate_command) ... {"label": "success", "actual_exit_code": 0}
+ok
+test_relative_paths_refuse_escape_symlink_and_unsafe_names (__main__.Driver.test_relative_paths_refuse_escape_symlink_and_unsafe_names) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.083s
+
+OK
+{"passed": true, "CPU_test_methods": 5, "actual_capsule": null, "actual_CMake_or_CTest_execution": false, "GPU_used": false}
+</system-out>
+	</testcase>
+	<testcase name="amdgpu-function-descriptor-reader" classname="amdgpu-function-descriptor-reader" time="0.0382021" status="run">
+		<properties/>
+		<system-out>.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-image-contracts" classname="q8-generic-cu-image-contracts" time="0.108506" status="run">
+		<properties/>
+		<system-out>test_all_non_address_descriptor_bytes_and_wrong_modes_refused (__main__.ImageContracts.test_all_non_address_descriptor_bytes_and_wrong_modes_refused) ... ok
+test_changed_WGP_machine_bytes_refused (__main__.ImageContracts.test_changed_WGP_machine_bytes_refused) ... ok
+test_complete_metadata_and_renamed_single_kernel (__main__.ImageContracts.test_complete_metadata_and_renamed_single_kernel) ... ok
+test_full_metadata_comparison_retains_unlisted_fields (__main__.ImageContracts.test_full_metadata_comparison_retains_unlisted_fields) ... ok
+test_object_image_binding_refuses_changed_missing_and_extra_images (__main__.ImageContracts.test_object_image_binding_refuses_changed_missing_and_extra_images) ... ok
+test_reject_metadata_mutants (__main__.ImageContracts.test_reject_metadata_mutants) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.055s
+
+OK
+{"passed": true, "synthetic_checker_test_methods": 6, "metadata_mutants": 24, "descriptor_byte_mutants": 112, "actual_retained_n...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-native-custody" classname="q8-generic-cu-native-custody" time="0.0334927" status="run">
+		<properties/>
+		<system-out>{"passed": true, "invalid_build_metadata_refusals": 15, "native_definitions": 16, "native_options": 12, "requested_candidate_options_match_original": true, "actual_HIP_compile": false, "GPU_work": false}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-command-contracts" classname="q8-generic-cu-command-contracts" time="0.111994" status="run">
+		<properties/>
+		<system-out>{"passed": true, "generated_command_not_actual_CMake": true, "invalid_command_refusals": 28, "invalid_control_pair_refusals": 8, "actual_cli_controls": [{"actual_exit_code": 0, "stdout": "{\"passed\": true, \"error\": null}\n", "stderr": "", "report": {"passed": true, "actual_HIP_compile": false, "GPU_work": false, "targets": {"candidate": {"passed": true, "configured_compiler": "/opt/rocm/llvm/bin/clang++", "candidate_argv": ["/opt/rocm/llvm/bin/clang++", "-DENGINE_ENABLE_HIP=1", "-DHIPBLASLT_USE_ROCROLLER", "-DLIE_ATTENTION_DISPATCH_STATS=1", "-DLIE_C17_ROW_READER=1", "-DLIE_C17_SAMPLING=1", "-DLIE_DIRECTIONAL_STEERING=1", "-DLIE_LONG_CONTEXT_WMMA=1", "-DLIE_QWEN_Q2_FORMATS=1", "-DLIE_QWEN_Q2_OPTIMIZED=1", "-DLIE_VISION_WEIGHT_DECODE=1", "-DQFN_ROCM_BUILD=1", "-DUSE_PROF_API=1", "-D__HIP_PLATFORM_AMD__=1", "-D__HIP_ROCclr__=1", "-DLIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC=0", "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1", "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-202611...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-composition" classname="q8-generic-cu-composition" time="0.0243707" status="run">
+		<properties/>
+		<system-out>{"passed": true, "exact_source_reuse": true, "negative_controls": ["body_arithmetic", "body_missing", "declaration_type", "declaration_native", "duplicate_declaration", "missing_end", "candidate_collision", "reduction_helper"], "GPU_used": false, "performance_measured": false}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-entry-plain" classname="q8-generic-cu-entry-plain" time="0.00207997" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_eight_argument_entries":18,"pre_enqueue_refusals":594,"real_C17_planners":true,"borrowed_streams":true,"launch_error_preserved_no_retry":true}
+{"passed":true,"GPU_used":false,"actual_recorded_graph_contracts":36,"graph_or_span_refusals":684,"eight_arguments_exact":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-reference-plain" classname="q8-generic-cu-reference-plain" time="0.918508" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"model_inference":false,"fixtures":45,"full_FP64_output_rows_checked":92955,"rejected_defects":243,"producer_refusals":27,"GPU_parent_bit_parity_qualified":false}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-data-plain" classname="q8-generic-cu-data-plain" time="0.549033" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"model_inference":false,"changed_graph_fixtures":27,"rotating_bank_fixtures":18,"positive_FP64_rows":111453,"variant_refusals":27,"actual_GPU_graphs_qualified":false}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-entry-sanitized" classname="q8-generic-cu-entry-sanitized" time="0.00930748" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_eight_argument_entries":18,"pre_enqueue_refusals":594,"real_C17_planners":true,"borrowed_streams":true,"launch_error_preserved_no_retry":true}
+{"passed":true,"GPU_used":false,"actual_recorded_graph_contracts":36,"graph_or_span_refusals":684,"eight_arguments_exact":true}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-reference-sanitized" classname="q8-generic-cu-reference-sanitized" time="1.53633" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"model_inference":false,"fixtures":45,"full_FP64_output_rows_checked":92955,"rejected_defects":243,"producer_refusals":27,"GPU_parent_bit_parity_qualified":false}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-cu-data-sanitized" classname="q8-generic-cu-data-sanitized" time="1.09045" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"model_inference":false,"changed_graph_fixtures":27,"rotating_bank_fixtures":18,"positive_FP64_rows":111453,"variant_refusals":27,"actual_GPU_graphs_qualified":false}
+</system-out>
+	</testcase>
+</testsuite>

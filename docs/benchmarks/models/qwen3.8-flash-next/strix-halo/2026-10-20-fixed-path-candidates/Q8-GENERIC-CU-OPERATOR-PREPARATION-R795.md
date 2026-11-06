@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R795: generic-Q8 CU operator client, source and CPU preparation
 
+Current update: [R805 actual build and independent review](Q8-GENERIC-CU-BUILD-METHOD-R801.md)
+now pass:two private HIP objects,16CTests,exact native/WGP/CU instruction/resource
+invariants,linked native/CU images and243verified artifacts. Actual GPU arrays,
+graphs,loaded-image custody and matched operator timings remain open. Earlier
+preparation observations below retain their original scope.
+
+
 The private R786 compiler-mode hypothesis now has a complete fixed-operand
 operator client source. It uses the selected original vector object as its
 control, calls the original C17 native planner and enqueues the private CU
@@ -84,7 +91,7 @@ independent archive review remain required gates before any speed claim.
 - [x] Exact retained native compiler/flag custody:
   [R797 original object and Ninja log](Q8-NATIVE-COMPILE-CUSTODY-R797.md).
   Actual candidate command generation and device build remain below.
-- [ ] Actual HIP candidate compile, complete image/ABI/ISA and component link.
+- [x] Actual HIP candidate compile, complete image/ABI/ISA and component link (R805).
 - [ ] Actual GPU arrays, guards, changed graphs, loaded images and timings.
 - [ ] If beneficial, shared-core selection and fixed-protocol model qualification.
 

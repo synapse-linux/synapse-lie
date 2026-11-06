@@ -1,6 +1,48 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Generic Q8 owned build method: R801
 
+## R805 actual build complete; GPU operator qualification remains
+
+R805 plan`5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b`
+passes fresh read-only and live admission against the independently retired
+R801 failure. Actual CMake commands now satisfy the unchanged strict compile
+guard. Both private HIP objects compile;all13required commands and all16CTests
+pass with no skipped tests. This includes actual normal and ASan/UBSan/LSan
+host checks and four independent reader tests. Separate build review passes.
+The selected native object is imported unchanged,not recompiled.
+
+| Static property | Native | Private WGP sentinel | Private CU |
+| --- | ---: | ---: | ---: |
+| Wave size | 32 | 32 | 32 |
+| VGPR / SGPR | 14 / 12 | 14 / 12 | 14 / 12 |
+| Static LDS / scratch bytes | 0 / 0 | 0 / 0 | 0 / 0 |
+| Function instruction bytes | 464 | 464 | 464 |
+| Instruction packets | 82 | 82 | 82 |
+| WGP mode | 1 | 1 | 0 |
+
+Full instruction bytes/order match SHA`228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96`.
+Descriptor comparison permits only verified entry-offset relocation and CU/WGP
+bit;metadata agrees apart from name/mode. No arithmetic,format or instruction
+change is inferred or introduced. The actual linked client contains exactly
+the imported native image and CU candidate;the WGP sentinel is excluded.
+Registers/static metadata do not establish achieved residency or speed.
+
+All243collected artifact hashes and two independent external retirement scans
+pass. Strong SHA`60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392`;
+release SHA`9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697`.
+Peak observed remote CPU68.875C is below100C. Model metadata is unchanged;KFD
+and owned PID/groups are empty. No model/GPU forward,installation,tuning or
+normal-default promotion occurred. R801's failed attempt is retained separately.
+
+The built operator binary SHA is
+`8067d8457693c44b37505054a96bd9a1503677a0906253516ff92fefcf41e9bf`.
+Its prepared complete-array/graph/loaded-image/timing sequence remains to run
+under a fresh bounded R806 scope. Build/host tests alone prove no device parity
+or speedup;normalR757 remains selected. Evidence:
+`r805-q8-generic-cu-build-retry/{build-result,verification}.json`and the collected
+original build receipt,static audit,13command records,Junit files and review.
+
+
 ## Actual R801 attempt and strict-standard retry R805
 
 The original Mini now completes19/19,11passes;795hashes and its independent
@@ -119,7 +161,7 @@ build review has run. No kernel, selected model path, cache or task changes.
 - [x] Owned lifecycle composition, independent artifact reviewer and transition
   gate, with local refusal and real owned-process controls.
 - [x] Mini terminal collection, original results, strong/release and external check.
-- [ ] Fresh build freeze/admission; actual two private HIP objects, 16 CTests,
+- [x] Fresh build freeze/admission; actual two private HIP objects, 16 CTests,
   static and independent build review, strong/release/external verification.
 - [ ] Fresh operator scope: complete arrays/graphs/loaded images and matched timing.
 - [ ] Model qualification and promotion only if warranted by measured results.

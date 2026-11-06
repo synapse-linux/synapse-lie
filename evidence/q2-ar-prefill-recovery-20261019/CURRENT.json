@@ -5,20 +5,19 @@
   },
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
-  "latest_completed_block": "R795 source/preparation block:9actual CPU commands normal+ASan/UBSan/LSan,2host C++20 SDK type checks, exact native object and shared producer proof; actual HIP/device/independent archive/timing/model gates remain open.",
+  "latest_completed_block": "R805 actual private HIP build:16/16 CTests,13commands,full native/WGP/CU code/resources and independent build review,243artifact hashes and external retirement. GPU numerical/graph/loaded-image/timing gates remain open.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -26,10 +25,10 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Original Mini request complete. R801 private Q8 qualification remains prepared; any next build/operator scope must freeze against actual R792 collected release and pass fresh live admission. Conditional sampling-default differences and repeated malformed output remain diagnostic findings,not a proven cause or an applied quality fix. Original Harbor remains unchanged.",
+  "next": "Prepare one fresh R806 Q8 operator scope using the saved R805 binary and standalone C17 checker;no rebuild. Require90full numerical/reference pairs,204408FP64rows,21graphs/27changed-input replays,594archive records,168alternating timing rows on6reached shapes and actual native/CU loaded-image custody before a gain claim. Separate subsequent shared-core/model qualification only if measured results warrant it.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -56,17 +55,16 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -74,7 +72,7 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3246,7 +3244,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze and run bounded R805 GPU-masked private Q8 build against verified R801 release,then independent artifact/static review and external closure. Only then fresh operator arrays/graphs/loaded-image and timing qualification. No source-only speed claim or model promotion.",
+  "next_action": "Prepare one fresh R806 Q8 operator scope using the saved R805 binary and standalone C17 checker;no rebuild. Require90full numerical/reference pairs,204408FP64rows,21graphs/27changed-input replays,594archive records,168alternating timing rows on6reached shapes and actual native/CU loaded-image custody before a gain claim. Separate subsequent shared-core/model qualification only if measured results warrant it.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3706,7 +3704,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R801 actual configure succeeded,strict compiler gate rejected the added gnu++20 option before HIP compilation;122 hashes/external retirement verified. R805 changes only private HIP standard extensions,retains all numerical inputs and failed evidence;3 actual CPU preparation checks and48 transport refusals pass. Fresh freeze/admission remains.",
+  "current_work": "R805 actual HIP build,16/16 CTests,13successful commands and independent build review pass. Native/WGP/CU function instructions and resources match;CU changes only validated scheduling bit/entry offset. Exact native and CU images linked,sentinel excluded. All243hashes and external retirement pass. No actual GPU arrays,graph replay,loaded-image or operator timing yet;normalR757 remains selected.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6995,8 +6993,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: actual Q8 build attempted and failure independently collected;strict CMake generation correction and unchanged guard replay completed",
-  "last_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
+  "current_goal_turn_classification": "progress: real strict-command correction,private HIP build/16CTests/static/independent review and complete243artifact retirement verification",
+  "last_completed_block": "R805 actual private HIP build:16/16 CTests,13commands,full native/WGP/CU code/resources and independent build review,243artifact hashes and external retirement. GPU numerical/graph/loaded-image/timing gates remain open.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -7050,17 +7048,16 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -7068,7 +7065,7 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -8812,7 +8809,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test.",
+  "next_available_safe_action": "Prepare one fresh R806 Q8 operator scope using the saved R805 binary and standalone C17 checker;no rebuild. Require90full numerical/reference pairs,204408FP64rows,21graphs/27changed-input replays,594archive records,168alternating timing rows on6reached shapes and actual native/CU loaded-image custody before a gain claim. Separate subsequent shared-core/model qualification only if measured results warrant it.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -12243,7 +12240,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T15:28:42.908994+00:00",
+  "updated_at": "2026-11-06T15:34:47.204234+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12371,17 +12368,16 @@
     "plan_frozen": false
   },
   "active_runtime": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -12389,7 +12385,7 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14839,17 +14835,16 @@
     "current_GPU_job_active": false
   },
   "active_gpu_window": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -14857,7 +14852,7 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -18213,17 +18208,16 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -18231,7 +18225,7 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22867,17 +22861,16 @@
     }
   },
   "runtime": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -22885,7 +22878,7 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -30711,17 +30704,16 @@
     "source_R758_final_review_and_external_retirement_verified": true
   },
   "active_window": {
-    "label": "lie-q8-generic-cu-build-20261106-r801",
-    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
-    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
-    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
-    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
-    "released_at": "2026-11-06T15:22:32.125860+00:00",
-    "artifact_hashes_verified": 122,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "state": "CLOSED_BUILD_STATIC_HOST_TESTS_PASSED_GPU_ARRAYS_AND_TIMING_PENDING",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "released_at": "2026-11-06T15:30:45.842367+00:00",
+    "artifact_hashes_verified": 243,
     "external_retirement_passed": true,
-    "build_actual_exit_code": 1,
-    "original_failure_preserved": true,
-    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "build_actual_exit_code": 0,
+    "independent_review_actual_exit_code": 0,
     "GPU_masked": true,
     "model_inference": false,
     "owned_GPU_work_remaining": false,
@@ -30729,7 +30721,7 @@
     "keeper": null,
     "server": null,
     "active_commands": [],
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -38944,12 +38936,98 @@
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "r805_q8_standard_retry": {
-    "state": "LOCAL_CAPSULE_AND_CONTROLS_PASSED_NOT_ADMITTED",
-    "path": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry",
-    "change": "Set CMAKE_HIP_EXTENSIONS OFF; command guard/native object/numerical source unchanged",
-    "local_checks": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/local-checks.json",
-    "new_gpu_work": false,
-    "performance_measured": false,
+    "schema": "lie.q8-generic-cu-build-result.v1",
+    "passed": true,
+    "label": "lie-q8-generic-cu-build-20261106-r805",
+    "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+    "actual_HIP_objects": 2,
+    "selected_native_object_recompiled": false,
+    "actual_CTests": 16,
+    "skipped_tests": 0,
+    "actual_build_commands": 13,
+    "independent_build_review_passed": true,
+    "artifact_hashes_verified": 243,
+    "static_instruction_bytes_and_order_exact": true,
+    "static_resources": [
+      {
+        "role": "native",
+        "VGPR": 14,
+        "SGPR": 12,
+        "wave": 32,
+        "static_LDS": 0,
+        "scratch": 0,
+        "WGP_mode": 1,
+        "instruction_bytes": 464,
+        "instruction_packets": 82,
+        "code_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+        "image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+      },
+      {
+        "role": "WGP_sentinel",
+        "VGPR": 14,
+        "SGPR": 12,
+        "wave": 32,
+        "static_LDS": 0,
+        "scratch": 0,
+        "WGP_mode": 1,
+        "instruction_bytes": 464,
+        "instruction_packets": 82,
+        "code_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+        "image_sha256": "c32192e02f1fe5afa50e07dfead913a057c701ec0c63eaabc5a28fa8f241d7c3"
+      },
+      {
+        "role": "CU_candidate",
+        "VGPR": 14,
+        "SGPR": 12,
+        "wave": 32,
+        "static_LDS": 0,
+        "scratch": 0,
+        "WGP_mode": 0,
+        "instruction_bytes": 464,
+        "instruction_packets": 82,
+        "code_sha256": "228f1ab72200e24ebdceb7a36ae895d3d275cfe8c88a5297848fa2baba6a7b96",
+        "image_sha256": "8083d70b8fc6aa8ef22a6e2af6bb91bff25392d20e26d5af8c8a00d3a41d32a3"
+      }
+    ],
+    "linked_images": [
+      "8083d70b8fc6aa8ef22a6e2af6bb91bff25392d20e26d5af8c8a00d3a41d32a3",
+      "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e"
+    ],
+    "sentinel_linked": false,
+    "binary": {
+      "local_path": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/lie-q8-generic-cu-build-20261106-r805/workspace/build/component/lie-q8-generic-cu-qualify",
+      "sha256": "8067d8457693c44b37505054a96bd9a1503677a0906253516ff92fefcf41e9bf",
+      "bytes": 2673432
+    },
+    "strong_sha256": "60b792a063f726b677ef3fe48b149281dde6023f9f8ecf09e277d627de039392",
+    "release_sha256": "9fbfc5a79863b7350ca76b5bc21281620bad714461e9f3b6dde8df103f850697",
+    "external_retirement_passed": true,
+    "model_metadata_unchanged": true,
+    "model_inference": false,
+    "GPU_arrays_or_graphs_or_loaded_images_qualified": false,
+    "operator_performance_measured": false,
+    "normal_default_promoted": false,
     "future_grant": false
+  },
+  "previous_latest_release_before_R805": {
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   }
 }

@@ -19,10 +19,11 @@ qualified ownership helpers reused; artifact review and post-Mini transition
 controls pass locally. No new admission plan or GPU build exists.
 
 [Actual Q8 build and strict-standard retry](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-METHOD-R801.md):
-R801 refuses CMake's extra GNU-standard flag before HIP compilation;122hashes
-and retirement verify. R805 disables only private HIP language extensions;
-new capsule/CPU controls pass. Actual retry build and GPU qualification remain.
-No kernel arithmetic,selected model path or performance claim changes.
+R805 passes both private HIP compiles,16/16actual CTests and independent review.
+Full native/WGP/CU instructions and resources agree;only the validated mode bit
+and entry offset differ. All243hashes and external retirement verify. R801's
+strict-flag failure is preserved. GPU arrays,graphs,loaded-image custody and
+operator timing remain;no numerical/default promotion or speed claim.
 
 [R800 Q8 build capsule and driver](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-PREPARATION-R800.md):
 78 bounded inputs read back; driver controls and host C++/C17 compilation pass.

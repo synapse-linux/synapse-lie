@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "plan_sha256": "5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b",
+  "GPU_used": false,
+  "future_grant": false,
+  "actual_CTests": 16,
+  "actual_new_numerical_compilations": 2,
+  "actual_private_execution_rows": [
+    {
+      "start_ms": 1304,
+      "end_ms": 3101,
+      "object_mtime_ns": 1793979024331779612,
+      "command_hash": "c5e104aa0d4393bb",
+      "object_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private/CMakeFiles/q8_generic_wgp.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-probe.hip.o"
+    },
+    {
+      "start_ms": 1196,
+      "end_ms": 3014,
+      "object_mtime_ns": 1793979024223783833,
+      "command_hash": "f0d6e887809af914",
+      "object_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/build/private/CMakeFiles/q8_generic_cu.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r805/workspace/tools/qualification/q8-generic-cu-probe.hip.o"
+    }
+  ],
+  "actual_native_WGP_CU_static_audit": true,
+  "unchanged_selected_native_object": true,
+  "binary_sha256": "8067d8457693c44b37505054a96bd9a1503677a0906253516ff92fefcf41e9bf",
+  "binary_images_verified": true,
+  "sentinel_linked": false,
+  "actual_device_arrays_graphs_loaded_images_or_timing": false,
+  "model_inference": false,
+  "normal_artifact_promoted": false
+}

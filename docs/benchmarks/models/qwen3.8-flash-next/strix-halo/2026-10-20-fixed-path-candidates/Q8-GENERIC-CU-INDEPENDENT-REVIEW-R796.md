@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R796: independent generic-Q8 archive, graph and timing review
 
+Current update: [R805 actual build and independent review](Q8-GENERIC-CU-BUILD-METHOD-R801.md)
+now pass:two private HIP objects,16CTests,exact native/WGP/CU instruction/resource
+invariants,linked native/CU images and243verified artifacts. Actual GPU arrays,
+graphs,loaded-image custody and matched operator timings remain open. Earlier
+preparation observations below retain their original scope.
+
+
 R795's intended operator evidence now has an independent bounded reader.
 This closes a source/CPU preparation item. It does not qualify the candidate
 GPU kernel or change the selected R757 model path.
