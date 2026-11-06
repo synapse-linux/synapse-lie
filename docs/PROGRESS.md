@@ -1,3 +1,16 @@
+## 2026-11-06 — Q8 R806 device qualification complete; selective gains retained
+
+GPU client/review/driver0;90reference pairs,204408FP64rows,594full output pairs,
+21graphs/27changed-input replays and actual loaded native/CU images pass. All
+29hashes,independent local CPU replay and external retirement agree.168timing
+rows remain:large cells regress up to4.1835%graph latency,while graph M512/K2560
+improves0.8492%,graph M2560/K640 improves0.1714%,and M128/K2560 improves0.0627%
+eager/0.0737%graph. All four gains have favorable means in both order strata.
+They are retained despite their small size;spread/current-model gates remain.
+No global CU or model promotion. Next larger prepared family is Q2 feature64
+prefill;Q8 selective shared-C17/capture-context/model gates remain explicit.
+[All twelve cells,raw timing scope and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md).
+
 ## 2026-11-06 — R806 saved Q8 operator runtime method prepared
 
 Saved R805 client/C17 reader and exact loaded-image pair are bound to one

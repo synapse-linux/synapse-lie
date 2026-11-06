@@ -18,6 +18,12 @@ All 57 names and 128 chunks reconcile locally; no new GPU work or speed claim.
 qualified ownership helpers reused; artifact review and post-Mini transition
 controls pass locally. No new admission plan or GPU build exists.
 
+[Q8 actual device qualification R806](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md):
+full arrays,changed graphs,actual loaded images,independent CPU replay and29
+hashes pass. Large cells regress;four small positive shape/route cells remain
+selective follow-ups (best measured latency reduction0.849%). All168timing rows
+are retained. NormalR757 stays unchanged;no model PP/TG gain or global promotion.
+
 [Actual Q8 build and strict-standard retry](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-METHOD-R801.md):
 R805 passes both private HIP compiles,16/16actual CTests and independent review.
 Full native/WGP/CU instructions and resources agree;only the validated mode bit

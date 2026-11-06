@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Generic Q8 owned build method: R801
 
+R806 current update: actual GPU arrays,21graphs/27changed-input replays,loaded
+native/CU images and168timings now pass;29hashes,independent remote review and
+complete saved local CPU replay agree. Results are mixed;four positive
+shape/route cells are retained,global CU/model promotion is not made.
+[Full measured table and selective follow-ups](Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md).
+Earlier pending statements below preserve their historical preparation scope.
+
+
 ## R805 actual build complete; GPU operator qualification remains
 
 R805 plan`5cdc9ad0151f6060525f654b2a66206008ae6a6b66260e35678c607ef439648b`
@@ -163,7 +171,7 @@ build review has run. No kernel, selected model path, cache or task changes.
 - [x] Mini terminal collection, original results, strong/release and external check.
 - [x] Fresh build freeze/admission; actual two private HIP objects, 16 CTests,
   static and independent build review, strong/release/external verification.
-- [ ] Fresh operator scope: complete arrays/graphs/loaded images and matched timing.
+- [x] Fresh operator scope: complete arrays/graphs/loaded images and matched timing (R806).
 - [ ] Model qualification and promotion only if warranted by measured results.
 
 At12:05:44UTC the same Mini keeper/server and runner10 are live. Nine of19tasks

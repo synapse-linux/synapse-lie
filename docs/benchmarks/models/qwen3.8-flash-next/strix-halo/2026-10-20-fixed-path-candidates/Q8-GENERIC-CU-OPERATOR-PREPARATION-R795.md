@@ -1,6 +1,65 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R795: generic-Q8 CU operator client, source and CPU preparation
 
+## R806 actual GPU result: complete parity, mixed performance
+
+The frozen R806 GPU client,independent remote CPU review and driver all exit0.
+All90numerical/reference pairs,204408FP64rows and594complete output records pass
+(including504timed output pairs).21graphs,54nodes,33edges and27changed-input
+replays pass. Actual HSA loader storage contains the exact native and CU images;
+this is runtime custody,not a source/host-binary inference. A separate complete
+CPU replay of the collected arrays,transcript and module review is identical.
+The C17 reader depends only on libz/libm/libc;no GPU call occurs in that replay.
+
+The two initial rounds per cell remain recorded as warmup. All12measured pairs
+and both first-arm strata remain per cell,plus complete output comparisons.
+Negative latency delta is faster. These are one encoded-Q8 consumer's device
+microseconds,not quantization/model PP/TG or physical memory-bandwidth figures.
+
+| M | K | Route | Native us | CU us | Latency delta % | Faster pairs / 12 |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 2560 | 6144 | eager | 76.102464 | 76.919322 | +1.073366 | 2 |
+| 2560 | 6144 | graph | 76.360721 | 79.555292 | +4.183526 | 0 |
+| 2560 | 640 | eager | 5.563781 | 5.563017 | -0.013729 | 7 |
+| 2560 | 640 | graph | 6.647541 | 6.636148 | -0.171377 | 9 |
+| 2560 | 2560 | eager | 11.102285 | 11.130203 | +0.251466 | 0 |
+| 2560 | 2560 | graph | 12.352740 | 12.367950 | +0.123123 | 3 |
+| 10240 | 2560 | eager | 122.457015 | 123.732536 | +1.041607 | 0 |
+| 10240 | 2560 | graph | 123.805797 | 124.904272 | +0.887257 | 0 |
+| 512 | 2560 | eager | 4.008681 | 4.010903 | +0.055435 | 4 |
+| 512 | 2560 | graph | 5.189245 | 5.145180 | -0.849162 | 11 |
+| 128 | 2560 | eager | 3.156101 | 3.154122 | -0.062683 | 9 |
+| 128 | 2560 | graph | 4.238572 | 4.235446 | -0.073748 | 8 |
+
+CU mode is **not selected globally**:the large cells regress. Four cells improve
+in both order strata and are retained without any minimum-gain-size veto:
+M2560/K640 graph,M512/K2560 graph,and M128/K2560 eager+graph. Some gains are
+smaller than the native sample spread;the CSV retains min/max,CV,paired medians
+and both order results. No cherry-picked round or equal-shape averaging is used
+to predict a model gain. Graph-only admission needs an explicit existing capture
+context in the shared C17 dense selector;that availability remains unverified.
+No per-operation HIP status query is added to spend more than the saved time.
+NormalR757 and model defaults remain unchanged;selective model qualification is
+pending. The prepared Q2 feature64 prefill work remains the next larger priced
+family target,without dropping these Q8 follow-ups.
+
+All29collected artifact hashes,full array archive and two external retirement
+scans pass;boot/model metadata and exact registry/receipt links agree. CPU/GPU
+peaks57/49C are observed under CPU100C. Strong SHA
+`67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a`;
+release SHA`df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da`.
+No build,model inference,payload hash/conversion,installation,tuning,foreign
+cleanup,normal-artifact promotion or future grant occurs in this scope.
+
+Evidence:`r806-q8-generic-cu-operator/{analysis,verification,local-full-array-replay}.json`,
+`timing-cells.csv`,`timing-rounds.csv`and original collected review/transcript/
+strong/release. Raw compressed synthetic arrays and actual loaded images remain
+local evidence outside Git. Checklist:device/operator gates are closed;shared
+runtime/model qualification and any promotion remain open.
+
+## Earlier preparation records
+
+
 ## R806 runtime method, prepared after the real R805 build
 
 The saved R805 client and independent C17 array reader are now bound to one
@@ -119,7 +178,7 @@ independent archive review remain required gates before any speed claim.
   [R797 original object and Ninja log](Q8-NATIVE-COMPILE-CUSTODY-R797.md).
   Actual candidate command generation and device build remain below.
 - [x] Actual HIP candidate compile, complete image/ABI/ISA and component link (R805).
-- [ ] Actual GPU arrays, guards, changed graphs, loaded images and timings.
+- [x] Actual GPU arrays, guards, changed graphs, loaded images and timings (R806).
 - [ ] If beneficial, shared-core selection and fixed-protocol model qualification.
 
 Original Mini R792 remains the sole `.157` workload. No new scope is frozen,

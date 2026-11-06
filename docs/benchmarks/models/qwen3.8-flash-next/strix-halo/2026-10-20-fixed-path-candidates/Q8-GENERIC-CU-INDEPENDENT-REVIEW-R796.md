@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R796: independent generic-Q8 archive, graph and timing review
 
+R806 current update: actual GPU arrays,21graphs/27changed-input replays,loaded
+native/CU images and168timings now pass;29hashes,independent remote review and
+complete saved local CPU replay agree. Results are mixed;four positive
+shape/route cells are retained,global CU/model promotion is not made.
+[Full measured table and selective follow-ups](Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md).
+Earlier pending statements below preserve their historical preparation scope.
+
+
 Current update: [R805 actual build and independent review](Q8-GENERIC-CU-BUILD-METHOD-R801.md)
 now pass:two private HIP objects,16CTests,exact native/WGP/CU instruction/resource
 invariants,linked native/CU images and243verified artifacts. Actual GPU arrays,

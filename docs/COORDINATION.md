@@ -18071,3 +18071,23 @@ at15:30:45UTC. CPU68.875C<100C. Owner-waived leases=[]/ports=[]stay waived;
 no waived lock/port action is claimed. GPUmasked,no model/GPU forward,model
 payload hash,conversion,install,tuning,foreign cleanup,deployment,promotion or
 future grant. Fresh GPU operator qualification is a separate pending scope.
+
+
+## 2026-11-06 — Q8 R806 original-byte GPU operator qualified and released
+
+Plan`5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03`
+passes fresh R805-receipt/registry/KFD/boot/model-stat/resources/toolchain gates
+and the original masked client preflight before its one bounded GPU command.
+Nineteen keeper helpers/main remain exact. Saved R805 native/CU client and
+independent C17 reader only;no numerical/model/control rebuild. GPU client,
+remote review and driver0;90reference pairs/204408FP64rows/594full arrays,
+21graphs/27changed-input replays,actual native/CU loaded images and168timings
+pass. All29hashes and full local saved CPU replay agree. Results mixed;four
+small selective positive cells retained,global CU/model promotion not made.
+Strong`67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a`,
+release`df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da`
+at15:48:49UTC. Two external scans owned PID/start/groups absent,KFDempty,
+boot/model metadata and exact registry/receipt links verify. CPU/GPUpeaks57/49C
+underCPU100C. Owner-waived leases=[]/ports=[] remain;no waived check claimed.
+No model inference,payload hash/conversion,install,tuning,foreign cleanup,
+deployment,new normal default or future grant. Any next scope needs fresh gates.
