@@ -105,6 +105,10 @@ foreach(path IN ITEMS
     src/models/qwen_attention_view.c src/models/qwen_attention_model.c
     src/models/qwen_attention_tagged_submit.c
     kernels/hip/qwen_flash/attention_tagged_residency.hip
+    kernels/hip/qwen_flash/attention_uniform_keys_normal.hip
+    kernels/hip/qwen_flash/attention_uniform_keys_normal_entry.inc
+    tools/qualification/attention-uniform-keys-compose.py
+    third_party/gufo/qwen-attention-uniform-keys.json
     tools/qualification/attention-qk-tagged.hip
     tools/qualification/attention-query-group-plan.c
     adapters/gufo-state/qwen-attention-tagged-model-entry-edits.json

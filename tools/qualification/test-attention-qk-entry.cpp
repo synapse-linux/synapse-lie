@@ -5,13 +5,22 @@
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
+#ifndef LIE_TEST_ATTN_ENTRY_FUNCTION
+#define LIE_TEST_ATTN_ENTRY_FUNCTION lie_diag_attention_qk_prune_submit
+#endif
+#ifndef LIE_TEST_ATTN_ENTRY_KERNEL
+#define LIE_TEST_ATTN_ENTRY_KERNEL WmmaQkPrunedAttentionKernel
+#endif
+#ifndef LIE_TEST_ATTN_ENTRY_INCLUDE
+#define LIE_TEST_ATTN_ENTRY_INCLUDE "attention-qk-prune-entry.inc"
+#endif
 using __half=std::uint16_t;
 using hipStream_t=void*;
 struct dim3 {unsigned x,y,z;dim3(unsigned a=1,unsigned b=1,unsigned c=1):x(a),y(b),z(c){}};
 namespace lie::qwen_hip::attention {
 constexpr unsigned kWmmaKeys=16;
 template<unsigned Q,unsigned K,bool Pack,bool Late>
-void WmmaQkPrunedAttentionKernel(const float*,const float*,const __half*,
+void LIE_TEST_ATTN_ENTRY_KERNEL(const float*,const float*,const __half*,
     const __half*,const unsigned*,unsigned,float*,unsigned,unsigned,unsigned) {}
 }
 using Kernel=void(*)(const float*,const float*,const __half*,const __half*,const unsigned*,unsigned,float*,unsigned,unsigned,unsigned);
@@ -24,8 +33,8 @@ static void record(Kernel kernel,dim3 grid,dim3 block,unsigned lds,void *ordered
     using namespace lie::qwen_hip::attention;
     lie_diag_attention_query_group_plan p{};
     assert(lie_diag_attention_query_group_plan_make(&expected,4,&p));
-    const Kernel want=p.native.late_v?WmmaQkPrunedAttentionKernel<4,16,true,true>:
-        WmmaQkPrunedAttentionKernel<4,16,true,false>;
+    const Kernel want=p.native.late_v?LIE_TEST_ATTN_ENTRY_KERNEL<4,16,true,true>:
+        LIE_TEST_ATTN_ENTRY_KERNEL<4,16,true,false>;
     assert(kernel==want && grid.x==p.native.launch.x && grid.y==2 && grid.z==1);
     assert(block.x==256 && block.y==1 && block.z==1 && lds==0 && ordered==stream);
     assert(q==expected.q && g==expected.gate && k==expected.k && v==expected.v &&
@@ -37,7 +46,7 @@ static int error(){++queries;return next_error;}
 constexpr int hipSuccess=0;
 #define hipGetLastError error
 #define hipLaunchKernelGGL(kernel,grid,block,shared,stream,...) record(kernel,grid,block,shared,stream,__VA_ARGS__)
-#include "attention-qk-prune-entry.inc"
+#include LIE_TEST_ATTN_ENTRY_INCLUDE
 #undef hipLaunchKernelGGL
 #undef hipGetLastError
 static lie_diag_attention_query_group_view view(unsigned rows,unsigned start,bool last) {
@@ -56,13 +65,13 @@ int main() {
     stream=reinterpret_cast<void*>(0x7000000000);
     for(unsigned rows:{1u,3u,7u,17u,2048u})for(unsigned start:{0u,6144u,65535u,65536u,129024u,260096u})for(bool last:{false,true}) {
         expected=view(rows,start,last);next_error=0;
-        assert(lie_diag_attention_qk_prune_submit(&expected,stream)==0);
-        next_error=1;assert(lie_diag_attention_qk_prune_submit(&expected,stream)==-3);
+        assert(LIE_TEST_ATTN_ENTRY_FUNCTION(&expected,stream)==0);
+        next_error=1;assert(LIE_TEST_ATTN_ENTRY_FUNCTION(&expected,stream)==-3);
     }
     expected=view(7,8192,false);
     auto refuse=[&](const lie_diag_attention_query_group_view*v){
         const auto before=launches,q=queries;
-        assert(lie_diag_attention_qk_prune_submit(v,stream)==-1);
+        assert(LIE_TEST_ATTN_ENTRY_FUNCTION(v,stream)==-1);
         assert(launches==before && queries==q);++refused;
     };
     refuse(nullptr);

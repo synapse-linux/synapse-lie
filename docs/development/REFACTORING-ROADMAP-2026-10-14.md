@@ -7484,8 +7484,11 @@ target remain open. Earlier live/pending notes above are historical.
   All8commands/reviews,147hashes,768fullstreams,exact replay/publication and
   two retirement scans pass. PP+0.466166%,both orders and existing early/late
   envelopes positive. Preserve all local losses and unfavorable profiles.
-- [ ] Deliver the qualified uniform-integer image as automatic shared-core
-  normal prefill default,then qualify actual artifact/default dispatch.
+- [x] R781source delivery reuses shared C17 owner/ABI/caller and exact qualified
+  numerical body behind the normal recipe. All14normal/sanitized host programs
+  pass;initial LSan ptrace refusal retained,unchanged unsandboxed pass.
+- [ ] Build/qualify the actual normal artifact and automatic default dispatch:
+  HIP/CTest,three links,exact numerical functions/resources/unrelated images.
   Native AR/MTP/tails/mask fallbacks stay;no new cutoff or gain floor.
   NormalR757stays selected until this gate. P01/P05/E/F and2300PP/37AR open.
 - [x] Read-only current decode intake:both closed R780diagnostics,all36names,

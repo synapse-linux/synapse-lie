@@ -10,10 +10,12 @@ set(CMAKE_C_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 include(CTest)
 foreach(mode IN ITEMS normal sanitized)
-  foreach(contract IN ITEMS model automatic compatibility)
+  foreach(contract IN ITEMS model automatic compatibility uniform_entry)
     if(contract STREQUAL "model" OR contract STREQUAL "automatic")
       set(source ../test-attention-tagged-model.c
                 "${LIE_ROOT}/src/models/qwen_attention_tagged_submit.c")
+    elseif(contract STREQUAL "uniform_entry")
+      set(source "${LIE_ROOT}/tests/test_qwen_attention_uniform_keys_entry.cpp")
     else()
       set(source ../test-attention-query-group.c)
     endif()
@@ -22,7 +24,8 @@ foreach(mode IN ITEMS normal sanitized)
       "${LIE_ROOT}/src/models/qwen_attention_view.c"
       "${LIE_ROOT}/src/models/qwen_attention_model.c"
       "${LIE_ROOT}/src/models/qwen_attention.c" "${LIE_ROOT}/src/dispatch.c")
-    target_include_directories(${target} PRIVATE "${LIE_ROOT}/include")
+    target_include_directories(${target} PRIVATE "${LIE_ROOT}/include"
+      "${LIE_ROOT}/tools/qualification" "${LIE_ROOT}/kernels/hip")
     if(contract STREQUAL "automatic")
       target_compile_definitions(${target} PRIVATE
         LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT=1

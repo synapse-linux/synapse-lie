@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 include_guard(GLOBAL)
-# R715 qualifies the existing sparse PP2048 envelope through256K. Automatic
+# R780 qualifies uniform integer state in the existing sparse PP2048 envelope.
+# R715/R720 retain its original compact-tag diagnostic control. Automatic
 # delivery is distinct from an isolated comparison and has no runtime switch.
 function(lie_qwen_attention_tagged_default output optimized architecture precise_attention)
   set(enabled OFF)
@@ -61,27 +62,49 @@ function(lie_qwen_attention_tagged_bind_target target root)
   file(MAKE_DIRECTORY "${directory}")
   set(qualified "${directory}/attention-qk-tagged-qualified.o")
   if(enabled)
-    # Use the exact already-qualified source and arithmetic flags. Normal
-    # checkouts build it themselves; no external retained .o is required.
+    # Materialize the exact R777/R780 body from its single canonical source.
+    # Normal checkouts build it themselves; no external retained .o is used.
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    set(generated "${directory}/generated")
+    execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+      "${root}/tools/qualification/attention-uniform-keys-compose.py" "${generated}"
+      RESULT_VARIABLE composed OUTPUT_VARIABLE composition_out ERROR_VARIABLE composition_err)
+    if(NOT composed EQUAL 0)
+      message(FATAL_ERROR "Qualified uniform-key source composition failed: ${composition_err}")
+    endif()
+    file(SHA256 "${generated}/attention-uniform-keys-body.hpp" body_sha256)
+    if(NOT body_sha256 STREQUAL "4736a4662b862ae07f0aa087c286fe7427c684e64b11a27f3a220551ec05c62b")
+      message(FATAL_ERROR "Normal uniform-key numerical body differs from R777/R780")
+    endif()
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+      "${root}/tools/qualification/attention-uniform-keys-compose.py"
+      "${root}/kernels/hip/qwen_flash/attention_wmma.hpp"
+      "${root}/tools/qualification/attention-chunk2048.h"
+      "${root}/tools/qualification/attention-chunk2048-plan.c"
+      "${root}/tools/qualification/attention-chunk2048-entry.inc"
+      "${root}/tools/qualification/test-attention-chunk2048-entry.cpp")
     add_library(lie_attention_tagged_numeric OBJECT
-      "${root}/tools/qualification/attention-qk-tagged.hip")
+      "${root}/kernels/hip/qwen_flash/attention_uniform_keys_normal.hip")
     set_target_properties(lie_attention_tagged_numeric PROPERTIES
       HIP_STANDARD 20 HIP_STANDARD_REQUIRED TRUE HIP_EXTENSIONS OFF
       HIP_ARCHITECTURES gfx1151)
     target_include_directories(lie_attention_tagged_numeric PRIVATE
-      "${root}/include" "${root}/kernels/hip")
+      "${root}/include" "${root}/kernels/hip" "${root}/tools/qualification" "${generated}")
     target_compile_options(lie_attention_tagged_numeric PRIVATE
       -O3 -g -ffast-math -fno-finite-math-only -include chrono -Wall -Wextra -Werror)
     set(numerical "$<TARGET_OBJECTS:lie_attention_tagged_numeric>")
     set(numerical_dependency lie_attention_tagged_numeric)
+    set(kernel_stem WmmaTaggedUniformKeysKernel)
   else()
     lie_qwen_attention_tagged_object_check()
     set(numerical "${LIE_QWEN_ATTENTION_QK_TAGGED_QUALIFIED_OBJECT}")
     set(numerical_dependency "${numerical}")
+    set(kernel_stem WmmaQkTaggedAttentionKernel)
   endif()
+  string(LENGTH "${kernel_stem}" kernel_stem_length)
   add_custom_command(OUTPUT "${qualified}" COMMAND "${LIE_ATTN_OBJCOPY}"
-    --redefine-sym "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj=lie_attn_qk_tagged_early_handle"
-    --redefine-sym "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj=lie_attn_qk_tagged_late_handle"
+    --redefine-sym "_ZN3lie8qwen_hip9attention${kernel_stem_length}${kernel_stem}ILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj=lie_attn_qk_tagged_early_handle"
+    --redefine-sym "_ZN3lie8qwen_hip9attention${kernel_stem_length}${kernel_stem}ILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj=lie_attn_qk_tagged_late_handle"
     "${numerical}" "${qualified}"
     DEPENDS "${numerical}" ${numerical_dependency} VERBATIM)
   add_custom_target(lie_attention_tagged_bound_object DEPENDS "${qualified}")

@@ -46,6 +46,12 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/attention_tagged_residency.hip
   tools/qualification/attention-qk-tagged.h tools/qualification/attention-qk-tagged.hip
   tools/qualification/attention-qk-prune-entry.inc kernels/hip/qwen_flash/attention_qk_compact_tag.h
+  kernels/hip/qwen_flash/attention_uniform_keys_normal.hip
+  kernels/hip/qwen_flash/attention_uniform_keys_normal_entry.inc
+  tools/qualification/attention-uniform-keys-compose.py
+  tools/qualification/attention-chunk2048.h tools/qualification/attention-chunk2048-plan.c
+  tools/qualification/attention-chunk2048-entry.inc tools/qualification/test-attention-chunk2048-entry.cpp
+  third_party/gufo/qwen-attention-uniform-keys.json
   adapters/gufo-state/qwen-attention-tagged-model-entry-edits.json
   cmake/qwen-attention-tagged-model.cmake)
 set(LIE_QWEN_NUMERICAL_SOURCES kernels/hip/qwen_flash/small.hip kernels/hip/qwen_flash/activations.hip

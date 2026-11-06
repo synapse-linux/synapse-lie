@@ -3,6 +3,11 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R781 automatic-source integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-PREPARATION-R781.md):
+existing shared C17 owner/ABI/caller unchanged,qualified uniform-key body bound
+by SHA. Fourteen normal/sanitized host programs pass;actual target build and
+default-artifact qualification remain. Normal R757 stays selected.
+
 [Latest shared-core integration and actual model test R780](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL-R780.md):
 19/19 actual CTests and three client links pass. The original independent
 review failed on a missing receipt key; a separate saved-artifact audit

@@ -1,3 +1,24 @@
+## 2026-11-06 — R781 uniform-key normal source connected; host tests pass
+
+The existing normal gfx1151 recipe now materializes the exact R777/R780body
+with a qualified SHA guard and compiles a small owned HIP wrapper. C17
+request/view/submit owner,residency bridge,ABI and executor recipe stay exact.
+Normal and isolated diagnostic builds keep distinct numerical bindings;
+normal uses no external .o or new user switch. No AR/MTP/tail scope expansion.
+
+All14actual CPU programs pass normally and with ASan/UBSan/LSan. Shared
+model owner3119checks/257accepted/150refused/sixsticky errors per mode;
+real prune/tagged/uniform entry recorders each120calls/27refusals per mode.
+Actual handle-address/null/error bridge programs pass. Initial sandbox LSan
+ptrace abort-6/driver1 is preserved;unchanged unsandboxed repeat passes with
+leak detection enabled. Local masked CPUpeak65.25C<98C.
+
+Actual target CMake/CTest/HIP,three links,complete instruction/resource/image
+audit and automatic normal-default qualification remain. This preparation
+starts no remote GPU/build/model scope and claims no new modelt/s. R757stays
+selected;R780positive retained,MTPpaused,P01/P05/E/F and2300PP/37AR open.
+[Source integration and exact remaining gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-PREPARATION-R781.md).
+
 ## 2026-11-06 — R780 full256K comparison closed and positive
 
 All8original-model commands/preflights/reviews,147hashes,exact saved CPU

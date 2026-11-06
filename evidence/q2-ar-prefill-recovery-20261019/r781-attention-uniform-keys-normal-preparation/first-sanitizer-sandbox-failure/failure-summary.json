@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "actual_child_exit_code": -6,
+  "actual_driver_exit_code": 1,
+  "failed_program": "sanitized-model",
+  "reason": "LeakSanitizer refuses sandbox ptrace; flags and sources unchanged for repeat outside sandbox",
+  "source_sha256": "ff41b07102f1d2b2f2adffd1fe563341a84019532b702e3155efdf9f6cd1a7e1",
+  "GPU_used": false,
+  "normal_programs_passed": 7,
+  "leak_detection_will_remain_enabled": true
+}

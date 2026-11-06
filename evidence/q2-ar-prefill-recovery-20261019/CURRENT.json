@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R780full2K..256K original-model ABBA,all8commands/reviews,147hashes,exact CPUreplay/publication and two external scans pass. PP+0.466166%,both orders and existing early/late envelopes positive;retain for normal delivery. All losses/unfavorable profiles remain.",
+  "latest_completed_block": "R781normal-source integration reuses unchanged C17 owner/ABI/caller;exact R777/R780body SHA guarded. All14normal/ASan/UBSan/LSan programs pass;ptrace refusal retained,unchanged unsandboxed pass. Actual HIP/CTest/three-client artifact/default gate pending.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
     "label": "lie-q2-attention-uniform-keys-model256k-20261106-r780",
@@ -24,7 +24,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Deliver exact qualified R777uniform-key image through shared C17 automatic normal-prefill policy;qualify normal artifact/default launch before selection. Preserve native AR/MTP/tails/wide-mask fallback;no fitted cutoff or gain floor.",
+  "next": "Freeze bounded normal-build/artifact scope after R780release;compile qualified uniform-key body,execute CTests,link bench/server/captured and audit exact functions/resources/handle objects/unrelated images. Then qualify actual automatic default before selection.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -37593,5 +37593,17 @@
     "all768_samples_retained": true,
     "minimum_gain_threshold": null,
     "context_fit": false
+  },
+  "uniform_key_normal_delivery": {
+    "source_integrated": true,
+    "actual_host_programs_passed": 14,
+    "normal_and_sanitized": true,
+    "source_sha256_proof": "r781-attention-uniform-keys-normal-preparation/unchanged-shared-owner-proof.json",
+    "normal_artifact_qualified": false,
+    "actual_CTest_executed": false,
+    "actual_HIP_compilation": false,
+    "new_GPU_work": false,
+    "new_model_rates": false,
+    "selected_artifact_unchanged": "R757"
   }
 }

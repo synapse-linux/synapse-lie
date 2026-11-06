@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R781 normal-source integration: actual host tests pass
+
+Existing shared C17 owner/ABI/caller stay unchanged;normal recipe selects the
+exact qualified generated uniform-key body with a SHA guard. All14normal/
+ASan/UBSan/LSan host programs pass,including actual normal entry and handle
+address/null/error checks. The first sandbox LSan ptrace abort is retained;
+unchanged repeat passes outside sandbox,peak65.25C<98C,GPUmasked.
+Actual target CMake/CTest/HIP,three links,artifact audit and automatic-default
+qualification remain;no new remote build/model scope or normal selection.
+[Exact checks and remaining gates](ATTENTION-UNIFORM-KEYS-NORMAL-PREPARATION-R781.md).
+
 ## 2026-11-06 — R780 full256K model comparison closed and positive
 
 All8commands/preflights/reviews,147hashes,exact CPUreplay,independent
