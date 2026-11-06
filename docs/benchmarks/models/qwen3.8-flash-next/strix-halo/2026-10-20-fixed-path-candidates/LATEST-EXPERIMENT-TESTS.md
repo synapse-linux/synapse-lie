@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R823 CPU selected-context audit; R822 GPU benchmark continues
+
+All128 current R757 chunks/57names/213756calls and complete signed context deltas verify. Logical source budgets are distinguished from DRAM traffic. The stale R780 pending-normal summary is corrected to actual R785 mixed PP;no earlier positive or original failure is erased. R822 remains the only active GPU scope. [Report](SELECTED-PREFILL-CONTEXT-COSTS-R823.md).
+
+
 ## 2026-11-06 — R822 model diagnostics pass; 2K..256K test in progress
 
 Both original-model8K/TG4 diagnostic reviews pass with228actual selective-CU launches;full warmups/fourABBA pending. No new unprofiled rate or normal selection yet. [Details](Q8-COMPATIBLE-MODEL256K-R822.md).

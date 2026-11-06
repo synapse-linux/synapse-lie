@@ -1,0 +1,1 @@
+{"passed": true, "contexts": 128, "indexer_late_growth_share_percent": 69.97856615540327, "attention_full_growth_share_percent": 87.41875591916278, "last_normal_model_gate": "R785 PP mixed;not promoted", "GPU_used": false}

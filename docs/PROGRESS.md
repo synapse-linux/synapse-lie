@@ -14654,6 +14654,11 @@ shared-core 2K/4K/6K/8K continuation gate precedes matched performance testing.
 
 # Development progress
 
+## 2026-11-06 — R823 current context costs and delivery pointers reconciled
+
+Read-only CPU audit verifies all128 selected R757 prefill chunks,213756 calls/57names and exact interval closure. Eight malformed traces/two interval controls pass;all768 saved R785 samples match the hash-pinned corrected reviewer. Indexer score+mark explains69.978566%of128K→256K kernel growth. R785 normal PP is mixed,not pending promotion;R780 private positive/failures are preserved. Current R822 stays active;R757selected. [Current context table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-CONTEXT-COSTS-R823.md).
+
+
 ## 2026-11-06 — R822 actual Q8 model route verified; full benchmark live
 
 Both8K/TG4 frozen diagnostics pass:0→228CU calls of488targets,all other geometry/loaded images and phase-ledger closure exact. Existing keeper719733/start139835564 advances to full warmups/ABBA2K..256K,PP2048/TG128,C1AR/noMTP. R757selected;speed/retirement/replay pending. See the R822 report.

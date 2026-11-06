@@ -6,7 +6,7 @@
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
   "latest_completed_block": "R821 ABI-compatible paired model clients compile/link;13actual CTests,61original strong Executor symbols,40full images each,7735hashes and external retirement pass. Model CU launch and PP/TG still unmeasured.",
-  "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
+  "selected": "NormalR757 remains selected. R780 private uniform-integer-key PP positive is retained;later R785 normal full256K gate is PP mixed and not promoted,with original review1 preservedand separate corrected CPU review. R822 selective-Q8 original-model comparison is active;no new speed or normal selection yet. R718 control retained;MTPoptimization paused.",
   "latest_release": {
     "label": "lie-q8-compatible-model-build-20261106-r821",
     "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
@@ -123,7 +123,7 @@
     "prefill_top3_share_percent": 66.79979410774993,
     "counts_are_not_performance_evidence": true,
     "fusion_boundary_audit": "fusion-boundary-audit/audit.json",
-    "next_distinct_hypothesis": "R786 generic ordinary-AR Q8 CU operator, actual build/device validation pending via R801 after Mini release; does not address the largest prefill families. Reuse R802 selected-source costs and retained negatives before another prefill candidate.",
+    "next_distinct_hypothesis": "Existing R822 actual generic-Q8 CU model diagnostic gate passed;complete the current full256K comparison once. For prefill use R823 current per-context costs and priced source contracts;long-context score/mark growth is distinct from the short-context routed/dense/HC base. No new prefill kernel or GPU window is admitted by this CPU analysis.",
     "current_attribution": "evidence/q2-ar-prefill-recovery-20261019/r802-current-selected-prefill-reconciliation/analysis.json",
     "current_trace": "R785 closed control trace, exact selected R757 numeric control; physical256K,128chunks2048,TG1,AR/noMTP. Local replay of all57names/213756calls,complete geometry and intervals; no new model throughput.",
     "next_measured_families": {
@@ -135,7 +135,21 @@
       "ordinary_ar": [
         "non-vocabulary Q8 dense projection",
         "HC projection and mixing"
-      ]
+      ],
+      "prefill_by_context": {
+        "short_context": [
+          "routed experts and preparation",
+          "dense Q8/F16 matrix projection",
+          "HC projection and mixing"
+        ],
+        "long_context": [
+          "attention and indexer",
+          "routed experts and preparation",
+          "dense Q8/F16 matrix projection",
+          "HC projection and mixing"
+        ],
+        "ordering_scope": "measured device-time attribution;physical bandwidth/occupancy not established"
+      }
     },
     "historical_direction_before_r802": {
       "attribution": "r55-dominant-cost-audit/audit.json",
@@ -153,11 +167,22 @@
       "source_current_cost_ms_per_chunk": 143.682726125,
       "actual_HIP_or_GPU_qualified": true,
       "source_tradeoff": "LDS18560to12416;full48-live-descriptor logical activation requests double;no physical traffic,occupancy or speed claim",
-      "after": "Mini and Q8operator closed;Q2 build/static/host link complete. Next fresh saved-client GPU qualification;no future grant.",
+      "after": "R810 actual complete operator is closed negative;no unchanged GPU retry. R814 distinct SSM vector epilogue is also closed negative.",
       "actual_HIP_compiled": true,
       "actual_GPU_qualified": true,
       "decision": "Correct but slower in both current512expert distributions;native retained",
-      "next": "Current dense-F16 SSM prefill source/ISA/priced-traffic audit,not another unchanged feature-tile repeat"
+      "next": "After current R822 completes, audit a distinct largest-family source/ISA/priced-work hypothesis using R823;preserve current precision,rank/mask and existing negatives."
+    },
+    "context_attribution": {
+      "record": "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/analysis.json",
+      "sha256": "0c2816e6410b723b9dabecb189571a50620f215e7268b1452f42169d9dfd6f2f",
+      "roles_and_budgets": "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/roles-and-source-budgets.json",
+      "role_sha256": "b9766712cbc045f378c77abfdc2d543230a72238f51e972d87aaf168ae9792b6",
+      "contexts": 128,
+      "selected_numeric_control": "R757",
+      "unknown_kernel_names": 0,
+      "independent_interval_oracle": true,
+      "physical_bandwidth_or_occupancy_measured": false
     }
   },
   "r61": {
@@ -33922,7 +33947,19 @@
     "normal_selected": "R757",
     "model_gate": "R758"
   },
-  "pending_normal_Q8_model": null,
+  "pending_normal_Q8_model": {
+    "experiment": "R822",
+    "state": "ACTUAL_MODEL_ROUTE_VERIFIED_FULL_WARMUPS_ABBA_PENDING",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "active_scope": "existing same-source R821 pair;no new GPU window",
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false
+  },
   "historical_before_R759_status_reconciliation": {
     "active_window": null,
     "active_gpu_window": null,
@@ -34058,14 +34095,17 @@
     }
   },
   "latest_local_qualifier_preparation": {
-    "label": "R778/R779 attention uniform integer key shared-core integration",
+    "label": "R821 compatible Q8 model host build",
     "passed": true,
-    "actual_CTests": 19,
-    "original_frozen_review_exit_code": 1,
-    "corrected_post_release_artifact_review_passed": true,
+    "actual_CTests": 13,
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json",
+    "all61_original_executor_symbols_preserved": true,
+    "numerical_GPU_compilations": 0,
     "model_benchmark_started": true,
     "model_benchmark_complete": false,
-    "model_gate": "R780"
+    "model_gate": "R822",
+    "actual_model_route_verified_by_R822_diagnostics": true,
+    "normal_artifact_promoted": false
   },
   "completed_R758_first_pair": {
     "source": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T222519285402Z.json",
@@ -34731,43 +34771,187 @@
     "new_GPU_work": false
   },
   "latest_completed_model_comparison": {
-    "experiment": "R780",
-    "source": "r780-attention-uniform-keys-model256k/result.json",
-    "source_sha256": "0eca07e05347d07d6cc04fc5684059b54a1d05f4b655ee0e2f28a81f0c5dd29f",
+    "passed": true,
+    "experiment": "R785",
+    "original_frozen_review_passed": false,
+    "original_frozen_review_exit": 1,
+    "separate_saved_CPU_review_passed": true,
+    "scope": "completed normal-artifact full256K original-model comparison; original failed verdict unchanged",
+    "source": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/rates.json",
+    "source_sha256": "95e124a2cd68d6c7c6bb0c22e498d31d502ca015292ce9ac449cde49dd57f478",
+    "recovery_proof": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/recovery-proof.json",
+    "recovery_proof_sha256": "770f3c5ce820a2cd5a780b9d3c2145eeb8e215b315b69fe4df2435daccd4638f",
     "aggregate": {
       "PP": {
-        "control_tps": 1391.0301524173476,
-        "candidate_tps": 1397.5146564644006,
-        "delta_percent": 0.466165599342629,
-        "control_ns": 376906279917,
-        "candidate_ns": 375157425058,
+        "control_tps": 1398.0057584907095,
+        "candidate_tps": 1397.6355069497765,
+        "delta_percent": -0.026484264366160488,
+        "control_ns": 375025636923,
+        "candidate_ns": 375124986016,
         "tokens_per_arm": 524288
       },
       "AR": {
-        "control_tps": 26.61774175160956,
-        "candidate_tps": 26.622335740667914,
-        "delta_percent": 0.017259124012942353,
-        "control_ns": 1231058603911,
-        "candidate_ns": 1230846170644,
+        "control_tps": 26.631079929165246,
+        "candidate_tps": 26.654356307998803,
+        "delta_percent": 0.08740306024190117,
+        "control_ns": 1230442028155,
+        "candidate_ns": 1229367523318,
         "tokens_per_arm": 32768
       }
     },
     "order_pair_delta_percent": {
       "PP": {
-        "a": 0.8778808830602994,
-        "b": 0.054633326879926405
+        "a": -0.05921663488771776,
+        "b": 0.006261302369467576
       },
       "AR": {
-        "a": 0.023973524955535,
-        "b": 0.010544786140854072
+        "a": 0.05850471397626753,
+        "b": 0.11631050005173817
       }
     },
-    "private_same_binary_OFF_ON": true,
-    "normal_artifact_promoted": false,
-    "all128_contexts_verified": true,
+    "source_declared_regime_cohorts": {
+      "first-native": {
+        "context_start": 2048,
+        "context_end": 2048,
+        "aggregate": {
+          "PP": {
+            "control_tps": 1710.361746436683,
+            "candidate_tps": 1710.2937014844747,
+            "delta_percent": -0.003978395351167396
+          },
+          "AR": {
+            "control_tps": 27.809745943759587,
+            "candidate_tps": 27.83800262320739,
+            "delta_percent": 0.10160711106439457
+          }
+        },
+        "orders": {
+          "a": {
+            "PP": {
+              "control_tps": 1711.4039211429263,
+              "candidate_tps": 1710.1114967394908,
+              "delta_percent": -0.0755183733932463
+            },
+            "AR": {
+              "control_tps": 27.8182643819607,
+              "candidate_tps": 27.833930249472466,
+              "delta_percent": 0.05631504286776057
+            }
+          },
+          "b": {
+            "PP": {
+              "control_tps": 1709.3208402411638,
+              "candidate_tps": 1710.4759450597999,
+              "delta_percent": 0.06757682884583893
+            },
+            "AR": {
+              "control_tps": 27.801232720950416,
+              "candidate_tps": 27.842076188772182,
+              "delta_percent": 0.1469124345374384
+            }
+          }
+        }
+      },
+      "early": {
+        "context_start": 4096,
+        "context_end": 65536,
+        "aggregate": {
+          "PP": {
+            "control_tps": 1505.6162071890997,
+            "candidate_tps": 1504.6015884257706,
+            "delta_percent": -0.06738893739881568
+          },
+          "AR": {
+            "control_tps": 27.576345082711416,
+            "candidate_tps": 27.599970731597125,
+            "delta_percent": 0.08567360473206165
+          }
+        },
+        "orders": {
+          "a": {
+            "PP": {
+              "control_tps": 1505.541034218737,
+              "candidate_tps": 1504.1187868994966,
+              "delta_percent": -0.09446752276521808
+            },
+            "AR": {
+              "control_tps": 27.58143858565675,
+              "candidate_tps": 27.5973299756483,
+              "delta_percent": 0.05761624776097207
+            }
+          },
+          "b": {
+            "PP": {
+              "control_tps": 1505.6913876667406,
+              "candidate_tps": 1505.0846999969172,
+              "delta_percent": -0.04029296274076222
+            },
+            "AR": {
+              "control_tps": 27.571253460667396,
+              "candidate_tps": 27.60261199297596,
+              "delta_percent": 0.11373633176778863
+            }
+          }
+        }
+      },
+      "late": {
+        "context_start": 67584,
+        "context_end": 262144,
+        "aggregate": {
+          "PP": {
+            "control_tps": 1363.9319085941281,
+            "candidate_tps": 1363.7314230777915,
+            "delta_percent": -0.01469908542158782
+          },
+          "AR": {
+            "control_tps": 26.328031996299035,
+            "candidate_tps": 26.351147009181737,
+            "delta_percent": 0.08779620476742078
+          }
+        },
+        "orders": {
+          "a": {
+            "PP": {
+              "control_tps": 1364.1684205626436,
+              "candidate_tps": 1363.5032204585082,
+              "delta_percent": -0.048762315129757816
+            },
+            "AR": {
+              "control_tps": 26.331016288688602,
+              "candidate_tps": 26.34649897922148,
+              "delta_percent": 0.05880020111312945
+            }
+          },
+          "b": {
+            "PP": {
+              "control_tps": 1363.6954786216681,
+              "candidate_tps": 1363.9597020960919,
+              "delta_percent": 0.019375548175215584
+            },
+            "AR": {
+              "control_tps": 26.325048380297474,
+              "candidate_tps": 26.355796679435425,
+              "delta_percent": 0.11680244113421168
+            }
+          }
+        }
+      }
+    },
+    "decision": {
+      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+      "retain_PP_positive": false,
+      "AR_guard_negative_both_orders": false,
+      "retain_for_normal_delivery": false,
+      "normal_artifact_promoted": false,
+      "minimum_gain_threshold": null,
+      "post_hoc_context_selector": false,
+      "all_signed_samples_retained": true
+    },
+    "prior_R780_positive_preserved": true,
     "all768_samples_retained": true,
-    "minimum_gain_threshold": null,
-    "context_fit": false
+    "measured_samples": 512,
+    "normal_artifact_promoted": false,
+    "future_grant": false
   },
   "uniform_key_normal_delivery": {
     "source_integrated": true,
@@ -36507,13 +36691,13 @@
         "decision": "retain_selective_positive_for_runtime_and_model_qualification"
       }
     ],
-    "state": "ABI_COMPATIBLE_MODEL_LINK_CTEST_AND_IMAGES_QUALIFIED_ACTUAL_MODEL_GATE_PENDING",
+    "state": "ACTUAL_R822_MODEL_EAGER_CAPTURE_REPLAY_AND_IMAGES_VERIFIED_FULL_BENCHMARK_PENDING",
     "normal_path_changed": false,
     "no_minimum_gain_threshold": true,
     "graph_context_contract_verified": true,
     "per_operation_capture_query_added": false,
     "explicit_plan_admission_and_fingerprint_verified": true,
-    "model_launch_verified": false,
+    "model_launch_verified": true,
     "source_evidence": "evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/analysis.json",
     "actual_model_link_verified": true,
     "latest_source_evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json",
@@ -36522,7 +36706,9 @@
     "caller_source_repair": "evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/analysis.json",
     "fresh_masked_paired_model_build_required": true,
     "actual_model_ABI_verified": true,
-    "model_performance_measured": false
+    "model_performance_measured": false,
+    "model_launch_proof": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
+    "performance_assessed": false
   },
   "q2_feature64_build_r807_r809": {
     "schema": "lie.q2-feature64-build-completion.v1",
@@ -41496,5 +41682,203 @@
     "future_grant": false,
     "live_observation": "2026-11-06T20:34:40.193922+00:00",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
+  },
+  "historical_summary_fields_before_r823": {
+    "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
+    "latest_completed_model_comparison": {
+      "experiment": "R780",
+      "source": "r780-attention-uniform-keys-model256k/result.json",
+      "source_sha256": "0eca07e05347d07d6cc04fc5684059b54a1d05f4b655ee0e2f28a81f0c5dd29f",
+      "aggregate": {
+        "PP": {
+          "control_tps": 1391.0301524173476,
+          "candidate_tps": 1397.5146564644006,
+          "delta_percent": 0.466165599342629,
+          "control_ns": 376906279917,
+          "candidate_ns": 375157425058,
+          "tokens_per_arm": 524288
+        },
+        "AR": {
+          "control_tps": 26.61774175160956,
+          "candidate_tps": 26.622335740667914,
+          "delta_percent": 0.017259124012942353,
+          "control_ns": 1231058603911,
+          "candidate_ns": 1230846170644,
+          "tokens_per_arm": 32768
+        }
+      },
+      "order_pair_delta_percent": {
+        "PP": {
+          "a": 0.8778808830602994,
+          "b": 0.054633326879926405
+        },
+        "AR": {
+          "a": 0.023973524955535,
+          "b": 0.010544786140854072
+        }
+      },
+      "private_same_binary_OFF_ON": true,
+      "normal_artifact_promoted": false,
+      "all128_contexts_verified": true,
+      "all768_samples_retained": true,
+      "minimum_gain_threshold": null,
+      "context_fit": false
+    },
+    "latest_local_qualifier_preparation": {
+      "label": "R778/R779 attention uniform integer key shared-core integration",
+      "passed": true,
+      "actual_CTests": 19,
+      "original_frozen_review_exit_code": 1,
+      "corrected_post_release_artifact_review_passed": true,
+      "model_benchmark_started": true,
+      "model_benchmark_complete": false,
+      "model_gate": "R780"
+    },
+    "priority_direction": {
+      "source": "Owner asks to attack largest problems; kernel-specialization requires descending measured cost.",
+      "small_positive_preserved": true,
+      "r60_status": "Deferred before freeze/admission; preserve R59 integration for a composed milestone, not the next dedicated GPU window.",
+      "attribution": "evidence/q2-ar-prefill-recovery-20261019/r802-current-selected-prefill-reconciliation/analysis.json",
+      "prefill_top3_share_percent": 66.79979410774993,
+      "counts_are_not_performance_evidence": true,
+      "fusion_boundary_audit": "fusion-boundary-audit/audit.json",
+      "next_distinct_hypothesis": "R786 generic ordinary-AR Q8 CU operator, actual build/device validation pending via R801 after Mini release; does not address the largest prefill families. Reuse R802 selected-source costs and retained negatives before another prefill candidate.",
+      "current_attribution": "evidence/q2-ar-prefill-recovery-20261019/r802-current-selected-prefill-reconciliation/analysis.json",
+      "current_trace": "R785 closed control trace, exact selected R757 numeric control; physical256K,128chunks2048,TG1,AR/noMTP. Local replay of all57names/213756calls,complete geometry and intervals; no new model throughput.",
+      "next_measured_families": {
+        "prefill": [
+          "routed experts",
+          "dense F16 matrix projection from original formats",
+          "HC projection and mixing"
+        ],
+        "ordinary_ar": [
+          "non-vocabulary Q8 dense projection",
+          "HC projection and mixing"
+        ]
+      },
+      "historical_direction_before_r802": {
+        "attribution": "r55-dominant-cost-audit/audit.json",
+        "prefill_top3_share_percent": 82.084,
+        "current_attribution": "r417-selected-context-costs/analysis.json",
+        "current_trace": "Selected R406, three closed R407 traces; complete per-chunk/source attribution through256K. Physical bandwidth unmeasured.",
+        "next_distinct_hypothesis": "P02 source/ISA intake for actual paired gate/up operand/fragment reuse; no new GPU plan or speed claim."
+      },
+      "prefill_top4_share_percent": 87.32203703752707,
+      "current_attribution_scope": "prefill only; one closed diagnostic profile; all unknown names/time zero",
+      "decode_current_attribution": "r786-q8-generic-cu-preparation/closed-decode-attribution.json",
+      "queued_prefill_hypothesis": {
+        "experiment": "R810",
+        "axis": "feature/workgroup ownership:BM128/block256 to BM64/block128, same token tile and arithmetic",
+        "source_current_cost_ms_per_chunk": 143.682726125,
+        "actual_HIP_or_GPU_qualified": true,
+        "source_tradeoff": "LDS18560to12416;full48-live-descriptor logical activation requests double;no physical traffic,occupancy or speed claim",
+        "after": "Mini and Q8operator closed;Q2 build/static/host link complete. Next fresh saved-client GPU qualification;no future grant.",
+        "actual_HIP_compiled": true,
+        "actual_GPU_qualified": true,
+        "decision": "Correct but slower in both current512expert distributions;native retained",
+        "next": "Current dense-F16 SSM prefill source/ISA/priced-traffic audit,not another unchanged feature-tile repeat"
+      }
+    },
+    "pending_normal_Q8_model": null,
+    "selective_Q8_followup_after_R806": {
+      "positive_cells": [
+        {
+          "M": 2560,
+          "K": 640,
+          "route": "graph",
+          "measured_pairs": 12,
+          "improving_pairs": 9,
+          "native_us": 6.647540774305555,
+          "candidate_us": 6.636148421006944,
+          "latency_delta_percent": -0.17137696007288872,
+          "paired_median_latency_delta_percent": -0.13783649942438747,
+          "native_min_us": 6.630655999999999,
+          "native_max_us": 6.692749760416666,
+          "native_coefficient_of_variation_percent": 0.24919308206979313,
+          "first_native_delta_percent": -0.257823784864708,
+          "first_candidate_delta_percent": -0.0847547376557789,
+          "both_order_strata_faster": true,
+          "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+        },
+        {
+          "M": 512,
+          "K": 2560,
+          "route": "graph",
+          "measured_pairs": 12,
+          "improving_pairs": 11,
+          "native_us": 5.189244789930556,
+          "candidate_us": 5.145179702256944,
+          "latency_delta_percent": -0.849161861840031,
+          "paired_median_latency_delta_percent": -1.1530150538837214,
+          "native_min_us": 5.184448010416666,
+          "native_max_us": 5.199447895833333,
+          "native_coefficient_of_variation_percent": 0.08864069530900413,
+          "first_native_delta_percent": -1.016488601594967,
+          "first_candidate_delta_percent": -0.6816245031143309,
+          "both_order_strata_faster": true,
+          "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+        },
+        {
+          "M": 128,
+          "K": 2560,
+          "route": "eager",
+          "measured_pairs": 12,
+          "improving_pairs": 9,
+          "native_us": 3.1561007109375,
+          "candidate_us": 3.1541223741319446,
+          "latency_delta_percent": -0.06268294286996268,
+          "paired_median_latency_delta_percent": -0.1184699134143985,
+          "native_min_us": 3.14826053125,
+          "native_max_us": 3.16326040625,
+          "native_coefficient_of_variation_percent": 0.13034140338940997,
+          "first_native_delta_percent": -0.04845446244047258,
+          "first_candidate_delta_percent": -0.07691644901127725,
+          "both_order_strata_faster": true,
+          "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+        },
+        {
+          "M": 128,
+          "K": 2560,
+          "route": "graph",
+          "measured_pairs": 12,
+          "improving_pairs": 8,
+          "native_us": 4.2385720763888886,
+          "candidate_us": 4.235446194444444,
+          "latency_delta_percent": -0.07374846736374341,
+          "paired_median_latency_delta_percent": -0.09348820764842336,
+          "native_min_us": 4.22781240625,
+          "native_max_us": 4.247385385416667,
+          "native_coefficient_of_variation_percent": 0.14113652671812021,
+          "first_native_delta_percent": -0.09988823954505399,
+          "first_candidate_delta_percent": -0.04758042469751311,
+          "both_order_strata_faster": true,
+          "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+        }
+      ],
+      "state": "ABI_COMPATIBLE_MODEL_LINK_CTEST_AND_IMAGES_QUALIFIED_ACTUAL_MODEL_GATE_PENDING",
+      "normal_path_changed": false,
+      "no_minimum_gain_threshold": true,
+      "graph_context_contract_verified": true,
+      "per_operation_capture_query_added": false,
+      "explicit_plan_admission_and_fingerprint_verified": true,
+      "model_launch_verified": false,
+      "source_evidence": "evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/analysis.json",
+      "actual_model_link_verified": true,
+      "latest_source_evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json",
+      "actual_model_selection_failed": true,
+      "actual_model_counterevidence": "evidence/q2-ar-prefill-recovery-20261019/r817-q8-selective-model256k/analysis.json",
+      "caller_source_repair": "evidence/q2-ar-prefill-recovery-20261019/r818-q8-ordinary-caller-propagation/analysis.json",
+      "fresh_masked_paired_model_build_required": true,
+      "actual_model_ABI_verified": true,
+      "model_performance_measured": false
+    }
+  },
+  "selected_prefill_context_costs_r823": {
+    "passed": true,
+    "analysis": "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/analysis.json",
+    "analysis_sha256": "0c2816e6410b723b9dabecb189571a50620f215e7268b1452f42169d9dfd6f2f",
+    "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/publication-verification.json",
+    "GPU_work": false,
+    "normal_selection_changed": false
   }
 }

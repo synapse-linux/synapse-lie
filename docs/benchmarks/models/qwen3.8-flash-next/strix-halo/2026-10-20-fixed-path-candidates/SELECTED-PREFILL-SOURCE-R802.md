@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R802: reconcile prefill costs with the selected numeric control
 
+Later per-context decomposition: [R823](SELECTED-PREFILL-CONTEXT-COSTS-R823.md). R802 remains the historical global-average intake;no new throughput claim.
+
 This is local CPU analysis of an already closed R785 control trace, using the
 unchanged frozen trace reader and existing family rules. No new model request,
 GPU profile, numerical change or throughput result is produced. Original Mini

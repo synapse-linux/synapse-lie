@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "all768_saved_samples_match_hash_pinned_corrected_review": true,
+  "all128_source_budgets_match_independent_causal_level_arithmetic": true,
+  "original_failed_review_verdict_preserved": true,
+  "source_sha256": "c2bcbe5120a3cffc237a7d14929bd534e5be94be7160734b5085a1fc35b8f7fc",
+  "input_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/corrected-independent-review.json": "ffe67614cab40d9a477f1447c43563efe3b6ee08db895a30ab54e57d48ef4cdd",
+    "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/recovery-proof.json": "770f3c5ce820a2cd5a780b9d3c2145eeb8e215b315b69fe4df2435daccd4638f",
+    "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/samples.csv": "1ebb87fc623029610478716ca3456af969fc3719c080e0014d4272716d90f335",
+    "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/roles-and-source-budgets.json": "b9766712cbc045f378c77abfdc2d543230a72238f51e972d87aaf168ae9792b6",
+    "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/model-delivery-reconciliation.json": "a67f7e36751d4802931c9e0e2cc52c272066e63e8c86c950502829d97fd883c9"
+  },
+  "GPU_started": false,
+  "normal_selected_changed": false,
+  "future_grant": false
+}
