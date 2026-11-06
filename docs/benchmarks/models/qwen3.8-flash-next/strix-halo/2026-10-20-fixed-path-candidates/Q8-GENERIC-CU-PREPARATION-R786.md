@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R786: current decode intake and private generic-Q8 CU preparation
 
+The future component's borrowed-span and actual eight-argument graph contract
+now compiles as C17. The existing actual enqueue recorder checks36graph
+contracts and684invalid graph/span cases per normal/sanitized run, in addition
+to18entries/594existing pre-enqueue refusals. Exact weights/null gate/input/
+output pointers, K/M/padded input stride/valid-token count,32threads,grid,
+zero dynamicLDS and disjoint aligned bounded spans are required. Tail cases
+K96/K544 and M1/M13/M17 remain included. Source-independent C17 planners are
+linked; ASan/UBSan/LSan stay enabled. No HIP/device graph/array/performance
+qualification is claimed. Initial -Wtype-limits failure and its corrected
+portable checked-size products are retained under graph-host[-corrected]-thermal.
+
 The two already closed R785 original-model profiles are read-only inputs.
 Both profile case reviews and complete trace hashes are checked before and
 again after extraction. All 36 decode names are classified; zero duration is

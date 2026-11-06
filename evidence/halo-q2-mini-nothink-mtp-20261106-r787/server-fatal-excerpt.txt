@@ -1,0 +1,13 @@
+LIE preparation: reads pending 0 | tickets 0 | prepared 75397120 B | consumed 75397120 B | discarded 0 B | observed read wait sum 14.078600 s | plan/stage/reader memory 3696/680/5703936 B | valid; wait includes owner delay and may overlap compute
+LIE completion: job 43 | finish stop | output 162 | reasoning 0 (disabled) | close marker not seen | pending close bytes 0 | answer present | stop string none | terminal token 248046 | retired total 43; latest snapshot
+LIE prefill: chunk n/a | avg n/a | tokens 7372 | calls 49 | time 14.182 s | failures 0 | cached 340684 | preparation + prefill interval union | active 1; avg since core creation
+LIE preparation: reads pending 0 | tickets 0 | prepared 75489280 B | consumed 75489280 B | discarded 0 B | observed read wait sum 14.180954 s | plan/stage/reader memory 3696/680/5703936 B | valid; wait includes owner delay and may overlap compute
+LIE prefill: chunk 346.79 t/s | avg 518.09 t/s | tokens 7502 | calls 50 | time 14.480 s | failures 0 | cached 340684 | preparation + prefill interval union | active 0; avg since core creation
+LIE decode: chunk 52.10 t/s | avg 48.97 t/s | tokens 7147 | calls 2097 | time 145.945 s | failures 0 | executor time; avg since core creation
+LIE decode: chunk 55.34 t/s | avg 48.98 t/s | tokens 7199 | calls 2110 | time 146.965 s | failures 0 | executor time; avg since core creation
+LIE decode: chunk 55.08 t/s | avg 49.03 t/s | tokens 7255 | calls 2124 | time 147.978 s | failures 0 | executor time; avg since core creation
+LIE decode: chunk 51.58 t/s | avg 49.03 t/s | tokens 7269 | calls 2128 | time 148.269 s | failures 0 | executor time; avg since core creation
+LIE preparation: reads pending 0 | tickets 0 | prepared 76820480 B | consumed 76820480 B | discarded 0 B | observed read wait sum 14.479376 s | plan/stage/reader memory 3696/680/5703936 B | valid; wait includes owner delay and may overlap compute
+LIE completion: job 44 | finish backend | output 162 | reasoning 0 (disabled) | close marker not seen | pending close bytes 0 | answer present | stop string none | terminal token 248046 | retired total 44; latest snapshot
+LIE preparation: reads pending 0 | tickets 0 | prepared 76820480 B | consumed 76820480 B | discarded 0 B | observed read wait sum 14.479376 s | plan/stage/reader memory 3696/680/5703936 B | valid; wait includes owner delay and may overlap compute
+Worker failed: Qwen reached matrix launcher disagrees with admitted catalog

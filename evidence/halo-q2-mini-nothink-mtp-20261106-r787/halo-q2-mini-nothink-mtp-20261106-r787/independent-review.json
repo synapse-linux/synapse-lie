@@ -1,0 +1,5 @@
+{
+  "passed": false,
+  "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
+  "error": "RuntimeError('Expected exactly one trial receipt: fix-ocaml-gc')"
+}

@@ -8,21 +8,21 @@
   "latest_completed_block": "R784 actual normal uniform-key source build qualified: one HIP TU,18 CTests,three frontend links,exact functions/resources/all38 unrelated images,7509hashes and independent collected-data audit pass. R782/R783 failures preserved.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
-    "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
-    "state": "CLOSED_REVIEW_FAILED_SAFELY_RELEASED",
-    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
-    "strong_sha256": "56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f",
-    "release_sha256": "29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738",
-    "released_at": "2026-11-06T05:48:32.703381+00:00",
-    "actual_driver_exit_code": 1,
-    "final_review_exit_code": 1,
-    "external_two_scan_retirement_passed": true,
+    "label": "halo-q2-mini-nothink-mtp-20261106-r787",
+    "state": "closed_failed_external_retirement_verified",
+    "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
+    "strong_sha256": "cd62e894232f0c6cfb0c8b9f92c3c115b506f3f7b6f781f28e48058e9547311e",
+    "release_sha256": "402f1c8438a4ae13a8b51fd624dc88ea1f1be63cbfb945adbf36d4bf99b627e3",
+    "released_at": "2026-11-06T06:10:22.584512+00:00",
+    "actual_session_exit_code": 1,
+    "actual_final_review_exit_code": 1,
+    "artifact_hashes_verified": 299,
+    "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
-    "future_grant": false,
-    "artifact_hashes_verified": 148
+    "future_grant": false
   },
-  "owned_gpu_work_remaining": true,
-  "next": "Monitor the existing original Mini task scope; retain original rewards/exceptions/wall times and separate core PP/TG/MTP counters. No second GPU optimization window. Collect/hash/review/owned closure/release/external verification after terminal completion.",
+  "owned_gpu_work_remaining": false,
+  "next": "Complete a fresh bounded normal server build of R788 metadata-only correction, preserving numerical images and strict parent validation, then validate the real MTP/cache path before a new original Mini nothink+MTP scope. No harness patch or blind unchanged retry; ordinary optimization GPU work remains behind Mini recovery.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,36 +49,17 @@
     ]
   },
   "latest_remote_window": {
-    "experiment": "R787",
     "label": "halo-q2-mini-nothink-mtp-20261106-r787",
-    "state": "admitted_original_mini_running",
+    "state": "closed_failed_external_retirement_verified",
     "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-    "admission": {
-      "at": "2026-11-06T05:59:02.735600+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-      "supervisor_pid": 280205,
-      "supervisor_start_ticks": 134591243
-    },
-    "supervisor": {
-      "pid": 280205,
-      "state": "S",
-      "parent": 1,
-      "group": 280205,
-      "start_ticks": 134591243
-    },
-    "server": {
-      "pid": 280210,
-      "state": "S",
-      "parent": 280209,
-      "group": 280209,
-      "start_ticks": 134591261
-    },
-    "last_verified_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T055948534693Z.json",
+    "strong_sha256": "cd62e894232f0c6cfb0c8b9f92c3c115b506f3f7b6f781f28e48058e9547311e",
+    "release_sha256": "402f1c8438a4ae13a8b51fd624dc88ea1f1be63cbfb945adbf36d4bf99b627e3",
+    "released_at": "2026-11-06T06:10:22.584512+00:00",
+    "actual_session_exit_code": 1,
+    "actual_final_review_exit_code": 1,
+    "artifact_hashes_verified": 299,
+    "external_retirement_passed": true,
+    "owned_GPU_work_remaining": false,
     "future_grant": false
   },
   "retained_positive_followup": {
@@ -3233,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Monitor the existing original Mini task scope; retain original rewards/exceptions/wall times and separate core PP/TG/MTP counters. No second GPU optimization window. Collect/hash/review/owned closure/release/external verification after terminal completion.",
+  "next_action": "Complete a fresh bounded normal server build of R788 metadata-only correction, preserving numerical images and strict parent validation, then validate the real MTP/cache path before a new original Mini nothink+MTP scope. No harness patch or blind unchanged retry; ordinary optimization GPU work remains behind Mini recovery.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3693,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Owner-requested original Mini Core-19 R787 admitted; selected R757 server, embedded MTP ON and thinking OFF. Actual draft counter admission proof passed, doctor0, runner-01 active. R785 original final-review failure and complete safety release retained; no candidate promotion.",
+  "current_work": "R787 Mini stopped on real LIE matrix catalog/backend failure; one task receipt retained,299hashes and external retirement verified. R788 fixes copied transient-view metadata and passes normal/sanitized CPU reproduction; actual build/model/Minirun pending. R785 corrected CPU report complete, mixed PP so keep R757; R786 graph/span CPU preparation complete, GPU gate still open.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -6982,7 +6963,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress:R774new dominant attention integer-state candidate,R776tenCTests/fullABI/images,R777GPU29fullpairs/96timings/exactCPUreplay/retirement;small mixed positives retained for shared-core original-model gate.",
+  "current_goal_turn_classification": "progress: full R785 corrected CPU review/publication; actual Mini failure collected and diagnosed; stale MTP matrix-view source correction and normal/sanitized reproduction; generic-Q8 graph/span CPU gate",
   "last_completed_block": "R774host/source/sanitizer tests;R775include-path failure preserved;R776ten actual CTests/full ABI/ISA/images;R777GPU29fullpairs/176615424exact values/9graphs/96timings/37hashes/exact CPUreplay/retirement. Mixed candidate retained for shared-core model gate.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -12223,7 +12204,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T05:59:48.524526+00:00",
+  "updated_at": "2026-11-06T06:10:22.584512+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12350,39 +12331,7 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": {
-    "experiment": "R787",
-    "label": "halo-q2-mini-nothink-mtp-20261106-r787",
-    "state": "admitted_original_mini_running",
-    "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-    "admission": {
-      "at": "2026-11-06T05:59:02.735600+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-      "supervisor_pid": 280205,
-      "supervisor_start_ticks": 134591243
-    },
-    "supervisor": {
-      "pid": 280205,
-      "state": "S",
-      "parent": 1,
-      "group": 280205,
-      "start_ticks": 134591243
-    },
-    "server": {
-      "pid": 280210,
-      "state": "S",
-      "parent": 280209,
-      "group": 280209,
-      "start_ticks": 134591261
-    },
-    "last_verified_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T055948534693Z.json",
-    "future_grant": false
-  },
+  "active_runtime": null,
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14830,39 +14779,7 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": {
-    "experiment": "R787",
-    "label": "halo-q2-mini-nothink-mtp-20261106-r787",
-    "state": "admitted_original_mini_running",
-    "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-    "admission": {
-      "at": "2026-11-06T05:59:02.735600+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-      "supervisor_pid": 280205,
-      "supervisor_start_ticks": 134591243
-    },
-    "supervisor": {
-      "pid": 280205,
-      "state": "S",
-      "parent": 1,
-      "group": 280205,
-      "start_ticks": 134591243
-    },
-    "server": {
-      "pid": 280210,
-      "state": "S",
-      "parent": 280209,
-      "group": 280209,
-      "start_ticks": 134591261
-    },
-    "last_verified_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T055948534693Z.json",
-    "future_grant": false
-  },
+  "active_gpu_window": null,
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -18217,18 +18134,18 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
-    "state": "CLOSED_REVIEW_FAILED_SAFELY_RELEASED",
-    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
-    "strong_sha256": "56c63ffec67d5e492625e77f3ff83c2ffb2af65127789400000d0b10a06ef15f",
-    "release_sha256": "29512755f96cfd70b0f508df39983011bdeda163a89f0155338d2334cc04a738",
-    "released_at": "2026-11-06T05:48:32.703381+00:00",
-    "actual_driver_exit_code": 1,
-    "final_review_exit_code": 1,
-    "external_two_scan_retirement_passed": true,
+    "label": "halo-q2-mini-nothink-mtp-20261106-r787",
+    "state": "closed_failed_external_retirement_verified",
+    "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
+    "strong_sha256": "cd62e894232f0c6cfb0c8b9f92c3c115b506f3f7b6f781f28e48058e9547311e",
+    "release_sha256": "402f1c8438a4ae13a8b51fd624dc88ea1f1be63cbfb945adbf36d4bf99b627e3",
+    "released_at": "2026-11-06T06:10:22.584512+00:00",
+    "actual_session_exit_code": 1,
+    "actual_final_review_exit_code": 1,
+    "artifact_hashes_verified": 299,
+    "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
-    "future_grant": false,
-    "artifact_hashes_verified": 148
+    "future_grant": false
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22864,40 +22781,8 @@
     }
   },
   "runtime": {
-    "state": "original_mini_active",
-    "active": {
-      "experiment": "R787",
-      "label": "halo-q2-mini-nothink-mtp-20261106-r787",
-      "state": "admitted_original_mini_running",
-      "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-      "admission": {
-        "at": "2026-11-06T05:59:02.735600+00:00",
-        "lease_policy": "owner-waived-five-fds",
-        "masked_preflights_exit": [
-          0,
-          0
-        ],
-        "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-        "supervisor_pid": 280205,
-        "supervisor_start_ticks": 134591243
-      },
-      "supervisor": {
-        "pid": 280205,
-        "state": "S",
-        "parent": 1,
-        "group": 280205,
-        "start_ticks": 134591243
-      },
-      "server": {
-        "pid": 280210,
-        "state": "S",
-        "parent": 280209,
-        "group": 280209,
-        "start_ticks": 134591261
-      },
-      "last_verified_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T055948534693Z.json",
-      "future_grant": false
-    },
+    "state": "no_owned_GPU_work",
+    "last_closed": "R787 original Mini failure; complete collection and external retirement verified",
     "future_grant": false
   },
   "metadata_reconciliation_R647": {
@@ -22922,10 +22807,10 @@
     "no_historical_measurements_changed": true
   },
   "current_state_semantics": {
-    "active_operation": "Only R787 Mini is admitted; its keeper/server identities and observation are recorded above. R785 has no remaining workload.",
-    "last_completed_release": "R785 safety release passed external verification while original final reviewer and driver remain exit1. This is not a performance acceptance.",
-    "canonical_rates": "R757 remains selected under R758 normal qualification. Mini task metrics are not controlled kernel benchmarks. R785 corrected offline throughput publication remains pending.",
-    "future_GPU_qualification": "R786 source/host/ISA preparation only; no GPU admission before Mini closes; no future grant."
+    "active_operation": "No owned .157 workload remains after R787 failure and independently verified release.",
+    "canonical_rates": "R757 remains selected. R785 separate recovered CPU analysis is mixed PP; original reviewer/driver1 stay preserved. Mini core deltas are not controlled benchmark gains.",
+    "latest_original_Mini": "One failed original receipt,18uncompleted; server catalog mismatch/HTTP503 and22identical semantic turns retained. No all-task quality verdict.",
+    "pending": "R788 build and actual model/Minivalidation; R786 GPU gate unadmitted. No future grant."
   },
   "metadata_reconciliation_R647_completion": {
     "latest_completed_block": "R646 actual original-Q2 HC panel C1 through8K:8commands/review/driver0,174hashes/exactreplay/two scans;PP+0.249338%bothorders/all8pairs,retained forfull256K;normalR627unchanged",
@@ -30723,39 +30608,7 @@
     "diagnostic_times_are_not_PP_TG": true,
     "source_R758_final_review_and_external_retirement_verified": true
   },
-  "active_window": {
-    "experiment": "R787",
-    "label": "halo-q2-mini-nothink-mtp-20261106-r787",
-    "state": "admitted_original_mini_running",
-    "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-    "admission": {
-      "at": "2026-11-06T05:59:02.735600+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
-      "supervisor_pid": 280205,
-      "supervisor_start_ticks": 134591243
-    },
-    "supervisor": {
-      "pid": 280205,
-      "state": "S",
-      "parent": 1,
-      "group": 280205,
-      "start_ticks": 134591243
-    },
-    "server": {
-      "pid": 280210,
-      "state": "S",
-      "parent": 280209,
-      "group": 280209,
-      "start_ticks": 134591261
-    },
-    "last_verified_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T055948534693Z.json",
-    "future_grant": false
-  },
+  "active_window": null,
   "latest_postprocessing_preparation": {
     "label": "R735",
     "passed": true,
@@ -37889,7 +37742,48 @@
     "artifact_hashes_verified": 148,
     "external_retirement_passed": true,
     "terminal_state": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/terminal-state.json",
-    "final_throughput_publication_pending": true
+    "final_throughput_publication_pending": false,
+    "corrected_CPU_analysis": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/publication.json",
+    "original_frozen_review_passed": false,
+    "corrected_CPU_review_passed": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1398.0057584907095,
+        "candidate_tps": 1397.6355069497765,
+        "delta_percent": -0.026484264366160488,
+        "control_ns": 375025636923,
+        "candidate_ns": 375124986016,
+        "tokens_per_arm": 524288
+      },
+      "AR": {
+        "control_tps": 26.631079929165246,
+        "candidate_tps": 26.654356307998803,
+        "delta_percent": 0.08740306024190117,
+        "control_ns": 1230442028155,
+        "candidate_ns": 1229367523318,
+        "tokens_per_arm": 32768
+      }
+    },
+    "order_pair_delta_percent": {
+      "PP": {
+        "a": -0.05921663488771776,
+        "b": 0.006261302369467576
+      },
+      "AR": {
+        "a": 0.05850471397626753,
+        "b": 0.11631050005173817
+      }
+    },
+    "decision": {
+      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+      "retain_PP_positive": false,
+      "AR_guard_negative_both_orders": false,
+      "retain_for_normal_delivery": false,
+      "normal_artifact_promoted": false,
+      "minimum_gain_threshold": null,
+      "post_hoc_context_selector": false,
+      "all_signed_samples_retained": true
+    }
   },
   "r786_generic_q8_cu_preparation": {
     "passed": true,
@@ -37942,10 +37836,21 @@
       "all_three_selected_frontends_same_image": true,
       "actual_native_control_member_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
       "candidate_GPU_compile_still_open": true
+    },
+    "graph_host_checks": {
+      "passed": true,
+      "source": "evidence/q2-ar-prefill-recovery-20261019/r786-q8-generic-cu-preparation/graph-host-checks.json",
+      "C17_header": true,
+      "actual_commands": 9,
+      "graph_acceptances_per_mode": 36,
+      "graph_span_refusals_per_mode": 684,
+      "ASan_UBSan_LSan": true,
+      "GPU_used": false,
+      "actual_device_graphs_validated": false
     }
   },
   "terminal_mini_r787": {
-    "state": "ORIGINAL_MINI_RUNNER_01_ACTIVE",
+    "state": "CLOSED_FAILURE_RETAINED",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r787",
     "draft_sha256": "545d8592094a57db89bde9decb4f1af3dc4e52a0e9e20a8f4a8c6aed2f9e970f",
     "thinking": false,
@@ -37955,11 +37860,11 @@
     "attempts": 1,
     "concurrency": 1,
     "cache_ram": "auto",
-    "GPU_admitted": true,
+    "GPU_admitted": false,
     "original_harness_unchanged": true,
     "future_grant": false,
-    "latest_verified_status_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T055948534693Z.json",
-    "latest_verified_status": "RUNNER-01",
+    "latest_verified_status_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T061046808651Z.json",
+    "latest_verified_status": "RELEASED",
     "prior_handover": {
       "state": "STOPPED_BEFORE_STAGE_ON_R785_REVIEW_FAILURE",
       "failure": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/after-r785-failure.json",
@@ -37977,20 +37882,8 @@
       "supervisor_pid": 280205,
       "supervisor_start_ticks": 134591243
     },
-    "keeper": {
-      "pid": 280205,
-      "state": "S",
-      "parent": 1,
-      "group": 280205,
-      "start_ticks": 134591243
-    },
-    "server": {
-      "pid": 280210,
-      "state": "S",
-      "parent": 280209,
-      "group": 280209,
-      "start_ticks": 134591261
-    },
+    "keeper": null,
+    "server": null,
     "actual_MTP_probe": {
       "drafted_tokens": 84,
       "accepted_tokens": 82,
@@ -37998,8 +37891,28 @@
       "scored": false
     },
     "doctor_exit_code": 0,
-    "tasks_completed": 0,
-    "quality_assessed": false
+    "tasks_completed": 1,
+    "quality_assessed": false,
+    "tasks_missing": 18,
+    "reward_one": 0,
+    "exceptions": 1,
+    "summary": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/task-summary.json",
+    "diagnosis": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/failure-diagnosis.json",
+    "release": {
+      "label": "halo-q2-mini-nothink-mtp-20261106-r787",
+      "state": "closed_failed_external_retirement_verified",
+      "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
+      "strong_sha256": "cd62e894232f0c6cfb0c8b9f92c3c115b506f3f7b6f781f28e48058e9547311e",
+      "release_sha256": "402f1c8438a4ae13a8b51fd624dc88ea1f1be63cbfb945adbf36d4bf99b627e3",
+      "released_at": "2026-11-06T06:10:22.584512+00:00",
+      "actual_session_exit_code": 1,
+      "actual_final_review_exit_code": 1,
+      "artifact_hashes_verified": 299,
+      "external_retirement_passed": true,
+      "owned_GPU_work_remaining": false,
+      "future_grant": false
+    },
+    "first_task_wall_seconds": 655.043695
   },
   "historical_before_R787_admission": {
     "active_runtime": {
@@ -38132,5 +38045,51 @@
         "start_ticks": 133965570
       }
     }
+  },
+  "historical_R787_admitted_runtime": {
+    "experiment": "R787",
+    "label": "halo-q2-mini-nothink-mtp-20261106-r787",
+    "state": "admitted_original_mini_running",
+    "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
+    "admission": {
+      "at": "2026-11-06T05:59:02.735600+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "masked_preflights_exit": [
+        0,
+        0
+      ],
+      "plan_sha256": "77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d",
+      "supervisor_pid": 280205,
+      "supervisor_start_ticks": 134591243
+    },
+    "supervisor": {
+      "pid": 280205,
+      "state": "S",
+      "parent": 1,
+      "group": 280205,
+      "start_ticks": 134591243
+    },
+    "server": {
+      "pid": 280210,
+      "state": "S",
+      "parent": 280209,
+      "group": 280209,
+      "start_ticks": 134591261
+    },
+    "last_verified_observation": "evidence/halo-q2-mini-nothink-mtp-20261106-r787/status-20261106T055948534693Z.json",
+    "future_grant": false
+  },
+  "r788_mtp_matrix_view_recovery": {
+    "state": "SOURCE_AND_HOST_REPRODUCTION_PASSED_GPU_BUILD_OPEN",
+    "directory": "evidence/q2-ar-prefill-recovery-20261019/r788-mtp-matrix-view-recovery",
+    "known_stale_view_defect_reproduced": true,
+    "shared_helper": "lie_gufo::unbound_matrix_view",
+    "strict_parent_validation_unchanged": true,
+    "kernel_math_changed": false,
+    "original_Mini_failure_preserved": true,
+    "actual_crash_cause_runtime_confirmed": false,
+    "full_source_composition_build_pending": true,
+    "Mini_rerun_pending": true,
+    "future_grant": false
   }
 }

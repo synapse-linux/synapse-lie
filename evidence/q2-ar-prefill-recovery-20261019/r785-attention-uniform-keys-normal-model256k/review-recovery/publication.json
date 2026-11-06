@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "original_frozen_review_passed": false,
+  "original_driver_exit_code": 1,
+  "corrected_CPU_review_passed": true,
+  "original_failure_preserved": true,
+  "aggregate": {
+    "PP": {
+      "control_tps": 1398.0057584907095,
+      "candidate_tps": 1397.6355069497765,
+      "delta_percent": -0.026484264366160488,
+      "control_ns": 375025636923,
+      "candidate_ns": 375124986016,
+      "tokens_per_arm": 524288
+    },
+    "AR": {
+      "control_tps": 26.631079929165246,
+      "candidate_tps": 26.654356307998803,
+      "delta_percent": 0.08740306024190117,
+      "control_ns": 1230442028155,
+      "candidate_ns": 1229367523318,
+      "tokens_per_arm": 32768
+    }
+  },
+  "order_pair_delta_percent": {
+    "PP": {
+      "a": -0.05921663488771776,
+      "b": 0.006261302369467576
+    },
+    "AR": {
+      "a": 0.05850471397626753,
+      "b": 0.11631050005173817
+    }
+  },
+  "context_order_sign_counts": {
+    "PP": {
+      "both_positive": 20,
+      "both_negative": 44,
+      "opposed": 64,
+      "includes_tie": 0
+    },
+    "AR": {
+      "both_positive": 121,
+      "both_negative": 0,
+      "opposed": 7,
+      "includes_tie": 0
+    }
+  },
+  "existing_dispatch_envelopes": [
+    {
+      "first_frontier": 2048,
+      "last_frontier": 2048,
+      "phases": {
+        "PP": {
+          "delta_percent": -0.003978395351165509,
+          "orders": {
+            "a": -0.07551837339324764,
+            "b": 0.06757682884584985
+          }
+        },
+        "AR": {
+          "delta_percent": 0.1016071110644001,
+          "orders": {
+            "a": 0.056315042867761185,
+            "b": 0.14691243453742225
+          }
+        }
+      }
+    },
+    {
+      "first_frontier": 4096,
+      "last_frontier": 65536,
+      "phases": {
+        "PP": {
+          "delta_percent": -0.0673889373988146,
+          "orders": {
+            "a": -0.09446752276521839,
+            "b": -0.040292962740758574
+          }
+        },
+        "AR": {
+          "delta_percent": 0.0856736047320601,
+          "orders": {
+            "a": 0.057616247760970296,
+            "b": 0.11373633176778371
+          }
+        }
+      }
+    },
+    {
+      "first_frontier": 67584,
+      "last_frontier": 262144,
+      "phases": {
+        "PP": {
+          "delta_percent": -0.014699085421582131,
+          "orders": {
+            "a": -0.04876231512975944,
+            "b": 0.01937554817522945
+          }
+        },
+        "AR": {
+          "delta_percent": 0.08779620476742418,
+          "orders": {
+            "a": 0.05880020111312775,
+            "b": 0.11680244113421852
+          }
+        }
+      }
+    }
+  ],
+  "decision": {
+    "state": "FULL_CONTEXT_MODEL_PP_MIXED",
+    "retain_PP_positive": false,
+    "AR_guard_negative_both_orders": false,
+    "retain_for_normal_delivery": false,
+    "normal_artifact_promoted": false,
+    "minimum_gain_threshold": null,
+    "post_hoc_context_selector": false,
+    "all_signed_samples_retained": true
+  },
+  "selected_normal_changed": false,
+  "selected_normal": "R757",
+  "all768_samples_retained": true,
+  "no_post_hoc_context_selector": true,
+  "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-MODEL256K-R785-RECOVERED.md",
+  "report_sha256": "5aa56b8e3cf0e2b52a212d62a681eca9aa2dea134efd8acc171e6a0b182d0695",
+  "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+  "recovery_proof_sha256": "770f3c5ce820a2cd5a780b9d3c2145eeb8e215b315b69fe4df2435daccd4638f",
+  "publisher_sha256": "e8b05411828b002d4388553351b36902475d15608db45525a2fd1332003b3d6e",
+  "GPU_used": false,
+  "future_grant": false
+}

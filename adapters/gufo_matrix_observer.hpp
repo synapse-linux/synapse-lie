@@ -6,6 +6,15 @@
 namespace lie_gufo {
 inline thread_local lie_qwen_matrix_observer *matrix_observer=nullptr;
 inline thread_local unsigned matrix_phase=1;
+/* A row slice is not its parent's admitted immutable matrix. Preserve the
+ * borrowed numerical view, but do not copy parent catalog or mirror identity.
+ * Such transient views use the existing explicit out-of-catalog sentinel. */
+template<class Tensor>
+[[nodiscard]] inline Tensor unbound_matrix_view(Tensor view) noexcept {
+    view.lie_matrix_plan[0]=view.lie_matrix_plan[1]=UINT16_MAX;
+    view.lie_planar_vocabulary={};
+    return view;
+}
 class MatrixObservationScope {
     lie_qwen_matrix_observer *previous_;
     unsigned phase_;

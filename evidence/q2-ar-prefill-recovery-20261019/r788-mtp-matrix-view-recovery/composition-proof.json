@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "reference_executor": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/canonical-executor.cpp",
+  "reference_executor_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+  "candidate_executor_sha256": "82d6b700ee0ef5e6e91c18e4dafec263841c643380ff89b34fef006c1d143c63",
+  "exact_call_sites": 3,
+  "numerical_code_changed": false,
+  "GPU_compilation": false,
+  "model_runtime_validation_pending": true,
+  "changes": [
+    "MTP KV subview invalidates copied immutable catalog/mirror identity",
+    "DraftPrefix and DraftTable reuse same existing sentinel policy"
+  ],
+  "parent_catalog_validation_unchanged": true
+}

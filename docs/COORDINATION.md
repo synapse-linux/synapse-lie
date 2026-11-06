@@ -1,3 +1,24 @@
+## 2026-11-06 — R787 Mini FINE: failed task/backend, independently retired
+
+Original Mini nothink+MTP R787 plan
+`77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d`
+terminates failed. One original task receipt/HTTP503; second CLI2 cannot
+discover models after server1. Remaining18tasks uncompleted. Original
+review/strong/release passed=false stay retained; no task retry/harness patch.
+All299collected hashes and external retirement pass. Strong
+`cd62e894232f0c6cfb0c8b9f92c3c115b506f3f7b6f781f28e48058e9547311e`;
+release `402f1c8438a4ae13a8b51fd624dc88ea1f1be63cbfb945adbf36d4bf99b627e3`
+at2026-11-06T06:10:22.584512UTC. Two independent scans find owned identities/
+groups/containers absent,KFDempty,unchanged boot/modelstat and exact registry
+receipt links. No own workload,waiter,reservation or future grant remains.
+Owner-waived leases=[]/ports=[];no waived-lock/port-scan claim.
+
+R788 is source/CPU-only defect recovery; no new .157 stage/admission. Actual
+C17/C++20 normal+ASan/UBSan/LSan scope reproduction passes, preserving strict
+parent catalog checks. Fresh normal build/model/Mini qualification requires
+a separately frozen bounded scope and all live checks; this failure release
+does not admit one. Earlier START/checkpoints below are historical.
+
 ## 2026-11-06 — R787 original Mini nothink+MTP START; R785 failed review retained
 
 R785 releases at05:48:32.703381UTC: all eight model/per-case commands0,

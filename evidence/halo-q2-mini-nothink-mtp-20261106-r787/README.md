@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R787: owner-requested original Mini, nothink and embedded MTP
 
+**Terminal update06:10:22UTC: interrupted, original failure preserved.**
+One native task receipt exists: break-filter-js-from-html, no reward,
+ServiceUnavailableError/HTTP503,655.043695s. Server exits1 with
+`Qwen reached matrix launcher disagrees with admitted catalog`; second CLI2
+has no model ID/receipt. The remaining18tasks are uncompleted, not failures
+invented by a scorer. Collection verifies299hashes and external retirement
+passes. Strong`cd62e894232f0c6cfb0c8b9f92c3c115b506f3f7b6f781f28e48058e9547311e`,
+release`402f1c8438a4ae13a8b51fd624dc88ea1f1be63cbfb945adbf36d4bf99b627e3`.
+No own process/group/container/KFD client remains. No automatic rerun.
+
+Native trajectory records22consecutive identical message+tool turns,steps22..43;
+the zero token-loop counter measures within-response token periods only.
+The saved first-task PP/TG526.807923/48.937871 are actual core deltas, with
+5652drafted/5070accepted MTP tokens and zero reasoning, not a matched speedup.
+See `task-summary.json`, `task-summary.csv`, `failure-diagnosis.json`.
+R788 separately reproduces a stale copied QKV-view catalog identity on CPU;
+source correction exists but actual crash-cause/model/Mini validation is pending.
+The earlier running checkpoints below remain historical.
+
 Current checkpoint: **admitted and first original task running** at
 2026-11-06T05:59:48UTC. Plan SHA256
 `77eace423bfae29e5d08514d15f1788ec7afd62fbb056bdf2b7b0c0138271d5d`;

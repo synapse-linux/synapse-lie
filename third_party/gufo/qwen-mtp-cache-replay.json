@@ -22,7 +22,8 @@
   "candidate_option": "LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE",
   "status": "source candidate, not GPU qualified or throughput admitted",
   "adaptations": {
-    "R188": "Only persistent predictor HC floating projections call owned generic SmallGemm rows; scalar-only F16 HC specialization bypassed. Source body retained; qualification pending."
+    "R188": "Only persistent predictor HC floating projections call owned generic SmallGemm rows; scalar-only F16 HC specialization bypassed. Source body retained; qualification pending.",
+    "R788": "Transient MTP KV-only row slice must invalidate inherited full-matrix catalog and planar-mirror identities. Shared unbound_matrix_view helper also serves existing draft prefix/table views. CPU reproduction and strict-parent tests pass; normal build and original-model validation pending. No mathematical/kernel change."
   },
   "continuation_adaptation": {
     "upstream": "engine.cpp Session::Feed catches up the predictor before every non-empty-history chunk",

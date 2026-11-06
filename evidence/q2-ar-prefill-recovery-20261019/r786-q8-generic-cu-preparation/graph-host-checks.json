@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "HIP_compilation": false,
+  "CMake_CTest_executed": false,
+  "C17_header_compiled": true,
+  "actual_commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-fsyntax-only",
+        "/tmp/lie-r786-graph-k7zf9fib/header.c"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_vector.c",
+        "-o",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_vector-normal.o"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_q8_planar.c",
+        "-o",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_q8_planar-normal.o"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-Itools/qualification",
+        "tools/qualification/test-q8-generic-cu-entry.cpp",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_vector-normal.o",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_q8_planar-normal.o",
+        "-o",
+        "/tmp/lie-r786-graph-k7zf9fib/entry-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/lie-r786-graph-k7zf9fib/entry-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "{\"passed\":true,\"GPU_used\":false,\"actual_eight_argument_entries\":18,\"pre_enqueue_refusals\":594,\"real_C17_planners\":true,\"borrowed_streams\":true,\"launch_error_preserved_no_retry\":true}\n{\"passed\":true,\"GPU_used\":false,\"actual_recorded_graph_contracts\":36,\"graph_or_span_refusals\":684,\"eight_arguments_exact\":true}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_vector.c",
+        "-o",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_vector-sanitized.o"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-Iinclude",
+        "-c",
+        "src/models/qwen_q8_planar.c",
+        "-o",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_q8_planar-sanitized.o"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-Itools/qualification",
+        "tools/qualification/test-q8-generic-cu-entry.cpp",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_vector-sanitized.o",
+        "/tmp/lie-r786-graph-k7zf9fib/qwen_q8_planar-sanitized.o",
+        "-no-pie",
+        "-o",
+        "/tmp/lie-r786-graph-k7zf9fib/entry-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/lie-r786-graph-k7zf9fib/entry-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "{\"passed\":true,\"GPU_used\":false,\"actual_eight_argument_entries\":18,\"pre_enqueue_refusals\":594,\"real_C17_planners\":true,\"borrowed_streams\":true,\"launch_error_preserved_no_retry\":true}\n{\"passed\":true,\"GPU_used\":false,\"actual_recorded_graph_contracts\":36,\"graph_or_span_refusals\":684,\"eight_arguments_exact\":true}\n",
+      "stderr": ""
+    }
+  ],
+  "ASan_UBSan_LSan_enabled": true,
+  "source_sha256": {
+    "tools/qualification/q8-generic-cu-graph.h": "da3d06ef90fb0fadb06682ca6b3645a9a7e55fd74da9d4fd271646ae01168d70",
+    "tools/qualification/test-q8-generic-cu-entry.cpp": "357a27aca0af7ada0fac014ed10d6b2492934e5061f1f517bd47dfb31b66c0a4",
+    "tools/qualification/q8-generic-cu-entry.inc": "410879e89b1b8434e26bd91acf3185e5f4edca33bfb85f1d043f410c04c8d948",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e",
+    "src/models/qwen_q8_planar.c": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72"
+  }
+}

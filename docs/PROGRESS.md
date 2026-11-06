@@ -1,3 +1,44 @@
+## 2026-11-06 — Mini R787 failure retained; MTP copied-view defect reproduced
+
+The original nothink/embedded-MTP Mini run stops after its first task, not a
+completed Core-19 score. break-filter-js-from-html has a native HTTP503/
+ServiceUnavailableError after655.043695s; original CLI0. LIE server exits1:
+`Qwen reached matrix launcher disagrees with admitted catalog`. The second
+CLI exits2 because the failed backend returns no model IDs;18tasks have no
+terminal receipt. The raw first-task core deltas are PP526.807923/TG48.937871,
+5652drafted/5070accepted,zero reasoning; these are not a benchmark speedup.
+The trajectory has22consecutive identical message+tool turns (steps22..43),
+despite zero within-response token-loop episodes. Both observations remain.
+
+All299collection hashes and independent owned process/group/container/KFD
+retirement pass. Strong `cd62e894232f0c6cfb0c8b9f92c3c115b506f3f7b6f781f28e48058e9547311e`;
+release `402f1c8438a4ae13a8b51fd624dc88ea1f1be63cbfb945adbf36d4bf99b627e3`
+at06:10:22UTC. Original review/strong/release remain failed; no retry or
+harness patch. The GPU is released, not an admission for another scope.
+
+R788 CPU reproduction exposes the MTP KV-only row view copying full-QKV
+catalog indices while changing its row count. A shared transitional helper
+clears parent catalog/mirror identity for transient views, using the existing
+explicit out-of-catalog sentinel. KV-only replay and existing draft prefix/
+table views reuse it. Parent descriptor, borrowed numerical view and every
+strict parent catalog check stay unchanged; no GPU kernel/math change.
+Real C17/C++20 scope tests pass normal and ASan/UBSan/LSan. Full recipe build,
+actual runtime cause confirmation, model replay and Mini rerun remain open;
+do not call the production crash fixed from this CPU evidence alone.
+
+R785 separate corrected CPU review now checks all770frontiers/768full streams,
+changes exactly one contradictory Boolean AST constant, and preserves original
+review1/driver1. Full-curve PP-0.026484% has mixed AB/BA signs; unchanged AR
+guard+0.087403%. NormalR757 stays selected. [All128contexts and original
+failure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-MODEL256K-R785-RECOVERED.md).
+
+R786 adds a C17 borrowed-span/eight-argument graph checker, bound to actual
+recorded candidate enqueues. Normal/sanitized runs each verify36contracts,
+684invalid graphs/spans and unchanged18entries/594pre-enqueue refusals.
+Initial 64-bit tautological size-check compiler failure is retained; portable
+checked products pass. These CPU checks are not HIP/device graph/numerical or
+performance qualification; no new GPU scope has been admitted.
+
 ## 2026-11-06 — original Mini nothink+MTP R787 admitted, first task active
 
 Owner-requested original Core-19 starts on .157 with selected normal R757,
