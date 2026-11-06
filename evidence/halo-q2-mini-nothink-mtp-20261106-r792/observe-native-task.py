@@ -31,7 +31,8 @@ before=owner();assert not(base/'release.json').exists()
 root=base/'q2/benchmark/jobs'/job['job_name'];files=[];total=0
 assert root.is_dir()and not root.is_symlink()and root.resolve().is_relative_to(base.resolve())
 for path in sorted(root.rglob('*')):
- if not path.is_file()or path.name not in ('trajectory.json','trial.log'):continue
+ if not path.is_file()or path.name not in ('trajectory.json','trial.log','result.json',
+  'test-stdout.txt','test-stderr.txt','reward.json','reward.txt'):continue
  assert not path.is_symlink()and path.resolve().is_relative_to(root.resolve())
  for attempt in range(3):
   a=path.stat();assert a.st_size<=8*1024**2
@@ -42,7 +43,7 @@ for path in sorted(root.rglob('*')):
  total+=len(raw);assert total<=16*1024**2
  files.append(dict(path=str(path.relative_to(root)),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),
   base64=base64.b64encode(raw).decode()))
-assert len(files)<=4 and len([f for f in files if f['path'].endswith('/agent/trajectory.json')])==1
+assert len(files)<=10 and len([f for f in files if f['path'].endswith('/agent/trajectory.json')])==1
 after=owner();assert before==after
 print(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
  task=TASK,job=job,keeper=after,plan_sha256=WANT,files=files,read_only=True,

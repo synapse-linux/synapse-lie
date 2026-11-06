@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — final original Mini R792: 11/19 PASS, retired
+
+All 19 tasks complete: 11 original passes, three exceptions and five reward0
+outcomes without exception. Thinking OFF, embedded MTP ON, original Harbor
+unchanged. Strong/release/external retirement and 795 collected hashes verify.
+Task loops, malformed-output and constraint failures are preserved. Cache-on
+application aggregates 836.739 PP / 50.145 TG tok/s are separate from canonical
+performance tests. No next GPU scope has started.
+[Complete table, times, exceptions and closure](MINI-NOTHINK-MTP-R792.md).
+
+
+## 2026-11-06 — Mini task18 terminal; API preset difference reproduced on CPU
+
+At15:05:40UTC Mini advances to last taskmteb-retrieve:18/19terminal,10passes.
+Overfull-hbox reward0/no exception,5399.841410s:original verifier3pass/1fail
+for a forbidden synonym substitution. Final111agentturns expose81real JSON
+errors,reproduced offline,and65consecutive identical responses,followed by
+eventual completion. Full suite/release pending;existing monitor54013live.
+
+Eight actual CPU cases using the retained LIE parser and official Gufo preset
+show different omitted/null defaults in6cases;the2fully explicit matched
+cases agree. No effective native Mini HTTP sampling or causal explanation is
+claimed. Explicit random-policy controls are respected in the CPU path. No
+production/harness/kernel/default change. Final batch4.290s,peak70.375C;
+six local preparation failures retained,not counted as model tests.
+[Actual scope,table,grader diagnosis and evidence](MINI-NOTHINK-MTP-R792.md).
+
 ## 2026-11-06 — original Mini terminal collection monitor started
 
 Local tool54013/PID2772621/start19893568 is actually running,observing the

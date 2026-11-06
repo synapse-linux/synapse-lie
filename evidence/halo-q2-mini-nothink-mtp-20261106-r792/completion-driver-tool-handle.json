@@ -4,8 +4,8 @@
   "start_ticks": 19893568,
   "group": 2772621,
   "source_sha256": "60e1141e03613349ef17abe24e76de93ffb55b175cae22d09c3827522743f561",
-  "state": "WAITING_FOR_ORIGINAL_MINI_RELEASE",
-  "last_actual_observation": "2026-11-06T14:28:21.168764+00:00",
+  "state": "COMPLETE_ORIGINAL_EVIDENCE_COLLECTED",
+  "last_actual_observation": "2026-11-06T15:06:51.387106+00:00",
   "deadline_is_local_observation_only": true,
   "local_PID_observation": "Privileged exec namespace; default sandbox /proc did not expose this PID",
   "automatic_steps_after_actual_release": [
@@ -14,5 +14,10 @@
   ],
   "no_new_GPU_window": true,
   "no_build_or_model_launch": true,
-  "future_grant": false
+  "future_grant": false,
+  "collection_actual_exit_code": 0,
+  "summary_actual_exit_code": 0,
+  "original_keeper_retired": true,
+  "original_server_retired": true,
+  "final_reconciliation": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json"
 }

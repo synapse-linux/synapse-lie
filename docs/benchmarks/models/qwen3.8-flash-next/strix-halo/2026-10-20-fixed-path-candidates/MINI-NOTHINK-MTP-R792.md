@@ -1,6 +1,136 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini Core-19, thinking off and embedded MTP: R792
 
+## Final collected result, 2026-11-06
+
+The requested original Mini completes **19/19 tasks: 11 PASS (57.89%), eight
+nonpasses**. Three tasks end with exceptions; five return reward 0 without an
+exception. Thinking is off, embedded MTP is on, C1 and automatic RAM KV cache
+are unchanged. All task reasoning-token deltas are zero. Original Mini/Harbor,
+task prompts, verifiers, timeouts and attempt counts are unchanged.
+
+The original session ends at 15:05:51 UTC; strong closure and release follow at
+15:05:54 UTC. The existing completion monitor then collects and summarizes with
+both commands exiting 0. **795/795 artifact hashes verify**. Two independent
+external scans find no owned process/group or KFD client; owned containers are
+absent and model metadata is unchanged. The scope is retired. Operational
+review success does not mean that all original task verifiers passed.
+
+| Original task | Original result | Wall time (hh:mm:ss, rounded) | PP tok/s | TG tok/s |
+| --- | --- | ---: | ---: | ---: |
+| break-filter-js-from-html | AgentTimeoutError | 03:01:11 | 533.78 | 52.56 |
+| fix-ocaml-gc | BadRequestError | 00:47:28 | 875.63 | 49.00 |
+| pypi-server | PASS | 00:04:28 | 715.56 | 48.09 |
+| nginx-request-logging | PASS | 00:02:35 | 833.12 | 47.83 |
+| git-leak-recovery | PASS | 00:02:31 | 787.28 | 43.14 |
+| fix-git | PASS | 00:02:38 | 752.33 | 44.88 |
+| cobol-modernization | reward 0 | 00:27:48 | 961.64 | 48.10 |
+| regex-log | PASS | 00:15:14 | 1080.05 | 49.84 |
+| headless-terminal | VerifierTimeoutError | 00:20:04 | 867.14 | 44.92 |
+| mailman | PASS | 00:13:11 | 851.82 | 44.85 |
+| sqlite-with-gcov | PASS | 00:05:11 | 924.39 | 47.07 |
+| sparql-university | reward 0 | 00:09:48 | 931.22 | 44.55 |
+| llm-inference-batching-scheduler | PASS | 00:13:46 | 992.13 | 41.78 |
+| configure-git-webserver | reward 0 | 00:04:39 | 958.15 | 46.12 |
+| build-cython-ext | PASS | 00:22:40 | 978.65 | 47.92 |
+| extract-elf | reward 0 | 00:03:40 | 1000.42 | 42.11 |
+| openssl-selfsigned-cert | PASS | 00:02:13 | 927.46 | 47.86 |
+| overfull-hbox | reward 0 | 01:30:00 | 734.36 | 51.67 |
+| mteb-retrieve | PASS | 00:17:25 | 710.00 | 45.28 |
+
+The task wall-time sum is 29,191.338472 seconds; the complete session child
+including loading takes 29,320.024181 seconds (about 8 h 8 min 40 s). The core
+phase aggregates are 836.739 PP and 50.145 TG tok/s, computed from summed actual
+tokens divided by summed phase durations. These are cache-on application/MTP
+measurements across different task histories, including repeated generation;
+they are not canonical corpus-walk gains or proof of model quality.
+
+Exceptions are the agent timeout in `break-filter-js-from-html`,
+`context_budget_exceeded` in `fix-ocaml-gc`, and the verifier timeout in
+`headless-terminal`. The five other nonpasses are `cobol-modernization`,
+`sparql-university`, `configure-git-webserver`, `extract-elf`, and `overfull-hbox`.
+The retained task18 parser/repetition and forbidden-substitution findings below
+remain valid; a resumed response or high MTP acceptance does not repair them.
+No MTP, KV, sampling, template or kernel cause has been established here.
+
+Final evidence is retained under
+`evidence/halo-q2-mini-nothink-mtp-20261106-r792/`: `task-summary.json`,
+`task-summary.csv`, `collection-verification.json`, `final-reconciliation.json`,
+and the collected original strong/release/external-review records. Strong SHA256:
+`cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb`;
+release SHA256:
+`1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228`.
+No new GPU window, model request or optimization is launched by this collection.
+
+## Historical progress observations before final collection
+
+
+At15:05:40UTC the original Mini is on its last task,`mteb-retrieve`,under
+runner702492/start137767083. **18/19terminal tasks,10passes**. Same keeper/
+server;release absent and local completion monitor54013 remains responsible
+for the existing collected-results sequence. No restart or harness change.
+
+`overfull-hbox`finishes with original reward0 and **no exception** after
+5399.841410seconds. The original verifier has three passing checks and one
+failed constraint check:`test_input_file_matches`rejects the disallowed
+`confidences`to`exposures`substitution. Compilation and no-overfull-box checks
+pass. The agent eventually declares completion;this outcome is not a timeout
+or a passing task merely because generation resumes.
+
+The final native trajectory now contains114steps/111agent turns. All81real
+parser-error turns replay as errors/no commands under the unchanged installed
+parser. Sixty-five consecutive agent responses are byte-identical at steps36
+through100;an independent full-order check includes valid turns as boundaries.
+This confirms the earlier saved-history lag and shows both a prolonged output
+loop and a separate final solution-constraint failure. No task-specific prompt,
+verifier or model-output correction is applied.
+
+Evidence:`task18-final-error-replay.json`,`task18-full-order-verification.json`,
+`task18-native-verifier-summary.json`and`live-progress-20261106T150540849634Z.json`.
+Raw responses/verifier output remain private local evidence. Actual offline
+parser replay exits0,peak79.875C<98C. Final task19/suite results are pending.
+
+## Conditional sampling-default compatibility finding
+
+A real CPU program links the retained LIE C17 HTTP parser and independently
+fetched official Gufo`f783fedb`Qwen preset/request parser. It executes eight
+identical text-request cases;five reported controls match in two fully explicit
+cases and differ in six omitted/null/partially explicit cases. No stubs,model
+forward,dependency installation or GPU runtime are used. Original C17 source
+bytes match R790;all72actual compiler dependencies are hashed. The reference
+assumes a Qwen preset with thinking off and **no server CLI sampling override**.
+
+| Omitted control | LIE HTTP parser | Gufo Qwen no-thinking preset |
+| --- | ---: | ---: |
+| temperature | 0 | 0.7 |
+| top_p | 1 | 0.8 |
+| top_k | 0 | 20 |
+| presence_penalty | 0 | 1.5 |
+
+An explicit temperature0alone still leaves the reference presence penalty1.5
+and the LIE value0. Supplying all four controls makes the compared values
+identical,including the fully explicit greedy and no-thinking presets.
+The explicit positive-temperature case retains the C17 random-policy branch
+and disables raw/verification argmax eligibility. No unconditional greedy
+bypass is identified by these CPU controls;this is not GPU sampling proof.
+
+This is a demonstrated conditional API-default difference,**not a demonstrated
+cause of the Mini failures**. The saved native agent metadata has no explicit
+temperature,but exact HTTP requests and the backend's effective request controls
+have not been reconstructed. Actual comparison with a Gufo deployment may have
+server/client overrides. Neither the current Mini nor LIE defaults,shared
+sampling policy,kernels or benchmark settings are changed. A later causal test
+must declare matched inputs and effective controls,with Harbor unchanged.
+
+The final ordinary host batch exits0 in4.290156s,peak70.375C. Six local fixture
+preparation failures remain:missing link modules,vision compile definition,
+incomplete historical CPython header subset,missing canonical JSON-float flags,
+binary64 link input and Ryu include path. These are local CPU build failures,
+not model runs or new Mini outcomes. CMake/CTest and GPU numerics are not run.
+The text-only fixture excludes the unexercised vision decoder. Evidence:
+`sampling-defaults-audit/{conditional-scope,verification}.json`,
+`attempt7/analysis.json`,actual command/thermal records and source probes.
+
 At14:26:17UTC a local completion monitor starts under tool session54013,
 PID2772621/start19893568. It actually observes the same original keeper/server/
 runner18,17/19terminal tasks and10passes. Its local PID is verified in the

@@ -1,0 +1,65 @@
+[
+  {
+    "label": "compile-chat",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/lie-mtp-matrix-views-normal-build-20261106-r790/workspace/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/lie-mtp-matrix-views-normal-build-20261106-r790/workspace/src/chat.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt2/chat.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-sampling",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/lie-mtp-matrix-views-normal-build-20261106-r790/workspace/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/lie-mtp-matrix-views-normal-build-20261106-r790/workspace/src/sampling.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt2/sampling.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "compile-chat_tools",
+    "argv": [
+      "cc",
+      "-std=c17",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-O1",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-UNDEBUG",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/lie-mtp-matrix-views-normal-build-20261106-r790/workspace/include",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/lie-mtp-matrix-views-normal-build-20261106-r790/workspace/src/chat_tools.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/attempt2/chat_tools.o"
+    ],
+    "actual_exit_code": 1
+  }
+]

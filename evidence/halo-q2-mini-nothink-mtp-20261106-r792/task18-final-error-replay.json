@@ -1,0 +1,680 @@
+{
+  "schema": "lie.mini.terminal-task-error-replay.v1",
+  "task": "overfull-hbox",
+  "source_sha256": "9d51b1d664cb87ee911a0ef9c567351eeac99355bff8b98a45c53a100dbd6f4d",
+  "native_trajectory_sha256": "f09534d17a3f0b0979b9b7c1238b89a26e5495c7b52cf3b9a39be18385d020f7",
+  "snapshot_receipt_sha256": "74668e2cb5a647cdfec4bf020cbeaaa146f82c2ccfe55ca20a7b280f6410896c",
+  "parser_source_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "parser_identity": "observed installed source; unchanged local copy",
+  "total_steps": 114,
+  "agent_turns": 111,
+  "real_error_turns_replayed": 81,
+  "all_real_errors_independently_reproduced": true,
+  "distinct_error_messages": 17,
+  "largest_identical_response_count": 65,
+  "largest_consecutive_identical_error_run": 65,
+  "final_agent_declared_completion": true,
+  "original_final_metrics": {
+    "total_prompt_tokens": 15471417,
+    "total_completion_tokens": 193384,
+    "total_cached_tokens": 15439623
+  },
+  "error_turns": [
+    {
+      "step": 20,
+      "timestamp": "2026-11-06T13:41:45.790490+00:00",
+      "characters": 22715,
+      "response_sha256": "e3a975d788a2b86983bd04665b31448373e5a918718c3c228059484a94ce4322",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 21,
+      "timestamp": "2026-11-06T13:43:10.068428+00:00",
+      "characters": 14377,
+      "response_sha256": "1c5b848038c8c304920ca10140fb0ff02548d0da73875c9851e5daee46a415fc",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 22,
+      "timestamp": "2026-11-06T13:44:38.980843+00:00",
+      "characters": 15161,
+      "response_sha256": "246c8dfa34e0d81e3966e09283474929684ada9b96ff5de561ace22fcef17ca9",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 23,
+      "timestamp": "2026-11-06T13:46:37.139858+00:00",
+      "characters": 20061,
+      "response_sha256": "55f03dab755689f01bd3f738f7f8662fefeab564c087871ebeaf1da48d575496",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 24,
+      "timestamp": "2026-11-06T13:48:26.508362+00:00",
+      "characters": 18591,
+      "response_sha256": "b2e4b3f982b431bd7ef48f526ac5d01468ab69eef8b9d55778b6881dd3988986",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 25,
+      "timestamp": "2026-11-06T13:50:15.271378+00:00",
+      "characters": 18493,
+      "response_sha256": "4833d7b2f6ad4b748ce4cd3bc7ca2d4bdbe8bd52f598b266770b65d202619563",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 26,
+      "timestamp": "2026-11-06T13:51:41.372485+00:00",
+      "characters": 14573,
+      "response_sha256": "dc5746cd13d7fde6fbb21c515aeda88c9e60a241fc08e3f195a75b7901f9f6a2",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 27,
+      "timestamp": "2026-11-06T13:53:05.791695+00:00",
+      "characters": 14181,
+      "response_sha256": "1000a13a1860cb4402ceb4642c1e924f5856487d42470ce2c529a9825ed555b2",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 28,
+      "timestamp": "2026-11-06T13:54:23.519792+00:00",
+      "characters": 13103,
+      "response_sha256": "a4f9ce5227a726ad28e70f08c1a2d92bc60a3abab28f8a1231d9dc9e7bf09373",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 29,
+      "timestamp": "2026-11-06T13:55:32.575151+00:00",
+      "characters": 11535,
+      "response_sha256": "be5ee3d457d27c6314fb423195471749abaef2ba7f46d3593737ed5f68c9501c",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 30,
+      "timestamp": "2026-11-06T13:56:41.144531+00:00",
+      "characters": 11437,
+      "response_sha256": "fa24a817e2393b10acf43dc9e3d73496331f793b4c9fd23469cfc0801a7cdc90",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 31,
+      "timestamp": "2026-11-06T13:57:37.538104+00:00",
+      "characters": 9281,
+      "response_sha256": "cd4649eb1cdd1ef5088b13b9961830118451eb87dc5204fae9b9119926171097",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 32,
+      "timestamp": "2026-11-06T13:58:44.709609+00:00",
+      "characters": 11191,
+      "response_sha256": "3b45ebc77d22f135d166bbc875897d4d596651210ec712df06e4ec989d402fee",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 33,
+      "timestamp": "2026-11-06T13:59:42.054344+00:00",
+      "characters": 9379,
+      "response_sha256": "628973a0694ea7e656cf4a571f6d5e00bed776f5486a5134fd1040cad0545bea",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 34,
+      "timestamp": "2026-11-06T14:00:39.592310+00:00",
+      "characters": 9477,
+      "response_sha256": "94a5ccbbd06fbdc3101b500bd7abbd93ccace13fa99828aa6db6f795376b0336",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 35,
+      "timestamp": "2026-11-06T14:01:29.195868+00:00",
+      "characters": 8105,
+      "response_sha256": "85c688c19c66ea823432052325c5bec0e7a6fa2e7d5b61d1361179ff499af5a4",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 36,
+      "timestamp": "2026-11-06T14:02:06.281774+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 37,
+      "timestamp": "2026-11-06T14:02:43.390583+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 38,
+      "timestamp": "2026-11-06T14:03:20.763903+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 39,
+      "timestamp": "2026-11-06T14:03:57.890997+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 40,
+      "timestamp": "2026-11-06T14:04:35.055775+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 41,
+      "timestamp": "2026-11-06T14:05:12.393952+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 42,
+      "timestamp": "2026-11-06T14:05:49.692278+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 43,
+      "timestamp": "2026-11-06T14:06:27.263031+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 44,
+      "timestamp": "2026-11-06T14:07:04.642393+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 45,
+      "timestamp": "2026-11-06T14:07:42.022016+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 46,
+      "timestamp": "2026-11-06T14:08:19.528801+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 47,
+      "timestamp": "2026-11-06T14:08:56.979898+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 48,
+      "timestamp": "2026-11-06T14:09:34.449090+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 49,
+      "timestamp": "2026-11-06T14:10:12.042578+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 50,
+      "timestamp": "2026-11-06T14:10:49.414182+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 51,
+      "timestamp": "2026-11-06T14:11:26.943481+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 52,
+      "timestamp": "2026-11-06T14:12:04.417345+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 53,
+      "timestamp": "2026-11-06T14:12:41.878471+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 54,
+      "timestamp": "2026-11-06T14:13:19.657773+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 55,
+      "timestamp": "2026-11-06T14:13:57.229632+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 56,
+      "timestamp": "2026-11-06T14:14:34.845375+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 57,
+      "timestamp": "2026-11-06T14:15:12.382646+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 58,
+      "timestamp": "2026-11-06T14:15:50.170194+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 59,
+      "timestamp": "2026-11-06T14:16:28.037261+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 60,
+      "timestamp": "2026-11-06T14:17:06.095259+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 61,
+      "timestamp": "2026-11-06T14:17:43.954378+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 62,
+      "timestamp": "2026-11-06T14:18:21.848493+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 63,
+      "timestamp": "2026-11-06T14:18:59.779847+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 64,
+      "timestamp": "2026-11-06T14:19:37.612425+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 65,
+      "timestamp": "2026-11-06T14:20:15.966085+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 66,
+      "timestamp": "2026-11-06T14:20:54.026659+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 67,
+      "timestamp": "2026-11-06T14:21:31.981642+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 68,
+      "timestamp": "2026-11-06T14:22:10.067735+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 69,
+      "timestamp": "2026-11-06T14:22:48.215155+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 70,
+      "timestamp": "2026-11-06T14:23:26.221070+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 71,
+      "timestamp": "2026-11-06T14:24:04.679937+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 72,
+      "timestamp": "2026-11-06T14:24:42.891677+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 73,
+      "timestamp": "2026-11-06T14:25:21.153720+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 74,
+      "timestamp": "2026-11-06T14:25:59.431127+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 75,
+      "timestamp": "2026-11-06T14:26:37.727500+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 76,
+      "timestamp": "2026-11-06T14:27:16.230809+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 77,
+      "timestamp": "2026-11-06T14:27:54.558883+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 78,
+      "timestamp": "2026-11-06T14:28:32.952373+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 79,
+      "timestamp": "2026-11-06T14:29:11.379210+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 80,
+      "timestamp": "2026-11-06T14:29:49.817259+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 81,
+      "timestamp": "2026-11-06T14:30:28.315944+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 82,
+      "timestamp": "2026-11-06T14:31:07.091724+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 83,
+      "timestamp": "2026-11-06T14:31:45.645900+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 84,
+      "timestamp": "2026-11-06T14:32:24.186979+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 85,
+      "timestamp": "2026-11-06T14:33:02.792700+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 86,
+      "timestamp": "2026-11-06T14:33:41.517749+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 87,
+      "timestamp": "2026-11-06T14:34:20.474242+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 88,
+      "timestamp": "2026-11-06T14:34:59.233920+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 89,
+      "timestamp": "2026-11-06T14:35:38.172616+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 90,
+      "timestamp": "2026-11-06T14:36:16.870228+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 91,
+      "timestamp": "2026-11-06T14:36:55.595123+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 92,
+      "timestamp": "2026-11-06T14:37:34.477389+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 93,
+      "timestamp": "2026-11-06T14:38:13.617491+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 94,
+      "timestamp": "2026-11-06T14:38:52.462529+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 95,
+      "timestamp": "2026-11-06T14:39:31.423097+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 96,
+      "timestamp": "2026-11-06T14:40:10.318309+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 97,
+      "timestamp": "2026-11-06T14:40:49.157552+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 98,
+      "timestamp": "2026-11-06T14:41:28.455062+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 99,
+      "timestamp": "2026-11-06T14:42:07.459792+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    },
+    {
+      "step": 100,
+      "timestamp": "2026-11-06T14:43:58.361325+00:00",
+      "characters": 5949,
+      "response_sha256": "36e3f46dad7a825ef091598e0db3d6ec02ecb984dc2113bc2987cff589f7e625",
+      "error": "No valid JSON found in response",
+      "warning": "- No valid JSON object found"
+    }
+  ],
+  "full_suite_collected": false,
+  "original_grader_verdict_not_recomputed": true,
+  "exact_HTTP_request_history_not_reconstructed": true,
+  "model_cause_proven": false,
+  "CPU_only": true,
+  "original_harness_changed": false,
+  "GPU_work": false,
+  "future_grant": false
+}

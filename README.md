@@ -30,14 +30,15 @@ checks pass; actual private HIP compilation, device qualification and speed
 remain pending. The sentinel is excluded from the client link recipe.
 
 [Original Mini, thinking off and embedded MTP](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md):
-at 14:16:03 UTC, 17/19 tasks have terminal receipts: ten passes, one agent
-timeout, one context-budget exception, one verifier timeout and four reward0
-results without exception. Task 18 is active, with 45 report-only repetition
-episodes overall. Native logs show repeated JSON rejection; source inspection
-explains why the saved trajectory lags during parser errors. The cause of
-malformed output, final review and release remain pending. Harness unchanged.
-A live local completion monitor collects and summarizes only after independently
-verified retirement; it grants no next GPU window. Actual collection is pending.
+completed 19/19 tasks: **11 PASS, eight nonpasses** (three exceptions and five
+reward0 results without exception). Original Harbor and task settings remain
+unchanged. All reasoning deltas are zero. Strong closure, release, independent
+external retirement and 795 collected artifact hashes verify. Per-task times
+and application PP/TG are recorded separately from canonical benchmarks.
+Overfull-hbox retains 81 JSON errors, 65 consecutive identical replies and a
+forbidden-substitution grader failure. Conditional sampling-default differences
+remain diagnostic; no production sampling or harness correction is applied.
+The Mini scope is retired; collection grants no next GPU window.
 
 [R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):
 `--build-info` preserves the client exit without attempting image capture;
@@ -50,7 +51,8 @@ aligned. The actual configured-command/HIP/device gates remain open.
 [R796 independent generic-Q8 review](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md):
 full-array, graph and timing readers pass CPU/sanitizer adversarial checks.
 Actual candidate GPU/build/loaded-image gates remain open; no model default
-or new speed claim. Original nothink/embedded-MTP Mini R792 is still running.
+or new speed claim. Original nothink/embedded-MTP Mini R792 has now completed;
+its failures and independent retirement are recorded separately.
 
 [R781 automatic-source integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-PREPARATION-R781.md):
 existing shared C17 owner/ABI/caller unchanged,qualified uniform-key body bound

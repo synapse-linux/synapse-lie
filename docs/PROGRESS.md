@@ -1,3 +1,38 @@
+## 2026-11-06 — original Mini nothink/MTP complete: 11 of 19 pass
+
+All 19 original tasks finish. Eleven pass; three retain original exceptions
+(agent timeout, context-budget rejection, verifier timeout) and five return
+reward 0 without exception. Original tasks, agent, verifiers and settings are
+unchanged. Thinking is off; embedded MTP is on. All reasoning deltas are zero.
+Strong/release at 15:05:54 UTC, 795 collected hashes and two external retirement
+scans verify. Owned containers are absent; model metadata is unchanged.
+No Mini task remains active and no next GPU scope is launched automatically.
+Application phase aggregate 836.739 PP / 50.145 TG tok/s is cache-on MTP work,
+not a matched canonical throughput comparison. Repetition/error findings remain
+unresolved; CPU preset differences do not establish their cause.
+[Final per-task results, times and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
+## 2026-11-06 — Mini last task; native loop/constraint failure and CPU preset audit
+
+Same original keeper/server,local monitor54013live. At15:05:40UTC Mini runs
+mteb-retrieve:last task,18/19terminal,10passes. Overfull-hbox reward0/no
+exception after5399.841410s;original verifier3pass/1fail rejects confidences
+toexposures. Final114steps/111agent turns include81parser-error turns replayed
+with the unchanged installed parser,and65consecutive identical responses at
+steps36–100. Agent later resumes and declares completion;the grader failure
+is preserved. No Harbor/prompt/verifier/retry/stop change.
+
+A real CPU comparison executes eight identical text requests with retained
+LIE C17 parser and official Gufo f783fedb preset/request parser. Omitted/null
+or partially supplied controls differ in6cases;2fully explicit cases match.
+For thinking off/no reference CLI overrides,Gufo defaults.7/.8/topk20/
+presence1.5 versus LIE0/1/topk0/presence0. Explicit temperature0does not remove
+the reference presence penalty. This is conditional API compatibility evidence,
+not proof of native Mini effective sampling or a model/kernel/MTP cause.
+No production/default/harness change. Final host batch0,4.290s,70.375C;
+six local build-preparation failures retained. No CTest/GPU/model run.
+[Detailed source scope,table and original results](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
 ## 2026-11-06 — original Mini completion/collection monitor now running
 
 Local tool54013/PID2772621/start19893568 actually observes the same original

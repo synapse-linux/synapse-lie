@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 0,
+  "scope": "Whole child process including model loading; not isolated core CPU cost",
+  "system_cpu_seconds": 9124.378105,
+  "user_cpu_seconds": 19390.436214,
+  "wall_seconds": 29320.024180526845
+}
