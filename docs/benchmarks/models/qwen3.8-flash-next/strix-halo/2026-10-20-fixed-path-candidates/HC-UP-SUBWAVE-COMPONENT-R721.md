@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R721: first actual HC-up GPU comparison fails exact output parity
 
+Later [R726 corrected full GPU qualification](HC-UP-SUBWAVE-COMPONENT-R726.md)
+passes263 complete output pairs and exact saved replay, but operator latency
+regresses11.410540% in both orders,0/12 faster pairs. The option remains OFF;
+the earlier failures below stay failed. Do not retry that corrected variant
+unchanged or treat this historical preparation as its latest status.
+
 The GPU fixture exits1 at `Complete output bits differ` in its first eager
 case. Zero complete numerical cases,graphs or timing rounds are qualified.
 The strict oracle stops the run;the private HC-up candidate stays excluded.

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "reference": "R726 already completed the corrected HC-up subwave attempt",
+  "source_result_sha256": "8c00b957b9d3b12e9b1a74bc699d3a151d00980013b4c14f342821e60042766f",
+  "source_verification_sha256": "5917988fdb086fcf145e647257801af03422026d08f3a17ed1304fb5671222e4",
+  "source_replay_sha256": "6da7ad15d01965afef7723bb2bf86f332f36fce6a3d6d238f459fc05e915693c",
+  "full_GPU_pairs": 263,
+  "complete_operator_latency_delta_percent": 11.41054049041803,
+  "faster_pairs": 0,
+  "measured_pairs": 12,
+  "unchanged_retry_warranted": false,
+  "current_model_rates_measured": false,
+  "current_decode_priority_reference": "r780-attention-uniform-keys-model256k/closed-decode-attribution.json",
+  "next_source_intake": "Q8 generic/vector and planar vocabulary execution mode; do not repeat K6144, two-row Q8 or corrected HC-up subwave unchanged",
+  "new_variant_written": false,
+  "physical_bandwidth_ceiling_measured": false
+}

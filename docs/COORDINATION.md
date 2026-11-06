@@ -17953,3 +17953,22 @@ candidate-profile client278602/start133988097;CPU78.750C. An intervening
 read-only SSH banner timeout255/empty stdout is preserved;unchanged retry
 confirms live identities. No workload restart,new admission,model throughput
 publication,normal selection or release is inferred from these checkpoints.
+
+R785 both diagnostic profiles model/case review0. Read-only closed-review
+inspection verifies actual normal uniform372early/1152late launches,exact
+loaded target images,all128chunks,unchanged other geometry/decode counts and
+matching profile outputID. Instrumented target+959905505ns and other kernels
++4720733462ns are retained,not throughput or a hardware-cause verdict.
+Control full warmup model/review0 in863.562s;candidate warmup live on the same
+supervisor278480/start133965570,client278955/start134095683. Bounded64KiB
+tail observes12K completion;not a completed warmup or final performance.
+
+CPU-only finish observer is verified live on tool94686,waiting for existing
+GPU driver92293. It starts no GPU work/admission,promotes no artifact and
+stops on first failure. Seven pinned stages run only after successful final
+receipts:normal-name collection,exact frozen-review replay,collected-case
+reconciliation,unchanged rate arithmetic,per-call attribution,publication and
+independent integer-time verification. Preparation passes15bad rate inputs,
+nine sign pairs,five premature-publication refusals,nine rehashed last-frontier/
+role faults,eleven retained-proof defects and empty-replica final-verifier
+refusal. All sources pinned;model workload/reviewer remain unchanged.

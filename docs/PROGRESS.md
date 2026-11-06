@@ -1,3 +1,25 @@
+## 2026-11-06 — R785 actual normal launches verified; full warmups continue
+
+Both256K diagnostic profiles/model/case reviews exit0. Closed-review audit
+checks actual1524target calls per arm,new normal372early/1152late functions,
+whole loaded images,all128chunks and unchanged unrelated geometry/decode.
+Instrumented target+0.959906s/other kernels+4.720733s are preserved;not PP/TG.
+Control full warmup closes model/review0,863.562s;candidate warmup active.
+Full unprofiled ABBA and normal artifact admission remain pending.
+
+CPU publication preparation passes:historical128context/768sample arithmetic,
+15invalid inputs/nine sign pairs,five premature publication refusals and an
+independent integer-time verifier. Closed-case reader replays actual R780
+cases and rejects nine rehashed last-frontier/role faults. The CPU-only finish
+observer (tool94686) waits on original GPUdriver92293,then runs seven pinned
+collection/replay/reconciliation/publication stages after successful closure.
+No new GPU scope,normal promotion or current model rate is implied.
+
+Decode intake also confirms corrected HC-up subwave R726 already passed
+numerics but lost11.410540% operator latency,0/12faster pairs. Historical
+R716/R717/R721 documents now link that actual final result;no duplicate test.
+[Active normal model scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-MODEL256K-R785.md).
+
 ## 2026-11-06 — R785 automatic-normal full256K qualification running
 
 Selected R757 versus source-built R784, distinct saved executables and no

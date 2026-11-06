@@ -20,7 +20,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": true,
-  "next": "Observe existing R785 keeper (tool session92293); complete fixed profiles/warmups/full256K ABBA, then collect-normal.py and exact saved reviewer replay-normal.py after successful terminal receipts. Preserve all samples and publish before normal artifact selection.",
+  "next": "Observe existing GPU driver92293 and CPU-only finish observer94686. First control warmup closes model/review0; candidate warmup then fixed full256K ABBA. Finish observer waits for successful terminal receipts, then collect-normal/replay-normal/reconcile/analyze/publish/verify; no new GPU run or artifact promotion.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -37615,7 +37615,8 @@
     "failed_builds_preserved": [
       "r782-attention-uniform-keys-normal-build",
       "r783-attention-uniform-keys-normal-build-r2"
-    ]
+    ],
+    "actual_normal_profile_callsite_verified": true
   },
   "r785_attention_uniform_normal_model": {
     "state": "running",
@@ -37625,7 +37626,7 @@
     "candidate_build": "R784",
     "actual_final_model_throughput_complete": false,
     "normal_artifact_promoted": false,
-    "latest_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/observation-20261106T041934022830Z.json",
+    "latest_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/bounded-observation-20261106T043716872650Z.json",
     "supervisor": {
       "pid": 278480,
       "state": "S",
@@ -37636,26 +37637,26 @@
     "owned_GPU_clients": [
       {
         "identity": {
-          "pid": 278602,
+          "pid": 278955,
           "state": "S",
-          "ppid": 278601,
-          "process_group": 278601,
-          "start_ticks": 133988097
+          "ppid": 278954,
+          "process_group": 278954,
+          "start_ticks": 134095683
         },
         "ancestor_chain": [
           {
-            "pid": 278602,
+            "pid": 278955,
             "state": "S",
-            "ppid": 278601,
-            "process_group": 278601,
-            "start_ticks": 133988097
+            "ppid": 278954,
+            "process_group": 278954,
+            "start_ticks": 134095683
           },
           {
-            "pid": 278601,
+            "pid": 278954,
             "state": "S",
             "ppid": 278480,
-            "process_group": 278601,
-            "start_ticks": 133988095
+            "process_group": 278954,
+            "start_ticks": 134095681
           },
           {
             "pid": 278480,
@@ -37675,9 +37676,43 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 205.1971983909607
+      },
+      "1-profile-candidate-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 212.10026124096476
+      },
+      "2-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 863.5618751430884
       }
     },
     "readonly_SSH_timeout_preserved": true,
-    "workload_restarted": false
+    "workload_restarted": false,
+    "active_walk_progress": [
+      {
+        "case": "candidate-warmup",
+        "warmup": true,
+        "last_completed_frontier_in_tail": 12288,
+        "bounded_tail_bytes_read": 64949,
+        "complete_case_review_passed": false
+      }
+    ],
+    "actual_early_late_normal_profile_launches_verified": true,
+    "actual_target_calls_per_arm": 1524,
+    "candidate_early_calls": 372,
+    "candidate_late_calls": 1152,
+    "other_counts_and_geometry_exact": true,
+    "publication_preparation_passed": true,
+    "finish_observer_tool_session": 94686,
+    "finish_observer_GPU_used": false,
+    "finish_observer_active": true
   }
 }

@@ -10,8 +10,8 @@ ROOT = H.parents[2]
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 excluded = {'checkpoint-retention.json', 'checkpoint-paths.json'}
 paths = {p for p in H.iterdir() if p.is_file() and p.name not in excluded
-    and p.suffix in {'.py', '.json', '.sha256', '.stderr'}
-    and not p.name.startswith('actual-window-')}
+    and p.suffix in {'.py', '.json', '.sha256', '.stderr', '.stdout', '.log'}
+    and not p.name.startswith(('actual-window-', 'lie-q2-attention-uniform-keys-normal-model256k-'))}
 for directory in H.iterdir():
     if directory.is_dir() and directory.name.endswith('-thermal'):
         paths.update(p for p in directory.iterdir() if p.is_file())

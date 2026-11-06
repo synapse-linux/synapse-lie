@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R717: compiled HC-up fixture and tested independent saved-data reader
 
+Later [R726 corrected full GPU qualification](HC-UP-SUBWAVE-COMPONENT-R726.md)
+passes263 complete output pairs and exact saved replay, but operator latency
+regresses11.410540% in both orders,0/12 faster pairs. The option remains OFF;
+the earlier failures below stay failed. Do not retry that corrected variant
+unchanged or treat this historical preparation as its latest status.
+
 Subsequent actual GPU gate: [R721](HC-UP-SUBWAVE-COMPONENT-R721.md) fails its
 first exact output comparison. Zero qualified cases/timings;the private path
 stays excluded. The CPU/static preparation below is not GPU parity evidence.

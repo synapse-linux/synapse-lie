@@ -57,3 +57,9 @@ First control profile subsequently closes model/case review exit0 in205.197s.
 Same supervisor verified live with candidate-profile GPUclient278602/
 start133988097,CPU78.750C. One read-only SSH banner timeout255 is retained;
 retry succeeds without a workload restart. Full model gate remains pending.
+
+Both profiles now close model/case review0;actual normal early/late calls and
+images are independently verified. Control full warmup also closes0 in863.562s;
+candidate warmup is active. The CPU-only finish observer waits for successful
+terminal receipts before normal collection,replay,reconciliation and publication.
+Its rate and refusal tests pass;no current final throughput is published.
