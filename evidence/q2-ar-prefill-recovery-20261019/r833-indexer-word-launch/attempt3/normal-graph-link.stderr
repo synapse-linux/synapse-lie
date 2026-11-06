@@ -1,0 +1,42 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp: In function 'int hipGraphGetNodes(hipGraph_t, node**, size_t*)':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp:28:5: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+   28 |     if(nodes)std::copy(g->begin(),g->end(),nodes);*n=g->size();return 0;
+      |     ^~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp:28:51: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   28 |     if(nodes)std::copy(g->begin(),g->end(),nodes);*n=g->size();return 0;
+      |                                                   ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp: In function 'int hipGraphNodeGetDependencies(hipGraphNode_t, node**, size_t*)':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp:33:5: error: this 'if' clause does not guard... [-Werror=misleading-indentation]
+   33 |     if(out)std::copy(n->previous.begin(),n->previous.end(),out);*count=n->previous.size();return 0;
+      |     ^~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp:33:65: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   33 |     if(out)std::copy(n->previous.begin(),n->previous.end(),out);*count=n->previous.size();return 0;
+      |                                                                 ^
+In file included from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp:49:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-graph.inc: At global scope:
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-graph.inc:48:13: error: 'void timing_graph_contract(std::vector<node*>* const (&)[2], const std::vector<Data>&, unsigned int)' defined but not used [-Werror=unused-function]
+   48 | static void timing_graph_contract(const hipGraph_t(&graphs)[Arms],
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-graph.inc:44:13: error: 'void graph_contract(hipGraph_t, const Data&)' defined but not used [-Werror=unused-function]
+   44 | static void graph_contract(hipGraph_t graph,const Data& data){
+      |             ^~~~~~~~~~~~~~
+In file included from /usr/include/c++/16/algorithm:62,
+                 from /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp:4:
+In function 'constexpr _OutIter std::__copy_move_a2(_InIter, _Sent, _OutIter) [with bool _IsMove = false; _InIter = node**; _Sent = node**; _OutIter = node**]',
+    inlined from 'constexpr _OI std::__copy_move_a1(_II, _II, _OI) [with bool _IsMove = false; _II = node**; _OI = node**]' at /usr/include/c++/16/bits/stl_algobase.h:490:42,
+    inlined from 'constexpr _OI std::__copy_move_a(_II, _II, _OI) [with bool _IsMove = false; _II = __gnu_cxx::__normal_iterator<node**, vector<node*> >; _OI = node**]' at /usr/include/c++/16/bits/stl_algobase.h:498:31,
+    inlined from 'constexpr _OI std::copy(_II, _II, _OI) [with _II = __gnu_cxx::__normal_iterator<node**, vector<node*> >; _OI = node**]' at /usr/include/c++/16/bits/stl_algobase.h:640:7,
+    inlined from 'int hipGraphNodeGetDependencies(hipGraphNode_t, node**, size_t*)' at /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-indexer-word-graph.cpp:33:21,
+    inlined from 'void word_graph(hipGraph_t, const std::vector<const Data*>&, const std::vector<unsigned int>&)' at /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-graph.inc:40:40:
+/usr/include/c++/16/bits/stl_algobase.h:424:32: error: 'void* __builtin_memcpy(void*, const void*, long unsigned int)' writing between 16 and 9223372036854775800 bytes into a region of size 8 overflows the destination [-Werror=stringop-overflow=]
+  424 |               __builtin_memmove(_GLIBCXX_TO_ADDR(__result),
+      |               ~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  425 |                                 _GLIBCXX_TO_ADDR(__first),
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~
+  426 |                                 __n * sizeof(*__first));
+      |                                 ~~~~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-graph.inc: In function 'void word_graph(hipGraph_t, const std::vector<const Data*>&, const std::vector<unsigned int>&)':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/indexer-word-graph.inc:40:24: note: destination object 'previous' of size 8
+   40 |   if(i){hipGraphNode_t previous{};check(hipGraphNodeGetDependencies(ordered[i],&previous,&n));
+      |                        ^~~~~~~~
+cc1plus: all warnings being treated as errors

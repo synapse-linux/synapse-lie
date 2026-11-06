@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/qualification/indexer-word-launch-host-test.py",
+    "--root",
+    ".",
+    "--output",
+    "evidence/q2-ar-prefill-recovery-20261019/r833-indexer-word-launch/attempt1"
+  ],
+  "child_exit_code": 250,
+  "exit_code": 250,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 51.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 67.375
+  },
+  "elapsed_s": 2.296089348004898
+}

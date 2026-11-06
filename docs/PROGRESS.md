@@ -39452,3 +39452,7 @@ harness,stop/retry/deadline,prompt or numerical product change. Exact snapshots,
 before-file hash and process identities retained. No additional GPU/build
 window or throughput measurement;R801/R803actual gates remain pending release.
 [Original Mini evidence and actual task times](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
+## 2026-11-06 — R833 indexer word complete qualifier wiring
+
+Private common-scorer/two-mark launch routing and full graph binding now pass actual C17/source-bound normal and ASan/UBSan/LSan fixtures. Four CPU binaries/14commands;1109graph mutations per mode and577reviewer transcript mutations refused. Reversible full-array GPU source and exact imported-object ROCm link/7CTest recipe prepared. No numerical rebuild,GPU array/timing result,model change or performance gain claimed. R757 remains selected;MTPoptimization paused. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-LAUNCH-AND-GRAPH-R833.md`.

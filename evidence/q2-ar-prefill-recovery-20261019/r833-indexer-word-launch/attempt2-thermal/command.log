@@ -1,0 +1,1 @@
+{"passed": true, "actual_commands": 10, "dependency_files": 256, "normal_exit": 0, "ASan_UBSan_LSan_exit": 0, "GPU_used": false, "HIP_compiled": false}

@@ -1,0 +1,156 @@
+{
+  "passed": true,
+  "actual_commands": 14,
+  "actual_CPU_binaries": 4,
+  "positive": {
+    "normal": {
+      "thread_runs": [
+        {
+          "passed": true,
+          "accepted_chains": 104,
+          "refused_chains": 188,
+          "source_bound_host_entries": 2,
+          "shared_actual_C17_owner": true,
+          "sealed_timing_name_queries": 0,
+          "HIP_compiled": false,
+          "GPU_used": false
+        },
+        {
+          "passed": true,
+          "accepted_chains": 104,
+          "refused_chains": 188,
+          "source_bound_host_entries": 2,
+          "shared_actual_C17_owner": true,
+          "sealed_timing_name_queries": 0,
+          "HIP_compiled": false,
+          "GPU_used": false
+        }
+      ],
+      "actual_graph_checker": {
+        "passed": true,
+        "actual_graph_checker": true,
+        "positive_graphs": 3,
+        "refused_mutations": 1109,
+        "GPU_used": false
+      }
+    },
+    "sanitized": {
+      "thread_runs": [
+        {
+          "passed": true,
+          "accepted_chains": 104,
+          "refused_chains": 188,
+          "source_bound_host_entries": 2,
+          "shared_actual_C17_owner": true,
+          "sealed_timing_name_queries": 0,
+          "HIP_compiled": false,
+          "GPU_used": false
+        },
+        {
+          "passed": true,
+          "accepted_chains": 104,
+          "refused_chains": 188,
+          "source_bound_host_entries": 2,
+          "shared_actual_C17_owner": true,
+          "sealed_timing_name_queries": 0,
+          "HIP_compiled": false,
+          "GPU_used": false
+        }
+      ],
+      "actual_graph_checker": {
+        "passed": true,
+        "actual_graph_checker": true,
+        "positive_graphs": 3,
+        "refused_mutations": 1109,
+        "GPU_used": false
+      }
+    }
+  },
+  "source_bound_hosts": {
+    "passed": true,
+    "original_source_sha256": "2f73c2dd77b6b995ff35a0ac0c70f08fa84f04d054d3d58e27ae131b22ed89cb",
+    "selected_scorer_source_sha256": "b95d91d3f055de1000d4bd05ca9c57fce4d27d56873173a39785b056aec0b767",
+    "original_entry_sha256": "e9fde4c5e2263674c39ebee224f61b335bf9ca7a9ad1ad34d2dd519e3b321011",
+    "word_source_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89",
+    "word_entry_sha256": "631eda39c7ebc7502f744b422abca195dcd38047ccafa7993ca1a916951bb333",
+    "generated_host_probe_sha256": "b45a8425881bb56ec91e1e687fc2e0154975b3c94d01bd91fb9dae46cd39f96b",
+    "original_entry_body_changed": false,
+    "word_entry_body_changed": false,
+    "HIP_compiled": false,
+    "numerical_kernels_executed": false,
+    "GPU_used": false
+  },
+  "GPU_source_composition": {
+    "passed": true,
+    "parent_sha256": "db218cd360a00678dabe9aab1ed664e3e699976e8cfc522b9d6033a6c70e58f7",
+    "generated_sha256": "872a47a8c5139b6a826966c5f1e9f4f7520ce1f0b661b9025b971d0eb291b59f",
+    "edits": 14,
+    "inverse_exact": true,
+    "numerical_generation_and_guard_archive_bodies_exact": true,
+    "same_selected_scorer": true,
+    "native_and_candidate_marks_distinct": true,
+    "numerical_objects_rebuilt": false,
+    "model_default_changed": false,
+    "GPU_used": false,
+    "GPU_numerically_qualified": false,
+    "performance_measured": false
+  },
+  "reviewer_negative_controls": 577,
+  "link_method_negative_controls": 72,
+  "shared_numerical_oracle_negative_controls": 24,
+  "original_failures": [
+    {
+      "attempt": "attempt1",
+      "actual_child_exit": 250,
+      "reason": "LeakSanitizer cannot run under sandbox ptrace; normal fixture passed"
+    },
+    {
+      "attempt": "attempt3",
+      "actual_child_exit": 1,
+      "reason": "Recorder graph API needed bounded output capacity; unused wrapper functions rejected by Werror"
+    }
+  ],
+  "source_sha256": {
+    "kernels/hip/qwen_flash/indexer_float_carry.hip": "b95d91d3f055de1000d4bd05ca9c57fce4d27d56873173a39785b056aec0b767",
+    "kernels/hip/qwen_flash/indexer_query_pair.hip": "2f73c2dd77b6b995ff35a0ac0c70f08fa84f04d054d3d58e27ae131b22ed89cb",
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/indexer-query-pair-gpu.cpp": "db218cd360a00678dabe9aab1ed664e3e699976e8cfc522b9d6033a6c70e58f7",
+    "tools/qualification/indexer-reuse-graph.h": "725328eb609fe266178e1fb705ee19294543d73eab0c31bc47888e33d23b0f6d",
+    "tools/qualification/indexer-word-audit.py": "03ca187f9ad0a2a02799c389130bf121f4bf350961fb860fa9b1c7d9a996a7ec",
+    "tools/qualification/indexer-word-build.py": "2a3e6e1f11a0ab2aedc28b7c93b240d67dbc3ae142a11a896b4ae86b556b33a1",
+    "tools/qualification/indexer-word-gpu-compose.py": "7b52bfa5e79edf8a9f36e1d879a59ab63ead7224e5642893781d32cdaa6f4724",
+    "tools/qualification/indexer-word-graph.inc": "34774d0ddf4c72425a4e80ea1aeb0fdd5ff45c71342e1450d83c9198e98f82a5",
+    "tools/qualification/indexer-word-host-entry.py": "0d427bbf52dd4db370192a7069a82520fd8a91d7376140f49d966f4b2a6f28e1",
+    "tools/qualification/indexer-word-launch-adapter.cpp": "c4f5179bf74f7e1ca4cdd60c2cf0a81756981e384970819f4a35f044aca5d950",
+    "tools/qualification/indexer-word-launch-adapter.inc": "6315ab27b575606714ffdd63e6b04dcdfcab1c3344a089e86b4b986e863ad3ef",
+    "tools/qualification/indexer-word-launch-host-test.py": "a31adbe3fe2a2d46451b5d21bc6b2d083f879fa1ba0666a45cc9839d13930f00",
+    "tools/qualification/indexer-word-launch-hosts.py": "f3cd290d044bd30246d77f53e6608d42d77b241558c1716a54ad93c8a06d5118",
+    "tools/qualification/indexer-word-launch.c": "cbe781a193c8544579259a07d4bdcd3d23850c6ce8294d6d3e630064906f254d",
+    "tools/qualification/indexer-word-launch.h": "a2772f5a8470c61c18ea6d02f3bcb12b28ec20e0b164e5f071639fc816104791",
+    "tools/qualification/indexer-word-mark-compose.py": "57388aa4eb542b1d3a0272c30ddeaad3286fe12bcecadfd0a2b21f4f6f5c1e1e",
+    "tools/qualification/indexer-word-operator-link.py": "26c495651a1080f635b334d01d3e1276124dfd6666ecaf76c49ca64a3f778429",
+    "tools/qualification/indexer-word-sentinel-compose.py": "ca48c8d54aa7321bc070ded8b33752fafa85b9329d5a6dbf8eabeafb4a7639fa",
+    "tools/qualification/indexer_word_operator/CMakeLists.txt": "977e3b9e04909d2e729d9697acbddd3bfe1af30001f63f5ff380993eb34246ab",
+    "tools/qualification/prove-indexer-query-pair.py": "6af958fb031dbb680ef7c2fbf53349ecf98cf56f6f0ee9ceff273c133abd8da0",
+    "tools/qualification/review-indexer-float-carry.py": "d69288d26a04fc04ca835eedf9cc928b2a17b0e5b655ba9b89bb75f3cdaad82b",
+    "tools/qualification/review-indexer-query-pair.py": "1285728e54cabacf8e81891dac0e6fc1c6d15b98cc88ab55a9dd1f2da04d9b65",
+    "tools/qualification/review-indexer-word.py": "853bb8752a283ba60d2ce365f89259824d675e42947de14208b45868a939fbf8",
+    "tools/qualification/test-indexer-word-audit.py": "ce8d0d683b6080831f18bb51fdea5d7468b07dc1be060a5c7f04e7348af3dd78",
+    "tools/qualification/test-indexer-word-build.py": "78fdd6026e61b378a78a45bef74b19e37f06a3a344fe698e76826c7c47d1b069",
+    "tools/qualification/test-indexer-word-graph.cpp": "86a27ffeecfff5173d1d7a88d568a2eb96e6a0ad97edd512e80722b835efe035",
+    "tools/qualification/test-indexer-word-launch.cpp": "256a5979413d5e0ba84d1bf67e80ed830b4de97265ac00488e48ff3aa9b3b2eb",
+    "tools/qualification/test-indexer-word-operator-link.py": "90b3ae61562d72ade3b9cb8e9349eeec433b084717aa6af25247a574abb77a53",
+    "tools/qualification/test-indexer-word-review.py": "1b48da91805f0a5b0fbc324b10e53e4d16e987afd8bb0a357c0e425a6343f5ea",
+    "tools/qualification/test-indexer-word-sentinel.py": "dfc66913bf8333b3365d8e28b658ddb7880da972ea30430a2229b7cb53499fc1"
+  },
+  "GPU_used": false,
+  "actual_HIP_compiled": false,
+  "CTest_executed": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "numerical_objects_rebuilt": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

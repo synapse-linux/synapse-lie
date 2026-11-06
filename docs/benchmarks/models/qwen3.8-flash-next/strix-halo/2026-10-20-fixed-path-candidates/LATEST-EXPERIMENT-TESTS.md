@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R833 common scorer/two-mark qualifier host wiring passes
+
+Four actual CPU binaries normal+ASan/UBSan/LSan1,14commands,source-bound
+unchanged host entries and C17owner pass. Graph checker rejects1109mutations
+per mode;reviewer rejects577transcript defects. Complete-array four-depth GPU
+composition and exact imported-object link recipe prepared;actual ROCm link,
+GPU arrays/loaded images/timing remain open. R757 still selected,no speed
+claim. [Detailed current checklist](INDEXER-WORD-LAUNCH-AND-GRAPH-R833.md).
+
 ## 2026-11-06 — R830 actual2HIP/7CTest;R832 complete offline static audit passes
 
 Original objcopy/descriptor-policy failures preserved. Exact compiled objects

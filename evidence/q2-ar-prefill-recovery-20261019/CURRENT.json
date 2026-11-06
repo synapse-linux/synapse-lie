@@ -3285,7 +3285,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Reuse the actual R830 candidate object and qualified selected four-query scorer/native mark;prepare a C17-bound full-array GPU qualifier with shared scorer and distinct mark graph identity. Freeze only its new link/device scope against actual R830 failed-but-externally-retired release. No numerical object rebuild or unchanged R822 model retry. R757 selected;MTP optimization paused.",
+  "next_action": "Freeze a new masked ROCm link/CTest/full-image scope against actual R830 failed-but-externally-retired release;reuse exact native mark,selected four-query scorer and R830 candidate objects. Then qualify full GPU score/mask arrays,changed-input graphs,loaded images and balanced complete-operator timings at8K/32K/128K/256K. No numerical rebuild,unchanged R822 retry or new model default;R757 selected,MTP optimization paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -41849,7 +41849,7 @@
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
   },
   "pending_indexer_word_GPU": {
-    "state": "COMPILED_AND_STATIC_QUALIFIED_FULL_ARRAY_GRAPH_OPERATOR_GATE_PENDING",
+    "state": "COMPILED_STATIC_AND_HOST_GRAPH_QUALIFIED_ACTUAL_CLIENT_LINK_PENDING",
     "objects_reused_from": "R830",
     "exact_native_sentinel": true,
     "actual_CTests": 7,
@@ -41857,5 +41857,30 @@
     "performance_assessed": false,
     "normal_artifact_promoted": false,
     "future_grant": false
+  },
+  "indexer_word_launch_graph_r833": {
+    "state": "CPU_QUALIFIED_COMPLETE_GPU_CLIENT_RECIPE_PENDING_ACTUAL_LINK",
+    "actual_CPU_binaries": 4,
+    "actual_commands": 14,
+    "ASan_UBSan_LSan_passed": true,
+    "same_selected_four_query_scorer": true,
+    "distinct_mark_functions": 2,
+    "source_bound_original_host_entries": true,
+    "graph_mutation_refusals_per_mode": 1109,
+    "reviewer_negative_controls": 577,
+    "private_recipe_contexts": [
+      8192,
+      32768,
+      131072,
+      262144
+    ],
+    "numerical_objects_rebuilt": false,
+    "actual_ROCm_client_linked": false,
+    "numerical_GPU_qualified": false,
+    "performance_measured": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r833-indexer-word-launch/analysis.json"
   }
 }

@@ -51,6 +51,11 @@ the sentinel is never linked into a GPU fixture or model.
 
 ## Remaining checklist
 
+Source-bound common-scorer/two-mark wiring,actual CPU graph checker and the
+complete-array qualifier recipe are now prepared and host-qualified in
+[R833](INDEXER-WORD-LAUNCH-AND-GRAPH-R833.md). Actual ROCm linking,GPU arrays,
+loaded images and timing remain open below;CPU checks do not close them.
+
 - [x] Actual masked HIP objects and seven focused CTests.
 - [x] Exact native extraction sentinel and complete resource/ABI/numerical-mode audit.
 - [x] Original failures,all109hashes and independent external retirement retained.
