@@ -1,0 +1,97 @@
+[
+  {
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-pedantic",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-UNDEBUG",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "src/gpu_graphs.c",
+      "src/models/qwen_q8_generic_cu.c",
+      "src/models/qwen_q8_generic_cu_submit.c",
+      "src/models/qwen_kernel_plan.c",
+      "src/models/qwen_dense.c",
+      "src/models/qwen_q8_planar.c",
+      "tests/test_qwen_q8_generic_cu_context.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/sanitized/q8-context"
+    ],
+    "returncode": 0,
+    "log": "compile-context.log"
+  },
+  {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/sanitized/q8-context"
+    ],
+    "returncode": 0,
+    "log": "context.log"
+  },
+  {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/sanitized/q8-context",
+      "failed-residency"
+    ],
+    "returncode": 0,
+    "log": "context-failed-residency.log"
+  },
+  {
+    "argv": [
+      "gcc",
+      "-std=c17",
+      "-pedantic",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-UNDEBUG",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-c",
+      "src/gpu_graphs.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/sanitized/gpu-graphs.o"
+    ],
+    "returncode": 0,
+    "log": "compile-original-graph-owner.log"
+  },
+  {
+    "argv": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-UNDEBUG",
+      "-Iinclude",
+      "-pthread",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "tests/test_gpu_graphs.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/sanitized/gpu-graphs.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/sanitized/original-graph-contract"
+    ],
+    "returncode": 0,
+    "log": "compile-original-graph-contract.log"
+  },
+  {
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/sanitized/original-graph-contract"
+    ],
+    "returncode": 0,
+    "log": "original-graph-contract.log"
+  }
+]

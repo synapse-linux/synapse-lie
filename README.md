@@ -1,3 +1,8 @@
+[Selective Q8 C17 execution-context binding R815](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-CORE-CONTEXT-R815.md):
+reached original-format callers,precise eager/graph envelopes and real normal/
+sanitizer controls pass. Exact numerical-object/model link and actual model
+measurement remain open;normalR757 stays selected,no new speed claim.
+
 [SSM vector-epilogue actual GPU result R814](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-EPILOGUE-VECTOR-OPERATOR-R814.md):
 complete arrays/FP64/graphs/loaded images and exact saved CPU replay pass.
 Operator4.596427to4.600020ms(+0.078174%);the two order strata oppose.

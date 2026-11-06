@@ -1,0 +1,316 @@
+{
+  "schema": "lie.q8-selective-core-context.v1",
+  "passed": true,
+  "scope": "Shared C17 route context, exact-envelope source binding and host controls only",
+  "source_catalog_receipt_sha256": "e3629d76bd854a00be048054f4f60d29548feca79acfba88e6af5df43e9db659",
+  "reached_role_evidence": {
+    "4-control-a.jsonl": {
+      "sha256": "8a572ad920e8c4bd3d64beb2fcbb17c7badb70f6a92d311206c9830704901bcd",
+      "entries": [
+        {
+          "name": "shared.down",
+          "role": 4247164694,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 640,
+          "m": 2560,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 12288,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.q",
+          "role": 3780734137,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 512,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 3072,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.k",
+          "role": 4149841755,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 128,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 3072,
+          "observed_route_mask": "0000000000000004"
+        }
+      ],
+      "host_catalog_alone_is_GPU_launch_proof": false
+    },
+    "5-candidate-a.jsonl": {
+      "sha256": "4eb7c98c4cb87202b145fb8bfba10907a31838e741e0c67362d2c176f27e7e33",
+      "entries": [
+        {
+          "name": "shared.down",
+          "role": 4247164694,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 640,
+          "m": 2560,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 12288,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.q",
+          "role": 3780734137,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 512,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 3072,
+          "observed_route_mask": "0000000000000004"
+        },
+        {
+          "name": "indexer.k",
+          "role": 4149841755,
+          "phase": "decode",
+          "storage_type": 8,
+          "k": 2560,
+          "m": 128,
+          "experts": 1,
+          "requested": true,
+          "compiled": true,
+          "selected_variant": 8,
+          "fallback_reason": 0,
+          "dispatch_count": 3072,
+          "observed_route_mask": "0000000000000004"
+        }
+      ],
+      "host_catalog_alone_is_GPU_launch_proof": false
+    }
+  },
+  "prior_operator_result_sha256": "e2ff3bec78f104c3b1143dbbdeb0b5786d9000608548a3d3f654af059247ffdb",
+  "qualified_consumer_cells": [
+    {
+      "M": 2560,
+      "K": 640,
+      "route": "graph",
+      "measured_pairs": 12,
+      "improving_pairs": 9,
+      "native_us": 6.647540774305555,
+      "candidate_us": 6.636148421006944,
+      "latency_delta_percent": -0.17137696007288872,
+      "paired_median_latency_delta_percent": -0.13783649942438747,
+      "native_min_us": 6.630655999999999,
+      "native_max_us": 6.692749760416666,
+      "native_coefficient_of_variation_percent": 0.24919308206979313,
+      "first_native_delta_percent": -0.257823784864708,
+      "first_candidate_delta_percent": -0.0847547376557789,
+      "both_order_strata_faster": true,
+      "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+    },
+    {
+      "M": 512,
+      "K": 2560,
+      "route": "graph",
+      "measured_pairs": 12,
+      "improving_pairs": 11,
+      "native_us": 5.189244789930556,
+      "candidate_us": 5.145179702256944,
+      "latency_delta_percent": -0.849161861840031,
+      "paired_median_latency_delta_percent": -1.1530150538837214,
+      "native_min_us": 5.184448010416666,
+      "native_max_us": 5.199447895833333,
+      "native_coefficient_of_variation_percent": 0.08864069530900413,
+      "first_native_delta_percent": -1.016488601594967,
+      "first_candidate_delta_percent": -0.6816245031143309,
+      "both_order_strata_faster": true,
+      "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+    },
+    {
+      "M": 128,
+      "K": 2560,
+      "route": "eager",
+      "measured_pairs": 12,
+      "improving_pairs": 9,
+      "native_us": 3.1561007109375,
+      "candidate_us": 3.1541223741319446,
+      "latency_delta_percent": -0.06268294286996268,
+      "paired_median_latency_delta_percent": -0.1184699134143985,
+      "native_min_us": 3.14826053125,
+      "native_max_us": 3.16326040625,
+      "native_coefficient_of_variation_percent": 0.13034140338940997,
+      "first_native_delta_percent": -0.04845446244047258,
+      "first_candidate_delta_percent": -0.07691644901127725,
+      "both_order_strata_faster": true,
+      "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+    },
+    {
+      "M": 128,
+      "K": 2560,
+      "route": "graph",
+      "measured_pairs": 12,
+      "improving_pairs": 8,
+      "native_us": 4.2385720763888886,
+      "candidate_us": 4.235446194444444,
+      "latency_delta_percent": -0.07374846736374341,
+      "paired_median_latency_delta_percent": -0.09348820764842336,
+      "native_min_us": 4.22781240625,
+      "native_max_us": 4.247385385416667,
+      "native_coefficient_of_variation_percent": 0.14113652671812021,
+      "first_native_delta_percent": -0.09988823954505399,
+      "first_candidate_delta_percent": -0.04758042469751311,
+      "both_order_strata_faster": true,
+      "decision": "retain_selective_positive_for_runtime_and_model_qualification"
+    }
+  ],
+  "controls": {
+    "plain-bound": {
+      "verification_sha256": "79a010387c5ea3349ace7d52b98969b9d41fe080dacc92af1b89059eae5cf68b",
+      "thermal_sha256": "2393bc9cea072daa9590460500e29a89c5ebafecdd15d5e1ca8e6a46b1024273",
+      "actual_commands": 9,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 48.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 70.125
+      },
+      "policy": {
+        "passed": true,
+        "GPU_used": false,
+        "policy_cases": 4800,
+        "observer_cases": 256,
+        "residency_queries": 1,
+        "failed_residency": false,
+        "capture_queries": 0,
+        "nested_failure_restored": true,
+        "thread_isolation": true,
+        "replay_body_calls": 0
+      },
+      "failed_residency": {
+        "passed": true,
+        "GPU_used": false,
+        "policy_cases": 4800,
+        "observer_cases": 256,
+        "residency_queries": 1,
+        "failed_residency": true,
+        "capture_queries": 0,
+        "nested_failure_restored": true,
+        "thread_isolation": true,
+        "replay_body_calls": 0
+      }
+    },
+    "sanitized-bound": {
+      "verification_sha256": "1edac7160d5fcc4e48407a71d6ac0248dcaeaf01fa5f766b6cac45bb856d5d16",
+      "thermal_sha256": "131450c951904af91b601ab493d0730eee878e2b5a343d64b046c90a09318547",
+      "actual_commands": 8,
+      "peak_c": {
+        "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+        "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+        "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+        "/sys/class/hwmon/hwmon6/temp1_input": 75.375
+      },
+      "policy": {
+        "passed": true,
+        "GPU_used": false,
+        "policy_cases": 4800,
+        "observer_cases": 256,
+        "residency_queries": 1,
+        "failed_residency": false,
+        "capture_queries": 0,
+        "nested_failure_restored": true,
+        "thread_isolation": true,
+        "replay_body_calls": 0
+      },
+      "failed_residency": {
+        "passed": true,
+        "GPU_used": false,
+        "policy_cases": 4800,
+        "observer_cases": 256,
+        "residency_queries": 1,
+        "failed_residency": true,
+        "capture_queries": 0,
+        "nested_failure_restored": true,
+        "thread_isolation": true,
+        "replay_body_calls": 0
+      }
+    }
+  },
+  "private_model_composition": {
+    "schema": "lie.q8-generic-cu-model-composition.v1",
+    "passed": true,
+    "parent_executor_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+    "generated_executor_sha256": "a64a01b88e24b9300bee3fe8eba4db33046330a974f54d883ffcef9f4fd99e2e",
+    "inverse_exact": true,
+    "native_fallback_call_unchanged": true,
+    "edits": 4,
+    "existing_specialized_routes_take_precedence": true,
+    "device": "gfx1151",
+    "storage": "original_Q8_0_Q8_1_F32",
+    "eligible": [
+      {
+        "M": 128,
+        "K": 2560,
+        "route": "eager"
+      },
+      {
+        "M": 128,
+        "K": 2560,
+        "route": "graph"
+      },
+      {
+        "M": 512,
+        "K": 2560,
+        "route": "graph"
+      },
+      {
+        "M": 2560,
+        "K": 640,
+        "route": "graph"
+      }
+    ],
+    "per_operation_HIP_capture_query": false,
+    "normal_provider_recipe_changed": false,
+    "normal_model_promoted": false,
+    "HIP_compilation_verified": false,
+    "model_launch_verified": false,
+    "model_performance_measured": false,
+    "future_grant": false
+  },
+  "graph_context_contract_verified": true,
+  "per_operation_HIP_capture_query_added": false,
+  "explicit_pre_dispatch_plan_admission_and_fingerprint_verified": true,
+  "source_method_sha256": "5c365d28b491b6d1f096eaa829c732f533e9fd86d023c5b8e066df4eaa2193f9",
+  "graph_capture_module_initialization": false,
+  "unprepared_capture_falls_back": true,
+  "failed_module_or_enqueue_does_not_fall_back": true,
+  "numerical_algorithm_or_weight_format_changed": false,
+  "CTest_executed": false,
+  "HIP_build_or_GPU_work": false,
+  "actual_model_route_verified": false,
+  "current_model_performance_measured": false,
+  "normal_model_promoted": false,
+  "selected_normal": "R757",
+  "MTP_optimization": "paused",
+  "latest_actual_release": "R814",
+  "next": "Import exact R805 numerical object; masked host/caller/key/ABI/image build, then one bounded selected-R757 model comparison and actual route verification.",
+  "future_grant": false
+}

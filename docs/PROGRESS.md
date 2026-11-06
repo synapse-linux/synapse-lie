@@ -1,3 +1,25 @@
+## 2026-11-06 — R815 closes the shared Q8 execution-context source gap
+
+Four favorable R806 cells now have a pure C17 eager/capture selector and a
+reversible private binding to the actual selected executor. Both saved R758
+logs rehash to their successful strong receipt and reach original-Q8 indexer
+key/query and shared-down roles. Large regressing shapes,MTP,prefill,unknown
+context and unprepared captures retain the existing caller. No per-op HIP
+capture query;module preparation occurs once outside capture,errors propagate.
+Private pre-dispatch admission updates the selection fingerprint;unadmitted
+CU observations,empty admission and late binding are refused.
+
+Real strict C17 normal/ASan/UBSan/LSan checks pass:4800policy/256observer cases
+per readiness process,thread/nested/fault contexts,and the unchanged5120-run
+original graph-order oracle per mode. Five source-composition methods pass;
+the existing matrix catalog test also passes in both modes.
+peak75.375C<98C. No actual CTest,HIP compile,GPU/model run or new PP/TG claim.
+
+Next bind the exact qualified numerical object/key and actually link/audit
+the shared caller,then one matched normal-model comparison. NormalR757 remains
+selected;MTP optimization paused. Runtime release remainsR814.
+[Closed checks and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-CORE-CONTEXT-R815.md).
+
 ## 2026-11-06 — R813/R814 complete SSM qualification; timing order interaction
 
 R813 links the saved numerical objects with two host-only compiles,one new

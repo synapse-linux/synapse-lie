@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R815 shared-C17 Q8 context and selective caller controls pass
+
+Actual saved model catalogs reach all three original-Q8 roles for the four
+favorable R806 cells. Real C17 normal/ASan/UBSan/LSan checks,4800policy and
+256observer cases per readiness process,nested/thread/fault scopes and the
+unchanged5120-run graph-order oracle per mode pass. Five reversible caller
+composition methods pass. Peak75.375C<98C;no per-op HIP capture query.
+No CTest/HIP build/new GPU/model measurement or promotion yet. Next exact
+numerical object/key linkage,then actual route and matched model comparison.
+[Full source/host evidence and checklist](Q8-SELECTIVE-CORE-CONTEXT-R815.md).
+
 ## 2026-11-06 — R814 actual SSM GPU test: parity passes,no isolated speed gain
 
 Complete22array pairs/44FP64 witnesses/three changed-input graphs/48timed

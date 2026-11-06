@@ -1,3 +1,22 @@
+## 2026-11-06 — shared graph-body observation and private Q8 binding
+
+The additive C17 `lie_gpu_graphs_current_body_route(stream)` reports UNKNOWN,
+EAGER or CAPTURE only for the synchronous current creator-thread body and its
+borrowed stream. Nested bodies restore the outer observation after return;
+failed capture retirement remains owned but is not an active body. No backend
+query, allocator, registry or owner reentry occurs. Existing graph/request
+structures and `LIE_GPU_GRAPHS_ABI` are unchanged.
+
+The private generic-Q8 model composition retains existing native call/fallback
+and ordinary-AR semantics. Successful qualified submissions have additive
+observed route12; only exact original-Q8 indexer key/query and shared-down
+decode bindings admit it. Private pre-dispatch admission records policy13 in
+their fingerprint; unadmitted observations, empty admission and late binding
+are refused. Existing IDs remain unchanged. Normal R757 is not
+rebuilt or promoted by source/host checks. Actual linked key/images, model
+selection and model PP/TG remain required; see
+[R815](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-CORE-CONTEXT-R815.md).
+
 ## 2026-10-31 — private HC packed-layout GPU qualification
 
 The new qualifier reuses the C17 fixed-surface span/shape owner. Three

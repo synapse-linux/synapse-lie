@@ -49,6 +49,10 @@ inline lie_status bind_model_matrices(gufo::models::qwen38_flash_next::Model& mo
     if(device.has_mtp())layer(device.mtp());
     if(status==LIE_OK && output.lie_planar_vocabulary.mirror)
         status=lie_qwen_matrix_observer_bind_planar(&observer,output.lie_matrix_plan,error);
+#if defined(LIE_QWEN_Q8_GENERIC_CU_MODEL_SCREEN) && LIE_QWEN_Q8_GENERIC_CU_MODEL_SCREEN
+    if(status==LIE_OK)
+        status=lie_qwen_matrix_observer_bind_generic_cu(&observer,error);
+#endif
     return status;
 }
 }

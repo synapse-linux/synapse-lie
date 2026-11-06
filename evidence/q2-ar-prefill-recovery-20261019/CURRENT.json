@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
-  "latest_completed_block": "R810Q2feature64:33full array pairs/1056FP64witnesses/changed-input graphs/exact loaded images and local replay pass;balanced +2.379329%latency,skewed +2.618753%,0/6faster each. Native retained;no model/default change.",
+  "latest_completed_block": "R815 shared-C17 Q8 execution context, explicit pre-dispatch plan/fingerprint and private caller source controls pass; actual model link/performance remain open.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
     "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
@@ -28,7 +28,7 @@
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Retain all SSM epilogue timings and their order interaction without an unchanged retry. Next audit actual caller/format/route eligibility and shared-C17/capture-context binding of the four positive R806 Q8 cells, then integrate the supported cells; preserve every gain and fallback. R757 remains selected and MTP optimization paused.",
+  "next": "Link the exact qualified R805 generic-Q8 numerical object/key with the shared C17 context/selector/explicit plan admission and private selected-R757 caller. Verify actual masked host build/CTest/ABI/images, then one matched PP2048/chunk2048/TG128 normal-model comparison and route/fallback witness across the retained context sweep. No global CU enablement or unchanged SSM/Q2-feature64 retry. Preserve normal R757 and pause MTP optimization.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3248,7 +3248,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Next substantial prepared target: qualify R803/R804 four-wave Q2 feature64 prefill with actual HIP build/ISA/full-array/graph/operator gates against fresh R806 release. Preserve Q8 selective positives:bind through shared C17 serial-decode selection only with a real graph/eager context contract (no per-op HIP status query),then matched normal-model PP2048/chunk2048/TG128 qualification. Do not globally enable CU or repeat unchanged model benchmarks for regressing cells.",
+  "next_action": "Link the exact qualified R805 generic-Q8 numerical object/key with the shared C17 context/selector/explicit plan admission and private selected-R757 caller. Verify actual masked host build/CTest/ABI/images, then one matched PP2048/chunk2048/TG128 normal-model comparison and route/fallback witness across the retained context sweep. No global CU enablement or unchanged SSM/Q2-feature64 retry. Preserve normal R757 and pause MTP optimization.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -39752,11 +39752,14 @@
         "decision": "retain_selective_positive_for_runtime_and_model_qualification"
       }
     ],
-    "state": "OPERATOR_QUALIFIED_RUNTIME_AND_MODEL_GATE_PENDING",
+    "state": "C17_CONTEXT_AND_PRIVATE_CALLER_CONTROLS_PASSED_MODEL_LINK_PENDING",
     "normal_path_changed": false,
     "no_minimum_gain_threshold": true,
-    "graph_context_contract_verified": false,
-    "per_operation_capture_query_added": false
+    "graph_context_contract_verified": true,
+    "per_operation_capture_query_added": false,
+    "explicit_plan_admission_and_fingerprint_verified": true,
+    "model_launch_verified": false,
+    "source_evidence": "evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/analysis.json"
   },
   "q2_feature64_build_r807_r809": {
     "schema": "lie.q2-feature64-build-completion.v1",
@@ -40165,5 +40168,23 @@
     "FP64_witness_pairs": 44,
     "exact_CPU_replay": true,
     "normal_default_changed": false
+  },
+  "q8_selective_core_context_r815": {
+    "schema": "lie.q8-selective-core-context-summary.v1",
+    "passed": true,
+    "analysis": "evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/analysis.json",
+    "analysis_sha256": "49192c32e277fb3bb0d88cebc58dc856842d6f54800e333e90b8c3a8335cdf27",
+    "graph_context_contract_verified": true,
+    "explicit_plan_admission_and_fingerprint_verified": true,
+    "normal_and_sanitized_controls_passed": true,
+    "existing_graph_order_runs_per_mode": 5120,
+    "policy_cases_per_readiness_process": 4800,
+    "observer_cases_per_readiness_process": 256,
+    "actual_CTest_executed": false,
+    "HIP_build_or_GPU_work": false,
+    "new_model_performance": false,
+    "normal_artifact_promoted": false,
+    "latest_actual_release_remains": "R814",
+    "next": "Link the exact qualified R805 generic-Q8 numerical object/key with the shared C17 context/selector/explicit plan admission and private selected-R757 caller. Verify actual masked host build/CTest/ABI/images, then one matched PP2048/chunk2048/TG128 normal-model comparison and route/fallback witness across the retained context sweep. No global CU enablement or unchanged SSM/Q2-feature64 retry. Preserve normal R757 and pause MTP optimization."
   }
 }

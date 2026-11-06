@@ -407,6 +407,13 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   third_party/gufo/qwen-hc-down-half-only.json)
 
 list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_hc_half_only.c)
+list(APPEND LIE_QWEN_DENSE_POLICY_SOURCES src/models/qwen_q8_generic_cu.c)
+list(APPEND LIE_QWEN_MATRIX_CONTRACT_FILES include/lie/qwen_q8_generic_cu.h)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/qwen_q8_generic_cu.h src/models/qwen_q8_generic_cu.c
+  src/models/qwen_q8_generic_cu_submit.c
+  kernels/hip/qwen_flash/q8_generic_cu_residency.hip
+  tools/qualification/q8-generic-cu-model-compose.py)
 
 # The qualified attention caller and borrowed enqueue contract are shared by
 # bench/server; normal target definitions retain unsupported native fallbacks.

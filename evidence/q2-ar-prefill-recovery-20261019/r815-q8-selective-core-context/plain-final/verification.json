@@ -1,0 +1,207 @@
+{
+  "schema": "lie.q8-generic-cu-context-controls.v1",
+  "passed": true,
+  "sanitized": false,
+  "actual_commands": 7,
+  "commands": [
+    {
+      "argv": [
+        "gcc",
+        "-std=c17",
+        "-pedantic",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-pthread",
+        "src/gpu_graphs.c",
+        "src/models/qwen_q8_generic_cu.c",
+        "src/models/qwen_q8_generic_cu_submit.c",
+        "src/models/qwen_kernel_plan.c",
+        "src/models/qwen_dense.c",
+        "src/models/qwen_q8_planar.c",
+        "tests/test_qwen_q8_generic_cu_context.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/plain-final/q8-context"
+      ],
+      "returncode": 0,
+      "log": "compile-context.log"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/plain-final/q8-context"
+      ],
+      "returncode": 0,
+      "log": "context.log"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/plain-final/q8-context",
+        "failed-residency"
+      ],
+      "returncode": 0,
+      "log": "context-failed-residency.log"
+    },
+    {
+      "argv": [
+        "gcc",
+        "-std=c17",
+        "-pedantic",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-pthread",
+        "-c",
+        "src/gpu_graphs.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/plain-final/gpu-graphs.o"
+      ],
+      "returncode": 0,
+      "log": "compile-original-graph-owner.log"
+    },
+    {
+      "argv": [
+        "g++",
+        "-std=c++20",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-pthread",
+        "tests/test_gpu_graphs.cpp",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/plain-final/gpu-graphs.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/plain-final/original-graph-contract"
+      ],
+      "returncode": 0,
+      "log": "compile-original-graph-contract.log"
+    },
+    {
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r815-q8-selective-core-context/plain-final/original-graph-contract"
+      ],
+      "returncode": 0,
+      "log": "original-graph-contract.log"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "tools/qualification/test-q8-generic-cu-model-compose.py"
+      ],
+      "returncode": 0,
+      "log": "model-caller-composition.log"
+    }
+  ],
+  "policy": {
+    "passed": true,
+    "GPU_used": false,
+    "policy_cases": 4800,
+    "observer_cases": 256,
+    "residency_queries": 1,
+    "failed_residency": false,
+    "capture_queries": 0,
+    "nested_failure_restored": true,
+    "thread_isolation": true,
+    "replay_body_calls": 0
+  },
+  "failed_residency": {
+    "passed": true,
+    "GPU_used": false,
+    "policy_cases": 4800,
+    "observer_cases": 256,
+    "residency_queries": 1,
+    "failed_residency": true,
+    "capture_queries": 0,
+    "nested_failure_restored": true,
+    "thread_isolation": true,
+    "replay_body_calls": 0
+  },
+  "source_inputs": {
+    "src/gpu_graphs.c": {
+      "bytes": 10692,
+      "sha256": "43cd7254f933388ef416535998ea0830832347048193623fb93a8ddebec4c83b"
+    },
+    "src/models/qwen_q8_generic_cu.c": {
+      "bytes": 536,
+      "sha256": "e781fc141a98bc88ef79d9ca71afe4be2986876f28f9265877040692e04b6842"
+    },
+    "src/models/qwen_q8_generic_cu_submit.c": {
+      "bytes": 1754,
+      "sha256": "cd7b6769adf4b9bc8a5133c30550bc9a2b4b85127d25adb35a74a124687df2a4"
+    },
+    "src/models/qwen_kernel_plan.c": {
+      "bytes": 8557,
+      "sha256": "686ac814b28d9a8eef1023e7139271d3bd64e7fbbaa9b962d417c806a9262f41"
+    },
+    "src/models/qwen_dense.c": {
+      "bytes": 3461,
+      "sha256": "2980db6595f3bb7b6553932dfa8ca3f4870fa9445cbb15fdcbdf44532e9f1bca"
+    },
+    "src/models/qwen_q8_planar.c": {
+      "bytes": 1855,
+      "sha256": "087983d72d2afe7f0c52062af64df2e9139a4bfdb7dbf2b3d2d87fd6622aaa72"
+    },
+    "tests/test_qwen_q8_generic_cu_context.c": {
+      "bytes": 10818,
+      "sha256": "1408dbedfc66c808aa1698909afa777db604f3dd5112c8935767699098ff79cf"
+    },
+    "include/lie/gpu_graphs.h": {
+      "bytes": 4138,
+      "sha256": "c6d595e119a6e01dcf6670119c9f26110554496466eafc35c3673aad66fb80dc"
+    },
+    "include/lie/qwen_q8_generic_cu.h": {
+      "bytes": 1218,
+      "sha256": "780cbbd4795ed81776517611b45ebda12030a7b2aaaa7b87992dbca4a6dea4ca"
+    },
+    "include/lie/qwen_matrix.h": {
+      "bytes": 5451,
+      "sha256": "267a43b860e37ec4254f00eb2de6f677779953a17a5e04638da0a9f7ecc932a5"
+    },
+    "tests/test_gpu_graphs.cpp": {
+      "bytes": 15908,
+      "sha256": "e9877643e7deaf9a07c95c4b5732693c337e00ef65450b38631052254bfb299c"
+    },
+    "tests/reference/gpu_graphs_original.inc": {
+      "bytes": 1863,
+      "sha256": "fceb06e1b131684e281899781281da008c9c5fd5064018081ca3494310a25a60"
+    },
+    "tests/reference/gpu_graphs_adapter.inc": {
+      "bytes": 1149,
+      "sha256": "00fad097b52eb0aedcb0ec4cbe9299e60c1cd857c37891906ffdc331c3bdaf2b"
+    },
+    "tests/reference/gpu_graphs_trim_adapter.inc": {
+      "bytes": 1343,
+      "sha256": "05eb22fa8ddcad6c42f6bcf2d9306640573ed0f5167e65bbc30b96f4c43270a2"
+    },
+    "tools/qualification/q8-generic-cu-model-compose.py": {
+      "bytes": 3586,
+      "sha256": "2dba1e3eecfffa70405d4f1259d02be548550bf062c6c1c454fde6e86a234f44"
+    },
+    "tools/qualification/test-q8-generic-cu-model-compose.py": {
+      "bytes": 2529,
+      "sha256": "a20ebe1bf98157dfef1d3adaee42b32d7dd373ff790f7fbc2abdfae8af0706d0"
+    },
+    "tools/qualification/check-q8-generic-cu-context.py": {
+      "bytes": 3783,
+      "sha256": "a301c8627c9f07d537416dca0f1605dca2a0edce4f5ce58299b142432ae9aa51"
+    }
+  },
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "CTest_executed": false,
+  "original_graph_order_and_fault_controls_passed": true,
+  "model_performance_measured": false,
+  "normal_model_promoted": false,
+  "future_grant": false
+}

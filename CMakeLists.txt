@@ -1152,6 +1152,13 @@ if(BUILD_TESTING)
   target_link_libraries(test-qwen-q8-cu-automatic PRIVATE lie_qwen_matrix Threads::Threads)
   add_test(NAME qwen-q8-cu-automatic COMMAND test-qwen-q8-cu-automatic)
   add_test(NAME qwen-q8-cu-sticky-residency COMMAND test-qwen-q8-cu-automatic failed-residency)
+  add_executable(test-qwen-q8-generic-cu-context tests/test_qwen_q8_generic_cu_context.c
+    src/models/qwen_q8_generic_cu_submit.c)
+  target_compile_options(test-qwen-q8-generic-cu-context PRIVATE -UNDEBUG)
+  target_link_libraries(test-qwen-q8-generic-cu-context PRIVATE lie_qwen_matrix Threads::Threads)
+  add_test(NAME qwen-q8-generic-cu-owned-context COMMAND test-qwen-q8-generic-cu-context)
+  add_test(NAME qwen-q8-generic-cu-sticky-residency
+    COMMAND test-qwen-q8-generic-cu-context failed-residency)
   add_test(NAME qwen-q8-cu-automatic-policy COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR}
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_q8_cu_default.cmake)

@@ -1,0 +1,1 @@
+{"passed":true,"GPU_used":false,"policy_cases":4800,"observer_cases":256,"residency_queries":1,"failed_residency":false,"capture_queries":0,"nested_failure_restored":true,"thread_isolation":true,"replay_body_calls":0}
