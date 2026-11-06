@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "original_Mini_CLI": true,
+  "scope_refusals": [
+    "leases",
+    "future",
+    "deadline",
+    "CPU",
+    "namespace",
+    "schema",
+    "concurrency",
+    "retry",
+    "agent_timeout",
+    "stop_first"
+  ],
+  "task_loop_controls": [
+    {
+      "mode": "pass",
+      "attempted": 19,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "reward_zero",
+      "attempted": 19,
+      "original_task_failure_retained": true
+    },
+    {
+      "mode": "task_timeout",
+      "attempted": 19,
+      "original_task_failure_retained": true
+    },
+    {
+      "mode": "executor_failure",
+      "attempted": 3,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "unexpected_thinking",
+      "attempted": 3,
+      "original_task_failure_retained": false
+    },
+    {
+      "mode": "cancelled",
+      "attempted": 2,
+      "original_task_failure_retained": false
+    }
+  ],
+  "review_refusals": [
+    "missing_mtp",
+    "thinking_on",
+    "cache_fixed",
+    "no_actual_drafts",
+    "thinking_probe",
+    "wrong_task",
+    "extra_attempt",
+    "fake_entry",
+    "wrong_binary",
+    "incomplete_commands"
+  ],
+  "old_failure_preserved": true,
+  "extra_unscored_prefix_probes_compiled": true,
+  "source_sha256": {
+    "window-runner.py": "c9ec8dda644d9ccd39700b4539ca4dec18a428900fed6e45d85724ca868c427e",
+    "session.py": "15711a0c254b3f8108a520fa98ecca034c78e5bcd634420e8410ba6a87db92e2",
+    "common.py": "18059ba2e9f86da18854aa60bd44091e8e08d8d23193e974749a669c7a74cbf0",
+    "q2_process.py": "5180b36f052b8c836039ad203030efcf4f04939752b4b586214395796d408f65",
+    "review.py": "35bd27f06dca9320a2e1888ccb52c880c986502aeb8bafbfd0040fa931a98759",
+    "trial_result.py": "05fbba81c96df4432a457d564d7ea4bf43cbb574d401010cba9d05a9ae1a4ad0",
+    "external-check.py": "5ad0317cdbae20d899173e0508e730cfc7fa253baea6a348657538cc95702f83",
+    "launch-window.py": "42dbca8038c5ddf5a4b12a5ddce151581858740c5f85d38b2d1c75fa71327f42",
+    "collect.py": "37808aa1e600eb40705281d5e9694f96315850f91a48fdac10a557b805cd36b6",
+    "make-summary.py": "045ab0790d6ccb17d54d7fd4ac18fb4a48f6080d52cd86c378793d9c6a90de0b",
+    "read-status.py": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+    "freeze.py": "2f59f23c940d6293d64843a5c1ff2a21dd429c67e6b427370b18a9042c65476f",
+    "test-preparation.py": "f72abf321e64fc9e5721230087e2f15ceb40b105a5936c67c99c4a313eae2f5e"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "q2/admission-proof.json": {
+    "passed": true,
+    "MTP_capability": true,
+    "actual_MTP_drafts": true,
+    "thinking_disabled": true,
+    "quality_gate": false,
+    "unscored_prefix_requests": 3,
+    "actual_cached_tokens": 22855,
+    "exact_internal_KV_only_branch_capture_claimed": false
+  },
+  "q2/session.json": {
+    "state": "RUNNER-01",
+    "started_at": "2026-11-06T06:57:12.278530+00:00",
+    "commands": [
+      {
+        "name": "doctor",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r792/q2/benchmark/terminal_bench.py",
+          "doctor",
+          "--endpoint",
+          "http://127.0.0.1:8000/v1",
+          "--model",
+          "qwen3.8-flash-next",
+          "--suite",
+          "core19",
+          "--tier",
+          "full"
+        ],
+        "started_at": "2026-11-06T06:57:39.900780+00:00",
+        "identity": {
+          "pid": 293023,
+          "state": "R",
+          "group": 292957,
+          "session": 292957,
+          "start_ticks": 134942972
+        },
+        "actual_exit_code": 0,
+        "ended_at": "2026-11-06T06:57:40.403549+00:00",
+        "wall_seconds": 0.5020616189576685
+      },
+      {
+        "name": "runner-01",
+        "argv": [
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/q2-terminal-bench/uv-cache/archive-v0/qA-lg2O5IRWu3Q05/bin/python",
+          "-B",
+          "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r792/q2/benchmark/terminal_bench.py",
+          "run",
+          "--endpoint",
+          "http://127.0.0.1:8000/v1",
+          "--model",
+          "qwen3.8-flash-next",
+          "--suite",
+          "core19",
+          "--tier",
+          "full",
+          "--task",
+          "break-filter-js-from-html",
+          "--attempts",
+          "1",
+          "--concurrency",
+          "1",
+          "--agent-timeout",
+          "10800",
+          "--platform",
+          "strix-halo",
+          "--model-name",
+          "Qwen3.8-Flash-Next",
+          "--engine",
+          "synapse-lie",
+          "--engine-version",
+          "579ae5798f02a491",
+          "--backend",
+          "rocm",
+          "--quant",
+          "Q2",
+          "--inference-profile",
+          "mtp-thinking-off-kv-auto-live-on-chunk2048-context256k-yarn2-output16384",
+          "--tag",
+          "halo-q2-mini-nothink-mtp-20261106-r792",
+          "--job-name",
+          "lie-q2-mini-mtp-r792-01-break-filter-js-from-html"
+        ],
+        "started_at": "2026-11-06T06:57:40.409051+00:00",
+        "identity": {
+          "pid": 293087,
+          "state": "R",
+          "group": 292957,
+          "session": 292957,
+          "start_ticks": 134943023
+        }
+      }
+    ],
+    "task_results": [],
+    "server": {
+      "pid": 292958,
+      "state": "R",
+      "group": 292957,
+      "session": 292957,
+      "start_ticks": 134940212
+    },
+    "scope": "Owner-requested original Mini Core-19, Qwen Q2, thinking OFF and embedded MTP ON. R790 metadata-corrected normal server with all39 selected R757 GPU images exact, original tasks/agent/verifiers and original Mini CLI, one attempt/task, C1; all 19 tasks attempted unless an executor, safety or infrastructure/nonterminal failure interrupts. No retries or harness patches. Original Docker task lifecycle only; no LIE/remote GPU build, host installation/tuning, model hash/conversion/change, foreign cleanup or future grant. Owned closure/release/external verification. Includes three additional unscored prefix-reuse admission requests; no original Mini/Harbor prompt or task change.",
+    "server_argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261106-r792/synapse-lie-server",
+      "--model",
+      "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "--mtp",
+      "--model-id",
+      "qwen3.8-flash-next",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "8000",
+      "--management-host",
+      "127.0.0.1",
+      "--management-port",
+      "19880",
+      "--context",
+      "262144",
+      "--rope-scaling",
+      "yarn2",
+      "--prefill-chunk",
+      "2048",
+      "--prefill-capacity",
+      "2048",
+      "--max-active",
+      "1",
+      "--kv-cache-ram-mb",
+      "auto",
+      "--kv-live-session-cache",
+      "on",
+      "--kv-cache-policy",
+      "ds4",
+      "--thinking",
+      "off",
+      "--max-output-tokens",
+      "16384",
+      "--request-timeout-ms",
+      "10800000",
+      "--diagnostics",
+      "--debug-completions",
+      "--debug-loops",
+      "--debug-timings"
+    ],
+    "models": {
+      "object": "list",
+      "data": [
+        {
+          "id": "qwen3.8-flash-next",
+          "object": "model",
+          "owned_by": "gufo-embedded-f783fedb",
+          "context_length": 262144,
+          "max_output_tokens": 16384
+        }
+      ]
+    },
+    "ready_at": "2026-11-06T06:57:24.314303+00:00"
+  }
+}

@@ -51,3 +51,10 @@ reasoning remain raw task observations, not a matched speed comparison.
 
 Evidence: `evidence/q2-ar-prefill-recovery-20261019/r788-mtp-matrix-view-recovery/`
 and `evidence/halo-q2-mini-nothink-mtp-20261106-r787/`.
+
+Follow-up: R790 now passes the actual public composition, four normal and
+sanitized CTests, three frontend links and all 39 unchanged GPU images.
+R792 passes real MTP/no-thinking/prefix-cache admission and starts original
+Mini task 1. The build and application gates above are no longer pending;
+the final task score and reproduction of the former internal failure path
+remain open. [Actual build and active Mini receipts](MINI-NOTHINK-MTP-R792.md).

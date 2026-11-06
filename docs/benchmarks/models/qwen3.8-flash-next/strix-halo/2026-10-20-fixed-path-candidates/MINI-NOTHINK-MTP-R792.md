@@ -1,0 +1,79 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Original Mini Core-19, thinking off and embedded MTP: R792
+
+R792 is admitted on `.157` at 2026-11-06T06:57:12.233246Z. The original
+Mini doctor exits 0 and `break-filter-js-from-html` starts at 06:57:40Z.
+This is an active quality run, not a completed score or a performance
+comparison. The original 19 tasks, agent, prompts and verifiers are unchanged.
+There is one attempt per task, with sequential C1 execution. A task reward 0
+or task exception remains an original result; an executor/safety failure stops
+the workload. No retry or benchmark-harness patch is applied.
+
+The server uses the original Qwen Q2 model with embedded `--mtp`,
+`--thinking off`, context 262144, Yarn2, prefill chunk/capacity 2048,
+automatic RAM cache, live-session KV and the existing DS4 cache policy.
+There is no separate MTP model. The command, source inventory, CPU 100 C
+limit, task deadlines, owned closure and external retirement are frozen in
+plan `41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3`.
+Original FD/port checks remain owner-waived; no acquired locks are claimed.
+Fresh boot/registry/KFD/model-stat/resource checks still precede admission.
+
+Before any scored task, four unscored application requests verify actual MTP
+drafts, zero thinking and real prefix reuse. The successful admission proof
+records 22855 cached tokens across three prefix extensions. This establishes
+working application-level cache reuse; it does not identify the exact
+internal cache-only branch or establish task quality. Future observations
+must inspect semantic repetition separately from within-response loop counters.
+
+## Corrected server build and preserved failures
+
+R787 failed with the strict matrix-catalog identity error and HTTP 503.
+The source correction is described in [R788](MTP-MATRIX-VIEW-RECOVERY-R788.md).
+R789 then failed an isolated CPU fixture link because its CMake recipe lacked
+dead-section elimination for unused GGUF helpers. That failed build, its real
+exit 1, 7086 collected hashes and clean external retirement are retained.
+
+R790 corrects only those isolated fixture compile/link flags. The complete
+public source-composition recipe passes, four actual normal/sanitized CTests
+pass, and bench/server/captured frontends link. Only the host executor object
+changes in the retained model archive. All other archive members and all 39
+GPU images remain exact; no numerical translation unit is compiled. The
+original strict parent-catalog rejection remains enabled. Build/review/driver
+exit 0, with 7370 collected hashes and independent external retirement.
+
+R790 server SHA256:
+`579ae5798f02a491f547413c344beb3e40c8a8529cc4d3ecbe8ff32f63605c0b`.
+This corrected server is used for Mini; the previously selected R757
+performance reference is retained. No new throughput gain is claimed.
+
+R791 ran four successful MTP requests and closed the server with exit 0,
+but our own cache-reuse admission guard failed: prompt lengths were
+33/180/337/504, all below the existing 512-token cache minimum. No original
+task started. Its failed review and 272 verified artifacts are retained.
+R792 changes only that unscored prompt geometry to include a longer prefix;
+cache settings, scored prompts, task definitions and scoring remain unchanged.
+
+| Closed scope | Strong SHA256 | Release SHA256 |
+| --- | --- | --- |
+| R789 failed fixture link | `44320bc196e4cb50ce247a5eaaed52a37035c02fb8d6c9d07f57a83e12af363f` | `7e69bfc700d7c642ce8ff7aefc4f693acc4a1346946ac649bf32263526e02c15` |
+| R790 corrected host build | `59ea5b0b618320d50a90f5545900e4a342faae31009a67cc29f803ccbed4fe6e` | `96ddbe714c96277052938f273d2b5bb2418131a652c2040a354fe8c2b7ce3fa8` |
+| R791 failed admission guard | `f2db50d855f5ac3b011cfeb2362b66bf4466fe9ba9e87dec441256a12c3daaad` | `515cf69b796906cc07b56888141a60f999a5d7acc762285daf2320ee468e041a` |
+
+All three external checks contain two empty owned-process/group scans and
+empty KFD. They establish retirement independently of the original failure
+verdicts. R792 has no release or final quality verdict yet. Its detached
+keeper owns task execution, collection inventory, review, strong closure,
+release and external verification. No other GPU optimization window runs
+in parallel and no future window is granted.
+
+Evidence directories:
+
+- `evidence/q2-ar-prefill-recovery-20261019/r789-mtp-matrix-views-normal-build/`
+- `evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/`
+- `evidence/halo-q2-mini-nothink-mtp-20261106-r791/`
+- `evidence/halo-q2-mini-nothink-mtp-20261106-r792/`
+
+Full raw logs, source capsules and binaries stay in local evidence. Git keeps
+the text recipes, plans, checks and compact receipts, not build artifacts or
+raw task trajectories. Per-task wall times/rewards/exceptions and canonical
+PP/TG/MTP counters will be collected after this scope terminates.

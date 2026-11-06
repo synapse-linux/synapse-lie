@@ -38800,3 +38800,23 @@ exceptions and missing tasks keep their original status/denominator19.
 CPU fixtures pass13archive controls/real small roundtrip/five counter refusals;
 final `-Werror` run exits0,earlier SyntaxWarning retained. No current task data,
 GPU inference or actual collection is claimed by these preparation tests.
+
+## 2026-11-06 — corrected MTP server built; original Mini R792 running
+
+R790 completes actual public source composition, four normal/sanitized CTests
+and three frontend links. Only host matrix-view metadata changes; all 39 GPU
+images and unrelated model-archive members remain exact, with no numerical
+translation unit compiled. Build/review/driver exit 0, 7370 collected hashes
+and two external retirement scans pass. R789's fixture-link failure is kept.
+
+R791 completes four MTP requests but our own cache guard fails below the
+512-token threshold; no scored task starts, server exits 0, 272 hashes and
+external retirement verify. R792 uses a longer unscored prefix with unchanged
+cache policy and original Mini/Harbor/tasks. It is admitted at 06:57:12Z;
+four actual MTP requests, zero thinking and 22855 cached tokens pass, original
+doctor exits 0, task 1 `break-filter-js-from-html` starts at 06:57:40Z.
+One attempt per each of 19 sequential tasks, CPU 100 C, bounded detached
+keeper and automatic owned strong closure/release/external check. This is
+not a completed quality score or a throughput improvement. R757 performance
+reference and all original failures remain; no parallel optimization window.
+[Plan, build and application evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).

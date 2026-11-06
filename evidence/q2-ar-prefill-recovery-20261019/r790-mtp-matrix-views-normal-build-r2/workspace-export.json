@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "source_files": 7021,
+  "input_bytes": 71577496,
+  "archive_sha256": "782ee226c023643863bb88e9c81e1f6b9b1fcd22d8ec98dbac5af4a7e2558fc7",
+  "manifest_sha256": "e9067bd30370b0f30c5ab81a2ba34f79ed192b0686fe5ce1717b9c39ef4d6fe1",
+  "expected_executor_sha256": "82d6b700ee0ef5e6e91c18e4dafec263841c643380ff89b34fef006c1d143c63",
+  "only_three_metadata_view_sites_changed": true,
+  "retained_link_inputs": 110,
+  "numerical_TUs_compiled": false,
+  "actual_normal_build": false,
+  "future_grant": false
+}
