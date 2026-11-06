@@ -177,7 +177,8 @@ for pin in [*normal['archives'].values(), *normal['binaries'].values()]:
 # Reconcile earlier closed-case observations with the final strong-bound data.
 for filename, hashes in [('actual-model-launch-proof.json', 'profile_case_reviews_sha256'),
                          ('first-measured-pair-proof.json', 'closed_case_reviews_sha256'),
-                         ('closed-control-warmup-proof.json', 'closed_case_reviews_sha256')]:
+                         ('closed-control-warmup-proof.json', 'closed_case_reviews_sha256'),
+                         ('closed-warmup-pair-proof.json', 'closed_case_reviews_sha256')]:
     prior = read(H / filename)
     assert prior['passed'] and prior['plan_sha256'] == result['plan_sha256']
     for name, digest in prior[hashes].items():

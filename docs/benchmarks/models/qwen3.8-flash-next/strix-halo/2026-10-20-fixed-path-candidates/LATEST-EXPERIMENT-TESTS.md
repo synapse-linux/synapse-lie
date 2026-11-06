@@ -32,6 +32,18 @@ all 128 frontiers through 256K and all 128 full output streams match the fixed
 reference. Candidate warmup is active; the four measured ABBA walks and final
 throughput result remain pending. Warmup rates are excluded by the frozen plan.
 
+Both complete warmups now pass: 256 full output streams (32,768 IDs) agree
+with the fixed reference. OFF/ON selectors, target images and storage metadata
+also verify. The first measured `control-a` is active; all four ABBA walks and
+the final PP/TG result remain pending.
+
+Static follow-up on the exact model-resident images: used VGPR decreases
+219→210 early and 215→210 late. Actual descriptor VGPR request codes change
+27→26 early and stay 26→26 late; all late resource words, LDS and scratch
+remain equal. Late accounts for 79.5979% of parent target profile time.
+This does not measure occupancy or explain timing causally. The inspection
+uses installed LLVM ABI constants on CPU only; the GPU workload is unchanged.
+
 ## 2026-11-06 — R777: attention integer state actually GPU-tested
 
 R774normal/sanitized real C17/C++20 entry tests and R77610/10CTests pass.

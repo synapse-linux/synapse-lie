@@ -17789,3 +17789,14 @@ metadata. Same supervisor273945/start132901109, candidate-warmup owned KFD
 client274421/start133030158 now active. This is one completed predeclared
 warmup, not a measured ABBA result or final release. No restart/new window,
 waived-lock claim, normal selection/default change or future grant.
+
+
+R780 checkpoint01:53:35UTC: candidate-warmup model/independent case review
+also exit0,elapsed867.714s. Both completed warmups verify256full128-ID output
+streams against the fixed reference,OFF/ON commands,loaded target images and
+storage metadata in a read-only inspection at01:55:01UTC. Same supervisor
+273945/start132901109; first measured control-a owned client274643/
+start133116981 now active. CPU75.5C at the saved observation. No restart,new
+GPU scope,phase/result promotion or release is inferred. Frozen workload and
+reviewer unchanged;owner-waived leases=[]/ports=[] remain. Local masked CPU
+inspection of saved descriptors introduces no remote build or GPU activity.

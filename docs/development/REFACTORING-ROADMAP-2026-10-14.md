@@ -17,8 +17,10 @@
   samples reproduced, 15 malformed inputs and premature publication refused.
 - [x] R780 complete control warmup: model/review exit 0, all 128 frontiers and
   full 128-ID output streams agree with the fixed reference.
+- [x] R780 complete candidate warmup: model/review exit 0; both warmups together
+  verify 256 output streams, OFF/ON bindings, target images and source storage.
 - [ ] Finish R780 canonical original-model C1 AR/noMTP PP2048/chunk2048/TG128
-  candidate warmup and ABBA walks across all 128 frontiers 2K–256K.
+  four measured ABBA walks across all 128 frontiers 2K–256K; `control-a` active.
 - [ ] Reconcile the verified early/late model dispatch with full output streams, PP/TG,
   saved review replay, strong closure/release and external retirement.
 - [ ] Decide normal delivery from the complete model evidence. R757 remains

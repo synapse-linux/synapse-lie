@@ -1,0 +1,1 @@
+{"LLVM":"23.1.4","descriptor_bytes":64,"rsrc1_offset":48,"rsrc2_offset":52,"rsrc3_offset":44,"group_offset":0,"private_offset":4,"kernarg_offset":8,"entry_offset":16,"properties_offset":56,"wave32_mask":1024,"vgpr_mask":63,"vgpr_shift":0,"sgpr_mask":960,"sgpr_shift":6}

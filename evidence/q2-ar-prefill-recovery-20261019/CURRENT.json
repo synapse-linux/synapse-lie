@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R778 host/sanitizer bridge; R779 build and 19/19 CTests pass. Frozen reviewer exit1 preserved; independent same-artifact post-review passes 820 hashes and 40 images per client. R780 original-model comparison now admitted; final performance pending.",
+  "latest_completed_block": "R780 both actual256K profiles and both complete128-frontier process warmups pass;256full128-ID streams match the fixed reference. First measured control-a is running. Saved descriptor inspection distinguishes usedVGPR from requests;model performance/final review pending.",
   "selected": "NormalR757selected afterR758full256K qualification,R718control retained. R777mixed operator candidate retained for shared-core model gate,not default. MTP optimization paused.",
   "latest_release": {
     "label": "lie-attention-uniform-keys-model-build-20261106-r779",
@@ -24,7 +24,7 @@
     "future_grant": false
   },
   "owned_gpu_work_remaining": true,
-  "next": "Complete the admitted R780 same-binary original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128, all128 frontiers 2K..256K, independent review, saved CPU replay and strong closure/release/external checks before another kernel axis. No model throughput or default promotion yet.",
+  "next": "Complete the four admitted R780 measured ABBA walks,all128frontiers2K..256K,independent review,saved CPU replay,strong closure/release/external checks and integer-time publication before another kernel axis. Warmups/profiles complete;no promotion or final model rate yet.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -65,7 +65,7 @@
       "supervisor_pid": 273945,
       "supervisor_start_ticks": 132901109
     },
-    "last_saved_observation": "2026-11-06T01:39:02.956308+00:00",
+    "last_saved_observation": "2026-11-06T01:53:35.897195+00:00",
     "owned_GPU_work_remaining": true,
     "future_grant": false
   },
@@ -37441,7 +37441,7 @@
     "actual_model_throughput_complete": false,
     "model_gate_passed": false,
     "normal_default_changed": false,
-    "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-11.json",
+    "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-15.json",
     "completed_cases": {
       "0-profile-control-262144-exit.json": {
         "actual_exit_code": 0,
@@ -37466,6 +37466,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 864.7261265099514
+      },
+      "3-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 867.7143227709457
       }
     },
     "observed_CPU_mC": [
@@ -37485,20 +37493,35 @@
     "instrumented_profile_is_model_throughput": false,
     "active_walk_progress": [
       {
-        "case": "candidate-warmup",
-        "warmup": true,
+        "case": "control-a",
+        "warmup": false,
         "last_completed_frontier_in_tail": null,
-        "bounded_tail_bytes_read": 2414,
+        "bounded_tail_bytes_read": 12448,
         "complete_case_review_passed": false
       }
     ],
     "postprocessing_controls": "15 invalid rates, nine order-sign combinations, five premature publication refusals; independent integer arithmetic preserved",
-    "unprofiled_walks_closed": 1,
-    "predeclared_warmup_walks_closed": 1,
+    "unprofiled_walks_closed": 2,
+    "predeclared_warmup_walks_closed": 2,
     "measured_ABBA_walks_closed": 0,
     "closed_control_warmup_proof": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-control-warmup-proof.json",
     "closed_control_warmup_output_streams": 128,
     "closed_control_warmup_output_IDs_per_stream": 128,
-    "closed_control_warmup_all_output_IDs_match": true
+    "closed_control_warmup_all_output_IDs_match": true,
+    "descriptor_resource_inspection_passed": true,
+    "descriptor_resource_inspection": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/descriptor-resource-check/result.json",
+    "late_VGPR_request_code_unchanged": true,
+    "early_VGPR_request_codes": [
+      27,
+      26
+    ],
+    "actual_occupancy_measured": false,
+    "static_descriptor_cause_for_timing_proven": false,
+    "warmup_pair_proof": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-warmup-pair-proof.json",
+    "closed_warmup_output_streams": 256,
+    "closed_warmup_output_IDs": 32768,
+    "closed_warmup_all_output_IDs_match": true,
+    "publisher_selected_normal_build_resolved_path": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model",
+    "frozen_selected_build_label_is_diagnostic_alias": true
   }
 }

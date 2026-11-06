@@ -27,7 +27,7 @@
       "source": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/publish-result.py",
       "source_sha256": "ff05ca8c86d3db74dcc4a59a2fb430abaa27be688ffc5b2d103b7abd43296c20",
       "candidate": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/publish-result.py",
-      "candidate_sha256": "193bd873e01c60ebe610c868678efe1590383ac338026fbbf623871fb7676aed"
+      "candidate_sha256": "4416f77d43744f2e39925f7ec57b41df279de0e3e376c6ba9ed091fd40ec1ac2"
     },
     {
       "source": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/check-publication-guards.py",
@@ -39,7 +39,7 @@
       "source": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/verify-result.py",
       "source_sha256": "741c082c146b0a9d456cb359f82c1c70f2d30ff8bdb1a2dae31b406a7c5157c3",
       "candidate": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/verify-result.py",
-      "candidate_sha256": "3a19628b69fc9e68edc931c5cca3d84710fae1db77b2e7bb0a6981cc58151cad"
+      "candidate_sha256": "c2d855b03a8cc1d07a1d78a0fb90eaa76eafa3da3ad43e0c8986e78dc2fde893"
     },
     {
       "source": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/check-final-verifier.py",

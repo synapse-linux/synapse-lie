@@ -36,6 +36,37 @@ diagnostic intervals include instrumentation; they establish neither an
 unprofiled PP/TG regression nor a hardware-resource cause. No negative sample
 is dropped and no selector is fitted to these profiles.
 
+A CPU-only inspection of the exact saved AMDGPU images distinguishes compiler
+used-register metadata from the encoded allocation request. Installed LLVM
+23.1.4's `AMDHSAKernelDescriptor.h` supplies the descriptor size, offsets and
+bit masks through a compiled C++20 constant probe; no target ABI layout or
+register granule size is guessed. Four actual `.kd` objects are read, each
+entry pointer resolves to its exact audited function, and descriptor LDS,
+scratch, kernarg size and wave32 fields match the saved metadata. The whole
+images are those verified resident in both actual model profiles.
+
+| Existing kernel envelope | Used VGPR, parent → candidate | Encoded granulated VGPR request | Other resource words |
+|---|---:|---:|---|
+| early | 219 → 210 | 27 → 26 | RSRC1 changes; RSRC2/3 unchanged |
+| late | 215 → 210 | 26 → 26 | RSRC1/2/3 all unchanged |
+
+Both use LDS 29744 bytes and zero scratch. All SGPR request encodings stay
+zero despite used-SGPR metadata changing 46 → 47. These are raw encoded
+resource requests, not counts of physically resident waves or a measured
+occupancy result. In particular, the late variant has no smaller encoded
+VGPR request. Its lower used count alone cannot establish more residency.
+Early/late are the existing kernel envelopes, not a fitted context cutoff;
+this observation does not select either path or explain the timing causally.
+See `descriptor-resource-check/result.json` and
+`descriptor-profile-envelopes.json` under the R780 evidence directory.
+
+The same saved profiles attribute 20.4021% of parent target time to early
+(5.392093293 to 5.496756389 seconds) and 79.5979% to late
+(21.037072669 to 21.889560050 seconds). Both instrumented envelopes lose;
+early's smaller encoded request is not a demonstrated speedup either.
+The unchanged late request therefore matters to most of this target's
+observed cost, while causality and unprofiled gains remain unproven.
+
 At `2026-11-06T01:39:02.956308+00:00`, the complete control process warmup
 and independent case review also exit 0 (864.726 seconds). All 128 physical
 frontiers 2K–256K and all 128 full output streams of 128 IDs match the fixed
@@ -43,6 +74,13 @@ reference. A read-only inspection at 01:40:09 UTC rechecks selector/command,
 loaded target images and source storage metadata. The candidate warmup is
 active under the same keeper. This closes one predeclared warmup, not a
 measured ABBA arm; no warmup rate is used as the comparison result.
+
+The candidate process warmup also completes with model and independent case
+review exit 0 (867.714 seconds). Inspection of both closed reviews at
+`2026-11-06T01:55:01.665572+00:00` verifies 256 complete output streams of
+128 IDs against the fixed reference, both command selectors, target images
+and storage metadata. The first measured `control-a` walk is now active.
+The four measured walks and their final comparison remain pending.
 
 ## Tests executed and tests pending
 
@@ -55,7 +93,7 @@ measured ABBA arm; no warmup rate is used as the comparison result.
 | R779 separate post-release review | Reads the existing hash-bound `commands.json`; rechecks 820 artifacts, 105 retained linker inputs, archive members and all 40 GPU images in each client | Passed on the same saved artifacts; no rebuild or GPU execution |
 | R780 method controls | 53 scope, six streaming-stage, eight trace and 19 live-state defect refusals; saved full-256K walk/trace reader replay; 22 lifecycle helpers unchanged | Passed CPU checks, not new inference |
 | R780 publication preparation | Independent calculator reproduces all 128 historical contexts and 768 saved samples; 15 malformed inputs refused; all nine order-sign combinations; five premature collection/publication refusals and final-verifier guard | Passed CPU checks without reading active walk measurements |
-| R780 actual model | Two diagnostic profiles and the full control process warmup pass; all 128 control output streams match | Candidate warmup active; four ABBA walks and final PP/TG pending |
+| R780 actual model | Both diagnostic profiles and both full process warmups pass; all 256 warmup output streams match | First measured control walk active; final ABBA PP/TG pending |
 
 [R777 timings, including losses and both orders](ATTENTION-UNIFORM-KEYS-R777.md)
 remain operator milliseconds, not model tok/s. Normal R757 remains selected;
@@ -70,6 +108,13 @@ The R757 executor and all unrelated archive members remain exact. All 39
 selected GPU images remain, with the exact qualified R777 image added.
 Bench, server and captured bench have the same GPU image inventory.
 No numerical object or executor was recompiled in R779.
+
+The saved normal R757 artifacts are under
+`evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model`.
+The frozen plan's descriptive `build/q8-cu-normal-r757` label is an alias,
+not an existing local directory. Actual staged artifacts are pinned by their
+separate paths, sizes and hashes; runtime never resolves that label. Final
+publication uses the existing artifact path, with the frozen label preserved.
 
 Both arms materialize both complete attention images. Only the internal
 `LIE_DIAG_ATTENTION_UNIFORM_KEYS` selector differs. The candidate preserves
@@ -120,6 +165,8 @@ Under `evidence/q2-ar-prefill-recovery-20261019/`:
   both completed model profiles and their complete signed interval ledger.
 - `closed-control-warmup-proof.json` retains the closed full-walk inspection;
   final publication must reconcile its saved case hash against strong closure.
+- `closed-warmup-pair-proof.json` checks both completed warmups, all 256 output
+  streams and OFF/ON bindings. Their hashes must also reconcile at closure.
 - `publication-preparation-tests.json` records the closed-data calculator
   and premature-publication tests. These do not start inference or change
   the frozen workload/reviewer. Independent rate/order arithmetic is retained.

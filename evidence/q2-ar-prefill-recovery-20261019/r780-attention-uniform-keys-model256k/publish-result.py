@@ -74,7 +74,7 @@ def main():
         finding = 'The full-curve PP evidence has mixed order signs. Preserve the small positive and negative cells without normal promotion or an arbitrary gain floor.'
         next_step = 'Investigate the measured order or operand confound before normal delivery. Keep every context/order sample and the mixed R777 operator result; no unchanged retry or fitted cutoff.'
     result = dict(passed=True, decision=choice, normal_promotion=False,
-        selected_normal_build='build/q8-cu-normal-r757', normal_default_changed=False,
+        selected_normal_build='evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model', normal_default_changed=False,
         actual_model_test=True, shared_C17_model_entry_verified=True, same_binary_OFF_ON=True,
         diagnostic_environment='LIE_DIAG_ATTENTION_UNIFORM_KEYS', full_context_tested=True,
         actual_private_launches_OFF_ON=[0, 1524], actual_target_calls_per_profile=1524,

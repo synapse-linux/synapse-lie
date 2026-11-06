@@ -1,0 +1,46 @@
+[
+  {
+    "label": "compile-ABI-probe",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/kernel-descriptor-layout.cpp",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/descriptor-resource-check/layout-probe"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "execute-ABI-probe",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/descriptor-resource-check/layout-probe"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "parent-ELF-symbols",
+    "argv": [
+      "llvm-readelf",
+      "--elf-output-style=JSON",
+      "--symbols",
+      "--sections",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-images/parent/co00.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "candidate-ELF-symbols",
+    "argv": [
+      "llvm-readelf",
+      "--elf-output-style=JSON",
+      "--symbols",
+      "--sections",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-images/candidate/co00.hsaco"
+    ],
+    "actual_exit_code": 0
+  }
+]

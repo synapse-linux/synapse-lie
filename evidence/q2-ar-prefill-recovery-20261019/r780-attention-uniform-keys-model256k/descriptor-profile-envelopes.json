@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_GPU_work": false,
+  "pre_existing_kernel_envelopes": true,
+  "context_cutoff_fitted": false,
+  "model_selection_decided": false,
+  "unprofiled_model_performance_assessed": false,
+  "causal_hardware_explanation_proven": false,
+  "actual_occupancy_measured": false,
+  "source_profile_costs_sha256": "625be74dcbd2c4cd65a7d07db95750f62fa4078644f0607ddef615146294ca3c",
+  "descriptor_resource_result_sha256": "738f12707f3e497f9a7b9fcf5d5a5f88053084addab8ef1e5a2df3b589c81527",
+  "postprocessor_sha256": "0635e17119c0ecc51f7c81103636daaaa11facb69a118992bf51212efaa58b74",
+  "rows": [
+    {
+      "envelope": "early",
+      "existing_compile_time_late_V": false,
+      "arms": [
+        {
+          "candidate": false,
+          "chunks": 32,
+          "calls": 372,
+          "target_ns": 5392093293
+        },
+        {
+          "candidate": true,
+          "chunks": 32,
+          "calls": 372,
+          "target_ns": 5496756389
+        }
+      ],
+      "target_delta_ns": 104663096,
+      "control_target_share_percent": 20.402056200913723,
+      "descriptor_comparison": {
+        "used_VGPR_before": 219,
+        "used_VGPR_after": 210,
+        "granulated_VGPR_request_before": 27,
+        "granulated_VGPR_request_after": 26,
+        "VGPR_request_encoding_equal": false,
+        "all_resource_words_equal": false,
+        "LDS_and_scratch_equal": true
+      }
+    },
+    {
+      "envelope": "late",
+      "existing_compile_time_late_V": true,
+      "arms": [
+        {
+          "candidate": false,
+          "chunks": 96,
+          "calls": 1152,
+          "target_ns": 21037072669
+        },
+        {
+          "candidate": true,
+          "chunks": 96,
+          "calls": 1152,
+          "target_ns": 21889560050
+        }
+      ],
+      "target_delta_ns": 852487381,
+      "control_target_share_percent": 79.59794379908628,
+      "descriptor_comparison": {
+        "used_VGPR_before": 215,
+        "used_VGPR_after": 210,
+        "granulated_VGPR_request_before": 26,
+        "granulated_VGPR_request_after": 26,
+        "VGPR_request_encoding_equal": true,
+        "all_resource_words_equal": true,
+        "LDS_and_scratch_equal": true
+      }
+    }
+  ]
+}

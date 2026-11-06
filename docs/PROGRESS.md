@@ -1,5 +1,21 @@
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
+Both complete process warmups now pass model and independent case review:
+control864.726s/candidate867.714s. Read-only inspection at01:55:01UTC checks
+all256full128-ID streams against the fixed reference,OFF/ON commands,loaded
+target images and source storage. Warmup timing is not used as ABBA throughput.
+The same keeper is executing the first measured control-a walk. Four measured
+walks/final review/replay/strong closure/release remain pending.
+
+R780 saved-image resource inspection separates used VGPR from encoded GPU
+requests. Early219→210 changes the descriptor request27→26;late215→210
+retains26→26 and identical RSRC1/2/3. All four actual descriptors resolve to
+their audited functions and retain29744LDS/zero scratch. Installed LLVM23.1.4
+header constants provide the64-byte ABI and masks through a CPU-only C++20
+probe,peak48.75C<98C. Late represents79.5979%of parent target profile time;
+both profiled envelopes lose. No occupancy,physical bandwidth,causal timing
+or unprofiled gain claim;no model/GPU workload change or new kernel axis.
+
 R780 control process warmup is now complete: model and independent case
 review exit 0, 128 physical frontiers 2K–256K, and all 128 full 128-ID output
 streams agree with the fixed reference. Read-only inspection rechecks command
