@@ -3535,7 +3535,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Keep the original bounded Mini running. On real release collect/verify all native task outcomes,full final trajectory including previously in-memory parser-error turns,timings/repetitions,strong/release/external retirement. Do not reconstruct exact HTTP history from normalized trajectory or patch Harbor. Then fresh-freeze existing R801Q8build/device gates;quality causes require matched evidence,no automatic MTP/cache/template/kernel attribution. No future grant.",
+  "next_action": "Monitor existing local completion driver54013 and original Mini identities;privileged exec namespace is needed to see localPID2772621. Do not start a second observer/collector or restart on observation timeout. After actual terminal collection inspect final native trajectories/results and verify strong/release/external hashes. Then freshly freeze/inspect R801Q8build plan and run existing build/device qualification with own live gates. No Mini harness patch,no automatic GPU handover or future grant.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3995,7 +3995,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Original Mini sole .157owner still RUNNER-18at14:16:03UTC:17/19terminal,10passes,45report-only repetition episodes. Read-only native task snapshot has18distinct saved agent turns/47calls through13:23:52,28no-JSON warnings and3length-limit logs. Frozen agent source shows parser-error steps append in memory then continue before command execution/disk dump;stale saved trajectory is not proof generation stopped. Current installed parser separately confirms missing-JSON/no-command/error mapping;its identity is observed,not an extra frozen pin. No harness/server/model/kernel changes or new GPU workload. Actual Q8qualification waits for original Mini retirement.",
+  "current_work": "Original Mini remains sole .157owner. Local completion driver54013/PID2772621/start19893568 is actually running,reads original PID/start-scoped status every30s and retains failures/timeouts without restarting the workload. Only after original release plus keeper/server absence it invokes existing bounded collector;the collector independently requires strong/release/external/KFD/registry retirement before transfer,then existing summary recomputes original19task outcomes and timings. No build/GPU/model scope is started by this local driver. Actual Q8build remains behind full Mini collection and fresh admission.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -5920,7 +5920,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R804 private-Q2 reader CPU gates and Mini repetition evidence committed3e854de4a; original Mini live process verified",
+  "previous_goal_turn_classification": "progress: original Mini recording/parser diagnosis committed a56740b05; same keeper/server/runner live verified",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -7284,7 +7284,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: native recording and parser-source diagnosis plus verified live wait",
+  "current_goal_turn_classification": "verified_wait_with_started_owned_terminal_collection_driver",
   "last_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -32227,7 +32227,53 @@
     "frozen_workload_or_reviewer_changed": false,
     "new_GPU_work": false
   },
-  "active_CPU_completion_worker": null,
+  "active_CPU_completion_worker": {
+    "session_id": 54013,
+    "pid": 2772621,
+    "start_ticks": 19893568,
+    "group": 2772621,
+    "source_sha256": "60e1141e03613349ef17abe24e76de93ffb55b175cae22d09c3827522743f561",
+    "state": "WAITING_FOR_ORIGINAL_MINI_RELEASE",
+    "last_actual_observation": "2026-11-06T14:28:21.168764+00:00",
+    "deadline_is_local_observation_only": true,
+    "local_PID_observation": "Privileged exec namespace; default sandbox /proc did not expose this PID",
+    "automatic_steps_after_actual_release": [
+      "existing collect.py",
+      "existing make-summary.py"
+    ],
+    "no_new_GPU_window": true,
+    "no_build_or_model_launch": true,
+    "future_grant": false,
+    "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/completion-driver-tool-handle.json",
+    "local_start_receipt": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/completion-driver-start.json",
+    "last_original_keeper": {
+      "pid": 292953,
+      "state": "S",
+      "parent": 1,
+      "group": 292953,
+      "start_ticks": 134940193
+    },
+    "live_original_server": {
+      "pid": 292958,
+      "state": "S",
+      "parent": 292957,
+      "group": 292957,
+      "start_ticks": 134940212
+    },
+    "current_original_commands": [
+      {
+        "name": "runner-18",
+        "live_identity": {
+          "pid": 681825,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 137226587
+        },
+        "started_at": "2026-11-06T13:18:16.049578+00:00"
+      }
+    ]
+  },
   "latest_current_decode_source_price": {
     "label": "R703",
     "passed": true,

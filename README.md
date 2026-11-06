@@ -36,6 +36,8 @@ results without exception. Task 18 is active, with 45 report-only repetition
 episodes overall. Native logs show repeated JSON rejection; source inspection
 explains why the saved trajectory lags during parser errors. The cause of
 malformed output, final review and release remain pending. Harness unchanged.
+A live local completion monitor collects and summarizes only after independently
+verified retirement; it grants no next GPU window. Actual collection is pending.
 
 [R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):
 `--build-info` preserves the client exit without attempting image capture;

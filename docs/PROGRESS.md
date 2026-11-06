@@ -1,3 +1,18 @@
+## 2026-11-06 — original Mini completion/collection monitor now running
+
+Local tool54013/PID2772621/start19893568 actually observes the same original
+Mini runner18 from14:26:17UTC,17terminal tasks/10passes. Every30seconds it
+reads the pinned status helper;real release plus absent keeper/server precede
+the existing collector's independent strong/release/external/KFD/registry gate.
+Then the existing summary recomputes original results/timings under the local
+98C guard. No GPU/model/build launch,restart,harness patch or automatic next
+window. Collection and summary have not run yet. Its local observation deadline
+is not workload termination. The original Mini still owns .157.
+Actual local PID/start verification requires the privileged exec namespace;
+the first default-sandbox`/proc`lookup could not see it,the same tool/process
+remained live and was reverified without restart.
+[Handle,source pins and remaining transition](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
 ## 2026-11-06 — native Mini parser-error recording diagnosed without patching
 
 Original Mini still RUNNER-18at14:16:03UTC,same keeper292953/server292958:

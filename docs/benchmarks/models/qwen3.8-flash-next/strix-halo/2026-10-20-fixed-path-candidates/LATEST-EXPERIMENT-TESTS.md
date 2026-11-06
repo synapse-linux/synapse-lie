@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — original Mini terminal collection monitor started
+
+Local tool54013/PID2772621/start19893568 is actually running,observing the
+same original keeper/server/runner18 from14:26:17UTC. Its single-purpose CPU
+sequence waits for real release/absent original identities,then invokes the
+existing independently gated collector and original-result summary. Source
+pins/thermal guard retained;no workload restart or new GPU/build scope. The
+six-hour local observation limit is not a Mini deadline. Actual collection
+and final score remain pending. [Monitor and scope](MINI-NOTHINK-MTP-R792.md).
+
 ## 2026-11-06 — Mini native recording lag explained, original test unchanged
 
 At14:16:03UTC the same Mini keeper/server/task18runner remain live:17/19

@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini Core-19, thinking off and embedded MTP: R792
 
+At14:26:17UTC a local completion monitor starts under tool session54013,
+PID2772621/start19893568. It actually observes the same original keeper/server/
+runner18,17/19terminal tasks and10passes. Its local PID is verified in the
+privileged exec namespace;default sandbox`/proc`does not expose that identity.
+An absent PID in that separate namespace is not evidence that the job died.
+
+The monitor reads existing status every30seconds and pins the original plan,
+reader,collector,summary and local thermal wrapper. Only a real release and
+absent original keeper/server trigger the existing bounded collector,which
+independently demands strong/release hashes,successful external retirement,
+empty KFD and exact registry tail before any transfer. It then runs the
+existing summary under the98C local thermal guard. A command failure is retained
+and stops the local sequence;there is no automatic workload/collection retry.
+Its six-hour observation deadline never means Mini termination.
+
+This monitor launches no model,GPU build or follow-on GPU window. Original
+Mini configuration/harness remains unchanged. Actual collection/summary has
+not yet executed. Evidence:`completion-driver-start.json`,
+`completion-driver-tool-handle.json`,`completion-driver-initial-observation.json`;
+the live append-only event log stays local. After collection,the Q8build still
+needs fresh predecessor-bound freezing and admission by the active agent.
+
 Latest direct process observation,14:16:03UTC: **17/19terminal tasks,10passes**.
 The same keeper/server/task18runner remain live,release absent. Repetition
 counter45;no detector stop. No additional GPU/model request is started.
