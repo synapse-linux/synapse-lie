@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "2595e6d3905fdd0256ef7b05dbd2a70bf00a10ce8f7ee05daf43f0a205a5a49f",
+  "runner_source_sha256": "0cf41206cdd11edea88510ca183edfaf29a58df93238750aa8813743b4d89c73",
+  "actual_exit_code": 1,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r819-q8-semantic-model-build/lie-q8-semantic-model-build-20261106-r819-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

@@ -1,3 +1,20 @@
+## 2026-11-06 — R821 complete ABI-compatible model links and13CTest pass
+
+R819 first passes12CTest/control host compiles,then fails the real retained
+batch object's old Moe symbol. Its exit1/7158hashes/retirement remain intact.
+R820 restores old signatures with default-false delegating overloads and adds
+exact strong-symbol compatibility before client links. No numerical body copy.
+
+Fresh R821 compiles/links all six matched bench/server/captured clients,passes
+13actual CTests and independent source/header/member/image/ABI review. Both
+executor objects retain all61old strong exports and add three overloads;all40
+complete images per client are exact.7735hashes and external two-scan closure
+pass,strong e7222c14/release16ab1d5f at20:13:08UTC. CPU/GPU65.75/40C.
+No GPU numerical compile,model forward or PP/TG measurement. Next is a fresh
+actual eager/capture/model-image gate and matched full corpus-walk warmup/ABBA.
+R757 remains selected,MTP optimization paused.
+[Actual build,retained failures and exact remaining model gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPATIBLE-MODEL-BUILD-R821.md).
+
 ## 2026-11-06 — R817 actual model selection failure;R818 caller seam repaired
 
 The first actual model gate catches zero CU launches despite three admitted

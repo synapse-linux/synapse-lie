@@ -61,6 +61,29 @@ def inspect_images(root,destination,binary,contract):
 def archive_members(path):return subprocess.check_output(['/usr/bin/ar','t',str(path)],text=True).splitlines()
 
 
+def strong_executor_exports(path):
+    """Preserve the link boundary consumed by retained objects such as batch."""
+    rows=subprocess.check_output(['/usr/bin/nm','-g','--defined-only',str(path)],text=True).splitlines()
+    names=[p[-1]for row in rows if len(p:=row.split())>=3 and p[-2]=='T']
+    if not names:raise ValueError('No strong executor symbols')
+    decoded=subprocess.run(['/usr/bin/c++filt'],input='\n'.join(names)+'\n',
+        text=True,capture_output=True,check=True).stdout.splitlines()
+    if len(names)!=len(decoded):raise ValueError('Executor symbol decoder lost rows')
+    values={name:human for name,human in zip(names,decoded,strict=True)
+            if human.startswith('gufo::models::qwen38_flash_next::rocm::Executor::')}
+    if len(values)<20:raise ValueError('Incomplete executor ABI inventory')
+    return values
+
+
+def check_executor_compatibility(original,candidate):
+    old,new=strong_executor_exports(original),strong_executor_exports(candidate)
+    missing={name:human for name,human in old.items()if name not in new}
+    if missing:raise ValueError('Retained executor ABI symbols missing: '+repr(missing))
+    return dict(passed=True,original_strong_symbols=len(old),candidate_strong_symbols=len(new),
+                all_original_strong_executor_symbols_preserved=True,
+                original_symbols=old,candidate_object_sha256=sha(candidate))
+
+
 def build(root):
     root=Path(root).resolve()
     if not all(os.environ.get(k)=='-1' for k in
@@ -138,10 +161,14 @@ def build(root):
         ('context','context-sticky','graph-original','matrix-original')}
     expected|={'q8-generic-actual-key','q8-generic-model-composition'}
     expected|={'q8-semantic-seams-normal','q8-semantic-seams-sanitized'}
+    expected.add('q8-retained-executor-ABI')
     if {x.get('name') for x in tests}!=expected or len(tests)!=len(expected) or any(
         x.get('status','run')!='run' or any(x.find(t) is not None for t in ('failure','error','skipped')) for x in tests):
         raise ValueError('Focused actual model-delivery CTest failed, skipped or incomplete')
-    result_archives={};binaries={};links={};compile_recipes={}
+    original_executor=out/'original-executor-ABI.o'
+    original_executor.write_bytes(subprocess.check_output(['/usr/bin/ar','p',
+        str(root/'inputs/libgufo_qwen38_flash_next.a'),'executor.cpp.o']))
+    result_archives={};binaries={};links={};compile_recipes={};compatibility={}
     for arm,enabled in [('control',0),('candidate',1)]:
         directory=out/arm;directory.mkdir();objects={}
         for role,recipe in [('executor',parent['normal_executor_compile_command']['argv']),
@@ -154,6 +181,8 @@ def build(root):
             if not any(v.startswith('-std=') for v in argv):argv.insert(1,'-std=c++20')
             run('compile-'+arm+'-'+role,argv);objects[role]=obj
             compile_recipes[arm+'-'+role]=argv
+        compatibility[arm]=check_executor_compatibility(original_executor,objects['executor'])
+        (directory/'executor-ABI.json').write_text(json.dumps(compatibility[arm],indent=2)+'\n')
         archives={}
         for role,name in [('core','libgufo_core.a'),('matrix','liblie_qwen_matrix.a'),
                           ('model','libgufo_qwen38_flash_next.a'),('adapter','liblie_gufo.a')]:
@@ -205,6 +234,7 @@ def build(root):
         archives=result_archives,binaries=binaries,link_commands=links,
         model_compile_commands=compile_recipes,journal=journal,
         shared_caller_header_composition=header_proof,
+        retained_executor_ABI=compatibility,
         GPU_used=False,model_inference=False,actual_model_selection_verified=False,
         model_performance_measured=False,normal_artifact_promoted=False,future_grant=False)
     (out/'build-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')

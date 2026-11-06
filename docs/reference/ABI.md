@@ -1,3 +1,15 @@
+## 2026-11-06 — retained C++helper ABI and C17 ownership preserved
+
+R819 shows an additional boundary:appending a private Moe argument removes
+the old link symbol consumed by the untouched batch object. Preserve that
+failed link rather than treating passing source tests as client compatibility.
+R820 keeps all three legacy helper signatures as default-false delegates to
+one new implementation. No numerical body or public C17 ABI is duplicated.
+R821's actual full executor objects retain all61original strong exported
+methods plus three overloads;all six clients link,13CTest/full images/member
+review pass. This establishes host/link ABI compatibility,not actual GPU
+selection or model performance. R757 remains selected.
+
 ## 2026-11-06 — Q8 caller semantics are an additional runtime boundary
 
 R817 shows that policy admission and a linked key do not establish reached

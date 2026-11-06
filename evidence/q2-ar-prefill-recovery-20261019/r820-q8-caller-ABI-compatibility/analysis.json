@@ -1,0 +1,122 @@
+{
+  "schema": "lie.q8-caller-ABI-compatibility-source.v1",
+  "passed": true,
+  "composition": {
+    "schema": "lie.q8-generic-cu-model-composition.v1",
+    "passed": true,
+    "parent_executor_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+    "generated_executor_sha256": "77879405679133eeb46caeee18a838557c8476f4932745928ab4d6607fda27e4",
+    "inverse_exact": true,
+    "native_fallback_call_unchanged": true,
+    "edits": 13,
+    "existing_specialized_routes_take_precedence": true,
+    "ordinary_AR_semantics_forwarded_to": [
+      "indexer.k",
+      "indexer.q",
+      "shared.down"
+    ],
+    "private_executor_header_composition_required": true,
+    "MTP_and_prefill_default_false_preserved": true,
+    "legacy_helper_signatures_preserved": true,
+    "numerical_bodies_duplicated": false,
+    "device": "gfx1151",
+    "storage": "original_Q8_0_Q8_1_F32",
+    "eligible": [
+      {
+        "M": 128,
+        "K": 2560,
+        "route": "eager"
+      },
+      {
+        "M": 128,
+        "K": 2560,
+        "route": "graph"
+      },
+      {
+        "M": 512,
+        "K": 2560,
+        "route": "graph"
+      },
+      {
+        "M": 2560,
+        "K": 640,
+        "route": "graph"
+      }
+    ],
+    "per_operation_HIP_capture_query": false,
+    "normal_provider_recipe_changed": false,
+    "normal_model_promoted": false,
+    "HIP_compilation_verified": false,
+    "model_launch_verified": false,
+    "model_performance_measured": false,
+    "future_grant": false
+  },
+  "header_composition": {
+    "schema": "lie.q8-generic-cu-model-header-composition.v1",
+    "passed": true,
+    "parent_header_sha256": "f6be376af628974700f76a2725d7996a413f68b0e731e71af8123dccf8f6da11",
+    "generated_header_sha256": "fb787a92fa5499fc2450eafe79a216eefbd2e8af367f4798f9a696a037b8eb9d",
+    "inverse_exact": true,
+    "edits": 3,
+    "default_ordinary_decode": false,
+    "legacy_helper_declarations_preserved": true,
+    "legacy_helper_wrappers_default_false": true,
+    "public_model_ABI_changed": false,
+    "numerical_code_changed": false,
+    "model_launch_verified": false,
+    "future_grant": false
+  },
+  "modes": {
+    "normal": {
+      "passed": true,
+      "source_expression_programs": 6,
+      "semantic_cases_per_nonlegacy_program": 96,
+      "legacy_default_false_cases": 48,
+      "real_old_helper_symbols_verified": 3,
+      "actual_R819_executor_rejected": true,
+      "retained_signature_consumer_link_and_run": true,
+      "numerical_leaves_mocked": true,
+      "seams_sha256": "737538b1e1c97964307c59fa35e0e2a4b062dc5621de31bdd7b702efe8b03063",
+      "ABI_sha256": "225a14b6de7802967d5de8aba8df8c0cf0033cc63297133afe0b3a250d7ac9e0"
+    },
+    "sanitized": {
+      "passed": true,
+      "source_expression_programs": 6,
+      "semantic_cases_per_nonlegacy_program": 96,
+      "legacy_default_false_cases": 48,
+      "real_old_helper_symbols_verified": 3,
+      "actual_R819_executor_rejected": true,
+      "retained_signature_consumer_link_and_run": true,
+      "numerical_leaves_mocked": true,
+      "seams_sha256": "8736251fcdfd74a3c25be262f4a73875a8ea58e3967381db38ae33d3270e2199",
+      "ABI_sha256": "8bbc15c38381e6d7dbf048c244804ed0a3107ebd536a07a038827a728741e164"
+    }
+  },
+  "actual_local_unit_tests": 10,
+  "source_expression_programs": 12,
+  "actual_retained_signature_consumer_programs": 2,
+  "numerical_leaves_mocked": true,
+  "initial_local_checker_failure": "Mangled-name substring comparison; exact ELF-key sets now required; original exit1 retained.",
+  "full_model_compilation_verified": false,
+  "actual_model_launch_verified": false,
+  "GPU_used": false,
+  "CPU_model_forward": false,
+  "model_performance_measured": false,
+  "normal_artifact_promoted": false,
+  "numerical_GPU_source_changed": false,
+  "next_masked_build_expected_CTests": 13,
+  "new_remote_CTests_executed": 0,
+  "source_sha256": {
+    "tools/qualification/q8-generic-cu-model-compose.py": "c4ba9daff1a92dffed9c6ae7bb789598b70625332dd93e47f77c454bd0630f83",
+    "tools/qualification/test-q8-generic-cu-model-compose.py": "dcda89fb4014c8b12bc5262fb02b496265b60bbbfd66c9fc452d11993e57e1b8",
+    "tools/qualification/check-q8-generic-cu-semantic-seams.py": "026d31d3dc4a7e26693f094d58175f1c85ec591ae023aa07fb36019be5abb9e5",
+    "tools/qualification/check-q8-generic-cu-ABI.py": "cd43f5b0df52c0e4cbbeb8b196208d97180599b28337ac0f77cb2ad402329617",
+    "tools/qualification/q8-generic-cu-model-build.py": "922c3a40be3c6021497da8f793613a98f39d498ede35df5a8f8695abe3b1f6b2",
+    "tools/qualification/q8_generic_cu_model/CMakeLists.txt": "75ac525a916490cef3efc7848469167b5704be981f5b0a595f58904f6195ec5b"
+  },
+  "predecessor_label": "lie-q8-semantic-model-build-20261106-r819",
+  "predecessor_strong_sha256": "7f1e27e836f7d031cbafbd3075b64bcf61bf55f91c7af64ecd593e3d8a5eca46",
+  "predecessor_release_sha256": "8a02cea664303967d87efaeb26fa0ed51091a2f8665c894664c26753fc0267fd",
+  "next_action": "Fresh masked matched model build;all original strong Executor symbols must survive before archive/client link;13CTest/full source-header-member-image review,then a separate actual model gate.",
+  "future_grant": false
+}

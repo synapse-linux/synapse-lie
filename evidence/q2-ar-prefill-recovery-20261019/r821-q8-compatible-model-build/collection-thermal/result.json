@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/collect-build.py"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 38.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 38.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 50.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 76.5
+  },
+  "elapsed_s": 56.75726528701489
+}

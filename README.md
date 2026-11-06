@@ -1,3 +1,9 @@
+[Compatible Q8 model build R821](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPATIBLE-MODEL-BUILD-R821.md):
+13actual CTests,six clients,all61original executor symbols and all40numerical
+images pass independent review. The earlier R819 legacy-batch link failure
+is preserved.7735hashes/external retirement pass;no numerical GPU recompile
+or new model PP/TG. Actual eager/capture model gate remains next,R757 selected.
+
 [Actual selective-Q8 model failure R817](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-R817.md):
 CU admission did not reach any CU launch;the loaded-image gate stopped the run
 before warmup/ABBA. [R818 repairs the missing ordinary-AR caller propagation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-ORDINARY-CALLER-PROPAGATION-R818.md),

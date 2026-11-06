@@ -1,3 +1,78 @@
+## 2026-11-06 — R821 compatible paired model build strongly closed and retired
+
+Exact plan below:build/review/driver/collection0.13actual CTests,six complete
+clients,61original strong Executor symbols retained in both objects and all40
+complete expected images per client pass.7735hashes and two independent
+external scans verify owned PID/start/groups absent,KFD empty,boot/model-stat/
+registry receipts unchanged. CPU/GPU65.75/40C,local collection76.5C.
+Strong`e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a`;
+release`16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92`
+at2026-11-06T20:13:08.062155UTC. No numerical GPU compile,model inference,
+normal promotion,owned job or future grant. Original leases=[]/ports=[]remain
+owner-waived. A real model/GPU comparison requires a new frozen scope and
+fresh live checks against this actual release.
+
+## 2026-11-06 — R821 compatible Q8 caller/header masked build frozen
+
+Plan`aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5`,
+label`lie-q8-compatible-model-build-20261106-r821`. R819 remains a failed
+client link after12passing CTests;its7158original hashes and independent
+retirement pass. Fresh registry/boot/KFD/model-stat/SDK/retained-link/resource/
+thermal checks pass against that release. Runtime repeats before stage.
+
+One GPU-masked matched build with R820's default-false compatibility overloads;
+retain all original strong Executor symbols so the untouched batch object can
+still link. Actual source/header reversibility,13CTest,old-signature consumer
+link/refusal controls,normal/sanitized source-expression controls,unchanged
+archive members and every expected complete image are required independently.
+Both arms share caller/ABI repair and differ only by the generic-CU macro.
+No numerical GPU source compilation,model/GPU forward or timing. Exact R757
+archives and R805 numerical object are imported without changing their math.
+
+Build2700s/review600s/whole3600s,CPU100C;original owner-waived leases=[]/ports=[]
+remain. Owned strong closure,collection/hash,release and independent external
+retirement. No model payload hash/conversion,install,tuning,foreign cleanup,
+deployment,normal promotion or future grant. Frozen notice is not admission.
+
+## 2026-11-06 — R819 failed legacy client link;independent retirement passed
+
+Actual12/12CTest and control executor/adapter compiles pass,then the retained
+`batch.cpp.o` cannot resolve the old `Executor::Moe` signature. Build/driver
+exit1 is preserved;no model inference or numerical GPU compile occurs. All7158
+hashes and two independent external scans pass. Strong
+`7f1e27e836f7d031cbafbd3075b64bcf61bf55f91c7af64ecd593e3d8a5eca46`;
+release`8a02cea664303967d87efaeb26fa0ed51091a2f8665c894664c26753fc0267fd`.
+No owned workload/future grant remains. R820 restores all three old helper
+symbols with delegating overloads and adds exact strong-symbol compatibility
+before archive/link;new source is not considered model-qualified by itself.
+
+## 2026-11-06 — R819 corrected Q8 caller/header masked model build frozen
+
+Plan`2595e6d3905fdd0256ef7b05dbd2a70bf00a10ce8f7ee05daf43f0a205a5a49f`,
+label`lie-q8-semantic-model-build-20261106-r819`. The known R817 model gate
+failure remains failed;all50original artifact hashes and independent retirement
+are verified,including clients at their frozen original build paths. Fresh
+read-only registry/boot/empty-KFD/model-stat/SDK/link-input/resource/thermal
+checks pass against its actual release below. Runtime repeats before stage.
+
+One paired GPU-masked host build for R818's13CPP/3private-header reversible
+edits. Exact selected R757 model/numerical archives and the unchanged qualified
+R805 CU object are imported. Four shared C17,one host-only HIP bridge and four
+complete executor/adapter compiles;no numerical GPU source compile or model
+forward. Both arms share semantic propagation and differ only by the CU
+screen macro. Require12actual CTests,including ten source-expression programs
+over real caller expressions;those CPU probes mock only numerical leaves.
+Independent full CPP/header inverse,source/member/key and all expected complete
+embedded images must pass. Static build is not actual model selection or speed.
+
+CPU100C,build2700s/review600s/whole3600s;owned groups only,collection/hash,
+strong closure/release and two independent external retirement scans. Artifact
+collection retains the128MiB/file bound and uses2GiB total:the prior build was
+only9.7MiB below the old1GiB total,with new executable tests now added. Original
+owner-waived leases=[]/ports=[]remain. No GPU/model forward,model payload hash,
+conversion,install,tuning,foreign cleanup,deployment,normal promotion or future
+grant. Frozen notice is not admission.
+
 ## 2026-11-06 — R817 actual model selection failed;strong closure and retirement pass
 
 The exact R817 plan below admits19:23:11UTC. Control diagnostic0,candidate1

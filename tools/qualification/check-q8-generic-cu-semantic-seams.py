@@ -24,6 +24,55 @@ ANCHORS = ('Dense(l.indexer_k,', 'Dense(l.indexer_q,',
            'MoeShared(l, x, n_tokens, error_msg',
            'MoePrepare(l, x, n_tokens, error_msg',
            'Moe(l, s_.mixed, s_.block_out, n, error_msg')
+METHODS = ('Attention', 'Attention', 'MoeShared', 'MoePrepare', 'Moe', 'ForwardBody')
+
+
+def method_definitions(source, name):
+    """Slice actual bool method definitions, ignoring quoted/comment braces."""
+    prefix = 'bool Executor::' + name + '('
+    definitions = []
+    offset = 0
+    while (start := source.find(prefix, offset)) != -1:
+        opening = source.index('{', start)
+        depth, state, escaped = 0, 'code', False
+        i = opening
+        while i < len(source):
+            ch, pair = source[i], source[i:i + 2]
+            if state == 'line':
+                if ch == '\n': state = 'code'
+            elif state == 'comment':
+                if pair == '*/': state = 'code'; i += 1
+            elif state in ('"', "'"):
+                if escaped: escaped = False
+                elif ch == '\\': escaped = True
+                elif ch == state: state = 'code'
+            elif pair == '//': state = 'line'; i += 1
+            elif pair == '/*': state = 'comment'; i += 1
+            elif ch in ('"', "'"): state = ch
+            elif ch == '{': depth += 1
+            elif ch == '}':
+                depth -= 1
+                if depth == 0:
+                    definitions.append(dict(signature=source[start:opening],
+                        body=source[opening + 1:i], source=source[start:i + 1]))
+                    offset = i + 1
+                    break
+            i += 1
+        else:
+            raise ValueError('Unterminated actual method: ' + name)
+    if not definitions:
+        raise ValueError('Actual method missing: ' + name)
+    return definitions
+
+
+def method(source, name, legacy=False):
+    values = method_definitions(source, name)
+    selected = [v for v in values if ('bool ordinary_decode' in v['signature']) is not legacy]
+    if not selected and not legacy and len(values) == 1:
+        selected = values
+    if len(selected) != 1:
+        raise ValueError('Actual method overload is missing or ambiguous: ' + name)
+    return selected[0]
 
 
 def call(source, anchor):
@@ -39,7 +88,7 @@ def call(source, anchor):
     raise ValueError('Unterminated source caller')
 
 
-def program(calls):
+def program(calls, legacy=False):
     source = r'''// SPDX-License-Identifier: MIT
 // CPU call-expression recorder only; no model arithmetic or GPU substitute.
 #include <cassert>
@@ -65,22 +114,28 @@ struct Harness {
  [[maybe_unused]] std::string *error_msg=nullptr;
  [[maybe_unused]] std::uint32_t n_tokens=1,n=1;
  [[maybe_unused]] int iq2_scope=0;
+ [[maybe_unused]] float *out=nullptr;
+ [[maybe_unused]] bool last_only=false,router_ready=false,shared_ready=false,topk_ready=false;
  [[maybe_unused]] bool ordinary_input_decode=ordinary_decode;
  (void)speculative;(void)prefill_phase;
  return %s;
  }
 ''' % (index, expression)
+    if legacy:
+        source = source.replace('[[maybe_unused]] int iq2_scope=0;',
+                                '[[maybe_unused]] const int *iq2_scope=nullptr;')
     source += '''};
 int main() {
  Harness h;unsigned cases=0,wrong=0;
  for(unsigned flags=0;flags<16;++flags) {
   const bool ordinary=(flags&1)!=0,mtp=(flags&2)!=0;
   const bool speculative=(flags&4)!=0,prefill=(flags&8)!=0;
-  const bool admitted=ordinary&&!mtp&&!speculative&&!prefill;
+  [[maybe_unused]] const bool admitted=ordinary&&!mtp&&!speculative&&!prefill;
 '''
     for index in range(len(calls)):
-        argument = 'ordinary' if index == 5 else 'admitted'
-        source += ' assert(h.edge%d(%s,mtp,speculative,prefill));++cases;if(h.observed!=admitted)++wrong;\n' % (index, argument)
+        argument = 'ordinary' if index == 5 or legacy else 'admitted'
+        expected = 'false' if legacy else 'admitted'
+        source += ' assert(h.edge%d(%s,mtp,speculative,prefill));++cases;if(h.observed!=%s)++wrong;\n' % (index, argument, expected)
     source += ''' }
  std::printf("{\\"CPU_call_expression_cases\\":%u,\\"missing_or_wrong_forwarded_flags\\":%u}\\n",cases,wrong);
  return wrong==0?0:wrong==6?7:1;
@@ -104,23 +159,30 @@ def main():
     composed, proof = model.compose(raw)
     composed_header, header_proof = model.compose_header(header)
     assert proof['inverse_exact'] and header_proof['inverse_exact']
-    assert composed_header.decode().count('bool ordinary_decode = false') >= 3
-    prior, current = [[call(text, anchor) for anchor in ANCHORS] for text in (raw.decode(), composed.decode())]
+    assert header_proof['legacy_helper_declarations_preserved']
+    assert all(before in composed_header.decode() for before, _ in model.HEADER_EDITS)
+    prior, current = [[call(method(text, name)['body'], anchor)
+                       for name, anchor in zip(METHODS, ANCHORS, strict=True)]
+                      for text in (raw.decode(), composed.decode())]
     assert all(a != b for a, b in zip(prior, current, strict=True))
     records = []
     flags = ['-std=c++20', '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-UNDEBUG']
     if args.sanitized:
         flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
     env = dict(os.environ, ASAN_OPTIONS='detect_leaks=1:halt_on_error=1', UBSAN_OPTIONS='halt_on_error=1')
-    cases = [('R817-missing-flags', prior, 7, 6), ('forwarded', current, 0, 0)]
+    cases = [('R817-missing-flags', prior, 7, 6, False), ('forwarded', current, 0, 0, False)]
     for guard in ('!session.mtp_enabled_', '!speculative', '!prefill_phase'):
         mutated = list(current)
         assert guard in mutated[-1]
         mutated[-1] = mutated[-1].replace(guard, 'true')
-        cases.append(('missing-' + guard[1:].replace('.', '-'), mutated, 1, 1))
-    for label, expressions, exit_code, wrong in cases:
+        cases.append(('missing-' + guard[1:].replace('.', '-'), mutated, 1, 1, False))
+    legacy_calls = [call(method(composed.decode(), name, legacy=True)['body'], anchor)
+                    for name, anchor in [('Moe', 'Moe(l,'), ('MoePrepare', 'MoePrepare(l,'),
+                                         ('MoeShared', 'MoeShared(l,')]]
+    cases.append(('legacy-default-false', legacy_calls, 0, 0, True))
+    for label, expressions, exit_code, wrong, legacy in cases:
         src, exe = out / (label + '.cpp'), out / label
-        src.write_text(program(expressions))
+        src.write_text(program(expressions, legacy=legacy))
         command = ['g++', *flags, str(src), '-o', str(exe)]
         compiled = subprocess.run(command, capture_output=True, timeout=40)
         (out / (label + '-compile.log')).write_bytes(compiled.stdout + compiled.stderr)
@@ -131,7 +193,7 @@ def main():
         (out / (label + '-stderr')).write_bytes(child.stderr)
         value = json.loads(child.stdout)
         assert child.returncode == exit_code, (label, child.returncode, child.stderr)
-        assert value['CPU_call_expression_cases'] == 96 and value['missing_or_wrong_forwarded_flags'] == wrong
+        assert value['CPU_call_expression_cases'] == len(expressions) * 16 and value['missing_or_wrong_forwarded_flags'] == wrong
         records.append(dict(case=label, compile_argv=command, compiler_exit=compiled.returncode,
                             actual_exit_code=child.returncode, expected_exit_code=exit_code,
                             expected_refusal=exit_code != 0, counters=value))
@@ -143,12 +205,13 @@ def main():
         original_header_sha256=hashlib.sha256(header).hexdigest(),
         composed_header_sha256=hashlib.sha256(composed_header).hexdigest(),
         original_call_expressions=prior, composed_call_expressions=current,
+        legacy_wrapper_call_expressions=legacy_calls, legacy_wrapper_cases=48,
         source_sha256={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                        for p in (Path(__file__).resolve(), QUAL / 'q8-generic-cu-model-compose.py')},
         model_launch_verified=False, model_performance_measured=False, future_grant=False)
     (out / 'verification.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(dict(passed=True, CPU_only=True, caller_edges=6, cases_per_program=96,
-                         actual_programs=len(cases), full_model_compilation_verified=False)))
+                         actual_programs=len(cases), legacy_cases=48, full_model_compilation_verified=False)))
 
 
 if __name__ == '__main__':

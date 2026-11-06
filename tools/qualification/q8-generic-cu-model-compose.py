@@ -46,12 +46,21 @@ EDITS = (
     ('!Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg)',
      '!Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg, ordinary_input_decode)'),
     ('                          bool router_ready, bool shared_ready, bool topk_ready) const {',
+     '                          bool router_ready, bool shared_ready, bool topk_ready) const {\n'
+     '  return MoePrepare(l, x, n_tokens, error_msg, router_ready, shared_ready, topk_ready, false);\n'
+     '}\n\n'
+     'bool Executor::MoePrepare(const DeviceLayer& l, const float* x,\n'
+     '                          std::uint32_t n_tokens, std::string* error_msg,\n'
      '                          bool router_ready, bool shared_ready, bool topk_ready,\n'
      '                          bool ordinary_decode) const {'),
     ('  return shared_ready || MoeShared(l, x, n_tokens, error_msg);',
      '  return shared_ready || MoeShared(l, x, n_tokens, error_msg, ordinary_decode);'),
     ('bool Executor::MoeShared(const DeviceLayer& l, const float* x,\n'
      '                         std::uint32_t n_tokens, std::string* error_msg) const {',
+     'bool Executor::MoeShared(const DeviceLayer& l, const float* x,\n'
+     '                         std::uint32_t n_tokens, std::string* error_msg) const {\n'
+     '  return MoeShared(l, x, n_tokens, error_msg, false);\n'
+     '}\n\n'
      'bool Executor::MoeShared(const DeviceLayer& l, const float* x,\n'
      '                         std::uint32_t n_tokens, std::string* error_msg,\n'
      '                         bool ordinary_decode) const {'),
@@ -60,6 +69,11 @@ EDITS = (
      '  } else if (!Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n'
      '                    error_msg, ordinary_decode)) {'),
     ('                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope) const {',
+     '                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope) const {\n'
+     '  return Moe(l, x, out, n_tokens, error_msg, last_only, iq2_scope, false);\n'
+     '}\n\n'
+     'bool Executor::Moe(const DeviceLayer& l, const float* x, float* out,\n'
+     '                   std::uint32_t n_tokens, std::string* error_msg,\n'
      '                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope,\n'
      '                   bool ordinary_decode) const {'),
     ('  if (!MoePrepare(l, x, n_tokens, error_msg)) return false;',
@@ -71,15 +85,24 @@ EDITS = (
 
 HEADER_EDITS = (
     ('           bool last_only = false, const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;',
-     '           bool last_only = false, const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr,\n'
-     '           bool ordinary_decode = false) const;'),
+     '           bool last_only = false, const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;\n'
+     '  bool Moe(const DeviceLayer& l, const float* x, float* out,\n'
+     '           std::uint32_t n_tokens, std::string* error_msg,\n'
+     '           bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope,\n'
+     '           bool ordinary_decode) const;'),
     ('                  bool topk_ready = false) const;',
-     '                  bool topk_ready = false, bool ordinary_decode = false) const;'),
+     '                  bool topk_ready = false) const;\n'
+     '  bool MoePrepare(const DeviceLayer& l, const float* x,\n'
+     '                  std::uint32_t n_tokens, std::string* error_msg,\n'
+     '                  bool router_ready, bool shared_ready, bool topk_ready,\n'
+     '                  bool ordinary_decode) const;'),
     ('  bool MoeShared(const DeviceLayer& l, const float* x,\n'
      '                 std::uint32_t n_tokens, std::string* error_msg) const;',
      '  bool MoeShared(const DeviceLayer& l, const float* x,\n'
+     '                 std::uint32_t n_tokens, std::string* error_msg) const;\n'
+     '  bool MoeShared(const DeviceLayer& l, const float* x,\n'
      '                 std::uint32_t n_tokens, std::string* error_msg,\n'
-     '                 bool ordinary_decode = false) const;'),
+     '                 bool ordinary_decode) const;'),
 )
 
 
@@ -101,6 +124,7 @@ def compose_header(raw):
     return generated, dict(schema='lie.q8-generic-cu-model-header-composition.v1',
         passed=True, parent_header_sha256=sha(raw), generated_header_sha256=sha(generated),
         inverse_exact=True, edits=len(HEADER_EDITS), default_ordinary_decode=False,
+        legacy_helper_declarations_preserved=True, legacy_helper_wrappers_default_false=True,
         public_model_ABI_changed=False, numerical_code_changed=False,
         model_launch_verified=False, future_grant=False)
 
@@ -129,6 +153,7 @@ def compose(raw):
         ordinary_AR_semantics_forwarded_to=['indexer.k', 'indexer.q', 'shared.down'],
         private_executor_header_composition_required=True,
         MTP_and_prefill_default_false_preserved=True,
+        legacy_helper_signatures_preserved=True, numerical_bodies_duplicated=False,
         device='gfx1151',storage='original_Q8_0_Q8_1_F32',
         eligible=[dict(M=128,K=2560,route='eager'),dict(M=128,K=2560,route='graph'),
                   dict(M=512,K=2560,route='graph'),dict(M=2560,K=640,route='graph')],

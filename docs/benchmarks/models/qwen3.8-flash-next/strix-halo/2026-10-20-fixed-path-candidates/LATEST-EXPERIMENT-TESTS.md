@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R819 real ABI failure,R821 compatible links/13CTest pass
+
+R819 passes12CTest but the old batch object cannot resolve its original Moe
+signature. R820 adds default-false compatibility overloads,old-signature consumer
+link/refusal tests and an exact old strong-symbol superset gate. R821 actually
+compiles/links all six clients;13CTest and independent source/header/ABI/member/
+full40-image checks pass.7735hashes/two external scans pass;CPU/GPU65.75/40C.
+No numerical GPU compilation or model/speed claim. R757/MTP selection remains.
+[Complete evidence,failure preservation and remaining model gate](Q8-COMPATIBLE-MODEL-BUILD-R821.md).
+
 ## 2026-11-06 — R817 model gate catches unused variant;R818 source repair
 
 Actual control diagnostic0,candidate captured-client1;zero CU launches and

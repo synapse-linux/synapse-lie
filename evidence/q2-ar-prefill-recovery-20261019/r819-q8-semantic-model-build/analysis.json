@@ -1,0 +1,35 @@
+{
+  "schema": "lie.q8-semantic-model-build-failure.v1",
+  "passed": false,
+  "failure_evidence_verified": true,
+  "label": "lie-q8-semantic-model-build-20261106-r819",
+  "plan_sha256": "2595e6d3905fdd0256ef7b05dbd2a70bf00a10ce8f7ee05daf43f0a205a5a49f",
+  "failed_command": "link-control-bench",
+  "actual_build_exit_code": 1,
+  "actual_CTests": 12,
+  "CTests_all_passed": true,
+  "complete_paired_model_build": false,
+  "retained_batch_requires_legacy_Moe_symbol": true,
+  "missing_original_strong_executor_symbols": {
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor10MoePrepareERKNS2_11DeviceLayerEPKfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbbb": "gufo::models::qwen38_flash_next::rocm::Executor::MoePrepare(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, bool, bool, bool) const",
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor3MoeERKNS2_11DeviceLayerEPKfPfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbPK26lie_qwen_iq2_prefill_scope": "gufo::models::qwen38_flash_next::rocm::Executor::Moe(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, float*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*, bool, lie_qwen_iq2_prefill_scope const*) const",
+    "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor9MoeSharedERKNS2_11DeviceLayerEPKfjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": "gufo::models::qwen38_flash_next::rocm::Executor::MoeShared(gufo::models::qwen38_flash_next::rocm::DeviceLayer const&, float const*, unsigned int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*) const"
+  },
+  "artifact_hashes_verified": 7158,
+  "external_retirement_passed": true,
+  "thermal_peaks_mc": {
+    "k10temp/temp1_input": 65750,
+    "amdgpu/temp1_input": 39000
+  },
+  "strong_sha256": "7f1e27e836f7d031cbafbd3075b64bcf61bf55f91c7af64ecd593e3d8a5eca46",
+  "release_sha256": "8a02cea664303967d87efaeb26fa0ed51091a2f8665c894664c26753fc0267fd",
+  "released_at": "2026-11-06T19:49:32.539868+00:00",
+  "numerical_GPU_compilations": 0,
+  "GPU_masked": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "model_performance_measured": false,
+  "normal_artifact_promoted": false,
+  "future_grant": false,
+  "next_action": "Preserve all three original helper ABI symbols with default-false delegating overloads;require exact strong-symbol superset before archive/link,then a fresh corrected masked build."
+}

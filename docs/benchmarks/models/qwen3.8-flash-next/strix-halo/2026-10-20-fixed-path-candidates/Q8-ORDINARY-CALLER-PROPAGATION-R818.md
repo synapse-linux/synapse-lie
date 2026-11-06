@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original-Q8 ordinary-AR caller propagation: R818
 
+**Later actual link finding:** R819 passes12CTest but loses the old Moe symbol
+used by the retained batch object. The source-only checks here did not prove
+that compatibility. R820 preserves the old signatures as default-false
+delegating overloads;R821's actual complete clients,13CTest and all61original
+strong exports pass. [R819–R821 evidence and remaining model gate](Q8-COMPATIBLE-MODEL-BUILD-R821.md).
+
 R817's actual model run demonstrates that a compiled, admitted variant can
 remain unused: all three intended roles execute native, and the CU module is
 absent from the loaded-image check. No new model speed result exists.

@@ -56,6 +56,10 @@ class Composition(unittest.TestCase):
         self.assertTrue(proof['inverse_exact'])
         self.assertFalse(proof['default_ordinary_decode'])
         self.assertFalse(proof['public_model_ABI_changed'])
+        self.assertTrue(proof['legacy_helper_declarations_preserved'])
+        self.assertTrue(proof['legacy_helper_wrappers_default_false'])
+        for before,_ in MODEL.HEADER_EDITS:
+            self.assertIn(before.encode(),out)
         for before,after in reversed(MODEL.HEADER_EDITS):
             out=out.replace(after.encode(),before.encode())
         self.assertEqual(out,self.header)
@@ -99,6 +103,19 @@ class Composition(unittest.TestCase):
             self.assertEqual((dest/'executor.cpp').read_bytes(),MODEL.compose(self.raw)[0])
             self.assertEqual((dest/'executor.hpp').read_bytes(),MODEL.compose_header(self.header)[0])
             self.assertTrue((dest/'header-composition.json').is_file())
+
+    def test_legacy_helper_overloads_delegate_without_numeric_duplication(self):
+        out,proof=MODEL.compose(self.raw)
+        source=out.decode()
+        self.assertTrue(proof['legacy_helper_signatures_preserved'])
+        self.assertFalse(proof['numerical_bodies_duplicated'])
+        for name in ('Moe','MoePrepare','MoeShared'):
+            self.assertEqual(source.count('bool Executor::'+name+'('),2)
+        for call in (
+            'return Moe(l, x, out, n_tokens, error_msg, last_only, iq2_scope, false);',
+            'return MoePrepare(l, x, n_tokens, error_msg, router_ready, shared_ready, topk_ready, false);',
+            'return MoeShared(l, x, n_tokens, error_msg, false);'):
+            self.assertEqual(source.count(call),1)
     def test_shared_c17_capture_and_no_normal_recipe_change(self):
         source=(ROOT/'src/models/qwen_q8_generic_cu_submit.c').read_text()
         self.assertIn('lie_gpu_graphs_current_body_route(stream)',source)

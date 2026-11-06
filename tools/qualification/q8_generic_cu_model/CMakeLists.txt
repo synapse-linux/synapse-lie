@@ -80,3 +80,10 @@ target_link_libraries(q8_generic_actual_key PRIVATE "${LIE_HIP_RUNTIME}")
 add_test(NAME q8-generic-actual-key COMMAND q8_generic_actual_key)
 add_test(NAME q8-generic-model-composition COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-q8-generic-cu-model-compose.py")
+add_test(NAME q8-retained-executor-ABI COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/check-q8-generic-cu-ABI.py"
+  --original-archive "${LIE_ROOT}/inputs/libgufo_qwen38_flash_next.a"
+  --output "${CMAKE_CURRENT_BINARY_DIR}/retained-executor-ABI")
+set_tests_properties(q8-retained-executor-ABI PROPERTIES
+  ENVIRONMENT "HIP_VISIBLE_DEVICES=-1;ROCR_VISIBLE_DEVICES=-1;CUDA_VISIBLE_DEVICES=-1"
+  TIMEOUT 180)
