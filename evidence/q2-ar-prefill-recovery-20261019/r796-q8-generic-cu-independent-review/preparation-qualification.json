@@ -1,0 +1,74 @@
+{
+  "schema": "synapse-lie.generic-q8-independent-reader-preparation.v1",
+  "passed": true,
+  "source_sha256": {
+    "tools/qualification/q8-generic-cu-archive.c": "fa17731764575c68e6ee5278f5259503f5699c40ed41dc416dd92d08fce1ff72",
+    "tools/qualification/q8-generic-cu-archive.h": "973a1dcf9d48a91c75d001614f59d9d1bb76b66d4eca04b065a1d1eb96a0a910",
+    "tools/qualification/review-q8-generic-cu.py": "7d7a557858fbaeaab5f5a71e5774a58ee71f85e29a4b5468c5f8b7862960b01e",
+    "tools/qualification/test-q8-generic-cu-archive.c": "ef6ee65ad0d363532a822d6890c39fdbfda2c7b87086d93e2d192a2253ccb9bb",
+    "tools/qualification/test-q8-generic-cu-review.py": "3f34f5a701cf2ac990bec05df75b5cdf28d2aa931d7b31ba43ad1d25ded28755",
+    "tools/qualification/test-review-q8-generic-cu.py": "b48174ad54ff9f446d67b844c54b047d4232ba76c2aa079bcc5d623b1d79d959",
+    "tools/qualification/q8_generic_cu_review/CMakeLists.txt": "a58c76fce5bc69e263b486e3804bc654f2aecf93e8c0e907fff6f801c4997e85",
+    "tools/qualification/q8_generic_cu_component/CMakeLists.txt": "fd7cec1626def7931b2dd08af9f796b6ff63c9bcc5fd0c0d9b916fb0ab06a22e"
+  },
+  "compiler": {
+    "actual_exit_code": 0,
+    "stdout": "cc (GCC) 16.2.1 20260810\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "stderr": ""
+  },
+  "actual_compile_commands": 4,
+  "actual_top_level_test_commands": 38,
+  "full_CPU_generated_archive": {
+    "records": 594,
+    "numerical_pairs": 90,
+    "FP64_rows": 204408,
+    "timed_pairs": 504,
+    "archive_sha256": "e331b4a439d90593675f972ef2d2011c28ebe18b1af6c522e3ad05e4b68cfe79",
+    "normal_reader_passed": true,
+    "sanitized_reader_passed": true
+  },
+  "defects_per_C_mode": {
+    "record_header_mutants": 7128,
+    "complete_output_mutants": 18888,
+    "gzip_framing_cases": 8
+  },
+  "transcript": {
+    "records": 400,
+    "mutants_rejected": 42,
+    "graphs": 21,
+    "nodes": 54,
+    "edges": 33,
+    "timing_rows": 168,
+    "slow_synthetic_cells_retained": 12
+  },
+  "full_archive_mutants": 9,
+  "full_archive_mutants_tested_in_normal_and_sanitized": true,
+  "ASan_UBSan_LSan": true,
+  "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+  "UBSAN_OPTIONS": "halt_on_error=1",
+  "focused_CTest_registered": true,
+  "actual_CTest_executed": false,
+  "CTest_missing_locally": true,
+  "CMake_missing_locally": true,
+  "max_retained_test_CPU_C": 80.375,
+  "source_of_synthetic_outputs": "CPU scalar FP64 rounded to F32; not native or candidate device outputs",
+  "gzip_contract": "Exactly one gzip member, valid CRC/trailer, no appended compressed or uncompressed bytes",
+  "native_configured_command_recovered": true,
+  "native_original_executed_compile_custody_complete": false,
+  "HIP_device_compile": false,
+  "HIP_component_link": false,
+  "actual_GPU_graphs": false,
+  "actual_GPU_arrays": false,
+  "actual_GPU_timing": false,
+  "loaded_codeobjects_verified": false,
+  "model_inference": false,
+  "normal_model_selector_changed": false,
+  "future_grant": false,
+  "evidence_sha256": {
+    "compile-final-checks.json": "3aa512f55a004e6b21e6b765bcfe3002208789803456eaaaa9c5f1e3436118d8",
+    "cpu-review-final.json": "b935ee821c31da09f359b3db5d10ce85f8fca34a3bb1590a2e901205ff1411df",
+    "cpu-review-final/result.json": "eb544a2a303d56a1fe48c85aa61e8c0725f1c589e742118c2c44540af2bb1bdc",
+    "native-command-intake.json": "6abeb2af1ea32b12aa3ccaf07a8e672988ae2338cfdf157788ff7d7de5d33514",
+    "symbol-contract-check.json": "2504c4a3015d8a485d6db37d15c60e10436a0677d4c304be6d4b10950c1c6953"
+  }
+}

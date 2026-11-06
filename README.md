@@ -3,6 +3,11 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R796 independent generic-Q8 review](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md):
+full-array, graph and timing readers pass CPU/sanitizer adversarial checks.
+Actual candidate GPU/build/loaded-image gates remain open; no model default
+or new speed claim. Original nothink/embedded-MTP Mini R792 is still running.
+
 [R781 automatic-source integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-PREPARATION-R781.md):
 existing shared C17 owner/ABI/caller unchanged,qualified uniform-key body bound
 by SHA. Fourteen normal/sanitized host programs pass.

@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R796 independent generic-Q8 reader preparation complete
+
+Actual C17 normal/ASan/UBSan/LSan readers accept the complete CPU-generated
+594pair archive,204408FP64rows and504timed pairs. Strict gzip framing and
+7128header/18888output mutations per mode,42transcript mutants and nine
+corrupted archives are checked. All21graphs/54nodes/33edges, eight arguments
+and168AB/BA timing rows are validated; slower cells stay visible. Four actual
+compilations and38retained top-level test commands pass. These are CPU reader
+fixtures, not candidate GPU arrays, graphs, timing or model rates. Focused
+CTests are registered but local CMake/CTest are unavailable, not claimed run.
+
+R757 configured native vector command recovered; original executed flag
+custody remains open because R757 reuses its native object. Actual HIP/link/
+loaded-image/operator qualification and any normal-model selector change wait.
+R757 remains selected; recovered R785 full-curve PP-0.026484% is not promoted.
+Original Mini R792 alone owns .157: same keeper/server verified live09:20:37UTC,
+0/19terminal receipts, thinkingOFF/MTPON. Semantic repetition and one reported
+token-loop episode remain;zero executor faults is not a no-loop verdict.
+[Complete evidence and remaining gates](Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md).
+
 ## 2026-11-06 — R785 actual normal launches verified; full warmups continue
 
 Both256K diagnostic profiles/model/case reviews exit0. Closed-review audit

@@ -79,7 +79,8 @@ independent archive review remain required gates before any speed claim.
 - [x] Exact retained native object and source/data provenance.
 - [x] Real C17 planners, full-row reference and adversarial fixture checks.
 - [x] Complete operator-client source and host SDK type checks.
-- [ ] Independent bounded archive/graph/timing reviewer and its mutants.
+- [x] Independent bounded archive/graph/timing reviewer and its mutants:
+  [R796 source/CPU acceptance](Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md).
 - [ ] Exact retained native compiler/flag custody for the one-axis comparison.
 - [ ] Actual HIP candidate compile, complete image/ABI/ISA and component link.
 - [ ] Actual GPU arrays, guards, changed graphs, loaded images and timings.

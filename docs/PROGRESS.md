@@ -38879,3 +38879,27 @@ GPU masked. Independent archive reviewer, native flag custody, actual HIP/ISA/
 link/device/timing/model gates remain open. Mini R792 still owns `.157` under
 its original keeper; no new GPU scope or performance claim is introduced.
 [Preparation/checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md).
+
+## 2026-11-06 — R796 independent generic-Q8 reader passes CPU qualification
+
+The bounded C17 reader verifies all594full array pairs,90encoded numerical/
+reference cases,204408FP64rows and504timed bank pairs. Strict single-member
+gzip processing rejects missing trailers, concatenated members and garbage.
+Independent graph review checks54nodes/33edges, all eight arguments, retained
+arena separation and all168AB/BA timing rows. No slow cell is filtered.
+
+Four strict compilations and38retained top-level tests pass, including normal
+and ASan/UBSan/LSan readers,7128header/18888output mutations per mode,
+42transcript mutants and nine corrupted archives in both modes. CPU fixtures
+are explicitly not device results. Focused CTests are registered; CMake/CTest
+are absent locally, so only actual direct execution is claimed. Final test
+peak80.375C<98C. No kernel, selected model path or performance change.
+
+R757 configured compiler/Ninja vector entries are recovered, but native-object
+reuse means original executed flag custody remains open. Expected private
+identifier mangling length25is checked; actual HIP emission/load still open.
+R792Mini remains the only .157scope: same keeper/server live09:20:37UTC,0/19,
+thinkingOFF/MTPON,zero executor failures/zero reasoning,one token-loop episode
+and prior semantic repetition retained. No restart or new admission.
+
+[Reader, evidence and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md).
