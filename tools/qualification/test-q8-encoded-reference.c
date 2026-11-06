@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic packed operands and checker counterfactuals; no GPU/model claims. */
-#include "q8-encoded-reference.h"
+#include "q8-encoded-fixture.h"
 #include "lie/qwen_vector.h"
 #include <assert.h>
 #include <stdio.h>
@@ -11,39 +11,6 @@ static void u16(unsigned char *p, uint16_t value) {
     p[1] = (unsigned char)(value >> 8);
 }
 
-static void fixture(lie_q8_reference_view *v, unsigned pattern) {
-    unsigned char *weights = (unsigned char *)v->weights, *input = (unsigned char *)v->input;
-    for (uint32_t row = 0; row < v->m; ++row)
-        for (uint32_t group = 0; group < v->k / 32; ++group) {
-            unsigned char *w = weights + ((size_t)row * (v->k / 32) + group) * 34;
-            uint32_t key = row * 59u + group * 83u + 47u;
-            uint16_t scale = (uint16_t)(((8 + key % 9) << 10) | (key & 1023u) |
-                                      ((key & 1) ? 0x8000u : 0));
-            if (pattern == 3) scale = (uint16_t)(1 + key % 1023);
-            if (pattern == 4) scale = 0;
-            u16(w, scale);
-            for (uint32_t j = 0; j < 32; ++j) {
-                uint32_t code = row * 71u + group * 43u + j * 29u + 17u;
-                if (pattern == 1) code = (j + row + group) % 2 ? 128u : 127u;
-                if (pattern == 2 && (j + group) % 5) code = 0;
-                w[2 + j] = (unsigned char)code;
-            }
-        }
-    memset(input, 0xa7, v->input_bytes); /* Includes padding not read by K. */
-    for (uint32_t group = 0; group < v->k / 32; ++group) {
-        unsigned char *x = input + (size_t)group * 36;
-        uint32_t key = group * 97u + 29u;
-        uint16_t scale = (uint16_t)(((8 + key % 9) << 10) | (key & 1023u));
-        if (pattern == 3) scale = (uint16_t)(1 + key % 1023);
-        u16(x, scale);
-        u16(x + 2, 0x7e01u); /* Auxiliary sum is deliberately not a scale. */
-        for (uint32_t j = 0; j < 32; ++j) {
-            uint32_t code = group * 19u + j * 67u + 23u;
-            if (pattern == 1) code = (j + group) % 2 ? 127u : 128u;
-            x[4 + j] = (unsigned char)code;
-        }
-    }
-}
 
 static void known_answer(void) {
     /* Independent hand-priced three-block dot: 2.25 + 36 - 7 = 31.25.
@@ -98,7 +65,7 @@ int main(void) {
     assert(!lie_q8_reference_half(0x7c00,&decoded));
     assert(!lie_q8_reference_half(0x7e01,&decoded));
     assert(!lie_q8_reference_half(0xfc00,&decoded));
-    size_t checked = 0, defects = 0, cases = 0;
+    size_t checked = 0, defects = 0, cases = 0, producer_refusals = 0;
     for (size_t shape = 0; shape < sizeof shapes / sizeof shapes[0]; ++shape) {
         uint32_t m = shapes[shape][0], k = shapes[shape][1];
         lie_qwen_vector_plan plan;
@@ -110,7 +77,7 @@ int main(void) {
         float *out = malloc((size_t)m * sizeof(float)), *other = malloc((size_t)m * sizeof(float));
         assert(w && x && out && other);v.weights=w;v.input=x;
         for (unsigned pattern = 0; pattern < 5; ++pattern) {
-            fixture(&v,pattern);
+            assert(lie_q8_reference_fixture(&v,pattern));
             /* These rounded synthetic values exercise the checker. They are
              * explicitly not retained parent or device-produced outputs. */
             for (uint32_t row = 0; row < m; ++row) {
@@ -137,13 +104,17 @@ int main(void) {
             assert(lie_q8_reference_check(&v,out,m-1,1e-5,1e-9,&result)==LIE_Q8_REFERENCE_INVALID);
             assert(!result.rows_checked);++defects;
         }
-        fixture(&v,0);
+        assert(lie_q8_reference_fixture(&v,0));
         double expected, l1;
         unsigned char old=x[0];x[0]=0;unsigned char old_high=x[1];x[1]=0x7c;
         assert(lie_q8_reference_row(&v,0,&expected,&l1)==LIE_Q8_REFERENCE_NONFINITE);++defects;
         x[0]=old;x[1]=old_high;old=w[0];old_high=w[1];w[0]=1;w[1]=0x7e;
         assert(lie_q8_reference_row(&v,0,&expected,&l1)==LIE_Q8_REFERENCE_NONFINITE);++defects;
         w[0]=old;w[1]=old_high;
+        assert(!lie_q8_reference_fixture(NULL,0));++producer_refusals;
+        assert(!lie_q8_reference_fixture(&v,5));++producer_refusals;
+        lie_q8_reference_view overlap=v;overlap.input=v.weights;
+        assert(!lie_q8_reference_fixture(&overlap,0));++producer_refusals;
         lie_q8_reference_view bad=v;--bad.weight_bytes;
         assert(!lie_q8_reference_geometry(&bad));++defects;
         bad=v;--bad.input_bytes;assert(!lie_q8_reference_geometry(&bad));++defects;
@@ -152,10 +123,11 @@ int main(void) {
         bad=v;bad.m=0;assert(!lie_q8_reference_geometry(&bad));++defects;
         free(other);free(out);free(x);free(w);
     }
-    assert(cases==45 && checked==92955 && defects==243);
+    assert(cases==45 && checked==92955 && defects==243 && producer_refusals==27);
     printf("{\"passed\":true,\"GPU_used\":false,\"model_inference\":false,"
            "\"fixtures\":%zu,\"full_FP64_output_rows_checked\":%zu,"
-           "\"rejected_defects\":%zu,\"GPU_parent_bit_parity_qualified\":false}\n",
-           cases,checked,defects);
+           "\"rejected_defects\":%zu,\"producer_refusals\":%zu,"
+           "\"GPU_parent_bit_parity_qualified\":false}\n",
+           cases,checked,defects,producer_refusals);
     return 0;
 }

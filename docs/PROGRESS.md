@@ -38861,3 +38861,21 @@ calls and exits0, CPU50.375C<98C, no new GPU work. After original retirement,
 matched AR/MTP/cache diagnostics need exact private witnesses rather than
 reconstructed normalized history. No new admission/performance/quality claim.
 [Audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-LIVE-CONTRACT-AUDIT-R794.md).
+
+## 2026-11-06 — R795 generic-Q8 operator client and common fixture data
+
+Private ordinary-AR generic-Q8 CU/WGP operator-client source is prepared with
+the exact selected native object, original C17 planner and full eight-argument
+graph/bank custody. Shared C17 fixture extraction reverses exactly to committed
+R793payload; no numerical kernel/model/default changes. Actual normal and
+ASan/UBSan/LSan checks cover45base plus27graph-input plus18bank fixtures,
+204408positive FP64 rows per mode. Guard/shape/pointer and mutation refusals
+remain explicit, with no claim of actual GPU array/graph qualification.
+
+Two actual host GCC16.2.1 C++20 type checks pass using43exact read-only SDK
+headers, not an installed dependency or a remote build. Initial private-client
+typecheck1and source retained; corrected/final checks0. Local CPU82.25C<98C,
+GPU masked. Independent archive reviewer, native flag custody, actual HIP/ISA/
+link/device/timing/model gates remain open. Mini R792 still owns `.157` under
+its original keeper; no new GPU scope or performance claim is introduced.
+[Preparation/checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md).

@@ -1,0 +1,92 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R795: generic-Q8 CU operator client, source and CPU preparation
+
+The private R786 compiler-mode hypothesis now has a complete fixed-operand
+operator client source. It uses the selected original vector object as its
+control, calls the original C17 native planner and enqueues the private CU
+entry through the same eight-device-argument contract. Neither object is
+compiled by the component link project. Native object SHA256 is required:
+`a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa`.
+Its original archive and exact vector member are re-hashed; actual `llvm-nm` verifies
+the native first-party planner dependencies. No new kernel/normal-model
+selection, numerical body, stored format or arithmetic is introduced here.
+
+The old synthetic operand producer is extracted into shared C17
+`q8-encoded-fixture.h`, used by both CPU checks and the GPU client. Its original
+payload reverses exactly to committed R793 source, hash
+`9f80f61a6ff8d45d9b202cb126432b93961244dbe7e11498c6f38564b911e291`.
+New bounded graph/bank mutations change only active input codes/scales;
+weights, auxiliary sums and padding remain independently checked. Rejected
+variants perform no writes. This is test-data reuse, not a second numerical
+kernel or original-weight CPU forward.
+
+## Intended device coverage, not executed GPU evidence
+
+| Fixture group | Array pairs | FP64 output rows |
+| --- | ---: | ---: |
+| Nine shapes, five original packed patterns | 45 | 92955 |
+| Three changed-input replays per numerical graph | 27 | 55773 |
+| Three rotating banks for each of six reached shapes | 18 | 55680 |
+| Total numerical/reference pairs | 90 | 204408 |
+
+All logical outputs and both output guards are compared bitwise to the native
+control; every logical row also passes the separate encoded FP64 witness.
+Read-only operands include full guards/padding. Full first-failing output arrays are
+written before rejecting the case. A one-bit output mutation must be refused.
+No successful zero-case/empty comparison is possible.
+
+The source captures21graphs: nine two-node numerical graphs and12three-bank
+timing graphs. It checks/records54kernel nodes and33dependency edges, including
+actual names, pointers, eight argument values, geometry, dynamic LDS and each
+expected bank binding. Only27changed-input replays are counted in that named
+field; timing graph launches are additional work, not included in that count.
+
+After numerical gates, each of six reached shapes has eager and graph cells,
+14alternating AB/BA rounds with the first two labelled warmup. Each arm has
+24conditioning calls and96measured calls per round across three banks. All168
+timing rows and504timed complete output pairs are retained. Together with90
+numerical/reference pairs, the gzip archive must contain594records. This is
+consumer/operator timing over fixed encoded inputs, not quantizer, model PP/TG,
+physical bandwidth or a hardware ceiling. No timing is measured yet.
+
+The client requires a loaded-image custody directory before device calls.
+The existing HSA wrapper must bind native/candidate loaded images; a missing
+expected image fails the process. Kernel source, compilation mode/flags,
+actual emitted symbol, ABI/resources, full arrays, graph execution and the
+independent archive review remain required gates before any speed claim.
+
+## Actually executed source/CPU checks
+
+- Nine actual local commands pass strict C17/C++20 checks plus normal and
+  ASan/UBSan/LSan runs of both encoded-reference and changed-operand fixtures.
+  Per mode:45base fixtures/92955rows/243counted defects/27producer refusals,
+  plus27graph-input and18rotating-bank fixtures/111453rows/27variant refusals.
+- Every tested graph mutation changes the expected output; banks are distinct,
+  weights stay exact, and unused Q8_1 sums/padding are preserved. These are
+  host fixture properties, not real device graph results.
+- Read-only SDK capture retains43exact headers,2088565bytes, from the existing
+  `.157` SDK. They are local evidence inputs, not a dependency installation.
+  No remote compile, GPU API, model read or GPU client is started.
+- Two actual local GCC16.2.1 C++20 syntax checks pass against those exact
+  headers: the operator client and loaded-image wrapper. This is host type
+  checking, not HIP device compilation, linking, CMake/CTest or execution.
+- The first type check fails on a hidden POSIX `close` and two misleading
+  loop-indentation warnings. Its source/log/exit1remain; corrected/final
+  checks pass. Maximum retained local CPU peak82.25C<98C, GPU visibility masked.
+
+## Remaining acceptance gates
+
+- [x] Exact retained native object and source/data provenance.
+- [x] Real C17 planners, full-row reference and adversarial fixture checks.
+- [x] Complete operator-client source and host SDK type checks.
+- [ ] Independent bounded archive/graph/timing reviewer and its mutants.
+- [ ] Exact retained native compiler/flag custody for the one-axis comparison.
+- [ ] Actual HIP candidate compile, complete image/ABI/ISA and component link.
+- [ ] Actual GPU arrays, guards, changed graphs, loaded images and timings.
+- [ ] If beneficial, shared-core selection and fixed-protocol model qualification.
+
+Original Mini R792 remains the sole `.157` workload. No new scope is frozen,
+admitted or reserved by this preparation. Current R757 performance reference
+remains; MTP optimization paused and the overall PP/ordinary-AR goal open.
+
+Evidence: `evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/`.

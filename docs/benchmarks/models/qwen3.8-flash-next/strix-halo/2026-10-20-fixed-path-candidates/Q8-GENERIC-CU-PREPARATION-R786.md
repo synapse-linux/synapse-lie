@@ -135,3 +135,10 @@ host runs cover45fixtures/92955positive rows/243counted refusals per mode,
 plus a hand-priced dot and row-swap checks. This closes checker preparation
 only; actual candidate HIP/device arrays, graphs and timing stay open.
 [Full-row witness](Q8-GENERIC-NUMERICAL-WITNESS-R793.md).
+
+R795 now prepares the complete operator client with the exact imported native
+object, shared C17 operands and intended90full numerical/reference pairs,
+changed-input graphs and both eager/graph rotating-bank timing. Actual host
+type checks use43exact SDK headers; CPU normal/sanitized fixtures pass.
+Device compilation/execution, independent archive review and admission remain
+open. [Operator preparation and checklist](Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md).
