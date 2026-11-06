@@ -59,18 +59,20 @@ loaded images and timing remain open below;CPU checks do not close them.
 - [x] Actual masked HIP objects and seven focused CTests.
 - [x] Exact native extraction sentinel and complete resource/ABI/numerical-mode audit.
 - [x] Original failures,all109hashes and independent external retirement retained.
-- [ ] Reuse the qualified four-query F32 scorer with native versus new mark only.
-- [ ] Link a complete-array GPU qualifier;prove shared scorer and distinct mark graph nodes.
+- [x] Link the exact qualified four-query F32 scorer with native versus new mark only,[R837](INDEXER-WORD-CLIENT-LINK-R837.md).
+- [ ] Prove actual shared-scorer and distinct-mark GPU graph nodes in the linked qualifier.
 - [ ] Full score/mask/rank/tie/causal/tail arrays,changed-input graphs and loaded images.
 - [ ] Balanced full score-plus-mark timings at short and long context regimes.
 - [ ] Positive eligible phase/context model gate and normal delivery if supported.
 
 No GPU numerical run,model inference or new PP/AR improvement exists for this
-indexer candidate. R757 remains selected,MTP optimization paused. The latest
-actual .157 release is failed R830,not CPU-only R831/R832:strong
+indexer candidate. R757 remains selected,MTP optimization paused. At this
+checkpoint the actual .157 release was failed R830,not CPU-only R831/R832:strong
 `b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c`,release`7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79`at`2026-11-06T22:09:33.475988+00:00`.
-Its workload verdict stays failed while external retirement is passed. A new
-window must pin these exact receipts;no owned job or future grant remains.
+Its workload verdict stays failed while external retirement is passed.
+[R837](INDEXER-WORD-CLIENT-LINK-R837.md) now records the later successful
+client link and actual latest release. New windows must pin that latest receipt;
+no owned job or future grant remains.
 
 Evidence:`evidence/q2-ar-prefill-recovery-20261019/r830-indexer-word-build/`,
 `r831-indexer-word-offline-audit/`and`r832-indexer-word-static-audit-complete/`.

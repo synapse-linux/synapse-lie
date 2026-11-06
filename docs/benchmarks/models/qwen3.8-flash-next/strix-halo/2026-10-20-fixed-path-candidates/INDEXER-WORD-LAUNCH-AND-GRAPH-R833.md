@@ -68,13 +68,15 @@ gates are prepared;actual ROCm linking still needs a fresh bounded scope.
 - [x] Source-bound common-scorer/two-mark host wiring and C17 lifetime/error tests.
 - [x] Actual graph-checker and reviewer negative controls on CPU.
 - [x] Complete-array GPU source composition and exact imported-object link recipe.
-- [ ] Actual ROCm client link and seven actual focused CTests.
+- [x] Actual ROCm client link and seven actual focused CTests,[R837](INDEXER-WORD-CLIENT-LINK-R837.md).
 - [ ] GPU full arrays,causal/tail/tie/empty cases,changed-input graphs and loaded images.
 - [ ] Complete-operator timings at all four declared depths.
 - [ ] Supported positive phase/context model gate,then default delivery if warranted.
 
-The latest actual .157 predecessor remains failed-but-externally-retired R830:
+The predecessor at this CPU checkpoint was failed-but-externally-retired R830:
 strong`b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c`,
 release`7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79`.
-No new admission,GPU/model work,lease,waiter,reservation or future grant exists.
+R837now supersedes it with a successful masked client link and verified release;
+see its current receipt and remaining GPU gates above. No GPU/model forward
+was performed by either qualification block.
 Evidence:`evidence/q2-ar-prefill-recovery-20261019/r833-indexer-word-launch/analysis.json`.

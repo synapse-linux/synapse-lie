@@ -8,30 +8,59 @@
   "latest_completed_block": "R821 ABI-compatible paired model clients compile/link;13actual CTests,61original strong Executor symbols,40full images each,7735hashes and external retirement pass. Model CU launch and PP/TG still unmeasured.",
   "selected": "Normal R757 remains selected. R822 actual Q8 routes,full256K ABBA,all output arrays,collection,exact replay and external retirement pass. NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES. Every R806 component positive and full R822 context/order evidence remains retained;no fitted context selector or normal artifact promotion. R785 mixed PP and original failures remain preserved. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-indexer-word-build-20261106-r830",
-    "state": "CLOSED_STATIC_READER_FAILURE_RETIRED_OFFLINE_STATIC_GATE_PASSED",
-    "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
-    "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
-    "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
-    "released_at": "2026-11-06T22:09:33.475988+00:00",
-    "original_actual_exit_code": 1,
-    "original_workload_passed": false,
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 109,
-    "actual_HIP_compilations": 2,
+    "passed": true,
+    "label": "lie-indexer-word-client-link-20261107-r837",
+    "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+    "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+    "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+    "released_at": "2026-11-06T23:06:38.624912+00:00",
+    "artifact_hashes_verified": 655,
     "actual_CTests": 7,
-    "corrected_offline_static_audit_passed": true,
+    "actual_compile_units": 22,
+    "new_numerical_compilations": 0,
+    "binary": {
+      "path": "build/client/lie-indexer-word-qualify",
+      "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+      "bytes": 560280,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "indexer-word-mark",
+        "arms": [
+          "selected-four-native-mark",
+          "selected-four-word-mark"
+        ],
+        "contexts": [
+          8192,
+          32768,
+          131072,
+          262144
+        ],
+        "numeric_cases": 24,
+        "queries": "F32",
+        "pooled_keys": "F16",
+        "scores": "F32",
+        "same_scorer": true,
+        "distinct_marks": true,
+        "performance_assessed": false
+      }
+    },
+    "observed_peak_c": {
+      "amdgpu/temp1_input": 37.0,
+      "k10temp/temp1_input": 58.625
+    },
+    "external_retirement_passed": true,
+    "GPU_used": false,
     "numerical_GPU_qualified": false,
-    "model_inference": false,
     "performance_measured": false,
+    "normal_selected": "R757",
     "keeper": null,
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "normal_artifact_promoted": false,
-    "normal_selected": "R757",
     "future_grant": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
+    "state": "CLOSED_CLIENT_LINK_CTEST_STATIC_IMAGE_PASS_GPU_OPERATOR_PENDING"
   },
   "owned_gpu_work_remaining": true,
   "next": "Continue existing R822 only: full control/candidate process warmups then original ABBA2K..256K; keeper closes/releases, existing completion monitor collects and replays exact saved reviewer. No restart or another GPU window;R757 selected/MTPoptimization paused.",
@@ -61,30 +90,59 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-indexer-word-build-20261106-r830",
-    "state": "CLOSED_STATIC_READER_FAILURE_RETIRED_OFFLINE_STATIC_GATE_PASSED",
-    "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
-    "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
-    "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
-    "released_at": "2026-11-06T22:09:33.475988+00:00",
-    "original_actual_exit_code": 1,
-    "original_workload_passed": false,
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 109,
-    "actual_HIP_compilations": 2,
+    "passed": true,
+    "label": "lie-indexer-word-client-link-20261107-r837",
+    "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+    "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+    "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+    "released_at": "2026-11-06T23:06:38.624912+00:00",
+    "artifact_hashes_verified": 655,
     "actual_CTests": 7,
-    "corrected_offline_static_audit_passed": true,
+    "actual_compile_units": 22,
+    "new_numerical_compilations": 0,
+    "binary": {
+      "path": "build/client/lie-indexer-word-qualify",
+      "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+      "bytes": 560280,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "indexer-word-mark",
+        "arms": [
+          "selected-four-native-mark",
+          "selected-four-word-mark"
+        ],
+        "contexts": [
+          8192,
+          32768,
+          131072,
+          262144
+        ],
+        "numeric_cases": 24,
+        "queries": "F32",
+        "pooled_keys": "F16",
+        "scores": "F32",
+        "same_scorer": true,
+        "distinct_marks": true,
+        "performance_assessed": false
+      }
+    },
+    "observed_peak_c": {
+      "amdgpu/temp1_input": 37.0,
+      "k10temp/temp1_input": 58.625
+    },
+    "external_retirement_passed": true,
+    "GPU_used": false,
     "numerical_GPU_qualified": false,
-    "model_inference": false,
     "performance_measured": false,
+    "normal_selected": "R757",
     "keeper": null,
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "normal_artifact_promoted": false,
-    "normal_selected": "R757",
     "future_grant": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
+    "state": "CLOSED_CLIENT_LINK_CTEST_STATIC_IMAGE_PASS_GPU_OPERATOR_PENDING"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3285,7 +3343,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Freeze a new masked ROCm link/CTest/full-image scope against actual R830 failed-but-externally-retired release;reuse exact native mark,selected four-query scorer and R830 candidate objects. Then qualify full GPU score/mask arrays,changed-input graphs,loaded images and balanced complete-operator timings at8K/32K/128K/256K. No numerical rebuild,unchanged R822 retry or new model default;R757 selected,MTP optimization paused.",
+  "next_action": "Freeze one saved complete-array indexer GPU qualification against actual R837 release;reuse its exact already-linked client with no rebuild. Require shared selected-four scorer/distinct marks,all score/mask/rank/tie/causal/tail arrays,changed-input graphs,actual loaded images and balanced complete-operator timing at8K/32K/128K/256K. Then only eligible measured phase/context model delivery. R757 selected,MTP optimization paused,no unchanged R822 rerun.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -7089,30 +7147,59 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-indexer-word-build-20261106-r830",
-    "state": "CLOSED_STATIC_READER_FAILURE_RETIRED_OFFLINE_STATIC_GATE_PASSED",
-    "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
-    "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
-    "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
-    "released_at": "2026-11-06T22:09:33.475988+00:00",
-    "original_actual_exit_code": 1,
-    "original_workload_passed": false,
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 109,
-    "actual_HIP_compilations": 2,
+    "passed": true,
+    "label": "lie-indexer-word-client-link-20261107-r837",
+    "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+    "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+    "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+    "released_at": "2026-11-06T23:06:38.624912+00:00",
+    "artifact_hashes_verified": 655,
     "actual_CTests": 7,
-    "corrected_offline_static_audit_passed": true,
+    "actual_compile_units": 22,
+    "new_numerical_compilations": 0,
+    "binary": {
+      "path": "build/client/lie-indexer-word-qualify",
+      "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+      "bytes": 560280,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "indexer-word-mark",
+        "arms": [
+          "selected-four-native-mark",
+          "selected-four-word-mark"
+        ],
+        "contexts": [
+          8192,
+          32768,
+          131072,
+          262144
+        ],
+        "numeric_cases": 24,
+        "queries": "F32",
+        "pooled_keys": "F16",
+        "scores": "F32",
+        "same_scorer": true,
+        "distinct_marks": true,
+        "performance_assessed": false
+      }
+    },
+    "observed_peak_c": {
+      "amdgpu/temp1_input": 37.0,
+      "k10temp/temp1_input": 58.625
+    },
+    "external_retirement_passed": true,
+    "GPU_used": false,
     "numerical_GPU_qualified": false,
-    "model_inference": false,
     "performance_measured": false,
+    "normal_selected": "R757",
     "keeper": null,
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "normal_artifact_promoted": false,
-    "normal_selected": "R757",
     "future_grant": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
+    "state": "CLOSED_CLIENT_LINK_CTEST_STATIC_IMAGE_PASS_GPU_OPERATOR_PENDING"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12415,30 +12502,59 @@
     "plan_frozen": false
   },
   "active_runtime": {
-    "label": "lie-indexer-word-build-20261106-r830",
-    "state": "CLOSED_STATIC_READER_FAILURE_RETIRED_OFFLINE_STATIC_GATE_PASSED",
-    "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
-    "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
-    "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
-    "released_at": "2026-11-06T22:09:33.475988+00:00",
-    "original_actual_exit_code": 1,
-    "original_workload_passed": false,
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 109,
-    "actual_HIP_compilations": 2,
+    "passed": true,
+    "label": "lie-indexer-word-client-link-20261107-r837",
+    "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+    "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+    "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+    "released_at": "2026-11-06T23:06:38.624912+00:00",
+    "artifact_hashes_verified": 655,
     "actual_CTests": 7,
-    "corrected_offline_static_audit_passed": true,
+    "actual_compile_units": 22,
+    "new_numerical_compilations": 0,
+    "binary": {
+      "path": "build/client/lie-indexer-word-qualify",
+      "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+      "bytes": 560280,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "indexer-word-mark",
+        "arms": [
+          "selected-four-native-mark",
+          "selected-four-word-mark"
+        ],
+        "contexts": [
+          8192,
+          32768,
+          131072,
+          262144
+        ],
+        "numeric_cases": 24,
+        "queries": "F32",
+        "pooled_keys": "F16",
+        "scores": "F32",
+        "same_scorer": true,
+        "distinct_marks": true,
+        "performance_assessed": false
+      }
+    },
+    "observed_peak_c": {
+      "amdgpu/temp1_input": 37.0,
+      "k10temp/temp1_input": 58.625
+    },
+    "external_retirement_passed": true,
+    "GPU_used": false,
     "numerical_GPU_qualified": false,
-    "model_inference": false,
     "performance_measured": false,
+    "normal_selected": "R757",
     "keeper": null,
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "normal_artifact_promoted": false,
-    "normal_selected": "R757",
     "future_grant": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
+    "state": "CLOSED_CLIENT_LINK_CTEST_STATIC_IMAGE_PASS_GPU_OPERATOR_PENDING"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14888,30 +15004,59 @@
     "current_GPU_job_active": false
   },
   "active_gpu_window": {
-    "label": "lie-indexer-word-build-20261106-r830",
-    "state": "CLOSED_STATIC_READER_FAILURE_RETIRED_OFFLINE_STATIC_GATE_PASSED",
-    "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
-    "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
-    "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
-    "released_at": "2026-11-06T22:09:33.475988+00:00",
-    "original_actual_exit_code": 1,
-    "original_workload_passed": false,
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 109,
-    "actual_HIP_compilations": 2,
+    "passed": true,
+    "label": "lie-indexer-word-client-link-20261107-r837",
+    "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+    "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+    "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+    "released_at": "2026-11-06T23:06:38.624912+00:00",
+    "artifact_hashes_verified": 655,
     "actual_CTests": 7,
-    "corrected_offline_static_audit_passed": true,
+    "actual_compile_units": 22,
+    "new_numerical_compilations": 0,
+    "binary": {
+      "path": "build/client/lie-indexer-word-qualify",
+      "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+      "bytes": 560280,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "indexer-word-mark",
+        "arms": [
+          "selected-four-native-mark",
+          "selected-four-word-mark"
+        ],
+        "contexts": [
+          8192,
+          32768,
+          131072,
+          262144
+        ],
+        "numeric_cases": 24,
+        "queries": "F32",
+        "pooled_keys": "F16",
+        "scores": "F32",
+        "same_scorer": true,
+        "distinct_marks": true,
+        "performance_assessed": false
+      }
+    },
+    "observed_peak_c": {
+      "amdgpu/temp1_input": 37.0,
+      "k10temp/temp1_input": 58.625
+    },
+    "external_retirement_passed": true,
+    "GPU_used": false,
     "numerical_GPU_qualified": false,
-    "model_inference": false,
     "performance_measured": false,
+    "normal_selected": "R757",
     "keeper": null,
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "normal_artifact_promoted": false,
-    "normal_selected": "R757",
     "future_grant": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
+    "state": "CLOSED_CLIENT_LINK_CTEST_STATIC_IMAGE_PASS_GPU_OPERATOR_PENDING"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -27498,30 +27643,59 @@
     "source_R758_final_review_and_external_retirement_verified": true
   },
   "active_window": {
-    "label": "lie-indexer-word-build-20261106-r830",
-    "state": "CLOSED_STATIC_READER_FAILURE_RETIRED_OFFLINE_STATIC_GATE_PASSED",
-    "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
-    "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
-    "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
-    "released_at": "2026-11-06T22:09:33.475988+00:00",
-    "original_actual_exit_code": 1,
-    "original_workload_passed": false,
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 109,
-    "actual_HIP_compilations": 2,
+    "passed": true,
+    "label": "lie-indexer-word-client-link-20261107-r837",
+    "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+    "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+    "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+    "released_at": "2026-11-06T23:06:38.624912+00:00",
+    "artifact_hashes_verified": 655,
     "actual_CTests": 7,
-    "corrected_offline_static_audit_passed": true,
+    "actual_compile_units": 22,
+    "new_numerical_compilations": 0,
+    "binary": {
+      "path": "build/client/lie-indexer-word-qualify",
+      "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+      "bytes": 560280,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "indexer-word-mark",
+        "arms": [
+          "selected-four-native-mark",
+          "selected-four-word-mark"
+        ],
+        "contexts": [
+          8192,
+          32768,
+          131072,
+          262144
+        ],
+        "numeric_cases": 24,
+        "queries": "F32",
+        "pooled_keys": "F16",
+        "scores": "F32",
+        "same_scorer": true,
+        "distinct_marks": true,
+        "performance_assessed": false
+      }
+    },
+    "observed_peak_c": {
+      "amdgpu/temp1_input": 37.0,
+      "k10temp/temp1_input": 58.625
+    },
+    "external_retirement_passed": true,
+    "GPU_used": false,
     "numerical_GPU_qualified": false,
-    "model_inference": false,
     "performance_measured": false,
+    "normal_selected": "R757",
     "keeper": null,
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "normal_artifact_promoted": false,
-    "normal_selected": "R757",
     "future_grant": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
+    "state": "CLOSED_CLIENT_LINK_CTEST_STATIC_IMAGE_PASS_GPU_OPERATOR_PENDING"
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -41849,14 +42023,18 @@
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
   },
   "pending_indexer_word_GPU": {
-    "state": "COMPILED_STATIC_AND_HOST_GRAPH_QUALIFIED_ACTUAL_CLIENT_LINK_PENDING",
+    "state": "CLIENT_LINKED_HOST_STATIC_QUALIFIED_FULL_GPU_OPERATOR_GATE_PENDING",
     "objects_reused_from": "R830",
     "exact_native_sentinel": true,
     "actual_CTests": 7,
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
     "normal_artifact_promoted": false,
-    "future_grant": false
+    "future_grant": false,
+    "client_evidence": "evidence/q2-ar-prefill-recovery-20261019/r837-indexer-word-client-link-complete/final-checks.json",
+    "actual_client_CTests": 7,
+    "client_sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+    "actual_client_linked": true
   },
   "indexer_word_launch_graph_r833": {
     "state": "CPU_QUALIFIED_COMPLETE_GPU_CLIENT_RECIPE_PENDING_ACTUAL_LINK",
@@ -41882,5 +42060,157 @@
     "normal_selected": "R757",
     "future_grant": false,
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r833-indexer-word-launch/analysis.json"
+  },
+  "previous_latest_release_before_R834": {
+    "label": "lie-indexer-word-build-20261106-r830",
+    "state": "CLOSED_STATIC_READER_FAILURE_RETIRED_OFFLINE_STATIC_GATE_PASSED",
+    "plan_sha256": "90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f",
+    "strong_sha256": "b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c",
+    "release_sha256": "7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79",
+    "released_at": "2026-11-06T22:09:33.475988+00:00",
+    "original_actual_exit_code": 1,
+    "original_workload_passed": false,
+    "external_retirement_passed": true,
+    "artifact_hashes_verified": 109,
+    "actual_HIP_compilations": 2,
+    "actual_CTests": 7,
+    "corrected_offline_static_audit_passed": true,
+    "numerical_GPU_qualified": false,
+    "model_inference": false,
+    "performance_measured": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r832-indexer-word-static-audit-complete/final-checks.json"
+  },
+  "indexer_word_client_link_r834": {
+    "label": "lie-indexer-word-client-link-20261106-r834",
+    "state": "CLOSED_HOST_PLATFORM_COMPILE_FAILURE_EXTERNALLY_RETIRED",
+    "plan_sha256": "687f06058af2e3d2def8eae0a7f1c26f760a65d7dd4fa2cb9c26ad97f0e276d2",
+    "strong_sha256": "a857981b3616b5c23e01e95a9491dc32bbb4cbe355b9bdf6200182175ed8636d",
+    "release_sha256": "bc2068e0316b5ecf0558a5f7c4e3dd727fdf22f05d89f88f47b99c53b2a46831",
+    "released_at": "2026-11-06T22:59:56.809938+00:00",
+    "passed": false,
+    "external_retirement_passed": true,
+    "artifact_hashes_verified": 610,
+    "actual_CTests": 0,
+    "numerical_objects_rebuilt": false,
+    "GPU_used": false,
+    "model_inference": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "future_grant": false
+  },
+  "indexer_word_client_link_r835": {
+    "label": "lie-indexer-word-client-link-20261107-r835",
+    "state": "CLOSED_O3_RECORDER_COMPILE_DIAGNOSTIC_EXTERNALLY_RETIRED",
+    "plan_sha256": "eaaa161115937a94bfbe37f4b1161154242fcb52aadbd0141b540cacf59fbc23",
+    "strong_sha256": "c3be6fba67acc696f0e9c518dd9426eeee20d04b832acf86e5e67b797dad3f92",
+    "release_sha256": "b3d75cd6a1668a80805953655f2d023c4344d886163f1fa0fcd33c244467007b",
+    "released_at": "2026-11-06T23:02:57.719268+00:00",
+    "passed": false,
+    "external_retirement_passed": true,
+    "artifact_hashes_verified": 615,
+    "actual_CTests": 0,
+    "numerical_objects_rebuilt": false,
+    "GPU_used": false,
+    "model_inference": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "future_grant": false
+  },
+  "indexer_word_host_o3_r836": {
+    "passed": true,
+    "normal_optimization": "O3",
+    "actual_CPU_binaries": 4,
+    "ASan_UBSan_LSan_passed": true,
+    "graph_mutation_refusals_per_mode": 1109,
+    "numerical_source_changed": false,
+    "GPU_used": false,
+    "performance_measured": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r836-indexer-word-host-o3/analysis.json"
+  },
+  "previous_latest_release_before_R837": {
+    "label": "lie-indexer-word-client-link-20261107-r835",
+    "state": "CLOSED_O3_RECORDER_COMPILE_DIAGNOSTIC_EXTERNALLY_RETIRED",
+    "plan_sha256": "eaaa161115937a94bfbe37f4b1161154242fcb52aadbd0141b540cacf59fbc23",
+    "strong_sha256": "c3be6fba67acc696f0e9c518dd9426eeee20d04b832acf86e5e67b797dad3f92",
+    "release_sha256": "b3d75cd6a1668a80805953655f2d023c4344d886163f1fa0fcd33c244467007b",
+    "released_at": "2026-11-06T23:02:57.719268+00:00",
+    "passed": false,
+    "external_retirement_passed": true,
+    "artifact_hashes_verified": 615,
+    "actual_CTests": 0,
+    "numerical_objects_rebuilt": false,
+    "GPU_used": false,
+    "model_inference": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "future_grant": false
+  },
+  "indexer_word_client_link_r837": {
+    "passed": true,
+    "label": "lie-indexer-word-client-link-20261107-r837",
+    "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+    "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+    "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+    "released_at": "2026-11-06T23:06:38.624912+00:00",
+    "artifact_hashes_verified": 655,
+    "actual_CTests": 7,
+    "actual_compile_units": 22,
+    "new_numerical_compilations": 0,
+    "binary": {
+      "path": "build/client/lie-indexer-word-qualify",
+      "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+      "bytes": 560280,
+      "build_info": {
+        "synthetic": true,
+        "model_inference": false,
+        "target": "gfx1151",
+        "operator": "indexer-word-mark",
+        "arms": [
+          "selected-four-native-mark",
+          "selected-four-word-mark"
+        ],
+        "contexts": [
+          8192,
+          32768,
+          131072,
+          262144
+        ],
+        "numeric_cases": 24,
+        "queries": "F32",
+        "pooled_keys": "F16",
+        "scores": "F32",
+        "same_scorer": true,
+        "distinct_marks": true,
+        "performance_assessed": false
+      }
+    },
+    "observed_peak_c": {
+      "amdgpu/temp1_input": 37.0,
+      "k10temp/temp1_input": 58.625
+    },
+    "external_retirement_passed": true,
+    "GPU_used": false,
+    "numerical_GPU_qualified": false,
+    "performance_measured": false,
+    "normal_selected": "R757",
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
+    "state": "CLOSED_CLIENT_LINK_CTEST_STATIC_IMAGE_PASS_GPU_OPERATOR_PENDING"
   }
 }

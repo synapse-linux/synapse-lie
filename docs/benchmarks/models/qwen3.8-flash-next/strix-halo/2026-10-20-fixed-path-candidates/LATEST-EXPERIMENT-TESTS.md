@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R837 actual complete indexer client/7CTest/full-image audit pass
+
+Exact three numerical objects imported,zero numerical rebuild,22actual host/
+fixture/test compile records,seven actual CTests and independent complete-image/
+function replay pass.655hashes and two external retirement scans verify.
+R834/R835CXX-platform/O3-recorder failures preserved;R836O3+ASan/UBSan/LSan
+passes. Saved client is ready for full GPU arrays/graphs/loaded images and
+balanced four-depth score+mark timing;no speed claim or model default change.
+[Actual result and remaining checklist](INDEXER-WORD-CLIENT-LINK-R837.md).
+
 ## 2026-11-06 — R833 common scorer/two-mark qualifier host wiring passes
 
 Four actual CPU binaries normal+ASan/UBSan/LSan1,14commands,source-bound

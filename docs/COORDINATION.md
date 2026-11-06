@@ -18368,3 +18368,23 @@ No .157 scope/stage/FD/GPU command is created. Local GPU-masked source compositi
 ## 2026-11-06 — R833 local CPU qualifier only;R830 predecessor unchanged
 
 Source-bound C17/host launch and graph-checker qualification completed locally with device visibility masked and98C guard;actual peak69.25C. No new .157 stage/admission/GPU/model request,FD/lease/waiter/reservation or future grant. Actual latest release remains failed-but-externally-retired R830 strong`b3ebc9d4178d9e091aa346ed7351274b212bca09702c0fa866e49619ab1cec9c`,release`7d47fc49ee26036d807fd30f727e4eb7f46ec1b9e8c684d6c929e3cf0d70fd79`. A later masked ROCm client link requires fresh pinned predecessor/live gates;no numerical objects need rebuilding.
+
+## 2026-11-06 — Frozen R834 exact-object indexer qualifier link
+
+Plan`687f06058af2e3d2def8eae0a7f1c26f760a65d7dd4fa2cb9c26ad97f0e276d2`,label`lie-indexer-word-client-link-20261106-r834`:fresh R830 failed-but-independently-retired release/strong/all109hashes,boot,registry,KFD,model-stat,SDK,resources and thermal checks pass;runtime repeats them before stage. Exactly three existing numerical objects are imported,zero numerical recompilation;one complete-array host client and seven focused actual CPU CTests,full linked images/reached-function and22compile-record gate. CPU100C,build2700s/review600s/whole3600s. GPU remains masked;no model/GPU forward,payload hash/conversion,install,tuning,cleanup,normal default change or future grant. Owner-waived leases=[]/ports=[] remain;no waived check claimed. This frozen notice is not admission.
+
+## 2026-11-07 — R834 host platform build failure;external retirement verified
+
+R834 exits1 before linking/CTest:the CXX HIP ABI adapter lacked `__HIP_PLATFORM_AMD__=1`;the source-bound CPU fixtures did not exercise actual ROCm headers. The generated HIP host fixture compiled;all three numerical objects were imported unchanged. No GPU/model forward. All610artifact hashes and two independent external scans verify;strong`a857981b3616b5c23e01e95a9491dc32bbb4cbe355b9bdf6200182175ed8636d`,release`bc2068e0316b5ecf0558a5f7c4e3dd727fdf22f05d89f88f47b99c53b2a46831`at`2026-11-06T22:59:56.809938+00:00`. Workload failure is preserved;original keeper/groups/KFD are absent. The corrected CXX-only build definition requires a fresh pinned link scope. R757 unchanged,no speed claim,owner-waived leases/ports,no future grant.
+
+## 2026-11-07 — Frozen R835 CXX platform completion link
+
+Plan`eaaa161115937a94bfbe37f4b1161154242fcb52aadbd0141b540cacf59fbc23`,label`lie-indexer-word-client-link-20261107-r835`:only CXX AMD-platform build definition differs from R834;all numerical objects and qualifier/oracle bodies remain unchanged. Fresh R834 failed-but-retired strong/release/all610hashes,external scans,boot/registry/KFD/model-stat/SDK/resources/thermal gates pass and repeat before stage. GPU masked,seven CPU CTests,full embedded image/function audit,zero numerical recompilation. CPU100C/build2700s/review600s/whole3600s;owner-waived leases=[]/ports=[]. No model/GPU forward,install,tuning,cleanup/default change or future grant. Notice is not admission.
+
+## 2026-11-07 — Frozen R837 exact-object link with O3-qualified recorder
+
+Plan`49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc`,label`lie-indexer-word-client-link-20261107-r837`:R835 failed compilation is preserved and all615hashes/external retirement verified. R836 actually passes four CPU binaries atO3 and ASan/UBSan/LSan1. Only recorder ABI capacity and CXX AMD build definition change;actual decoder/owner/scorer/marks/oracle unchanged. Fresh boot/registry/KFD/model-stat/SDK/resources/thermal gates pass and repeat before stage. Reuse all numerical objects;one masked host client,seven actual CTests,full linked image/function audit. CPU100C,build2700s/review600s/whole3600s;owner-waived leases=[]/ports=[]. No GPU/model forward,install/tuning/cleanup/default change/future grant. Notice is not admission.
+
+## 2026-11-07 — R837 masked link fully closed;next GPU scope is separate
+
+Build/independent review/driver/collection exit0;seven actual CPU CTests,three unchanged numerical objects and exact complete images verify.655hashes,boot/model-stat/receipt consistency and two independent owned PID/group/KFD retirement scans pass. Strong`a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193`;release`5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc`at`2026-11-06T23:06:38.624912+00:00`. Sampled CPU58.625C<100C. No GPU/model forward,active job,FD/lease/waiter/reservation or future grant. Owner-waived leases=[]/ports=[]remain. A new original-array GPU operator scope must pin R837 and repeat live gates;it needs no numerical/host rebuild.

@@ -39456,3 +39456,11 @@ window or throughput measurement;R801/R803actual gates remain pending release.
 ## 2026-11-06 — R833 indexer word complete qualifier wiring
 
 Private common-scorer/two-mark launch routing and full graph binding now pass actual C17/source-bound normal and ASan/UBSan/LSan fixtures. Four CPU binaries/14commands;1109graph mutations per mode and577reviewer transcript mutations refused. Reversible full-array GPU source and exact imported-object ROCm link/7CTest recipe prepared. No numerical rebuild,GPU array/timing result,model change or performance gain claimed. R757 remains selected;MTPoptimization paused. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-LAUNCH-AND-GRAPH-R833.md`.
+
+## 2026-11-07 — R834 host platform build failure;external retirement verified
+
+R834 exits1 before linking/CTest:the CXX HIP ABI adapter lacked `__HIP_PLATFORM_AMD__=1`;the source-bound CPU fixtures did not exercise actual ROCm headers. The generated HIP host fixture compiled;all three numerical objects were imported unchanged. No GPU/model forward. All610artifact hashes and two independent external scans verify;strong`a857981b3616b5c23e01e95a9491dc32bbb4cbe355b9bdf6200182175ed8636d`,release`bc2068e0316b5ecf0558a5f7c4e3dd727fdf22f05d89f88f47b99c53b2a46831`at`2026-11-06T22:59:56.809938+00:00`. Workload failure is preserved;original keeper/groups/KFD are absent. The corrected CXX-only build definition requires a fresh pinned link scope. R757 unchanged,no speed claim,owner-waived leases/ports,no future grant.
+
+## 2026-11-07 — R837 actual indexer client link and focused CTests complete
+
+Complete-array common-scorer/two-mark client actually links onROCm;seven actual CTests,22host/fixture/test compilation records and independent three complete image/function identities pass. Zero numerical recompilation. All655hashes and two independent external retirement scans pass. Saved client560280B,SHA`c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479`. GPU arrays/graphs/loaded-image and8K/32K/128K/256Kcomplete-operator timing are still pending;no new PP/AR gain/default change. R757 retained,MTPpaused. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-CLIENT-LINK-R837.md`.

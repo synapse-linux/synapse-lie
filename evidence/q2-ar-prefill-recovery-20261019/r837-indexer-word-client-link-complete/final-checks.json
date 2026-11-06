@@ -1,0 +1,86 @@
+{
+  "passed": true,
+  "label": "lie-indexer-word-client-link-20261107-r837",
+  "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc",
+  "strong_sha256": "a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193",
+  "release_sha256": "5376a2ed2de87e5f109383635987b791ec49b63afa497c4f4f5b257b142874fc",
+  "released_at": "2026-11-06T23:06:38.624912+00:00",
+  "artifact_hashes_verified": 655,
+  "actual_CTests": 7,
+  "actual_compile_units": 22,
+  "new_numerical_compilations": 0,
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "expected_image_bytes": 101728,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj",
+      "function_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+      "function_bytes": 6328
+    },
+    "candidate": {
+      "expected_image_sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+      "expected_image_bytes": 57704,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/linked-images/co02.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip12indexer_word21IndexerWordMarkKernelEPjPKfPKjjjjjj",
+      "function_sha256": "fa94f3c6c5f8303651666ac1d7b5e531600748b35a92e946f3b161b0812d2c9f",
+      "function_bytes": 6584
+    },
+    "carry": {
+      "expected_image_sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "expected_image_bytes": 200800,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/workspace/build/linked-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN12_GLOBAL__N_128IndexerQueryFloatCarry4ScoreEPKfPK6__halfPfjPKjjjjj",
+      "function_sha256": "56f9347baaaa62fd3f2236d27edf74fa0d62b9b0155bc2f81366726787a161cf",
+      "function_bytes": 14980
+    }
+  },
+  "binary": {
+    "path": "build/client/lie-indexer-word-qualify",
+    "sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+    "bytes": 560280,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "indexer-word-mark",
+      "arms": [
+        "selected-four-native-mark",
+        "selected-four-word-mark"
+      ],
+      "contexts": [
+        8192,
+        32768,
+        131072,
+        262144
+      ],
+      "numeric_cases": 24,
+      "queries": "F32",
+      "pooled_keys": "F16",
+      "scores": "F32",
+      "same_scorer": true,
+      "distinct_marks": true,
+      "performance_assessed": false
+    }
+  },
+  "observed_peak_c": {
+    "amdgpu/temp1_input": 37.0,
+    "k10temp/temp1_input": 58.625
+  },
+  "external_retirement_passed": true,
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "normal_selected": "R757",
+  "keeper": null,
+  "server": null,
+  "active_commands": [],
+  "owned_GPU_work_remaining": false,
+  "future_grant": false
+}

@@ -39,7 +39,7 @@ def run(root, output):
     for mode in ('normal', 'sanitized'):
         common = ['-UNDEBUG', '-Wall', '-Wextra', '-Werror', '-g', '-fno-fast-math',
                   '-ffp-contract=off', '-I'+str(root/'include'), '-I'+str(here)]
-        flags = ['-O2'] if mode == 'normal' else ['-O1', '-fsanitize=address,undefined',
+        flags = ['-O3'] if mode == 'normal' else ['-O1', '-fsanitize=address,undefined',
                   '-fno-omit-frame-pointer', '-fno-pie']
         objects = []
         for source in (here/'indexer-word-launch.c', root/'src/models/qwen_indexer_pair.c',

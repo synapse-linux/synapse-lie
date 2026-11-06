@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "original_source_sha256": "2f73c2dd77b6b995ff35a0ac0c70f08fa84f04d054d3d58e27ae131b22ed89cb",
+  "selected_scorer_source_sha256": "b95d91d3f055de1000d4bd05ca9c57fce4d27d56873173a39785b056aec0b767",
+  "original_entry_sha256": "e9fde4c5e2263674c39ebee224f61b335bf9ca7a9ad1ad34d2dd519e3b321011",
+  "word_source_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89",
+  "word_entry_sha256": "631eda39c7ebc7502f744b422abca195dcd38047ccafa7993ca1a916951bb333",
+  "generated_host_probe_sha256": "b45a8425881bb56ec91e1e687fc2e0154975b3c94d01bd91fb9dae46cd39f96b",
+  "original_entry_body_changed": false,
+  "word_entry_body_changed": false,
+  "HIP_compiled": false,
+  "numerical_kernels_executed": false,
+  "GPU_used": false
+}

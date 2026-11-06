@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"indexer-word-mark","arms":["selected-four-native-mark","selected-four-word-mark"],"contexts":[8192,32768,131072,262144],"numeric_cases":24,"queries":"F32","pooled_keys":"F16","scores":"F32","same_scorer":true,"distinct_marks":true,"performance_assessed":false}

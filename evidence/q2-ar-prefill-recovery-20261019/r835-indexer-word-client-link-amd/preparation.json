@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "files": 560,
+  "bytes": 2900456,
+  "archive_sha256": "717d3329aa3fea3762142b5b5ba664af4b51298872b9965e49a681cd9b65f5cf",
+  "manifest_sha256": "889ed2d8daf59686bc248c8b94bcd6f52af8e118098784f22edf51499516e12d",
+  "exact_lifecycle_helpers": 18,
+  "native_control_recompiled": false,
+  "numerical_objects_recompiled": false,
+  "GPU_used": false,
+  "remote_stage": false,
+  "future_grant": false
+}

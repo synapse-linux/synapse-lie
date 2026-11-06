@@ -46,11 +46,15 @@ extern "C" hipError_t __real_hipLaunchKernel(const void* p,dim3,dim3,void**,std:
 
 template<class... A>static void enqueue(const void*function,dim3 grid,dim3 block,
         std::size_t shared,hipStream_t stream,A... values){
-    std::array<void*,sizeof...(A)> args={static_cast<void*>(&values)...};
+    static_assert(sizeof...(A)==8||sizeof...(A)==9);
+    // The recorder exposes the largest ABI capacity with a null sentinel.
+    // This keeps the deliberate wrong-role branch bounded even after GCC O3
+    // cross-inlines both ABI decoders;the actual arity still comes from role.
+    std::array<void*,9> args={static_cast<void*>(&values)...};
     std::array<std::size_t,sizeof...(A)> sizes={sizeof(A)...};
     const unsigned role=tag(function);
     if(injected.role==role)switch(injected.kind){
-        case 1:assert(injected.arg<args.size()&&injected.byte<sizes[injected.arg]);
+        case 1:assert(injected.arg<sizes.size()&&injected.byte<sizes[injected.arg]);
             static_cast<unsigned char*>(args[injected.arg])[injected.byte]^=1;break;
         case 2:args[injected.arg]=nullptr;break;
         case 3:++grid.x;break;

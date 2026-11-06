@@ -40,6 +40,8 @@ set_target_properties(lie-indexer-word-qualify PROPERTIES
   CXX_STANDARD 20 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO
   HIP_STANDARD 20 HIP_STANDARD_REQUIRED YES HIP_EXTENSIONS NO)
 target_compile_options(lie-indexer-word-qualify PRIVATE -fno-fast-math -ffp-contract=off)
+target_compile_definitions(lie-indexer-word-qualify PRIVATE
+  "$<$<COMPILE_LANGUAGE:CXX>:__HIP_PLATFORM_AMD__=1>")
 target_link_options(lie-indexer-word-qualify PRIVATE -no-pie "LINKER:--wrap=hipLaunchKernel")
 target_link_libraries(lie-indexer-word-qualify PRIVATE ZLIB::ZLIB "${HSA}")
 include(CTest)

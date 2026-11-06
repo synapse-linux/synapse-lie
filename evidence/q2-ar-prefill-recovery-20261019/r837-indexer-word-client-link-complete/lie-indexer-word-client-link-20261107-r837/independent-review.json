@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "exact_imported_numerical_objects": true,
+  "actual_CTests": 7,
+  "actual_compile_units": 22,
+  "new_numerical_compilations": 0,
+  "full_images_and_reached_functions_verified": true,
+  "independently_replayed_images": {
+    "parent": {
+      "expected_image_sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8",
+      "expected_image_bytes": 101728,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/independent-linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj",
+      "function_sha256": "79d433f6b1c791d19d8693cdcf86c89430fa2e058d237acb5c06e7719f62107d",
+      "function_bytes": 6328
+    },
+    "candidate": {
+      "expected_image_sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3",
+      "expected_image_bytes": 57704,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/independent-linked-images/co02.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip12indexer_word21IndexerWordMarkKernelEPjPKfPKjjjjjj",
+      "function_sha256": "fa94f3c6c5f8303651666ac1d7b5e531600748b35a92e946f3b161b0812d2c9f",
+      "function_bytes": 6584
+    },
+    "carry": {
+      "expected_image_sha256": "77dbf1c1128ca7d2e3dbeb0364bb57e7c602bee628172c504c8e427e324a6527",
+      "expected_image_bytes": 200800,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-client-link-20261107-r837/independent-linked-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN12_GLOBAL__N_128IndexerQueryFloatCarry4ScoreEPKfPK6__halfPfjPKjjjjj",
+      "function_sha256": "56f9347baaaa62fd3f2236d27edf74fa0d62b9b0155bc2f81366726787a161cf",
+      "function_bytes": 14980
+    }
+  },
+  "binary_sha256": "c4d66cd52e4dbcb33cdec0bda498d7ad64872c32789d42e20149f4b3f679e479",
+  "GPU_used": false,
+  "model_inference": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "plan_sha256": "49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc"
+}
