@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R800 bounded Q8 build capsule verified locally
+
+Final 78-file capsule passes actual unpack/readback, five CPU driver methods and
+nine altered-input refusals. Four real host C++ objects and two C17 objects
+compile; ten native C17 imports resolve. Instrumented objects are not sanitizer
+runtime execution. Driver prepares two private numerical compiles and native/CU
+link, excluding the WGP sentinel. No actual CMake/HIP/link/device/timing result;
+no selected-control rebuild or promotion. Initial mistaken host-ELF scan exit1
+is preserved and corrected; no weakening of the device parser. Peak77.5C<98C.
+[Package, actual checks and next gates](Q8-GENERIC-CU-BUILD-PREPARATION-R800.md).
+
+Mini remains live at11:38:09UTC,runner8:7/19terminal tasks,4passes.
+Cobol-modernization reward0/no exception;regex-log active. No restart or overlap.
+
 ## 2026-11-06 — R799 extraction-neutrality audit prepared
 
 Four CPU programs and the source-composition check pass. Native function and

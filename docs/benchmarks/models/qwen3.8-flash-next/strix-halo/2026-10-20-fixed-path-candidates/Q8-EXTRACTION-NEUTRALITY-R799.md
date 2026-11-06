@@ -84,7 +84,7 @@ execution is claimed for this block.
 - [x] Implement byte-level function/descriptor/metadata and object-image audit.
 - [x] Check the actual retained native image/object and invalid descriptor entries.
 - [x] Require the audited native/CU object identities in the component link recipe.
-- [ ] Package the complete bounded build inputs and driver against this source.
+- [x] Package the complete bounded build inputs and driver: [R800](Q8-GENERIC-CU-BUILD-PREPARATION-R800.md).
 - [ ] Actually configure/build both private HIP objects with the pinned compiler.
 - [ ] Prove actual WGP extraction neutrality and inspect the generated native/CU link.
 - [ ] Qualify complete eager/graph arrays and loaded images with the R795/R796 reader.

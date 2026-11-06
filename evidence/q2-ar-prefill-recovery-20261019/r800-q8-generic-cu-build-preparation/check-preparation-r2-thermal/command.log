@@ -1,0 +1,16 @@
+{"label": "actual-capsule-input-check", "actual_exit_code": 0}
+{"label": "driver-contract-controls", "actual_exit_code": 0}
+{"label": "compile-host-normal-0", "actual_exit_code": 0}
+{"label": "host-ELF-normal-0", "actual_exit_code": 0}
+{"label": "compile-host-normal-1", "actual_exit_code": 0}
+{"label": "host-ELF-normal-1", "actual_exit_code": 0}
+{"label": "compile-host-sanitized-0", "actual_exit_code": 0}
+{"label": "host-ELF-sanitized-0", "actual_exit_code": 0}
+{"label": "compile-host-sanitized-1", "actual_exit_code": 0}
+{"label": "host-ELF-sanitized-1", "actual_exit_code": 0}
+{"label": "compile-C17-qwen_vector", "actual_exit_code": 0}
+{"label": "defined-C17-qwen_vector", "actual_exit_code": 0}
+{"label": "compile-C17-qwen_q8_planar", "actual_exit_code": 0}
+{"label": "defined-C17-qwen_q8_planar", "actual_exit_code": 0}
+{"label": "undefined-retained-native", "actual_exit_code": 0}
+{"passed": true, "archive_sha256": "cdbb31abadb2673eaa764eddf45dc81c62a078c9f0f65465a46cbb06e7fe86cc", "actual_archive_readback": true, "source_and_retained_input_files": 78, "source_and_retained_input_bytes": 3337961, "actual_driver_CPU_test_methods": 5, "actual_capsule_mutants_refused": 9, "actual_C17_objects": 2, "all_native_C17_imports_resolved": true, "existing_safe_unpack_source_sha256": "ee84913f5d19da7578243c167c6741324f911928d0f359d9c6f403589cad952e", "SDK_header_manifest_sha256": "e41ff3dfde74e30ffc55c88c037d300a30145091dadce9667ae3bdcc956faeec", "SDK_headers_unchanged": true, "temporary_host_objects_removed": true, "actual_CMake_or_CTest_execution": false, "actual_HIP_compilation": false, "actual_HIP_link": false, "actual_sanitizer_execution": false, "actual_GPU_arrays_or_timing": false, "remote_stage_or_build": false, "model_inference": false, "future_grant": false}

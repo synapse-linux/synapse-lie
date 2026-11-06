@@ -51,6 +51,8 @@ target_compile_options(q8_generic_cu PRIVATE -mcumode)
 target_compile_options(q8_generic_wgp PRIVATE -mno-cumode)
 target_compile_definitions(q8_generic_wgp PRIVATE LIE_GENERIC_Q8_EXPECT_CUMODE=0)
 enable_testing()
+add_test(NAME q8-generic-cu-build-driver COMMAND "${Python3_EXECUTABLE}" -B
+  "${LIE_ROOT}/tools/qualification/test-q8-generic-cu-build.py")
 add_test(NAME amdgpu-function-descriptor-reader COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-amdgpu-function-isa.py")
 add_test(NAME q8-generic-cu-image-contracts COMMAND "${Python3_EXECUTABLE}" -B

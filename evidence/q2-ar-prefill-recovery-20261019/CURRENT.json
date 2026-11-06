@@ -52,7 +52,7 @@
   },
   "latest_remote_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-07",
+    "state": "RUNNER-08",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -80,20 +80,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T11:00:51.570951+00:00",
+    "observed_at": "2026-11-06T11:38:09.540976+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 6,
-    "active_task": "cobol-modernization",
+    "tasks_completed": 7,
+    "active_task": "regex-log",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T113809558333Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -147,7 +147,7 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 6,
+    "current_original_task_receipts": 7,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "executor_failed": 9,
@@ -155,21 +155,21 @@
     },
     "tasks_passed": 4,
     "task_exceptions": 2,
-    "task_quality_assessed": 6,
+    "task_quality_assessed": 7,
     "active_commands": [
       {
-        "name": "runner-07",
+        "name": "runner-08",
         "live_identity": {
-          "pid": 542711,
+          "pid": 587331,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136391429
+          "start_ticks": 136558757
         },
-        "started_at": "2026-11-06T10:59:04.464924+00:00"
+        "started_at": "2026-11-06T11:26:57.743491+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T113809.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -228,8 +228,19 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 157.975136
+      },
+      {
+        "task": "cobol-modernization",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 1668.238132
       }
-    ]
+    ],
+    "tasks_reward_zero_without_exception": 1
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3383,7 +3394,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Package the complete bounded generic Q8 build/component inputs and driver using R797 native command custody, R798 metadata-safe capture and R799 WGP extraction sentinel audit. Do not stage/build/run anything else on .157 while original Mini R792 is active. After its terminal collection/review/strong closure/release/external check, freeze a fresh build scope; qualify actual WGP neutrality, native/CU import/link, complete arrays/graphs/loaded images and matched operator timing before any model comparison or promotion.",
+  "next_action": "Prepare/reuse the existing owned masked-build coordinator for the final R800 package (db334769a75a8a2e2d75f0b32e1174cf7d056ed37c5eee3d230cd79f353aeed2); do not stage or build on .157 until original Mini R792 terminates and collection/review/strong closure/release/external checks pass. Then freeze a fresh predecessor-bound build window and execute actual private CU/WGP compilation, 16 named host CTests, WGP neutrality/native-CU link/image audit. A separate fresh operator scope must verify complete arrays/graphs/loaded images and matched timing before model qualification or promotion.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3843,7 +3854,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R799 prepares a genuine extraction-neutrality discriminator for the generic Q8 CU candidate: unchanged selected native object plus private WGP sentinel/CU source recipe, full descriptor/function/metadata/object-image audit and object-bound component link prerequisite. Four actual CPU programs and source composition pass; 24 metadata/112 descriptor byte/8 actual entry mutants refused. First missing-argument exit2 retained. No actual new HIP compile, WGP neutrality, device/link/loaded-image/timing result or model promotion. Original Mini R792 alone owns .157: keeper/server/runner07 live11:13:18UTC,6/19terminal tasks,4passes,cobol-modernization active,thinkingOFF/MTPON.",
+  "current_work": "R800 completes the bounded generic Q8 build capsule/driver locally: final 78 files / 662535-byte archive actually unpacked and hash-checked; five CPU driver methods, nine actual capsule mutants, four host C++ objects and two C17 objects pass; all ten native lie_ imports resolve. Normal/instrumented objects were not executed. C++ client/wrapper remain host-only; two private numerical HIP compiles planned, selected native object unchanged. Actual CMake/Ninja/HIP/link/device/timing/promotion remains open. Initial false host ELF-magic scan exit1 preserved and corrected. Original Mini R792 alone owns .157: keeper/server/runner08 live11:38:09UTC,7/19terminal,4passes; cobol reward0/no exception,regex-log active,thinkingOFF/MTPON.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -5768,7 +5779,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: Mini read-only poll yielded five new original task receipts and changed the authoritative run status to six terminal tasks / four passes.",
+  "previous_goal_turn_classification": "progress: R799 implemented and CPU-tested function/descriptor/metadata/object-image extraction-neutrality gates and paired compiler-mode source recipes.",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -12463,7 +12474,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T11:17:16.221869+00:00",
+  "updated_at": "2026-11-06T11:41:46.671457+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12592,7 +12603,7 @@
   },
   "active_runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-07",
+    "state": "RUNNER-08",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -12620,20 +12631,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T11:00:51.570951+00:00",
+    "observed_at": "2026-11-06T11:38:09.540976+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 6,
-    "active_task": "cobol-modernization",
+    "tasks_completed": 7,
+    "active_task": "regex-log",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T113809558333Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -12687,7 +12698,7 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 6,
+    "current_original_task_receipts": 7,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "executor_failed": 9,
@@ -12695,21 +12706,21 @@
     },
     "tasks_passed": 4,
     "task_exceptions": 2,
-    "task_quality_assessed": 6,
+    "task_quality_assessed": 7,
     "active_commands": [
       {
-        "name": "runner-07",
+        "name": "runner-08",
         "live_identity": {
-          "pid": 542711,
+          "pid": 587331,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136391429
+          "start_ticks": 136558757
         },
-        "started_at": "2026-11-06T10:59:04.464924+00:00"
+        "started_at": "2026-11-06T11:26:57.743491+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T113809.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -12768,8 +12779,19 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 157.975136
+      },
+      {
+        "task": "cobol-modernization",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 1668.238132
       }
-    ]
+    ],
+    "tasks_reward_zero_without_exception": 1
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -15220,7 +15242,7 @@
   },
   "active_gpu_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-07",
+    "state": "RUNNER-08",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -15248,20 +15270,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T11:13:18.104290+00:00",
+    "observed_at": "2026-11-06T11:38:09.540976+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 6,
-    "active_task": "cobol-modernization",
+    "tasks_completed": 7,
+    "active_task": "regex-log",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T111318122692Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T113809558333Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -15328,7 +15350,7 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 6,
+    "current_original_task_receipts": 7,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "executor_failed": 9,
@@ -15336,7 +15358,7 @@
     },
     "tasks_passed": 4,
     "task_exceptions": 2,
-    "task_quality_assessed": 6,
+    "task_quality_assessed": 7,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -15359,18 +15381,18 @@
     },
     "active_commands": [
       {
-        "name": "runner-07",
+        "name": "runner-08",
         "live_identity": {
-          "pid": 542711,
+          "pid": 587331,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136391429
+          "start_ticks": 136558757
         },
-        "started_at": "2026-11-06T10:59:04.464924+00:00"
+        "started_at": "2026-11-06T11:26:57.743491+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T113809.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -15429,8 +15451,19 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 157.975136
+      },
+      {
+        "task": "cobol-modernization",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 1668.238132
       }
-    ]
+    ],
+    "tasks_reward_zero_without_exception": 1
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23436,7 +23469,7 @@
   },
   "runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-07",
+    "state": "RUNNER-08",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -23464,20 +23497,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T11:13:18.104290+00:00",
+    "observed_at": "2026-11-06T11:38:09.540976+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 6,
-    "active_task": "cobol-modernization",
+    "tasks_completed": 7,
+    "active_task": "regex-log",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T111318122692Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T113809558333Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23544,7 +23577,7 @@
         "final_quality_verdict_not_inferred": true
       }
     },
-    "current_original_task_receipts": 6,
+    "current_original_task_receipts": 7,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "executor_failed": 9,
@@ -23552,7 +23585,7 @@
     },
     "tasks_passed": 4,
     "task_exceptions": 2,
-    "task_quality_assessed": 6,
+    "task_quality_assessed": 7,
     "first_original_task_terminal": {
       "task": "break-filter-js-from-html",
       "reward": {
@@ -23575,18 +23608,18 @@
     },
     "active_commands": [
       {
-        "name": "runner-07",
+        "name": "runner-08",
         "live_identity": {
-          "pid": 542711,
+          "pid": 587331,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136391429
+          "start_ticks": 136558757
         },
-        "started_at": "2026-11-06T10:59:04.464924+00:00"
+        "started_at": "2026-11-06T11:26:57.743491+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T113809.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -23645,8 +23678,19 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 157.975136
+      },
+      {
+        "task": "cobol-modernization",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 1668.238132
       }
-    ]
+    ],
+    "tasks_reward_zero_without_exception": 1
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -39067,7 +39111,7 @@
   },
   "terminal_mini_r792": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-07",
+    "state": "RUNNER-08",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -39095,20 +39139,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T11:00:51.570951+00:00",
+    "observed_at": "2026-11-06T11:38:09.540976+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 6,
-    "active_task": "cobol-modernization",
+    "tasks_completed": 7,
+    "active_task": "regex-log",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T110051577739Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T113809558333Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -39162,7 +39206,7 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 6,
+    "current_original_task_receipts": 7,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "executor_failed": 9,
@@ -39170,21 +39214,21 @@
     },
     "tasks_passed": 4,
     "task_exceptions": 2,
-    "task_quality_assessed": 6,
+    "task_quality_assessed": 7,
     "active_commands": [
       {
-        "name": "runner-07",
+        "name": "runner-08",
         "live_identity": {
-          "pid": 542711,
+          "pid": 587331,
           "state": "S",
           "parent": 292957,
           "group": 292957,
-          "start_ticks": 136391429
+          "start_ticks": 136558757
         },
-        "started_at": "2026-11-06T10:59:04.464924+00:00"
+        "started_at": "2026-11-06T11:26:57.743491+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T110051.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T113809.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -39243,8 +39287,19 @@
         "exception_type": null,
         "exception_message": null,
         "original_trial_wall_seconds": 157.975136
+      },
+      {
+        "task": "cobol-modernization",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "exception_type": null,
+        "exception_message": null,
+        "original_trial_wall_seconds": 1668.238132
       }
-    ]
+    ],
+    "tasks_reward_zero_without_exception": 1
   },
   "r789_mtp_view_build_failure": {
     "state": "FAILED_FIXTURE_LINK_RETAINED",
@@ -39420,11 +39475,30 @@
     "planned_private_numerical_compilations": 2,
     "selected_native_recompiled": false,
     "remaining": [
-      "Package bounded build inputs and driver",
       "Actual pinned-compiler HIP compile of private WGP sentinel and CU candidate",
       "Actual extraction-neutrality audit and generated native/CU link verification",
       "Complete eager/graph arrays and loaded-image review",
       "Matched operator timing and subsequent model qualification"
-    ]
+    ],
+    "bounded_build_package_completed_by": "R800"
+  },
+  "r800_q8_build_preparation": {
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation",
+    "qualification_path": "evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/final-preparation-qualification.json",
+    "qualification_sha256": "f9a2ec94b9c5ce15ad617d85bcf20c8a5e44f093fa3c781b5c4bcebbbb8f743a",
+    "local_preparation_verified": true,
+    "final_package_path": "evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/package-r2/workspace.tar.gz",
+    "final_package_sha256": "db334769a75a8a2e2d75f0b32e1174cf7d056ed37c5eee3d230cd79f353aeed2",
+    "final_package_bytes": 662535,
+    "host_CXX_object_compilations": 4,
+    "C17_object_compilations": 2,
+    "sanitizer_runtime_executed": false,
+    "actual_HIP_compilation": false,
+    "actual_HIP_link": false,
+    "actual_CMake_or_CTest_execution": false,
+    "actual_GPU_qualification": false,
+    "performance_gain_claimed": false,
+    "current_block": "source/input/driver preparation complete; actual owned build admission and execution pending original Mini closure",
+    "future_grant": false
   }
 }

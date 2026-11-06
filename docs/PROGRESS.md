@@ -38989,3 +38989,20 @@ Actual CMake/Ninja/HIP, linked/loaded images, numerical arrays and timing remain
 Original Mini R792 alone owns .157; keeper/server/runner7 live11:13:18UTC,
 6/19terminal tasks,4passes,cobol-modernization active. No overlap or restart.
 [Source, evidence and remaining work](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-EXTRACTION-NEUTRALITY-R799.md).
+
+## 2026-11-06 — R800 generic Q8 build inputs and driver complete locally
+
+Final78-file/662535-byte capsule actually unpacked and hash-checked. Five CPU
+driver methods and nine capsule mutants pass. Four host C++20 objects compile
+(normal/instrumented;not executed),plus two C17 objects resolving all ten
+native lie_ imports. Component source recipe now compiles only two C17/two host
+C++ files with explicit HIP/HSA libraries;two private numerical HIP compiles
+remain planned. Driver binds actual compile/Ninja/link/image results and named
+16CTest coverage before any runtime qualification. Actual CMake/HIP/link/device
+arrays/timing remain open;selected control is not rebuilt or promoted.
+
+Initial false ELF-magic scan failure and corrected header/section check retained.
+Final Python-only package revision reuses unchanged host proofs;peak77.5C<98C.
+No remote stage/build. Mini R792still sole .157owner,keeper/server/runner8live
+11:38:09UTC:7/19receipts,4passes,cobol reward0/no exception,regex-log active.
+[Package, checks and pending actual build](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-PREPARATION-R800.md).

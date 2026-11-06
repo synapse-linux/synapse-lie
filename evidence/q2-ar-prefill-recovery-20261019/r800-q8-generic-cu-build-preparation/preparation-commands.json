@@ -1,0 +1,94 @@
+[
+  {
+    "label": "actual-capsule-input-check",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/tmp/q8-export-CPU-r27ryg6l/workspace/tools/qualification/q8-generic-cu-build.py",
+      "--root",
+      "/tmp/q8-export-CPU-r27ryg6l/workspace",
+      "--check-inputs"
+    ],
+    "actual_exit_code": 0,
+    "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/actual-capsule-input-check.stdout",
+    "stderr_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/actual-capsule-input-check.stderr",
+    "stdout_sha256": "352bf0f917ce52308d5813ca237ee9235d00e1cd52ff98856ed00ef6f4b1c544",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "driver-contract-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-generic-cu-build.py",
+      "/tmp/q8-export-CPU-r27ryg6l/workspace"
+    ],
+    "actual_exit_code": 0,
+    "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/driver-contract-controls.stdout",
+    "stderr_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/driver-contract-controls.stderr",
+    "stdout_sha256": "82a093825c0bd47e6249b27f59471e483144d8ba1660b05136d63795a58082e9",
+    "stderr_sha256": "9beca3b8e647473beb0f1f9034527f484a3e80ab41085cbc70c6e54c0cd17a35"
+  },
+  {
+    "label": "compile-host-normal-0",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DLIE_CAPTURE_FAILED_QUALIFICATION=1",
+      "-DLIE_GENERIC_Q8_CU_SYMBOL=\"_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj\"",
+      "-isystem",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+      "-Iinclude",
+      "-Itests/hip",
+      "-c",
+      "tools/qualification/q8-generic-cu-gpu.cpp",
+      "-o",
+      "/tmp/q8-host-objects-CPU-a_rrzspu/normal0.o"
+    ],
+    "actual_exit_code": 0,
+    "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/compile-host-normal-0.stdout",
+    "stderr_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/compile-host-normal-0.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "label": "compile-host-normal-1",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-pedantic-errors",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-D__HIP_PLATFORM_AMD__=1",
+      "-DLIE_CAPTURE_FAILED_QUALIFICATION=1",
+      "-DLIE_GENERIC_Q8_CU_SYMBOL=\"_ZN3lie8qwen_hip6vectorL25mul_mat_vec_q8_generic_cuILi1ELb0ELi1ELb0ELb0ELb1ELi1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPfjjjj\"",
+      "-isystem",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+      "-Iinclude",
+      "-Itests/hip",
+      "-c",
+      "tools/qualification/capture-loaded-main.cpp",
+      "-o",
+      "/tmp/q8-host-objects-CPU-a_rrzspu/normal1.o"
+    ],
+    "actual_exit_code": 0,
+    "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/compile-host-normal-1.stdout",
+    "stderr_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r800-q8-generic-cu-build-preparation/compile-host-normal-1.stderr",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

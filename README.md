@@ -3,6 +3,11 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R800 Q8 build capsule and driver](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-PREPARATION-R800.md):
+78 bounded inputs read back; driver controls and host C++/C17 compilation pass.
+Actual private HIP build, device arrays and timing remain pending; selected
+native control stays unchanged. No new GPU window starts alongside Mini.
+
 [R799 Q8 extraction-neutrality preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-EXTRACTION-NEUTRALITY-R799.md):
 the unchanged native object is control; a private WGP sentinel must match its
 code and hardware settings before the CU candidate can be measured. CPU audit
@@ -10,8 +15,9 @@ checks pass; actual private HIP compilation, device qualification and speed
 remain pending. The sentinel is excluded from the client link recipe.
 
 [Original Mini, thinking off and embedded MTP](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md):
-at 11:00:51 UTC, 6/19 tasks have terminal receipts: four passes, one agent
-timeout and one context-budget exception. Task 7 is active; final review and
+at 11:38:09 UTC, 7/19 tasks have terminal receipts: four passes, one agent
+timeout, one context-budget exception and one reward0 without exception.
+Task 8 is active; final review and
 release remain pending. The original harness and tasks are unchanged.
 
 [R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):
