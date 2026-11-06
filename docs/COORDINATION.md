@@ -17779,3 +17779,13 @@ control warmup has reached physical frontier116736, with owned KFD client
 PID274149/start132943638 and CPU79C. This bounded log-tail observation does
 not qualify the incomplete walk or publish partial throughput. Same frozen
 scope and automatic closure; no restart,new GPU window or future grant.
+
+
+R780 control-warmup model and independent case review exit0 at the saved
+01:39:02 UTC observation, elapsed864.726s. All128frontiers2K..256K and128full
+128-ID streams match the fixed reference; separate read-only inspection at
+01:40:09 UTC verifies command/selector, loaded target images and storage
+metadata. Same supervisor273945/start132901109, candidate-warmup owned KFD
+client274421/start133030158 now active. This is one completed predeclared
+warmup, not a measured ABBA result or final release. No restart/new window,
+waived-lock claim, normal selection/default change or future grant.

@@ -1,5 +1,13 @@
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
+R780 control process warmup is now complete: model and independent case
+review exit 0, 128 physical frontiers 2K–256K, and all 128 full 128-ID output
+streams agree with the fixed reference. Read-only inspection rechecks command
+geometry/selector, complete loaded target images and source storage metadata.
+Elapsed 864.726 seconds includes the entire predeclared warmup; no warmup rate
+is used as the ABBA result. Candidate warmup is active in the same supervisor.
+The four measured walks, final review/replay and release remain pending.
+
 R780 checkpoint: both 256K original-model profiles and their independent
 case reviews exit 0. All 128 chunks, 1,524 target calls per arm (372 early,
 1,152 late), unchanged other prefill/decode geometry, complete resident target

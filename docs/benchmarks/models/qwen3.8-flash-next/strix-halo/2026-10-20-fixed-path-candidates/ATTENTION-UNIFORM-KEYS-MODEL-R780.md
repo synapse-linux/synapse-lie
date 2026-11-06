@@ -36,6 +36,14 @@ diagnostic intervals include instrumentation; they establish neither an
 unprofiled PP/TG regression nor a hardware-resource cause. No negative sample
 is dropped and no selector is fitted to these profiles.
 
+At `2026-11-06T01:39:02.956308+00:00`, the complete control process warmup
+and independent case review also exit 0 (864.726 seconds). All 128 physical
+frontiers 2K–256K and all 128 full output streams of 128 IDs match the fixed
+reference. A read-only inspection at 01:40:09 UTC rechecks selector/command,
+loaded target images and source storage metadata. The candidate warmup is
+active under the same keeper. This closes one predeclared warmup, not a
+measured ABBA arm; no warmup rate is used as the comparison result.
+
 ## Tests executed and tests pending
 
 | Block | Executed evidence | Status |
@@ -47,7 +55,7 @@ is dropped and no selector is fitted to these profiles.
 | R779 separate post-release review | Reads the existing hash-bound `commands.json`; rechecks 820 artifacts, 105 retained linker inputs, archive members and all 40 GPU images in each client | Passed on the same saved artifacts; no rebuild or GPU execution |
 | R780 method controls | 53 scope, six streaming-stage, eight trace and 19 live-state defect refusals; saved full-256K walk/trace reader replay; 22 lifecycle helpers unchanged | Passed CPU checks, not new inference |
 | R780 publication preparation | Independent calculator reproduces all 128 historical contexts and 768 saved samples; 15 malformed inputs refused; all nine order-sign combinations; five premature collection/publication refusals and final-verifier guard | Passed CPU checks without reading active walk measurements |
-| R780 actual model | Two diagnostic profiles, two full process warmups and four complete ABBA walks | Started; final review and PP/TG pending |
+| R780 actual model | Two diagnostic profiles and the full control process warmup pass; all 128 control output streams match | Candidate warmup active; four ABBA walks and final PP/TG pending |
 
 [R777 timings, including losses and both orders](ATTENTION-UNIFORM-KEYS-R777.md)
 remain operator milliseconds, not model tok/s. Normal R757 remains selected;
@@ -110,6 +118,8 @@ Under `evidence/q2-ar-prefill-recovery-20261019/`:
   and `live-observation-1.json` retain the new scope and actual live identity.
 - `actual-model-launch-proof.json` and `closed-profile-costs.json` retain
   both completed model profiles and their complete signed interval ledger.
+- `closed-control-warmup-proof.json` retains the closed full-walk inspection;
+  final publication must reconcile its saved case hash against strong closure.
 - `publication-preparation-tests.json` records the closed-data calculator
   and premature-publication tests. These do not start inference or change
   the frozen workload/reviewer. Independent rate/order arithmetic is retained.

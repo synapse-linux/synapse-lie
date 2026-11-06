@@ -15,8 +15,10 @@
   unrelated geometry/decode counts and the profile output ID match.
 - [x] Closed-data publication preparation: all 128 historical contexts/768
   samples reproduced, 15 malformed inputs and premature publication refused.
+- [x] R780 complete control warmup: model/review exit 0, all 128 frontiers and
+  full 128-ID output streams agree with the fixed reference.
 - [ ] Finish R780 canonical original-model C1 AR/noMTP PP2048/chunk2048/TG128
-  full warmups and ABBA walks across all 128 frontiers 2K–256K.
+  candidate warmup and ABBA walks across all 128 frontiers 2K–256K.
 - [ ] Reconcile the verified early/late model dispatch with full output streams, PP/TG,
   saved review replay, strong closure/release and external retirement.
 - [ ] Decide normal delivery from the complete model evidence. R757 remains

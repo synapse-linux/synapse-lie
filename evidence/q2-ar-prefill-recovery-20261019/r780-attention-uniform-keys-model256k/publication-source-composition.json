@@ -39,7 +39,7 @@
       "source": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/verify-result.py",
       "source_sha256": "741c082c146b0a9d456cb359f82c1c70f2d30ff8bdb1a2dae31b406a7c5157c3",
       "candidate": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/verify-result.py",
-      "candidate_sha256": "8e0e2cfc31d48a81157226f57c060cc75b8443435feff74ea05f170b7dbec5bd"
+      "candidate_sha256": "3a19628b69fc9e68edc931c5cca3d84710fae1db77b2e7bb0a6981cc58151cad"
     },
     {
       "source": "evidence/q2-ar-prefill-recovery-20261019/r735-attention-chunk2048-model256k/check-final-verifier.py",

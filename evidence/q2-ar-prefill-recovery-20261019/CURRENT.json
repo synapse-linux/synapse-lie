@@ -65,7 +65,7 @@
       "supervisor_pid": 273945,
       "supervisor_start_ticks": 132901109
     },
-    "last_saved_observation": "2026-11-06T01:30:41.663174+00:00",
+    "last_saved_observation": "2026-11-06T01:39:02.956308+00:00",
     "owned_GPU_work_remaining": true,
     "future_grant": false
   },
@@ -37441,7 +37441,7 @@
     "actual_model_throughput_complete": false,
     "model_gate_passed": false,
     "normal_default_changed": false,
-    "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-6.json",
+    "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-11.json",
     "completed_cases": {
       "0-profile-control-262144-exit.json": {
         "actual_exit_code": 0,
@@ -37458,6 +37458,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 212.08603178500198
+      },
+      "2-control-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.7261265099514
       }
     },
     "observed_CPU_mC": [
@@ -37477,13 +37485,20 @@
     "instrumented_profile_is_model_throughput": false,
     "active_walk_progress": [
       {
-        "case": "control-warmup",
+        "case": "candidate-warmup",
         "warmup": true,
-        "last_completed_frontier_in_tail": 116736,
-        "bounded_tail_bytes_read": 3717,
+        "last_completed_frontier_in_tail": null,
+        "bounded_tail_bytes_read": 2414,
         "complete_case_review_passed": false
       }
     ],
-    "postprocessing_controls": "15 invalid rates, nine order-sign combinations, five premature publication refusals; independent integer arithmetic preserved"
+    "postprocessing_controls": "15 invalid rates, nine order-sign combinations, five premature publication refusals; independent integer arithmetic preserved",
+    "unprofiled_walks_closed": 1,
+    "predeclared_warmup_walks_closed": 1,
+    "measured_ABBA_walks_closed": 0,
+    "closed_control_warmup_proof": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-control-warmup-proof.json",
+    "closed_control_warmup_output_streams": 128,
+    "closed_control_warmup_output_IDs_per_stream": 128,
+    "closed_control_warmup_all_output_IDs_match": true
   }
 }

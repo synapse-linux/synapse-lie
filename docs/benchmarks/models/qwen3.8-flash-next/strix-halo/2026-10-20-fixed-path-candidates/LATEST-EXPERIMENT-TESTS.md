@@ -27,6 +27,11 @@ candidate's instrumented target sum is 0.957 seconds higher and other kernels
 and unprofiled ABBA remain pending. CPU-only publication controls pass without
 reading those active measurements. Instrumented intervals are not PP/TG.
 
+The complete control warmup now passes model and independent review exit 0:
+all 128 frontiers through 256K and all 128 full output streams match the fixed
+reference. Candidate warmup is active; the four measured ABBA walks and final
+throughput result remain pending. Warmup rates are excluded by the frozen plan.
+
 ## 2026-11-06 — R777: attention integer state actually GPU-tested
 
 R774normal/sanitized real C17/C++20 entry tests and R77610/10CTests pass.
