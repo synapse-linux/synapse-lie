@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R812 SSM HIP/static gates pass; actual GPU comparison remains
+
+Two private HIP objects,four actual CTests and independent full image/function/
+ABI/descriptor audit pass. Extraction control matches native;candidate code
+19936to10316bytes,VGPR211/LDS48KiB/no-spill retained,SGPR23to24. Static exp/rcp
+packets128to32do not mean less dynamic math. All734hashes and two external
+retirement scans pass. Complete qualifier source retains numerical/timing/
+graph helpers and passes four local checker methods;it still needs linking,
+actual full GPU outputs/FP64/graphs/loaded images and matched operator timing.
+[Results and explicit checklist](SSM-EPILOGUE-VECTOR-PREPARATION-R811.md).
+
 ## 2026-11-06 — SSM vector epilogue R811 prepared; no new GPU timing
 
 Selected native SSM image/ISA/source binding passes for the actual

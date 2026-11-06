@@ -1,10 +1,57 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM convolution vector-loop preparation — R811
 
-The next distinct candidate changes only the compiler unrolling policy of the
-four-vector convolution epilogue. Source composition and real host checks pass.
-**No HIP candidate has compiled or run, and no speed improvement is measured.**
+The candidate changes only the compiler unrolling policy of the four-vector
+convolution epilogue. R811 source/host checks and the subsequent R812 actual
+HIP build, four CTests and independent static audit pass. **GPU numerical
+execution and timing remain unexecuted; no speed improvement is measured.**
 The normal R757 build remains selected; AR and MTP are unchanged.
+
+## Actual GPU-masked HIP build — R812
+
+Both private objects compile with the pinned gfx1151 compiler. The imported
+selected native object is not recompiled. The unlinked exact-body sentinel
+matches its complete projection and boundary instruction bytes,full metadata
+apart from names,and descriptors apart from their validated entry relocations.
+The candidate retains the full ABI,numerical/execution descriptor controls,
+boundary function and zero scratch/spills. Independent review replays the
+complete actual images and agrees exactly with the build audit.
+
+| Projection resource | Selected native | Extraction sentinel | Candidate |
+| --- | ---: | ---: | ---: |
+| Function bytes | 19936 | 19936 | 10316 |
+| Instruction packets | 3551 | 3551 | 1719 |
+| Used VGPR / SGPR | 211 / 23 | 211 / 23 | 211 / 24 |
+| LDS bytes | 49152 | 49152 | 49152 |
+| Scratch / spills | 0 / 0 | 0 / 0 | 0 / 0 |
+| Static exp / reciprocal packets | 128 / 128 | 128 / 128 | 32 / 32 |
+| Static WMMA / CTA barriers | 64 / 2 | 64 / 2 | 64 / 2 |
+
+The smaller static exponential count represents a retained four-iteration
+loop,not fewer dynamic SiLU operations or reduced mathematical work. Hardware
+instruction-cache behavior and net performance have not been measured.
+
+Four actual CTests pass without skips:normal/sanitized complete C17/C++20
+enqueue,source composition,and metadata/descriptor refusal controls. The
+sanitizer case enables ASan/UBSan and leak detection. Build,independent review
+and driver exit0. All734 collected artifact hashes and two external retirement
+scans verify. Sampled remote CPU/GPU temperatures are62.125/39C;CPU limit100C.
+Owner-waived leases/ports stay empty;no waived check is claimed. No GPU/model
+forward,installation,tuning,cleanup,normal promotion or future grant occurs.
+
+Plan SHA256 `0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be`;
+strong `53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620`;
+release `a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def`,
+at `2026-11-06T17:36:22.375370+00:00`. Evidence is in
+`evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json`.
+
+The next complete GPU qualifier source is also composed by reversible identity
+edits over the retained SSM fixture. Full-array,FP64,conditioning,timing,store
+coverage and graph-edge helper ASTs remain exact. The inherited checker tests
+pass all four methods locally. The qualifier is not yet linked or executed:
+next reuse the exact R812 candidate object and selected native archives,verify
+the two embedded images and absence of the sentinel,then measure the complete
+operator under a fresh bounded runtime scope. No native/HIP rebuild is needed.
 
 ## Actual selected target
 
@@ -94,17 +141,22 @@ MIT upstream provenance and existing notices remain in the source composition.
 - [x] Same real program under ASan/UBSan/LSan; leak detection enabled.
 - [x] Three metadata/descriptor test methods,including438forbidden single-bit
   changes,full explicit/hidden arguments,and execution/type/resource refusals.
-- [ ] Actual HIP sentinel and candidate compilation,actual CTest and native-code
-  extraction neutrality with the pinned target compiler.
+- [x] Actual HIP sentinel and candidate compilation,four actual CTests and
+  native-code extraction neutrality with the pinned target compiler in R812.
+- [x] Complete numerical checker adaptation by reversible identities;unchanged
+  full-array/FP64/conditioning/timing/graph helpers and four local test methods.
+- [ ] Link the complete qualifier with the saved candidate and original native
+  archives;verify actual embedded image roles and exclusion of the sentinel.
 - [ ] Complete GPU arrays,FP64 witnesses,changed-input graph replay and actual
   loaded images,using the existing numerical oracle unchanged.
 - [ ] Matched complete-operator timing; selective normal-core integration/model
   confirmation only if the supported phase/shape/route improves.
 
-Local tests and native disassembly stay below98C;the observed maximum is
-57.375C. No CMake/Ninja/ROCm exists locally,so these executions are real direct
-host checks,not reported as CTest or HIP compilation. No .157 admission,stage,
-model request or GPU work occurs. R810 remains the latest actual release.
+R811 local tests and native disassembly stay below98C;the observed maximum is
+57.375C. No CMake/Ninja/ROCm exists locally,so those original executions are
+direct host checks,not CTest or HIP compilation. R811 itself performs no .157
+admission,stage,model request or GPU work. The later actual R812 masked build
+and four CTests are reported separately above;R812 is now the latest release.
 
 The initial composition test failed two cases because its additional prefix
 check replaced unrelated earlier pragmas with identical indentation. It now

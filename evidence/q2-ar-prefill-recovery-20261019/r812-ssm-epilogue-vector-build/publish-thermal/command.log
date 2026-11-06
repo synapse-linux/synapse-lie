@@ -1,0 +1,1 @@
+{"passed": true, "actual_HIP_compilations": 2, "actual_CTests": 4, "function_bytes_native": 19936, "function_bytes_candidate": 10316, "GPU_used": false, "performance_measured": false}

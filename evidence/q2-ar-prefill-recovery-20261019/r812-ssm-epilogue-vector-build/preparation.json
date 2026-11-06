@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "files": 630,
+  "bytes": 7240133,
+  "archive_sha256": "0cb3943856ddb8755a6feb7f2c9e879e60344afdee8d749ba525e502a11d46cb",
+  "manifest_sha256": "c830f5c454e9e9a4abfb909b23150d56a3d79d552a1b2a76f9c53bb792cc69a1",
+  "exact_lifecycle_helpers": 18,
+  "native_control_imported_exact": true,
+  "actual_HIP_compiled": false,
+  "GPU_used": false,
+  "future_grant": false
+}

@@ -1,3 +1,21 @@
+## 2026-11-06 — R812 SSM HIP build and exact extraction audit pass
+
+Two actual private HIP objects,four actual CTests,independent full image/ABI/
+descriptor/function review and734collected hashes pass. Native R757 SSM is
+imported without recompilation;the extraction sentinel is instruction-exact.
+Candidate code19936to10316bytes,packets3551to1719,VGPR211unchanged,SGPR23to24,
+LDS49152unchanged,no scratch/spills;matrix/barrier packets64/2unchanged.
+Staticexp128to32is code folding into a loop,not less dynamic mathematics.
+Sampled remote CPU/GPU62.125/39C,two external retirement scans clean.
+
+No GPU numerical/timing test or model/default promotion yet. The complete
+checker source keeps its existing numerical/timing/graph helpers AST-exact;
+four inherited local test methods pass. Next link the saved candidate and exact
+selected native archives,verify embedded image roles and exclusion of sentinel,
+then qualify complete GPU outputs/FP64/graphs/images and operator timing.
+NormalR757 remains selected;MTP optimization stays paused.
+[Actual results and remaining checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-EPILOGUE-VECTOR-PREPARATION-R811.md).
+
 ## 2026-11-06 — SSM vector-epilogue R811 source and real host checks pass
 
 Current selected SSM is149.622449ms/chunk2048,10.089214%of the existing

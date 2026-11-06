@@ -1,0 +1,63 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm_epilogue_vector",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/private-tests.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "static-audit",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/tools/qualification/ssm-epilogue-vector-audit.py",
+      "--native-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/inputs/native.o",
+      "--sentinel-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/sentinel.o",
+      "--candidate-object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/candidate.o",
+      "--contract",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/input-contract.json",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-build-20261106-r812/workspace/build/numerical-images"
+    ],
+    "actual_exit_code": 0
+  }
+]

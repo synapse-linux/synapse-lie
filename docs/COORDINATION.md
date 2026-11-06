@@ -18130,3 +18130,11 @@ request or GPU work occurs. R810 remains the latest actual release;its
 strong/release/external receipts are unchanged. A later masked HIP build and
 GPU operator window each require fresh predecessor-bound live checks and
 bounded owned closure. Owner-waived leases/ports remain empty. No future grant.
+
+## 2026-11-06 — R812 masked SSM epilogue build frozen
+
+Plan `0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be`, label `lie-ssm-epilogue-vector-build-20261106-r812`. Fresh R810 strong/release, external retirement, registry, boot, empty KFD, model-stat, SDK, memory/disk and thermal checks pass; runtime repeats them before stage. Two private gfx1151 HIP objects only: candidate vector-epilogue loop and an unlinked exact-body extraction sentinel. Four actual CPU CTests and independent full image/function/ABI/descriptor/resource audit; native R757 SSM object is imported exact. CPU100C, build2700s/review600s/whole3600s bounds. Owner-waived leases=[]/ports=[] remain; no waived check claimed. No GPU/model forward, model payload hash, install, tuning, cleanup, production selection or future grant. Frozen notice is not admission.
+
+## 2026-11-06 — R812 masked SSM build FINE
+
+Build,independent review and driver exit0;two private HIP compiles,four actual CPU CTests,native extraction neutrality and full numerical-control/ABI/resource audit pass. All734artifact hashes verify. Strong `53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620`;release `a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def` at2026-11-06T17:36:22.375370+00:00. Two external owned-process/group scans and KFD are empty;boot/model-stat/registry receipts agree. Sampled CPU62.125C under100C;owner-waived leases=[]/ports=[] unchanged. No own workload remains. This closes only masked build/static qualification,not GPU arrays/timing/model performance. No future grant;next client link/operator scope requires a fresh predecessor-bound plan and live gates.

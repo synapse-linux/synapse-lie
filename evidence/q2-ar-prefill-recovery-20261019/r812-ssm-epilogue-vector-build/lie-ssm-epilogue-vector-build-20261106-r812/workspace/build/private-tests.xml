@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="4"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-06T18:36:20"
+	>
+	<testcase name="ssm-epilogue-vector-entry-normal" classname="ssm-epilogue-vector-entry-normal" time="0.00177572" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"checked_entries":1,"valid_shape_alignment_arms":8,"pre_enqueue_refusals":456,"sticky_failure_checks":16,"explicit_kernel_arguments":12,"kernarg_bytes":160}
+</system-out>
+	</testcase>
+	<testcase name="ssm-epilogue-vector-entry-sanitized" classname="ssm-epilogue-vector-entry-sanitized" time="0.00727248" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"checked_entries":1,"valid_shape_alignment_arms":8,"pre_enqueue_refusals":456,"sticky_failure_checks":16,"explicit_kernel_arguments":12,"kernarg_bytes":160}
+</system-out>
+	</testcase>
+	<testcase name="ssm-epilogue-vector-composition" classname="ssm-epilogue-vector-composition" time="0.0409279" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+</system-out>
+	</testcase>
+	<testcase name="ssm-epilogue-vector-audit-controls" classname="ssm-epilogue-vector-audit-controls" time="0.0722269" status="run">
+		<properties/>
+		<system-out>...
+----------------------------------------------------------------------
+Ran 3 tests in 0.017s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

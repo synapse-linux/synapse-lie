@@ -1,0 +1,160 @@
+{
+  "GPU_masked": true,
+  "authorization": "CPU-only validation fixture; not admission",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_seconds": 2700,
+  "cpu_limit_mc": 100000,
+  "future_grant": false,
+  "installed_files": [
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 13161048,
+      "path": "/usr/bin/ctest",
+      "sha256": "d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792"
+    },
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    }
+  ],
+  "label": "lie-ssm-epilogue-vector-build-20261106-r812",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_inputs": {
+    "build-case.py": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/build-case.py",
+    "build-controller.py": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/build-controller.py",
+    "build-review.py": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/build-review.py",
+    "owned-build-helpers.py": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/owned-build-helpers.py",
+    "workspace-inputs.json": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/package/workspace-inputs.json",
+    "workspace.tar.gz": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/package/workspace.tar.gz"
+  },
+  "local_source_inventory_sha256": "8e795780fcb85bd321f755634e13bc667e14b15c722357a2d19991e772792b13",
+  "min_disk_free_bytes": 8589934592,
+  "min_memory_available_kib": 8388608,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_payload_access": false,
+  "normal_artifact_promoted": false,
+  "ports": [],
+  "predecessor": {
+    "label": "lie-q2-feature64-build-20261106-r808",
+    "plan_sha256": "64768c52e0f947805673e5681813e05b5f107c3070cda2d29c60cf9cc5036b7e",
+    "release_sha256": "99b8d377b6cb94788ad14a7aec94b98990a2315f4c54e750f3c9d77cb3ed9213",
+    "strong_sha256": "20438c03912ceaa7981d6ae858149200b99670b365d68907f8530525768ad1ba"
+  },
+  "previous_registry_event": {
+    "at": "2026-11-06T16:36:47.083000+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-feature64-build-20261106-r808",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-build-20261106-r808/release.json",
+    "receipt_sha256": "99b8d377b6cb94788ad14a7aec94b98990a2315f4c54e750f3c9d77cb3ed9213",
+    "strong_closure_sha256": "20438c03912ceaa7981d6ae858149200b99670b365d68907f8530525768ad1ba"
+  },
+  "previous_registry_sha256": "6ceb6de32882bbc6f747445f9c6a583f40e4b35fc6fc6f582c11ca036906c611",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "remote_installation": false,
+  "review_seconds": 600,
+  "runner_source_sha256": "c8b56f9fb1f2809ce64d7583db5ad22d51a22074a2b2f68a75b10d4aefde5dee",
+  "runtime_min_memory_available_kib": 4194304,
+  "schema": "synapse-lie.ssm-epilogue-vector-build.v1",
+  "source_commit": "5a23c4f6406a619af9e61011d16ff38f89f34daf",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "staged_sha256": {
+    "build-case.py": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+    "build-controller.py": "c8b56f9fb1f2809ce64d7583db5ad22d51a22074a2b2f68a75b10d4aefde5dee",
+    "build-review.py": "e810415e363b7a0b8683c29b4c90b961092a58d86080deffe50c58e20d5d08d2",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "workspace-inputs.json": "c830f5c454e9e9a4abfb909b23150d56a3d79d552a1b2a76f9c53bb792cc69a1",
+    "workspace.tar.gz": "0cb3943856ddb8755a6feb7f2c9e879e60344afdee8d749ba525e502a11d46cb"
+  },
+  "staged_sizes": {
+    "build-case.py": 3630,
+    "build-controller.py": 21244,
+    "build-review.py": 3530,
+    "owned-build-helpers.py": 11463,
+    "workspace-inputs.json": 91141,
+    "workspace.tar.gz": 1819651
+  },
+  "whole_seconds": 3600,
+  "test_fixture_only_not_admission": true
+}
