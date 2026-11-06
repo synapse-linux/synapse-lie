@@ -38842,3 +38842,22 @@ descriptor defect and remain unassigned causally; no original Mini/Harbor
 source, prompt or runtime configuration is modified. First task still active,
 no final reward or whole-suite quality score. Overall optimization target open.
 [Full-row witness](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-NUMERICAL-WITNESS-R793.md).
+
+## 2026-11-06 — R794 original Mini interface/configuration audit
+
+R792 remains the only live `.157` scope, original task1 under exact keeper
+292953/start134940193. Read-only capture verifies all six frozen original
+Mini/Harbor sources and exact task-config bytes. Configured calls request
+neither temperature nor JSON-format constraints; the original parser expects
+JSON from generated text. LIE's default temperature0 matches pinned Gufo's
+sampling configuration. Four audited LIE source files match retained R757;
+no changed greedy default or ignored requested grammar is established.
+
+Complete raw requests/physical-ID witnesses are not enabled in this scope.
+Native semantic/JSON/token repetition stays preserved without a causal verdict;
+no task/harness/prompt/runtime setting is altered. Initial AST audit1 wrongly
+expected one call site; corrected audit accounts for both normal and summary
+calls and exits0, CPU50.375C<98C, no new GPU work. After original retirement,
+matched AR/MTP/cache diagnostics need exact private witnesses rather than
+reconstructed normalized history. No new admission/performance/quality claim.
+[Audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-LIVE-CONTRACT-AUDIT-R794.md).

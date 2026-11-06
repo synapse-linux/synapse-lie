@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
-  "latest_completed_block": "R793 strict C17/C++20 complete-row encoded Q8 witness and counterfactual checker:45fixtures/92955positive rows/243counted rejections per normal/sanitized run; device numerics/performance remain open.",
+  "latest_completed_block": "R794 exact source/configuration audit closed; initial one-call ASTrefusal retained and corrected two-call source audit0; GPU/model-state cause remains unverified. Prior R793checker ready; no current code/default/kernel change.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r791",
@@ -80,7 +80,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "observed_at": "2026-11-06T07:44:45.672468+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -93,7 +93,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T074445688015Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -146,6 +146,14 @@
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
+    },
+    "current_original_task_receipts": 0,
+    "latest_core_counters": {
+      "reasoning_tokens": 0,
+      "executor_failed": 0,
+      "token_loop_episodes": 1,
+      "MTPdrafted": 21695,
+      "MTPaccepted": 20767
     }
   },
   "retained_positive_followup": {
@@ -3300,7 +3308,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue observing existing bounded original Mini and preserve native reward/exception/semantic-repetition evidence. Diagnose request history/cache/MTP/template/sampling only from matched evidence; no causal fix claimed and no harness patch. After full owned closure/release, qualify actual R786 HIP/image/numerics/graphs/operator gate; current R793 only closes CPU checker preparation.",
+  "next_action": "Continue observing the existing original Mini, preserve actual task results and wait for owned full retirement/release. Then obtain complete private HTTP/prompt/output-ID witnesses in a separately frozen matched AR/MTP/cache diagnostic; normalized native trajectory cannot substitute for missing exact request histories. Actual generic-Q8 HIP/numerical/graph/operator gates remain pending behind Mini, with R793CPU checker ready. No speculative default or harness patch and no parallel GPU test.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3760,7 +3768,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R792 original Mini nothink/MTP still on first task, confirmed exact keeper and server live; repeated agent turns, two JSON-parse feedback turns and one within-response token-loop episode retained, with0executor failures/0reasoning tokens. R793 full-row encoded Q8 checker now passes actual C17/C++20 normal+ASan/UBSan/LSan; no parallel GPU work.",
+  "current_work": "Existing original Mini R792 remains on task1 with exact keeper/server live at07:44:45UTC,0executor failures/0reasoning tokens/1reported within-response loop. R794 independently verifies six pristine interface sources and exact original configuration: no explicit temperature/JSON-format override, same defaultgreedy as pinned Gufo, four LIE source files exact to R757. Semantic/JSON repetition persists without proven cause; no harness or runtime change.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -5685,7 +5693,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: actual corrected R790host build qualified and R792original Mini admitted with real MTP/cache admission/doctor0/task1active; no whole-suite result claimed",
+  "previous_goal_turn_classification": "progress: implemented and executed R793full-row C17 Q8 witness over45fixtures/92955positive rows/243refusals per normal+sanitized mode; identified native Mini semantic/JSON/token repetition and preserved it",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -7049,7 +7057,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: full-row encoded FP64 checker implemented and executed over six actual shapes plus tails with normal+sanitizers; live Mini semantic/JSON/token repetition independently identified, changing the investigation scope without restarting the workload",
+  "current_goal_turn_classification": "progress: read-only capture/source audit verifies six original interfaces, exact task configuration and retained-current LIE defaults; accounts for both original normal/summary query paths, narrows unsupported default/grammar-drift hypotheses and establishes missing exact request/ID witness limits; existing Mini keeper/server revalidated live",
   "last_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -7133,7 +7141,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "observed_at": "2026-11-06T07:44:45.672468+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -7146,7 +7154,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T074445688015Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -7199,6 +7207,14 @@
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
+    },
+    "current_original_task_receipts": 0,
+    "latest_core_counters": {
+      "reasoning_tokens": 0,
+      "executor_failed": 0,
+      "token_loop_episodes": 1,
+      "MTPdrafted": 21695,
+      "MTPaccepted": 20767
     }
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -12374,7 +12390,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T07:22:45.592523+00:00",
+  "updated_at": "2026-11-06T07:44:45.672468+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12531,7 +12547,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "observed_at": "2026-11-06T07:44:45.672468+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -12544,7 +12560,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T074445688015Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -12597,6 +12613,14 @@
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
+    },
+    "current_original_task_receipts": 0,
+    "latest_core_counters": {
+      "reasoning_tokens": 0,
+      "executor_failed": 0,
+      "token_loop_episodes": 1,
+      "MTPdrafted": 21695,
+      "MTPaccepted": 20767
     }
   },
   "r473_gate_diagnostic_result": {
@@ -15076,7 +15100,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "observed_at": "2026-11-06T07:44:45.672468+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -15089,7 +15113,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T074445688015Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -15142,6 +15166,14 @@
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
+    },
+    "current_original_task_receipts": 0,
+    "latest_core_counters": {
+      "reasoning_tokens": 0,
+      "executor_failed": 0,
+      "token_loop_episodes": 1,
+      "MTPdrafted": 21695,
+      "MTPaccepted": 20767
     }
   },
   "r508_publication_preparation": {
@@ -23176,7 +23208,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "observed_at": "2026-11-06T07:44:45.672468+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -23189,7 +23221,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T074445688015Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23242,6 +23274,14 @@
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
+    },
+    "current_original_task_receipts": 0,
+    "latest_core_counters": {
+      "reasoning_tokens": 0,
+      "executor_failed": 0,
+      "token_loop_episodes": 1,
+      "MTPdrafted": 21695,
+      "MTPaccepted": 20767
     }
   },
   "metadata_reconciliation_R647": {
@@ -31097,7 +31137,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "observed_at": "2026-11-06T07:44:45.672468+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -31110,7 +31150,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T074445688015Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -31163,6 +31203,14 @@
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
+    },
+    "current_original_task_receipts": 0,
+    "latest_core_counters": {
+      "reasoning_tokens": 0,
+      "executor_failed": 0,
+      "token_loop_episodes": 1,
+      "MTPdrafted": 21695,
+      "MTPaccepted": 20767
     }
   },
   "latest_postprocessing_preparation": {
@@ -38685,7 +38733,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T07:22:45.592523+00:00",
+    "observed_at": "2026-11-06T07:44:45.672468+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -38698,7 +38746,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T074445688015Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -38751,6 +38799,14 @@
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
+    },
+    "current_original_task_receipts": 0,
+    "latest_core_counters": {
+      "reasoning_tokens": 0,
+      "executor_failed": 0,
+      "token_loop_episodes": 1,
+      "MTPdrafted": 21695,
+      "MTPaccepted": 20767
     }
   },
   "r789_mtp_view_build_failure": {
@@ -38803,6 +38859,28 @@
     "actual_GPU_arrays": false,
     "performance_measured": false,
     "production_selector_changed": false,
+    "future_grant": false
+  },
+  "r794_original_Mini_interface_audit": {
+    "state": "READ_ONLY_SOURCE_CONFIG_AUDIT_PASSED_NOT_RUNTIME_CAUSE",
+    "directory": "evidence/q2-ar-prefill-recovery-20261019/r794-mini-live-contract-audit",
+    "report": "evidence/q2-ar-prefill-recovery-20261019/r794-mini-live-contract-audit/interface-audit.json",
+    "original_sources_verified": 6,
+    "exact_config_sha256": "ff161d2c83919de2deb787185fa880b53c75d73cdb8ae13f9576545ca9395838",
+    "current_source_equals_retained_R757": [
+      "src/chat.c",
+      "src/sampling.c",
+      "adapters/gufo.cpp",
+      "adapters/gufo_tool_constraints.hpp"
+    ],
+    "configured_temperature": null,
+    "configured_response_format": null,
+    "LIE_and_pinned_Gufo_sampling_default_temperature": 0.0,
+    "both_original_query_branches_checked": true,
+    "complete_live_HTTP_or_physical_ID_capture": false,
+    "causal_attribution_proven": false,
+    "original_harness_changed": false,
+    "new_GPU_work": false,
     "future_grant": false
   }
 }
