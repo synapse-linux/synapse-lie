@@ -86,7 +86,26 @@ def fixed_argument_check(rows):
     return dict(parent_arguments=12,candidate_arguments=7,exact_borrowed_values=True,
                 distinct_outputs=True,aliases_and_constants_checked=True)
 
-def log_check(events,contract,*,fixed_surface=False,argument_checker=None):
+def kernel_binding_check(bindings,contract,geometries=None):
+    # The caller supplies its source-owned legal geometry, never a value inferred
+    # from the observed log. Existing readers retain the exact native default.
+    geometries=((20,657,1,256),(20,657,1,256))if geometries is None else geometries
+    assert type(geometries)is tuple and len(geometries)==2
+    assert len(bindings)==2 and {r['arm']for r in bindings}=={0,1}
+    for arm,role in enumerate(['parent','candidate']):
+        r=next(r for r in bindings if r['arm']==arm);pin=contract['images'][role]
+        expected=geometries[arm]
+        assert type(expected)is tuple and len(expected)==4
+        for value in expected:io.integer(value,1,2**32-1)
+        assert set(r)=={'kernel_binding','arm','name','grid','threads'}
+        assert r['kernel_binding']is True and type(r['arm'])is int
+        assert r['name']in(pin['symbol'],pin['display_name'])
+        assert type(r['grid'])is list and len(r['grid'])==3
+        for value in r['grid']:io.integer(value,1,2**32-1)
+        io.integer(r['threads'],1,1024)
+        assert r['grid']==list(expected[:3])and r['threads']==expected[3]
+
+def log_check(events,contract,*,fixed_surface=False,argument_checker=None,kernel_geometries=None):
     assert len(events)==57
     io.exact_record(events[-1],dict(complete=True,cases=33,graph_replays=3,refusals=112,
       closed=True,archive_closed=True,performance_assessed=True))
@@ -106,13 +125,7 @@ def log_check(events,contract,*,fixed_surface=False,argument_checker=None):
       dict(descriptors=True,pattern=12,first_case=31,counts=[47,49],bounds=[0,47,96],tiles=[0,1,65537]),
       dict(descriptors=True,pattern=13,first_case=32,counts=[15,31],bounds=[0,15,46],tiles=[0,1])]
     bindings=[r for r in events if r.get('kernel_binding')]
-    assert len(bindings)==2 and {r['arm']for r in bindings}=={0,1}
-    for arm,role in enumerate(['parent','candidate']):
-        r=next(r for r in bindings if r['arm']==arm);pin=contract['images'][role]
-        assert set(r)=={'kernel_binding','arm','name','grid','threads'}
-        assert r['kernel_binding']is True and type(r['arm'])is int
-        assert r['name']in(pin['symbol'],pin['display_name'])
-        assert r['grid']==[20,657,1]and r['threads']==256
+    kernel_binding_check(bindings,contract,kernel_geometries)
     args=(argument_checker if argument_checker is not None else fixed_argument_check if fixed_surface else argument_check)([r for r in events if r.get('argument_binding')])
     timing=timing_check([r for r in events if r.get('timing')])
     assert sum(len([r for r in events if flag in r])for flag in

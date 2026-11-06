@@ -80,7 +80,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T13:33:56.494941+00:00",
+    "observed_at": "2026-11-06T14:01:27.415775+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -93,7 +93,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T133356747113Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -114,7 +114,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
+      "live_counter_observation_at": "2026-11-06T14:01:27.415775+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -123,21 +123,21 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 151610,
-        "detected_jobs": 1,
-        "episodes": 1,
+        "observed_tokens": 400686,
+        "detected_jobs": 20,
+        "episodes": 21,
         "stopped_jobs": 0,
         "reasoning_episodes": 0,
-        "answer_episodes": 1,
+        "answer_episodes": 21,
         "last": {
-          "job_id": 9,
+          "job_id": 978,
           "mode": "report",
           "phase": "answer",
-          "start_offset": 121,
-          "detected_at": 249,
-          "end_offset": 563,
-          "period_tokens": 14,
-          "repetitions": 31,
+          "start_offset": 61,
+          "detected_at": 189,
+          "end_offset": 2397,
+          "period_tokens": 30,
+          "repetitions": 77,
           "active_suffix": true,
           "stopped": false
         }
@@ -153,7 +153,7 @@
       "server_failed_requests": 9,
       "executor_prefill_failed_calls": 0,
       "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 3
+      "token_loop_episodes": 21
     },
     "tasks_passed": 10,
     "task_exceptions": 3,
@@ -171,7 +171,7 @@
         "started_at": "2026-11-06T13:18:16.049578+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T133356.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T140127.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -342,15 +342,16 @@
     ],
     "tasks_reward_zero_without_exception": 4,
     "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-followup.json",
-      "sha256": "379644148631cf61f5a7daa99ab15aeac6ca5ba583d4b8904535026325a4472d",
-      "observed_at": "2026-11-06T13:33:56.494941+00:00",
+      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
+      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
+      "observed_at": "2026-11-06T14:01:27.415775+00:00",
       "before_episodes": 1,
-      "observed_episodes": 3,
-      "new_episodes_in_active_task": 2,
-      "request960_finish": "length",
-      "request960_output_tokens": 16384,
-      "request961_repetition_period_tokens": 30,
+      "observed_episodes": 21,
+      "new_episodes_in_active_task": 20,
+      "normal_stop_repeated_job": 974,
+      "normal_stop_output_tokens": 2838,
+      "normal_stop_period_tokens": 30,
+      "normal_stop_repetitions": 92,
       "quality_assessed": false,
       "cause_proven": false,
       "harness_or_stop_policy_changed": false
@@ -3526,7 +3527,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue the same original Mini/observer without restart or overlapping .157build/GPU work. On release,collect/reconcile all original results and both new task18repetition episodes,preserving failures,then verify strong/release/external retirement. After that freeze/run the existing R801 masked Q8 build and complete actual image/full-array/graph/operator gates before model promotion. R803next-prefill source still needs its build/independent GPU reader. Root cause of Mini repetitions remains open;no harness/stop-policy change and no future grant.",
+  "next_action": "Continue original Mini without restart or overlap. After actual release collect all19original outcomes,timings and repetition diagnostics,preserve failures,verify owned strong/release/two external scans. Only then fresh-freeze existing R801Q8build/device gates. R803private Q2 now has R804CPU-checked independent geometry reader;actual HIP/ISA/full-array/device/operator gates remain. No future grant.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3986,7 +3987,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Verified wait on original Mini R792,live keeper292953/start134940193 and runner18at13:33:56UTC:17/19terminal,10passes,overfull-hbox active. Build-cython/openssl pass;extract-elf reward0/no exception. Two new report-only token-repetition episodes inside task18,periods29/30;job960reaches16384length cap,job961stillactive. No quality/cause inference or test mutation. R801actual Q8 build remains behind Mini collected strong/release/external closure;R803CPU preparation complete,not HIP/device qualified. No new GPU work or performance measurement.",
+  "current_work": "Original Mini R792 remains sole .157 owner at14:01:27UTC:17/19terminal tasks,10passes,overfull-hbox active;21report-only repetition episodes overall,20new inside task18interval,including a normal-stop repeated answer. Cause and final verdict open. Local R804independent private-Q2 geometry reader passes4CPU programs,63new/76inherited refusal controls;full-array/FP64/timing helpers exact. Existing NumPy cache used,no install. No HIP/model/default changes. R801actual Q8build still waits for Mini collected release/external checks.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -7275,7 +7276,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "verified_wait",
+  "current_goal_turn_classification": "CPU_qualification_preparation_plus_verified_Mini_wait",
   "last_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -7331,7 +7332,7 @@
   },
   "latest_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-01",
+    "state": "RUNNER-18",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -7359,20 +7360,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T08:43:25.370375+00:00",
+    "observed_at": "2026-11-06T14:01:27.415775+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 0,
-    "active_task": "break-filter-js-from-html",
+    "tasks_completed": 17,
+    "active_task": "overfull-hbox",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T084325389867Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -7393,7 +7394,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "live_counter_observation_at": "2026-11-06T14:01:27.415775+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -7402,21 +7403,21 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 15436,
-        "detected_jobs": 1,
-        "episodes": 1,
+        "observed_tokens": 400686,
+        "detected_jobs": 20,
+        "episodes": 21,
         "stopped_jobs": 0,
         "reasoning_episodes": 0,
-        "answer_episodes": 1,
+        "answer_episodes": 21,
         "last": {
-          "job_id": 9,
+          "job_id": 978,
           "mode": "report",
           "phase": "answer",
-          "start_offset": 121,
-          "detected_at": 249,
-          "end_offset": 563,
-          "period_tokens": 14,
-          "repetitions": 31,
+          "start_offset": 61,
+          "detected_at": 189,
+          "end_offset": 2397,
+          "period_tokens": 30,
+          "repetitions": 77,
           "active_suffix": true,
           "stopped": false
         }
@@ -7426,11 +7427,45 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 0,
+    "current_original_task_receipts": 17,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 0,
-      "token_loop_episodes": 1
+      "server_failed_requests": 9,
+      "executor_prefill_failed_calls": 0,
+      "executor_decode_failed_calls": 0,
+      "token_loop_episodes": 21
+    },
+    "tasks_passed": 10,
+    "task_exceptions": 3,
+    "tasks_reward_zero_without_exception": 4,
+    "active_commands": [
+      {
+        "name": "runner-18",
+        "live_identity": {
+          "pid": 681825,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 137226587
+        },
+        "started_at": "2026-11-06T13:18:16.049578+00:00"
+      }
+    ],
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T140127.json",
+    "task18_live_repetitions": {
+      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
+      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
+      "observed_at": "2026-11-06T14:01:27.415775+00:00",
+      "before_episodes": 1,
+      "observed_episodes": 21,
+      "new_episodes_in_active_task": 20,
+      "normal_stop_repeated_job": 974,
+      "normal_stop_output_tokens": 2838,
+      "normal_stop_period_tokens": 30,
+      "normal_stop_repetitions": 92,
+      "quality_assessed": false,
+      "cause_proven": false,
+      "harness_or_stop_policy_changed": false
     }
   },
   "last_qualification_commit": "eb62ce7bc",
@@ -12763,7 +12798,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T13:33:56.494941+00:00",
+    "observed_at": "2026-11-06T14:01:27.415775+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -12776,7 +12811,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T133356747113Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -12797,7 +12832,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
+      "live_counter_observation_at": "2026-11-06T14:01:27.415775+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -12806,21 +12841,21 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 151610,
-        "detected_jobs": 1,
-        "episodes": 1,
+        "observed_tokens": 400686,
+        "detected_jobs": 20,
+        "episodes": 21,
         "stopped_jobs": 0,
         "reasoning_episodes": 0,
-        "answer_episodes": 1,
+        "answer_episodes": 21,
         "last": {
-          "job_id": 9,
+          "job_id": 978,
           "mode": "report",
           "phase": "answer",
-          "start_offset": 121,
-          "detected_at": 249,
-          "end_offset": 563,
-          "period_tokens": 14,
-          "repetitions": 31,
+          "start_offset": 61,
+          "detected_at": 189,
+          "end_offset": 2397,
+          "period_tokens": 30,
+          "repetitions": 77,
           "active_suffix": true,
           "stopped": false
         }
@@ -12836,7 +12871,7 @@
       "server_failed_requests": 9,
       "executor_prefill_failed_calls": 0,
       "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 3
+      "token_loop_episodes": 21
     },
     "tasks_passed": 10,
     "task_exceptions": 3,
@@ -12854,7 +12889,7 @@
         "started_at": "2026-11-06T13:18:16.049578+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T133356.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T140127.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -13025,15 +13060,16 @@
     ],
     "tasks_reward_zero_without_exception": 4,
     "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-followup.json",
-      "sha256": "379644148631cf61f5a7daa99ab15aeac6ca5ba583d4b8904535026325a4472d",
-      "observed_at": "2026-11-06T13:33:56.494941+00:00",
+      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
+      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
+      "observed_at": "2026-11-06T14:01:27.415775+00:00",
       "before_episodes": 1,
-      "observed_episodes": 3,
-      "new_episodes_in_active_task": 2,
-      "request960_finish": "length",
-      "request960_output_tokens": 16384,
-      "request961_repetition_period_tokens": 30,
+      "observed_episodes": 21,
+      "new_episodes_in_active_task": 20,
+      "normal_stop_repeated_job": 974,
+      "normal_stop_output_tokens": 2838,
+      "normal_stop_period_tokens": 30,
+      "normal_stop_repetitions": 92,
       "quality_assessed": false,
       "cause_proven": false,
       "harness_or_stop_policy_changed": false
@@ -15516,7 +15552,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T13:33:56.494941+00:00",
+    "observed_at": "2026-11-06T14:01:27.415775+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -15529,7 +15565,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T133356747113Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -15550,7 +15586,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
+      "live_counter_observation_at": "2026-11-06T14:01:27.415775+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -15559,21 +15595,21 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 151610,
-        "detected_jobs": 1,
-        "episodes": 1,
+        "observed_tokens": 400686,
+        "detected_jobs": 20,
+        "episodes": 21,
         "stopped_jobs": 0,
         "reasoning_episodes": 0,
-        "answer_episodes": 1,
+        "answer_episodes": 21,
         "last": {
-          "job_id": 9,
+          "job_id": 978,
           "mode": "report",
           "phase": "answer",
-          "start_offset": 121,
-          "detected_at": 249,
-          "end_offset": 563,
-          "period_tokens": 14,
-          "repetitions": 31,
+          "start_offset": 61,
+          "detected_at": 189,
+          "end_offset": 2397,
+          "period_tokens": 30,
+          "repetitions": 77,
           "active_suffix": true,
           "stopped": false
         }
@@ -15602,7 +15638,7 @@
       "server_failed_requests": 9,
       "executor_prefill_failed_calls": 0,
       "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 3
+      "token_loop_episodes": 21
     },
     "tasks_passed": 10,
     "task_exceptions": 3,
@@ -15640,7 +15676,7 @@
         "started_at": "2026-11-06T13:18:16.049578+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T133356.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T140127.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -15811,15 +15847,16 @@
     ],
     "tasks_reward_zero_without_exception": 4,
     "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-followup.json",
-      "sha256": "379644148631cf61f5a7daa99ab15aeac6ca5ba583d4b8904535026325a4472d",
-      "observed_at": "2026-11-06T13:33:56.494941+00:00",
+      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
+      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
+      "observed_at": "2026-11-06T14:01:27.415775+00:00",
       "before_episodes": 1,
-      "observed_episodes": 3,
-      "new_episodes_in_active_task": 2,
-      "request960_finish": "length",
-      "request960_output_tokens": 16384,
-      "request961_repetition_period_tokens": 30,
+      "observed_episodes": 21,
+      "new_episodes_in_active_task": 20,
+      "normal_stop_repeated_job": 974,
+      "normal_stop_output_tokens": 2838,
+      "normal_stop_period_tokens": 30,
+      "normal_stop_repetitions": 92,
       "quality_assessed": false,
       "cause_proven": false,
       "harness_or_stop_policy_changed": false
@@ -23857,7 +23894,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T13:33:56.494941+00:00",
+    "observed_at": "2026-11-06T14:01:27.415775+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -23870,7 +23907,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T133356747113Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23891,7 +23928,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
+      "live_counter_observation_at": "2026-11-06T14:01:27.415775+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -23900,21 +23937,21 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 151610,
-        "detected_jobs": 1,
-        "episodes": 1,
+        "observed_tokens": 400686,
+        "detected_jobs": 20,
+        "episodes": 21,
         "stopped_jobs": 0,
         "reasoning_episodes": 0,
-        "answer_episodes": 1,
+        "answer_episodes": 21,
         "last": {
-          "job_id": 9,
+          "job_id": 978,
           "mode": "report",
           "phase": "answer",
-          "start_offset": 121,
-          "detected_at": 249,
-          "end_offset": 563,
-          "period_tokens": 14,
-          "repetitions": 31,
+          "start_offset": 61,
+          "detected_at": 189,
+          "end_offset": 2397,
+          "period_tokens": 30,
+          "repetitions": 77,
           "active_suffix": true,
           "stopped": false
         }
@@ -23943,7 +23980,7 @@
       "server_failed_requests": 9,
       "executor_prefill_failed_calls": 0,
       "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 3
+      "token_loop_episodes": 21
     },
     "tasks_passed": 10,
     "task_exceptions": 3,
@@ -23981,7 +24018,7 @@
         "started_at": "2026-11-06T13:18:16.049578+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T133356.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T140127.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -24152,15 +24189,16 @@
     ],
     "tasks_reward_zero_without_exception": 4,
     "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-followup.json",
-      "sha256": "379644148631cf61f5a7daa99ab15aeac6ca5ba583d4b8904535026325a4472d",
-      "observed_at": "2026-11-06T13:33:56.494941+00:00",
+      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
+      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
+      "observed_at": "2026-11-06T14:01:27.415775+00:00",
       "before_episodes": 1,
-      "observed_episodes": 3,
-      "new_episodes_in_active_task": 2,
-      "request960_finish": "length",
-      "request960_output_tokens": 16384,
-      "request961_repetition_period_tokens": 30,
+      "observed_episodes": 21,
+      "new_episodes_in_active_task": 20,
+      "normal_stop_repeated_job": 974,
+      "normal_stop_output_tokens": 2838,
+      "normal_stop_period_tokens": 30,
+      "normal_stop_repetitions": 92,
       "quality_assessed": false,
       "cause_proven": false,
       "harness_or_stop_policy_changed": false
@@ -31991,7 +32029,7 @@
   },
   "active_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-01",
+    "state": "RUNNER-18",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -32019,20 +32057,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T08:43:25.370375+00:00",
+    "observed_at": "2026-11-06T14:01:27.415775+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 0,
-    "active_task": "break-filter-js-from-html",
+    "tasks_completed": 17,
+    "active_task": "overfull-hbox",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T084325389867Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -32053,7 +32091,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "live_counter_observation_at": "2026-11-06T14:01:27.415775+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -32062,21 +32100,21 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 15436,
-        "detected_jobs": 1,
-        "episodes": 1,
+        "observed_tokens": 400686,
+        "detected_jobs": 20,
+        "episodes": 21,
         "stopped_jobs": 0,
         "reasoning_episodes": 0,
-        "answer_episodes": 1,
+        "answer_episodes": 21,
         "last": {
-          "job_id": 9,
+          "job_id": 978,
           "mode": "report",
           "phase": "answer",
-          "start_offset": 121,
-          "detected_at": 249,
-          "end_offset": 563,
-          "period_tokens": 14,
-          "repetitions": 31,
+          "start_offset": 61,
+          "detected_at": 189,
+          "end_offset": 2397,
+          "period_tokens": 30,
+          "repetitions": 77,
           "active_suffix": true,
           "stopped": false
         }
@@ -32086,11 +32124,45 @@
       "original_Mini_or_server_settings_changed": false,
       "final_quality_assessed": false
     },
-    "current_original_task_receipts": 0,
+    "current_original_task_receipts": 17,
     "latest_core_counters": {
       "reasoning_tokens": 0,
-      "executor_failed": 0,
-      "token_loop_episodes": 1
+      "server_failed_requests": 9,
+      "executor_prefill_failed_calls": 0,
+      "executor_decode_failed_calls": 0,
+      "token_loop_episodes": 21
+    },
+    "tasks_passed": 10,
+    "task_exceptions": 3,
+    "tasks_reward_zero_without_exception": 4,
+    "active_commands": [
+      {
+        "name": "runner-18",
+        "live_identity": {
+          "pid": 681825,
+          "state": "S",
+          "parent": 292957,
+          "group": 292957,
+          "start_ticks": 137226587
+        },
+        "started_at": "2026-11-06T13:18:16.049578+00:00"
+      }
+    ],
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T140127.json",
+    "task18_live_repetitions": {
+      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
+      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
+      "observed_at": "2026-11-06T14:01:27.415775+00:00",
+      "before_episodes": 1,
+      "observed_episodes": 21,
+      "new_episodes_in_active_task": 20,
+      "normal_stop_repeated_job": 974,
+      "normal_stop_output_tokens": 2838,
+      "normal_stop_period_tokens": 30,
+      "normal_stop_repetitions": 92,
+      "quality_assessed": false,
+      "cause_proven": false,
+      "harness_or_stop_policy_changed": false
     }
   },
   "latest_postprocessing_preparation": {
@@ -39613,7 +39685,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T13:33:56.494941+00:00",
+    "observed_at": "2026-11-06T14:01:27.415775+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -39626,7 +39698,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T133356747113Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T140127508046Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -39647,7 +39719,7 @@
         "final_quality_verdict_not_inferred": true
       },
       "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T11:00:51.570951+00:00",
+      "live_counter_observation_at": "2026-11-06T14:01:27.415775+00:00",
       "token_loops": {
         "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
         "policy": {
@@ -39656,21 +39728,21 @@
           "min_repetitions": 4,
           "min_tokens": 128
         },
-        "observed_tokens": 151610,
-        "detected_jobs": 1,
-        "episodes": 1,
+        "observed_tokens": 400686,
+        "detected_jobs": 20,
+        "episodes": 21,
         "stopped_jobs": 0,
         "reasoning_episodes": 0,
-        "answer_episodes": 1,
+        "answer_episodes": 21,
         "last": {
-          "job_id": 9,
+          "job_id": 978,
           "mode": "report",
           "phase": "answer",
-          "start_offset": 121,
-          "detected_at": 249,
-          "end_offset": 563,
-          "period_tokens": 14,
-          "repetitions": 31,
+          "start_offset": 61,
+          "detected_at": 189,
+          "end_offset": 2397,
+          "period_tokens": 30,
+          "repetitions": 77,
           "active_suffix": true,
           "stopped": false
         }
@@ -39686,7 +39758,7 @@
       "server_failed_requests": 9,
       "executor_prefill_failed_calls": 0,
       "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 3
+      "token_loop_episodes": 21
     },
     "tasks_passed": 10,
     "task_exceptions": 3,
@@ -39704,7 +39776,7 @@
         "started_at": "2026-11-06T13:18:16.049578+00:00"
       }
     ],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T133356.json",
+    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/live-progress-20261106T140127.json",
     "latest_task_results": [
       {
         "task": "break-filter-js-from-html",
@@ -39875,15 +39947,16 @@
     ],
     "tasks_reward_zero_without_exception": 4,
     "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-followup.json",
-      "sha256": "379644148631cf61f5a7daa99ab15aeac6ca5ba583d4b8904535026325a4472d",
-      "observed_at": "2026-11-06T13:33:56.494941+00:00",
+      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
+      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
+      "observed_at": "2026-11-06T14:01:27.415775+00:00",
       "before_episodes": 1,
-      "observed_episodes": 3,
-      "new_episodes_in_active_task": 2,
-      "request960_finish": "length",
-      "request960_output_tokens": 16384,
-      "request961_repetition_period_tokens": 30,
+      "observed_episodes": 21,
+      "new_episodes_in_active_task": 20,
+      "normal_stop_repeated_job": 974,
+      "normal_stop_output_tokens": 2838,
+      "normal_stop_period_tokens": 30,
+      "normal_stop_repetitions": 92,
       "quality_assessed": false,
       "cause_proven": false,
       "harness_or_stop_policy_changed": false
@@ -40149,6 +40222,35 @@
       2457600
     ],
     "normal_default_changed": false,
+    "new_GPU_work": false,
+    "future_grant": false
+  },
+  "q2_feature64_review_r804": {
+    "status": "CPU_PROTOCOL_CONTROLS_PASSED_NOT_GPU_QUALIFIED",
+    "preparation": "evidence/q2-ar-prefill-recovery-20261019/r804-q2-feature64-review/preparation.json",
+    "preparation_sha256": "63973a7c7f31879de2ba325ee0c8fbebfcff0cf7e450e2ae378accf18230efa1",
+    "verification": "evidence/q2-ar-prefill-recovery-20261019/r804-q2-feature64-review/verification.json",
+    "verification_sha256": "c64d583f3651f2b3e3b35d52f8b168f0c4bd97b7c4b944a6d37f5637aa0f4f65",
+    "native_geometry": [
+      20,
+      657,
+      1,
+      256
+    ],
+    "candidate_geometry": [
+      40,
+      657,
+      1,
+      128
+    ],
+    "actual_local_commands": 4,
+    "new_refusals": 63,
+    "inherited_refusals": 76,
+    "original_full_array_FP64_and_timing_helpers_unchanged": true,
+    "actual_HIP_build_or_GPU_qualification": false,
+    "performance_measured": false,
+    "normal_default_changed": false,
+    "Q8_capsule_and_all73_current_source_pins_unchanged": true,
     "new_GPU_work": false,
     "future_grant": false
   }

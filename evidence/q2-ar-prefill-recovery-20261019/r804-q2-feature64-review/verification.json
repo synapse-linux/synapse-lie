@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_sha256": "148ccb90db1bff153c5a5eaa39ed01d231473256d0453d3fd031bfaf3ffe4bda",
+  "preparation_sha256": "63973a7c7f31879de2ba325ee0c8fbebfcff0cf7e450e2ae378accf18230efa1",
+  "actual_commands": 4,
+  "peak_C": 61.875,
+  "numpy_import_failure_retained": true,
+  "existing_numpy_used_without_install": true,
+  "Q8_capsule_sha256": "db334769a75a8a2e2d75f0b32e1174cf7d056ed37c5eee3d230cd79f353aeed2",
+  "Q8_all78_archive_entries_exact": true,
+  "Q8_all73_present_source_paths_exact": true,
+  "Q8_three_capsule_only_paths": [
+    "build-normal.py",
+    "inputs/native-vector.hip.o",
+    "inputs/native-vector.hsaco"
+  ],
+  "actual_CMake_or_CTest": false,
+  "actual_HIP_build_or_GPU_numerics": false,
+  "performance_measured": false,
+  "no_model_or_harness_change": true,
+  "future_grant": false
+}

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — Mini R792 continues; R804 independent Q2 reader prepared
+
+At14:01:27UTC Mini remains17/19terminal,10passes,overfull-hbox active. Same
+original keeper/server;thinking off,MTP on. Repetition counter21,20new during
+task18;normal-stop repeated answer also retained. No cause or final verdict.
+No additional .157stage/build/GPU work. [Mini evidence](MINI-NOTHINK-MTP-R792.md).
+
+R804 exact per-arm geometry checks pass63new and76inherited CPU refusals;
+four test programs exit0. Full-array/FP64/argument/timing helpers remain exact,
+including rejection of same-total-thread wrong shapes. Missing-array evidence
+cannot qualify the GPU reader. Existing cached NumPy resolves an explicitly
+retained import failure without installation. Batch1.216s,peak61.875C;no local
+CMake/CTest,HIP/device/performance result. [Actual checks and remaining gates](Q2-FEATURE64-PREPARATION-R803.md).
+
 ## 2026-11-06 — original Mini:17terminal tasks and new repetition evidence
 
 At13:33:56UTC,17/19original tasks have terminal receipts,10pass. Build-cython

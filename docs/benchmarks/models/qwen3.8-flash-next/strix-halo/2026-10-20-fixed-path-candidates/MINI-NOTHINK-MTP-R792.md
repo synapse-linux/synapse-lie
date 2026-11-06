@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini Core-19, thinking off and embedded MTP: R792
 
+Latest read-only observation,14:01:27UTC: **17/19terminal tasks,10passes**.
+Task18`overfull-hbox`still runs under the same PID681825/start137226587;
+keeper292953/start134940193 and server292958/start134940212 remain live.
+The release is absent;task19`mteb-retrieve`has not started. The original
+three exceptions and four nonexception reward0 outcomes remain unchanged.
+
+The within-response counter is now21episodes in20jobs overall,compared with
+one episode/one job in task18's original before-snapshot:20new episodes occur
+inside its still-active interval. They are report-only,answer-phase,and none
+is stopped by the detector. This is separate from cross-turn semantic loops.
+A13:57:37UTC snapshot binds both job974's period30/92repetition counter and
+its original normal`stop`completion after2838tokens. Repetition therefore also
+occurs in a response that does not reach the16384-token output cap.
+
+Thinking remains off,MTP on,reasoning tokens zero. Nine failed requests and
+zero per-phase failed executor calls are separate counters. Neither these
+counters nor MTP draft acceptance establish correct output. No MTP/cache/
+template/kernel cause or final task verdict is inferred. No test setting,
+prompt,harness,timeout,retry or stop policy changes. Evidence:
+`live-progress-20261106T140127.json`and
+`task18-token-repetition-update-20261106T140127.json`,which bind the original
+before-snapshot and the exact saved observations by SHA256. The bounded local
+observer ending at its observation deadline is not workload termination;
+the direct read-only check confirms the original scope remains live.
+
 Latest observation,13:33:56UTC: **17/19terminal tasks,10passes**.
 `build-cython-ext` passes in1360.478048s,`extract-elf` returns reward0/no exception
 in219.594316s,and`openssl-selfsigned-cert` passes in133.049383s. Task18

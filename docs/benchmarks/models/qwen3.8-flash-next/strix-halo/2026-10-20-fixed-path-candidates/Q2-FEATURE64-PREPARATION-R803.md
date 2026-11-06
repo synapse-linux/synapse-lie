@@ -115,8 +115,9 @@ pointer guard;it is not substituted for the final source-bound result.
 Finish the already prepared generic-Q8 qualification after Mini closure first.
 This candidate then still needs a bounded build recipe importing the exact
 native control object,actual private HIP compile and complete ISA/ABI/resources
-audit,an independent reader for the two different legal launch geometries,
-full saved GPU arrays/FP64/changed-input graphs and actual loaded-image proof.
+audit,full saved GPU arrays/FP64/changed-input graphs and actual loaded-image proof.
+R804 below completes the independent reader's CPU protocol preparation;
+it does not establish positive device evidence or close those GPU gates.
 Only then compare complete operator timings in both routing distributions and
 orders. No unchanged historical negative is being rerun.
 
@@ -133,3 +134,42 @@ Evidence: `evidence/q2-ar-prefill-recovery-20261019/r803-q2-feature64-preparatio
 `preparation.json`,`commands.json`,source-composition proofs,SDK pins,actual
 CPU logs/thermal records and preserved failed attempts. Generated headers,
 SDK bytes,host objects and executables stay local,not versioned product code.
+
+## R804: independent per-arm reader, actual CPU controls only
+
+`tools/qualification/review-q2-feature64.py` retains the complete33-array/
+1056encoded-FP64-witness/archive/loaded-image checks and the16timing records
+from the existing complete operator reader. It requires the source-owned
+native20x657x1/block256 and private40x657x1/block128 geometry separately;
+equal total thread counts do not satisfy that contract. All12borrowed arguments,
+the one native-to-private graph edge,required stores,finite outputs,guards,
+changed-input graph states,loaded image hashes and full storage remain gates.
+Only actual complete evidence may return a positive GPU verdict.
+
+The old reader's launch-binding block becomes a shared helper whose default
+remains20x657/block256 for both arms. Existing readers still reject the private
+geometry. Eight other helper function sources remain exact,including full-array,
+FP64,loaded-image,argument and timing verification. An AST check permits only
+the legal geometry-block extraction and the new optional geometry argument.
+Both existing encoded numerical oracle files remain byte-identical.
+
+Four actual local CPU test programs pass:the private reader's63new refusals
+and76inherited controls,plus the palette,fixed-surface and compact-code reader
+regressions. The empty-evidence CLI really exits1 and reports GPU/performance
+false. These synthetic metadata/image controls are not a numerical GPU run.
+The initial Python import failure is preserved:NumPy is not on the default
+interpreter path. Existing compatible cached NumPy2.4.6 is used explicitly;
+no dependency is installed and no oracle is rewritten to bypass it.
+
+Final controlled batch1.215823s,peak61.875C<98C. Local CMake/CTest remain
+unavailable;four Python programs are run directly,not claimed as CTests or
+sanitizer execution. No C/C++lifetime or numerical code changes. The already
+prepared Q8capsule remains exact in all78entries;all73present source paths
+still match,with three capsule-only inputs separately identified. Mini remains
+the sole .157scope. No actual HIP build,device arrays,operator timing,model
+default or performance change is established by R804.
+
+Evidence:`evidence/q2-ar-prefill-recovery-20261019/r804-q2-feature64-review/`:
+`check-local.py`,`verify-local.py`,`preparation.json`,`verification.json`,
+actual command logs and both the failed/default-import and successful thermal
+records. Actual loaded-image/full-array/device qualification remains open.

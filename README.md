@@ -6,6 +6,9 @@
 [Private four-wave Q2 prefill preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md):
 source composition, C17 normal/sanitizer checks and host client compilation
 pass. Actual HIP/device/performance gates remain; normal R757 stays selected.
+The independent per-arm geometry reader also passes four CPU programs in
+R804, with the complete array/FP64/timing helpers unchanged. This is reader
+qualification only; no additional GPU workload runs alongside Mini.
 
 [Selected-control prefill attribution reconciled](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-SOURCE-R802.md):
 the closed R785 control trace matches the exact selected R757 numeric control.
@@ -27,11 +30,12 @@ checks pass; actual private HIP compilation, device qualification and speed
 remain pending. The sentinel is excluded from the client link recipe.
 
 [Original Mini, thinking off and embedded MTP](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md):
-at 13:33:56 UTC, 17/19 tasks have terminal receipts: ten passes, one agent
+at 14:01:27 UTC, 17/19 tasks have terminal receipts: ten passes, one agent
 timeout, one context-budget exception, one verifier timeout and four reward0
-results without exception. Task 18 is active; two new report-only token
-repetitions are observed there, with no cause or final verdict inferred. Final review and
-release remain pending. The original harness and tasks are unchanged.
+results without exception. Task 18 is active; 20 new report-only repetition
+episodes occur in its interval, 21 overall. A repeated answer also terminates
+normally with `stop`; the problem is not limited to length-cap responses.
+Cause, final review and release remain pending. Original tasks are unchanged.
 
 [R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):
 `--build-info` preserves the client exit without attempting image capture;

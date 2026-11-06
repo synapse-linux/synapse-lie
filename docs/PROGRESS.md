@@ -1,3 +1,24 @@
+## 2026-11-06 — Mini R792 still live; independent Q2 reader CPU controls
+
+At14:01:27UTC the original Mini remains17/19terminal tasks,10passes,under the
+same keeper/server and task18`overfull-hbox`runner. Thinking off,embedded MTP
+on;no harness,prompt,stop or timeout changes. There are21report-only repetition
+episodes,20new within task18's interval. A saved job974snapshot shows92repeats
+of period30and normal`stop`after2838tokens,so the anomaly is not confined to
+length-cap responses. Cause and final task/suite verdict remain open. No other
+.157stage/build/GPU run occurs. [Live scope and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
+R804 adds the private Q2 reader's exact native20x657/block256 versus private
+40x657/block128 contract. Four actual local CPU programs pass:63new refusal
+controls plus76inherited array/FP64/argument/timing controls. All eight other
+reader helpers remain source-exact;the original encoded oracles are byte-exact.
+The first missing-NumPy failure remains;an existing compatible cached NumPy is
+used without installation. Final batch1.216s,peak61.875C. CMake/CTest are absent
+locally and were not executed. The R800Q8capsule/all73present source pins stay
+exact. Actual HIP/device arrays/ISA/operator timing and model integration are
+still pending. No numerical kernel or normal default changes.
+[Reader scope and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md).
+
 ## 2026-11-06 — Mini R787 failure retained; MTP copied-view defect reproduced
 
 The original nothink/embedded-MTP Mini run stops after its first task, not a
