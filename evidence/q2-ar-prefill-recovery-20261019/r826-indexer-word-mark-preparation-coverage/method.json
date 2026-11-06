@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "previous_source_sha256": "5ae7a326fc56b4be5617f388072bf7db3c5d5657eefd2f24a6733dd82c36e021",
+  "corrected_source_sha256": "15ec663f7bd29f4ce4293140cd6f74600a50d199c788e842cf8287ed464b6c92",
+  "delta": "Reuse native disassembly;real missing-instruction negative instead of alignment-only truncation.",
+  "numerical_or_header_changes": false,
+  "original_failure_preserved": true,
+  "GPU_used": false
+}

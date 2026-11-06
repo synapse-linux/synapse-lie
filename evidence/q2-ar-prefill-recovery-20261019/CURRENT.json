@@ -56,7 +56,7 @@
   },
   "latest_remote_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
     "admitted_at": "2026-11-06T20:33:37.787584+00:00",
     "keeper": {
@@ -76,8 +76,47 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T20:34:40.193922+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
+    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
+    "terminal_cases": [
+      "0-profile-control-8192-exit.json",
+      "1-profile-candidate-8192-exit.json",
+      "2-control-warmup-exit.json",
+      "3-candidate-warmup-exit.json",
+      "4-control-a-exit.json"
+    ],
+    "observed_case_progress": {
+      "0-profile-control-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "1-profile-candidate-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "2-control-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "3-candidate-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "4-control-a.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "5-candidate-a.jsonl": {
+        "jobs": 51,
+        "last_prompt_tokens": 104448,
+        "last_event": "walk_point"
+      }
+    }
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -7083,7 +7122,7 @@
   },
   "latest_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
     "admitted_at": "2026-11-06T20:33:37.787584+00:00",
     "keeper": {
@@ -7103,8 +7142,47 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T20:34:40.193922+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
+    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
+    "terminal_cases": [
+      "0-profile-control-8192-exit.json",
+      "1-profile-candidate-8192-exit.json",
+      "2-control-warmup-exit.json",
+      "3-candidate-warmup-exit.json",
+      "4-control-a-exit.json"
+    ],
+    "observed_case_progress": {
+      "0-profile-control-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "1-profile-candidate-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "2-control-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "3-candidate-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "4-control-a.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "5-candidate-a.jsonl": {
+        "jobs": 51,
+        "last_prompt_tokens": 104448,
+        "last_event": "walk_point"
+      }
+    }
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12408,7 +12486,7 @@
   },
   "active_runtime": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
     "admitted_at": "2026-11-06T20:33:37.787584+00:00",
     "keeper": {
@@ -12428,8 +12506,47 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T20:34:40.193922+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
+    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
+    "terminal_cases": [
+      "0-profile-control-8192-exit.json",
+      "1-profile-candidate-8192-exit.json",
+      "2-control-warmup-exit.json",
+      "3-candidate-warmup-exit.json",
+      "4-control-a-exit.json"
+    ],
+    "observed_case_progress": {
+      "0-profile-control-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "1-profile-candidate-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "2-control-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "3-candidate-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "4-control-a.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "5-candidate-a.jsonl": {
+        "jobs": 51,
+        "last_prompt_tokens": 104448,
+        "last_event": "walk_point"
+      }
+    }
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14880,7 +14997,7 @@
   },
   "active_gpu_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
     "admitted_at": "2026-11-06T20:33:37.787584+00:00",
     "keeper": {
@@ -14900,8 +15017,47 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T20:34:40.193922+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
+    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
+    "terminal_cases": [
+      "0-profile-control-8192-exit.json",
+      "1-profile-candidate-8192-exit.json",
+      "2-control-warmup-exit.json",
+      "3-candidate-warmup-exit.json",
+      "4-control-a-exit.json"
+    ],
+    "observed_case_progress": {
+      "0-profile-control-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "1-profile-candidate-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "2-control-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "3-candidate-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "4-control-a.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "5-candidate-a.jsonl": {
+        "jobs": 51,
+        "last_prompt_tokens": 104448,
+        "last_event": "walk_point"
+      }
+    }
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -22911,7 +23067,7 @@
   },
   "runtime": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
     "admitted_at": "2026-11-06T20:33:37.787584+00:00",
     "keeper": {
@@ -22931,8 +23087,47 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T20:34:40.193922+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
+    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
+    "terminal_cases": [
+      "0-profile-control-8192-exit.json",
+      "1-profile-candidate-8192-exit.json",
+      "2-control-warmup-exit.json",
+      "3-candidate-warmup-exit.json",
+      "4-control-a-exit.json"
+    ],
+    "observed_case_progress": {
+      "0-profile-control-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "1-profile-candidate-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "2-control-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "3-candidate-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "4-control-a.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "5-candidate-a.jsonl": {
+        "jobs": 51,
+        "last_prompt_tokens": 104448,
+        "last_event": "walk_point"
+      }
+    }
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -27488,7 +27683,7 @@
   },
   "active_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
     "admitted_at": "2026-11-06T20:33:37.787584+00:00",
     "keeper": {
@@ -27508,8 +27703,47 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T20:34:40.193922+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
+    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
+    "terminal_cases": [
+      "0-profile-control-8192-exit.json",
+      "1-profile-candidate-8192-exit.json",
+      "2-control-warmup-exit.json",
+      "3-candidate-warmup-exit.json",
+      "4-control-a-exit.json"
+    ],
+    "observed_case_progress": {
+      "0-profile-control-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "1-profile-candidate-8192.jsonl": {
+        "jobs": 1,
+        "last_prompt_tokens": 8192,
+        "last_event": "complete"
+      },
+      "2-control-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "3-candidate-warmup.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "4-control-a.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "5-candidate-a.jsonl": {
+        "jobs": 51,
+        "last_prompt_tokens": 104448,
+        "last_event": "walk_point"
+      }
+    }
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -33949,7 +34183,7 @@
   },
   "pending_normal_Q8_model": {
     "experiment": "R822",
-    "state": "ACTUAL_MODEL_ROUTE_VERIFIED_FULL_WARMUPS_ABBA_PENDING",
+    "state": "ACTUAL_ROUTES_AND_BOTH_FULL_WARMUPS_PASSED_ABBA_RUNNING",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
     "active_scope": "existing same-source R821 pair;no new GPU window",
     "actual_CU_calls_OFF_ON": [
@@ -41880,5 +42114,25 @@
     "publication_verification": "evidence/q2-ar-prefill-recovery-20261019/r823-selected-prefill-context-costs/publication-verification.json",
     "GPU_work": false,
     "normal_selection_changed": false
+  },
+  "indexer_word_mark_preparation_r826": {
+    "passed": true,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r826-indexer-word-mark-preparation-coverage/analysis.json",
+    "analysis_sha256": "ee020eca2efae90ff75732f9f65763946adbc8cbd4ddfa2cd07dd14504330973",
+    "source_inverse_exact": true,
+    "C17_normal_ASan_UBSan_LSan1_passed": true,
+    "CXX20_header_passed": true,
+    "actual_CTest_executed": false,
+    "actual_HIP_compiled": false,
+    "numerical_GPU_qualified": false,
+    "performance_assessed": false,
+    "private_default_off": true,
+    "next": "After existing R822 release,freeze actual private HIP/static qualification,then complete score-plus-mark numerical/graph/timing gates;reuse exact native control. No new GPU admission now.",
+    "original_local_failures_retained": [
+      "R824 missing optional YAML reader",
+      "R825 alignment-only negative fixture expectation"
+    ],
+    "normal_selected": "R757",
+    "future_grant": false
   }
 }

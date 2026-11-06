@@ -1,0 +1,13 @@
+[
+  {
+    "label": "native-mark-ISA",
+    "argv": [
+      "llvm-objdump",
+      "-d",
+      "--mcpu=gfx1151",
+      "--disassemble-symbols=_ZN3lie8qwen_hip9attention16SelectMarkKernelEPjPKfPKjjjjjj",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-indexer-query-reuse8-r514/expected-parent.hsaco"
+    ],
+    "actual_exit_code": 0
+  }
+]

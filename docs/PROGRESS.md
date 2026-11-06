@@ -14654,6 +14654,11 @@ shared-core 2K/4K/6K/8K continuation gate precedes matched performance testing.
 
 # Development progress
 
+## 2026-11-06 — R826 private exact indexer word publication prepared
+
+A reversible3-edit numerical source changes only mask publication:one wave per32-key word,tail-only zeroing,exact lowest-index ties. Same shared C17 helper passes2162688word cases/512full rows/4664320synthetic score values normally and underASan/UBSan/LSan1;C++20header probe passes. Native full-function ISA/embedded-image audit passes. Two local preparation failures are retained. No HIP compile,GPU numerical/performance result or production selector change. [Details](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MARK-PREPARATION-R826.md). Existing R822 remains the sole GPU run.
+
+
 ## 2026-11-06 — R823 current context costs and delivery pointers reconciled
 
 Read-only CPU audit verifies all128 selected R757 prefill chunks,213756 calls/57names and exact interval closure. Eight malformed traces/two interval controls pass;all768 saved R785 samples match the hash-pinned corrected reviewer. Indexer score+mark explains69.978566%of128K→256K kernel growth. R785 normal PP is mixed,not pending promotion;R780 private positive/failures are preserved. Current R822 stays active;R757selected. [Current context table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SELECTED-PREFILL-CONTEXT-COSTS-R823.md).

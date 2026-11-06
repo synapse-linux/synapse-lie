@@ -1,0 +1,808 @@
+{
+  "passed": true,
+  "scope": "local source/ISA/C17 preparation only",
+  "analysis_sha256": "ee020eca2efae90ff75732f9f65763946adbc8cbd4ddfa2cd07dd14504330973",
+  "source_sha256": "b7bde90eaaab7f36c4e1ba8d934cdce2d48872d7b6fb21f4ffb0b113cabf549d",
+  "fixture_binaries": {
+    "word-normal": {
+      "sha256": "6f50d8ba2ed1cbc8ae21a5c361bbe92d5c73857b1afe57411e7aaca93e64a7de",
+      "bytes": 16792
+    },
+    "word-sanitized": {
+      "sha256": "6f81642a7b68f3a45e7435f22aca7c6d4ad5a76b96d3fbbc10b4854f8cfd1b9d",
+      "bytes": 71848
+    },
+    "header-cxx20": {
+      "sha256": "40b21b7cca8fbfe9801189d515194cd177d89e71d96919199ad2eca3e36868e9",
+      "bytes": 15792
+    }
+  },
+  "all_source_pins_reverified": true,
+  "synthetic_word_cases_per_mode": 2162688,
+  "synthetic_row_cases_per_mode": 512,
+  "synthetic_score_values_per_mode": 4664320,
+  "normal_ASan_UBSan_LSan1_and_CXX20_passed": true,
+  "CPU_peak_C": 64.875,
+  "logical_write_rows": [
+    {
+      "context": 2048,
+      "native_logical_clear_bytes": 0,
+      "candidate_logical_clear_bytes": 0,
+      "removed_redundant_logical_write_bytes": 0
+    },
+    {
+      "context": 4096,
+      "native_logical_clear_bytes": 201228000,
+      "candidate_logical_clear_bytes": 198824160,
+      "removed_redundant_logical_write_bytes": 2403840
+    },
+    {
+      "context": 6144,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 197544192,
+      "removed_redundant_logical_write_bytes": 3979008
+    },
+    {
+      "context": 8192,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 195971328,
+      "removed_redundant_logical_write_bytes": 5551872
+    },
+    {
+      "context": 10240,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 194398464,
+      "removed_redundant_logical_write_bytes": 7124736
+    },
+    {
+      "context": 12288,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 192825600,
+      "removed_redundant_logical_write_bytes": 8697600
+    },
+    {
+      "context": 14336,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 191252736,
+      "removed_redundant_logical_write_bytes": 10270464
+    },
+    {
+      "context": 16384,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 189679872,
+      "removed_redundant_logical_write_bytes": 11843328
+    },
+    {
+      "context": 18432,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 188107008,
+      "removed_redundant_logical_write_bytes": 13416192
+    },
+    {
+      "context": 20480,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 186534144,
+      "removed_redundant_logical_write_bytes": 14989056
+    },
+    {
+      "context": 22528,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 184961280,
+      "removed_redundant_logical_write_bytes": 16561920
+    },
+    {
+      "context": 24576,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 183388416,
+      "removed_redundant_logical_write_bytes": 18134784
+    },
+    {
+      "context": 26624,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 181815552,
+      "removed_redundant_logical_write_bytes": 19707648
+    },
+    {
+      "context": 28672,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 180242688,
+      "removed_redundant_logical_write_bytes": 21280512
+    },
+    {
+      "context": 30720,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 178669824,
+      "removed_redundant_logical_write_bytes": 22853376
+    },
+    {
+      "context": 32768,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 177096960,
+      "removed_redundant_logical_write_bytes": 24426240
+    },
+    {
+      "context": 34816,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 175524096,
+      "removed_redundant_logical_write_bytes": 25999104
+    },
+    {
+      "context": 36864,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 173951232,
+      "removed_redundant_logical_write_bytes": 27571968
+    },
+    {
+      "context": 38912,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 172378368,
+      "removed_redundant_logical_write_bytes": 29144832
+    },
+    {
+      "context": 40960,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 170805504,
+      "removed_redundant_logical_write_bytes": 30717696
+    },
+    {
+      "context": 43008,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 169232640,
+      "removed_redundant_logical_write_bytes": 32290560
+    },
+    {
+      "context": 45056,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 167659776,
+      "removed_redundant_logical_write_bytes": 33863424
+    },
+    {
+      "context": 47104,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 166086912,
+      "removed_redundant_logical_write_bytes": 35436288
+    },
+    {
+      "context": 49152,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 164514048,
+      "removed_redundant_logical_write_bytes": 37009152
+    },
+    {
+      "context": 51200,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 162941184,
+      "removed_redundant_logical_write_bytes": 38582016
+    },
+    {
+      "context": 53248,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 161368320,
+      "removed_redundant_logical_write_bytes": 40154880
+    },
+    {
+      "context": 55296,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 159795456,
+      "removed_redundant_logical_write_bytes": 41727744
+    },
+    {
+      "context": 57344,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 158222592,
+      "removed_redundant_logical_write_bytes": 43300608
+    },
+    {
+      "context": 59392,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 156649728,
+      "removed_redundant_logical_write_bytes": 44873472
+    },
+    {
+      "context": 61440,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 155076864,
+      "removed_redundant_logical_write_bytes": 46446336
+    },
+    {
+      "context": 63488,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 153504000,
+      "removed_redundant_logical_write_bytes": 48019200
+    },
+    {
+      "context": 65536,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 151931136,
+      "removed_redundant_logical_write_bytes": 49592064
+    },
+    {
+      "context": 67584,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 150358272,
+      "removed_redundant_logical_write_bytes": 51164928
+    },
+    {
+      "context": 69632,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 148785408,
+      "removed_redundant_logical_write_bytes": 52737792
+    },
+    {
+      "context": 71680,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 147212544,
+      "removed_redundant_logical_write_bytes": 54310656
+    },
+    {
+      "context": 73728,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 145639680,
+      "removed_redundant_logical_write_bytes": 55883520
+    },
+    {
+      "context": 75776,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 144066816,
+      "removed_redundant_logical_write_bytes": 57456384
+    },
+    {
+      "context": 77824,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 142493952,
+      "removed_redundant_logical_write_bytes": 59029248
+    },
+    {
+      "context": 79872,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 140921088,
+      "removed_redundant_logical_write_bytes": 60602112
+    },
+    {
+      "context": 81920,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 139348224,
+      "removed_redundant_logical_write_bytes": 62174976
+    },
+    {
+      "context": 83968,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 137775360,
+      "removed_redundant_logical_write_bytes": 63747840
+    },
+    {
+      "context": 86016,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 136202496,
+      "removed_redundant_logical_write_bytes": 65320704
+    },
+    {
+      "context": 88064,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 134629632,
+      "removed_redundant_logical_write_bytes": 66893568
+    },
+    {
+      "context": 90112,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 133056768,
+      "removed_redundant_logical_write_bytes": 68466432
+    },
+    {
+      "context": 92160,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 131483904,
+      "removed_redundant_logical_write_bytes": 70039296
+    },
+    {
+      "context": 94208,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 129911040,
+      "removed_redundant_logical_write_bytes": 71612160
+    },
+    {
+      "context": 96256,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 128338176,
+      "removed_redundant_logical_write_bytes": 73185024
+    },
+    {
+      "context": 98304,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 126765312,
+      "removed_redundant_logical_write_bytes": 74757888
+    },
+    {
+      "context": 100352,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 125192448,
+      "removed_redundant_logical_write_bytes": 76330752
+    },
+    {
+      "context": 102400,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 123619584,
+      "removed_redundant_logical_write_bytes": 77903616
+    },
+    {
+      "context": 104448,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 122046720,
+      "removed_redundant_logical_write_bytes": 79476480
+    },
+    {
+      "context": 106496,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 120473856,
+      "removed_redundant_logical_write_bytes": 81049344
+    },
+    {
+      "context": 108544,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 118900992,
+      "removed_redundant_logical_write_bytes": 82622208
+    },
+    {
+      "context": 110592,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 117328128,
+      "removed_redundant_logical_write_bytes": 84195072
+    },
+    {
+      "context": 112640,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 115755264,
+      "removed_redundant_logical_write_bytes": 85767936
+    },
+    {
+      "context": 114688,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 114182400,
+      "removed_redundant_logical_write_bytes": 87340800
+    },
+    {
+      "context": 116736,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 112609536,
+      "removed_redundant_logical_write_bytes": 88913664
+    },
+    {
+      "context": 118784,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 111036672,
+      "removed_redundant_logical_write_bytes": 90486528
+    },
+    {
+      "context": 120832,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 109463808,
+      "removed_redundant_logical_write_bytes": 92059392
+    },
+    {
+      "context": 122880,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 107890944,
+      "removed_redundant_logical_write_bytes": 93632256
+    },
+    {
+      "context": 124928,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 106318080,
+      "removed_redundant_logical_write_bytes": 95205120
+    },
+    {
+      "context": 126976,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 104745216,
+      "removed_redundant_logical_write_bytes": 96777984
+    },
+    {
+      "context": 129024,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 103172352,
+      "removed_redundant_logical_write_bytes": 98350848
+    },
+    {
+      "context": 131072,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 101599488,
+      "removed_redundant_logical_write_bytes": 99923712
+    },
+    {
+      "context": 133120,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 100026624,
+      "removed_redundant_logical_write_bytes": 101496576
+    },
+    {
+      "context": 135168,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 98453760,
+      "removed_redundant_logical_write_bytes": 103069440
+    },
+    {
+      "context": 137216,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 96880896,
+      "removed_redundant_logical_write_bytes": 104642304
+    },
+    {
+      "context": 139264,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 95308032,
+      "removed_redundant_logical_write_bytes": 106215168
+    },
+    {
+      "context": 141312,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 93735168,
+      "removed_redundant_logical_write_bytes": 107788032
+    },
+    {
+      "context": 143360,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 92162304,
+      "removed_redundant_logical_write_bytes": 109360896
+    },
+    {
+      "context": 145408,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 90589440,
+      "removed_redundant_logical_write_bytes": 110933760
+    },
+    {
+      "context": 147456,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 89016576,
+      "removed_redundant_logical_write_bytes": 112506624
+    },
+    {
+      "context": 149504,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 87443712,
+      "removed_redundant_logical_write_bytes": 114079488
+    },
+    {
+      "context": 151552,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 85870848,
+      "removed_redundant_logical_write_bytes": 115652352
+    },
+    {
+      "context": 153600,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 84297984,
+      "removed_redundant_logical_write_bytes": 117225216
+    },
+    {
+      "context": 155648,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 82725120,
+      "removed_redundant_logical_write_bytes": 118798080
+    },
+    {
+      "context": 157696,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 81152256,
+      "removed_redundant_logical_write_bytes": 120370944
+    },
+    {
+      "context": 159744,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 79579392,
+      "removed_redundant_logical_write_bytes": 121943808
+    },
+    {
+      "context": 161792,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 78006528,
+      "removed_redundant_logical_write_bytes": 123516672
+    },
+    {
+      "context": 163840,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 76433664,
+      "removed_redundant_logical_write_bytes": 125089536
+    },
+    {
+      "context": 165888,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 74860800,
+      "removed_redundant_logical_write_bytes": 126662400
+    },
+    {
+      "context": 167936,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 73287936,
+      "removed_redundant_logical_write_bytes": 128235264
+    },
+    {
+      "context": 169984,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 71715072,
+      "removed_redundant_logical_write_bytes": 129808128
+    },
+    {
+      "context": 172032,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 70142208,
+      "removed_redundant_logical_write_bytes": 131380992
+    },
+    {
+      "context": 174080,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 68569344,
+      "removed_redundant_logical_write_bytes": 132953856
+    },
+    {
+      "context": 176128,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 66996480,
+      "removed_redundant_logical_write_bytes": 134526720
+    },
+    {
+      "context": 178176,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 65423616,
+      "removed_redundant_logical_write_bytes": 136099584
+    },
+    {
+      "context": 180224,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 63850752,
+      "removed_redundant_logical_write_bytes": 137672448
+    },
+    {
+      "context": 182272,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 62277888,
+      "removed_redundant_logical_write_bytes": 139245312
+    },
+    {
+      "context": 184320,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 60705024,
+      "removed_redundant_logical_write_bytes": 140818176
+    },
+    {
+      "context": 186368,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 59132160,
+      "removed_redundant_logical_write_bytes": 142391040
+    },
+    {
+      "context": 188416,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 57559296,
+      "removed_redundant_logical_write_bytes": 143963904
+    },
+    {
+      "context": 190464,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 55986432,
+      "removed_redundant_logical_write_bytes": 145536768
+    },
+    {
+      "context": 192512,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 54413568,
+      "removed_redundant_logical_write_bytes": 147109632
+    },
+    {
+      "context": 194560,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 52840704,
+      "removed_redundant_logical_write_bytes": 148682496
+    },
+    {
+      "context": 196608,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 51267840,
+      "removed_redundant_logical_write_bytes": 150255360
+    },
+    {
+      "context": 198656,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 49694976,
+      "removed_redundant_logical_write_bytes": 151828224
+    },
+    {
+      "context": 200704,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 48122112,
+      "removed_redundant_logical_write_bytes": 153401088
+    },
+    {
+      "context": 202752,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 46549248,
+      "removed_redundant_logical_write_bytes": 154973952
+    },
+    {
+      "context": 204800,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 44976384,
+      "removed_redundant_logical_write_bytes": 156546816
+    },
+    {
+      "context": 206848,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 43403520,
+      "removed_redundant_logical_write_bytes": 158119680
+    },
+    {
+      "context": 208896,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 41830656,
+      "removed_redundant_logical_write_bytes": 159692544
+    },
+    {
+      "context": 210944,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 40257792,
+      "removed_redundant_logical_write_bytes": 161265408
+    },
+    {
+      "context": 212992,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 38684928,
+      "removed_redundant_logical_write_bytes": 162838272
+    },
+    {
+      "context": 215040,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 37112064,
+      "removed_redundant_logical_write_bytes": 164411136
+    },
+    {
+      "context": 217088,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 35539200,
+      "removed_redundant_logical_write_bytes": 165984000
+    },
+    {
+      "context": 219136,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 33966336,
+      "removed_redundant_logical_write_bytes": 167556864
+    },
+    {
+      "context": 221184,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 32393472,
+      "removed_redundant_logical_write_bytes": 169129728
+    },
+    {
+      "context": 223232,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 30820608,
+      "removed_redundant_logical_write_bytes": 170702592
+    },
+    {
+      "context": 225280,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 29247744,
+      "removed_redundant_logical_write_bytes": 172275456
+    },
+    {
+      "context": 227328,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 27674880,
+      "removed_redundant_logical_write_bytes": 173848320
+    },
+    {
+      "context": 229376,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 26102016,
+      "removed_redundant_logical_write_bytes": 175421184
+    },
+    {
+      "context": 231424,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 24529152,
+      "removed_redundant_logical_write_bytes": 176994048
+    },
+    {
+      "context": 233472,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 22956288,
+      "removed_redundant_logical_write_bytes": 178566912
+    },
+    {
+      "context": 235520,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 21383424,
+      "removed_redundant_logical_write_bytes": 180139776
+    },
+    {
+      "context": 237568,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 19810560,
+      "removed_redundant_logical_write_bytes": 181712640
+    },
+    {
+      "context": 239616,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 18237696,
+      "removed_redundant_logical_write_bytes": 183285504
+    },
+    {
+      "context": 241664,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 16664832,
+      "removed_redundant_logical_write_bytes": 184858368
+    },
+    {
+      "context": 243712,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 15091968,
+      "removed_redundant_logical_write_bytes": 186431232
+    },
+    {
+      "context": 245760,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 13519104,
+      "removed_redundant_logical_write_bytes": 188004096
+    },
+    {
+      "context": 247808,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 11946240,
+      "removed_redundant_logical_write_bytes": 189576960
+    },
+    {
+      "context": 249856,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 10373376,
+      "removed_redundant_logical_write_bytes": 191149824
+    },
+    {
+      "context": 251904,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 8800512,
+      "removed_redundant_logical_write_bytes": 192722688
+    },
+    {
+      "context": 253952,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 7227648,
+      "removed_redundant_logical_write_bytes": 194295552
+    },
+    {
+      "context": 256000,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 5654784,
+      "removed_redundant_logical_write_bytes": 195868416
+    },
+    {
+      "context": 258048,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 4081920,
+      "removed_redundant_logical_write_bytes": 197441280
+    },
+    {
+      "context": 260096,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 2509056,
+      "removed_redundant_logical_write_bytes": 199014144
+    },
+    {
+      "context": 262144,
+      "native_logical_clear_bytes": 201523200,
+      "candidate_logical_clear_bytes": 936192,
+      "removed_redundant_logical_write_bytes": 200587008
+    }
+  ],
+  "physical_traffic_measured": false,
+  "native_static_atomic_or_sites": 2,
+  "native_static_barrier_sites": 13,
+  "native_full_function_instruction_packets": 1270,
+  "source_composition_inverse_exact": true,
+  "actual_HIP_compilation": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "normal_provider_or_selector_changed": false,
+  "normal_artifact_promoted": false,
+  "R822_workload_unchanged": true,
+  "future_grant": false
+}

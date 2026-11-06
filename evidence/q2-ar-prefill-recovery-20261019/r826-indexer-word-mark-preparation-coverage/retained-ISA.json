@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r825-indexer-word-mark-preparation-retry/native-mark-ISA.stdout",
+  "sha256": "67e63c6c5fa8d58490bd2a9896142a58de8617d1131f0a25b11719901ff8e85f",
+  "prior_actual_exit_code": 0,
+  "no_successful_tool_replay": true
+}

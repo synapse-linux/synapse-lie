@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R824–R826 private indexer word-publication CPU block
+
+C17normal+ASan/UBSan/LSan1 andC++20header pass;full native ELF-extent ISA audited. Integer helper preserves stable ties and full mask tails;three reversible private source edits. R824 optional-reader/R825 padding-fixture failures preserved. Actual HIP compile/arrays/graphs/full-operator timings remain unexecuted. [Report](INDEXER-WORD-MARK-PREPARATION-R826.md).
+
+
 ## 2026-11-06 — R823 CPU selected-context audit; R822 GPU benchmark continues
 
 All128 current R757 chunks/57names/213756calls and complete signed context deltas verify. Logical source budgets are distinguished from DRAM traffic. The stale R780 pending-normal summary is corrected to actual R785 mixed PP;no earlier positive or original failure is erased. R822 remains the only active GPU scope. [Report](SELECTED-PREFILL-CONTEXT-COSTS-R823.md).

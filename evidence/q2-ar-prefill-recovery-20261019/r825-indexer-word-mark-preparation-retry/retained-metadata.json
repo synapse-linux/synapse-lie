@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "prior_actual_metadata_exit": 0,
+  "original_preparation_failure_preserved": true,
+  "notes_sha256": "be2ae5f25b46665b41137a506971274ac1325791036047799be374d24d776e1a",
+  "source": "evidence/q2-ar-prefill-recovery-20261019/r824-indexer-word-mark-preparation/native-metadata.stdout",
+  "no_successful_tool_replay": true,
+  "metadata_negative_controls": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}
