@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini Core-19, thinking off and embedded MTP: R792
 
+Latest observation,13:33:56UTC: **17/19terminal tasks,10passes**.
+`build-cython-ext` passes in1360.478048s,`extract-elf` returns reward0/no exception
+in219.594316s,and`openssl-selfsigned-cert` passes in133.049383s. Task18
+`overfull-hbox` remains live under PID681825/start137226587,started13:18:16UTC;
+`mteb-retrieve` follows. Original keeper292953/start134940193 and server292958/
+start134940212 remain live. Three task exceptions and four nonexception
+reward0 outcomes are retained. No whole-suite score/release is available.
+
+Two new within-response repetition episodes occur inside task18. Its original
+before-snapshot contains one episode;the live snapshot contains three. The
+last observed job960counter reaches557repetitions of period29 through offset
+16384,and that response finishes`length`at the unchanged16384-token cap.
+Job961then has period30,repeated483times through offset14671 at13:33:56UTC.
+Both are answer-phase,report-only episodes;no loop stop is enabled. Thinking
+remains off and accumulated reasoning tokens are zero. These observations
+establish repetition within the active task interval,not its cause,a task
+failure or an MTP/cache/template/kernel attribution.
+
+The first-task semantic178-turn repetition and its within-response episode
+remain separate earlier evidence. Zero per-phase failed calls or many accepted
+MTP drafts do not imply loop-free/quality-correct execution. No original
+prompt,agent,harness,timeout,retry or stop setting is changed. Read-only
+evidence:`task18-token-repetition-observation.json`,
+`task18-token-repetition-followup.json`and`live-progress-20261106T133356.json`
+in the R792 evidence directory. Final collection/review must retain all of it.
+
 Latest read-only observation,2026-11-06 at12:58:23UTC: **14/19terminal tasks,
 8passes**. `llm-inference-batching-scheduler` passes in825.761032s;
 `configure-git-webserver` returns reward0/no exception in278.989819s.

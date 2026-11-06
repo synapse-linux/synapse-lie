@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — original Mini:17terminal tasks and new repetition evidence
+
+At13:33:56UTC,17/19original tasks have terminal receipts,10pass. Build-cython
+andopenssl pass;extract-elf reward0/no exception. Overfull-hbox is active,
+followed bymteb-retrieve. Same original keeper/server;no restart or GPU overlap.
+Task18before/active snapshots show two new report-only token-repetition
+episodes:job960period29/557repetitions reaches16384length cap;job961period30/
+483repetitions remains active. No task verdict or MTP/cache/template/kernel
+cause is inferred. All settings and original harness remain unchanged.
+[Actual timings,scope and evidence](MINI-NOTHINK-MTP-R792.md).
+This is verified waiting/quality observation,not a new optimization speed result.
+
 ## 2026-11-06 — R803 private four-wave Q2 source and CPU checks
 
 Private BM64/block128 Q2-down instance preserves original encoding,rounding and

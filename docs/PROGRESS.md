@@ -39065,3 +39065,16 @@ Mini R792sole .157owner at12:58:23UTC:14/19terminal,8passes. LLM batching
 scheduler passes;configure-git-webserver reward0/no exception;build-cython-ext
 active. Original keeper/server live;whole review/release pending. No restart,
 new GPU build/admission,normal default change or future grant.
+
+## 2026-11-06 — Mini17/19,10passes;two further repetition episodes
+
+Verified same original keeper/server and runner18PID681825/start137226587.
+At13:33:56UTC,build-cython-ext andopenssl pass;extract-elf reward0/no exception.
+Overfull-hbox active,mteb-retrieve next. Task18original before-snapshot has one
+token-loop episode;active snapshot has three. Job960period29/557repetitions
+ends length at16384tokens;job961period30/483repetitions still active. These
+are report-only answer repetitions,not cause or task-quality verdicts. No
+harness,stop/retry/deadline,prompt or numerical product change. Exact snapshots,
+before-file hash and process identities retained. No additional GPU/build
+window or throughput measurement;R801/R803actual gates remain pending release.
+[Original Mini evidence and actual task times](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
