@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/qualification/q8-native-vector-custody.py",
+    "--archive",
+    "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model/libgufo_qwen38_flash_next.a",
+    "--original-build",
+    "build/q2-hc-recovery-r372b",
+    "--hash-tool",
+    "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/ninja-hash-sanitized",
+    "--output",
+    "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/actual-command-sanitized-audit.json"
+  ],
+  "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+  "sensors": [
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp1_input",
+      "limit_c": 82.85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp2_input",
+      "limit_c": 85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon5/temp1_input",
+      "limit_c": null,
+      "policy": "observe-only"
+    },
+    {
+      "name": "k10temp",
+      "path": "/sys/class/hwmon/hwmon6/temp1_input",
+      "limit_c": 98.0,
+      "policy": "operating-ceiling"
+    }
+  ],
+  "timeout_s": 120.0,
+  "pid": 2512693,
+  "scope": "Owned child process group only; no power/fan/clock changes"
+}

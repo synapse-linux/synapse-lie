@@ -3,6 +3,10 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R797 original Q8 compiler custody](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NATIVE-COMPILE-CUSTODY-R797.md):
+native object and original Ninja command match; private requested flags are
+aligned. The actual configured-command/HIP/device gates remain open.
+
 [R796 independent generic-Q8 review](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md):
 full-array, graph and timing readers pass CPU/sanitizer adversarial checks.
 Actual candidate GPU/build/loaded-image gates remain open; no model default

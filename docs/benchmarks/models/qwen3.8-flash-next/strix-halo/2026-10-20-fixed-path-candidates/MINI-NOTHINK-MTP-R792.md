@@ -101,3 +101,34 @@ Read-only evidence: `semantic-repetition-comparison.json`,
 `native-first-repetition-*.json` and stamped `status-*.json` in the R792
 evidence directory. The comparison records input digests; full live
 trajectory copies stay local.
+## First original task terminal; suite still live, 2026-11-06
+
+`break-filter-js-from-html` ends with original reward0 and
+`AgentTimeoutError` at the unchanged10800second agent bound. Original total
+trial wall time is10871.345589s; original CLI returns0while reporting the task
+failure. Do not interpret that CLI code as a passing task. The same keeper/
+server remain live and the original sequential runner advances to task2,
+`fix-ocaml-gc`; no retry or restart is launched.
+
+The complete first-task native result and private trajectory are read-only
+collected separately from the still-live suite. Their hashes reconcile with
+the wrapper receipt. The final trajectory has311agent turns,134distinct
+normalized message/tool pairs and178consecutive identical turns at steps14–191
+after removing generated call IDs. Reasoning tokens remain0; MTP drafts86039
+and accepts84417tokens. Neither acceptance nor zero executor failures proves
+task quality or identifies the repetition's cause.
+
+Recorded task-core phases are PP112.257096296s and decode2150.527371766s,
+2262.784468062s together,20.8142% of original trial wall time. The remaining
+8608.561120938s is outside those two recorded intervals, **unassigned**: this
+does not establish GPU idle time, CPU utilization or a Harbor defect. Per-task
+phase rates PP533.783627/TG52.561526tok/s are cache-on live-serving diagnostics,
+not the canonical corpus-walk performance comparison.
+
+Native timestamps have no UTC offset and are preserved verbatim; only their
+common-clock elapsed time is used. Observation at10:00:19UTC verifies
+runner02PID439681/start136030672 and the original keeper/server identities.
+Score so far:1/19terminal receipts,0passes,1timeout;18tasks remain without a
+terminal receipt. Whole-suite review/closure/release remain pending.
+
+Evidence: `evidence/halo-q2-mini-nothink-mtp-20261106-r792/first-task-terminal-20261106T100253834929Z/first-task-reconciliation.json`.

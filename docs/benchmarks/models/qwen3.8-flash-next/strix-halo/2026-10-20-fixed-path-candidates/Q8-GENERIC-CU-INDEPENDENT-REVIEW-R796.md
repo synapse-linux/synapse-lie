@@ -74,7 +74,9 @@ build recipe a verified one-axis comparison until it is resolved.
 
 - [x] Independent full-array/header/gzip reviewer and rejecting controls.
 - [x] Independent graph/argument/timing reviewer and rejecting controls.
-- [ ] Original native executed compiler/flag custody; matched candidate recipe.
+- [x] Original native executed compiler/flag custody and requested recipe:
+  [R797 recovery](Q8-NATIVE-COMPILE-CUSTODY-R797.md).
+- [ ] Actual generated candidate command and pre-compilation Ninja dependency.
 - [ ] Actual HIP compile/link and emitted/loaded image, ABI and ISA checks.
 - [ ] Actual GPU numerical arrays, graph replays and operator timings.
 - [ ] If beneficial, shared-core selection and matched normal-model measurement.

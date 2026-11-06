@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R797 original native compiler command recovered
+
+The original R372vector object equals the selected R757archive member exactly.
+DWARF/compiler revision and original Ninja-v7 hash84ab2eeedae0c2a7match its
+reconstructed command. Normal and sanitized CPU hash audits agree, refusing
+four command changes each. Private requested16defines/12options match;15bad
+build-metadata and28bad generated candidate commands are refused. The new
+pre-compilation guard is a candidate object dependency in source, not yet an
+executed CMake/Ninja/HIP result. One initial unit-mutator failure is retained.
+No GPU scope, numerical compile, model/default change or performance result.
+
+Original Mini R792still owns .157. At09:49:08UTC its first task has290agent
+turns, including178consecutive identical normalized message/tool turns; at
+09:53:13UTC the same keeper/server remain live with0/19terminal task receipts.
+ThinkingOFF/MTPON;reasoning0/executor failures0/token-loop episodes1. No
+restart, changed Mini settings or causal attribution from these observations.
+[Original command, tests and remaining device gates](Q8-NATIVE-COMPILE-CUSTODY-R797.md).
+
 ## 2026-11-06 — R796 independent generic-Q8 reader preparation complete
 
 Actual C17 normal/ASan/UBSan/LSan readers accept the complete CPU-generated

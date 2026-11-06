@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 cmake_minimum_required(VERSION 3.21)
 project(lie_q8_generic_cu_review LANGUAGES C)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+set(native_custody "${LIE_ROOT}/evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/actual-command-audit.json")
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -22,6 +24,10 @@ foreach(mode normal sanitized)
 endforeach()
 add_test(NAME q8-cu-transcript-mutants COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../test-review-q8-generic-cu.py")
+add_test(NAME q8-native-command-mutants COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../test-q8-native-vector-custody.py" "${native_custody}")
+add_test(NAME q8-candidate-compile-command-mutants COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../test-q8-generic-cu-compile.py" "${native_custody}")
 add_test(NAME q8-cu-complete-archive-mutants COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../test-q8-generic-cu-review.py"
   --checker $<TARGET_FILE:q8_cu_archive_normal>
@@ -29,6 +35,6 @@ add_test(NAME q8-cu-complete-archive-mutants COMMAND "${Python3_EXECUTABLE}" -B
   --sanitized-checker $<TARGET_FILE:q8_cu_archive_sanitized>
   --sanitized-generator $<TARGET_FILE:q8_cu_archive_test_sanitized>
   --output-root "${CMAKE_CURRENT_BINARY_DIR}")
-set_tests_properties(q8-cu-transcript-mutants q8-cu-complete-archive-mutants
+set_tests_properties(q8-cu-transcript-mutants q8-native-command-mutants q8-candidate-compile-command-mutants q8-cu-complete-archive-mutants
   PROPERTIES TIMEOUT 1200 ENVIRONMENT
   "HIP_VISIBLE_DEVICES=-1;ROCR_VISIBLE_DEVICES=-1;CUDA_VISIBLE_DEVICES=-1;ASAN_OPTIONS=detect_leaks=1:halt_on_error=1;UBSAN_OPTIONS=halt_on_error=1")

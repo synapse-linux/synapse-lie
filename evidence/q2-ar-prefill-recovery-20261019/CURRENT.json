@@ -3306,7 +3306,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Recover the original executed native vector compiler/flag provenance through the retained-object chain and match the candidate recipe; R757 configured commands alone are insufficient because it reuses native objects. Keep Mini unchanged through original task receipts and owned retirement. After it releases, coordinate generic-Q8 HIP/build/operator qualification and necessary matched AR/MTP/cache exact-request diagnosis. No default/model promotion from CPU fixtures.",
+  "next_action": "After the existing original Mini completes and strongly retires, freeze a bounded generic-Q8 HIP build/operator scope using the recovered native command and pinned custody file. Require actual generated compiler-command guard/Ninja dependency, native-source/image/ABI/ISA verification, complete arrays/graphs/loaded images and matched operator timing before considering model qualification. Keep Mini unchanged; retain original task receipts and semantic repetition. A separate matched AR/MTP/cache exact-request diagnostic is still needed; no normal selection from CPU evidence.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3766,7 +3766,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R796 closes independent bounded generic-Q8 archive/graph/timing source and CPU validation: full594pairs/204408FP64rows/504timed pairs plus rejecting controls pass normal and ASan/UBSan/LSan. No GPU or model selection. R792original Mini alone owns .157; same keeper/server live at09:20:37UTC,0/19tasks,zero reasoning/executor failures,one reported token-loop episode; semantic repetition retained.",
+  "current_work": "R797 recovers original native Q8 compiler command and matches private requested16defines/12options; normal/sanitized hash audits,15metadata/28candidate-command controls pass. Actual configured-command/Ninja/HIP/device gates remain open. R792original Mini now has1/19terminal receipt:break-filter-js-from-html reward0/AgentTimeout10800s,total10871.345589s,311agent turns/178identical consecutive turns. Same keeper/server live10:00:19UTC;original runner02fix-ocaml-gc active,not a restart. No kernel/model/default change from preparation.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -15066,7 +15066,7 @@
   },
   "active_gpu_window": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-01",
+    "state": "RUNNER-02",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -15094,20 +15094,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T09:20:37.862233+00:00",
+    "observed_at": "2026-11-06T10:00:19.790521+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 0,
-    "active_task": "break-filter-js-from-html",
+    "tasks_completed": 1,
+    "active_task": "fix-ocaml-gc",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T092037910516Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T100019813182Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -15159,13 +15159,49 @@
       "executor_failed": 0,
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false
+      "final_quality_assessed": false,
+      "latest_semantic_snapshot": {
+        "observed_at": "2026-11-06T09:49:08.883763+00:00",
+        "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/native-first-repetition-20261106T094908897473Z.json",
+        "agent_turns": 290,
+        "identical_consecutive_agent_runs": [
+          {
+            "turns": 178,
+            "identity_sha256": "4457b457467642a9674f1d1f9fdf2ef0a3b2a7a228b8bb094297ecfec234dfd8"
+          }
+        ],
+        "latest_agent_timestamp": "2026-11-06T09:48:50.596999+00:00",
+        "final_quality_verdict_not_inferred": true
+      }
     },
-    "current_original_task_receipts": 0,
+    "current_original_task_receipts": 1,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "executor_failed": 0,
       "token_loop_episodes": 1
+    },
+    "tasks_passed": 0,
+    "task_exceptions": 1,
+    "task_quality_assessed": 1,
+    "first_original_task_terminal": {
+      "task": "break-filter-js-from-html",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "AgentTimeoutError",
+      "original_wall_seconds": 10871.345589,
+      "original_CLI_exit_code": 0,
+      "agent_turns": 311,
+      "identical_consecutive_agent_runs": [
+        {
+          "first_step": 14,
+          "last_step": 191,
+          "turns": 178,
+          "identity_sha256": "4457b457467642a9674f1d1f9fdf2ef0a3b2a7a228b8bb094297ecfec234dfd8"
+        }
+      ],
+      "partial_reconciliation": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/first-task-terminal-20261106T100253834929Z/first-task-reconciliation.json",
+      "whole_suite_closed": false
     }
   },
   "r508_publication_preparation": {
@@ -23172,7 +23208,7 @@
   },
   "runtime": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "RUNNER-01",
+    "state": "RUNNER-02",
     "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
     "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
     "admission": {
@@ -23200,20 +23236,20 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T09:20:37.862233+00:00",
+    "observed_at": "2026-11-06T10:00:19.790521+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
     "tasks_requested": 19,
-    "tasks_completed": 0,
-    "active_task": "break-filter-js-from-html",
+    "tasks_completed": 1,
+    "active_task": "fix-ocaml-gc",
     "doctor_actual_exit_code": 0,
     "original_harness_unchanged": true,
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T092037910516Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T100019813182Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23265,13 +23301,49 @@
       "executor_failed": 0,
       "thinking_tokens": 0,
       "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false
+      "final_quality_assessed": false,
+      "latest_semantic_snapshot": {
+        "observed_at": "2026-11-06T09:49:08.883763+00:00",
+        "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/native-first-repetition-20261106T094908897473Z.json",
+        "agent_turns": 290,
+        "identical_consecutive_agent_runs": [
+          {
+            "turns": 178,
+            "identity_sha256": "4457b457467642a9674f1d1f9fdf2ef0a3b2a7a228b8bb094297ecfec234dfd8"
+          }
+        ],
+        "latest_agent_timestamp": "2026-11-06T09:48:50.596999+00:00",
+        "final_quality_verdict_not_inferred": true
+      }
     },
-    "current_original_task_receipts": 0,
+    "current_original_task_receipts": 1,
     "latest_core_counters": {
       "reasoning_tokens": 0,
       "executor_failed": 0,
       "token_loop_episodes": 1
+    },
+    "tasks_passed": 0,
+    "task_exceptions": 1,
+    "task_quality_assessed": 1,
+    "first_original_task_terminal": {
+      "task": "break-filter-js-from-html",
+      "reward": {
+        "reward": 0.0
+      },
+      "exception": "AgentTimeoutError",
+      "original_wall_seconds": 10871.345589,
+      "original_CLI_exit_code": 0,
+      "agent_turns": 311,
+      "identical_consecutive_agent_runs": [
+        {
+          "first_step": 14,
+          "last_step": 191,
+          "turns": 178,
+          "identity_sha256": "4457b457467642a9674f1d1f9fdf2ef0a3b2a7a228b8bb094297ecfec234dfd8"
+        }
+      ],
+      "partial_reconciliation": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/first-task-terminal-20261106T100253834929Z/first-task-reconciliation.json",
+      "whole_suite_closed": false
     }
   },
   "metadata_reconciliation_R647": {
@@ -38888,10 +38960,11 @@
     "actual_GPU_array_or_graph_execution": false,
     "actual_GPU_timing": false,
     "independent_reader_complete": true,
-    "native_flags_custody_complete": false,
+    "native_flags_custody_complete": true,
     "normal_model_selector_changed": false,
     "future_grant": false,
-    "independent_reader_evidence": "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/preparation-qualification.json"
+    "independent_reader_evidence": "evidence/q2-ar-prefill-recovery-20261019/r796-q8-generic-cu-independent-review/preparation-qualification.json",
+    "native_flags_custody_evidence": "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/actual-command-audit.json"
   },
   "r796_generic_q8_independent_review": {
     "state": "SOURCE_CPU_REVIEWERS_PASSED_DEVICE_AND_ORIGINAL_FLAGS_OPEN",
@@ -38909,7 +38982,30 @@
     "ASan_UBSan_LSan": true,
     "actual_CTest_executed": false,
     "native_configured_command_recovered": true,
-    "native_original_executed_flags_custody_complete": false,
+    "native_original_executed_flags_custody_complete": true,
+    "actual_GPU_execution": false,
+    "normal_model_selector_changed": false,
+    "future_grant": false,
+    "native_original_executed_flags_evidence": "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/actual-command-audit.json"
+  },
+  "r797_native_q8_compiler_custody": {
+    "state": "ORIGINAL_NATIVE_COMMAND_RECOVERED_REQUESTED_RECIPE_MATCHED_HIP_BUILD_OPEN",
+    "directory": "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody",
+    "qualification": "evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/final-preparation-qualification.json",
+    "original_and_selected_object_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+    "original_Ninja_hash": "84ab2eeedae0c2a7",
+    "native_executed_command_custody": true,
+    "requested_native_definitions": 16,
+    "requested_native_options": 12,
+    "native_metadata_mutants": 15,
+    "candidate_command_mutants": 28,
+    "actual_cli_control_exit_codes": [
+      0,
+      1
+    ],
+    "actual_CMake_generated_command_verified": false,
+    "actual_Ninja_dependency_verified": false,
+    "actual_HIP_compile": false,
     "actual_GPU_execution": false,
     "normal_model_selector_changed": false,
     "future_grant": false

@@ -81,7 +81,9 @@ independent archive review remain required gates before any speed claim.
 - [x] Complete operator-client source and host SDK type checks.
 - [x] Independent bounded archive/graph/timing reviewer and its mutants:
   [R796 source/CPU acceptance](Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md).
-- [ ] Exact retained native compiler/flag custody for the one-axis comparison.
+- [x] Exact retained native compiler/flag custody:
+  [R797 original object and Ninja log](Q8-NATIVE-COMPILE-CUSTODY-R797.md).
+  Actual candidate command generation and device build remain below.
 - [ ] Actual HIP candidate compile, complete image/ABI/ISA and component link.
 - [ ] Actual GPU arrays, guards, changed graphs, loaded images and timings.
 - [ ] If beneficial, shared-core selection and fixed-protocol model qualification.

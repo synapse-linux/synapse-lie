@@ -1,0 +1,64 @@
+{
+  "read_only": true,
+  "partial_task_reconciliation_passed": true,
+  "full_suite_complete": false,
+  "GPU_work_started": false,
+  "new_task": false,
+  "task": "break-filter-js-from-html",
+  "original_reward": {
+    "reward": 0.0
+  },
+  "original_exception": "AgentTimeoutError",
+  "original_agent_timeout_seconds": 10800,
+  "original_task_wall_seconds": 10871.345589,
+  "runner_exit": 0,
+  "agent_turns": 311,
+  "distinct_normalized_agent_turns": 134,
+  "identical_consecutive_agent_runs": [
+    {
+      "first_step": 14,
+      "last_step": 191,
+      "turns": 178,
+      "identity_sha256": "4457b457467642a9674f1d1f9fdf2ef0a3b2a7a228b8bb094297ecfec234dfd8"
+    }
+  ],
+  "normalization": "Message and complete tool calls, generated call IDs removed; no semantic rewriting.",
+  "reasoning_tokens": 0,
+  "MTP": {
+    "mtp_drafted_tokens": 86039,
+    "mtp_accepted_tokens": 84417
+  },
+  "core_phases": {
+    "prefill": {
+      "calls": 320,
+      "tokens": 59921,
+      "duration_ns": 112257096296,
+      "failed_calls": 0,
+      "tokens_per_second": 533.7836268452913
+    },
+    "decode": {
+      "calls": 28646,
+      "tokens": 113035,
+      "duration_ns": 2150527371766,
+      "failed_calls": 0,
+      "tokens_per_second": 52.561525830371714
+    }
+  },
+  "recorded_prefill_plus_decode_seconds": 2262.784468062,
+  "recorded_core_phase_fraction_of_task_wall": 0.20814207859895126,
+  "wall_outside_recorded_core_phases_seconds": 8608.561120938,
+  "attribution_scope": "C1 task wall minus the two recorded core phase intervals. Remainder is unassigned; not a GPU idle, CPU utilization or harness-defect measurement.",
+  "causal_attribution_to_MTP_cache_template_kernel": false,
+  "exact_raw_HTTP_or_physical_request_ID_history_available": false,
+  "raw_original_timestamps": {
+    "started_at": "2026-11-06T06:57:43.769320Z",
+    "finished_at": "2026-11-06T09:58:55.114909Z",
+    "exception_at": "2026-11-06T10:58:14.095345"
+  },
+  "timestamp_policy": "Preserve native offset-free timestamps; elapsed time uses their common clock, not inferred UTC.",
+  "source_sha256": {
+    "partial-read-receipt.json": "7d191c2433b175ee0126ca5fe63a3fee5bc5064cfc51566541a699bf4ec61e10",
+    "original/break-filter-js-from-html__dAUdWR8/result.json": "20cf186cf94b95850eb8d1d6a1188a4fa179a35b93741fbd6e20d5f68491f98c",
+    "original/break-filter-js-from-html__dAUdWR8/agent/trajectory.json": "6b114eb8594300f1064e2323aaaf3b5fc26fc7d58adaf5b4e5857e54d3fe977c"
+  }
+}

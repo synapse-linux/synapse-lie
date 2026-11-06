@@ -38903,3 +38903,40 @@ thinkingOFF/MTPON,zero executor failures/zero reasoning,one token-loop episode
 and prior semantic repetition retained. No restart or new admission.
 
 [Reader, evidence and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-INDEPENDENT-REVIEW-R796.md).
+
+## 2026-11-06 — R797 original native Q8 compile custody recovered
+
+Original R372vector.hip.o and selected R757member are byte-identical. DWARF
+source/build/compiler revision and the original Ninja-v7 command hash agree:
+84ab2eeedae0c2a7. Actual normal/ASan/UBSan/LSan CPU hash audits pass;four
+command mutations refused per mode. Original object/log mtime discrepancy is
+explicitly retained, not replaced by an equality claim or security signature.
+
+The private CU source recipe inherits all16defines/12ordered option tokens.
+Its pre-compilation guard is a candidate-object dependency in CMake source;
+15bad metadata/28bad generated command fixtures and CLI0/1controls pass. Actual
+CMake-generated command, Ninja dependency, HIP/link/device checks remain open.
+The initial failed unit mutator and earlier read-only report error remain.
+No numerical body, normal selector, model or GPU change;CPUpeak78.25C<98C.
+
+Mini R792still owns .157 under the same live keeper/server at09:53:13UTC:0/19
+terminal receipts,thinkingOFF/MTPON,zero reasoning/executor failures. Native
+trajectory at09:49:08UTC has290agent turns and178identical consecutive message/
+tool turns. Preserve the original timeout and result;no causal claim or restart.
+[Compiler evidence and next gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NATIVE-COMPILE-CUSTODY-R797.md).
+
+## 2026-11-06 — original Mini R792 task1 times out; task2 active
+
+Original break-filter-js-from-html reward0/AgentTimeoutError10800s; total
+trial10871.345589s,CLI0does not make the task pass. Complete native result
+and private trajectory hashes reconcile:311agent turns,178identical
+consecutive normalized turns steps14–191. Reasoning0,MTP86039drafted/84417
+accepted;zero executor faults does not prove task quality or cause.
+Recorded PP+decode2262.784468062s=20.8142%of trial wall; remaining8608.561120938s
+is unassigned,not a GPU-idle/CPU/Harbor-defect measurement. No canonical PP/TG
+claim from these per-task cache-on rates. Native offset-free timestamps stay.
+
+Same keeper292953/start134940193 and server292958/start134940212live at
+10:00:19UTC;original runner02PID439681/start136030672runs fix-ocaml-gc.
+1/19receipts,0passes,1exception;no retry/restart or full-suite closure/release.
+[First-task evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).

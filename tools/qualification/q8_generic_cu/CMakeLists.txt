@@ -4,6 +4,7 @@ if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
   message(FATAL_ERROR "Generic Q8 CU preparation requires gfx1151")
 endif()
 project(lie_q8_generic_cu LANGUAGES C CXX HIP)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 20)
@@ -12,6 +13,13 @@ set(CMAKE_HIP_STANDARD 20)
 set(CMAKE_HIP_STANDARD_REQUIRED ON)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if(NOT IS_ABSOLUTE "${LIE_Q8_NATIVE_CUSTODY}" OR NOT EXISTS "${LIE_Q8_NATIVE_CUSTODY}")
+  message(FATAL_ERROR "The qualified original native compile-custody record is required")
+endif()
+file(SHA256 "${LIE_Q8_NATIVE_CUSTODY}" native_custody_sha)
+if(NOT native_custody_sha STREQUAL LIE_Q8_NATIVE_CUSTODY_SHA256)
+  message(FATAL_ERROR "Original native compile-custody record digest differs")
+endif()
 execute_process(COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/q8-generic-cu-compose.py"
   "${LIE_ROOT}/kernels/hip/qwen_flash/vector.hip"
@@ -21,10 +29,22 @@ if(NOT composed EQUAL 0)
   message(FATAL_ERROR "Canonical generic Q8 source changed")
 endif()
 add_library(q8_generic_cu OBJECT ../q8-generic-cu-probe.hip)
+set(flag_gate "${CMAKE_CURRENT_BINARY_DIR}/generic-cu-compile-contract.json")
+add_custom_command(OUTPUT "${flag_gate}"
+  COMMAND "${Python3_EXECUTABLE}" -B "${LIE_ROOT}/tools/qualification/check-q8-generic-cu-compile.py"
+    --compile-db "${CMAKE_CURRENT_BINARY_DIR}/compile_commands.json"
+    --native-custody "${LIE_Q8_NATIVE_CUSTODY}" --native-sha256 "${LIE_Q8_NATIVE_CUSTODY_SHA256}"
+    --root "${LIE_ROOT}" --build "${CMAKE_CURRENT_BINARY_DIR}" --output "${flag_gate}"
+  DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/compile_commands.json" "${LIE_Q8_NATIVE_CUSTODY}"
+    "${LIE_ROOT}/tools/qualification/check-q8-generic-cu-compile.py"
+  VERBATIM)
+set_source_files_properties(../q8-generic-cu-probe.hip PROPERTIES OBJECT_DEPENDS "${flag_gate}")
 target_include_directories(q8_generic_cu PRIVATE "${LIE_ROOT}/include"
   "${LIE_ROOT}/kernels/hip/qwen_flash" "${CMAKE_CURRENT_BINARY_DIR}")
-target_compile_options(q8_generic_cu PRIVATE -O3 -g -ffast-math
-  -fno-finite-math-only -include chrono -mcumode -Wall -Wextra -Werror)
+include("${CMAKE_CURRENT_LIST_DIR}/../q8-generic-cu-native-options.cmake")
+target_compile_definitions(q8_generic_cu PRIVATE ${LIE_GENERIC_Q8_NATIVE_DEFINITIONS})
+target_compile_options(q8_generic_cu PRIVATE ${LIE_GENERIC_Q8_NATIVE_OPTIONS}
+  -mcumode -Wall -Wextra -Werror)
 enable_testing()
 add_test(NAME q8-generic-cu-composition COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-q8-generic-cu-compose.py")

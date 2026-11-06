@@ -1,0 +1,76 @@
+{
+  "schema": "synapse-lie.generic-q8-native-command-custody-preparation.v1",
+  "passed": true,
+  "native_and_selected_vector_object_sha256": "a008486bb96e6d2bd78c23a0544632bab937ee44abc78d83fb80687e5ca399fa",
+  "original_Ninja_v7_hash": "84ab2eeedae0c2a7",
+  "native_executed_command_recovered": true,
+  "native_requested_candidate_definitions": 16,
+  "native_requested_candidate_options": 12,
+  "native_compiler": "AMD clang 22.0.0git f58b06dce1f9c15707c5f808fd002e18c2accf7e",
+  "actual_hash_helper_compile_modes": [
+    "normal",
+    "ASan/UBSan"
+  ],
+  "actual_hash_audits": [
+    "normal",
+    "ASan/UBSan/LSan"
+  ],
+  "actual_audit_mutations_refused_per_mode": 4,
+  "native_build_metadata_mutants_refused": 15,
+  "requested_options_match_original": true,
+  "candidate_generated_command_mutants_refused": 28,
+  "candidate_cli_controls_actual_exit_codes": [
+    0,
+    1
+  ],
+  "candidate_graph_build_dependency_added": true,
+  "actual_CMake_generate_or_Ninja_dependency_execution": false,
+  "actual_HIP_compile": false,
+  "actual_HIP_link": false,
+  "actual_candidate_loaded_code_or_GPU_numerics": false,
+  "new_GPU_window": false,
+  "normal_model_default_changed": false,
+  "model_inference": false,
+  "future_grant": false,
+  "initial_failures_preserved": [
+    {
+      "actual_exit_code": 1,
+      "operation": "Historical report field inspection",
+      "file": "initial-report-inspection-failure.json"
+    },
+    {
+      "actual_exit_code": 1,
+      "operation": "Compile-gate unit mutator did not swap options; corrected test only",
+      "file": "compile-gate-check/result.json"
+    }
+  ],
+  "third_party_helper_header": {
+    "url": "https://raw.githubusercontent.com/ninja-build/ninja/v1.13.2/src/third_party/rapidhash/rapidhash.h",
+    "bytes": 11517,
+    "sha256": "263b42cbe8d4093ee0b1b8b6beaf3c24652babbbabddadb71103af2c814b40df",
+    "purpose": "Read-only Ninja v7 command hash reconstruction; CPU-only local helper, not an installed dependency or numerical kernel.",
+    "GPU_work": false,
+    "new_GPU_scope": false
+  },
+  "source_sha256": {
+    "tools/qualification/ninja-v7-command-hash.c": "4ea9e5b3fff06a3ee35dd93916276a357177d5fc374abd5b1f7dbf7f30d06164",
+    "tools/qualification/q8-native-vector-custody.py": "4d843acfcd4179e7ca0e22f00dcd36fbd88823b3e3016b63e59951c04698337f",
+    "tools/qualification/test-q8-native-vector-custody.py": "130cd3b0e8d0f6cebef0b16685115b800482d7b86b98631d237cace21e4be357",
+    "tools/qualification/check-q8-generic-cu-compile.py": "98f0ea40470a2fec5c5e00a56b1b6a5aabcf4856e7a3c124dc800c3c1bf64f43",
+    "tools/qualification/test-q8-generic-cu-compile.py": "2e81c95a8d7dd8b4aa2d0005bcbc3190b8f73c8a078eb631306d1992bed0c1d5",
+    "tools/qualification/q8-generic-cu-native-options.cmake": "994629d02ed73dfd60e22d9b758db4b289f7a836e4d8571ff71606fbec5f8d1b",
+    "tools/qualification/q8_generic_cu/CMakeLists.txt": "cd4732f0ab3f24bf7fb92ddc6bcc58188dbd214609abc959c8bacc6bad03862c",
+    "tools/qualification/q8_generic_cu_review/CMakeLists.txt": "89c8ab8c524c8b72b42f44277f7d8e2003d33da5b1779d034ebc6adc9c2606d0"
+  },
+  "evidence_sha256": {
+    "actual-command-audit.json": "b52fb3568b17ccb449f091ba1740787d0cf2577f7d5ab6d6b7ac21447aefbf30",
+    "actual-command-sanitized-audit.json": "4592b0f7c4f59c0b138c92a5ffa0d46e7b4457c1aa7ea037b851e2e6ca48da8e",
+    "options-and-parser-check/command.log": "becf338ad05b479ffc5e74961528c22262a9c4be218e7c3fc1c0f46ccbb40b3f",
+    "options-and-parser-check/result.json": "e1d79fef416b97921f2ab85046150c94d134f0fc8ad34b8edc027a71a9242e81",
+    "compile-gate-check-final/command.log": "d3e8241b5aec6be4a8f6592381ac0990c806bc121f92daf9501ed329ef31f597",
+    "compile-gate-check-final/result.json": "48e766f74af86c7efa008cbe3638f474c8b4f6a5b90b9e72c61a92694f6c808c",
+    "command-audit/result.json": "52211e8f105b3f29ce507f66d0cd998f8a2d1aec4bd53fb4769bb9f460c3f2f1",
+    "command-sanitized-audit/result.json": "76667cdd1f062a384d347c711a68bbf817af58001c739ffec15913bb3513676b"
+  },
+  "max_retained_CPU_C": 54.25
+}

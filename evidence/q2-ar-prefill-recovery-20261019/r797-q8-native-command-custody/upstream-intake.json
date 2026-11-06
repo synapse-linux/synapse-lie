@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/ninja-build/ninja/v1.13.2/src/third_party/rapidhash/rapidhash.h",
+  "bytes": 11517,
+  "sha256": "263b42cbe8d4093ee0b1b8b6beaf3c24652babbbabddadb71103af2c814b40df",
+  "purpose": "Read-only Ninja v7 command hash reconstruction; CPU-only local helper, not an installed dependency or numerical kernel.",
+  "GPU_work": false,
+  "new_GPU_scope": false
+}
