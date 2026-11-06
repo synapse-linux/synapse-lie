@@ -1,0 +1,56 @@
+{
+  "actual_exit_code": 0,
+  "stderr": "",
+  "read_only": true,
+  "new_GPU_work": false,
+  "observed": {
+    "observed_at": "2026-11-06T07:12:20.088410+00:00",
+    "task": "break-filter-js-from-html",
+    "files": [
+      {
+        "path": "result.json",
+        "bytes": 547
+      },
+      {
+        "path": "break-filter-js-from-html__dAUdWR8/trial.log",
+        "bytes": 5333
+      },
+      {
+        "path": "break-filter-js-from-html__dAUdWR8/agent/trajectory.json",
+        "bytes": 63338,
+        "sha256": "902bae07d8682a4e4ca10d1e8de9f9741379504d6325e6a833276a4ee4d159c2",
+        "root_type": "dict",
+        "keys": [
+          "schema_version",
+          "session_id",
+          "agent",
+          "steps",
+          "final_metrics"
+        ],
+        "list_fields": {
+          "steps": 24
+        },
+        "last_step_keys": [
+          "step_id",
+          "timestamp",
+          "source",
+          "model_name",
+          "message",
+          "tool_calls",
+          "observation",
+          "metrics"
+        ],
+        "last_step_types": {
+          "step_id": "int",
+          "timestamp": "str",
+          "source": "str",
+          "model_name": "str",
+          "message": "str",
+          "tool_calls": "list",
+          "observation": "dict",
+          "metrics": "dict"
+        }
+      }
+    ]
+  }
+}

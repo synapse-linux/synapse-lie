@@ -5,7 +5,7 @@
   },
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
-  "latest_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
+  "latest_completed_block": "R793 strict C17/C++20 complete-row encoded Q8 witness and counterfactual checker:45fixtures/92955positive rows/243counted rejections per normal/sanitized run; device numerics/performance remain open.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
     "label": "halo-q2-mini-nothink-mtp-20261106-r791",
@@ -80,7 +80,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T06:58:07.806858+00:00",
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -92,7 +92,61 @@
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
-    "future_grant": false
+    "future_grant": false,
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "live_anomalies": {
+      "read_only": true,
+      "semantic_snapshot": {
+        "agent_turns": 26,
+        "identical_consecutive_agent_runs": [
+          {
+            "first_step": 14,
+            "last_step": 27,
+            "turns": 14,
+            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+          }
+        ],
+        "agent_JSON_parse_error_steps": [
+          6,
+          11
+        ],
+        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+        "final_quality_verdict_not_inferred": true
+      },
+      "causal_attribution_proven": false,
+      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "executor_failed": 0,
+      "thinking_tokens": 0,
+      "original_Mini_or_server_settings_changed": false,
+      "final_quality_assessed": false
+    }
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3246,7 +3300,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Observe the existing bounded R792 keeper and original task receipts; collect/hash/review after owned closure/release/external verification. Do not launch a parallel optimization window. Final Core19 score, task walltimes, semantic repetition and former internal failure-path coverage remain pending.",
+  "next_action": "Continue observing existing bounded original Mini and preserve native reward/exception/semantic-repetition evidence. Diagnose request history/cache/MTP/template/sampling only from matched evidence; no causal fix claimed and no harness patch. After full owned closure/release, qualify actual R786 HIP/image/numerics/graphs/operator gate; current R793 only closes CPU checker preparation.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3706,7 +3760,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R790 corrected host executor build fully verified; R792 original Mini nothink/embeddedMTP is running task1 on .157 after four successful real application/cache probes. Original R787 backend failure and R791 below-threshold admission-guard failure retained; no harness changes.",
+  "current_work": "R792 original Mini nothink/MTP still on first task, confirmed exact keeper and server live; repeated agent turns, two JSON-parse feedback turns and one within-response token-loop episode retained, with0executor failures/0reasoning tokens. R793 full-row encoded Q8 checker now passes actual C17/C++20 normal+ASan/UBSan/LSan; no parallel GPU work.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -5631,7 +5685,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress:0aa04614d completed R773 actual GPU SSM test,verified output/timing/retirement and published negative result.",
+  "previous_goal_turn_classification": "progress: actual corrected R790host build qualified and R792original Mini admitted with real MTP/cache admission/doctor0/task1active; no whole-suite result claimed",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6995,7 +7049,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: actual metadata-corrected normal build qualified; original Mini nothink/embeddedMTP R792 admitted, real cache reuse established, doctor0 and task1active; no completed-score claim",
+  "current_goal_turn_classification": "progress: full-row encoded FP64 checker implemented and executed over six actual shapes plus tails with normal+sanitizers; live Mini semantic/JSON/token repetition independently identified, changing the investigation scope without restarting the workload",
   "last_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -7079,7 +7133,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T06:58:07.806858+00:00",
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -7091,7 +7145,61 @@
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
-    "future_grant": false
+    "future_grant": false,
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "live_anomalies": {
+      "read_only": true,
+      "semantic_snapshot": {
+        "agent_turns": 26,
+        "identical_consecutive_agent_runs": [
+          {
+            "first_step": 14,
+            "last_step": 27,
+            "turns": 14,
+            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+          }
+        ],
+        "agent_JSON_parse_error_steps": [
+          6,
+          11
+        ],
+        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+        "final_quality_verdict_not_inferred": true
+      },
+      "causal_attribution_proven": false,
+      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "executor_failed": 0,
+      "thinking_tokens": 0,
+      "original_Mini_or_server_settings_changed": false,
+      "final_quality_assessed": false
+    }
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12266,7 +12374,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T06:58:07.806858+00:00",
+  "updated_at": "2026-11-06T07:22:45.592523+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12423,7 +12531,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T06:58:07.806858+00:00",
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -12435,7 +12543,61 @@
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
-    "future_grant": false
+    "future_grant": false,
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "live_anomalies": {
+      "read_only": true,
+      "semantic_snapshot": {
+        "agent_turns": 26,
+        "identical_consecutive_agent_runs": [
+          {
+            "first_step": 14,
+            "last_step": 27,
+            "turns": 14,
+            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+          }
+        ],
+        "agent_JSON_parse_error_steps": [
+          6,
+          11
+        ],
+        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+        "final_quality_verdict_not_inferred": true
+      },
+      "causal_attribution_proven": false,
+      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "executor_failed": 0,
+      "thinking_tokens": 0,
+      "original_Mini_or_server_settings_changed": false,
+      "final_quality_assessed": false
+    }
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14914,7 +15076,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T06:58:07.806858+00:00",
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -14926,7 +15088,61 @@
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
-    "future_grant": false
+    "future_grant": false,
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "live_anomalies": {
+      "read_only": true,
+      "semantic_snapshot": {
+        "agent_turns": 26,
+        "identical_consecutive_agent_runs": [
+          {
+            "first_step": 14,
+            "last_step": 27,
+            "turns": 14,
+            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+          }
+        ],
+        "agent_JSON_parse_error_steps": [
+          6,
+          11
+        ],
+        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+        "final_quality_verdict_not_inferred": true
+      },
+      "causal_attribution_proven": false,
+      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "executor_failed": 0,
+      "thinking_tokens": 0,
+      "original_Mini_or_server_settings_changed": false,
+      "final_quality_assessed": false
+    }
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -22960,7 +23176,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T06:58:07.806858+00:00",
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -22972,7 +23188,61 @@
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
-    "future_grant": false
+    "future_grant": false,
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "live_anomalies": {
+      "read_only": true,
+      "semantic_snapshot": {
+        "agent_turns": 26,
+        "identical_consecutive_agent_runs": [
+          {
+            "first_step": 14,
+            "last_step": 27,
+            "turns": 14,
+            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+          }
+        ],
+        "agent_JSON_parse_error_steps": [
+          6,
+          11
+        ],
+        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+        "final_quality_verdict_not_inferred": true
+      },
+      "causal_attribution_proven": false,
+      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "executor_failed": 0,
+      "thinking_tokens": 0,
+      "original_Mini_or_server_settings_changed": false,
+      "final_quality_assessed": false
+    }
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -22998,7 +23268,7 @@
   "current_state_semantics": {
     "active_operation": "Original Mini R792 task1 running under its detached keeper; all live counters/status are observation-stamped.",
     "canonical_rates": "R757 retained performance reference; no new throughput comparison. R790 changes host descriptor identity only, all39 GPU images exact.",
-    "latest_original_Mini": "R792 doctor0 and four real MTP/no-thinking/cache probes pass; first original task active,0/19 receipts yet. R787 failure and R791 unscored guard failure are preserved.",
+    "latest_original_Mini": "R792first task remains active under exact live keeper. Semantic repetition/JSON feedback/one token-loop episode are observed, distinct from executor faults; all final receipts and quality verdicts remain pending.",
     "pending": "Existing R792 original19tasks/review/owned closure/release/collection; Q8generic-CU private GPU gate deferred, larger optimization target remains open."
   },
   "metadata_reconciliation_R647_completion": {
@@ -30827,7 +31097,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T06:58:07.806858+00:00",
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -30839,7 +31109,61 @@
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
-    "future_grant": false
+    "future_grant": false,
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "live_anomalies": {
+      "read_only": true,
+      "semantic_snapshot": {
+        "agent_turns": 26,
+        "identical_consecutive_agent_runs": [
+          {
+            "first_step": 14,
+            "last_step": 27,
+            "turns": 14,
+            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+          }
+        ],
+        "agent_JSON_parse_error_steps": [
+          6,
+          11
+        ],
+        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+        "final_quality_verdict_not_inferred": true
+      },
+      "causal_attribution_proven": false,
+      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "executor_failed": 0,
+      "thinking_tokens": 0,
+      "original_Mini_or_server_settings_changed": false,
+      "final_quality_assessed": false
+    }
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -38361,7 +38685,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T06:58:07.806858+00:00",
+    "observed_at": "2026-11-06T07:22:45.592523+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -38373,7 +38697,61 @@
     "actual_cached_tokens_admission": 22855,
     "quality_assessed": false,
     "final_release_pending": true,
-    "future_grant": false
+    "future_grant": false,
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T072245608322Z.json",
+    "live_anomalies": {
+      "read_only": true,
+      "semantic_snapshot": {
+        "agent_turns": 26,
+        "identical_consecutive_agent_runs": [
+          {
+            "first_step": 14,
+            "last_step": 27,
+            "turns": 14,
+            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+          }
+        ],
+        "agent_JSON_parse_error_steps": [
+          6,
+          11
+        ],
+        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+        "final_quality_verdict_not_inferred": true
+      },
+      "causal_attribution_proven": false,
+      "live_counter_observation_at": "2026-11-06T07:22:45.592523+00:00",
+      "token_loops": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 15436,
+        "detected_jobs": 1,
+        "episodes": 1,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 1,
+        "last": {
+          "job_id": 9,
+          "mode": "report",
+          "phase": "answer",
+          "start_offset": 121,
+          "detected_at": 249,
+          "end_offset": 563,
+          "period_tokens": 14,
+          "repetitions": 31,
+          "active_suffix": true,
+          "stopped": false
+        }
+      },
+      "executor_failed": 0,
+      "thinking_tokens": 0,
+      "original_Mini_or_server_settings_changed": false,
+      "final_quality_assessed": false
+    }
   },
   "r789_mtp_view_build_failure": {
     "state": "FAILED_FIXTURE_LINK_RETAINED",
@@ -38409,6 +38787,22 @@
     "original_tasks_attempted": 0,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
+    "future_grant": false
+  },
+  "r793_generic_q8_full_row_reference": {
+    "state": "CPU_CHECKER_PASSED_ACTUAL_DEVICE_GATE_OPEN",
+    "directory": "evidence/q2-ar-prefill-recovery-20261019/r793-q8-generic-numerical-witness",
+    "qualification": "evidence/q2-ar-prefill-recovery-20261019/r793-q8-generic-numerical-witness/qualification.json",
+    "actual_commands": 5,
+    "fixtures_per_mode": 45,
+    "positive_rows_per_mode": 92955,
+    "counted_refusals_per_mode": 243,
+    "ASan_UBSan_LSan": true,
+    "C17_and_CXX20_header": true,
+    "actual_GPU_compilation": false,
+    "actual_GPU_arrays": false,
+    "performance_measured": false,
+    "production_selector_changed": false,
     "future_grant": false
   }
 }

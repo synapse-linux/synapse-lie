@@ -1,0 +1,78 @@
+{
+  "actual_exit_code": 0,
+  "stderr": "",
+  "read_only": true,
+  "new_GPU_work": false,
+  "observed": {
+    "observed_at": "2026-11-06T07:13:19.741430+00:00",
+    "task": "break-filter-js-from-html",
+    "files": [
+      {
+        "path": "result.json",
+        "bytes": 547
+      },
+      {
+        "path": "break-filter-js-from-html__dAUdWR8/trial.log",
+        "bytes": 5831
+      },
+      {
+        "path": "break-filter-js-from-html__dAUdWR8/agent/trajectory.json",
+        "bytes": 68098,
+        "sha256": "3af6781330e1a7c25c933981534e32b7a58ee57b61d1a1c998897a06741115ab",
+        "root_type": "dict",
+        "keys": [
+          "schema_version",
+          "session_id",
+          "agent",
+          "steps",
+          "final_metrics"
+        ],
+        "list_fields": {
+          "steps": 26
+        },
+        "step_sources": {
+          "user": 1,
+          "agent": 25
+        },
+        "agent_turns": 25,
+        "identical_consecutive_agent_runs": [
+          {
+            "turns": 13,
+            "identity_sha256": "4457b457467642a9674f1d1f9fdf2ef0a3b2a7a228b8bb094297ecfec234dfd8"
+          }
+        ],
+        "final_metrics": {
+          "total_prompt_tokens": 218491,
+          "total_completion_tokens": 9340,
+          "total_cached_tokens": 211018
+        },
+        "last_timestamp": "2026-11-06T07:13:08.497720+00:00",
+        "tool_call_keys": [
+          "tool_call_id",
+          "function_name",
+          "arguments"
+        ],
+        "last_step_keys": [
+          "step_id",
+          "timestamp",
+          "source",
+          "model_name",
+          "message",
+          "tool_calls",
+          "observation",
+          "metrics"
+        ],
+        "last_step_types": {
+          "step_id": "int",
+          "timestamp": "str",
+          "source": "str",
+          "model_name": "str",
+          "message": "str",
+          "tool_calls": "list",
+          "observation": "dict",
+          "metrics": "dict"
+        }
+      }
+    ]
+  }
+}

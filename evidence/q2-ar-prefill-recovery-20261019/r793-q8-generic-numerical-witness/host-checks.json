@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "HIP_compilation": false,
+  "CMake_CTest_executed": false,
+  "C17_and_CXX20_header_compiled": true,
+  "actual_commands": [
+    {
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-Itools/qualification",
+        "-fsyntax-only",
+        "/tmp/lie-r793-reference-wetrxz4_/header.cpp"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-UNDEBUG",
+        "-Iinclude",
+        "-Itools/qualification",
+        "tools/qualification/test-q8-encoded-reference.c",
+        "src/models/qwen_vector.c",
+        "-lm",
+        "-o",
+        "/tmp/lie-r793-reference-wetrxz4_/reference-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/lie-r793-reference-wetrxz4_/reference-normal"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "{\"passed\":true,\"GPU_used\":false,\"model_inference\":false,\"fixtures\":45,\"full_FP64_output_rows_checked\":92955,\"rejected_defects\":243,\"GPU_parent_bit_parity_qualified\":false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-g",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pedantic-errors",
+        "-UNDEBUG",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-Iinclude",
+        "-Itools/qualification",
+        "tools/qualification/test-q8-encoded-reference.c",
+        "src/models/qwen_vector.c",
+        "-no-pie",
+        "-lm",
+        "-o",
+        "/tmp/lie-r793-reference-wetrxz4_/reference-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/tmp/lie-r793-reference-wetrxz4_/reference-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "{\"passed\":true,\"GPU_used\":false,\"model_inference\":false,\"fixtures\":45,\"full_FP64_output_rows_checked\":92955,\"rejected_defects\":243,\"GPU_parent_bit_parity_qualified\":false}\n",
+      "stderr": ""
+    }
+  ],
+  "ASan_UBSan_LSan_enabled": true,
+  "original_parent_or_device_arrays_qualified": false,
+  "exact_parent_GPU_gate_still_required": true,
+  "source_sha256": {
+    "tools/qualification/q8-encoded-reference.h": "a700bf94f7255a59209a49ab654d4c34c8b3c5628d306aecaca9fce6b979c9ee",
+    "tools/qualification/test-q8-encoded-reference.c": "bd57016ae484af3692e5c3be59cb159336fc722ef40fe8796bcce9493fe977cb",
+    "tools/qualification/q8_generic_cu/CMakeLists.txt": "522c0fa328fe998cb43d1f0d11d9cdd0d425eaba3920eb7defdbd78b925c6ee6",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e"
+  }
+}

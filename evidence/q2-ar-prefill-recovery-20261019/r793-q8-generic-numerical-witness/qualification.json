@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "scope": "CPU checker qualification only; no actual parent/device numerical acceptance",
+  "actual_commands": 5,
+  "normal_and_sanitized_runs": [
+    {
+      "passed": true,
+      "GPU_used": false,
+      "model_inference": false,
+      "fixtures": 45,
+      "full_FP64_output_rows_checked": 92955,
+      "rejected_defects": 243,
+      "GPU_parent_bit_parity_qualified": false
+    },
+    {
+      "passed": true,
+      "GPU_used": false,
+      "model_inference": false,
+      "fixtures": 45,
+      "full_FP64_output_rows_checked": 92955,
+      "rejected_defects": 243,
+      "GPU_parent_bit_parity_qualified": false
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/q8-encoded-reference.h": "a700bf94f7255a59209a49ab654d4c34c8b3c5628d306aecaca9fce6b979c9ee",
+    "tools/qualification/test-q8-encoded-reference.c": "76ddcbc9d2557954dc18a847bdbe59ce502c89f6cc463f40b5a8d96ead21ff44",
+    "tools/qualification/q8_generic_cu/CMakeLists.txt": "522c0fa328fe998cb43d1f0d11d9cdd0d425eaba3920eb7defdbd78b925c6ee6",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e"
+  },
+  "actual_HIP_compile": false,
+  "model_inference": false,
+  "GPU_timing": false,
+  "CMake_CTest_executed": false,
+  "future_grant": false
+}

@@ -38820,3 +38820,25 @@ keeper and automatic owned strong closure/release/external check. This is
 not a completed quality score or a throughput improvement. R757 performance
 reference and all original failures remain; no parallel optimization window.
 [Plan, build and application evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
+## 2026-11-06 — R793 full-row Q8 witness; Mini live repetition retained
+
+New private C17 encoded Q8_0/Q8_1 FP64 witness checks every logical output
+row, separately from exact parent-bit comparison. The historical shared FP64
+helper sampled four rows; its full parent/candidate bit checks retain their
+original scope. Actual C17/strict C++20 plus normal and ASan/UBSan/LSan runs
+pass45fixtures/92955positive rows/243counted rejection checks per mode,
+including all six reached generic-Q8 shapes and three tails. An independent
+hand-priced dot, row swap, wrong scale, nonfinite header/output and formerly
+unsampled-row corruption are covered. Final CPU peak77.625C<98C. No GPU,
+HIP compile, local CTest, model payload or speed claim; actual R786 device
+and model gates remain open while Mini owns `.157`.
+
+Read-only Mini observation finds14identical consecutive agent turns in the
+snapshot through07:13:49Z, two native JSON-parse feedback turns and one
+within-response token-loop episode in the07:10:54Z counters. Server/keeper
+remain live and executor failures0. These are distinct from R787's fixed
+descriptor defect and remain unassigned causally; no original Mini/Harbor
+source, prompt or runtime configuration is modified. First task still active,
+no final reward or whole-suite quality score. Overall optimization target open.
+[Full-row witness](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-NUMERICAL-WITNESS-R793.md).

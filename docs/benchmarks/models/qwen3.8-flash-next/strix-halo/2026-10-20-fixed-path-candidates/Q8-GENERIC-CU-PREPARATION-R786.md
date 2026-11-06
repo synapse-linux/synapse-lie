@@ -128,3 +128,10 @@ a new live capture of the vector module is not claimed. CU candidate emitted
 bytes/resources/numerics/performance remain unverified. The native WGP flag
 confirms the proposed compiler-mode axis is distinct; low native registers
 and absent barriers alone predict neither a CU gain nor a hardware ceiling.
+
+R793 adds a reusable strict C17/C++20 encoded FP64 witness for every output
+row, separate from the existing sampled helper. Normal and ASan/UBSan/LSan
+host runs cover45fixtures/92955positive rows/243counted refusals per mode,
+plus a hand-priced dot and row-swap checks. This closes checker preparation
+only; actual candidate HIP/device arrays, graphs and timing stay open.
+[Full-row witness](Q8-GENERIC-NUMERICAL-WITNESS-R793.md).

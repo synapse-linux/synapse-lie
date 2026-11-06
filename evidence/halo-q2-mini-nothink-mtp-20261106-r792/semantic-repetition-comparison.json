@@ -1,0 +1,46 @@
+{
+  "read_only_CPU_analysis": true,
+  "original_harness_changed": false,
+  "previous_frozen_failure_trajectory_sha256": "b19b897d524d8ad1cafc242023bd072a06d53633e26cf6abb1d18452f40e0a7c",
+  "current_live_snapshot_sha256": "405f610ad4fb936ae3e8dda31a69ba397104eaa3dc87a304c0b8fb367be883a7",
+  "previous_R787": {
+    "agent_turns": 42,
+    "identical_consecutive_agent_runs": [
+      {
+        "first_step": 11,
+        "last_step": 19,
+        "turns": 9,
+        "identity_sha256": "8adc8712129a385d41ed77bb4a9443e9228512963b3d6a859b7e6ff85b8fd9df"
+      },
+      {
+        "first_step": 22,
+        "last_step": 43,
+        "turns": 22,
+        "identity_sha256": "12cbacd49ed5528c9fcb3c07d7f57e2c4bd65052d71af0a686624a2a02088d3e"
+      }
+    ],
+    "agent_JSON_parse_error_steps": [],
+    "latest_agent_timestamp": "2026-11-06T06:09:13.860403+00:00",
+    "final_quality_verdict_not_inferred": true
+  },
+  "current_R792_snapshot": {
+    "agent_turns": 26,
+    "identical_consecutive_agent_runs": [
+      {
+        "first_step": 14,
+        "last_step": 27,
+        "turns": 14,
+        "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
+      }
+    ],
+    "agent_JSON_parse_error_steps": [
+      6,
+      11
+    ],
+    "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
+    "final_quality_verdict_not_inferred": true
+  },
+  "causal_attribution_proven": false,
+  "MTP_vs_AR_comparison_done": false,
+  "GPU_work_started_by_this_analysis": false
+}

@@ -77,3 +77,27 @@ Full raw logs, source capsules and binaries stay in local evidence. Git keeps
 the text recipes, plans, checks and compact receipts, not build artifacts or
 raw task trajectories. Per-task wall times/rewards/exceptions and canonical
 PP/TG/MTP counters will be collected after this scope terminates.
+
+## Live anomaly observation, not a final task verdict
+
+The native trajectory snapshot through07:13:49Z contains14consecutive equal
+agent messages/tool arguments at steps14..27 after removing only generated
+tool-call IDs. The commands rerun the same unsuccessful checks and receive
+terminal output. Native parsing-error feedback occurs at steps6and11; step11
+specifically reports an invalid JSON escape. The previous R787 trajectory
+also contains repeated turns, independently of its later fatal backend error.
+The corrected host identity binding therefore does not establish a remedy
+for this semantic repetition.
+
+The07:10:54Z server snapshot also records one within-response token-loop
+episode: period14,31repetitions,report mode,not stopped. The cross-turn
+repetition and within-response detector are separate observations. Zero
+executor failures or zero reasoning tokens do not imply absence of loops.
+No model/MTP/cache/template causal attribution or all-task quality claim is
+made. The original test remains running with its original frozen limits;
+no prompt, agent, harness, sampling or stop policy has been changed.
+
+Read-only evidence: `semantic-repetition-comparison.json`,
+`native-first-repetition-*.json` and stamped `status-*.json` in the R792
+evidence directory. The comparison records input digests; full live
+trajectory copies stay local.

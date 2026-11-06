@@ -1,0 +1,6 @@
+{
+  "actual_exit_code": 1,
+  "error": "KeyError('trajectory')",
+  "cause": "A broad local filename glob selected the read-exit receipt instead of a trajectory snapshot.",
+  "new_GPU_work": false
+}
