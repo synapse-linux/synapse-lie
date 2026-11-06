@@ -1,3 +1,13 @@
+## 2026-11-06 — R806 saved Q8 operator runtime method prepared
+
+Saved R805 client/C17 reader and exact loaded-image pair are bound to one
+bounded original-byte consumer comparison;no rebuild or model execution.
+Nineteen owned lifecycle helpers/main remain exact. 59scope/transport
+refusals,16loaded-envelope refusals,positive bounded stage and actual own-child
+exit7preservation pass locally. Full numerical arrays,graphs and168timings still
+require fresh R806 freeze/admission;no speed or promotion claim.
+[Complete operator scope and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md).
+
 ## 2026-11-06 — Q8 R805 actual HIP build and 16 CTests pass
 
 Strict-standard generation is corrected without changing guard/kernel/native

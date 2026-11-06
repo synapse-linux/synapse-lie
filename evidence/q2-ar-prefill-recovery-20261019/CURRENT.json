@@ -28,7 +28,7 @@
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/build-result.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Prepare one fresh R806 Q8 operator scope using the saved R805 binary and standalone C17 checker;no rebuild. Require90full numerical/reference pairs,204408FP64rows,21graphs/27changed-input replays,594archive records,168alternating timing rows on6reached shapes and actual native/CU loaded-image custody before a gain claim. Separate subsequent shared-core/model qualification only if measured results warrant it.",
+  "next": "Freeze fresh R806 against actual R805 release,then execute complete numerical/graph/loaded-image/timing qualification using the saved binary,no rebuild. Preserve all168timing rows and all594array records. No model promotion before measured operator and separate current-model qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -3244,7 +3244,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare one fresh R806 Q8 operator scope using the saved R805 binary and standalone C17 checker;no rebuild. Require90full numerical/reference pairs,204408FP64rows,21graphs/27changed-input replays,594archive records,168alternating timing rows on6reached shapes and actual native/CU loaded-image custody before a gain claim. Separate subsequent shared-core/model qualification only if measured results warrant it.",
+  "next_action": "Freeze fresh R806 against actual R805 release,then execute complete numerical/graph/loaded-image/timing qualification using the saved binary,no rebuild. Preserve all168timing rows and all594array records. No model promotion before measured operator and separate current-model qualification.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3704,7 +3704,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R805 actual HIP build,16/16 CTests,13successful commands and independent build review pass. Native/WGP/CU function instructions and resources match;CU changes only validated scheduling bit/entry offset. Exact native and CU images linked,sentinel excluded. All243hashes and external retirement pass. No actual GPU arrays,graph replay,loaded-image or operator timing yet;normalR757 remains selected.",
+  "current_work": "R805 full build/static/16CTests and independent retirement passed. R806 exact saved native/CU client and C17 full-array reader are prepared;19 owned helpers/main are unchanged,actual stage/scope/failure and loaded-envelope refusals pass. No R806 GPU admission yet.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -12240,7 +12240,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T15:34:47.204234+00:00",
+  "updated_at": "2026-11-06T15:47:16.159860+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -39029,5 +39029,21 @@
     "server": null,
     "active_commands": [],
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+  },
+  "r806_q8_operator_method": {
+    "schema": "lie.q8-generic-cu-operator-method.v1",
+    "passed": true,
+    "CPU_only": true,
+    "method_negative_controls": 59,
+    "loaded_image_negative_controls": 16,
+    "unchanged_owned_helpers_and_main": 19,
+    "actual_nonzero_exit_preserved": true,
+    "prepared_staged_files": 7,
+    "built_native_and_CU_client_sha256": "8067d8457693c44b37505054a96bd9a1503677a0906253516ff92fefcf41e9bf",
+    "full_C17_reader_sha256": "d0cf691407a42679d7206d732bce4be92dcbc28930690ee6666e35ea55c7a4ec",
+    "new_numerical_source_or_compilation": false,
+    "actual_GPU_work": false,
+    "future_grant": false,
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator"
   }
 }

@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R795: generic-Q8 CU operator client, source and CPU preparation
 
+## R806 runtime method, prepared after the real R805 build
+
+The saved R805 client and independent C17 array reader are now bound to one
+bounded operator method. No kernel/control/reference is rebuilt. The workload
+uses nine shapes,five original packed-input patterns,90numerical/reference
+pairs with204408FP64rows,21graphs/27changed-input replays,and594complete array
+records including504timed pairs. The six reached shapes retain both eager and
+graph cells,14alternating AB/BA rounds each,two marked warmup rounds and all
+168timing records. Encoded-input production and model PP/TG remain outside this
+consumer timing;it is not a physical-bandwidth measurement.
+
+The saved wrapper captures the actually loaded native/CU code images after
+execution. The independent reviewer requires these exact images,successful
+client exit,complete original transcript and the full C17 array/reference
+check. Empty,partial or failing evidence cannot pass. Any first-failing arrays
+remain preserved;the selected normal model path stays unchanged.
+
+Local controls actually pass:59scope/transport/preflight refusals,
+16loaded-image envelope refusals,positive bounded stage and real owned-child
+exit7preservation. All19owned lifecycle helpers/main flow match the retained
+R777 method;only staged inventory/scope/preflight identities differ. No local
+HIP preflight or GPU workload is claimed. The new standalone reviewer uses no
+NumPy or installed dependency. Thermal peaks51.5C<98C. Evidence:
+`r806-q8-generic-cu-operator/{preparation-verification,method-checks,loaded-reader-controls}.json`.
+Fresh freeze/live admission and actual device qualification remain pending.
+
+
 Current update: [R805 actual build and independent review](Q8-GENERIC-CU-BUILD-METHOD-R801.md)
 now pass:two private HIP objects,16CTests,exact native/WGP/CU instruction/resource
 invariants,linked native/CU images and243verified artifacts. Actual GPU arrays,
