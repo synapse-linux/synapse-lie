@@ -1,0 +1,3 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r787/test-collection-preparation.py:48: SyntaxWarning: invalid decimal literal
+  assert all(actual[p]['tokens_per_second']==10for p in actual)
+{"passed": true, "GPU_used": false, "real_current_task_data_read": false, "archive_refusals": ["absolute", "foreign", "traversal", "duplicate", "total", "root_file", "symlink", "hardlink", "device", "oversize", "negative", "directory_payload"], "counter_refusals": ["backwards", "bool", "float", "negative", "zero_time"], "extraction_not_executed_before_terminal_receipts": true, "collection_source_scope": "Local companion only; frozen Mini/Harbor/server/keeper files unchanged"}

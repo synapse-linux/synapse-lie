@@ -53,3 +53,23 @@ Docker lifecycle, strong closure/release and two external scans remain.
 Whole quality scope218700s, original agent10800s/task. No LIE/GPU build,
 host dependency install, tuning, model payload hash/conversion/change,
 foreign cleanup, merge/deploy or automatic second window.
+
+
+Local post-retirement companions `collect.py` and `make-summary.py` are now
+prepared; they are not staged keeper/harness inputs. Collection requires the
+exact terminal strong/release, a retired keeper, external verification and
+fresh empty KFD before transport. It bounds compressed/uncompressed bytes,
+rejects links/path escapes/duplicates, compares the complete file set and all
+artifact hashes, and reuses the exact retained local server binary instead
+of storing another copy. Failure evidence remains failure evidence.
+
+Summary generation independently checks original trial identities/rewards/
+exceptions and native task wall times, then recomputes shared-core PP/TG from
+the saved before/after counters. MTP drafts stay separate from output tokens.
+It preserves missing/unfinished tasks and the requested denominator19.
+CPU preparation passes13archive boundary/refusal controls including existing
+output protection, an actual small synthetic archive roundtrip, and five
+malformed counter controls. These are transport/arithmetic fixtures, not
+current GPU/MTP/task results. Initial Python numeric-literal SyntaxWarning is
+retained; the final fixture runs with `-Werror` and exits0. No original Mini,
+Harbor, server, frozen keeper or queued handover input changed.

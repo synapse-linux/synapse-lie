@@ -38725,3 +38725,15 @@ exclusive helper creation finds the already-prepared file and refuses1;
 no overwrite occurs,then the existing unchanged helper passes. No new GPU
 work,partial throughput publication or complete ABBA/quality claim. Reverse
 candidate-b is active at148K on the same keeper; R787 remains queued.
+
+
+R787 local post-retirement collector/summary companions are prepared without
+altering any queued/frozen workload, server or original Mini/Harbor input.
+Exact terminal receipt/external-retirement gates precede bounded transport;
+complete archive file-set/hash checks, link/path/duplicate refusal and retained
+local-binary reuse preserve ownership and evidence. The summary independently
+recomputes canonical phase deltas and original task wall times; reward0,
+exceptions and missing tasks keep their original status/denominator19.
+CPU fixtures pass13archive controls/real small roundtrip/five counter refusals;
+final `-Werror` run exits0,earlier SyntaxWarning retained. No current task data,
+GPU inference or actual collection is claimed by these preparation tests.
