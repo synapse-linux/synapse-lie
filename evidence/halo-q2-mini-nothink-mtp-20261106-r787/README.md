@@ -1,0 +1,55 @@
+<!-- SPDX-License-Identifier: MIT -->
+# R787: owner-requested original Mini, nothink and embedded MTP
+
+Prepared from the current selected **normal R757 server**, SHA256
+`de71fc030a77f3edbe5c1b982e2a388d51334c6ae541005683c9d38bf7d117d3`.
+The original Mini pin07034484346dc724d0e2c47c821fd196add1d6fb is reused:
+all232 files match its saved manifest. The five recorded Harbor source files
+match their pristine hashes; Docker29.7.2 is available. Both GPU-masked server
+help/build-info and original Mini run/doctor help exit0. No model is opened
+by that read-only preparation.
+
+Scope: all19 original Core-19 tasks, retained order, C1, one attempt each,
+no conditional retry. Use Mini's own `terminal_bench.py run --task ...`
+for each task, not a custom Harbor entry/profile or patched prompt. Original
+agent, recording behavior, task images/instructions/verifiers/scoring remain.
+Preserve reward0 and task exceptions and continue the requested suite; an
+executor/safety failure or missing/nonterminal trial receipt stops the scope.
+These are task-quality observations, not a controlled kernel-speed comparison.
+
+Server options explicitly include `--thinking off --mtp`, embedded predictor
+from the same unchanged Qwen Q2 file, context262144/Yarn2, chunk2048,
+prefill-capacity2048, max-active1, output cap16384, RAM cache`auto`, liveKV`on`
+and shared cache policy. No `--model-mtp`, fixed4GiB budget, new quantization,
+precision change or product rebuild. MTP optimization remains paused; the
+owner specifically requested using its existing capability for this suite.
+
+The admission probe requires an actual nonempty original-model HTTP answer,
+MTP capability AND increasing actual drafted-token counters, with zero new
+reasoning tokens/content, before any scored task starts. Each task retains
+its native start/finish wall time, original reward/exception/trajectory, actual
+runner exit and separate shared-core PP/TG counters. Drafted/accepted MTP
+counts are distinct from generated output tokens. The reviewer preserves
+failures: valid evidence review is not an all-task quality pass.
+
+Preparation CPU checks pass10 scope refusals, six task-loop cases, ten final
+review refusals and eight predecessor refusals. Original reward0 remains a
+failure in the synthetic fixture. These checks do not establish GPU readiness,
+MTP execution or any task pass. Source hashes are sealed by the running CPU
+observer, which has tool session85561 and starts no concurrent GPU work.
+
+R785 is still active. `after-r785.py` waits for its successful terminal
+collection/replay/publication and independent external retirement checks.
+Only then does `freeze.py` bind this draft to the fresh exact registry release,
+repeat model metadata/KFD/boot checks, freeze a plan and invoke the one bounded
+Mini keeper. This is not admission, a GPU reservation or a future grant.
+The actual frozen plan/SHA and detached admission receipt will be retained
+here; neither exists yet at this preparation checkpoint.
+
+The existing owner waiver keeps leases=[]/ports=[]; actual private HTTP binds
+still refuse occupied listeners. Live registry/KFD/modelstat/CPU checks,
+CPU100C/hardware exposed bounds, bounded owned processes, original owned
+Docker lifecycle, strong closure/release and two external scans remain.
+Whole quality scope218700s, original agent10800s/task. No LIE/GPU build,
+host dependency install, tuning, model payload hash/conversion/change,
+foreign cleanup, merge/deploy or automatic second window.

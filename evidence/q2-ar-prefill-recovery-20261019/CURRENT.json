@@ -4,7 +4,7 @@
     "ordinary_ar_tok_s": 37
   },
   "goal_achieved": false,
-  "mtp": "Paused at R245b",
+  "mtp": "Optimization paused at R245b; existing embedded MTP explicitly requested for R787 Terminal Bench Mini, not an MTP optimization campaign.",
   "latest_completed_block": "R784 actual normal uniform-key source build qualified: one HIP TU,18 CTests,three frontend links,exact functions/resources/all38 unrelated images,7509hashes and independent collected-data audit pass. R782/R783 failures preserved.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
@@ -3216,7 +3216,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test.",
+  "next_action": "After R785 complete verified closure/collection/replay, the active CPU observer freezes and launches the one original Mini Core-19 nothink+MTP R787. Defer additional GPU optimization windows until Mini closes.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3676,7 +3676,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R777 complete GPU operator evidence published;shared-core ordinary-prefill integration and original-model256K gate are the next single block. No other axis or GPU window pending.",
+  "current_work": "R785 normal attention full256K ABBA active; R786 closed-profile decode attribution and private generic-Q8 CU CPU preparation complete; owner-requested original Mini nothink+MTP R787 waits on live CPU observer85561, no overlap.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -8721,7 +8721,7 @@
     "model_selector_added": false,
     "result": "docs/development/validation/qwen-hc-q8-register-even-qualifier-2026-10-25.json"
   },
-  "last_goal_turn_classification": "progress: actual R758 full model and R764 complete GPU tests pass numerically;Q8small gainselected,HCslowerOFF;overall target open",
+  "last_goal_turn_classification": "progress: refreshed current closed decode attribution; prepared exact-source generic-Q8 CU leaf with normal/sanitized CPU entry checks; prepared and actually started the bounded CPU handover observer for owner-requested original Mini nothink+MTP.",
   "r352": {
     "state": "component_numerically_qualified_positive_retained_for_model_gate",
     "plan_sha256": "5ed2a165d0ea175565af9bdc72dc44375aa5a879f36f6c6296377ba03f1abdc3",
@@ -12206,7 +12206,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T00:48:51.019707+00:00",
+  "updated_at": "2026-11-06T05:16:04.780476+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12333,7 +12333,19 @@
     "stage_started": false,
     "plan_frozen": false
   },
-  "active_runtime": null,
+  "active_runtime": {
+    "experiment": "R785",
+    "tool_session": 92293,
+    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+    "supervisor": {
+      "pid": 278480,
+      "state": "S",
+      "ppid": 278477,
+      "process_group": 278477,
+      "start_ticks": 133965570
+    },
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/bounded-observation-20261106T051402272629Z.json"
+  },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
     "analysis": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/failed-pair-analysis.json",
@@ -14781,7 +14793,19 @@
     "closed_verified": true,
     "current_GPU_job_active": false
   },
-  "active_gpu_window": null,
+  "active_gpu_window": {
+    "experiment": "R785",
+    "tool_session": 92293,
+    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+    "supervisor": {
+      "pid": 278480,
+      "state": "S",
+      "ppid": 278477,
+      "process_group": 278477,
+      "start_ticks": 133965570
+    },
+    "last_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/bounded-observation-20261106T051402272629Z.json"
+  },
   "r508_publication_preparation": {
     "passed": true,
     "receipt": "docs/development/validation/qwen-hc-moe-matched-model256k-publication-method-2026-10-28.json",
@@ -37538,13 +37562,13 @@
     "GPU_restarted": false
   },
   "current_decode_attribution": {
-    "source": "r780-attention-uniform-keys-model256k/closed-decode-attribution.json",
-    "sha256": "71f49e141c5f032b58dc2ac2ff83e4dc3c45ad35339dfc57ba049eb18e5a9dbc",
+    "source": "r786-q8-generic-cu-preparation/closed-decode-attribution.json",
+    "sha256": "6524220d75c75968addd2e30957a7bc057e3e40f9e9408dd5eb86548b0d57d61",
     "diagnostic_steps_per_arm": 1,
     "kernel_names_per_arm": 36,
     "unknown_duration_ns": 0,
-    "Q8_small_dense_share_percent": 50.556622453719804,
-    "HC_share_percent": 19.018758516938565,
+    "Q8_small_dense_share_percent": 50.56423360573408,
+    "HC_share_percent": 18.977139682443728,
     "new_model_throughput_measured": false,
     "new_GPU_work": false
   },
@@ -37626,7 +37650,7 @@
     "candidate_build": "R784",
     "actual_final_model_throughput_complete": false,
     "normal_artifact_promoted": false,
-    "latest_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/bounded-observation-20261106T043716872650Z.json",
+    "latest_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/bounded-observation-20261106T051402272629Z.json",
     "supervisor": {
       "pid": 278480,
       "state": "S",
@@ -37637,26 +37661,26 @@
     "owned_GPU_clients": [
       {
         "identity": {
-          "pid": 278955,
+          "pid": 279533,
           "state": "S",
-          "ppid": 278954,
-          "process_group": 278954,
-          "start_ticks": 134095683
+          "ppid": 279532,
+          "process_group": 279532,
+          "start_ticks": 134268667
         },
         "ancestor_chain": [
           {
-            "pid": 278955,
+            "pid": 279533,
             "state": "S",
-            "ppid": 278954,
-            "process_group": 278954,
-            "start_ticks": 134095683
+            "ppid": 279532,
+            "process_group": 279532,
+            "start_ticks": 134268667
           },
           {
-            "pid": 278954,
+            "pid": 279532,
             "state": "S",
             "ppid": 278480,
-            "process_group": 278954,
-            "start_ticks": 134095681
+            "process_group": 279532,
+            "start_ticks": 134268665
           },
           {
             "pid": 278480,
@@ -37692,16 +37716,32 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 863.5618751430884
+      },
+      "3-candidate-warmup-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.4456458769273
+      },
+      "4-control-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 865.0082836330403
       }
     },
     "readonly_SSH_timeout_preserved": true,
     "workload_restarted": false,
     "active_walk_progress": [
       {
-        "case": "candidate-warmup",
-        "warmup": true,
-        "last_completed_frontier_in_tail": 12288,
-        "bounded_tail_bytes_read": 64949,
+        "case": "candidate-a",
+        "warmup": false,
+        "last_completed_frontier_in_tail": 163840,
+        "bounded_tail_bytes_read": 3590,
         "complete_case_review_passed": false
       }
     ],
@@ -37714,5 +37754,53 @@
     "finish_observer_tool_session": 94686,
     "finish_observer_GPU_used": false,
     "finish_observer_active": true
+  },
+  "r786_generic_q8_cu_preparation": {
+    "passed": true,
+    "status": "PRIVATE_SOURCE_AND_CPU_ENTRY_PREPARED_GPU_OPEN",
+    "decode_attribution_sha256": "6524220d75c75968addd2e30957a7bc057e3e40f9e9408dd5eb86548b0d57d61",
+    "measured_profile": "two already closed R785 diagnostic TG1 steps at 256K",
+    "generic_ungated_Q8_calls": 122,
+    "generic_ungated_Q8_kernel_ns": 4531560,
+    "hypothesis": "CU versus WGP compiler execution mode for the distinct original generic singleton ungated Q8 leaf",
+    "original_numerical_source": "kernels/hip/qwen_flash/q8_vector_body.inc",
+    "original_reduction_helper": "kernels/hip/qwen_flash/vector.hip:reduce_sum",
+    "candidate": "tools/qualification/q8-generic-cu-probe.hip",
+    "runtime_entry": "lie_qualify_q8_generic_cu: private operator qualification only; no production caller",
+    "source_shape_evidence": "R703 reached C17 catalog and geometry; historical compatible source work, not new per-K timing",
+    "original_Q8_0_weights_Q8_1_activations_F32_outputs": true,
+    "native_body_direct_include": true,
+    "actual_enqueue_acceptances_per_mode": 18,
+    "pre_enqueue_refusals_per_mode": 594,
+    "actual_C17_and_CXX20_commands": 8,
+    "ASan_UBSan_LSan_enabled": true,
+    "actual_GPU_compile": false,
+    "actual_GPU_numerics": false,
+    "actual_performance": false,
+    "physical_bandwidth_or_occupancy_measured": false,
+    "normal_default_changed": false,
+    "prior_composition_failure": "composition-test-thermal: repeated diagnostic preprocessor marker; retained exit1, unique function-boundary anchor corrected",
+    "private_component_GPU_gate": "Deferred behind current R785 and owner-requested Mini; requires its own frozen scope",
+    "future_grant": false
+  },
+  "terminal_mini_r787": {
+    "state": "CPU_OBSERVER_LIVE_WAITING_FOR_R785_COMPLETE_CLOSURE",
+    "tool_session": 85561,
+    "identity": {
+      "pid": 2276321,
+      "start_ticks": 16556785
+    },
+    "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r787",
+    "draft_sha256": "545d8592094a57db89bde9decb4f1af3dc4e52a0e9e20a8f4a8c6aed2f9e970f",
+    "thinking": false,
+    "MTP": true,
+    "normal_server": "R757",
+    "tasks_requested": 19,
+    "attempts": 1,
+    "concurrency": 1,
+    "cache_ram": "auto",
+    "GPU_admitted": false,
+    "original_harness_unchanged": true,
+    "future_grant": false
   }
 }

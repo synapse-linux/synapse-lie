@@ -38660,3 +38660,43 @@ futuregrant remains;R584selected,MTPpaused,larger P01/P05/E/F/targets stay open.
 Exact R714 captured binary now runs OFF/ON original Qwen Q2 through shared core. Both masked preflights pass and the first control diagnostic has a live keeper/owned GPU client at the retained observation. Frozen eight-command scope includes all128frontiers,full process warmups,ABBA,PP2048/chunk2048/TG128,C1AR/noMTP,output-ID witnesses and exact early/late dispatch. All terminal qualification/results remain pending;normalR654 selected,R702 latest completed model result,MTPpaused. No new PP/TG claim. [Frozen scope/admission](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-QK-TAGGED-MODEL256K-R715-PLAN.md).
 
 R715 checkpoint 2026-11-01T05:36:28.921874+00:00: both256K diagnostic/model commands and independent case reviews exit0;actual early/late compact-tag dispatch verified through shared core. Same keeper/owned GPU client live in control warmup at14K. Full unprofiled warmups/ABBA/final review remain pending;no new model PP/TG result.
+
+
+## 2026-11-06 — R786 current decode intake and private generic Q8 CU source
+
+Both closed R785 TG1 profiles are hash-verified and attributed read-only:
+36 names, zero unknown duration, one step independently established by three
+layer markers; nine accounting mutations refused. Q8/small dense50.564%,
+HC18.977%; the distinct generic ungated Q8 leaf4.531560ms/122calls. These are
+instrumented intervals, not model throughput or measured memory saturation.
+Private generic-Q8 CU TU directly includes the unchanged native body/helper;
+no new format/precision, maintained numerical copy or production selector.
+Actual C17/C++20 normal and ASan/UBSan/LSan recorder runs each pass18enqueues/
+594refusals. Eight source-drift controls pass; initial ambiguous source-marker
+refusal remains exit1. Actual HIP/ISA/full GPU operator/model gates remain open.
+No new GPU scope; selected R757 remains. Owner-requested Mini takes priority.
+[Report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-PREPARATION-R786.md).
+
+## 2026-11-06 — original Mini nothink+MTP R787 prepared, handover observer live
+
+Owner requests Terminal Bench Mini with thinking disabled and MTP enabled.
+Current selected normal R757 server and original Qwen Q2 file, embedded`--mtp`,
+`--thinking off`, C1/chunk2048/context256K/Yarn2, automatic RAM cache/liveKV.
+All232Mini files and five pristine Harbor source hashes match; original CLI
+run/doctor help and masked server preflights exit0; Docker29.7.2 available.
+No task/GPU inference has started. Use original Mini CLI for all19tasks,
+one attempt each, no wrapper agent/profile/harness patch or changed score.
+
+Actual CPU checks pass10scope refusals/six task-loop cases/ten evidence-review
+refusals/eight predecessor refusals. They establish orchestration behavior,
+not GPU/MTP/task qualification. Before scored tasks the future admission probe
+requires actual MTP drafts and zero thinking tokens/content. Task wall times,
+original rewards/exceptions and separate shared-core PP/TG/MTP counts retained.
+
+The CPU-only observer is actually running on tool85561,PID2276321/start16556785.
+It waits for R785 complete verified closure/collection/replay/publication,
+then freezes one fresh plan against the current exact release and attempts
+new live admission. R785 first measured control-a closes review0; candidate-a
+is active at160K at the retained observation. No overlapping GPU test, early
+normal promotion or future grant. Further GPU optimization deferred behind
+this requested Mini window. Evidence `evidence/halo-q2-mini-nothink-mtp-20261106-r787/`.

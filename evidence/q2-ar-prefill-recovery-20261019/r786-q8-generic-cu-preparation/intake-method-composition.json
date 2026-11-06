@@ -1,0 +1,42 @@
+{
+  "schema": "lie.closed-profile-method-composition.v1",
+  "passed": true,
+  "retained_method": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/inspect-closed-decode.py",
+  "retained_method_sha256": "afc67d8ee1bbdd2ced30c96f5b2f0521b5465172854722d4a7907966e8f4dd6c",
+  "composed_method_sha256": "b405dd2d2df6d29e706dfe1ab5d33eef7b133350577bcf308a08bf0eee19736b",
+  "allowed_changes": [
+    {
+      "before": "ROOT = H.parents[2]\n",
+      "after": "ROOT = H.parents[2]\nMODEL = E / 'r785-attention-uniform-keys-normal-model256k'\n"
+    },
+    {
+      "before": "read(H / 'window-plan.json')",
+      "after": "read(MODEL / 'window-plan.json')"
+    },
+    {
+      "before": "sha(H / 'window-plan.json')",
+      "after": "sha(MODEL / 'window-plan.json')"
+    },
+    {
+      "before": "(H / 'window-plan.sha256')",
+      "after": "(MODEL / 'window-plan.sha256')"
+    },
+    {
+      "before": "read(H / 'actual-model-launch-proof.json')",
+      "after": "read(MODEL / 'actual-model-launch-proof.json')"
+    },
+    {
+      "before": "sha(H / 'profile-review.py')",
+      "after": "sha(MODEL / 'profile-review.py')"
+    }
+  ],
+  "exact_inverse_recovers_method": true,
+  "measured_scope": "two already closed R785 TG1 diagnostic steps at 256K",
+  "original_model_profile_proof_sha256": "7eacd19ef6f4631f0b6aa7d242c64235182833c33e5628353724264ad01c5cd9",
+  "new_GPU_work": false,
+  "live_walk_samples_read": false,
+  "physical_bandwidth_measured": false,
+  "throughput_claim": false,
+  "new_variant_selected": false,
+  "future_grant": false
+}

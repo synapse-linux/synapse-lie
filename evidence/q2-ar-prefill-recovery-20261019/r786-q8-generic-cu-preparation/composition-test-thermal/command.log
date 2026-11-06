@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-generic-cu-compose.py", line 14, in <module>
+    generated, proof = module.compose(vector, body)
+                       ~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-generic-cu-compose.py", line 20, in compose
+    raise ValueError('Canonical generic Q8 declaration anchors changed')
+ValueError: Canonical generic Q8 declaration anchors changed

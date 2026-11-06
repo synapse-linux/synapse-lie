@@ -1,0 +1,29 @@
+{
+  "retained_source": "evidence/halo-q2-selected-terminal-mini-20261020-r2/window-runner.py",
+  "retained_sha256": "6044a3681c1849b6d95c154cbe0598bf1e2e04d3fe55ec0076e00fe6b518681c",
+  "composed_sha256": "10fb35f441e86be3304a3c01042ffbd6029e55bad6c51417dba87569a5e0f8ba",
+  "edits": [
+    {
+      "before": "'synapse-lie.selected-terminal-mini.v1'",
+      "after": "'synapse-lie.mini-nothink-mtp.v1'"
+    },
+    {
+      "before": "'halo-q2-selected-terminal-mini-'",
+      "after": "'halo-q2-mini-nothink-mtp-'"
+    },
+    {
+      "before": "p['cpu_limit_mc'] != 98000",
+      "after": "p['cpu_limit_mc'] != 100000"
+    },
+    {
+      "before": "(1, 1, 10800, True)",
+      "after": "(1, 1, 10800, False)"
+    },
+    {
+      "before": "'lie-q2-selected-mini-r2-'",
+      "after": "'lie-q2-mini-mtp-r787-'"
+    }
+  ],
+  "lifecycle_helpers_unchanged": true,
+  "GPU_run": false
+}

@@ -17972,3 +17972,24 @@ independent integer-time verification. Preparation passes15bad rate inputs,
 nine sign pairs,five premature-publication refusals,nine rehashed last-frontier/
 role faults,eleven retained-proof defects and empty-replica final-verifier
 refusal. All sources pinned;model workload/reviewer remain unchanged.
+
+
+## 2026-11-06 — owner-requested original Mini nothink+MTP, preparation only
+
+Local R787 draft `evidence/halo-q2-mini-nothink-mtp-20261106-r787/plan-draft.json`:
+selected normal R757, original Qwen Q2, embedded MTP ON/thinking OFF, all19
+original Mini Core-19 tasks C1/one attempt, RAMauto/liveKV, CPU100C and bounded
+218700s. No harness/source/score mutation, new GPU build, host install/tuning,
+model payload hash/conversion, foreign cleanup or future grant. Original
+owned Docker task lifecycle remains part of the explicitly requested benchmark.
+
+The tested CPU observer85561(PID2276321/start16556785) is live and waits on
+already-admitted R785 complete verified release/collection/replay/publication.
+Only afterwards it binds the fresh exact predecessor, freezes the successor
+plan and applies live boot/registry/KFD/modelstat/RAM/thermal checks before
+stage/admission. Owner-waived leases=[]/ports=[] remain; private HTTP bind
+still refuses occupied listeners. The original keeper owns strong process/
+group/container closure, release and two external scans. No Mini stage or
+GPU admission is claimed here. All232Mini and five Harbor source hashes are
+verified read-only; the original direct Mini CLI is used without a custom
+Harbor agent entry or configuration. No later optimization scope is granted.

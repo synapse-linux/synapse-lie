@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+**Current owner request, 2026-11-06:** original Mini Core-19 with thinking OFF
+and embedded MTP ON is prepared as R787 using the selected normal R757 server,
+C1/chunk2048/context256K/Yarn2 and automatic RAM cache/liveKV. A tested CPU-only
+handover observer is running; it waits for the active R785 model comparison's
+complete verified closure before freezing and admitting Mini. No new task
+result or GPU admission is claimed yet. Original Mini/Harbor sources and
+verifiers remain unchanged. See the retained scope and checks in
+`evidence/halo-q2-mini-nothink-mtp-20261106-r787/README.md`.
+The older results and serving profiles below are historical records.
+
 **Thermal policy update, 2026-10-03:** after the preserved full-campaign stop,
 the owner clarifies that 98 C applies to CPU and requests new fan curves with
 maximum at 82 C. The [applied configuration](Q2-FAN-CURVE.md) records that change.
