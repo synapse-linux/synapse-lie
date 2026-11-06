@@ -7428,3 +7428,23 @@ target remain open. Earlier live/pending notes above are historical.
   open. This closes one tested candidate,not the whole family or roadmap.
 
 [Executed tests and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-STAGE32-COMPONENT-R773.md).
+
+### P01 current tagged-attention integer state — R774–R777
+
+- [x] Bind171.435248ms/chunk current cost and byte-exact selectedR757 parent;
+  source budget keeps K/V traffic,original masks/order/FP operations unchanged.
+- [x] Private scalarization after two full-wave gather sites;real C17/C++20
+  normal/ASan/UBSan/LSan entry/borrow/failure controls and exact-source checks.
+- [x] Preserve R775include-path build failure;R77610/10CTests/HIP/full-function
+  ABI/images/739hashes/external retirement pass,same numerical source.
+- [x] R777GPU29pairs/176615424exact values/ninegraphs/96timings/37hashes/
+  saved CPUreplay/twoexternal scans. Publish all eight cells and both orders.
+- [x] Retain mixed small positives without a gain floor or fitted cutoff:
+ 128K real-0.567565%,identical+0.593717%;256K identical-0.282441%.
+- [ ] Next:connect the exact qualified object through the existing shared C17
+  ordinary-prefill boundary,with bench/server/captured parity. No default yet.
+- [ ] Then one canonical original-Q2 C1AR PP2048/chunk2048/TG128 ABBA through
+  256K,full outputs/actual dispatch/cache protocol/gap ledger and qualification.
+  This precedes another kernel axis. P01/P05/E/F and2300PP/37AR stay open.
+
+[Tests and every measured cell](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md).

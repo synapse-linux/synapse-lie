@@ -1,3 +1,29 @@
+## 2026-11-06 — R774–R777: measured dominant attention follow-up
+
+Use current selectedR757/R759tagged-attention cost171.435248ms/chunk,11.235668%.
+The native parent image is byte-exact in the selected normal bench. Change only
+wave-uniform gathered integer IDs/count/query flags after full-wave gathers;
+no FP expression,precision,mask/order,K/V request or barrier change. Real
+C17/C++20 normal andASan/UBSan/LSan entry programs pass120calls/27refusals per
+mode. Reversible source/fixture oracles and loaded-image/failure controls pass.
+
+R775HIP compile fails on the generated header include path;617hashes and
+external retirement verified,failure preserved,no GPU/CTest claim. R776fixes
+only CMake,compiles one numerical TU,passes10/10CTests and independent full
+function/ABI/linked-image audit;739hashes/retirement pass. UsedVGPR215/219to210,
+SGPR46to47,LDS29744/scratch0 unchanged;14WMMA/sevenbarriers remain. No measured
+occupancy,physical bandwidth or causal resource explanation is inferred.
+
+R777actual GPU/review/driver/collector0:29full pairs/176615424exact elements,
+nine changed-input graphs,96event/wall samples,37hashes/exact CPUreplay/two
+external scans pass. Timing is mixed:128K real-mask-0.567565% in both orders,
+128K identical+0.593717%;256K identical-0.282441% in both orders. Smaller
+positives and opposing-order cells remain;no cutoff fitted or sample removed.
+Retain for the existing shared C17 ordinary-prefill model gate through256K,
+before any further kernel axis. No modelt/s/default promotion yet. NormalR757
+selected,R758latestactualmodel,MTPpaused,P01/P05/E/F and2300PP/37AR stay open.
+[Complete tests and every timing cell](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md).
+
 ## 2026-11-06 — Latest SSM experiment now has actual GPU tests, R770–R773
 
 A distinct P01 experiment keeps the current native SSM output tile and original

@@ -1,0 +1,83 @@
+{
+  "artifact_hashes": {
+    "admission.json": "6629063db1c00b1f7baa95d4e009efadb771e720d4cfc89ef5576993ae7fa3b2",
+    "attention_chunk2048_cases.py": "43e590b3b14a3bc3a65bc5168f7a36db5a4733ee57968df12c630cc848ebfd48",
+    "case-0-numerical.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-numerical.observations.json": "0d6d51708a2cd67623ae005cae12a757db9ed8a317f524b0214125736d05f1e1",
+    "case-0-numerical.usage.json": "d471b80f529d73c555d58390684f1d3d68277a5334ac86abe3248e81ebea931e",
+    "core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "expected-candidate.hsaco": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+    "expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "fixture-numerical": "48119a68c3e0869f95740dcbfe5dae53f535802b823c9fe68c732d75b5177786",
+    "fixture-numerical-preflight.log": "8dd529b5e30ac46fc67643b1fa276324573ac3cbe3d0a9e051682376e06b2ffa",
+    "independent-review.json": "d311a0efa106d0e0a85b4a9d7f0e9540879bd0e841b5d407563a64708085153d",
+    "independent-review.log": "03f21f68a39b5639f89061ef90f78e40d04f23187136fe7c49aa5343dfea602e",
+    "independent-review.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent-review.observations.json": "75bfbf3803baa84647d9c4e82e197b83acd8d8920e87b257a7f59c46647a57e1",
+    "independent-review.usage.json": "9d545f864505ede34dfb164fa62dad2d1cc40e2a81d433b2b283fa9a2bdcb374",
+    "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "numerical/arrays.bin": "fe1a7604d09d87152bbb9fa4c1cf29d2c799042c8066652fcf8ec4418e486e54",
+    "numerical/expected-candidate.hsaco": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+    "numerical/expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "numerical/fixture-exit.json": "dfaeca9c89c88b8a7aeed97dbf7dbd622fa8a4e33bfee60ffe9827fae74994f5",
+    "numerical/fixture.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "numerical/fixture.stdout.jsonl": "2874874a528afa1744cf26574c0d9834c8afedd14e2751e29b7acab7ba7458bc",
+    "numerical/loaded-candidate-storage.hsaco": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+    "numerical/loaded-codeobjects.json": "34a964869b769aeb0e50b60fbca09329ce02a2ff30d8436f23f3a022a9ee87b5",
+    "numerical/loaded-parent-storage.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "numerical/mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "numerical/mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "numerical/mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "numerical/mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "numerical/plan.json": "8395c2bffcdd62e6e34a4f3660f9c3250f71faadb0bacf8b52883fd4f1db4845",
+    "plan.json": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+    "review-attention-query-group.py": "cdcd4958a0e75b6510fcf95e9a2aa42082f17de27ebf12f28271e3a1face2efc",
+    "review.py": "c50457e83edeb29e11008ea2dc518fb124395cf6af1e3e821eb650bd0216cca0"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "numerical",
+      "index": 0
+    }
+  ],
+  "future_grant": false,
+  "independent_review_exit_code": 0,
+  "independent_review_sha256": "d311a0efa106d0e0a85b4a9d7f0e9540879bd0e841b5d407563a64708085153d",
+  "label": "lie-attention-uniform-keys-20261106-r777",
+  "owned_identities": [
+    {
+      "pid": 272812,
+      "process_group": 272812,
+      "start_ticks": 132702678
+    },
+    {
+      "pid": 272892,
+      "process_group": 272892,
+      "start_ticks": 132705339
+    }
+  ],
+  "passed": true,
+  "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+  "scans": [
+    {
+      "groups": {
+        "272812": [],
+        "272892": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "272812": [],
+        "272892": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-06T00:44:51.395556+00:00"
+}

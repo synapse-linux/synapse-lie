@@ -1,0 +1,20 @@
+{
+  "loaded_images": {
+    "candidate": {
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132"
+    },
+    "parent": {
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+    }
+  },
+  "mask_sha256": {
+    "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992"
+  },
+  "performance_assessed": false,
+  "schema": "synapse-lie.attention-uniform-keys-component.v1"
+}

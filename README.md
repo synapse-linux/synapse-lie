@@ -3,6 +3,13 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[Latest attention experiment R777 is GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md):
+10/10CTests,29full GPU output pairs/176615424exact values,nine changed graphs,
+37hashes/full saved CPUreplay/two scans pass. Integer key-state scalarization
+has mixed operator timings:128K real-mask latency-0.567565%,identical+0.593717%.
+All cells/orders retained;shared-core original-model gate is next,not a new
+normal default or modelt/s claim. NormalR757/MTPpause stay.
+
 [Latest SSM candidate R773 is now GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-STAGE32-COMPONENT-R773.md):
 8/8 CTests;22 full GPU array pairs,44 FP64 witnesses,three changed graphs,
 31 verified hashes,exact saved CPU replay and two retirement scans pass.

@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "0396110373beac00bd602c387ca23125db3c8d0dc8ecb91d4a84d1bfa1c18bf8",
+  "runner_source_sha256": "e8b151f2e34be567db2fa11e780f5cd5951ab2dc3089f229dd9c3dfffddb7112",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

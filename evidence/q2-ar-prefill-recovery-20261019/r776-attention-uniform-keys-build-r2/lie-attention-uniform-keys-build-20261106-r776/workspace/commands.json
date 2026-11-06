@@ -1,0 +1,89 @@
+[
+  {
+    "name": "numerical-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/tools/qualification/attention_uniform_keys",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_COMPILE_HIP=ON"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "numerical-build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "numerical-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-CTest.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/tools/qualification/attention_uniform_keys_qualification",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/client-build",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_PARENT_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/control-tagged.o",
+      "-DLIE_CANDIDATE_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/candidate.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-build",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/client-build",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "qualifier-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/client-build",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-build-20261106-r776/workspace/qualifier-CTest.xml"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -1,0 +1,380 @@
+{
+  "CPU_review_requires": [
+    "numpy"
+  ],
+  "MTP_optimization_paused": true,
+  "array_archive_uncompressed_bytes": 1894500292,
+  "authorization": "Standing user .157 authorization, CPU100C, owner-waived five FDs and ports; one bounded synthetic comparison, no model inference/build/install/tuning/cleanup/future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "8524f04253b0a172aede5a069d1a43968ce24ab316b1929c65e123c3959be6a9",
+  "case_image_files": {
+    "candidate": "expected-candidate.hsaco",
+    "parent": "expected-parent.hsaco"
+  },
+  "case_seconds": {
+    "numerical": 900
+  },
+  "cases": [
+    "numerical"
+  ],
+  "child_plan_sha256": {
+    "numerical": "8395c2bffcdd62e6e34a4f3660f9c3250f71faadb0bacf8b52883fd4f1db4845"
+  },
+  "child_plans": {
+    "numerical": {
+      "loaded_images": {
+        "candidate": {
+          "bytes": 261816,
+          "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132"
+        },
+        "parent": {
+          "bytes": 260728,
+          "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+        }
+      },
+      "mask_sha256": {
+        "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+        "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+        "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+        "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992"
+      },
+      "performance_assessed": false,
+      "schema": "synapse-lie.attention-uniform-keys-component.v1"
+    }
+  },
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "context_cutoff_fitted": false,
+    "minimum_gain_threshold": null,
+    "scope": "Complete attention operator,8K/32K/128K/256K x saved-actual/identical masks. Four warmups plus two ABBA blocks per cell,device-event and completed wall times. No modelPP/TG.",
+    "source_mask_run": "R428/R639 retained actual ordinal0;historical fixed-operand replay,not current model routing"
+  },
+  "cpu_limit_mc": 100000,
+  "expected_image_sha256": {
+    "expected-candidate.hsaco": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+    "expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+  },
+  "external_checker_sha256": "5ad9edc845c2f06ed6f896d29813bc77b6abcae3f817b3b672a0b8f2baf05d00",
+  "fixed_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "fixture_argv": {
+    "numerical": [
+      "../fixture-numerical",
+      "--qualify",
+      "."
+    ]
+  },
+  "fixture_names": [
+    "fixture-numerical"
+  ],
+  "future_grant": false,
+  "graph_symbols": {
+    "early": {
+      "candidate": "_ZN3lie8qwen_hip9attention27WmmaTaggedUniformKeysKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "native": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb0ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj"
+    },
+    "late": {
+      "candidate": "_ZN3lie8qwen_hip9attention27WmmaTaggedUniformKeysKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj",
+      "native": "_ZN3lie8qwen_hip9attention27WmmaQkTaggedAttentionKernelILj4ELj16ELb1ELb1ELj2048EEEvPKfS4_PK6__halfS7_PKjjPfjjj"
+    }
+  },
+  "hypothesis": "Scalarize only wave-uniform gathered key IDs,count and compact visibility flags. Preserve runtime query geometry, masks, arithmetic, precision, ordered tiles, seven barriers and exact selected parent. The private caller accepts full2048 chunks; small/tail/last-only fallback unchanged. Measure complete operator and retain all depths/orders.",
+  "image_role_purpose": {
+    "numerical": "Exact selected R757 tagged parent versus separately compiled integer-uniform candidate; no numerical rebuild in this GPU window."
+  },
+  "installed_files": [
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 55792,
+      "path": "/usr/bin/ar",
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 6954536,
+      "path": "/usr/lib/libcrypto.so",
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "bytes": 1054232,
+      "path": "/usr/lib/libcurl.so",
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "bytes": 4024880,
+      "path": "/usr/lib/libicui18n.so",
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "bytes": 2451504,
+      "path": "/usr/lib/libicuuc.so",
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "bytes": 686104,
+      "path": "/usr/lib/libjpeg.so",
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "bytes": 92472,
+      "path": "/usr/lib/libjson-c.so",
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "bytes": 75648,
+      "path": "/usr/lib/libllhttp.so",
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "bytes": 362520,
+      "path": "/usr/lib/libpng.so",
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 1439688,
+      "path": "/usr/lib/libzstd.so",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    }
+  ],
+  "label": "lie-attention-uniform-keys-20261106-r777",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "numerical": {
+      "candidate": {
+        "bytes": 261816,
+        "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132"
+      },
+      "parent": {
+        "bytes": 260728,
+        "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+      }
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "attention_chunk2048_cases.py": "tools/qualification/attention_chunk2048_cases.py",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r777-attention-uniform-keys-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-images/candidate/co00.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/numerical-images/parent/co00.hsaco",
+    "fixture-numerical": "build/attention-uniform-keys-qualifier-r776/lie-attention-uniform-keys-qualify",
+    "mask-131072.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-131072.bin",
+    "mask-262144.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-262144.bin",
+    "mask-32768.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-32768.bin",
+    "mask-8192.bin": "evidence/q2-ar-prefill-recovery-20261019/r430-attention-single-query-qualifier-preparation/mask-inputs/mask-8192.bin",
+    "review-attention-query-group.py": "evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/client-build/generated/review-attention-query-group.py",
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r777-attention-uniform-keys-component/review.py"
+  },
+  "method_only_draft": true,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "numerical_contract": {
+    "FP64_abs": 0.001,
+    "FP64_all_nontimed_rows": "All original small rows; explicit new full2048 graph first-middle-last rows",
+    "FP64_full_chunk_graph_rows": "first-middle-last",
+    "FP64_rel": 0.001,
+    "FP64_timed_rows": "first-middle-last",
+    "exactness_class": "exact-to-parent",
+    "no_model_quality_claim": true,
+    "pair_abs": 0,
+    "pair_rel": 0
+  },
+  "operation_contract": {
+    "ABBA_blocks_per_case": 2,
+    "KV_heads": 2,
+    "all_native_block_barriers_retained": true,
+    "arithmetic_changed": false,
+    "changed_input_graph_replays": 9,
+    "complete_inputs_immutable": true,
+    "complete_outputs": true,
+    "extra_LDS_bytes": 0,
+    "head_dim": 256,
+    "logical_KV_request_ratio": 1.0,
+    "mask_pitch_words": 2050,
+    "model_performance_assessed": false,
+    "native_control_exact": true,
+    "original_weights_read": false,
+    "precision_changed": false,
+    "query_group_choices": [
+      4,
+      4
+    ],
+    "query_heads": 24,
+    "records": 29,
+    "selection_ratio": 4,
+    "timed_cases": 8,
+    "timing_samples_per_case": 12,
+    "variant_axis": "Wave-uniform integer key IDs/count/visibility after each gather",
+    "warmups_per_case": 4
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 900,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor_pending": "lie-attention-uniform-keys-build-20261106-r776",
+  "predecessor_pending_plan_sha256": "0396110373beac00bd602c387ca23125db3c8d0dc8ecb91d4a84d1bfa1c18bf8",
+  "preflight_identities": {
+    "fixture-numerical": {
+      "FP64_abs": 0.001,
+      "FP64_rel": 0.001,
+      "candidate_queries_per_CTA": 4,
+      "exactness_class": "exact-to-parent",
+      "graph_replays": 9,
+      "model_inference": false,
+      "model_performance_assessed": false,
+      "operator": "attention-tagged-uniform-keys",
+      "pair_abs": 0,
+      "pair_rel": 0,
+      "parent_queries_per_CTA": 4,
+      "records": 29,
+      "synthetic": true,
+      "target": "gfx1151",
+      "timed_cases": 8,
+      "timing_samples_per_case": 12
+    }
+  },
+  "prior_CPU_static_preparation_sha256": "02711a0ef58614f84718e46bf2830323ab4348b93c55f81714cd383e75ceb1a6",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": "Full arrays retained/hash-verified on .157; independent complete CPU replay after release. Metadata/images locally; raw arrays outside Git.",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "e0b9632a9340130f73da89cd7173466c317e120435200694f9d443b270d47e02",
+  "runtime_min_memory_available_kib": 8388608,
+  "schema": "synapse-lie.attention-uniform-keys-window.v1",
+  "source_commit": "0aa04614dab87d6e73b8f2c2b0df19f6b15126ae",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r776-attention-uniform-keys-build-r2/lie-attention-uniform-keys-build-20261106-r776/workspace/client-build/generated/review-attention-query-group.py": "cdcd4958a0e75b6510fcf95e9a2aa42082f17de27ebf12f28271e3a1face2efc",
+    "evidence/q2-ar-prefill-recovery-20261019/r777-attention-uniform-keys-component/core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "evidence/q2-ar-prefill-recovery-20261019/r777-attention-uniform-keys-component/review.py": "c50457e83edeb29e11008ea2dc518fb124395cf6af1e3e821eb650bd0216cca0",
+    "tools/qualification/attention_chunk2048_cases.py": "43e590b3b14a3bc3a65bc5168f7a36db5a4733ee57968df12c630cc848ebfd48"
+  },
+  "staged_sha256": {
+    "attention_chunk2048_cases.py": "43e590b3b14a3bc3a65bc5168f7a36db5a4733ee57968df12c630cc848ebfd48",
+    "core-case.py": "291711dc26fb6d2543e550b6b40d2a0230e8785f9da764a8b6ab7a6bac2481f2",
+    "expected-candidate.hsaco": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132",
+    "expected-parent.hsaco": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66",
+    "fixture-numerical": "48119a68c3e0869f95740dcbfe5dae53f535802b823c9fe68c732d75b5177786",
+    "mask-131072.bin": "da15d2583bf96a086e0ee7c6e28120f7adccccee8b14a2c96719ed0253546c92",
+    "mask-262144.bin": "a0983827f55fdb9533c938598af92d4c79b3f38b2b6d697523cf0a312a73e8f5",
+    "mask-32768.bin": "a868d66d81fbda82633ec0bb75a7d22e55e8bda451b1af7a5d3d0768518ffd1e",
+    "mask-8192.bin": "82be4251c79ae7f157097e51dea14d7e394f9765d6302c236a89a5c64f49b992",
+    "review-attention-query-group.py": "cdcd4958a0e75b6510fcf95e9a2aa42082f17de27ebf12f28271e3a1face2efc",
+    "review.py": "c50457e83edeb29e11008ea2dc518fb124395cf6af1e3e821eb650bd0216cca0"
+  },
+  "staged_sizes": {
+    "attention_chunk2048_cases.py": 691,
+    "core-case.py": 1550,
+    "expected-candidate.hsaco": 261816,
+    "expected-parent.hsaco": 260728,
+    "fixture-numerical": 1333888,
+    "mask-131072.bin": 16793600,
+    "mask-262144.bin": 16793600,
+    "mask-32768.bin": 16793600,
+    "mask-8192.bin": 16793600,
+    "review-attention-query-group.py": 14137,
+    "review.py": 4579
+  },
+  "whole_seconds": 2400
+}

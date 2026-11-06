@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="7"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="1"
+	timestamp="2026-11-06T01:42:01"
+	>
+	<testcase name="attention_uniform_keys_reader_normal" classname="attention_uniform_keys_reader_normal" time="0.464055" status="run">
+		<properties/>
+		<system-out>{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missi...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="attention_uniform_keys_reader_sanitized" classname="attention_uniform_keys_reader_sanitized" time="0.486474" status="run">
+		<properties/>
+		<system-out>{"native_Cpp_FP64_oracle_matches_independent_Python": true, "complete_CPU_only_records": 5, "GPU_used": false}
+{"passed": true, "CPU_only_records": 9, "negative_controls": 49, "rejecting_controls": ["magic", "truncated", "trailing", "record-count", "shape", "changed-mask", "candidate-NaN", "parent-inf", "candidate-poison", "one-corrupt-output", "one-ULP-output-under-old-tolerance", "signed-zero-output", "FP64-NaN", "FP64-value", "tail", "guard", "both-arms-wrong-FP64", "empty-row-nonzero", "row-permutation", "head-permutation", "log-passed", "log-immutable", "log-guards", "log-replay", "log-last_group", "log-complete", "log-cleanup", "log-archive_closed", "log-loaded_images", "log-timing-arm", "log-timing-warmup", "log-timing-hip_ms", "log-timing-wall_ms", "log-timing-index", "log-timing-sample", "log-timing-missing", "log-timing-duplicate", "log-timing-before-numerics", "log-graph-nodes", "log-graph-edges", "log-graph-symbol", "log-graph-grid", "log-graph-block", "log-graph-arguments_exact", "log-graph-missi...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="attention_uniform_keys_extended_log" classname="attention_uniform_keys_extended_log" time="0.120864" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_used": false, "old_cases_retained": 23, "full_chunk_graph_cases_added": 6, "changed_graph_inputs": 9, "negative_controls": 61, "refused": ["wrong-mode", "non-boolean-mode", "graph-12-symbol", "graph-12-nodes", "graph-12-edges", "graph-12-grid", "graph-12-arguments_exact", "graph-12-missing", "graph-13-symbol", "graph-13-nodes", "graph-13-edges", "graph-13-grid", "graph-13-arguments_exact", "graph-13-missing", "graph-121-symbol", "graph-121-nodes", "graph-121-edges", "graph-121-grid", "graph-121-arguments_exact", "graph-121-missing", "graph-122-symbol", "graph-122-nodes", "graph-122-edges", "graph-122-grid", "graph-122-arguments_exact", "graph-122-missing", "graph-126-symbol", "graph-126-nodes", "graph-126-edges", "graph-126-grid", "graph-126-arguments_exact", "graph-126-missing", "graph-127-symbol", "graph-127-nodes", "graph-127-edges", "graph-127-grid", "graph-127-arguments_exact", "graph-127-missing", "full-chunk-fallback-name", "fallback-specialized-name", "graph-inp...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="attention_uniform_keys_fixture_composition" classname="attention_uniform_keys_fixture_composition" time="0.0487217" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_used": false, "unchanged_array_and_FP64_oracles": true, "all29_cases_9_graphs_96_samples_retained": true, "numerical_GPU_qualified": false}
+</system-out>
+	</testcase>
+	<testcase name="attention_uniform_keys_entry_normal" classname="attention_uniform_keys_entry_normal" time="0.00274145" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"specialized_launches":12,"unchanged_fallback_launches":108,"enqueue_error_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="attention_uniform_keys_entry_sanitized" classname="attention_uniform_keys_entry_sanitized" time="0.00610695" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"specialized_launches":12,"unchanged_fallback_launches":108,"enqueue_error_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="attention_uniform_keys_composition" classname="attention_uniform_keys_composition" time="0.0203743" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_used": false, "source_controls": 8, "arithmetic_and_barriers_unchanged": true, "normal_default_changed": false}
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,303 @@
+{
+  "passed": true,
+  "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
+  "cells": [
+    {
+      "index": 15,
+      "context": 8192,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 10.315411325,
+      "candidate_ms": 10.3021617,
+      "latency_delta_percent": -0.12844495078823237,
+      "order_delta_percent": {
+        "AB": 0.15842710585716696,
+        "BA": -0.41589660166222686
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.6414249052170555
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.3392321536916692
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": -0.32231399720525616
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.49238984224594246
+        }
+      ],
+      "improving_pairs": 3
+    },
+    {
+      "index": 16,
+      "context": 8192,
+      "mask": "identical",
+      "native_ms": 6.0024383075,
+      "candidate_ms": 6.0202885875,
+      "latency_delta_percent": 0.29738381446913353,
+      "order_delta_percent": {
+        "AB": 0.3367572611651636,
+        "BA": 0.25821710306651263
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": -0.24121937888707118
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.4221315684885591
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.9145872485530296
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.9425385240391861
+        }
+      ],
+      "improving_pairs": 2
+    },
+    {
+      "index": 17,
+      "context": 32768,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 14.071920175,
+      "candidate_ms": 14.09470915,
+      "latency_delta_percent": 0.16194644879017017,
+      "order_delta_percent": {
+        "AB": 0.059290479203308,
+        "BA": 0.2649991527991635
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.04338906500255901
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.3489093522038302
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.07519839241541981
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.1813790453865835
+        }
+      ],
+      "improving_pairs": 0
+    },
+    {
+      "index": 18,
+      "context": 32768,
+      "mask": "identical",
+      "native_ms": 6.0177470425,
+      "candidate_ms": 6.0466970175,
+      "latency_delta_percent": 0.4810766354175812,
+      "order_delta_percent": {
+        "AB": 0.5799135755287208,
+        "BA": 0.3819999549568399
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.21322259502158294
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.6448616744122097
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.9485816958110241
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.11858665238793965
+        }
+      ],
+      "improving_pairs": 0
+    },
+    {
+      "index": 19,
+      "context": 131072,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 17.236424425,
+      "candidate_ms": 17.1385965,
+      "latency_delta_percent": -0.567565073752238,
+      "order_delta_percent": {
+        "AB": -0.7212592614842886,
+        "BA": -0.4137793922291583
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": -0.8357945686654138
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.4783642504251476
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": -0.6067056182086058
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.34929968827627156
+        }
+      ],
+      "improving_pairs": 4
+    },
+    {
+      "index": 20,
+      "context": 131072,
+      "mask": "identical",
+      "native_ms": 6.23167169,
+      "candidate_ms": 6.2686702,
+      "latency_delta_percent": 0.593717253419684,
+      "order_delta_percent": {
+        "AB": 1.0424052107381683,
+        "BA": 0.14532869892447517
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 1.5169569150151432
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.5008934778456838
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": 0.568486864853138
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.20783951369018958
+        }
+      ],
+      "improving_pairs": 1
+    },
+    {
+      "index": 21,
+      "context": 262144,
+      "mask": "retained-actual-ordinal0",
+      "native_ms": 16.6228013,
+      "candidate_ms": 16.574331775,
+      "latency_delta_percent": -0.29158457786534453,
+      "order_delta_percent": {
+        "AB": 0.18527885200522784,
+        "BA": -0.7659559807380494
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.5493829037645245
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.44005381781282793
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": -0.17684797559749496
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -1.0902384041971698
+        }
+      ],
+      "improving_pairs": 3
+    },
+    {
+      "index": 22,
+      "context": 262144,
+      "mask": "identical",
+      "native_ms": 6.4507157775,
+      "candidate_ms": 6.4324963075,
+      "latency_delta_percent": -0.2824410596968051,
+      "order_delta_percent": {
+        "AB": -0.31648953753124637,
+        "BA": -0.24831554669349726
+      },
+      "pairs": [
+        {
+          "first": 4,
+          "latency_delta_percent": 0.5107324530643071
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": 0.22198736474016054
+        },
+        {
+          "first": 4,
+          "latency_delta_percent": -1.1425492729882643
+        },
+        {
+          "first": 1,
+          "latency_delta_percent": -0.7222762025743767
+        }
+      ],
+      "improving_pairs": 2
+    }
+  ],
+  "actual_GPU_launch_verified": true,
+  "full_output_pairs": 29,
+  "full_output_elements": 176615424,
+  "changed_input_graph_replays": 9,
+  "timing_samples": 96,
+  "artifact_hashes_verified": 37,
+  "independent_exact_saved_CPU_replay": true,
+  "raw_arrays_bytes": {
+    "numerical": 1894500292
+  },
+  "raw_arrays_collected_locally": false,
+  "imported_images": {
+    "candidate": {
+      "bytes": 261816,
+      "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132"
+    },
+    "parent": {
+      "bytes": 260728,
+      "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+    }
+  },
+  "numerical_objects_recompiled_in_GPU_window": false,
+  "host_qualifier_build": "R776",
+  "no_precision_or_FP_arithmetic_change": true,
+  "receipt": {
+    "label": "lie-attention-uniform-keys-20261106-r777",
+    "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+    "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
+    "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
+    "released_at": "2026-11-06T00:44:51.395762+00:00",
+    "passed": true,
+    "future_grant": false,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "external_scans": 2
+  },
+  "default_enabled": false,
+  "normal_model_caller_connected": false,
+  "selected_normal": "R757",
+  "model_inference": false,
+  "model_performance_measured": false,
+  "quality_assessed": false,
+  "MTP_optimization_paused": true,
+  "no_fitted_context_cutoff": true,
+  "no_arbitrary_minimum_gain_floor": true,
+  "all_warmups_and_slow_samples_retained": true,
+  "cause_of_timing_delta_identified": false,
+  "next": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test."
+}

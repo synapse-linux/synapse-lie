@@ -1,6 +1,32 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R777: attention integer state actually GPU-tested
+
+R774normal/sanitized real C17/C++20 entry tests and R77610/10CTests pass.
+R777executes29full GPU pairs/176615424bit-exact values,nine changed-input
+graph replays and96event/wall samples. All37hashes,exact saved full-array CPU
+replay and two external retirement scans pass. R775missing include-path build
+failure remains failed;R776fixes only CMake,the numerical source stays exact.
+
+| Context | Saved-real mask,latency change | Identical mask,latency change |
+|---|---:|---:|
+|8K|-0.128445%|+0.297384%|
+|32K|+0.161946%|+0.481077%|
+|128K|-0.567565%|+0.593717%|
+|256K|-0.291585%|-0.282441%|
+
+Negative means faster. The128K real and256K identical cells improve in both
+orders;8K real/256K real have opposing order signs. Every loss and warmup stays.
+[All cells,orders,tests and scope](ATTENTION-UNIFORM-KEYS-R777.md),
+[all96samples](ATTENTION-UNIFORM-KEYS-R777-SAMPLES.csv).
+
+Retain the small positives for the shared-core original-model gate. No fitted
+context threshold,normal default change or new model t/s claim. Next work is
+the existing C17 ordinary-prefill integration and original-Q2 corpus-walk C1AR
+PP2048/chunk2048/TG128 through256K,before another kernel axis. NormalR757 stays
+selected;R758 remains the latest model throughput;MTPoptimization stays paused.
+
 ## 2026-11-06 — Latest SSM candidate now GPU-tested: R773
 
 | Experiment | Tests actually executed | Measured result | Decision |

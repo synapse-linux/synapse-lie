@@ -5,24 +5,24 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R770 source/host/sanitizer gates;R771 static audit failure preserved;R772 eight actual CTests/full audit;R773 complete SSM GPU arrays/timings,31hashes/exact CPU replay/external retirement. Candidate+20.364412%latency,OFF.",
-  "selected": "Normal R757 selected after R758 full256K qualification;R718 control retained. R764,R769 and R773 are slower and OFF;MTP optimization paused.",
+  "latest_completed_block": "R774host/source/sanitizer tests;R775include-path failure preserved;R776ten actual CTests/full ABI/ISA/images;R777GPU29fullpairs/176615424exact values/9graphs/96timings/37hashes/exact CPUreplay/retirement. Mixed candidate retained for shared-core model gate.",
+  "selected": "NormalR757selected afterR758full256K qualification,R718control retained. R777mixed operator candidate retained for shared-core model gate,not default. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-ssm-stage32-20261106-r773",
+    "label": "lie-attention-uniform-keys-20261106-r777",
     "state": "closed_verified",
-    "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
-    "strong_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
-    "release_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
-    "released_at": "2026-11-06T00:21:44.868341+00:00",
+    "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+    "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
+    "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
+    "released_at": "2026-11-06T00:44:51.395762+00:00",
     "actual_GPU_workload_exit_code": 0,
     "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 31,
+    "artifact_hashes_verified": 37,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Use current R759 dominant-family costs and retained negative results for the next distinct hypothesis. No GPU window frozen;R773 and other unchanged negative candidates need no model rerun. Retain R757 and MTP pause.",
+  "next": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -49,15 +49,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-stage32-20261106-r773",
+    "label": "lie-attention-uniform-keys-20261106-r777",
     "state": "closed_verified",
-    "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
-    "strong_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
-    "release_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
-    "released_at": "2026-11-06T00:21:44.868341+00:00",
+    "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+    "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
+    "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
+    "released_at": "2026-11-06T00:44:51.395762+00:00",
     "actual_GPU_workload_exit_code": 0,
     "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 31,
+    "artifact_hashes_verified": 37,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
@@ -3214,7 +3214,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use current R759 dominant-family costs and retained negative results for the next distinct hypothesis. No GPU window frozen;R773 and other unchanged negative candidates need no model rerun. Retain R757 and MTP pause.",
+  "next_action": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3674,7 +3674,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Latest SSM experiment actually GPU-tested and published;no owned GPU job. Selected R757 unchanged;no unchanged negative model retry.",
+  "current_work": "R777 complete GPU operator evidence published;shared-core ordinary-prefill integration and original-model256K gate are the next single block. No other axis or GPU window pending.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -5599,7 +5599,7 @@
     "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r255-iq2-narrow-commit/qualified-build-receipt.json",
     "preparation_commit": "2cca82548"
   },
-  "previous_goal_turn_classification": "progress: R759 complete current attribution/source pricing and R760 private canonical-body source with actual host/sanitizer tests committed cb276c13f",
+  "previous_goal_turn_classification": "progress:0aa04614d completed R773 actual GPU SSM test,verified output/timing/retirement and published negative result.",
   "r256": {
     "status": "CPU_static_host_observer_qualified",
     "source_commit": "b48fc865c",
@@ -6963,8 +6963,8 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: actual R758 full model and R764 complete GPU tests pass numerically;Q8small gainselected,HCslowerOFF;overall target open",
-  "last_completed_block": "R770 source/host/sanitizer gates;R771 static audit failure preserved;R772 eight actual CTests/full audit;R773 complete SSM GPU arrays/timings,31hashes/exact CPU replay/external retirement. Candidate+20.364412%latency,OFF.",
+  "current_goal_turn_classification": "progress:R774new dominant attention integer-state candidate,R776tenCTests/fullABI/images,R777GPU29fullpairs/96timings/exactCPUreplay/retirement;small mixed positives retained for shared-core original-model gate.",
+  "last_completed_block": "R774host/source/sanitizer tests;R775include-path failure preserved;R776ten actual CTests/full ABI/ISA/images;R777GPU29fullpairs/176615424exact values/9graphs/96timings/37hashes/exact CPUreplay/retirement. Mixed candidate retained for shared-core model gate.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
     "record": "docs/development/validation/qwen-iq2-live-epilogue-qualification-2026-10-25.json",
@@ -7018,15 +7018,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-stage32-20261106-r773",
+    "label": "lie-attention-uniform-keys-20261106-r777",
     "state": "closed_verified",
-    "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
-    "strong_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
-    "release_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
-    "released_at": "2026-11-06T00:21:44.868341+00:00",
+    "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+    "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
+    "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
+    "released_at": "2026-11-06T00:44:51.395762+00:00",
     "actual_GPU_workload_exit_code": 0,
     "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 31,
+    "artifact_hashes_verified": 37,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
@@ -8773,7 +8773,7 @@
     "model_launch_verified": false,
     "commit": "82225a1bc95608f663bd7e698b49f4a435eb43ac"
   },
-  "next_available_safe_action": "Use current R759 dominant-family costs and retained negative results for the next distinct hypothesis. No GPU window frozen;R773 and other unchanged negative candidates need no model rerun. Retain R757 and MTP pause.",
+  "next_available_safe_action": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test.",
   "r354": {
     "state": "positive_prefill_retained_ordinary_AR_guard_open_no_default",
     "label": "lie-q2-hc-q8-register-even-model8k-20261025-r354",
@@ -12204,7 +12204,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T00:25:43.777782+00:00",
+  "updated_at": "2026-11-06T00:48:51.019707+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -18134,15 +18134,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-stage32-20261106-r773",
+    "label": "lie-attention-uniform-keys-20261106-r777",
     "state": "closed_verified",
-    "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
-    "strong_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
-    "release_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
-    "released_at": "2026-11-06T00:21:44.868341+00:00",
+    "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+    "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
+    "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
+    "released_at": "2026-11-06T00:44:51.395762+00:00",
     "actual_GPU_workload_exit_code": 0,
     "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 31,
+    "artifact_hashes_verified": 37,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
@@ -22783,15 +22783,15 @@
   "runtime": {
     "state": "no_owned_work",
     "last_closed": {
-      "label": "lie-ssm-stage32-20261106-r773",
+      "label": "lie-attention-uniform-keys-20261106-r777",
       "state": "closed_verified",
-      "plan_sha256": "2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f",
-      "strong_sha256": "900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20",
-      "release_sha256": "3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f",
-      "released_at": "2026-11-06T00:21:44.868341+00:00",
+      "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+      "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
+      "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
+      "released_at": "2026-11-06T00:44:51.395762+00:00",
       "actual_GPU_workload_exit_code": 0,
       "actual_frozen_review_exit_code": 0,
-      "artifact_hashes_verified": 31,
+      "artifact_hashes_verified": 37,
       "external_retirement_passed": true,
       "owned_GPU_work_remaining": false,
       "future_grant": false
@@ -32066,20 +32066,13 @@
     "next": "Retain this predicate-per-tile implementation OFF. Evaluate reuse of query-visibility bits during existing compact-mask production,without repeating per-tile mask probes. Separate preparation and actual GPU qualification;do not retry this unchanged instance or fit context cutoffs."
   },
   "latest_actual_operator_result": {
-    "experiment": "R769",
-    "state": "closed_verified",
-    "decision": "RETAIN_NEGATIVE_PRIVATE_OFF",
-    "native_ms": 1.7029205758333334,
-    "candidate_ms": 1.7180168233333333,
-    "latency_change_percent": 0.8864915788930672,
-    "favorable_pairs": 0,
-    "measured_pairs": 6,
-    "exact_parent_array_pairs": 96,
-    "FP64_witness_values": 737856,
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md",
-    "result": "evidence/q2-ar-prefill-recovery-20261019/r769-hc-next-weights-component/result.json",
-    "model_throughput_assessed": false,
-    "default_enabled": false
+    "label": "R777",
+    "passed": true,
+    "model_performance_measured": false,
+    "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
+    "result": "evidence/q2-ar-prefill-recovery-20261019/r777-attention-uniform-keys-component/result.json",
+    "result_sha256": "bbc45ddbaaf0af8b8f39c32b759b8872bc075d2cb0851c8c12e79c8299ac3939",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md"
   },
   "historical_latest_actual_release_before_R713": {
     "label": "lie-hc-down-rowpair-20261101-r707",
@@ -36256,13 +36249,14 @@
     "current_work": "Close and retain the completed R735 negative qualification;all samples and existing-envelope counterevidence remain. Selected normalR718 and MTP pause preserved."
   },
   "latest_prefill_CPU_preparation": {
-    "label": "R770",
+    "label": "R774",
+    "source_host_tests_passed": true,
     "actual_C17_CXX20_compilation": true,
     "actual_ASan_UBSan_LSan": true,
-    "source_host_tests_passed": true,
-    "candidate_HIP_compiled_in": "R771/R772",
-    "GPU_followup": "R773",
-    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-STAGE32-COMPONENT-R773.md"
+    "actual_entry_calls_per_mode": 120,
+    "malformed_views_refused": 27,
+    "candidate_HIP_compiled_in": "R776",
+    "GPU_followup": "R777"
   },
   "historical_latest_model_checkpoint_before_R746": {
     "latest_actual_model_result": {
@@ -36880,12 +36874,12 @@
     }
   },
   "latest_local_qualifier_preparation": {
-    "experiment": "R772",
+    "experiment": "R776",
     "passed": true,
-    "actual_CTests": 8,
+    "actual_CTests": 10,
     "complete_pair_images_bound": true,
-    "candidate_function_identical_to_R771": true,
-    "GPU_followup": "R773"
+    "source_unchanged_after_R775_include_path_fix": true,
+    "GPU_followup": "R777"
   },
   "completed_R758_first_pair": {
     "source": "evidence/q2-ar-prefill-recovery-20261019/r758-q8-cu-normal-model256k/completed-walks-20261105T222519285402Z.json",
@@ -37058,5 +37052,329 @@
     "owned_GPU_work_remaining": false,
     "raw_arrays_retained_remote": true,
     "future_grant": false
+  },
+  "r774_attention_uniform_preparation": {
+    "passed": true,
+    "normal_and_ASan_UBSan_LSan": true,
+    "actual_entry_calls_per_mode": 120,
+    "malformed_views_refused": 27,
+    "selected_parent_image_exact": true
+  },
+  "r775_attention_uniform_build_failure": {
+    "passed": false,
+    "error": "Missing tools/qualification HIP include directory",
+    "artifact_hashes_verified": 617,
+    "external_retirement_passed": true,
+    "GPU_used": false
+  },
+  "r776_attention_uniform_build": {
+    "passed": true,
+    "actual_CTests": 10,
+    "artifact_hashes_verified": 739,
+    "full_ABI_images": true,
+    "GPU_used": false
+  },
+  "r777_attention_uniform_operator": {
+    "passed": true,
+    "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE",
+    "cells": [
+      {
+        "index": 15,
+        "context": 8192,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 10.315411325,
+        "candidate_ms": 10.3021617,
+        "latency_delta_percent": -0.12844495078823237,
+        "order_delta_percent": {
+          "AB": 0.15842710585716696,
+          "BA": -0.41589660166222686
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": 0.6414249052170555
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.3392321536916692
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": -0.32231399720525616
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.49238984224594246
+          }
+        ],
+        "improving_pairs": 3
+      },
+      {
+        "index": 16,
+        "context": 8192,
+        "mask": "identical",
+        "native_ms": 6.0024383075,
+        "candidate_ms": 6.0202885875,
+        "latency_delta_percent": 0.29738381446913353,
+        "order_delta_percent": {
+          "AB": 0.3367572611651636,
+          "BA": 0.25821710306651263
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": -0.24121937888707118
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.4221315684885591
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": 0.9145872485530296
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": 0.9425385240391861
+          }
+        ],
+        "improving_pairs": 2
+      },
+      {
+        "index": 17,
+        "context": 32768,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 14.071920175,
+        "candidate_ms": 14.09470915,
+        "latency_delta_percent": 0.16194644879017017,
+        "order_delta_percent": {
+          "AB": 0.059290479203308,
+          "BA": 0.2649991527991635
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": 0.04338906500255901
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": 0.3489093522038302
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": 0.07519839241541981
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": 0.1813790453865835
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 18,
+        "context": 32768,
+        "mask": "identical",
+        "native_ms": 6.0177470425,
+        "candidate_ms": 6.0466970175,
+        "latency_delta_percent": 0.4810766354175812,
+        "order_delta_percent": {
+          "AB": 0.5799135755287208,
+          "BA": 0.3819999549568399
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": 0.21322259502158294
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": 0.6448616744122097
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": 0.9485816958110241
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": 0.11858665238793965
+          }
+        ],
+        "improving_pairs": 0
+      },
+      {
+        "index": 19,
+        "context": 131072,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 17.236424425,
+        "candidate_ms": 17.1385965,
+        "latency_delta_percent": -0.567565073752238,
+        "order_delta_percent": {
+          "AB": -0.7212592614842886,
+          "BA": -0.4137793922291583
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": -0.8357945686654138
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.4783642504251476
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": -0.6067056182086058
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.34929968827627156
+          }
+        ],
+        "improving_pairs": 4
+      },
+      {
+        "index": 20,
+        "context": 131072,
+        "mask": "identical",
+        "native_ms": 6.23167169,
+        "candidate_ms": 6.2686702,
+        "latency_delta_percent": 0.593717253419684,
+        "order_delta_percent": {
+          "AB": 1.0424052107381683,
+          "BA": 0.14532869892447517
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": 1.5169569150151432
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": 0.5008934778456838
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": 0.568486864853138
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.20783951369018958
+          }
+        ],
+        "improving_pairs": 1
+      },
+      {
+        "index": 21,
+        "context": 262144,
+        "mask": "retained-actual-ordinal0",
+        "native_ms": 16.6228013,
+        "candidate_ms": 16.574331775,
+        "latency_delta_percent": -0.29158457786534453,
+        "order_delta_percent": {
+          "AB": 0.18527885200522784,
+          "BA": -0.7659559807380494
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": 0.5493829037645245
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.44005381781282793
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": -0.17684797559749496
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -1.0902384041971698
+          }
+        ],
+        "improving_pairs": 3
+      },
+      {
+        "index": 22,
+        "context": 262144,
+        "mask": "identical",
+        "native_ms": 6.4507157775,
+        "candidate_ms": 6.4324963075,
+        "latency_delta_percent": -0.2824410596968051,
+        "order_delta_percent": {
+          "AB": -0.31648953753124637,
+          "BA": -0.24831554669349726
+        },
+        "pairs": [
+          {
+            "first": 4,
+            "latency_delta_percent": 0.5107324530643071
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": 0.22198736474016054
+          },
+          {
+            "first": 4,
+            "latency_delta_percent": -1.1425492729882643
+          },
+          {
+            "first": 1,
+            "latency_delta_percent": -0.7222762025743767
+          }
+        ],
+        "improving_pairs": 2
+      }
+    ],
+    "actual_GPU_launch_verified": true,
+    "full_output_pairs": 29,
+    "full_output_elements": 176615424,
+    "changed_input_graph_replays": 9,
+    "timing_samples": 96,
+    "artifact_hashes_verified": 37,
+    "independent_exact_saved_CPU_replay": true,
+    "raw_arrays_bytes": {
+      "numerical": 1894500292
+    },
+    "raw_arrays_collected_locally": false,
+    "imported_images": {
+      "candidate": {
+        "bytes": 261816,
+        "sha256": "b7abed5ff41a766fd19293689e4f42fa1d3ff730787484ad530da78ddce04132"
+      },
+      "parent": {
+        "bytes": 260728,
+        "sha256": "a24d01f5a6e3815c4daf35c9a6f866a434172dd327382aef368c768d9411ee66"
+      }
+    },
+    "numerical_objects_recompiled_in_GPU_window": false,
+    "host_qualifier_build": "R776",
+    "no_precision_or_FP_arithmetic_change": true,
+    "receipt": {
+      "label": "lie-attention-uniform-keys-20261106-r777",
+      "plan_sha256": "6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931",
+      "strong_sha256": "31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7",
+      "release_sha256": "85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee",
+      "released_at": "2026-11-06T00:44:51.395762+00:00",
+      "passed": true,
+      "future_grant": false,
+      "leases": [],
+      "ports": [],
+      "lease_policy": "owner-waived-five-fds",
+      "external_scans": 2
+    },
+    "default_enabled": false,
+    "normal_model_caller_connected": false,
+    "selected_normal": "R757",
+    "model_inference": false,
+    "model_performance_measured": false,
+    "quality_assessed": false,
+    "MTP_optimization_paused": true,
+    "no_fitted_context_cutoff": true,
+    "no_arbitrary_minimum_gain_floor": true,
+    "all_warmups_and_slow_samples_retained": true,
+    "cause_of_timing_delta_identified": false,
+    "next": "Bind the exact qualified numerical object through the existing shared C17 ordinary-prefill owner, then canonical original-Q2 corpus-walk C1 AR PP2048/chunk2048/TG128 through256K. Retain every loss and both orders. No context threshold or default promotion from this operator test."
   }
 }

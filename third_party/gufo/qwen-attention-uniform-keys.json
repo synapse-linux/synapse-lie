@@ -1,0 +1,24 @@
+{
+  "schema": "lie.numerical-port-provenance.v1",
+  "license": "MIT",
+  "SPDX_License_Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "parent_provenance": "third_party/gufo/qwen-attention-port.json",
+  "reference": "Current LIE tagged attention over independently fetched pinned Gufo-derived arithmetic;only integer gathered metadata is explicitly wave-uniform.",
+  "source_sha256": {
+    "tools/qualification/attention-uniform-keys-compose.py": "ead4acc203922a4483eaab7b963c298b8ac20422fe3808f09671ec2d2ec1e40e",
+    "tools/qualification/attention-uniform-keys.hip": "10d348de89a74dfc549e1247af7793354e73a143d14f464f4c410dfde71a54d4",
+    "tools/qualification/attention-uniform-keys-fixture-compose.py": "6a253db1d32eea3c0805fe011378a4c33908ea29ddb560aa949469b7e7d21c10",
+    "kernels/hip/qwen_flash/attention_wmma.hpp": "c3bae420e92678a22b568549f3e45887040ffd0566cbbaff9512a40ab5c72384"
+  },
+  "candidate": "WmmaTaggedUniformKeysKernel",
+  "caller": "Private shared C17 borrowed-view plan -> lie_diag_attention_uniform_keys_submit;normal model caller pending.",
+  "target": "gfx1151/wave32",
+  "no_FP_arithmetic_or_precision_change": true,
+  "actual_GPU_numerics": true,
+  "operator_timing": true,
+  "model_performance": false,
+  "default_enabled": false,
+  "GPU_qualification": "evidence/q2-ar-prefill-recovery-20261019/r777-attention-uniform-keys-component/result.json",
+  "decision": "RETAIN_MIXED_OPERATOR_RESULT_FOR_SHARED_CORE_MODEL_GATE"
+}

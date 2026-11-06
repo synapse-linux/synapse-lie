@@ -17716,3 +17716,28 @@ claimed. External scans precede saved CPU replay;no later live scan implied.
 Operator latency+20.364412%,all6pairs slower;privateOFF,no unchanged modelrun.
 No ownedGPUwork,modelpayloadhash/conversion,install,tuning,foreigncleanup,
 deployment,merge or futuregrant. NormalR757 selected,MTPpaused.
+
+## 2026-11-06 — R775/R776 masked attention builds and R777 GPU fixture closed
+
+R775plan`a2c81cbe4294605a1d07f041916f3637f4525bc43e75f851a84d0436f814bdf6`
+failed HIP compile on the generated header include path,no GPU/CTest execution.
+617hashes/external retirement pass. Strong
+`abea37a2299204b97e005440fc837204eea6f89fa2a31775e658046065c39b84`;
+release`5c9333d6f73e7502e0e4e824f163e85dc002851e5fc584e6d104a3df1dd04d0b`.
+R776plan`0396110373beac00bd602c387ca23125db3c8d0dc8ecb91d4a84d1bfa1c18bf8`
+corrects only CMake include path;one numericalTU,10/10CTests,full ABI/ISA/images,
+739hashes/external retirement pass. Strong
+`98fd51d84127fb113712310aef2018a8d09fff7dde2a3dbc15cf1ec05575ff04`;
+release`ab615ce8f86e86380fd44c8bf334ea448b0815983283c60ad6c92298b2a509a8`.
+
+R777plan`6b158c5d4de0c4e861fda9c73195d096848f9b1b7a174989cc12d1496c7cc931`:
+GPU fixture/review/driver/collector/exact CPUreplay0;29fullpairs/176615424values,
+nine changedgraphs/96samples/37hashes pass. Strong`31e62e13844ee465bb3155ee1ccfe90b330002a8d09f31874d49102ace4889b7`;
+release`85bfa8560270f04d48e976f7b5b034f29f84f2bcea0be5cb036379946bd08bee` at`2026-11-06T00:44:51.395762+00:00`.
+Two external scans verify owned PID/start/groups absent,KFDempty,boot/model
+metadata and registry/receipt links exact. CPU100C,900scommand/2400swhole,
+owner-waived leases=[]/ports=[];no waived check claimed. Scans precede saved
+CPUreplay,no later live scan asserted. No ownedjob/lease/waiter/reservation,
+model hash/conversion,installation,tuning,foreign cleanup,deployment or future
+grant. Mixed small positives retained;fresh shared-core model plan is next.
+NormalR757 unchanged,MTPpaused. No other GPU scope is frozen or granted.

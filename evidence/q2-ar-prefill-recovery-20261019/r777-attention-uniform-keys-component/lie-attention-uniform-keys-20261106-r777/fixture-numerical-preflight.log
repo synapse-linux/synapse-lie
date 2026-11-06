@@ -1,0 +1,1 @@
+{"synthetic":true,"model_inference":false,"target":"gfx1151","operator":"attention-tagged-uniform-keys","records":29,"graph_replays":9,"timed_cases":8,"timing_samples_per_case":12,"exactness_class":"exact-to-parent","parent_queries_per_CTA":4,"candidate_queries_per_CTA":4,"pair_abs":0,"pair_rel":0,"FP64_abs":0.001,"FP64_rel":0.001,"model_performance_assessed":false}

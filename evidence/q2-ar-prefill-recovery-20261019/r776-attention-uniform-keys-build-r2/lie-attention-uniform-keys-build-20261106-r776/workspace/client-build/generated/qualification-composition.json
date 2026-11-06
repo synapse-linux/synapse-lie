@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "unchanged_numerical_oracles": true,
+  "identity_changes_only": true,
+  "original_29_array_records_and_9_graphs_retained": true,
+  "all_96_timing_samples_retained": true,
+  "performance_measured": false,
+  "GPU_used": false,
+  "generated_sha256": {
+    "attention-uniform-keys-gpu.cpp": "8179600009963446ec0cc4b8d0905eaf3eb4979e7f93eea176388d1796495d81",
+    "review-attention-query-group.py": "cdcd4958a0e75b6510fcf95e9a2aa42082f17de27ebf12f28271e3a1face2efc",
+    "test-attention-query-group-review.py": "39ebf0c7ddc925e864acbfad8e62905e9552b1be40268d064c6d9cb9c26d21f2",
+    "test-attention-uniform-keys-review.py": "040dbf0f8b0d467e52f9ff549b3850d096d50c40d60374dd7a503b4d8b5333b7",
+    "attention_chunk2048_cases.py": "43e590b3b14a3bc3a65bc5168f7a36db5a4733ee57968df12c630cc848ebfd48",
+    "attention-uniform-keys-body.hpp": "4736a4662b862ae07f0aa087c286fe7427c684e64b11a27f3a220551ec05c62b",
+    "attention-uniform-keys.h": "bce785db2838414e3247b0e43f27f32cf4782871133333d6f0b2be15622649d4",
+    "attention-uniform-keys-plan.c": "ff77206f40b71ba9d85b66f3d36560861db88ecf4270622758e19089e44465ea",
+    "attention-uniform-keys-entry.inc": "879823dc29b7dcbe7c33a4147c56a83e60c98412a148fdd947aa160830cc4502",
+    "test-attention-uniform-keys-entry.cpp": "e2559ab246d4a6e7b54f753e2281ca07475d6e48e0c334df77a9df5442a9a4fb"
+  }
+}
