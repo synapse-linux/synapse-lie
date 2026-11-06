@@ -39,7 +39,70 @@ EDITS = (
     ('        planar_bound ? LIE_QWEN_DENSE_Q8_PLANAR :\n',
      '        planar_bound ? LIE_QWEN_DENSE_Q8_PLANAR :\n'
      '        generic_cu ? LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE :\n'),
+    # Admission is not execution. These three roles previously omitted the
+    # existing ordinary-AR flag and silently took Dense's default false.
+    ('!Dense(l.indexer_k, x, s_.ik, n_tokens, error_msg)',
+     '!Dense(l.indexer_k, x, s_.ik, n_tokens, error_msg, ordinary_input_decode)'),
+    ('!Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg)',
+     '!Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg, ordinary_input_decode)'),
+    ('                          bool router_ready, bool shared_ready, bool topk_ready) const {',
+     '                          bool router_ready, bool shared_ready, bool topk_ready,\n'
+     '                          bool ordinary_decode) const {'),
+    ('  return shared_ready || MoeShared(l, x, n_tokens, error_msg);',
+     '  return shared_ready || MoeShared(l, x, n_tokens, error_msg, ordinary_decode);'),
+    ('bool Executor::MoeShared(const DeviceLayer& l, const float* x,\n'
+     '                         std::uint32_t n_tokens, std::string* error_msg) const {',
+     'bool Executor::MoeShared(const DeviceLayer& l, const float* x,\n'
+     '                         std::uint32_t n_tokens, std::string* error_msg,\n'
+     '                         bool ordinary_decode) const {'),
+    ('  } else if (!Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n'
+     '                    error_msg)) {',
+     '  } else if (!Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n'
+     '                    error_msg, ordinary_decode)) {'),
+    ('                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope) const {',
+     '                   bool last_only, const lie_qwen_iq2_prefill_scope* iq2_scope,\n'
+     '                   bool ordinary_decode) const {'),
+    ('  if (!MoePrepare(l, x, n_tokens, error_msg)) return false;',
+     '  if (!MoePrepare(l, x, n_tokens, error_msg, false, false, false, ordinary_decode)) return false;'),
+    ('      if (!Moe(l, s_.mixed, s_.block_out, n, error_msg, false, &iq2_scope))',
+     '      if (!Moe(l, s_.mixed, s_.block_out, n, error_msg, false, &iq2_scope,\n'
+     '               ordinary_decode && !session.mtp_enabled_ && !speculative && !prefill_phase))'),
 )
+
+HEADER_EDITS = (
+    ('           bool last_only = false, const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr) const;',
+     '           bool last_only = false, const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr,\n'
+     '           bool ordinary_decode = false) const;'),
+    ('                  bool topk_ready = false) const;',
+     '                  bool topk_ready = false, bool ordinary_decode = false) const;'),
+    ('  bool MoeShared(const DeviceLayer& l, const float* x,\n'
+     '                 std::uint32_t n_tokens, std::string* error_msg) const;',
+     '  bool MoeShared(const DeviceLayer& l, const float* x,\n'
+     '                 std::uint32_t n_tokens, std::string* error_msg,\n'
+     '                 bool ordinary_decode = false) const;'),
+)
+
+
+def compose_header(raw):
+    original = raw.decode('utf-8')
+    source = original
+    for before, after in HEADER_EDITS:
+        if source.count(before) != 1 or after in source:
+            raise ValueError('Generic Q8 semantic header anchor is missing or ambiguous')
+        source = source.replace(before, after)
+    inverse = source
+    for before, after in reversed(HEADER_EDITS):
+        if inverse.count(after) != 1:
+            raise ValueError('Generic Q8 semantic header inverse is ambiguous')
+        inverse = inverse.replace(after, before)
+    if inverse != original:
+        raise ValueError('Generic Q8 semantic header inverse differs')
+    generated = source.encode()
+    return generated, dict(schema='lie.q8-generic-cu-model-header-composition.v1',
+        passed=True, parent_header_sha256=sha(raw), generated_header_sha256=sha(generated),
+        inverse_exact=True, edits=len(HEADER_EDITS), default_ordinary_decode=False,
+        public_model_ABI_changed=False, numerical_code_changed=False,
+        model_launch_verified=False, future_grant=False)
 
 
 def compose(raw):
@@ -63,6 +126,9 @@ def compose(raw):
         passed=True,parent_executor_sha256=sha(raw),generated_executor_sha256=sha(generated),
         inverse_exact=True,native_fallback_call_unchanged=True,edits=len(EDITS),
         existing_specialized_routes_take_precedence=True,
+        ordinary_AR_semantics_forwarded_to=['indexer.k', 'indexer.q', 'shared.down'],
+        private_executor_header_composition_required=True,
+        MTP_and_prefill_default_false_preserved=True,
         device='gfx1151',storage='original_Q8_0_Q8_1_F32',
         eligible=[dict(M=128,K=2560,route='eager'),dict(M=128,K=2560,route='graph'),
                   dict(M=512,K=2560,route='graph'),dict(M=2560,K=640,route='graph')],
@@ -72,9 +138,17 @@ def compose(raw):
 
 
 if __name__=='__main__':
-    import sys
-    parent,destination=map(Path,sys.argv[1:])
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('parent',type=Path)
+    parser.add_argument('header',type=Path)
+    parser.add_argument('destination',type=Path)
+    args=parser.parse_args()
+    parent,header,destination=args.parent,args.header,args.destination
     generated,proof=compose(parent.read_bytes())
+    generated_header,header_proof=compose_header(header.read_bytes())
     destination.mkdir(parents=True,exist_ok=True)
     (destination/'executor.cpp').write_bytes(generated)
+    (destination/'executor.hpp').write_bytes(generated_header)
     (destination/'composition.json').write_text(json.dumps(proof,indent=2)+'\n')
+    (destination/'header-composition.json').write_text(json.dumps(header_proof,indent=2)+'\n')

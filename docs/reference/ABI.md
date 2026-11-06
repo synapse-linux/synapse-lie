@@ -1,3 +1,16 @@
+## 2026-11-06 — Q8 caller semantics are an additional runtime boundary
+
+R817 shows that policy admission and a linked key do not establish reached
+execution:three admitted CU roles still execute native because their actual
+callers omit the ordinary-AR argument. The frozen loaded-image gate rejects
+the candidate before throughput tests. R818 repairs the private CPP/helper
+header argument chain,keeping default false for other MTP/speculative/prefill
+callers. Public C17 and the eight-argument numerical ABI remain unchanged.
+Source-expression normal/sanitizer probes reproduce the old default-argument
+failure;they mock the numerical leaf and do not establish actual model launch.
+A fresh full matched model compile/header inverse/12CTest/image gate and a
+separate actual GPU model gate remain required. R757 selection is unchanged.
+
 ## 2026-11-06 — actual selective Q8 host-delivery qualification
 
 R816 compiles the shared C17 context/selector/admission and complete private

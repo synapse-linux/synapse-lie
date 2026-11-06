@@ -1,3 +1,22 @@
+## 2026-11-06 — R817 actual model selection failure;R818 caller seam repaired
+
+The first actual model gate catches zero CU launches despite three admitted
+CU policies. Control diagnostic0,candidate captured-client1:its native core
+request completes,but the required CU image never loads. Warmup/ABBA never
+starts. All50hashes and two independent external scans pass;strong6f682410,
+releaseb4bc99d6 at19:23:50UTC,no own workload/future grant.
+
+The real indexer/shared caller chains drop the existing ordinary-AR flag.
+Private reversible CPP/header composition now forwards it,retaining default
+false MTP/prefill/speculative callers. Nine local composition tests and ten
+actual normal/sanitized source-call-expression programs pass their expected
+success/refusal controls;the old six dropped boundaries are reproduced.
+Numerical leaves are mocked in these CPU seam tests. No full new model build,
+GPU selection or performance is claimed. Next fresh masked paired link/12CTest
+and exact images,then a fresh original-model plan. NormalR757 stays selected.
+[Failure/retirement](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-R817.md)
+and [source repair/open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-ORDINARY-CALLER-PROPAGATION-R818.md).
+
 ## 2026-11-06 — R816 paired Q8 model clients actually link;10 CTests pass
 
 All six control/candidate bench/server/captured clients link through the shared

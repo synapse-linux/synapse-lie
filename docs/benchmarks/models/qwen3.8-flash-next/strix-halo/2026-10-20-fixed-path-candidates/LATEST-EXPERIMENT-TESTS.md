@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R817 model gate catches unused variant;R818 source repair
+
+Actual control diagnostic0,candidate captured-client1;zero CU launches and
+missing loaded CU image. Three CU-admitted host roles execute native because
+their caller chains omit the ordinary-AR flag. No warmup/ABBA or speed result.
+50hashes,two external scans/strong/release pass. Local private source/header
+repair forwards all six caller boundaries. Nine unit tests and five actual
+normal plus five sanitized source-expression programs validate success and
+intentional refusal,including reproduction of all six old lost flags. The
+leaves are mocked;complete new model compilation/GPU selection remain open.
+[Actual failed scope](Q8-SELECTIVE-MODEL-R817.md),[repair and exact next gates](Q8-ORDINARY-CALLER-PROPAGATION-R818.md).
+
 ## 2026-11-06 — R816 actual paired model link and10/10CTest pass
 
 Control/candidate bench,server and captured clients all link. Four C17,one

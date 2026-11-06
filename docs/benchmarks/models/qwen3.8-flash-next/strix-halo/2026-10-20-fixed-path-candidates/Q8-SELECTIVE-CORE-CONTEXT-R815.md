@@ -1,4 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+**Later runtime counterevidence, R817:** the C17 policy/graph controls here
+pass, but their injected ordinary-AR flag does not prove propagation from
+every real model caller. The actual indexer/shared paths omit that argument
+and launch native despite CU admission. The first model gate stops on the
+missing loaded CU image. [R817](Q8-SELECTIVE-MODEL-R817.md) preserves the failure;
+[R818](Q8-ORDINARY-CALLER-PROPAGATION-R818.md) extends the private source/header
+composition and adds tests of the six actual call expressions. No runtime
+selection or speed claim should be inferred from this earlier isolated test.
+
 # R815: bind the four qualified Q8 cells to shared C17 execution context
 
 Update: [R816 actual model host link](Q8-SELECTIVE-MODEL-BUILD-R816.md) now passes

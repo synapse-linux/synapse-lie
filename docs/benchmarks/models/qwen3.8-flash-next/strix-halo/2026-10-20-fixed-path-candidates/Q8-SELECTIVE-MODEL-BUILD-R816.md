@@ -1,4 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
+
+**Later runtime counterevidence, R817:** these successful links,10CTest and
+40-image inspections did not prove semantic propagation at every actual model
+caller. The first real matched model diagnostic observes zero generic-CU
+launches: indexer/shared callers omit the ordinary-AR argument. Preserve R816's
+original receipts, including their host-chain wording, as static/link evidence;
+do not interpret that wording as model selection. [R817](Q8-SELECTIVE-MODEL-R817.md)
+records the actual failure; [R818](Q8-ORDINARY-CALLER-PROPAGATION-R818.md) repairs
+the private caller seam and requires a fresh complete build and model gate.
+
 # R816: actual shared-C17 Q8 model link and focused CTest
 
 The paired control/candidate **actually build and link** for the shared bench,

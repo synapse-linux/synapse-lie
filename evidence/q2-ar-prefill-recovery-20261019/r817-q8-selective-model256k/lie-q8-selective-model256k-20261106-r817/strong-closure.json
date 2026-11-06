@@ -1,0 +1,101 @@
+{
+  "artifact_hashes": {
+    "0-profile-control-8192-case-review.json": "3380beb2c8fbed4055d062fa7bd3bc0bf8d70992424b95649b05677eff30b684",
+    "0-profile-control-8192-command.json": "2c694b6c18513b95770fc15eec6e9c514430b5c28b489af68029161f0d9befce",
+    "0-profile-control-8192-exit.json": "008102d0bcf6ae4b6c0ec82159abb21f6fbb763abf40fb4e347a990c54de9e1f",
+    "0-profile-control-8192-images/expected-candidate.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "0-profile-control-8192-images/expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "0-profile-control-8192-images/loaded-candidate-storage.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "0-profile-control-8192-images/loaded-codeobjects.json": "7d1528140b31bbdaca631aa173e3c38d40499a98bb66cb2d634299475d9d2cec",
+    "0-profile-control-8192-images/loaded-parent-storage.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "0-profile-control-8192-profile/cachyos-x8664/715931_agent_info.csv": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+    "0-profile-control-8192-profile/cachyos-x8664/715931_kernel_trace.csv": "aa26cc3da7895be42bd97037d85cbbb0614840aa5d98140fb934ad61e5ed8a7d",
+    "0-profile-control-8192-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "0-profile-control-8192.jsonl": "14080b315af5801db24d748fc2e67ada484922bd35d25f3989039fb3ff741a3c",
+    "0-profile-control-8192.log": "313a0f742eb0fc42150a5c89d720aef4d5dc61d7007574700c21c68a73a2b463",
+    "1-profile-candidate-8192-command.json": "a1da4d25a7afba210340d2469e4934f26f092f4707c6ed46b6f0614b0669763b",
+    "1-profile-candidate-8192-exit.json": "6862febe22d488a4d8bfd641ff99a640b2e09921d0fc264498cdab3ee6878a75",
+    "1-profile-candidate-8192-images/expected-candidate.hsaco": "8083d70b8fc6aa8ef22a6e2af6bb91bff25392d20e26d5af8c8a00d3a41d32a3",
+    "1-profile-candidate-8192-images/expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "1-profile-candidate-8192-images/loaded-codeobjects.json": "9a972b7225af79384603e3a80f0dd1c456b30e78f67b8525f1a41bce145ec001",
+    "1-profile-candidate-8192-images/loaded-parent-storage.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "1-profile-candidate-8192-profile/cachyos-x8664/715999_agent_info.csv": "f58954602b73ec3b5d2cf3df0a87e1d0656c29884dc59f1e012a75a8deebb923",
+    "1-profile-candidate-8192-profile/cachyos-x8664/715999_kernel_trace.csv": "fd0b71f8004b8f4f5011348c8c746a6bd0efae09303d200968f0c009fae416d1",
+    "1-profile-candidate-8192.jsonl": "93ff8b1345d08d8c645e9d2105c8be9a4b667a38d83f74b58be4edc2d39a4e58",
+    "1-profile-candidate-8192.log": "e96b5f1e126ea7ca2a465b38cf6e8981c3a42523c5f1dc2f1dd2a54e6b1197f2",
+    "admission.json": "68eb74432bc3becd9c8d8a9fa8eef60c73adad5db9f2dd6b5d9bec907a0a8247",
+    "binding.json": "5c13bf926a1e263c609128a2a802e2249e6e4bfe738142df55fdc26b67bbf42b",
+    "case-0-profile-control-8192.log": "d2783ba094281b964350cadd46ef0d0bc70051d190bcd3433d07f4af0752a42a",
+    "case-0-profile-control-8192.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-0-profile-control-8192.observations.json": "826a85cca45223f9a8922f1ebf01aac528252dc102313a81c16099489840eb7a",
+    "case-0-profile-control-8192.usage.json": "6eae262e4646ed2962334dda9781314f7a874104761601b0df06d64074865e7e",
+    "case-1-profile-candidate-8192.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-profile-candidate-8192.log.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "case-1-profile-candidate-8192.observations.json": "c57295f75677c400911887e220755d5de46e672a4e44657558712bcaba35bb8a",
+    "case-1-profile-candidate-8192.usage.json": "23b9d94a34393f2b85129c9f259c9da417ba69a72ba0af881b3509c8709e21b9",
+    "core-case.py": "7f962eb5ca44af83d95060c3bf48e72ba4fd478453f53bd51a7404b5e984daf4",
+    "created-storage.json": "59df179c03b4db147b840a8e821ed5c9b5530cdffd043b62fe9209f519ccb431",
+    "expected-candidate.hsaco": "8083d70b8fc6aa8ef22a6e2af6bb91bff25392d20e26d5af8c8a00d3a41d32a3",
+    "expected-parent.hsaco": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+    "keeper-progress.jsonl": "29b17648ef734dacd9fd0af1b880683b55404e99ab9cdf98be47469f7c28d5f7",
+    "plan.json": "21c6bfd681c6ce08297264c6ba2315f184ad6070cfba52d538d00c963ada4527",
+    "profile-review.py": "d5ba6b870db0f89559361956738bf9dfc0710db2dbdcde6c59265933dd71476d",
+    "qwen-candidate": "d0a036b5c192c58e424c5f9d62d69c8ae2123957b9e1a697a993a94bbfa87835",
+    "qwen-candidate-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "qwen-control": "a460bff2cc598efa727901a33fd5232547c4200c760b9cb3e7a2f9c7dd618b6c",
+    "qwen-control-preflight.log": "770f3fa0d0109b58502db6f4e2393047fcfa123cb842b3f310d3becc5343d5d9",
+    "reference-frontiers.json": "caeacce9d485ba9b691abadf6d0b05a8e4704fbe705bf4a5f74db25183351af3",
+    "review.py": "d61c26a1b741ec8806135f7846cf204968fe33bc6fa4dbb0221d0f1c899af0ee",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "tokens.json": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "walk-review.py": "920358fc79d918d68fdfee3a1146171135d80c06513cd14faf18c0101eb995be",
+    "window_progress.py": "d7b6cd2d3c12153e0cbf4dc2e9ac0dbfd528a1e4f172f6ea9e13aa4537fa425f"
+  },
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "case": "profile-control-8192",
+      "index": 0
+    },
+    {
+      "actual_exit_code": 1,
+      "case": "profile-candidate-8192",
+      "index": 1
+    }
+  ],
+  "error": "RuntimeError('case 1/profile-candidate-8192 exited 1')",
+  "future_grant": false,
+  "label": "lie-q8-selective-model256k-20261106-r817",
+  "observer_error": null,
+  "owned_identities": [
+    {
+      "pid": 715930,
+      "process_group": 715930,
+      "start_ticks": 139416136
+    },
+    {
+      "pid": 715998,
+      "process_group": 715998,
+      "start_ticks": 139417896
+    }
+  ],
+  "passed": false,
+  "plan_sha256": "21c6bfd681c6ce08297264c6ba2315f184ad6070cfba52d538d00c963ada4527",
+  "scans": [
+    {
+      "groups": {
+        "715930": [],
+        "715998": []
+      },
+      "kfd": []
+    },
+    {
+      "groups": {
+        "715930": [],
+        "715998": []
+      },
+      "kfd": []
+    }
+  ],
+  "strong_at": "2026-11-06T19:23:50.250687+00:00"
+}

@@ -1,3 +1,44 @@
+## 2026-11-06 — R817 actual model selection failed;strong closure and retirement pass
+
+The exact R817 plan below admits19:23:11UTC. Control diagnostic0,candidate1
+after an original completed core request:the selected CU module never loads.
+Traces/catalogs confirm zero CU launches. Stop-first-failure prevents all
+warmup/ABBA. Actual workload/driver/collection command exit1 remains preserved;
+collection integrity succeeds with50hashes. Strong
+`6f68241039d79ba1b22f5f7d3a6e226633fdc4c9a67ffd8e80cd1cd901bd9a54`;
+release`b4bc99d6d757c3eeb84101c816e8d6d0f8e11d954b6b23681286cc213b2a6f53`
+at2026-11-06T19:23:50.250885UTC. Two independent external scans find owned
+PID/start/groups absent,KFD empty,boot/model metadata/registry receipts agree.
+Original leases=[]/ports=[]stay owner-waived. No own job or future grant.
+Source correction R818 is local GPU-masked only;any masked build or new model
+attempt requires a fresh scope against this actual failed-but-released receipt.
+
+## 2026-11-06 — R817 selective Q8 original-model comparison frozen
+
+Plan `21c6bfd681c6ce08297264c6ba2315f184ad6070cfba52d538d00c963ada4527`,
+label `lie-q8-selective-model256k-20261106-r817`. Fresh read-only predecessor,
+registry, boot, KFD, model-stat, original FIEMAP metadata, persistent-cache,
+SDK, memory, disk and CPU checks pass against the R816 release below. The
+keeper repeats these gates before staging and admission. The retained model
+keeper's 24 lifecycle helpers/main remain exact; 242 method refusals and the
+R816-bound admission controls pass locally with GPU visibility masked.
+
+One saved matched R816 macro0/1 pair, no numerical rebuild: two diagnostic
+8K/TG4 rocprof requests, two complete process warmup walks, then four ABBA
+original-Q2 C1 AR walks through every physical 2K frontier to256K. Timed walks
+retain PP2048/chunk2048/TG128, identical IDs, context capacity, Yarn2 and the
+original cache/reset/snapshot policy. Only the qualified generic-Q8 CU
+shape/execution-route cells differ. Large-K, prefill and MTP stay native;
+MTP optimization remains paused. Actual GPU traces, admitted host roles and
+complete loaded images must agree; profiled times are not throughput samples.
+
+CPU100C, each trace900s/walk1500s, review300s, whole12000s; owned groups only,
+stop on first command failure, collection/hash/independent review, strong
+closure/release and two external retirement scans. Owner-waived original
+leases=[]/ports=[] remain unchanged; no waived check is claimed. No build,
+model payload hash/conversion, install, tuning, foreign cleanup, production
+promotion or future grant. This frozen notice does not claim admission.
+
 ## 2026-11-06 — R816 paired Q8 host build strongly closed and externally retired
 
 Plan`76c715f984125682515bdf8d4207b8056595a04c73d79a756e670decedab9d91`:

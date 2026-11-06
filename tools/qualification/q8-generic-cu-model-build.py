@@ -92,10 +92,16 @@ def build(root):
         ('lie_qwen_q8_generic_cu_host_key','lie_hip_qwen_q8_generic_cu_enqueue')):
         raise ValueError('The real qualified host key/entry did not become public')
     native=root/'inputs/selected-executor.cpp'
-    composed,proof=module(root,'compose').compose(native.read_bytes())
+    composer=module(root,'compose')
+    composed,proof=composer.compose(native.read_bytes())
     if proof!=read(root/'inputs/caller-composition.json'):raise ValueError('Model caller composition differs')
     cpp=root/'vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp'
     if cpp.read_bytes()!=composed:raise ValueError('Private executor differs from reversible composition')
+    header,header_proof=composer.compose_header((root/'inputs/selected-executor.hpp').read_bytes())
+    if header_proof!=read(root/'inputs/header-composition.json'):
+        raise ValueError('Private Q8 semantic header composition differs')
+    if cpp.with_suffix('.hpp').read_bytes()!=header:
+        raise ValueError('Private executor header omits the ordinary-AR semantic boundary')
     c_objects={}
     template=shlex.split(parent['actual_public_compile_commands']['observer']['command'])
     def remap(text):
@@ -131,6 +137,7 @@ def build(root):
     expected={f'q8-{kind}-{mode}' for mode in ('normal','sanitized') for kind in
         ('context','context-sticky','graph-original','matrix-original')}
     expected|={'q8-generic-actual-key','q8-generic-model-composition'}
+    expected|={'q8-semantic-seams-normal','q8-semantic-seams-sanitized'}
     if {x.get('name') for x in tests}!=expected or len(tests)!=len(expected) or any(
         x.get('status','run')!='run' or any(x.find(t) is not None for t in ('failure','error','skipped')) for x in tests):
         raise ValueError('Focused actual model-delivery CTest failed, skipped or incomplete')
@@ -197,6 +204,7 @@ def build(root):
         original_selected_images_exact=True,shared_caller_composition=proof,
         archives=result_archives,binaries=binaries,link_commands=links,
         model_compile_commands=compile_recipes,journal=journal,
+        shared_caller_header_composition=header_proof,
         GPU_used=False,model_inference=False,actual_model_selection_verified=False,
         model_performance_measured=False,normal_artifact_promoted=False,future_grant=False)
     (out/'build-receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')

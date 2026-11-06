@@ -56,6 +56,17 @@ foreach(mode IN ITEMS normal sanitized)
   add_test(NAME q8-context-sticky-${mode} COMMAND q8_context_test_${mode} failed-residency)
   add_test(NAME q8-graph-original-${mode} COMMAND q8_graph_test_${mode})
   add_test(NAME q8-matrix-original-${mode} COMMAND q8_matrix_test_${mode})
+  if(mode STREQUAL sanitized)
+    set(seam_flags --sanitized)
+  else()
+    set(seam_flags)
+  endif()
+  add_test(NAME q8-semantic-seams-${mode} COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tools/qualification/check-q8-generic-cu-semantic-seams.py"
+    --output "${CMAKE_CURRENT_BINARY_DIR}/semantic-seams-${mode}" ${seam_flags})
+  set_tests_properties(q8-semantic-seams-${mode} PROPERTIES
+    ENVIRONMENT "HIP_VISIBLE_DEVICES=-1;ROCR_VISIBLE_DEVICES=-1;CUDA_VISIBLE_DEVICES=-1"
+    TIMEOUT 180)
 endforeach()
 find_library(LIE_HIP_RUNTIME NAMES amdhip64 HINTS /opt/rocm/lib REQUIRED)
 add_executable(q8_generic_actual_key ../test-q8-generic-cu-model-key.cpp

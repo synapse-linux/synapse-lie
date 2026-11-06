@@ -1,3 +1,9 @@
+[Actual selective-Q8 model failure R817](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-R817.md):
+CU admission did not reach any CU launch;the loaded-image gate stopped the run
+before warmup/ABBA. [R818 repairs the missing ordinary-AR caller propagation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-ORDINARY-CALLER-PROPAGATION-R818.md),
+with source-derived normal/sanitizer controls. New complete build and actual
+GPU model qualification remain pending;normalR757/MTP selection unchanged.
+
 [Actual selective Q8 model link R816](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-BUILD-R816.md):
 six shared-core clients,10actual CTests,exact numerical images and external
 retirement pass. No numerical GPU rebuild or new model/rate claim;actual

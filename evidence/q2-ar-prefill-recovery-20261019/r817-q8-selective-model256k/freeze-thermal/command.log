@@ -1,0 +1,1 @@
+{"passed": true, "plan_sha256": "21c6bfd681c6ce08297264c6ba2315f184ad6070cfba52d538d00c963ada4527", "GPU_started": false, "cases": ["profile-control-8192", "profile-candidate-8192", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"], "stage_bytes": 116314337, "whole_seconds": 12000}
