@@ -1,3 +1,8 @@
+[Actual selective Q8 model link R816](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-BUILD-R816.md):
+six shared-core clients,10actual CTests,exact numerical images and external
+retirement pass. No numerical GPU rebuild or new model/rate claim;actual
+eager/capture model qualification remains next. NormalR757 stays selected.
+
 [Selective Q8 C17 execution-context binding R815](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-CORE-CONTEXT-R815.md):
 reached original-format callers,precise eager/graph envelopes and real normal/
 sanitizer controls pass. Exact numerical-object/model link and actual model

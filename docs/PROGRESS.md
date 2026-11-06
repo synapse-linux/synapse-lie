@@ -1,3 +1,19 @@
+## 2026-11-06 — R816 paired Q8 model clients actually link;10 CTests pass
+
+All six control/candidate bench/server/captured clients link through the shared
+C17 graph/selector/explicit-admission owner. Four core C17,one host-only HIP
+key bridge and four complete executor/adapter compiles;zero numerical GPU
+recompiles. Actual imported key/status/resource tests,normal+ASan/UBSan/LSan
+context/original graph/matrix tests and caller composition:10/10CTest pass.
+Independent review confirms all40complete expected images in each client and
+every untouched archive member exact. No model inference or new PP/TG claim.
+
+All7644hashes and external two-scan retirement pass;remote CPU/GPU66.375/40C,
+local81.375C. Strongc7f5f0ad/release612fd1ff,18:52:22UTC. NormalR757 remains
+selected,MTP optimization paused. Next actual eager/capture model witness(TG4,
+not onlyTG1),then matched warmup/ABBA PP2048/chunk2048/TG128 corpus sweep.
+[Actual artifacts,source scope and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-BUILD-R816.md).
+
 ## 2026-11-06 — R815 closes the shared Q8 execution-context source gap
 
 Four favorable R806 cells now have a pure C17 eager/capture selector and a

@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R815: bind the four qualified Q8 cells to shared C17 execution context
 
+Update: [R816 actual model host link](Q8-SELECTIVE-MODEL-BUILD-R816.md) now passes
+all10CTests,complete key/images and external retirement. Model runtime/rates
+remain open;the source/host observations below retain their original scope.
+
 Source/host integration only. Normal R757 remains selected; no new GPU build,
 model request, PP/TG measurement or promotion occurs. MTP optimization stays
 paused. [R806 complete-consumer timings](Q8-GENERIC-CU-OPERATOR-PREPARATION-R795.md)
@@ -105,8 +109,8 @@ maintained model implementation.
 - [x] Shared C17 eager/capture contract and failure/thread controls.
 - [x] Four-cell selector, strict observer and reversible shared caller binding.
 - [x] Real normal and sanitizer host controls; old graph-order oracle preserved.
-- [ ] Import the exact R805 numerical object and bind its real HIP host key.
-- [ ] Masked actual host/model link, focused CTest, ABI and complete image audit.
+- [x] Import the exact R805 numerical object and bind its real HIP host key(R816).
+- [x] Masked actual host/model link, focused CTest, ABI and complete image audit(R816).
 - [ ] Verify selected routes, loaded images and unsupported fallbacks in model.
 - [ ] One matched normal-model comparison with PP2048/chunk2048/TG128;
       retain the full context sweep and guard MTP/prefill behavior.

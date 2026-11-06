@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "plan_sha256": "76c715f984125682515bdf8d4207b8056595a04c73d79a756e670decedab9d91",
+  "actual_CTests": 10,
+  "numerical_GPU_compilations": 0,
+  "actual_host_compilations": 9,
+  "complete_selected_and_candidate_images_exact": true,
+  "untouched_archive_members_exact": true,
+  "private_flag_and_shared_C17_link_verified": true,
+  "binaries": {
+    "control": {
+      "bench": {
+        "sha256": "b678fa43528bcf07d673e234c2f109fc3c254da4dfdfd0e15819d13cb911fe52",
+        "images": 40
+      },
+      "server": {
+        "sha256": "42abc07286da91c7f960f724ef78a816038e86ed023769a354e26f4b45e08cdd",
+        "images": 40
+      },
+      "captured": {
+        "sha256": "a460bff2cc598efa727901a33fd5232547c4200c760b9cb3e7a2f9c7dd618b6c",
+        "images": 40
+      }
+    },
+    "candidate": {
+      "bench": {
+        "sha256": "f5fd9e8f5a5a291ea752e64409b4ce042da4ced6a77897dd8e8048ae0ad65e1c",
+        "images": 40
+      },
+      "server": {
+        "sha256": "4047ca105d487ab175b1f8af9ca62beaa23a43cdf5663c1079c932b2f1bdf822",
+        "images": 40
+      },
+      "captured": {
+        "sha256": "d0a036b5c192c58e424c5f9d62d69c8ae2123957b9e1a697a993a94bbfa87835",
+        "images": 40
+      }
+    }
+  },
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_model_launch_verified": false,
+  "model_performance_measured": false,
+  "normal_artifact_promoted": false,
+  "future_grant": false
+}

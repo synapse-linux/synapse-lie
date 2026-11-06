@@ -1,3 +1,13 @@
+## 2026-11-06 — actual selective Q8 host-delivery qualification
+
+R816 compiles the shared C17 context/selector/admission and complete private
+control/candidate executor/adapter. Actual imported HIP key/status/resource
+and normal/sanitized ownership tests pass:10CTest,all40expected complete images
+in each of six clients,unchanged selected archive members. Neither the kernel
+body nor its eight-argument ABI is recompiled or changed. This proves host
+delivery,not actual model launch,PP/TG or a normal-profile promotion.
+[Actual build and remaining model witness](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-SELECTIVE-MODEL-BUILD-R816.md).
+
 ## 2026-11-06 — shared graph-body observation and private Q8 binding
 
 The additive C17 `lie_gpu_graphs_current_body_route(stream)` reports UNKNOWN,

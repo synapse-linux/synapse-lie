@@ -1,3 +1,17 @@
+## 2026-11-06 — R816 paired Q8 host build strongly closed and externally retired
+
+Plan`76c715f984125682515bdf8d4207b8056595a04c73d79a756e670decedab9d91`:
+one GPU-masked paired shared-C17 model host build,10actual CTests and complete
+source/member/image review. Allcommands/review/driver0,7644hashes verify.
+Zero numerical GPU recompilation/model forward/payload access. Strong
+`c7f5f0ada834db054d78f0a42f75cfaef4bf85f775a44e4272563a6a9228e9ae`;
+release`612fd1ff4c6e113a4598e92e0143b1ecb475f443771d069c714b4d470b75e383`
+at2026-11-06T18:52:22.474111UTC. Two external scans:owned PID/start/groups
+absent,KFDempty,boot/model metadata unchanged,exact registry/receipt links.
+CPU100C;owner-waived leases=[]/ports=[]with no waived-check claim. No owned
+job,waiter,reservation,normal promotion or future grant. A model/GPU window
+needs a fresh frozen scope and live gates against this release.
+
 ## 2026-11-06 — Q2 feature64 GPU R810 complete and externally retired
 
 Plan`b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17`:one saved-client complete synthetic Q2 consumer.

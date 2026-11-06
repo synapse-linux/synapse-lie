@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="10"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-06T19:52:05"
+	>
+	<testcase name="q8-context-normal" classname="q8-context-normal" time="0.00216158" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"policy_cases":4800,"observer_cases":256,"residency_queries":1,"failed_residency":false,"capture_queries":0,"nested_failure_restored":true,"thread_isolation":true,"replay_body_calls":0}
+</system-out>
+	</testcase>
+	<testcase name="q8-context-sticky-normal" classname="q8-context-sticky-normal" time="0.00140211" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"policy_cases":4800,"observer_cases":256,"residency_queries":1,"failed_residency":true,"capture_queries":0,"nested_failure_restored":true,"thread_isolation":true,"replay_body_calls":0}
+</system-out>
+	</testcase>
+	<testcase name="q8-graph-original-normal" classname="q8-graph-original-normal" time="0.00378315" status="run">
+		<properties/>
+		<system-out>original_graph_runs=5120 event_order=true rollback_warmup=true retained_faults=true GPU_execution=false
+</system-out>
+	</testcase>
+	<testcase name="q8-matrix-original-normal" classname="q8-matrix-original-normal" time="0.00102314" status="run">
+		<properties/>
+		<system-out>Qwen output binding: actual storage, tied fallback, shape and format pass
+</system-out>
+	</testcase>
+	<testcase name="q8-context-sanitized" classname="q8-context-sanitized" time="0.00745806" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"policy_cases":4800,"observer_cases":256,"residency_queries":1,"failed_residency":false,"capture_queries":0,"nested_failure_restored":true,"thread_isolation":true,"replay_body_calls":0}
+</system-out>
+	</testcase>
+	<testcase name="q8-context-sticky-sanitized" classname="q8-context-sticky-sanitized" time="0.00718016" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"policy_cases":4800,"observer_cases":256,"residency_queries":1,"failed_residency":true,"capture_queries":0,"nested_failure_restored":true,"thread_isolation":true,"replay_body_calls":0}
+</system-out>
+	</testcase>
+	<testcase name="q8-graph-original-sanitized" classname="q8-graph-original-sanitized" time="0.023011" status="run">
+		<properties/>
+		<system-out>original_graph_runs=5120 event_order=true rollback_warmup=true retained_faults=true GPU_execution=false
+</system-out>
+	</testcase>
+	<testcase name="q8-matrix-original-sanitized" classname="q8-matrix-original-sanitized" time="0.00719488" status="run">
+		<properties/>
+		<system-out>Qwen output binding: actual storage, tied fallback, shape and format pass
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-actual-key" classname="q8-generic-actual-key" time="0.0135387" status="run">
+		<properties/>
+		<system-out>{"passed":true,"GPU_used":false,"actual_linked_key_address":true,"stored_value_refused":true,"resource_or_status_defects_refused":3}
+</system-out>
+	</testcase>
+	<testcase name="q8-generic-model-composition" classname="q8-generic-model-composition" time="0.0436251" status="run">
+		<properties/>
+		<system-out>.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

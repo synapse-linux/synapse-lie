@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R816 actual paired model link and10/10CTest pass
+
+Control/candidate bench,server and captured clients all link. Four C17,one
+host-only HIP and four full executor/adapter compiles;zero numerical GPU
+rebuilds. All40complete expected images per client,actual key/address/refusal
+checks,normal/sanitizer owner and original graph/matrix tests pass independent
+review.7644hashes/two external scans pass,remote CPU/GPU66.375/40C.
+No model inference or new PP/TG yet;normalR757/MTP selection unchanged.
+Next model witness must cover eager andcapture(TG4),then matched corpus-walk
+warmup/ABBA rates. [Build/closure and exact pending gates](Q8-SELECTIVE-MODEL-BUILD-R816.md).
+
 ## 2026-11-06 — R815 shared-C17 Q8 context and selective caller controls pass
 
 Actual saved model catalogs reach all three original-Q8 roles for the four
