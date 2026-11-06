@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/analyze-task18-recording.py", line 102, in <module>
+    result = analyze(sys.argv[1])
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261106-r792/analyze-task18-recording.py", line 79, in analyze
+    task='overfull-hbox', snapshot=str(snapshot.relative_to(H.parent.parent)),
+                                       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 490, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: 'evidence/halo-q2-mini-nothink-mtp-20261106-r792/native-task-overfull-hbox-20261106T140929261094Z' is not in the subpath of '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration'

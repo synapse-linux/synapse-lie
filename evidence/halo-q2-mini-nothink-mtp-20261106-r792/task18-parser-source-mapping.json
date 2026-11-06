@@ -1,0 +1,18 @@
+{
+  "schema": "lie.mini.installed-parser-source-mapping.v1",
+  "source_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "source_path": "agents/terminus_2/terminus_json_plain_parser.py",
+  "source_identity_status": "read-only installed source; not a separately frozen plan source pin",
+  "source_receipt_sha256": "3c062f025d97c18da9d491bac657b766f9ece9fdc15240c170330e76e0f9dafc",
+  "missing_object_extraction_line": 201,
+  "missing_JSON_error_branch_line": 80,
+  "missing_JSON_has_no_commands": true,
+  "missing_JSON_marks_task_complete": false,
+  "missing_JSON_error_is_nonempty": true,
+  "observed_warning_matches_missing_object_branch": true,
+  "actual_model_response_reconstructed": false,
+  "model_cause_proven": false,
+  "original_harness_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

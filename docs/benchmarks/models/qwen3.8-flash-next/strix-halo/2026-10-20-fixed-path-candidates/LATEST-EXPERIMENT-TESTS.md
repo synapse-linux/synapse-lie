@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — Mini native recording lag explained, original test unchanged
+
+At14:16:03UTC the same Mini keeper/server/task18runner remain live:17/19
+terminal,10passes,45report-only repetition episodes. The14:09native snapshot
+has18distinct saved turns/47calls through13:23:52,followed in the trial log
+by28missing-JSON warnings and three length-limit messages. Frozen agent
+source appends parser-error turns in memory but continues before its normal
+disk dump. Thus the saved trajectory is an incomplete active-history snapshot;
+generation did not stop merely because that file stopped changing.
+Installed parser source is separately read/identified,no patch. No raw invalid
+response reconstruction or model/MTP/cache/kernel causal claim. Original Mini
+continues;actual Q8build/device work still waits for its verified release.
+[Source identities,actual analysis and final collection requirement](MINI-NOTHINK-MTP-R792.md).
+
 ## 2026-11-06 — Mini R792 continues; R804 independent Q2 reader prepared
 
 At14:01:27UTC Mini remains17/19terminal,10passes,overfull-hbox active. Same

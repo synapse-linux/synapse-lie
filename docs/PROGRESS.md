@@ -1,3 +1,21 @@
+## 2026-11-06 — native Mini parser-error recording diagnosed without patching
+
+Original Mini still RUNNER-18at14:16:03UTC,same keeper292953/server292958:
+17/19terminal tasks,10passes,45report-only repetition episodes,release absent.
+Read-only task18snapshot has18distinct saved agent turns/47calls ending
+13:23:52and28missing-JSON warnings/three length-limit messages in the trial log.
+Frozen agent source proves parser-error turns append in memory and continue
+before the normal disk dump/command execution. The active saved trajectory
+therefore omits current error turns;its old timestamp does not imply no model
+generation. Installed JSON parser is separately observed,not an extra frozen
+source pin. No source/harness/server/kernel edits,no new serving/GPU request.
+
+Actual local source/recording analysis exits0,peak51.25C;initial relative-path
+reporting failure1 retained. Full final trajectory and exact task outcomes
+still require actual terminal collection. No MTP/cache/template/kernel cause
+is proved. Q8actual build remains behind Mini's verified closure/release.
+[Evidence and remaining diagnosis](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
 ## 2026-11-06 — Mini R792 still live; independent Q2 reader CPU controls
 
 At14:01:27UTC the original Mini remains17/19terminal tasks,10passes,under the

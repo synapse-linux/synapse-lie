@@ -1,6 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini Core-19, thinking off and embedded MTP: R792
 
+Latest direct process observation,14:16:03UTC: **17/19terminal tasks,10passes**.
+The same keeper/server/task18runner remain live,release absent. Repetition
+counter45;no detector stop. No additional GPU/model request is started.
+
+The read-only14:09:29UTC native task snapshot contains19steps:18distinct
+normalized agent turns and47tool calls,ending13:23:52.792340UTC. The original
+trial log also contains28`No valid JSON object found`warnings and three
+output-length-limit messages. The saved trajectory is2736.446478seconds
+behind that observation;this is not proof that generation stopped or that
+all subsequent responses are identical semantic turns.
+
+The agent source matches its exact frozen SHA`c6b72b8c...`. Its parser-error
+branch appends the raw response to the in-memory trajectory and then continues
+before command execution and the normal on-disk trajectory dump. Therefore
+the active file can omit those error turns until a later dump/finalization.
+The separately observed installed JSON parser maps a missing object to a
+nonempty error and no commands. Its SHA`ba7eeaeb...`is an observed source
+identity,not an additional source pin originally present in the plan.
+Neither source file is edited,imported into product code or patched.
+
+This explains why the native saved file lags while completions and parser
+warnings continue;it does not establish an MTP/cache/template/kernel cause
+for malformed output. Raw invalid responses and exact physical HTTP history
+have not been reconstructed. Final collection must inspect the full native
+trajectory after the error turns are flushed,preserving all original failures.
+
+Evidence:`task18-native-recording-analysis.json`,
+`task18-parser-source-mapping.json`,`live-progress-20261106T141603.json`and
+their hashed read-only input receipts. Private source/trajectory bytes remain
+local. The actual CPU analysis exits0,peak51.25C;its initial relative-path
+reporting failure1 is also retained. No harness/server/kernel changes.
+
 Latest read-only observation,14:01:27UTC: **17/19terminal tasks,10passes**.
 Task18`overfull-hbox`still runs under the same PID681825/start137226587;
 keeper292953/start134940193 and server292958/start134940212 remain live.

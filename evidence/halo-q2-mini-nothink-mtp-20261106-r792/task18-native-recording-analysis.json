@@ -1,0 +1,43 @@
+{
+  "schema": "lie.mini.native-recording-analysis.v1",
+  "source_sha256": "51e5d1b3058d6508d0c0bc340d3b2852e9064376f9a6247f6766ef2844bd32fd",
+  "observed_at": "2026-11-06T14:09:29.238818+00:00",
+  "task": "overfull-hbox",
+  "snapshot": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/native-task-overfull-hbox-20261106T140929261094Z",
+  "snapshot_receipt_sha256": "89eff3bf194769f270091a733fe7e527446cc9e28b01442957309a09cf081974",
+  "original_plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+  "native_source_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+  "native_source_path": "agents/terminus_2/terminus_2.py",
+  "source_analysis": {
+    "function": "_run_agent_loop",
+    "parser_error_branch_line": 1355,
+    "in_memory_step_append_line": 1368,
+    "continue_before_command_execution": true,
+    "no_immediate_disk_dump_in_error_branch": true,
+    "later_normal_dump_line": 1529
+  },
+  "recorded_steps": 19,
+  "recorded_agent_turns": 18,
+  "recorded_unique_normalized_turns": 18,
+  "recorded_tool_calls": 47,
+  "last_recorded_agent_timestamp": "2026-11-06T13:23:52.792340+00:00",
+  "seconds_between_last_saved_agent_step_and_snapshot": 2736.446478,
+  "parser_warning_counts": {
+    "Parser warnings: - Extra text detected before JSON object": 1,
+    "Parser warnings: - No valid JSON object found": 28
+  },
+  "output_length_limit_log_messages": 3,
+  "trajectory_sha256": "4b1dfa2b0cefb8ceb20ef9ccfebda60e15de2724d7d3c58de0fcd3e67391c7d3",
+  "trial_log_sha256": "222d978f6612c7fd91ea94507619c48332f6a4f6d700910323e9e0dac364927e",
+  "final_task_result_available": false,
+  "full_current_chat_or_HTTP_requests_available": false,
+  "invalid_response_text_reconstructed": false,
+  "model_generation_stopped_inferred": false,
+  "MTP_or_cache_or_template_or_kernel_cause_proven": false,
+  "snapshot_is_not_complete_current_agent_history": true,
+  "native_harness_patched": false,
+  "new_GPU_work": false,
+  "new_task": false,
+  "quality_assessed": false,
+  "future_grant": false
+}

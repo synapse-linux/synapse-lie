@@ -1,0 +1,40 @@
+{
+  "actual_exit_code": 0,
+  "stderr": "",
+  "read_only": true,
+  "new_GPU_work": false,
+  "source_sha256": "16d2d1222da9a7807b140afb48ac69b7dd16807b83f784bd82058caec49b7937",
+  "observed": {
+    "observed_at": "2026-11-06T14:09:29.238818+00:00",
+    "task": "overfull-hbox",
+    "job": {
+      "job_name": "lie-q2-mini-mtp-r792-18-overfull-hbox",
+      "task": "overfull-hbox"
+    },
+    "keeper": {
+      "pid": 292953,
+      "start_ticks": 134940193,
+      "group": 292953
+    },
+    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+    "files": [
+      {
+        "path": "overfull-hbox__M8hDn8t/agent/trajectory.json",
+        "bytes": 77241,
+        "sha256": "4b1dfa2b0cefb8ceb20ef9ccfebda60e15de2724d7d3c58de0fcd3e67391c7d3"
+      },
+      {
+        "path": "overfull-hbox__M8hDn8t/trial.log",
+        "bytes": 5927,
+        "sha256": "222d978f6612c7fd91ea94507619c48332f6a4f6d700910323e9e0dac364927e"
+      }
+    ],
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_serving_request": false,
+    "new_task": false,
+    "full_suite_collected": false,
+    "release_performed": false,
+    "original_harness_or_server_changed": false
+  }
+}

@@ -30,12 +30,12 @@ checks pass; actual private HIP compilation, device qualification and speed
 remain pending. The sentinel is excluded from the client link recipe.
 
 [Original Mini, thinking off and embedded MTP](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md):
-at 14:01:27 UTC, 17/19 tasks have terminal receipts: ten passes, one agent
+at 14:16:03 UTC, 17/19 tasks have terminal receipts: ten passes, one agent
 timeout, one context-budget exception, one verifier timeout and four reward0
-results without exception. Task 18 is active; 20 new report-only repetition
-episodes occur in its interval, 21 overall. A repeated answer also terminates
-normally with `stop`; the problem is not limited to length-cap responses.
-Cause, final review and release remain pending. Original tasks are unchanged.
+results without exception. Task 18 is active, with 45 report-only repetition
+episodes overall. Native logs show repeated JSON rejection; source inspection
+explains why the saved trajectory lags during parser errors. The cause of
+malformed output, final review and release remain pending. Harness unchanged.
 
 [R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):
 `--build-info` preserves the client exit without attempting image capture;
