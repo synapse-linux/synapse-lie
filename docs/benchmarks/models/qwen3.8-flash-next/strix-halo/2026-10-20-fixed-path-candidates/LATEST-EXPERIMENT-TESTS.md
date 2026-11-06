@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R785 automatic-normal full256K qualification running
+
+Selected R757 versus source-built R784, distinct saved executables and no
+private attention selector. Same canonical C1AR/noMTP PP2048/chunk2048/TG128,
+128physical2K..256K frontiers, cache/reset/input/output protocol; two traces,
+two full warmups and ABBA. Preparation/174scope-command/sixstage/eighttrace/
+19fresh-state defect controls pass;22lifecycle helpers preserved. Both masked
+preflights0,admitted04:15:05UTC supervisor278480/start133965570;independent
+read-only descendant GPUclient278506/start133967526 verified. Test active,
+no final modelt/s or promotion. Same bounded keeper owns retirement/release;
+no second GPU window. [Frozen scope](ATTENTION-UNIFORM-KEYS-NORMAL-MODEL256K-R785.md).
+
 ## 2026-11-06 — R784 normal attention build and frontend parity qualified
 
 Actual public CMake/HIP build passes;18/18 CTests including ASan/UBSan/LSan

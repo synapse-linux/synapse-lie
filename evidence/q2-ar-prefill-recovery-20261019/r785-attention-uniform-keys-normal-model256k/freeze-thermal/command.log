@@ -1,0 +1,1 @@
+{"label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785", "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7", "GPU_started": false, "predecessor_release_verified": true, "cases": ["profile-control-262144", "profile-candidate-262144", "control-warmup", "candidate-warmup", "control-a", "candidate-a", "candidate-b", "control-b"]}

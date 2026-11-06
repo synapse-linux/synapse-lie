@@ -19,8 +19,8 @@
     "owned_GPU_work_remaining": false,
     "future_grant": false
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Qualify actual automatic-normal R784 model dispatch and performance against selected R757 using canonical original-Q2 C1 AR PP2048/chunk2048/TG128 all128 physical frontiers through256K; no selection before final model gate. Return to dominant Q8/HC decode families after delivery.",
+  "owned_gpu_work_remaining": true,
+  "next": "Observe existing R785 keeper (tool session92293); complete fixed profiles/warmups/full256K ABBA, then collect-normal.py and exact saved reviewer replay-normal.py after successful terminal receipts. Preserve all samples and publish before normal artifact selection.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -47,27 +47,22 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-attention-uniform-keys-normal-build-20261106-r784",
-    "strong_sha256": "a662a7cbdb6fd2939bceb7882eaf227e1df69c3c399c456303076b07293f2977",
-    "release_sha256": "a8e0e81ad4f5cd1fd48dc7935dc30dc2e915ee19aa9457882514483619749e50",
-    "released_at": "2026-11-06T04:02:42.522796+00:00",
-    "actual_build_exit_code": 0,
-    "actual_review_exit_code": 0,
-    "artifact_hashes_verified": 7509,
-    "external_retirement_passed": true,
-    "owned_GPU_work_remaining": false,
-    "future_grant": false,
-    "state": "closed_released_externally_verified",
-    "plan_sha256": "c181de4b5af93bd4be6bf201a3dede40fc5595b07f1d6ac425cb73eef16e140a",
+    "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
+    "state": "admitted_running",
+    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
     "admission": {
-      "GPU_masked": true,
-      "at": "2026-11-06T04:01:22.942769+00:00",
+      "at": "2026-11-06T04:15:05.416653+00:00",
       "lease_policy": "owner-waived-five-fds",
-      "model_inference": false,
-      "plan_sha256": "c181de4b5af93bd4be6bf201a3dede40fc5595b07f1d6ac425cb73eef16e140a",
-      "supervisor_pid": 277256,
-      "supervisor_start_ticks": 133885228
-    }
+      "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 278480,
+      "supervisor_start_ticks": 133965570
+    },
+    "owned_GPU_work_remaining": true,
+    "future_grant": false
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -37621,5 +37616,68 @@
       "r782-attention-uniform-keys-normal-build",
       "r783-attention-uniform-keys-normal-build-r2"
     ]
+  },
+  "r785_attention_uniform_normal_model": {
+    "state": "running",
+    "tool_session": 92293,
+    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+    "control_build": "R757",
+    "candidate_build": "R784",
+    "actual_final_model_throughput_complete": false,
+    "normal_artifact_promoted": false,
+    "latest_verified_observation": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/observation-20261106T041934022830Z.json",
+    "supervisor": {
+      "pid": 278480,
+      "state": "S",
+      "ppid": 278477,
+      "process_group": 278477,
+      "start_ticks": 133965570
+    },
+    "owned_GPU_clients": [
+      {
+        "identity": {
+          "pid": 278602,
+          "state": "S",
+          "ppid": 278601,
+          "process_group": 278601,
+          "start_ticks": 133988097
+        },
+        "ancestor_chain": [
+          {
+            "pid": 278602,
+            "state": "S",
+            "ppid": 278601,
+            "process_group": 278601,
+            "start_ticks": 133988097
+          },
+          {
+            "pid": 278601,
+            "state": "S",
+            "ppid": 278480,
+            "process_group": 278601,
+            "start_ticks": 133988095
+          },
+          {
+            "pid": 278480,
+            "state": "S",
+            "ppid": 278477,
+            "process_group": 278477,
+            "start_ticks": 133965570
+          }
+        ]
+      }
+    ],
+    "completed_cases": {
+      "0-profile-control-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 205.1971983909607
+      }
+    },
+    "readonly_SSH_timeout_preserved": true,
+    "workload_restarted": false
   }
 }

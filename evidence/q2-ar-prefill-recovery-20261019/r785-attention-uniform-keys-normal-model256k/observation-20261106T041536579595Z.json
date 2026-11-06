@@ -1,0 +1,78 @@
+{
+  "observed_at": "20261106T041536579595Z",
+  "actual_exit_code": 0,
+  "stdout": "{\"observed_at\": \"2026-11-06T04:15:36.836989+00:00\", \"label\": \"lie-q2-attention-uniform-keys-normal-model256k-20261106-r785\", \"plan_sha256\": \"7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7\", \"admission\": {\"at\": \"2026-11-06T04:15:05.416653+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 278480, \"supervisor_start_ticks\": 133965570}, \"supervisor_live\": {\"pid\": 278480, \"state\": \"S\", \"ppid\": 278477, \"process_group\": 278477, \"start_ticks\": 133965570}, \"owned_KFD_clients\": [{\"identity\": {\"pid\": 278506, \"state\": \"S\", \"ppid\": 278505, \"process_group\": 278505, \"start_ticks\": 133967526}, \"ancestor_chain\": [{\"pid\": 278506, \"state\": \"S\", \"ppid\": 278505, \"process_group\": 278505, \"start_ticks\": 133967526}, {\"pid\": 278505, \"state\": \"S\", \"ppid\": 278480, \"process_group\": 278505, \"start_ticks\": 133967524}, {\"pid\": 278480, \"state\": \"S\", \"ppid\": 278477, \"process_group\": 278477, \"start_ticks\": 133965570}]}], \"keeper_progress\": [{\"event\": \"admitted\", \"label\": \"lie-q2-attention-uniform-keys-normal-model256k-20261106-r785\", \"plan_sha256\": \"7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7\"}], \"completed_cases\": {}, \"CPU_mC\": [78375], \"model_benchmark_complete\": false, \"future_grant\": false}\n",
+  "stderr": "",
+  "read_only": true,
+  "workload_started_or_restarted": false,
+  "observed": {
+    "observed_at": "2026-11-06T04:15:36.836989+00:00",
+    "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
+    "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+    "admission": {
+      "at": "2026-11-06T04:15:05.416653+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+      "preflight_exits": {
+        "qwen-candidate": 0,
+        "qwen-control": 0
+      },
+      "supervisor_pid": 278480,
+      "supervisor_start_ticks": 133965570
+    },
+    "supervisor_live": {
+      "pid": 278480,
+      "state": "S",
+      "ppid": 278477,
+      "process_group": 278477,
+      "start_ticks": 133965570
+    },
+    "owned_KFD_clients": [
+      {
+        "identity": {
+          "pid": 278506,
+          "state": "S",
+          "ppid": 278505,
+          "process_group": 278505,
+          "start_ticks": 133967526
+        },
+        "ancestor_chain": [
+          {
+            "pid": 278506,
+            "state": "S",
+            "ppid": 278505,
+            "process_group": 278505,
+            "start_ticks": 133967526
+          },
+          {
+            "pid": 278505,
+            "state": "S",
+            "ppid": 278480,
+            "process_group": 278505,
+            "start_ticks": 133967524
+          },
+          {
+            "pid": 278480,
+            "state": "S",
+            "ppid": 278477,
+            "process_group": 278477,
+            "start_ticks": 133965570
+          }
+        ]
+      }
+    ],
+    "keeper_progress": [
+      {
+        "event": "admitted",
+        "label": "lie-q2-attention-uniform-keys-normal-model256k-20261106-r785",
+        "plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7"
+      }
+    ],
+    "completed_cases": {},
+    "CPU_mC": [
+      78375
+    ],
+    "model_benchmark_complete": false,
+    "future_grant": false
+  }
+}

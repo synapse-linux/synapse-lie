@@ -32,7 +32,9 @@
 - [x] R784 actual normal HIP build,18 CTests,three frontend links and exact
   function/resource/unrelated-image checks pass;7509 hashes and CPU audit pass.
 - [ ] Qualify actual automatic-normal model dispatch/performance through256K
-  before selecting R784. R757 remains selected; MTP optimization stays paused.
+  before selecting R784. R785 is admitted with both preflights0, actual owned
+  GPU client verified; same profiles/full-warmups/ABBA scope is running. No
+  final result yet. R757 remains selected; MTP optimization stays paused.
 
 These are checkpoints within P01/P05, not new roadmap phases or closure of
 the broader performance target. [Tests and frozen R780 scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL-R780.md).

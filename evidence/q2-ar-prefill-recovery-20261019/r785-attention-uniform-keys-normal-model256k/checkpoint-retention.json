@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checkpoint_only": true,
+  "model_window_still_open": true,
+  "frozen_plan_sha256": "7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7",
+  "no_model_rates_published": true,
+  "numerical_images_and_binaries_retained_outside_git": true,
+  "growing_process_logs_not_staged": true,
+  "lossless_wrappers": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/replay-normal.py",
+      "sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/replay.py",
+      "sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465"
+    }
+  ],
+  "GPU_work_started_or_restarted_by_retention": false
+}

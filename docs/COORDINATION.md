@@ -17925,3 +17925,31 @@ at2026-11-06T04:02:42.522796+00:00. Two external scans verify owned PID/start/gr
 absent,KFDempty,unchanged boot/modelstat and exact registry/receipt links.
 No own job,waived lock/port check or future grant. Automatic normal model
 execution/performance remains unqualified;R757selection/MTPpause unchanged.
+
+## 2026-11-06 — R785 frozen automatic-normal attention model qualification
+
+Run `lie-q2-attention-uniform-keys-normal-model256k-20261106-r785`, plan
+`7404d42fb4e72748f6110a397c73974ac27da1931331cbe5f06c1889b13de7a7`.
+R784build/review/18CTests/three links/7509hashes and external release verified.
+Saved selected R757 versus source-built R784, no private attention selector.
+Exactly two256K/TG1 diagnostic traces, two complete process warmups and four
+full C1 AR/noMTP ABBA corpus-walk-core requests: all128 physical2K..256K
+frontiers,PP2048/chunk2048/TG128,capacity262273/Yarn2,RAM0/liveOFF/SSD0,
+restoreauto and unchanged force-snapshot protocol. All outputs,losses and
+orders retained;no new precision,quantization,cutoff or gain floor.
+Actual fixed-scope/command/stage/closed-trace controls pass;all22 lifecycle
+helpers and main control flow retained (normal preflight binary path only).
+Nineteen fresh-state defect controls pass. Fresh read-only registry/KFD/model
+stat/boot/SDK/storage/RAM/disk/CPU gates pass;runtime repeats before stage.
+CPU100C,each command1500s,whole12000s;owner-waived leases=[]/ports=[].
+No remote build,model payload hash/conversion,installation,tuning,deployment,
+foreign cleanup or future grant. Scope includes collection/hash/frozen CPU
+review,strong owned retirement/release and two external scans. No normal
+selection until complete model evidence. This notice is not admission.
+
+R785 first control profile model/case review exit0,205.197s. At the next
+read-only observation the same supervisor278480/start133965570 owns
+candidate-profile client278602/start133988097;CPU78.750C. An intervening
+read-only SSH banner timeout255/empty stdout is preserved;unchanged retry
+confirms live identities. No workload restart,new admission,model throughput
+publication,normal selection or release is inferred from these checkpoints.

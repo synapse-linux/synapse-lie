@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "active_model_samples_read": false,
+  "original_frozen_sources_preserved": true,
+  "remote_workload_and_reviewer_unchanged": true,
+  "execution_requires_successful_terminal_receipts": true,
+  "records": [
+    {
+      "original": "collect.py",
+      "original_sha256": "582fe63d1cf119139b4a37dbb5b48e517420e9732ad132973fc015cf953d1c15",
+      "new": "collect-normal.py",
+      "new_sha256": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+      "only_change": "Use the two exact frozen normal executable names in the same collection/replay mapping",
+      "frozen_original_unchanged": true
+    },
+    {
+      "original": "replay.py",
+      "original_sha256": "45916fc81b6de3ad0a30e3f0d5b56069805b4a32ce5118707daf98fde6428465",
+      "new": "replay-normal.py",
+      "new_sha256": "760afbb13b7b16819bdf2ca24e1a8e015c402e72457feb3b0a53f055f7755949",
+      "only_change": "Use the two exact frozen normal executable names in the same collection/replay mapping",
+      "frozen_original_unchanged": true
+    }
+  ]
+}
