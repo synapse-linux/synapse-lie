@@ -1,0 +1,39 @@
+[
+  {
+    "name": "compose",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-stage32-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-ssm-stage32-compose.py",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-compose.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-ssm-stage32-audit.py",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-audit.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "test-ssm-stage32-qualification.py",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-qualification.py"
+    ],
+    "actual_exit_code": 1
+  }
+]

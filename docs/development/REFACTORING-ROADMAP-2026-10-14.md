@@ -7409,3 +7409,22 @@ target remain open. Earlier live/pending notes above are historical.
   objectives remain open;no new family or phase is declared complete.
 
 [All executed checks and timings](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md).
+
+### P01 native-tile SSM K32 stage — R770–R773
+
+- [x] Price the actual current36calls/chunk,156.545871ms traced SSM cost;
+  preserve native256x128 tile,global operand requests,original values/K16 order.
+- [x] Exhaustive1,310,720Q8-block coordinates,actual C17/C++20 entry/binding
+  programs,normal andASan/UBSan/LSan;source/metadata/reader controls pass.
+- [x] Preserve R771failed frozen static-WMMA assumption after6passingCTests;
+  correct repeated-loop/peeled-final-panel audit with negative controls.
+- [x] R772HIP/full ABI/native and private image audit,8/8CTests,274hashes and
+  external retirement pass;candidate function stays byte-exact to R771.
+- [x] R773actualGPU22array pairs/44FP64/three changed graphs/48timed arrays,
+  loaded images,31hashes,exact saved CPU replay and two external scans pass.
+- [x] Publish every timing pair:4.572073300to5.503149139ms/call,+20.364412%
+  latency;all6pairs and both orders lose. Keep privateOFF,no model rerun.
+- [ ] Existing broader P01/P05 optimization and2300PP/37AR objectives remain
+  open. This closes one tested candidate,not the whole family or roadmap.
+
+[Executed tests and all samples](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-STAGE32-COMPONENT-R773.md).

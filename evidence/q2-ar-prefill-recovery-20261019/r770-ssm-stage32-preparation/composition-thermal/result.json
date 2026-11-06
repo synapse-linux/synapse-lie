@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "tools/qualification/ssm-stage32-compose.py",
+    "build/ssm-stage32-host-r770"
+  ],
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 49.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 52.125
+  },
+  "elapsed_s": 1.1810048779880162
+}

@@ -1,0 +1,502 @@
+{
+  "build-ssm.py": {
+    "bytes": 6528,
+    "sha256": "0103bd1265b1e99a6872a7190687bcdf8ecc40cadeedbcc2cef97992c489cffe"
+  },
+  "include/lie/dispatch.h": {
+    "bytes": 4343,
+    "sha256": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020"
+  },
+  "include/lie/dry.h": {
+    "bytes": 3092,
+    "sha256": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138"
+  },
+  "include/lie/executor.h": {
+    "bytes": 13423,
+    "sha256": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9"
+  },
+  "include/lie/gguf.h": {
+    "bytes": 8570,
+    "sha256": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530"
+  },
+  "include/lie/gguf_string.h": {
+    "bytes": 186,
+    "sha256": "81d4d597c236837488bd9719f011173fd6ae5af4f31b2d0393fb73ccd927bd61"
+  },
+  "include/lie/hip_qwen_f16_projection.h": {
+    "bytes": 6942,
+    "sha256": "906c746dfb353b78467a8372cb4537213303e38cda8d22a52fed0382b9e4d216"
+  },
+  "include/lie/hip_qwen_ssm_operand.h": {
+    "bytes": 1562,
+    "sha256": "df135ff0432caec1aa4eab94c2137eb52d85f4e3c673687960a6aa0fdc3cd86e"
+  },
+  "include/lie/kernel_plan.h": {
+    "bytes": 2613,
+    "sha256": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a"
+  },
+  "include/lie/penalties.h": {
+    "bytes": 2067,
+    "sha256": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4"
+  },
+  "include/lie/qwen_device_rope.h": {
+    "bytes": 1081,
+    "sha256": "72b6a447fafd4617c1c73888108cdfb6f69b40eedbba8fd40ad26644f3a16ec9"
+  },
+  "include/lie/qwen_f16_projection.h": {
+    "bytes": 4634,
+    "sha256": "4d28a9c43dea06425bb079331f58da9a2335d9dd69621872763fd54578fbec14"
+  },
+  "include/lie/qwen_hc.h": {
+    "bytes": 7187,
+    "sha256": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1"
+  },
+  "include/lie/qwen_hc_mix_parallel.h": {
+    "bytes": 2249,
+    "sha256": "2acdd330e8eabb2f0449c2423b15209ed706e62bc69d260d22bc1cf42eea49ad"
+  },
+  "include/lie/qwen_hc_q8_norm_view.h": {
+    "bytes": 5785,
+    "sha256": "70699efcede894a88ed70ed47a31b4a3a7d0b06d5d8bfeec2d2f1faace1b489d"
+  },
+  "include/lie/qwen_matrix.h": {
+    "bytes": 5379,
+    "sha256": "a180d2f420a03a7664b358b9da5bd256f48de16fd03d82ae9d8cdca5299b72f5"
+  },
+  "include/lie/qwen_q8_planar.h": {
+    "bytes": 1269,
+    "sha256": "4b2b070757dd9061c55c5cbf7d6f3d598aaae445b868f0c73f5a4c318127ba84"
+  },
+  "include/lie/qwen_ssm_component.h": {
+    "bytes": 1646,
+    "sha256": "8b7cfaace43c9e6467cbae3541bab60d4dd1984e5a9e6b379321e126cf8751e0"
+  },
+  "include/lie/qwen_ssm_grid.h": {
+    "bytes": 1293,
+    "sha256": "9c6f6217fa4a820968c205fecbd783dca34202f2f214d2710322918c8c6a3015"
+  },
+  "include/lie/qwen_ssm_lds_layout.h": {
+    "bytes": 658,
+    "sha256": "093ee2f2c21d0ce961992b1c465fd8bf3e76cd064377046457389fb4103250b1"
+  },
+  "include/lie/qwen_ssm_operand.h": {
+    "bytes": 2685,
+    "sha256": "6aa41b24b41a702af4e6bf3f64ebb3e640b24b7a15c714afcda63728d5847333"
+  },
+  "include/lie/qwen_ssm_q8_address.h": {
+    "bytes": 2772,
+    "sha256": "45455fe69fe537ccbe8aaf3c0c9264d9cbe70757aaecca09322ca9ae8f7ee06a"
+  },
+  "include/lie/qwen_stage.h": {
+    "bytes": 3381,
+    "sha256": "0ab00250dbd38e3da413cd2c0c6facb14e22e7374be9f8b980e58c97708ed498"
+  },
+  "include/lie/reasoning_format.h": {
+    "bytes": 1226,
+    "sha256": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d"
+  },
+  "include/lie/rope.h": {
+    "bytes": 1280,
+    "sha256": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186"
+  },
+  "include/lie/status.h": {
+    "bytes": 393,
+    "sha256": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7"
+  },
+  "input-contract.json": {
+    "bytes": 15926,
+    "sha256": "a771aaf7ffdd4dd6f3b670d39ee5db413bf78cd134305aff2e872ec9b3cbe729"
+  },
+  "kernels/hip/qwen_flash/attention_fixed_surface.hip": {
+    "bytes": 2900,
+    "sha256": "b3bb07531982168e2f2a1186cb1c90eac8328208f532d020f7048faee2b3379d"
+  },
+  "kernels/hip/qwen_flash/f16_math.hpp": {
+    "bytes": 1674,
+    "sha256": "ad88786b257d094267eea80e96feaf0a3a1e7495a668a43cde5af6f20f9a1df9"
+  },
+  "kernels/hip/qwen_flash/f16_projection.hip": {
+    "bytes": 41507,
+    "sha256": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b"
+  },
+  "kernels/hip/qwen_flash/f16_projection_body.inc": {
+    "bytes": 61795,
+    "sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4"
+  },
+  "kernels/hip/qwen_flash/hc_mix_epilogue.hpp": {
+    "bytes": 9432,
+    "sha256": "66a0a40fe30739067b50058089497f42aa07ee9a6a548e05bf49b6b163d20335"
+  },
+  "kernels/hip/qwen_flash/hc_mix_parallel.hpp": {
+    "bytes": 1049,
+    "sha256": "b253b5a430f947b1d343d1b98187e4385c88fb2461450e3a568abe2b29dcebfd"
+  },
+  "kernels/hip/qwen_flash/hc_mix_parallel_epilogue.inc": {
+    "bytes": 5233,
+    "sha256": "99b816830d49285a0b0efdaef1fe71b45683644144627419098480392778b46e"
+  },
+  "kernels/hip/qwen_flash/hc_norm.hpp": {
+    "bytes": 1294,
+    "sha256": "bb2dced757e884a4dd2eb9231bc4304ebe6a347f5a6364a3190ba284c97ddf98"
+  },
+  "kernels/hip/qwen_flash/hc_q8_view_parallel.hpp": {
+    "bytes": 1407,
+    "sha256": "556b6ecb25c0592dff7a2aa37e7551ce00efea8bc4e0436f1080d3b52cdd592f"
+  },
+  "kernels/hip/qwen_flash/hc_q8_view_parallel_entry.inc": {
+    "bytes": 1088,
+    "sha256": "5166d83116c1b67cce714a626ca9b15663d7c78990cab968534f6211038a7a77"
+  },
+  "kernels/hip/qwen_flash/q8_layout.hpp": {
+    "bytes": 873,
+    "sha256": "dc92f2595b83f0bbadabb1ad07764e2a3ea9b118bad936e7b0a19b256f64b8c3"
+  },
+  "kernels/hip/qwen_flash/rope.hpp": {
+    "bytes": 1651,
+    "sha256": "9bf385a9db433eca3521082a0ad631521c4e1ef9ed6e1ca87b3ead8d79afc2ee"
+  },
+  "kernels/hip/qwen_flash/scalar.hpp": {
+    "bytes": 2490,
+    "sha256": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51"
+  },
+  "kernels/hip/qwen_flash/ssm_full_tokens_entry.inc": {
+    "bytes": 1345,
+    "sha256": "e7eabc7389a42655eb330f6c993af755574f836b855b591d7b6553c68d32d932"
+  },
+  "kernels/hip/qwen_flash/ssm_lds_layout_kernel.inc": {
+    "bytes": 1299,
+    "sha256": "a0b95be900e7bb4a45a3e22d5214c16869e95da80638306984132080ed32f472"
+  },
+  "kernels/hip/qwen_flash/ssm_q8_address_kernel.inc": {
+    "bytes": 1181,
+    "sha256": "49df8e8c78d5c0a30d37a38314061c2a08ad8eb2fd08686522e5a90e5831d2f2"
+  },
+  "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": {
+    "bytes": 1085,
+    "sha256": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2"
+  },
+  "kernels/hip/qwen_flash/ssm_q8_model_entry.inc": {
+    "bytes": 4513,
+    "sha256": "8bbbd607792ce51eaa72bbdd5bef7df45a17d5bfb50cc663e4a0dfcac0843dad"
+  },
+  "native-control.a": {
+    "bytes": 26269620,
+    "sha256": "d5cb873bd9271ec9bd8686f96ef23639c4489161e0756d02daeac450dd32667d"
+  },
+  "native-matrix.a": {
+    "bytes": 319422,
+    "sha256": "3140daf5e1428157ad8bf824d7406c0ed4c33f0179e3d556651be60788bb65cf"
+  },
+  "src/models/qwen_f16_projection.c": {
+    "bytes": 5970,
+    "sha256": "3d0899c8c7b4fbe43de4c7f119340ddb30ec1a50e30fddfd65e5b019c920a878"
+  },
+  "src/models/qwen_ssm_component.c": {
+    "bytes": 2568,
+    "sha256": "ede3294d9e5da03cfdebef26e07232b5cae78ce01f9d0c0f336864c975c06882"
+  },
+  "tools/qualification/amdgpu_function_isa.py": {
+    "bytes": 4427,
+    "sha256": "0d2654ec694e200b6b83380981cc328088b8e1acc4158670321b4d356694600d"
+  },
+  "tools/qualification/capture-loaded-hip-code.hpp": {
+    "bytes": 6065,
+    "sha256": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd"
+  },
+  "tools/qualification/capture-loaded-main.cpp": {
+    "bytes": 972,
+    "sha256": "ee54d9171128dedf5946964053ba75546a94f81f0ec2cc791689115c007ee08f"
+  },
+  "tools/qualification/hip_codeobjects.py": {
+    "bytes": 5098,
+    "sha256": "2f9a2124bbf21a209e01458024d0f69727d269e9b71a397acf6164b0e99a87e9"
+  },
+  "tools/qualification/kernel-stage-capture.hpp": {
+    "bytes": 4822,
+    "sha256": "bb37fd8f343f2e58505653bd14328e619bff3dc7569ebe00544c305a6c8e3d9a"
+  },
+  "tools/qualification/review-ssm-b-striped.py": {
+    "bytes": 917,
+    "sha256": "6c51c7fee05d2a1f85560cdd7efa44c7e873bc6185b37ed1e509cb7e4c0de469"
+  },
+  "tools/qualification/review-ssm-grid4-fixed.py": {
+    "bytes": 1932,
+    "sha256": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5"
+  },
+  "tools/qualification/review-ssm-register-b.py": {
+    "bytes": 3918,
+    "sha256": "26d023c7f61048699cc49fe92c4347aadf52a4536e67e2621a37484d93bd169f"
+  },
+  "tools/qualification/review-ssm-scale-register.py": {
+    "bytes": 1727,
+    "sha256": "6ccaac6bbe765e36178b1dcbd73c714c13ee8ceaf9de2066bf6afe83ead0e7df"
+  },
+  "tools/qualification/review-ssm-wave16.py": {
+    "bytes": 26731,
+    "sha256": "d163eb2e0b6ce0217c185d87e4c7fede78d668f765c4999903d46bc5a2697a43"
+  },
+  "tools/qualification/ssm-b-lookahead-probe.h": {
+    "bytes": 564,
+    "sha256": "ec6e14a257a7a43c3bf2fdf5d9f1c46085d819e579eaf9400845e07d680d2454"
+  },
+  "tools/qualification/ssm-b-pingpong-probe.h": {
+    "bytes": 486,
+    "sha256": "c58f5afddf1dae349648f2f309ae94cc47de97bbe08c47057827a70e3bbafd34"
+  },
+  "tools/qualification/ssm-b-striped-probe.h": {
+    "bytes": 478,
+    "sha256": "47b91344e2aa93af63c68497a6a14b9c71f63109efd6d825851922cd47c3bf83"
+  },
+  "tools/qualification/ssm-buffer-stages-capture.hpp": {
+    "bytes": 878,
+    "sha256": "8e3f98c9f5bc7cd9f67ba069b277a2652136aad8316096ed1636b01d57b8a209"
+  },
+  "tools/qualification/ssm-buffer-stages-graph.h": {
+    "bytes": 1012,
+    "sha256": "98168c1633b6ca9331ac81c89a96758d96b3a61b070e8bcd4dfdda19ce8c675d"
+  },
+  "tools/qualification/ssm-buffer-stages-probe.h": {
+    "bytes": 1853,
+    "sha256": "1853b56bf5ac3e750dfaff5d1bd2219d6242d7e6b12c4b247b2768e62732a314"
+  },
+  "tools/qualification/ssm-compact-q8-graph.h": {
+    "bytes": 247,
+    "sha256": "17ee7ff0061cf91e40b0eb0bdd698bf3e91f28098b6adeba220bdbf53ea31f02"
+  },
+  "tools/qualification/ssm-compact-q8-probe.h": {
+    "bytes": 634,
+    "sha256": "8a808cdb44b84e01ac25b37708c6d4adf496061df8764e3b8508a4f15c6faafa"
+  },
+  "tools/qualification/ssm-cu-mode-audit.py": {
+    "bytes": 8007,
+    "sha256": "bd6c6792dee137945f687befa2afb18d708d3f2c7e9a2647237c9d99aa9a86f1"
+  },
+  "tools/qualification/ssm-cu-mode-compose.py": {
+    "bytes": 4754,
+    "sha256": "0b12d8972a5854754eee19cf68c1c8b81aa570946a288a6f62a4fef8dcba2b1f"
+  },
+  "tools/qualification/ssm-cu-mode-probe.h": {
+    "bytes": 385,
+    "sha256": "b47dfd205d115eaa37a6ed46696a87571e96e772bc8a9f2df6c416648d2ff7a9"
+  },
+  "tools/qualification/ssm-cu-mode-probe.hip": {
+    "bytes": 623,
+    "sha256": "dd8e3b1c65df8d600bdfda0e12db2af0ef1236cfb4922310551c5cf0e4b03112"
+  },
+  "tools/qualification/ssm-cu-mode-qualification-compose.py": {
+    "bytes": 6218,
+    "sha256": "0d2bafbe951af0fcb565790994ad7e7a478b232e747c30debb9ca7f4b8e13854"
+  },
+  "tools/qualification/ssm-grid4-fixed-compose.py": {
+    "bytes": 2703,
+    "sha256": "73e4b7ec1730ff495036532308a8b74f6da07d4b8c74021ecca63d6ab4c4a115"
+  },
+  "tools/qualification/ssm-grid4-fixed-entry.inc": {
+    "bytes": 1330,
+    "sha256": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74"
+  },
+  "tools/qualification/ssm-grid4-fixed-probe.h": {
+    "bytes": 400,
+    "sha256": "6faaaa579efc461aa5cac42a0dd4511a45533180a29ab73a29906858461d0597"
+  },
+  "tools/qualification/ssm-grid4-fixed-probe.hip": {
+    "bytes": 1500,
+    "sha256": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6"
+  },
+  "tools/qualification/ssm-grid8-map.h": {
+    "bytes": 1118,
+    "sha256": "72a34ee420d1ad2f90f13d4db81562b179e76bdb07b299817161df3603315a08"
+  },
+  "tools/qualification/ssm-grid8-probe.h": {
+    "bytes": 573,
+    "sha256": "96750cf985342901883fab1162889e4f309139676321ed000e49b76f37644174"
+  },
+  "tools/qualification/ssm-input-buffer-offset.h": {
+    "bytes": 1706,
+    "sha256": "f1ba0f0f65ffd6b38e26533890e07eaaf91aaf0ade152ee2f1b483d9aed14652"
+  },
+  "tools/qualification/ssm-input-buffer-probe.h": {
+    "bytes": 1286,
+    "sha256": "759668bf059671130364a8458236613c2b222c75e0ef5257eb1a63bdf5f687c7"
+  },
+  "tools/qualification/ssm-k32-loop-probe.h": {
+    "bytes": 555,
+    "sha256": "7ae8e96127642eeae7e1d16a7ede0cc165aaf9ae8d7a87f47aeebec51db1e019"
+  },
+  "tools/qualification/ssm-lds-colour-probe.h": {
+    "bytes": 425,
+    "sha256": "cefaace26d2827889eabdca7a115180331f1f90198217a27bc33b46cfc8d9f02"
+  },
+  "tools/qualification/ssm-probe-binding.h": {
+    "bytes": 980,
+    "sha256": "311e63d1c8eede88e533bb83bfeebb6cf530583be676bddc5301e4e075a69f98"
+  },
+  "tools/qualification/ssm-probe-graph.h": {
+    "bytes": 6753,
+    "sha256": "19dec2394238390f3d61eb12e3dc1d21f79ba5f295dae63a99a726fdcbfc993d"
+  },
+  "tools/qualification/ssm-q8-address.h": {
+    "bytes": 179,
+    "sha256": "06b4cb2c8b4396fcb17608b4a472165ab567a195e3d8b8ab3302dea79a6a67b0"
+  },
+  "tools/qualification/ssm-q8-native-address-probe.h": {
+    "bytes": 668,
+    "sha256": "7878d44486d89ec13dbfa9f32410f6fc55a5424c986d865698a1db6a0e280320"
+  },
+  "tools/qualification/ssm-q8-tap-cache-probe.h": {
+    "bytes": 1221,
+    "sha256": "59130725ae109a150e81549299077b1d878f4782dcadc56e1e3c6f3170de457b"
+  },
+  "tools/qualification/ssm-q8-tile128-probe.h": {
+    "bytes": 1191,
+    "sha256": "1a6f71d7418ab065dec108dad921560176d66ed1cd10d5181e4c7a51676c2efc"
+  },
+  "tools/qualification/ssm-q8-token-buffer-probe.h": {
+    "bytes": 2978,
+    "sha256": "d5af0a27a60d36943a49a6f292f51bb6fa7c1d7346cc23626be7178d9c4105d6"
+  },
+  "tools/qualification/ssm-register-a-probe.h": {
+    "bytes": 631,
+    "sha256": "afc0712dd64dd225b139bc4d927e794b5c77b61face71ee5a7cd41bea519e170"
+  },
+  "tools/qualification/ssm-register-b-probe.h": {
+    "bytes": 568,
+    "sha256": "df22d59aa6e2acb39d0cf664b91e36e2b16bf2f1ff6151dd8bb89150391ab8f6"
+  },
+  "tools/qualification/ssm-row-serial-probe.h": {
+    "bytes": 1309,
+    "sha256": "36b98c8af41c1a3abd6c53414d95f63017989b478c831887d1426268d0d7d700"
+  },
+  "tools/qualification/ssm-scale-register-probe.h": {
+    "bytes": 885,
+    "sha256": "a637aa8b9849a1cba46a61718b1dea37cd95a602d6c631183ec4d119479b207d"
+  },
+  "tools/qualification/ssm-small-tile-probe.h": {
+    "bytes": 1342,
+    "sha256": "a3cb3344aded57a6a1c71d48f110b494c369220ebf1efcae03467a90ef41c835"
+  },
+  "tools/qualification/ssm-stage-capture.hpp": {
+    "bytes": 793,
+    "sha256": "77dfa129d6f064f96251b2e0ac753dede6afdb06bd8822e3b5ffd23e19e41aaa"
+  },
+  "tools/qualification/ssm-stage-probe.h": {
+    "bytes": 1111,
+    "sha256": "199335dc813ec1e9b53d1246aff721f4f2b52ebc1400d4eaf3bcccb34482a82c"
+  },
+  "tools/qualification/ssm-stage32-address.h": {
+    "bytes": 1580,
+    "sha256": "83c8c6d8f98144cd8fa15d879ee2f90178530ca07a1fac846342bcf9653e0309"
+  },
+  "tools/qualification/ssm-stage32-audit.py": {
+    "bytes": 6051,
+    "sha256": "464b741ef8c60530dd84fdb6f10df7a97da52250726ca81cff87eb9a7fa8e58f"
+  },
+  "tools/qualification/ssm-stage32-compose.py": {
+    "bytes": 3696,
+    "sha256": "dc7b02312a89d97770dd52f91d508e39d07f8de338fbeb1fc739d91de6314d7f"
+  },
+  "tools/qualification/ssm-stage32-probe.h": {
+    "bytes": 410,
+    "sha256": "4c0f05e4d06ec29feef8e0a7a2148d87ef32cad6e136dc7c162ba6af15b57afc"
+  },
+  "tools/qualification/ssm-stage32-probe.hip": {
+    "bytes": 567,
+    "sha256": "391f1e96a6681024270632cd5d77ee8244348c8953d9282b854e65c9fcd8e03f"
+  },
+  "tools/qualification/ssm-stage32-qualification-compose.py": {
+    "bytes": 2408,
+    "sha256": "b3a234e9a4e074beb2ed0a176735468751ebe233013742da604e1b632ed2ea67"
+  },
+  "tools/qualification/ssm-token-reuse-probe.h": {
+    "bytes": 1447,
+    "sha256": "a9dd66f4d7b994e07b36139ec2cc1b80bf263da47f1f7959fd8befabe2e913dd"
+  },
+  "tools/qualification/ssm-wave-partition-probe.h": {
+    "bytes": 656,
+    "sha256": "97445bea1651afbc4a526b14cef612001cd48962ea5c46a63003583d2e1b2de0"
+  },
+  "tools/qualification/ssm-wave16-gpu.cpp": {
+    "bytes": 62812,
+    "sha256": "4508c9fb9e7d0ddedefede5e9a15c804dd3e18b926ffe52e0c5e0eef6e9d46fb"
+  },
+  "tools/qualification/ssm_cu_mode/CMakeLists.txt": {
+    "bytes": 2677,
+    "sha256": "ab989d193c68194260f53b919474eafeee2a0fd855ffd15547245a32d787d413"
+  },
+  "tools/qualification/ssm_cu_mode/native-ABI-fixture.json": {
+    "bytes": 6272,
+    "sha256": "fb4422829fa9964a6977b838dd5495e3f449cea6b4739d68aa40e472b308d6dd"
+  },
+  "tools/qualification/ssm_cu_mode_component/CMakeLists.txt": {
+    "bytes": 3356,
+    "sha256": "11f645f09731630d0a18b13ed81f4f5bf67cd1cb0680c6ce0c0fe1b5ecdcd786"
+  },
+  "tools/qualification/ssm_cu_mode_component/symbols.h.in": {
+    "bytes": 367,
+    "sha256": "a4af1bac3e6c78d44eb9c23873e7ab8ffccb0beae88850715263215757beca5d"
+  },
+  "tools/qualification/ssm_stage32/CMakeLists.txt": {
+    "bytes": 3530,
+    "sha256": "f22214e7737effb7ddc8a13e411f07a2d82496f39ef55d36a3e3c4720ac0de2d"
+  },
+  "tools/qualification/ssm_stage32_component/CMakeLists.txt": {
+    "bytes": 3358,
+    "sha256": "f82386b43f7081f236c9a6e495e462a3806cb275bcaa7dcef2304044eff55529"
+  },
+  "tools/qualification/ssm_stage32_component/symbols.h.in": {
+    "bytes": 367,
+    "sha256": "a4af1bac3e6c78d44eb9c23873e7ab8ffccb0beae88850715263215757beca5d"
+  },
+  "tools/qualification/test-ssm-b-striped-review.py": {
+    "bytes": 5463,
+    "sha256": "f6b7b6f39d33a5a96e910e80f8fc50f52a70b3c6cce323a6c56588360f5e905c"
+  },
+  "tools/qualification/test-ssm-cu-mode-audit.py": {
+    "bytes": 5441,
+    "sha256": "e560f3be3bfa0cbb34d6a52d846a6f05820d6cd77670f437a6023a755362d98d"
+  },
+  "tools/qualification/test-ssm-cu-mode-compose.py": {
+    "bytes": 1862,
+    "sha256": "b9ea4f714e19465b031aacfe6dcf15ffe9ee21dd4da3c4dbcea064b2f4d828cd"
+  },
+  "tools/qualification/test-ssm-cu-mode-qualification.py": {
+    "bytes": 11636,
+    "sha256": "d68f2262c53c3e21d4f0465209b05adc490af81340c087c34a7eca646e7887fe"
+  },
+  "tools/qualification/test-ssm-grid4-fixed-entry.cpp": {
+    "bytes": 5239,
+    "sha256": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3"
+  },
+  "tools/qualification/test-ssm-grid4-fixed-review.py": {
+    "bytes": 9471,
+    "sha256": "a24820721260d89ae492c61e5a600c01f5714a05d063caf3f88e752223ece417"
+  },
+  "tools/qualification/test-ssm-register-b-review.py": {
+    "bytes": 3990,
+    "sha256": "347d9ddd5ceb054d68abaf677411fc2810b6da8bd4ac4be3c4cc4122ea8e07b5"
+  },
+  "tools/qualification/test-ssm-reviewer-dispatch.py": {
+    "bytes": 23873,
+    "sha256": "f1d4bf01a470d28cf28466da771c21b927ca38efee73930a8740bb0f7c3f1255"
+  },
+  "tools/qualification/test-ssm-scale-register-review.py": {
+    "bytes": 5481,
+    "sha256": "588c0ece2b57fddce95f860f57e0b681c9d029ee7be59776eae07896c39f517b"
+  },
+  "tools/qualification/test-ssm-stage32-address.c": {
+    "bytes": 2465,
+    "sha256": "e07b97d95cfe952bd4ea557b281384910ce452dd2cdc559816cc84aec2a47f2e"
+  },
+  "tools/qualification/test-ssm-stage32-audit.py": {
+    "bytes": 5602,
+    "sha256": "85035e0a42518151cf63e54f2a0171b26954643562ef482a5c0fd62efbe85669"
+  },
+  "tools/qualification/test-ssm-stage32-compose.py": {
+    "bytes": 1944,
+    "sha256": "d6965ce535c9cc73f7b072b6822f812956d589bf47f0ed73c63aef90a662ebe5"
+  },
+  "tools/qualification/test-ssm-stage32-qualification.py": {
+    "bytes": 11705,
+    "sha256": "31d78911458aefdebc986aa9111f1c5f34a588649b6dab8621f37113ff6fa8ec"
+  }
+}

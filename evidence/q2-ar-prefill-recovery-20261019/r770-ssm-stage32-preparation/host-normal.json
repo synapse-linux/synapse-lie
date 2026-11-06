@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "actual_test_mode": "normal",
+  "actual_programs_run": 2,
+  "C17_and_CXX20": true,
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "GPU_numerics_qualified": false,
+  "commands": [
+    {
+      "name": "compose",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-stage32-compose.py",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "test-ssm-stage32-compose.py",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-compose.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "test-ssm-stage32-audit.py",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-audit.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "test-ssm-stage32-qualification.py",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-qualification.py"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-address-normal",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-address.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/address-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "run-address-normal",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/address-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-qwen_f16_projection-normal",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_f16_projection.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/qwen_f16_projection-normal.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-qwen_ssm_component-normal",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_ssm_component.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/qwen_ssm_component-normal.o"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-entry-normal",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++20",
+        "-O2",
+        "-UNDEBUG",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/test-entry.cpp",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/qwen_f16_projection-normal.o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/qwen_ssm_component-normal.o",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/entry-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "run-entry-normal",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/ssm-stage32-host-r770/entry-normal"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/ssm-stage32-address.h": "83c8c6d8f98144cd8fa15d879ee2f90178530ca07a1fac846342bcf9653e0309",
+    "tools/qualification/ssm-stage32-compose.py": "dc7b02312a89d97770dd52f91d508e39d07f8de338fbeb1fc739d91de6314d7f",
+    "tools/qualification/ssm-stage32-probe.h": "4c0f05e4d06ec29feef8e0a7a2148d87ef32cad6e136dc7c162ba6af15b57afc",
+    "tools/qualification/ssm-stage32-probe.hip": "391f1e96a6681024270632cd5d77ee8244348c8953d9282b854e65c9fcd8e03f",
+    "tools/qualification/ssm-stage32-qualification-compose.py": "b3a234e9a4e074beb2ed0a176735468751ebe233013742da604e1b632ed2ea67",
+    "tools/qualification/ssm-stage32-audit.py": "464b741ef8c60530dd84fdb6f10df7a97da52250726ca81cff87eb9a7fa8e58f",
+    "tools/qualification/test-ssm-stage32-address.c": "e07b97d95cfe952bd4ea557b281384910ce452dd2cdc559816cc84aec2a47f2e",
+    "tools/qualification/test-ssm-stage32-compose.py": "d6965ce535c9cc73f7b072b6822f812956d589bf47f0ed73c63aef90a662ebe5",
+    "tools/qualification/test-ssm-stage32-audit.py": "85035e0a42518151cf63e54f2a0171b26954643562ef482a5c0fd62efbe85669",
+    "tools/qualification/test-ssm-stage32-qualification.py": "31d78911458aefdebc986aa9111f1c5f34a588649b6dab8621f37113ff6fa8ec"
+  }
+}

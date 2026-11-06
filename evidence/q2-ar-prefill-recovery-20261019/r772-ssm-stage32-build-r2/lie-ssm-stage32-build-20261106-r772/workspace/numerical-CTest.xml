@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="6"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-06T01:18:29"
+	>
+	<testcase name="ssm-stage32-entry-normal" classname="ssm-stage32-entry-normal" time="0.00227162" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"checked_entries":1,"valid_shape_alignment_arms":8,"pre_enqueue_refusals":456,"sticky_failure_checks":16,"explicit_kernel_arguments":12,"kernarg_bytes":160}
+</system-out>
+	</testcase>
+	<testcase name="ssm-stage32-entry-sanitized" classname="ssm-stage32-entry-sanitized" time="0.00699106" status="run">
+		<properties/>
+		<system-out>{"GPU_used":false,"checked_entries":1,"valid_shape_alignment_arms":8,"pre_enqueue_refusals":456,"sticky_failure_checks":16,"explicit_kernel_arguments":12,"kernarg_bytes":160}
+</system-out>
+	</testcase>
+	<testcase name="ssm-stage32-address-normal" classname="ssm-stage32-address-normal" time="0.00186198" status="run">
+		<properties/>
+		<system-out>{"passed":true,"Q8_blocks":1310720,"invalid_coordinates":11,"ordered_K16_updates":160,"B_producers":128,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="ssm-stage32-address-sanitized" classname="ssm-stage32-address-sanitized" time="0.00988855" status="run">
+		<properties/>
+		<system-out>{"passed":true,"Q8_blocks":1310720,"invalid_coordinates":11,"ordered_K16_updates":160,"B_producers":128,"GPU_used":false}
+</system-out>
+	</testcase>
+	<testcase name="ssm-stage32-composition" classname="ssm-stage32-composition" time="0.028675" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "refused_source_controls": 14, "exact_reverse_projection": true, "unchanged_output_tile": true, "GPU_used": false}
+</system-out>
+	</testcase>
+	<testcase name="ssm-stage32-audit-controls" classname="ssm-stage32-audit-controls" time="0.0415693" status="run">
+		<properties/>
+		<system-out>....
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,3 +1,28 @@
+## 2026-11-06 — Latest SSM experiment now has actual GPU tests, R770–R773
+
+A distinct P01 experiment keeps the current native SSM output tile and original
+Q8_0/F16/F32 arithmetic,changing only two K32 blocks per stage to one. R770
+exhaustive source coordinates,actual C17/C++20 programs,normal and
+ASan/UBSan/LSan pass. R771 HIP and6/6CTests pass,but the frozen static audit
+fails: the compiler peeled the final candidate panel,so the whole-function
+WMMA assumption was wrong. Preserve the failed status and201verified artifacts.
+R772 checks complete function bytes,loop/backedge/exit/peeled panel,full ABI and
+linked images;8/8actualCTests and274hashes/external retirement pass. The actual
+candidate function is byte-exact to R771;no numerical oracle is relaxed.
+
+R773 GPU workload/review exit0:22full-array pairs,44FP64 witnesses,three
+changed-input graphs,48timed full arrays,loaded module binding,31/31hashes,
+exact saved CPU replay and two external retirement scans pass. Six native tail
+controls are not private qualification;the private candidate remains2048-row.
+Latency4.572073300to5.503149139ms/call(+20.364412%),all6measured pairs and both
+orders lose. PrivateOFF;no unchanged model retry. Less LDS and more VGPR are
+static facts,not proof of occupancy or the hardware cause of this regression.
+
+No owned GPU work remains. NormalR757 stays selected;R758 is the latest actual
+original-model full2K..256K corpus-walk PP/TG. MTP remains paused. Existing
+P01/P05/E/F and2300PP/37AR stay open.
+[All tests and timing pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-STAGE32-COMPONENT-R773.md).
+
 ## 2026-11-06 — Latest HC experiment has executed GPU tests and timings, R769
 
 The new original-F32 coefficient-addressing candidate is fully tested rather

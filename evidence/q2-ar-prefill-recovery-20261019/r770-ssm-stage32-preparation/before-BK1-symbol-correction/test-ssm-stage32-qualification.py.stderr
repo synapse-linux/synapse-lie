@@ -1,0 +1,16 @@
+...F
+======================================================================
+FAIL: test_two_distinct_complete_loaded_images_and_changed_inputs (__main__.CuQualification.test_two_distinct_complete_loaded_images_and_changed_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-stage32-qualification.py", line 187, in test_two_distinct_complete_loaded_images_and_changed_inputs
+    result = self.review.check(root, want)
+  File "/tmp/tmpiwnbblef/review-ssm-stage32.py", line 25, in check
+    assert 'DenseF16SsmStage32KernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1E' in symbols['candidate']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.041s
+
+FAILED (failures=1)

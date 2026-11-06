@@ -3,6 +3,13 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[Latest SSM candidate R773 is now GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-STAGE32-COMPONENT-R773.md):
+8/8 CTests;22 full GPU array pairs,44 FP64 witnesses,three changed graphs,
+31 verified hashes,exact saved CPU replay and two retirement scans pass.
+Complete operator latency worsens20.364412% (4.572073to5.503149ms),all6pairs
+lose. PrivateOFF;normalR757 selected,MTPpaused,no unchanged model rerun.
+R771 checker failure is preserved;R772 audits the actual peeled final panel.
+
 [Latest HC experiment R769 is GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-NEXT-WEIGHTS-COMPONENT-R769.md):
 10/10 CTests, 96 complete GPU output pairs,737,856 FP64 witness values,guards,
 changed-input graphs,loaded images,30 hashes and saved CPU replay pass.

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-stage32-compose.py", line 68, in <module>
+    files, proof = compose(*isolation.inputs())
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-stage32-compose.py", line 48, in compose
+    if name == 'ssm-cu-mode-body.inc': text = change_body(text.encode()).decode()
+                                              ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-stage32-compose.py", line 28, in change_body
+    raise ValueError('Canonical stage32 anchor changed: ' + old)
+ValueError: Canonical stage32 anchor changed: BN==128 && BK==2 && WM==8 && WN==1 && kRowGroup==1

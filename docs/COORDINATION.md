@@ -17689,3 +17689,30 @@ lie-hc-next-weights-qualifier-build-20261106-r768: workload/review result PASS. 
 R769 plan `4f0eaac163e29eadaf525ab7c8abbb8dc993274153bd1f4dd7d2707cd356c623`: one bounded complete HC synthetic GPU fixture, frozen review and driver exit0;96 exact output pairs/737856FP64 witness values/three changed graphs/32timed arrays/actual loaded pair images pass. All30 hashes and unchanged saved-array CPU replay pass. Strong `a46c2a164b19ddecd90ed15f1d3ce8211669165c801cacbe577efc2922aa1443`; release `56e92b79bc8cb687480541cf4f0ccb43aee040fee2d87c5ecee54c8e4e509f8a` at `2026-11-05T23:41:31.879760+00:00`. Two external scans verify owned PID/start/groups absent,KFD empty,boot/model metadata unchanged and registry receipt links exact. Scans precede CPU replay;no later live scan claimed. CPU/GPU peaks77.500/38.000C under CPU100C.
 
 Original F32 coefficient values and arithmetic source are preserved. Operator latency+0.886492%,all6measured pairs slower;privateOFF,no unchanged model rerun. Owner-waived leases=[]/ports=[] remain;no waived check claimed. No owned GPU work,model hash/conversion,installation,tuning,cleanup,deployment,merge or future grant. NormalR757 remains selected and MTPoptimization paused.
+
+## 2026-11-06 — R771/R772 SSM masked build and R773 complete GPU fixture closed
+
+R771plan`d7b98acfeca0c5137c2ad5deee4f3eec797717ecd62ff12445a1061aa88dd7ac`
+failed its frozen static-loop count after HIP and6/6CTests. All201artifact hashes
+and external retirement pass;the failed build remains failed. Strong
+`d80ef10a59448e90a0cb1cfd004a7631ed0f5811bc98def68dc642fa1512e39e`;
+release`b2bffec1bdee9f9792aaca135dc4331dbbe196c3b45e86f5248934e34a6acab3`.
+
+R772plan`b6d1b67559f204f77e2d74eb2b56d1911c508aad4efd440db7998fc1874bd767`
+corrects only CPU static-audit expectations/controls;one HIP compile,8/8CTests,
+full ABI/ISA/native/linked images and274hashes/retirement pass. Strong
+`c83790cde130e93719ac0c49f9de751cea93e2a362c4515422f3edaf40777c30`;
+release`938f58134a286bce162148b77c3f2cd934903a4600a1abd28cee523374549472`.
+
+R773plan`2af6944afe7ac01638f7146b3ad8a6f6d4aa968e66d72cb223c01af520be871f`:
+one bounded synthetic SSM GPU fixture,workload/review/driver/collector/replay0;
+22full pairs/44FP64/three changed graphs/48timed arrays/31hashes pass. Strong
+`900e389b1807c72f7a585bb5d486529496601af6d2ee7720c6846fc7ca9a7b20`;release
+`3702146a74b2bd363071809eb1ab9787ee092313d813b9497d4a34274ba3de0f` at`2026-11-06T00:21:44.868341+00:00`.
+Two external scans verify owned PID/start/groups absent,KFDempty,boot/model
+metadata and registry/receipt links exact. CPU100C and bounded900sfixture/
+2400swhole scope. Owner-waived leases=[]/ports=[];no waived-lock/port action
+claimed. External scans precede saved CPU replay;no later live scan implied.
+Operator latency+20.364412%,all6pairs slower;privateOFF,no unchanged modelrun.
+No ownedGPUwork,modelpayloadhash/conversion,install,tuning,foreigncleanup,
+deployment,merge or futuregrant. NormalR757 selected,MTPpaused.

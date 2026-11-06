@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — Latest SSM candidate now GPU-tested: R773
+
+| Experiment | Tests actually executed | Measured result | Decision |
+|---|---|---|---|
+| SSM K32 stage R770–R773 | Normal/sanitized C17/C++20;8/8 CTests/HIP/full ISA/ABI;22 full GPU array pairs,44 FP64 witnesses,three changed graphs,48 timed arrays;31 hashes/exact saved CPU replay/two scans | 4.572073300 to5.503149139 ms/call,latency+20.364412%;all6pairs slower | Private OFF |
+| HC F32 coefficient addressing R769 | 10/10 CTests;96 full GPU pairs,737856 FP64 values,three graphs;30 hashes/replay/retirement | 1.702920576 to1.718016823 ms/call,+0.886492%latency | Private OFF |
+| HC unroll4 R764 | 10 CTests;120 full GPU pairs,216 FP64 witnesses,three graphs;33 hashes/replay/retirement | 0.718534867 to0.727771859 ms/call,+1.285531%latency | Private OFF |
+| Normal Q8 CU delivery R758 | Actual original-Q2 corpus-walk2K..256K,C1 AR PP2048/chunk2048/TG128,full ABBA/review/148 hashes/replay/retirement | Aggregate AR+0.204746%;PPguard+0.020592%with opposite order signs | Normal R757 selected;R718 control retained |
+
+These are executed tests. The first three rows measure complete operators in
+milliseconds;they supply no new model tok/s. Since each candidate is slower,
+no unchanged full-model rerun or default change follows. MTP stays paused.
+
+[All SSM correctness checks and every timing pair](SSM-STAGE32-COMPONENT-R773.md),
+[SSM timing CSV](SSM-STAGE32-COMPONENT-R773.csv).
+R771's failed whole-function count assumption is preserved;R772 checks the
+actual repeated loop plus peeled final panel and passes all eight CTests.
+The numerical function is unchanged between those attempts.
+
+Latest actual model throughput remains [R758,all128contexts](Q8-CU-NORMAL-MODEL256K-R758.md):
+
+| Context | PP tok/s | AR tok/s |
+|---|---:|---:|
+| 2K |1710.443|27.80659|
+| 8K |1571.764|27.80374|
+| 128K |1386.654|26.65322|
+| 256K |1286.687|25.45300|
+
 ## 2026-11-06 — Latest HC experiment actually tested on GPU: R769
 
 | Experiment | Executed checks | Actual measurement | Decision |

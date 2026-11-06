@@ -1,0 +1,8 @@
+{
+  "future_grant": false,
+  "lease_policy": "owner-waived-five-fds",
+  "passed": false,
+  "plan_sha256": "d7b98acfeca0c5137c2ad5deee4f3eec797717ecd62ff12445a1061aa88dd7ac",
+  "released_at": "2026-11-06T00:09:34.698536+00:00",
+  "strong_closure_sha256": "d80ef10a59448e90a0cb1cfd004a7631ed0f5811bc98def68dc642fa1512e39e"
+}

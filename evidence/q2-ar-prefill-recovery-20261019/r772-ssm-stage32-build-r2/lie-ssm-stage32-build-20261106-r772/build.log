@@ -1,0 +1,1 @@
+{"actual_exit_code": 0, "timed_out": false, "argv": ["/usr/bin/python3", "-B", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-stage32-build-20261106-r772/workspace/build-ssm.py"], "GPU_masked": true, "model_inference": false, "future_grant": false}
