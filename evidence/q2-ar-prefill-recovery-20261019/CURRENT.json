@@ -3306,7 +3306,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "After the existing original Mini completes and strongly retires, freeze a bounded generic-Q8 HIP build/operator scope using the recovered native command and pinned custody file. Require actual generated compiler-command guard/Ninja dependency, native-source/image/ABI/ISA verification, complete arrays/graphs/loaded images and matched operator timing before considering model qualification. Keep Mini unchanged; retain original task receipts and semantic repetition. A separate matched AR/MTP/cache exact-request diagnostic is still needed; no normal selection from CPU evidence.",
+  "next_action": "Prepare the bounded generic-Q8 build/component input composition and remaining image/ABI/link review against the recovered R797 native control; use the R798 metadata-safe wrapper. No remote stage/build or GPU overlap while original Mini owns .157. Preserve remaining original task outcomes and strong/release/keeper closure; only then freeze a fresh actual HIP/build/operator scope, with generated-command/Ninja checks and complete arrays/graphs/loaded-image/timing review. Model promotion and matched AR/MTP/cache exact-request diagnosis remain open.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3766,7 +3766,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R797 recovers original native Q8 compiler command and matches private requested16defines/12options; normal/sanitized hash audits,15metadata/28candidate-command controls pass. Actual configured-command/Ninja/HIP/device gates remain open. R792original Mini now has1/19terminal receipt:break-filter-js-from-html reward0/AgentTimeout10800s,total10871.345589s,311agent turns/178identical consecutive turns. Same keeper/server live10:00:19UTC;original runner02fix-ocaml-gc active,not a restart. No kernel/model/default change from preparation.",
+  "current_work": "R798 fixes the common qualification wrapper attempting image capture after --build-info with inherited capture inputs. Original typed-mock reproduction exits-6; four actual C++20 default/failed-capture normal/sanitized host builds/runs pass, original metadata exit0/9 and workload failure codes preserved, no real HSA/HIP library/fatbin. No numerical/model/default change. R792Mini alone owns .157: same keeper/server/runner02live10:26:32UTC,1/19terminal receipt (first task reward0/timeout),fix-ocaml-gc active.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -15094,7 +15094,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T10:00:19.790521+00:00",
+    "observed_at": "2026-11-06T10:26:32.261592+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -15107,7 +15107,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T100019813182Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T102632283327Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -23236,7 +23236,7 @@
       "group": 292957,
       "start_ticks": 134940212
     },
-    "observed_at": "2026-11-06T10:00:19.790521+00:00",
+    "observed_at": "2026-11-06T10:26:32.261592+00:00",
     "thinking": false,
     "MTP": true,
     "cache_ram": "auto",
@@ -23249,7 +23249,7 @@
     "quality_assessed": false,
     "final_release_pending": true,
     "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T100019813182Z.json",
+    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/status-20261106T102632283327Z.json",
     "live_anomalies": {
       "read_only": true,
       "semantic_snapshot": {
@@ -39008,6 +39008,24 @@
     "actual_HIP_compile": false,
     "actual_GPU_execution": false,
     "normal_model_selector_changed": false,
+    "future_grant": false
+  },
+  "r798_capture_metadata_preflight": {
+    "state": "OLD_WRAPPER_DEFECT_REPRODUCED_HOST_FIX_QUALIFIED",
+    "directory": "evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight",
+    "qualification": "evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/qualification.json",
+    "original_client_actual_exit": -6,
+    "actual_Cpp20_host_compiles": 4,
+    "actual_host_executions": 4,
+    "ASan_UBSan_LSan": true,
+    "metadata_calls_original_main_once": true,
+    "metadata_mock_loader_queries": 0,
+    "workload_capture_and_failure_codes_preserved": true,
+    "actual_CTest_executed": false,
+    "real_HIP_or_HSA_runtime_linked": false,
+    "real_HIP_component_verified": false,
+    "new_GPU_scope": false,
+    "model_selector_changed": false,
     "future_grant": false
   }
 }

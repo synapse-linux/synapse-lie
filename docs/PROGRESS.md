@@ -38940,3 +38940,21 @@ Same keeper292953/start134940193 and server292958/start134940212live at
 10:00:19UTC;original runner02PID439681/start136030672runs fix-ocaml-gc.
 1/19receipts,0passes,1exception;no retry/restart or full-suite closure/release.
 [First-task evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md).
+
+## 2026-11-06 — R798 metadata-only capture wrapper corrected and host-tested
+
+The common loaded-image wrapper previously queried capture after successful
+--build-info when valid capture inputs were inherited. Actual wrapper+typed
+mock-loader reproduction exits-6;original sources/log/exit stay. New guard
+calls original main exactly once,returns its0/9metadata exit and performs no
+loader query or capture writes. Original workload image checks/failure exits
+remain. Four actual C++20host compile/link/run cases pass:default/failed-capture
+and normal/ASan/UBSan/LSan. Existing role/guard/file/lifetime controls reused;
+no second collector or numerical body. ELF audit:no HIP/HSA library or fatbin.
+Final CPUpeak84.25C<98C;SDK headers unchanged;no real GPU/model call. Four
+standalone focused CTests defined,not executed locally (CMake/CTest absent).
+
+Original Mini R792unchanged:keeper/server/runner02live10:26:32UTC,fix-ocaml-gc
+active,1/19receipts(first reward0/timeout). This qualification-only fix does
+not resolve or attribute Mini repetition. No GPU scope/default/performance gain.
+[Exact reproduction and verification](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md).

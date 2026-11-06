@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R798 metadata wrapper host regression fixed
+
+Actual original wrapper plus typed mock loader reproduces a metadata-only
+capture attempt with inherited valid inputs:old-client exit-6is preserved.
+The shared wrapper now calls real main once and returns its metadata result
+without capture. Four actual C++20compile/link/execution cases pass across
+default/failed-capture policies and normal/ASan/UBSan/LSan modes. Existing
+image-role/file/lifetime/workload-exit checks stay active. ELF inspection
+finds no real HSA/HIP libraries or HIPfatbin;these are host mock tests,not
+device/module/numerical qualification. Final CPUpeak84.25C<98C. Four focused
+CTests are defined;local CMake/CTest absent,not claimed executed.
+
+No kernel,selected model,benchmark prompt/harness or live binary changes.
+Mini R792still has1/19terminal receipt (first task reward0/timeout) and the
+same live keeper/server/runner02fix-ocaml-gc at10:26:32UTC.
+[Reproduction,fix and remaining scope](CAPTURE-METADATA-PREFLIGHT-R798.md).
+
 ## 2026-11-06 — R797 original native compiler command recovered
 
 The original R372vector object equals the selected R757archive member exactly.

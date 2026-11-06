@@ -8,10 +8,12 @@ static std::array<std::vector<unsigned char>,3> images;
 static unsigned objects=2;
 static unsigned mode=0;
 static unsigned main_calls=0;
+static unsigned extension_queries=0;
 static int main_result=0;
 extern "C" int __wrap_main(int,char**);
 extern "C" int __real_main(int argc,char** argv) {
- assert(argc==1 && argv && argv[0] && std::strcmp(argv[0],"owned-fixture")==0);
+ assert(argv && argv[0] && std::strcmp(argv[0],"owned-fixture")==0);
+ assert(argc==1 || (argc==2 && argv[1] && std::strcmp(argv[1],"--build-info")==0));
  ++main_calls;return main_result;
 }
 #ifdef LIE_QUALIFY_INDEXER_CARRY_WRAPPER
@@ -42,6 +44,7 @@ extern "C" hsa_status_t hsa_ven_amd_loader_iterate_executables(
     hsa_status_t(*callback)(hsa_executable_t,void*),void*data){return callback(hsa_executable_t{1},data);}
 extern "C" hsa_status_t hsa_system_get_major_extension_table(
     uint16_t extension,uint16_t major,size_t size,void* table){
+ ++extension_queries;
  assert(extension==HSA_EXTENSION_AMD_LOADER&&major==1&&size==sizeof(hsa_ven_amd_loader_1_03_pfn_t));
  auto&api=*static_cast<hsa_ven_amd_loader_1_03_pfn_t*>(table);api={};
  api.hsa_ven_amd_loader_loaded_code_object_get_info=hsa_ven_amd_loader_loaded_code_object_get_info;
@@ -53,6 +56,7 @@ template<class F>static void reject(F fn){bool failed=false;try{fn();}catch(cons
 int main(){
  char pattern[]="/tmp/lie-loaded-image-test-XXXXXX";const char*tmp=mkdtemp(pattern);assert(tmp);
  const std::filesystem::path root(tmp);
+ std::fprintf(stderr,"Owned host fixture directory: %s\n",tmp);
  for(unsigned i=0;i<3;++i){images[i].assign(80,0);std::memcpy(images[i].data(),"\x7f" "ELF",4);images[i][30]=static_cast<unsigned char>(i+1);}
  auto prepare=[&](const char*name,unsigned targets=2){auto p=root/name;assert(std::filesystem::create_directory(p));for(unsigned i=0;i<targets;++i)lie::qualify::save_code(p/("expected-"+std::string(lie::qualify::image_roles[i])+".hsaco"),images[i].data(),64);return p;};
  auto good=prepare("good");lie::qualify::capture_loaded_images(good);
@@ -91,7 +95,13 @@ int main(){
  assert(setenv("LIE_DIAG_INDEXER_FLOAT_CARRY","1",1)==0);
 #endif
  main_result=7;assert(__wrap_main(1,argv)==7 && main_calls==2);
+#if defined(LIE_CAPTURE_FAILED_QUALIFICATION)
+ assert(std::filesystem::exists(capture/"loaded-codeobjects.json"));
+ capture=prepare("wrapped-after-failure");
+ assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",capture.c_str(),1)==0);
+#else
  assert(!std::filesystem::exists(capture/"loaded-codeobjects.json"));
+#endif
  main_result=0;assert(__wrap_main(1,argv)==0 && main_calls==3);
  assert(lie::qualify::code_input(capture/"loaded-parent-storage.hsaco")==images[0]);
  assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",(root/"absent").c_str(),1)==0);
@@ -145,6 +155,21 @@ int main(){
  std::filesystem::remove(same/"expected-candidate.hsaco");
  lie::qualify::save_code(same/"expected-candidate.hsaco",images[0].data(),64);
  lie::qualify::capture_loaded_images(same);
+#if !defined(LIE_QUALIFY_INDEXER_CARRY_WRAPPER)
+ // Metadata must call the original main once and must never query the loader
+ // or save images, even with valid capture inputs and failed-capture enabled.
+ auto metadata=prepare("metadata");
+ assert(setenv("LIE_DIAG_CODEOBJECT_DIRECTORY",metadata.c_str(),1)==0);
+ const unsigned calls_before=main_calls,queries_before=extension_queries;
+ char info[]="--build-info";char* info_argv[]={marker,info,nullptr};
+ main_result=0;assert(__wrap_main(2,info_argv)==0 && main_calls==calls_before+1);
+ main_result=9;assert(__wrap_main(2,info_argv)==9 && main_calls==calls_before+2);
+ assert(extension_queries==queries_before);
+ assert(!std::filesystem::exists(metadata/"loaded-codeobjects.json"));
+ assert(!std::filesystem::exists(metadata/"loaded-parent-storage.hsaco"));
+ assert(!std::filesystem::exists(metadata/"loaded-candidate-storage.hsaco"));
+ unsetenv("LIE_DIAG_CODEOBJECT_DIRECTORY");
+#endif
  std::filesystem::remove_all(root);
  std::puts("Mock loader: exact native-only/two/three-image roles, 11 negative controls, wrapper lifecycle checked; no GPU execution");return 0;
 }

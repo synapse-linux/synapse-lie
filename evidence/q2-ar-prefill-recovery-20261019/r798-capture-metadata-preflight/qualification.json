@@ -1,0 +1,49 @@
+{
+  "schema": "synapse-lie.capture-metadata-host-qualification.v1",
+  "passed": true,
+  "source_sha256": {
+    "tools/qualification/capture-loaded-main.cpp": "bf740438330e6838e055a670c5331fa7f634af946b4c039bbe1a3d70368b5c6a",
+    "tools/qualification/capture-loaded-hip-code.hpp": "293316842df9eee7871edf38e6ab5c8a75acff9f1b276de7eb20d8ff3f828efd",
+    "tools/qualification/test-loaded-hip-code.cpp": "166524bfc14a8b2e9fde0829a3290374b9c602b6d25bbd5726d716cda7bd8870",
+    "tools/qualification/loaded_image_host/CMakeLists.txt": "d8102b1a184102c1a049a11d142dda111cefd93941f8c6c23beb929df26bd14e"
+  },
+  "original_wrapper_source_sha256": "ee54d9171128dedf5946964053ba75546a94f81f0ec2cc791689115c007ee08f",
+  "actual_original_client_exit_code": -6,
+  "original_wrapper_defect_reproduced": true,
+  "actual_Cpp20_host_compile_commands": 4,
+  "actual_host_fixture_commands": 4,
+  "capture_policies": [
+    "default",
+    "capture_failed_qualification"
+  ],
+  "modes": [
+    "normal",
+    "ASan_UBSan_LSan"
+  ],
+  "actual_metadata_exit_cases_per_mode": [
+    0,
+    9
+  ],
+  "metadata_original_main_called_once": true,
+  "metadata_mock_loader_queries": 0,
+  "metadata_capture_artifacts_created": false,
+  "original_workload_capture_and_exit_semantics_preserved": true,
+  "real_HIP_or_HSA_library_linked": false,
+  "real_HSA_loader_executed": false,
+  "actual_GPU_execution": false,
+  "actual_CTest_registered": 4,
+  "actual_CTest_executed": false,
+  "actual_HIP_device_compile": false,
+  "real_component_link": false,
+  "model_inference": false,
+  "normal_model_selector_changed": false,
+  "max_retained_final_CPU_C": 84.25,
+  "future_grant": false,
+  "SDK_header_manifest_sha256": "e41ff3dfde74e30ffc55c88c037d300a30145091dadce9667ae3bdcc956faeec",
+  "evidence_sha256": {
+    "actual-final-host-checks.json": "5524ec4692dc71021cd9d9e5c5a6f783e2240c35a2c0e2948ce09c68fd2cd883",
+    "host-only-link-audit.json": "71293ed78921f62483378c1955ebb3025511abf4628a0ad558c0527c9bd6bf96",
+    "old-wrapper-reproduction.json": "d822d770c809874c450eca0ebfc031d23698ee982dcf23384109605861e19343",
+    "final-host-checks/result.json": "844347a582d5a425c971b8dab47c4b5ff3c97d199d34f22fa8d3bfa9a66acb44"
+  }
+}

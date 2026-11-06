@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "LD_PRELOAD_present": false,
+  "cases": [
+    {
+      "case": "default-normal",
+      "binary_sha256": "fea23f5efe52e3fe6bfc25038b955f4cb4ae2c9bd2c274a52c811ad029c3419f",
+      "dynamic_exit": 0,
+      "sections_exit": 0,
+      "symbols_exit": 0,
+      "needed": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "hip_fatbin_present": false,
+      "mock_HSA_extension_symbol_defined": true,
+      "real_HIP_or_HSA_library_linked": false
+    },
+    {
+      "case": "default-sanitized",
+      "binary_sha256": "5613068620fc23e5d436a62e0b152c6d5a7c0124b5d551b4f6ba02ecbc7aec83",
+      "dynamic_exit": 0,
+      "sections_exit": 0,
+      "symbols_exit": 0,
+      "needed": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "hip_fatbin_present": false,
+      "mock_HSA_extension_symbol_defined": true,
+      "real_HIP_or_HSA_library_linked": false
+    },
+    {
+      "case": "failed-normal",
+      "binary_sha256": "ef4c8de657b76ee126ff99387384f40247b7c9e4ad0bdf799531b6b6b591331f",
+      "dynamic_exit": 0,
+      "sections_exit": 0,
+      "symbols_exit": 0,
+      "needed": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "hip_fatbin_present": false,
+      "mock_HSA_extension_symbol_defined": true,
+      "real_HIP_or_HSA_library_linked": false
+    },
+    {
+      "case": "failed-sanitized",
+      "binary_sha256": "adc8b89394cc8824c11a21b4bf8f69ec91fcb74bc68d004f3e0e450b7d907143",
+      "dynamic_exit": 0,
+      "sections_exit": 0,
+      "symbols_exit": 0,
+      "needed": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libasan.so.8]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libubsan.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "hip_fatbin_present": false,
+      "mock_HSA_extension_symbol_defined": true,
+      "real_HIP_or_HSA_library_linked": false
+    }
+  ]
+}

@@ -3,6 +3,10 @@
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
+[R798 metadata-only qualification fix](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CAPTURE-METADATA-PREFLIGHT-R798.md):
+`--build-info` preserves the client exit without attempting image capture;
+four normal/sanitized host checks pass. No kernel or model default changes.
+
 [R797 original Q8 compiler custody](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NATIVE-COMPILE-CUSTODY-R797.md):
 native object and original Ninja command match; private requested flags are
 aligned. The actual configured-command/HIP/device gates remain open.

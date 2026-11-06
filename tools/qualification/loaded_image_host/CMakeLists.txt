@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+project(lie_loaded_image_host_checks LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+# Existing SDK headers only. The clients define typed mock HSA functions and
+# never link a real HSA/HIP runtime. Missing headers are an error, not SKIP.
+find_path(LIE_HSA_INCLUDE NAMES hsa/hsa_ven_amd_loader.h HINTS /opt/rocm/include REQUIRED)
+enable_testing()
+foreach(policy default failed)
+  foreach(mode normal sanitized)
+    set(target loaded_image_${policy}_${mode})
+    add_executable(${target} ../test-loaded-hip-code.cpp ../capture-loaded-main.cpp)
+    target_include_directories(${target} SYSTEM PRIVATE "${LIE_HSA_INCLUDE}")
+    target_compile_options(${target} PRIVATE -O2 -g -UNDEBUG -Wall -Wextra -Werror)
+    if(policy STREQUAL "failed")
+      target_compile_definitions(${target} PRIVATE LIE_CAPTURE_FAILED_QUALIFICATION=1)
+    endif()
+    if(mode STREQUAL "sanitized")
+      target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
+      target_link_options(${target} PRIVATE -fsanitize=address,undefined -no-pie)
+    endif()
+    add_test(NAME ${target} COMMAND ${target})
+    set_tests_properties(${target} PROPERTIES TIMEOUT 120 ENVIRONMENT
+      "HIP_VISIBLE_DEVICES=-1;ROCR_VISIBLE_DEVICES=-1;CUDA_VISIBLE_DEVICES=-1;ASAN_OPTIONS=detect_leaks=1:halt_on_error=1;UBSAN_OPTIONS=halt_on_error=1")
+  endforeach()
+endforeach()

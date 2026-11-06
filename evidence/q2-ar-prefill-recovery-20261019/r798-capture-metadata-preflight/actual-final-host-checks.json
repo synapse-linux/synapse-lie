@@ -1,0 +1,148 @@
+[
+  {
+    "case": "default-normal",
+    "kind": "compile",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+      "tools/qualification/test-loaded-hip-code.cpp",
+      "tools/qualification/capture-loaded-main.cpp",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/default-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "case": "default-normal",
+    "kind": "test",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/default-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "Mock loader: exact native-only/two/three-image roles, 11 negative controls, wrapper lifecycle checked; no GPU execution\n",
+    "stderr": "Owned host fixture directory: /tmp/lie-loaded-image-test-PZxNYr\nLoaded-image qualification failed: Cannot read expected code image\n",
+    "binary_sha256": "fea23f5efe52e3fe6bfc25038b955f4cb4ae2c9bd2c274a52c811ad029c3419f"
+  },
+  {
+    "case": "default-sanitized",
+    "kind": "compile",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "tools/qualification/test-loaded-hip-code.cpp",
+      "tools/qualification/capture-loaded-main.cpp",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/default-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "case": "default-sanitized",
+    "kind": "test",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/default-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "Mock loader: exact native-only/two/three-image roles, 11 negative controls, wrapper lifecycle checked; no GPU execution\n",
+    "stderr": "Owned host fixture directory: /tmp/lie-loaded-image-test-zleFt0\nLoaded-image qualification failed: Cannot read expected code image\n",
+    "binary_sha256": "5613068620fc23e5d436a62e0b152c6d5a7c0124b5d551b4f6ba02ecbc7aec83"
+  },
+  {
+    "case": "failed-normal",
+    "kind": "compile",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+      "-DLIE_CAPTURE_FAILED_QUALIFICATION=1",
+      "tools/qualification/test-loaded-hip-code.cpp",
+      "tools/qualification/capture-loaded-main.cpp",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/failed-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "case": "failed-normal",
+    "kind": "test",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/failed-normal"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "Mock loader: exact native-only/two/three-image roles, 11 negative controls, wrapper lifecycle checked; no GPU execution\n",
+    "stderr": "Owned host fixture directory: /tmp/lie-loaded-image-test-lS1DzW\nLoaded-image qualification failed: Cannot read expected code image\n",
+    "binary_sha256": "ef4c8de657b76ee126ff99387384f40247b7c9e4ad0bdf799531b6b6b591331f"
+  },
+  {
+    "case": "failed-sanitized",
+    "kind": "compile",
+    "argv": [
+      "c++",
+      "-std=c++20",
+      "-O2",
+      "-g",
+      "-UNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I",
+      "evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+      "-DLIE_CAPTURE_FAILED_QUALIFICATION=1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "tools/qualification/test-loaded-hip-code.cpp",
+      "tools/qualification/capture-loaded-main.cpp",
+      "-o",
+      "evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/failed-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "case": "failed-sanitized",
+    "kind": "test",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/failed-sanitized"
+    ],
+    "actual_exit_code": 0,
+    "stdout": "Mock loader: exact native-only/two/three-image roles, 11 negative controls, wrapper lifecycle checked; no GPU execution\n",
+    "stderr": "Owned host fixture directory: /tmp/lie-loaded-image-test-PbQQzz\nLoaded-image qualification failed: Cannot read expected code image\n",
+    "binary_sha256": "adc8b89394cc8824c11a21b4bf8f69ec91fcb74bc68d004f3e0e450b7d907143"
+  }
+]

@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "c++",
+    "-std=c++20",
+    "-O2",
+    "-g",
+    "-UNDEBUG",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "evidence/q2-ar-prefill-recovery-20261019/r795-q8-generic-cu-operator-preparation/sdk-headers",
+    "tools/qualification/test-loaded-hip-code.cpp",
+    "tools/qualification/capture-loaded-main.cpp",
+    "-o",
+    "evidence/q2-ar-prefill-recovery-20261019/r798-capture-metadata-preflight/initial-host-check"
+  ],
+  "child_exit_code": 0,
+  "exit_code": 0,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 32.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 32.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 48.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 66.0
+  },
+  "elapsed_s": 2.1893793799972627
+}
