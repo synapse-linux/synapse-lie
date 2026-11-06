@@ -69,8 +69,8 @@ gates are prepared;actual ROCm linking still needs a fresh bounded scope.
 - [x] Actual graph-checker and reviewer negative controls on CPU.
 - [x] Complete-array GPU source composition and exact imported-object link recipe.
 - [x] Actual ROCm client link and seven actual focused CTests,[R837](INDEXER-WORD-CLIENT-LINK-R837.md).
-- [ ] GPU full arrays,causal/tail/tie/empty cases,changed-input graphs and loaded images.
-- [ ] Complete-operator timings at all four declared depths.
+- [x] GPU full arrays,causal/tail/tie/empty cases,changed-input graphs and loaded images,[R838](INDEXER-WORD-OPERATOR-R838.md).
+- [x] Complete-operator timings at all four declared depths,R838;256Kcomponent positive retained.
 - [ ] Supported positive phase/context model gate,then default delivery if warranted.
 
 The predecessor at this CPU checkpoint was failed-but-externally-retired R830:

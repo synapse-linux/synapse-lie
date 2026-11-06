@@ -49,16 +49,17 @@ No GPU/model inference was started in any of these build scopes.
 - [x] Source-bound shared-scorer/two-mark enqueue and graph checker,R833/R836.
 - [x] Actual complete ROCm client link and seven CTests,R837.
 - [x] Full embedded native/scorer/candidate image and reached-function identity.
-- [ ] GPU complete score/mask/rank/tie/causal/tail arrays and changed-input graphs.
-- [ ] Actual loaded-image proof and balanced score-plus-mark timings at8K/32K/128K/256K.
+- [x] GPU complete score/mask/rank/tie/causal/tail arrays and changed-input graphs,[R838](INDEXER-WORD-OPERATOR-R838.md).
+- [x] Actual loaded-image proof and balanced score-plus-mark timings at8K/32K/128K/256K,R838.
 - [ ] Supported positive phase/context model comparison and default delivery if warranted.
 
-The next scope must use this saved client against R837release;it needs no
-numerical or host rebuild. The intended complete GPU coverage remains24cases,
+R838used this saved client against R837release with no numerical or host rebuild.
+Its completed GPU coverage includes24cases,
 three changed-input graph replays,39full operand records,78full-array pairs,
 672timed array comparisons and56timing pairs including declared warmups.
-No new operator latency,PP/AR improvement or GPU numerical qualification is
-claimed until those actual results exist.
+The actual result is lower complete-operator latency only at256K in both order
+strata. Original-model PP/AR integration and measurement remain open;the R838
+receipt is now the predecessor for any new window.
 
 Plan`49341d00c8b5aa5d61e50b5a242eead1ea829acffb4f6b07a3d37fdfb6a6cecc`;
 strong`a85c2d190877ac4ba3a1521761666877fbbdfa2a176fedb9f751dda9a3240193`;

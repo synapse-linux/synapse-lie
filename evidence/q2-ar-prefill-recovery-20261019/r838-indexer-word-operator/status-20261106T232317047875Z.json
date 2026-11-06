@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"at\": \"2026-11-06T23:23:17.058646+00:00\", \"keeper_live\": false, \"admission\": {\"at\": \"2026-11-06T23:20:28.598142+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"00790050920c245b676327600a81ff7cbbb2ea1a010bc1128dbfbc5bfb141a01\", \"preflight_exits\": {\"fixture-numerical\": 0}, \"supervisor_pid\": 722859, \"supervisor_start_ticks\": 140839835}, \"fixture_exit\": {\"actual_exit_code\": 0, \"timed_out\": false, \"argv\": [\"../fixture-numerical\", \"--qualify\", \"arrays.bin.gz\"]}, \"fixture_records\": 102, \"fixture_complete\": {\"complete\": true, \"records\": 207, \"graph_replays\": 3, \"timing_rounds\": 56, \"timed_full_array_comparisons\": 672, \"retired\": true, \"archive_closed\": true, \"model_inference\": false}, \"archive_compressed_bytes\": 2284177232, \"review_present\": true, \"released\": true, \"KFD\": [], \"review_passed\": true}\n",
+  "stderr": "",
+  "source_sha256": "e98475fcc1445dbd0fd9f1805b37364dae4610197585f68f5c208f30b732f83c",
+  "plan_sha256": "00790050920c245b676327600a81ff7cbbb2ea1a010bc1128dbfbc5bfb141a01",
+  "remote_read_only": true,
+  "new_GPU_work": false
+}

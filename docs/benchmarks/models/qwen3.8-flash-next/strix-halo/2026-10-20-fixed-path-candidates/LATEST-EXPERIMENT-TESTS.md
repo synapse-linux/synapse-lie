@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R838 actual indexer arrays/graphs/images pass;256K component positive
+
+One saved GPU command and independent full-array review exit0:39operand
+records/78full/672timed array comparisons,three changed-input replays and all
+three actual loaded images verify.56timing pairs retained across8K/32K/128K/
+256K. Complete score+mark latency deltas:+0.8261%,+0.5801%,+0.1441%,-0.6511%.
+Only256Kis lower latency in both order strata,10/12pairs favorable. Keep that
+small component positive for a separate C17/model gate;no global default or
+model PP/AR claim.34hashes and two external retirement scans pass.
+[All timings,current checklist](INDEXER-WORD-OPERATOR-R838.md).
+
 ## 2026-11-07 — R837 actual complete indexer client/7CTest/full-image audit pass
 
 Exact three numerical objects imported,zero numerical rebuild,22actual host/
