@@ -1,6 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R784 normal attention build and frontend parity qualified
+
+Actual public CMake/HIP build passes;18/18 CTests including ASan/UBSan/LSan
+and real compiler-handle interception pass. Bench/server/captured links share
+39exact images:38 unrelated R757images unchanged,qualified uniform early/late
+functions and descriptor resources exact. Executor,C17owner and every other
+archive member stay byte-identical. Frozen review/driver exit0,7509hashes,
+independent collected-data CPUaudit and two external retirement scans pass.
+
+R783 standalone key-test missed qwen_dense.c and remains failed;16hostCTests
+and actual numerical compilation passed before that error. Its7226hashes and
+retirement pass. R784 adds the real dependency only to that standalone test;
+no stub,production source/algorithm/precision/tolerance change. R782's earlier
+include failure is also retained. Build qualification is closed;actual normal
+model dispatch/performance still pending. No new PP/TG,no default selection,
+no GPU/model forward in these masked scopes. NormalR757/MTPpause stay.
+[Full result and exact remaining gate](ATTENTION-UNIFORM-KEYS-NORMAL-BUILD-R784.md).
+
 ## 2026-11-06 — R782 target normal build: include failure retained, correction isolated
 
 Actual canonical source/CMake configure0;HIP compile1,missing scalar.hpp.

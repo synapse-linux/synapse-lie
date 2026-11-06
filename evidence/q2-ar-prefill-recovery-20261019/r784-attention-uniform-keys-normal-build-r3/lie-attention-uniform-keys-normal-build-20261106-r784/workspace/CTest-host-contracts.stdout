@@ -1,0 +1,42 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r784/workspace/build/contracts
+      Start  1: attention_tagged_model_normal
+ 1/16 Test  #1: attention_tagged_model_normal ..............   Passed    0.00 sec
+      Start  2: attention_tagged_automatic_normal
+ 2/16 Test  #2: attention_tagged_automatic_normal ..........   Passed    0.00 sec
+      Start  3: attention_tagged_compatibility_normal
+ 3/16 Test  #3: attention_tagged_compatibility_normal ......   Passed    0.03 sec
+      Start  4: attention_tagged_uniform_entry_normal
+ 4/16 Test  #4: attention_tagged_uniform_entry_normal ......   Passed    0.00 sec
+      Start  5: tagged_residency_normal_normal
+ 5/16 Test  #5: tagged_residency_normal_normal .............   Passed    0.00 sec
+      Start  6: tagged_residency_null_early_normal
+ 6/16 Test  #6: tagged_residency_null_early_normal .........   Passed    0.00 sec
+      Start  7: tagged_residency_null_late_normal
+ 7/16 Test  #7: tagged_residency_null_late_normal ..........   Passed    0.00 sec
+      Start  8: attention_tagged_model_sanitized
+ 8/16 Test  #8: attention_tagged_model_sanitized ...........   Passed    0.01 sec
+      Start  9: attention_tagged_automatic_sanitized
+ 9/16 Test  #9: attention_tagged_automatic_sanitized .......   Passed    0.01 sec
+      Start 10: attention_tagged_compatibility_sanitized
+10/16 Test #10: attention_tagged_compatibility_sanitized ...   Passed    0.07 sec
+      Start 11: attention_tagged_uniform_entry_sanitized
+11/16 Test #11: attention_tagged_uniform_entry_sanitized ...   Passed    0.01 sec
+      Start 12: tagged_residency_normal_sanitized
+12/16 Test #12: tagged_residency_normal_sanitized ..........   Passed    0.01 sec
+      Start 13: tagged_residency_null_early_sanitized
+13/16 Test #13: tagged_residency_null_early_sanitized ......   Passed    0.01 sec
+      Start 14: tagged_residency_null_late_sanitized
+14/16 Test #14: tagged_residency_null_late_sanitized .......   Passed    0.01 sec
+      Start 15: attention_tagged_source_recipe
+15/16 Test #15: attention_tagged_source_recipe .............   Passed   40.38 sec
+      Start 16: attention_tagged_automatic_policy
+16/16 Test #16: attention_tagged_automatic_policy ..........   Passed    0.02 sec
+
+100% tests passed out of 16
+
+Label Time Summary:
+host               =  40.52 sec*proc (10 tests)
+not-inference      =  40.52 sec*proc (10 tests)
+source-contract    =  40.40 sec*proc (2 tests)
+
+Total Test time (real) =  40.54 sec

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "plan_sha256": "c181de4b5af93bd4be6bf201a3dede40fc5595b07f1d6ac425cb73eef16e140a",
+  "GPU_used": false,
+  "actual_CTests": 18,
+  "canonical_normal_source_verified": true,
+  "actual_one_numerical_TU_built": true,
+  "all38_unrelated_images_exact": true,
+  "exact_functions_metadata_and_descriptors": true,
+  "unchanged_executor_C17_owner_and_other_archive_members": true,
+  "three_normal_clients_linked": true,
+  "actual_linked_handle_tests_passed": true,
+  "model_inference": false,
+  "normal_artifact_promoted": false,
+  "future_grant": false
+}

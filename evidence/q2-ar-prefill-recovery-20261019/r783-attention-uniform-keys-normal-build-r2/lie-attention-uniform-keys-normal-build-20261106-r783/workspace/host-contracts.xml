@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="16"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="cachyos-x8664"
+	time="40"
+	timestamp="2026-11-06T04:57:54"
+	>
+	<testcase name="attention_tagged_model_normal" classname="attention_tagged_model_normal" time="0.00101066" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention model integration: 2468 checks, 129 accepted, 150 refused, 4 sticky failures; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_automatic_normal" classname="attention_tagged_automatic_normal" time="0.000898137" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention model integration: 3119 checks, 257 accepted, 150 refused, 6 sticky failures; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_compatibility_normal" classname="attention_tagged_compatibility_normal" time="0.0250761" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention query-group C17 checks: 76680365; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_uniform_entry_normal" classname="attention_tagged_uniform_entry_normal" time="0.00265996" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"enqueue_error_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="tagged_residency_normal_normal" classname="tagged_residency_normal_normal" time="0.00164492" status="run">
+		<properties/>
+		<system-out>Actual tagged HIP residency bridge: early/late handle addresses and errors preserved; CPU only
+</system-out>
+	</testcase>
+	<testcase name="tagged_residency_null_early_normal" classname="tagged_residency_null_early_normal" time="0.00169474" status="run">
+		<properties/>
+		<system-out>Actual tagged HIP residency bridge: early/late handle addresses and errors preserved; CPU only
+</system-out>
+	</testcase>
+	<testcase name="tagged_residency_null_late_normal" classname="tagged_residency_null_late_normal" time="0.00130498" status="run">
+		<properties/>
+		<system-out>Actual tagged HIP residency bridge: early/late handle addresses and errors preserved; CPU only
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_model_sanitized" classname="attention_tagged_model_sanitized" time="0.00551574" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention model integration: 2468 checks, 129 accepted, 150 refused, 4 sticky failures; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_automatic_sanitized" classname="attention_tagged_automatic_sanitized" time="0.00615274" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention model integration: 3119 checks, 257 accepted, 150 refused, 6 sticky failures; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_compatibility_sanitized" classname="attention_tagged_compatibility_sanitized" time="0.077133" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>attention query-group C17 checks: 76680365; GPU/model used: false
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_uniform_entry_sanitized" classname="attention_tagged_uniform_entry_sanitized" time="0.00659414" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference"/>
+		</properties>
+		<system-out>{"GPU_used":false,"actual_entry_launches":120,"pre_enqueue_refusals":27,"early_late_and_partial_last_rows":true,"enqueue_error_preserved":true}
+</system-out>
+	</testcase>
+	<testcase name="tagged_residency_normal_sanitized" classname="tagged_residency_normal_sanitized" time="0.00691292" status="run">
+		<properties/>
+		<system-out>Actual tagged HIP residency bridge: early/late handle addresses and errors preserved; CPU only
+</system-out>
+	</testcase>
+	<testcase name="tagged_residency_null_early_sanitized" classname="tagged_residency_null_early_sanitized" time="0.00575723" status="run">
+		<properties/>
+		<system-out>Actual tagged HIP residency bridge: early/late handle addresses and errors preserved; CPU only
+</system-out>
+	</testcase>
+	<testcase name="tagged_residency_null_late_sanitized" classname="tagged_residency_null_late_sanitized" time="0.0062635" status="run">
+		<properties/>
+		<system-out>Actual tagged HIP residency bridge: early/late handle addresses and errors preserved; CPU only
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_source_recipe" classname="attention_tagged_source_recipe" time="40.5707" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference;source-contract"/>
+		</properties>
+		<system-out>-- Attention shared provider composition PASS; 8 invalid envelopes refused; CPU only
+</system-out>
+	</testcase>
+	<testcase name="attention_tagged_automatic_policy" classname="attention_tagged_automatic_policy" time="0.0192697" status="run">
+		<properties>
+			<property name="cmake_labels" value="host;not-inference;source-contract"/>
+		</properties>
+		<system-out>-- Compact-tag normal gfx1151 policy and isolated comparisons PASS; CPU only
+</system-out>
+	</testcase>
+</testsuite>

@@ -1,0 +1,11 @@
+{
+  "passed": false,
+  "local_only": true,
+  "actual_generator_exit_code": 1,
+  "reason": "Python AST parser was incorrectly applied to CMakeLists.txt in the local copy generator",
+  "exception": "SyntaxError: invalid syntax. Perhaps you forgot a comma?",
+  "subsequent_missing_prepare_child_exit_code": 2,
+  "thermal_result": "prepare-thermal/result.json",
+  "corrected_generator": "prepare-successor.py",
+  "no_SSH_stage_admission_or_GPU_work": true
+}

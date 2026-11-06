@@ -17878,3 +17878,50 @@ release `6fe336323f6b09b219e165c12e81362af4817267e030c45a09ce41900f03390d`
 at2026-11-06T03:39:25.837035+00:00. Two empty owned PID/start/group scans,
 KFDempty, unchanged boot/model metadata and exact receipt/registry links.
 No own job, waived-lock/port check or future grant remains.
+
+## 2026-11-06 — R783 corrected masked normal attention build
+
+Run `lie-attention-uniform-keys-normal-build-20261106-r783`, plan
+`25149a90b973d26827aec11b0f20442247807d96ba0377dc04b723819e852fdf`.
+Predecessor R782 remains failed; all7075 hashes and two external retirement
+scans verify its exact strong/release. Only the canonical sibling include
+directory is corrected; exact inverse reproduces the passed R781 host-source
+pins, and its14 actual programs are reused without a new execution claim.
+Actual7013-file package extraction and48 invalid scope/stage refusals pass.
+Fresh read-only registry/KFD/boot/modelstat/SDK checks pass; runtime repeats
+those checks before stage. One numerical TU,18 CTests and three links planned;
+exact qualified functions/resources and38 unrelated images required. CPU100C,
+build1800s,review300s,whole2400s,owner-waived leases=[]/ports=[].
+No GPU/model forward, model payload hash, installation, tuning, deployment,
+foreign cleanup or future grant. This frozen notice is not admission.
+
+R783 terminates failed at standalone linked-key link: missing canonical
+`lie_qwen_dense_route_make` provider. HIP compilation and exact whole-function/
+metadata/descriptor assertions pass,16 actual CTests pass; no client link or
+model inference. All7226 hashes and two external retirement scans pass.
+Strong `1918cb3b059e9747c43e7e48f1cb525b4fa9d6cb423bf8817e263d9664a2e621`;
+release `c5f5335b6ed791621d44fbc222282f6a92aaf788056d801431b1593b41209f78`
+at2026-11-06T03:58:38.526936+00:00. No owned job or future grant remains.
+
+## 2026-11-06 — R784 masked normal attention build, real C17 test dependency
+
+Run `lie-attention-uniform-keys-normal-build-20261106-r784`, plan
+`c181de4b5af93bd4be6bf201a3dede40fc5595b07f1d6ac425cb73eef16e140a`.
+Only standalone linked-key CMake adds existing `src/models/qwen_dense.c`; no
+production/numerical/host-owner change. Same one-TU/18CTest/three-link scope,
+full function/resources/unrelated-image invariants and CPU100C/build1800s/
+review300s/whole2400s limits. R783 failed receipt is preserved and external
+retirement verified;7013-file actual extraction and48 refusals pass. Fresh
+read-only gates pass; runtime repeats before stage. GPU masked, no model
+forward/payload hash/install/tuning/foreign cleanup/deployment/future grant;
+owner-waived leases=[]/ports=[]. Frozen notice is not admission.
+
+R784 full masked build/review/driver exit0. One numerical TU,18actualCTests,
+three frontend links,exact qualified functions/resources/all38 unrelated
+images and7509hashes pass. Independent collected CPUaudit also passes;
+external scans precede that audit. Strong `a662a7cbdb6fd2939bceb7882eaf227e1df69c3c399c456303076b07293f2977`;
+release `a8e0e81ad4f5cd1fd48dc7935dc30dc2e915ee19aa9457882514483619749e50`
+at2026-11-06T04:02:42.522796+00:00. Two external scans verify owned PID/start/groups
+absent,KFDempty,unchanged boot/modelstat and exact registry/receipt links.
+No own job,waived lock/port check or future grant. Automatic normal model
+execution/performance remains unqualified;R757selection/MTPpause unchanged.

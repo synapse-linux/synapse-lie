@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: MIT -->
 
-## November 6 — existing P01/P05: attention model test now running
+## November 6 — existing P01/P05: model positive retained, normal build qualified
 
 - [x] R777 complete GPU attention operator correctness, graphs, FP64, images,
   96 timings and saved CPU replay; retain mixed gains and regressions.
@@ -9,7 +9,7 @@
   39 selected GPU images retained plus the exact candidate. Original frozen
   review exit 1 remains failed; separate same-artifact audit passes 820 hashes.
 - [x] R780 CPU scope/trace/stage/live-state controls and fresh admission.
-  Both masked preflights pass; an owned GPU client is verified live.
+  Both masked preflights pass; actual workload subsequently closed and released.
 - [x] R780 both actual 256K profiles and their independent case reviews pass.
   Exact 1,524 target calls/arm, 372 early and 1,152 late; target images,
   unrelated geometry/decode counts and the profile output ID match.
@@ -22,14 +22,17 @@
 - [x] R780 first measured `control-a`: all 128 frontiers, model/review exit 0.
 - [x] R780 first measured `candidate-a`: all 128 frontiers, model/review exit 0;
   first-pair inspection verifies 256 full output streams/geometry/images.
-- [x] CPU-only completion observer prepared/tested and running on the existing
-  driver handle; collection/replay/publication are gated on successful closure.
-- [ ] Finish R780 canonical original-model C1 AR/noMTP PP2048/chunk2048/TG128
-  reverse-order pair across all 128 frontiers; `candidate-b` active, `control-b` next.
-- [ ] Reconcile the verified early/late model dispatch with full output streams, PP/TG,
-  saved review replay, strong closure/release and external retirement.
-- [ ] Decide normal delivery from the complete model evidence. R757 remains
-  selected and R758 remains the latest completed model curve; MTP stays paused.
+- [x] CPU-only completion observer finished after successful model closure;
+  collection/replay/publication pass without a workload restart.
+- [x] R780 canonical original-model C1 AR/noMTP PP2048/chunk2048/TG128
+  reverse-order pair completes across all128 frontiers; all8 commands exit0.
+- [x] Reconcile early/late dispatch,768 full output streams,147 hashes,
+  saved review replay, publication and external retirement. PP+0.466166%.
+- [x] Retain positive for normal delivery, preserving every local loss.
+- [x] R784 actual normal HIP build,18 CTests,three frontend links and exact
+  function/resource/unrelated-image checks pass;7509 hashes and CPU audit pass.
+- [ ] Qualify actual automatic-normal model dispatch/performance through256K
+  before selecting R784. R757 remains selected; MTP optimization stays paused.
 
 These are checkpoints within P01/P05, not new roadmap phases or closure of
 the broader performance target. [Tests and frozen R780 scope](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL-R780.md).
@@ -7491,7 +7494,11 @@ target remain open. Earlier live/pending notes above are historical.
   HIP/CTest,three links,exact numerical functions/resources/unrelated images.
   R782canonical source/configure0,HIP compile1 on missing sibling-header path.
   Include-only correction/source inversion/actual database replay pass;failed
-  scope7075hashes/retirement preserved. Fresh corrected build still required.
+  scope7075hashes/retirement preserved. R783 then passes HIP/16CTests but its
+  standalone key-test link misses the real qwen_dense.c provider;7226hashes/
+  retirement verified. R784 corrects only that test dependency and passes
+  actual HIP/18CTests/three links/full resource and image audit/7509hashes.
+  Normal-build artifact gate closed; actual automatic-model qualification remains.
   Native AR/MTP/tails/mask fallbacks stay;no new cutoff or gain floor.
   NormalR757stays selected until this gate. P01/P05/E/F and2300PP/37AR open.
 - [x] Read-only current decode intake:both closed R780diagnostics,all36names,

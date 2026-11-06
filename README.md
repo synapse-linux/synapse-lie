@@ -5,8 +5,11 @@
 
 [R781 automatic-source integration](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-PREPARATION-R781.md):
 existing shared C17 owner/ABI/caller unchanged,qualified uniform-key body bound
-by SHA. Fourteen normal/sanitized host programs pass;actual target build and
-default-artifact qualification remain. Normal R757 stays selected.
+by SHA. Fourteen normal/sanitized host programs pass.
+[R784 normal build and three frontend links pass](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-BUILD-R784.md):
+18/18 CTests, exact GPU functions/resources,38 unrelated images and all7509
+hashes verified. Automatic normal model execution/performance remains;
+normal R757 stays selected. R783 standalone-test link failure is retained.
 [R782 target attempt](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-BUILD-R782.md)
 preserves its HIP include-path failure;the include-only correction is isolated.
 No new normal artifact is qualified by that failed attempt.
