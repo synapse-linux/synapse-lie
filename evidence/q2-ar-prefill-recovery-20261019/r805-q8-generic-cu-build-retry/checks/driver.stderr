@@ -1,0 +1,10 @@
+test_actual_query_input_guard_required_not_order_only (__main__.Driver.test_actual_query_input_guard_required_not_order_only) ... ok
+test_ctest_fixtures_reject_failure_skip_duplicate_and_missing (__main__.Driver.test_ctest_fixtures_reject_failure_skip_duplicate_and_missing) ... ok
+test_log_preserves_spawn_and_timeout_without_fabricated_exit (__main__.Driver.test_log_preserves_spawn_and_timeout_without_fabricated_exit) ... ok
+test_log_preserves_success_failure_and_refuses_duplicate_command (__main__.Driver.test_log_preserves_success_failure_and_refuses_duplicate_command) ... ok
+test_relative_paths_refuse_escape_symlink_and_unsafe_names (__main__.Driver.test_relative_paths_refuse_escape_symlink_and_unsafe_names) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.069s
+
+OK

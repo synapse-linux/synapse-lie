@@ -1,0 +1,26 @@
+[
+  {
+    "label": "configure-private",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r801/workspace/tools/qualification/q8_generic_cu",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r801/workspace/build/private",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+      "-DCMAKE_C_COMPILER=/usr/bin/cc",
+      "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_Q8_NATIVE_CUSTODY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r801/workspace/evidence/q2-ar-prefill-recovery-20261019/r797-q8-native-command-custody/actual-command-audit.json",
+      "-DLIE_Q8_NATIVE_CUSTODY_SHA256=b52fb3568b17ccb449f091ba1740787d0cf2577f7d5ab6d6b7ac21447aefbf30"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-generic-cu-build-20261106-r801/workspace",
+    "actual_exit_code": 0,
+    "error": null,
+    "stdout": "build/configure-private.stdout",
+    "stderr": "build/configure-private.stderr"
+  }
+]

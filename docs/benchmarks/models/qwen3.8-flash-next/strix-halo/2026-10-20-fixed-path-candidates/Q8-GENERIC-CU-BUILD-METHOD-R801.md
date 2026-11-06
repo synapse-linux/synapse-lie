@@ -1,6 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Generic Q8 owned build method: R801
 
+## Actual R801 attempt and strict-standard retry R805
+
+The original Mini now completes19/19,11passes;795hashes and its independent
+retirement verify. R801 freezes against that exact release with plan
+`1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2`.
+Fresh live gate/admission passes. Actual CMake configuration exits0,but the
+pre-compilation command guard exits1 on CMake's additional `-std=gnu++20`.
+The later retained native `-std=c++20` would override it;the strict guard still
+intentionally refuses unqualified options. Neither private HIP object compiles;
+there is no numerical or speed result. Do not relax the original guard.
+
+All122collected hashes and two external retirement scans pass. Failed strong
+SHA`8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc`,
+release SHA`ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1`.
+The nonzero build/driver/collection verdicts remain failed;cleanup is separate.
+
+R805 sets only `CMAKE_HIP_EXTENSIONS OFF` in the private qualifier. The new
+capsule differs only in this CMake input and its two derived manifest/contract
+records;all kernel/native-object bytes and the compile guard remain exact.
+Existing launcher/driver/reviewer/extraction/lifetime helpers are reused;only
+the controller/external-verifier labels change. Three actual CPU commands pass:
+48transport/scope refusals plus positive extraction,complete capsule input
+verification,and existing driver contracts. Replaying the actual old configured
+commands with just that standard token changed passes the unchanged guard.
+This is a conditional CPU replay,not a new CMake/HIP build result.
+
+Evidence:`r801-q8-generic-cu-build-method/verification.json`and
+`r805-q8-generic-cu-build-retry/{preparation,local-checks}.json`under the recovery
+ledger. R805 still needs a fresh predecessor-bound freeze/live admission,actual
+private build/16CTests/static review,closure and later GPU operator qualification.
+
+## Earlier preparation record
+
+
 R801 prepares the existing owned build lifecycle for the final R800 capsule
 `db334769a75a8a2e2d75f0b32e1174cf7d056ed37c5eee3d230cd79f353aeed2`.
 There is no new frozen admission plan, remote stage, HIP build, numerical result
@@ -84,7 +118,7 @@ build review has run. No kernel, selected model path, cache or task changes.
 - [x] R800 source/native input capsule and internal driver.
 - [x] Owned lifecycle composition, independent artifact reviewer and transition
   gate, with local refusal and real owned-process controls.
-- [ ] Mini terminal collection, original results, strong/release and external check.
+- [x] Mini terminal collection, original results, strong/release and external check.
 - [ ] Fresh build freeze/admission; actual two private HIP objects, 16 CTests,
   static and independent build review, strong/release/external verification.
 - [ ] Fresh operator scope: complete arrays/graphs/loaded images and matched timing.

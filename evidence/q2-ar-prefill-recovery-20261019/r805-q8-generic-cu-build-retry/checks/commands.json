@@ -1,0 +1,33 @@
+[
+  {
+    "label": "transport",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/test-build-method.py"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "capsule-inputs",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs/tools/qualification/q8-generic-cu-build.py",
+      "--root",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs",
+      "--check-inputs"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "label": "driver",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs/tools/qualification/test-q8-generic-cu-build.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/package/package-inputs"
+    ],
+    "actual_exit_code": 0
+  }
+]

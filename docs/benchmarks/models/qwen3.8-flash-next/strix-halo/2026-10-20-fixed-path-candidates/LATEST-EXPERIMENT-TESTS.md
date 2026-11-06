@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — Q8 real build refusal retained; strict-standard retry prepared
+
+R801 fresh freeze/live admission pass and actual CMake configure exits0. Its
+strict compiler guard refuses the extra `-std=gnu++20` before HIP compilation.
+All122artifacts and independent external retirement verify;build remains exit1.
+R805 sets private HIP extensions OFF,without changing numeric sources,native
+object or guard. Complete new capsule and three CPU checks pass,including48
+transport refusals and conditional actual-command replay. No new GPU numerical
+result or performance claim. Fresh freeze/admission/build/qualification remains.
+[Build method,exact failure and retry boundary](Q8-GENERIC-CU-BUILD-METHOD-R801.md).
+
+
 ## 2026-11-06 — final original Mini R792: 11/19 PASS, retired
 
 All 19 tasks complete: 11 original passes, three exceptions and five reward0

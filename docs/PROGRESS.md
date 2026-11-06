@@ -1,3 +1,14 @@
+## 2026-11-06 — Q8 real build refusal retained; strict-standard retry prepared
+
+R801 fresh freeze/live admission pass and actual CMake configure exits0. Its
+strict compiler guard refuses the extra `-std=gnu++20` before HIP compilation.
+All122artifacts and independent external retirement verify;build remains exit1.
+R805 sets private HIP extensions OFF,without changing numeric sources,native
+object or guard. Complete new capsule and three CPU checks pass,including48
+transport refusals and conditional actual-command replay. No new GPU numerical
+result or performance claim. Fresh freeze/admission/build/qualification remains.
+[Build method,exact failure and retry boundary](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-METHOD-R801.md).
+
 ## 2026-11-06 — original Mini nothink/MTP complete: 11 of 19 pass
 
 All 19 original tasks finish. Eleven pass; three retain original exceptions

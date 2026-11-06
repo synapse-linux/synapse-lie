@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "archive_sha256": "bded66a676bcc29ee17223f1b174e37ac1f776740582e7600bfff0f23e211d6a",
+  "manifest_sha256": "8e795780fcb85bd321f755634e13bc667e14b15c722357a2d19991e772792b13",
+  "changed_paths_from_R800": [
+    "build-contract.json",
+    "source-inputs.json",
+    "tools/qualification/q8_generic_cu/CMakeLists.txt"
+  ],
+  "source_and_retained_input_files": 78,
+  "source_and_retained_input_bytes": 3338243,
+  "numerical_source_and_native_objects_unchanged": true,
+  "compile_guard_unchanged": true,
+  "actual_compilation": false,
+  "remote_stage": false,
+  "GPU_used": false,
+  "future_grant": false
+}

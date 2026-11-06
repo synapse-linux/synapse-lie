@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "archive_sha256": "bded66a676bcc29ee17223f1b174e37ac1f776740582e7600bfff0f23e211d6a",
+  "manifest_sha256": "8e795780fcb85bd321f755634e13bc667e14b15c722357a2d19991e772792b13",
+  "changed_paths_from_R800": [
+    "build-contract.json",
+    "source-inputs.json",
+    "tools/qualification/q8_generic_cu/CMakeLists.txt"
+  ],
+  "source_and_retained_input_files": 78,
+  "source_and_retained_input_bytes": 3338243,
+  "numerical_source_and_native_objects_unchanged": true,
+  "compile_guard_unchanged": true,
+  "actual_compilation": false,
+  "remote_stage": false,
+  "GPU_used": false,
+  "future_grant": false,
+  "unchanged_method_sources": {
+    "build-case.py": "ee84913f5d19da7578243c167c6741324f911928d0f359d9c6f403589cad952e",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "build-review.py": "686948754f536de8a90ebf54f4f87031d2695cbfe691de16838939eafcd07dd8",
+    "launch-build.py": "4e9c988e847135b21b8a55fea649976f47c1d968d8ab897d658ce1b788693529",
+    "drive-build.py": "0e544b7c7d05e3edcd61d02f2895c7f0da21c894b03272bcec1ee10ffc107236",
+    "collect-build.py": "950ce16c1ca44fa395e8b0a879784662bc90fb2b95ef1ab2f0a90b10aeefe173",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "test-build-method.py": "7f83bfc5e20490f7a4f38e292b44f9f31d3bac00aab6a7af2b6aa050e5d8e34d",
+    "helper-preservation.json": "87a64e4e51a7717dd919da55747328961067301d686cb626abc64c817aa618ce"
+  },
+  "coordination_changes_only": [
+    "controller label",
+    "external verifier label"
+  ]
+}

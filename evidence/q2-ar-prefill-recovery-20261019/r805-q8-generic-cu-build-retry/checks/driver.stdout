@@ -1,0 +1,2 @@
+{"label": "success", "actual_exit_code": 0}
+{"passed": true, "CPU_test_methods": 5, "actual_capsule": {"actual_prepared_input_files": 76, "changed_capsule_refusals": 9, "compiler_invoked": false, "GPU_used": false}, "actual_CMake_or_CTest_execution": false, "GPU_used": false}

@@ -8,21 +8,25 @@
   "latest_completed_block": "R795 source/preparation block:9actual CPU commands normal+ASan/UBSan/LSan,2host C++20 SDK type checks, exact native object and shared producer proof; actual HIP/device/independent archive/timing/model gates remain open.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "released_at": "2026-11-06T15:05:54.835115+00:00",
-    "artifact_hashes_verified": 795,
-    "original_operational_passed": true,
-    "original_review_passed": true,
-    "original_all_tasks_passed": false,
-    "original_tasks_attempted": 19,
-    "original_reward_one": 11,
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
     "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
     "owned_GPU_work_remaining": false,
-    "future_grant": false
+    "future_grant": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "owned_gpu_work_remaining": false,
   "next": "Original Mini request complete. R801 private Q8 qualification remains prepared; any next build/operator scope must freeze against actual R792 collected release and pass fresh live admission. Conditional sampling-default differences and repeated malformed output remain diagnostic findings,not a proven cause or an applied quality fix. Original Harbor remains unchanged.",
@@ -52,331 +56,25 @@
     ]
   },
   "latest_remote_window": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
-    "admission": {
-      "at": "2026-11-06T06:57:12.233246+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-      "supervisor_pid": 292953,
-      "supervisor_start_ticks": 134940193
-    },
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
     "keeper": null,
     "server": null,
-    "observed_at": "2026-11-06T15:05:54.835115+00:00",
-    "thinking": false,
-    "MTP": true,
-    "cache_ram": "auto",
-    "tasks_requested": 19,
-    "tasks_completed": 19,
-    "active_task": null,
-    "doctor_actual_exit_code": 0,
-    "original_harness_unchanged": true,
-    "actual_cached_tokens_admission": 22855,
-    "quality_assessed": true,
-    "final_release_pending": false,
-    "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "current_original_task_receipts": 19,
-    "tasks_passed": 11,
-    "task_exceptions": 3,
-    "task_quality_assessed": 17,
     "active_commands": [],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "latest_task_results": [
-      {
-        "task": "break-filter-js-from-html",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": "AgentTimeoutError",
-        "exception_message": "Agent execution timed out after 10800.0 seconds",
-        "original_trial_wall_seconds": 10871.345589
-      },
-      {
-        "task": "fix-ocaml-gc",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "BadRequestError",
-        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
-        "original_trial_wall_seconds": 2848.364434
-      },
-      {
-        "task": "pypi-server",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 268.194507
-      },
-      {
-        "task": "nginx-request-logging",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 155.173057
-      },
-      {
-        "task": "git-leak-recovery",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 151.140433
-      },
-      {
-        "task": "fix-git",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 157.975136
-      },
-      {
-        "task": "cobol-modernization",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1668.238132
-      },
-      {
-        "task": "regex-log",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 914.392021
-      },
-      {
-        "task": "headless-terminal",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "VerifierTimeoutError",
-        "exception_message": "Verifier execution timed out after 900.0 seconds",
-        "original_trial_wall_seconds": 1203.824157
-      },
-      {
-        "task": "mailman",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 791.243294
-      },
-      {
-        "task": "sqlite-with-gcov",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 311.087869
-      },
-      {
-        "task": "sparql-university",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 587.751327
-      },
-      {
-        "task": "llm-inference-batching-scheduler",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 825.761032
-      },
-      {
-        "task": "configure-git-webserver",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 278.989819
-      },
-      {
-        "task": "build-cython-ext",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1360.478048
-      },
-      {
-        "task": "extract-elf",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 219.594316
-      },
-      {
-        "task": "openssl-selfsigned-cert",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 133.049383
-      },
-      {
-        "task": "overfull-hbox",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 5399.84141
-      },
-      {
-        "task": "mteb-retrieve",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1044.894508
-      }
-    ],
-    "tasks_reward_zero_without_exception": 5,
-    "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
-      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
-      "observed_at": "2026-11-06T14:01:27.415775+00:00",
-      "before_episodes": 1,
-      "observed_episodes": 21,
-      "new_episodes_in_active_task": 20,
-      "normal_stop_repeated_job": 974,
-      "normal_stop_output_tokens": 2838,
-      "normal_stop_period_tokens": 30,
-      "normal_stop_repetitions": 92,
-      "quality_assessed": false,
-      "cause_proven": false,
-      "harness_or_stop_policy_changed": false,
-      "status": "HISTORICAL_LIVE_OBSERVATION_TASK18_NOW_TERMINAL"
-    },
-    "all_tasks_passed": false,
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 795,
-    "task_summary": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task-summary.json",
-    "historical_preclosure_anomalies": {
-      "read_only": true,
-      "semantic_snapshot": {
-        "agent_turns": 26,
-        "identical_consecutive_agent_runs": [
-          {
-            "first_step": 14,
-            "last_step": 27,
-            "turns": 14,
-            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
-          }
-        ],
-        "agent_JSON_parse_error_steps": [
-          6,
-          11
-        ],
-        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
-        "final_quality_verdict_not_inferred": true
-      },
-      "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T15:05:40.812811+00:00",
-      "token_loops": {
-        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
-        "policy": {
-          "mode": "report",
-          "max_period": 256,
-          "min_repetitions": 4,
-          "min_tokens": 128
-        },
-        "observed_tokens": 529678,
-        "detected_jobs": 86,
-        "episodes": 87,
-        "stopped_jobs": 0,
-        "reasoning_episodes": 0,
-        "answer_episodes": 87,
-        "last": {
-          "job_id": 1044,
-          "mode": "report",
-          "phase": "answer",
-          "start_offset": 61,
-          "detected_at": 189,
-          "end_offset": 1818,
-          "period_tokens": 30,
-          "repetitions": 58,
-          "active_suffix": true,
-          "stopped": false
-        }
-      },
-      "executor_failed": 9,
-      "thinking_tokens": 0,
-      "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false,
-      "native_recording_analysis": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-recording-analysis.json",
-        "sha256": "d0191b8fc21cc9baea788fd1c50ad0a9e2c2cb412387e8068684bede42a810f1"
-      },
-      "installed_parser_source_mapping": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-parser-source-mapping.json",
-        "sha256": "28fa39564da19fa8c9054167a3a733e7714fdb94b3068950c412fdc0cc17f959"
-      },
-      "task18_final_error_replay": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-final-error-replay.json",
-        "sha256": "70d708f671da12c19fd32de98d6a8dd0fc20eb4f1766eb016dc44551b319c321"
-      },
-      "task18_original_verifier": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-verifier-summary.json",
-        "sha256": "82153dc3c17c4930add3bf9c6bf23ad573090727d4861916c8aae2a2ad16e091"
-      },
-      "status": "HISTORICAL_OBSERVATION_NOT_FINAL_METRICS"
-    },
-    "historical_preclosure_core_counters": {
-      "reasoning_tokens": 0,
-      "server_failed_requests": 9,
-      "executor_prefill_failed_calls": 0,
-      "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 87
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3548,7 +3246,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Original Mini request complete. R801 private Q8 qualification remains prepared; any next build/operator scope must freeze against actual R792 collected release and pass fresh live admission. Conditional sampling-default differences and repeated malformed output remain diagnostic findings,not a proven cause or an applied quality fix. Original Harbor remains unchanged.",
+  "next_action": "Freeze and run bounded R805 GPU-masked private Q8 build against verified R801 release,then independent artifact/static review and external closure. Only then fresh operator arrays/graphs/loaded-image and timing qualification. No source-only speed claim or model promotion.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -4008,7 +3706,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "Original Mini R792 thinking OFF / embedded MTP ON completed all 19 tasks:11 passes,3 exceptions,5 reward0/no-exception outcomes. Original failures and repetitions retained;795 hashes and independent external retirement verified. No live Mini task or automatic next GPU window.",
+  "current_work": "R801 actual configure succeeded,strict compiler gate rejected the added gnu++20 option before HIP compilation;122 hashes/external retirement verified. R805 changes only private HIP standard extensions,retains all numerical inputs and failed evidence;3 actual CPU preparation checks and48 transport refusals pass. Fresh freeze/admission remains.",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -7297,7 +6995,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: completed requested original Mini,verified original19task results and collected795hashes with strong/release/external retirement; performance objective remains unachieved",
+  "current_goal_turn_classification": "progress: actual Q8 build attempted and failure independently collected;strict CMake generation correction and unchanged guard replay completed",
   "last_completed_block": "R790 actual public source composition/four normal+sanitized CTests/three frontend links/all39unchanged GPU images/7370collected hashes/independent retirement; R791 four MTP responses succeeded but original unscored cache guard failed below512tokens,272hashes and clean retirement retained.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -7352,331 +7050,25 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
-    "admission": {
-      "at": "2026-11-06T06:57:12.233246+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-      "supervisor_pid": 292953,
-      "supervisor_start_ticks": 134940193
-    },
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
     "keeper": null,
     "server": null,
-    "observed_at": "2026-11-06T15:05:54.835115+00:00",
-    "thinking": false,
-    "MTP": true,
-    "cache_ram": "auto",
-    "tasks_requested": 19,
-    "tasks_completed": 19,
-    "active_task": null,
-    "doctor_actual_exit_code": 0,
-    "original_harness_unchanged": true,
-    "actual_cached_tokens_admission": 22855,
-    "quality_assessed": true,
-    "final_release_pending": false,
-    "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "current_original_task_receipts": 19,
-    "tasks_passed": 11,
-    "task_exceptions": 3,
-    "task_quality_assessed": 17,
     "active_commands": [],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "latest_task_results": [
-      {
-        "task": "break-filter-js-from-html",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": "AgentTimeoutError",
-        "exception_message": "Agent execution timed out after 10800.0 seconds",
-        "original_trial_wall_seconds": 10871.345589
-      },
-      {
-        "task": "fix-ocaml-gc",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "BadRequestError",
-        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
-        "original_trial_wall_seconds": 2848.364434
-      },
-      {
-        "task": "pypi-server",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 268.194507
-      },
-      {
-        "task": "nginx-request-logging",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 155.173057
-      },
-      {
-        "task": "git-leak-recovery",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 151.140433
-      },
-      {
-        "task": "fix-git",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 157.975136
-      },
-      {
-        "task": "cobol-modernization",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1668.238132
-      },
-      {
-        "task": "regex-log",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 914.392021
-      },
-      {
-        "task": "headless-terminal",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "VerifierTimeoutError",
-        "exception_message": "Verifier execution timed out after 900.0 seconds",
-        "original_trial_wall_seconds": 1203.824157
-      },
-      {
-        "task": "mailman",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 791.243294
-      },
-      {
-        "task": "sqlite-with-gcov",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 311.087869
-      },
-      {
-        "task": "sparql-university",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 587.751327
-      },
-      {
-        "task": "llm-inference-batching-scheduler",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 825.761032
-      },
-      {
-        "task": "configure-git-webserver",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 278.989819
-      },
-      {
-        "task": "build-cython-ext",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1360.478048
-      },
-      {
-        "task": "extract-elf",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 219.594316
-      },
-      {
-        "task": "openssl-selfsigned-cert",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 133.049383
-      },
-      {
-        "task": "overfull-hbox",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 5399.84141
-      },
-      {
-        "task": "mteb-retrieve",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1044.894508
-      }
-    ],
-    "tasks_reward_zero_without_exception": 5,
-    "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
-      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
-      "observed_at": "2026-11-06T14:01:27.415775+00:00",
-      "before_episodes": 1,
-      "observed_episodes": 21,
-      "new_episodes_in_active_task": 20,
-      "normal_stop_repeated_job": 974,
-      "normal_stop_output_tokens": 2838,
-      "normal_stop_period_tokens": 30,
-      "normal_stop_repetitions": 92,
-      "quality_assessed": false,
-      "cause_proven": false,
-      "harness_or_stop_policy_changed": false,
-      "status": "HISTORICAL_LIVE_OBSERVATION_TASK18_NOW_TERMINAL"
-    },
-    "all_tasks_passed": false,
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 795,
-    "task_summary": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task-summary.json",
-    "historical_preclosure_anomalies": {
-      "read_only": true,
-      "semantic_snapshot": {
-        "agent_turns": 26,
-        "identical_consecutive_agent_runs": [
-          {
-            "first_step": 14,
-            "last_step": 27,
-            "turns": 14,
-            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
-          }
-        ],
-        "agent_JSON_parse_error_steps": [
-          6,
-          11
-        ],
-        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
-        "final_quality_verdict_not_inferred": true
-      },
-      "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T15:05:40.812811+00:00",
-      "token_loops": {
-        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
-        "policy": {
-          "mode": "report",
-          "max_period": 256,
-          "min_repetitions": 4,
-          "min_tokens": 128
-        },
-        "observed_tokens": 529678,
-        "detected_jobs": 86,
-        "episodes": 87,
-        "stopped_jobs": 0,
-        "reasoning_episodes": 0,
-        "answer_episodes": 87,
-        "last": {
-          "job_id": 1044,
-          "mode": "report",
-          "phase": "answer",
-          "start_offset": 61,
-          "detected_at": 189,
-          "end_offset": 1818,
-          "period_tokens": 30,
-          "repetitions": 58,
-          "active_suffix": true,
-          "stopped": false
-        }
-      },
-      "executor_failed": 9,
-      "thinking_tokens": 0,
-      "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false,
-      "native_recording_analysis": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-recording-analysis.json",
-        "sha256": "d0191b8fc21cc9baea788fd1c50ad0a9e2c2cb412387e8068684bede42a810f1"
-      },
-      "installed_parser_source_mapping": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-parser-source-mapping.json",
-        "sha256": "28fa39564da19fa8c9054167a3a733e7714fdb94b3068950c412fdc0cc17f959"
-      },
-      "task18_final_error_replay": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-final-error-replay.json",
-        "sha256": "70d708f671da12c19fd32de98d6a8dd0fc20eb4f1766eb016dc44551b319c321"
-      },
-      "task18_original_verifier": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-verifier-summary.json",
-        "sha256": "82153dc3c17c4930add3bf9c6bf23ad573090727d4861916c8aae2a2ad16e091"
-      },
-      "status": "HISTORICAL_OBSERVATION_NOT_FINAL_METRICS"
-    },
-    "historical_preclosure_core_counters": {
-      "reasoning_tokens": 0,
-      "server_failed_requests": 9,
-      "executor_prefill_failed_calls": 0,
-      "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 87
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12851,7 +12243,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-06T15:19:20.774661+00:00",
+  "updated_at": "2026-11-06T15:28:42.908994+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12979,331 +12371,25 @@
     "plan_frozen": false
   },
   "active_runtime": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
-    "admission": {
-      "at": "2026-11-06T06:57:12.233246+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-      "supervisor_pid": 292953,
-      "supervisor_start_ticks": 134940193
-    },
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
     "keeper": null,
     "server": null,
-    "observed_at": "2026-11-06T15:05:54.835115+00:00",
-    "thinking": false,
-    "MTP": true,
-    "cache_ram": "auto",
-    "tasks_requested": 19,
-    "tasks_completed": 19,
-    "active_task": null,
-    "doctor_actual_exit_code": 0,
-    "original_harness_unchanged": true,
-    "actual_cached_tokens_admission": 22855,
-    "quality_assessed": true,
-    "final_release_pending": false,
-    "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "current_original_task_receipts": 19,
-    "tasks_passed": 11,
-    "task_exceptions": 3,
-    "task_quality_assessed": 17,
     "active_commands": [],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "latest_task_results": [
-      {
-        "task": "break-filter-js-from-html",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": "AgentTimeoutError",
-        "exception_message": "Agent execution timed out after 10800.0 seconds",
-        "original_trial_wall_seconds": 10871.345589
-      },
-      {
-        "task": "fix-ocaml-gc",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "BadRequestError",
-        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
-        "original_trial_wall_seconds": 2848.364434
-      },
-      {
-        "task": "pypi-server",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 268.194507
-      },
-      {
-        "task": "nginx-request-logging",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 155.173057
-      },
-      {
-        "task": "git-leak-recovery",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 151.140433
-      },
-      {
-        "task": "fix-git",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 157.975136
-      },
-      {
-        "task": "cobol-modernization",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1668.238132
-      },
-      {
-        "task": "regex-log",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 914.392021
-      },
-      {
-        "task": "headless-terminal",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "VerifierTimeoutError",
-        "exception_message": "Verifier execution timed out after 900.0 seconds",
-        "original_trial_wall_seconds": 1203.824157
-      },
-      {
-        "task": "mailman",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 791.243294
-      },
-      {
-        "task": "sqlite-with-gcov",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 311.087869
-      },
-      {
-        "task": "sparql-university",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 587.751327
-      },
-      {
-        "task": "llm-inference-batching-scheduler",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 825.761032
-      },
-      {
-        "task": "configure-git-webserver",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 278.989819
-      },
-      {
-        "task": "build-cython-ext",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1360.478048
-      },
-      {
-        "task": "extract-elf",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 219.594316
-      },
-      {
-        "task": "openssl-selfsigned-cert",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 133.049383
-      },
-      {
-        "task": "overfull-hbox",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 5399.84141
-      },
-      {
-        "task": "mteb-retrieve",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1044.894508
-      }
-    ],
-    "tasks_reward_zero_without_exception": 5,
-    "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
-      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
-      "observed_at": "2026-11-06T14:01:27.415775+00:00",
-      "before_episodes": 1,
-      "observed_episodes": 21,
-      "new_episodes_in_active_task": 20,
-      "normal_stop_repeated_job": 974,
-      "normal_stop_output_tokens": 2838,
-      "normal_stop_period_tokens": 30,
-      "normal_stop_repetitions": 92,
-      "quality_assessed": false,
-      "cause_proven": false,
-      "harness_or_stop_policy_changed": false,
-      "status": "HISTORICAL_LIVE_OBSERVATION_TASK18_NOW_TERMINAL"
-    },
-    "all_tasks_passed": false,
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 795,
-    "task_summary": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task-summary.json",
-    "historical_preclosure_anomalies": {
-      "read_only": true,
-      "semantic_snapshot": {
-        "agent_turns": 26,
-        "identical_consecutive_agent_runs": [
-          {
-            "first_step": 14,
-            "last_step": 27,
-            "turns": 14,
-            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
-          }
-        ],
-        "agent_JSON_parse_error_steps": [
-          6,
-          11
-        ],
-        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
-        "final_quality_verdict_not_inferred": true
-      },
-      "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T15:05:40.812811+00:00",
-      "token_loops": {
-        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
-        "policy": {
-          "mode": "report",
-          "max_period": 256,
-          "min_repetitions": 4,
-          "min_tokens": 128
-        },
-        "observed_tokens": 529678,
-        "detected_jobs": 86,
-        "episodes": 87,
-        "stopped_jobs": 0,
-        "reasoning_episodes": 0,
-        "answer_episodes": 87,
-        "last": {
-          "job_id": 1044,
-          "mode": "report",
-          "phase": "answer",
-          "start_offset": 61,
-          "detected_at": 189,
-          "end_offset": 1818,
-          "period_tokens": 30,
-          "repetitions": 58,
-          "active_suffix": true,
-          "stopped": false
-        }
-      },
-      "executor_failed": 9,
-      "thinking_tokens": 0,
-      "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false,
-      "native_recording_analysis": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-recording-analysis.json",
-        "sha256": "d0191b8fc21cc9baea788fd1c50ad0a9e2c2cb412387e8068684bede42a810f1"
-      },
-      "installed_parser_source_mapping": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-parser-source-mapping.json",
-        "sha256": "28fa39564da19fa8c9054167a3a733e7714fdb94b3068950c412fdc0cc17f959"
-      },
-      "task18_final_error_replay": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-final-error-replay.json",
-        "sha256": "70d708f671da12c19fd32de98d6a8dd0fc20eb4f1766eb016dc44551b319c321"
-      },
-      "task18_original_verifier": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-verifier-summary.json",
-        "sha256": "82153dc3c17c4930add3bf9c6bf23ad573090727d4861916c8aae2a2ad16e091"
-      },
-      "status": "HISTORICAL_OBSERVATION_NOT_FINAL_METRICS"
-    },
-    "historical_preclosure_core_counters": {
-      "reasoning_tokens": 0,
-      "server_failed_requests": 9,
-      "executor_prefill_failed_calls": 0,
-      "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 87
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -15753,331 +14839,25 @@
     "current_GPU_job_active": false
   },
   "active_gpu_window": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
-    "admission": {
-      "at": "2026-11-06T06:57:12.233246+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-      "supervisor_pid": 292953,
-      "supervisor_start_ticks": 134940193
-    },
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
     "keeper": null,
     "server": null,
-    "observed_at": "2026-11-06T15:05:54.835115+00:00",
-    "thinking": false,
-    "MTP": true,
-    "cache_ram": "auto",
-    "tasks_requested": 19,
-    "tasks_completed": 19,
-    "active_task": null,
-    "doctor_actual_exit_code": 0,
-    "original_harness_unchanged": true,
-    "actual_cached_tokens_admission": 22855,
-    "quality_assessed": true,
-    "final_release_pending": false,
-    "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "current_original_task_receipts": 19,
-    "tasks_passed": 11,
-    "task_exceptions": 3,
-    "task_quality_assessed": 17,
     "active_commands": [],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "latest_task_results": [
-      {
-        "task": "break-filter-js-from-html",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": "AgentTimeoutError",
-        "exception_message": "Agent execution timed out after 10800.0 seconds",
-        "original_trial_wall_seconds": 10871.345589
-      },
-      {
-        "task": "fix-ocaml-gc",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "BadRequestError",
-        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
-        "original_trial_wall_seconds": 2848.364434
-      },
-      {
-        "task": "pypi-server",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 268.194507
-      },
-      {
-        "task": "nginx-request-logging",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 155.173057
-      },
-      {
-        "task": "git-leak-recovery",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 151.140433
-      },
-      {
-        "task": "fix-git",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 157.975136
-      },
-      {
-        "task": "cobol-modernization",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1668.238132
-      },
-      {
-        "task": "regex-log",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 914.392021
-      },
-      {
-        "task": "headless-terminal",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "VerifierTimeoutError",
-        "exception_message": "Verifier execution timed out after 900.0 seconds",
-        "original_trial_wall_seconds": 1203.824157
-      },
-      {
-        "task": "mailman",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 791.243294
-      },
-      {
-        "task": "sqlite-with-gcov",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 311.087869
-      },
-      {
-        "task": "sparql-university",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 587.751327
-      },
-      {
-        "task": "llm-inference-batching-scheduler",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 825.761032
-      },
-      {
-        "task": "configure-git-webserver",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 278.989819
-      },
-      {
-        "task": "build-cython-ext",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1360.478048
-      },
-      {
-        "task": "extract-elf",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 219.594316
-      },
-      {
-        "task": "openssl-selfsigned-cert",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 133.049383
-      },
-      {
-        "task": "overfull-hbox",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 5399.84141
-      },
-      {
-        "task": "mteb-retrieve",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1044.894508
-      }
-    ],
-    "tasks_reward_zero_without_exception": 5,
-    "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
-      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
-      "observed_at": "2026-11-06T14:01:27.415775+00:00",
-      "before_episodes": 1,
-      "observed_episodes": 21,
-      "new_episodes_in_active_task": 20,
-      "normal_stop_repeated_job": 974,
-      "normal_stop_output_tokens": 2838,
-      "normal_stop_period_tokens": 30,
-      "normal_stop_repetitions": 92,
-      "quality_assessed": false,
-      "cause_proven": false,
-      "harness_or_stop_policy_changed": false,
-      "status": "HISTORICAL_LIVE_OBSERVATION_TASK18_NOW_TERMINAL"
-    },
-    "all_tasks_passed": false,
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 795,
-    "task_summary": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task-summary.json",
-    "historical_preclosure_anomalies": {
-      "read_only": true,
-      "semantic_snapshot": {
-        "agent_turns": 26,
-        "identical_consecutive_agent_runs": [
-          {
-            "first_step": 14,
-            "last_step": 27,
-            "turns": 14,
-            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
-          }
-        ],
-        "agent_JSON_parse_error_steps": [
-          6,
-          11
-        ],
-        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
-        "final_quality_verdict_not_inferred": true
-      },
-      "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T15:05:40.812811+00:00",
-      "token_loops": {
-        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
-        "policy": {
-          "mode": "report",
-          "max_period": 256,
-          "min_repetitions": 4,
-          "min_tokens": 128
-        },
-        "observed_tokens": 529678,
-        "detected_jobs": 86,
-        "episodes": 87,
-        "stopped_jobs": 0,
-        "reasoning_episodes": 0,
-        "answer_episodes": 87,
-        "last": {
-          "job_id": 1044,
-          "mode": "report",
-          "phase": "answer",
-          "start_offset": 61,
-          "detected_at": 189,
-          "end_offset": 1818,
-          "period_tokens": 30,
-          "repetitions": 58,
-          "active_suffix": true,
-          "stopped": false
-        }
-      },
-      "executor_failed": 9,
-      "thinking_tokens": 0,
-      "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false,
-      "native_recording_analysis": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-recording-analysis.json",
-        "sha256": "d0191b8fc21cc9baea788fd1c50ad0a9e2c2cb412387e8068684bede42a810f1"
-      },
-      "installed_parser_source_mapping": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-parser-source-mapping.json",
-        "sha256": "28fa39564da19fa8c9054167a3a733e7714fdb94b3068950c412fdc0cc17f959"
-      },
-      "task18_final_error_replay": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-final-error-replay.json",
-        "sha256": "70d708f671da12c19fd32de98d6a8dd0fc20eb4f1766eb016dc44551b319c321"
-      },
-      "task18_original_verifier": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-verifier-summary.json",
-        "sha256": "82153dc3c17c4930add3bf9c6bf23ad573090727d4861916c8aae2a2ad16e091"
-      },
-      "status": "HISTORICAL_OBSERVATION_NOT_FINAL_METRICS"
-    },
-    "historical_preclosure_core_counters": {
-      "reasoning_tokens": 0,
-      "server_failed_requests": 9,
-      "executor_prefill_failed_calls": 0,
-      "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 87
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -19433,21 +18213,25 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "released_at": "2026-11-06T15:05:54.835115+00:00",
-    "artifact_hashes_verified": 795,
-    "original_operational_passed": true,
-    "original_review_passed": true,
-    "original_all_tasks_passed": false,
-    "original_tasks_attempted": 19,
-    "original_reward_one": 11,
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
     "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
     "owned_GPU_work_remaining": false,
-    "future_grant": false
+    "future_grant": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -24083,331 +22867,25 @@
     }
   },
   "runtime": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
-    "admission": {
-      "at": "2026-11-06T06:57:12.233246+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-      "supervisor_pid": 292953,
-      "supervisor_start_ticks": 134940193
-    },
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
     "keeper": null,
     "server": null,
-    "observed_at": "2026-11-06T15:05:54.835115+00:00",
-    "thinking": false,
-    "MTP": true,
-    "cache_ram": "auto",
-    "tasks_requested": 19,
-    "tasks_completed": 19,
-    "active_task": null,
-    "doctor_actual_exit_code": 0,
-    "original_harness_unchanged": true,
-    "actual_cached_tokens_admission": 22855,
-    "quality_assessed": true,
-    "final_release_pending": false,
-    "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "current_original_task_receipts": 19,
-    "tasks_passed": 11,
-    "task_exceptions": 3,
-    "task_quality_assessed": 17,
     "active_commands": [],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "latest_task_results": [
-      {
-        "task": "break-filter-js-from-html",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": "AgentTimeoutError",
-        "exception_message": "Agent execution timed out after 10800.0 seconds",
-        "original_trial_wall_seconds": 10871.345589
-      },
-      {
-        "task": "fix-ocaml-gc",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "BadRequestError",
-        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
-        "original_trial_wall_seconds": 2848.364434
-      },
-      {
-        "task": "pypi-server",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 268.194507
-      },
-      {
-        "task": "nginx-request-logging",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 155.173057
-      },
-      {
-        "task": "git-leak-recovery",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 151.140433
-      },
-      {
-        "task": "fix-git",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 157.975136
-      },
-      {
-        "task": "cobol-modernization",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1668.238132
-      },
-      {
-        "task": "regex-log",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 914.392021
-      },
-      {
-        "task": "headless-terminal",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "VerifierTimeoutError",
-        "exception_message": "Verifier execution timed out after 900.0 seconds",
-        "original_trial_wall_seconds": 1203.824157
-      },
-      {
-        "task": "mailman",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 791.243294
-      },
-      {
-        "task": "sqlite-with-gcov",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 311.087869
-      },
-      {
-        "task": "sparql-university",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 587.751327
-      },
-      {
-        "task": "llm-inference-batching-scheduler",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 825.761032
-      },
-      {
-        "task": "configure-git-webserver",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 278.989819
-      },
-      {
-        "task": "build-cython-ext",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1360.478048
-      },
-      {
-        "task": "extract-elf",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 219.594316
-      },
-      {
-        "task": "openssl-selfsigned-cert",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 133.049383
-      },
-      {
-        "task": "overfull-hbox",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 5399.84141
-      },
-      {
-        "task": "mteb-retrieve",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1044.894508
-      }
-    ],
-    "tasks_reward_zero_without_exception": 5,
-    "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
-      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
-      "observed_at": "2026-11-06T14:01:27.415775+00:00",
-      "before_episodes": 1,
-      "observed_episodes": 21,
-      "new_episodes_in_active_task": 20,
-      "normal_stop_repeated_job": 974,
-      "normal_stop_output_tokens": 2838,
-      "normal_stop_period_tokens": 30,
-      "normal_stop_repetitions": 92,
-      "quality_assessed": false,
-      "cause_proven": false,
-      "harness_or_stop_policy_changed": false,
-      "status": "HISTORICAL_LIVE_OBSERVATION_TASK18_NOW_TERMINAL"
-    },
-    "all_tasks_passed": false,
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 795,
-    "task_summary": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task-summary.json",
-    "historical_preclosure_anomalies": {
-      "read_only": true,
-      "semantic_snapshot": {
-        "agent_turns": 26,
-        "identical_consecutive_agent_runs": [
-          {
-            "first_step": 14,
-            "last_step": 27,
-            "turns": 14,
-            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
-          }
-        ],
-        "agent_JSON_parse_error_steps": [
-          6,
-          11
-        ],
-        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
-        "final_quality_verdict_not_inferred": true
-      },
-      "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T15:05:40.812811+00:00",
-      "token_loops": {
-        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
-        "policy": {
-          "mode": "report",
-          "max_period": 256,
-          "min_repetitions": 4,
-          "min_tokens": 128
-        },
-        "observed_tokens": 529678,
-        "detected_jobs": 86,
-        "episodes": 87,
-        "stopped_jobs": 0,
-        "reasoning_episodes": 0,
-        "answer_episodes": 87,
-        "last": {
-          "job_id": 1044,
-          "mode": "report",
-          "phase": "answer",
-          "start_offset": 61,
-          "detected_at": 189,
-          "end_offset": 1818,
-          "period_tokens": 30,
-          "repetitions": 58,
-          "active_suffix": true,
-          "stopped": false
-        }
-      },
-      "executor_failed": 9,
-      "thinking_tokens": 0,
-      "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false,
-      "native_recording_analysis": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-recording-analysis.json",
-        "sha256": "d0191b8fc21cc9baea788fd1c50ad0a9e2c2cb412387e8068684bede42a810f1"
-      },
-      "installed_parser_source_mapping": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-parser-source-mapping.json",
-        "sha256": "28fa39564da19fa8c9054167a3a733e7714fdb94b3068950c412fdc0cc17f959"
-      },
-      "task18_final_error_replay": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-final-error-replay.json",
-        "sha256": "70d708f671da12c19fd32de98d6a8dd0fc20eb4f1766eb016dc44551b319c321"
-      },
-      "task18_original_verifier": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-verifier-summary.json",
-        "sha256": "82153dc3c17c4930add3bf9c6bf23ad573090727d4861916c8aae2a2ad16e091"
-      },
-      "status": "HISTORICAL_OBSERVATION_NOT_FINAL_METRICS"
-    },
-    "historical_preclosure_core_counters": {
-      "reasoning_tokens": 0,
-      "server_failed_requests": 9,
-      "executor_prefill_failed_calls": 0,
-      "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 87
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -32233,331 +30711,25 @@
     "source_R758_final_review_and_external_retirement_verified": true
   },
   "active_window": {
-    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
-    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
-    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-    "directory": "evidence/halo-q2-mini-nothink-mtp-20261106-r792",
-    "admission": {
-      "at": "2026-11-06T06:57:12.233246+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "masked_preflights_exit": [
-        0,
-        0
-      ],
-      "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
-      "supervisor_pid": 292953,
-      "supervisor_start_ticks": 134940193
-    },
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
     "keeper": null,
     "server": null,
-    "observed_at": "2026-11-06T15:05:54.835115+00:00",
-    "thinking": false,
-    "MTP": true,
-    "cache_ram": "auto",
-    "tasks_requested": 19,
-    "tasks_completed": 19,
-    "active_task": null,
-    "doctor_actual_exit_code": 0,
-    "original_harness_unchanged": true,
-    "actual_cached_tokens_admission": 22855,
-    "quality_assessed": true,
-    "final_release_pending": false,
-    "future_grant": false,
-    "latest_status_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "current_original_task_receipts": 19,
-    "tasks_passed": 11,
-    "task_exceptions": 3,
-    "task_quality_assessed": 17,
     "active_commands": [],
-    "latest_progress_evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/final-reconciliation.json",
-    "latest_task_results": [
-      {
-        "task": "break-filter-js-from-html",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": "AgentTimeoutError",
-        "exception_message": "Agent execution timed out after 10800.0 seconds",
-        "original_trial_wall_seconds": 10871.345589
-      },
-      {
-        "task": "fix-ocaml-gc",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "BadRequestError",
-        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
-        "original_trial_wall_seconds": 2848.364434
-      },
-      {
-        "task": "pypi-server",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 268.194507
-      },
-      {
-        "task": "nginx-request-logging",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 155.173057
-      },
-      {
-        "task": "git-leak-recovery",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 151.140433
-      },
-      {
-        "task": "fix-git",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 157.975136
-      },
-      {
-        "task": "cobol-modernization",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1668.238132
-      },
-      {
-        "task": "regex-log",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 914.392021
-      },
-      {
-        "task": "headless-terminal",
-        "passed": false,
-        "rewards": {},
-        "exception_type": "VerifierTimeoutError",
-        "exception_message": "Verifier execution timed out after 900.0 seconds",
-        "original_trial_wall_seconds": 1203.824157
-      },
-      {
-        "task": "mailman",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 791.243294
-      },
-      {
-        "task": "sqlite-with-gcov",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 311.087869
-      },
-      {
-        "task": "sparql-university",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 587.751327
-      },
-      {
-        "task": "llm-inference-batching-scheduler",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 825.761032
-      },
-      {
-        "task": "configure-git-webserver",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 278.989819
-      },
-      {
-        "task": "build-cython-ext",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1360.478048
-      },
-      {
-        "task": "extract-elf",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 219.594316
-      },
-      {
-        "task": "openssl-selfsigned-cert",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 133.049383
-      },
-      {
-        "task": "overfull-hbox",
-        "passed": false,
-        "rewards": {
-          "reward": 0.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 5399.84141
-      },
-      {
-        "task": "mteb-retrieve",
-        "passed": true,
-        "rewards": {
-          "reward": 1.0
-        },
-        "exception_type": null,
-        "exception_message": null,
-        "original_trial_wall_seconds": 1044.894508
-      }
-    ],
-    "tasks_reward_zero_without_exception": 5,
-    "task18_live_repetitions": {
-      "evidence": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-token-repetition-update-20261106T140127.json",
-      "sha256": "d7a41b54d2333bc041e2336cd99e115e84c211865e1d1ba42bf08cbdc66ea4c7",
-      "observed_at": "2026-11-06T14:01:27.415775+00:00",
-      "before_episodes": 1,
-      "observed_episodes": 21,
-      "new_episodes_in_active_task": 20,
-      "normal_stop_repeated_job": 974,
-      "normal_stop_output_tokens": 2838,
-      "normal_stop_period_tokens": 30,
-      "normal_stop_repetitions": 92,
-      "quality_assessed": false,
-      "cause_proven": false,
-      "harness_or_stop_policy_changed": false,
-      "status": "HISTORICAL_LIVE_OBSERVATION_TASK18_NOW_TERMINAL"
-    },
-    "all_tasks_passed": false,
-    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
-    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
-    "external_retirement_passed": true,
-    "artifact_hashes_verified": 795,
-    "task_summary": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task-summary.json",
-    "historical_preclosure_anomalies": {
-      "read_only": true,
-      "semantic_snapshot": {
-        "agent_turns": 26,
-        "identical_consecutive_agent_runs": [
-          {
-            "first_step": 14,
-            "last_step": 27,
-            "turns": 14,
-            "identity_sha256": "6636fbf387623ee921f56050711ec140bbe1612dffa7d61a802cd5392e10ca45"
-          }
-        ],
-        "agent_JSON_parse_error_steps": [
-          6,
-          11
-        ],
-        "latest_agent_timestamp": "2026-11-06T07:13:49.645899+00:00",
-        "final_quality_verdict_not_inferred": true
-      },
-      "causal_attribution_proven": false,
-      "live_counter_observation_at": "2026-11-06T15:05:40.812811+00:00",
-      "token_loops": {
-        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
-        "policy": {
-          "mode": "report",
-          "max_period": 256,
-          "min_repetitions": 4,
-          "min_tokens": 128
-        },
-        "observed_tokens": 529678,
-        "detected_jobs": 86,
-        "episodes": 87,
-        "stopped_jobs": 0,
-        "reasoning_episodes": 0,
-        "answer_episodes": 87,
-        "last": {
-          "job_id": 1044,
-          "mode": "report",
-          "phase": "answer",
-          "start_offset": 61,
-          "detected_at": 189,
-          "end_offset": 1818,
-          "period_tokens": 30,
-          "repetitions": 58,
-          "active_suffix": true,
-          "stopped": false
-        }
-      },
-      "executor_failed": 9,
-      "thinking_tokens": 0,
-      "original_Mini_or_server_settings_changed": false,
-      "final_quality_assessed": false,
-      "native_recording_analysis": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-recording-analysis.json",
-        "sha256": "d0191b8fc21cc9baea788fd1c50ad0a9e2c2cb412387e8068684bede42a810f1"
-      },
-      "installed_parser_source_mapping": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-parser-source-mapping.json",
-        "sha256": "28fa39564da19fa8c9054167a3a733e7714fdb94b3068950c412fdc0cc17f959"
-      },
-      "task18_final_error_replay": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-final-error-replay.json",
-        "sha256": "70d708f671da12c19fd32de98d6a8dd0fc20eb4f1766eb016dc44551b319c321"
-      },
-      "task18_original_verifier": {
-        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/task18-native-verifier-summary.json",
-        "sha256": "82153dc3c17c4930add3bf9c6bf23ad573090727d4861916c8aae2a2ad16e091"
-      },
-      "status": "HISTORICAL_OBSERVATION_NOT_FINAL_METRICS"
-    },
-    "historical_preclosure_core_counters": {
-      "reasoning_tokens": 0,
-      "server_failed_requests": 9,
-      "executor_prefill_failed_calls": 0,
-      "executor_decode_failed_calls": 0,
-      "token_loop_episodes": 87
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -40731,6 +38903,53 @@
     "original_tasks_attempted": 0,
     "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
+    "future_grant": false
+  },
+  "previous_latest_release_before_R801": {
+    "label": "halo-q2-mini-nothink-mtp-20261106-r792",
+    "state": "CLOSED_COLLECTED_ORIGINAL_TASK_FAILURES_RETAINED",
+    "plan_sha256": "41b74f4c32f61faa198d8515d8e878ef199d64444eb69ff7038bb00b2ab823c3",
+    "strong_sha256": "cc2dddbc893857abbea5c5317d4bb4cbc411fae4ee5763d6016702d369ef63cb",
+    "release_sha256": "1ba9ec7250bf8d097ee7174cac1a4cbf3ba5d84a09212122edb3ae62f51bd228",
+    "released_at": "2026-11-06T15:05:54.835115+00:00",
+    "artifact_hashes_verified": 795,
+    "original_operational_passed": true,
+    "original_review_passed": true,
+    "original_all_tasks_passed": false,
+    "original_tasks_attempted": 19,
+    "original_reward_one": 11,
+    "external_retirement_passed": true,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false
+  },
+  "r801_actual_build": {
+    "label": "lie-q8-generic-cu-build-20261106-r801",
+    "state": "FAILED_BEFORE_HIP_COMPILATION_RETIRED_COLLECTED",
+    "plan_sha256": "1b6d0c9bcf47215979e39ad7b07a64b351e6cce1f72ce695b7f2fc0ce7a56ca2",
+    "strong_sha256": "8474c62b9e6151234ff99be4f521b268c3e7186c9393842118abeb5d091c78cc",
+    "release_sha256": "ece3dd19811ef1bd2fd692ccc1004ad29b400277e4e991bbe3a07c2fdb69f3b1",
+    "released_at": "2026-11-06T15:22:32.125860+00:00",
+    "artifact_hashes_verified": 122,
+    "external_retirement_passed": true,
+    "build_actual_exit_code": 1,
+    "original_failure_preserved": true,
+    "cause": "Strict command guard rejected CMake-added -std=gnu++20 before either private HIP compilation",
+    "GPU_masked": true,
+    "model_inference": false,
+    "owned_GPU_work_remaining": false,
+    "future_grant": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/verification.json"
+  },
+  "r805_q8_standard_retry": {
+    "state": "LOCAL_CAPSULE_AND_CONTROLS_PASSED_NOT_ADMITTED",
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry",
+    "change": "Set CMAKE_HIP_EXTENSIONS OFF; command guard/native object/numerical source unchanged",
+    "local_checks": "evidence/q2-ar-prefill-recovery-20261019/r805-q8-generic-cu-build-retry/local-checks.json",
+    "new_gpu_work": false,
+    "performance_measured": false,
     "future_grant": false
   }
 }
