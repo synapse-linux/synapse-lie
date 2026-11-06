@@ -1,0 +1,25 @@
+{
+  "actual_exit_code": 1,
+  "assertion": "latest_build_attempt was stale R819",
+  "observed_value": {
+    "label": "lie-q8-semantic-model-build-20261106-r819",
+    "state": "CLOSED_MASKED_BUILD_LEGACY_LINK_FAILED_12_CTEST_PASSED_EXTERNAL_RETIREMENT_PASSED",
+    "plan_sha256": "2595e6d3905fdd0256ef7b05dbd2a70bf00a10ce8f7ee05daf43f0a205a5a49f",
+    "strong_sha256": "7f1e27e836f7d031cbafbd3075b64bcf61bf55f91c7af64ecd593e3d8a5eca46",
+    "release_sha256": "8a02cea664303967d87efaeb26fa0ed51091a2f8665c894664c26753fc0267fd",
+    "released_at": "2026-11-06T19:49:32.539868+00:00",
+    "artifact_hashes_verified": 7158,
+    "external_retirement_passed": true,
+    "model_inference": false,
+    "actual_GPU_qualification": false,
+    "model_performance_measured": false,
+    "normal_artifact_promoted": false,
+    "future_grant": false,
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r819-q8-semantic-model-build/analysis.json"
+  },
+  "workload_or_GPU_failure": false
+}
