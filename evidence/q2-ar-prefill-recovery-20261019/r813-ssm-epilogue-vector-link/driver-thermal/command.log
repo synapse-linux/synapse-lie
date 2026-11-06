@@ -1,0 +1,2 @@
+{"event": "local_launcher_active", "pid": 3003005, "start_ticks": 21123613, "elapsed_s": 0.0}
+{"actual_child_exit_code": 0, "timeout": false, "error": null, "elapsed_s": 6.803349266992882, "identity": {"pid": 3003005, "start_ticks": 21123613}, "heartbeats": 1, "future_grant": false}

@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "plan_sha256": "02212f8c9d13c55deb64bc147d1708d0d3afc50b8b66726d64a27f3863162076",
+  "new_numerical_compilations": 0,
+  "actual_host_compilations": 2,
+  "actual_new_CTests": 1,
+  "retained_actual_CTests": 4,
+  "complete_linked_images_verified": true,
+  "sentinel_linked": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_measured": false,
+  "future_grant": false,
+  "binary": {
+    "path": "build/client/lie-ssm-epilogue-vector-qualify",
+    "sha256": "8caf5e21f342436dc575aa72739423130d24069d63c7ad7680e3bf7236e9d78e",
+    "bytes": 4121816,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-epilogue-vector",
+      "rows": 2048,
+      "full_kernel_ABI": true,
+      "native_tail_cases_separate": true,
+      "performance_assessed": false
+    }
+  },
+  "symbols": {
+    "native": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "candidate": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+    "boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+    "candidate_boundary": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj"
+  }
+}

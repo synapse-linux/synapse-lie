@@ -1,3 +1,24 @@
+## 2026-11-06 — R813/R814 complete SSM qualification; timing order interaction
+
+R813 links the saved numerical objects with two host-only compiles,one new
+checker CTest and independent embedded-image review;1021hashes and external
+retirement pass. No numerical object or native control is recompiled.
+R814 executes the saved complete SSM GPU fixture:22full array pairs,44FP64
+witness pairs,three changed-input graphs,48timed full-array checks and both
+actual complete loaded images pass. All31hashes,two external scans and an
+exact full-array local CPU replay agree;no model or quality gate is claimed.
+
+Complete operator4.596427061to4.600020256ms/call(+0.078174%). Three native-first
+pairs favor candidate(stratum-0.382976%),three candidate-first pairs favor
+native(stratum+0.542405%). Preserve every sample;this order interaction is not
+a production context/shape envelope. No isolated gain or normal promotion.
+Remote CPU/GPU74.5/61C underCPU100C;local full replay91C under98C.
+
+NormalR757 stays selected,MTP optimization paused. Next audit actual caller/
+format/execution-route eligibility and shared-C17/capture-context binding of
+the four positive R806 Q8 cells;preserve every gain and native fallback.
+[Full actual result and all eight timing pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-EPILOGUE-VECTOR-OPERATOR-R814.md).
+
 ## 2026-11-06 — R812 SSM HIP build and exact extraction audit pass
 
 Two actual private HIP objects,four actual CTests,independent full image/ABI/

@@ -1,8 +1,8 @@
-[SSM vector-epilogue R812 actual HIP build](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-EPILOGUE-VECTOR-PREPARATION-R811.md):
-both private objects,four CTests and independent full static audit pass.
-The extraction control is exact;candidate code is19936to10316bytes with no
-spill. All734hashes and external retirement pass. Complete GPU qualifier
-linking,arrays and timing remain;normalR757/MTP unchanged,no speed claim.
+[SSM vector-epilogue actual GPU result R814](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-EPILOGUE-VECTOR-OPERATOR-R814.md):
+complete arrays/FP64/graphs/loaded images and exact saved CPU replay pass.
+Operator4.596427to4.600020ms(+0.078174%);the two order strata oppose.
+Keep native selected;all samples and31hashes retained,no model speed claim.
+The smaller code alone does not justify promotion;normalR757/MTP unchanged.
 
 Q2 feature64 GPU qualification passes,but both measured expert distributions
 regress(+2.38%/+2.62%latency). Native selection is retained;no model gain.

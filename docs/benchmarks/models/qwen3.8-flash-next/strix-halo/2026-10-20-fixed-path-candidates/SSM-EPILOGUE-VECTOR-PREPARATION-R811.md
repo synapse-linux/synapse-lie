@@ -2,10 +2,12 @@
 # SSM convolution vector-loop preparation — R811
 
 The candidate changes only the compiler unrolling policy of the four-vector
-convolution epilogue. R811 source/host checks and the subsequent R812 actual
-HIP build, four CTests and independent static audit pass. **GPU numerical
-execution and timing remain unexecuted; no speed improvement is measured.**
-The normal R757 build remains selected; AR and MTP are unchanged.
+convolution epilogue. R811 source/host checks,R812 actual HIP build,R813 complete
+client link,and R814 GPU arrays/FP64/graphs/loaded images pass. **The completed
+operator comparison shows no isolated gain:**4.596427to4.600020ms(+0.078174%),
+with opposite order strata. All eight pairs are retained. The normal R757 build
+remains selected;AR and MTP are unchanged.
+[Actual GPU result and every timing pair](SSM-EPILOGUE-VECTOR-OPERATOR-R814.md).
 
 ## Actual GPU-masked HIP build — R812
 
@@ -45,13 +47,15 @@ release `a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def`,
 at `2026-11-06T17:36:22.375370+00:00`. Evidence is in
 `evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json`.
 
-The next complete GPU qualifier source is also composed by reversible identity
+The complete GPU qualifier source is also composed by reversible identity
 edits over the retained SSM fixture. Full-array,FP64,conditioning,timing,store
 coverage and graph-edge helper ASTs remain exact. The inherited checker tests
-pass all four methods locally. The qualifier is not yet linked or executed:
-next reuse the exact R812 candidate object and selected native archives,verify
-the two embedded images and absence of the sentinel,then measure the complete
-operator under a fresh bounded runtime scope. No native/HIP rebuild is needed.
+pass all four methods locally. R813 subsequently links the qualifier with the
+exact R812 candidate and selected R757 native archives,compiling only two host
+translation units. One new checker CTest,independent complete embedded-image
+review,1021hashes and external retirement pass;no numerical object is rebuilt.
+R814 then executes the saved client and independently replays all full arrays
+on local CPU after release. All31hashes and both external retirement scans pass.
 
 ## Actual selected target
 
@@ -145,18 +149,21 @@ MIT upstream provenance and existing notices remain in the source composition.
   native-code extraction neutrality with the pinned target compiler in R812.
 - [x] Complete numerical checker adaptation by reversible identities;unchanged
   full-array/FP64/conditioning/timing/graph helpers and four local test methods.
-- [ ] Link the complete qualifier with the saved candidate and original native
+- [x] Link the complete qualifier with the saved candidate and original native
   archives;verify actual embedded image roles and exclusion of the sentinel.
-- [ ] Complete GPU arrays,FP64 witnesses,changed-input graph replay and actual
-  loaded images,using the existing numerical oracle unchanged.
-- [ ] Matched complete-operator timing; selective normal-core integration/model
-  confirmation only if the supported phase/shape/route improves.
+- [x] Complete GPU arrays,FP64 witnesses,changed-input graph replay and actual
+  loaded images,using the existing numerical oracle unchanged;exact CPU replay.
+- [x] Matched complete-operator timing:three favorable native-first pairs and
+  three unfavorable candidate-first pairs;all samples retained,no promotion.
+- Normal-core integration/model confirmation is not admitted for this mixed
+  order result. It remains a gate for any later beneficial candidate;the
+  experiment does not justify an unchanged model benchmark or a new selector.
 
 R811 local tests and native disassembly stay below98C;the observed maximum is
 57.375C. No CMake/Ninja/ROCm exists locally,so those original executions are
 direct host checks,not CTest or HIP compilation. R811 itself performs no .157
-admission,stage,model request or GPU work. The later actual R812 masked build
-and four CTests are reported separately above;R812 is now the latest release.
+admission,stage,model request or GPU work. The later R812 masked build and four
+CTests are reported separately above;R814 is now the latest actual release.
 
 The initial composition test failed two cases because its additional prefix
 check replaced unrelated earlier pragmas with identical indentation. It now

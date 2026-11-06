@@ -1,0 +1,64 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/tools/qualification/ssm_epilogue_vector_component",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/build/client",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_SSM_OBJECT=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/inputs/candidate.o",
+      "-DLIE_SSM_OBJECT_SHA256=d283b6962804157ff8b3ac74ae378235b273e50b9d6ddb8aeadb6a3ad8050e03",
+      "-DLIE_SSM_NATIVE_ARCHIVE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/inputs/native-control.a",
+      "-DLIE_SSM_NATIVE_ARCHIVE_SHA256=05af46b251f86e4590f77205c4a3b2a376bd6493493755e248ef96d9595a39aa",
+      "-DLIE_SSM_MATRIX_ARCHIVE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/inputs/native-matrix.a",
+      "-DLIE_SSM_MATRIX_ARCHIVE_SHA256=bd0585113650fc63caf20fad715171cbdf18f7d3eb4466ddb10924f309da448c",
+      "-DLIE_SSM_NATIVE_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "-DLIE_SSM_CANDIDATE_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "-DLIE_SSM_BOUNDARY_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_121SsmConvBoundaryKernelEPKfS4_S4_Pfjjj",
+      "-DLIE_SSM_CANDIDATE_BOUNDARY_SYMBOL=_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131SsmEpilogueVectorBoundaryKernelEPKfS4_S4_Pfjjj"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-host-client",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/build/client",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "new-qualification-CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/build/client",
+      "--output-on-failure",
+      "-R",
+      "^ssm-epilogue-vector-qualification-composition$",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/build/new-tests.xml"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "masked-build-info",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/build/client/lie-ssm-epilogue-vector-qualify",
+      "--build-info"
+    ],
+    "actual_exit_code": 0
+  }
+]

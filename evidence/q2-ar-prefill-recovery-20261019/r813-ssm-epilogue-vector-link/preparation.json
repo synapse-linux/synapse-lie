@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "archive_sha256": "69f3834e7ef5461041825e206f4077bb7a4fcae7724cc858f20a8a45ce911f27",
+  "manifest_sha256": "592ff5ebcf28fdef208e7455ab6c55ea11cc84a9b94041992d560d630ec500e6",
+  "files": 943,
+  "source_numerical_objects_reused": true,
+  "actual_HIP_compiled": false,
+  "GPU_used": false,
+  "future_grant": false
+}

@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"passed\": true, \"tail\": {\"at\": \"2026-11-06T17:51:24.386463+00:00\", \"boot_id\": \"eb0ad9dd-3e32-48aa-9916-c7e71fc3a597\", \"event\": \"window_release\", \"future_grant\": false, \"label\": \"lie-ssm-epilogue-vector-link-20261106-r813\", \"owner\": \"synapse-lie-root\", \"receipt\": \"/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/release.json\", \"receipt_sha256\": \"7a511c6b47f26d36654552d3ba59f5f153b6094d0cbe5f17b6be880b245c6220\", \"strong_closure_sha256\": \"55091970fd8ed82820c755ec3484e7da2a04f6701a1e479ec249d0f6ff034131\"}, \"registry_sha256\": \"3bba7f96c8648b7548f98af85fb4f95d2ed751f17e28a574676d7ad842ef95c1\", \"sensors\": [{\"device\": \"amdgpu\", \"path\": \"/sys/class/hwmon/hwmon2/temp1_input\", \"value_mc\": 35000, \"limit_mc\": null}, {\"device\": \"k10temp\", \"path\": \"/sys/class/hwmon/hwmon3/temp1_input\", \"value_mc\": 36375, \"limit_mc\": 100000}], \"GPU_started\": false, \"remote_stage\": false}\n",
+  "stderr": ""
+}

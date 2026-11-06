@@ -8,15 +8,15 @@
   "latest_completed_block": "R810Q2feature64:33full array pairs/1056FP64witnesses/changed-input graphs/exact loaded images and local replay pass;balanced +2.379329%latency,skewed +2.618753%,0/6faster each. Native retained;no model/default change.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -25,10 +25,10 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Reuse exact R812 candidate object; link the unchanged complete SSM GPU qualifier to exact selected native archives; then fresh full arrays/FP64/graph/loaded-image and timing scope before normal integration. R757 remains selected; preserve R806 selective positive Q8 cells; MTP optimization stays paused.",
+  "next": "Retain all SSM epilogue timings and their order interaction without an unchanged retry. Next audit actual caller/format/route eligibility and shared-C17/capture-context binding of the four positive R806 Q8 cells, then integrate the supported cells; preserve every gain and fallback. R757 remains selected and MTP optimization paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -55,15 +55,15 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -72,7 +72,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -7052,15 +7052,15 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -7069,7 +7069,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12372,15 +12372,15 @@
     "plan_frozen": false
   },
   "active_runtime": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -12389,7 +12389,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14839,15 +14839,15 @@
     "current_GPU_job_active": false
   },
   "active_gpu_window": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -14856,7 +14856,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -18212,15 +18212,15 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -18229,7 +18229,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22865,15 +22865,15 @@
     }
   },
   "runtime": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -22882,7 +22882,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -23907,13 +23907,13 @@
     "actual_qualifier_link": "R768"
   },
   "latest_operator_qualification": {
-    "label": "lie-q2-feature64-operator-20261106-r810",
-    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_PASSED_BOTH_TIMING_LOADS_REGRESS_NATIVE_RETAINED",
-    "plan_sha256": "b10fe382d459bd58e7897b83fe7c730b37d1e290f6c4c4b5e8c7a20d78692c17",
-    "strong_sha256": "0a986f9e88b2dc0c6031cf317199a77669f9ba3488dd502bc4141441ca66e1a2",
-    "release_sha256": "2f0997fba254ed4f8b83fe38dbad258c3fed291064b14a5e7382c4e7648964fd",
-    "released_at": "2026-11-06T16:58:13.970656+00:00",
-    "artifact_hashes_verified": 37,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
     "actual_GPU_qualification": true,
     "model_inference": false,
@@ -23924,7 +23924,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r810-q2-feature64-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "latest_model_qualification": {
     "passed": true,
@@ -30712,15 +30712,15 @@
     "source_R758_final_review_and_external_retirement_verified": true
   },
   "active_window": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-operator-20261106-r814",
+    "state": "CLOSED_GPU_NUMERICS_GRAPH_LOADED_IMAGES_TIMING_PASSED",
+    "plan_sha256": "3877f37853d96b99b9c24c3a468d0f608407a91e14d07c18b85c7af7f7e99061",
+    "strong_sha256": "8cb5309ac8218cf21cdf69391d306cbd762876e47914ef655994df4c8536a7fe",
+    "release_sha256": "71255bff34f8b98744b5c8669ec21824dab4f87a357aee21fcb01e0789dc6ad8",
+    "released_at": "2026-11-06T17:55:49.110992+00:00",
+    "artifact_hashes_verified": 31,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
+    "actual_GPU_qualification": true,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -30729,7 +30729,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -39962,39 +39962,31 @@
     }
   },
   "ssm_epilogue_vector_r811": {
-    "state": "HIP_SENTINEL_CANDIDATE_4_CTEST_PASSED_CLIENT_AND_GPU_UNEXECUTED",
+    "state": "GPU_ARRAYS_GRAPH_IMAGES_AND_EXACT_CPU_REPLAY_PASSED_MIXED_ORDER_NO_PROMOTION",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r811-ssm-epilogue-vector-preparation/verification.json",
     "normal_default_changed": false,
     "measured_current_leaf_ms_per_chunk": 149.6224486328125,
     "source_single_axis": "Bound the four-vector convolution epilogue loop; preserve matrix and math",
-    "latest_actual_release_remains": "R812",
+    "latest_actual_release_remains": "R814",
     "remaining": [
       "admitted masked sentinel/candidate HIP build and real CTest",
       "exact extraction sentinel and candidate code/metadata/descriptor audit",
       "unchanged complete GPU numerical/FP64/graph/loaded-image reader and matched operator timing",
       "shared-core normal integration and model comparison only if benefit remains"
     ],
-    "actual_build_evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "actual_build_evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json",
+    "latest_evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json"
   },
   "latest_build_qualification": {
-    "label": "lie-ssm-epilogue-vector-build-20261106-r812",
-    "state": "CLOSED_MASKED_HIP_SENTINEL_CANDIDATE_4_CTEST_STATIC_AUDIT_PASSED_GPU_UNEXECUTED",
-    "plan_sha256": "0c9f2864d9548a46fcf536ca1180905f41fea7691ea914002ca195d6dd3941be",
-    "strong_sha256": "53467cb6048d95cd42a5e5a72fb4a77dc8a0de9ff8c4bc5b7567dd063c27d620",
-    "release_sha256": "a06856c94df5a26fa3403574421be5dea54d4275db6c1146c25af8a7e3c10def",
-    "released_at": "2026-11-06T17:36:22.375370+00:00",
-    "artifact_hashes_verified": 734,
+    "label": "lie-ssm-epilogue-vector-link-20261106-r813",
+    "state": "CLOSED_MASKED_HOST_LINK_CHECKER_CTEST_AND_EMBEDDED_IMAGES_PASSED",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r813-ssm-epilogue-vector-link/analysis.json",
+    "analysis_sha256": "e7ab39c04e6a4f284e814ade77366a75be59078a300d4aeb2bdcf257065facbe",
+    "strong_sha256": "55091970fd8ed82820c755ec3484e7da2a04f6701a1e479ec249d0f6ff034131",
+    "release_sha256": "7a511c6b47f26d36654552d3ba59f5f153b6094d0cbe5f17b6be880b245c6220",
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
-    "keeper": null,
-    "server": null,
-    "active_commands": [],
-    "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/analysis.json"
+    "new_numerical_compilations": 0,
+    "owned_GPU_work_remaining": false
   },
   "ssm_epilogue_vector_r812": {
     "passed": true,
@@ -40054,6 +40046,124 @@
     "qualifier_client_linked": false,
     "numerical_GPU_qualified": false,
     "performance_measured": false,
+    "normal_default_changed": false
+  },
+  "ssm_epilogue_vector_r813": {
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r813-ssm-epilogue-vector-link/analysis.json",
+    "passed": true,
+    "new_numerical_compilations": 0,
+    "actual_host_compilations": 2,
+    "actual_new_CTests": 1,
+    "sentinel_linked": false,
+    "actual_GPU_comparison_completed_in": "R814"
+  },
+  "ssm_epilogue_vector_r814": {
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r814-ssm-epilogue-vector-operator/analysis.json",
+    "analysis_sha256": "e5ab542731e8ec66369fe9b646ae3349cbf87df78bdf533189cd004e9769172c",
+    "decision": "mixed_order_no_gain_demonstrated_native_retained",
+    "timing": {
+      "pairs": [
+        {
+          "timing_round": 0,
+          "warmup": true,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 13.287734,
+          "candidate_ms": 13.2142563
+        },
+        {
+          "timing_round": 1,
+          "warmup": true,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.6912842,
+          "candidate_ms": 13.6763239
+        },
+        {
+          "timing_round": 2,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 13.8227596,
+          "candidate_ms": 13.7761221
+        },
+        {
+          "timing_round": 3,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.715003,
+          "candidate_ms": 13.798481
+        },
+        {
+          "timing_round": 4,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 13.8659992,
+          "candidate_ms": 13.8030005
+        },
+        {
+          "timing_round": 5,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.7496824,
+          "candidate_ms": 13.8291998
+        },
+        {
+          "timing_round": 6,
+          "warmup": false,
+          "first": 0,
+          "calls": 3,
+          "native_ms": 13.8168411,
+          "candidate_ms": 13.7675209
+        },
+        {
+          "timing_round": 7,
+          "warmup": false,
+          "first": 1,
+          "calls": 3,
+          "native_ms": 13.7654018,
+          "candidate_ms": 13.8260403
+        }
+      ],
+      "native_ms_per_call": 4.596427061111111,
+      "candidate_ms_per_call": 4.600020255555555,
+      "latency_delta_pct": 0.0781736421936241,
+      "improving_pairs": 3,
+      "model_throughput_claim": false,
+      "conditioning": {
+        "graph_replays_per_arm": 8,
+        "complete_calls_per_arm": 24,
+        "rounds": 8,
+        "excluded_from_events": true
+      },
+      "captured_graph": {
+        "nodes": 4,
+        "argument_values": 38,
+        "dependency_edges": 3,
+        "exact_function_symbols": true,
+        "timing_nodes": 12,
+        "timing_argument_values": 114,
+        "timing_edges": 10
+      }
+    },
+    "order_strata": {
+      "0": {
+        "native_ms_per_call": 4.611733322222222,
+        "candidate_ms_per_call": 4.5940715,
+        "latency_delta_pct": -0.3829757921412491
+      },
+      "1": {
+        "native_ms_per_call": 4.5811208,
+        "candidate_ms_per_call": 4.605969011111111,
+        "latency_delta_pct": 0.5424046253290626
+      }
+    },
+    "full_array_pairs": 22,
+    "FP64_witness_pairs": 44,
+    "exact_CPU_replay": true,
     "normal_default_changed": false
   }
 }

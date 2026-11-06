@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "label": "lie-ssm-epilogue-vector-link-20261106-r813",
+  "plan_sha256": "02212f8c9d13c55deb64bc147d1708d0d3afc50b8b66726d64a27f3863162076",
+  "strong_sha256": "55091970fd8ed82820c755ec3484e7da2a04f6701a1e479ec249d0f6ff034131",
+  "release_sha256": "7a511c6b47f26d36654552d3ba59f5f153b6094d0cbe5f17b6be880b245c6220",
+  "artifact_hashes_verified": 1021,
+  "external_retirement_passed": true,
+  "new_numerical_compilations": 0,
+  "actual_host_compilations": 2,
+  "actual_new_CTests": 1,
+  "retained_actual_CTests": 4,
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+      "expected_image_bytes": 2303728,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/build/linked-images/co01.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_127DenseF16SsmGrid4FixedKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "function_sha256": "5191cbe2afcc10f95829ec25097ccce70c860e225bd383abab7033f5ffee8176",
+      "function_bytes": 19936
+    },
+    "candidate": {
+      "expected_image_sha256": "aba07adb390fdec0b601dd49358f5b40f9cdf414d4a913238f2057c28c8c22dc",
+      "expected_image_bytes": 117592,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-ssm-epilogue-vector-link-20261106-r813/workspace/build/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip14f16_projection12_GLOBAL__N_131DenseF16SsmEpilogueVectorKernelILi256ELi128ELi2ELi8ELi1ELi1ELb0ELb1ELb0ELb0ELb0ELb0ELb0ELb0EEEvPKvPK6__halfPfmmmPKNSt11conditionalIXT8_EfS6_E4typeEPS6_PvPKfS9_NS2_25AttentionProjectionOutputE",
+      "function_sha256": "fc36ae2e9260c6dde9033f69c70dd7ca3f8dbac5d222668a7b70b9d4dd8b09c6",
+      "function_bytes": 10316
+    }
+  },
+  "sentinel_linked": false,
+  "binary": {
+    "path": "build/client/lie-ssm-epilogue-vector-qualify",
+    "sha256": "8caf5e21f342436dc575aa72739423130d24069d63c7ad7680e3bf7236e9d78e",
+    "bytes": 4121816,
+    "build_info": {
+      "synthetic": true,
+      "model_inference": false,
+      "target": "gfx1151",
+      "operator": "ssm-epilogue-vector",
+      "rows": 2048,
+      "full_kernel_ABI": true,
+      "native_tail_cases_separate": true,
+      "performance_assessed": false
+    }
+  },
+  "GPU_used": false,
+  "model_inference": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

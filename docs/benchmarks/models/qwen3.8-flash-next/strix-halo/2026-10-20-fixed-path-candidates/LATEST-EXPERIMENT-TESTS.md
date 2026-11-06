@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R814 actual SSM GPU test: parity passes,no isolated speed gain
+
+Complete22array pairs/44FP64 witnesses/three changed-input graphs/48timed
+array checks and exact loaded images pass;31hashes,external retirement and
+complete local CPU replay agree. Native4.596427ms,candidate4.600020ms(+0.0782%).
+All three native-first pairs favor candidate,all three candidate-first pairs
+favor native. Preserve all samples;no context cutoff,minimum gain veto,model
+speed claim or promotion. R813host link reused exact numerical objects and
+passed one new CTest/1021hashes. Next close actual caller/format/route eligibility
+and shared-C17/capture-context binding for the four positive R806 Q8 cells.
+[Exact timings,limits and closure](SSM-EPILOGUE-VECTOR-OPERATOR-R814.md).
+
 ## 2026-11-06 — R812 SSM HIP/static gates pass; actual GPU comparison remains
 
 Two private HIP objects,four actual CTests and independent full image/function/
