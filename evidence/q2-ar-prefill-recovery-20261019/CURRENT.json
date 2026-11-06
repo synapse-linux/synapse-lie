@@ -76,14 +76,16 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "live_observation": "2026-11-06T21:53:32.790051+00:00",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
     "terminal_cases": [
       "0-profile-control-8192-exit.json",
       "1-profile-candidate-8192-exit.json",
       "2-control-warmup-exit.json",
       "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json"
+      "4-control-a-exit.json",
+      "5-candidate-a-exit.json",
+      "6-candidate-b-exit.json"
     ],
     "observed_case_progress": {
       "0-profile-control-8192.jsonl": {
@@ -112,8 +114,18 @@
         "last_event": "complete"
       },
       "5-candidate-a.jsonl": {
-        "jobs": 51,
-        "last_prompt_tokens": 104448,
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "6-candidate-b.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "7-control-b.jsonl": {
+        "jobs": 61,
+        "last_prompt_tokens": 124928,
         "last_event": "walk_point"
       }
     }
@@ -7142,14 +7154,16 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "live_observation": "2026-11-06T21:53:32.790051+00:00",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
     "terminal_cases": [
       "0-profile-control-8192-exit.json",
       "1-profile-candidate-8192-exit.json",
       "2-control-warmup-exit.json",
       "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json"
+      "4-control-a-exit.json",
+      "5-candidate-a-exit.json",
+      "6-candidate-b-exit.json"
     ],
     "observed_case_progress": {
       "0-profile-control-8192.jsonl": {
@@ -7178,8 +7192,18 @@
         "last_event": "complete"
       },
       "5-candidate-a.jsonl": {
-        "jobs": 51,
-        "last_prompt_tokens": 104448,
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "6-candidate-b.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "7-control-b.jsonl": {
+        "jobs": 61,
+        "last_prompt_tokens": 124928,
         "last_event": "walk_point"
       }
     }
@@ -12506,14 +12530,16 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "live_observation": "2026-11-06T21:53:32.790051+00:00",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
     "terminal_cases": [
       "0-profile-control-8192-exit.json",
       "1-profile-candidate-8192-exit.json",
       "2-control-warmup-exit.json",
       "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json"
+      "4-control-a-exit.json",
+      "5-candidate-a-exit.json",
+      "6-candidate-b-exit.json"
     ],
     "observed_case_progress": {
       "0-profile-control-8192.jsonl": {
@@ -12542,8 +12568,18 @@
         "last_event": "complete"
       },
       "5-candidate-a.jsonl": {
-        "jobs": 51,
-        "last_prompt_tokens": 104448,
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "6-candidate-b.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "7-control-b.jsonl": {
+        "jobs": 61,
+        "last_prompt_tokens": 124928,
         "last_event": "walk_point"
       }
     }
@@ -15017,14 +15053,16 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "live_observation": "2026-11-06T21:53:32.790051+00:00",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
     "terminal_cases": [
       "0-profile-control-8192-exit.json",
       "1-profile-candidate-8192-exit.json",
       "2-control-warmup-exit.json",
       "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json"
+      "4-control-a-exit.json",
+      "5-candidate-a-exit.json",
+      "6-candidate-b-exit.json"
     ],
     "observed_case_progress": {
       "0-profile-control-8192.jsonl": {
@@ -15053,8 +15091,18 @@
         "last_event": "complete"
       },
       "5-candidate-a.jsonl": {
-        "jobs": 51,
-        "last_prompt_tokens": 104448,
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "6-candidate-b.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "7-control-b.jsonl": {
+        "jobs": 61,
+        "last_prompt_tokens": 124928,
         "last_event": "walk_point"
       }
     }
@@ -23087,14 +23135,16 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "live_observation": "2026-11-06T21:53:32.790051+00:00",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
     "terminal_cases": [
       "0-profile-control-8192-exit.json",
       "1-profile-candidate-8192-exit.json",
       "2-control-warmup-exit.json",
       "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json"
+      "4-control-a-exit.json",
+      "5-candidate-a-exit.json",
+      "6-candidate-b-exit.json"
     ],
     "observed_case_progress": {
       "0-profile-control-8192.jsonl": {
@@ -23123,8 +23173,18 @@
         "last_event": "complete"
       },
       "5-candidate-a.jsonl": {
-        "jobs": 51,
-        "last_prompt_tokens": 104448,
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "6-candidate-b.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "7-control-b.jsonl": {
+        "jobs": 61,
+        "last_prompt_tokens": 124928,
         "last_event": "walk_point"
       }
     }
@@ -27703,14 +27763,16 @@
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:23:33.312344+00:00",
+    "live_observation": "2026-11-06T21:53:32.790051+00:00",
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
     "terminal_cases": [
       "0-profile-control-8192-exit.json",
       "1-profile-candidate-8192-exit.json",
       "2-control-warmup-exit.json",
       "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json"
+      "4-control-a-exit.json",
+      "5-candidate-a-exit.json",
+      "6-candidate-b-exit.json"
     ],
     "observed_case_progress": {
       "0-profile-control-8192.jsonl": {
@@ -27739,8 +27801,18 @@
         "last_event": "complete"
       },
       "5-candidate-a.jsonl": {
-        "jobs": 51,
-        "last_prompt_tokens": 104448,
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "6-candidate-b.jsonl": {
+        "jobs": 128,
+        "last_prompt_tokens": 262144,
+        "last_event": "complete"
+      },
+      "7-control-b.jsonl": {
+        "jobs": 61,
+        "last_prompt_tokens": 124928,
         "last_event": "walk_point"
       }
     }
@@ -42149,6 +42221,21 @@
     "actual_HIP_compiled": false,
     "numerical_GPU_qualified": false,
     "performance_assessed": false,
+    "private_default_off": true,
+    "normal_selected": "R757",
+    "future_grant": false
+  },
+  "indexer_word_build_method_r829": {
+    "passed": true,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r829-indexer-word-build-method-complete/final-checks.json",
+    "analysis_sha256": "23ccfea6cc7bd6e5d99dbe16d6b6333623324cc1835c20aab747dcfd0b94aa54",
+    "CPU_method_tests": 8,
+    "metadata_mutations_refused": 80,
+    "actual_HIP_compiled": false,
+    "actual_CTest_executed": false,
+    "numerical_GPU_qualified": false,
+    "performance_assessed": false,
+    "original_R828_exit1_preserved": true,
     "private_default_off": true,
     "normal_selected": "R757",
     "future_grant": false

@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "source": "tools/qualification/test-indexer-word-audit.py",
+  "source_sha256": "ade31b1657812dfb2758297ee7beaef37cad328a184885a3cea6900c43cab184",
+  "retained_source": "failed-static-audit-method.py",
+  "failure": "Metadata mutation test counted only unprefixed fields; expected-count assertion failed. No HIP compilation or remote work."
+}

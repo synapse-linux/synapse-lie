@@ -1,3 +1,12 @@
+## 2026-11-06 — R828/R829 build-method CPU work only;no extra GPU admission
+
+Private indexer build/source/static-intake controls execute locally with GPU
+visibility masked. R828 actual exit1 and corrected R829 method results remain
+separate. No HIP compiler,CTest,GPU/model run,stage or ownership is claimed.
+R822 remains the sole admitted GPU window and its frozen inputs are unchanged.
+Prepared HIP build needs a fresh predecessor-bound scope after actual R822
+closure/release/external scans. No extra waiter,reservation or future grant.
+
 ## 2026-11-06 — R827 CPU enqueue checks do not create another GPU scope
 
 The source-bound private indexer host entry passes real C17 validation plus

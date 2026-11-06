@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R828/R829 complete private indexer build-method controls
+
+Eight CPU methods pass:complete80-field ABI mutations,448/438protected descriptor
+bits,source-bound native sentinel and strict byte/source/count/flag/CTest receipt
+intake. Original fixture failure1 retained. Actual HIP build,seven CTests,
+device numerics,graphs and score-plus-mark timing remain unexecuted. No new
+GPU scope or normal default. [Checklist](INDEXER-WORD-BUILD-METHOD-R829.md).
+
 ## 2026-11-06 — R827 actual C17/source-bound enqueue normal and sanitizer pass
 
 41accepted/32refused bindings per mode,4wrong entry bodies rejected with exit7,

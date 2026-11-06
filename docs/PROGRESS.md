@@ -1,3 +1,15 @@
+## 2026-11-06 — R828/R829 private indexer HIP build method prepared
+
+Native-body extraction,80complete metadata-attribute mutations,448/438protected
+descriptor bits and strict source/compile/CTest receipt controls pass eight
+CPU method tests. Native image/function/descriptor remain exact;native control
+is imported,not rebuilt. R828 metadata-fixture count failure1 is preserved;
+R829 corrects list-field coverage to all80actual fields. Peak78.375C<98C.
+The bounded two-object HIP build and seven focused CTests are prepared but
+unexecuted. Complete GPU arrays/graphs/operator timing/model delivery remain
+open;R822 unchanged and sole admitted GPU scope,R757 selected,MTP paused.
+[Explicit checklist and actual method evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-BUILD-METHOD-R829.md).
+
 ## 2026-11-06 — R827 source-bound indexer enqueue contract passes
 
 The exact private R826 HIP source stays unchanged. Its real enqueue suffix,
