@@ -1,3 +1,15 @@
+## 2026-11-06 — R822 actual Q8 full256K comparison complete;keep native
+
+All eight commands,remote review,148hashes,two external retirement scans and
+exact saved CPU replay pass. Actual CU0/228of488targets,complete loaded images
+and all768full output-ID streams match. Aggregate AR26.626241to26.590717t/s
+(-0.133417%);both order strata negative(-0.217346%/-0.049336%)and0/128contexts
+positive in both orders. PP1396.537071to1396.266137(-0.019400%),unchanged dispatch.
+No fitted context selector,promotion or unchanged retry. All R806 component
+positives remain retained. R757 selected,MTP optimization paused.
+Strongf9593be5/release59aa4cb6 at22:01:45UTC;all owned work retired.
+[All128contexts,orders and exact rates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPATIBLE-MODEL256K-R822.md).
+
 ## 2026-11-06 — R828/R829 private indexer HIP build method prepared
 
 Native-body extraction,80complete metadata-attribute mutations,448/438protected

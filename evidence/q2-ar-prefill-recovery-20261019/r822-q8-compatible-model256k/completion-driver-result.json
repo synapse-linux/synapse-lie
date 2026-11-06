@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "stages": [
+    {
+      "role": "collection",
+      "actual_exit_code": 0
+    },
+    {
+      "role": "saved_CPU_replay",
+      "actual_exit_code": 0
+    }
+  ],
+  "error": null,
+  "elapsed_s": 5170.940056744992,
+  "new_GPU_work": false,
+  "no_workload_restart": true,
+  "future_grant": false
+}

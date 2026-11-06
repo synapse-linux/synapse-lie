@@ -6,26 +6,44 @@
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
   "latest_completed_block": "R821 ABI-compatible paired model clients compile/link;13actual CTests,61original strong Executor symbols,40full images each,7735hashes and external retirement pass. Model CU launch and PP/TG still unmeasured.",
-  "selected": "NormalR757 remains selected. R780 private uniform-integer-key PP positive is retained;later R785 normal full256K gate is PP mixed and not promoted,with original review1 preservedand separate corrected CPU review. R822 selective-Q8 original-model comparison is active;no new speed or normal selection yet. R718 control retained;MTPoptimization paused.",
+  "selected": "Normal R757 remains selected. R822 actual Q8 routes,full256K ABBA,all output arrays,collection,exact replay and external retirement pass. NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES. Every R806 component positive and full R822 context/order evidence remains retained;no fitted context selector or normal artifact promotion. R785 mixed PP and original failures remain preserved. MTP optimization paused.",
   "latest_release": {
-    "label": "lie-q8-compatible-model-build-20261106-r821",
-    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
-    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
-    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
-    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
-    "released_at": "2026-11-06T20:13:08.062155+00:00",
-    "artifact_hashes_verified": 7735,
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "CLOSED_ACTUAL_MODEL_ROUTES_FULL256K_ABBA_AND_EXACT_REPLAY_PASSED",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "strong_sha256": "f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2",
+    "release_sha256": "59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3",
+    "released_at": "2026-11-06T22:01:45.207918+00:00",
+    "artifact_hashes_verified": 148,
     "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "model_performance_measured": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
     "keeper": null,
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "owned_gpu_work_remaining": true,
   "next": "Continue existing R822 only: full control/candidate process warmups then original ABBA2K..256K; keeper closes/releases, existing completion monitor collects and replays exact saved reviewer. No restart or another GPU window;R757 selected/MTPoptimization paused.",
@@ -56,79 +74,41 @@
   },
   "latest_remote_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
+    "state": "CLOSED_ACTUAL_MODEL_ROUTES_FULL256K_ABBA_AND_EXACT_REPLAY_PASSED",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
-    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
-    "keeper": {
-      "pid": 719733,
-      "start_ticks": 139835564
-    },
-    "server": null,
-    "owned_GPU_work_remaining": true,
+    "strong_sha256": "f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2",
+    "release_sha256": "59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3",
+    "released_at": "2026-11-06T22:01:45.207918+00:00",
+    "artifact_hashes_verified": 148,
+    "external_retirement_passed": true,
     "actual_model_route_verified": true,
     "actual_CU_calls_OFF_ON": [
       0,
       228
     ],
     "target_calls_per_diagnostic": 488,
-    "complete_unchanged_geometry_verified": true,
-    "performance_assessed": false,
+    "model_performance_measured": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:53:32.790051+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
-    "terminal_cases": [
-      "0-profile-control-8192-exit.json",
-      "1-profile-candidate-8192-exit.json",
-      "2-control-warmup-exit.json",
-      "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json",
-      "5-candidate-a-exit.json",
-      "6-candidate-b-exit.json"
-    ],
-    "observed_case_progress": {
-      "0-profile-control-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "1-profile-candidate-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "2-control-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "3-candidate-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "4-control-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "5-candidate-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "6-candidate-b.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "7-control-b.jsonl": {
-        "jobs": 61,
-        "last_prompt_tokens": 124928,
-        "last_event": "walk_point"
-      }
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3329,7 +3309,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Continue existing R822 only: full control/candidate process warmups then original ABBA2K..256K; keeper closes/releases, existing completion monitor collects and replays exact saved reviewer. No restart or another GPU window;R757 selected/MTPoptimization paused.",
+  "next_action": "Keep R757 selected and all component-positive Q8 cells retained;do not rerun unchanged R822. Freeze the prepared private indexer word build against this actual R822 release,then require complete GPU arrays/graphs/operator timing before model use.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -7134,79 +7114,41 @@
   },
   "latest_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
+    "state": "CLOSED_ACTUAL_MODEL_ROUTES_FULL256K_ABBA_AND_EXACT_REPLAY_PASSED",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
-    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
-    "keeper": {
-      "pid": 719733,
-      "start_ticks": 139835564
-    },
-    "server": null,
-    "owned_GPU_work_remaining": true,
+    "strong_sha256": "f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2",
+    "release_sha256": "59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3",
+    "released_at": "2026-11-06T22:01:45.207918+00:00",
+    "artifact_hashes_verified": 148,
+    "external_retirement_passed": true,
     "actual_model_route_verified": true,
     "actual_CU_calls_OFF_ON": [
       0,
       228
     ],
     "target_calls_per_diagnostic": 488,
-    "complete_unchanged_geometry_verified": true,
-    "performance_assessed": false,
+    "model_performance_measured": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:53:32.790051+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
-    "terminal_cases": [
-      "0-profile-control-8192-exit.json",
-      "1-profile-candidate-8192-exit.json",
-      "2-control-warmup-exit.json",
-      "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json",
-      "5-candidate-a-exit.json",
-      "6-candidate-b-exit.json"
-    ],
-    "observed_case_progress": {
-      "0-profile-control-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "1-profile-candidate-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "2-control-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "3-candidate-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "4-control-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "5-candidate-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "6-candidate-b.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "7-control-b.jsonl": {
-        "jobs": 61,
-        "last_prompt_tokens": 124928,
-        "last_event": "walk_point"
-      }
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12510,79 +12452,41 @@
   },
   "active_runtime": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
+    "state": "CLOSED_ACTUAL_MODEL_ROUTES_FULL256K_ABBA_AND_EXACT_REPLAY_PASSED",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
-    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
-    "keeper": {
-      "pid": 719733,
-      "start_ticks": 139835564
-    },
-    "server": null,
-    "owned_GPU_work_remaining": true,
+    "strong_sha256": "f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2",
+    "release_sha256": "59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3",
+    "released_at": "2026-11-06T22:01:45.207918+00:00",
+    "artifact_hashes_verified": 148,
+    "external_retirement_passed": true,
     "actual_model_route_verified": true,
     "actual_CU_calls_OFF_ON": [
       0,
       228
     ],
     "target_calls_per_diagnostic": 488,
-    "complete_unchanged_geometry_verified": true,
-    "performance_assessed": false,
+    "model_performance_measured": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:53:32.790051+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
-    "terminal_cases": [
-      "0-profile-control-8192-exit.json",
-      "1-profile-candidate-8192-exit.json",
-      "2-control-warmup-exit.json",
-      "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json",
-      "5-candidate-a-exit.json",
-      "6-candidate-b-exit.json"
-    ],
-    "observed_case_progress": {
-      "0-profile-control-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "1-profile-candidate-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "2-control-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "3-candidate-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "4-control-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "5-candidate-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "6-candidate-b.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "7-control-b.jsonl": {
-        "jobs": 61,
-        "last_prompt_tokens": 124928,
-        "last_event": "walk_point"
-      }
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -15033,79 +14937,41 @@
   },
   "active_gpu_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
+    "state": "CLOSED_ACTUAL_MODEL_ROUTES_FULL256K_ABBA_AND_EXACT_REPLAY_PASSED",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
-    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
-    "keeper": {
-      "pid": 719733,
-      "start_ticks": 139835564
-    },
-    "server": null,
-    "owned_GPU_work_remaining": true,
+    "strong_sha256": "f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2",
+    "release_sha256": "59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3",
+    "released_at": "2026-11-06T22:01:45.207918+00:00",
+    "artifact_hashes_verified": 148,
+    "external_retirement_passed": true,
     "actual_model_route_verified": true,
     "actual_CU_calls_OFF_ON": [
       0,
       228
     ],
     "target_calls_per_diagnostic": 488,
-    "complete_unchanged_geometry_verified": true,
-    "performance_assessed": false,
+    "model_performance_measured": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:53:32.790051+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
-    "terminal_cases": [
-      "0-profile-control-8192-exit.json",
-      "1-profile-candidate-8192-exit.json",
-      "2-control-warmup-exit.json",
-      "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json",
-      "5-candidate-a-exit.json",
-      "6-candidate-b-exit.json"
-    ],
-    "observed_case_progress": {
-      "0-profile-control-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "1-profile-candidate-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "2-control-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "3-candidate-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "4-control-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "5-candidate-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "6-candidate-b.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "7-control-b.jsonl": {
-        "jobs": 61,
-        "last_prompt_tokens": 124928,
-        "last_event": "walk_point"
-      }
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -23115,79 +22981,41 @@
   },
   "runtime": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
+    "state": "CLOSED_ACTUAL_MODEL_ROUTES_FULL256K_ABBA_AND_EXACT_REPLAY_PASSED",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
-    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
-    "keeper": {
-      "pid": 719733,
-      "start_ticks": 139835564
-    },
-    "server": null,
-    "owned_GPU_work_remaining": true,
+    "strong_sha256": "f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2",
+    "release_sha256": "59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3",
+    "released_at": "2026-11-06T22:01:45.207918+00:00",
+    "artifact_hashes_verified": 148,
+    "external_retirement_passed": true,
     "actual_model_route_verified": true,
     "actual_CU_calls_OFF_ON": [
       0,
       228
     ],
     "target_calls_per_diagnostic": 488,
-    "complete_unchanged_geometry_verified": true,
-    "performance_assessed": false,
+    "model_performance_measured": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:53:32.790051+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
-    "terminal_cases": [
-      "0-profile-control-8192-exit.json",
-      "1-profile-candidate-8192-exit.json",
-      "2-control-warmup-exit.json",
-      "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json",
-      "5-candidate-a-exit.json",
-      "6-candidate-b-exit.json"
-    ],
-    "observed_case_progress": {
-      "0-profile-control-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "1-profile-candidate-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "2-control-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "3-candidate-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "4-control-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "5-candidate-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "6-candidate-b.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "7-control-b.jsonl": {
-        "jobs": 61,
-        "last_prompt_tokens": 124928,
-        "last_event": "walk_point"
-      }
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -27743,79 +27571,41 @@
   },
   "active_window": {
     "label": "lie-q8-compatible-model256k-20261106-r822",
-    "state": "ADMITTED_FULL_BENCHMARK_RUNNING",
+    "state": "CLOSED_ACTUAL_MODEL_ROUTES_FULL256K_ABBA_AND_EXACT_REPLAY_PASSED",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
-    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
-    "keeper": {
-      "pid": 719733,
-      "start_ticks": 139835564
-    },
-    "server": null,
-    "owned_GPU_work_remaining": true,
+    "strong_sha256": "f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2",
+    "release_sha256": "59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3",
+    "released_at": "2026-11-06T22:01:45.207918+00:00",
+    "artifact_hashes_verified": 148,
+    "external_retirement_passed": true,
     "actual_model_route_verified": true,
     "actual_CU_calls_OFF_ON": [
       0,
       228
     ],
     "target_calls_per_diagnostic": 488,
-    "complete_unchanged_geometry_verified": true,
-    "performance_assessed": false,
+    "model_performance_measured": true,
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
+    "keeper": null,
+    "server": null,
+    "active_commands": [],
+    "owned_GPU_work_remaining": false,
     "normal_artifact_promoted": false,
     "normal_selected": "R757",
     "future_grant": false,
-    "live_observation": "2026-11-06T21:53:32.790051+00:00",
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json",
-    "terminal_cases": [
-      "0-profile-control-8192-exit.json",
-      "1-profile-candidate-8192-exit.json",
-      "2-control-warmup-exit.json",
-      "3-candidate-warmup-exit.json",
-      "4-control-a-exit.json",
-      "5-candidate-a-exit.json",
-      "6-candidate-b-exit.json"
-    ],
-    "observed_case_progress": {
-      "0-profile-control-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "1-profile-candidate-8192.jsonl": {
-        "jobs": 1,
-        "last_prompt_tokens": 8192,
-        "last_event": "complete"
-      },
-      "2-control-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "3-candidate-warmup.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "4-control-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "5-candidate-a.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "6-candidate-b.jsonl": {
-        "jobs": 128,
-        "last_prompt_tokens": 262144,
-        "last_event": "complete"
-      },
-      "7-control-b.jsonl": {
-        "jobs": 61,
-        "last_prompt_tokens": 124928,
-        "last_event": "walk_point"
-      }
-    }
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -34255,16 +34045,25 @@
   },
   "pending_normal_Q8_model": {
     "experiment": "R822",
-    "state": "ACTUAL_ROUTES_AND_BOTH_FULL_WARMUPS_PASSED_ABBA_RUNNING",
+    "state": "MODEL_COMPLETE_RETAIN_OPERATOR_POSITIVES_NO_NORMAL_PROMOTION",
     "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
-    "active_scope": "existing same-source R821 pair;no new GPU window",
-    "actual_CU_calls_OFF_ON": [
-      0,
-      228
-    ],
-    "target_calls_per_diagnostic": 488,
-    "performance_assessed": false,
-    "normal_artifact_promoted": false
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
+    "aggregate": {
+      "PP": {
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
+      },
+      "AR": {
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
+      }
+    },
+    "performance_assessed": true,
+    "normal_artifact_promoted": false,
+    "owned_GPU_work_remaining": false,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json"
   },
   "historical_before_R759_status_reconciliation": {
     "active_window": null,
@@ -35077,187 +34876,54 @@
     "new_GPU_work": false
   },
   "latest_completed_model_comparison": {
-    "passed": true,
-    "experiment": "R785",
-    "original_frozen_review_passed": false,
-    "original_frozen_review_exit": 1,
-    "separate_saved_CPU_review_passed": true,
-    "scope": "completed normal-artifact full256K original-model comparison; original failed verdict unchanged",
-    "source": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/rates.json",
-    "source_sha256": "95e124a2cd68d6c7c6bb0c22e498d31d502ca015292ce9ac449cde49dd57f478",
-    "recovery_proof": "evidence/q2-ar-prefill-recovery-20261019/r785-attention-uniform-keys-normal-model256k/review-recovery/recovery-proof.json",
-    "recovery_proof_sha256": "770f3c5ce820a2cd5a780b9d3c2145eeb8e215b315b69fe4df2435daccd4638f",
+    "experiment": "R822",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/result.json",
+    "original_frozen_review_passed": true,
+    "exact_saved_CPU_replay": true,
+    "actual_CU_launches_verified": true,
+    "all_samples_retained": 768,
+    "measured_frontiers": 512,
+    "decision": "NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES",
     "aggregate": {
       "PP": {
-        "control_tps": 1398.0057584907095,
-        "candidate_tps": 1397.6355069497765,
-        "delta_percent": -0.026484264366160488,
-        "control_ns": 375025636923,
-        "candidate_ns": 375124986016,
-        "tokens_per_arm": 524288
+        "control_tps": 1396.5370714706207,
+        "candidate_tps": 1396.266136791335,
+        "delta_percent": -0.01940046453622335
       },
       "AR": {
-        "control_tps": 26.631079929165246,
-        "candidate_tps": 26.654356307998803,
-        "delta_percent": 0.08740306024190117,
-        "control_ns": 1230442028155,
-        "candidate_ns": 1229367523318,
-        "tokens_per_arm": 32768
+        "control_tps": 26.626241302050285,
+        "candidate_tps": 26.590717391257364,
+        "delta_percent": -0.13341691900834451
       }
     },
-    "order_pair_delta_percent": {
-      "PP": {
-        "a": -0.05921663488771776,
-        "b": 0.006261302369467576
-      },
-      "AR": {
-        "a": 0.05850471397626753,
-        "b": 0.11631050005173817
-      }
-    },
-    "source_declared_regime_cohorts": {
-      "first-native": {
-        "context_start": 2048,
-        "context_end": 2048,
-        "aggregate": {
-          "PP": {
-            "control_tps": 1710.361746436683,
-            "candidate_tps": 1710.2937014844747,
-            "delta_percent": -0.003978395351167396
-          },
-          "AR": {
-            "control_tps": 27.809745943759587,
-            "candidate_tps": 27.83800262320739,
-            "delta_percent": 0.10160711106439457
-          }
+    "whole_curve_orders": {
+      "AB": {
+        "PP": {
+          "control_tps": 1397.6985621242486,
+          "candidate_tps": 1397.271425676587,
+          "delta_percent": -0.03055998333522103
         },
-        "orders": {
-          "a": {
-            "PP": {
-              "control_tps": 1711.4039211429263,
-              "candidate_tps": 1710.1114967394908,
-              "delta_percent": -0.0755183733932463
-            },
-            "AR": {
-              "control_tps": 27.8182643819607,
-              "candidate_tps": 27.833930249472466,
-              "delta_percent": 0.05631504286776057
-            }
-          },
-          "b": {
-            "PP": {
-              "control_tps": 1709.3208402411638,
-              "candidate_tps": 1710.4759450597999,
-              "delta_percent": 0.06757682884583893
-            },
-            "AR": {
-              "control_tps": 27.801232720950416,
-              "candidate_tps": 27.842076188772182,
-              "delta_percent": 0.1469124345374384
-            }
-          }
+        "AR": {
+          "control_tps": 26.624526471709107,
+          "candidate_tps": 26.566659144022072,
+          "delta_percent": -0.2173459413391754
         }
       },
-      "early": {
-        "context_start": 4096,
-        "context_end": 65536,
-        "aggregate": {
-          "PP": {
-            "control_tps": 1505.6162071890997,
-            "candidate_tps": 1504.6015884257706,
-            "delta_percent": -0.06738893739881568
-          },
-          "AR": {
-            "control_tps": 27.576345082711416,
-            "candidate_tps": 27.599970731597125,
-            "delta_percent": 0.08567360473206165
-          }
+      "BA": {
+        "PP": {
+          "control_tps": 1395.377509616855,
+          "candidate_tps": 1395.262293407867,
+          "delta_percent": -0.00825699197485319
         },
-        "orders": {
-          "a": {
-            "PP": {
-              "control_tps": 1505.541034218737,
-              "candidate_tps": 1504.1187868994966,
-              "delta_percent": -0.09446752276521808
-            },
-            "AR": {
-              "control_tps": 27.58143858565675,
-              "candidate_tps": 27.5973299756483,
-              "delta_percent": 0.05761624776097207
-            }
-          },
-          "b": {
-            "PP": {
-              "control_tps": 1505.6913876667406,
-              "candidate_tps": 1505.0846999969172,
-              "delta_percent": -0.04029296274076222
-            },
-            "AR": {
-              "control_tps": 27.571253460667396,
-              "candidate_tps": 27.60261199297596,
-              "delta_percent": 0.11373633176778863
-            }
-          }
-        }
-      },
-      "late": {
-        "context_start": 67584,
-        "context_end": 262144,
-        "aggregate": {
-          "PP": {
-            "control_tps": 1363.9319085941281,
-            "candidate_tps": 1363.7314230777915,
-            "delta_percent": -0.01469908542158782
-          },
-          "AR": {
-            "control_tps": 26.328031996299035,
-            "candidate_tps": 26.351147009181737,
-            "delta_percent": 0.08779620476742078
-          }
-        },
-        "orders": {
-          "a": {
-            "PP": {
-              "control_tps": 1364.1684205626436,
-              "candidate_tps": 1363.5032204585082,
-              "delta_percent": -0.048762315129757816
-            },
-            "AR": {
-              "control_tps": 26.331016288688602,
-              "candidate_tps": 26.34649897922148,
-              "delta_percent": 0.05880020111312945
-            }
-          },
-          "b": {
-            "PP": {
-              "control_tps": 1363.6954786216681,
-              "candidate_tps": 1363.9597020960919,
-              "delta_percent": 0.019375548175215584
-            },
-            "AR": {
-              "control_tps": 26.325048380297474,
-              "candidate_tps": 26.355796679435425,
-              "delta_percent": 0.11680244113421168
-            }
-          }
+        "AR": {
+          "control_tps": 26.627956353303002,
+          "candidate_tps": 26.614819251344485,
+          "delta_percent": -0.04933574993218892
         }
       }
     },
-    "decision": {
-      "state": "FULL_CONTEXT_MODEL_PP_MIXED",
-      "retain_PP_positive": false,
-      "AR_guard_negative_both_orders": false,
-      "retain_for_normal_delivery": false,
-      "normal_artifact_promoted": false,
-      "minimum_gain_threshold": null,
-      "post_hoc_context_selector": false,
-      "all_signed_samples_retained": true
-    },
-    "prior_R780_positive_preserved": true,
-    "all768_samples_retained": true,
-    "measured_samples": 512,
     "normal_artifact_promoted": false,
-    "future_grant": false
+    "normal_selected": "R757"
   },
   "uniform_key_normal_delivery": {
     "source_integrated": true,

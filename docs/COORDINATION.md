@@ -1,3 +1,16 @@
+## 2026-11-06 — R822 full model comparison strongly closed and externally retired
+
+Plan`3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc`:
+all8commands/review/driver/collection/exact saved replay pass;148hashes verified.
+Strong`f9593be5bc4280330e2b509f5bb75c9bf92e0517f8af8ccde8040c0e1c3da4d2`;
+release`59aa4cb6c0db659e55c63aba928edeeb0353895624d49e95e904a0052bce86c3`
+at`2026-11-06T22:01:45.207918+00:00`. Two independent scans find no owned
+PID/start/group or KFD client;boot,model metadata and registry receipt links
+match. Owner-waived leases=[]/ports=[];no acquired-lock/port claim.
+No owned workload,waiter,reservation or future grant remains. R757 stays
+selected;Q8 normal AR comparison is negative in both orders. Prepared indexer
+build needs its own fresh frozen plan/live admission against this release.
+
 ## 2026-11-06 — R828/R829 build-method CPU work only;no extra GPU admission
 
 Private indexer build/source/static-intake controls execute locally with GPU

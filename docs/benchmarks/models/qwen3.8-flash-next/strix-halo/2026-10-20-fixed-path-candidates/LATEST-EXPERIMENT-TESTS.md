@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R822 actual full2K..256K Q8 test complete;AR regresses
+
+All768samples/512measured frontiers,full outputs,CU0/228routes,148hashes,
+remote review/exact CPU replay and two external scans pass. AR26.626241to
+26.590717(-0.133417%),both orders negative;0/128contexts positive in both.
+PP guard-0.019400%. NativeR757 retained,no fitted selector or repeated model
+test;component positives remain recorded. [Complete128-row table](Q8-COMPATIBLE-MODEL256K-R822.md).
+
 ## 2026-11-06 — R828/R829 complete private indexer build-method controls
 
 Eight CPU methods pass:complete80-field ABI mutations,448/438protected descriptor

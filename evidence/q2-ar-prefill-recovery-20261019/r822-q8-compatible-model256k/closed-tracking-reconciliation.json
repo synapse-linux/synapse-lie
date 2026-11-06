@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "source_result_sha256": "0dc090999d3e2e353d140bb031d8d1f4f6f5fb9e5169f842d99c6ee0754c9b52",
+  "previous_CURRENT_sha256": "c8c1c1bc15580e7b2a0a005fe7c292817d8048fbd524ea616f5d41759b42da1d",
+  "updated_CURRENT_sha256": "f819df1d933214e48b22e4dd824b41dba059114155ef1d15abed24f8d56df8ed",
+  "closed_aliases": [
+    "latest_remote_window",
+    "latest_window",
+    "active_runtime",
+    "active_gpu_window",
+    "runtime",
+    "active_window",
+    "latest_release"
+  ],
+  "normal_artifact_promoted": false,
+  "future_grant": false
+}
