@@ -1,0 +1,8 @@
+{
+  "source": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/collect.py",
+  "source_sha256": "37808aa1e600eb40705281d5e9694f96315850f91a48fdac10a557b805cd36b6",
+  "exact_function_body_sha256": {
+    "validate_member": "7548c3ab3bbd0a14703a23a54eb90f63fe75f6f3ac361958db1147d4ee7f32f8",
+    "extract_archive": "c3eaaf41b9a4d12f986c4315da9db5e5f791b03a73a142e512d5a48fa18d1d81"
+  }
+}

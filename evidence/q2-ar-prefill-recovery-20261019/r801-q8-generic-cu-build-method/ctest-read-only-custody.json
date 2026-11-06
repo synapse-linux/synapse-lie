@@ -1,0 +1,16 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "707eb5334c66ed79cd4e37e7a324245aa65246639df2f3bc48b8aefacdc69f1f",
+  "stdout": "{\"boot_id\": \"eb0ad9dd-3e32-48aa-9916-c7e71fc3a597\", \"path\": \"/usr/bin/ctest\", \"bytes\": 13161048, \"sha256\": \"d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792\", \"read_only\": true, \"new_GPU_work\": false}\n",
+  "stderr": "",
+  "read_only": true,
+  "new_GPU_work": false,
+  "observed": {
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "path": "/usr/bin/ctest",
+    "bytes": 13161048,
+    "sha256": "d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792",
+    "read_only": true,
+    "new_GPU_work": false
+  }
+}

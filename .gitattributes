@@ -7,3 +7,6 @@ docs/benchmarks/models/**/charts/*.svg -whitespace linguist-generated
 # Unified-diff blank context lines are one literal space, required by patch.
 patches/*.patch whitespace=-blank-at-eol
 experiments/*.patch whitespace=-blank-at-eol
+
+# Preserve the SHA-bound retained lifecycle helper, including its final blank line.
+evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/owned-build-helpers.py whitespace=-blank-at-eof

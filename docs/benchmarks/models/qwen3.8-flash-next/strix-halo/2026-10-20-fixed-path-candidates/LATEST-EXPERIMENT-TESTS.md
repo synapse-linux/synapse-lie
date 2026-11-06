@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R801 owned Q8 build method prepared
+
+Exact 18 lifecycle helpers reused; separate artifact reviewer and Mini-to-build
+transition gate prepared. Five final CPU test programs pass:48scope/transport,
+17command/log,19synthetic closure and11archive refusals, real own-group retirement and
+standalone failure exits on missing build/closure evidence. No actual positive
+HIP-build review or new admission is claimed. Peak70C<98C.
+[Scope, actual controls and remaining execution](Q8-GENERIC-CU-BUILD-METHOD-R801.md).
+
+Mini keeper/server/runner10live12:05:44UTC:9/19terminal tasks,5passes.
+Regex-log passes;headless-terminal verifier timeout;mailman active. No restart.
+
 ## 2026-11-06 — R800 bounded Q8 build capsule verified locally
 
 Final 78-file capsule passes actual unpack/readback, five CPU driver methods and

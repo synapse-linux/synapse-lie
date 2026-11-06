@@ -39006,3 +39006,20 @@ Final Python-only package revision reuses unchanged host proofs;peak77.5C<98C.
 No remote stage/build. Mini R792still sole .157owner,keeper/server/runner8live
 11:38:09UTC:7/19receipts,4passes,cobol reward0/no exception,regex-log active.
 [Package, checks and pending actual build](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-PREPARATION-R800.md).
+
+## 2026-11-06 — R801 owned generic Q8 build method prepared
+
+R790's18lifecycle helpers and keeper main/staging AST remain exact. New static
+artifact review expects actual native/WGP/CU outputs,13command records,16named
+CTests and linked image custody. Freezer requires original Mini collected
+inventory/strong/release/external coverage before any fresh read-only preflight.
+Actual CLI currently refuses before remote preflight;no admission plan exists.
+Five local CPU programs pass:48scope/transport,17command/log,19synthetic closure
+and11archive refusals plus real two-process owned-group retirement;no foreign signals.
+Metadata fixture positives are not real HIP build or Mini closure evidence.
+Peak70C<98C;no remote stage/build,actual HIP result or model/performance change.
+
+Original Mini R792still sole .157scope at12:05:44UTC:keeper/server/runner10live,
+9/19terminal tasks,5passes;regex passes,headless verifier timeout,mailman active.
+No cause inferred or original task/harness/settings change.
+[Method, evidence and remaining actual runs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-GENERIC-CU-BUILD-METHOD-R801.md).

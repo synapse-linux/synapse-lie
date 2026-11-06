@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "exact_reused_bounded_extraction_functions": 2,
+  "actual_synthetic_archive_extraction": true,
+  "unsafe_archive_mutants_refused": 11,
+  "refusal_names": [
+    "absolute",
+    "other-prefix",
+    "parent",
+    "duplicate",
+    "symlink",
+    "hardlink",
+    "fifo",
+    "per-file",
+    "total",
+    "root-file",
+    "directory-payload"
+  ],
+  "actual_unstarted_scope_collector_CLI_exit": 1,
+  "refusal_before_SSH": true,
+  "actual_remote_evidence_collected": false,
+  "GPU_used": false,
+  "future_grant": false
+}

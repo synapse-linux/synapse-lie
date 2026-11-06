@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "metadata_mutants_refused": 17,
+  "refusal_names": [
+    "command-actual_exit_code-1",
+    "command-actual_exit_code-False",
+    "command-actual_exit_code-0.0",
+    "command-error-'TimeoutExpired'",
+    "command-argv-[]",
+    "command-argv-[1]",
+    "missing-command",
+    "duplicate-command",
+    "reordered-command",
+    "wrong-version",
+    "missing-object",
+    "duplicate-object",
+    "negative-stamp",
+    "zero-stamp",
+    "bad-hash",
+    "reversed-times",
+    "missing-field"
+  ],
+  "actual_standalone_missing_build": {
+    "actual_exit_code": 1,
+    "stdout": "{\"passed\": false, \"error\": \"ValueError('Missing or excessive actual build evidence: /tmp/q8-review-method-CPU-laz3ge59/build-case-result.json')\"}\n",
+    "stderr": "",
+    "incomplete_actual_scope_refused": true
+  },
+  "actual_HIP_build_review_passed": false,
+  "actual_HIP_compile": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "future_grant": false
+}

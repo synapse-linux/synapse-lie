@@ -174,3 +174,17 @@ suite review, strong closure and release remain pending.
 
 Evidence: `live-progress-20261106T113809.json` in the R792 directory binds the
 partial original-result snapshot by SHA256.
+
+## Live update at12:05:44UTC: nine terminal tasks
+
+`regex-log` passes with reward1 after914.392021seconds of original trial wall
+time. `headless-terminal` reports `VerifierTimeoutError` after1203.824157seconds.
+That exception alone does not attribute the failure to the model, MTP, kernel
+or harness. The original keeper/server remain live; runner10,
+PID605330/start136771625, executes `mailman` from12:02:26UTC.
+
+Partial total:9/19terminal receipts,5passes,3exceptions and1reward0 without
+exception. Ten tasks have no terminal receipt yet, including the active one.
+No retries, restarts, task patches or live settings changes. Final review and
+release remain pending. Evidence: `live-progress-20261106T120544.json` in the
+R792 directory binds the saved observation by SHA256.

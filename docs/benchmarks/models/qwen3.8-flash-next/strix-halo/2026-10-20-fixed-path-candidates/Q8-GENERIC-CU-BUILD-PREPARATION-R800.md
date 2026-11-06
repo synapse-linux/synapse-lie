@@ -79,6 +79,7 @@ preparation is 77.5 C, below the 98 C local bound.
 
 ## Remaining work
 
+- [x] Prepare owned coordinator/reviewer and post-Mini transition: [R801](Q8-GENERIC-CU-BUILD-METHOD-R801.md).
 - [x] Complete source/header/native input capsule and actual readback.
 - [x] Prepare fail-on-error command driver and object-bound link sequence.
 - [x] Verify host C++/C17 compilation, SDK custody and driver negative controls.

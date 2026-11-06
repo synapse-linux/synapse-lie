@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-build-method.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-build-method.py.stdout",
+      "stderr_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-build-method.py.stderr",
+      "stdout_sha256": "4ab616dfe7703721740e94dde53460ee17d4d34e813cc473a882b7d4f022aab4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-review-contracts.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-review-contracts.py.stdout",
+      "stderr_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-review-contracts.py.stderr",
+      "stdout_sha256": "d1444ea6af0a5d66af3111fa92a26466ac84974404406ffff9a511aefb25d68e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-owned-retirement.py"
+      ],
+      "actual_exit_code": 0,
+      "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-owned-retirement.py.stdout",
+      "stderr_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r801-q8-generic-cu-build-method/test-owned-retirement.py.stderr",
+      "stdout_sha256": "baa409a409072ac9fa6e8c5fd73ee01905f445eeb0b8f3be06f18240f305404c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "CPU_only": true,
+  "actual_admission": false,
+  "remote_stage": false,
+  "actual_HIP_build_review_passed": false,
+  "actual_HIP_compile": false,
+  "GPU_used": false,
+  "future_grant": false
+}

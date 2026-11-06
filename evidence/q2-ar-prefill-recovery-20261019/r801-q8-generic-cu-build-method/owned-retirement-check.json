@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_owned_CPU_identities": [
+    {
+      "pid": 14,
+      "start_ticks": 18996479,
+      "group": 14
+    },
+    {
+      "pid": 15,
+      "start_ticks": 18996480,
+      "group": 14
+    }
+  ],
+  "actual_parent_exit_code": 0,
+  "actual_remaining_group_members": [],
+  "exact_retained_helpers_executed": true,
+  "own_child_reaped_before_parent_exit": true,
+  "foreign_processes_signalled": false,
+  "stdout": "",
+  "stderr": "",
+  "GPU_used": false,
+  "model_inference": false,
+  "future_grant": false
+}
