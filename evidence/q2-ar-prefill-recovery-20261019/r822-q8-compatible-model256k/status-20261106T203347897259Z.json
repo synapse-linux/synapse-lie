@@ -1,0 +1,5 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"observed_at\": \"2026-11-06T20:33:49.501457+00:00\", \"files\": [{\"name\": \"0-profile-control-8192-command.json\"}], \"future_grant\": false, \"admission.json\": {\"at\": \"2026-11-06T20:33:37.787584+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc\", \"preflight_exits\": {\"qwen-candidate\": 0, \"qwen-control\": 0}, \"supervisor_pid\": 719733, \"supervisor_start_ticks\": 139835564}, \"kfd\": [719751]}\n",
+  "stderr": ""
+}

@@ -27,8 +27,8 @@
     "owned_GPU_work_remaining": false,
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
   },
-  "owned_gpu_work_remaining": false,
-  "next": "Prepare fresh R822 actual-model qualification from the R821 matched OFF/ON clients. Require two8K/TG4 eager/capture/replay traces with all3admitted roles and complete loaded images,then two full-process warmups and four ABBA walks at every2K frontier through256K,PP2048/chunk2048/TG128,C1AR,noMTP,unchanged tokens/capacity/Yarn2/cache/snapshot policy. No unchanged R817 replay;R757 remains selected and MTP optimization paused.",
+  "owned_gpu_work_remaining": true,
+  "next": "Continue existing R822 only: full control/candidate process warmups then original ABBA2K..256K; keeper closes/releases, existing completion monitor collects and replays exact saved reviewer. No restart or another GPU window;R757 selected/MTPoptimization paused.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -45,7 +45,7 @@
   },
   "small_gain_followup": {
     "candidate": "R13 Q8 encoded lookahead depth10",
-    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4–8K;2K−0.005934% inconclusive.",
+    "status": "Integrated automatic default R45; current confirmations R42/R46 plus balanced R51. R51 AR+0.092/+0.111/+0.130%4\u20138K;2K\u22120.005934% inconclusive.",
     "observations": "All retained numerical/output witnesses pass. PP8K sign reverses across repeats; PP2K variability and broad whole-pipeline guard remain open.",
     "next_evidence": "Focused confirmation of variable PP/2K cells; no minimum gain threshold.",
     "references": [
@@ -55,24 +55,29 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-compatible-model-build-20261106-r821",
-    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
-    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
-    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
-    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
-    "released_at": "2026-11-06T20:13:08.062155+00:00",
-    "artifact_hashes_verified": 7735,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
-    "keeper": null,
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
+    "keeper": {
+      "pid": 719733,
+      "start_ticks": 139835564
+    },
     "server": null,
-    "active_commands": [],
-    "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+    "owned_GPU_work_remaining": true,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "complete_unchanged_geometry_verified": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "live_observation": "2026-11-06T20:34:40.193922+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -3248,7 +3253,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Prepare fresh R822 actual-model qualification from the R821 matched OFF/ON clients. Require two8K/TG4 eager/capture/replay traces with all3admitted roles and complete loaded images,then two full-process warmups and four ABBA walks at every2K frontier through256K,PP2048/chunk2048/TG128,C1AR,noMTP,unchanged tokens/capacity/Yarn2/cache/snapshot policy. No unchanged R817 replay;R757 remains selected and MTP optimization paused.",
+  "next_action": "Continue existing R822 only: full control/candidate process warmups then original ABBA2K..256K; keeper closes/releases, existing completion monitor collects and replays exact saved reviewer. No restart or another GPU window;R757 selected/MTPoptimization paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -7052,24 +7057,29 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-q8-compatible-model-build-20261106-r821",
-    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
-    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
-    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
-    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
-    "released_at": "2026-11-06T20:13:08.062155+00:00",
-    "artifact_hashes_verified": 7735,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
-    "keeper": null,
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
+    "keeper": {
+      "pid": 719733,
+      "start_ticks": 139835564
+    },
     "server": null,
-    "active_commands": [],
-    "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+    "owned_GPU_work_remaining": true,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "complete_unchanged_geometry_verified": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "live_observation": "2026-11-06T20:34:40.193922+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12372,24 +12382,29 @@
     "plan_frozen": false
   },
   "active_runtime": {
-    "label": "lie-q8-compatible-model-build-20261106-r821",
-    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
-    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
-    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
-    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
-    "released_at": "2026-11-06T20:13:08.062155+00:00",
-    "artifact_hashes_verified": 7735,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
-    "keeper": null,
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
+    "keeper": {
+      "pid": 719733,
+      "start_ticks": 139835564
+    },
     "server": null,
-    "active_commands": [],
-    "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+    "owned_GPU_work_remaining": true,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "complete_unchanged_geometry_verified": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "live_observation": "2026-11-06T20:34:40.193922+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14839,24 +14854,29 @@
     "current_GPU_job_active": false
   },
   "active_gpu_window": {
-    "label": "lie-q8-compatible-model-build-20261106-r821",
-    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
-    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
-    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
-    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
-    "released_at": "2026-11-06T20:13:08.062155+00:00",
-    "artifact_hashes_verified": 7735,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
-    "keeper": null,
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
+    "keeper": {
+      "pid": 719733,
+      "start_ticks": 139835564
+    },
     "server": null,
-    "active_commands": [],
-    "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+    "owned_GPU_work_remaining": true,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "complete_unchanged_geometry_verified": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "live_observation": "2026-11-06T20:34:40.193922+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -22865,24 +22885,29 @@
     }
   },
   "runtime": {
-    "label": "lie-q8-compatible-model-build-20261106-r821",
-    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
-    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
-    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
-    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
-    "released_at": "2026-11-06T20:13:08.062155+00:00",
-    "artifact_hashes_verified": 7735,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
-    "keeper": null,
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
+    "keeper": {
+      "pid": 719733,
+      "start_ticks": 139835564
+    },
     "server": null,
-    "active_commands": [],
-    "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+    "owned_GPU_work_remaining": true,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "complete_unchanged_geometry_verified": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "live_observation": "2026-11-06T20:34:40.193922+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -23775,7 +23800,7 @@
     "ports": [],
     "future_grant": false
   },
-  "owned_GPU_work_remaining": false,
+  "owned_GPU_work_remaining": true,
   "r678_current_phase_intake": {
     "record": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-PHASE-COSTS-R678.md",
     "GPU_used": false,
@@ -27437,24 +27462,29 @@
     "source_R758_final_review_and_external_retirement_verified": true
   },
   "active_window": {
-    "label": "lie-q8-compatible-model-build-20261106-r821",
-    "state": "CLOSED_COMPATIBLE_MODEL_LINK_13_CTEST_ABI_AND_FULL_IMAGES_PASSED",
-    "plan_sha256": "aafa9e59481be720a1b06d514b78b87e5a3274b0c41f146ad8fd828825e666f5",
-    "strong_sha256": "e7222c1470b86f0d6327a3db865058828e3adf7851134007d2cad98e352ffe8a",
-    "release_sha256": "16ab1d5f49f8b9cb9afa6770197f2e55884397a2e44e466a56caf2a1718b9b92",
-    "released_at": "2026-11-06T20:13:08.062155+00:00",
-    "artifact_hashes_verified": 7735,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": false,
-    "model_inference": false,
-    "model_performance_measured": false,
-    "normal_artifact_promoted": false,
-    "future_grant": false,
-    "keeper": null,
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
+    "keeper": {
+      "pid": 719733,
+      "start_ticks": 139835564
+    },
     "server": null,
-    "active_commands": [],
-    "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r821-q8-compatible-model-build/analysis.json"
+    "owned_GPU_work_remaining": true,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "complete_unchanged_geometry_verified": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "live_observation": "2026-11-06T20:34:40.193922+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -41441,5 +41471,30 @@
     "active_commands": [],
     "owned_GPU_work_remaining": false,
     "evidence": "evidence/q2-ar-prefill-recovery-20261019/r819-q8-semantic-model-build/analysis.json"
+  },
+  "q8_compatible_model_diagnostics_r822": {
+    "label": "lie-q8-compatible-model256k-20261106-r822",
+    "state": "ADMITTED_BOTH_8K_DIAGNOSTICS_PASSED_CONTROL_FULL_WARMUP_LIVE",
+    "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+    "admitted_at": "2026-11-06T20:33:37.787584+00:00",
+    "keeper": {
+      "pid": 719733,
+      "start_ticks": 139835564
+    },
+    "server": null,
+    "owned_GPU_work_remaining": true,
+    "actual_model_route_verified": true,
+    "actual_CU_calls_OFF_ON": [
+      0,
+      228
+    ],
+    "target_calls_per_diagnostic": 488,
+    "complete_unchanged_geometry_verified": true,
+    "performance_assessed": false,
+    "normal_artifact_promoted": false,
+    "normal_selected": "R757",
+    "future_grant": false,
+    "live_observation": "2026-11-06T20:34:40.193922+00:00",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r822-q8-compatible-model256k/profile-pair-live.json"
   }
 }

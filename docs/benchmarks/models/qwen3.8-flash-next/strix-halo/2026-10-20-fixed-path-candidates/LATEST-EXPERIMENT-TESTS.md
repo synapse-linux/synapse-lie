@@ -1,6 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R822 model diagnostics pass; 2K..256K test in progress
+
+Both original-model8K/TG4 diagnostic reviews pass with228actual selective-CU launches;full warmups/fourABBA pending. No new unprofiled rate or normal selection yet. [Details](Q8-COMPATIBLE-MODEL256K-R822.md).
+
+
 ## 2026-11-06 — R819 real ABI failure,R821 compatible links/13CTest pass
 
 R819 passes12CTest but the old batch object cannot resolve its original Moe

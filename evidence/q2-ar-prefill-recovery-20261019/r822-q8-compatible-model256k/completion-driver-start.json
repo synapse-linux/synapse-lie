@@ -1,0 +1,18 @@
+{
+  "pid": 3262807,
+  "driver_identity": {
+    "tool_session_id": 5924,
+    "local_driver_child_pid": 3256316,
+    "start_ticks": 22094387,
+    "observation_timeout_is_not_terminal": true,
+    "do_not_restart_on_observation_timeout": true
+  },
+  "plan_sha256": "3443ca7a2e20282a4006161e57b108f9467d015c35699404fcc0b404826fdadc",
+  "source_sha256": {
+    "collect.py": "5df3c4104bb9e8dc76d68a3dfcc595a36718d6a34fca20f6dc413e140dbb5cc3",
+    "replay.py": "2952afe0075b275a363218f117c82f8879cca81c5dc484a686cd28139fbf5f4e",
+    "finish-after-release.py": "6a16647825bf879a845d9ec69a70cdb03888c0173b8fe733c8adc967ba68d13b"
+  },
+  "new_GPU_work": false,
+  "future_grant": false
+}
