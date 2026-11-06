@@ -7489,6 +7489,9 @@ target remain open. Earlier live/pending notes above are historical.
   pass;initial LSan ptrace refusal retained,unchanged unsandboxed pass.
 - [ ] Build/qualify the actual normal artifact and automatic default dispatch:
   HIP/CTest,three links,exact numerical functions/resources/unrelated images.
+  R782canonical source/configure0,HIP compile1 on missing sibling-header path.
+  Include-only correction/source inversion/actual database replay pass;failed
+  scope7075hashes/retirement preserved. Fresh corrected build still required.
   Native AR/MTP/tails/mask fallbacks stay;no new cutoff or gain floor.
   NormalR757stays selected until this gate. P01/P05/E/F and2300PP/37AR open.
 - [x] Read-only current decode intake:both closed R780diagnostics,all36names,

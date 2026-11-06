@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "actual_SSH_exit_code": 255,
+  "actual_local_exit_code": 1,
+  "stage_started": false,
+  "plan_frozen": false,
+  "new_GPU_work": false,
+  "source_sha256": "4f4e2c2b9a94d04114e69126c44d9f1388cc6d4799a13ab3269a783fd7658b36",
+  "reason": "Connection establishment timed out; no terminal remote workload inferred"
+}

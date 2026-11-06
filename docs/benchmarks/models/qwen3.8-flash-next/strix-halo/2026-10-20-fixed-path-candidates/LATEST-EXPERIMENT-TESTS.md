@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R782 target normal build: include failure retained, correction isolated
+
+Actual canonical source/CMake configure0;HIP compile1,missing scalar.hpp.
+No CTests,normal numeric object or frontend links complete. Add only the
+canonical sibling-header include directory;actual compile-database replay
+resolves the headers and preserves the exact qualified body SHA. Not a new
+HIP compile or speed result. All7075hashes/external retirement pass;fresh
+corrected scope needed. R78114host programs remain passed in their CPU scope.
+[Exact failure,correction and release](ATTENTION-UNIFORM-KEYS-NORMAL-BUILD-R782.md).
+
 ## 2026-11-06 — R781 normal-source integration: actual host tests pass
 
 Existing shared C17 owner/ABI/caller stay unchanged;normal recipe selects the

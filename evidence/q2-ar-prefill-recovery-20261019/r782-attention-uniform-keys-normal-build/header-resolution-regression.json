@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "actual_failed_compile_database_reused": true,
+  "original_missing_headers": [
+    "scalar.hpp",
+    "f16_math.hpp",
+    "attention_k_wave_layout.h",
+    "attention_qk_tile_visibility.h",
+    "attention_qk_compact_tag.h"
+  ],
+  "adding_only_canonical_sibling_directory_resolves_all_literal_headers": true,
+  "generated_body_SHA256_unchanged": true,
+  "actual_HIP_compilation": false,
+  "actual_CMake_execution": false,
+  "source_headers": [
+    "scalar.hpp",
+    "f16_math.hpp",
+    "attention_k_wave_layout.h",
+    "attention_qk_tile_visibility.h",
+    "attention_qk_compact_tag.h"
+  ],
+  "actual_compile_database_sha256": "c4b0fd24142225453fe72b655985e523b405f75dbffa895b7d74d43404963801"
+}

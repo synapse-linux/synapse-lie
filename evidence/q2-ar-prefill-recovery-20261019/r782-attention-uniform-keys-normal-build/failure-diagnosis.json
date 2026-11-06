@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "actual_build_exit_code": 1,
+  "canonical_provider_source_exit": 0,
+  "configure_public_runtime_exit": 0,
+  "HIP_compile_exit": 1,
+  "actual_CTests": 0,
+  "new_frontend_links": 0,
+  "reason": "Generated body moved from canonical header directory; missing explicit kernels/hip/qwen_flash include search path",
+  "missing_header": "scalar.hpp",
+  "arithmetic_source_changed": false,
+  "normal_wrapper_changed": false,
+  "frozen_window_preserved": true,
+  "external_retirement_passed": true,
+  "artifact_hashes_verified": 7075,
+  "new_GPU_work": false,
+  "model_inference": false,
+  "fresh_successor_required": true
+}

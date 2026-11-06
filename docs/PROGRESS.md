@@ -1,3 +1,22 @@
+## 2026-11-06 — R782 actual normal build fails include lookup; correction isolated
+
+Canonical provider-source and public CMake configure exit0. HIP compile exits1
+because the generated body cannot find scalar.hpp;normal numeric target
+omitted the canonical sibling header directory. No numeric object,CTest or
+new frontend link completes. Failed window stays failed. Add only
+kernels/hip/qwen_flash to normal target includes;exact source inversion passes.
+Actual failed compile database replays missing headers;that single directory
+resolves all literal includes,with unchanged qualified body SHA. CPU-only
+source-location check is not HIP qualification. R78114host/sanitizer results
+stay separate and unchanged.
+
+All7075collected hashes and two external retirement scans pass;own identities/
+groups absent,KFDempty,boot/modelstat unchanged,registry/receipt links exact.
+Strong454a81d0/release6fe33632 at03:39:25UTC. Leases=[]/ports=[]under owner
+waiver;no waived scan or futuregrant. Fresh corrected scope is next,not a
+restart. NormalR757selected,R780positive retained,MTPpaused,targets open.
+[Actual failure and correction](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-BUILD-R782.md).
+
 ## 2026-11-06 — R781 uniform-key normal source connected; host tests pass
 
 The existing normal gfx1151 recipe now materializes the exact R777/R780body

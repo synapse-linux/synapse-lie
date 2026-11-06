@@ -89,7 +89,8 @@ function(lie_qwen_attention_tagged_bind_target target root)
       HIP_STANDARD 20 HIP_STANDARD_REQUIRED TRUE HIP_EXTENSIONS OFF
       HIP_ARCHITECTURES gfx1151)
     target_include_directories(lie_attention_tagged_numeric PRIVATE
-      "${root}/include" "${root}/kernels/hip" "${root}/tools/qualification" "${generated}")
+      "${root}/include" "${root}/kernels/hip" "${root}/kernels/hip/qwen_flash"
+      "${root}/tools/qualification" "${generated}")
     target_compile_options(lie_attention_tagged_numeric PRIVATE
       -O3 -g -ffast-math -fno-finite-math-only -include chrono -Wall -Wextra -Werror)
     set(numerical "$<TARGET_OBJECTS:lie_attention_tagged_numeric>")

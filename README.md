@@ -7,6 +7,9 @@
 existing shared C17 owner/ABI/caller unchanged,qualified uniform-key body bound
 by SHA. Fourteen normal/sanitized host programs pass;actual target build and
 default-artifact qualification remain. Normal R757 stays selected.
+[R782 target attempt](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-NORMAL-BUILD-R782.md)
+preserves its HIP include-path failure;the include-only correction is isolated.
+No new normal artifact is qualified by that failed attempt.
 
 [Latest shared-core integration and actual model test R780](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-MODEL-R780.md):
 19/19 actual CTests and three client links pass. The original independent

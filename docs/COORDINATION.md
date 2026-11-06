@@ -17847,3 +17847,34 @@ PP+0.466166%,both orders and existing early/late envelopes positive;retain
 for automatic normal delivery,not an implicit normal-artifact promotion.
 NormalR757selected,MTPoptimization paused. Any successor requires its own
 frozen scope and fresh live gates;this release is not admission for one.
+
+## 2026-11-06 — R782 frozen masked normal attention build
+
+Run `lie-attention-uniform-keys-normal-build-20261106-r782`,plan
+`3f2bdc0bc0b04ac40ce92716c15ce70aca4a7db1d7e6165c8b8d91d57cadbbff`.
+R780 full-model review/replay/publication and external release are verified.
+R78114normal/sanitized host programs pass. Actual7013-file package extraction
+and1014pristine-source hashes pass;48invalid scope/stage mutations are refused.
+First read-only SSH connect timeout255/local1 is retained;unchanged retry
+passes with registry ending at R780release,KFDempty,modelstat/boot/toolchain
+unchanged. Runtime repeats all live gates before stage. This record is not
+admission or a future grant.
+
+One normal numerical TU,18planned host/real-linked-key CTests,three frontend
+links. Preserve complete qualified function bytes/metadata/descriptors;
+replace only the tagged attention archive member,retaining executor,C17owner
+and all38unrelated R757images. No GPU/model forward,model payload hash,
+conversion,install,tuning,deployment or foreign cleanup. CPU100C,build1800s,
+review300s,whole2400s;owner-waived leases=[]/ports=[]. Bounded owned groups,
+collection/review/strong closure/release and two external scans remain.
+NormalR757selection and MTPpause unchanged until actual artifact/default gate.
+
+R782 terminates failed at the first HIP compilation: the generated body cannot
+find `scalar.hpp`. Actual build1, no CTests/links/model forward. Preserve that
+failure; the include-only correction is for a fresh successor, not a restart.
+All7075 artifact hashes and independent external retirement pass. Strong
+`454a81d0be37e0fb09e8cf9559607593470be176ac8ea2965668c044742e1de7`;
+release `6fe336323f6b09b219e165c12e81362af4817267e030c45a09ce41900f03390d`
+at2026-11-06T03:39:25.837035+00:00. Two empty owned PID/start/group scans,
+KFDempty, unchanged boot/model metadata and exact receipt/registry links.
+No own job, waived-lock/port check or future grant remains.

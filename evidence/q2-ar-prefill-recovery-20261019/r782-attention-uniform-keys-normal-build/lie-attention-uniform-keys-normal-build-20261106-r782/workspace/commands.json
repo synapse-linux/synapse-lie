@@ -1,0 +1,55 @@
+[
+  {
+    "label": "canonical-provider-source",
+    "argv": [
+      "/usr/bin/cmake",
+      "-DREPOSITORY=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace",
+      "-DQ8_NATIVE_SIGNATURE=ON",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DOUTPUT_EXECUTOR=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace/canonical-executor.cpp",
+      "-DOUTPUT_HEADER=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace/canonical-executor.hpp",
+      "-P",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace/tests/qwen_q8_k_cooperative_recipe.cmake"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "configure-public-runtime",
+    "argv": [
+      "/usr/bin/cmake",
+      "-G",
+      "Ninja",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace/cmake/gufo-runtime",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace/build/runtime",
+      "-DGUFO_SOURCE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace/vendor-selected",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DLIE_HIP_ARCHITECTURE=gfx1151",
+      "-DENGINE_ENABLE_HIP=ON",
+      "-DLIE_QWEN_Q2_OPTIMIZED=ON",
+      "-DLIE_QWEN_F32_PREFILL_ATTENTION=OFF",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace",
+    "actual_exit_code": 0
+  },
+  {
+    "label": "build-public-attention-only",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace/build/runtime",
+      "--parallel",
+      "2",
+      "--target",
+      "lie_attention_tagged_bound_object"
+    ],
+    "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-uniform-keys-normal-build-20261106-r782/workspace",
+    "actual_exit_code": 1
+  }
+]

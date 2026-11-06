@@ -5,26 +5,21 @@
   },
   "goal_achieved": false,
   "mtp": "Paused at R245b",
-  "latest_completed_block": "R781normal-source integration reuses unchanged C17 owner/ABI/caller;exact R777/R780body SHA guarded. All14normal/ASan/UBSan/LSan programs pass;ptrace refusal retained,unchanged unsandboxed pass. Actual HIP/CTest/three-client artifact/default gate pending.",
+  "latest_completed_block": "R782 normal HIP build failed on missing sibling include directory; full7075 hashes and external retirement pass. Include-only correction reproduced on saved compile database; fresh normal build required.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
-    "label": "lie-q2-attention-uniform-keys-model256k-20261106-r780",
-    "state": "closed_passed_model_comparison_positive_retained",
-    "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
-    "strong_sha256": "cb0f4c41344e9637a22e5beb510b04393a4c83958a64e3f88bfdacf45df5b872",
-    "release_sha256": "e5de2c7c45226837ba2ebf3fccff11829264c4145fb1a65acb83f8eba3f74c79",
-    "released_at": "2026-11-06T02:51:25.772294+00:00",
-    "actual_workload_exit_code": 0,
-    "actual_frozen_review_exit_code": 0,
-    "artifact_hashes_verified": 147,
+    "label": "lie-attention-uniform-keys-normal-build-20261106-r782",
+    "strong_sha256": "454a81d0be37e0fb09e8cf9559607593470be176ac8ea2965668c044742e1de7",
+    "release_sha256": "6fe336323f6b09b219e165c12e81362af4817267e030c45a09ce41900f03390d",
+    "released_at": "2026-11-06T03:39:25.837035+00:00",
+    "actual_build_exit_code": 1,
+    "artifact_hashes_verified": 7075,
     "external_retirement_passed": true,
-    "exact_CPU_replay_passed": true,
-    "independent_publication_passed": true,
     "owned_GPU_work_remaining": false,
     "future_grant": false
   },
   "owned_gpu_work_remaining": false,
-  "next": "Freeze bounded normal-build/artifact scope after R780release;compile qualified uniform-key body,execute CTests,link bench/server/captured and audit exact functions/resources/handle objects/unrelated images. Then qualify actual automatic default before selection.",
+  "next": "Fresh R783 masked normal build with exact include-only correction after verified failed R782 release; exact HIP functions/resources, eighteen CTests and three frontend links before normal model/default qualification.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -51,25 +46,26 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q2-attention-uniform-keys-model256k-20261106-r780",
-    "state": "closed_released_externally_verified",
-    "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
-    "admission": {
-      "at": "2026-11-06T01:17:29.163262+00:00",
-      "lease_policy": "owner-waived-five-fds",
-      "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
-      "preflight_exits": {
-        "qwen-candidate": 0,
-        "qwen-control": 0
-      },
-      "supervisor_pid": 273945,
-      "supervisor_start_ticks": 132901109
-    },
-    "released_at": "2026-11-06T02:51:25.772294+00:00",
-    "strong_sha256": "cb0f4c41344e9637a22e5beb510b04393a4c83958a64e3f88bfdacf45df5b872",
-    "release_sha256": "e5de2c7c45226837ba2ebf3fccff11829264c4145fb1a65acb83f8eba3f74c79",
+    "label": "lie-attention-uniform-keys-normal-build-20261106-r782",
+    "strong_sha256": "454a81d0be37e0fb09e8cf9559607593470be176ac8ea2965668c044742e1de7",
+    "release_sha256": "6fe336323f6b09b219e165c12e81362af4817267e030c45a09ce41900f03390d",
+    "released_at": "2026-11-06T03:39:25.837035+00:00",
+    "actual_build_exit_code": 1,
+    "artifact_hashes_verified": 7075,
+    "external_retirement_passed": true,
     "owned_GPU_work_remaining": false,
-    "future_grant": false
+    "future_grant": false,
+    "state": "failed_closed_released_externally_verified",
+    "plan_sha256": "3f2bdc0bc0b04ac40ce92716c15ce70aca4a7db1d7e6165c8b8d91d57cadbbff",
+    "admission": {
+      "GPU_masked": true,
+      "at": "2026-11-06T03:38:57.426164+00:00",
+      "lease_policy": "owner-waived-five-fds",
+      "model_inference": false,
+      "plan_sha256": "3f2bdc0bc0b04ac40ce92716c15ce70aca4a7db1d7e6165c8b8d91d57cadbbff",
+      "supervisor_pid": 275991,
+      "supervisor_start_ticks": 133750675
+    }
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -37437,11 +37433,11 @@
     "normal_default_changed": false
   },
   "r780_attention_uniform_model_test": {
-    "state": "running",
+    "state": "closed_released_externally_verified",
     "scope": "Original Q2 C1 AR noMTP PP2048/chunk2048/TG128, profiles/full warmups/ABBA through256K",
     "plan_sha256": "f3b0e57f29cc65b8f01a5ea82d9fc536b8bec6595aa8cf6228430410cb67ae82",
-    "actual_model_throughput_complete": false,
-    "model_gate_passed": false,
+    "actual_model_throughput_complete": true,
+    "model_gate_passed": true,
     "normal_default_changed": false,
     "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-22.json",
     "completed_cases": {
@@ -37495,7 +37491,7 @@
     "candidate_late_calls": 1152,
     "other_geometry_and_decode_counts_exact": true,
     "profile_output_ID_match": true,
-    "unprofiled_warmups_and_ABBA_complete": false,
+    "unprofiled_warmups_and_ABBA_complete": true,
     "profile_costs_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-profile-costs.json",
     "publication_preparation_tests_passed": true,
     "instrumented_target_delta_ns": 957150477,
@@ -37511,9 +37507,9 @@
       }
     ],
     "postprocessing_controls": "15 invalid rates, nine order-sign combinations, five premature publication refusals; independent integer arithmetic preserved",
-    "unprofiled_walks_closed": 4,
+    "unprofiled_walks_closed": 6,
     "predeclared_warmup_walks_closed": 2,
-    "measured_ABBA_walks_closed": 2,
+    "measured_ABBA_walks_closed": 4,
     "closed_control_warmup_proof": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-control-warmup-proof.json",
     "closed_control_warmup_output_streams": 128,
     "closed_control_warmup_output_IDs_per_stream": 128,
@@ -37534,7 +37530,7 @@
     "publisher_selected_normal_build_resolved_path": "evidence/q2-ar-prefill-recovery-20261019/r757-q8-cu-normal-build-r6/lie-q8-cu-normal-build-20261105-r757/workspace/build/model",
     "frozen_selected_build_label_is_diagnostic_alias": true,
     "postprocessing_observer_tool_session": 96754,
-    "postprocessing_observer_active": true,
+    "postprocessing_observer_active": false,
     "postprocessing_observer_GPU_used": false,
     "postprocessing_observer_start": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/finish-closed-start.json",
     "first_measured_pair_proof": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/first-measured-pair-proof.json",
@@ -37604,6 +37600,12 @@
     "actual_HIP_compilation": false,
     "new_GPU_work": false,
     "new_model_rates": false,
-    "selected_artifact_unchanged": "R757"
+    "selected_artifact_unchanged": "R757",
+    "latest_actual_HIP_compile_exit_code": 1,
+    "latest_actual_CTests": 0,
+    "include_path_correction_source_check_passed": true,
+    "failed_build_preserved": "r782-attention-uniform-keys-normal-build",
+    "artifact_hashes_verified": 7075,
+    "external_retirement_passed": true
   }
 }
