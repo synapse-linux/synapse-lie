@@ -14,6 +14,28 @@ candidate profile is next in the same admitted keeper. CPU is 77 C. The
 control's 204.989-second elapsed case includes instrumentation and review;
 it is not an unprofiled throughput measurement. Final warmups/ABBA remain.
 
+The candidate profile also completes with model and independent review exit 0
+(212.086 seconds including instrumentation and review). A separate read-only
+check of both closed reviews proves actual selection of all 1,524 target
+calls in each arm: 372 early and 1,152 late, plus 12 unchanged dense calls.
+All 128 prefill chunks, expected function identities/grids, complete target
+images in both arms, other prefill/decode counts and geometry, and the profile
+output ID agree. This is actual model-launch evidence; it does not qualify
+the pending complete warmups, ABBA throughput or all output streams.
+
+The instrumented profile evidence is unfavorable and remains visible:
+
+| Diagnostic interval, ns | Control | Candidate | Candidate minus control |
+|---|---:|---:|---:|
+| Complete target kernel sum | 26429165962 | 27386316439 | +957150477 |
+| Other kernel sum | — | — | +4655138445 |
+| Complete prefill span | — | — | +5634149087 |
+
+The signed kernel/overlap/gap/span ledger closes to zero. These sequential
+diagnostic intervals include instrumentation; they establish neither an
+unprofiled PP/TG regression nor a hardware-resource cause. No negative sample
+is dropped and no selector is fitted to these profiles.
+
 ## Tests executed and tests pending
 
 | Block | Executed evidence | Status |
@@ -24,6 +46,7 @@ it is not an unprofiled throughput measurement. Final warmups/ABBA remain.
 | R779 frozen independent review | Reviewer reads missing `commands` key from build receipt | **Failed**, original exit 1 retained |
 | R779 separate post-release review | Reads the existing hash-bound `commands.json`; rechecks 820 artifacts, 105 retained linker inputs, archive members and all 40 GPU images in each client | Passed on the same saved artifacts; no rebuild or GPU execution |
 | R780 method controls | 53 scope, six streaming-stage, eight trace and 19 live-state defect refusals; saved full-256K walk/trace reader replay; 22 lifecycle helpers unchanged | Passed CPU checks, not new inference |
+| R780 publication preparation | Independent calculator reproduces all 128 historical contexts and 768 saved samples; 15 malformed inputs refused; all nine order-sign combinations; five premature collection/publication refusals and final-verifier guard | Passed CPU checks without reading active walk measurements |
 | R780 actual model | Two diagnostic profiles, two full process warmups and four complete ABBA walks | Started; final review and PP/TG pending |
 
 [R777 timings, including losses and both orders](ATTENTION-UNIFORM-KEYS-R777.md)
@@ -85,6 +108,11 @@ Under `evidence/q2-ar-prefill-recovery-20261019/`:
   `post-release-static-review.json` records the separate successful audit.
 - `r780-attention-uniform-keys-model256k/window-plan.json`, method controls
   and `live-observation-1.json` retain the new scope and actual live identity.
+- `actual-model-launch-proof.json` and `closed-profile-costs.json` retain
+  both completed model profiles and their complete signed interval ledger.
+- `publication-preparation-tests.json` records the closed-data calculator
+  and premature-publication tests. These do not start inference or change
+  the frozen workload/reviewer. Independent rate/order arithmetic is retained.
 
 R779 strong closure:
 `ab716e5b9d1d072fa3287f54aa7e9897f170648fa04acb47508c6d20f5712b22`.

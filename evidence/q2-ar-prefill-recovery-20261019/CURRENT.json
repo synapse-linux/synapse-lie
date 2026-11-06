@@ -65,7 +65,7 @@
       "supervisor_pid": 273945,
       "supervisor_start_ticks": 132901109
     },
-    "last_saved_observation": "2026-11-06T01:22:42.036984+00:00",
+    "last_saved_observation": "2026-11-06T01:30:41.663174+00:00",
     "owned_GPU_work_remaining": true,
     "future_grant": false
   },
@@ -37441,7 +37441,7 @@
     "actual_model_throughput_complete": false,
     "model_gate_passed": false,
     "normal_default_changed": false,
-    "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-2.json",
+    "observation_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/live-observation-6.json",
     "completed_cases": {
       "0-profile-control-262144-exit.json": {
         "actual_exit_code": 0,
@@ -37450,10 +37450,40 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 204.98937112698331
+      },
+      "1-profile-candidate-262144-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 212.08603178500198
       }
     },
     "observed_CPU_mC": [
-      77000
-    ]
+      79000
+    ],
+    "actual_early_late_model_launches_verified": true,
+    "actual_target_calls_per_arm": 1524,
+    "candidate_early_calls": 372,
+    "candidate_late_calls": 1152,
+    "other_geometry_and_decode_counts_exact": true,
+    "profile_output_ID_match": true,
+    "unprofiled_warmups_and_ABBA_complete": false,
+    "profile_costs_file": "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/closed-profile-costs.json",
+    "publication_preparation_tests_passed": true,
+    "instrumented_target_delta_ns": 957150477,
+    "instrumented_other_kernel_delta_ns": 4655138445,
+    "instrumented_profile_is_model_throughput": false,
+    "active_walk_progress": [
+      {
+        "case": "control-warmup",
+        "warmup": true,
+        "last_completed_frontier_in_tail": 116736,
+        "bounded_tail_bytes_read": 3717,
+        "complete_case_review_passed": false
+      }
+    ],
+    "postprocessing_controls": "15 invalid rates, nine order-sign combinations, five premature publication refusals; independent integer arithmetic preserved"
   }
 }

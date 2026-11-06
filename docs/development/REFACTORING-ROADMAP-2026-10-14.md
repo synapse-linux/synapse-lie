@@ -10,9 +10,14 @@
   review exit 1 remains failed; separate same-artifact audit passes 820 hashes.
 - [x] R780 CPU scope/trace/stage/live-state controls and fresh admission.
   Both masked preflights pass; an owned GPU client is verified live.
+- [x] R780 both actual 256K profiles and their independent case reviews pass.
+  Exact 1,524 target calls/arm, 372 early and 1,152 late; target images,
+  unrelated geometry/decode counts and the profile output ID match.
+- [x] Closed-data publication preparation: all 128 historical contexts/768
+  samples reproduced, 15 malformed inputs and premature publication refused.
 - [ ] Finish R780 canonical original-model C1 AR/noMTP PP2048/chunk2048/TG128
-  profiles, full warmups and ABBA walks across all 128 frontiers 2K–256K.
-- [ ] Verify actual early/late model dispatch, full output streams, PP/TG,
+  full warmups and ABBA walks across all 128 frontiers 2K–256K.
+- [ ] Reconcile the verified early/late model dispatch with full output streams, PP/TG,
   saved review replay, strong closure/release and external retirement.
 - [ ] Decide normal delivery from the complete model evidence. R757 remains
   selected and R758 remains the latest completed model curve; MTP stays paused.

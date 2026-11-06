@@ -1,5 +1,17 @@
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
+R780 checkpoint: both 256K original-model profiles and their independent
+case reviews exit 0. All 128 chunks, 1,524 target calls per arm (372 early,
+1,152 late), unchanged other prefill/decode geometry, complete resident target
+images and the profile output ID verify. The instrumented candidate target
+sum increases 957150477 ns, other kernels 4655138445 ns; complete signed span
+closure is zero. Preserve these unfavorable diagnostics without a model-rate
+or hardware-cause claim. Full unprofiled warmups/ABBA are still running.
+Publication arithmetic reproduces all 128 closed historical contexts and 768
+samples, with 15 invalid-input refusals, nine sign combinations and premature
+publication/final-verification guards. No active walk measurements are read
+by those CPU tests and no frozen workload/reviewer is edited.
+
 The existing shared C17 attention owner and private handle bridge pass normal
 and ASan/UBSan/LSan tests. R779 builds and links all three clients, with 19/19
 actual CTests. All 39 selected GPU images remain exact and the qualified R777

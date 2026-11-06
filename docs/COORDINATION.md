@@ -17769,3 +17769,13 @@ external scans and saved replay follow. Owner-waived leases=[]/ports=[],
 no waived-lock or port-check claim. No remote build/install/tuning/foreign
 cleanup, model payload hash, default change, deployment or future grant.
 Normal R757 selected, MTP paused; no other GPU scope started.
+
+
+R780 checkpoint at 01:30:41 UTC: same supervisor PID273945/start132901109
+remains live. Both model profiles and independent case reviews exit0;
+actual parent/candidate 1524calls per arm,372early/1152late,other dispatch
+geometry/decode counts and complete target images verified. The current
+control warmup has reached physical frontier116736, with owned KFD client
+PID274149/start132943638 and CPU79C. This bounded log-tail observation does
+not qualify the incomplete walk or publish partial throughput. Same frozen
+scope and automatic closure; no restart,new GPU window or future grant.

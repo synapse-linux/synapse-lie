@@ -10,6 +10,9 @@ passes all 820 hashes without rewriting that failure or recompiling numerics.
 R780 is admitted on `.157`: original Q2 C1 AR/noMTP, PP2048/chunk2048/TG128,
 all 128 frontiers 2K–256K, full warmups and ABBA. Actual model throughput and
 final review are pending. Normal R757 remains selected; MTP stays paused.
+Both actual 256K profiles now pass: 1,524 target launches per arm with exact
+early/late selection and unchanged other dispatch. Their unfavorable signed
+timing deltas are retained separately; full unprofiled warmups/ABBA continue.
 
 [Latest attention experiment R777 is GPU-tested](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ATTENTION-UNIFORM-KEYS-R777.md):
 10/10CTests,29full GPU output pairs/176615424exact values,nine changed graphs,

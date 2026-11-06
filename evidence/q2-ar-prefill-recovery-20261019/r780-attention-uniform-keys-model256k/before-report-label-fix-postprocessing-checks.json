@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "current_R780_model_results_read": false,
+  "closed_reference": "R720",
+  "reference_review_sha256": "a89a5187eaa8b751abc246533f97997c5e0dde47818ceb5144b1b4cc008c0863",
+  "all128_context_rates_and_orders_match": true,
+  "all768_samples_accounted": true,
+  "unequal_duration_rate_witness": true,
+  "all9_order_sign_pairs": [
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "negative_controls": [
+    "wrong-warmup-candidate",
+    "wrong-warmup-performance_assessed",
+    "wrong-warmup-predeclared_process_warmup",
+    "bad-prefill-duration-0",
+    "bad-prefill-duration--1",
+    "bad-prefill-duration-True",
+    "bad-prefill-duration-1.0",
+    "bad-prefill-duration-None",
+    "missing-prefill_ns",
+    "missing-decode_ns",
+    "missing-long-context",
+    "duplicate-context",
+    "wrong-ABBA-order",
+    "missing-command",
+    "fitted-frontier-subset"
+  ],
+  "source_sha256": {
+    "tools/qualification/model_walk_rates.py": "f71811e8376af69819533a60c4ca4e642d8f51edeaeb2638ecca106efe8b51eb",
+    "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/check-postprocessing.py": "0f482742d23093fbfea7fe759357d4cda597ead664a0ab3fd7a5e695c18149ac",
+    "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/analyze-result.py": "db51ab94d8fb5f983dd5be9521ea2629be7a25ccc19bc206f620ec5624073dca",
+    "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/per-call-attribution.py": "56c9b40863dfd1e448ef8cdcd5e293b2240bc2de335205ece5f0aeb28671ed06",
+    "evidence/q2-ar-prefill-recovery-20261019/r780-attention-uniform-keys-model256k/publish-result.py": "b0f1e8c1fc9a0c9c665c2159cf33c509f03086ee39f99b34bfaa672b7cb7d8c7"
+  },
+  "new_model_qualification": false
+}

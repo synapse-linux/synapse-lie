@@ -19,6 +19,14 @@ the latest completed model curve. No new kernel axis before this model gate.
 
 [Executed tests, retained failure and exact R780 scope](ATTENTION-UNIFORM-KEYS-MODEL-R780.md).
 
+R780 update: both 256K model profiles and their independent case reviews now
+exit 0. Actual target selection is verified: 1,524 calls/arm, 372 early and
+1,152 late; other prefill/decode counts and geometry remain exact. The
+candidate's instrumented target sum is 0.957 seconds higher and other kernels
+4.655 seconds higher; preserve these unfavorable diagnostics. Full warmups
+and unprofiled ABBA remain pending. CPU-only publication controls pass without
+reading those active measurements. Instrumented intervals are not PP/TG.
+
 ## 2026-11-06 — R777: attention integer state actually GPU-tested
 
 R774normal/sanitized real C17/C++20 entry tests and R77610/10CTests pass.
