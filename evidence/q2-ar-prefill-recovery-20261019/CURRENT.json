@@ -5,18 +5,19 @@
   },
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
-  "latest_completed_block": "R806 actual generic-Q8 CU operator:90numeric/reference pairs,204408FP64rows,594full outputs,21graphs/27changed-input replays,exact loaded native/CU images,168timings,29hashes and independent saved CPU replay/external retirement. Four small positive shape/route cells retained;no global promotion or model PP/TG result.",
+  "latest_completed_block": "Q2 feature64:R808 actual2HIP objects/8CTests/exact native extraction proof;R809 saved-object host link/independent review/1008hashes/external retirement. VGPR96to103,LDS18560to12416,no spills. Device numerics/graphs/loaded images/operator timing remain open;no normal promotion.",
   "selected": "NormalR757 remains selected;R780uniform-integer-key prefill positive retained for automatic normal delivery and actual default-artifact qualification. R718 control retained,MTPoptimization paused.",
   "latest_release": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -25,10 +26,10 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "owned_gpu_work_remaining": false,
-  "next": "Next substantial prepared target: qualify R803/R804 four-wave Q2 feature64 prefill with actual HIP build/ISA/full-array/graph/operator gates against fresh R806 release. Preserve Q8 selective positives:bind through shared C17 serial-decode selection only with a real graph/eager context contract (no per-op HIP status query),then matched normal-model PP2048/chunk2048/TG128 qualification. Do not globally enable CU or repeat unchanged model benchmarks for regressing cells.",
+  "next": "Qualify the saved R809 Q2 feature64 client in one separately frozen full-array/FP64/changed-input-graph/loaded-image/operator scope;no numerical rebuild. Preserve all four R806 selective positive Q8 cells and their shared-C17/capture-context/current-model qualification gates. NormalR757 unchanged;no speed claim from static resources.",
   "evidence_root": "evidence/q2-ar-prefill-recovery-20261019",
   "notes": [
     "R35 prefix failure preserved, r35b corrected unchanged-product retry closed.",
@@ -55,15 +56,16 @@
     ]
   },
   "latest_remote_window": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -72,7 +74,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "retained_positive_followup": {
     "label": "R580 original-Q8 SSM buffer",
@@ -146,9 +148,11 @@
       "experiment": "R803",
       "axis": "feature/workgroup ownership:BM128/block256 to BM64/block128, same token tile and arithmetic",
       "source_current_cost_ms_per_chunk": 143.682726125,
-      "actual_HIP_or_GPU_qualified": false,
+      "actual_HIP_or_GPU_qualified": true,
       "source_tradeoff": "LDS18560to12416;full48-live-descriptor logical activation requests double;no physical traffic,occupancy or speed claim",
-      "after": "Finish current Mini,then existing R801/Q8 actual qualification before this next prefill instance;no future grant"
+      "after": "Mini and Q8operator closed;Q2 build/static/host link complete. Next fresh saved-client GPU qualification;no future grant.",
+      "actual_HIP_compiled": true,
+      "actual_GPU_qualified": false
     }
   },
   "r61": {
@@ -7048,15 +7052,16 @@
     "commit": "6a915d3aa7618829e7e7e41d5ed778d0580670b3"
   },
   "latest_window": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -7065,7 +7070,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "last_qualification_commit": "eb62ce7bc",
   "r341": {
@@ -12368,15 +12373,16 @@
     "plan_frozen": false
   },
   "active_runtime": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -12385,7 +12391,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "r473_gate_diagnostic_result": {
     "verification": "evidence/q2-ar-prefill-recovery-20261019/r473-attention-gate-diagnostic/verification.json",
@@ -14835,15 +14841,16 @@
     "current_GPU_job_active": false
   },
   "active_gpu_window": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -14852,7 +14859,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "r508_publication_preparation": {
     "passed": true,
@@ -18208,15 +18215,16 @@
     "release_sha256": "39ded89df6b280e2ba1be540a320a0307a79374fd78f389338aaa3c14a879d73"
   },
   "latest_actual_release": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -18225,7 +18233,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "q2_panel_model256k_revised_method": {
     "record": "docs/development/validation/qwen-q2-panel-model256k-revised-method-2026-10-29.json",
@@ -22861,15 +22869,16 @@
     }
   },
   "runtime": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -22878,7 +22887,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "metadata_reconciliation_R647": {
     "reason": "Align authoritative current fields with actual R646 release and active R647;retain original historical values",
@@ -30710,15 +30719,16 @@
     "source_R758_final_review_and_external_retirement_verified": true
   },
   "active_window": {
-    "label": "lie-q8-generic-cu-operator-20261106-r806",
-    "state": "CLOSED_GPU_NUMERICAL_GRAPH_IMAGES_TIMING_PASSED_SELECTIVE_POSITIVES_RETAINED",
-    "plan_sha256": "5bcb9830fc26012da919f91044baae3aafd57673b10e7f86eb5a7d589e961e03",
-    "strong_sha256": "67137ed484bb18b36c5daad10a7f22559f4ecd611b892b0af31836cff653cb3a",
-    "release_sha256": "df0bc024dac97b2258db0c9a999f629207fe53a0b1f0ebbadf65aaec2f84d1da",
-    "released_at": "2026-11-06T15:48:49.790454+00:00",
-    "artifact_hashes_verified": 29,
-    "external_retirement_passed": true,
-    "actual_GPU_qualification": true,
+    "label": "lie-q2-feature64-link-20261106-r809",
+    "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+    "original_passed": true,
+    "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+    "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+    "artifact_hashes_verified": 1008,
+    "external_passed": true,
+    "released_at": "2026-11-06T16:40:51.705772+00:00",
+    "state": "CLOSED_MASKED_HOST_LINK_AND_STATIC_REVIEW_PASSED_DEVICE_GATES_OPEN",
+    "actual_GPU_qualification": false,
     "model_inference": false,
     "model_performance_measured": false,
     "normal_artifact_promoted": false,
@@ -30727,7 +30737,7 @@
     "server": null,
     "active_commands": [],
     "owned_GPU_work_remaining": false,
-    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r806-q8-generic-cu-operator/analysis.json"
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/analysis.json"
   },
   "latest_postprocessing_preparation": {
     "label": "R735",
@@ -39755,5 +39765,114 @@
     "no_minimum_gain_threshold": true,
     "graph_context_contract_verified": false,
     "per_operation_capture_query_added": false
+  },
+  "q2_feature64_build_r807_r809": {
+    "schema": "lie.q2-feature64-build-completion.v1",
+    "passed": true,
+    "scope_outcomes": [
+      {
+        "label": "lie-q2-feature64-build-20261106-r807",
+        "plan_sha256": "bc0d92baae65776d7128513c4df865a062e1d3a29ec763aceb5ba42f087561d8",
+        "original_passed": false,
+        "strong_sha256": "bd7ac44c78c1c2708a389c97fc0bfd16b5d1af4ea1b6de1316d47f28829396b5",
+        "release_sha256": "3e9ecfc9a33e455a4639130825d469e7a20293aa456f8147ec5379ee22a00d6b",
+        "artifact_hashes_verified": 995,
+        "external_passed": true,
+        "released_at": "2026-11-06T16:34:33.359108+00:00"
+      },
+      {
+        "label": "lie-q2-feature64-build-20261106-r808",
+        "plan_sha256": "64768c52e0f947805673e5681813e05b5f107c3070cda2d29c60cf9cc5036b7e",
+        "original_passed": false,
+        "strong_sha256": "20438c03912ceaa7981d6ae858149200b99670b365d68907f8530525768ad1ba",
+        "release_sha256": "99b8d377b6cb94788ad14a7aec94b98990a2315f4c54e750f3c9d77cb3ed9213",
+        "artifact_hashes_verified": 1035,
+        "external_passed": true,
+        "released_at": "2026-11-06T16:36:47.082883+00:00"
+      },
+      {
+        "label": "lie-q2-feature64-link-20261106-r809",
+        "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+        "original_passed": true,
+        "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+        "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+        "artifact_hashes_verified": 1008,
+        "external_passed": true,
+        "released_at": "2026-11-06T16:40:51.705772+00:00"
+      }
+    ],
+    "resources": {
+      "native": {
+        "VGPR": 96,
+        "SGPR": 38,
+        "LDS_bytes": 18560,
+        "scratch_bytes": 0,
+        "spills": 0,
+        "threads": 256,
+        "instruction_bytes": 15056,
+        "instruction_packets": 2641,
+        "code_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+      },
+      "sentinel": {
+        "VGPR": 96,
+        "SGPR": 38,
+        "LDS_bytes": 18560,
+        "scratch_bytes": 0,
+        "spills": 0,
+        "threads": 256,
+        "instruction_bytes": 15056,
+        "instruction_packets": 2641,
+        "code_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+        "image_sha256": "0159f4d697fbc48b1a7befef14df37c583a13f07a5449a64101bc4686fe56616"
+      },
+      "candidate": {
+        "VGPR": 103,
+        "SGPR": 40,
+        "LDS_bytes": 12416,
+        "scratch_bytes": 0,
+        "spills": 0,
+        "threads": 128,
+        "instruction_bytes": 15496,
+        "instruction_packets": 2732,
+        "code_sha256": "be2e58b6d7acb2619992ee3c9654a40e2198085cab5c25fb50a5653078f38185",
+        "image_sha256": "e75cdae201887e7f2c257847ecb084a9ec56f5f12674f1f200670222a56a0f9d"
+      }
+    },
+    "private_HIP_compilations_in_R808": 2,
+    "actual_R808_CTests": 8,
+    "actual_R809_new_HIP_compilations": 0,
+    "actual_R809_host_compilations": 3,
+    "actual_R809_independent_review_passed": true,
+    "selected_native_object_exact": true,
+    "extraction_machine_bytes_descriptor_and_metadata_exact": true,
+    "additional_local_descriptor_control_bit_refusals": 410,
+    "additional_local_descriptor_extent_refusals": 3,
+    "descriptor_controls_preserve_numerics": true,
+    "local_saved_object_and_image_replay_passed": true,
+    "numeric_source_changed_after_R808": false,
+    "qualifier_binary_sha256": "09ac22d6eb0d463748b001b381ec440650673eae5c73a1a977385da9e83607fc",
+    "qualifier_path": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/lie-q2-feature64-link-20261106-r809/workspace/build/component/lie-q2-feature64-qualify",
+    "new_GPU_work": false,
+    "actual_device_numerics": false,
+    "actual_loaded_images": false,
+    "performance_measured": false,
+    "normal_artifact_promoted": false,
+    "no_new_precision_narrowing": true,
+    "model_inference": false,
+    "model_metadata_unchanged": true,
+    "future_grant": false,
+    "source_sha256": {
+      "tools/qualification/q2-feature64-images.py": "b8d9b824b0e64d0a96404df58729058fe24262f2dccf43c377aaea90eeadfc6e",
+      "tools/qualification/test-q2-feature64-descriptor.py": "a37d96f58253ea4d84193eae75ade3ba689d6452e2b9d123ec43dba31aad60e0",
+      "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/publish-build.py": "5b9f3a9e8105b352d40930901558efd925102101d20b388e85fa2dc2a47d83c9"
+    },
+    "LLVM_descriptor_definition": {
+      "path": "/usr/include/llvm/Support/AMDHSAKernelDescriptor.h",
+      "sha256": "867b8bfabc6d38e97fe83a4ea5bed76f2e29306ddfde5be9a42ffed6fa68081f",
+      "VGPR_field_shift": 0,
+      "VGPR_field_width": 6
+    },
+    "next": "Run the saved client once in a separately frozen full-array/FP64/graph/loaded-image operator scope; retain all timing samples. No rebuild or normal-model promotion before those gates."
   }
 }

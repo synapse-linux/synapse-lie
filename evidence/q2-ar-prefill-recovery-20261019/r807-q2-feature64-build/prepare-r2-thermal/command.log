@@ -1,0 +1,1 @@
+{"passed": true, "files": 934, "bytes": 8283928, "archive_sha256": "2bef49e8305d973201da7589e24b87620e54ca718b24dc3b6b63b36b67880f88", "manifest_sha256": "6061e1d74968632dafa50ce695f2882bbd13ff02ca06ad2109e2ac43cb08d450", "selected_native_recompiled": false, "actual_HIP_compiled": false, "GPU_used": false, "future_grant": false}

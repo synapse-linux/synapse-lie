@@ -1,3 +1,21 @@
+## 2026-11-06 — Q2 feature64 actual build/static/client gates complete
+
+R808 compiles both private HIP objects and passes8actual CPU CTests,including
+ASan/UBSan/LSan. The unlinked BM128 extraction sentinel has exact native
+instruction bytes,descriptor and metadata apart from its validated address/name.
+R809 reuses those objects,builds only3host objects and links the qualifier with
+native and BM64 images only. Independent review,1008collected hashes and two
+external retirement scans pass. Additional local saved-image audit verifies
+all numerical/execution descriptor controls,with413refusal controls.
+
+Measured static resources change VGPR96to103,SGPR38to40,LDS18560to12416,
+no scratch/spills;instruction bytes15056to15496. Less LDS is not a speed claim.
+The original numerical expressions and native control remain;no model/default
+change or GPU numerical/timing result. R807 unused-field warning failure and
+R808 host CMake grouping failure remain preserved. Next:one saved-client GPU
+array/FP64/graph/loaded-image/operator scope,without numerical recompilation.
+[Build evidence and open device gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md).
+
 ## 2026-11-06 — Q8 R806 device qualification complete; selective gains retained
 
 GPU client/review/driver0;90reference pairs,204408FP64rows,594full output pairs,

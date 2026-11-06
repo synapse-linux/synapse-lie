@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "changed_paths": [
+    "build-contract.json",
+    "source-inputs.json",
+    "tools/qualification/check-q2-feature64-compile.py",
+    "tools/qualification/q2_feature64_build/CMakeLists.txt",
+    "tools/qualification/test-q2-feature64-build-contracts.py"
+  ],
+  "numerical_sources_unchanged": true,
+  "native_control_unchanged": true,
+  "only_diagnostic_warning_handling_changed": true,
+  "GPU_used": false,
+  "future_grant": false
+}

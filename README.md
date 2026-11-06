@@ -1,3 +1,8 @@
+Q2 prefill feature64 now has actual HIP compilation,8CPU CTests,exact native
+extraction proof and a linked saved qualifier. It changes no selected model
+path;full GPU numerical/graph/loaded-image/timing gates remain open.
+[Build status and measured static resources](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md).
+
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 

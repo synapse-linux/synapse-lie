@@ -1,0 +1,109 @@
+{
+  "schema": "lie.q2-feature64-build-completion.v1",
+  "passed": true,
+  "scope_outcomes": [
+    {
+      "label": "lie-q2-feature64-build-20261106-r807",
+      "plan_sha256": "bc0d92baae65776d7128513c4df865a062e1d3a29ec763aceb5ba42f087561d8",
+      "original_passed": false,
+      "strong_sha256": "bd7ac44c78c1c2708a389c97fc0bfd16b5d1af4ea1b6de1316d47f28829396b5",
+      "release_sha256": "3e9ecfc9a33e455a4639130825d469e7a20293aa456f8147ec5379ee22a00d6b",
+      "artifact_hashes_verified": 995,
+      "external_passed": true,
+      "released_at": "2026-11-06T16:34:33.359108+00:00"
+    },
+    {
+      "label": "lie-q2-feature64-build-20261106-r808",
+      "plan_sha256": "64768c52e0f947805673e5681813e05b5f107c3070cda2d29c60cf9cc5036b7e",
+      "original_passed": false,
+      "strong_sha256": "20438c03912ceaa7981d6ae858149200b99670b365d68907f8530525768ad1ba",
+      "release_sha256": "99b8d377b6cb94788ad14a7aec94b98990a2315f4c54e750f3c9d77cb3ed9213",
+      "artifact_hashes_verified": 1035,
+      "external_passed": true,
+      "released_at": "2026-11-06T16:36:47.082883+00:00"
+    },
+    {
+      "label": "lie-q2-feature64-link-20261106-r809",
+      "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+      "original_passed": true,
+      "strong_sha256": "0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149",
+      "release_sha256": "61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726",
+      "artifact_hashes_verified": 1008,
+      "external_passed": true,
+      "released_at": "2026-11-06T16:40:51.705772+00:00"
+    }
+  ],
+  "resources": {
+    "native": {
+      "VGPR": 96,
+      "SGPR": 38,
+      "LDS_bytes": 18560,
+      "scratch_bytes": 0,
+      "spills": 0,
+      "threads": 256,
+      "instruction_bytes": 15056,
+      "instruction_packets": 2641,
+      "code_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+      "image_sha256": "3d45f57e1e23919b0c0fd2dd6cf82bee7b94a9d7fa86d303b74bd814b4f6a4d0"
+    },
+    "sentinel": {
+      "VGPR": 96,
+      "SGPR": 38,
+      "LDS_bytes": 18560,
+      "scratch_bytes": 0,
+      "spills": 0,
+      "threads": 256,
+      "instruction_bytes": 15056,
+      "instruction_packets": 2641,
+      "code_sha256": "c77bedff56dbba449c68ef1667499ea993fbc6d1e8081cc53ec77048f9e9562c",
+      "image_sha256": "0159f4d697fbc48b1a7befef14df37c583a13f07a5449a64101bc4686fe56616"
+    },
+    "candidate": {
+      "VGPR": 103,
+      "SGPR": 40,
+      "LDS_bytes": 12416,
+      "scratch_bytes": 0,
+      "spills": 0,
+      "threads": 128,
+      "instruction_bytes": 15496,
+      "instruction_packets": 2732,
+      "code_sha256": "be2e58b6d7acb2619992ee3c9654a40e2198085cab5c25fb50a5653078f38185",
+      "image_sha256": "e75cdae201887e7f2c257847ecb084a9ec56f5f12674f1f200670222a56a0f9d"
+    }
+  },
+  "private_HIP_compilations_in_R808": 2,
+  "actual_R808_CTests": 8,
+  "actual_R809_new_HIP_compilations": 0,
+  "actual_R809_host_compilations": 3,
+  "actual_R809_independent_review_passed": true,
+  "selected_native_object_exact": true,
+  "extraction_machine_bytes_descriptor_and_metadata_exact": true,
+  "additional_local_descriptor_control_bit_refusals": 410,
+  "additional_local_descriptor_extent_refusals": 3,
+  "descriptor_controls_preserve_numerics": true,
+  "local_saved_object_and_image_replay_passed": true,
+  "numeric_source_changed_after_R808": false,
+  "qualifier_binary_sha256": "09ac22d6eb0d463748b001b381ec440650673eae5c73a1a977385da9e83607fc",
+  "qualifier_path": "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/lie-q2-feature64-link-20261106-r809/workspace/build/component/lie-q2-feature64-qualify",
+  "new_GPU_work": false,
+  "actual_device_numerics": false,
+  "actual_loaded_images": false,
+  "performance_measured": false,
+  "normal_artifact_promoted": false,
+  "no_new_precision_narrowing": true,
+  "model_inference": false,
+  "model_metadata_unchanged": true,
+  "future_grant": false,
+  "source_sha256": {
+    "tools/qualification/q2-feature64-images.py": "b8d9b824b0e64d0a96404df58729058fe24262f2dccf43c377aaea90eeadfc6e",
+    "tools/qualification/test-q2-feature64-descriptor.py": "a37d96f58253ea4d84193eae75ade3ba689d6452e2b9d123ec43dba31aad60e0",
+    "evidence/q2-ar-prefill-recovery-20261019/r809-q2-feature64-link/publish-build.py": "5b9f3a9e8105b352d40930901558efd925102101d20b388e85fa2dc2a47d83c9"
+  },
+  "LLVM_descriptor_definition": {
+    "path": "/usr/include/llvm/Support/AMDHSAKernelDescriptor.h",
+    "sha256": "867b8bfabc6d38e97fe83a4ea5bed76f2e29306ddfde5be9a42ffed6fa68081f",
+    "VGPR_field_shift": 0,
+    "VGPR_field_width": 6
+  },
+  "next": "Run the saved client once in a separately frozen full-array/FP64/graph/loaded-image operator scope; retain all timing samples. No rebuild or normal-model promotion before those gates."
+}

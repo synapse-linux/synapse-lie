@@ -1,3 +1,19 @@
+## 2026-11-06 — Q2 R807/R808 failures retained;R809 link strongly closed
+
+All three GPU-masked build/link scopes are externally retired. R807 exits1 on
+private unused-field diagnostic errors;R808 compiles2HIP objects/passes8CTests
+and exact extraction audit,then exits1 on host CMake forced-header grouping.
+R809 fixes grouping only,reuses both exact HIP objects,compiles3host objects,
+links native+candidate only,and passes independent review. No GPU/model forward.
+Final plan`d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd`;strong
+`0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149`;release
+`61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726`at`2026-11-06T16:40:51.705772+00:00`.
+All1008artifact hashes and two external owned PID/start/group/KFD scans verify,
+with unchanged boot/modelstat and exact registry receipts. Owner-waived
+leases=[]/ports=[]:no waived-lock or port scan claim. No owned job,waiter,
+reservation or future grant remains. A GPU numerical/timing scope needs a new
+freeze/live admission against this release;no automatic model promotion.
+
 ## 2026-11-06 — R787 Mini FINE: failed task/backend, independently retired
 
 Original Mini nothink+MTP R787 plan

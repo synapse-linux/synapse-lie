@@ -1,10 +1,78 @@
 <!-- SPDX-License-Identifier: MIT -->
 # R803: private four-wave Q2-down source and CPU qualification
 
-Implemented, but **not HIP-compiled or GPU-qualified**. No speedup, model run,
-normal selector or production default changes. The original Mini R792 remains
-the sole `.157` workload. This prefill preparation does not restart MTP
-optimization or bypass the Mini closure gates.
+**HIP/static/host-link gates completed in R808/R809; GPU numerical/timing
+qualification remains open.** No speedup, model run, normal selector or
+production default change. The original Mini R792 is closed11/19PASS. MTP
+optimization remains paused. Earlier preparation observations below are historical.
+
+## R807–R809: actual build, preserved failures and exact extraction proof
+
+R807 configured and passed the strict pre-compilation command guard,then failed
+on pre-existing unused-template variable/parameter warnings promoted by the
+private diagnostic `-Werror`. R808 retains those warnings with exactly
+`-Wno-error=unused-variable` and `-Wno-error=unused-parameter`;all numerical
+sources,original native objects,fast-math/finite/order flags stay exact.
+Both private HIP compilations and8actual CTests pass,including normal and
+ASan/UBSan/LeakSanitizer C17 plans,four complete-reader regressions,composition
+and compiler/ABI/original-command refusal controls. R808 subsequently fails
+in the host client because CMake de-duplicates two `-include` options.
+Its original whole-window exit1 is retained,not relabelled a passing scope.
+
+R809 uses CMake grouped forced-header options,reuses both saved HIP objects
+without numerical recompilation,and compiles only2C++20 fixture/wrapper objects
+and1C17 plan object. All five actual commands,metadata-only preflight and the
+independent static/link/source review pass. The client contains exactly the
+imported original native image and the feature64 image;the extraction sentinel
+is absent. All1008collected artifacts and two external owned-retirement/KFD/
+boot/model-stat/registry scans pass. All three windows are released,with
+owner-waived leases=[]/ports=[];no waived-lock or port-scan claim.
+
+| Actual compiler property | Imported native | Unlinked extraction sentinel | BM64 candidate |
+| --- | ---: | ---: | ---: |
+| Threads / wave32 groups | 256 / 8 | 256 / 8 | 128 / 4 |
+| Used VGPR | 96 | 96 | 103 |
+| Used SGPR | 38 | 38 | 40 |
+| Static LDS bytes | 18560 | 18560 | 12416 |
+| Scratch bytes / spills | 0 / 0 | 0 / 0 | 0 / 0 |
+| Function bytes | 15056 | 15056 | 15496 |
+| Static instruction packets | 2641 | 2641 | 2732 |
+| Kernarg bytes / arguments | 96 / 12 | 96 / 12 | 96 / 12 |
+
+The sentinel's complete instruction bytes,descriptor except validated entry
+address,and complete normalized metadata are exactly native. Its extra private
+template booleans alter only its symbol name. A separate local audit of these
+same saved objects additionally permits only LDS bytes,validated relocation
+and VGPR allocation to differ in the candidate descriptor. Every rounding,
+denormal,IEEE,clamp,WGP,SGPR,scratch and argument control stays exact. All410
+unpermitted descriptor-bit mutations and3extent mutations are refused. This
+stronger CPU inspection does not overwrite the frozen original review or
+pretend the newly strengthened reader ran in the old window.
+
+The original Ninja log has two sequential routed compilations with one identical
+executed-command hash. Both are retained;the selected archive member equals the
+original build-tree object byte for byte. Its reported file mtime differs from
+the log;the command hash is a consistency check,not a cryptographic authenticity
+proof. Native full image and function SHA remain exactly the selected control.
+
+Full device arrays/encoded FP64,33cases,changed-input graphs,loaded-image proof
+and all complete-operator timing samples remain pending. Do not infer occupancy,
+physical traffic or PP/TG from smaller LDS:VGPR and instruction footprint rise,
+and source activation requests double. The saved client is ready for a fresh
+separately frozen device scope;do not recompile its unchanged numerical objects.
+The selected normal R757 model and all four R806 selective Q8 positives remain.
+
+Evidence: `evidence/q2-ar-prefill-recovery-20261019/r807-q2-feature64-build/`,
+`r808-q2-feature64-build-retry/`,and`r809-q2-feature64-link/analysis.json`.
+The first two original failing scopes retain995and1035verified artifacts;
+the successful link scope retains1008. Final strong:
+`0058924bf602762058fa4b856611e26af8cb0d2233ed820dac2eb74bd7664149`;
+release:`61bac5968a915f4b8e686bf3d2627a4e12e9a4dc1948893778e88a8950dee726`.
+No model inference or GPU numerical run occurred in these masked scopes.
+The exact18lifecycle-helper bodies remain embedded as`HELPER_SOURCE`in each
+frozen controller,with their original final whitespace and hash. Raw duplicate
+helper files and complete build logs/archives remain local unchanged;they are
+not normalized to satisfy Git whitespace checks.
 
 ## Current cost and the one changed axis
 
@@ -60,9 +128,9 @@ DRAM traffic or an achieved-bandwidth ceiling.
 
 LDS decreases33.1034%,but activation requests double across feature CTAs. The
 total of these two source-load budgets rises38.7097%. No synchronization site
-is removed. Register allocation,actual instruction stream,occupancy and
-complete-operator latency are unknown until actual HIP compilation and GPU
-qualification. The hypothesis is smaller workgroup ownership,not fewer
+is removed. At the source-only R803 checkpoint register allocation and actual instructions
+were unknown;the later actual build is recorded above. Occupancy and
+complete-operator latency still need device measurement. The hypothesis is smaller workgroup ownership,not fewer
 barriers or a guaranteed benefit from less LDS.
 
 ## Actual local checks
@@ -112,10 +180,9 @@ pointer guard;it is not substituted for the final source-bound result.
 
 ## Remaining gates
 
-Finish the already prepared generic-Q8 qualification after Mini closure first.
-This candidate then still needs a bounded build recipe importing the exact
-native control object,actual private HIP compile and complete ISA/ABI/resources
-audit,full saved GPU arrays/FP64/changed-input graphs and actual loaded-image proof.
+Generic-Q8 qualification and this candidate's actual build/ISA/ABI/link gates are now closed,as recorded above.
+Full saved GPU arrays/FP64/changed-input graphs and actual loaded-image proof
+still require a fresh separately frozen scope.
 R804 below completes the independent reader's CPU protocol preparation;
 it does not establish positive device evidence or close those GPU gates.
 Only then compare complete operator timings in both routing distributions and

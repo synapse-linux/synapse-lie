@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "future_grant": false,
+  "plan_sha256": "d7062daf451f708e3ed11dc588e3b45cebbefb902f8806709604d93d43c1f9bd",
+  "actual_host_compilations": 3,
+  "actual_host_execution_rows": [
+    [
+      "0",
+      "842",
+      "1793983249042970157",
+      "CMakeFiles/lie-q2-feature64-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-link-20261106-r809/workspace/tools/qualification/capture-loaded-main.cpp.o",
+      "915630786e1f4f3b"
+    ],
+    [
+      "842",
+      "910",
+      "1793983249884567449",
+      "CMakeFiles/lie-q2-feature64-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-link-20261106-r809/workspace/src/models/qwen_routed.c.o",
+      "d72552be9c0389f1"
+    ],
+    [
+      "0",
+      "1171",
+      "1793983249041193414",
+      "CMakeFiles/lie-q2-feature64-qualify.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-link-20261106-r809/workspace/build/generated/q2-feature64-gpu.cpp.o",
+      "728eec7e52c3d94e"
+    ]
+  ],
+  "actual_numerical_compilations": 0,
+  "retained_passed_CTests": 8,
+  "actual_static_image_audit": true,
+  "exact_retained_native_and_private_objects": true,
+  "sentinel_linked": false,
+  "binary_sha256": "09ac22d6eb0d463748b001b381ec440650673eae5c73a1a977385da9e83607fc",
+  "actual_GPU_qualification": false,
+  "performance_measured": false
+}
