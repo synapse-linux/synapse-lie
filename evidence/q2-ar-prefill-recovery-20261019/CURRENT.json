@@ -42134,5 +42134,23 @@
     ],
     "normal_selected": "R757",
     "future_grant": false
+  },
+  "indexer_word_entry_contract_r827": {
+    "passed": true,
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r827-indexer-word-entry-contracts/final-checks.json",
+    "analysis_sha256": "6d764b6b551f12085270efcfaff8385944f921910b62e141f36e668b86347270",
+    "source_bound_enqueue_and_real_C17": true,
+    "normal_ASan_UBSan_LSan1_passed": true,
+    "accepted_bindings_per_mode": 41,
+    "refused_bindings_per_mode": 32,
+    "wrong_host_entries_rejected": 4,
+    "generated_HIP_unchanged": true,
+    "actual_CTest_executed": false,
+    "actual_HIP_compiled": false,
+    "numerical_GPU_qualified": false,
+    "performance_assessed": false,
+    "private_default_off": true,
+    "normal_selected": "R757",
+    "future_grant": false
   }
 }

@@ -119,9 +119,19 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--parent', type=Path, required=True)
     ap.add_argument('--output', type=Path, required=True)
+    ap.add_argument('--reuse-exact', action='store_true')
     args = ap.parse_args()
     generated, proof = compose(args.parent.read_bytes())
-    args.output.mkdir(parents=True, exist_ok=False)
-    (args.output/'indexer-word-mark.hip').write_bytes(generated)
-    (args.output/'composition.json').write_text(json.dumps(proof, indent=2)+'\n')
+    expected = {'indexer-word-mark.hip': generated,
+                'composition.json': (json.dumps(proof, indent=2)+'\n').encode()}
+    if args.output.exists():
+        if (not args.reuse_exact or args.output.is_symlink() or not args.output.is_dir() or
+                {p.name for p in args.output.iterdir()} != set(expected) or
+                any((args.output/name).is_symlink() or not (args.output/name).is_file() or
+                    (args.output/name).read_bytes() != raw for name, raw in expected.items())):
+            raise ValueError('Existing composition differs; use a fresh output directory')
+    else:
+        args.output.mkdir(parents=True, exist_ok=False)
+        for name, raw in expected.items():
+            with (args.output/name).open('xb') as f:f.write(raw)
     print(json.dumps(proof))

@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-06 — R827 actual C17/source-bound enqueue normal and sanitizer pass
+
+41accepted/32refused bindings per mode,4wrong entry bodies rejected with exit7,
+5malformed reuse controls with exit1. Exact R826 HIP numerical source retained;
+no local CTest,HIP compile or device/model qualification claimed. Existing
+R822 benchmark continues unchanged. [Report](INDEXER-WORD-ENTRY-CONTRACT-R827.md).
+
 ## 2026-11-06 — R824–R826 private indexer word-publication CPU block
 
 C17normal+ASan/UBSan/LSan1 andC++20header pass;full native ELF-extent ISA audited. Integer helper preserves stable ties and full mask tails;three reversible private source edits. R824 optional-reader/R825 padding-fixture failures preserved. Actual HIP compile/arrays/graphs/full-operator timings remain unexecuted. [Report](INDEXER-WORD-MARK-PREPARATION-R826.md).

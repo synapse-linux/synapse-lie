@@ -1,3 +1,15 @@
+## 2026-11-06 — R827 source-bound indexer enqueue contract passes
+
+The exact private R826 HIP source stays unchanged. Its real enqueue suffix,
+compiled with the shared C17 validator, passes41accepted/32refused bindings
+in normal and ASan/UBSan/LSan1 modes. Four wrong entry bodies fail with actual
+exit7;five malformed source-reuse controls exit1. Source reuse is byte-exact,
+never overwrites. Peak59.75C for preparation,71C for publication,under98C.
+Five focused CTests are registered but not locally executed;HIP/device arrays,
+graphs,full score+mark timing and model selection remain open. R822 frozen
+inputs are unchanged;R757 selected,MTP optimization paused. No extra GPU scope.
+[Actual host contract and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-ENTRY-CONTRACT-R827.md).
+
 ## 2026-11-06 — R821 complete ABI-compatible model links and13CTest pass
 
 R819 first passes12CTest/control host compiles,then fails the real retained

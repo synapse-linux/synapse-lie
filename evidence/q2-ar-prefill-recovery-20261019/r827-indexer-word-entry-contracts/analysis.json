@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r827-indexer-word-entry-contracts/prepare.py": "db005e5094ab9a761787baf9ce65cf73ed1bd9da26032bc78ef037809970cde6",
+    "tools/qualification/indexer-word-mark-compose.py": "57388aa4eb542b1d3a0272c30ddeaad3286fe12bcecadfd0a2b21f4f6f5c1e1e",
+    "tools/qualification/indexer-word-host-entry.py": "0d427bbf52dd4db370192a7069a82520fd8a91d7376140f49d966f4b2a6f28e1",
+    "tests/test_qwen_indexer_word_entry.cpp": "007dbde35c1d2fc2690c7ee116f2f6fa9ef00d3a52d6ac480d0090969736af82",
+    "tools/qualification/indexer_word/CMakeLists.txt": "345dbe2f653aaaa0a2022769f29ddc4403359bc165187557ecef961d78ef9af1",
+    "include/lie/qwen_indexer_pair.h": "4eee7c65b25c5d9cd8309975d204611483b1560269099e3ba746e6e43170f9c0",
+    "include/lie/qwen_indexer.h": "e05fdf182310921e3d555c9e50188e446b8d31f2603e0408e604a19694fb705b",
+    "src/models/qwen_indexer.c": "dca832e3c965b49378fc77087c8629cd180198272a0a87761c575f6d118841c3",
+    "src/models/qwen_indexer_pair.c": "3cd5468bd352af8fa436a0967023c08b054a6b6f60c27cc253bd366976582ccd"
+  },
+  "same_HIP_numerical_source_as_R826": true,
+  "generated_HIP_sha256": "2c65f62718aa3a13da3f45381543a4214a2ff354a62849323cecf72c3d9e0e89",
+  "entry_sha256": "631eda39c7ebc7502f744b422abca195dcd38047ccafa7993ca1a916951bb333",
+  "actual_C17_binding_and_source_bound_host_entry": {
+    "passed": true,
+    "accepted_bindings": 41,
+    "refused_bindings": 32,
+    "actual_C17_validation": true,
+    "enqueue_forwarding_only": true,
+    "GPU_used": false,
+    "model_selection_qualified": false
+  },
+  "ASan_UBSan_LSan1_passed": true,
+  "wrong_host_entries_refused": [
+    "unguarded",
+    "wrong-grid",
+    "swapped-scalars",
+    "wrong-kernel"
+  ],
+  "actual_nonzero_fixture_exits_preserved": true,
+  "exact_reuse_preserves_files": true,
+  "source_CLI_negative_controls": 5,
+  "actual_CTest_executed": false,
+  "actual_HIP_compiled": false,
+  "GPU_used": false,
+  "model_selection_qualified": false,
+  "normal_provider_or_selector_changed": false,
+  "R822_frozen_source_pins_exact": true,
+  "normal_selected": "R757",
+  "future_grant": false
+}

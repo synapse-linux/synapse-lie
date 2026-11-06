@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "analysis_sha256": "6d764b6b551f12085270efcfaff8385944f921910b62e141f36e668b86347270",
+  "verification_source_sha256": "bf9f2be1bb25fadb6aebf5b9c99cf5ffd699dbb653b5877ebee92c2fea80dc03",
+  "commands": 25,
+  "all_expected_actual_exit_codes_preserved": true,
+  "accepted_bindings_per_mode": 41,
+  "refused_bindings_per_mode": 32,
+  "actual_C17_validation_and_source_bound_enqueue": true,
+  "wrong_host_entries_rejected": 4,
+  "source_CLI_negative_controls": 5,
+  "actual_CTest_executed": false,
+  "actual_HIP_compiled": false,
+  "GPU_used": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "normal_provider_or_selector_changed": false,
+  "normal_artifact_promoted": false,
+  "same_generated_HIP_as_R826": true,
+  "R822_frozen_source_pins_exact": true,
+  "fixture_binaries": {
+    "normal": {
+      "sha256": "02989e53d28b9af340ea1e17859f8a49536ec1b91bbecab0e9e3b27d6a80f2ac",
+      "bytes": 21208
+    },
+    "sanitized": {
+      "sha256": "ea195af5a72c8e8f384b4e343377cd1730aa325987713f5131717d4b95735416",
+      "bytes": 152360
+    }
+  },
+  "CPU_peak_C": 59.75,
+  "normal_selected": "R757",
+  "future_grant": false
+}

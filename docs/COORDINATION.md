@@ -1,3 +1,13 @@
+## 2026-11-06 — R827 CPU enqueue checks do not create another GPU scope
+
+The source-bound private indexer host entry passes real C17 validation plus
+normal/sanitizer recorder checks. It executes no HIP kernel,model or remote
+build. All17 existing R822 frozen source pins remain exact;R822 remains the
+only admitted GPU scope. R827 has no GPU admission,strong/release receipt,
+lease,waiter,reservation or future grant. After R822 retirement,any actual
+private HIP build still needs a fresh predecessor-bound scope and live gates.
+See the R827 indexer contract report for exact completed and unexecuted checks.
+
 ## 2026-11-06 — R821 compatible paired model build strongly closed and retired
 
 Exact plan below:build/review/driver/collection0.13actual CTests,six complete
