@@ -1,0 +1,12 @@
+{
+  "schema": "synapse-lie.masked-build-launch.v1",
+  "plan_sha256": "541eb9982fa905872182ca9f9476f97dfe9d115e0b2d170146a278f81253b917",
+  "runner_source_sha256": "1b9a66a8fd77d02f54f31025c4007271f177533704f37e230db15234e21c5b73",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r866-mini-context-server-build/lie-mini-context-server-build-20261107-r866-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "GPU_masked": true,
+  "model_inference": false,
+  "future_grant": false
+}

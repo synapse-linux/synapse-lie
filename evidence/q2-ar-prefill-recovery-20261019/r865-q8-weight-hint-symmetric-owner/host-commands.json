@@ -1,0 +1,286 @@
+[
+  {
+    "name": "compile-normal",
+    "argv": [
+      "/usr/bin/clang",
+      "-O3",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wpedantic",
+      "-pthread",
+      "-UNDEBUG",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-Wl,--wrap=lie_hip_qwen_q8_cu_mode_enqueue",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-cache-hint-model.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-cache-hint-model-submit.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_cu_submit.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-unset-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-unset-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-unset-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-0-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-0-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-0-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-1-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-1-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-1-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-invalid-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-invalid-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-invalid-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-empty-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-empty-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-empty-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/normal",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "compile-sanitized",
+    "argv": [
+      "/usr/bin/clang",
+      "-O3",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Wpedantic",
+      "-pthread",
+      "-UNDEBUG",
+      "-DLIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-Wl,--wrap=lie_hip_qwen_q8_cu_mode_enqueue",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-cache-hint-model.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/q8-weight-cache-hint-model-submit.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_vector.c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/models/qwen_q8_cu_submit.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-unset-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-unset-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-unset-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-0-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-0-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-0-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-1-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-1-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-1-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-invalid-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-invalid-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-invalid-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-empty-ready",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-empty-failed-parent",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-parent"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-empty-failed-hint",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r865-q8-weight-hint-symmetric-owner/local/sanitized",
+      "failed-hint"
+    ],
+    "actual_exit_code": 0
+  }
+]

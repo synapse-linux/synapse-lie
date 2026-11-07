@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q8 weight hints: shared C17 model link R862/R863
 
+**Follow-up:**R864proves192actual hinted model GPU calls and unchanged other
+kernel counts/grids. It also exposes an outer-wrapper host-path asymmetry before
+any throughput run. R865moves comparison to the numerical leaf and passes30real
+C17owner normal/sanitizer executions;its fresh model link/runtime gate remains.
+The original successful R863evidence below applies only to its frozen older
+wrapper.[Actual route,repair and remaining gates](Q8-WEIGHT-HINT-MODEL-ROUTE-R864.md).
+
 ## Actual milestone and limits
 
 The qualified R861 numerical object is now linked into matched **bench, server

@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R867 original Mini active;R868matched Q8 link prepared locally
+
+Fresh owner-requested no-thinking/embedded-MTP Mini is admitted with the
+qualified HTTP context-error fix;all39 numerical images stay unchanged.
+Original19tasks/C1/oneattempt run without task/harness/sampling changes.
+Actual MTP and zero reasoning counters are verified;no task verdict is inferred
+from admission. [Current run and frozen settings](MINI-NOTHINK-MTP-R867.md).
+
+R868exports the symmetric leaf-only Q8 composition over the corrected R790
+parent and preserves that HTTP object.15actual imported-owner test executions
+and48method refusals pass locally,without GPU/model/remote build. This is a
+prepared capsule,not31actual CTests or model qualification. Fresh build,runtime
+witness and the canonical matched256Kcurve follow complete Mini retirement.
+[Evidence and exact remaining gates](Q8-WEIGHT-HINT-MODEL-ROUTE-R864.md).
+
+## 2026-11-07 — R864actual model hint launch;R865host symmetry correction
+
+Two original-Q2 8K/TG4 diagnostic profiles pass:192CU versus192hinted kernels,
+144/48shape calls,48eager-before-first-replay and144after;all other GPU counts/
+grids and physical inputs agree.55hashes,external retirement and identical
+saved CPU trace replay pass. No profiler timing becomes model throughput.
+Before benchmarking,the original outer wrapper's host-owner bypass is found.
+R865moves comparison to the numerical enqueue so both arms traverse the real
+selected C17owner;30normal/sanitized host executions pass. Fresh model link,
+repaired-route witness and unprofiled256Kcurve remain open;defaults unchanged.
+[Actual evidence,original local failures and repair](Q8-WEIGHT-HINT-MODEL-ROUTE-R864.md).
+
 ## 2026-11-07 — R863 shared Q8 model link and31actual CTests pass
 
 Actual imported-object link of bench/server/captured clients passes with all39

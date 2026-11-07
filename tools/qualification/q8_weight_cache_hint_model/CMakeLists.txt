@@ -41,11 +41,14 @@ add_test(NAME q8-hint-model-actual-key COMMAND q8-hint-model-key)
 foreach(mode IN ITEMS normal sanitized)
   set(name q8-hint-model-${mode})
   add_executable(${name} ../test-q8-weight-cache-hint-model.c
-    ../q8-weight-cache-hint-model-submit.c "${LIE_ROOT}/src/models/qwen_vector.c")
-  target_include_directories(${name} PRIVATE "${LIE_ROOT}/include")
+    ../q8-weight-cache-hint-model-submit.c "${LIE_ROOT}/src/models/qwen_vector.c"
+    "${LIE_ROOT}/src/models/qwen_q8_cu_submit.c")
+  target_include_directories(${name} PRIVATE "${LIE_ROOT}/include"
+    "${LIE_ROOT}/tools/qualification")
   target_compile_definitions(${name} PRIVATE LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1)
   target_compile_options(${name} PRIVATE -O3 -UNDEBUG -Wall -Wextra -Werror -Wpedantic)
   target_link_libraries(${name} PRIVATE Threads::Threads)
+  target_link_options(${name} PRIVATE -Wl,--wrap=lie_hip_qwen_q8_cu_mode_enqueue)
   if(mode STREQUAL sanitized)
     target_compile_options(${name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
     target_link_options(${name} PRIVATE -fsanitize=address,undefined -no-pie)

@@ -39964,3 +39964,59 @@ metadata unchanged. No active scope/reservation/future grant. Existing R861
 checklist now closes private C17/link gates;runtime selection,canonical256K
 comparison and current-frontends automatic promotion remain open.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL-LINK-R863.md`.
+
+
+## 2026-11-07 — R864actual model Q8 launch;R865symmetric host-owner repair
+
+Two actual original-Q2 C1 8K/TG4 profiles pass with selected CU192 versus hint192
+GPUcalls,144SSM+48attention.48calls precede first graph launch,144follow;actual
+HIP2captures/2instantiates/6launches per arm are retained. Host96submissions are
+not192GPUreplays. All other kernel counts/grids match,original input/storage
+and full loaded images verify;outputIDs match as diagnostics. Node-by-node
+whole-model graph membership is not claimed. No unprofiled PP/TG/quality result.
+
+Source review before benchmarking finds the original private outer wrapper
+bypasses the selected automatic C17owner only in candidate. R865moves wrapping
+to the numerical enqueue,retaining the exact real owner/once/binding in both
+arms,without numerical changes. Twoactual C17 programs/30normal+ASan/UBSan/
+LSan executions pass,including actual parent initialization and errors. New
+model link/target CTests and repaired runtime witness remain;old R863recipe
+cannot be reused unchanged. Canonical256Kcomparison and current-frontends
+promotion stay explicitly open in the existing checklist.
+
+R864plan7b3735e25b8cb22feb01cb099e2004ce222a0f7382e50bc8c4c0918f616dc7d9;
+strong6e9b15d44a9ade0d3ea182a8532e0447cd3e8fd0a701d1951ec07902290ac4d3;
+releasedf43fa40228e366038262ccb1b14d60a0853d609af21273637857949768e8ef1
+at11:05:49UTC.55hashes,external retirement and identical saved CPU replay pass.
+No current GPU/job/FD/waiter/reservation/future grant. PeakGPU71C/CPU91.75C.
+Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL-ROUTE-R864.md`.
+
+## 2026-11-07 — R866 HTTP relink qualified; fresh R867 original Mini running
+
+Explicit owner request: original Terminal Bench Mini with no-thinking and MTP.
+R866 reuses qualified R790 model archives and39 exact numerical images, replacing
+only the committed525639a18 HTTP response object. Actual2normal/sanitized CTests,
+ASan/UBSan/LSan, independent review,629hashes and external retirement pass.
+No numerical compile, model request, harness change or experimental promotion.
+
+R867 plan5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3
+admits11:29:31UTC; first original task starts11:29:59UTC. Actual MTP drafts
+and accepts are observed, reasoning counter0;doctor/preflights0. Original19task
+sequence,C1,oneattempt,context256K/Yarn2/chunk2048/cacheautoON/output16384.
+At11:30:30UTC no task result yet. Original keeper and separate bounded CPU-only
+completion monitor own release and eventual collection. This is running work,
+not a PASS claim. R848 remains intact. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md`.
+
+## 2026-11-07 — R868 symmetric Q8 model link prepared without overlapping Mini
+
+528-file local capsule uses the qualified R790 model and imports R866's HTTP
+response object;105actual link-input pins,39unchanged numerical images plus
+the qualified hint image. Numerical leaf wrap replaces the old outer wrapper.
+Real retained R790 C17owner object equals R757's;15actual imported-owner test
+executions pass,after correcting a preserved local wrong-archive assumption.
+48method refusals and18unchanged lifecycle helpers pass;peakCPU51.375C.
+No remote build/actual31CTest/GPU/model/admission/default change is claimed.
+The original Mini R867 remains active;only its local read-only observer is
+resumed after the first local monitor handle disappears. Keeper/server/task
+are independently confirmed live and are never restarted. Model link/runtime/
+canonical PP2048-TG128256Kcomparison remain open after actual Mini release.

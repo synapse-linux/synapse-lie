@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="2"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="0"
+	timestamp="2026-11-07T12:27:37"
+	>
+	<testcase name="http-errors-normal" classname="http-errors-normal" time="0.00104143" status="run">
+		<properties/>
+		<system-out>HTTP error classification and framing: 16 cases PASS; CPU only
+{"case":0,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"context_length_exceeded","message":"Context length exceeded: request exceeds the available context size (context_budget_exceeded)."}}}
+{"case":1,"status":400,"body":{"error":{"type":"invalid_request_error","param":"messages","code":"context_length_exceeded","message":"Context length exceeded: request exceeds the available context size (context_budget_exceeded)."}}}
+{"case":2,"status":400,"body":{"error":{"type":"invalid_request_error","param":"tool_choice","code":"invalid_request","message":"invalid_tool_choice"}}}
+{"case":3,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_tool_output","message":"output does not match the tool schema"}}}
+{"case":4,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_request","message":"context_budget_exceeded_extra"}}}
+{"case":5,"status":400,"body...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="http-errors-sanitized" classname="http-errors-sanitized" time="0.00814568" status="run">
+		<properties/>
+		<system-out>HTTP error classification and framing: 16 cases PASS; CPU only
+{"case":0,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"context_length_exceeded","message":"Context length exceeded: request exceeds the available context size (context_budget_exceeded)."}}}
+{"case":1,"status":400,"body":{"error":{"type":"invalid_request_error","param":"messages","code":"context_length_exceeded","message":"Context length exceeded: request exceeds the available context size (context_budget_exceeded)."}}}
+{"case":2,"status":400,"body":{"error":{"type":"invalid_request_error","param":"tool_choice","code":"invalid_request","message":"invalid_tool_choice"}}}
+{"case":3,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_tool_output","message":"output does not match the tool schema"}}}
+{"case":4,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_request","message":"context_budget_exceeded_extra"}}}
+{"case":5,"status":400,"body...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+</testsuite>

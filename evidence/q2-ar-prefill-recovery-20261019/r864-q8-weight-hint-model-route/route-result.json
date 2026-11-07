@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "actual_model_hint_launch_verified": true,
+  "exact_hint_calls": 192,
+  "actual_prefill_native_fallback_verified": true,
+  "exact_target_loaded_images_verified": true,
+  "all_other_kernel_counts_geometry_unchanged": true,
+  "actual_capture_replay_API_verified": true,
+  "actual_eager_Q8_observed": true,
+  "Q8_after_graph_replay_API_observed": true,
+  "exact_graph_node_membership_verified": false,
+  "physical_original_inputs_verified": true,
+  "output_ID_equality_diagnostic": true,
+  "quality_assessed": false,
+  "model_inference": true,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "case_witnesses": [
+    {
+      "case": "profile-control-8192",
+      "counts_by_M": {
+        "16384": 144,
+        "13312": 48
+      },
+      "graph_API": {
+        "passed": true,
+        "graph_API_counts": {
+          "hipStreamBeginCapture": 2,
+          "hipStreamEndCapture": 2,
+          "hipGraphInstantiate": 2,
+          "hipGraphLaunch": 6
+        },
+        "first_graph_launch_start_ns": 1450698362078637,
+        "Q8_calls_before_first_graph_launch": 48,
+        "Q8_calls_after_first_graph_launch": 144,
+        "actual_eager_Q8_observed": true,
+        "actual_graph_replay_and_Q8_observed": true,
+        "exact_graph_node_membership_inferred": false,
+        "api_trace_sha256": "a55867f53d91a51595d0f4000c0d96f65c15e22868400d85ba05911bc29cd337"
+      },
+      "host_submissions": {
+        "event": "q8_weight_cache_hint_model",
+        "selected": false,
+        "native_submissions": 96,
+        "hint_submissions": 0,
+        "failed_submissions": 0
+      },
+      "output_ids": [
+        11,
+        198,
+        11,
+        198
+      ]
+    },
+    {
+      "case": "profile-candidate-8192",
+      "counts_by_M": {
+        "16384": 144,
+        "13312": 48
+      },
+      "graph_API": {
+        "passed": true,
+        "graph_API_counts": {
+          "hipStreamBeginCapture": 2,
+          "hipStreamEndCapture": 2,
+          "hipGraphInstantiate": 2,
+          "hipGraphLaunch": 6
+        },
+        "first_graph_launch_start_ns": 1450717259255100,
+        "Q8_calls_before_first_graph_launch": 48,
+        "Q8_calls_after_first_graph_launch": 144,
+        "actual_eager_Q8_observed": true,
+        "actual_graph_replay_and_Q8_observed": true,
+        "exact_graph_node_membership_inferred": false,
+        "api_trace_sha256": "916a1ebc6e6a2a5972836513548059a76b9bfa42aa42f5707103fc57845fc0e7"
+      },
+      "host_submissions": {
+        "event": "q8_weight_cache_hint_model",
+        "selected": true,
+        "native_submissions": 0,
+        "hint_submissions": 96,
+        "failed_submissions": 0
+      },
+      "output_ids": [
+        11,
+        198,
+        11,
+        198
+      ]
+    }
+  ],
+  "original_host_seam": "outer automatic owner wrapper; superseded for throughput comparison",
+  "host_asymmetry_found": true,
+  "current_leaf_seam_CPU_tested": true,
+  "current_leaf_seam_model_link_and_GPU_unverified": true,
+  "strong_sha256": "6e9b15d44a9ade0d3ea182a8532e0447cd3e8fd0a701d1951ec07902290ac4d3",
+  "release_sha256": "df43fa40228e366038262ccb1b14d60a0853d609af21273637857949768e8ef1",
+  "artifact_hashes_verified": 55,
+  "saved_CPU_replay_identical": true
+}

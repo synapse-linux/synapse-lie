@@ -1,0 +1,17 @@
+{
+  "original_monitor": {
+    "pid": 4053995,
+    "start_ticks": 27477571,
+    "group": 4053995,
+    "role": "Observe only admitted R867; collect once after release; no new GPU/model request",
+    "future_grant": false
+  },
+  "original_handle_missing": true,
+  "workload_live_snapshot": "status-20261107T113218673813Z.json",
+  "action": "Resume local read-only observer only; original remote keeper/server/task untouched",
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "source_sha256": "cb743ea0aef68c7dc1430f741956f7f1a56fd049959d7b751cf2b8e8c68b9b85",
+  "actual_unified_exec_session_id": 34593,
+  "monitor_v2_source_sha256": "cb743ea0aef68c7dc1430f741956f7f1a56fd049959d7b751cf2b8e8c68b9b85"
+}

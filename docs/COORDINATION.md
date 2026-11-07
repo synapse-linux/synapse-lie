@@ -18817,3 +18817,51 @@ at10:44:49UTC.870collected hashes and two external owned/KFD scans pass,model
 metadata unchanged,registrytail matches. Owner-waived FD/ports stay explicit.
 No current job,stage,lease,waiter,reservation or future grant. Subsequent actual
 model route/benchmark work requires fresh predecessor-bound scope and live gates.
+
+
+## 2026-11-07 — R864two diagnostic model profiles retired
+
+Frozen7b3735e25b8cb22feb01cb099e2004ce222a0f7382e50bc8c4c0918f616dc7d9
+admits11:05:11UTC,keeper1101976/start145066825 after fresh registry/KFD/model/
+SDK/resource/thermal/cache checks and2masked core preflights0. Twooriginal-Q2
+C1 8K/TG4 kernel+HIPAPI traces,review/driver0;no build,install,tuning or cache
+rewrite. Strong6e9b15d44a9ade0d3ea182a8532e0447cd3e8fd0a701d1951ec07902290ac4d3;
+releasedf43fa40228e366038262ccb1b14d60a0853d609af21273637857949768e8ef1
+at11:05:49UTC.55collected hashes and two empty owned/KFD scans verify,model
+metadata unchanged,registrytail matches release. Read-only saved CPU replay0
+is identical with no new model/profile request. Owner-waived FD/port policy
+stays explicit. No job,stage,FD,waiter,reservation or future grant remains.
+R865is local GPU-masked C17host repair only;future link/model admission needs a
+fresh plan and current predecessor.No benchmark scope is implicitly admitted.
+
+## 2026-11-07 — R866 retired; owner-requested R867 Mini admitted
+
+R866 masked HTTP-only relink plan541eb9982fa905872182ca9f9476f97dfe9d115e0b2d170146a278f81253b917
+passes2CTest/normal+sanitizers and independent review;629hashes collected.
+Strong64c78305f9cf8fe6fbdf91e7e2d3b770b515a588211795c540c80a6f0fc873cd;
+release042070424969a62d687ff3ef36b736b196ba1d157e6684c861d486e0894c87ca.
+Two external empty owned/KFD scans and model metadata/registry verification pass.
+No numerical compile,model forward,install,tuning,harness mutation or future grant.
+
+Fresh original Mini R867 plan5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3
+admitted11:29:31UTC after fresh boot/registry/KFD/model/resource/thermal gates;
+keeper1102428/start145214081,server1102433/start145214101. Both masked preflights0,
+originaldoctor0. All19tasks C1/oneattempt,thinkingOFF/embeddedMTPON,context256K,
+Yarn2/chunk2048/cacheautoON. Firsttask starts11:29:59UTC;no verdict at11:30:30.
+Standing owner-waived FDs/ports explicit;owned process/group/container strong
+closure,release and external verification remain automatic. CPU-only monitor
+4053995/start27477571 observes only this scope and collects after release.
+No concurrent optimization,waiter,reservation,foreign cleanup or future grant.
+
+## 2026-11-07 — R868 CPU-only preparation;R867 ownership preserved
+
+Local source/archive inspection and one imported-C17-owner test program pass
+15executions with GPU visibility masked,peakCPU51.375C. Local capsule/method
+controls pass;no .157stage/build/request/admission/waiter/reservation exists
+from R868. Its future scope must pin actual R867strong/release and fresh live
+gates. Current Mini remains the sole admitted .157window. Local monitor handle
+4053995 is missing;its exact disappearance and original IDs are preserved.
+Only observer is resumed as unified-exec session34593,source/plan bound to the
+same original keeper1102428/start145214081 and server1102433/start145214101.
+Their live identities and task1 are verified. No task/server restart or new
+GPU scope is inferred from the observer recovery;no future grant.

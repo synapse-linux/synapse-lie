@@ -1,0 +1,221 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Q8 hinted leaf: actual model route R864 and host symmetry repair R865
+
+## Actual model evidence and decision
+
+R864's two matched original-Q2 C1 8K profiles pass actual workload/review/driver,
+collection,external retirement and identical saved-trace CPU replay. The hinted
+GPU function really executes192times:144SSM input and48attention-QKV calls over
+four decode forwards. Module residency alone is no longer the evidence.
+The control executes192original selected-CU calls instead. Every other model
+kernel count and geometry matches after renaming only this target family.
+Original prefill work,physical token IDs,stored values and all other numerical
+modules remain unchanged;both four-ID output streams match.
+
+**No throughput benefit is claimed from these traces.** Profiling adds kernel
+and HIP API collection;this is not the requested unprofiled PP2048/TG128 curve.
+R861's small operator gains remain separate. Model quality is not assessed.
+
+Before the canonical comparison,source review identifies a host-path
+asymmetry in the original R863 screen:control returns through the original
+C17 automatic owner,but candidate bypasses it and calls the hinted enqueue.
+Although GPU arithmetic is matched,this also changes repeated owner/once/
+binding work and cold metadata queries. A whole-model delta from that screen
+would not isolate only the weight hints. No such throughput run has occurred.
+
+R865 moves the private comparison one level lower,to the **numerical enqueue**.
+Both arms now execute the exact selected C17 automatic owner,shape/phase gate,
+original once state and binding construction. Only the numerical target differs
+at its existing leaf. This repair has real normal/sanitizer CPU checks;it
+still needs a fresh actual model link and runtime check. R864's successful
+original evidence remains unchanged and is not attributed to the repaired code.
+Production defaults,MTP and the live server remain unchanged.
+
+## Frozen actual-model scope
+
+| Setting | Actual R864 value |
+| --- | --- |
+| Model/input | Original read-only Qwen3.8 Q2;identical8192physical IDs |
+| Client | R863same captured shared-core bench binary in both arms |
+| Protocol | `--suite corpus-walk-core`,C1,chunk2048,one8Kpoint,TG4 |
+| MTP / live cache / RAM cache | Off / off /0 |
+| Context/position | Capacity262273,Yarn2 |
+| Tracing | `rocprofv3 --kernel-trace --hip-trace --output-format csv` |
+| Single differing diagnostic | `LIE_DIAG_Q8_WEIGHT_CACHE_HINT=0/1` |
+| Host counts | Explicitly enabled for diagnostic evidence,not throughput |
+| Numerical build | None;exact qualified object reused |
+
+Masking both preflight runs verifies the actual core identity without a model
+request. The same original storage reader confirms direct source reuse,no
+new persistent encoded copy,and unchanged model/cache metadata. R864 does not
+patch a task,harness,sampling policy,original model or host setting.
+
+## Actual kernel,phase and graph/API witnesses
+
+| Witness | Control | Candidate |
+| --- | ---: | ---: |
+| Original CU GPU calls |192|0|
+| Hinted CU GPU calls |0|192|
+| M16384 / M13312 GPU calls |144 /48|144 /48|
+| Target Q8 calls in prefill/startup |0 /0|0 /0|
+| Target GPU calls before first graph launch |48|48|
+| Target GPU calls after first graph launch |144|144|
+| HIP begin/end capture |2 /2|2 /2|
+| HIP graph instantiate / graph launch |2 /6|2 /6|
+| Recorded native / hinted host submissions |96 /0|0 /96|
+| Failed host submissions |0|0|
+
+Both target shapes retain64-thread wave32 geometry,2560LDS and zero recorded
+scratch. The whole loaded native module matches retained selected CU image
+`d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c`;
+the actual hinted module matches
+`11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04`.
+The candidate GPU name is `mul_mat_vec_q8_k_weight_hint`,rather than merely a
+new name in the static plan. Both modules are resident in both arms.
+
+Actual physical Embed boundaries independently identify four2048-token
+prefill chunks and four ordinary decode forwards. The complete normalized
+startup,prefill and decode counts/grids match the retained selected8Ktrace,
+not just the two Q8 totals. The earlier indexer mark/scorer/fallback reader is
+reused unchanged for phase/invariant checks. Only the known Q8 function name
+is normalized for cross-arm comparison;raw CSV data stays intact.
+
+The GPU kernel trace and HIP API trace share retained timestamps. There are
+48target calls before the first graph-launch start and144after it in each arm.
+This witnesses actual eager execution and Q8 execution after actual capture/
+replay APIs. It does **not** dump every whole-model graph node or prove exact
+per-node argument membership. `exact_graph_node_membership_verified=false`
+remains explicit. The complete operator's graph/argument checks already pass
+in R861;those are a different scope.
+
+96host submissions are not192GPUexecutions:recorded eager/capture bodies and
+replayed device graphs are different counters. The report does not multiply
+host counts into replay counts. All profiled per-kernel duration differences
+and kernel/union/overlap/gap/span arithmetic close with zero residual;their
+values remain diagnostic,not a speed or bottleneck-cause conclusion.
+
+## Reader preparation and preserved local failures
+
+A real saved selected8Ktrace is reconciled before admission. Explicit CPU-only
+fixtures test renamed target names,API framing,loaded-image bytes and the
+whole-case reader;they do not prove device execution. Missing/wrong target,
+geometry,LDS,scratch,empty/duplicate trace,missing graph API,incorrect loaded
+bytes,scope/frame/archive/identity and child-status controls are refused.
+The actual model run subsequently supplies the real CSV/images/counters.
+
+Three local preparation failures are retained:the preflight source identity
+was unchanged rather than changed;copied old runner-source fingerprints were
+incorrectly included in the draft's immutable scope map;and a toy loaded-image
+receipt used sorted map order instead of parent/candidate order. These are
+repaired before freeze with no remote stage/admission/model work. The final
+scope has19exactly unchanged ownership helpers;the main flow differs only in
+the plan-bound preflight selector name. Failure exit7 from a CPU dummy profiler
+is preserved through the real worker. No successful inference is repeated to
+repair a local toy or checker.
+
+## Host-path asymmetry and actual R865 repair
+
+The original outer wrapper looked like:
+
+```
+common existing caller -> private outer wrapper
+  OFF -> real automatic owner -> native numerical enqueue
+  ON  -> hinted numerical enqueue
+```
+
+Besides different init queries,the candidate omitted the automatic owner's
+repeated C17 validation/once/binding work. This is source-backed execution
+structure,not a measured explanation for any model gain or regression.
+
+The repaired private composition is:
+
+```
+common existing caller -> unchanged real automatic owner
+  -> native module once/binding -> private numerical-leaf wrapper
+       OFF -> native numerical enqueue
+       ON  -> hinted numerical enqueue
+```
+
+The shared source is byte-identical to the retained compiled R757 owner.
+Unsupported/MTP/prefill paths retain their existing actual caller exclusions
+and fallback;the leaf wrapper does not invent an AR flag from rows1.
+It constructs no duplicate binding and performs no extra automatic-owner query.
+Both arms prepare the native and hinted modules along the same owner path.
+Numerical objects and arithmetic remain unchanged.
+
+R865 compiles the **real** `src/models/qwen_q8_cu_submit.c` into both host tests;
+it is no longer a replacement automatic-owner mock. GNU linker wrapping is at
+`lie_hip_qwen_q8_cu_mode_enqueue`,the same seam required by the next model link.
+Two actual C17 programs and30normal/ASan/UBSan/LeakSanitizer executions pass.
+Each covers both shapes,256submissions/eight threads,13native unsupported
+fallbacks,two invalid spans,one-time parent/hint preparation,sticky errors and
+no error-triggered second launch. Only numerical/device leaves are mocked.
+Both arms exercise the original parent initialization,including its errors.
+No CMake/CTest,HIP build or model forward is claimed for this local repair.
+
+The next actual build must include `src/models/qwen_q8_cu_submit.c` and its
+existing private header in test-source export,use the new leaf wrap symbol,
+and expect10C17+2host-onlyHIP units/31CTests. The old frozen R863recipe must not
+be silently reused. Original numerical object SHA256 remains
+`7214452cbef82fec231d9815e816ff773e792688431cab3fd0ee7190c8a367a8`.
+Current frontend/HTTP fixes still need preservation before product promotion.
+
+## Actual release and remaining gates
+
+R864planSHA256`7b3735e25b8cb22feb01cb099e2004ce222a0f7382e50bc8c4c0918f616dc7d9`
+admits11:05:11UTC,keeper1101976/start145066825,and releases11:05:49UTC.
+Strong closureSHA256`6e9b15d44a9ade0d3ea182a8532e0447cd3e8fd0a701d1951ec07902290ac4d3`;
+releaseSHA256`df43fa40228e366038262ccb1b14d60a0853d609af21273637857949768e8ef1`.
+All55collected artifact hashes and two external owned PID/start/group/KFD
+scans verify;model/cache metadata is unchanged and registrytail matches release.
+Saved-trace CPU replay exits0 and is identical to frozen review,with no new
+profile or model request. PeakGPU71C/CPU91.75C stays within the frozen bounds.
+Owner-waived FD/port policy remains explicit;no future grant or current scope.
+
+The existing R861/R863 checklist now records the original model GPU connection
+as demonstrated. Its remaining work is still concrete:
+
+- fresh actual model link of the symmetric R865leaf seam and its target tests;
+- runtime witness of that repaired composition;
+- canonical unprofiled original-Q2 PP2048/TG128/chunk2048,C1,cache-off,
+  fixed-input warmup/ABBA context curve through256K,with all samples retained;
+- automatic qualified phase/context delivery with current frontend fixes intact.
+
+No throughput/default/quality gate is closed by the two diagnostic profiles.
+Evidence: `evidence/q2-ar-prefill-recovery-20261019/r864-q8-weight-hint-model-route/`
+and `r865-q8-weight-hint-symmetric-owner/`. Raw CSV/module/input payloads remain
+outside Git;`route-result.json`,original review,55hash strong receipt and saved
+CPU replay bind the actual result. New source/tests are first-party MIT;
+unchanged numerical Gufo/MIT provenance remains preserved.
+
+## R868 local preparation while the new Mini runs
+
+The repaired composition is now exported as a fresh528-file capsule, with the
+actual R790 metadata-corrected model as the matched parent. Its numerical
+images are the same39 selected images. All105link-input pins include R866's
+already-qualified HTTP response object: the next server keeps the committed
+context-length classification fix without compiling another numerical unit.
+Bench, server and captured clients retain the same model/numerical archives.
+
+The exact `qwen_q8_cu_submit.c.o` member is extracted from the actual R790
+model archive and matches the retained R757 member byte for byte. GNU symbol
+inspection finds its undefined numerical-leaf reference. One local C17 test
+program links that **actual object**, with only numerical leaves mocked;
+15selector/error/concurrency executions pass. This supplements the earlier
+30normal/sanitized source-owner executions. Local peakCPU51.375C. A first intake
+assumes the owner belongs to the core archive and exits1; the retained error
+is corrected by inspecting the actual model archive. It is not a model failure.
+
+48method-refusal controls and exact preservation of18owned lifecycle helpers
+pass. The capsule includes the real C17 owner and its private header, expects
+10C17/2host-onlyHIP units and31actual CTests, and wraps only
+`lie_hip_qwen_q8_cu_mode_enqueue`. Its prepared build/review drivers replace
+the old asymmetric recipe. No actual CMake/CTest, HIP link, numerical launch,
+model benchmark, default change or new .157 admission occurs in this step.
+The current Mini R867 remains the sole active scope. R868 has no frozen
+admission plan and must pin its actual release before any remote build.
+
+Evidence: `evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetric-build/`.
+The large raw R864review/reference census remain local and are SHA-bound by
+the frozen scope/strong receipt; the tracked result projection is not a copy
+of every per-kernel record. No throughput claim is inferred from host tests.

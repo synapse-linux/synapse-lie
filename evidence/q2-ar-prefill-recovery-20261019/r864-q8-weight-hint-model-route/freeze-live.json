@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "tail": {
+    "at": "2026-11-07T10:44:49.696865+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-weight-hint-model-build-20261107-r863",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/release.json",
+    "receipt_sha256": "cc5951a72e59775cf4c9c4f0c47ff846f6ae04eaaabc928aa35f6e2caffa4537",
+    "strong_closure_sha256": "12bffdc080ea250aea0120a48513c8fdba834ccdec5da874c15a32ffe3fe5eb6"
+  },
+  "registry_sha256": "5aeb9fe44c1f974f143ba6b94894b96488418bfd55fc9f272e87bba2b2724b2d",
+  "sensors": [
+    {
+      "device": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon2/temp1_input",
+      "value_mc": 37000,
+      "limit_mc": null
+    },
+    {
+      "device": "k10temp",
+      "path": "/sys/class/hwmon/hwmon3/temp1_input",
+      "value_mc": 42500,
+      "limit_mc": 100000
+    }
+  ],
+  "cache_inventory": {},
+  "GPU_started": false,
+  "remote_stage": false
+}

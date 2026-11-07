@@ -154,8 +154,11 @@ below CPU100C.
   semantic ordinary-AR entry;preserve native unsupported/prefill/MTP paths(R862).
 - [x] Actually link matched bench/server/captured clients to the exact object,
   preserve all39 selected images and pass31CTest cases(R863).
-- [ ] Verify actual model eager/captured selection and native fallbacks on GPU;
-  residency alone is insufficient.[R863 link and precise remaining scope](Q8-WEIGHT-HINT-MODEL-LINK-R863.md).
+- [x] Prove actual model hinted GPU execution and native prefill/invariant
+  dispatches in R864:192target calls,real eager/graph API evidence and exact images.
+- [ ] Complete the symmetric C17numerical-leaf seam before benchmarking:R865
+  source/30host tests pass;fresh target link and runtime witness remain.
+  [Actual route and host-path correction](Q8-WEIGHT-HINT-MODEL-ROUTE-R864.md).
 - [ ] Run the canonical fixed-prompt PP2048/TG128/chunk2048,C1,cache-off comparison,
   including the supported context sweep, before making the qualified shape
   selection automatic. Keep gains only in the measured phase/context envelope.

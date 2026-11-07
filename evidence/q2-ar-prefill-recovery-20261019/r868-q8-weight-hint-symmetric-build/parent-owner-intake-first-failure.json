@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "CPU_only": true,
+  "wrong_assumed_archive": "libgufo_core.a",
+  "reason": "No qwen_q8_cu_submit.c.o member in that archive; inspect real linked archive rather than assuming location",
+  "GPU_used": false
+}
