@@ -230,3 +230,33 @@ keeper/server and original task/agent/sampling configuration. The Q8controller
 still waits for complete collection;no new GPU/model/build scope is admitted.
 Evidence: `interim-tasks01-09-projection.json`,bound to the original observer's
 saved status and reader hashes. Full final inventory verification is pending.
+
+
+## Regex native verifier failure and previous-run comparison
+
+The finished regex receipt binds reward0/no exception to its original hash.
+Its native verifier output has four AssertionError mentions and a final one-test
+failure summary. The public failed node is
+`test_outputs.py::test_regex_matches_dates`. No inspected file-not-found,
+syntax,permission,test-collection,JSON-decode or missing-command marker occurs.
+These are bounded markers,not proof that every infrastructure condition is
+absent. The detailed assertion/coverage cause remains open;no generated regex,
+command,response or raw verifier log is transferred.
+
+The first metadata reader recognizes bare/absolute test paths but misses the
+relative pytest path. Its original result is preserved;four positive path
+fixtures and one negative fixture qualify the corrected reader. Rereading
+identical saved stdout/receipt hashes finds the public node. This changes
+only the analysis reader,never Harbor,its verifier or native verdict.
+
+Previous completed R848regex is PASS(480.572098s) versus current FAIL(518.484290s).
+Headless changes from previous FAIL(219.335046s) to current PASS(244.945441s).
+The first task is BadRequestError in both,7411.030700s versus3770.375963s.
+Shorter failure wall time is not a throughput gain. Original benchmark files,
+Harbor source pins,model metadata and argument/evaluation comparisons are
+retained in `partial-outcome-comparison.json`. These are single free-generation
+trials,not a fixed-activation replay or causal quality/performance estimate.
+
+Evidence: `regex-verifier-metadata-20261107T134107187175Z.json`,
+`regex-reader-controls.json`,`regex-verifier-metadata-reader.py`,and
+`regex-verifier-metadata-corrected-20261107T134309508731Z.json`.

@@ -1,0 +1,68 @@
+{
+  "schema": "lie.original-Mini-partial-outcome-comparison.v1",
+  "source_sha256": {
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/task-summary.json": "746c8e613d241dc8e630f450e1e2f628af02ecea0a6bd2bebaa1f9c4f21e4897",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/interim-tasks01-09-projection.json": "ffb4f2959a9f0f222b953c7cdad0e5b4bda38e8362be99db4e8e78cd80931bac",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/window-plan.json": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/window-plan.json": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3"
+  },
+  "previous_plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "current_plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "unchanged_setting_groups": {
+    "server_arguments": true,
+    "evaluation": false,
+    "model_assets": true,
+    "harbor_original_sources": true,
+    "inference_profile": true,
+    "original_benchmark_file_hashes": true
+  },
+  "old_server_sha256": "579ae5798f02a491f547413c344beb3e40c8a8529cc4d3ecbe8ff32f63605c0b",
+  "new_server_sha256": "42263a12997be5119f20f0972fcb9d518582f19d1d05bdc3c1b3d92c677b26a6",
+  "outcomes": [
+    {
+      "task": "break-filter-js-from-html",
+      "previous": {
+        "passed": false,
+        "exception_type": "BadRequestError",
+        "wall_seconds": 7411.0307
+      },
+      "current": {
+        "passed": false,
+        "exception_type": "BadRequestError",
+        "wall_seconds": 3770.375963
+      }
+    },
+    {
+      "task": "regex-log",
+      "previous": {
+        "passed": true,
+        "exception_type": null,
+        "wall_seconds": 480.572098
+      },
+      "current": {
+        "passed": false,
+        "exception_type": null,
+        "wall_seconds": 518.48429
+      }
+    },
+    {
+      "task": "headless-terminal",
+      "previous": {
+        "passed": false,
+        "exception_type": null,
+        "wall_seconds": 219.335046
+      },
+      "current": {
+        "passed": true,
+        "exception_type": null,
+        "wall_seconds": 244.945441
+      }
+    }
+  ],
+  "complete_current_suite": false,
+  "isolated_quality_or_performance_causality_claimed": false,
+  "scope": "Single original free-generation trials; changed outcomes are not a causal speed/quality comparison or fixed activation replay.",
+  "new_model_request": false,
+  "raw_interaction_transferred": false,
+  "future_grant": false
+}

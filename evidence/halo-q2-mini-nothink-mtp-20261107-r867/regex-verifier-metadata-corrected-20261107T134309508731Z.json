@@ -1,0 +1,58 @@
+{
+  "actual_exit_code": 0,
+  "reader_source_sha256": "922ae28181d7c8cd1ae662f5cac66b98409ce730db077a9763984d8810d893f8",
+  "stderr": "",
+  "format_controls_passed": true,
+  "observed": {
+    "observed_at": "2026-11-07T13:43:09.500992+00:00",
+    "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+    "task": "regex-log",
+    "reward": 0,
+    "exception_type": null,
+    "actual_runner_exit_code": 0,
+    "original_receipt_sha256": "b5d6e1be458f72a0435bcee14c17175335c6ec373393a8ed7df5a4f02af785dd",
+    "verifier_files": {
+      "test-stdout.txt": {
+        "bytes": 14501,
+        "sha256": "fa8ad56c2ac1e3e851afdf2fdb5eb7505b10f18bdb2269688ed9a778c8bcd349",
+        "marker_mentions": {
+          "assertionerror": 4,
+          "filenotfounderror": 0,
+          "syntaxerror": 0,
+          "permissionerror": 0,
+          "no tests ran": 0,
+          "collection error": 0,
+          "jsondecodeerror": 0,
+          "command not found": 0
+        },
+        "public_pytest_node_names": [
+          "test_outputs.py::test_regex_matches_dates"
+        ],
+        "last_summary_count_mentions": {
+          "failed": 1
+        }
+      },
+      "reward.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "marker_mentions": {
+          "assertionerror": 0,
+          "filenotfounderror": 0,
+          "syntaxerror": 0,
+          "permissionerror": 0,
+          "no tests ran": 0,
+          "collection error": 0,
+          "jsondecodeerror": 0,
+          "command not found": 0
+        },
+        "public_pytest_node_names": [],
+        "last_summary_count_mentions": {}
+      }
+    },
+    "read_only": true,
+    "new_model_request": false,
+    "raw_log_transferred": false,
+    "raw_response_transferred": false,
+    "raw_command_transferred": false
+  }
+}

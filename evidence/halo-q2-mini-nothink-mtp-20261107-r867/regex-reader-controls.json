@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "positive_node_fixtures": 4,
+  "negative_node_fixtures": 1,
+  "original_reader_relative_path_fixture_missed": true,
+  "original_native_verdict_unchanged": true,
+  "source_sha256": "922ae28181d7c8cd1ae662f5cac66b98409ce730db077a9763984d8810d893f8",
+  "new_model_request": false,
+  "raw_interaction_transferred": false
+}

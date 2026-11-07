@@ -40177,3 +40177,16 @@ external and fresh live predecessor bindings are still required,then actual
 runtime route before the unprofiled canonical curve. Local intake0,peakCPU
 81.375C,zero network/stage/model/GPU calls;no new run/reservation/default claim.
 The original Mini and source-pinned post-release controller remain untouched.
+
+
+## 2026-11-07 — R867 regex verifier node identified;no harness patch
+
+Closed regex native receipt is reward0/no exception. Metadata-only reader
+finds test_outputs.py::test_regex_matches_dates,one-test failure summary and
+AssertionError markers. First diagnostic reader misses relative paths;its
+result preserved. Four positive/one negative source fixtures qualify corrected
+reader,reread of identical receipt/stdout hashes0. Raw verifier/response/command
+payload is not exported. Only our analysis reader changes;benchmark untouched.
+Single-trial prior/current outcomes are mixed:regexPASS->FAIL,headlessFAIL->PASS,
+firsttaskBadRequestError in both. Native wall times and unchanged-setting checks
+are source-bound locally;no causal speed/quality or current full-suite claim.
