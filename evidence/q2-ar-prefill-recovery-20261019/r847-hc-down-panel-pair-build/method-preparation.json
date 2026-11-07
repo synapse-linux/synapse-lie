@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "remote_contact": false,
+  "lifecycle_helpers_exact": 18,
+  "source_package_sha256": "033cad04e862a38d8ef8626f940c428d1c88b747e301d92570f91aa8c5448904",
+  "intended_HIP_translation_units": 1,
+  "intended_actual_CPU_CTests": 6,
+  "frozen_runtime_plan": false,
+  "GPU_used": false,
+  "future_grant": false
+}

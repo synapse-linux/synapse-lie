@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_sha256": "2282c2323ad6c116675ee0a2e164f72fcffd4051aba98e7ed10e1b9cce46370d",
+  "analysis_sha256": "c7dce8b07421e29b4ff9ddbe96485833ecfb6685760659d913c1ab49c036e91b",
+  "commands_sha256": "18c9c8665cd075e764faf77c7045261eee6cfa5de624edab8c5cc74bbbe6d2e5",
+  "full_function_replay": 71,
+  "metadata_and_descriptor_replay": 71,
+  "failed_attempts_retained": [
+    {
+      "attempt": "attempt1",
+      "actual_exit_code": 1
+    },
+    {
+      "attempt": "attempt2",
+      "actual_exit_code": 1
+    }
+  ],
+  "successful_attempt_exit": 0,
+  "input_files_rehashed": 63,
+  "output_csv_sha256": "a83b7bfb9b7b8490a8b9515c14d7503eae10dd1c7bdfed74528c87833a9b999a",
+  "reached_depth": {
+    "reached_operator_bases": 65,
+    "reached_compiled_variants": 71,
+    "variants_per_operator_median": 1,
+    "operators_with_one_reached_variant": 61,
+    "largest_reached_operator_variant_count": 4,
+    "explicit_arguments_median": 8,
+    "explicit_arguments_max": 16,
+    "kernarg_bytes_median": 288,
+    "kernarg_bytes_p90": 336,
+    "kernarg_bytes_max": 416,
+    "kernels_with_static_LDS": 38,
+    "kernels_with_nonzero_scratch": 0,
+    "wave_size_histogram": {
+      "32": 70,
+      "64": 1
+    },
+    "metadata_max_workgroup_histogram": {
+      "1024": 43,
+      "512": 4,
+      "256": 20,
+      "32": 3,
+      "64": 1
+    },
+    "scope": "Only reached own compiled entries in two saved OFF profiles; not all compiled variants or physical occupancy"
+  },
+  "coverage": {
+    "prefill": {
+      "total_ns": 190688087837,
+      "covered_ns": 190625656861,
+      "unresolved_ns": 62430976,
+      "covered_duration_percent": 99.96726015940054,
+      "all_reached_names_bound": false
+    },
+    "AR4": {
+      "total_ns": 136496668,
+      "covered_ns": 136410670,
+      "unresolved_ns": 85998,
+      "covered_duration_percent": 99.93699626426046,
+      "all_reached_names_bound": false
+    }
+  },
+  "unresolved": [
+    {
+      "kernel": "__amd_rocclr_copyBuffer",
+      "family": "runtime buffer operations",
+      "reason": "Missing or ambiguous compiled identity: __amd_rocclr_copyBuffer",
+      "compiled_matches": 0,
+      "PP_profile_ns": 29151949,
+      "AR4_profile_ns": 85998,
+      "PP_calls": 12544,
+      "AR4_calls": 13
+    },
+    {
+      "kernel": "__amd_rocclr_fillBufferAligned",
+      "family": "runtime buffer operations",
+      "reason": "Missing or ambiguous compiled identity: __amd_rocclr_fillBufferAligned",
+      "compiled_matches": 0,
+      "PP_profile_ns": 33279027,
+      "AR4_profile_ns": 0,
+      "PP_calls": 18432,
+      "AR4_calls": 0
+    }
+  ],
+  "nine_deliberate_extraction_faults_rejected": true,
+  "loaded_module_identity_not_inferred_for_unrecorded_entries": true,
+  "physical_bandwidth_or_occupancy_claimed": false,
+  "performance_gain_claimed": false,
+  "GPU_started": false,
+  "Mini_restarted": false,
+  "future_grant": false
+}

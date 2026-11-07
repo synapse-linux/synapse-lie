@@ -1320,3 +1320,38 @@ Paired-feature HC-down now has a concrete native-body composition,real borrowed4
 ## R846 — exact HC machine audit and masked-build source ready
 
 Actual native complete3652B/598packet function verifies;metadata/explicit high-water138VGPR differs from descriptor-reserved248,with no occupancy claim. Original144-reservation CPUexpectation fails1 and is retained;corrected55audit negatives and99compile/CTest/replay contract negatives pass. One-HIP/17total-unit build driver,six declared target CTests and552member/801971Bsource capsule are prepared and fully hashed,not executed remotely. Native numerical/model defaults unchanged. R843 same keeper is live with both warmups/control-a/candidate-a exit0;no restart/new remote scope/future grant. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-BUILD-PREPARATION-R846.md`.
+
+## R843 — canonical unprofiled indexer curve completed
+
+Six full walks complete: 256 warmup frontiers and 512 measured ABBA frontiers.
+All 128 contexts, all 768 samples and both paired PP deltas are retained.
+The eligible256K prefill point does not improve in both paired comparisons. AR and other context cells are unchanged-path guards.
+Local saved-walk replay, all 109 collected hashes and two external
+retirement scans pass. Normal R757 remains selected pending the context-specific
+admission decision; MTP optimization remains paused. Report: docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL256K-R843.md.
+
+
+## 2026-11-07 — R843 decision and R849 complete reached-kernel audit
+
+R843's sole changed256K cell has PPmean+0.0087468%, adjacent pairs+0.0969962%/-0.0793978%.
+Retain the positive mean and R838 complete-operator positive, but keep the word
+route private; no reproducible normal-model gain or fitted context cutoff is
+claimed. Other-context PP and all ordinary AR entries are unchanged-path guards.
+All768 samples and128 context rows remain;109hashes, exact saved replay and
+external retirement passed. Normal R757 stays selected; no minimum gain floor.
+Separate decision: `evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/decision.json`.
+
+R849 CPU-only audit binds71 reached own functions across40 compiled images,
+covering99.96726% PP and99.93700% AR4 saved device duration. Full function bytes,
+metadata/descriptor and geometry replay pass; two missing runtime buffer kernels
+remain explicitly unbound. Catalog1253entries/1058unique names; actual traces
+reach73 names. No compiler-declared scratch/spills among71 own entries;70wave32
+and one actualwave64. Explicit argument count median8, full kernarg median288
+includes hidden ABI fields. Dominant ordinary AR Q8 CU entry is already24B/3pointers,
+8.710ms per saved forward. No new throughput, bandwidth or occupancy result.
+First two analyzer failures retained; corrected full replay and9negatives pass.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/REACHED-KERNEL-DEPTH-R849.md`.
+
+R848 original no-thinking/MTP Mini remains the sole admitted .157 scope, unchanged.
+R847 masked build never staged/admitted and needs fresh predecessor-bound scope
+after Mini closure. No new GPU work, optimization default, cleanup or future grant.

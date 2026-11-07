@@ -1,0 +1,31 @@
+{
+  "prefill": {
+    "actual_calls": 213756,
+    "observed_threads_call_histogram": {
+      "256": 177916,
+      "512": 24960,
+      "32": 4736,
+      "1024": 6144
+    },
+    "dominant_observed_threads": 256
+  },
+  "AR4": {
+    "actual_calls": 5901,
+    "observed_threads_call_histogram": {
+      "512": 401,
+      "256": 3952,
+      "32": 684,
+      "64": 384,
+      "128": 480
+    },
+    "dominant_observed_threads": 256
+  },
+  "compiled_catalog": {
+    "images": 40,
+    "metadata_entries": 1253,
+    "unique_demangled_names": 1058,
+    "reached_own_entries": 71,
+    "reached_runtime_names_without_local_images": 2,
+    "unreached_compiled_entries_are_not_proven_model_eligible": true
+  }
+}

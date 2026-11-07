@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "actual_exit_code": 0,
+  "stages": [
+    {
+      "stage": "actual-window",
+      "actual_child_exit_code": 0,
+      "timeout": false,
+      "error": null,
+      "elapsed_s": 5206.8981149989995,
+      "identity": {
+        "pid": 3513561,
+        "start_ticks": 23805808
+      },
+      "heartbeats": 261,
+      "future_grant": false
+    },
+    {
+      "stage": "completion-collection",
+      "actual_child_exit_code": 0,
+      "timeout": false,
+      "error": null,
+      "elapsed_s": 5.402733219001675,
+      "identity": {
+        "pid": 3571612,
+        "start_ticks": 24326498
+      },
+      "heartbeats": 1,
+      "future_grant": false
+    },
+    {
+      "stage": "completion-publication",
+      "actual_child_exit_code": 0,
+      "timeout": false,
+      "error": null,
+      "elapsed_s": 9.404379009996774,
+      "identity": {
+        "pid": 3571638,
+        "start_ticks": 24327039
+      },
+      "heartbeats": 1,
+      "future_grant": false
+    }
+  ],
+  "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+  "source_sha256": "f00aa77affa169bd3d7979654e3a97634ca112fbff78a3d7e33378a3a32138c8",
+  "no_retry": true,
+  "future_grant": false
+}

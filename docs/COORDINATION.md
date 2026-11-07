@@ -18496,3 +18496,74 @@ controller scenarios preserve original child failures and stop later stages.
 ## R843 — canonical unprofiled comparison admitted, results pending
 
 Plan `a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711` admitted at `2026-11-07T01:18:24.012948+00:00`, supervisor 724666/start141546978. Both masked preflights pass. Six full walks comprise two process warmups and four ABBA measures, all128 contexts, PP2048/chunk2048/TG128, same binary/physical IDs/cache/reset policy, noMTP/profiler. The same keeper is verified live; first warmup active, no release or measured comparison yet. CPU method85negatives and four actual completion-controller cases pass. Automatic successful completion collection/replay is armed; no retry, normal promotion or future grant. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL256K-PREPARATION-R843.md`.
+
+## R843 FINE — canonical model curve independently retired
+
+All six model walks, two masked preflights and independent review exit0.
+Strong `202c77d74acec181caafdb163a25ba4ebb7adc84169ea9be5371379df8ca520e`; release `270d5bd7966e34016ee7a9aadcbbc4f57ad4c0a9a4c046c4bd1c421e14c0a3a0`
+at `2026-11-07T02:45:06.447812+00:00`. Two external scans find owned PID/start/groups
+absent and KFD empty; model-stat, boot and registry match. Owner-waived leases
+and ports remain empty; no owned job, waiter, reservation or future grant.
+
+
+## 2026-11-07 — R848 original Mini no-thinking + embedded MTP frozen
+
+Fresh direct owner request, label `halo-q2-mini-nothink-mtp-20261107-r848`,
+plan SHA256 `2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5`. R843 strong
+`202c77d74acec181caafdb163a25ba4ebb7adc84169ea9be5371379df8ca520e` and release
+`270d5bd7966e34016ee7a9aadcbbc4f57ad4c0a9a4c046c4bd1c421e14c0a3a0`
+verify with current registry, boot, empty KFD, retired groups, model metadata,
+resources and thermal checks. Original Mini/Harbor source hashes match.
+Runtime repeats live gates before stage/admission. Standing owner-waived
+leases=[]/ports=[] remain; no acquired-lock claim or future grant.
+
+One original Core-19 suite, C1, one attempt/task, thinking OFF and embedded MTP
+ON, context262144/Yarn2, chunk2048, auto RAM KV/live cache, output cap16384.
+Reuse qualified R790 server `579ae5798f02a491f547413c344beb3e40c8a8529cc4d3ecbe8ff32f63605c0b`,
+with all39 selected R757 numerical GPU images unchanged. No new build or private
+optimization; R847 frozen build remains unstarted/deferred and will need fresh
+predecessor checks after this Mini. Original Harbor tasks, prompts, verifiers,
+sampling and timeouts remain unchanged; prior R792 results remain preserved.
+Actual no-thinking/MTP/cache-reuse application guard precedes the19 original
+tasks. CPU100C, original10800s agent timeout, whole218700s; bounded owned
+process/group/container retirement, strong/release and independent external
+verification are mandatory. Scope/results under `evidence/halo-q2-mini-nothink-mtp-20261107-r848/`.
+
+
+## R848 START — original Mini active, no-thinking/MTP verified
+
+Plan `2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5`
+admitted02:53:30UTC, keeper725898/start142118029; masked preflights0/0.
+Original doctor exits0; actual application guard verifies MTP drafts,
+reasoning counter0 and22855cached tokens. First original task
+`break-filter-js-from-html` runs from02:53:58UTC.19task results remain pending.
+Local completion monitor session3163 pins the exact keeper/plan and collects
+only after strong/release/external retirement; no model/task restart.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+No optimization window overlaps; no future grant.
+
+
+## 2026-11-07 — R843 decision and R849 complete reached-kernel audit
+
+R843's sole changed256K cell has PPmean+0.0087468%, adjacent pairs+0.0969962%/-0.0793978%.
+Retain the positive mean and R838 complete-operator positive, but keep the word
+route private; no reproducible normal-model gain or fitted context cutoff is
+claimed. Other-context PP and all ordinary AR entries are unchanged-path guards.
+All768 samples and128 context rows remain;109hashes, exact saved replay and
+external retirement passed. Normal R757 stays selected; no minimum gain floor.
+Separate decision: `evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/decision.json`.
+
+R849 CPU-only audit binds71 reached own functions across40 compiled images,
+covering99.96726% PP and99.93700% AR4 saved device duration. Full function bytes,
+metadata/descriptor and geometry replay pass; two missing runtime buffer kernels
+remain explicitly unbound. Catalog1253entries/1058unique names; actual traces
+reach73 names. No compiler-declared scratch/spills among71 own entries;70wave32
+and one actualwave64. Explicit argument count median8, full kernarg median288
+includes hidden ABI fields. Dominant ordinary AR Q8 CU entry is already24B/3pointers,
+8.710ms per saved forward. No new throughput, bandwidth or occupancy result.
+First two analyzer failures retained; corrected full replay and9negatives pass.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/REACHED-KERNEL-DEPTH-R849.md`.
+
+R848 original no-thinking/MTP Mini remains the sole admitted .157 scope, unchanged.
+R847 masked build never staged/admitted and needs fresh predecessor-bound scope
+after Mini closure. No new GPU work, optimization default, cleanup or future grant.

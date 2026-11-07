@@ -1,0 +1,10 @@
+{
+  "schema": "synapse-lie.selected-terminal-mini-launch.v1",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "runner_source_sha256": "37769e63e386d6a85d4474611568c88e07bb88d82a84433123cf2141f856beac",
+  "actual_exit_code": 0,
+  "stdout_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r848/halo-q2-mini-nothink-mtp-20261107-r848-stdout.jsonl",
+  "stderr": "",
+  "transfer_error": null,
+  "future_grant": false
+}
