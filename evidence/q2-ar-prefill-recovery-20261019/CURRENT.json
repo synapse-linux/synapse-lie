@@ -3518,7 +3518,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Use the exact R840 linked shared four-query/word clients and complete image identities for fresh predecessor-bound original-model route diagnostics;prove the last512-query 256K word dispatch and native short-context fallback before the matched PP2048/chunk2048/TG128 warmup/ABBA corpus walk through256K. No model PP/TG gain has been measured;R757 remains normal,MTP optimization paused.",
+  "next_action": "Freeze a new predecessor-bound model-route GPU diagnostic scope from the R841 qualified oracle and exact R840 client:paired8K/TG4 and256K/TG1 traces,complete changed/fallback image capture,physical prefix and exact last512-query word dispatch;then the separate matched unprofiled PP2048/TG128 corpus-walk curve through256K. R840 is closed,normalR757 unchanged,MTP optimization paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -43943,5 +43943,137 @@
     "future_grant": false,
     "GPU_used": true,
     "normal_artifact_promoted": false
+  },
+  "r841": {
+    "state": "CPU_MODEL_ROUTE_ORACLE_QUALIFIED_GPU_SCOPE_NOT_FROZEN",
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "actual_saved_trace_rows": [
+      14291,
+      217067
+    ],
+    "negative_controls": 25,
+    "actual_new_word_launch_verified": false,
+    "normal_selected": "R757",
+    "MTP_optimization_paused": true,
+    "source_sha256": {
+      "tools/qualification/indexer-word-model-trace.py": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5",
+      "tools/qualification/test-indexer-word-model-trace.py": "686a6f882dcb836d0cf7f1c568da158e97bb3b7630ca47beb50dd665c264d269"
+    },
+    "observed_local_CPU_peak_c": 72.125,
+    "model_binary": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/captured/synapse-lie-bench-captured",
+      "sha256": "2192f706fca1b8b5f86bec4de1008af3454cefb7b26638287d651173298a1c45"
+    },
+    "predecessor": {
+      "label": "lie-indexer-word-model-build-20261107-r840",
+      "strong_sha256": "d74199aeada28f7456955e02520450b0b7e477bebb1122f99d7ebde0fd994758",
+      "release_sha256": "32db5b2a443173e35b3cf95916a032ffe51f8ced5e18e3630a83465dc471960a"
+    },
+    "diagnostic_case_design": [
+      {
+        "name": "profile-control-8192",
+        "candidate": false,
+        "start": 8192,
+        "maximum": 8192,
+        "tg": 4,
+        "profiled": true,
+        "performance_assessed": false,
+        "loaded_roles": {
+          "parent": "native",
+          "candidate": "scorer"
+        }
+      },
+      {
+        "name": "profile-candidate-8192",
+        "candidate": true,
+        "start": 8192,
+        "maximum": 8192,
+        "tg": 4,
+        "profiled": true,
+        "performance_assessed": false,
+        "loaded_roles": {
+          "parent": "native",
+          "candidate": "scorer"
+        }
+      },
+      {
+        "name": "profile-control-262144",
+        "candidate": false,
+        "start": 262144,
+        "maximum": 262144,
+        "tg": 1,
+        "profiled": true,
+        "performance_assessed": false,
+        "loaded_roles": {
+          "parent": "native",
+          "candidate": "scorer"
+        }
+      },
+      {
+        "name": "profile-candidate-262144",
+        "candidate": true,
+        "start": 262144,
+        "maximum": 262144,
+        "tg": 1,
+        "profiled": true,
+        "performance_assessed": false,
+        "loaded_roles": {
+          "parent": "scorer",
+          "candidate": "word"
+        }
+      }
+    ],
+    "expected_images": {
+      "native": {
+        "path": "build/q2-indexer-query-reuse8-r514/expected-parent.hsaco",
+        "sha256": "19325b76c206ec577a33f5c100a8c581b86f10d9fc67448b1464f3e3f8ec03c8"
+      },
+      "scorer": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/build/compiled-scorer-images/co00.hsaco",
+        "sha256": "38976cf3922f7ff773f9a4ecbe8f9e7aed190bf16ad031ca9cfaa5f1942b9d14"
+      },
+      "word": {
+        "path": "evidence/q2-ar-prefill-recovery-20261019/r840-indexer-word-model-build/lie-indexer-word-model-build-20261107-r840/workspace/inputs/expected-word.hsaco",
+        "sha256": "a9bcc85901d4b2d5e25a9665f6051fccb4dc1c879397e5e41cb04b7dbeb836c3"
+      }
+    },
+    "tokens": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r317-original-aa8k/tokens.json",
+      "sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+      "count": 262144
+    },
+    "canonical_cli": {
+      "suite": "corpus-walk-core",
+      "ctx_alloc": 262273,
+      "prefill_chunk": 2048,
+      "step_incr": 2048,
+      "users": 1,
+      "cache_ram_mb": 0,
+      "live_session_cache": "off",
+      "restore": "auto",
+      "rope_scaling": "yarn2",
+      "ignore_eos": true,
+      "repetitions": 1,
+      "warmups": 0,
+      "MTP": false
+    },
+    "proposed_limits": {
+      "case_seconds": 900,
+      "review_seconds": 600,
+      "whole_seconds": 4800,
+      "CPU_C": 100,
+      "lease_policy": "owner-waived-five-fds",
+      "leases": [],
+      "ports": []
+    },
+    "loaded_capture_contract": "Each case binds two complete actual loaded images;native mark+shared scorer for fallback cases,shared scorer+word mark for256KON. No preload or forced launch to fabricate loading.",
+    "reference_census_sha256": "54d0c948716da4fa989b273854561e1e63e7bd9e13ba5fe1d9d2c691d9f35825",
+    "performance_assessed": false,
+    "remote_contact": false,
+    "remote_stage": false,
+    "admitted": false,
+    "future_grant": false
   }
 }

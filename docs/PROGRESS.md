@@ -39497,3 +39497,14 @@ release`32db5b2a443173e35b3cf95916a032ffe51f8ced5e18e3630a83465dc471960a`at2026-
 No GPU/model forward,new PP/TG,normal default change or future grant. R757
 remains selected;next is actual model route/loaded-image diagnostics,then the
 matched PP2048/TG128 curve. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-BUILD-R840.md`.
+
+## 2026-11-07 — R841 model dispatch reviewer qualified locally
+
+Real retained8K/TG4(14291rows)and256K/TG1(217067rows)traces pass the new
+indexer model-route oracle. All25negative controls pass,including wrong
+subcall/order/scorer/grid,decode escape and corrupted reference work. Candidate
+rows are CPU mutations only,not new GPU evidence. Peak72.125C<98C. Exact R840
+client/images and262144physical IDs are bound for a later four-profile scope.
+No remote contact,stage,build,GPU/model work or normal promotion. Next is a
+fresh predecessor-bound diagnostic window,then the separate PP2048/TG128 curve.
+Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-TRACE-ORACLE-R841.md`.

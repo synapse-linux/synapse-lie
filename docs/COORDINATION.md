@@ -18428,3 +18428,11 @@ verify;scorer function/descriptor match the selected four-query body. No GPU/
 model forward,owned workload,lease/reservation,restart or future grant remains.
 Owner-waived leases/ports unchanged;next model scope must pin R840 and repeat
 fresh live gates. R757 remains normal;no performance result is implied.
+
+## R841 local model-route reviewer only
+
+GPU-masked saved-trace CPU qualification passes25negative controls and exact
+8K/256K selected-work references,peak72.125C<98C. No remote contact,stage,
+GPU/model request,lease/waiter/reservation or future grant. R840 remains the
+latest actual strong/release. The four-profile R840-client design is not yet
+frozen or admitted;fresh live gates remain required. No unchanged model build.

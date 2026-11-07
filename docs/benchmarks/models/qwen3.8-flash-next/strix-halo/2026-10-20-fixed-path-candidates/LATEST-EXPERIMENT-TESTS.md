@@ -1285,3 +1285,11 @@ symbols and each client's complete40-image inventory verify.7539hashes and
 two external retirement scans pass. No model/GPU forward or new PP/TG.
 Actual route diagnostics and matched model curve remain pending;normalR757
 unchanged. See[report](INDEXER-WORD-MODEL-BUILD-R840.md).
+
+## R841 — qualified next profile oracle,CPU replay only
+
+Actual retained8K/TG4 and256K/TG1 device traces parse successfully;25mutations
+are rejected. The oracle requires12word calls exactly at the final512-query
+subcall of256K,with all other work/geometry unchanged and full delta closure.
+Candidate rows are CPU fixtures,not new GPU launches. Four actual profiles
+remain unstarted;R840 stays the latest release. See[report](INDEXER-WORD-MODEL-TRACE-ORACLE-R841.md).
