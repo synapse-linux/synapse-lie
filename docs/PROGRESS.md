@@ -40447,3 +40447,9 @@ At17:14:29UTC R870candidate-a completes256K with actual/model exit0;candidate-b
 has reached10240tokens. Both measured A arms are now terminal;the B order pair
 and final review/retirement remain. Same original keeper/launcher/observer;
 no first-pair-only speed/default decision and no additional numerical variant.
+
+At17:28:27UTC R870candidate-b completes256K with actual/model exit0;the final
+control-b has reached2048tokens. Three measured arms and both warmups are
+terminal. Same original keeper/launcher/observer;the complete inverse order,
+review, strong closure and external retirement are still pending. No partial
+promotion or new numerical variant is introduced during the comparison.

@@ -25,6 +25,12 @@ control/candidate order pair is complete, but the inverse order pair and final
 review/retirement remain pending. No comparison or default verdict is published
 from the first pair alone. Same original keeper and completion observer.
 
+At17:28:27UTC candidate-b completes262144tokens with actual/model exit0.
+The last measured arm,control-b,is already at2048tokens. All five preceding
+processes (two warmups and three measured arms) complete successfully.
+The inverse-order control and final review/retirement remain pending;no
+throughput or normal-selection verdict is inferred from the partial set.
+
 Frozen plan SHA256:
 `5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880`.
 Prepared after the actual symmetric R869 model-route qualification and release.
