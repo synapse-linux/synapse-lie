@@ -1,0 +1,121 @@
+{
+  "observed_at": "2026-11-07T06:15:44.881050+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "keeper": {
+    "pid": 725898,
+    "state": "S",
+    "parent": 1,
+    "group": 725898,
+    "start_ticks": 142118029
+  },
+  "server": {
+    "pid": 725903,
+    "state": "S",
+    "parent": 725902,
+    "group": 725902,
+    "start_ticks": 142118048
+  },
+  "active_commands": [
+    {
+      "name": "runner-10",
+      "live_identity": {
+        "pid": 913000,
+        "state": "S",
+        "parent": 725902,
+        "group": 725902,
+        "start_ticks": 143267729
+      },
+      "started_at": "2026-11-07T06:05:07.469916+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "rewards": {},
+      "exception": {
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded"
+      },
+      "wall_seconds": 7411.0307
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 1545.588259
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 246.072999
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 263.582442
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 159.568669
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 199.778592
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 895.191032
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 480.572098
+    },
+    {
+      "task": "headless-terminal",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "wall_seconds": 219.335046
+    }
+  ],
+  "release": null,
+  "source_path": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/status-20261107T061544901155Z.json",
+  "source_sha256": "7026c3913cbaaea8a929152a04bf1baeb05923923be0a965ba4ae7630dcd06ba",
+  "read_only": true,
+  "new_GPU_scope": false,
+  "restarted": false
+}

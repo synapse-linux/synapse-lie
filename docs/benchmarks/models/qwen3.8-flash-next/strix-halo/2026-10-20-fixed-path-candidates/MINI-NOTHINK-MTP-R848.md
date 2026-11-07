@@ -3,10 +3,11 @@
 
 ## Running, 2026-11-07
 
-Latest verified status, **05:42:22 UTC**: six of19 tasks are terminal;
+Latest verified status, **06:15:44 UTC**: nine of19 tasks are terminal;
 `break-filter-js-from-html` ends with `BadRequestError`, reward `{}`.
-The other five completed tasks are PASS, reward1.0, and task7 is active under
-the original keeper/server, with no release yet.
+Seven tasks are PASS, reward1.0; `headless-terminal` is FAIL, reward0.0 without
+an agent exception. Task10 is active under the original keeper/server, with no
+release yet. These are partial results from the unchanged original suite.
 The original suite continues; this is a partial result.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
@@ -169,3 +170,50 @@ Thirteen results remain pending, including that active task. Source-bound
 read-only receipt: `evidence/q2-ar-prefill-recovery-20261019/r853-q8-weight-hint-machine-gate/Mini-observation.json`.
 The unmodified original suite and completion monitor continue; local R853
 auditor preparation introduces no GPU scope or live server/harness change.
+
+## Headless native verifier failure, independent of the first context exception
+
+`cobol-modernization` passes in895.191032seconds and `regex-log` in480.572098seconds.
+`headless-terminal` then ends in219.335046seconds with **reward0.0 and no agent
+exception**. Its original verifier runs all seven checks: six PASS, one FAIL,
+zero skipped/pending. The failed check is `test_background_commands`.
+
+The recorded verifier sends `python -m http.server 8000 --directory /server &`
+to the generated terminal, then sends Enter with `wait_sec=5`. Its subsequent
+`requests.get("http://localhost:8000")` fails with connection refused. This is
+the background server that the task solution must start, not an inference API
+call. The failed check's recorded call duration is0.114875seconds. The overall
+task reward remains0; six passing subchecks do not make this task PASS.
+
+The model's recorded implementation passes `wait_sec` as the timeout of a
+prompt expectation and has no explicit minimum wait. A prompt can return while
+its background child is still starting. Together with the short verifier call,
+this supports an early-return/readiness-race hypothesis. The original server
+process readiness, output and exit status are not captured, so the exact cause
+is unproven. There is no kernel, MTP or KV root-cause attribution from this
+failure. The historical tmux/Harbor exception is not the result observed here.
+
+The complete native trajectory has ten agent turns and no consecutive
+identical message/complete-tool-call turns under the same strict normalization
+used for the first task. This excludes that exact repetition pattern in this
+trajectory, not every form of semantic repetition. AST inspection reads the
+recorded generated method without executing it or changing its solution.
+
+Six native files are hash-verified, including original result, trajectory,
+trial log, CTRF summary, reward and verifier stdout. Local CPU reconciliation
+passes with peaks49.875C/50.75C. The first review's source hash excludes the
+recorded heredoc's final newline; revision2 preserves that newline and clarifies
+that neither hash is a captured container-file hash. Both reviews and the
+original reviewer bytes remain retained. No original task, verifier, Harbor,
+server, kernel, model or reward is patched or rerun.
+
+Evidence: `headless-terminal-20261107T060720974778Z/partial-read-receipt.json`,
+`headless-review-v2.json` under that directory, plus `headless-review-thermal/`,
+`headless-review-v2-thermal/` and `headless-review-first-source-bytes.json`.
+Native result SHA256:
+`5daf4cd37c079af10aab9c94ca69523781d38a856a7373649f57d9aa46c80485`;
+CTRF SHA256 `572f91d80b28a719404890c3263c9f376b59f243058c298a3bbe30f834fe7b3c`.
+At06:06:16UTC the same keeper/server run task10, PID913000/start143267729,
+from06:05:07UTC. **9/19terminal:7PASS,1reward0,1exception;10pending.**
+The same identities are independently re-observed live at06:15:44UTC in
+`suite-after-headless-20261107T061544Z.json`, with no release or restart.

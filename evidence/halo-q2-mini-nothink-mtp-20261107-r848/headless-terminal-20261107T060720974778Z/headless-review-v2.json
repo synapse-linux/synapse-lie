@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "review_schema_revision": 2,
+  "CPU_only": true,
+  "original_verdict": "FAIL",
+  "original_reward": {
+    "reward": 0.0
+  },
+  "original_exception": null,
+  "original_task_wall_seconds": 219.335046,
+  "native_verifier_summary": {
+    "tests": 7,
+    "passed": 6,
+    "failed": 1,
+    "skipped": 0,
+    "pending": 0,
+    "other": 0,
+    "start": 1794031482.4251995,
+    "stop": 1794031488.6874971
+  },
+  "native_failed_check": "test_outputs.py::test_background_commands",
+  "native_failed_call_duration_seconds": 0.11487503023818135,
+  "original_verifier_retries": 0,
+  "actual_failure": "Connection refused to task-created background HTTP server at localhost:8000/",
+  "failure_target": "Server started by generated HeadlessTerminal solution; not an inference API request.",
+  "generated_method_findings": {
+    "recorded_heredoc_body_sha256": "8ff05214ec9fbbccb995d0bf24491f23dbc72cd13ce9c11eed7128767d021285",
+    "recorded_heredoc_final_newline_preserved": true,
+    "actual_generated_file_hash_captured": false,
+    "prior_source_hash_scope": "Recorded heredoc body with its final newline removed; not captured container-file bytes.",
+    "exact_method_AST_sha256": "3891821b989f34eb02ee8d46c3f4ecf588e3c98c33f5edf991c045abbe984b47",
+    "wait_sec_used_as_prompt_expect_timeout": true,
+    "explicit_minimum_sleep_present": false
+  },
+  "readiness_race_hypothesis": "Prompt expectation can end before a background HTTP server is ready.",
+  "original_background_process_readiness_or_exit_observed": false,
+  "precise_readiness_race_cause_proven": false,
+  "native_agent_turns": 10,
+  "identical_consecutive_message_and_tool_runs": [],
+  "repetition_scope": "Complete native trajectory; remove only generated tool_call_id, preserve step boundaries.",
+  "MTP": {
+    "mtp_drafted_tokens": 2253,
+    "mtp_accepted_tokens": 1737
+  },
+  "reasoning_tokens": 0,
+  "task_phase_counters": {
+    "prefill": {
+      "calls": 12,
+      "tokens": 3716,
+      "duration_ns": 5141889627,
+      "failed_calls": 0,
+      "tokens_per_second": 722.6915141249491
+    },
+    "decode": {
+      "calls": 876,
+      "tokens": 2607,
+      "duration_ns": 58931784670,
+      "failed_calls": 0,
+      "tokens_per_second": 44.23758782460779
+    }
+  },
+  "engine_kernel_MTP_or_cache_cause_proven": false,
+  "new_numerical_candidate_in_this_Mini": false,
+  "generated_solution_executed_by_this_review": false,
+  "original_task_or_harness_patched": false,
+  "new_GPU_scope": false,
+  "new_task": false,
+  "full_suite_complete": false,
+  "source_sha256": {
+    "partial-read-receipt.json": "06a06d17a09a4a8e1ec6d5229a734fd82eed8d9571424cadfac03edfa3d3ab46",
+    "original/headless-terminal__JhGZCRm/result.json": "5daf4cd37c079af10aab9c94ca69523781d38a856a7373649f57d9aa46c80485",
+    "original/headless-terminal__JhGZCRm/agent/trajectory.json": "6221b30708f6eb4ccb5f403dbcbdb67127b4b021713a3d46bc833e0ac03f1e0c",
+    "original/headless-terminal__JhGZCRm/verifier/ctrf.json": "572f91d80b28a719404890c3263c9f376b59f243058c298a3bbe30f834fe7b3c",
+    "original/headless-terminal__JhGZCRm/verifier/test-stdout.txt": "f08a472f3632e9ce0495aa9eccfbb70c8aab66e7a9ef3f04b6c8ac30a63f3b3f",
+    "headless-review.json": "298727e7bb84b1d7788b9da3901ec349a944aa12e9d610a67426a02f738d6251"
+  },
+  "reviewer_sha256": "bbfe992241fbdc45642515424d0bf35e25b2d418ed2fe9c96ef02129de9a89c5"
+}

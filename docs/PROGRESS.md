@@ -39720,3 +39720,24 @@ No new GPU scope/default/MTP or precision change. HC R845/R846 actual build
 remains first after Mini closure. At 05:42:22 UTC same Mini keeper/server and
 runner07 are live: 6/19 terminal, 5 PASS, one first-task context exception.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MACHINE-GATE-R853.md`.
+
+## 2026-11-07 — R848 headless native verifier failure retained
+
+Original headless task ends after 219.335046 s with reward0, no agent exception.
+All seven native verifier checks execute: six pass, background-command check
+fails on connection refused to the HTTP server started by the generated terminal.
+The failed call lasts 0.114875 s despite wait_sec=5. The recorded generated method
+uses prompt expectation timeout; early prompt return before background readiness
+is a supported hypothesis, not a proven process-readiness or engine/MTP cause.
+The complete ten-turn trajectory has no consecutive identical message/full-call
+turn under the existing exact normalization. This does not exclude all semantic
+repetition or establish task correctness. Original reward0 is preserved.
+
+Six native artifacts hash-verify. CPU-only AST/reconciliation passes without
+executing generated code or patching/rerunning the task, verifier or Harbor.
+Both reviews/source bytes are retained; revision2 clarifies the recorded heredoc
+hash including its final newline, without claiming a captured container-file hash.
+Peaks 49.875/50.75 C. At 06:06:16 UTC original task10 mailman is active, same
+keeper/server: 9/19 terminal, 7 PASS, one reward0, one context exception.
+No new GPU/build/default change; HC/Q8 qualification still follows full release.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

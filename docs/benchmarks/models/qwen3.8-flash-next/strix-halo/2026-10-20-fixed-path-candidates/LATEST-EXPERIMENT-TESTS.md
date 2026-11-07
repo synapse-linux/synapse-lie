@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 headless verifier FAIL; original suite continues
+
+At06:06:16UTC nine tasks are terminal: seven PASS, one headless reward0 and the
+first context exception. Headless passes six of seven internal checks; its
+background HTTP server connection is refused. The generated method uses the
+prompt timeout for wait_sec; early readiness return is a supported hypothesis,
+not a proven upstream/kernel cause. Exact native files and CPU AST-only review
+are retained; no task/harness/solution patch or retry. Task10 is active under
+the same keeper/server. [Original failure, scope and evidence](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R853 Q8 full-machine gate and original tensor costs checked
 
 Actual selected CU function1032bytes/175packets/36used and40reservedVGPR is
