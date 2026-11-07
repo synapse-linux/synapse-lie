@@ -40442,3 +40442,8 @@ At16:59:59UTC R870control-a completes256K with actual/model exit0;candidate-a
 has reached8K. Same original keeper1327981/start146931541 and launcher185440/
 start29190371, completion observer remains in local wait. Three measured arms
 and complete review/retirement remain;no partial speed or default verdict.
+
+At17:14:29UTC R870candidate-a completes256K with actual/model exit0;candidate-b
+has reached10240tokens. Both measured A arms are now terminal;the B order pair
+and final review/retirement remain. Same original keeper/launcher/observer;
+no first-pair-only speed/default decision and no additional numerical variant.

@@ -19,6 +19,12 @@ Candidate-b,control-b,final review and external retirement are still pending.
 The original keeper,launcher and completion observer remain active. This is
 one completed measured arm, not a paired speed verdict or a closed window.
 
+At17:14:29UTC candidate-a also completes262144tokens with actual/model exit0.
+The second candidate arm,candidate-b,is already at10240tokens. The first
+control/candidate order pair is complete, but the inverse order pair and final
+review/retirement remain pending. No comparison or default verdict is published
+from the first pair alone. Same original keeper and completion observer.
+
 Frozen plan SHA256:
 `5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880`.
 Prepared after the actual symmetric R869 model-route qualification and release.
