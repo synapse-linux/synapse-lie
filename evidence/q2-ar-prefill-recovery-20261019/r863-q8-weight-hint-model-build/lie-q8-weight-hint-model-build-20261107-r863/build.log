@@ -1,0 +1,1 @@
+{"actual_exit_code": 0, "timed_out": false, "argv": ["/usr/bin/python3", "-B", "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/build-model.py"], "GPU_masked": true, "model_inference": false, "future_grant": false}

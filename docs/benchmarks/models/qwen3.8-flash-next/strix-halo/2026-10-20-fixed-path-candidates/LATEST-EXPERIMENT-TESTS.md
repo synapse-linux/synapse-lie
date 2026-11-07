@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R863 shared Q8 model link and31actual CTests pass
+
+Actual imported-object link of bench/server/captured clients passes with all39
+selected images unchanged plus the exact hinted image. No numerical/executor
+recompile,model request,newPP/TG or default change. R862real C17 normal/sanitizer
+controls pass;the original ptrace-limited LSan failure and unchanged-executable
+recovery remain preserved. All870R863hashes and external retirement verify.
+Runtime route/graph evidence and canonical context sweep remain open;these
+R757-based screen clients do not deploy later HTTP fixes or replace the current
+server.[Exact link/ABI/key evidence and remaining scope](Q8-WEIGHT-HINT-MODEL-LINK-R863.md).
+
 ## 2026-11-07 — R861 Q8 weight hints qualify; both reached shapes improve
 
 Actual R858 numerical compilation and R860 reused-object link pass complete

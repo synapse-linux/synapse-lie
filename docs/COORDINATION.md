@@ -18803,3 +18803,17 @@ unchanged,registrytail matches release;32hashes and saved full-array replay
 verify. Owner-waived FD/port policy remains explicit. No model inference,
 installation,tuning,cleanup,deployment,job,waiter,reservation or future grant.
 Any subsequent common-core/model scope needs a fresh frozen plan and live gates.
+
+
+## 2026-11-07 — R863 GPU-masked model link retired;no model scope admitted
+
+Frozen784f4e3c8b942c170276efa3c9ee8a570c4f2914b981271f2f4870cf852a4254
+admits10:44:44UTC,keeper1101153/start144945344 after fresh model-stat/boot/KFD/
+registry/SDK/105retained-link-input checks. Only8C17+2host-onlyHIP,31actual
+CTests and three shared-model links;no numerical/model forward. Build/review/
+driver0. Strong12bffdc080ea250aea0120a48513c8fdba834ccdec5da874c15a32ffe3fe5eb6;
+releasecc5951a72e59775cf4c9c4f0c47ff846f6ae04eaaabc928aa35f6e2caffa4537
+at10:44:49UTC.870collected hashes and two external owned/KFD scans pass,model
+metadata unchanged,registrytail matches. Owner-waived FD/ports stay explicit.
+No current job,stage,lease,waiter,reservation or future grant. Subsequent actual
+model route/benchmark work requires fresh predecessor-bound scope and live gates.

@@ -150,14 +150,18 @@ below CPU100C.
 - [x] Full GPU arrays/FP64/graphs and actual loaded complete-image identity.
 - [x] Balanced complete-operator timing for both reached one-row Q8 shapes.
 - [x] Saved-array independent CPU replay, original failures and external closure.
-- [ ] Integrate the exact qualified numerical behavior with semantic ordinary-AR
-  eligibility in the common C17 model path; preserve prefill, MTP/multi-row,
-  generic shapes and all existing validated fixes.
-- [ ] Link the shared bench/server clients against those exact objects; verify
-  reached eager/captured selection and unchanged fallback/module identities.
+- [x] Bind a private matched model comparison to the existing common C17
+  semantic ordinary-AR entry;preserve native unsupported/prefill/MTP paths(R862).
+- [x] Actually link matched bench/server/captured clients to the exact object,
+  preserve all39 selected images and pass31CTest cases(R863).
+- [ ] Verify actual model eager/captured selection and native fallbacks on GPU;
+  residency alone is insufficient.[R863 link and precise remaining scope](Q8-WEIGHT-HINT-MODEL-LINK-R863.md).
 - [ ] Run the canonical fixed-prompt PP2048/TG128/chunk2048,C1,cache-off comparison,
   including the supported context sweep, before making the qualified shape
   selection automatic. Keep gains only in the measured phase/context envelope.
+
+- [ ] Deliver an automatic product selection only after model qualification,
+  linking current frontends and preserving later HTTP/non-numerical fixes.
 
 No new competing roadmap is introduced. R851–R853 checklists point here; HC's
 R857 negative remains separate. Private candidate qualification is not model

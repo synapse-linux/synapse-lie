@@ -1,0 +1,67 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/build/host
+      Start  1: q8-hint-model-actual-key
+ 1/31 Test  #1: q8-hint-model-actual-key ........................   Passed    0.01 sec
+      Start  2: q8-hint-model-normal-unset-ready
+ 2/31 Test  #2: q8-hint-model-normal-unset-ready ................   Passed    0.01 sec
+      Start  3: q8-hint-model-normal-unset-failed-parent
+ 3/31 Test  #3: q8-hint-model-normal-unset-failed-parent ........   Passed    0.01 sec
+      Start  4: q8-hint-model-normal-unset-failed-hint
+ 4/31 Test  #4: q8-hint-model-normal-unset-failed-hint ..........   Passed    0.00 sec
+      Start  5: q8-hint-model-normal-0-ready
+ 5/31 Test  #5: q8-hint-model-normal-0-ready ....................   Passed    0.01 sec
+      Start  6: q8-hint-model-normal-0-failed-parent
+ 6/31 Test  #6: q8-hint-model-normal-0-failed-parent ............   Passed    0.01 sec
+      Start  7: q8-hint-model-normal-0-failed-hint
+ 7/31 Test  #7: q8-hint-model-normal-0-failed-hint ..............   Passed    0.01 sec
+      Start  8: q8-hint-model-normal-1-ready
+ 8/31 Test  #8: q8-hint-model-normal-1-ready ....................   Passed    0.01 sec
+      Start  9: q8-hint-model-normal-1-failed-parent
+ 9/31 Test  #9: q8-hint-model-normal-1-failed-parent ............   Passed    0.00 sec
+      Start 10: q8-hint-model-normal-1-failed-hint
+10/31 Test #10: q8-hint-model-normal-1-failed-hint ..............   Passed    0.01 sec
+      Start 11: q8-hint-model-normal-invalid-ready
+11/31 Test #11: q8-hint-model-normal-invalid-ready ..............   Passed    0.00 sec
+      Start 12: q8-hint-model-normal-invalid-failed-parent
+12/31 Test #12: q8-hint-model-normal-invalid-failed-parent ......   Passed    0.00 sec
+      Start 13: q8-hint-model-normal-invalid-failed-hint
+13/31 Test #13: q8-hint-model-normal-invalid-failed-hint ........   Passed    0.00 sec
+      Start 14: q8-hint-model-normal-empty-ready
+14/31 Test #14: q8-hint-model-normal-empty-ready ................   Passed    0.00 sec
+      Start 15: q8-hint-model-normal-empty-failed-parent
+15/31 Test #15: q8-hint-model-normal-empty-failed-parent ........   Passed    0.00 sec
+      Start 16: q8-hint-model-normal-empty-failed-hint
+16/31 Test #16: q8-hint-model-normal-empty-failed-hint ..........   Passed    0.00 sec
+      Start 17: q8-hint-model-sanitized-unset-ready
+17/31 Test #17: q8-hint-model-sanitized-unset-ready .............   Passed    0.01 sec
+      Start 18: q8-hint-model-sanitized-unset-failed-parent
+18/31 Test #18: q8-hint-model-sanitized-unset-failed-parent .....   Passed    0.01 sec
+      Start 19: q8-hint-model-sanitized-unset-failed-hint
+19/31 Test #19: q8-hint-model-sanitized-unset-failed-hint .......   Passed    0.01 sec
+      Start 20: q8-hint-model-sanitized-0-ready
+20/31 Test #20: q8-hint-model-sanitized-0-ready .................   Passed    0.01 sec
+      Start 21: q8-hint-model-sanitized-0-failed-parent
+21/31 Test #21: q8-hint-model-sanitized-0-failed-parent .........   Passed    0.01 sec
+      Start 22: q8-hint-model-sanitized-0-failed-hint
+22/31 Test #22: q8-hint-model-sanitized-0-failed-hint ...........   Passed    0.01 sec
+      Start 23: q8-hint-model-sanitized-1-ready
+23/31 Test #23: q8-hint-model-sanitized-1-ready .................   Passed    0.01 sec
+      Start 24: q8-hint-model-sanitized-1-failed-parent
+24/31 Test #24: q8-hint-model-sanitized-1-failed-parent .........   Passed    0.01 sec
+      Start 25: q8-hint-model-sanitized-1-failed-hint
+25/31 Test #25: q8-hint-model-sanitized-1-failed-hint ...........   Passed    0.01 sec
+      Start 26: q8-hint-model-sanitized-invalid-ready
+26/31 Test #26: q8-hint-model-sanitized-invalid-ready ...........   Passed    0.01 sec
+      Start 27: q8-hint-model-sanitized-invalid-failed-parent
+27/31 Test #27: q8-hint-model-sanitized-invalid-failed-parent ...   Passed    0.01 sec
+      Start 28: q8-hint-model-sanitized-invalid-failed-hint
+28/31 Test #28: q8-hint-model-sanitized-invalid-failed-hint .....   Passed    0.01 sec
+      Start 29: q8-hint-model-sanitized-empty-ready
+29/31 Test #29: q8-hint-model-sanitized-empty-ready .............   Passed    0.01 sec
+      Start 30: q8-hint-model-sanitized-empty-failed-parent
+30/31 Test #30: q8-hint-model-sanitized-empty-failed-parent .....   Passed    0.01 sec
+      Start 31: q8-hint-model-sanitized-empty-failed-hint
+31/31 Test #31: q8-hint-model-sanitized-empty-failed-hint .......   Passed    0.01 sec
+
+100% tests passed out of 31
+
+Total Test time (real) =   0.23 sec

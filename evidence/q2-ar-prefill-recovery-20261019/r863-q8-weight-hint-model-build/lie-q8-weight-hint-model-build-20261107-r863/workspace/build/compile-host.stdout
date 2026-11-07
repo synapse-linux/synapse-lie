@@ -1,0 +1,13 @@
+[1/13] Building HIP object CMakeFiles/q8_hint_residency.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/tools/qualification/q8-weight-cache-hint-model-residency.hip.o
+[2/13] Building HIP object CMakeFiles/q8-hint-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/tools/qualification/test-q8-cu-mode-model-key.cpp.o
+[3/13] Building C object CMakeFiles/q8-hint-model-key.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/src/models/qwen_vector.c.o
+[4/13] Building C object CMakeFiles/q8-hint-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/tools/qualification/q8-weight-cache-hint-model-submit.c.o
+[5/13] Building C object CMakeFiles/q8-hint-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/tools/qualification/test-q8-weight-cache-hint-model.c.o
+[6/13] Building C object CMakeFiles/q8-hint-model-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/src/models/qwen_vector.c.o
+[7/13] Building C object CMakeFiles/q8-hint-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/tools/qualification/test-q8-weight-cache-hint-model.c.o
+[8/13] Building C object CMakeFiles/q8-hint-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/tools/qualification/q8-weight-cache-hint-model-submit.c.o
+[9/13] Building C object CMakeFiles/q8_hint_submit.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/tools/qualification/q8-weight-cache-hint-model-submit.c.o
+[10/13] Linking HIP executable q8-hint-model-key
+[11/13] Building C object CMakeFiles/q8-hint-model-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-model-build-20261107-r863/workspace/src/models/qwen_vector.c.o
+[12/13] Linking C executable q8-hint-model-normal
+[13/13] Linking C executable q8-hint-model-sanitized

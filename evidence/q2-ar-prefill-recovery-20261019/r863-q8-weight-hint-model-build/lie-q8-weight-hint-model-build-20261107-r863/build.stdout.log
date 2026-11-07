@@ -1,0 +1,14 @@
+{"name": "bind-host-key", "actual_exit_code": 0}
+{"name": "configure", "actual_exit_code": 0}
+{"name": "compile-host", "actual_exit_code": 0}
+{"name": "CTest", "actual_exit_code": 0}
+{"name": "link-bench", "actual_exit_code": 0}
+{"name": "fatbin-bench", "actual_exit_code": 0}
+{"name": "metadata-bench", "actual_exit_code": 0}
+{"name": "link-server", "actual_exit_code": 0}
+{"name": "fatbin-server", "actual_exit_code": 0}
+{"name": "metadata-server", "actual_exit_code": 0}
+{"name": "link-captured", "actual_exit_code": 0}
+{"name": "fatbin-captured", "actual_exit_code": 0}
+{"name": "metadata-captured", "actual_exit_code": 0}
+{"passed": true, "GPU_used": false, "model_inference": false, "model_numerical_HIP_units_compiled": 0, "actual_host_only_HIP_units": 2, "actual_C17_units": 8, "actual_CTests": 31, "executor_and_all_parent_archives_unchanged": true, "shared_C17_boundary": true, "same_bench_server_captured_composition": true, "candidate_object_sha256": "7214452cbef82fec231d9815e816ff773e792688431cab3fd0ee7190c8a367a8", "candidate_image_sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04", "candidate_symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf", "all39_selected_images_exact": true, "all40_images_shared": true, "actual_loaded_module_verified": false, "actual_model_selection_verified": false, "model_performance_measured": false, "normal_default_changed": false, "shared_fatbin_sha256": "90f8616542abb1e4a0c8b557994282f274f877b765e4b011a641de08b74a430b", "future_grant": false}

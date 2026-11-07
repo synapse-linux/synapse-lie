@@ -39935,3 +39935,32 @@ at10:23:21UTC. No active ownedGPU/group/waiter/reservation/future grant remains.
 Existing R851–R853checklists now close actual operator gates;common-core
 ordinary-AR selection,exact shared-client model link and canonical comparison
 remain open. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-OPERATOR-R861.md`.
+
+
+## 2026-11-07 — R862/R863 actual shared-model Q8 hint boundary and target link
+
+R862 adds one private C17 bridge at the actual selected shared ordinary-AR
+owner,with real shape/span checks,one-time native/hint module preparation and
+no error fallback. Original selected executor/header/vector-owner bytes stay
+exact;both actual session/MTP/speculation/prefill exclusions are source-bound.
+Two programs pass15normal+15ASan/UBSan/LSan cases,eight threads,256submissions/
+case,unsupported/invalid spans and sticky failures. The first sandboxed LSan
+ptrace failure remains;the unchanged executable passes authorized ordinary
+execution with all instrumentation active,without recompilation/normal reruns.
+
+R863 actually compiles8C17+2host-onlyHIP units,passes31CTest cases and links
+bench/server/captured to the imported R861 object. All39selected images and105
+retained object/archive inputs stay exact;all40images agree across clients.
+Independent image/key/test review passes. No model/executor/numerical rebuild,
+GPU/model request,modelPP/TG or product default/deployment change. These are
+R757-based matched screens;production promotion must preserve current frontend
+fixes,including525639a18. Resident module is not actual model launch evidence.
+
+R863plan784f4e3c8b942c170276efa3c9ee8a570c4f2914b981271f2f4870cf852a4254
+strong12bffdc080ea250aea0120a48513c8fdba834ccdec5da874c15a32ffe3fe5eb6;
+releasecc5951a72e59775cf4c9c4f0c47ff846f6ae04eaaabc928aa35f6e2caffa4537
+at10:44:49UTC.870hashes and two external empty owned/KFD scans pass,model
+metadata unchanged. No active scope/reservation/future grant. Existing R861
+checklist now closes private C17/link gates;runtime selection,canonical256K
+comparison and current-frontends automatic promotion remain open.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL-LINK-R863.md`.

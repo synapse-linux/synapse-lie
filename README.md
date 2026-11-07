@@ -61,8 +61,10 @@ it is not deployed into the frozen run.
 15actual CTests,bit-exact GPU arrays/graphs/loaded images and independent replay
 pass. Complete one-row operator latency improves0.226%/0.588% for K2560,
 M16384/13312,all12pairs per shape and both orders. Both candidates are retained
-for common-core ordinary-AR integration. No new model PP/TG or default change;
-original build/checker failures and verified retirement remain preserved.
+for common-core ordinary-AR integration.
+[R863 links matched bench/server/captured screens and passes31actual CTests](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL-LINK-R863.md).
+Actual model selection and canonical PP/TG remain open;no default/deployment
+change. Original failures and verified retirement remain preserved.
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 

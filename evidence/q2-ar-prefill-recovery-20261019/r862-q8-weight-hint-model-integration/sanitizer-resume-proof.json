@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "actual_saved_executable_sha256": "b169cc118fdb668a6534b321367604c4f7a3a3b66d3674c5d0454c9f7ece3386",
+  "no_recompile": true,
+  "sanitizer_disabled": false,
+  "original_failed_run_preserved": true,
+  "normal_tests_passed": 15,
+  "new_sanitized_tests_passed": 15,
+  "GPU_used": false
+}

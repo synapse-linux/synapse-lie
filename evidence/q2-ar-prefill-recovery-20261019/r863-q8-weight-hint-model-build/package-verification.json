@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "archive_sha256": "f35fc3d18a538d77bf0dc0874fb81382061c2bb54509123edffcd82adfa8b2b2",
+  "manifest_sha256": "d7f167be56bea316452dbde158c911b0fd9371dc43fb33910b7c422b5fec6649",
+  "source_files": 526,
+  "GPU_used": false,
+  "numerical_compilation": false,
+  "original_link_inputs": 105,
+  "source_commit_at_preparation": "e9a3dbd33"
+}
