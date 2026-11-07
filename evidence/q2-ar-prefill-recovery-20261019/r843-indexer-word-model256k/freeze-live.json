@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "tail": {
+    "at": "2026-11-07T01:03:59.598374+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-indexer-word-model-route-20261107-r842",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-model-route-20261107-r842/release.json",
+    "receipt_sha256": "f46adcc18ea3150a526dc95b41ae9682098d3d941b0d8354039016e6373a8aa5",
+    "strong_closure_sha256": "74a4d0aba5f3a284e1784fd7aee682d2e6ffe8c739a64965b43d236ef099a5a0"
+  },
+  "registry_sha256": "e3b11725a660b3fbfd3bd2a62904c6a80c4f66e12a109b86a5cbbcae70f63f3f",
+  "sensors": [
+    {
+      "device": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon2/temp1_input",
+      "value_mc": 36000,
+      "limit_mc": null
+    },
+    {
+      "device": "k10temp",
+      "path": "/sys/class/hwmon/hwmon3/temp1_input",
+      "value_mc": 37250,
+      "limit_mc": 100000
+    }
+  ],
+  "cache_inventory": {},
+  "GPU_started": false,
+  "remote_stage": false
+}

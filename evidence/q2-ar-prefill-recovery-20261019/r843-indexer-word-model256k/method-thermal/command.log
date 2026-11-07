@@ -1,0 +1,9 @@
+{"passed": true, "GPU_used": false, "profiler_used": false, "model_processes": 6, "measured_frontiers": 512, "warmup_frontiers": 256, "staged_files": 10}
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/test-method.py", line 120, in <module>
+    reject(name,lambda bad=bad:walk.job_check(2048,bad,point,None,262144))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/test-method.py", line 23, in reject
+    else:raise AssertionError('Accepted '+label)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Accepted wrong-output-duration

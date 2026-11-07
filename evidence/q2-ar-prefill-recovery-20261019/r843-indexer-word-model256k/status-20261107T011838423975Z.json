@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"at\": \"2026-11-07T01:18:38.413349+00:00\", \"keeper_live\": true, \"admission\": {\"at\": \"2026-11-07T01:18:24.012948+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711\", \"preflight_exits\": {\"0-fixture-model\": 0, \"1-fixture-model\": 0}, \"supervisor_pid\": 724666, \"supervisor_start_ticks\": 141546978}, \"case_exits\": {}, \"review_present\": false, \"released\": false, \"KFD\": [\"724687\"]}\n",
+  "stderr": "",
+  "source_sha256": "b6ee2f98446df60340439dadf56122f2bcfa879274934c30ca403824f2b986a2",
+  "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
+  "remote_read_only": true,
+  "new_GPU_work": false
+}

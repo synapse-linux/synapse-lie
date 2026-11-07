@@ -18463,3 +18463,36 @@ PID/start/groups absent and KFDempty;boot/model-stat/registry match.
 No owned job/lease/waiter/reservation/restart/future grant. Owner-waived leases
 and ports remain empty. A later unprofiled model comparison needs a fresh
 plan pinned to this actual release and repeated live gates.
+
+## R843 frozen canonical unprofiled indexer comparison
+
+Plan `a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711`
+pins the independently closed R842 strong
+`74a4d0aba5f3a284e1784fd7aee682d2e6ffe8c739a64965b43d236ef099a5a0`
+and release `f46adcc18ea3150a526dc95b41ae9682098d3d941b0d8354039016e6373a8aa5`.
+All 87 collected predecessor artifacts rehash. Fresh read-only boot, registry,
+KFD, model-stat, SDK, cache-inventory, resource and thermal gates pass and
+repeat before stage. No new numerical build or model payload hash.
+
+Same R840 binary and physical IDs; two process warmups, then four ABBA walks.
+Every walk includes all 128 physical frontiers, PP2048/chunk2048/TG128, C1,
+ctxalloc262273, Yarn2, cacheRAM0/liveOFF, temporary snapshot/restore auto,
+noMTP and no profiler. Only the qualified final512-query/256K word selector
+differs. All 768 samples, including 256 warmup frontiers, will be retained.
+CPU100C, 1500s per walk, 600s review, 12000s whole; owner-waived leases/ports
+stay empty. Stop on first failure; owned group closure/strong/release and two
+independent external scans. No build/install/tuning/conversion/cleanup/default
+change or future grant. The local original-driver completion controller is
+separately hash-bound and CPU-tested: it collects and replays this same retired
+scope automatically, with no new GPU work or retries. Scope is not admission.
+
+The CPU reviewer initially accepted a zero prepared-phase counter while checking
+positive public checkpoint durations. The new qualification reader adds the
+missing positive-counter check; the original benchmark and timing scopes are
+unchanged. First failure and draft are preserved; the corrected method passes
+85 negative controls and the complete saved 128-frontier walk. Four actual CPU
+controller scenarios preserve original child failures and stop later stages.
+
+## R843 — canonical unprofiled comparison admitted, results pending
+
+Plan `a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711` admitted at `2026-11-07T01:18:24.012948+00:00`, supervisor 724666/start141546978. Both masked preflights pass. Six full walks comprise two process warmups and four ABBA measures, all128 contexts, PP2048/chunk2048/TG128, same binary/physical IDs/cache/reset policy, noMTP/profiler. The same keeper is verified live; first warmup active, no release or measured comparison yet. CPU method85negatives and four actual completion-controller cases pass. Automatic successful completion collection/replay is armed; no retry, normal promotion or future grant. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL256K-PREPARATION-R843.md`.

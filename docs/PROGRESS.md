@@ -39519,3 +39519,7 @@ scans pass. Strong`74a4d0aba5f3a284e1784fd7aee682d2e6ffe8c739a64965b43d236ef099a
 No model throughput gain or default change;R757 retained,MTP paused. Next is
 the separate canonical unprofiled warmup+ABBA PP2048/TG128 curve through256K.
 Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-ROUTE-R842.md`.
+
+## R843 — canonical unprofiled comparison admitted, results pending
+
+Plan `a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711` admitted at `2026-11-07T01:18:24.012948+00:00`, supervisor 724666/start141546978. Both masked preflights pass. Six full walks comprise two process warmups and four ABBA measures, all128 contexts, PP2048/chunk2048/TG128, same binary/physical IDs/cache/reset policy, noMTP/profiler. The same keeper is verified live; first warmup active, no release or measured comparison yet. CPU method85negatives and four actual completion-controller cases pass. Automatic successful completion collection/replay is armed; no retry, normal promotion or future grant. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL256K-PREPARATION-R843.md`.
