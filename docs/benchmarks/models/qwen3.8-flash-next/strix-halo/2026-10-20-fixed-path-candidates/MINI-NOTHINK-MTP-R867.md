@@ -256,6 +256,9 @@ Shorter failure wall time is not a throughput gain. Original benchmark files,
 Harbor source pins,model metadata and argument/evaluation comparisons are
 retained in `partial-outcome-comparison.json`. These are single free-generation
 trials,not a fixed-activation replay or causal quality/performance estimate.
+The evaluation dictionaries differ only in the19per-run `job_name` fields;
+the suite/agent/limit settings themselves match. The literal dictionary-equality
+flag remains false and the exact difference paths are recorded separately.
 
 Evidence: `regex-verifier-metadata-20261107T134107187175Z.json`,
 `regex-reader-controls.json`,`regex-verifier-metadata-reader.py`,and

@@ -40190,3 +40190,6 @@ payload is not exported. Only our analysis reader changes;benchmark untouched.
 Single-trial prior/current outcomes are mixed:regexPASS->FAIL,headlessFAIL->PASS,
 firsttaskBadRequestError in both. Native wall times and unchanged-setting checks
 are source-bound locally;no causal speed/quality or current full-suite claim.
+Exact evaluation difference paths are only the19run-specific job_name fields;
+suite/agent/limits match,without upgrading these free-generation trials to a
+causal comparison.

@@ -64,5 +64,27 @@
   "scope": "Single original free-generation trials; changed outcomes are not a causal speed/quality comparison or fixed activation replay.",
   "new_model_request": false,
   "raw_interaction_transferred": false,
-  "future_grant": false
+  "future_grant": false,
+  "evaluation_difference_fields": [
+    "evaluation/jobs/0/job_name",
+    "evaluation/jobs/1/job_name",
+    "evaluation/jobs/2/job_name",
+    "evaluation/jobs/3/job_name",
+    "evaluation/jobs/4/job_name",
+    "evaluation/jobs/5/job_name",
+    "evaluation/jobs/6/job_name",
+    "evaluation/jobs/7/job_name",
+    "evaluation/jobs/8/job_name",
+    "evaluation/jobs/9/job_name",
+    "evaluation/jobs/10/job_name",
+    "evaluation/jobs/11/job_name",
+    "evaluation/jobs/12/job_name",
+    "evaluation/jobs/13/job_name",
+    "evaluation/jobs/14/job_name",
+    "evaluation/jobs/15/job_name",
+    "evaluation/jobs/16/job_name",
+    "evaluation/jobs/17/job_name",
+    "evaluation/jobs/18/job_name"
+  ],
+  "evaluation_semantics_equal_except_per_run_job_names": true
 }
