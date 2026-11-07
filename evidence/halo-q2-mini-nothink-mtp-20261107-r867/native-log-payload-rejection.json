@@ -1,0 +1,10 @@
+{
+  "executed": false,
+  "rejected_before_process_creation": true,
+  "source": "automatic approval review",
+  "action": "Copy raw tails of live original task/server logs to local evidence",
+  "reason": "Raw live logs could contain sensitive prompts or model interaction data; that specific payload transfer was not authorized.",
+  "next_action": "Read fixed-category counts and file timestamps only; do not transfer raw log, prompt, command, response or exception-message text.",
+  "workload_changed": false,
+  "GPU_work": false
+}

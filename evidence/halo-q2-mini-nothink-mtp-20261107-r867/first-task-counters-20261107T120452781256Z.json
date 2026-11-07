@@ -1,0 +1,55 @@
+{
+  "actual_exit_code": 0,
+  "reader_source": "import datetime,hashlib,json,urllib.request\nfrom pathlib import Path\nr=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r867')\nraw=(r/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\na=json.loads((r/'admission.json').read_bytes());f=Path('/proc',str(a['supervisor_pid']),'stat').read_text().rsplit(') ',1)[1].split();assert f[0]not in('Z','X')and int(f[19])==a['supervisor_start_ticks']\nwith urllib.request.urlopen(p['management_endpoint']+'/actuator/llm',timeout=10)as response:\n data=response.read(2*1024**2+1);assert len(data)<=2*1024**2;d=json.loads(data)\ns=d['scheduler'];last=(d.get('completions')or{}).get('last')or{}\nkeys=['completed','failed','output_validation_errors','length_in_answer','length_in_reasoning','generated_tokens','reasoning_tokens','active','queued']\nvalues={k:s.get(k)for k in keys}\nassert all(v is None or type(v)is int and v>=0 for v in values.values())\nfinish=last.get('finish');finish=finish if finish in('length','stop','error','cancelled')else'unknown'\ncounts={k:last.get(k)for k in ['job_id','output_tokens','reasoning_tokens']};assert all(v is None or type(v)is int and v>=0 for v in counts.values())\nloops=d.get('token_loops')or{};loop_counts={k:loops.get(k)for k in ['detected_jobs','episodes','stopped_jobs']}\nassert all(v is None or type(v)is int and v>=0 for v in loop_counts.values())\nbefore=json.loads((r/'q2'/(p['evaluation']['jobs'][0]['task']+'-before.json')).read_bytes())\nbaseline={k:before['scheduler'].get(k)for k in keys}\nassert all(v is None or type(v)is int and v>=0 for v in baseline.values())\nloop_before={k:(before.get('token_loops')or{}).get(k)for k in loop_counts}\ntrial_paths=list((r/'q2/benchmark/jobs'/p['evaluation']['jobs'][0]['job_name']).glob('*__*/trial.log'));assert len(trial_paths)==1\ntrial=trial_paths[0];assert trial.is_file()and not trial.is_symlink()and trial.stat().st_size<8*1024**2\nwith trial.open('rb')as f:\n f.seek(max(0,trial.stat().st_size-131072));log=f.read(131072).decode(errors='replace')\noutput_length_event_mentions=log.count('Output length exceeded:')\nprint(json.dumps(dict(baseline_before_first_task=baseline,baseline_output_loop_counters=loop_before,output_length_exception_log_marker_mentions=output_length_event_mentions,observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),ready=d['ready'],MTP=d['backend']['mtp'],\n scheduler_counters=values,last_completed_request=dict(finish=finish,**counts),exact_output_token_loop_counters=loop_counts,\n server_output_token_cap=p['evaluation']['max_output_tokens_server_cap'],read_only=True,inference_request_sent=False,raw_interaction_transferred=False)))\n",
+  "reader_source_sha256": "27c0f80f054297616e5d57f8835449a09420f4927871788971ce9111599209b7",
+  "stdout": "{\"baseline_before_first_task\": {\"completed\": 4, \"failed\": 0, \"output_validation_errors\": 0, \"length_in_answer\": 2, \"length_in_reasoning\": 0, \"generated_tokens\": 485, \"reasoning_tokens\": 0, \"active\": 0, \"queued\": 0}, \"baseline_output_loop_counters\": {\"detected_jobs\": 0, \"episodes\": 0, \"stopped_jobs\": 0}, \"output_length_exception_log_marker_mentions\": 2, \"observed_at\": \"2026-11-07T12:04:52.774952+00:00\", \"ready\": true, \"MTP\": true, \"scheduler_counters\": {\"completed\": 97, \"failed\": 0, \"output_validation_errors\": 0, \"length_in_answer\": 4, \"length_in_reasoning\": 0, \"generated_tokens\": 85920, \"reasoning_tokens\": 0, \"active\": 1, \"queued\": 0}, \"last_completed_request\": {\"finish\": \"stop\", \"job_id\": 97, \"output_tokens\": 63, \"reasoning_tokens\": 0}, \"exact_output_token_loop_counters\": {\"detected_jobs\": 11, \"episodes\": 11, \"stopped_jobs\": 0}, \"server_output_token_cap\": 16384, \"read_only\": true, \"inference_request_sent\": false, \"raw_interaction_transferred\": false}\n",
+  "stderr": "",
+  "observed": {
+    "baseline_before_first_task": {
+      "completed": 4,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "length_in_answer": 2,
+      "length_in_reasoning": 0,
+      "generated_tokens": 485,
+      "reasoning_tokens": 0,
+      "active": 0,
+      "queued": 0
+    },
+    "baseline_output_loop_counters": {
+      "detected_jobs": 0,
+      "episodes": 0,
+      "stopped_jobs": 0
+    },
+    "output_length_exception_log_marker_mentions": 2,
+    "observed_at": "2026-11-07T12:04:52.774952+00:00",
+    "ready": true,
+    "MTP": true,
+    "scheduler_counters": {
+      "completed": 97,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "length_in_answer": 4,
+      "length_in_reasoning": 0,
+      "generated_tokens": 85920,
+      "reasoning_tokens": 0,
+      "active": 1,
+      "queued": 0
+    },
+    "last_completed_request": {
+      "finish": "stop",
+      "job_id": 97,
+      "output_tokens": 63,
+      "reasoning_tokens": 0
+    },
+    "exact_output_token_loop_counters": {
+      "detected_jobs": 11,
+      "episodes": 11,
+      "stopped_jobs": 0
+    },
+    "server_output_token_cap": 16384,
+    "read_only": true,
+    "inference_request_sent": false,
+    "raw_interaction_transferred": false
+  }
+}

@@ -18876,3 +18876,17 @@ are verified live at11:41:25UTC,task1unchanged. Local observer4055243 is absent
 with unknown exit status;this is not remote workload termination. Bounded
 read-only observations and original post-release collector remain the method;
 no server/task restart or helper/harness mutation.
+
+## 2026-11-07 — R867 observer visibility correction and metadata-only observation
+
+Unsandboxed `/proc` checks prove original local observer4053995/start27477571
+and duplicate4055243/start27490387 live with exact scripts. Earlier sandboxed
+absence inference is incorrect;original evidence retained with correction.
+Only the duplicate receivesSIGTERM by pinned identity;actual unified-session
+exit130. Original observer remains live and owns post-release collection.
+Remote keeper1102428/start145214081,server1102433/start145214101 and task1
+remain unchanged. No remote termination,restart,stage,model/GPU request,waiter,
+reservation or future grant. A raw log-payload read is rejected before execution;
+subsequent approved readers emit only fixed-category counts and numeric metadata.
+At12:04:52UTC source-bound truncation/parse observations remain diagnostics,
+not quality/performance verdicts or authorization for another window.

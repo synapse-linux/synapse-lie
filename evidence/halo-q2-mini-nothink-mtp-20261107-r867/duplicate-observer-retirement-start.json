@@ -1,0 +1,21 @@
+{
+  "schema": "lie.owned-read-observer-retirement.v1",
+  "verified_original_observer": {
+    "pid": 4053995,
+    "start_ticks": 27477571,
+    "group": 4053995,
+    "script_sha256": "582552a36041c13045394a29680c4fb8869673666057098b0f1336f1792866dc"
+  },
+  "verified_duplicate_observer": {
+    "pid": 4055243,
+    "start_ticks": 27490387,
+    "group": 4055243,
+    "script_sha256": "cb743ea0aef68c7dc1430f741956f7f1a56fd049959d7b751cf2b8e8c68b9b85"
+  },
+  "signal": "SIGTERM",
+  "reason": "Sandbox proc visibility cannot establish absence of an unsandboxed observer; keep original only.",
+  "remote_server_signaled": false,
+  "remote_task_signaled": false,
+  "raw_log_transferred": false,
+  "future_grant": false
+}

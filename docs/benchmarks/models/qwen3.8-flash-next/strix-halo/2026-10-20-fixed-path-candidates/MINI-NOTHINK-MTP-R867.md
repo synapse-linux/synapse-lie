@@ -36,9 +36,48 @@ Plan SHA256: `5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3`.
 Server SHA256: `42263a12997be5119f20f0972fcb9d518582f19d1d05bdc3c1b3d92c677b26a6`.
 Evidence: `evidence/halo-q2-mini-nothink-mtp-20261107-r867/`.
 The bounded remote keeper owns retirement/strong closure/release/external
-verification. Local observers have ended between goal turns; their missing
-handles do not imply a workload stop. Bounded read-only checks independently
-confirm the same keeper/server/task live at11:41:25UTC. The active goal checks
-these identities and invokes the unchanged collector only after verified
-release. No server/task restart or extra GPU scope. Standing owner-waived
-FDs/ports remain explicit; no future grant.
+verification. The original CPU-only observer remains live and collects after
+verified release. Earlier sandboxed `/proc` reads incorrectly inferred local
+observer termination: an unsandboxed PID/start/script check proves both local
+observers live. Only the duplicated observer is retired by verified identity;
+its actual exit130 is retained. No server/task restart or extra GPU scope.
+Standing owner-waived FDs/ports remain explicit; no future grant.
+
+## Read-only live findings, 12:04:52 UTC
+
+The first task is still active. Compared with its original pre-task snapshot,
+the core records93completed requests, zero failed core requests, zero output
+validation errors and two additional answer-length stops. The native trial log
+contains two exact `Output length exceeded:` markers. The report-only token
+loop detector records11new suspected exact-token repetition jobs and stops0.
+These detections are not11proven semantic agent loops or task failures.
+
+The main on-disk trajectory still has10agent turns, one recorded parsing-error
+turn and no adjacent identical complete message/call pair. All present normal
+continuation segments are inspected;none is pending and no summarization
+artifact is present. This is a serialized snapshot,not all live client activity.
+The pinned original Harbor source appends a parsing-error step and `continue`s
+before the regular trajectory dump. Its output-length exception handler can
+also recursively query the model before a normal agent turn is recorded.
+Those source paths explain why a disk snapshot can lag;the exact live Python
+control path and cause of the generated content are not established.
+
+The original trial/server/runner tails are reduced remotely to fixed-category
+counts. They contain no checked HTTP400,context-limit,transport/GPU exception
+or task-timeout marker in the inspected windows. Marker absence in a bounded
+window is not a clean whole-task verdict. No task quality or canonical PP/TG
+result exists yet. Model, KV, MTP, sampling and numerical root causes remain
+unproven. The original Mini, task, server, timeout and sampling stay unchanged.
+
+Automatic approval review rejects a raw live-log copy before execution because
+it could include sensitive prompts/model interactions. Subsequent reads export
+only category counts, numeric completion/loop metadata and timestamps;no raw
+log/prompt/response/command text is transferred by those readers. The rejected
+action and a local expanded-reader preparation error remain recorded. The
+latter fails before SSH and is corrected locally. No new inference or GPU run.
+
+Evidence: `live-delay-reconciliation.json`, SHA-bound metadata/count readers,
+`observer-visibility-correction.json` and duplicate-observer exit130. The earlier
+10-turn payload snapshot stays local;the compact published findings contain
+no generated command or response body. Q8 qualification follows actual Mini
+retirement; its candidate remains unselected in this suite.

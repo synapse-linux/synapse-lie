@@ -1,0 +1,29 @@
+{
+  "schema": "lie.local-observer-visibility-correction.v1",
+  "earlier_inference_incorrect": true,
+  "source_of_error": "Sandboxed /proc inspection did not show the unsandboxed local observer processes.",
+  "authoritative_unsandboxed_identity_check_sha256": "9a0383015df180460620f0e2c04b73bd8cdb79dd7d56289bf7290acec148f6b0",
+  "original_observer": {
+    "pid": 4053995,
+    "start_ticks": 27477571,
+    "group": 4053995,
+    "script_sha256": "582552a36041c13045394a29680c4fb8869673666057098b0f1336f1792866dc"
+  },
+  "original_observer_confirmed_live": true,
+  "duplicate_observer": {
+    "pid": 4055243,
+    "start_ticks": 27490387,
+    "group": 4055243,
+    "script_sha256": "cb743ea0aef68c7dc1430f741956f7f1a56fd049959d7b751cf2b8e8c68b9b85"
+  },
+  "duplicate_observer_retired": true,
+  "duplicate_actual_exit_code": 130,
+  "remote_workload_restarted": false,
+  "supersedes_termination_inference_in": [
+    "completion-monitor-recovery.json",
+    "observer-lifetime-reconciliation.json"
+  ],
+  "raw_evidence_preserved": true,
+  "local_observer_can_collect_after_release": true,
+  "future_grant": false
+}

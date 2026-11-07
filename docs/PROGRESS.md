@@ -40033,3 +40033,24 @@ peakCPU52.625C. Runtime Q8 link/witness/canonical256Kcomparison still follow
 actual Mini closure. Local observer handles end between turns; bounded direct
 checks confirm the same remote Mini keeper/server/task live at11:41:25UTC.
 No workload restart;unchanged collector will run after verified release.
+
+## 2026-11-07 — R867 live truncation/parse findings; local observer inference corrected
+
+First task remains active. At12:04:52UTC,93new core completions since its native
+pre-task snapshot,0core failures/0output-validation errors,2new answer-length
+stops and2native output-length log markers. Report-only token loop detector
+has11new suspected-repeat jobs,0policy stops;not11proven semantic loops.
+Serialized main trajectory has10turns/1parsing-error/no adjacent identical turn.
+Pinned original Harbor parser-error `continue` skips the normal trajectory dump;
+output-length recovery can recurse before a normal recorded turn. Exact live
+control path and model/KV/MTP/sampling/numerical cause remain unproven.
+
+Automatic review rejects raw log-payload copy before execution;approved safer
+reads return only fixed categories/counters/timestamps. Source/payload/error
+boundaries and one local reader-preparation failure are retained. No harness,
+task,server,sampling,timeout or inference change. The original local observer
+was incorrectly declared absent from sandboxed `/proc`;unsandboxed PID/start/
+script checks prove it live. Only duplicate4055243/start27490387 is retired,
+actual130. Original4053995/start27477571 remains and owns eventual collection.
+No remote workload restart. Report MINI-NOTHINK-MTP-R867.md is corrected;
+original mistaken records remain with an explicit visibility correction.
