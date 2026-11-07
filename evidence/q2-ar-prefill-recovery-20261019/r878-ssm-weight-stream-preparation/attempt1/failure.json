@@ -1,0 +1,16 @@
+{
+  "actual_test_exit_code": 1,
+  "actual_wrapper_exit_code": 1,
+  "failure": "local Clang rejects -mwavefrontsize32 before AMDGPU helper compilation",
+  "host_entry_normal": 0,
+  "host_entry_sanitized": 0,
+  "source_sha256": {
+    "tools/qualification/test-ssm-weight-stream.py": "8da712f7a2efef3d1e084311e1fc3e2e0f3117af10b5c9298a83c58a4a792fd1",
+    "tools/qualification/ssm-weight-stream-compiler-probe.cpp": "6edc8e8209ea4289b0ba3f8587c74ccac02a88389c4f9720e2b47ca75e73cba2",
+    "tools/qualification/ssm-weight-stream-loads.hpp": "05bddbb7b2f2ccb708fbc28d95025bca000a0e99e1516bc99573ee0f28b3136e",
+    "tools/qualification/ssm-weight-stream-compose.py": "eb4e7fd6ba7aff1f5b448df24873c73f9d964614f23401908160f97586dc1f94",
+    "tools/qualification/ssm-weight-stream-probe.hip": "a859cb982899c1b85740c27d9db58348f56f37cdc108f231e6ba65e39652cd6d"
+  },
+  "GPU_used": false,
+  "performance_measured": false
+}

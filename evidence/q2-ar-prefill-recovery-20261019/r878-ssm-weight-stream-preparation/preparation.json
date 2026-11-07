@@ -1,0 +1,61 @@
+{
+  "schema": "synapse-lie.ssm-weight-stream-preparation.v1",
+  "status": "CPU preparation only; unselected",
+  "qualification_sha256": "fb5469d1fc1285c33bd7c78d3e7a52770e58f378d5467b19e7dd0d198497f51b",
+  "current_source_pins_match": true,
+  "selected_parent_source_matches_immutable_R874_capsule": {
+    "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+    "kernels/hip/qwen_flash/f16_projection.hip": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+    "kernels/hip/qwen_flash/ssm_q8_buffer.hpp": "e712d46320257f1b0240eea2f22c3d0826e0242ef5b1a57a3d39141c776124a2"
+  },
+  "attempts": [
+    {
+      "attempt": "attempt1",
+      "actual_test_exit_code": 1,
+      "actual_thermal_wrapper_exit_code": 1,
+      "peak_cpu_c": 54.25,
+      "thermal_result_sha256": "cb02ca35ecf70d9e52d3d2d966cef6501446d9ec59cc8b0f0d423a3cf2d5d082"
+    },
+    {
+      "attempt": "attempt2",
+      "actual_test_exit_code": 1,
+      "actual_thermal_wrapper_exit_code": 1,
+      "peak_cpu_c": 55.75,
+      "thermal_result_sha256": "c59abe5e27ab1c165f216a58da42988bc69b9bd75429e86721fe2d8296126ed8"
+    },
+    {
+      "attempt": "attempt3",
+      "actual_test_exit_code": 0,
+      "actual_thermal_wrapper_exit_code": 0,
+      "peak_cpu_c": 54.75,
+      "thermal_result_sha256": "4279463cd617204c12bfa471cc2ee0cec8de6bfda6fa53da30396ed4ce5a0946"
+    },
+    {
+      "attempt": "final",
+      "actual_test_exit_code": 0,
+      "actual_thermal_wrapper_exit_code": 0,
+      "peak_cpu_c": 55.75,
+      "thermal_result_sha256": "ddf31d71bbab132085d95f42bfcf302b98e0ab2f500e809705de076768e14349"
+    }
+  ],
+  "scope": {
+    "HIP_operator_compiled": false,
+    "helper_only_AMDGPU_assembly": true,
+    "GPU_run": false,
+    "model_run": false,
+    "timing": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "next_gate": "After Mini retirement and prior queued Q8 delivery: separately freeze complete WGP operator build/intake; full arrays, graph, FP64, guards and balanced complete-operator timing before selection",
+  "primary_documentation": [
+    {
+      "title": "Clang23 AMDGPU builtin cache-policy bits",
+      "url": "https://releases.llvm.org/23.1.0/tools/clang/docs/AMDGPUBuiltinReference.html"
+    },
+    {
+      "title": "AMD RDNA3.5 ISA cache-policy table",
+      "url": "https://docs.amd.com/api/khub/documents/UVVZM22UN7tMUeiW_4ShTQ/content"
+    }
+  ]
+}

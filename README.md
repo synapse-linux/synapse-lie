@@ -3875,3 +3875,9 @@ last256K chunk. R512 SSM is a verified negative under independent CPU analysis:
 Normal HC delivery and long-context indexer analysis remain. Results:
 `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-MOE-MATCHED-MODEL256K-R508-DECISION.md`;
 `docs/development/validation/qwen-ssm-full-token-component-2026-10-28.json`.
+
+R878 prepares an unselected SSM prefill weight-cache-policy candidate. Actual
+CPU binding/sanitizer and helper-only gfx1151 compiler checks pass; complete
+HIP/GPU numerical qualification and timing remain pending. The original Mini
+and queued normal Q8 delivery are unchanged. See
+[the source and remaining gates](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-PREPARATION-R878.md).

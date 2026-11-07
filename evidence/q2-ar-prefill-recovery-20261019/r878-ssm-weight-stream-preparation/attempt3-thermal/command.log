@@ -1,0 +1,1 @@
+{"passed": true, "source_anchor_refusals": 7, "command_count": 15, "actual_host_executions": 2, "ASan_UBSan_LSan_requested": true, "helper_only_AMDGPU_codegen": true, "complete_HIP_operator_compiled": false, "CTest_executed": false, "GPU_executed": false, "performance_measured": false, "normal_default_changed": false}

@@ -40667,3 +40667,31 @@ original keeper/server. Every completed task hasMTPdrafts/reasoning0. This is
 partial,not final score. Both local observers and all34R874source/two package
 pins reverify;no normal-build plan exists. Scope preservation and subsequent
 fresh admission remain unchanged. See MINI-NOTHINK-MTP-R871.md.
+
+## R878 — private SSM prefill weight-cache policy, CPU preparation
+
+The selected fixed-grid WGP SSM body now has a private aux0-to-aux2/SLC-only
+weight-load candidate. Three reversible callee changes preserve original Q8
+values, descriptor/offset/width, ordered WMMA, LDS/barriers, convolution/history
+and complete two-launch entry. New files only; normal model selectors and
+R874's immutable source/package remain exact. The parent still matches the
+retained R874 capsule. No performance or physical-bandwidth claim.
+
+Final CPU method/wrapper0:18 actual commands, normal and ASan/UBSan/LSan host
+recorders, each8valid/456refusal/16sticky-error cases;seven source-anchor
+refusals. Identical generated source can be reused but a changed reconfigure
+is refused without overwrite. Clang23gfx1151 WGP/wave32 helper assembly/IR
+shows exactly one SLC-bit policy difference for original16/128bit loads;
+aux1/4/6 and other-target compilations refuse. No complete HIP operator,
+CTest,GPU forward or timing. First two method failures1 are preserved:wrong
+local Clang option,then strict older mnemonic expectation. Attempt3 and final0
+retain exact sources and outputs. Qualification fb5469d1;source/thermal record
+in evidence/q2-ar-prefill-recovery-20261019/r878-ssm-weight-stream-preparation/.
+
+At22:01:21UTC the original R871 Mini keeper/server/task10 are verified live:
+9/19completed,7PASS/2FAIL. All34R874source/two package pins still match and
+no normal-build plan exists. New SSM files are outside that capsule. After
+verified Mini retirement, the existing normal Q8 build remains next; the
+separate SSM full-module/numerical/timing gates remain pending. No concurrent
+GPU scope,normal promotion or future grant. Full record and checklist:
+SSM-WEIGHT-STREAM-PREPARATION-R878.md.
