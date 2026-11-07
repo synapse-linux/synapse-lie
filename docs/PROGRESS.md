@@ -40437,3 +40437,8 @@ At16:46:51UTC both original R870warmups finish262144tokens with actual/model
 exit0. The first measured arm,control-a,is already at32768tokens;the same
 keeper and launcher/observer remain active. No measured comparison or default
 decision yet;two warmups stay excluded from the four declared ABBA arms.
+
+At16:59:59UTC R870control-a completes256K with actual/model exit0;candidate-a
+has reached8K. Same original keeper1327981/start146931541 and launcher185440/
+start29190371, completion observer remains in local wait. Three measured arms
+and complete review/retirement remain;no partial speed or default verdict.

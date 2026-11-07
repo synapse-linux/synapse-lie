@@ -13,6 +13,12 @@ measured arm,control-a,has reached32768tokens under the same keeper and original
 launcher. CPU82.25C/GPU63C at this observation. The four measured arms and final
 review/retirement are not complete;no speed or default-selection verdict yet.
 
+At16:59:59UTC control-a has completed262144tokens with actual/model exit0;
+candidate-a is already at8192tokens. Both warmups remain completed and excluded.
+Candidate-b,control-b,final review and external retirement are still pending.
+The original keeper,launcher and completion observer remain active. This is
+one completed measured arm, not a paired speed verdict or a closed window.
+
 Frozen plan SHA256:
 `5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880`.
 Prepared after the actual symmetric R869 model-route qualification and release.
