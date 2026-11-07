@@ -18396,3 +18396,15 @@ Plan`00790050920c245b676327600a81ff7cbbb2ea1a010bc1128dbfbc5bfb141a01`,label`lie
 ## 2026-11-07 — R838 complete indexer GPU operator qualified and measured
 
 Contexts with lower complete-operator latency in both order strata: 262144. A separately qualified model integration/comparison remains required;no interpolation or default promotion follows from these four points. Complete GPU39operand/78full/672timed array checks,three changed-input graph replays and three loaded images pass. All34hashes and two external retirement scans verify. Strong`4f4f23fc00c8921ff2a9f8a8a8b7dc0d2f9bb4c204ab3ce9eb1e14c2518ff837`;release`1f04e927f14059c81c9fd1b2809cb9be9820c387c22984eeeceab22dbb4b69c5`at`2026-11-06T23:22:45.478254+00:00`. No normal model change,new model PP/AR,owned job or future grant;owner-waived leases/ports,R757 selected,MTP paused. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-OPERATOR-R838.md`.
+
+## 2026-11-07 — R839 local shared-model integration only
+
+Local GPU-masked C17 policy,actual HIP host-body recorder and actual composed
+model-expression tests pass normally and underASan/UBSan/LSan1;45commands,
+28executions,peak77.375C<98C. No remote contact,stage,FD,GPU/model request,
+reservation or future grant is created. Latest actual release remains R838
+strong`4f4f23fc00c8921ff2a9f8a8a8b7dc0d2f9bb4c204ab3ce9eb1e14c2518ff837`
+and release`1f04e927f14059c81c9fd1b2809cb9be9820c387c22984eeeceab22dbb4b69c5`.
+A later private target build/model comparison needs a fresh predecessor-bound
+scope and live gates. Owner-waived leases/ports unchanged;normalR757 stays
+selected. Thirty target CTests are declared,not executed by this local step.

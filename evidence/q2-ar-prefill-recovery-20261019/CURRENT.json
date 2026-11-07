@@ -3397,7 +3397,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Retain exact-bit word-publication component positives at 262144;integrate a clean shared C17 mark selection only in the supported ordinary-prefill envelope,then qualify the matched original-model curve before default delivery. Preserve mixed/negative depths;no fitted context interpolation,no decode/MTP change,no unchanged R822 retry.",
+  "next_action": "Build and link the R839 shared C17/model word-mark path against the exact selected four-query parent;execute all30 declared CTests and independently verify complete images/scorer machine function before model route diagnostics and matched PP2048/TG128 corpus-walk comparison through256K. R838 operator positive at exactly the final512 queries of256K remains retained;normal R757 unchanged,MTP optimization paused.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -42651,5 +42651,28 @@
     "future_grant": false,
     "GPU_used": true,
     "normal_artifact_promoted": false
+  },
+  "r839": {
+    "state": "SHARED_C17_MODEL_AND_ENQUEUE_CPU_QUALIFIED_HIP_MODEL_BUILD_PENDING",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/analysis.json",
+    "report": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-INTEGRATION-R839.md",
+    "actual_commands": 45,
+    "CPU_test_executions": 28,
+    "ASan_UBSan_LSan_exit": 0,
+    "actual_CTests_executed": 0,
+    "actual_CTests_declared": 30,
+    "shared_C17_model_and_enqueue_prepared": true,
+    "HIP_compiled": false,
+    "full_model_compiled": false,
+    "model_launch_verified": false,
+    "context": 262144,
+    "first_token": 1536,
+    "rows": 512,
+    "context_interpolation": false,
+    "normal_default_changed": false,
+    "GPU_used": false,
+    "remote_stage": false,
+    "performance_measured": false,
+    "future_grant": false
   }
 }

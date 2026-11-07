@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "state": "SHARED_C17_MODEL_AND_ENQUEUE_CPU_QUALIFIED_HIP_MODEL_BUILD_PENDING",
+  "CPU_test_executions": 28,
+  "actual_commands": 45,
+  "actual_CTests_executed": 0,
+  "actual_CTests_declared": 30,
+  "compiler_dependency_files": 264,
+  "composition": {
+    "passed": true,
+    "parent_sha256": "f0524ef8ca079ee27ad9ab5ffdfcd05fd3dc87b6d4060be6a0bbb55c251c9609",
+    "composed_sha256": "8a10d2188fedd2edb5b8ea07d35de5828b0e4fc10626fcc4dfc6dc878f6d538c",
+    "recipe_sha256": "251a4e505882b29aca5315d32f79dc4b4d43e2b6a71a08e70320e5b9085074b2",
+    "edits": 3,
+    "inverse_exact": true,
+    "shared_bench_server_caller": true,
+    "session_ABI_changed": false,
+    "numerical_bodies_changed": false,
+    "HIP_compiled": false,
+    "model_compiled": false,
+    "GPU_used": false,
+    "normal_default_changed": false,
+    "performance_assessed": false
+  },
+  "actual_parent": "R757 selected four-query scorer",
+  "normal_selected": "R757",
+  "diagnostic_context": 262144,
+  "diagnostic_first_token": 1536,
+  "diagnostic_rows": 512,
+  "context_interpolation": false,
+  "other_subcalls_unchanged": true,
+  "normal_default_changed": false,
+  "C17_policy_native_checks": 264218,
+  "C17_policy_positive_cases": 1,
+  "model_call_cases_per_process": 529,
+  "composition_negative_controls": 13,
+  "ASan_UBSan_LSan_exit": 0,
+  "observed_CPU_peak_c": 77.375,
+  "source_sha256": {
+    "include/lie/qwen_indexer_mark.h": {
+      "bytes": 1077,
+      "sha256": "3130bb8ca68ce0dc7428f35011a35eb6deec179d1afbc7d0d55bbb2f41b46888"
+    },
+    "src/models/qwen_indexer_mark.c": {
+      "bytes": 363,
+      "sha256": "d839f02d647fd05ab50a56d0911462ddaf9e9ab6bde2208c21b599682a4a0d30"
+    },
+    "kernels/hip/qwen_flash/indexer_word_model.hip": {
+      "bytes": 775,
+      "sha256": "8feec3fe4b768d549f383b7cc006e453036347d417ecdeec14a7f4d921ab3a34"
+    },
+    "kernels/hip/qwen_flash/indexer_word_model_entry.inc": {
+      "bytes": 1552,
+      "sha256": "49dbb7d4ca47b6783b430dc2813d7a3145db2ded6151dfb8210519d76c124b27"
+    },
+    "adapters/gufo-state/qwen-indexer-word-candidate-edits.json": {
+      "bytes": 1731,
+      "sha256": "251a4e505882b29aca5315d32f79dc4b4d43e2b6a71a08e70320e5b9085074b2"
+    },
+    "tests/test_qwen_indexer_mark.c": {
+      "bytes": 2066,
+      "sha256": "7376d0409d5a6a48c58521964b66ca61b7e4bc7e9824f762867a1fc3c9d88b8d"
+    },
+    "tests/qwen_indexer_word_recipe.cmake": {
+      "bytes": 2173,
+      "sha256": "40077ebddd9f4884ccbc9c0585d20295d201c24b187fd6831f9a218dd86c467e"
+    },
+    "tools/qualification/indexer-word-model-compose.py": {
+      "bytes": 4908,
+      "sha256": "535376b1fffe5e8d2a56e0bea301c01068cbc4f611693b4ac801f501604d4296"
+    },
+    "tools/qualification/test-indexer-word-model-compose.py": {
+      "bytes": 1810,
+      "sha256": "c99be9273895c1b82d5d4fbd743ade8a7683a9f214d06bc01e71ac3bc067c0ed"
+    },
+    "tools/qualification/indexer-word-model-host-test.py": {
+      "bytes": 5697,
+      "sha256": "67b1faa2ca8f5a458e5a3ded83f91fbc673d61195f6c33ee1012d51c9bd5fed1"
+    },
+    "tools/qualification/test-indexer-word-model-entry.cpp": {
+      "bytes": 4839,
+      "sha256": "1ad256148ee448bdb022c5f99d7968da7ca7d75650654c907a2b83aeed64bbd1"
+    },
+    "tools/qualification/test-indexer-word-model-dispatch.cpp": {
+      "bytes": 4868,
+      "sha256": "5d8d4b56d3ac816baf773866558f4eaf0f1361f3f30e675983b1c8042c5fa6e4"
+    },
+    "tools/qualification/indexer_word_model/CMakeLists.txt": {
+      "bytes": 3842,
+      "sha256": "dde5366b81bf98c7f6fef5c6b418902edffcad30a7b0d8e0493dac1c3ee503b2"
+    },
+    "cmake/provider/Source.cmake": {
+      "bytes": 40400,
+      "sha256": "1af52ae6c8a436eced4d9ddc74577c5c85daf5198b53ffa43e3dde436e5f0339"
+    },
+    "cmake/provider/Build.cmake": {
+      "bytes": 27593,
+      "sha256": "4f6cbc59aa0ee4dc850645b36eb03cef24037acf6a327a92c471f7c0abb70299"
+    },
+    "cmake/gufo-runtime/CMakeLists.txt": {
+      "bytes": 50058,
+      "sha256": "122400e74b042780b6f1f42a7a27923dcafc2dd8a729455bf25fddab8096b9f2"
+    },
+    "cmake/qwen-matrix.cmake": {
+      "bytes": 32111,
+      "sha256": "d6830cb13d7c87104358e0de06ed07c3314ccfc3383e32a91aaa9da3384e8bba"
+    },
+    "CMakeLists.txt": {
+      "bytes": 379174,
+      "sha256": "1eb6c865301d43353f6a77cebac9348f40df89591d46a5b972a487d705234c36"
+    }
+  },
+  "remote_stage": false,
+  "GPU_used": false,
+  "HIP_compiled": false,
+  "full_model_compiled": false,
+  "numerical_outputs_qualified_by_this_step": false,
+  "performance_measured": false,
+  "method": "Actual C17 bodies, actual new HIP host enqueue body via CPU recorder, actual emitted model expressions via CPU test doubles. No numerical or inference execution.",
+  "latest_actual_release": "R838",
+  "future_grant": false
+}

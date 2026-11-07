@@ -1,0 +1,543 @@
+{
+  "passed": true,
+  "artifact_hashes": {
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/analysis.json": {
+      "bytes": 4719,
+      "sha256": "ffaac7c0ece77682657f7d9e8441fa037f27a9d373d723ff540a976318347436"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/result.json": {
+      "bytes": 44098,
+      "sha256": "61895e7aaac136f6d14c97f4e39e8c79e3060f3044fe8869fdf41ec91346ad53"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/commands.json": {
+      "bytes": 37274,
+      "sha256": "574dbcad6b4df504741de5d63430f6ab00b8ea6e8d1a9ec1f71346cf10d7c5c0"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/composition.json": {
+      "bytes": 571,
+      "sha256": "58b4fbdbcd4ae0ad6fe3be273a9f8f83858e4a75896b8ff553a0cb643b43a556"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/caller.inc": {
+      "bytes": 3348,
+      "sha256": "e107f39f82f38f35b4f849370ddcddf98b44a39638533c5dc9e319278a3fa38b"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-thermal/result.json": {
+      "bytes": 713,
+      "sha256": "9cba5dad3c9368a13f430c85483967bc59848dc294de30bbe86fe2e68c468225"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-thermal/command.log": {
+      "bytes": 309,
+      "sha256": "72f45250960c9152130713a1ef78de14f961bcb0c63377a350eb7f2deeaf8884"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-thermal/plan.json": {
+      "bytes": 1228,
+      "sha256": "47b1896259c96dfa67e6bac8db7c47f3e41e4797d8b152a19f32790d93cf44e8"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-thermal/temperatures.jsonl": {
+      "bytes": 3669,
+      "sha256": "29b48b2959f721bbd51a64e923e774e3ec1070b9a5c53e8e373dd9a550c67e9d"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/composition-controls.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/composition-controls.stdout": {
+      "bytes": 676,
+      "sha256": "04c9df330c4a0518c6cc978bf2487edfe54b29b95f8603f4b0de98349cf1ffea"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-normal.d": {
+      "bytes": 5128,
+      "sha256": "80e4f67a8b1bda37ce828d53cbb6511498df86cd607c50abf1886fa9497a3002"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/entry-sanitized.d": {
+      "bytes": 5131,
+      "sha256": "347750057a9c61d83dd0a5c3c18b3ad8b4255a2dd5fe0d0778fa434b96ff403e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-entry-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-entry-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-entry-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-entry-run.stdout": {
+      "bytes": 66,
+      "sha256": "3831df099531d84e457b8227d6ab4a327331efaf7411b740a1ac7a9b62ee5ad1"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-0.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-1.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-invalid.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-invalid.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-unset.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal-unset.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-normal.d": {
+      "bytes": 10309,
+      "sha256": "d36ddcb59505c453f0a1d7073fa77f4c41e9211152bbacb4667b45c8e2e06f39"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-policy-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-policy-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-policy-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-policy-run.stdout": {
+      "bytes": 57,
+      "sha256": "6ee847e6e564174d950cdeb2457e279c19ae373c969fd122192bcab25a78423d"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-0.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-1.stdout": {
+      "bytes": 57,
+      "sha256": "970891a5f88ee3f15f12de573c6daf37d609c4691cfc247269a5221422acca26"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-invalid.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-invalid.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-unset.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private-unset.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-private.d": {
+      "bytes": 10310,
+      "sha256": "6a12b88e95016a0bdd8ffba95e1d2b33bbde356c891c289dc7ad6bf8a67dd09f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.o.d": {
+      "bytes": 1426,
+      "sha256": "56e040d2aa677ac22c30c53d704a439d06fe3ceba22dc41073d97155d6ef8912"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.o.d": {
+      "bytes": 1698,
+      "sha256": "71400a1e3ebd56711f6771e58fb0927ddf6106cdb09c2eb8cc303d0a39b16e0f"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_mark.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.o.d": {
+      "bytes": 1567,
+      "sha256": "00900069256c688ad415f0bf12409df1ab7575619d23c7c0717f0371c9947892"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-qwen_indexer_pair.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-0.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-1.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-invalid.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-invalid.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-unset.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified-unset.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/normal-unqualified.d": {
+      "bytes": 10314,
+      "sha256": "99e6abd0d38875725fbcd7dd13c4512b5db515a06b27b9621943d2781594fda7"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-normal.d": {
+      "bytes": 2156,
+      "sha256": "65f3036e6254a19dff0fda069ec1fbb70168acf47bf2c199d9149e984b01f05c"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/policy-sanitized.d": {
+      "bytes": 2159,
+      "sha256": "7985d7c4241c318e51f5141d4c9ef0f1c979400fccb2699d9fa6474cf52ae9f2"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-entry-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-entry-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-entry-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-entry-run.stdout": {
+      "bytes": 66,
+      "sha256": "3831df099531d84e457b8227d6ab4a327331efaf7411b740a1ac7a9b62ee5ad1"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-0.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-1.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-invalid.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-invalid.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-unset.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal-unset.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-normal.d": {
+      "bytes": 10312,
+      "sha256": "bbba0067dd27f4990f4b650637760dc0d61378fc65d48b49274fcf505fba3d42"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-policy-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-policy-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-policy-run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-policy-run.stdout": {
+      "bytes": 57,
+      "sha256": "6ee847e6e564174d950cdeb2457e279c19ae373c969fd122192bcab25a78423d"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-0.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-1.stdout": {
+      "bytes": 57,
+      "sha256": "970891a5f88ee3f15f12de573c6daf37d609c4691cfc247269a5221422acca26"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-invalid.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-invalid.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-unset.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private-unset.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-private.d": {
+      "bytes": 10313,
+      "sha256": "2138d5e748be93ca0fbfe8cc44b1d9387f433cf05a30cc86c0b55068e06493e2"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.o.d": {
+      "bytes": 1429,
+      "sha256": "fc2a95ccb03b71e9966eae51578f9af327574ff51ff8dc84ac660ee89e44f7e6"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.o.d": {
+      "bytes": 1701,
+      "sha256": "8dc30401dab079d0937e7ab981d006300159e3b16e9b8b5932e227b51284c86e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_mark.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.o.d": {
+      "bytes": 1570,
+      "sha256": "4827de47fab3fd71d341802cb802df7aaa25c4ef65809de819688df892d337fb"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-qwen_indexer_pair.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-0.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-0.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-1.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-1.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-invalid.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-invalid.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-link.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-link.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-unset.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified-unset.stdout": {
+      "bytes": 57,
+      "sha256": "5841aed8f38fc5808586e6a55f9d3bc7e062cd860c12d3ed52046590181fbd0e"
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r839-indexer-word-model-integration/attempt1-host/sanitized-unqualified.d": {
+      "bytes": 10317,
+      "sha256": "99cec0164e29c2df60013b7c6cccbd9a411704b3462b5e093c8f5521daf49947"
+    }
+  },
+  "source_sha256": {
+    "include/lie/qwen_indexer_mark.h": {
+      "bytes": 1077,
+      "sha256": "3130bb8ca68ce0dc7428f35011a35eb6deec179d1afbc7d0d55bbb2f41b46888"
+    },
+    "src/models/qwen_indexer_mark.c": {
+      "bytes": 363,
+      "sha256": "d839f02d647fd05ab50a56d0911462ddaf9e9ab6bde2208c21b599682a4a0d30"
+    },
+    "kernels/hip/qwen_flash/indexer_word_model.hip": {
+      "bytes": 775,
+      "sha256": "8feec3fe4b768d549f383b7cc006e453036347d417ecdeec14a7f4d921ab3a34"
+    },
+    "kernels/hip/qwen_flash/indexer_word_model_entry.inc": {
+      "bytes": 1552,
+      "sha256": "49dbb7d4ca47b6783b430dc2813d7a3145db2ded6151dfb8210519d76c124b27"
+    },
+    "adapters/gufo-state/qwen-indexer-word-candidate-edits.json": {
+      "bytes": 1731,
+      "sha256": "251a4e505882b29aca5315d32f79dc4b4d43e2b6a71a08e70320e5b9085074b2"
+    },
+    "tests/test_qwen_indexer_mark.c": {
+      "bytes": 2066,
+      "sha256": "7376d0409d5a6a48c58521964b66ca61b7e4bc7e9824f762867a1fc3c9d88b8d"
+    },
+    "tests/qwen_indexer_word_recipe.cmake": {
+      "bytes": 2173,
+      "sha256": "40077ebddd9f4884ccbc9c0585d20295d201c24b187fd6831f9a218dd86c467e"
+    },
+    "tools/qualification/indexer-word-model-compose.py": {
+      "bytes": 4908,
+      "sha256": "535376b1fffe5e8d2a56e0bea301c01068cbc4f611693b4ac801f501604d4296"
+    },
+    "tools/qualification/test-indexer-word-model-compose.py": {
+      "bytes": 1810,
+      "sha256": "c99be9273895c1b82d5d4fbd743ade8a7683a9f214d06bc01e71ac3bc067c0ed"
+    },
+    "tools/qualification/indexer-word-model-host-test.py": {
+      "bytes": 5697,
+      "sha256": "67b1faa2ca8f5a458e5a3ded83f91fbc673d61195f6c33ee1012d51c9bd5fed1"
+    },
+    "tools/qualification/test-indexer-word-model-entry.cpp": {
+      "bytes": 4839,
+      "sha256": "1ad256148ee448bdb022c5f99d7968da7ca7d75650654c907a2b83aeed64bbd1"
+    },
+    "tools/qualification/test-indexer-word-model-dispatch.cpp": {
+      "bytes": 4868,
+      "sha256": "5d8d4b56d3ac816baf773866558f4eaf0f1361f3f30e675983b1c8042c5fa6e4"
+    },
+    "tools/qualification/indexer_word_model/CMakeLists.txt": {
+      "bytes": 3842,
+      "sha256": "dde5366b81bf98c7f6fef5c6b418902edffcad30a7b0d8e0493dac1c3ee503b2"
+    },
+    "cmake/provider/Source.cmake": {
+      "bytes": 40400,
+      "sha256": "1af52ae6c8a436eced4d9ddc74577c5c85daf5198b53ffa43e3dde436e5f0339"
+    },
+    "cmake/provider/Build.cmake": {
+      "bytes": 27593,
+      "sha256": "4f6cbc59aa0ee4dc850645b36eb03cef24037acf6a327a92c471f7c0abb70299"
+    },
+    "cmake/gufo-runtime/CMakeLists.txt": {
+      "bytes": 50058,
+      "sha256": "122400e74b042780b6f1f42a7a27923dcafc2dd8a729455bf25fddab8096b9f2"
+    },
+    "cmake/qwen-matrix.cmake": {
+      "bytes": 32111,
+      "sha256": "d6830cb13d7c87104358e0de06ed07c3314ccfc3383e32a91aaa9da3384e8bba"
+    },
+    "CMakeLists.txt": {
+      "bytes": 379174,
+      "sha256": "1eb6c865301d43353f6a77cebac9348f40df89591d46a5b972a487d705234c36"
+    }
+  },
+  "actual_model_GPU_qualification": false,
+  "actual_CTests_executed": 0,
+  "new_GPU_window": false,
+  "future_grant": false
+}

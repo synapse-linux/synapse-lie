@@ -538,13 +538,20 @@ option(LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC
   "Build the internal exact indexer register-carry model comparison" OFF)
 option(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC
   "Build the private same-module four/eight-query indexer comparison" OFF)
+option(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC
+  "Build the private four-query/native-versus-word mark model comparison" OFF)
+if(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC AND
+    (LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR
+     LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC))
+  message(FATAL_ERROR "Word mark comparison requires the selected four-query caller")
+endif()
 if((LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC) OR
     (LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC AND
       (LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC)))
   message(FATAL_ERROR "Select only one diagnostic indexer instance")
 endif()
 if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR
-    LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+    LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC OR LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
   if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
     message(FATAL_ERROR "Indexer pair comparison requires optimized gfx1151")
   endif()
@@ -553,10 +560,33 @@ set(indexer_carry_default_enabled OFF)
 if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" AND
     NOT LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC AND
     NOT LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC AND
-    NOT LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+    NOT LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC AND
+    NOT LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
   set(indexer_carry_default_enabled ON)
 endif()
-if(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+if(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
+  # The full original model caller is shared by bench/server. No interception
+  # of HIP launches, numerical body copying or normal default change.
+  set(indexer_instance indexer_word_model.hip)
+  set(indexer_definition LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1
+    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=0 LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC=1)
+  set(LIE_QWEN_INDEXER_WORD_OBJECT "" CACHE FILEPATH "Qualified private word-mark object")
+  set(LIE_QWEN_INDEXER_WORD_OBJECT_SHA256 "" CACHE STRING "Qualified word-mark object digest")
+  if(NOT IS_ABSOLUTE "${LIE_QWEN_INDEXER_WORD_OBJECT}" OR
+      NOT EXISTS "${LIE_QWEN_INDEXER_WORD_OBJECT}" OR
+      NOT LIE_QWEN_INDEXER_WORD_OBJECT_SHA256 MATCHES "^[0-9a-f]+$")
+    message(FATAL_ERROR "Word mark comparison requires the qualified object and SHA256")
+  endif()
+  string(LENGTH "${LIE_QWEN_INDEXER_WORD_OBJECT_SHA256}" word_hash_length)
+  file(SHA256 "${LIE_QWEN_INDEXER_WORD_OBJECT}" word_object_hash)
+  if(NOT word_hash_length EQUAL 64 OR
+      NOT word_object_hash STREQUAL LIE_QWEN_INDEXER_WORD_OBJECT_SHA256 OR
+      NOT word_object_hash STREQUAL "84c5b5d0a3846cbe910390e81837c12c02473bbc869418ebf18c56628d4e5458")
+    message(FATAL_ERROR "Qualified word-mark object digest differs")
+  endif()
+  set_source_files_properties("${LIE_QWEN_INDEXER_WORD_OBJECT}" PROPERTIES EXTERNAL_OBJECT TRUE)
+  target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_QWEN_INDEXER_WORD_OBJECT}")
+elseif(LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
   set(indexer_instance indexer_reuse_compare.hip)
   # The original shared caller/context gate remains automatic in both arms.
   set(indexer_definition LIE_QWEN_INDEXER_FLOAT_CARRY_ENABLED=1
@@ -584,7 +614,8 @@ elseif(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC)
   set(indexer_definition LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC=1)
 endif()
 if(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR
-    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+    LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC OR
+    LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
   target_sources(gufo_qwen38_flash_next PRIVATE
     "${LIE_ROOT}/kernels/hip/qwen_flash/${indexer_instance}")
   set_property(SOURCE

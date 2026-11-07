@@ -1265,3 +1265,13 @@ GPUjob remains after verified release;R584selected,MTPpaused.
 comparison. All original array/timing oracles remain;the specific variant is
 slower in every measured pair. The original global-parent negatives were not
 used as a permanent algorithm veto. No selected-default change follows.
+
+## R839 — shared indexer word model integration, CPU evidence only
+
+C17/context policy and actual shared model expressions pass28normal/sanitized
+CPU tests in45commands;13composition negative controls pass. The direct
+shared-four-query/native-versus-word host entry has no qualification launch
+interceptor. Scope is exactly the final512 queries ending at256K. Thirty
+target CTests/full HIP+model compile/loaded route/model performance remain
+pending. No new GPU/model test or normal promotion;R838 remains the latest
+actual GPU operator result. See[report](INDEXER-WORD-MODEL-INTEGRATION-R839.md).

@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Private shared-model indexer mark comparison. Selected four-query scorer unchanged; C17 admits only the final512 queries of ordinary PP2048 ending at physical262144. R838 operator result is not a model gain or default admission. No decode/MTP/vision/graph/session ABI change.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_indexer_pair.h\"",
+      "new": "#include \"lie/qwen_indexer_pair.h\"\n#include \"lie/qwen_indexer_mark.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool IndexerFloatCarryEnabled() {",
+      "new": "#if defined(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC) && LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC\nbool IndexerWordMarkEnabled() {\n  static const bool enabled=[] {\n    const char* value=std::getenv(\"LIE_DIAG_INDEXER_WORD_MARK\");\n    return value && std::strcmp(value,\"1\")==0;\n  }();\n  return enabled;\n}\n#endif\nbool IndexerFloatCarryEnabled() {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        if (!lie_hip_qwen_indexer_float_carry(&binding,stream_)) {",
+      "new": "        const bool indexer_submitted =\n#if defined(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC) && LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC\n            lie_qwen_indexer_mark_word_select(&pair_request,IndexerWordMarkEnabled()) ?\n                lie_hip_qwen_indexer_float_carry_word(&binding,stream_) :\n#endif\n                lie_hip_qwen_indexer_float_carry(&binding,stream_);\n        if (!indexer_submitted) {"
+    }
+  ]
+}

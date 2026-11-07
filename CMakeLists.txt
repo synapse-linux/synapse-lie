@@ -2052,6 +2052,11 @@ if(BUILD_TESTING)
   add_test(NAME qwen-indexer-pair-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_indexer_pair_recipe.cmake)
+  add_test(NAME qwen-indexer-word-source-contract COMMAND ${CMAKE_COMMAND}
+    -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_indexer_word_recipe.cmake)
+  set_tests_properties(qwen-indexer-word-source-contract PROPERTIES TIMEOUT 180
+    LABELS "host;source-contract;not-inference" SKIP_REGULAR_EXPRESSION "SKIP optional")
   add_test(NAME qwen-iq2-commit-source-contract COMMAND ${CMAKE_COMMAND}
     -DREPOSITORY=${CMAKE_CURRENT_SOURCE_DIR} -DHC_MOE_SIGNATURE=native
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/qwen_iq2_commit_recipe.cmake)

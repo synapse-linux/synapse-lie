@@ -39468,3 +39468,18 @@ Complete-array common-scorer/two-mark client actually links onROCm;seven actual 
 ## 2026-11-07 — R838 complete indexer GPU operator qualified and measured
 
 Contexts with lower complete-operator latency in both order strata: 262144. A separately qualified model integration/comparison remains required;no interpolation or default promotion follows from these four points. Complete GPU39operand/78full/672timed array checks,three changed-input graph replays and three loaded images pass. All34hashes and two external retirement scans verify. Strong`4f4f23fc00c8921ff2a9f8a8a8b7dc0d2f9bb4c204ab3ce9eb1e14c2518ff837`;release`1f04e927f14059c81c9fd1b2809cb9be9820c387c22984eeeceab22dbb4b69c5`at`2026-11-06T23:22:45.478254+00:00`. No normal model change,new model PP/AR,owned job or future grant;owner-waived leases/ports,R757 selected,MTP paused. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-OPERATOR-R838.md`.
+
+## 2026-11-07 — R839 shared indexer word model path prepared and CPU-checked
+
+The private shared C17 selector and common bench/server model recipe admit only
+the last512 queries of ordinary PP2048 ending at256K,matching the R838 timing
+point. Direct native/word HIP entries share the four-query F32 scorer;the
+qualified word object is imported by exact hash. Full executor inverse and
+session ABI remain exact. All45 actual local commands,28normal/sanitized CPU
+tests and13composition negative controls pass,peak77.375C<98C.
+
+This is CPU control-flow/ABI evidence:30target CTests are declared but unrun;
+actual HIP/model compile,compiled/loaded-image verification and matched original
+model PP2048/TG128 walk remain pending. No new GPU/model work or normal default
+change. R838 remains the latest released GPU scope,R757 selected,MTP optimization
+paused. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-INTEGRATION-R839.md`.

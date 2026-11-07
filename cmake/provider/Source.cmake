@@ -378,6 +378,14 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # One shared caller serves normal delivery and the private comparisons;
       # target definitions and the C17 selector retain unsupported fallbacks.
       list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
+      if(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
+        if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR
+            LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR
+            LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC)
+          message(FATAL_ERROR "Word mark comparison requires the selected four-query caller")
+        endif()
+        list(APPEND manifests qwen-indexer-word-candidate-edits.json)
+      endif()
       # One shared normal/diagnostic enqueue and immutable session gate.
       # Target definitions admit the R481-qualified ordinary2048-row caller;
       # unsupported devices retain the unchanged native preprocessor branch.
