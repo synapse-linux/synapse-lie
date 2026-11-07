@@ -18673,3 +18673,18 @@ not establish a native tool-ID defect;cache/MTP/kernel/sampling cause is unprove
 No task or server update/restart, model request, build, admission, reservation or
 future grant. R848 remains the sole admitted .157 scope,9/19terminal;the original
 completion monitor continues through actual release and external verification.
+
+## 2026-11-07 — R848 mailman terminal artifacts read; task11 continues
+
+Only already-terminal owned mailman result/trial log/trajectory are read and
+hash-verified,under the same plan and boot. Original reward{} and context
+BadRequestError remain preserved. Local review recounts288exact repeated turns
+and verifies the same original SDK400body as the first task;no task/harness/
+server/model change or generated-solution execution. No new admission,build,
+GPU/model request,waiter,reservation or future grant.
+
+The original monitor confirms keeper725898/start142118029 and server725903/
+start142118048 live at07:08:58UTC. Task11sqlite-with-gcov,runner1000553/
+start143631456,started07:05:44UTC.10/19terminal,7PASS,one reward0,two context
+exceptions;nine pending,no release. HC/Q8 qualification still follows actual
+Mini retirement,strong closure,release and external keeper verification.

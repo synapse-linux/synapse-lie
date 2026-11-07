@@ -3,14 +3,13 @@
 
 ## Running, 2026-11-07
 
-Latest verified suite status, **06:36:05 UTC**: nine of19 tasks are terminal;
-`break-filter-js-from-html` ends with `BadRequestError`, reward `{}`.
+Latest verified suite status, **07:08:58 UTC**: ten of19 tasks are terminal.
 Seven tasks are PASS, reward1.0; `headless-terminal` is FAIL, reward0.0 without
-an agent exception. Task10 is active under the original keeper/server, with no
-release yet. These are partial results from the unchanged original suite.
-The original suite continues; this is a partial result. A separate native
-trajectory read at06:38:00UTC confirms152consecutive identical mailman turns,
-with combined terminal observations present. Its cause remains unproven.
+an agent exception. Both `break-filter-js-from-html` and `mailman` end with
+`BadRequestError`, reward `{}`. Task11, `sqlite-with-gcov`, is active under the
+original keeper/server, with no release yet. These are partial results from
+the unchanged original suite. The complete mailman trajectory has288consecutive
+identical turns with combined terminal output present; their cause is unproven.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
 occurred at **02:53:30 UTC** on `.157`; keeper725898/start142118029 owns the
@@ -262,3 +261,42 @@ reconciles all152observation records, independently recounts the saved first
 trajectory and pins all three original Harbor sources. Review SHA256:
 `e74f0a463d6a573c3b3fb1069421ae1eb52dee4f54b88b6770f04f70d5c6fa20`.
 There is no new GPU request, live server/harness change or task retry.
+
+## Mailman terminal result: second original context exception
+
+`mailman` ends after **3632.146483seconds (1h00m32.146s)** with reward{} and
+`BadRequestError: OpenAIException - context_budget_exceeded`. Its wrapper exits0;
+this is not a task PASS. The native verifier supplies no reward. Three original
+files are independently read/hash-verified: result, trial log and full trajectory.
+
+The complete trajectory has308agent turns and288consecutive identical
+message/complete-command turns, steps22through309. All288two-command batches
+have one nonempty combined terminal observation. Prompt counters in that span
+grow from19711to261689tokens; each response reports216completion tokens.
+This recount extends the earlier bounded live observations; it does not
+identify the cause of repetition or validate consumed KV/GPU inputs.
+
+The original SDK traceback contains exactly the same HTTP400/error payload
+as the first task: `type=invalid_request_error`, `code=invalid_request`,
+`message=context_budget_exceeded`. The already checked local HTTP correction
+in525639a18 covers this exact combination, but is not deployed into R848.
+The repeated native failure confirms the compatibility issue in the frozen
+server; successful client recovery and task completion remain unproven.
+The correction does not establish a cure for the preceding288repeated turns.
+
+Application PP822.217/TG51.271tok/s includes actual MTP50256drafted/49224accepted
+tokens and zero reasoning tokens. These are varying-request, cache-reusing
+phase counters, not canonical fixed-prompt throughput. Recorded core phases
+sum to1528.216303seconds; the remaining2103.930180seconds are unassigned,
+not evidence of GPU idle time or a harness defect.
+
+Read-only evidence: `mailman-terminal-20261107T070715023980Z/partial-read-receipt.json`
+and `mailman-reconciliation.json`, produced by `review-mailman-terminal.py`.
+Native result SHA256:
+`2830b4840ec8a029b6abc9fbed4c7da30fdbcb52f6ddeceb1de4d314dd8f3d92`;
+trajectory SHA256:
+`246c90130fa20b2afa2ed47ec1ca10897d2d3787c84fea4a3ad9859770c30883`.
+The review executes no generated solution, changes no server/harness/task and
+performs no GPU work. Task11runner1000553/start143631456 begins07:05:44UTC;
+original keeper/server are verified live at07:08:58UTC. **10/19terminal:
+7PASS,1reward0,2context exceptions;9pending.** No release or new GPU scope.

@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 mailman terminal: second native context exception
+
+Mailman ends after3632.146483s with reward{},BadRequestError/context_budget_exceeded.
+Three original artifacts hash-verify; full trajectory independently recounts
+288identical consecutive turns, all with nonempty combined batch output.
+The actual SDK400payload matches the first task exactly; the local525639a18
+HTTP correction covers that response but is not deployed in the frozen Mini.
+No client-recovery, loop-cause or task-quality success is claimed. At07:08:58UTC
+task11sqlite-with-gcov is live:10/19terminal,7PASS,one reward0,two exceptions.
+No new GPU/build scope;HC qualification follows release.
+[Native result, counters and remaining uncertainty](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R848 mailman repeats with recorded batch output
 
 Bounded native read at06:38:00UTC verifies live runner10 and152identical

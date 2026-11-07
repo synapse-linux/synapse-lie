@@ -1,0 +1,79 @@
+{
+  "schema": "synapse-lie.original-mini-mailman-review.v1",
+  "artifact_hashes_verified": 3,
+  "original_reward": {},
+  "original_exception": "BadRequestError",
+  "original_task_wall_seconds": 3632.146483,
+  "original_runner_exit": 0,
+  "actual_HTTP_error_from_original_SDK_traceback": {
+    "error": {
+      "type": "invalid_request_error",
+      "param": null,
+      "code": "invalid_request",
+      "message": "context_budget_exceeded"
+    }
+  },
+  "traceback_error_occurrences": 2,
+  "agent_turns": 308,
+  "longest_identical_message_and_complete_command_run": {
+    "turns": 288,
+    "first_step": 22,
+    "last_step": 309,
+    "first_metrics": {
+      "prompt_tokens": 19711,
+      "completion_tokens": 216,
+      "cached_tokens": 19542
+    },
+    "last_metrics": {
+      "prompt_tokens": 261689,
+      "completion_tokens": 216,
+      "cached_tokens": 261072
+    },
+    "turns_with_two_commands_and_one_nonempty_combined_observation": 288
+  },
+  "normalization": "Preserve all native step ordering/boundaries; remove only generated tool_call_id fields.",
+  "individual_call_ID_link_required_for_multi_command_batch": false,
+  "reasoning_tokens": 0,
+  "MTP": {
+    "mtp_drafted_tokens": 50256,
+    "mtp_accepted_tokens": 49224
+  },
+  "application_phase_counters": {
+    "prefill": {
+      "calls": 336,
+      "tokens": 195759,
+      "duration_ns": 238086684292,
+      "failed_calls": 0,
+      "tokens_per_second": 822.2173389584129
+    },
+    "decode": {
+      "calls": 17193,
+      "tokens": 66146,
+      "duration_ns": 1290129618592,
+      "failed_calls": 0,
+      "tokens_per_second": 51.270817324688124
+    }
+  },
+  "recorded_core_phase_seconds": 1528.216302884,
+  "wall_outside_recorded_core_phases_seconds": 2103.930180116,
+  "wall_attribution_scope": "Unassigned remainder; not GPU idle, CPU utilization or harness-defect evidence.",
+  "canonical_fixed_prompt_throughput": false,
+  "context_compatibility_fix_already_checked_locally": "525639a18; same exact error combination, not deployed in this frozen run.",
+  "full_client_context_recovery_or_task_success_proven": false,
+  "loop_root_cause_proven": false,
+  "live_server_or_harness_changed": false,
+  "generated_solution_executed_by_review": false,
+  "new_GPU_scope": false,
+  "full_suite_complete": false,
+  "native_timestamps": {
+    "started_at": "2026-11-07T06:05:10.948208Z",
+    "finished_at": "2026-11-07T07:05:43.094691Z"
+  },
+  "timestamp_scope": "Elapsed time from the same native clock; retain raw timestamps without assigning an inferred timezone.",
+  "inputs": {
+    "partial-read-receipt.json": "028c65a5ed9ed99e55220db458985f408a1fdcceab1020931a88d5157fb9c188",
+    "original/mailman__TyNGch3/result.json": "2830b4840ec8a029b6abc9fbed4c7da30fdbcb52f6ddeceb1de4d314dd8f3d92",
+    "original/mailman__TyNGch3/agent/trajectory.json": "246c90130fa20b2afa2ed47ec1ca10897d2d3787c84fea4a3ad9859770c30883"
+  },
+  "reviewer_sha256": "000f550165a351179e2da901a2b46226653f9d3ba05600704794e59e0bfd7046"
+}

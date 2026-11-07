@@ -39760,3 +39760,22 @@ Compact source/hash review and bounded native snapshot are retained under R848.
 No product/harness/task patch, new inference or GPU scope. Original suite remains
 9/19terminal,7PASS,one reward0,one context exception;HC actual build follows
 strong closure/release/external checks. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R848 mailman original failure and full trajectory retained
+
+Mailman ends after3632.146483s, reward{},BadRequestError/context_budget_exceeded;
+wrapper0 is not task PASS. Three original files hash-verify. The complete
+trajectory independently recounts288identical consecutive turns out of308,
+all with nonempty combined terminal output. Last prompt261689tokens. The SDK
+HTTP400body is exactly the first-task payload;525639a18's local C17 projection
+covers that combination but is not deployed. Full client recovery, task success
+and loop cause remain unproven;no speculative cache/MTP/sampling change.
+
+Application PP822.217/TG51.271 reflects varying requests and live cache;MTP
+50256drafted/49224accepted,reasoning0. Recorded core1528.216303s leaves
+2103.930180s unassigned,not a GPU idle/harness verdict. Local reconciliation
+executes no generated solution or model and preserves original reward/error.
+At07:08:58UTC same keeper/server run task11sqlite-with-gcov,PID1000553/
+start143631456 from07:05:44UTC.10/19terminal,7PASS,one reward0,two context
+exceptions;nine pending. No release,new GPU scope or kernel promotion;HC
+actual build remains next after full closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
