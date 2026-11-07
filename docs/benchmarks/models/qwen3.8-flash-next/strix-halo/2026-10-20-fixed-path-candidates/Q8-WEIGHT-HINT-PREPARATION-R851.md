@@ -8,6 +8,8 @@ R757 and the running R848 original Mini binary remain unchanged.
 [R852 binds the operator qualifier to the selected CU control](Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md),
 with source-bound normal/sanitizer dispatch checks and the complete CPU-tested
 result reader. It does not close the actual HIP/device/performance gates below.
+[R853 adds the complete-machine gate and original tensor/call pricing](Q8-WEIGHT-HINT-MACHINE-GATE-R853.md);
+its actual candidate build and GPU gates remain pending.
 
 R849 attributes 8.710 ms per saved ordinary-AR forward to the already selected
 two-wave Q8 K2560 entry. Its M16384/M13312 shapes are a different path from

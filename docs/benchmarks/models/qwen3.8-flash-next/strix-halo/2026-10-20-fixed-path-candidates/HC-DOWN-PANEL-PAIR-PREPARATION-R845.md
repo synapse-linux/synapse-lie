@@ -6,6 +6,11 @@ grid policy, graph verifier and complete-operator qualification recipe are now
 implemented. The native model/default path is unchanged. This is CPU-qualified
 source preparation, not a compiled HIP kernel or a performance result.
 
+Current follow-up: R843 has strongly closed/released. The original Mini R848
+now owns `.157`; R847 never staged/admitted. The R846 source capsule and this
+numerical candidate remain unchanged. Actual HIP/device qualification follows
+the Mini's full release under a new predecessor-bound scope.
+
 ## Measured scope and one implementation axis
 
 The closed R842 control profile reaches HC-down 96 times per PP2048 chunk. Its
@@ -91,7 +96,8 @@ are required when linking the qualifier; none are guessed here.
 - [x] Run normal and ASan/UBSan/LSan host binaries.
 - [x] Exercise complete CPU reader and negative controls.
 - [x] Prepare isolated HIP object and imported-object client CMake recipes.
-- [ ] After R843 release, freeze a new predecessor-bound masked build scope.
+- [ ] After current Mini R848 release, freeze a new predecessor-bound masked
+      build scope; R847's never-staged plan is stale.
 - [ ] Compile actual HIP; audit complete native/candidate functions, ABI,
       target, LDS/VGPR/scratch/spills and native control neutrality.
 - [ ] Link the full operator qualifier with actual audited objects/symbols;

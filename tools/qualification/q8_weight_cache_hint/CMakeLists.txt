@@ -15,6 +15,17 @@ set(CMAKE_HIP_STANDARD_REQUIRED ON)
 set(CMAKE_HIP_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if(NOT IS_ABSOLUTE "${LIE_Q8_HINT_SELECTED_CONTROL_IMAGE}" OR
+   NOT EXISTS "${LIE_Q8_HINT_SELECTED_CONTROL_IMAGE}")
+  message(FATAL_ERROR "The exact retained selected-CU image is required for extraction-neutrality")
+endif()
+file(SHA256 "${LIE_Q8_HINT_SELECTED_CONTROL_IMAGE}" selected_control_sha256)
+if(NOT selected_control_sha256 STREQUAL
+   "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c")
+  message(FATAL_ERROR "Selected-CU reference image differs from the retained control")
+endif()
+find_program(LIE_Q8_HINT_READELF NAMES llvm-readelf HINTS /opt/rocm/llvm/bin REQUIRED)
+find_program(LIE_Q8_HINT_OBJDUMP NAMES llvm-objdump HINTS /opt/rocm/llvm/bin REQUIRED)
 execute_process(COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/q8-weight-cache-hint-compose.py"
   "${LIE_ROOT}/kernels/hip/qwen_flash/q8_k_cooperative_body.inc"
@@ -36,6 +47,27 @@ foreach(role IN ITEMS control hint)
   target_compile_options(q8_weight_${role}_numeric PRIVATE
     -O3 -g -ffast-math -fno-finite-math-only -include chrono -mcumode)
 endforeach()
+# Qualification uses a fresh build directory. The immutable machine-audit
+# output prevents an incremental rebuild from silently replacing old evidence.
+add_dependencies(q8_weight_hint_numeric q8_weight_control_numeric)
+set(machine_audit "${CMAKE_CURRENT_BINARY_DIR}/machine-audit")
+add_custom_command(OUTPUT "${machine_audit}/audit.json"
+  COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tools/qualification/q8-weight-cache-hint-audit.py"
+    --reference "${LIE_Q8_HINT_SELECTED_CONTROL_IMAGE}"
+    --control-object $<TARGET_OBJECTS:q8_weight_control_numeric>
+    --candidate-object $<TARGET_OBJECTS:q8_weight_hint_numeric>
+    --readelf "${LIE_Q8_HINT_READELF}" --objdump "${LIE_Q8_HINT_OBJDUMP}"
+    --output "${machine_audit}"
+  DEPENDS q8_weight_control_numeric q8_weight_hint_numeric
+    $<TARGET_OBJECTS:q8_weight_control_numeric> $<TARGET_OBJECTS:q8_weight_hint_numeric>
+    "${LIE_Q8_HINT_SELECTED_CONTROL_IMAGE}"
+    "${LIE_ROOT}/tools/qualification/q8-weight-cache-hint-audit.py"
+    "${LIE_ROOT}/tools/qualification/amdgpu_function_isa.py"
+    "${LIE_ROOT}/tools/qualification/amdgpu_metadata.py"
+    "${LIE_ROOT}/tools/qualification/hip_codeobjects.py"
+  COMMAND_EXPAND_LISTS VERBATIM)
+add_custom_target(q8_weight_hint_machine_audit ALL DEPENDS "${machine_audit}/audit.json")
 include(CTest)
 foreach(mode IN ITEMS normal sanitized)
   foreach(hint IN ITEMS 0 1)

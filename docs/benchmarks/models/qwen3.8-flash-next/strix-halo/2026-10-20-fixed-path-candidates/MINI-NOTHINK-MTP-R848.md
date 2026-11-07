@@ -3,10 +3,10 @@
 
 ## Running, 2026-11-07
 
-Latest verified status, **05:25:10 UTC**: two of19 tasks are terminal;
+Latest verified status, **05:42:22 UTC**: six of19 tasks are terminal;
 `break-filter-js-from-html` ends with `BadRequestError`, reward `{}`.
-`fix-ocaml-gc` is PASS, reward1.0, and task3 is active under the original
-keeper/server, with no release yet.
+The other five completed tasks are PASS, reward1.0, and task7 is active under
+the original keeper/server, with no release yet.
 The original suite continues; this is a partial result.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
@@ -151,3 +151,21 @@ request/cache/MTP measurement scope as the first task, not a canonical speed
 comparison. The third original runner862318/start143017529 starts05:23:25UTC;
 keeper/server identities are unchanged. **2/19terminal,1PASS,1exception,17pending**.
 Evidence: `two-task-observation-20261107T052510Z.json`; no restart or new GPU scope.
+
+## Six native results, 05:42:22 UTC observation
+
+| Original task | Verdict | Native wall time |
+| --- | --- | ---: |
+| break-filter-js-from-html | BadRequestError, reward{} | 2h03m31.031s |
+| fix-ocaml-gc | PASS, reward1 | 25m45.588s |
+| pypi-server | PASS, reward1 | 4m06.073s |
+| nginx-request-logging | PASS, reward1 | 4m23.582s |
+| git-leak-recovery | PASS, reward1 | 2m39.569s |
+| fix-git | PASS, reward1 | 3m19.779s |
+
+The seventh original runner885417/start143106571 is live from05:38:15UTC;
+keeper725898/start142118029 and server725903/start142118048 are unchanged.
+Thirteen results remain pending, including that active task. Source-bound
+read-only receipt: `evidence/q2-ar-prefill-recovery-20261019/r853-q8-weight-hint-machine-gate/Mini-observation.json`.
+The unmodified original suite and completion monitor continue; local R853
+auditor preparation introduces no GPU scope or live server/harness change.

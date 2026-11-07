@@ -5,6 +5,9 @@ The private R851 candidate now has source-bound full-operator client wiring
 and a complete saved-result reader. Actual local dispatch/reader checks pass.
 The HIP numerical candidate/client, actual GPU outputs and performance remain
 **unqualified**. No selected model path or running Mini build changes.
+[R853 prepares the full-machine build gate](Q8-WEIGHT-HINT-MACHINE-GATE-R853.md)
+against the actual selected reference and reconciles original tensor/call costs;
+it does not close the actual candidate HIP/device/performance gates.
 
 The original shared Q8 operator fixture defaults to the historical WGP
 `mul_mat_vec_q8_k_cooperative` control. That is appropriate for its original

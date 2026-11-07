@@ -3,8 +3,13 @@
 
 The R845 numerical candidate is unchanged. The actual-build driver, strict
 machine-function audit and source/reference capsule are now prepared and
-CPU-checked. R843 remains the only admitted remote scope. No HIP compilation,
+CPU-checked. At preparation R843 was the only admitted remote scope. No HIP compilation,
 GPU candidate, new model result or default promotion is claimed here.
+
+Current follow-up: R843 is verified strongly closed/released. R847's later
+build plan never staged/admitted and is stale after the owner-requested Mini
+R848. The HC source capsule remains unchanged; a new build scope follows only
+after that Mini's actual strong closure/release/external verification.
 
 ## Actual native resource facts
 
@@ -75,8 +80,10 @@ verify actual compiled inputs and installed SDK identities under live gates.
 - [x] Execute 55 audit and 99 build-contract negative controls locally.
 - [x] Preserve the original failed 144-register expectation and actual exit 1.
 - [x] Export and hash-verify the source/reference-only capsule.
-- [ ] Collect/review/strong-close/release the already-running R843 scope.
-- [ ] Freeze a fresh build plan against its actual release; repeat live gates.
+- [x] Collect/review/strong-close/release R843; original receipts and external
+      verification rechecked in the R853 follow-up.
+- [ ] After current Mini R848 closes, freeze a fresh build plan against its
+      actual release; repeat live gates. Never reuse R847's stale predecessor.
 - [ ] Compile actual HIP and execute the six declared target CTests.
 - [ ] Independently audit the compiled native and candidate image/resources.
 - [ ] Link and qualify the complete GPU operator, then consider shared model

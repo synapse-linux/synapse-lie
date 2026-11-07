@@ -18630,3 +18630,20 @@ task sequence remain unchanged;monitor continues through existing keeper
 retirement/release/external checks. No overlapping GPU scope or future grant.
 Later05:25:10UTC observation:task2fix-ocaml-gc PASS/reward1,runner03active
 from05:23:25UTC(PID862318/start143017529);same keeper/server,no release.
+
+## 2026-11-07 — R853 local static Q8 gate; same R848 Mini owner
+
+Full selected-CU function/ABI/descriptor auditor and isolated build gate are
+prepared with actual saved-native inspection and 61 CPU negative controls.
+Original tensor/call cost reconciliation and 11 invalid-record controls pass;
+no new timing, physical bandwidth or compiled candidate result is claimed.
+All work uses local saved artifacts under GPU masking. No remote stage/build,
+admission, reservation or default change. HC preparation remains next after
+actual Mini strong closure/release/external verification; unused R847 is stale.
+
+Read-only observation at 05:42:22 UTC verifies original keeper725898/start142118029,
+server725903/start142118048 and runner07 PID885417/start143106571, active since
+05:38:15 UTC. Six of19 tasks are terminal, five PASS and the first context
+exception. The R848 plan, server, harness and task order stay frozen; its original
+completion monitor remains responsible for collection after keeper release.
+No overlapping GPU scope or future grant follows from this local work.

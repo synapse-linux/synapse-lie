@@ -1,0 +1,150 @@
+{
+  "observed_at": "2026-11-07T05:42:22.563306+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "state": "ADMITTED",
+  "session_state": "RUNNER-07",
+  "keeper": {
+    "pid": 725898,
+    "state": "S",
+    "parent": 1,
+    "group": 725898,
+    "start_ticks": 142118029
+  },
+  "server": {
+    "pid": 725903,
+    "state": "S",
+    "parent": 725902,
+    "group": 725902,
+    "start_ticks": 142118048
+  },
+  "active_commands": [
+    {
+      "name": "runner-07",
+      "live_identity": {
+        "pid": 885417,
+        "state": "S",
+        "parent": 725902,
+        "group": 725902,
+        "start_ticks": 143106571
+      },
+      "started_at": "2026-11-07T05:38:15.893302+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "rewards": {},
+      "exception": {
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded"
+      },
+      "wall_seconds": 7411.0307,
+      "phase_rates": {
+        "prefill": 756.584928437587,
+        "decode": 51.877409169222624
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 92847,
+        "mtp_accepted_tokens": 91647
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 1545.588259,
+      "phase_rates": {
+        "prefill": 857.0092875256115,
+        "decode": 43.934457121214635
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 5338,
+        "mtp_accepted_tokens": 4176
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 246.072999,
+      "phase_rates": {
+        "prefill": 671.6132710699453,
+        "decode": 48.00799110597749
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1775,
+        "mtp_accepted_tokens": 1472
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 263.582442,
+      "phase_rates": {
+        "prefill": 934.9319968798669,
+        "decode": 47.761570543419076
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2350,
+        "mtp_accepted_tokens": 1972
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 159.568669,
+      "phase_rates": {
+        "prefill": 750.209176857302,
+        "decode": 45.6504062922388
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1251,
+        "mtp_accepted_tokens": 999
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 199.778592,
+      "phase_rates": {
+        "prefill": 795.7211491659754,
+        "decode": 44.86120203314798
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1945,
+        "mtp_accepted_tokens": 1515
+      },
+      "reasoning_tokens": 0
+    }
+  ],
+  "release": null,
+  "source_path": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/status-20261107T054222622617Z.json",
+  "source_sha256": "3a2e0b58ac97200eff1508da2ec387ca5f3fbb17d40b44223db54be647844734",
+  "read_only": true,
+  "new_GPU_scope": false,
+  "restart": false
+}

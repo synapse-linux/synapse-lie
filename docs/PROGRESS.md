@@ -39697,3 +39697,26 @@ At05:25:10UTC task2fix-ocaml-gc is PASS/reward1,no exception,1545.588259s;
 runner03starts05:23:25UTC under the same keeper/server.2/19terminal,1PASS,
 1exception,17pending;no restart/release,new GPU scope or default change.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R853 Q8 full-machine gate and priced saved calls
+
+The R851/R852 numerical source, original qualifier and oracles stay unchanged.
+New static machine auditor checks the full saved selected CU function: 1032
+bytes, 175 packets, 36 used/40 reserved VGPR, original three-pointer ABI, CU
+mode, LDS and no-scratch/spill fields. Sixty-one altered records are refused;
+candidate records are labelled CPU fixtures, not a compiled hinted kernel.
+The isolated recipe requires the exact reference and runs the actual full audit
+after control then candidate compilation. Six existing CTest recipes are exact.
+Actual CMake/CTest/HIP compilation and complete candidate inspection remain open.
+
+Original tensor-table groups (36 SSM/12 QKV) match 192 saved AR calls across
+four observed vocabulary forwards. Unique Q8 weight surfaces are 2,038,824,960
+bytes/forward versus 675,430,400 for vocabulary. Their saved weight/time proxies
+234.081/236.282 GB/s are not DRAM measurements or hardware ceilings. Eleven
+type/span/shape/count/divisor faults are refused; all saved/source outputs replay.
+Final audit/pricing/review peaks 76.75/51.625/50.125 C, GPU masked.
+
+No new GPU scope/default/MTP or precision change. HC R845/R846 actual build
+remains first after Mini closure. At 05:42:22 UTC same Mini keeper/server and
+runner07 are live: 6/19 terminal, 5 PASS, one first-task context exception.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MACHINE-GATE-R853.md`.

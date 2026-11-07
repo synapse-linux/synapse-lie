@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R853 Q8 full-machine gate and original tensor costs checked
+
+Actual selected CU function1032bytes/175packets/36used and40reservedVGPR is
+rechecked,61audit faults and11cost-record faults refused. Original36SSM/12QKV
+groups reconcile192actual saved calls. The isolated recipe now requires a pinned
+control and full-machine audit;actual HIP/CMake/CTest and candidate GPU numerics/
+timing remain unrun. Weight/time ratios are logical proxies,not DRAM or ceilings.
+No selected kernel,Mini or MTP change. HC actual build remains first after Mini.
+[Detailed remaining gates and evidence](Q8-WEIGHT-HINT-MACHINE-GATE-R853.md).
+
 ## 2026-11-07 — R848 first original task: context exception; local HTTP fix checked
 
 Two of19tasks are terminal: first original reward{}, BadRequestError after7411.0307s;
