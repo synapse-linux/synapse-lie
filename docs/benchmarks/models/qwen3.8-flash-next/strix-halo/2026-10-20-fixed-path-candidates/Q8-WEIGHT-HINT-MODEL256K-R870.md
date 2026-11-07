@@ -8,6 +8,11 @@ original launcher,child185440/start29190371. No second launcher is started.
 There is no measured ABBA result yet. The post-release publisher is prepared
 but unexecuted; it requires the complete collected scope and external retirement.
 
+At16:46:51UTC both original256K warmups have actual/model exit0. The first
+measured arm,control-a,has reached32768tokens under the same keeper and original
+launcher. CPU82.25C/GPU63C at this observation. The four measured arms and final
+review/retirement are not complete;no speed or default-selection verdict yet.
+
 Frozen plan SHA256:
 `5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880`.
 Prepared after the actual symmetric R869 model-route qualification and release.

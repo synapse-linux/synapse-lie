@@ -47,7 +47,7 @@ remains pending. No default change or model speed claim.
 [Canonical Q8 comparison R870](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL256K-R870.md):
 same-binary PP2048/TG128/C1/cache0, two process warmups then ABBA through256K;
 86CPU refusal controls and current predecessor checks pass. Admitted16:15:50UTC,
-warmups in progress; no new performance result or default promotion yet.
+both256K warmups exit0, measured ABBA in progress; no result/default promotion yet.
 
 [HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
 full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator

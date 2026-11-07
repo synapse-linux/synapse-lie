@@ -40432,3 +40432,8 @@ proposal is resolved by the actual R857negative; older R647fixed-grid proposal
 was subsequently measured in R653. The current benchmark must close before
 any hint admission or distinct numerical experiment. At16:40:53UTC its candidate
 warmup is at190464tokens under the same verified keeper; no measured verdict.
+
+At16:46:51UTC both original R870warmups finish262144tokens with actual/model
+exit0. The first measured arm,control-a,is already at32768tokens;the same
+keeper and launcher/observer remain active. No measured comparison or default
+decision yet;two warmups stay excluded from the four declared ABBA arms.
