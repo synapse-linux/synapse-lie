@@ -18436,3 +18436,30 @@ GPU-masked saved-trace CPU qualification passes25negative controls and exact
 GPU/model request,lease/waiter/reservation or future grant. R840 remains the
 latest actual strong/release. The four-profile R840-client design is not yet
 frozen or admitted;fresh live gates remain required. No unchanged model build.
+
+## R842 frozen original-model indexer route diagnostic
+
+Plan `fdeb64c497891584fb72657a596efb9c44b6176d5630f7d8281c705bc5b46d73`
+retains R840 strong `d74199aeada28f7456955e02520450b0b7e477bebb1122f99d7ebde0fd994758`
+and release `32db5b2a443173e35b3cf95916a032ffe51f8ced5e18e3630a83465dc471960a`.
+Fresh read-only boot/registry/KFD/model-stat/SDK/cache-inventory/resource/thermal
+gates pass;all7539R840 build artifacts rehash.
+Four original-Q2 C1 profiles only:8K/TG4 OFF/ON,256K/TG1 OFF/ON;chunk2048,
+physical IDs pinned,cacheRAM0/liveOFF,restoreauto,Yarn2,noMTP. Same captured
+R840 binary;loaded native/scorer or scorer/word full image bytes and exact
+retained trace census required.69CPU method negatives pass;first CPU-only
+fixture role-order failure is preserved and corrected before freeze.
+CPU100C,900s/case,600s review,4800s whole;owner-waived leases=[]/ports=[].
+No build/install/tuning/model hash/conversion/cleanup/default promotion or
+performance claim. Original keeper owns group closure,strong/release and
+independent two-scan verification. Frozen scope alone is not admission.
+
+## R842 FINE — actual model profiles independently retired
+
+All4model commands,2masked preflights and independent review exit0;87hashes verify.
+Strong`74a4d0aba5f3a284e1784fd7aee682d2e6ffe8c739a64965b43d236ef099a5a0`;release`f46adcc18ea3150a526dc95b41ae9682098d3d941b0d8354039016e6373a8aa5`
+at`2026-11-07T01:03:59.598331+00:00`. Two independent external scans find owned
+PID/start/groups absent and KFDempty;boot/model-stat/registry match.
+No owned job/lease/waiter/reservation/restart/future grant. Owner-waived leases
+and ports remain empty. A later unprofiled model comparison needs a fresh
+plan pinned to this actual release and repeated live gates.

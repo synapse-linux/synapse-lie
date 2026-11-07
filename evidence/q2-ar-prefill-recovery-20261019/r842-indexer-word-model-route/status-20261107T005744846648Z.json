@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"at\": \"2026-11-07T00:57:44.831126+00:00\", \"keeper_live\": true, \"admission\": {\"at\": \"2026-11-07T00:56:13.744404+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"fdeb64c497891584fb72657a596efb9c44b6176d5630f7d8281c705bc5b46d73\", \"preflight_exits\": {\"0-fixture-model\": 0, \"1-fixture-model\": 0}, \"supervisor_pid\": 724194, \"supervisor_start_ticks\": 141413893}, \"case_exits\": {\"0-profile-control-8192-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 16.97952787298709}, \"1-profile-candidate-8192-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 20.737835174892098}}, \"review_present\": false, \"released\": false, \"KFD\": [\"724334\"]}\n",
+  "stderr": "",
+  "source_sha256": "b6ee2f98446df60340439dadf56122f2bcfa879274934c30ca403824f2b986a2",
+  "plan_sha256": "fdeb64c497891584fb72657a596efb9c44b6176d5630f7d8281c705bc5b46d73",
+  "remote_read_only": true,
+  "new_GPU_work": false
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "source_sha256": "337e572cd5b0ce7a2739833ddeb4168e5ae770308af01b7d635b30f826938246",
+  "analysis_sha256": "1842dac5b2733256b6f9c206077fa39c819e7e32829e5a25c5a73d4f1f1303b1",
+  "actual_trace_replay_identical": true,
+  "complete_review_and_retirement_verified": true,
+  "report_sha256": "21097004babd2ab1e25ac11fd9404f3d300ccf879980147476c2bce25170c55c",
+  "performance_assessed": false,
+  "future_grant": false
+}

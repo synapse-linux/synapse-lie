@@ -1293,3 +1293,14 @@ are rejected. The oracle requires12word calls exactly at the final512-query
 subcall of256K,with all other work/geometry unchanged and full delta closure.
 Candidate rows are CPU fixtures,not new GPU launches. Four actual profiles
 remain unstarted;R840 stays the latest release. See[report](INDEXER-WORD-MODEL-TRACE-ORACLE-R841.md).
+
+## R842 — actual original-model indexer launch and fallback qualified
+
+Four original model profiles and independent review pass. Exactly12word masks
+execute only in the final512 queries of256K;8K OFF/ON and native AR fallback,
+all other dispatch counts/geometries,eight complete loaded-image snapshots and
+full saved-trace CPU replay verify. All87hashes and two external retirement
+scans pass. Strong`74a4d0aba5f3a284e1784fd7aee682d2e6ffe8c739a64965b43d236ef099a5a0`;release`f46adcc18ea3150a526dc95b41ae9682098d3d941b0d8354039016e6373a8aa5`.
+No model throughput gain or default change;R757 retained,MTP paused. Next is
+the separate canonical unprofiled warmup+ABBA PP2048/TG128 curve through256K.
+See[report](INDEXER-WORD-MODEL-ROUTE-R842.md).

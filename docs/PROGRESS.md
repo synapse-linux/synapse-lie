@@ -39508,3 +39508,14 @@ client/images and262144physical IDs are bound for a later four-profile scope.
 No remote contact,stage,build,GPU/model work or normal promotion. Next is a
 fresh predecessor-bound diagnostic window,then the separate PP2048/TG128 curve.
 Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-TRACE-ORACLE-R841.md`.
+
+## 2026-11-07 — R842 actual indexer model runtime qualification
+
+Four original model profiles and independent review pass. Exactly12word masks
+execute only in the final512 queries of256K;8K OFF/ON and native AR fallback,
+all other dispatch counts/geometries,eight complete loaded-image snapshots and
+full saved-trace CPU replay verify. All87hashes and two external retirement
+scans pass. Strong`74a4d0aba5f3a284e1784fd7aee682d2e6ffe8c739a64965b43d236ef099a5a0`;release`f46adcc18ea3150a526dc95b41ae9682098d3d941b0d8354039016e6373a8aa5`.
+No model throughput gain or default change;R757 retained,MTP paused. Next is
+the separate canonical unprofiled warmup+ABBA PP2048/TG128 curve through256K.
+Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-ROUTE-R842.md`.
