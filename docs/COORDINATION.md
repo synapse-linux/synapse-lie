@@ -18661,3 +18661,15 @@ At 06:06:16 UTC original keeper725898/start142118029 and server725903/start14211
 are live with task10 mailman, runner913000/start143267729 from06:05:07UTC.
 Nine tasks terminal: seven PASS, one reward0, one first-task context exception;
 no release. The same original monitor still owns post-release collection.
+
+## 2026-11-07 — R848 mailman native read/source reconciliation only
+
+The bounded native reader rechecks the frozen plan/boot and live original
+runner913000/start143267729 at06:38:00UTC. It observes152consecutive identical
+agent turns with combined terminal output present. Local read-only review pins
+three actual Harbor sources and independently recounts the saved first-task
+trajectory. Synthetic trajectory IDs and multi-command observation layout do
+not establish a native tool-ID defect;cache/MTP/kernel/sampling cause is unproven.
+No task or server update/restart, model request, build, admission, reservation or
+future grant. R848 remains the sole admitted .157 scope,9/19terminal;the original
+completion monitor continues through actual release and external verification.

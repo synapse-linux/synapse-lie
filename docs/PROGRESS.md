@@ -39741,3 +39741,22 @@ Peaks 49.875/50.75 C. At 06:06:16 UTC original task10 mailman is active, same
 keeper/server: 9/19 terminal, 7 PASS, one reward0, one context exception.
 No new GPU/build/default change; HC/Q8 qualification still follows full release.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R848 mailman repetition reconciled with original Harbor source
+
+At06:38:00UTC live runner913000/start143267729 has152consecutive identical
+message/full-command turns. All152two-command batches have one nonempty combined
+terminal observation. Three original Harbor sources hash-verify: parsed commands
+receive synthetic trajectory IDs after execution, and batch output intentionally
+lacks an individual ID link. No native LIE tool-ID collision or missing execution
+result follows from the earlier reader's individual-link boolean.
+
+The full saved first-task trajectory is independently recounted at230exact
+repeated turns. Exact-repeat onset prompt counts47350/19711 do not identify a
+common context threshold; cache counters do not validate actual GPU/KV input.
+Existing R792 conditional sampler-default evidence is retained without claiming
+the live effective policy or changing defaults. Root cause remains unproven.
+Compact source/hash review and bounded native snapshot are retained under R848.
+No product/harness/task patch, new inference or GPU scope. Original suite remains
+9/19terminal,7PASS,one reward0,one context exception;HC actual build follows
+strong closure/release/external checks. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

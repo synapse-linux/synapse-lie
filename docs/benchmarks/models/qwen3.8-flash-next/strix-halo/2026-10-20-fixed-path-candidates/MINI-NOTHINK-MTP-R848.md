@@ -3,12 +3,14 @@
 
 ## Running, 2026-11-07
 
-Latest verified status, **06:15:44 UTC**: nine of19 tasks are terminal;
+Latest verified suite status, **06:36:05 UTC**: nine of19 tasks are terminal;
 `break-filter-js-from-html` ends with `BadRequestError`, reward `{}`.
 Seven tasks are PASS, reward1.0; `headless-terminal` is FAIL, reward0.0 without
 an agent exception. Task10 is active under the original keeper/server, with no
 release yet. These are partial results from the unchanged original suite.
-The original suite continues; this is a partial result.
+The original suite continues; this is a partial result. A separate native
+trajectory read at06:38:00UTC confirms152consecutive identical mailman turns,
+with combined terminal observations present. Its cause remains unproven.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
 occurred at **02:53:30 UTC** on `.157`; keeper725898/start142118029 owns the
@@ -217,3 +219,46 @@ At06:06:16UTC the same keeper/server run task10, PID913000/start143267729,
 from06:05:07UTC. **9/19terminal:7PASS,1reward0,1exception;10pending.**
 The same identities are independently re-observed live at06:15:44UTC in
 `suite-after-headless-20261107T061544Z.json`, with no release or restart.
+
+## Mailman cross-response repetition and original client source
+
+At06:38:00UTC the original mailman runner913000/start143267729 is live.
+Its trajectory has172agent turns, with152consecutive identical message and
+complete-command turns, steps22through173. Normalization removes only generated
+`tool_call_id` fields and preserves all native step boundaries. The first turn
+in that span records19711prompt tokens and216completion tokens; the last
+records146913prompt tokens and216completion tokens. All152batches contain two
+commands and one nonempty combined terminal observation. This is observed
+cross-response repetition; no final mailman verdict is inferred.
+
+Read/hash verification of the actual installed Harbor source explains the
+observation layout. Terminus2 parses text commands and generates trajectory
+call IDs after command execution. Multiple commands share one combined terminal
+output; only a single-command batch has an individual source-call link.
+The earlier reader's `all_tool_results_recorded=false` for these multi-command
+batches tests individual ID linkage, not whether execution output is missing.
+These synthetic trajectory IDs do not establish a native LIE tool-ID collision.
+The Chat wrapper sends the previous text messages plus the next user prompt;
+this is distinct from replaying these synthetic IDs as native tool calls.
+
+The full saved first-task trajectory is independently recounted locally:
+230identical consecutive turns, steps59through288, with47350prompt tokens at
+the first exact repeat. Two exact-string onset points do not prove or exclude
+a particular context threshold: semantic repetition may begin earlier. Growing
+prompt/cache counters also do not prove the correctness of consumed KV or GPU
+inputs. No cache, MTP, numerical kernel, chat-template or sampling cause is
+established by these observations.
+
+The existing R792 CPU request-parser/preset comparison remains a conditional
+sampling-default difference. It does not capture the effective sampling policy
+of these live R848 requests. No sampling change is applied from that comparison.
+The frozen Mini continues unchanged; any causal comparison needs matched inputs
+and effective-policy evidence in a separate qualified scope after release.
+HC R845/R846 actual build remains first after the existing Mini closes.
+
+Evidence: `native-prompt-metrics-20261107T063801014211Z.json` retains the exact
+bounded reader and native trajectory hash; `mailman-repetition-source-review-20261107T063800Z.json`
+reconciles all152observation records, independently recounts the saved first
+trajectory and pins all three original Harbor sources. Review SHA256:
+`e74f0a463d6a573c3b3fb1069421ae1eb52dee4f54b88b6770f04f70d5c6fa20`.
+There is no new GPU request, live server/harness change or task retry.

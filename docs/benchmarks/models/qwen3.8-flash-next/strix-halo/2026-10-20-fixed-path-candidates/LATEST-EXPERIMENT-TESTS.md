@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 mailman repeats with recorded batch output
+
+Bounded native read at06:38:00UTC verifies live runner10 and152identical
+consecutive message/complete-command turns. Each two-command batch has a
+nonempty combined terminal observation. The pinned original Harbor source
+generates trajectory call IDs after execution and intentionally combines batch
+output; absent individual ID links are not missing-output evidence. Local
+independent recount confirms the saved first task's230exact repeated turns.
+No native tool-ID, cache, kernel, MTP or sampling root cause is established.
+The original suite stays unchanged,9/19terminal;HC actual build still follows
+full release. [Observed metrics, source interpretation and evidence](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R848 headless verifier FAIL; original suite continues
 
 At06:06:16UTC nine tasks are terminal: seven PASS, one headless reward0 and the

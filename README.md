@@ -40,7 +40,9 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 
 [Current original Mini: no thinking and embedded MTP, R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
 is running on .157: nine tasks finished, seven PASS, one verifier FAIL and one
-context-budget exception; task10 is active. A local HTTP error-classification fix passes CPU/sanitizer checks;
+context-budget exception; task10 is active with repeated responses and recorded
+terminal outputs. The repetition cause remains unproven. A local HTTP
+error-classification fix passes CPU/sanitizer checks;
 it is not deployed into the frozen run. The private
 [Q8 weight-hint preparation R851](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md)
 passes local transport/entry/sanitizer and load-sentinel checks only. Full HIP,

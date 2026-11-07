@@ -1,0 +1,121 @@
+{
+  "schema": "synapse-lie.mini-native-repetition-source-review.v1",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "mailman": {
+    "snapshot": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/native-prompt-metrics-20261107T063801014211Z.json",
+    "snapshot_sha256": "21d23eca8937eae72a284dc18e7b18709e297f6094551fc1a7a8f1372687fdc7",
+    "observed_at": "2026-11-07T06:38:00.990855+00:00",
+    "reader_source_sha256": "ebc7aa366fca73e02439dbfdf285d1e33bb9149a4769d6545c2bbccfd93d4b17",
+    "native_trajectory_sha256": "57409051c6cbcee124308b1b0e64bb483a9f114925af128d1d775890ad429290",
+    "native_trajectory_bytes": 669490,
+    "agent_turns": 172,
+    "consecutive_identical_turns": 152,
+    "first": {
+      "step_id": 22,
+      "timestamp": "2026-11-07T06:09:43.660952+00:00",
+      "metrics": {
+        "prompt_tokens": 19711,
+        "completion_tokens": 216,
+        "cached_tokens": 19542
+      },
+      "batch_commands": 2,
+      "observation_records": 1,
+      "nonempty_observations": 1
+    },
+    "last": {
+      "step_id": 173,
+      "timestamp": "2026-11-07T06:37:53.271320+00:00",
+      "metrics": {
+        "prompt_tokens": 146913,
+        "completion_tokens": 216,
+        "cached_tokens": 146296
+      },
+      "batch_commands": 2,
+      "observation_records": 1,
+      "nonempty_observations": 1
+    },
+    "all_repeated_batches_have_one_nonempty_combined_observation": true,
+    "repetition_count_scope": "Direct bounded native reader at observation time; full trajectory independently recollected only after suite release."
+  },
+  "first_task": {
+    "trajectory_path": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/first-task-terminal-20261107T050330299741Z/original/break-filter-js-from-html__Du9m76Z/agent/trajectory.json",
+    "trajectory_sha256": "c32690cc2627e5e3d546febd5380c327793cf00e2604e2e8b63b5dac1f207ce8",
+    "consecutive_identical_turns": 230,
+    "first_step": 59,
+    "last_step": 288,
+    "first_metrics": {
+      "prompt_tokens": 47350,
+      "completion_tokens": 439,
+      "cached_tokens": 46809
+    },
+    "independent_local_recount": true
+  },
+  "source_pins": [
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-protocol-reference/original/harbor/agents/terminus_2/terminus_2.py",
+      "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-protocol-reference/original/harbor/llms/chat.py",
+      "sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/context-protocol-reference/original/harbor/llms/lite_llm.py",
+      "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8"
+    }
+  ],
+  "source_findings": [
+    {
+      "source": "agents/terminus_2/terminus_2.py",
+      "lines": [
+        1430,
+        1464
+      ],
+      "finding": "Terminus parses text commands and synthesizes trajectory call IDs; multi-command batches share one combined terminal observation."
+    },
+    {
+      "source": "llms/chat.py",
+      "lines": [
+        83,
+        124
+      ],
+      "finding": "The Chat wrapper forwards history and appends user/assistant text messages."
+    },
+    {
+      "source": "llms/lite_llm.py",
+      "lines": [
+        297,
+        370
+      ],
+      "finding": "Chat completion arguments assemble history plus the next user prompt; temperature is inserted conditionally and kwargs are merged before the original client call."
+    }
+  ],
+  "sampling_reference": {
+    "scope": "Existing conditional parser/preset comparison; not the actual effective sampling policy of live R848 requests.",
+    "evidence": [
+      {
+        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/conditional-scope.json",
+        "sha256": "4813c6e911cf2cd927f29272569288d9920c39250c8990674db79069bcac59df"
+      },
+      {
+        "path": "evidence/halo-q2-mini-nothink-mtp-20261106-r792/sampling-defaults-audit/verification.json",
+        "sha256": "25cbc9741c01377cf2efa7f1bffd4b93a3dab32bdaea16155701b060a943f07f"
+      }
+    ]
+  },
+  "interpretation": {
+    "exact_cross_response_repetition_observed": true,
+    "missing_batch_execution_results_proven": false,
+    "native_LIE_tool_id_collision_proven": false,
+    "cached_token_counter_proves_correct_KV_or_GPU_inputs": false,
+    "common_context_threshold_proven": false,
+    "live_effective_sampling_policy_captured": false,
+    "kernel_KV_MTP_template_or_sampling_root_cause_proven": false
+  },
+  "next_action": "Keep the frozen Mini unchanged; collect complete original results after its actual release. Any causal request-history/cache/MTP/sampling comparison requires matched inputs and effective-policy evidence in a separate qualified scope.",
+  "live_server_changed": false,
+  "harness_changed": false,
+  "generated_solution_executed": false,
+  "new_model_request": false,
+  "new_GPU_scope": false
+}
