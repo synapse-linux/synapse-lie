@@ -1,0 +1,166 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "mode": "normal",
+      "compile_argv": [
+        "/usr/bin/clang",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-DLIE_VISION=0",
+        "-O1",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/third_party/ryu",
+        "-I/usr/include/json-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r867/message-count-diagnostic/check.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/chat.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/chat_tools.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/tools.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/tool_arguments.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/text.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/penalties.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/json_parse.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dry.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/binary64.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-product-recovery-r372/liblie_core.a",
+        "-ljson-c",
+        "-luv",
+        "-lpthread",
+        "-lm",
+        "-ldl",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r867/message-count-diagnostic/parser-normal"
+      ],
+      "actual_compile_exit_code": 0,
+      "actual_run_exit_code": 0,
+      "cells": [
+        {
+          "messages": 1,
+          "body_bytes": 63,
+          "accepted": true,
+          "error": "",
+          "CPU_only": true
+        },
+        {
+          "messages": 1023,
+          "body_bytes": 33278,
+          "accepted": true,
+          "error": "",
+          "CPU_only": true
+        },
+        {
+          "messages": 1024,
+          "body_bytes": 33313,
+          "accepted": true,
+          "error": "",
+          "CPU_only": true
+        },
+        {
+          "messages": 1025,
+          "body_bytes": 33343,
+          "accepted": false,
+          "error": "invalid_messages",
+          "CPU_only": true
+        }
+      ]
+    },
+    {
+      "mode": "sanitized",
+      "compile_argv": [
+        "/usr/bin/clang",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-DLIE_VISION=0",
+        "-O1",
+        "-g",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Wl,--gc-sections",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/third_party/ryu",
+        "-I/usr/include/json-c",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r867/message-count-diagnostic/check.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/chat.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/chat_tools.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/tools.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/tool_arguments.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/text.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/penalties.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/json_parse.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/dry.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/binary64.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/q2-product-recovery-r372/liblie_core.a",
+        "-ljson-c",
+        "-luv",
+        "-lpthread",
+        "-lm",
+        "-ldl",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261107-r867/message-count-diagnostic/parser-sanitized"
+      ],
+      "actual_compile_exit_code": 0,
+      "actual_run_exit_code": 0,
+      "cells": [
+        {
+          "messages": 1,
+          "body_bytes": 63,
+          "accepted": true,
+          "error": "",
+          "CPU_only": true
+        },
+        {
+          "messages": 1023,
+          "body_bytes": 33278,
+          "accepted": true,
+          "error": "",
+          "CPU_only": true
+        },
+        {
+          "messages": 1024,
+          "body_bytes": 33313,
+          "accepted": true,
+          "error": "",
+          "CPU_only": true
+        },
+        {
+          "messages": 1025,
+          "body_bytes": 33343,
+          "accepted": false,
+          "error": "invalid_messages",
+          "CPU_only": true
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/message-count-diagnostic/check.c": "8596de14e1abff56aeb1ab73a02e2e9488365ef8336a76a5a00a9f8263490bf5",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/message-count-diagnostic/run.py": "d99d139fb6731690d1ce935eb489b206d99eace1da18e76b81761fcb07c352bb",
+    "src/chat.c": "71b6db145461fbbf45c27fc5238f9b164c0c11b676014b312624cad46ca9236a",
+    "src/chat_tools.c": "a064fddca5006da736ba1445dcace5c98653b33b0ce50e2d4e1200a6824916b7",
+    "src/tools.c": "2bd571b4508bf5b70f49c8462318dbd242b333149df741985ff348beecdc36c2",
+    "src/tool_arguments.c": "3a3a1a94464982328571e2a829085fda860836b567594ab8708ebc5d75bbecf1",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d",
+    "src/penalties.c": "2c8e499a44490f0d0eedf911ae5cdb2e5d5cf06b32a009f23836503ab98046cd",
+    "src/json_parse.c": "65e3e1474e00856fb625d7c1bced7a01f974bc0dcd7d8496b0a0943a456e95b6",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e",
+    "src/binary64.c": "91b272dc793a5e7e8fe7a23565334e000ba679b90c78e0bcc80388653dbb6a57",
+    "build/q2-product-recovery-r372/liblie_core.a": "dfc283938ab5655f5a1be86225942307a3b9bd0eee6d78c88ca662ce2ab63337"
+  },
+  "interpretation": "Current unchanged parser rejects short 1025-message bodies. This CPU boundary result alone does not prove the live HTTP rejection cause.",
+  "changed_product_source": false,
+  "changed_Mini": false,
+  "changed_Harbor": false,
+  "old_CPU_helper_archive_used": true,
+  "all_dependencies_instrumented": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "future_grant": false
+}

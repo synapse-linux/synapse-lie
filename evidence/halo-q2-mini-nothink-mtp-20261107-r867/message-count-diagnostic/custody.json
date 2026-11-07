@@ -1,0 +1,24 @@
+{
+  "schema": "lie.Mini-message-count-boundary-custody.v1",
+  "header_sha256": {
+    "include/lie/chat.h": "91fc0e02d1fa672cd4b4abcb7edd88b8eb7df422bfe3572841b38bdeb7c09b9c",
+    "include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "include/lie/core.h": "6240bf7c4175d499f7582884ea7b7c54e17312aa56b07ae5373c87963818c123"
+  },
+  "unchanged_against_preexisting_Q8_source_custody": true,
+  "diagnostic_result_sha256": "cec7d10110a46c67bafa84f83f38f60b80c631d9bfd335c6f425773720e35cd3",
+  "Harbor_saved_source_sha256": {
+    "llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+    "llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+    "agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f"
+  },
+  "source_argument": "Chat appends one user/assistant pair per successful call; the original truncation handler also appends that pair. LiteLLM adds the next user message. 510 recorded turns plus two observed length recoveries and no recorded context reset are consistent with 1025 messages on the next request.",
+  "actual_rejected_HTTP_request_body_observed": false,
+  "server_error_code_observed": false,
+  "live_causality": "Source-supported hypothesis, not a recorded raw HTTP request/body proof.",
+  "product_changed": false,
+  "Mini_changed": false,
+  "model_inference": false,
+  "GPU_used": false,
+  "future_grant": false
+}

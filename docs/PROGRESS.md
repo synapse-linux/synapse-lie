@@ -40104,3 +40104,21 @@ no speculative live fix,retry or harness change. Source-bound categories and
 local known-string hash comparison are retained in the R867evidence/report.
 At12:50:53UTC the actual Q8controller session84325 remains live in local wait,
 zero remote calls/model work. Mini release/link/model benchmark remain pending.
+
+
+## 2026-11-07 — R867 terminal repetitions and independent message-limit reproduction
+
+First terminal task has510native turns,417parsing-error turns and318identical
+final messages/call tuples,all continuation segments covered. Original counters
+show512completed requests/112053output tokens,zero failed core/output validation
+and two length stops. This is stronger than the earlier incomplete live snapshot.
+Raw interaction/command/exception payloads are not transferred.
+
+Original C17parser CPU normal+ASan/UBSan fixture accepts1024short messages and
+rejects1025with invalid_messages. Eight cells pass;old CPU helper archive reuse
+and incomplete dependency instrumentation explicit;peakCPU81.25C. One omitted
+link-dependency failure is preserved before corrected original-helper linkage.
+Pinned Harbor history updates support the1025-message rejection hypothesis,
+but the actual failed request/code is not captured. Raising a limit alone does
+not repair417prior parsing errors/318repetitions. Product/Mini/harness/Q8pins
+unchanged;later LIE-side diagnosis remains separate from Q8performance admission.

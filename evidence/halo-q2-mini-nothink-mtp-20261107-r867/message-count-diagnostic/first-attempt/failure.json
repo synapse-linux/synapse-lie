@@ -1,0 +1,12 @@
+{
+  "actual_compile_exit_code": 1,
+  "actual_thermal_exit_code": 1,
+  "reason": "Diagnostic linkage omitted original JSON event parser and DRY option helpers; no test binary executed.",
+  "source_sha256": {
+    "run.py": "e85a73149fe375b74708137b4e4ee82539072c7414b8bec3466691b056e0ff94",
+    "normal-compile.log": "4fe4f250b0399cf5324c19f2dec0e75f3def08b08b31cc1b9bf6533fe38f9e06",
+    "result.json": "68e9227b8a79243bd03053cffa8dbe54aa614a680a2de113eaadbbc7d921510e"
+  },
+  "GPU_used": false,
+  "product_source_changed": false
+}

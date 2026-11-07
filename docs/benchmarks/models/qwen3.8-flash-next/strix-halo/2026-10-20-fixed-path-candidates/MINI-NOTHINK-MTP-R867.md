@@ -114,3 +114,43 @@ server/harness change follows this observation.
 Evidence: `first-task-bad-request-projection.json` and its SHA-bound protocol
 category reader. At12:45:18UTC runner02 remains live under the same keeper/server;
 both original Mini observer and post-Mini Q8controller are independently live.
+
+
+## Terminal first-task trace and parser boundary, 12:55 UTC
+
+The finished native trajectory now contains510agent turns,417with parsing-error
+observations and a final318-turn run of identical full messages/call tuples.
+All present continuation segments are covered;there is no copied context or
+recorded summarization boundary. These are exact recorded repetitions,not an
+inference from the earlier report-only token detector. No response or command
+text is exported. Repetition content/cause remains unproven.
+
+Its original before/after snapshots independently record512completed requests,
+112053generated tokens,zero failed core requests,zero output-validation errors,
+zero reasoning tokens and two additional answer-length stops. They also expose
+an unchanged1024-message limit. The generic client HTTP400 is therefore not a
+recorded failed inference job;this does not prove the location of its rejection.
+
+A CPU-only fixture compiles the unchanged C17chat parser and its original
+helpers. Both normal and ASan/UBSan executions accept1/1023/1024short messages
+and reject1025with `invalid_messages`,despite a body of only33343bytes. The
+fixture accesses no original task history,model or GPU. Original CPU helper
+archive reuse is explicit;not all dependencies are sanitizer-instrumented.
+Eight parser cells pass,peakCPU81.25C. The first diagnostic linkage omits JSON
+parse/DRY helpers and exits1;its source/log/result/thermal record is preserved.
+The corrected linkage adds those original helpers;no product code is modified.
+
+Pinned original Harbor `Chat.chat` appends one user/assistant pair per successful
+call. The output-length recovery also appends the truncated pair;LiteLLM adds
+the next user message. Thus510recorded turns plus two length recoveries are
+consistent with1025messages on the next request. This is a source-supported
+cause candidate;the actual rejected request/error code is not captured here.
+Simply raising the limit would not fix the preceding417parse errors/318repeats.
+
+Open work is to establish the parser/transport rejection code and the separate
+cause of repeated malformed responses,then design the smallest LIE-side fix.
+The original Mini/harness/server/sampling remain unchanged. Q8controller pins
+and source stay intact;the Q8 build still follows actual complete Mini release.
+Evidence: `terminal-task01-counter-deltas-20261107T125317555519Z.json`,
+`terminal-task01-native-metadata-20261107T125522141951Z.json`,and
+`message-count-diagnostic/{check.c,run.py,result.json,custody.json}`.

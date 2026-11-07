@@ -1,0 +1,8 @@
+/usr/bin/ld: /tmp/tool_arguments-a58193.o: in function `lie_tool_arguments_valid':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/tool_arguments.c:30:(.text.lie_tool_arguments_valid+0x7c): undefined reference to `lie_json_parse_description_init'
+/usr/bin/ld: /home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/tool_arguments.c:45:(.text.lie_tool_arguments_valid+0x1c8): undefined reference to `lie_json_parse_events'
+/usr/bin/ld: /tmp/penalties-4f1e09.o: in function `lie_penalty_options_init':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/penalties.c:11:(.text.lie_penalty_options_resolve+0x86): undefined reference to `lie_dry_options_init'
+/usr/bin/ld: /tmp/penalties-4f1e09.o: in function `lie_penalty_options_resolve':
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/penalties.c:38:(.text.lie_penalty_options_resolve+0x202): undefined reference to `lie_dry_options_valid'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
