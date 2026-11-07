@@ -40720,3 +40720,29 @@ no normal-build plan. Original Mini then queued normal Q8 delivery retain their
 order; new SSM files stay outside the immutable capsule. No overlapping stage,
 job,reservation or future grant. Full details:SSM-WEIGHT-STREAM-QUALIFIER-R879.md;
 evidence/q2-ar-prefill-recovery-20261019/r879-ssm-weight-stream-qualification/.
+
+## R880 — one masked SSM build/intake/fixture-link procedure, CPU method only
+
+New ssm-weight-stream-build.py binds frozen source/native code artifacts,
+two private numerical compiles, actual C17/C++20 normal/sanitizer command
+census,four required actual CTests,original numerical-oracle checks,full WGP
+sentinel/descriptor/policy intake and exact fixture linking. Final client-image
+inventory requires native/candidate once each and excludes the unlinked control.
+Fixture HIP frontend work is counted separately; no numerical leaf is rebuilt
+from the imported native archives and no client/model is executed by the tool.
+Original R812 input/JUnit checks are reused byte-exact with new expected test IDs.
+
+Seven actual CPU tests pass under98C,peak50.25C. Synthetic compile/JUnit/image
+fixtures are explicitly not build evidence. Tiny real children exercise0/7
+and a timeout with unknown child exit/wrapper124. Earlier successful sources
+and coverage corrections remain:reset valid contract before path negatives;
+reject normal-source duplicates replacing sanitizer units. No CMake/CTest/HIP,
+GPU request,normal default or source package/admission is claimed.
+
+At22:49:30UTC original Mini R871 reaches12complete/9PASS/3FAIL,task13live.
+Mailman nowPASS1977.642561s,sqlite-with-gcovPASS403.470394s,sparql-university
+reward0/no exception394.235092s;reasoning0. These are partial native task
+durations,not an isolated kernel/MTP throughput result. R87434source/two package
+pins still match,no normal-build plan;original order remains. See
+SSM-WEIGHT-STREAM-BUILD-METHOD-R880.md and
+evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/.

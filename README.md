@@ -3886,3 +3886,8 @@ R879 connects that candidate to the original complete SSM verifier and an
 unlinked native-policy control. The22CPU checker tests pass; full HIP build,
 GPU output qualification and timing are pending. No normal default changes.
 [Verifier and acceptance work](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-QUALIFIER-R879.md).
+
+R880 adds the masked SSM build/link procedure, with7CPU method tests passing.
+Actual HIP compilation, fixture linking and GPU timing remain pending; the
+active Mini and queued normal Q8 delivery retain priority.
+[Build procedure and remaining gates](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-METHOD-R880.md).

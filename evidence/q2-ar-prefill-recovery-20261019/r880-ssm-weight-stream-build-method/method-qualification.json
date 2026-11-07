@@ -1,0 +1,50 @@
+{
+  "schema": "synapse-lie.ssm-weight-stream-build-method-CPU.v1",
+  "CPU_method_passed": true,
+  "actual_CPU_method_exit_code": 0,
+  "actual_thermal_wrapper_exit_code": 0,
+  "actual_unittest_cases": 7,
+  "actual_CPU_child_checks": {
+    "successful_child_exit": 0,
+    "failed_child_exit": 7,
+    "timeout_actual_exit": null,
+    "timeout_wrapper_status": 124
+  },
+  "synthetic_compile_JUnit_and_image_records_not_build_evidence": true,
+  "actual_CMake_executed": false,
+  "actual_CTest_executed": false,
+  "actual_HIP_compilations": 0,
+  "actual_GPU_or_model_requests": 0,
+  "full_build_or_client_link_verified": false,
+  "planned_numerical_HIP_compilations": 2,
+  "planned_fixture_HIP_frontend_compilations": 2,
+  "normal_default_changed": false,
+  "future_grant": false,
+  "reused_source_matches_closed_R812": true,
+  "source_sha256": {
+    "tools/qualification/ssm-weight-stream-build.py": "6505a9da07c8614cd38d0de143a8ca868245048fefc7700129bb01b3cf372712",
+    "tools/qualification/test-ssm-weight-stream-build.py": "1190d7ca18a60cf68bb13e08804d8ba63587583ab0eafdb35f1a2f149f3ca912",
+    "tools/qualification/ssm-epilogue-vector-build.py": "a9a23f6c81969e91d30c35ef9720b77500ea05ffaf263bcea2d26d6466a29c95",
+    "tools/qualification/hip_codeobjects.py": "738ef98def2e277fdf8ca0abb1ba2d182748793189b68e2e509b247f0258e881",
+    "tools/qualification/ssm-weight-stream-audit.py": "cc0dfb1e2c6b584a50392d650e11fbbf7f58245f61cd17d8b337be565bb5815b",
+    "tools/qualification/ssm_weight_stream_build/CMakeLists.txt": "6c4b35f6b9184a7f87dd8a400f9687e7efe8e0e71385efdfdb4e2827f45b620d",
+    "tools/qualification/ssm_weight_stream_component/CMakeLists.txt": "2f48af356e5a557fb5b837480d881f07cdac11983f103d54cf09bb06b241dca6"
+  },
+  "actual_CPU_thermal_guard": {
+    "argv": [
+      "python3",
+      "-B",
+      "tools/qualification/test-ssm-weight-stream-build.py"
+    ],
+    "child_exit_code": 0,
+    "exit_code": 0,
+    "reason": null,
+    "peak_c": {
+      "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+      "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+      "/sys/class/hwmon/hwmon5/temp1_input": 47.0,
+      "/sys/class/hwmon/hwmon6/temp1_input": 50.25
+    },
+    "elapsed_s": 1.1324640469974838
+  }
+}

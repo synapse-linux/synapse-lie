@@ -1,0 +1,106 @@
+{
+  "schema": "synapse-lie.ssm-weight-stream-build-small-evidence.v1",
+  "files": {
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/method-qualification.json": {
+      "sha256": "5f9eefbcfe988cc19ef11a176c3cac0b23ab5e88b57608dd988f5964a2f3bd90",
+      "bytes": 2205
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/attempt1-thermal/plan.json": {
+      "sha256": "539cbd99731d2f2a3453a6aa6a893d1c04c3c025e57b37c84e7077856dc919c4",
+      "bytes": 929
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/attempt1-thermal/result.json": {
+      "sha256": "b382aa03dd0daafcdba26c0e021a61b6e2944478aecc40e04bde44c5519c24ca",
+      "bytes": 416
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/attempt1-thermal/command.log": {
+      "sha256": "0e628cb3078fa3ef493bd5a6614aae5fc2e52bb11383774d0738b3c32af009c1",
+      "bytes": 103
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/attempt1-thermal/temperatures.jsonl": {
+      "sha256": "2905e2ab624600fa729f474090132d91a4cc6ac1df05f3d3860b7df02c6d9120",
+      "bytes": 1840
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/verified-thermal/plan.json": {
+      "sha256": "5c4bba45b30cbd8dd3ff0c606904e5d2719dac85419e07eaa02efd9cfc996f29",
+      "bytes": 929
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/verified-thermal/result.json": {
+      "sha256": "3a9230eb9e0a1150f2ba865784fa418b92a41b98f9d4d26ac6319783911c1d06",
+      "bytes": 415
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/verified-thermal/command.log": {
+      "sha256": "e953b76b93474ce3b380d27070d22d5ff990a94288e5c6ed4d45b5b967b4677d",
+      "bytes": 105
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/verified-thermal/temperatures.jsonl": {
+      "sha256": "b917e4ed7c82afd0e2170a4a7ba0c1cd88f9d3200dedb9bb9be632ec91f2e95e",
+      "bytes": 1839
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/final-thermal/plan.json": {
+      "sha256": "1f8af035af17a2a06aba77fd60cc537744ef4863a578e062ab56e50b1e6cc7a4",
+      "bytes": 929
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/final-thermal/result.json": {
+      "sha256": "9309fdb38ad762ca051512c35868cb918af6d93f9a370c118860296920b46222",
+      "bytes": 415
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/final-thermal/command.log": {
+      "sha256": "3e5917dfc1786bd7a112da89dae00c8042e7da2032f142c53166e98151766c7c",
+      "bytes": 105
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/final-thermal/temperatures.jsonl": {
+      "sha256": "f9bc8412de6c7ebf7dc6a00e3abab5bfbfbea877c9a5e397381a94c91269cadb",
+      "bytes": 1840
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/census-verified-thermal/plan.json": {
+      "sha256": "66607835919045548fa607b1efb0791b8750393793a1de5beec36f9419bc00e6",
+      "bytes": 929
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/census-verified-thermal/result.json": {
+      "sha256": "fb6c302c86ccb14bcffc22c52f86975181eca0c80db6b2089c12378cc32e8524",
+      "bytes": 415
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/census-verified-thermal/command.log": {
+      "sha256": "354de7570f516bdda12860a1269a022f464a034a487154a644d46000b5cd6c09",
+      "bytes": 105
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/census-verified-thermal/temperatures.jsonl": {
+      "sha256": "75c86f20aa94ae93c1a2f2d716422f3a502cc7689bf0faf88da6a8e64a9bf94a",
+      "bytes": 1840
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/attempt1-sources/ssm-weight-stream-build.py": {
+      "sha256": "d2e30bbbf4690c531ddc946d4af28105160fa2dd9498a7b08ef3689d4f4d9f4c",
+      "bytes": 13023
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/attempt1-sources/test-ssm-weight-stream-build.py": {
+      "sha256": "327a1c879e276ed8b6c05840eff485440b0292eab838fb90c256a27c610986b9",
+      "bytes": 7961
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/attempt1-sources/sources.json": {
+      "sha256": "f531113604cee48e158dce5cc0dfcfeef1b84bfeace9439b1ecdd4d3342eae82",
+      "bytes": 442
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/pre-correction-sources/test-ssm-weight-stream-build.py": {
+      "sha256": "046bc362cd3a4233618352778606b900bfd7b35801d1cd1d9de2651ba40503ce",
+      "bytes": 12137
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/pre-correction-sources/record.json": {
+      "sha256": "9ecdeb020681f4c48acf04acc3fd4a831b31e1b065dd286da1e5571670c4795c",
+      "bytes": 334
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/before-census-fix/ssm-weight-stream-build.py": {
+      "sha256": "5d8ab686ca4d19783e3794fa2c0dacd6a5cd734fb73f44ae95929b6009ccd16b",
+      "bytes": 13008
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/before-census-fix/test-ssm-weight-stream-build.py": {
+      "sha256": "28af635b4e3c3223571616a13f5a09e78a501dba87e9044f06f012629d84c1ff",
+      "bytes": 12185
+    },
+    "evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/before-census-fix/sources.json": {
+      "sha256": "cbb3e63336956c10be43d88238fe6158163e6a2a8162dc77714ece68961dca05",
+      "bytes": 474
+    }
+  },
+  "no_compiled_binary_or_image_or_model_or_live_interaction_exported": true
+}

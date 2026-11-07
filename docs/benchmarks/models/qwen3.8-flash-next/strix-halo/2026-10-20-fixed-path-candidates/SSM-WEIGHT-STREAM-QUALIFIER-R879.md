@@ -121,3 +121,7 @@ These new files do not enter that immutable package. The existing normal Q8
 delivery remains next after verified Mini retirement/collection. Any later
 SSM build or GPU scope requires its own actual predecessor and fresh live gates.
 No overlapping job, reservation, automatic promotion or future grant is created.
+
+[R880](SSM-WEIGHT-STREAM-BUILD-METHOD-R880.md) subsequently supplies the complete
+masked build/link procedure and CPU method checks. Its full HIP build, static
+intake, client link and GPU/timing gates are still unexecuted.

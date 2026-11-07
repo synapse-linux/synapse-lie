@@ -1,0 +1,7 @@
+{
+  "actual_CPU_method_exit": 0,
+  "CPU_tests": 7,
+  "source_sha256": "046bc362cd3a4233618352778606b900bfd7b35801d1cd1d9de2651ba40503ce",
+  "coverage_correction": "restore the valid frozen contract before path/digest refusal cases so their failures cannot be caused by an earlier malformed contract",
+  "actual_CMake_or_HIP": false
+}

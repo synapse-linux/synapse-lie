@@ -1,0 +1,9 @@
+{
+  "source_sha256": {
+    "tools/qualification/ssm-weight-stream-build.py": "5d8ab686ca4d19783e3794fa2c0dacd6a5cd734fb73f44ae95929b6009ccd16b",
+    "tools/qualification/test-ssm-weight-stream-build.py": "28af635b4e3c3223571616a13f5a09e78a501dba87e9044f06f012629d84c1ff"
+  },
+  "actual_CPU_method_exit": 0,
+  "actual_CMake_or_HIP": false,
+  "remaining_gap": "compile-unit filename totals did not independently require one normal and one sanitized command per host source"
+}
