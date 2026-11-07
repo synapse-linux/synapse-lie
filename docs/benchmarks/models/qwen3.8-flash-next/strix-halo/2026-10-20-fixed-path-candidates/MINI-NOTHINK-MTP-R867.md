@@ -273,6 +273,33 @@ change or automatic output rewrite is introduced.
 
 Evidence: `parser-protocol-review/{source-intake.json,PROVENANCE.md,review-terminal.py,category-replay.json}`.
 
+## First-task failed-response shape check, 14:38 UTC
+
+The exact same finished receipt and trajectory now yield an additional bounded
+metadata observation: none of the417 failed responses is empty or whitespace.
+All contain an opening brace;416 contain no closing brace. The most frequent
+identical response appears355 times and is255 UTF-8 bytes with60 native ATIF
+completion tokens every time. Other failed responses reach18138bytes, so these
+observations do not establish a uniform255-byte response ceiling.
+
+The frozen original Harbor error branch stores `message=llm_response.content`
+directly. Its source is read/hash-verified and retained with Apache-2.0
+provenance; the inspected branch does not construct a shortened preview.
+This does not prove byte equivalence all the way back to the HTTP response.
+The355 repeated responses have native prompt counts100842–145501. These are
+ATIF usage counts, not a physical-KV fit measurement. Their finish reason is
+not available in these inspected fields. The seven shape controls pass first;
+all417 native token metrics are present.
+
+This narrows the observation to nonempty incomplete JSON at the recorded
+client boundary. It does not locate where it becomes incomplete or establish
+a model,MTP,cache,numerical,transport or output-budget cause. No patch,retry,
+new inference or raw interaction/log transfer occurs. Mini continues under the
+same keeper and source-pinned post-release collection/build controllers.
+Evidence under `parser-protocol-review/`: `response-shapes-projection.json`,
+the two pinned readers and observations, plus the original error-step source
+excerpt and exact first-party reader bytes.
+
 ## Original observer projection through task9, 13:29 UTC
 
 | Original task | Native outcome | Task wall time |

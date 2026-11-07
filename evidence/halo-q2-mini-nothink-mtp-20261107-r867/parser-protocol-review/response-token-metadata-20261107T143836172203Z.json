@@ -1,0 +1,59 @@
+{
+  "actual_exit_code": 0,
+  "reader_source_sha256": "51413bc41663df056b3eeb7f26ba104c3930d366b63c6502e204fad5863c7ec8",
+  "base_reader_sha256": "45b035d6ee7d705ce67ed8b4ba17721d877b2e5deae08c9cf74ff6ebb562f72f",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_interaction_payload_transferred": false,
+  "observed": {
+    "schema": "lie.terminal-failed-response-token-metadata.v1",
+    "observed_at": "2026-11-07T14:38:36.080743+00:00",
+    "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+    "trajectory_sha256": "7768dbc26737e88f1ca34cf17125dd471fd2257e7ec86a8bc1ff45a41ca5ab12",
+    "failed_turns": 417,
+    "completion_token_histogram": {
+      "521": 1,
+      "10678": 1,
+      "9383": 1,
+      "5329": 1,
+      "3718": 1,
+      "3703": 1,
+      "3155": 1,
+      "2377": 1,
+      "2342": 1,
+      "1987": 1,
+      "193": 1,
+      "136": 1,
+      "89": 1,
+      "61": 1,
+      "146": 1,
+      "63": 46,
+      "139": 1,
+      "60": 355
+    },
+    "missing_completion_metrics": 0,
+    "dominant_identical_response_count": 355,
+    "dominant_completion_token_histogram": {
+      "60": 355
+    },
+    "prompt_token_bounds": {
+      "count": 417,
+      "minimum": 2576,
+      "maximum": 145501
+    },
+    "dominant_prompt_token_bounds": {
+      "count": 355,
+      "minimum": 100842,
+      "maximum": 145501
+    },
+    "original_ATIF_metrics": true,
+    "finish_reason_available_from_these_fields": false,
+    "raw_response_transferred": false,
+    "raw_command_transferred": false,
+    "raw_feedback_transferred": false,
+    "original_harness_changed": false,
+    "new_model_request": false,
+    "GPU_used": false,
+    "future_grant": false
+  }
+}

@@ -56,6 +56,8 @@ are reward0 task verdicts,not transport exceptions or a proven kernel cause.
 Later metadata identifies the scheduler's `test_performance_thresholds`
 (1failed/5passed) and webserver's `test_hello_html_exists`. These native task
 test names do not measure LIE inference throughput or establish assertion cause.
+The first-task parser failures contain nonempty incomplete JSON; their255-byte
+repeated case has60native completion tokens. The causal origin remains open.
 
 [Previous completed original Mini R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
 has completed on .157: **19/19 tasks, twelve PASS, five verifier FAILs and two

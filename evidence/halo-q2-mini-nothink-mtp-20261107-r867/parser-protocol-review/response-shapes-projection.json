@@ -1,0 +1,27 @@
+{
+  "schema": "lie.terminal-failed-response-shapes-projection.v1",
+  "source_sha256": {
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/parser-protocol-review/response-shapes-20261107T143332745089Z.json": "a0a276166f4a682023ecfac074e92748408b7d2053eae60148c62e302e32bf64",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/parser-protocol-review/response-token-metadata-20261107T143836172203Z.json": "8d9f537c70c5d74c6d8ef6f367e9af0fced10be7f792e01d0aaf3b7b5c0ea417",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r867/parser-protocol-review/original-harbor-error-step-source-20261107T143613925878Z.json": "5d506f293f35270423aaab7ed5f3f3f6995dcc03fd88f6aeb49526ce0c87edee"
+  },
+  "failed_response_turns": 417,
+  "empty_or_whitespace_responses": 0,
+  "missing_close_brace": 416,
+  "dominant_response_occurrences": 355,
+  "dominant_response_utf8_bytes": 255,
+  "dominant_response_completion_tokens": 60,
+  "largest_failed_response_utf8_bytes": 18138,
+  "dominant_native_prompt_token_bounds": {
+    "count": 355,
+    "minimum": 100842,
+    "maximum": 145501
+  },
+  "original_Harbor_error_step_stores_direct_content": true,
+  "full_HTTP_transport_byte_comparison_performed": false,
+  "finish_reason_known": false,
+  "numerical_or_MTP_cause_proven": false,
+  "read_only": true,
+  "new_model_request": false,
+  "original_harness_changed": false
+}

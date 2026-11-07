@@ -40262,3 +40262,23 @@ Base/derived source hashes and original receipt/stdout hashes are retained in
 `terminal-verifiers-tasks13-14-metadata-20261107T142814770919Z.json` under R867.
 No raw interaction/log export, new inference, retry, harness or server change.
 Mini task15 remains live; Q8 still awaits its complete release and collection.
+
+## 2026-11-07 — R867 first-task failures are nonempty incomplete JSON
+
+Same finished receipt/trajectory hashes:0empty or whitespace responses,417with
+opening braces,416without closing braces. The dominant identical response has
+255UTF-8bytes/60native ATIF completion tokens in all355occurrences. Another
+failed response is18138bytes; no uniform255-byte ceiling is established.
+Native prompt counts for the dominant case range100842–145501; these are
+usage metrics, not physical-KV evidence. Finish reason is absent from these
+inspected fields; no EOS/output-budget/MTP/numerical cause is inferred.
+
+Original frozen Harbor source directly stores llm_response.content in its
+error-step message. Exact source lines/hash and Apache-2.0 provenance are
+retained; the inspected logger branch does not make a shortened preview.
+HTTP-to-client byte equivalence remains unverified. Seven fixed shape controls
+pass and all417native token metrics are available. Read-only sizes/categories
+and token counts only, no raw interaction/log export, model request, retry or
+harness/server modification. Source-bound compact observation:
+`evidence/halo-q2-mini-nothink-mtp-20261107-r867/parser-protocol-review/response-shapes-projection.json`.
+The original Mini and existing post-release Q8 controller remain untouched.
