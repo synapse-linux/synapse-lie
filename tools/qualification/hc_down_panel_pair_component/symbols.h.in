@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: MIT
+// Actual audited names supplied by the numerical build receipt, never guessed.
+#define LIE_HCD_NATIVE_SYMBOL "@LIE_HCD_NATIVE_SYMBOL@"
+#define LIE_HCD_PANEL_PAIR_SYMBOL "@LIE_HCD_PANEL_PAIR_SYMBOL@"

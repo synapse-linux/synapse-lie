@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_compiled": false,
+  "GPU_used": false,
+  "commands": 17,
+  "actual_host_binaries": 4,
+  "CMake_CTest_executed": false,
+  "C_standard": 17,
+  "CXX_standard": 20,
+  "sanitizer": "ASan/UBSan/LSan enabled",
+  "compiler_sha256": {
+    "/usr/bin/gcc": "585673b6f1d2b1f58bf33174ddea5ac9be0cfbf043f1bf6b41c160f2e0943a45",
+    "/usr/bin/g++": "5156405e2923375537c94c59a92df79234487dcca4d97e3517b98c6adf41eaf8"
+  },
+  "exact_inputs_unchanged": true,
+  "performance_or_quality_assessed": false,
+  "future_grant": false
+}
