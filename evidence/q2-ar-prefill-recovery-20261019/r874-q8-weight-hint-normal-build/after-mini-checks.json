@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "remote_access": false,
+  "new_GPU_work": false,
+  "actual_build_or_collection_launched": false,
+  "actual_CMake_or_CTest_executed": false,
+  "local_control_cases": 20,
+  "control_cases": [
+    "live_collector_prevents_followup",
+    "missing_collection_does_not_infer_remote_death",
+    "collected_failed_tasks_do_not_get_relabelled_or_retried",
+    "bad_inventory",
+    "bad_external",
+    "wrong_verification_plan",
+    "wrong_summary_plan",
+    "failed_collect",
+    "failed_summary",
+    "boolean_exit",
+    "duplicate_collect",
+    "missing_final_event",
+    "missing_collect",
+    "partial_write_is_uncertain_not_ready",
+    "flow_success",
+    "flow_freeze_failure",
+    "flow_build_failure",
+    "flow_collect_failure",
+    "flow_duplicate",
+    "flow_changed_source"
+  ],
+  "source_sha256": {
+    "after-mini.py": "527b76557b8c027764b15bb586e4e4e49557e647694f043ad02bd30fa846c01f",
+    "test-after-mini.py": "b2f4f2ef6487a1adf9addb535d2a5f419182f5f6c5060f532169476884ec8fe8"
+  },
+  "future_grant": false
+}

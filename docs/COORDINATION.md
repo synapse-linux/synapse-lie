@@ -19059,3 +19059,22 @@ execution is NOT claimed. Package34247e3c/manifestc239bb23 retained unchanged
 through sidecar review refinement,with initial records preserved. R871 Mini
 remains sole admitted scope. New freeze/stage follows actual Mini retirement
 and fresh live gates; no future grant. Checklist:Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md.
+
+R874 fresh-predecessor gate locally checked: R867's actual collected receipts
+are the method reference only. The real freezer accepts only exact R871
+collection, then freshly checks original PID/start/groups, remote receipt
+hashes, latest registry, boot/KFD/model/SDK/resources/thermal state; it cannot
+infer death from missing local evidence.24 semantic and five typed-exit
+refusals plus20 follow-up method cases pass.34 source/two package pins retained
+in after-mini-inputs8912907f. No remote operation or frozen build plan exists.
+One local follow-up is prepared but not started; no device waiter/reservation,
+Mini restart, new model request, promotion or future grant. R871 still owns
+the actual scope. Any build needs its eventual release and fresh live gates.
+
+Local follow-up385915/start30285327 is armed with source527b7655 and exact
+input pins8912907f; at19:18:39UTC it waits for original collector314306/
+start29841016. It makes no remote operation during this wait,holds no device
+reservation and cannot launch/restart model requests. Actual fresh R871
+keeper1329241/start147575952,server1329246/start147575971 and task2 runner
+1335885/start147613507 remain live. No build plan/admission exists; no future
+grant. Source/receipt bindings and later fresh admission remain mandatory.

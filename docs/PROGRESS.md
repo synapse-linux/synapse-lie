@@ -40542,3 +40542,21 @@ execution is NOT claimed. Package34247e3c/manifestc239bb23 retained unchanged
 through sidecar review refinement,with initial records preserved. R871 Mini
 remains sole admitted scope. New freeze/stage follows actual Mini retirement
 and fresh live gates; no future grant. Checklist:Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md.
+
+R874 local predecessor/follow-up checks: actual completed R867 receipts replay,
+24 re-bound semantic refusals and five typed external-exit refusals pass. R867
+is a method reference only; the real freezer requires exact R871 collection,
+then fresh target checks. Missing collection exits75 with no remote operation
+or plan. Twenty local follow-up ordering/refusal controls pass;34 source/two
+package pins retained in after-mini-inputs8912907f. No follow-up admission,
+remote build, CMake/CTest, model request, promotion or new performance claim.
+R871 remains the sole admitted .157 scope. The pending delivery checklist stays
+open; the larger PP/ordinary-AR objective is unchanged.
+
+The one local follow-up is now live as385915/start30285327 (source527b7655,
+inputs8912907f),observed19:18:39UTC waiting for exact original Mini collector
+314306/start29841016. No frozen build plan or remote build exists. At the same
+fresh target observation,R871's original keeper/server and task2 runner remain
+live,MTPtrue/reasoning0;task1 reward0/no exception.422 failed server requests
+are an unresolved diagnostic,not a GPU-kernel failure or task-count verdict.
+Original task/timeout scope remains unchanged; no restart or new model request.

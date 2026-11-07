@@ -39,3 +39,10 @@ At18:13:45UTC the original first task is complete: reward0, no exception,
 341.300739s native task wall time. Original task2fix-ocaml-gc is live from
 18:09:25UTC under the same keeper/server. MTP is active and reasoning tokens
 remain0. This is a partial result; no task retry, final score or causal claim.
+
+At19:18:39UTC the same task2 runner,keeper and server remain live. MTPtrue,
+reasoning0;422 server requests are counted as failed. This is an unresolved
+request-level diagnostic,not422 failed tasks or proof of a numerical/GPU fault.
+There is still only one completed task. The original scope and timeouts stay
+unchanged. No token-ID loop was detected at the earlier19:12:57UTC snapshot;
+that detector does not exclude conversation/tool/parse loops.

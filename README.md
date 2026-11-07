@@ -55,6 +55,11 @@ shared provider selection, distinct plan identity and native MTP/prefill fallbac
 pass14 actual normal/sanitized CPU executions. Actual normal CMake/client build,
 GPU route and PP/AR delivery guards remain open; no artifact is promoted.
 
+[Normal Q8 build preparation R874](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md):
+the exact package, real38-test build method and collected-predecessor gate are
+locally checked. One local follow-up waits for Mini R871 collection and fresh
+target admission before the GPU-masked build; no normal build or promotion yet.
+
 [HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
 full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator
 latency rises0.726872to0.795612ms (+9.457%), with all12pairs slower; native stays

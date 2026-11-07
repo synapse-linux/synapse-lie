@@ -47,6 +47,35 @@ preparation. Initial records and final source-bound records are retained
 separately; package and source-inventory bytes are unchanged. No earlier GPU
 plan or peer declaration is reused.
 
+## Collected predecessor and local follow-up
+
+- [x] Bind the actual completed R867 Mini receipts as a CPU reference and
+  reject24 re-bound inconsistent retirement records plus five failed or
+  non-integer external exit codes. A retired operational failure remains a
+  failure; retirement evidence never becomes a quality PASS. R867 is a method
+  reference, not the predecessor authorized for this build.
+- [x] The real freezer requires the exact R871 plan and collected terminal
+  receipts. Missing collection returns75 before any remote operation and
+  creates no frozen plan. A later successful local check still requires a
+  fresh read-only .157 boot/registry/owned-identity/KFD/model/SDK/resource/
+  thermal check before freezing; the keeper repeats admission checks.
+- [x] Prepare one local follow-up with34 source pins and two package pins.
+  Twenty local ordering/refusal controls pass, including live collector,
+  incomplete or changed evidence, duplicate execution, failed freeze and
+  collection after a failed build. These are method checks, not compilation
+  or target execution. The follow-up waits for the original Mini collector's
+  exact PID/start retirement and verified terminal collection. It reserves
+  no device and cannot restart the Mini or launch model inference.
+- [x] Start and observe the one local follow-up: PID385915/start30285327,
+  source527b7655, inputs8912907f. At19:18:39UTC it is live and waiting for the
+  original Mini collector; no frozen build plan or remote operation exists.
+  Its eventual fresh freeze, actual build,38 CTests and independent collection
+  must be checked separately.
+
+Follow-up inputs SHA256:
+`8912907f849a2738ed1ec3e0808f61c48a909e406d73c820dc9e7b3313455594`.
+No target command or build has run in these additional CPU checks.
+
 ## Required before delivery
 
 - [ ] Finish Mini R871 and inspect actual strong closure, release, external
