@@ -242,3 +242,31 @@ Final local guard command exits0,peakCPU52.625C. This step changes no model,
 Mini, Harbor, server, sampling or GPU path. The initial guard validation also
 passes; it is repeated only after adding source-hash validation to the freezer.
 The original raw command results and both thermal receipts are retained.
+
+## R868 canonical curve method, prepared without another GPU scope
+
+The same Q8 hypothesis now has a prepared unprofiled context comparison over
+all128physical frontiers from2Kto256K. It retains the original successful
+R843shared-core `synapse-lie-bench` protocol: PP2048/chunk2048/TG128,C1,
+context capacity262273,Yarn2,RAM cache0/live cacheOFF,original snapshot/restore
+behavior,two separate process warmups,then four measured ABBA walks. There are
+256warmup/512measured frontiers,768total;no point is removed or interpolated.
+Only the weight-hint selector differs between arms;hot dispatch counters are
+explicitly OFF. Prefill remains the unchanged-path guard,ordinary AR the target.
+
+The existing frontend/model source is not changed. Original output/checkpoint/
+physical-input duration validation,ABBA rate arithmetic and CPU worker's main
+control flow are byte/AST preserved. A saved complete128-frontier control walk
+is replayed through the adapted reader locally. Fifteen wrong selector,counter,
+chunk,suite,cache,context,image,token,duration/order conditions are rejected.
+The correct token-over-summed-duration calculation excludes both warmups;an
+arithmetic-mean speed artifact is rejected. A real failing CPU child retains
+exit7. Local validation exits0,peakCPU80.25C. The loaded-image fixtures in this
+check are explicitly CPU-created;they prove no new GPU residency or execution.
+
+This is method preparation,not a frozen admission plan or a throughput result.
+Actual R868link/31CTest,then repaired-route model witness,fresh predecessor/
+live gates and the real six-process comparison remain unexecuted. Current Mini
+R867 still owns .157;no stage,model request,build,waiter or reservation is added.
+Evidence: `r868-q8-weight-hint-symmetric-build/canonical-method/`,including
+`method-contract.json`,`method-checks.json`and actual thermal/child statuses.

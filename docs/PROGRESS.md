@@ -40054,3 +40054,15 @@ script checks prove it live. Only duplicate4055243/start27490387 is retired,
 actual130. Original4053995/start27477571 remains and owns eventual collection.
 No remote workload restart. Report MINI-NOTHINK-MTP-R867.md is corrected;
 original mistaken records remain with an explicit visibility correction.
+
+## 2026-11-07 — R868 canonical Q8 context method ready, real curve unrun
+
+Same active Q8 hypothesis now prepares the original shared-core PP2048/TG128/
+chunk2048,C1,cache0/Yarn2 context curve through every2Kfrontier to256K. Two
+process warmups plus four measured ABBA walks preserve768total frontiers;
+no benchmark frontend/model algorithm change. Hot dispatch counters OFF and
+only Q8 weight-hint selector differs. Existing successful R843protocol/parser/
+ABBA arithmetic retained. One full saved128-point walk replay,15negative
+conditions and original CPU child exit7 pass locally;peakCPU80.25C.
+CPU-created loaded receipts are not GPU evidence;no real current-model speed,
+link/31CTest,runtime route or curve is claimed. R867Mini remains sole .157scope.

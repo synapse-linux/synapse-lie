@@ -18890,3 +18890,12 @@ reservation or future grant. A raw log-payload read is rejected before execution
 subsequent approved readers emit only fixed-category counts and numeric metadata.
 At12:04:52UTC source-bound truncation/parse observations remain diagnostics,
 not quality/performance verdicts or authorization for another window.
+
+## 2026-11-07 — R868 canonical method preparation is CPU-only
+
+Local reader/protocol replay and15refusal cases pass,GPU visibility masked;
+actual failing CPU child exit7 retained. No .157stage,build,GPU/model request,
+waiter,reservation,admission plan or future grant. Only the already active Q8
+hypothesis is prepared for its later matched256Kcurve;R867original Mini and
+its keeper/server/sole original observer remain untouched. Fresh actual link,
+route witness,predecessor and live admission checks are still required.
