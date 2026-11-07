@@ -40205,3 +40205,21 @@ core completions/6759generated tokens,zero new core/output-validation failures
 or reasoning tokens;interval spans two tasks and is not a throughput benchmark.
 Source-bound local projection only;no new remote/model call,retry or harness
 change. Final inventory and Q8link/route/canonical measurement await release.
+
+## 2026-11-07 — R867 Mailman and SPARQL native verifier failures classified
+
+At 14:13:33 UTC, a bounded read-only reader checks both finished reward0
+receipts and their original verifier files. Mailman identifies
+`test_outputs.py::test_join_announce_leave_flow`; SPARQL identifies
+`test_outputs.py::test_sparql_query_results`. Each last native summary reports
+one failed and two passed tests; warnings count mentions are 9 and 581.
+Both original runners exit0 and task receipts have no exception. Assertion
+markers are present; checked file/syntax/permission/collection/JSONDecode/
+missing-command markers are absent. This is not an exact assertion-cause,
+warning-category, infrastructure-health or numerical-kernel diagnosis.
+Six node-format controls pass. Only hashes, fixed counts and public node names
+are exported; no raw interaction/log payload, model call, retry or harness
+change. Exact receipt/stdout hashes and reader custody are retained in
+`evidence/halo-q2-mini-nothink-mtp-20261107-r867/terminal-verifiers-metadata-20261107T141333493575Z.json`.
+Mini task13 and both original local monitors were independently verified live;
+the Q8 controller still has no remote call and awaits complete collection.

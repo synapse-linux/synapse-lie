@@ -1,0 +1,116 @@
+{
+  "actual_exit_code": 0,
+  "reader_source_sha256": "14cf42870afe8f36886814b7c4aceaeaa1fa0ca8eb9eee34e46e99a2f70b4d07",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "raw_interaction_payload_transferred": false,
+  "observed": {
+    "schema": "lie.terminal-native-verifier-metadata-only.v1",
+    "observed_at": "2026-11-07T14:13:33.483025+00:00",
+    "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+    "format_controls_passed": 6,
+    "tasks": [
+      {
+        "task": "mailman",
+        "reward": 0,
+        "exception_type": null,
+        "actual_runner_exit_code": 0,
+        "original_receipt_sha256": "338dab59aa98a1714c422dd980860025643869697af26052b38cb7a423a1b87f",
+        "verifier_files": {
+          "test-stdout.txt": {
+            "bytes": 12378,
+            "sha256": "15ada765ee4780aa8fe07c041987188edbd52592c4beeaece3cb003939ddcd8b",
+            "marker_mentions": {
+              "assertionerror": 2,
+              "filenotfounderror": 0,
+              "syntaxerror": 0,
+              "permissionerror": 0,
+              "no tests ran": 0,
+              "collection error": 0,
+              "jsondecodeerror": 0,
+              "command not found": 0
+            },
+            "public_pytest_node_names": [
+              "test_outputs.py::test_join_announce_leave_flow"
+            ],
+            "last_summary_count_mentions": {
+              "failed": 1,
+              "passed": 2,
+              "warnings": 9
+            }
+          },
+          "reward.txt": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "marker_mentions": {
+              "assertionerror": 0,
+              "filenotfounderror": 0,
+              "syntaxerror": 0,
+              "permissionerror": 0,
+              "no tests ran": 0,
+              "collection error": 0,
+              "jsondecodeerror": 0,
+              "command not found": 0
+            },
+            "public_pytest_node_names": [],
+            "last_summary_count_mentions": {}
+          }
+        }
+      },
+      {
+        "task": "sparql-university",
+        "reward": 0,
+        "exception_type": null,
+        "actual_runner_exit_code": 0,
+        "original_receipt_sha256": "133c051d1f008c24981fddcd0995e3a0a58859958d25f880dc5bd6cd58afed2b",
+        "verifier_files": {
+          "test-stdout.txt": {
+            "bytes": 25647,
+            "sha256": "7e9a5a62ed21656abbfe712cf390ebd667588c3851b2d11a0a278c179d94e824",
+            "marker_mentions": {
+              "assertionerror": 3,
+              "filenotfounderror": 0,
+              "syntaxerror": 0,
+              "permissionerror": 0,
+              "no tests ran": 0,
+              "collection error": 0,
+              "jsondecodeerror": 0,
+              "command not found": 0
+            },
+            "public_pytest_node_names": [
+              "test_outputs.py::test_sparql_query_results"
+            ],
+            "last_summary_count_mentions": {
+              "warnings": 581,
+              "failed": 1,
+              "passed": 2
+            }
+          },
+          "reward.txt": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+            "marker_mentions": {
+              "assertionerror": 0,
+              "filenotfounderror": 0,
+              "syntaxerror": 0,
+              "permissionerror": 0,
+              "no tests ran": 0,
+              "collection error": 0,
+              "jsondecodeerror": 0,
+              "command not found": 0
+            },
+            "public_pytest_node_names": [],
+            "last_summary_count_mentions": {}
+          }
+        }
+      }
+    ],
+    "read_only": true,
+    "new_model_request": false,
+    "raw_log_transferred": false,
+    "raw_prompt_transferred": false,
+    "raw_response_transferred": false,
+    "raw_command_transferred": false,
+    "harness_modified": false
+  }
+}

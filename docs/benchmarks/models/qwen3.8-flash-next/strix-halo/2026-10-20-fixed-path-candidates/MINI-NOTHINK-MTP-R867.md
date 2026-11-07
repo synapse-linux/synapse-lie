@@ -10,6 +10,28 @@ task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
 This is a fresh execution; R848 results and failures remain preserved.
 
+Read-only verifier inspection at14:13:33UTC classifies two more finished
+failures. No extra model request,task retry,server/harness change or raw
+interaction/log transfer is involved. The current original task13 continues.
+
+| Finished task | Native failed node | Last native summary count mentions |
+| --- | --- | --- |
+| mailman | `test_outputs.py::test_join_announce_leave_flow` | 1failed,2passed,9warnings |
+| sparql-university | `test_outputs.py::test_sparql_query_results` | 1failed,2passed,581warnings |
+
+Both original receipts have reward0,no exception and original runner exit0.
+Their stdout contains assertion markers;none of the checked file-not-found,
+syntax,permission,collection,JSONDecode or missing-command markers is present.
+The fixed-category inspection does not establish the precise assertion cause,
+warning categories,whole-task infrastructure health or a model/MTP/kernel cause.
+Six positive/negative node-format controls pass before reading the files.
+Original receipt SHA256 values are
+`338dab59aa98a1714c422dd980860025643869697af26052b38cb7a423a1b87f`
+and`133c051d1f008c24981fddcd0995e3a0a58859958d25f880dc5bd6cd58afed2b`.
+Evidence:`terminal-verifier-metadata-reader.py` and
+`terminal-verifiers-metadata-20261107T141333493575Z.json` under the R867evidence
+directory. Only hashes,counts and public test node names are exported.
+
 | Setting | Frozen value |
 | --- | --- |
 | Target/model | .157, original read-only Qwen3.8-Flash-Next Q2 |

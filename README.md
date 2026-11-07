@@ -49,6 +49,10 @@ runs with no thinking and embedded MTP on .157. At14:02:41UTC, twelve of19tasks
 are terminal: eight PASS,three verifierFAILs and one `BadRequestError`/no
 reward;the scheduler task is live.
 The original suite, server and post-release observer remain unchanged.
+Metadata-only verifier inspection identifies Mailman's
+`test_join_announce_leave_flow` and SPARQL's `test_sparql_query_results` as
+failed nodes;each native summary reports one failed/two passed tests. These
+are reward0 task verdicts,not transport exceptions or a proven kernel cause.
 
 [Previous completed original Mini R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
 has completed on .157: **19/19 tasks, twelve PASS, five verifier FAILs and two
