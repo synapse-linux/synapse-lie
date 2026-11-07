@@ -1,0 +1,57 @@
+{
+  "schema": "lie.original-Mini-interim-task-projection.v1",
+  "observed_at": "2026-11-07T14:58:14.161749+00:00",
+  "source": "evidence/halo-q2-mini-nothink-mtp-20261107-r867/status-20261107T145814188052Z.json",
+  "source_sha256": "cf0d50c14db50c8e22a48906905b67ee54db3603eec35cf08bbd5b2854ee3f31",
+  "source_reader_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "keeper_live": {
+    "pid": 1102428,
+    "state": "S",
+    "parent": 1,
+    "group": 1102428,
+    "start_ticks": 145214081
+  },
+  "server_live": {
+    "pid": 1102433,
+    "state": "S",
+    "parent": 1102432,
+    "group": 1102432,
+    "start_ticks": 145214101
+  },
+  "active_commands": [
+    {
+      "name": "runner-17",
+      "live_identity": {
+        "pid": 1305779,
+        "state": "S",
+        "parent": 1102432,
+        "group": 1102432,
+        "start_ticks": 146456660
+      },
+      "started_at": "2026-11-07T14:56:36.778062+00:00"
+    }
+  ],
+  "terminal_tasks": 16,
+  "passes": 10,
+  "verifier_failures": 5,
+  "exceptions": 1,
+  "task": {
+    "task": "extract-elf",
+    "passed": true,
+    "rewards": {
+      "reward": 1.0
+    },
+    "original_wall_seconds": 411.60201,
+    "MTP": {
+      "mtp_drafted_tokens": 6995,
+      "mtp_accepted_tokens": 5477
+    },
+    "reasoning_tokens": 0
+  },
+  "exception_type": null,
+  "new_remote_call": false,
+  "new_model_request": false,
+  "raw_interaction_transferred": false,
+  "final_collection_verified": false
+}

@@ -40294,3 +40294,27 @@ Original extract-elf runner16PID1296857/start146414948 is live under the same
 keeper/server;four tasks remain unresolved. Metadata-only task13–15 projection
 binds the source status/reader hashes. No new remote/model call,retry,harness
 change or final inventory claim. Q8 waits for complete Mini collection/release.
+
+## 2026-11-07 — R867 extract-elf passes; single last-completion stop retained
+
+At14:58:14UTC original observer reports16terminal/10PASS/5verifierFAILs/1exception.
+Extract-elf is PASS/reward1/no exception after411.602010s native wall time, with
+6995MTP drafted/5477accepted tokens and zero reasoning. Original runner17
+PID1305779/start146456660 is live;three tasks remain unresolved. Exact source
+status/reader hashes are bound by `interim-task16-projection.json`. No final
+collection, retry or causal gain claim; the original suite remains unchanged.
+
+An existing first-task snapshot independently records last core job516 with
+finish=stop/output60/reasoning0, versus pre-task job4/length/output128. This
+single end snapshot is not a per-response finish-reason inventory or proof
+that every repeated malformed response ended identically. Exact response/job
+mapping and the specific stop trigger remain unverified. Source-bound
+`first-task-last-stop-projection.json` exports only these metadata fields;
+no new remote or model call. Q8 still waits for complete Mini retirement.
+
+At15:02:16UTC OpenSSL is PASS/reward1/no exception after163.245408s native
+wall time, with1708MTP drafted/1423accepted tokens and zero reasoning. Mini
+now17terminal/11PASS/5verifierFAILs/1exception; original overfull-hbox runner18
+PID1310462/start146473567 is live, two tasks remain. Source-bound projection
+`interim-tasks16-17-projection.json` retains both latest passes; same original
+suite/keeper/server and unchanged post-release Q8 controller.

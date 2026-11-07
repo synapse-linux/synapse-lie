@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 14:50:31 UTC: **running, 15/19 terminal results, 9 PASS,
+Status at 2026-11-07 15:02:16 UTC: **running, 17/19 terminal results, 11 PASS,
 five verifier FAILs and one exception**.
-The sixteenth original task, `extract-elf`, started at
-14:49:39 UTC and
+The eighteenth original task, `overfull-hbox`, started at
+14:59:25 UTC and
 its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
@@ -80,6 +80,19 @@ four tasks remain unresolved. No retry, task/sampling/timeout/server change or
 final collection claim. Evidence:`interim-tasks13-15-projection.json`, with the
 exact original observer status/reader hashes. Task wall time and heterogeneous
 server diagnostics are separate from canonical PP2048/TG128 measurements.
+
+At14:58:14UTC, extract-elf is PASS/reward1/no exception after411.602010seconds
+(6m51.602s) native task wall time. Its diagnostics record6995MTP drafted and
+5477accepted tokens with zero reasoning. The original runner17PID1305779/start
+146456660 is live under the same keeper/server. Three tasks remain unresolved.
+Evidence:`interim-task16-projection.json`; no retry, new inference, final
+inventory or causal quality/performance claim follows this interim projection.
+
+At15:02:16UTC, OpenSSL is PASS/reward1/no exception after163.245408seconds
+(2m43.245s), with1708MTP drafted/1423accepted tokens and zero reasoning.
+Original runner18PID1310462/start146473567 is live under the same keeper/server;
+two tasks remain unresolved. Evidence:`interim-tasks16-17-projection.json`.
+This records original task results, not final inventory or canonical throughput.
 
 | Setting | Frozen value |
 | --- | --- |
@@ -312,6 +325,15 @@ same keeper and source-pinned post-release collection/build controllers.
 Evidence under `parser-protocol-review/`: `response-shapes-projection.json`,
 the two pinned readers and observations, plus the original error-step source
 excerpt and exact first-party reader bytes.
+
+Separately, the saved before/after task snapshot already records the single
+last core completion: before task, job4/length/128tokens; after task,
+job516/stop/60tokens, both with zero reasoning. This uses existing saved
+metadata and makes no remote call. It is not a per-response finish-reason
+inventory or a verified mapping of all355repeated responses to core jobs.
+The specific trigger behind `stop` remains unknown. Evidence:
+`first-task-last-stop-projection.json`, bound to the original counter-reader
+result. The ATIF field limitation and unknown causal origin above remain.
 
 ## Original observer projection through task9, 13:29 UTC
 
