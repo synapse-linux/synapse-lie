@@ -219,3 +219,26 @@ Evidence: `evidence/q2-ar-prefill-recovery-20261019/r868-q8-weight-hint-symmetri
 The large raw R864review/reference census remain local and are SHA-bound by
 the frozen scope/strong receipt; the tracked result projection is not a copy
 of every per-kernel record. No throughput claim is inferred from host tests.
+
+## R868 post-Mini freeze guard
+
+The future freezer now requires the exact R867plan, collected inventory,
+strong/release receipt hashes, two clean owned-group/KFD scans, absent owned
+containers and unchanged model metadata before any network lookup. After that
+lookup, the original Mini keeper must be absent and the live registry must
+still end at its release. All141 installed/link inputs are freshly
+verified by their frozen pins; original ownership helpers remain unchanged.
+No plan, stage, reservation or admission is created while the Mini is active.
+
+CPU-only validation rehashes all790saved R848artifacts, including the saved
+server executable rather than model payload. The original12PASS/five reward0/
+two context-exception outcome remains unchanged.32inconsistent-retirement
+fixtures are refused; a synthetic terminal operational-failure record stays
+failed and is distinguished from resource occupancy. The actual future freezer
+rejects the currently uncollected R867before any SSHcall. Original numerical
+qualification and future31CTest/model-performance gates remain separate.
+
+Final local guard command exits0,peakCPU52.625C. This step changes no model,
+Mini, Harbor, server, sampling or GPU path. The initial guard validation also
+passes; it is repeated only after adding source-hash validation to the freezer.
+The original raw command results and both thermal receipts are retained.

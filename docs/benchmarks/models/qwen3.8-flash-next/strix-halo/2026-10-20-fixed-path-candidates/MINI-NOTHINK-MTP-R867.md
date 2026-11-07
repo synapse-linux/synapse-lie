@@ -35,7 +35,10 @@ unchanged; no retries or harness patch.
 Plan SHA256: `5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3`.
 Server SHA256: `42263a12997be5119f20f0972fcb9d518582f19d1d05bdc3c1b3d92c677b26a6`.
 Evidence: `evidence/halo-q2-mini-nothink-mtp-20261107-r867/`.
-The bounded keeper owns retirement/strong closure/release/external verification.
-The CPU-only completion monitor observes this exact plan and collects once
-after verified release. It cannot start another task or GPU scope. Standing
-owner-waived FDs/ports remain explicit; no future grant.
+The bounded remote keeper owns retirement/strong closure/release/external
+verification. Local observers have ended between goal turns; their missing
+handles do not imply a workload stop. Bounded read-only checks independently
+confirm the same keeper/server/task live at11:41:25UTC. The active goal checks
+these identities and invokes the unchanged collector only after verified
+release. No server/task restart or extra GPU scope. Standing owner-waived
+FDs/ports remain explicit; no future grant.

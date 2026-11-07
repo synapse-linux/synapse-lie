@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "retirement_mutations_refused": 32,
+  "saved_Mini_hashes_replayed": 790,
+  "actual_network_calls": 0,
+  "actual_GPU_work": false,
+  "actual_model_link": false,
+  "model_performance_measured": false,
+  "admission": false,
+  "source_sha256": {
+    "freeze-build.py": "8179db818ffd387b0c43a90a6c4d783133c33e45c36b80788998e192d2a11fae",
+    "test-freeze-gates.py": "a1463789990b868e25e3e8490a89b641ae717e28a13107085c8c165cc93cac9d"
+  },
+  "future_grant": false
+}

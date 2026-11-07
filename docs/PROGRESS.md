@@ -40020,3 +40020,16 @@ The original Mini R867 remains active;only its local read-only observer is
 resumed after the first local monitor handle disappears. Keeper/server/task
 are independently confirmed live and are never restarted. Model link/runtime/
 canonical PP2048-TG128256Kcomparison remain open after actual Mini release.
+
+## 2026-11-07 — R868 post-Mini freezer ready; GPU admission remains unissued
+
+Future Q8 host-link freezer verifies exact collected Mini plan/receipts,
+inventory,owned-group/KFD/container retirement and fresh live registry/SDK/model
+state. Full saved R848790artifact replay and32negative retirement fixtures pass;
+current R867 is rejected before any network call. Task quality/workload failure
+is preserved separately from verified resource retirement. No .157stage,build,
+GPU/model request,default change or admission. Final CPU-only validation exits0,
+peakCPU52.625C. Runtime Q8 link/witness/canonical256Kcomparison still follow
+actual Mini closure. Local observer handles end between turns; bounded direct
+checks confirm the same remote Mini keeper/server/task live at11:41:25UTC.
+No workload restart;unchanged collector will run after verified release.

@@ -18865,3 +18865,14 @@ Only observer is resumed as unified-exec session34593,source/plan bound to the
 same original keeper1102428/start145214081 and server1102433/start145214101.
 Their live identities and task1 are verified. No task/server restart or new
 GPU scope is inferred from the observer recovery;no future grant.
+
+## 2026-11-07 — R868 local freeze guards do not reserve a window
+
+Full saved Mini retirement replay and32refusal cases pass with GPU masked.
+Actual R867collection is absent,so the real future freezer stops before SSH;
+no frozen admission plan,stage,build,GPU request,waiter,reservation or future
+grant. R867same keeper1102428/start145214081 and server1102433/start145214101
+are verified live at11:41:25UTC,task1unchanged. Local observer4055243 is absent
+with unknown exit status;this is not remote workload termination. Bounded
+read-only observations and original post-release collector remain the method;
+no server/task restart or helper/harness mutation.
