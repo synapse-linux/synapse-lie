@@ -1,0 +1,11 @@
+{
+  "first_validation_python_exit_code": 1,
+  "first_validation_outer_shell_exit_code": 0,
+  "first_commit_wrapper_exit_code": 1,
+  "reason": "The hash-correct304814-byte final metadata observation exceeds the small-evidence publication bound",
+  "full_observation_sha256": "0749934a595154fa5bc519ab327a7686df15433b4de996d01c723fec0c4ef388",
+  "full_observation_unchanged": true,
+  "compact_projection_sha256": "b52a98f061a5f4d82e5306829acfb9295b1693849d7c91ccdcb401069e19671d",
+  "new_model_or_GPU_work": false,
+  "full_detail_remains_local": true
+}

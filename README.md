@@ -91,6 +91,10 @@ to identify. Original Harbor/server and the pending Q8 build stay unchanged.
 The saved trajectory reaches261872 prompt/190 output tokens with82 remaining;
 its275 identical turns are nonempty file reads,not empty-key polling. Their
 semantic cause and the refused request's requirement remain unproven.
+Final task2 export has895 parsing-error records,all with0/0 usage and exact
+matches to the pinned client's fallback literal;these are not895 demonstrated
+malformed neural outputs. Task2 times out. At21:37UTC the partial suite has
+four PASS/two FAIL of19,task7 active;MTP/zero reasoning remain verified.
 
 [Completed original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
 completed all19 tasks with no thinking and embedded MTP on .157: **12 PASS,

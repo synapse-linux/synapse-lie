@@ -40651,3 +40651,19 @@ exclusion claim. Other F32/BF16/routed/state work remains unpriced here.
 This is not a new normal/MTP/PP/TG128 profile. Current normal Q8 delivery gates
 remain next;prefill retains its separate measured queue. No new numerical axis,
 default switch or speed result. See FIXED-WEIGHT-BYTE-PRICING-R877.md.
+
+R871 task2 final diagnosis d400f739: original trial reward0/AgentTimeoutError,
+11138.106520s whole-task wall,while nativeCLI exits0;statuses remain distinct.
+Final trajectory da1e6546 has1193new turns,298positive-use rows and895zero-use
+rows. All895parsing-error records exactly match the54-byte fallback literal
+constructed by the pinned original client c6b72b8c. Longest exact repetition
+894;earlier275file reads are separate. Three real final read-only projections
+pass;two constructor-reader failures and original source are preserved.
+No895-neural-JSON-error or MTP/GPU-regression claim;exact rejected physical
+budget and wire correlation remain open. No harness/server/task modification.
+
+At21:37:21UTC,Mini has6/19completed,fourPASS/twoFAIL,task7active under the same
+original keeper/server. Every completed task hasMTPdrafts/reasoning0. This is
+partial,not final score. Both local observers and all34R874source/two package
+pins reverify;no normal-build plan exists. Scope preservation and subsequent
+fresh admission remain unchanged. See MINI-NOTHINK-MTP-R871.md.

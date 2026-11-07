@@ -19127,3 +19127,15 @@ excluded. No remote operation,new model/GPU window,build,admission,waiter,
 reservation or future grant. Active R871 and immutable R874 inputs remain
 unchanged;R876 normal-delivery gates stay pending. Report:
 FIXED-WEIGHT-BYTE-PRICING-R877.md;analysis4119d31a.
+
+R871 task2 is natively terminal with reward0/AgentTimeoutError and nativeCLI0,
+not a successful task. Final metadata1193turns/895parse errors/895zero-use
+records matches the original client fallback literal in all895joined cases;
+three actual final readers pass,initial constructor-reader failures preserved.
+No raw interactions exported,no895-neural-error/MTP-kernel-cause claim,no new
+inference or harness/server/task change. Summary d400f739,finaltrajectory
+da1e6546,pinnedclientc6b72b8c. Original Mini scope stays active:at21:37:21UTC
+6/19tasks complete,fourPASS/twoFAIL,task7live,MTPtrue/reasoning0. Both local
+observers live21:37:50UTC;R87434source/two package pins unchanged,no build plan,
+admission,device waiter/reservation or future grant. Final scope retirement
+and fresh target gates remain mandatory for the one prepared later build.

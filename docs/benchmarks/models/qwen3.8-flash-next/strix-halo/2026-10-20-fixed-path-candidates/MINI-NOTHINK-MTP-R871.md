@@ -139,3 +139,54 @@ are independently verified live at20:44:44UTC. All34 R874 source pins and both
 package pins still match;no normal-build plan exists. The pending Q8 delivery
 and larger PP/ordinary-AR objective remain open. No new model request,build,
 task retry or GPU window is introduced by these observations.
+
+## Task2 final result and source-bound fallback records
+
+`fix-ocaml-gc` finishes with reward0 and `AgentTimeoutError`. Native whole-task
+wall time is11138.106520s; this includes the native lifecycle, not just model
+execution or the10800s agent limit. The native CLI itself exits0; this does
+not turn its failed trial into a PASS. Original reward and exception remain.
+
+The final single canonical trajectory hashes to
+`da1e65462e8f2760138adfdfbb97b51c4d3cf46610636b67ac9a3779cfafddf7`.
+All present segments are covered, excluding copied continuation context:
+
+- 1193 agent turns:298 have positive recorded prompt usage and895 have0/0
+  usage metadata. The last positive row is still261872prompt/190output.
+- 895 recorded parsing-error turns. Every one also has0/0 usage and its exact
+  message matches the54-byte literal constructed by the original pinned
+  client's `_query_llm` fallback. There are no recorded parsing-error turns
+  outside that exact literal match in this task's final export.
+- The longest identical consecutive message/call sequence is894 turns.
+  The earlier275 valid file-reading repeats remain a separate observation.
+
+The fallback match is derived from the AST of the original source, rehashed
+to `c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f`.
+Only hashes,lengths and joined numeric counts are exported. An initial reader
+incorrectly searched only direct return constructors;the actual source also
+constructs the response before returning it. Both failed observations and its
+original source remain preserved;the corrected constructor scan exits0.
+
+Do not count these895 source-literal/zero-usage records as895 demonstrated
+malformed neural outputs or as an MTP-kernel regression. Together with the
+earlier source-bound context-recovery log categories, they locate the repeated
+fallback/parsing problem. They do not correlate every individual wire request
+or identify the exact physical requirement of LIE's refused histories. That
+primary refusal diagnostic and the earlier file-reading behavior remain open.
+No Harbor/task/sampling/timeout/server patch, retry or new inference is applied.
+
+At21:37:21UTC, six original tasks are complete:four PASS (`pypi-server`,
+`nginx-request-logging`, `git-leak-recovery`, `fix-git`) and two FAIL (task1
+reward0 without exception,task2 timeout). Original task7 is active under the
+same keeper/server. Every completed task records MTP drafts and zero reasoning
+tokens. This is a partial6/19 outcome, not the final suite score.
+
+`task02-final-diagnostic-summary.json` SHA256
+`d400f7392dd1a955e77f737eaa374592497ed151e4a58589e227f98107bf41a5`
+binds the three successful final metadata readers, two preserved reader
+failures, original source/trajectory hashes and current task-status projection.
+The304814-byte final usage detail stays local; its complete digest and bounded
+counts are committed in `task02-final-prompt-usage-projection.json`. The first
+small-evidence publication check refuses the full file without changing it.
+The complete scope and subsequent build remain governed by actual retirement;
+R874's34 source and two package pins still match,no build plan is present.
