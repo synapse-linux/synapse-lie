@@ -1,0 +1,72 @@
+{
+  "schema": "lie.terminal-serialized-core-sampled-reconciliation.v1",
+  "passed": true,
+  "source_sha256": "2709eb7ea45655f2599bf0b163ad4f9406dd863b6a3a162aa6d31ebfa99c48d7",
+  "native_metadata_sha256": "c26e8acd5c70eb656a733184da27f8b54d8351ec90fefc3dc972df19c3e2142e",
+  "source_status_sha256": {
+    "status-20261107T151058643031Z.json": "18d650b580f130379a96491c3e8f1d9c460faa36e06ca051c514f7468146d338",
+    "status-20261107T151128903332Z.json": "11210c6e098342108d4086e7f51c05702139278929e54e938afd511b99e8ea6e",
+    "status-20261107T151159164042Z.json": "4d46f8ef342eb84cbaaba8c9e4f0491ac1843aaab2a20f03cb938bb53676fe9e",
+    "status-20261107T151229423832Z.json": "706e6f0bca97153d122047b5c871bc8c5e29dfc60dbc6739f04e2a99db01f339",
+    "status-20261107T151259754435Z.json": "9873f1205294a175eeeec7448bf12560fa64035d59d2da5f2968f666b302cf40",
+    "status-20261107T151330294419Z.json": "01623d65722c4c74ed3612e88bf49247ed637bea1ca5f79e1503158d7efdfba6",
+    "status-20261107T151400885325Z.json": "fdbea7e180b0b283e20d9a8d1b8c56392c7ed6319b95e4f1b3aaabb6f35a8794",
+    "status-20261107T151431312569Z.json": "84fadc39aaf487807cb93f54a8c5d6aa2243ddc0bcd86d779988b4a8794c4991",
+    "status-20261107T151501875456Z.json": "6713ad2f4b2eadc171648f34f1cabc524ff93d06e4686033721bc786c1fc8dc2",
+    "status-20261107T151533001615Z.json": "4afe8edd5e28794e77deacff5b4d38c23b9df0d41e600b23ea9bcdd5b121576a",
+    "status-20261107T151604615848Z.json": "dcce03d166cce87814ac464814a648ff101034585d27eb078288749a46876712",
+    "status-20261107T151635098128Z.json": "e87ec290ccbcd62c6c14d9fde80dcac4a223ac3fc94678e527e723fffb963dea"
+  },
+  "task": "mteb-retrieve",
+  "samples": 12,
+  "native_snapshot_observed_at": "2026-11-07T15:15:02.862260+00:00",
+  "serialized_last_agent_turn_at": "2026-11-07T15:10:35.584659+00:00",
+  "serialized_agent_turns": 21,
+  "serialized_parsing_error_turns": 0,
+  "serialized_warning_turns": 0,
+  "serialized_maximum_exact_repeat": 1,
+  "first_core_sample": {
+    "at": "2026-11-07T15:10:58.627439+00:00",
+    "completed": 854,
+    "failed": 0,
+    "generated_tokens": 228080,
+    "active": 0,
+    "queued": 0,
+    "observed_tokens": 228080,
+    "detected_jobs": 11
+  },
+  "last_core_sample": {
+    "at": "2026-11-07T15:16:35.015141+00:00",
+    "completed": 854,
+    "failed": 0,
+    "generated_tokens": 228080,
+    "active": 0,
+    "queued": 0,
+    "observed_tokens": 228080,
+    "detected_jobs": 11
+  },
+  "sampled_span_seconds": 336.387702,
+  "active_sample_counts": {
+    "0": 12
+  },
+  "queued_sample_counts": {
+    "0": 12
+  },
+  "counter_deltas": {
+    "completed": 0,
+    "failed": 0,
+    "generated_tokens": 0,
+    "observed_tokens": 0,
+    "detected_jobs": 0
+  },
+  "continuous_idle_proven": false,
+  "exact_executor_or_transport_wait_identified": false,
+  "live_unserialized_agent_history_verified": false,
+  "task_quality_assessed": false,
+  "read_only": true,
+  "remote_calls": 0,
+  "new_model_request": false,
+  "GPU_used": false,
+  "raw_interaction_transferred": false,
+  "future_grant": false
+}

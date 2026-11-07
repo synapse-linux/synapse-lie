@@ -40335,3 +40335,37 @@ command markers absent; exact assertion cause remains unproven. Original
 receipt/stdout hashes and base/derived reader hashes are retained. No raw
 interaction/log export, inference, retry or benchmark/server modification.
 Q8 remains in local wait for complete collected Mini release;no new admission.
+
+## 2026-11-07 — R867 complete and retired; R868 actual host link qualified
+
+Original Mini19/19complete:12PASS/6verifierFAILs/1BadRequestError. All792hashes,
+operational review and both external owned-group/container/KFD retirement scans
+pass. Thinking off/embedded MTP:all19tasks have actual drafts,182257drafted/
+161249accepted tokens,zero reasoning. Task walls sum13628.530619s; admitted
+window13761.699795s. These are not canonical PP2048/TG128 rates. Native task
+receipts/failures are unchanged and all19receipt hashes rechecked. Full table
+and metadata-only CSV/projection are retained. Mini releases15:18:52UTC;
+strong94bfbfdf/release5b849664. No retry or quality/default promotion.
+
+Task19live metadata had21serialized turns/no parser warnings or exact repeats;
+twelve saved core samples showed active0/queued0 with unchanged counters over
+336.387702s. This is not continuous-idle proof or a precise executor/transport
+cause. Final MTEB is PASS921.753530s. Only counts/timestamps/hashes were read;
+raw interaction content is not exported by these analysis readers.
+
+Existing controller starts its one masked host follow-up after complete Mini
+collection and fresh live gates. R868plan69137a58:actual10C17/2host-only-HIP,
+31CTest,all39parent images plus exact hint across three clients,874hashes,
+independent review and external retirement pass. Strong9ef1222c/releaseb9cf4f60
+at15:20:02UTC. Both original local monitors terminate; unified session84325exit0.
+No new numerical compilation or model run. Symmetric numerical-leaf wrapping
+preserves the real C17owner and HTTP fix; actual captured clientb7c5d117.
+
+First local binding exits1 on an incorrect requirement for release.label,
+absent from the builder's declared schema. Failure/source/thermal records stay
+intact. Corrected exact-schema binding uses plan hash,strong label and registry
+label;11actual-receipt mutation controls and the full874-artifact intake pass.
+No build/GPU retry. Local peaks81.125C/79.625C;Mini final projection53.75C.
+Next: fresh current-link model-route witness,then canonical unprofiled warmup/
+ABBA PP2048/TG128/C1/cache0 through256K. Current model performance/defaults
+remain unchanged;overall optimization target is still unverified.

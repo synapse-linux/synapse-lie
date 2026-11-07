@@ -29,6 +29,18 @@ def within(root, name):
     return path
 
 
+def release_contract(plan, strong, release, plan_sha256):
+    # The host builder's release schema omits label. Identity is bound by its
+    # exact plan hash, strong receipt and independently checked registry event.
+    assert set(release) == {'passed', 'plan_sha256', 'strong_closure_sha256',
+                            'released_at', 'future_grant', 'lease_policy'}
+    assert plan['label'] == strong['label'] == LABEL
+    assert release['plan_sha256'] == strong['plan_sha256'] == plan_sha256
+    assert release['lease_policy'] == plan['lease_policy']
+    assert release['future_grant'] is False and release['passed'] is True
+    assert isinstance(release['released_at'], str)
+
+
 def proof_contract(proof, contract, tests_xml):
     """A CPU fixture can exercise this contract without claiming a real link."""
     for key, count in [('actual_CTests', 31), ('actual_C17_units', 10),
@@ -89,7 +101,7 @@ def intake(directory=BUILD):
     root = directory / LABEL
     strong, release = read(root / 'strong-closure.json'), read(root / 'release.json')
     assert sha(root / 'plan.json') == sha(plan_path) == strong['plan_sha256'] == release['plan_sha256']
-    assert strong['label'] == release['label'] == LABEL
+    release_contract(plan, strong, release, sha(plan_path))
     assert strong['passed'] is release['passed'] is True
     assert strong['future_grant'] is release['future_grant'] is False
     assert sha(root / 'strong-closure.json') == verified['strong_sha256'] == release['strong_closure_sha256']

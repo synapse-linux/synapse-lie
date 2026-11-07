@@ -45,13 +45,13 @@ selected. Build/export/checker failures and actual successful compilation/CTests
 are preserved separately. No new model PP/TG or numerical-default change.
 
 [Current original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
-runs with no thinking and embedded MTP on .157. At15:03:48UTC, eighteen of19tasks
-are terminal: eleven PASS,six verifierFAILs and one `BadRequestError`/no
-reward;the last original task,`mteb-retrieve`,is live. Extract-elf passes in6m51.602s and OpenSSL
-passes in2m43.245s.
-Cython passes in27m12.769s with actual MTP
-7651drafted/5902accepted tokens and zero reasoning tokens.
-The original suite, server and post-release observer remain unchanged.
+completed all19 tasks with no thinking and embedded MTP on .157: **12 PASS,
+six verifier FAILs and one BadRequestError**. All792 artifact hashes, original
+operational review and both external retirement scans pass. Released at
+15:18:52 UTC; original tasks, sampling and timeouts stay unchanged, without retries.
+All19 tasks have actual MTP drafts and zero reasoning tokens. Native task wall
+times sum to227m08.531s; the full admitted scope lasts229m21.700s. These are
+separate from canonical model PP/TG. Full task times and metrics CSV are retained.
 Metadata-only verifier inspection identifies Mailman's
 `test_join_announce_leave_flow` and SPARQL's `test_sparql_query_results` as
 failed nodes;each native summary reports one failed/two passed tests. These
@@ -61,6 +61,9 @@ Later metadata identifies the scheduler's `test_performance_thresholds`
 test names do not measure LIE inference throughput or establish assertion cause.
 The first-task parser failures contain nonempty incomplete JSON; their255-byte
 repeated case has60native completion tokens. The causal origin remains open.
+The matched Q8 host repair R868 subsequently passes31actual CTests and874hashes,
+with all39 parent images plus the exact hint retained. The current numerical-
+leaf link is verified; model-route proof and canonical throughput remain next.
 
 [Previous completed original Mini R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
 has completed on .157: **19/19 tasks, twelve PASS, five verifier FAILs and two

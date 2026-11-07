@@ -347,3 +347,48 @@ exits0 at peakCPU49.75C, and makes no remote call or new controller start.
 Evidence:`route-method/{bind-build.py,check-build-binding.py,build-binding-method-checks.json}`
 and both thermal records under R868. Actual R868 link, runtime route and model
 performance remain unverified; Mini remains the sole live model scope.
+
+## R868 actual symmetric link qualified after complete Mini retirement
+
+The original Mini completes19/19 with12PASS/6verifierFAILs/1exception. Its
+792artifact hashes, independent review and external retirement pass; quality
+failures remain failures. Only then does the existing controller freeze and
+execute the single GPU-masked host link. Actual driver/collection exits0;
+the original unified session84325 exits0 and the controller terminates.
+
+Actual10C17/2host-only-HIP units and31CTest cases pass. The real C17 ordinary-AR
+owner is retained in both arms; only numerical leaf
+`lie_hip_qwen_q8_cu_mode_enqueue` is wrapped. All39parent images plus the exact
+qualified hint, unchanged executor/archives and the HTTP classification fix
+are verified across bench/server/captured clients. All874 collected artifact
+hashes and the independent external two-scan retirement checks pass. No model
+forward or numerical GPU compilation occurs in this host-build scope.
+
+| Artifact | SHA256 |
+| --- | --- |
+| Frozen build plan | `69137a580bd51085ee08d4b5c28c5e0effb48e59b513e409fc78ea89b0b69143` |
+| Actual build proof | `fe401a5e259e7794b6a74269a528db275e8e1afd2c8d0d905eccb81afacd9b32` |
+| Captured model client | `b7c5d1172bb1830eb9dc10f68ccebf022b4c07c73b834fcd542f52b4f0efb70a` |
+| Strong closure | `9ef1222c53652db9824e62ce79137a467210af99ba6b4cf0e23a70df06f8959b` |
+| Release,15:20:02UTC | `b9cf4f601298e7b18d503c99b5ba59c26b263cd5ea108a51bb44ad78dbdf9e06` |
+
+The first local post-build binding exits1: it incorrectly requires a `label`
+field absent from the actual host-builder release schema. Original source and
+failure/thermal records are retained. The corrected reader validates the exact
+declared release fields and binds identity through plan hash, strong label and
+external registry label. Eleven actual-receipt mutation controls pass, including
+reproduction of the original KeyError. The host-link proof function is byte-
+unchanged; its previous18negative controls retain their original scope.
+
+Corrected actual intake rehashes all874 artifacts, confirms all31unskipped
+CTest cases and binds the new captured executable/preflight identity. Local
+peaks81.125C for schema checks and79.625C for corrected intake, below98C. No
+remote build, model or GPU retry is made to fix that local reader. Actual new
+model-route proof and canonical PP2048/TG128 warmup/ABBA through256K remain
+open. The obsolete R8648C17/870inventory freezer is not current admission.
+No numerical default is promoted and no future window is granted.
+
+Evidence under R868: `verification.json`, `after-mini-unified-session-exit.json`,
+the complete collected scope, and `route-method/{actual-build-binding.json,
+actual-binding-first/,actual-binding-thermal/,actual-release-schema-checks.json,
+actual-release-schema-thermal/,actual-binding-corrected-thermal/}`.

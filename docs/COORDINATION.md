@@ -18912,3 +18912,22 @@ existing freezer repeats exact receipt/registry/keeper/KFD/model/SDK/resource
 checks. It then collects and stops;no model/profile/benchmark follows implicitly.
 Current Mini scope and original observer remain untouched;no future grant.
 Launch/start identities are retained under R868;changing journals stay local.
+
+## 2026-11-07 — Original Mini complete; single R868 host follow-up released
+
+Mini R867 completes all19 original tasks:12PASS/6verifierFAILs/1exception,
+thinking off/embedded MTP. All792hashes, operational review and external owned-
+group/container/KFD retirement pass. Strong94bfbfdfeb4ed3e5c6a893ceda3212cf7d1832ca260c82ee71b8fc8ed0412193;
+release5b849664b8ad1a59fbbc23711ccd721c7f15c21597fe09db245ea413e9e3e7a4
+at15:18:52UTC. Quality failures remain unchanged; original observer terminates
+after collection and native summary. Owner-waived FDs/ports are explicit.
+
+The existing R868controller then repeats the fresh live gates and performs only
+the GPU-masked symmetric host link, plan69137a580bd51085ee08d4b5c28c5e0effb48e59b513e409fc78ea89b0b69143.
+31actual CTests/874hashes and external two-scan retirement pass. Strong
+9ef1222c53652db9824e62ce79137a467210af99ba6b4cf0e23a70df06f8959b;
+releaseb9cf4f601298e7b18d503c99b5ba59c26b263cd5ea108a51bb44ad78dbdf9e06
+at15:20:02UTC. Unified session84325exit0; controller terminates. No model/GPU
+forward,numerical compile,default promotion,waiter,reservation or future grant.
+A later actual model-route/benchmark requires a fresh frozen scope and live
+registry/boot/KFD/model/resource/thermal checks; this host release is not admission.

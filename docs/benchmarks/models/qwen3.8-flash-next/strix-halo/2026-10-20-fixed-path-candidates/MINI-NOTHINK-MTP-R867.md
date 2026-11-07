@@ -1,14 +1,55 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 15:03:48 UTC: **running, 18/19 terminal results, 11 PASS,
-six verifier FAILs and one exception**.
-The nineteenth original task, `mteb-retrieve`, started at
-15:03:22 UTC and
-its original runner, keeper and server identities are verified live. The first
-task's original receipt records `BadRequestError`, no reward, and 3770.375963
-seconds of task wall time. Its runner exits0; this is not a task PASS.
-This is a fresh execution; R848 results and failures remain preserved.
+**Completed: 19/19 tasks, 12 PASS, 6 verifier FAILs and 1 exception.**
+Released on 2026-11-07 at 15:18:52 UTC. All792 collected artifact hashes,
+independent operational review and both external retirement scans pass.
+This verifies complete execution and retirement; the suite does not pass every task.
+
+Original Mini/Harbor/tasks/sampling/timeouts remain unchanged, with one attempt
+per task. `--thinking off --mtp` uses the embedded predictor. All19 tasks
+have zero reasoning tokens and actual MTP drafts: 182257 drafted /
+161249 accepted tokens in their original task diagnostics.
+Draft/acceptance counters do not establish causal throughput or quality gains.
+
+| Original task | Native outcome | Task wall time |
+| --- | --- | --- |
+| break-filter-js-from-html | BadRequestError | 62m50.376s |
+| fix-ocaml-gc | PASS | 23m09.716s |
+| pypi-server | PASS | 4m01.667s |
+| nginx-request-logging | PASS | 4m31.159s |
+| git-leak-recovery | PASS | 3m26.878s |
+| fix-git | PASS | 2m54.362s |
+| cobol-modernization | PASS | 4m50.418s |
+| regex-log | FAIL | 8m38.484s |
+| headless-terminal | PASS | 4m04.945s |
+| mailman | FAIL | 13m29.058s |
+| sqlite-with-gcov | PASS | 6m13.534s |
+| sparql-university | FAIL | 11m15.280s |
+| llm-inference-batching-scheduler | FAIL | 18m00.429s |
+| configure-git-webserver | FAIL | 3m41.190s |
+| build-cython-ext | PASS | 27m12.769s |
+| extract-elf | PASS | 6m51.602s |
+| openssl-selfsigned-cert | PASS | 2m43.245s |
+| overfull-hbox | FAIL | 3m51.664s |
+| mteb-retrieve | PASS | 15m21.754s |
+
+Sum of original task wall times: **227m08.531s**.
+Admission-to-release scope: **229m21.700s**. These are different
+timing intervals and include task execution beyond inference. Per-task server
+PP/TG diagnostics are retained in the CSV; they are heterogeneous request
+measurements, separate from canonical PP2048/TG128 corpus-walk throughput.
+
+Plan SHA256: `5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3`.
+Strong closure SHA256: `94bfbfdfeb4ed3e5c6a893ceda3212cf7d1832ca260c82ee71b8fc8ed0412193`.
+Release SHA256: `5b849664b8ad1a59fbbc23711ccd721c7f15c21597fe09db245ea413e9e3e7a4`.
+Evidence: `evidence/halo-q2-mini-nothink-mtp-20261107-r867/`, including
+`final-summary-projection.json` and `final-task-results.csv`. Original failures
+and native task receipts remain unchanged. No retry or future grant.
+R848 remains preserved as a separate free-generation trial; these results
+do not isolate a causal gain from the HTTP-only relink.
+
+## Earlier observations during the run
 
 Read-only verifier inspection at14:13:33UTC classifies two more finished
 failures. No extra model request,task retry,server/harness change or raw
@@ -422,3 +463,27 @@ still waiting for complete collection;no new GPU/model/build scope is admitted.
 Evidence: `interim-tasks01-12-projection.json`,bound to the original observer's
 saved status and reader hashes. Native task wall times remain separate from
 per-request/server phase times and model benchmarks.
+
+## Final-task live snapshot and saved-core reconciliation
+
+At15:15:02UTC the exact original task19 runner is live. Its serialized native
+trajectory contains21agent turns, zero parsing-error/warning turns and maximum
+exact within-segment repeat1. All present segments are covered, copied context
+excluded. This is a saved-file snapshot; it does not cover unwritten live history
+or establish final quality. Original Harbor can defer trajectory writes.
+
+Twelve existing core snapshots from15:10:58to15:16:35UTC span336.387702seconds.
+Every sample has active0/queued0, with unchanged completed854/generated228080/
+observed228080 counters. This does not prove continuous idle or identify the
+precise executor, transport or client wait. It is not a model-speed measurement.
+Only metadata is read; no response/command/log text is exported and no task or
+server is restarted. The final native MTEB verdict is subsequently PASS in
+921.753530seconds, as recorded in the complete result table above.
+
+Evidence: `task19-native-metadata-reader.py`,
+`task19-native-metadata-20261107T151502875326Z.json`,
+`task19-serialized-core-reconciliation.py` and its source-bound JSON result.
+The final projection reuses the unchanged qualified retirement verifier and
+rehashes all792 artifacts plus every original task receipt. Peak localCPU53.75C.
+The original observer exits after verified collection and summary; no duplicate
+observer, retry or implicit GPU grant remains.
