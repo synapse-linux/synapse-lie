@@ -40772,3 +40772,23 @@ Original Mini then queued normal Q8 delivery retain priority;R881 creates no
 remote stage,waiter,reservation or future grant. Checklist and exact identities:
 SSM-WEIGHT-STREAM-SOURCE-CAPSULE-R881.md;
 evidence/q2-ar-prefill-recovery-20261019/r881-ssm-weight-stream-source-capsule/.
+
+## R882 — independent SSM build/link review procedure, CPU method only
+
+New ssm-weight-stream-review.py rechecks actual source/code inventory,typed
+receipt/case statuses,seven executed commands,the4original CTests and8+2
+numerical/host/fixture compile units. Actual copied objects must match compile
+outputs;configure argv and generated CMake cache must bind both archives,
+candidate object,full intake and four audited symbols. The complete WGP/
+sentinel/ABI/descriptor/cache-policy audit is replayed separately and client
+images reextracted;embedded identity is not loaded-image/device qualification.
+The review never runs the client and refuses model slots before digesting them.
+
+Seven actual CPU method tests pass,child/wrapper0,CPU peak51.125C below98C.
+Receipt/compile/cache fixtures are explicitly synthetic and prove no real HIP
+build or CTest. Complete build review,GPU numerical gates and timing remain
+pending. No numerical source/default change;the exact R881 capsule stays
+unchanged and the new reviewer is not staged or admitted. Original Mini then
+queued normal Q8 delivery retain priority;no extra waiter or future grant.
+See SSM-WEIGHT-STREAM-INDEPENDENT-REVIEW-R882.md and
+evidence/q2-ar-prefill-recovery-20261019/r882-ssm-weight-stream-independent-review/.

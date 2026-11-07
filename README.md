@@ -3896,3 +3896,7 @@ R881 packages the same SSM experiment with its exact native code artifacts.
 Independent unpacking,29CPU checker cases and two host recorder executions
 pass; complete HIP compilation and device qualification remain pending.
 [Capsule evidence and checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-SOURCE-CAPSULE-R881.md).
+
+R882 adds independent SSM build/compile/link/image review, with7CPU method
+tests passing; actual HIP build and GPU gates remain pending.
+[Review method and limits](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-INDEPENDENT-REVIEW-R882.md).

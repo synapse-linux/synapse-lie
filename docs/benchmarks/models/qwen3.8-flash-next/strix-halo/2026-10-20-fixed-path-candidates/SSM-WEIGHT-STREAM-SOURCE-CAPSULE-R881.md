@@ -75,6 +75,8 @@ inventory and small actual result/journal files are retained for review.
 - [x] R879 complete numerical verifier, native extraction sentinel and WGP intake.
 - [x] R880 masked build/intake/link procedure and CPU method controls.
 - [x] R881 source/code capsule, independent extraction and packaged CPU checks.
+- [x] R882 separate actual-build review procedure and CPU method controls;
+  its complete build/artifact review remains unexecuted.
 - [ ] Fresh predecessor-bound build scope after the active Mini and pending
   normal-Q8 delivery, with live target gates; no build is admitted here.
 - [ ] Actual complete HIP candidate/sentinel compilation, original CTests,
