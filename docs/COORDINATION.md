@@ -19030,3 +19030,18 @@ R871 Mini is the only admitted .157 scope; its saved R866 server is unchanged.
 Normal coherent build, selected-module trace and PP/AR guards follow only after
 its strong closure/release/external verification. No new numerical axis or
 future grant. Source status and remaining checklist: Q8-WEIGHT-HINT-NORMAL-SOURCE-R872.md.
+
+## 2026-11-07 — R873 normal-build intake and host regressions closed
+
+CPU-only: exact inverse from expected current executor to R790 preserves three
+MTP views/two ordinary semantic gates. Required changed members include the
+shared adapter, observer in both core/matrix, executor, numerical leaf and pure
+compiled capability; C17 submit/residency and38 unaffected images stay exact.
+Qualified R866 HTTP object is bound. Four actual additional normal/sanitized
+C++scope/HTTP executables pass,CPU62.625C. Existing normal qualification CMake
+now declares38tests; actual CMake/CTest/HIP/client link remains pending.
+The executed R821 control adapter recipe is recovered from its strong-bound
+receipt, not inferred from ambient Ninja. Its feature/optimization flags stay
+unchanged; current canonical numerical ID and R790 headers are required.
+No remote stage/build/model/GPU request or future grant. R871 remains sole
+admitted scope. Full next-build checklist:Q8-WEIGHT-HINT-BUILD-INTAKE-R873.md.

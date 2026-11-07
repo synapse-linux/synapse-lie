@@ -46,8 +46,47 @@ foreach(mode IN ITEMS normal sanitized)
   target_compile_options(q8-cu-matrix-${mode} PRIVATE -UNDEBUG -ffunction-sections -fdata-sections)
   target_link_options(q8-cu-matrix-${mode} PRIVATE -Wl,--gc-sections)
   target_link_libraries(q8-cu-matrix-${mode} PRIVATE m Threads::Threads)
+  add_executable(q8-cu-hint-plan-${mode} "${LIE_ROOT}/tests/test_qwen_q8_weight_hint_plan.c"
+    "${LIE_ROOT}/src/models/qwen_kernel_plan.c" "${LIE_ROOT}/src/models/qwen_dense.c"
+    "${LIE_ROOT}/src/models/qwen_q8_planar.c")
+  target_include_directories(q8-cu-hint-plan-${mode} PRIVATE "${LIE_ROOT}/include")
+  target_compile_options(q8-cu-hint-plan-${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+  add_executable(q8-cu-matrix-scope-${mode} "${LIE_ROOT}/tests/test_qwen_matrix_scope.cpp"
+    "${LIE_ROOT}/src/models/qwen_kernel_plan.c" "${LIE_ROOT}/src/models/qwen_dense.c"
+    "${LIE_ROOT}/src/models/qwen_q8_planar.c")
+  target_include_directories(q8-cu-matrix-scope-${mode} PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/adapters")
+  target_compile_options(q8-cu-matrix-scope-${mode} PRIVATE -UNDEBUG)
+  target_link_libraries(q8-cu-matrix-scope-${mode} PRIVATE Threads::Threads)
+  add_executable(q8-cu-http-errors-${mode} "${LIE_ROOT}/tests/test_http_errors.c"
+    "${LIE_ROOT}/src/http/response.c")
+  target_include_directories(q8-cu-http-errors-${mode} PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/src")
+  target_compile_definitions(q8-cu-http-errors-${mode} PRIVATE _POSIX_C_SOURCE=200809L)
+  target_compile_options(q8-cu-http-errors-${mode} PRIVATE -UNDEBUG -Wall -Wextra -Werror
+    -ffunction-sections -fdata-sections)
+  target_link_options(q8-cu-http-errors-${mode} PRIVATE -Wl,--gc-sections)
+  target_link_libraries(q8-cu-http-errors-${mode} PRIVATE json-c)
+  set(host_targets q8-cu-normal-${mode} q8-cu-matrix-${mode} q8-cu-hint-plan-${mode}
+    q8-cu-matrix-scope-${mode} q8-cu-http-errors-${mode})
+  foreach(delivery IN ITEMS off native hint)
+    set(target q8-cu-policy-${delivery}-${mode})
+    add_executable(${target} "${LIE_ROOT}/tests/test_qwen_q8_cu_policy.c"
+      "${LIE_ROOT}/src/models/qwen_q8_cu_policy.c")
+    target_include_directories(${target} PRIVATE "${LIE_ROOT}/include")
+    target_compile_options(${target} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
+    if(delivery STREQUAL "hint")
+      target_compile_definitions(${target} PRIVATE LIE_QWEN_Q8_CU_MODE_ENABLED=1
+        LIE_QWEN_Q8_WEIGHT_HINT_ENABLED=1 LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT)
+    elseif(delivery STREQUAL "native")
+      target_compile_definitions(${target} PRIVATE LIE_QWEN_Q8_CU_MODE_ENABLED=1
+        LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_CU_MODE)
+    else()
+      target_compile_definitions(${target} PRIVATE LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_VEC)
+    endif()
+    list(APPEND host_targets ${target})
+    add_test(NAME ${target} COMMAND ${target})
+  endforeach()
   if(mode STREQUAL sanitized)
-    foreach(target IN ITEMS q8-cu-normal-${mode} q8-cu-matrix-${mode})
+    foreach(target IN LISTS host_targets)
       target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)
       target_link_options(${target} PRIVATE -fsanitize=address,undefined -no-pie)
     endforeach()
@@ -68,6 +107,9 @@ foreach(mode IN ITEMS normal sanitized)
     endforeach()
   endforeach()
   add_test(NAME q8-cu-matrix-${mode} COMMAND q8-cu-matrix-${mode})
+  add_test(NAME q8-cu-hint-plan-${mode} COMMAND q8-cu-hint-plan-${mode})
+  add_test(NAME q8-cu-matrix-scope-${mode} COMMAND q8-cu-matrix-scope-${mode})
+  add_test(NAME q8-cu-http-errors-${mode} COMMAND q8-cu-http-errors-${mode})
 endforeach()
 add_test(NAME q8-cu-policy COMMAND "${CMAKE_COMMAND}" "-DREPOSITORY=${LIE_ROOT}"
   -P "${LIE_ROOT}/tests/qwen_q8_cu_default.cmake")

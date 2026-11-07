@@ -1,0 +1,11 @@
+{
+  "generated_source_preserved_locally": true,
+  "large_evidence_not_staged": true,
+  "source_path": "evidence/q2-ar-prefill-recovery-20261019/r873-q8-weight-hint-build-intake/expected-executor.cpp",
+  "bytes": 205555,
+  "sha256": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+  "source_generator": "check-intake.py",
+  "qualified_parent": "R790 canonical-executor.cpp",
+  "source_bytes_modified_for_staging": false,
+  "reason": "Keep the full generated source unchanged locally; commit its exact reconstruction driver and digest instead."
+}
