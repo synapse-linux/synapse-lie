@@ -40090,3 +40090,17 @@ PID4134682/start27916156,session84325. StateWAITING_FOR_ORIGINAL_MINI_COLLECTION
 GPUvisibility masked,zero remote calls,masked plan absent. Source commitc5fb21011;
 actual link/31CTest/model witness/canonical PP/TG remain unrun. The controller
 can only perform and collect that one masked host link after fresh live gates.
+
+
+## 2026-11-07 — R867 first-task generic client error retained without guessing cause
+
+Metadata-only remote categorization binds the finished first-task receipt to
+its original SHA. The54-byte exception message hashes exactly to the static
+LiteLLM/OpenAI wrapper of generic HTTPstatus reason BadRequest;no inspected
+context/output-policy/JSON/body-size code is present. This identifies the saved
+client error scope,not the server-side cause. No raw prompt,response,exception
+or log payload is transferred. HTTP/body/context/kernel causes remain open;
+no speculative live fix,retry or harness change. Source-bound categories and
+local known-string hash comparison are retained in the R867evidence/report.
+At12:50:53UTC the actual Q8controller session84325 remains live in local wait,
+zero remote calls/model work. Mini release/link/model benchmark remain pending.

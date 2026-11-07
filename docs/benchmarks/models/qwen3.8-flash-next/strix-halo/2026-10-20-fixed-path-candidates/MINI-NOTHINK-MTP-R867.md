@@ -98,3 +98,19 @@ independently verified live by exact PID/start/script hash outside the sandbox.
 
 Evidence: `metadata-live-state-20261107T123939827084Z.json` and
 `terminal-task01-metadata-20261107T124032359063Z.json`.
+
+
+The original first-task exception message has54bytes and its SHA256 equals
+an independently constructed static LiteLLM/OpenAI wrapper of the generic HTTP
+status reason `Bad Request`. It contains none of the inspected context-budget,
+output-policy,invalid-JSON or payload-size protocol markers. This proves the
+saved client exception is generic;it does not prove which server condition
+caused HTTP400 or that the context-classification fix was removed or sufficient.
+Only fixed-category counts, size and hash were transferred;no raw exception or
+interaction payload. Detailed cause remains open until source-bound transport
+or terminal artifacts can establish it. No speculative fix, retry or live
+server/harness change follows this observation.
+
+Evidence: `first-task-bad-request-projection.json` and its SHA-bound protocol
+category reader. At12:45:18UTC runner02 remains live under the same keeper/server;
+both original Mini observer and post-Mini Q8controller are independently live.

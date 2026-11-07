@@ -1,0 +1,19 @@
+{
+  "schema": "lie.original-mini-known-error-projection.v1",
+  "task": "break-filter-js-from-html",
+  "original_receipt_sha256": "a843f89ea58c91d915ae7f8acd1c9c4e8426ad93835338847d2b8c6ea9e61f61",
+  "exception_type": "BadRequestError",
+  "exception_message_sha256": "1a72bfee044eab7e1bc827833f2f3a33e53c1f03251c5edf099648c8b00933c9",
+  "exception_message_bytes": 54,
+  "exact_known_static_HTTP_status_message_matches": true,
+  "HTTP_status_reason": "Bad Request",
+  "context_error_cause_proven": false,
+  "backend_error_cause_proven": false,
+  "protocol_metadata_source": "terminal-task01-protocol-error-categories-20261107T124752953726Z.json",
+  "protocol_metadata_sha256": "3a84d30939c62bec8af2cffbc201b25538bfbecf90e73e2b8c437eb64414c9fc",
+  "raw_interaction_transferred": false,
+  "model_request": false,
+  "harness_changed": false,
+  "server_changed": false,
+  "future_grant": false
+}
