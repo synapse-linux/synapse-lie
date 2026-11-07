@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R852 weight hints: selected-CU control wiring and reader pass
+
+Seven reversible client edits preserve the original operand/oracle/graph/timing
+body. Actual composed dispatch sections compile/run normal+ASan/UBSan/LSan1;
+24 source/role controls refuse. Five reader tests and33 adversaries pass with
+explicit artificial CPU operands/modules. New scope rejects the stale WGP
+control. Actual HIP build/link, CTest, GPU arrays/images and timing remain open;
+no normal default or Mini change. [Detailed checklist](Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md).
+
 ## 2026-11-07 — R851 private weight hints: local CPU/codegen checks only
 
 Eight real C17/C++20 normal/sanitized transport binaries, two actual shared

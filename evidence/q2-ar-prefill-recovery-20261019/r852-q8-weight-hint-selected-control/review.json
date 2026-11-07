@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "source_pins_recorded_after_checks": true,
+  "client_composition_inverse_exact": true,
+  "host_dispatch_executions": 2,
+  "actual_dispatch_commands": 7,
+  "source_anchor_and_role_refusals": 24,
+  "actual_reader_test_methods": 5,
+  "CPU_fixture_full_output_pairs": 103,
+  "CPU_fixture_FP64_witnesses": 76,
+  "CPU_fixture_timed_arrays": 168,
+  "reader_adversarial_cases": 33,
+  "preserved_original_fixture_and_oracles": [
+    "q8-k-row-pairs-gpu.cpp",
+    "q8-qualification-common.hpp",
+    "review-q8-k-row-pairs.py",
+    "review-q8-subwave-pairs.py",
+    "review-q8-fixed-k.py"
+  ],
+  "R851_original_weight_source_and_transport_inputs_unchanged": true,
+  "peak_sampled_local_c": 56.0,
+  "actual_HIP_client_compiled": false,
+  "actual_CMake_CTest_run": false,
+  "GPU_arrays_or_timing_measured": false,
+  "Mini_R848_unchanged": true,
+  "new_GPU_scope": false,
+  "future_grant": false
+}

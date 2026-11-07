@@ -39580,6 +39580,7 @@ reasoning counter0 and22855cached tokens. First original task
 Local completion monitor session3163 pins the exact keeper/plan and collects
 only after strong/release/external retirement; no model/task restart.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
 No optimization window overlaps; no future grant.
 
 
@@ -39657,3 +39658,18 @@ task verdict or MTP/cache/model cause is inferred. No harness, sampling, server,
 deadline, restart or additional GPU scope is introduced. The same Mini keeper
 and completion monitor remain responsible for the frozen19-task run.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R852 weight-hint selected-CU qualifier binding
+
+Seven reversible private client edits bind original control to selected CU,
+candidate to hinted entry, preserving complete operand/array/FP64/graph/timing
+source. Actual extracted C++20 dispatch normal+ASan/UBSan/LSan1 and24source/
+role refusals pass. Complete saved-result reader keeps original oracles and
+rejects WGP control;five CPU methods/33adversaries pass,including103pair/76FP64/
+168timed-array artificial reader fixture. Independent source/output review
+passes at sampled56C<98C. Component imported-object build/CLI/CTest recipes are
+prepared,not run;actual HIP/device/image/performance gates remain. No original
+fixture/oracle/numerical input,normal default,Mini configuration or GPU scope
+changes. Mini same keeper/server/runner01 verified live04:06:13UTC,0terminal
+tasks;formal reasoning0,MTPactive. HC actual build remains next after closure.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md`.

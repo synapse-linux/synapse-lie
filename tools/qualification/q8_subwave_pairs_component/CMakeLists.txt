@@ -3,7 +3,18 @@ cmake_minimum_required(VERSION 3.21)
 if(NOT CMAKE_HIP_ARCHITECTURES STREQUAL "gfx1151")
   message(FATAL_ERROR "Q8 subwave-pair qualification requires gfx1151")
 endif()
-if(LIE_Q8_CU_MODE_QUALIFICATION)
+if(LIE_Q8_WEIGHT_CACHE_HINT_QUALIFICATION)
+  if(LIE_Q8_CU_MODE_QUALIFICATION)
+    message(FATAL_ERROR "Weight hints and the historical CU/WGP comparison are distinct scopes")
+  endif()
+  set(q8_program lie-q8-weight-cache-hint-qualify)
+  set(q8_symbol "${LIE_Q8_WEIGHT_CACHE_HINT_SYMBOL}")
+  set(q8_symbol_stem mul_mat_vec_q8_k_weight_hint)
+  # Reuse the exact one-row conditioned fixture branch; the composer binds
+  # native dispatch to selected CU and candidate dispatch to the hinted entry.
+  set(q8_qualification LIE_Q8_CU_MODE_QUALIFICATION=1
+    LIE_Q8_CU_MODE_SYMBOL="${LIE_Q8_WEIGHT_CACHE_HINT_SYMBOL}")
+elseif(LIE_Q8_CU_MODE_QUALIFICATION)
   set(q8_program lie-q8-cu-mode-qualify)
   set(q8_symbol "${LIE_Q8_CU_MODE_SYMBOL}")
   set(q8_symbol_stem mul_mat_vec_q8_k_cu_mode)
@@ -26,6 +37,23 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_HIP_STANDARD 20)
 set(CMAKE_HIP_STANDARD_REQUIRED ON)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+set(q8_client "${CMAKE_CURRENT_LIST_DIR}/../q8-k-row-pairs-gpu.cpp")
+if(LIE_Q8_WEIGHT_CACHE_HINT_QUALIFICATION)
+  find_package(Python3 COMPONENTS Interpreter REQUIRED)
+  set(q8_client "${CMAKE_CURRENT_BINARY_DIR}/q8-weight-cache-hint-client.cpp")
+  execute_process(COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tools/qualification/q8-weight-cache-hint-client-compose.py"
+    "${LIE_ROOT}/tools/qualification/q8-k-row-pairs-gpu.cpp" "${q8_client}"
+    RESULT_VARIABLE q8_composed)
+  if(NOT q8_composed EQUAL 0)
+    message(FATAL_ERROR "Original Q8 qualifier/control source changed")
+  endif()
+  file(READ "${CMAKE_CURRENT_BINARY_DIR}/q8-weight-cache-hint-client.composition.json" q8_composition)
+  string(JSON q8_expected_symbol GET "${q8_composition}" expected_candidate_symbol)
+  if(NOT q8_symbol STREQUAL q8_expected_symbol)
+    message(FATAL_ERROR "The independently audited weight-hint symbol differs")
+  endif()
+endif()
 foreach(role NATIVE CANDIDATE)
   if(NOT IS_ABSOLUTE "${LIE_${role}_OBJECT}" OR NOT EXISTS "${LIE_${role}_OBJECT}")
     message(FATAL_ERROR "The exact imported ${role} object is required")
@@ -42,11 +70,14 @@ endif()
 find_package(ZLIB REQUIRED)
 find_library(LIE_HSA_RUNTIME NAMES hsa-runtime64 HINTS /opt/rocm/lib REQUIRED)
 find_path(LIE_HSA_INCLUDE NAMES hsa/hsa_ven_amd_loader.h HINTS /opt/rocm/include REQUIRED)
-add_executable(${q8_program} ../q8-k-row-pairs-gpu.cpp ../capture-loaded-main.cpp
+add_executable(${q8_program} "${q8_client}" ../capture-loaded-main.cpp
   "${LIE_NATIVE_OBJECT}" "${LIE_CANDIDATE_OBJECT}" "${LIE_ROOT}/src/models/qwen_vector.c")
-set_source_files_properties(../q8-k-row-pairs-gpu.cpp ../capture-loaded-main.cpp
+set_source_files_properties("${q8_client}" ../capture-loaded-main.cpp
   PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
 target_include_directories(${q8_program} PRIVATE "${LIE_ROOT}/include")
+if(LIE_Q8_WEIGHT_CACHE_HINT_QUALIFICATION)
+  target_include_directories(${q8_program} PRIVATE "${LIE_ROOT}/tools/qualification")
+endif()
 target_include_directories(${q8_program} SYSTEM PRIVATE "${LIE_HSA_INCLUDE}")
 target_compile_definitions(${q8_program} PRIVATE LIE_QWEN_Q8_K_COOPERATIVE_ENABLED=1
   LIE_CAPTURE_FAILED_QUALIFICATION=1 ${q8_qualification})
@@ -58,7 +89,16 @@ add_test(NAME q8-subwave-reader COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-q8-subwave-pairs-review.py")
 add_test(NAME q8-original-array-reader COMMAND "${Python3_EXECUTABLE}" -B
   "${LIE_ROOT}/tools/qualification/test-q8-k-row-pairs-review.py")
-if(LIE_Q8_CU_MODE_QUALIFICATION)
+if(LIE_Q8_WEIGHT_CACHE_HINT_QUALIFICATION)
+  add_test(NAME q8-weight-hint-reader COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tools/qualification/test-q8-weight-cache-hint-review.py")
+  add_test(NAME q8-weight-hint-composed-dispatch COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tools/qualification/test-q8-weight-cache-hint-client.py")
+  set_tests_properties(q8-weight-hint-reader q8-weight-hint-composed-dispatch
+    PROPERTIES TIMEOUT 180 ENVIRONMENT
+      "HIP_VISIBLE_DEVICES=-1;ROCR_VISIBLE_DEVICES=-1;CUDA_VISIBLE_DEVICES=-1")
+  set(q8_cli_extra --weight-cache-hint)
+elseif(LIE_Q8_CU_MODE_QUALIFICATION)
   add_test(NAME q8-cu-mode-reader COMMAND "${Python3_EXECUTABLE}" -B
     "${LIE_ROOT}/tools/qualification/test-q8-cu-mode-review.py")
   set(q8_cli_extra --cu-mode)
@@ -80,14 +120,22 @@ foreach(mode normal sanitized)
 endforeach()
 set_tests_properties(q8-subwave-reader q8-original-array-reader PROPERTIES TIMEOUT 180)
 
-if(LIE_Q8_CU_MODE_QUALIFICATION)
+if(LIE_Q8_CU_MODE_QUALIFICATION OR LIE_Q8_WEIGHT_CACHE_HINT_QUALIFICATION)
+  set(q8_entry_name q8-cu-mode)
+  set(q8_entry_function lie_qualify_q8_cu_mode)
+  set(q8_entry_kernel mul_mat_vec_q8_k_cu_mode)
+  if(LIE_Q8_WEIGHT_CACHE_HINT_QUALIFICATION)
+    set(q8_entry_name q8-weight-hint)
+    set(q8_entry_function lie_qualify_q8_weight_cache_hint)
+    set(q8_entry_kernel mul_mat_vec_q8_k_weight_hint)
+  endif()
   foreach(mode normal sanitized)
-    set(name q8-cu-mode-entry-${mode})
+    set(name ${q8_entry_name}-entry-${mode})
     add_executable(${name} "${LIE_ROOT}/tests/test_qwen_q8_compact_scale_binding.cpp"
       "${LIE_ROOT}/src/models/qwen_vector.c")
     target_include_directories(${name} PRIVATE "${LIE_ROOT}/include")
-    target_compile_definitions(${name} PRIVATE LIE_Q8_SCALE_ENTRY=lie_qualify_q8_cu_mode
-      LIE_Q8_SCALE_KERNEL=mul_mat_vec_q8_k_cu_mode)
+    target_compile_definitions(${name} PRIVATE LIE_Q8_SCALE_ENTRY=${q8_entry_function}
+      LIE_Q8_SCALE_KERNEL=${q8_entry_kernel})
     target_compile_options(${name} PRIVATE -UNDEBUG -Wall -Wextra -Werror)
     if(mode STREQUAL sanitized)
       target_compile_options(${name} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie)

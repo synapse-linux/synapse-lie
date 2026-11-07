@@ -1,0 +1,10 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/dispatch-source.cpp:6:2: error: "The weight-hint client is one selected-CU versus weight-hint axis"
+    6 | #error "The weight-hint client is one selected-CU versus weight-hint axis"
+      |  ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/dispatch-source.cpp:31:2: error: use of undeclared identifier 'LIE_Q8_SUBWAVE_PAIRS_SYMBOL'
+   31 |  LIE_Q8_SUBWAVE_PAIRS_SYMBOL};
+      |  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/dispatch-source.cpp:50:9: error: use of undeclared identifier 'lie_qualify_q8_subwave_pairs'
+   50 |  return lie_qualify_q8_subwave_pairs(io,r,true,stream);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 errors generated.

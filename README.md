@@ -43,6 +43,8 @@ is running on .157; final task verdicts remain pending. The private
 [Q8 weight-hint preparation R851](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md)
 passes local transport/entry/sanitizer and load-sentinel checks only. Full HIP,
 GPU numerics and performance remain unqualified; Mini's saved build is unchanged.
+[R852 binds its qualifier to the selected CU control](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md)
+and passes local dispatch/reader checks; actual HIP/device qualification remains.
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 

@@ -1,0 +1,187 @@
+{
+  "source_and_compact_CPU_evidence_only": true,
+  "raw_bytes_preserved": true,
+  "no_binaries_or_generated_client_source": true,
+  "files": [
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/commands.json",
+      "bytes": 3381,
+      "sha256": "f0837b9a29a82af0f0aed11c89d5164783b8bdb64f9e889dea9e7ed1fb9a60b8"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/normal-execute.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/normal-execute.stdout",
+      "bytes": 109,
+      "sha256": "a56cbb29b52720df8ca6440413663639b02f7c773cf1bb4be1a6250524280ff5"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/sanitized-execute.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/sanitized-execute.stdout",
+      "bytes": 109,
+      "sha256": "a56cbb29b52720df8ca6440413663639b02f7c773cf1bb4be1a6250524280ff5"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/verification.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt1/verification.json",
+      "bytes": 1883,
+      "sha256": "8a873b5b56c23b28a0c9bf2a5cc05abffb7853462363fce3f5052fb30b901ee0"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/commands.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/commands.json",
+      "bytes": 6687,
+      "sha256": "95c1ade0f397c78501609daa57bd5087633ab5759e168717ee83cdb1bab6d09d"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/normal-execute.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/normal-execute.stdout",
+      "bytes": 109,
+      "sha256": "a56cbb29b52720df8ca6440413663639b02f7c773cf1bb4be1a6250524280ff5"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/reject-disabled-role.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/reject-disabled-role.stderr",
+      "bytes": 402,
+      "sha256": "825dd870a0decdb3da4348ab92b75d3e95ebb21384357d002220a28d9ce54b4a"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/reject-missing-role.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/reject-missing-role.stderr",
+      "bytes": 777,
+      "sha256": "e5849dc1562687d1106fa7334577c53fc13f24c9703ed5170a9596a4a2132fe9"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/reject-mixed-role.stderr",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/reject-mixed-role.stderr",
+      "bytes": 1133,
+      "sha256": "27b45a6d747d60e66c0ddde5ddefab78ea4c811e80daf9b788b3933a898f069f"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/sanitized-execute.stdout",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/sanitized-execute.stdout",
+      "bytes": 109,
+      "sha256": "a56cbb29b52720df8ca6440413663639b02f7c773cf1bb4be1a6250524280ff5"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/verification.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/attempt2/verification.json",
+      "bytes": 2086,
+      "sha256": "03137ead6bbd744e3c3a54fb2b007799b932b7be8a200beca20a19132cc3a74d"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/command.log",
+      "bytes": 1878,
+      "sha256": "8d98d2d1ddf494eb3f21e722f5f2c0ff93325fa1da9074a8179f942830f52e94"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/plan.json",
+      "bytes": 1044,
+      "sha256": "d7de1aa7b0152a3a0646b30c232971ffdb8479dbd6131c8ee61ec4924fede4c2"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/result.json",
+      "bytes": 530,
+      "sha256": "d158eb4e7f3e3754075c345bf671960136c76b1ab3b5f44131ae1e2226109f81"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/dispatch-thermal/temperatures.jsonl",
+      "bytes": 1839,
+      "sha256": "ca46e3bb83cdb132581f633dc45a0048671d45de1883853b4f08750405782fef"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/command.log",
+      "bytes": 1691,
+      "sha256": "3aa2b08a444f3af94691e611bba8441557b3eba56631180ab7538c76db6ba515"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/plan.json",
+      "bytes": 1044,
+      "sha256": "7c0fc845cf320bc78cca69eb037793d43757c99609d200ce421fcc5bc92f872a"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/result.json",
+      "bytes": 527,
+      "sha256": "bded78d5edf2215daf05ba5b9674f23b743e4bc975310e8c6c0e7a0e01f9e2b0"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/preparation-thermal/temperatures.jsonl",
+      "bytes": 1840,
+      "sha256": "74f0c6bdc7a6506203aa88c9203c072c5a91876678077bab52606df4dfdaea8a"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/command.log",
+      "bytes": 103,
+      "sha256": "bc3952a1cd8c1712293575c0b7d1702dc05b850e6f2d31ce17770d108300ab6e"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/plan.json",
+      "bytes": 934,
+      "sha256": "92f93d6c98b0d165f92e33aac5887977e5d15e735557a9892fb5fe3749288947"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/result.json",
+      "bytes": 418,
+      "sha256": "a75ddcb94bda1e3c7edf88f949c6a6f14f1db7adcf1c63252fc386bc6b8303d3"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/reader-thermal/temperatures.jsonl",
+      "bytes": 1837,
+      "sha256": "00d421875f6c8a0d1b8a83651a9cba809b3505ada47136295dcf5f962c7853db"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/command.log",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/command.log",
+      "bytes": 840,
+      "sha256": "04195e2a41962d47c649b4a9beaf7f69beaccd49214afcd62ba45588ad21589f"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/plan.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/plan.json",
+      "bytes": 965,
+      "sha256": "fbb721f0db178f00a327f341e1a85c47afb5a64d10aef21c26fdc835506353dc"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/result.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/result.json",
+      "bytes": 452,
+      "sha256": "ff6d3bfa7ebf704e37fe42ac6a7f53db96532f5ec9725f769f5b560fcc2b8c60"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/temperatures.jsonl",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review-thermal/temperatures.jsonl",
+      "bytes": 1838,
+      "sha256": "c96fa703f6c14a1b650fa6aaccde15cf1d475f1b0bbeae3d508a91a54d09cb5b"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review.json",
+      "bytes": 906,
+      "sha256": "762375973365465a6ccc48408795b403d8b7e3b651ae44704fda5c052459d021"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review.py",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/review.py",
+      "bytes": 4088,
+      "sha256": "808d41292aa9da33b1b4ac499d0bddc2ffa866e8f8e47e2de841b0dd1d3b44a7"
+    },
+    {
+      "original": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/source-pins-after-check.json",
+      "retained": "evidence/q2-ar-prefill-recovery-20261019/r852-q8-weight-hint-selected-control/source-pins-after-check.json",
+      "bytes": 2130,
+      "sha256": "7fc5a1f0ed3b24fd050493bc93684952a7ebe42fa59879a53e73e926bce79d92"
+    }
+  ]
+}

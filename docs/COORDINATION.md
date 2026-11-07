@@ -18600,3 +18600,16 @@ R848 original Mini remains sole live GPU scope, its saved server and frozen
 harness unchanged. R847 HC build remains never staged/admitted and needs a
 fresh predecessor only after actual Mini strong closure/release/keeper checks.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md`.
+
+## 2026-11-07 — R852 local selected-CU qualifier preparation
+
+The weight-hint fixture now has selected-CU/native versus hinted/candidate
+source dispatch,shared complete result readers and actual local normal/sanitizer
+controls. Imported-object build,real HIP client/CTest and GPU gates remain open;
+no stage,admission,resource reservation or future grant follows from this work.
+R848 original Mini is still the sole .157 scope under the same live keeper/
+server/first-task runner at04:06:13UTC. Its frozen server,harness,sampling,
+deadline and full task order remain unchanged. No speculative next predecessor
+or parallel GPU build;HC preparation retains next-work priority after actual
+strong closure/release/external verification.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md`.
