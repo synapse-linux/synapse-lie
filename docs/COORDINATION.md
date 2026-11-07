@@ -18899,3 +18899,16 @@ waiter,reservation,admission plan or future grant. Only the already active Q8
 hypothesis is prepared for its later matched256Kcurve;R867original Mini and
 its keeper/server/sole original observer remain untouched. Fresh actual link,
 route witness,predecessor and live admission checks are still required.
+
+
+## 2026-11-07 — R868 local post-Mini controller started, no remote ownership
+
+At12:43:54UTC controller4134682/start27916156 is independently verified live
+outside the sandbox,unified session84325,source commitc5fb21011. All GPU
+visibility variables are masked. It waits for complete verified R867collection;
+zero remote calls,no masked admission plan,stage,GPU ownership,FD,waiter or
+reservation exists. Its only follow-up is one GPU-masked host link after the
+existing freezer repeats exact receipt/registry/keeper/KFD/model/SDK/resource
+checks. It then collects and stops;no model/profile/benchmark follows implicitly.
+Current Mini scope and original observer remain untouched;no future grant.
+Launch/start identities are retained under R868;changing journals stay local.

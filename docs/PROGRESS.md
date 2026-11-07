@@ -40083,3 +40083,10 @@ are live with original runner02PID1153181/start145594448. First task finishes
 in3770.375963s with original BadRequestError/no reward; runner exit0 is not
 quality PASS. The exact original local observer4053995/start27477571 is live
 outside the sandbox. No duplicate suite, task retry or harness/server change.
+
+
+R868controller is started once at12:43:23UTC and verified live at12:43:54UTC,
+PID4134682/start27916156,session84325. StateWAITING_FOR_ORIGINAL_MINI_COLLECTION,
+GPUvisibility masked,zero remote calls,masked plan absent. Source commitc5fb21011;
+actual link/31CTest/model witness/canonical PP/TG remain unrun. The controller
+can only perform and collect that one masked host link after fresh live gates.
