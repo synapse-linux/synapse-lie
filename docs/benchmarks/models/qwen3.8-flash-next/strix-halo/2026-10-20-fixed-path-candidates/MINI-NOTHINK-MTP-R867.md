@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 13:29:50 UTC: **running, 9/19 terminal results, 7 PASS,
-one verifier FAIL and one exception**.
-The tenth original task, `mailman`, started at 13:29:16 UTC and
+Status at 2026-11-07 14:02:41 UTC: **running, 12/19 terminal results, 8 PASS,
+three verifier FAILs and one exception**.
+The thirteenth original task, `llm-inference-batching-scheduler`, started at
+14:00:30 UTC and
 its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
@@ -263,3 +264,25 @@ flag remains false and the exact difference paths are recorded separately.
 Evidence: `regex-verifier-metadata-20261107T134107187175Z.json`,
 `regex-reader-controls.json`,`regex-verifier-metadata-reader.py`,and
 `regex-verifier-metadata-corrected-20261107T134309508731Z.json`.
+
+## Original observer projection through task12, 14:02 UTC
+
+| Original task | Native outcome | Task wall time |
+| --- | --- | --- |
+| mailman | Verifier FAIL, reward0, no exception | 13m29.058s |
+| sqlite-with-gcov | PASS, reward1, no exception | 6m13.534s |
+| sparql-university | Verifier FAIL, reward0, no exception | 11m15.280s |
+
+EightPASS/three verifierFAILs/oneexception are observed through twelve original
+task receipts. Seven remain unresolved,including the live scheduler task.
+Same keeper/server,source-pinned observer,original suite and sampling;no task
+retry or harness change. Between13:55:03and14:02:41UTC the existing snapshots
+record19new completed core requests and6759generated tokens with zero new
+failed-core/output-validation/reasoning tokens. This interval spans SPARQL and
+the next task;it is a liveness observation,not task-only or canonical throughput.
+
+Final inventory/retirement verification remains pending. The Q8controller is
+still waiting for complete collection;no new GPU/model/build scope is admitted.
+Evidence: `interim-tasks01-12-projection.json`,bound to the original observer's
+saved status and reader hashes. Native task wall times remain separate from
+per-request/server phase times and model benchmarks.

@@ -40193,3 +40193,15 @@ are source-bound locally;no causal speed/quality or current full-suite claim.
 Exact evaluation difference paths are only the19run-specific job_name fields;
 suite/agent/limits match,without upgrading these free-generation trials to a
 causal comparison.
+
+
+## 2026-11-07 — R867 twelve terminal tasks;Q8 still waits for release
+
+At14:02:41UTC original observer reports12terminal/8PASS/3verifierFAILs/1exception.
+Latest:mailmanFAIL13m29.058s(no exception),SQLitePASS6m13.534s,SPARQLFAIL11m15.280s
+(no exception). Same keeper/server live with original runner13PID1267381/start
+146120034. Seven tasks remain unresolved. Between13:55:03and14:02:41UTC,19new
+core completions/6759generated tokens,zero new core/output-validation failures
+or reasoning tokens;interval spans two tasks and is not a throughput benchmark.
+Source-bound local projection only;no new remote/model call,retry or harness
+change. Final inventory and Q8link/route/canonical measurement await release.
