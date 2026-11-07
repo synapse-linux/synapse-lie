@@ -70,6 +70,9 @@ are preserved separately. No new model PP/TG or numerical-default change.
 is admitted on .157 with thinking OFF and embedded MTP, one attempt per original
 task and the unchanged qualified R866 server. Collection and retirement are
 automatic. Its current outcomes are partial; it has no final suite score yet.
+Read-only task2 diagnosis locates a repeated context-recovery cycle despite
+successful short summaries; exact rejected physical input/output budgets remain
+to identify. Original Harbor/server and the pending Q8 build stay unchanged.
 
 [Completed original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
 completed all19 tasks with no thinking and embedded MTP on .157: **12 PASS,

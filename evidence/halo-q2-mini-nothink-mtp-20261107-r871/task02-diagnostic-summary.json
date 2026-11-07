@@ -1,0 +1,184 @@
+{
+  "schema": "lie.Mini-partial-context-recovery-diagnostic.v1",
+  "passed": true,
+  "diagnostic_only": true,
+  "not_a_suite_or_quality_verdict": true,
+  "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "task": "fix-ocaml-gc",
+  "actual_native_agent_turns": 299,
+  "maximum_exact_repeat_within_serialized_segment": 275,
+  "native_parse_error_turns": 1,
+  "serialized_snapshot_at": "2026-11-07T18:58:05.078591+00:00",
+  "context_recovery_observation_at": "2026-11-07T19:30:25.453008+00:00",
+  "context_recovery_fixed_category_mentions": {
+    "native_context_recovery_entry": 221,
+    "native_summary_full_attempt": 221,
+    "native_summary_full_success": 0,
+    "native_summary_full_failure": 221,
+    "native_summary_short_attempt": 221,
+    "native_summary_short_success": 221,
+    "native_summary_short_failure": 0,
+    "native_summary_ultimate_fallback": 0,
+    "native_fallback_chat_failure": 220,
+    "native_unknown_LLM_error": 0,
+    "context_length_exceeded": 0,
+    "context_budget_exceeded": 0,
+    "context_window_exception": 0,
+    "invalid_messages": 0,
+    "invalid_request": 0,
+    "invalid_tool_output": 0,
+    "BadRequestError": 0,
+    "APIConnectionError": 0,
+    "APITimeoutError": 0,
+    "context_trim_attempt": 0,
+    "HTTP_400": 0
+  },
+  "configured_limits": {
+    "max_input_tokens": 262144,
+    "model_info_max_output_tokens": null,
+    "model_info_max_tokens": null,
+    "enable_summarize": true,
+    "proactive_summarization_threshold": 8000,
+    "llm_max_tokens": null,
+    "llm_max_completion_tokens": null
+  },
+  "server_limits": {
+    "context_tokens": 262144,
+    "max_messages": 1024,
+    "max_output_tokens": 16384
+  },
+  "unwind_approximate_budget": {
+    "unwind_observation_count": 234,
+    "remaining_message_min": 592,
+    "remaining_message_max": 598,
+    "estimated_free_token_min": 23218,
+    "estimated_free_token_max": 23906,
+    "last_unwind": {
+      "remaining_messages": 598,
+      "estimated_free_tokens": 23218
+    },
+    "source_file_sha256": "6727f61a584daa1eb05ba719e0d17b1f14c2cf9b45b86d04421e61d6757bf6f6",
+    "bytes": 151425
+  },
+  "HTTP_observation": {
+    "observed_at": "2026-11-07T19:26:52.423090+00:00",
+    "metrics": [
+      {
+        "method": "POST",
+        "status": "2xx",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 516.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 2403.5255686110017
+          },
+          {
+            "statistic": "MAX",
+            "value": 5.500925402
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "status": "4xx",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 587.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 36.24189798000001
+          },
+          {
+            "statistic": "MAX",
+            "value": 0.069014521
+          }
+        ]
+      },
+      {
+        "method": "POST",
+        "status": "5xx",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 0.0
+          },
+          {
+            "statistic": "MAX",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "metric": "llm.requests.rejected",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "metric": "llm.responses.tool_errors",
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          }
+        ]
+      }
+    ],
+    "scheduler": {
+      "completed": 516,
+      "cancelled": 0,
+      "failed": 587,
+      "active": 1,
+      "queued": 0
+    },
+    "latest_finish": "invalid",
+    "phase_failures": {
+      "prefill": 0,
+      "decode": 0
+    },
+    "read_only": true,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "raw_text_transferred": false
+  },
+  "initial_closed_category_scan_is_not_error_absence": true,
+  "original_HTTP_context_recovery_branch_is_reached": true,
+  "exact_rejection_primary_cause_proven": false,
+  "tokenizer_or_output_budget_regression_proven": false,
+  "exact_repeats_do_not_prove_semantic_loop": true,
+  "physical_prompt_counts_for_rejected_requests_unavailable": true,
+  "unmodified_harness_and_server": true,
+  "no_retry": true,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "raw_trajectory_or_log_exported": false,
+  "source_sha256": {
+    "task02-native-metadata-reader.py": "2e5c6e886727bab7871f6e36448976c9e7e0b5b1a3e7859bd851ad5f2903c6d3",
+    "task02-request-errors-reader.py": "45832fbbf5744aa99fae136249a4d2b4e6e7de15f4a10f51ba51dc03efdda292",
+    "task02-http-status-reader.py": "1128d03e5fa9d61a7188f7392b376ab5b961b21cc32d412e654a820afe4eb9e1",
+    "task02-recovery-categories-reader.py": "96b6ce284bcfd07bf3d9f05b4aea6230c249b71ed848448802057725f450dc5d",
+    "task02-context-budget-reader.py": "55ee99ce3483d905dfba2c58d9951d70b544e6edcb294247e4d94ad6699c5007",
+    "task02-client-context-metadata-reader.py": "27dc4efeb4a284cb1c5293c27cdb7504610a2fd114913e9e2d551b76149db548"
+  },
+  "observation_sha256": {
+    "task02-metadata-20261107T192234677747Z.json": "383776bc10bf1cf7354e6451b72fbad9530bccb194850a508543d6eba3ebb3fc",
+    "task02-request-errors-20261107T192450818081Z.json": "112b8d62cbe1a7e4985ed63e9a1b2e21a976027be5313c1938dce2b30bdaeed8",
+    "task02-http-status-20261107T192652675426Z.json": "b55664f4445af799d488cd40af6ebac25a90dd446cffd41d74753f1611323ec4",
+    "task02-recovery-categories-20261107T193025462829Z.json": "627a5c5a1fa3f3ef33ee7132427f544590a61aac78eb468337e46df641a7bc7f",
+    "task02-context-budget-20261107T193217434257Z.json": "cd63f2e82321f12f82ee174a5f52a70b049204622cb3915bb309616774741175",
+    "task02-client-context-metadata-20261107T193504872346Z.json": "6da059e52dfefc1ffe3849690671792244e6caca46920dc2e20114bd1c99d453"
+  },
+  "future_grant": false
+}

@@ -46,3 +46,59 @@ request-level diagnostic,not422 failed tasks or proof of a numerical/GPU fault.
 There is still only one completed task. The original scope and timeouts stay
 unchanged. No token-ID loop was detected at the earlier19:12:57UTC snapshot;
 that detector does not exclude conversation/tool/parse loops.
+
+## Partial task2 context-recovery diagnosis, 19:22–19:32 UTC
+
+Six read-only, source-bound observations separate the native trajectory,
+request counters and context recovery. The original task, Harbor, server,
+timeouts and sampling are unchanged; no model request or retry is added.
+
+- The serialized task2 trajectory has299 new agent turns, one parsing-error
+  turn and a maximum275 identical consecutive message/call tuples. All present
+  segments are covered, excluding copied context. Its last saved timestamp
+  is18:58:05UTC while the original runner is still live at19:22:34UTC. This
+  proves recorded exact repetition, not whether it is erroneous terminal polling
+  or a semantic model loop. It is a partial serialized snapshot.
+- At19:26:52UTC public metrics record587 POST4xx, no POST5xx,587 failed core
+  jobs and latest finish `invalid`; completed prefill/decode failure counters
+  are both0. Before-inference admission-rejection and tool-output-error meters
+  are0. Failed admitted requests are distinct from parser refusals, GPU call
+  failures and native task verdicts. The measurements are successive snapshots,
+  not a transaction or a physical GPU-fault qualification.
+- An initial closed-category log scan matches none of its error-code strings.
+  That is not absence of errors. After reading/hash-verifying the actual
+  original Harbor logging templates, the refined fixed-category scan at
+  19:30:25UTC finds221 context-recovery entries,221 failed full summaries,
+  221 successful short summaries and220 failed subsequent history calls. No
+  full summary succeeds. These are log-category mentions, not an independently
+  deduplicated request census. No log line or interaction text is exported.
+- The original context-recovery branch is therefore reached: this evidence
+  contradicts treating the R866 HTTP context-error mapping as absent. Original
+  source shows that the short-summary fallback retries `chat.chat` with the
+  existing history; successful full summarization would replace the history.
+- The actual original client configuration and live backend both use262144
+  context tokens. Proactive summarization is enabled at8000 estimated free
+  tokens. Neither `max_tokens` nor `max_completion_tokens` is explicitly set
+  in its saved `llm_kwargs`; this does not prove the final wire request's
+  effective output budget.
+- At19:32:17UTC,234 recorded unwind observations retain592–598 messages and
+  estimate23218–23906 free tokens. The original unwind target is4000, so these
+  estimates do not require further removal. This observed history is below
+  LIE's1024-message limit. Approximate client tokens do not establish the
+  rejected request's physical Qwen prompt length. The backend output cap is
+  16384; output reservation alone is not proved to explain the discrepancy.
+
+The recovery cycle is located; its primary LIE rejection diagnostic and physical
+prompt/output-budget discrepancy remain unproven. Next diagnosis must compare
+the exact rendered/tokenized rejected history and effective output budget,
+without changing Harbor, silently truncating input or requantizing weights.
+The preceding275-turn repetition remains a separate issue. Current results do
+not justify a numerical-kernel or cache-policy change.
+
+Evidence: `evidence/halo-q2-mini-nothink-mtp-20261107-r871/`:
+`task02-diagnostic-summary.json` (SHA256
+`30576d3a5a7af9940513f1af851f4bdabedc59effb2ada61cfbc6748b2ce45c2`),
+six bounded reader sources, exact metadata observations and source references.
+Raw interactions/logs remain on the original host; the public-source projection
+is retained locally and represented by hash/name references in the small
+`task02-context-budget-projection.json`. This is not a final suite/quality score.

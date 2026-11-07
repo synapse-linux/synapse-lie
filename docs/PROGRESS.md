@@ -40560,3 +40560,16 @@ fresh target observation,R871's original keeper/server and task2 runner remain
 live,MTPtrue/reasoning0;task1 reward0/no exception.422 failed server requests
 are an unresolved diagnostic,not a GPU-kernel failure or task-count verdict.
 Original task/timeout scope remains unchanged; no restart or new model request.
+
+R871 task2 read-only diagnosis30576d3a,19:22–19:32UTC: six real metadata
+observations identify299 serialized agent turns/275 exact repeats/one parse
+error,then221 context recoveries with failed full summaries,successful short
+summaries and220 failed retries with history. Original HTTP context recovery
+is reached;it was not removed.587 POST4xx match587 invalid core jobs at one
+snapshot;no POST5xx or recorded PP/TG call failure. Actual native client and
+backend context are both262144;unwind retains592–598messages,estimates23218–
+23906free tokens,above both its4000target and the proactive8000threshold.
+No1024-message diagnosis or physical-token/quality/kernel/cache cause is
+established. Next work is exact rejected prompt/output-budget attribution;
+Harbor,server,tasks and sampling remain unchanged. R874 build follow-up and
+pending qualification stay unchanged. Full evidence/limits:MINI-NOTHINK-MTP-R871.md.

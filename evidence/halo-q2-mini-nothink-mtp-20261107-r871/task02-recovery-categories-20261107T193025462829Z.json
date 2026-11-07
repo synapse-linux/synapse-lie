@@ -1,0 +1,119 @@
+{
+  "actual_exit_code": 0,
+  "reader_sha256": "96b6ce284bcfd07bf3d9f05b4aea6230c249b71ed848448802057725f450dc5d",
+  "parent_sha256": "45832fbbf5744aa99fae136249a4d2b4e6e7de15f4a10f51ba51dc03efdda292",
+  "original_logging_templates_verified": true,
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed": {
+    "schema": "lie.task-request-error-category-projection.v1",
+    "observed_at": "2026-11-07T19:30:25.453008+00:00",
+    "task": "fix-ocaml-gc",
+    "source_files": [
+      {
+        "role": "native_trial",
+        "present": true,
+        "bytes": 146858,
+        "sha256": "7b5c7063f256ff914a5b9742bdc436dab371b48c10787924e923e32c96fb2ca4",
+        "mtime_ns": 1794079825165611658,
+        "fixed_category_counts": {
+          "native_context_recovery_entry": 221,
+          "native_summary_full_attempt": 221,
+          "native_summary_full_success": 0,
+          "native_summary_full_failure": 221,
+          "native_summary_short_attempt": 221,
+          "native_summary_short_success": 221,
+          "native_summary_short_failure": 0,
+          "native_summary_ultimate_fallback": 0,
+          "native_fallback_chat_failure": 220,
+          "native_unknown_LLM_error": 0,
+          "context_length_exceeded": 0,
+          "context_budget_exceeded": 0,
+          "context_window_exception": 0,
+          "invalid_messages": 0,
+          "invalid_request": 0,
+          "invalid_tool_output": 0,
+          "BadRequestError": 0,
+          "APIConnectionError": 0,
+          "APITimeoutError": 0,
+          "context_trim_attempt": 0,
+          "HTTP_400": 0
+        }
+      },
+      {
+        "role": "native_agent",
+        "present": false
+      },
+      {
+        "role": "original_runner",
+        "present": true,
+        "bytes": 19483,
+        "sha256": "455f1a884c20cc00d66eaf603470cbf89f00b8ee44bbeee9fbcbb4b61346cb0f",
+        "mtime_ns": 1794079769323520756,
+        "fixed_category_counts": {
+          "native_context_recovery_entry": 0,
+          "native_summary_full_attempt": 0,
+          "native_summary_full_success": 0,
+          "native_summary_full_failure": 0,
+          "native_summary_short_attempt": 0,
+          "native_summary_short_success": 0,
+          "native_summary_short_failure": 0,
+          "native_summary_ultimate_fallback": 0,
+          "native_fallback_chat_failure": 0,
+          "native_unknown_LLM_error": 0,
+          "context_length_exceeded": 0,
+          "context_budget_exceeded": 0,
+          "context_window_exception": 0,
+          "invalid_messages": 0,
+          "invalid_request": 0,
+          "invalid_tool_output": 0,
+          "BadRequestError": 0,
+          "APIConnectionError": 0,
+          "APITimeoutError": 0,
+          "context_trim_attempt": 0,
+          "HTTP_400": 0
+        }
+      }
+    ],
+    "public_numeric_metrics": [
+      {
+        "name": "llm.requests.rejected",
+        "http_status": 200,
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 0.0
+          }
+        ]
+      },
+      {
+        "name": "http.server.requests",
+        "http_status": 200,
+        "measurements": [
+          {
+            "statistic": "COUNT",
+            "value": 1762.0
+          },
+          {
+            "statistic": "TOTAL_TIME",
+            "value": 2583.585930227002
+          },
+          {
+            "statistic": "MAX",
+            "value": 5.500352552
+          }
+        ]
+      }
+    ],
+    "runner_exit_recorded": false,
+    "serialized_snapshot_only": true,
+    "categories_are_mentions_not_distinct_request_counts": true,
+    "root_cause_proven": false,
+    "raw_log_transferred": false,
+    "raw_text_transferred": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "restarted": false
+  }
+}

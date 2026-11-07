@@ -1,0 +1,40 @@
+{
+  "actual_exit_code": 0,
+  "public_source_references": [
+    {
+      "file": "llms/lite_llm.py",
+      "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+      "function": "get_model_context_limit"
+    },
+    {
+      "file": "llms/lite_llm.py",
+      "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+      "function": "get_model_output_limit"
+    }
+  ],
+  "task_log_fixed_numeric_projection": {
+    "unwind_observation_count": 234,
+    "remaining_message_min": 592,
+    "remaining_message_max": 598,
+    "estimated_free_token_min": 23218,
+    "estimated_free_token_max": 23906,
+    "last_unwind": {
+      "remaining_messages": 598,
+      "estimated_free_tokens": 23218
+    },
+    "source_file_sha256": "6727f61a584daa1eb05ba719e0d17b1f14c2cf9b45b86d04421e61d6757bf6f6",
+    "bytes": 151425
+  },
+  "task2_before_backend": {
+    "context_tokens": 262144,
+    "max_messages": 1024,
+    "max_output_tokens": 16384
+  },
+  "task2_before_scheduler": {
+    "completed": 17,
+    "cancelled": 0,
+    "failed": 0
+  },
+  "original_observation_sha256": "cd63f2e82321f12f82ee174a5f52a70b049204622cb3915bb309616774741175",
+  "raw_interaction_text_exported": false
+}
