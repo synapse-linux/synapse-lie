@@ -40400,3 +40400,10 @@ and rate arithmetic preserved.86CPU refusal controls/full saved walk/real
 child7 pass,peak84.125C; fresh read-only target gates pass. No stage or run
 from preparation and no new speed/default claim. GPU comparison remains next;
 see `Q8-WEIGHT-HINT-MODEL256K-R870.md` in the fixed-path reports.
+
+R870admits16:15:50UTC,keeper1327981/start146931541; two actual masked preflights0.
+At16:17:01UTC the same keeper and original first warmup are live. Unified
+session99986 supervises the original launcher185440/start29190371. No repeat
+launch,default change or benchmark result. Prepared post-release publisher
+requires all768original samples, full saved replay and external retirement;
+it is not yet executed. Scope remains bounded and ownership unchanged.

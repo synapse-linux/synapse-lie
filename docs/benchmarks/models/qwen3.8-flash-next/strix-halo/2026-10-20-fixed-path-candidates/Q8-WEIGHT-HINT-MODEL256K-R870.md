@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q8 weight-load hint: canonical model comparison R870
 
+**Admitted and running**,2026-11-07 at16:15:50.732300UTC. Both masked
+preflights exit0. Keeper1327981/start146931541 is verified live at16:17:01UTC;
+the original first warmup is active. Unified session99986 supervises the one
+original launcher,child185440/start29190371. No second launcher is started.
+There is no measured ABBA result yet. The post-release publisher is prepared
+but unexecuted; it requires the complete collected scope and external retirement.
+
 Frozen plan SHA256:
 `5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880`.
 Prepared after the actual symmetric R869 model-route qualification and release.
@@ -41,6 +48,7 @@ The owner-waived FD/port policy remains explicit. Bounded owned retirement,
 review, strong closure, release and two external scans remain mandatory.
 
 Evidence: `evidence/q2-ar-prefill-recovery-20261019/r870-q8-weight-hint-model256k/`.
-At preparation no run is admitted and no performance improvement is claimed.
+The frozen preparation above is retained; live admission is recorded separately.
+No performance improvement is claimed before complete measurement.
 No build, installation, model mutation, tuning, cleanup, default change or
 future grant. Overall performance targets remain unverified.

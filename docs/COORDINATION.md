@@ -18963,3 +18963,10 @@ is GPU-masked;fresh read-only registry/KFD/boot/model/SDK/resource/cache gates
 pass. No admission inferred. Standing owner-waived FD/ports explicit;live
 admission and automatic review/owned strong closure/release/external scans
 still required. No current job,reservation or future grant from this preparation.
+
+R870live admission16:15:50.732300UTC;keeper1327981/start146931541,two masked
+preflights0. At16:17:01UTC exact keeper identity and KFDclient1327998 are live;
+original first warmup, no exit/review/release yet. Original local launcher
+185440/start29190371 is supervised by unified session99986 with current
+heartbeat. No second launcher,waiter,reservation or future grant. The same
+keeper retains bounded owned closure/release responsibility.

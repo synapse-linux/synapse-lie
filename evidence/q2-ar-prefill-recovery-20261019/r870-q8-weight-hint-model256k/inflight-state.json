@@ -1,0 +1,28 @@
+{
+  "schema": "lie.q8-canonical-inflight-state.v1",
+  "plan_sha256": "5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880",
+  "unified_exec_session": 99986,
+  "original_local_launcher": {
+    "pid": 185440,
+    "start_ticks": 29190371
+  },
+  "remote_admission": {
+    "at": "2026-11-07T16:15:50.732300+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880",
+    "preflight_exits": {
+      "0-fixture-model": 0,
+      "1-fixture-model": 0
+    },
+    "supervisor_pid": 1327981,
+    "supervisor_start_ticks": 146931541
+  },
+  "remote_keeper_verified_live_at": "2026-11-07T16:17:01.654836+00:00",
+  "source_status_path": "evidence/q2-ar-prefill-recovery-20261019/r870-q8-weight-hint-model256k/status-20261107T161701667134Z.json",
+  "source_status_sha256": "8f9543a260e25f20902036b281d40754f08cde6780da5e11f39e795eb27ee862",
+  "publisher_source_sha256": "5acd8dbc6f2de986cd4c57a9dfa7af7801f66eaf9c3f65b9fb6f4442fa1fd807",
+  "publisher_syntax_valid": true,
+  "publisher_executed": false,
+  "measured_ABBA_complete": false,
+  "future_grant": false
+}
