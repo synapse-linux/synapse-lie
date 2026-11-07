@@ -3,11 +3,11 @@
 
 ## Running, 2026-11-07
 
-Latest verified suite status, **07:21:43 UTC**: twelve of19 tasks are terminal.
-Eight tasks are PASS, reward1.0; `headless-terminal` and `sparql-university`
+Latest verified suite status, **08:18:30 UTC**: fifteen of19 tasks are terminal.
+Eleven tasks are PASS, reward1.0; `headless-terminal` and `sparql-university`
 are FAIL, reward0.0 without an agent exception. Both `break-filter-js-from-html`
-and `mailman` end with `BadRequestError`, reward `{}`. Task13,
-`llm-inference-batching-scheduler`, is active under the original keeper/server,
+and `mailman` end with `BadRequestError`, reward `{}`. Task16,
+`extract-elf`, is active under the original keeper/server,
 with no release yet. These are partial results from the unchanged original
 suite. The complete mailman trajectory has288consecutive identical turns with
 combined terminal output present; their cause is unproven.
@@ -352,3 +352,49 @@ Task 13 runner1017977/start143699187 begins at 07:17:02 UTC and is independently
 verified live at 07:21:43 UTC with the same keeper/server. **12/19 terminal:
 8 PASS, 2 reward0, 2 context exceptions; 7 pending.** No release, restart or new GPU
 scope. HC/Q8 qualification remains after complete Mini retirement and release.
+
+## Three more PASS results and Cython timing attribution
+
+| Original task | Verdict | Native wall time |
+| --- | --- | ---: |
+| llm-inference-batching-scheduler | PASS, reward1, no exception | 1060.362298s |
+| configure-git-webserver | PASS, reward1, no exception | 262.357497s |
+| build-cython-ext | PASS, reward1, no exception | 2026.813321s |
+
+All three task projections report actual MTP use and zero reasoning tokens.
+The original Cython result, trial log and complete trajectory are independently
+read/hash-verified. Its native metadata records 40 API intervals, 40 agent
+episodes and no summarization, matching the 40 native agent turns.
+
+| Cython timing scope | Seconds |
+| --- | ---: |
+| Complete native task | 2026.813321 |
+| Native agent-execution phase | 1959.107640 |
+| Sum of recorded successful API intervals | 258.274767 |
+| Agent time outside those intervals, derived by subtraction | 1700.832873 |
+| Task time outside the agent phase, derived by subtraction | 67.705681 |
+
+The pinned installed Harbor source times awaited successful `chat.chat` calls
+with `time.time`. Those intervals occupy 13.1833% of the native agent phase.
+This is not a complete request-attempt trace: unrecorded retry intervals, if
+any, remain outside that sum. The derived remainder also includes command
+execution, waits, terminal I/O and bookkeeping without separately pricing them.
+It is not measured GPU idle time, CPU busy time or a harness-defect finding.
+
+The 71 recorded bash commands request a total of 1546.7 seconds of duration;
+these requested waits are not measured command execution times. Independently,
+application core counters sum to 246.181675 seconds for prefill/decode. These
+use a separate measurement source and do not prove a hardware-utilization
+ceiling or canonical fixed-prompt throughput. The 33m46.8s complete task time
+must not be presented as the duration of GPU inference alone. No harness,
+command duration, strategy, sampling or server setting is changed.
+
+`review-cython-timing.py` reads only saved artifacts and the pinned timing-source
+AST; its invocation exits0. Evidence: `cython-terminal-20261107T081511461365Z/`
+contains the partial read receipt, `cython-timing-reconciliation.json` and
+`review-invocation.json`. Three new PASS projections and the 15-task aggregate
+are retained in `three-native-passes-20261107T081408Z.json`. Full-suite
+collection remains pending. At 08:18:30 UTC runner16 PID1049765/start144035737
+is live from 08:13:07 UTC under the same keeper/server: **15/19 terminal,
+11 PASS, 2 reward0, 2 context exceptions; 4 pending.** No release or new GPU scope;
+HC/Q8 qualification remains after full Mini closure.

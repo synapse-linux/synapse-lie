@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/review-cython-timing.py",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/cython-terminal-20261107T081511461365Z"
+  ],
+  "actual_exit_code": 0,
+  "reviewer_sha256": "9c4bd05684a49dc93ae57ed3e17e2c152912dc4c00b659e632a253c1b3cf3a63",
+  "stdout_sha256": "ed627f4b5d4917fbd72214e4bb5c4a58448dc63d190174d8ba96bf20181e681e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Offline original timing reconciliation; no task/model/GPU execution."
+}

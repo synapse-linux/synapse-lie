@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 three more PASS; Cython task/API times separated
+
+Scheduler, git webserver and Cython pass in1060.362298/262.357497/2026.813321s.
+Three Cython originals hash-verify; its 40 recorded API calls occupy258.274767s
+of1959.107640s in the native agent phase. The computed remainder is unassigned
+outside those measured successful calls, not a GPU-idle or harness-defect claim.
+Requested command waits total1546.7s; they are not actual command wall times.
+The read-only timing-source/artifact review exits0, with no task/model execution
+or harness change. At08:18:30UTC task16extract-elf is live:15/19terminal,
+11PASS,2reward0,2context exceptions. No new GPU scope or speed claim.
+[Exact timing scopes and remaining work](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R848 SQLite PASS; SPARQL expected-country mismatch
 
 SQLite passes in 321.186248 s. SPARQL ends in 345.245374 s, reward0, no exception:

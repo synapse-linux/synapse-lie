@@ -39799,3 +39799,21 @@ pending. Same keeper/server and runner13PID1017977/start143699187 are verified
 live07:21:43UTC,from07:17:02UTC.12/19terminal,8PASS,2reward0,2context exceptions;
 seven pending,no release or new GPU scope. HC/Q8 qualification remains after
 complete closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R848 scheduler/webserver/Cython PASS and original time partition
+
+Three more original tasks pass: scheduler1060.362298s,git webserver262.357497s,
+Cython2026.813321s. Actual Cython result/log/trajectory hash-verify. Its native
+40API intervals sum258.274767s against1959.107640s of agent execution; the
+1700.832873s remainder is computed, not an independent utilization/cost closure.
+The pinned original source times successful awaited Chat calls, not all possible
+attempts. Requested command durations total1546.7s and are explicitly not measured
+wall time. Server core-phase counters sum246.181675s under a separate timing
+scope. No GPU idle, pure harness fault or canonical throughput claim follows.
+
+Read-only artifact/source AST reconciliation exits0 without executing generated
+commands or model code. No sampling/harness/server/strategy change. Partial
+PASS projections and timing receipts retained. Same keeper/server run task16
+extract-elf,PID1049765/start144035737 from08:13:07UTC,verified08:18:30UTC.
+15/19terminal,11PASS,2reward0,2context exceptions;four pending,no release. HC/Q8
+actual qualification remains after complete Mini closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
