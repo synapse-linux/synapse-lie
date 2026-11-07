@@ -1,0 +1,64 @@
+{
+  "schema": "lie.original-mini-numeric-loop-attribution.v1",
+  "actual_reader_exit_code": 0,
+  "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "observed_at": "2026-11-07T23:49:46.963925+00:00",
+  "completed": 18,
+  "requested": 19,
+  "partial": true,
+  "projected_record": "task-loop-attribution-20261107T234946959067Z.json",
+  "projected_record_sha256": "e1f48219f4c9e63bf8917d0261bf9844c7ca4145f12bc46155654ad791d6d154",
+  "local_reader_sha256": "55fd9597d14c3ea84d5f0434ef8c4872be1d7ea637a3b07826278937ada79dae",
+  "remote_reader_sha256": "6eef54f6f1e2a7f444f20a097839de5007b0cd9b4e017154e49cee6be4e17abd",
+  "loop_totals": {
+    "observed_tokens": 360234,
+    "detected_jobs": 2,
+    "episodes": 2,
+    "stopped_jobs": 0
+  },
+  "tasks_with_detected_episodes": [
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "loop_delta": {
+        "observed_tokens": 42689,
+        "detected_jobs": 2,
+        "episodes": 2,
+        "stopped_jobs": 0
+      },
+      "last_new_episode": {
+        "job_id": 3954,
+        "start_offset": 570,
+        "detected_at": 698,
+        "end_offset": 16384,
+        "period_tokens": 1,
+        "repetitions": 15814,
+        "phase": "answer",
+        "active_suffix": true,
+        "stopped": false
+      }
+    }
+  ],
+  "request_failure_rows": [
+    {
+      "task": "fix-ocaml-gc",
+      "completed": 1199,
+      "cancelled": 0,
+      "failed": 2687,
+      "output_validation_errors": 0
+    }
+  ],
+  "completed_phase_failed_calls": {
+    "prefill": 0,
+    "decode": 0
+  },
+  "scheduler_output_validation_errors": 0,
+  "exact_same_task_boundaries_verified": true,
+  "first_episode_details_individually_exported": false,
+  "quality_causality_or_numerical_correctness_proven": false,
+  "task_or_harness_changed": false,
+  "full_interactions_or_log_lines_exported": false,
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "future_grant": false
+}

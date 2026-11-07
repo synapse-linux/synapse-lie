@@ -40819,3 +40819,21 @@ Actual HIP build/static replay/link,GPU qualification and timing remain pending.
 No numerical/default/Mini/R874 input change or future grant. See
 SSM-WEIGHT-STREAM-BUILD-KIT-R883.md and
 evidence/q2-ar-prefill-recovery-20261019/r883-ssm-weight-stream-build-kit/.
+
+## R871 — exact numeric task attribution separates two repetition episodes
+
+Read-only source-bound observation23:49:46UTC covers18completed tasks. Both
+output-ID detector episodes belong to passing task7cobol-modernization;last
+job3954repeats period1from570to16384,15814repetitions,report-only/not stopped.
+Only last-episode details are available;no first-episode details are invented.
+All2687scheduler failed requests instead belong to fix-ocaml-gc(timeout),with
+zero detector episodes. Earlier native fallback/context-recovery evidence
+stays separate;the primary physical rejection budget remains unobserved.
+
+Task-boundary counters,original audit/before/after/session/result digests and
+frozen remote source all match;reader actual0. Across18 intervals,completed
+prefill/decode failed_calls and output-validation errors are0. These counters
+are not GPU-fault/numerical/quality-causality qualification. Six original task
+failures and active task19remain;no retry or final score. No raw interaction,
+log text or token values exported;no server/harness/model request change.
+See MINI-NOTHINK-MTP-R871.md and R871/task-loop-attribution-summary.json.

@@ -204,3 +204,41 @@ At23:32:25UTC the original keeper/server and task16 are verified live:
 996.011324s native whole-task time with zero reasoning tokens. This remains
 a partial original-suite result,not a final score or isolated MTP timing.
 No task retry,server change or overlapping build is introduced.
+
+## Source-bound repetition attribution through task18
+
+At23:49:46UTC a read-only numeric projection covers18 completed tasks and
+verifies their consecutive before/after counter boundaries. Each task audit
+matches the exact saved session record, its before/after snapshots and original
+result digest. The frozen plan and actual remote session source hashes match.
+Only task names,numbers,closed categories and hashes are exported;no interaction
+or log text,output token values,task retry or new inference is introduced.
+
+The detector records two exact-output-ID repetition episodes in two requests.
+Both belong to task7 `cobol-modernization`, which ultimately passes. Its last
+reported episode is answer-phase job3954:offset570,detected at698,end16384,
+period1,15814 repetitions,active suffix,not stopped. The detector policy is
+report-only. Only this last episode's details are available in the snapshots;
+the projection does not invent separate first-episode details. These counters
+record suspected repetition,not a semantic correctness or MTP-causality verdict.
+Task7 has zero failed scheduler requests and zero failed prefill/decode calls.
+
+All2687 failed scheduler requests in the18 task intervals belong to the
+`fix-ocaml-gc` timeout. That task has zero token-detector episodes. Its earlier
+source-bound native fallback/summary-retry diagnosis remains separate from
+these two output-ID episodes. The exact primary physical rejection budget
+remains unobserved;the saved R866 server does not contain the later R875 budget
+telemetry. No Harbor or task patch is applied.
+
+The18 task intervals record zero output-validation errors and zero failed
+completed prefill/decode calls. This is not a physical GPU-fault qualification
+or a numerical correctness certificate. Six original task failures remain:
+break-filter-js-from-html,fix-ocaml-gc,sparql-university,configure-git-webserver,
+extract-elf and overfull-hbox. Task19 is still active;no final score is claimed.
+
+Evidence:`task-loop-attribution-summary.json` and
+`task-loop-attribution-20261107T234946959067Z.json` under the R871 directory.
+The latter hashes to
+`e1f48219f4c9e63bf8917d0261bf9844c7ca4145f12bc46155654ad791d6d154`.
+The reader's actual exit is0. Read-only attribution changes neither the saved
+Mini server nor the pending normal-Q8/SSM experiment sources.
