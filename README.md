@@ -3891,3 +3891,8 @@ R880 adds the masked SSM build/link procedure, with7CPU method tests passing.
 Actual HIP compilation, fixture linking and GPU timing remain pending; the
 active Mini and queued normal Q8 delivery retain priority.
 [Build procedure and remaining gates](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-METHOD-R880.md).
+
+R881 packages the same SSM experiment with its exact native code artifacts.
+Independent unpacking,29CPU checker cases and two host recorder executions
+pass; complete HIP compilation and device qualification remain pending.
+[Capsule evidence and checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-SOURCE-CAPSULE-R881.md).

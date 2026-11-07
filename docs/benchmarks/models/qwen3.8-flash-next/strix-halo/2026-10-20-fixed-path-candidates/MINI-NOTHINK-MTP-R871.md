@@ -190,3 +190,11 @@ counts are committed in `task02-final-prompt-usage-projection.json`. The first
 small-evidence publication check refuses the full file without changing it.
 The complete scope and subsequent build remain governed by actual retirement;
 R874's34 source and two package pins still match,no build plan is present.
+
+At23:14:34UTC, the original keeper/server and task15 runner are verified live:
+14/19 tasks completed,10PASS/4FAIL. The four failed original trials are
+break-filter-js-from-html,fix-ocaml-gc(timeout),sparql-university and
+configure-git-webserver;no retry is added. MTP remains active, and all14
+completed trials report zero reasoning tokens. This is a partial suite result,
+not a final score or isolated MTP speed measurement. Original closure and
+collection continue;the pending normal Q8 build has not started.

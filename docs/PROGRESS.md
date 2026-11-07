@@ -40746,3 +40746,29 @@ durations,not an isolated kernel/MTP throughput result. R87434source/two package
 pins still match,no normal-build plan;original order remains. See
 SSM-WEIGHT-STREAM-BUILD-METHOD-R880.md and
 evidence/q2-ar-prefill-recovery-20261019/r880-ssm-weight-stream-build-method/.
+
+## R881 — SSM source/native-code capsule verified independently on CPU
+
+One local capsule packages1023 current owned-source files and seven original
+code/input records:1030 files,35294838 uncompressed/10065042 compressed bytes.
+Both imported R757 code archives match their receipts; actual ar extraction
+finds exactly one qualified native SSM object. Independent bounded unpacking
+checks every member, compares source bytes to the owned tree, reextracts the
+complete native image and matches both qualified native function bodies.
+Eight SSM numerical/interface sources remain exact. Later qwen_matrix.h Q8
+declarations are recorded as a header difference, not hidden as old ABI parity.
+
+From the independent temporary copy,4checker processes pass29CPU tests and a
+fifth repeats2real host recorders (normal and ASan/UBSan/LSan) plus helper-only
+AMDGPU code generation. All18helper/host commands exit0. Preparation and
+verification child/wrapper exits0,CPU peaks61.125/62C below98C. No CMake/CTest,
+complete HIP compile,client link,GPU/model request or performance measurement.
+No weight payload is read/hashed. The source/native artifacts are ready for
+a later separately admitted build;GPU equivalence/default selection stay open.
+
+Both existing local observers are verified live by their exact PID/start.
+All34R874source/two package pins still match,no masked-build plan exists.
+Original Mini then queued normal Q8 delivery retain priority;R881 creates no
+remote stage,waiter,reservation or future grant. Checklist and exact identities:
+SSM-WEIGHT-STREAM-SOURCE-CAPSULE-R881.md;
+evidence/q2-ar-prefill-recovery-20261019/r881-ssm-weight-stream-source-capsule/.
