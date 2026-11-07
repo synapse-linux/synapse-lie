@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "independent_integer_byte_and_duration_sums": true,
+  "actual_forward_divisor": 4,
+  "original_Q8_matrices": 327,
+  "original_HC_matrices": 194,
+  "all_priced_weight_bytes_per_forward": 5094195200,
+  "profiled_priced_kernel_ms_per_forward": 23.11942775,
+  "profiled_unpriced_kernel_ms_per_forward": 11.00473925,
+  "profiled_total_kernel_ms_per_forward": 34.124167,
+  "duration_closure_residual_ns": 0,
+  "local_CPU_peak_C": 55.625,
+  "input_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r877-tensor-priced-fixed-path-audit/analysis.json": "4119d31a01b6e7722e146ea5cc2634538952982528664a9d75efcc3c094ab3fb",
+    "evidence/q2-ar-prefill-recovery-20261019/r877-tensor-priced-fixed-path-audit/analyze.py": "c4db3115f56d151027f871580e6f65987c0adfaf17174c93d17e7dbbc2c772b2",
+    "evidence/q2-ar-prefill-recovery-20261019/r877-tensor-priced-fixed-path-audit/priced-fixed-roles.csv": "d136911788a78c17018639b83be6075b475a2daf36ef9415cd20c634943e243d",
+    "evidence/q2-ar-prefill-recovery-20261019/r844-current-stage-and-HC-reuse-audit/AR-families.csv": "8d9cfda9a492c46fc0b8e490706626cdf12ff90070fbaff93c493a735b7a6104",
+    "evidence/q2-ar-prefill-recovery-20261019/r877-tensor-priced-fixed-path-audit/analysis-exit.json": "500abff77ea1af852ff11c98643b6b2a596c3834eee6a01946418a33ad4885f5",
+    "evidence/q2-ar-prefill-recovery-20261019/r877-tensor-priced-fixed-path-audit/analysis-thermal/result.json": "438b4b8787b719d5dc54fd6b37bd3f32a284df7ba01114f02ca992b061dc19ba"
+  },
+  "verification_source_sha256": "c73427b303840a393523806ca2aadf76042024cfabf0c84ca686591845de5981",
+  "fresh_model_or_GPU_work": false,
+  "fresh_model_throughput": false,
+  "physical_DRAM_or_bandwidth_ceiling_claim": false,
+  "candidate_exclusion": false,
+  "active_Mini_unchanged": true,
+  "R874_frozen_inputs_modified": false,
+  "future_grant": false
+}

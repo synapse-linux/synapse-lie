@@ -65,6 +65,11 @@ two saved-trace replays, synthetic AR/MTP metadata and56 refusals pass; actual
 C17 header assertions bind the IDs and128-entry limit. Host observations stay
 distinct from GPU replays. Actual normal-build/model/PP/AR gates remain open.
 
+[Fixed-weight pricing R877](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-WEIGHT-BYTE-PRICING-R877.md):
+all327 Q8 and194 HC matrices bind to six reached names/ten roles and67.7509%
+of retained AR kernel time. Sixteen refusals and independent exact sums pass;
+logical byte rates are not a measured DRAM ceiling or a new throughput result.
+
 [Prompt-budget observation R875](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PROMPT-BUDGET-OBSERVATION-R875.md):
 shared C17 diagnostics and isolated HTTP JSON pass eight normal/sanitized CPU
 executables. Coherent server/CTest and actual rejected-model prompt counts

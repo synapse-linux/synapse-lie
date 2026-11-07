@@ -40631,3 +40631,23 @@ Actual normal build/38CTest, loaded-module custody, eager/graph/MTP device
 witnesses and canonical normal PP2048/TG128 guards remain open. No new GPU
 scope or throughput/quality claim. Receipt7b690094; full explicit checklist:
 Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md.
+
+## 2026-11-07 — R877 fixed-weight byte prices reconciled to closed AR trace
+
+CPU-only repricing of R842 native AR8K/TG4 covers all327 Q8 and194 F16 HC
+up/down matrices:3,822,796,800 plus1,271,398,400 logical weight bytes per
+forward. Six actual reached names serve ten priced roles and67.7509% of the
+profile's kernel time. Independent router/GDN divisors give four forwards;
+23.119428ms priced plus11.004739ms unpriced exactly close34.124167ms.
+Sixteen wrong-width/group/count/geometry/interval controls refuse, including
+the old TG1-only partitioner on TG4. Independent byte/CSV/family/cardinality
+readers pass,CPUpeak55.625C<98C. No model payload read or new GPU operation.
+
+The inventory's original table digest remains a retained reference,not a
+fresh table/payload hash. The two recorded model scopes have matching path/
+bytes/inode/mtime/ctime but different device numbers53/52. Logical byte rates
+exclude other operands/transactions;no DRAM/saturation/ceiling or candidate
+exclusion claim. Other F32/BF16/routed/state work remains unpriced here.
+This is not a new normal/MTP/PP/TG128 profile. Current normal Q8 delivery gates
+remain next;prefill retains its separate measured queue. No new numerical axis,
+default switch or speed result. See FIXED-WEIGHT-BYTE-PRICING-R877.md.

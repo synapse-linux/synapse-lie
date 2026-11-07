@@ -19115,3 +19115,15 @@ model is rerun. This is not a normal build,model/GPU qualification,performance
 measurement,admission,reservation or future grant. Active R871 and immutable
 R874 capsule/follow-up remain untouched. Actual normal delivery gates stay
 open;receipt7b690094 and Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md.
+
+## 2026-11-07 — R877 retained-profile byte repricing, local CPU only
+
+Closed R842 AR8K/TG4 trace and retained original tensor descriptors only:
+327Q8/194HC matrices,ten roles/six reached names,67.7509%kernel time priced.
+Sixteen negative controls and independent integer/time/cardinality checks
+pass;CPUpeak55.625C<98C,devices masked. Logical bytes are not measured DRAM
+or a bandwidth ceiling;no model payload is read/hashed and no candidate is
+excluded. No remote operation,new model/GPU window,build,admission,waiter,
+reservation or future grant. Active R871 and immutable R874 inputs remain
+unchanged;R876 normal-delivery gates stay pending. Report:
+FIXED-WEIGHT-BYTE-PRICING-R877.md;analysis4119d31a.

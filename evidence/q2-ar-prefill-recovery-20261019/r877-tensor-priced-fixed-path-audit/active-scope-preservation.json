@@ -1,0 +1,124 @@
+{
+  "observed_at": "2026-11-07T21:37:50.591635+00:00",
+  "remote_observed_at": "2026-11-07T21:37:21.569707+00:00",
+  "remote_status_sha256": "aac5633d79fac3fc95b964f98800cd8ddcef7d6e8fdf85794b6ed946550184ad",
+  "local_live_observers": [
+    {
+      "name": "Mini-collector",
+      "pid": 314306,
+      "start_ticks": 29841016,
+      "group": 314306,
+      "state": "S"
+    },
+    {
+      "name": "after-Mini-build-observer",
+      "pid": 385915,
+      "start_ticks": 30285327,
+      "group": 385915,
+      "state": "S"
+    }
+  ],
+  "original_Mini_keeper": {
+    "pid": 1329241,
+    "state": "S",
+    "parent": 1,
+    "group": 1329241,
+    "start_ticks": 147575952
+  },
+  "original_Mini_server": {
+    "pid": 1329246,
+    "state": "S",
+    "parent": 1329245,
+    "group": 1329245,
+    "start_ticks": 147575971
+  },
+  "active_commands": [
+    {
+      "name": "runner-07",
+      "live_identity": {
+        "pid": 1559892,
+        "state": "S",
+        "parent": 1329245,
+        "group": 1329245,
+        "start_ticks": 148804220
+      },
+      "started_at": "2026-11-07T21:27:52.382254+00:00"
+    }
+  ],
+  "completed_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "exception_type": null,
+      "wall_seconds": 341.300739,
+      "MTP": {
+        "mtp_drafted_tokens": 2832,
+        "mtp_accepted_tokens": 2156
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": false,
+      "exception_type": "AgentTimeoutError",
+      "wall_seconds": 11138.10652,
+      "MTP": {
+        "mtp_drafted_tokens": 132943,
+        "mtp_accepted_tokens": 92103
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "exception_type": null,
+      "wall_seconds": 269.507487,
+      "MTP": {
+        "mtp_drafted_tokens": 2369,
+        "mtp_accepted_tokens": 1957
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "exception_type": null,
+      "wall_seconds": 163.26172,
+      "MTP": {
+        "mtp_drafted_tokens": 1205,
+        "mtp_accepted_tokens": 1030
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "exception_type": null,
+      "wall_seconds": 152.350752,
+      "MTP": {
+        "mtp_drafted_tokens": 1064,
+        "mtp_accepted_tokens": 843
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "exception_type": null,
+      "wall_seconds": 156.970429,
+      "MTP": {
+        "mtp_drafted_tokens": 1407,
+        "mtp_accepted_tokens": 1106
+      },
+      "reasoning_tokens": 0
+    }
+  ],
+  "R874_source_pins_verified": 34,
+  "R874_package_pins_verified": 2,
+  "R874_build_plan_present": false,
+  "MTP": true,
+  "reasoning_tokens": 0,
+  "new_model_or_GPU_work": false,
+  "current_goal_turn": "progress",
+  "future_grant": false
+}
