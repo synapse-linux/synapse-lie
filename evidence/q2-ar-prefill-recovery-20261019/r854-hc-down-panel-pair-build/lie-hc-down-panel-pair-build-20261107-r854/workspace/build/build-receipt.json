@@ -1,0 +1,467 @@
+{
+  "passed": true,
+  "GPU_masked": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_HIP_translation_units": 1,
+  "private_control_and_candidate_functions_compiled": 2,
+  "selected_model_compilations": 0,
+  "actual_CTests": 6,
+  "source_manifest_sha256": "b61041bdb005b51d919f973b76410f34ee78165a5efb336a00fa90025d36b87f",
+  "contract": {
+    "schema": "lie.hc-down-panel-pair-build-input.v1",
+    "native_image_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+    "native_function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+    "native_reference": "R840 complete captured model image, actually reached in R842",
+    "native_body_sha256": "0d628dc646726fff98671cef1f8e2efe2cfdf01ac7e72e69a52ddfb2e2d3fd6d",
+    "kernel_source_sha256": "fcbb5015795d49db6bbe2fbf66b5b297cb11e10b144721ee319c90b10f53fb3c",
+    "private_geometry": {
+      "M": 320,
+      "K": 10240,
+      "T": 2048,
+      "BM": 64,
+      "BN": 32,
+      "BK": 256,
+      "panels": [
+        2,
+        2,
+        1
+      ]
+    },
+    "intended_HIP_translation_units": 1,
+    "intended_CPU_CTests": 6,
+    "model_inference": false,
+    "model_payload_access": false,
+    "GPU_forward_authorized": false,
+    "client_linked": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "actual_compile_commands": [
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/opt/rocm/llvm/bin/clang++  -D__HIP_ROCclr__=1 -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private -O3 -DNDEBUG -std=c++20 --offload-arch=gfx1151 -O3 -g -ffast-math -fno-finite-math-only -include chrono -o CMakeFiles/hc_down_panel_pair.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc-down-panel-pair-probe.hip.o -x hip -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc-down-panel-pair-probe.hip",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc-down-panel-pair-probe.hip",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc_down_panel_pair.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc-down-panel-pair-probe.hip.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c++20 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-entry-normal.dir/test-hc-down-panel-pair-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/test-hc-down-panel-pair-entry.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/test-hc-down-panel-pair-entry.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-normal.dir/test-hc-down-panel-pair-entry.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -o CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-normal.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/c++ -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c++20 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/test-hc-down-panel-pair-entry.cpp.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/test-hc-down-panel-pair-entry.cpp",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/test-hc-down-panel-pair-entry.cpp",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/test-hc-down-panel-pair-entry.cpp.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-entry-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/test-hc-down-panel-pair.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_hc_state.c.o"
+    },
+    {
+      "directory": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "command": "/usr/bin/cc -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/include -I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair/.. -O3 -DNDEBUG -std=c17 -O2 -UNDEBUG -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -fno-pie -o CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o -c /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "file": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c",
+      "output": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private/CMakeFiles/hc-down-panel-pair-graph-sanitized.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/src/models/qwen_token_ops.c.o"
+    }
+  ],
+  "journal": [
+    {
+      "name": "configure",
+      "argv": [
+        "/usr/bin/cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+        "-G",
+        "Ninja",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+        "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+        "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+        "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+        "-DPython3_EXECUTABLE=/usr/bin/python3",
+        "-DLIE_HCD_REFERENCE_IMAGE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/inputs/native.hsaco",
+        "-DLIE_HCD_REFERENCE_IMAGE_SHA256=96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9"
+      ],
+      "actual_exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+        "--parallel",
+        "2"
+      ],
+      "actual_exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "name": "CTest",
+      "argv": [
+        "/usr/bin/ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+        "--output-on-failure",
+        "--output-junit",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private-tests.xml"
+      ],
+      "actual_exit_code": 0,
+      "timed_out": false
+    },
+    {
+      "name": "static-audit",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc-down-panel-pair-audit.py",
+        "--object",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/panel-pair.o",
+        "--reference",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/inputs/native.hsaco",
+        "--reference-sha256",
+        "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+        "--function-sha256",
+        "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+        "--readelf",
+        "/opt/rocm/llvm/bin/llvm-readelf",
+        "--objdump",
+        "/opt/rocm/llvm/bin/llvm-objdump",
+        "--output",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/numerical-images"
+      ],
+      "actual_exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "static_audit": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_used": false,
+    "object": {
+      "sha256": "0dd2dbd43d65044e8765eca97dcb58e20f65e3db7c560896503bf81f231baa73",
+      "bytes": 146376
+    },
+    "image": {
+      "sha256": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+      "bytes": 67824
+    },
+    "reference_image_sha256": "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+    "reference_function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+    "native_function_metadata_descriptor_exact": true,
+    "pair": {
+      "explicit_arguments": 4,
+      "kernarg_bytes": 32,
+      "wavefront_size": 32,
+      "threads": 256,
+      "source_and_metadata_LDS_bytes": 50688,
+      "complete_ABI_and_nonresource_properties_equal": true,
+      "scratch_and_spills_zero": true,
+      "occupancy_measured": false
+    },
+    "function_symbols": {
+      "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+      "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half"
+    },
+    "resources": {
+      "parent": {
+        "metadata": {
+          "fields": {
+            ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+            ".group_segment_fixed_size": 50688,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 32,
+            ".max_flat_workgroup_size": 256,
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 17,
+            ".sgpr_spill_count": 0,
+            ".uniform_work_group_size": 1,
+            ".vgpr_count": 138,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1,
+            ".uses_dynamic_stack": false,
+            ".symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half.kd"
+          },
+          "complete_selected_block": "      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  write_only\n        .address_space:  global\n        .offset:         16\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  write_only\n        .address_space:  global\n        .offset:         24\n        .size:           8\n        .value_kind:     global_buffer\n    .group_segment_fixed_size: 50688\n    .kernarg_segment_align: 8\n    .kernarg_segment_size: 32\n    .language:       OpenCL C\n    .language_version:\n      - 2\n      - 0\n    .max_flat_workgroup_size: 256\n    .name:           _ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half\n    .private_segment_fixed_size: 0\n    .sgpr_count:     17\n    .sgpr_spill_count: 0\n    .symbol:         _ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half.kd\n    .uniform_work_group_size: 1\n    .uses_dynamic_stack: false\n    .vgpr_count:     138\n    .vgpr_spill_count: 0\n    .wavefront_size: 32\n    .workgroup_processor_mode: 1",
+          "kernel_count": 2,
+          "target": "amdgcn-amd-amdhsa--gfx1151",
+          "family_ABI_validated": false
+        },
+        "ISA": {
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+          "address": 7424,
+          "byte_size": 3652,
+          "code_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+          "instruction_packets": 598,
+          "instructions": {
+            "s_load_b128": 2,
+            "v_or_b32_e32": 27,
+            "v_lshrrev_b32_e32": 9,
+            "s_lshl_b32": 3,
+            "v_lshlrev_b32_e32": 12,
+            "v_min_i32_e32": 12,
+            "v_and_b32_e32": 3,
+            "s_waitcnt": 18,
+            "v_mad_i64_i32": 20,
+            "s_delay_alu": 75,
+            "v_add_co_u32": 40,
+            "v_add_co_ci_u32_e64": 40,
+            "s_clause": 5,
+            "global_load_b128": 24,
+            "v_mad_u32_u24": 8,
+            "v_cmp_gt_u32_e32": 1,
+            "v_cndmask_b32_e32": 2,
+            "v_cmp_lt_i32_e64": 6,
+            "ds_store_b128": 25,
+            "s_and_saveexec_b32": 25,
+            "s_cbranch_execz": 20,
+            "s_or_b32": 24,
+            "v_cmp_gt_u32_e64": 2,
+            "v_cndmask_b32_e64": 4,
+            "v_dual_mov_b32": 5,
+            "v_add_nc_u32_e32": 4,
+            "s_mov_b32": 4,
+            "v_mov_b32_e32": 9,
+            "v_and_or_b32": 2,
+            "v_lshl_add_u32": 3,
+            "v_mul_u32_u24_e32": 1,
+            "s_barrier": 3,
+            "buffer_gl0_inv": 3,
+            "s_branch": 3,
+            "s_cmp_eq_u32": 2,
+            "s_cbranch_scc1": 3,
+            "s_add_i32": 2,
+            "s_cmp_lg_u32": 1,
+            "s_cselect_b32": 1,
+            "s_nop": 11,
+            "ds_load_b128": 8,
+            "s_cmpk_lt_u32": 1,
+            "v_wmma_f32_16x16x16_f16": 2,
+            "s_and_not1_b32": 1,
+            "s_cbranch_vccnz": 1,
+            "s_cbranch_execnz": 5,
+            "v_cmp_gt_i32_e32": 1,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 8,
+            "s_and_b32": 8,
+            "v_add_f32_e32": 16,
+            "v_mul_f32_e32": 24,
+            "v_exp_f32_e32": 8,
+            "v_lshlrev_b64": 16,
+            "v_rcp_f32_e32": 8,
+            "v_cvt_f16_f32_e32": 8,
+            "global_store_b32": 8,
+            "global_store_b16": 8,
+            "s_sendmsg": 1,
+            "s_endpgm": 1
+          },
+          "excluded_padding_packets": 0,
+          "excluded_padding": {},
+          "full_function_byte_coverage": true,
+          "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+        },
+        "descriptor_hex": "00c6000000000000200000000000000000110000000000000000000000000000000000000000000000000000d00100001e00afe0840100000804000000000000",
+        "descriptor_reserved_VGPR": 248,
+        "descriptor_instruction_prefetch_bytes": 3712,
+        "disassembly_sha256": "bfdbeb964fd25eb0a4f9f9060e9d8003e18bf35d269fe5553d6a86fe9e8bdf5b"
+      },
+      "candidate": {
+        "metadata": {
+          "fields": {
+            ".name": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half",
+            ".group_segment_fixed_size": 50688,
+            ".kernarg_segment_align": 8,
+            ".kernarg_segment_size": 32,
+            ".max_flat_workgroup_size": 256,
+            ".private_segment_fixed_size": 0,
+            ".sgpr_count": 20,
+            ".sgpr_spill_count": 0,
+            ".uniform_work_group_size": 1,
+            ".vgpr_count": 202,
+            ".vgpr_spill_count": 0,
+            ".wavefront_size": 32,
+            ".workgroup_processor_mode": 1,
+            ".uses_dynamic_stack": false,
+            ".symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half.kd"
+          },
+          "complete_selected_block": "      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  write_only\n        .address_space:  global\n        .offset:         16\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  write_only\n        .address_space:  global\n        .offset:         24\n        .size:           8\n        .value_kind:     global_buffer\n    .group_segment_fixed_size: 50688\n    .kernarg_segment_align: 8\n    .kernarg_segment_size: 32\n    .language:       OpenCL C\n    .language_version:\n      - 2\n      - 0\n    .max_flat_workgroup_size: 256\n    .name:           _ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half\n    .private_segment_fixed_size: 0\n    .sgpr_count:     20\n    .sgpr_spill_count: 0\n    .symbol:         _ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half.kd\n    .uniform_work_group_size: 1\n    .uses_dynamic_stack: false\n    .vgpr_count:     202\n    .vgpr_spill_count: 0\n    .wavefront_size: 32\n    .workgroup_processor_mode: 1",
+          "kernel_count": 2,
+          "target": "amdgcn-amd-amdhsa--gfx1151",
+          "family_ABI_validated": false
+        },
+        "ISA": {
+          "symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half",
+          "address": 11264,
+          "byte_size": 6040,
+          "code_sha256": "da5e8bda9459083240175cb0b25c30d3b6dcc18f1a962b3356103c5056b3f447",
+          "instruction_packets": 1017,
+          "instructions": {
+            "s_load_b128": 2,
+            "v_or_b32_e32": 28,
+            "v_lshrrev_b32_e32": 9,
+            "s_lshl_b32": 4,
+            "v_lshlrev_b32_e32": 12,
+            "v_min_i32_e32": 12,
+            "v_and_b32_e32": 3,
+            "s_waitcnt": 22,
+            "v_mad_i64_i32": 28,
+            "s_delay_alu": 152,
+            "v_add_co_u32": 80,
+            "v_add_co_ci_u32_e64": 80,
+            "s_clause": 5,
+            "global_load_b128": 32,
+            "v_mad_u32_u24": 8,
+            "v_cmp_gt_u32_e32": 1,
+            "v_dual_cndmask_b32": 1,
+            "v_cmp_lt_i32_e64": 6,
+            "ds_store_b128": 33,
+            "s_and_saveexec_b32": 45,
+            "s_cbranch_execz": 26,
+            "s_or_b32": 45,
+            "v_cmp_gt_u32_e64": 2,
+            "v_cndmask_b32_e64": 4,
+            "v_cndmask_b32_e32": 1,
+            "v_dual_mov_b32": 1,
+            "v_mov_b32_e32": 35,
+            "v_and_or_b32": 2,
+            "s_mov_b32": 5,
+            "v_mul_u32_u24_e32": 1,
+            "v_lshl_add_u32": 3,
+            "s_cmpk_lt_i32": 1,
+            "s_cselect_b32": 2,
+            "s_barrier": 5,
+            "buffer_gl0_inv": 5,
+            "s_add_i32": 3,
+            "s_cmp_lg_u32": 1,
+            "s_cmp_eq_u32": 2,
+            "s_cbranch_scc1": 4,
+            "s_and_not1_b32": 3,
+            "s_cbranch_vccnz": 3,
+            "s_nop": 14,
+            "ds_load_b128": 16,
+            "v_add_nc_u32_e32": 5,
+            "s_cmpk_lt_u32": 2,
+            "v_wmma_f32_16x16x16_f16": 4,
+            "s_cbranch_execnz": 17,
+            "s_branch": 4,
+            "v_cmp_gt_i32_e32": 2,
+            "v_ashrrev_i32_e32": 1,
+            "v_cmp_gt_i32_e64": 8,
+            "s_and_b32": 24,
+            "v_add_f32_e32": 32,
+            "v_mul_f32_e32": 48,
+            "v_exp_f32_e32": 16,
+            "v_lshlrev_b64": 32,
+            "v_rcp_f32_e32": 16,
+            "v_cvt_f16_f32_e32": 16,
+            "global_store_b32": 16,
+            "global_store_b16": 16,
+            "s_cbranch_vccz": 1,
+            "s_ashr_i32": 8,
+            "s_sendmsg": 1,
+            "s_endpgm": 1
+          },
+          "excluded_padding_packets": 0,
+          "excluded_padding": {},
+          "full_function_byte_coverage": true,
+          "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment"
+        },
+        "descriptor_hex": "00c60000000000002000000000000000c01f0000000000000000000000000000000000000000000000000000f00200001e00afe0840100000804000000000000",
+        "descriptor_reserved_VGPR": 248,
+        "descriptor_instruction_prefetch_bytes": 6016,
+        "disassembly_sha256": "80fc39f5abc8104673aeba377d3c81f6040351e89405076be5c8dc27c20d3584"
+      }
+    },
+    "numerical_GPU_qualified": false,
+    "performance_measured": false,
+    "physical_bandwidth_or_occupancy_measured": false,
+    "normal_default_changed": false,
+    "future_grant": false
+  },
+  "client_linked": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

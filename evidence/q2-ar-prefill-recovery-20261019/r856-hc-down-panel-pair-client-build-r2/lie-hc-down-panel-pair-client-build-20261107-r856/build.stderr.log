@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/build-hc-panel-component.py", line 129, in <module>
+    build(Path(__file__).resolve().parent)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/build-hc-panel-component.py", line 108, in build
+    compiled = commands(cmake/'compile_commands.json', root)
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/build-hc-panel-component.py", line 54, in commands
+    assert '--offload-arch=gfx1151' in argv
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

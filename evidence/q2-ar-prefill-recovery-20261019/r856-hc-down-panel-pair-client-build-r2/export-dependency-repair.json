@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "failed_scope": "evidence/q2-ar-prefill-recovery-20261019/r855-hc-down-panel-pair-client-build",
+  "failure_preserved": true,
+  "source_only_export_fix": true,
+  "source_files_added": [
+    "tools/qualification/capture-loaded-hip-code.hpp",
+    "tools/qualification/capture-loaded-main.cpp",
+    "tools/qualification/hc-down-buffer-entry.inc",
+    "tools/qualification/hc-down-buffer-probe.h",
+    "tools/qualification/hc-down-fixed-surface-graph.hpp",
+    "tools/qualification/hc-down-graph-inspect.hpp",
+    "tools/qualification/hc-down-half-only-graph.hpp",
+    "tools/qualification/hc-down-half-only-probe.h",
+    "tools/qualification/hc-down-reuse-graph.h",
+    "tools/qualification/hc-down-reuse-graph.hpp",
+    "tools/qualification/hc-down-reuse-map.h",
+    "tools/qualification/hc-down-reuse-probe.h",
+    "tools/qualification/hc-down-stage-probe.h",
+    "tools/qualification/hc-down-tile-probe.h",
+    "tools/qualification/hc-down-tokens-graph.hpp",
+    "tools/qualification/hc-down-tokens-probe.h",
+    "tools/qualification/hc-fixture-resources.hpp",
+    "tools/qualification/hc-graph-comparison.h",
+    "tools/qualification/hc_down_panel_pair_component/CMakeLists.txt",
+    "tools/qualification/hc_down_panel_pair_component/symbols.h.in",
+    "tools/qualification/review-hc-down-fixed-surface.py",
+    "tools/qualification/review-hc-down-tokens.py",
+    "tools/qualification/test-hc-down-fixed-surface-review.py",
+    "tools/qualification/test-hc-down-half-only-review.py",
+    "tools/qualification/test-hc-down-tokens-review.py"
+  ],
+  "generated_include_names": [
+    "hc-down-panel-pair-fixture-body.inc",
+    "hc-down-panel-pair-symbols.h",
+    "hc-down-reuse-symbols.h"
+  ],
+  "reuse_header_not_selected_after_fixture_composition": true,
+  "local_reader_module_dependencies_exported": true,
+  "compiled_inputs_all_present": true,
+  "source_members": 582,
+  "archive_sha256": "c258a5505ba6f8ec8387c4703761f5e62ef8854e4cce504bafaaeb118ecee968",
+  "numerical_object_sha256": {
+    "inputs/panel-pair.o": "0dd2dbd43d65044e8765eca97dcb58e20f65e3db7c560896503bf81f231baa73",
+    "inputs/panel-pair.hsaco": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+    "inputs/fallback.o": "67d060810876909dd29fa0b9476f80806e3491b549dde5620199a55bc9635c1c"
+  },
+  "numerical_source_changed": false,
+  "remote_contact": false,
+  "GPU_used": false
+}

@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Initial local exporter searched the audit output root; actual code objects are in its images subdirectory.",
+  "remote_contact": false,
+  "remote_stage": false,
+  "GPU_used": false,
+  "repair": "Select exact audited image by SHA256 within the original images directory."
+}

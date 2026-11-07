@@ -6,10 +6,11 @@ grid policy, graph verifier and complete-operator qualification recipe are now
 implemented. The native model/default path is unchanged. This is CPU-qualified
 source preparation, not a compiled HIP kernel or a performance result.
 
-Current follow-up: R843 has strongly closed/released. The original Mini R848
-now owns `.157`; R847 never staged/admitted. The R846 source capsule and this
-numerical candidate remain unchanged. Actual HIP/device qualification follows
-the Mini's full release under a new predecessor-bound scope.
+Current follow-up: Mini R848 is retired. R854 actually compiles/audits the
+numerical pair; R856 links and passes the real-reader CTest, with its later
+checker failure preserved and reconciled from saved artifacts. R857 passes
+complete GPU qualification but regresses9.457%latency in all12measured pairs.
+Native stays selected. [Actual result and remaining work](HC-DOWN-PANEL-PAIR-OPERATOR-R857.md).
 
 ## Measured scope and one implementation axis
 
@@ -96,17 +97,13 @@ are required when linking the qualifier; none are guessed here.
 - [x] Run normal and ASan/UBSan/LSan host binaries.
 - [x] Exercise complete CPU reader and negative controls.
 - [x] Prepare isolated HIP object and imported-object client CMake recipes.
-- [ ] After current Mini R848 release, freeze a new predecessor-bound masked
-      build scope; R847's never-staged plan is stale.
-- [ ] Compile actual HIP; audit complete native/candidate functions, ABI,
-      target, LDS/VGPR/scratch/spills and native control neutrality.
-- [ ] Link the full operator qualifier with actual audited objects/symbols;
-      run its declared CTests.
-- [ ] Qualify full GPU arrays/FP64 witnesses, guards, changed-input graphs,
-      complete loaded images and operator timing.
-- [ ] If the concrete operator wins with accepted correctness/resources,
-      integrate through the shared core model caller and measure canonical
-      PP2048/TG128 separately from profiling. Preserve native fallbacks.
+- [x] Freeze a fresh post-Mini scope; never reuse R847's stale predecessor.
+- [x] Compile actual HIP and audit native/candidate functions/ABI/resources: R854.
+- [x] Link the complete operator qualifier and execute its real-reader CTest.
+- [x] Qualify full GPU arrays/FP64/guards/changed graphs/images and timing: R857.
+- [x] Decide admission: native retained after9.457%candidate latency regression.
+      No shared-core integration or full-model throughput comparison is warranted
+      for this measured negative; neither is claimed completed.
 
 R757 remains selected. MTP optimization stays paused. R843 is not restarted or
 changed; no new remote stage, GPU scope, dependency install, host tuning,

@@ -1,0 +1,162 @@
+{
+  "GPU_masked": true,
+  "authorization": "Standing owner authorization for necessary .157 optimization tests and masked HIP builds, CPU100C, GLM off, owner-waived FDs/ports. Link the unchanged complete HC operator fixture from the exact R854 numerical and R763 fallback objects; two fixture/support HIP units, three C17 units and one real-reader CTest. No numerical kernel recompilation, model/GPU forward, install, tuning, cleanup, deployment, default promotion or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_seconds": 2700,
+  "cpu_limit_mc": 100000,
+  "future_grant": false,
+  "installed_files": [
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 13161048,
+      "path": "/usr/bin/ctest",
+      "sha256": "d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    }
+  ],
+  "label": "lie-hc-down-panel-pair-client-build-20261107-r856",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_inputs": {
+    "build-case.py": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/build-case.py",
+    "build-controller.py": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/build-controller.py",
+    "build-review.py": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/build-review.py",
+    "owned-build-helpers.py": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/owned-build-helpers.py",
+    "workspace-inputs.json": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/package/workspace-inputs.json",
+    "workspace.tar.gz": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/package/workspace.tar.gz"
+  },
+  "local_source_inventory_sha256": "8e795780fcb85bd321f755634e13bc667e14b15c722357a2d19991e772792b13",
+  "min_disk_free_bytes": 8589934592,
+  "min_memory_available_kib": 8388608,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_payload_access": false,
+  "normal_artifact_promoted": false,
+  "ports": [],
+  "predecessor": {
+    "independent_retirement_verified": true,
+    "label": "lie-hc-down-panel-pair-client-build-20261107-r855",
+    "plan_sha256": "546ce670fa7d479e0bba82c88e8abe66d34faa1b910035c32c8a1caad5357f60",
+    "release_sha256": "6ff488c0b7aaa9a00dabf7a645474e4f63282c8c8e8e8814c4de53d31de9c444",
+    "strong_sha256": "747b0b689b60f669830a82ca793a6911a68fb2e789b8d4a32f57357ead2c8f7f",
+    "workload_passed": false
+  },
+  "previous_registry_event": {
+    "at": "2026-11-07T09:22:03.627235+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-hc-down-panel-pair-client-build-20261107-r855",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r855/release.json",
+    "receipt_sha256": "6ff488c0b7aaa9a00dabf7a645474e4f63282c8c8e8e8814c4de53d31de9c444",
+    "strong_closure_sha256": "747b0b689b60f669830a82ca793a6911a68fb2e789b8d4a32f57357ead2c8f7f"
+  },
+  "previous_registry_sha256": "297356ad2e4af44e8e7b3b8786983a0f6b6beeca26b8c3cc00aa19e9451d5413",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "remote_installation": false,
+  "review_seconds": 600,
+  "runner_source_sha256": "de50072b72e62a4c961813f48084e16efda190faa7c444fd00cd7cbc79657c7c",
+  "runtime_min_memory_available_kib": 4194304,
+  "schema": "synapse-lie.hc-down-panel-pair-client-build.v1",
+  "source_capsule_matches_current_tree": true,
+  "source_commit": "6abe76ade75d95104c7cf8f7315ee82f2d07d650",
+  "source_has_frozen_uncommitted_qualification_updates": false,
+  "staged_sha256": {
+    "build-case.py": "fefdc4b099bf93de14632db42a4460dd20a0be64ca0457696352832bd50c3fd4",
+    "build-controller.py": "de50072b72e62a4c961813f48084e16efda190faa7c444fd00cd7cbc79657c7c",
+    "build-review.py": "3033f5a8b12f73e386250f19ab26a61a640e45ccbc30e4f99e312a53b724cb47",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "workspace-inputs.json": "c4d0530e8be838ca9ecc17b6ba66437991c96716c098e4ed1b8b2ae234ec9fd9",
+    "workspace.tar.gz": "c258a5505ba6f8ec8387c4703761f5e62ef8854e4cce504bafaaeb118ecee968"
+  },
+  "staged_sizes": {
+    "build-case.py": 3645,
+    "build-controller.py": 21256,
+    "build-review.py": 3140,
+    "owned-build-helpers.py": 11463,
+    "workspace-inputs.json": 83750,
+    "workspace.tar.gz": 690572
+  },
+  "whole_seconds": 3600
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="(empty)"
+	tests="1"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname=""
+	time="9"
+	timestamp="2026-11-07T10:27:19"
+	>
+	<testcase name="hc-down-panel-pair-real-reader" classname="hc-down-panel-pair-real-reader" time="9.0953" status="run">
+		<properties/>
+		<system-out>{"passed": true, "CPU_only": true, "GPU_used": false, "real_inner_reader_exercised": true, "full_CPU_reader_array_pairs": 120, "FP64_witnesses": 216, "deliberate_array_faults": 36, "invalid_graph_or_protocol_controls": 105, "numerical_GPU_parity_claimed": false}
+</system-out>
+	</testcase>
+</testsuite>

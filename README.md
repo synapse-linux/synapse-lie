@@ -38,6 +38,12 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
+full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator
+latency rises0.726872to0.795612ms (+9.457%), with all12pairs slower; native stays
+selected. Build/export/checker failures and actual successful compilation/CTests
+are preserved separately. No new model PP/TG or numerical-default change.
+
 [Current original Mini: no thinking and embedded MTP, R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
 has completed on .157: **19/19 tasks, twelve PASS, five verifier FAILs and two
 context-budget exceptions**. All790 artifact hashes and external retirement

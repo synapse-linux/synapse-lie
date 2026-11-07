@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "original_build_driver_exit_code": 1,
+  "original_build_scope_passed": false,
+  "original_failure_preserved": true,
+  "diagnosis": "The helper required a HIP offload flag on the CXX capture wrapper; actual CMake builds one HIP, one CXX and three C17 units.",
+  "configure_exit_code": 0,
+  "compile_exit_code": 0,
+  "actual_CTests": 1,
+  "CTest_exit_code": 0,
+  "numerical_translation_units_compiled": 0,
+  "fixture_HIP_translation_units_compiled": 1,
+  "host_CPP_translation_units_compiled": 1,
+  "C17_translation_units_compiled": 3,
+  "saved_artifact_hashes_verified": 644,
+  "actual_command_faults_refused": 4,
+  "recorded_source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/workspace",
+  "collected_source_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/lie-hc-down-panel-pair-client-build-20261107-r856/workspace",
+  "path_relocation_only_for_recorded_compile_source_validation": true,
+  "actual_complete_images_reverified": true,
+  "exact_linked_images": {
+    "parent": {
+      "expected_image_sha256": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+      "expected_image_bytes": 67824,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/post-review/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+      "function_sha256": "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+      "function_bytes": 3652
+    },
+    "candidate": {
+      "expected_image_sha256": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+      "expected_image_bytes": 67824,
+      "embedded_image_paths": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/post-review/linked-images/co00.hsaco"
+      ],
+      "reached_symbol": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half",
+      "function_sha256": "da5e8bda9459083240175cb0b25c30d3b6dcc18f1a962b3356103c5056b3f447",
+      "function_bytes": 6040
+    }
+  },
+  "function_symbols": {
+    "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half",
+    "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half"
+  },
+  "binary": {
+    "path": "lie-hc-down-panel-pair-client-build-20261107-r856/workspace/build/component/lie-hc-down-panel-pair-qualify",
+    "sha256": "6bde2d3ff7d9eee97420d2a1b8e3c30947a9d308ef9cad1d9579d98609d83418",
+    "bytes": 308744
+  },
+  "masked_build_info_executed": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "new_build_or_CTest": false,
+  "GPU_used": false,
+  "source_sha256": {
+    "corrected-build-reader.py": "e9dedd893ec2b379f0c665968104f5a5cc7ffda55e47e0fe18d34ebf8e0d333e",
+    "original-build-reader.py": "5aa4aec6acfe4ba58b4cb3e76c612dabf0530eabf612ff60e05e77afdad4e737",
+    "reconcile-saved-link.py": "792e53745e52ffc3fd0b498648c521382886a7dc6fb3b17afc4ff9b485de88fe"
+  },
+  "future_grant": false
+}

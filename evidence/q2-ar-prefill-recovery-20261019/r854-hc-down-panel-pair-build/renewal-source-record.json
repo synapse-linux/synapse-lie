@@ -1,0 +1,18 @@
+{
+  "prior_plan_never_admitted": true,
+  "prior_scope": "evidence/q2-ar-prefill-recovery-20261019/r847-hc-down-panel-pair-build",
+  "predecessor": "halo-q2-mini-nothink-mtp-20261107-r848",
+  "numerical_capsule_reused_unchanged": true,
+  "numerical_algorithm_changed": false,
+  "changes": [
+    "fresh run identity",
+    "actual R848 Mini receipt schema and preserved quality failures",
+    "old SDK pins verified live rather than reusing old registry predecessor",
+    "observer reads actual command name field"
+  ],
+  "source_hashes": {
+    "prepare-method.py": "bcb62e7cfb8d9d5c1f464958f642550bace05b803d81d51ffd6876289d4b3212",
+    "freeze-build.py": "9bd88fd96af711d8de9fe70e3b249ee28fa23eb2a3a0b66c263fd2da698408ac",
+    "observe-live.py": "cf1c7c5f8bc86bc37d6a739b6bd77754413271f65be245169692c1b3e8b3da1a"
+  }
+}

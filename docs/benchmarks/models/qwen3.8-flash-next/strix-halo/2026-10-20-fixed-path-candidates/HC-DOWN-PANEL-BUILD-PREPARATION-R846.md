@@ -6,10 +6,11 @@ machine-function audit and source/reference capsule are now prepared and
 CPU-checked. At preparation R843 was the only admitted remote scope. No HIP compilation,
 GPU candidate, new model result or default promotion is claimed here.
 
-Current follow-up: R843 is verified strongly closed/released. R847's later
-build plan never staged/admitted and is stale after the owner-requested Mini
-R848. The HC source capsule remains unchanged; a new build scope follows only
-after that Mini's actual strong closure/release/external verification.
+Current follow-up: Mini R848 is retired; R854 passes the actual numerical
+build, six CTests and full machine audit. R856 links the qualifier and passes
+its CTest; its separate checker error remains preserved with corrected saved
+review. R857 passes GPU correctness but regresses9.457%latency, so native stays
+selected. [Actual outcome](HC-DOWN-PANEL-PAIR-OPERATOR-R857.md).
 
 ## Actual native resource facts
 
@@ -82,12 +83,11 @@ verify actual compiled inputs and installed SDK identities under live gates.
 - [x] Export and hash-verify the source/reference-only capsule.
 - [x] Collect/review/strong-close/release R843; original receipts and external
       verification rechecked in the R853 follow-up.
-- [ ] After current Mini R848 closes, freeze a fresh build plan against its
-      actual release; repeat live gates. Never reuse R847's stale predecessor.
-- [ ] Compile actual HIP and execute the six declared target CTests.
-- [ ] Independently audit the compiled native and candidate image/resources.
-- [ ] Link and qualify the complete GPU operator, then consider shared model
-      integration and a separate canonical throughput comparison if it wins.
+- [x] Freeze a fresh post-Mini build against its actual release: R854.
+- [x] Compile actual HIP and execute six declared target CTests.
+- [x] Independently audit the compiled native/candidate image, ABI and resources.
+- [x] Link and qualify the complete GPU operator: R856/R857. Candidate latency
+      regresses9.457%; retain native, with no model integration or PP/TG claim.
 
 Successful local thermal runs peak at 49.375 C for the final audit, 65.5 C for
 build-contract controls and 50.25 C for export, all below 98 C. GPU visibility is

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/test-build-method.py"
+  ],
+  "child_exit_code": 1,
+  "exit_code": 1,
+  "reason": null,
+  "peak_c": {
+    "/sys/class/hwmon/hwmon4/temp1_input": 31.85,
+    "/sys/class/hwmon/hwmon4/temp2_input": 31.85,
+    "/sys/class/hwmon/hwmon5/temp1_input": 46.0,
+    "/sys/class/hwmon/hwmon6/temp1_input": 51.5
+  },
+  "elapsed_s": 1.1779261530027725
+}

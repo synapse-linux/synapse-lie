@@ -1,0 +1,8 @@
+{
+  "wrapper_actual_exit_code": 1,
+  "git_diff_check_actual_exit_code": 2,
+  "reason": "Exact qualified immutable helper sources contain a legacy blank line at EOF.",
+  "frozen_sources_changed": false,
+  "repair": "Retain original bytes locally and commit reversible UTF8 JSON envelopes instead of altering frozen source.",
+  "GPU_work": false
+}

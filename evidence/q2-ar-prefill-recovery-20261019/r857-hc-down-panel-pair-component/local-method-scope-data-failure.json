@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 1,
+  "reason": "After correcting staged sources the exact scope validator still contained the old staged hashes; regenerated only its expected frozen data.",
+  "helpers_changed": false,
+  "remote_contact": false,
+  "GPU_used": false
+}

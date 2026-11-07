@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R857 paired HC qualifies numerically, regresses latency
+
+Actual R854 HIP build/six CTests and complete native/candidate machine audit
+pass. R856 links and passes the real-reader CTest; its post-build compiler-class
+checker failure remains failed, with corrected saved-artifact review and no
+rebuild. R857 passes120complete pairs,216FP64 witnesses, guards, changed graphs
+and loaded-image custody. All33hashes and external retirement/full CPU replay
+verify. Operator0.726871524to0.795611647ms (+9.456984%latency),0/12improving
+pairs and both orders slower. Native retained; no model benchmark or default
+change. Q8 cache hints remain the next already-prepared hypothesis.
+[Actual scope, original failures, all samples and remaining work](HC-DOWN-PANEL-PAIR-OPERATOR-R857.md).
+
 ## 2026-11-07 — R848 original Mini completed and independently retired
 
 Original nothink/embedded-MTP Mini completes19/19 tasks:12PASS,5native reward0

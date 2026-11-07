@@ -18762,3 +18762,24 @@ and19original result receipts verify locally. Collection and summary actual0;
 no model/GPU request, remote build, task/server/harness mutation or retry.
 No job, FD, lease, waiter, reservation or future grant remains from R848.
 A later HC/Q8 scope needs its own fresh plan and live admission checks.
+
+## 2026-11-07 — R854–R857 bounded HC scopes strongly closed
+
+After verified Mini R848 retirement, actual masked numerical build R854 admits
+09:14:43UTC,plan d1c166bef67bbbb4b3ea20f2f86b4577f6da373abe78d727cc244883ebce7505.
+Build/review0;663hashes and external retirement verify. R855 configure failure
+and R856 post-build checker failure retain original nonzero statuses; their
+575/644hashes and independent failure-release checks pass. R856 actual compile,
+link and CTest0 are reconciled locally without changing its frozen evidence.
+
+R857 plan05e3b724cbffe3988e2cd3cf540da05ab62043d7b00ba39ed54061478bf632c8
+admits09:36:20UTC after live gates and masked preflight0. One synthetic HC
+fixture/review/driver0, no model inference/build/install/tuning. All33hashes
+verify; complete saved-array CPU replay matches. Strong closure
+b20378d2e0a7789b211c0f123a5b1b68245069a036f81c4019a1e40f707aeb8d;
+release0a65300af2970fa3306cadaea0544dbdfa535e0306a23f244f4113bf1b084430
+at09:36:55UTC. Two external scans find owned PID/start/groups and KFD absent,
+model metadata unchanged, registry tail matches release. Owner-waived FD/port
+policy stays explicit. No job/FD/lease/waiter/reservation/future grant remains.
+Candidate regresses operator latency; native selected. Later Q8 work needs its
+own fresh frozen scope and live gates, with no implicit grant from this receipt.

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "refused_mutations": 48,
+  "positive_stage_and_workspace_extraction": true,
+  "exact_reused_lifecycle_helpers": 18,
+  "source_sha256": {
+    "build-controller.py": "de50072b72e62a4c961813f48084e16efda190faa7c444fd00cd7cbc79657c7c",
+    "build-case.py": "fefdc4b099bf93de14632db42a4460dd20a0be64ca0457696352832bd50c3fd4",
+    "build-review.py": "3033f5a8b12f73e386250f19ab26a61a640e45ccbc30e4f99e312a53b724cb47",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "test-build-method.py": "7f83bfc5e20490f7a4f38e292b44f9f31d3bac00aab6a7af2b6aa050e5d8e34d"
+  }
+}

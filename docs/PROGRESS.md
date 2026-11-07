@@ -39877,3 +39877,32 @@ context mapping remains undeployed in this frozen run; it proves no recovery
 or task-quality gain. HC/Q8 actual candidate qualification remains separate,
 with no promotion, new GPU scope or future grant from Mini completion.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R854–R857 actual HC paired-feature qualification and negative decision
+
+R854 actually compiles one private numerical HIP unit plus16host units and
+passes six C17/C++20 normal/sanitized/graph/composition/audit CTests. Native full
+function/metadata/descriptor match reference; independent audit agrees. Paired
+candidate uses202VGPR vs138, both reserve248; LDS50688/scratch0/spills0.
+R855 configure failure (missing exported component recipe) remains preserved.
+R856 corrected export configures/compiles/links and passes the real-reader
+CTest. Its post-build checker wrongly expects HIP on the CXX capture wrapper;
+original scope/driver remain failed. Corrected read-only saved review verifies
+644hashes, actual1HIP+1CXX+3C17units, four rejected command faults and complete
+embedded images, without recompilation or CTest repetition.
+
+R857 frozen05e3b724 executes one synthetic GPU qualification.120full array pairs
+(104private/16fallback),216FP64 witnesses,8662720half-round checks, all guards,
+three changed graphs and complete loaded native/candidate images pass; second
+masked CPU replay agrees. Actual fixture/review/driver0. All33hashes verify.
+Mean operator0.726871524to0.795611647ms: +9.456984%latency,0/12improving pairs.
+Order strata +9.529466/+9.384655%. Retain native; no model integration, PP/TG,
+quality or production-default claim. Logical read reduction is not measured
+DRAM traffic; no occupancy/bandwidth cause is asserted. GPU/CPU peaks56/74C.
+
+R857 strongb20378d2e0a7789b211c0f123a5b1b68245069a036f81c4019a1e40f707aeb8d;
+release0a65300af2970fa3306cadaea0544dbdfa535e0306a23f244f4113bf1b084430
+at09:36:55UTC. Two external owned process/group/KFD scans empty; model metadata
+unchanged and registry matches. No outstanding scope or future grant. Existing
+R845/R846checklists updated; Q8 R851–R853actual qualification remains next.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md`.

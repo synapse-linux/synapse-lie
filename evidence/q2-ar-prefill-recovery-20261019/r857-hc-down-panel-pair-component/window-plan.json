@@ -1,0 +1,273 @@
+{
+  "MTP_optimization_paused": true,
+  "analysis_source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/collect.py": "282116d36198bf93cad9d1f0dabb7379984fc774e900855bb5d84d2bc80fa27f",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/core-case.py": "29cfb2102e294b926f359df28da71889012fbdf704c1f1662855e0e81c69a000",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/drive-window.py": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/external-check.py": "18b56c6bd47c08f394e1de140ac2113294938e88959470dbcdb7e72945923a7b",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/freeze-plan.py": "fd9f409b73d63d38cedba9051bef23e18ed8d55945bc2ad7d9390a267564be36",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/launch-window.py": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/prepare-method.py": "269a32ce226178ed7c68cb67e7c3d7db6088854fe709ed2da865c4bb6563ac69",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/review-hc-down-panel-pair-window.py": "36ae48df03f0625752e9c759e8bff8e82d04362c99f9fef2c4712151c5e437aa",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/test-method.py": "31f4f8fc18a04622e033bbd7db31c3924b9196b542cfbf868e941065f4a78112",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/window-runner.py": "85934cd73b71221da3e16f9bcb19cfc1cd3d7c87b9669d2e54503295e20b123c"
+  },
+  "authorization": "Standing user authorization for necessary .157 tests, CPU100C and owner-waived leases/ports. One bounded synthetic HC qualification, no model inference/build/install/tuning/cleanup/deployment/future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_proof_sha256": "d26a94092f1f375f76c64b09bb88453217fd896fd00581c3151696fd4659aa17",
+  "case_seconds": {
+    "paired-feature": 300
+  },
+  "cases": [
+    "paired-feature"
+  ],
+  "comparison_contract": {
+    "all_samples_retained": true,
+    "arithmetic_oracle_unchanged": true,
+    "minimum_gain_threshold": null,
+    "payload_alignment": 256,
+    "timing_scope": "Same-process events over complete down/SiLU/F32/RN-half;3distinct operand banks,500ms idle and64graph replays per arm outside events,48calls per event,2warmup+12balanced pairs;not model PP/TG"
+  },
+  "component_specs": [
+    {
+      "binary": "fixture",
+      "case": "paired-feature",
+      "comparison_id": 1,
+      "copies": {
+        "fixture": "fixture",
+        "loaded-images/expected-candidate.hsaco": "expected-candidate.hsaco",
+        "loaded-images/expected-parent.hsaco": "expected-parent.hsaco",
+        "review-hc-down-panel-pair-base.py": "review-hc-down-panel-pair-base.py",
+        "review-hc-down-panel-pair.py": "review-hc-down-panel-pair.py"
+      },
+      "directory": "paired-feature",
+      "function_symbols": {
+        "candidate": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_121HcDownPanelPairKernelEPKtS4_PfP6__half",
+        "parent": "_ZN3lie8qwen_hip7hc_down12_GLOBAL__N_124HcDownFixedSurfaceKernelEPKtS4_PfP6__half"
+      },
+      "plan_file": "component.json",
+      "plan_sha256": "4863b9c425aca1ea713cd0a9787ea7a3a8c7cb3fb5bcbee644671568ee2dff64"
+    }
+  ],
+  "cpu_limit_mc": 100000,
+  "external_checker_sha256": "18b56c6bd47c08f394e1de140ac2113294938e88959470dbcdb7e72945923a7b",
+  "fixed_environment": {},
+  "fixture_argv": [
+    "./fixture",
+    "--qualify",
+    "arrays.bin.gz"
+  ],
+  "future_grant": false,
+  "hypothesis": "Reuse each original F16 input tile across two feature panels with 2/2/1 tail groups. Same native arithmetic, two ordered F32 K16 chains, F32 and RN-half publication. Logical input requests fall by 83886080 bytes per complete operator; not a DRAM or speed claim. Full arrays/FP64/changed graphs/actual modules gate timing.",
+  "installed_files": [
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 13161048,
+      "path": "/usr/bin/ctest",
+      "sha256": "d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    }
+  ],
+  "label": "lie-hc-down-panel-pair-20261107-r857",
+  "launcher_sha256": "b4f425cbc6ceb66678f8085b40ee004c989bdcb01c899c525833c57caa9e8be4",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "loaded_images": {
+    "candidate": {
+      "bytes": 67824,
+      "sha256": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c"
+    },
+    "parent": {
+      "bytes": 67824,
+      "sha256": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c"
+    }
+  },
+  "local_driver_sha256": "3d9b73d8ba37bea440242c382b45a14f5679b36343e284a6987c58665d94f551",
+  "local_inputs": {
+    "component.json": "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/component.json",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/core-case.py",
+    "expected-candidate.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/inputs/panel-pair.hsaco",
+    "expected-parent.hsaco": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/inputs/panel-pair.hsaco",
+    "fixture": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/build/component/lie-hc-down-panel-pair-qualify",
+    "review-hc-down-panel-pair-base.py": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/build/component/review-hc-down-panel-pair-base.py",
+    "review-hc-down-panel-pair-window.py": "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/review-hc-down-panel-pair-window.py",
+    "review-hc-down-panel-pair.py": "evidence/q2-ar-prefill-recovery-20261019/r856-hc-down-panel-pair-client-build-r2/lie-hc-down-panel-pair-client-build-20261107-r856/workspace/build/component/review-hc-down-panel-pair.py"
+  },
+  "method_checks_sha256": "e63371b9f28c4950f7232249d6df3b0c474bc6a0d6630908ccc30607695cf892",
+  "method_only_draft": false,
+  "min_disk_free_bytes": 12884901888,
+  "min_memory_available_kib": 16777216,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+  "operation_contract": {
+    "FP64_witnesses": 216,
+    "K": 10240,
+    "M": 320,
+    "actual_graphs": 3,
+    "calls_per_event": 48,
+    "changed_input_graph_replays": 3,
+    "comparisons": 1,
+    "complete_array_pairs": 120,
+    "distinct_timing_banks": 3,
+    "equal_idle_ms_per_arm": 500,
+    "explicit_graph_arguments": 32,
+    "explicit_selected_shape_array_pairs": 104,
+    "graph_dependency_edges": 5,
+    "graph_kernel_nodes": 8,
+    "measured_pairs_per_comparison": 12,
+    "prewarm_calls_per_arm": 192,
+    "prewarm_graph_replays_per_arm": 64,
+    "private_rows": 2048,
+    "separately_labelled_native_fallback_pairs": 16,
+    "threads": 256,
+    "timed_complete_arrays": 168,
+    "timing_pairs_per_comparison": 14,
+    "warmup_pairs_per_comparison": 2
+  },
+  "operator_performance_planned": true,
+  "per_command_seconds": 600,
+  "performance_assessed": false,
+  "ports": [],
+  "predecessor": {
+    "actual_exit_code": 1,
+    "independent_retirement_verified": true,
+    "label": "lie-hc-down-panel-pair-client-build-20261107-r856",
+    "plan_sha256": "0a68709d9f83a84c3e5d19d0d38aa0f9a4627772cb7b4136ded5abc2f71dc1e6",
+    "release_sha256": "c9c605df8aaafcbb953949300480831309e2bc30302832ebac283ae1ad6a7f63",
+    "strong_sha256": "9d19ec9961f5d4f0d297c99ccd44638a97904ec764c152dd526ba5d7512a6e7e",
+    "workload_passed": false
+  },
+  "previous_registry_event": {
+    "at": "2026-11-07T09:27:29.348953+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-hc-down-panel-pair-client-build-20261107-r856",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-client-build-20261107-r856/release.json",
+    "receipt_sha256": "c9c605df8aaafcbb953949300480831309e2bc30302832ebac283ae1ad6a7f63",
+    "strong_closure_sha256": "9d19ec9961f5d4f0d297c99ccd44638a97904ec764c152dd526ba5d7512a6e7e"
+  },
+  "previous_registry_sha256": "5b803c2eb03039e64fa91205b20c62f65ca8a54b0c63502aea4cc0be2b65ec36",
+  "prior_CPU_static_preparation_sha256": "493e048eeb82cce4380dc25a1db421e450cddee1bed44189256371effe9b1ed7",
+  "production_default_changed": false,
+  "quality_assessed": false,
+  "raw_array_collection": {
+    "copy_raw_locally": false,
+    "independent_GPU_masked_CPU_replay_of_all_arrays": true,
+    "retain_all_complete_raw_archives_remotely": true
+  },
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "runner_source_sha256": "85934cd73b71221da3e16f9bcb19cfc1cd3d7c87b9669d2e54503295e20b123c",
+  "runtime_min_memory_available_kib": 16777216,
+  "schema": "synapse-lie.hc-down-panel-pair-window.v1",
+  "source_commit": "6abe76ade75d95104c7cf8f7315ee82f2d07d650",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "source_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/core-case.py": "29cfb2102e294b926f359df28da71889012fbdf704c1f1662855e0e81c69a000",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/prepare-method.py": "269a32ce226178ed7c68cb67e7c3d7db6088854fe709ed2da865c4bb6563ac69",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/review-hc-down-panel-pair-window.py": "36ae48df03f0625752e9c759e8bff8e82d04362c99f9fef2c4712151c5e437aa"
+  },
+  "staged_sha256": {
+    "component.json": "4863b9c425aca1ea713cd0a9787ea7a3a8c7cb3fb5bcbee644671568ee2dff64",
+    "core-case.py": "29cfb2102e294b926f359df28da71889012fbdf704c1f1662855e0e81c69a000",
+    "expected-candidate.hsaco": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+    "expected-parent.hsaco": "ada5f07c593ec9662e04a28b5983c2769118d9c34c4d903e49a78bf72cd3385c",
+    "fixture": "6bde2d3ff7d9eee97420d2a1b8e3c30947a9d308ef9cad1d9579d98609d83418",
+    "review-hc-down-panel-pair-base.py": "8741175228409248d94b51cf42b43e5dedf41b2f7192ac7e0647af3779b62fca",
+    "review-hc-down-panel-pair-window.py": "36ae48df03f0625752e9c759e8bff8e82d04362c99f9fef2c4712151c5e437aa",
+    "review-hc-down-panel-pair.py": "547f7291f266d499e86f06160cbd09f9ca5ee6355a2cc7145ebe8d45ae4e0e3c"
+  },
+  "staged_sizes": {
+    "component.json": 1670,
+    "core-case.py": 1796,
+    "expected-candidate.hsaco": 67824,
+    "expected-parent.hsaco": 67824,
+    "fixture": 308744,
+    "review-hc-down-panel-pair-base.py": 17264,
+    "review-hc-down-panel-pair-window.py": 3412,
+    "review-hc-down-panel-pair.py": 2166
+  },
+  "whole_seconds": 1200
+}

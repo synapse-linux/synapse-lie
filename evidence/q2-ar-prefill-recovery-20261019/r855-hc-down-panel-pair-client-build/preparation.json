@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "remote_contact": false,
+  "GPU_used": false,
+  "source_capsule_numerical_files_unchanged": true,
+  "reused_qualified_lifecycle_helpers": 18,
+  "new_numerical_compilations": 0,
+  "source_members": 557,
+  "archive_bytes": 677760,
+  "archive_sha256": "9ce06e66a55c9fe95b401e92c939a90c413a27127c79aa96db30921f72fc04e2",
+  "fallback_source_matches_current": true,
+  "CPU_CTest_planned": 1
+}

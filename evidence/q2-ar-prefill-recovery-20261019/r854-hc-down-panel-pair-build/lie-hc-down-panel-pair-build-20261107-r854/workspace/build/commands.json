@@ -1,0 +1,73 @@
+[
+  {
+    "name": "configure",
+    "argv": [
+      "/usr/bin/cmake",
+      "-S",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc_down_panel_pair",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "-G",
+      "Ninja",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DCMAKE_HIP_ARCHITECTURES=gfx1151",
+      "-DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++",
+      "-DCMAKE_HIP_COMPILER_ROCM_ROOT=/opt/rocm",
+      "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+      "-DPython3_EXECUTABLE=/usr/bin/python3",
+      "-DLIE_HCD_REFERENCE_IMAGE=/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/inputs/native.hsaco",
+      "-DLIE_HCD_REFERENCE_IMAGE_SHA256=96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "compile",
+    "argv": [
+      "/usr/bin/cmake",
+      "--build",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "--parallel",
+      "2"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "CTest",
+    "argv": [
+      "/usr/bin/ctest",
+      "--test-dir",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private",
+      "--output-on-failure",
+      "--output-junit",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/private-tests.xml"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "name": "static-audit",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/tools/qualification/hc-down-panel-pair-audit.py",
+      "--object",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/panel-pair.o",
+      "--reference",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/inputs/native.hsaco",
+      "--reference-sha256",
+      "96caa1373a8bf27506c2e46080aea7ab71570c8e1d5c290ae5a60d2491aff0e9",
+      "--function-sha256",
+      "2c4f0be9f6476db57b290f216f741a658c6dde68f255e66801c12631557267f1",
+      "--readelf",
+      "/opt/rocm/llvm/bin/llvm-readelf",
+      "--objdump",
+      "/opt/rocm/llvm/bin/llvm-objdump",
+      "--output",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-hc-down-panel-pair-build-20261107-r854/workspace/build/numerical-images"
+    ],
+    "actual_exit_code": 0,
+    "timed_out": false
+  }
+]
