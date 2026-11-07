@@ -1,0 +1,120 @@
+{
+  "partial_task_reconciliation_passed": true,
+  "full_suite_complete": false,
+  "read_only": true,
+  "original_reward": {},
+  "original_exception": "BadRequestError",
+  "original_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded",
+  "original_task_wall_seconds": 7411.0307,
+  "original_runner_exit": 0,
+  "agent_turns": 287,
+  "distinct_normalized_agent_turns": 14,
+  "identical_consecutive_message_and_tool_runs": [
+    {
+      "first_step": 59,
+      "last_step": 288,
+      "turns": 230,
+      "identity_sha256": "5ff9531f8b164496a6905258ef164b07bac0cc94cf574a5529ebe7851cc5a6d6",
+      "turns_with_all_recorded_tool_results": 230
+    }
+  ],
+  "normalization": "All native steps retain ordering/boundaries; remove only generated tool_call_id fields from complete calls.",
+  "reasoning_tokens": 0,
+  "MTP": {
+    "mtp_drafted_tokens": 92847,
+    "mtp_accepted_tokens": 91647
+  },
+  "core_phases": {
+    "prefill": {
+      "calls": 308,
+      "tokens": 139134,
+      "duration_ns": 183897398389,
+      "failed_calls": 0,
+      "tokens_per_second": 756.584928437587
+    },
+    "decode": {
+      "calls": 31053,
+      "tokens": 122693,
+      "duration_ns": 2365056427544,
+      "failed_calls": 0,
+      "tokens_per_second": 51.877409169222624
+    }
+  },
+  "recorded_core_phase_seconds": 2548.953825933,
+  "recorded_core_phase_fraction_of_wall": 0.34394052988243595,
+  "wall_outside_recorded_core_phases_seconds": 4862.076874067,
+  "remaining_wall_attribution": "Unassigned; not a GPU idle, CPU utilization or harness-defect measurement.",
+  "actual_error_response_from_native_SDK_traceback": {
+    "error": {
+      "type": "invalid_request_error",
+      "param": null,
+      "code": "invalid_request",
+      "message": "context_budget_exceeded"
+    }
+  },
+  "independent_traceback_occurrences": 2,
+  "predicate_replays": [
+    {
+      "case": "recorded-original",
+      "harbor_context_recognized": false,
+      "litellm_context_text_recognized": false,
+      "original_SDK_response": true,
+      "counterfactual": false
+    },
+    {
+      "case": "canonical-code-only",
+      "harbor_context_recognized": true,
+      "litellm_context_text_recognized": false,
+      "original_SDK_response": false,
+      "counterfactual": true
+    },
+    {
+      "case": "canonical-code-and-message",
+      "harbor_context_recognized": true,
+      "litellm_context_text_recognized": true,
+      "original_SDK_response": false,
+      "counterfactual": true
+    },
+    {
+      "case": "unrelated-invalid-tool",
+      "harbor_context_recognized": false,
+      "litellm_context_text_recognized": false,
+      "original_SDK_response": false,
+      "counterfactual": false
+    },
+    {
+      "case": "unrelated-output-validation",
+      "harbor_context_recognized": false,
+      "litellm_context_text_recognized": false,
+      "original_SDK_response": false,
+      "counterfactual": false
+    }
+  ],
+  "predicate_source": {
+    "harbor": {
+      "file_sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+      "exact_function_AST_sha256": "7e6e5ab2437d7f192da9f38003f032315a57c0871f03f2fd56eac8da0554c76a"
+    },
+    "litellm": {
+      "file_sha256": "cb3b8591f8af0c9ce562e54f1eabbc1992d4ce6f9a0aa559d5c89f4161e72347",
+      "exact_function_AST_sha256": "1e40051d2c383024fbe0193c6820aa625f64d574bc93a5f93fad08d21e9eda12"
+    }
+  },
+  "whole_client_integration_or_recovery_replayed": false,
+  "live_harness_patched": false,
+  "semantic_loop_cause_proven": false,
+  "kernel_MTP_or_KV_cause_proven": false,
+  "timestamp_policy": "Native offset-free timestamps retained; elapsed time uses their common clock, not inferred UTC.",
+  "raw_timestamps": {
+    "started_at": "2026-11-07T02:54:02.315821Z",
+    "finished_at": "2026-11-07T04:57:33.346521Z"
+  },
+  "source_sha256": {
+    "partial-read-receipt.json": "b5262ca1f859ee1f6f246dd997132b8b84b06876233201ff08e0b0d44ee9400f",
+    "original/break-filter-js-from-html__Du9m76Z/result.json": "8a5d8089d544a77e6676d61e9c50fbedb4d0132c35a1489abdf2b080d5b72202",
+    "original/break-filter-js-from-html__Du9m76Z/agent/trajectory.json": "c32690cc2627e5e3d546febd5380c327793cf00e2604e2e8b63b5dac1f207ce8"
+  },
+  "GPU_work": false,
+  "new_task": false,
+  "future_grant": false
+}

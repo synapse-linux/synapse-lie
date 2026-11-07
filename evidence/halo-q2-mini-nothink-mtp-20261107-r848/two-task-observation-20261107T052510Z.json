@@ -1,0 +1,81 @@
+{
+  "observed_at": "2026-11-07T05:25:10.890846+00:00",
+  "label": "halo-q2-mini-nothink-mtp-20261107-r848",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "state": "ADMITTED",
+  "session_state": "RUNNER-03",
+  "keeper_live": {
+    "pid": 725898,
+    "state": "S",
+    "parent": 1,
+    "group": 725898,
+    "start_ticks": 142118029
+  },
+  "server_live": {
+    "pid": 725903,
+    "state": "S",
+    "parent": 725902,
+    "group": 725902,
+    "start_ticks": 142118048
+  },
+  "active_commands": [
+    {
+      "name": "runner-03",
+      "live_identity": {
+        "pid": 862318,
+        "state": "S",
+        "parent": 725902,
+        "group": 725902,
+        "start_ticks": 143017529
+      },
+      "started_at": "2026-11-07T05:23:25.469341+00:00"
+    }
+  ],
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "rewards": {},
+      "exception": {
+        "exception_type": "BadRequestError",
+        "exception_message": "litellm.BadRequestError: OpenAIException - context_budget_exceeded"
+      },
+      "original_wall_seconds": 7411.0307,
+      "phase_rates": {
+        "prefill": 756.584928437587,
+        "decode": 51.877409169222624
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 92847,
+        "mtp_accepted_tokens": 91647
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "original_wall_seconds": 1545.588259,
+      "phase_rates": {
+        "prefill": 857.0092875256115,
+        "decode": 43.934457121214635
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 5338,
+        "mtp_accepted_tokens": 4176
+      },
+      "reasoning_tokens": 0
+    }
+  ],
+  "release": null,
+  "MTP": true,
+  "source_path": "status-20261107T052510960668Z.json",
+  "source_sha256": "6cc6a8ad8314a429473961f7cab3b8553f704bde8bcd10569ce08cae435e4dfe",
+  "read_only": true,
+  "new_GPU_work": false,
+  "restarted": false,
+  "full_suite_complete": false
+}

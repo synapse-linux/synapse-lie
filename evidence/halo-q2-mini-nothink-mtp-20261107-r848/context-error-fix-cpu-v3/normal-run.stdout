@@ -1,0 +1,16 @@
+{"case":0,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"context_length_exceeded","message":"Context length exceeded: request exceeds the available context size (context_budget_exceeded)."}}}
+{"case":1,"status":400,"body":{"error":{"type":"invalid_request_error","param":"messages","code":"context_length_exceeded","message":"Context length exceeded: request exceeds the available context size (context_budget_exceeded)."}}}
+{"case":2,"status":400,"body":{"error":{"type":"invalid_request_error","param":"tool_choice","code":"invalid_request","message":"invalid_tool_choice"}}}
+{"case":3,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_tool_output","message":"output does not match the tool schema"}}}
+{"case":4,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_request","message":"context_budget_exceeded_extra"}}}
+{"case":5,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_request","message":"prefix context_budget_exceeded"}}}
+{"case":6,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_request","message":"context_budget_exceeded; close: synthetic_vision_close_failure"}}}
+{"case":7,"status":503,"body":{"error":{"type":"server_error","param":null,"code":"inference_failed","message":"context_budget_exceeded"}}}
+{"case":8,"status":503,"body":{"error":{"type":"server_error","param":null,"code":"inference_failed","message":"context_budget_exceeded; close: synthetic_vision_close_failure"}}}
+{"case":9,"status":503,"body":{"error":{"type":"server_error","param":null,"code":"invalid_request","message":"context_budget_exceeded"}}}
+{"case":10,"status":429,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_request","message":"context_budget_exceeded"}}}
+{"case":11,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"other_error","message":"context_budget_exceeded"}}}
+{"case":12,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"","message":"context_budget_exceeded"}}}
+{"case":13,"status":400,"body":{"error":{"type":"invalid_request_error","param":null,"code":"invalid_request","message":"Bad Request"}}}
+{"case":14,"status":503,"body":{"error":{"type":"server_error","param":null,"code":"inference_failed","message":"Service Unavailable"}}}
+{"case":15,"status":400,"body":{"error":{"type":"invalid_request_error","param":"messages[0]","code":"invalid_request","message":"quoted \"message\"\nwith newline"}}}

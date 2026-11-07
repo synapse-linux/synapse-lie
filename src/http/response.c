@@ -153,6 +153,15 @@ char *lie_http_response_format(int code, const char *type, const char *body,
 char *lie_http_error_body(int code, const char *key, const char *message,
                           const char *parameter) {
     if (!message) message = lie_http_status_reason(code);
+    /* Keep the core's diagnostic stable, but expose the context error that
+     * OpenAI-compatible clients use to enter their context recovery path.
+     * Never reclassify backend/retirement failures or unrelated bad requests. */
+    if (code == 400 && key && !strcmp(key, "invalid_request") &&
+        !strcmp(message, "context_budget_exceeded")) {
+      key = "context_length_exceeded";
+      message = "Context length exceeded: request exceeds the available context "
+                "size (context_budget_exceeded).";
+    }
     json_object *j=json_object_new_object(), *e=json_object_new_object();
     json_object_object_add(e,"type",json_object_new_string(code>=500?"server_error":"invalid_request_error"));
     json_object_object_add(e,"param",parameter?json_object_new_string(parameter):NULL);

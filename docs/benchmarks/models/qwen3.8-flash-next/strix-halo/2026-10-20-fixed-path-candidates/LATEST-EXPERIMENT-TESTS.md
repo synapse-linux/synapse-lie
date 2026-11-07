@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 first original task: context exception; local HTTP fix checked
+
+Two of19tasks are terminal: first original reward{}, BadRequestError after7411.0307s;
+second fix-ocaml-gc PASS/reward1 after1545.588259s;task3 is active.
+Full first-task native trajectory retains230identical consecutive
+message/tool turns. The actual SDK context error is generic and bypasses the
+installed client's context recovery. The local C17 serializer now exposes the
+recognized context code/message;16normal/sanitized actual serializations and
+unchanged saved client predicates pass. No harness patch or live server change,
+full recovery/quality claim, new benchmark or kernel promotion.
+[Native result, evidence and remaining verification](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R852 weight hints: selected-CU control wiring and reader pass
 
 Seven reversible client edits preserve the original operand/oracle/graph/timing
@@ -18,8 +30,8 @@ sentinels pass. Original LLVM/frontend failures are retained. Full HIP build,
 GPU arrays, graph/image custody and timing remain open; no model/default gain.
 [Exact scope and remaining checklist](Q8-WEIGHT-HINT-PREPARATION-R851.md).
 The owner-requested [original Mini R848](MINI-NOTHINK-MTP-R848.md) remains the
-sole live .157 scope, no-thinking and embedded MTP verified, no final task
-verdict yet. Its saved build and original harness remain unchanged.
+sole live .157 scope, no-thinking and embedded MTP verified. Its saved build
+and original harness remain unchanged; the partial task result is above.
 
 ## 2026-11-07 — R838 actual indexer arrays/graphs/images pass;256K component positive
 

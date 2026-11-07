@@ -39673,3 +39673,27 @@ fixture/oracle/numerical input,normal default,Mini configuration or GPU scope
 changes. Mini same keeper/server/runner01 verified live04:06:13UTC,0terminal
 tasks;formal reasoning0,MTPactive. HC actual build remains next after closure.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md`.
+
+## 2026-11-07 — R848 first task context error; local HTTP compatibility fix
+
+Hash-verified original first trial closes with BadRequestError/context_budget_exceeded,
+reward{},7411.0307s,287agent turns and230identical consecutive message/tool
+turns. Original wrapper exit0 is not task success. Phase PP756.585/MTP-TG51.877
+are application counters,not fixed-prompt benchmarks;phase failures0 and
+reasoning0. At05:20:54UTC the same keeper/server runs task2,fix-ocaml-gc;
+one of19terminal,18pending,release absent. No restart or harness modification.
+
+Native SDK traceback and read-only actual Harbor/LiteLLM sources prove the
+generic HTTP error misses their context predicates,despite original summarization
+enabled. Local C17 response projection maps only that exact400invalid reason to
+context_length_exceeded and recognizable text;internal budget/reason,backend/
+vision-close failures,kernels,sampling,KV/MTP are preserved. Actual16normal and
+16ASan/UBSan/LSan1 serializations/framing pass;their output passes the unchanged
+saved client predicate ASTs. Peak80.875C<98C. The two local test mistakes and
+sanitizer stack retain source/exits/bytes. CMake/CTest and full socket context
+fixtures remain unrun locally(tool absent);full SDK recovery/task success is
+not proven. The live saved server has no fix;later server qualification remains.
+At05:25:10UTC task2fix-ocaml-gc is PASS/reward1,no exception,1545.588259s;
+runner03starts05:23:25UTC under the same keeper/server.2/19terminal,1PASS,
+1exception,17pending;no restart/release,new GPU scope or default change.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

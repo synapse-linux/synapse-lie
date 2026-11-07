@@ -18613,3 +18613,20 @@ deadline and full task order remain unchanged. No speculative next predecessor
 or parallel GPU build;HC preparation retains next-work priority after actual
 strong closure/release/external verification.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md`.
+
+## 2026-11-07 — R848 first native result and local HTTP-only correction
+
+At05:20:54UTC same keeper725898/start142118029 and server725903/start142118048
+remain live;task2runner825583/start142862501 owns fix-ocaml-gc. First task ends
+with context-budget BadRequestError after7411.0307s,reward{},one of19terminal.
+Bounded read-only original task/trajectory/client-source collection and CPU
+reconciliation introduce no model request,remote write,build or new admission.
+Actual SDK error misses the original clients' context predicates. Local C17
+HTTP projection corrects that exact error;actual normal/sanitizer16-case checks
+and saved predicate replays pass. Full CTest/socket/SDK recovery and later
+qualified server deployment remain pending. Local test failures/source bytes
+and real exits are retained. The live R848 server,harness,limits,sampling and
+task sequence remain unchanged;monitor continues through existing keeper
+retirement/release/external checks. No overlapping GPU scope or future grant.
+Later05:25:10UTC observation:task2fix-ocaml-gc PASS/reward1,runner03active
+from05:23:25UTC(PID862318/start143017529);same keeper/server,no release.

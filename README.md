@@ -39,7 +39,9 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 # Synapse LIE
 
 [Current original Mini: no thinking and embedded MTP, R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
-is running on .157; final task verdicts remain pending. The private
+is running on .157: two tasks finished, one PASS and one context-budget exception;
+task3 is active. A local HTTP error-classification fix passes CPU/sanitizer checks;
+it is not deployed into the frozen run. The private
 [Q8 weight-hint preparation R851](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md)
 passes local transport/entry/sanitizer and load-sentinel checks only. Full HIP,
 GPU numerics and performance remain unqualified; Mini's saved build is unchanged.

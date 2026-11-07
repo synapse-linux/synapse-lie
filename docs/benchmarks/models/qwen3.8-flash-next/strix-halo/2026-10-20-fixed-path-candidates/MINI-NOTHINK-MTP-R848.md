@@ -3,6 +3,12 @@
 
 ## Running, 2026-11-07
 
+Latest verified status, **05:25:10 UTC**: two of19 tasks are terminal;
+`break-filter-js-from-html` ends with `BadRequestError`, reward `{}`.
+`fix-ocaml-gc` is PASS, reward1.0, and task3 is active under the original
+keeper/server, with no release yet.
+The original suite continues; this is a partial result.
+
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
 occurred at **02:53:30 UTC** on `.157`; keeper725898/start142118029 owns the
 bounded scope. Both GPU-masked server preflights and original Mini doctor exit0.
@@ -71,3 +77,77 @@ They retain the native-file hashes, timestamp, count and latest tool/terminal
 observation. No root cause is assigned to MTP, cache or model from this live
 snapshot. Harness, sampling, server, deadline and task sequence remain frozen;
 the original keeper and completion monitor continue on this same admitted run.
+
+## First native task result and context protocol finding
+
+The first original trial lasts **7411.0307 seconds (2h03m31s)** and ends with
+`litellm.BadRequestError: OpenAIException - context_budget_exceeded`.
+Its reward is `{}`, with no verifier score. The wrapper command exits0;
+that command exit is not a task pass. The full native trajectory has287agent
+turns and230consecutive identical message/complete-tool-call turns, steps59
+through288, after removing only generated `tool_call_id` values. All230turns
+have matching recorded tool observations. This proves cross-response repetition,
+not its cause or the correctness of the repeated tool commands.
+
+| First-task application counter | Observed |
+| --- | ---: |
+| Prefill phase | 756.585 tok/s |
+| Decode phase, embedded MTP active | 51.877 tok/s |
+| MTP drafted / accepted | 92847 / 91647 |
+| Reasoning tokens | 0 |
+| Failed prefill / decode phase calls | 0 / 0 |
+
+These are aggregate application-phase measurements with cache reuse and varying
+requests, not fixed-prompt canonical throughput benchmarks. Recorded core phases
+sum to2548.953826seconds; the remaining4862.076874seconds are unassigned by
+these counters. They do not establish GPU idle time or a harness defect.
+
+The original SDK traceback records HTTP400 with `error.code=invalid_request`
+and `error.message=context_budget_exceeded`. Read-only copies of the actual
+installed Harbor0.20.0/LiteLLM1.103.2 sources show that neither context-error
+predicate recognizes that response. Harbor's context recovery is enabled in
+the original trial (`enable_summarize=true`), but its recovery branch requires
+a recognized context-length exception. The generic error bypasses that branch.
+The response is a LIE compatibility defect; it does not explain why the agent
+repeated230turns before reaching the limit. No kernel, KV or MTP cause is proven.
+
+The local C17 HTTP projection now maps only the exact400/`invalid_request`/
+`context_budget_exceeded` combination to `context_length_exceeded`, with a
+recognizable message retaining the internal diagnostic. Core admission budgets,
+model execution, sampling, cache and finish reasons stay unchanged. Backend
+and vision-close failures are not reclassified. Sixteen actual C serializations
+and HTTP framing checks pass normally and with ASan/UBSan/LSan1; their produced
+JSON also passes the unchanged saved Harbor/LiteLLM predicate bodies. This is
+not a full SDK recovery replay or a new task-quality result. CMake/CTest are
+unavailable locally; the registered CTest and extended synthetic Chat/Responses
+context tests have not run. Local peak80.875C is below98C.
+
+Two earlier local test errors are retained: an invalid assumption that the
+byte-counted wire buffer was NUL-terminated, and an unsupported null error key.
+Their original source/log/exit bytes and diagnostic sanitizer stack are saved;
+the final checks respect the existing transport contract. No production
+termination or unrelated error-handling change is introduced.
+
+Evidence under the R848 directory: `first-task-terminal-20261107T050330299741Z/`
+contains the hash-verified native artifacts and `first-task-reconciliation.json`;
+`context-protocol-reference/` retains read-only client sources;
+`context-error-fix-cpu-v3/review.json` and `context-error-fix-thermal-v3/`
+retain actual local checks; `context-error-fix-failed-attempts-bytes.json`
+preserves the failed local attempts. The first trial result hash is
+`8a5d8089d544a77e6676d61e9c50fbedb4d0132c35a1489abdf2b080d5b72202`;
+trajectory hash `c32690cc2627e5e3d546febd5380c327793cf00e2604e2e8b63b5dac1f207ce8`.
+
+The live R848 server, original Harbor and frozen task sequence remain unchanged.
+The HTTP source fix requires a later qualified server build; it is not present
+in this run. The completion monitor still owns observation/collection after
+the existing keeper releases this scope.
+
+## Second original task PASS, 05:25:10 UTC observation
+
+`fix-ocaml-gc` passes with reward1.0 and no exception after1545.588259seconds
+(25m45.59s). Per-task application PP/TG are857.009/43.934tok/s, with5338MTP
+drafts,4176accepted and zero reasoning tokens. These retain the same varying
+request/cache/MTP measurement scope as the first task, not a canonical speed
+comparison. The third original runner862318/start143017529 starts05:23:25UTC;
+keeper/server identities are unchanged. **2/19terminal,1PASS,1exception,17pending**.
+Evidence: `two-task-observation-20261107T052510Z.json`; no restart or new GPU scope.

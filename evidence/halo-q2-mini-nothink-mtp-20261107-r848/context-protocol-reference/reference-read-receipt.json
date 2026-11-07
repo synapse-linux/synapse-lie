@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-11-07T05:06:32.177137+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "original_pinned_Harbor_files_unchanged": true,
+  "versions": {
+    "harbor": "0.20.0",
+    "litellm": "1.103.2",
+    "openai": "2.54.0"
+  },
+  "files": [
+    {
+      "path": "harbor/agents/terminus_2/terminus_2.py",
+      "bytes": 81558,
+      "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f"
+    },
+    {
+      "path": "harbor/llms/lite_llm.py",
+      "bytes": 30318,
+      "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8"
+    },
+    {
+      "path": "harbor/llms/chat.py",
+      "bytes": 5588,
+      "sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1"
+    },
+    {
+      "path": "harbor/llms/base.py",
+      "bytes": 2417,
+      "sha256": "7a6b03a835d8f62f770291a94bc6269291675e60a38c74c0b8a764c692a522a9"
+    },
+    {
+      "path": "litellm/exceptions.py",
+      "bytes": 47348,
+      "sha256": "59454b2758416e778add6abdb56014c421b3caf5391c45f19cc4191093eb1a76"
+    },
+    {
+      "path": "litellm/litellm_core_utils/exception_mapping_utils.py",
+      "bytes": 117617,
+      "sha256": "cb3b8591f8af0c9ce562e54f1eabbc1992d4ce6f9a0aa559d5c89f4161e72347"
+    }
+  ],
+  "read_only": true,
+  "client_imported": false,
+  "harness_patched": false,
+  "new_GPU_work": false,
+  "source_sha256": "a4c43f112777dc80bbc44a09184bfe3933d3f42a4b541268fdb6a04ebd805781"
+}
