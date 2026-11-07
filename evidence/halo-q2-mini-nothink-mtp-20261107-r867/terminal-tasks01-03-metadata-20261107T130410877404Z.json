@@ -1,0 +1,51 @@
+{
+  "actual_exit_code": 0,
+  "reader_source": "import datetime,hashlib,json\nfrom pathlib import Path\nr=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r867')\nraw=(r/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\ns=json.loads((r/'q2/session.json').read_bytes());rows=[]\nfor index,job in enumerate(p['evaluation']['jobs'][:3]):\n c=next(x for x in s['commands']if x['name']=='runner-'+str(index+1).zfill(2));assert 'actual_exit_code'in c\n paths=list((r/'q2/benchmark/jobs'/job['job_name']).glob('*__*/result.json'));assert len(paths)==1\n raw=paths[0].read_bytes();v=json.loads(raw);assert v.get('finished_at')and v['task_name']in(job['task'],'terminal-bench/'+job['task'])\n e=v.get('exception_info');reward=(v.get('verifier_result')or{}).get('rewards')or{}\n a,z=map(datetime.datetime.fromisoformat,(v['started_at'],v['finished_at']))\n rows.append(dict(task=job['task'],passed=reward.get('reward')==1 and e is None,reward=reward.get('reward'),exception_type=e.get('exception_type')if e else None,task_wall_seconds=(z-a).total_seconds(),started_at=v['started_at'],finished_at=v['finished_at'],actual_runner_exit_code=c['actual_exit_code'],original_receipt_sha256=hashlib.sha256(raw).hexdigest()))\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256=hashlib.sha256((r/'plan.json').read_bytes()).hexdigest(),completed_projected_tasks=len(rows),passed_projected_tasks=sum(x['passed']for x in rows),tasks=rows,read_only=True,new_model_request=False,raw_interaction_transferred=False)))\n",
+  "reader_source_sha256": "5e5e2c6a67ac3f542486461116fb52befeb7becde64ed002a40de984fc714a0c",
+  "stdout": "{\"observed_at\": \"2026-11-07T13:04:10.865242+00:00\", \"plan_sha256\": \"5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3\", \"completed_projected_tasks\": 3, \"passed_projected_tasks\": 2, \"tasks\": [{\"task\": \"break-filter-js-from-html\", \"passed\": false, \"reward\": null, \"exception_type\": \"BadRequestError\", \"task_wall_seconds\": 3770.375963, \"started_at\": \"2026-11-07T11:30:02.697693Z\", \"finished_at\": \"2026-11-07T12:32:53.073656Z\", \"actual_runner_exit_code\": 0, \"original_receipt_sha256\": \"a843f89ea58c91d915ae7f8acd1c9c4e8426ad93835338847d2b8c6ea9e61f61\"}, {\"task\": \"fix-ocaml-gc\", \"passed\": true, \"reward\": 1.0, \"exception_type\": null, \"task_wall_seconds\": 1389.715931, \"started_at\": \"2026-11-07T12:32:58.156120Z\", \"finished_at\": \"2026-11-07T12:56:07.872051Z\", \"actual_runner_exit_code\": 0, \"original_receipt_sha256\": \"c43a955ab9e868096bef1cd8152cd19661ff9d0f924c7a31568015ecc34b8955\"}, {\"task\": \"pypi-server\", \"passed\": true, \"reward\": 1.0, \"exception_type\": null, \"task_wall_seconds\": 241.666558, \"started_at\": \"2026-11-07T12:56:13.340002Z\", \"finished_at\": \"2026-11-07T13:00:15.006560Z\", \"actual_runner_exit_code\": 0, \"original_receipt_sha256\": \"07e14b4cdf75df837448aeea3fff127b1e46da6d03ce3fc8ea1afab2a0d4c02c\"}], \"read_only\": true, \"new_model_request\": false, \"raw_interaction_transferred\": false}\n",
+  "stderr": "",
+  "observed": {
+    "observed_at": "2026-11-07T13:04:10.865242+00:00",
+    "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+    "completed_projected_tasks": 3,
+    "passed_projected_tasks": 2,
+    "tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "reward": null,
+        "exception_type": "BadRequestError",
+        "task_wall_seconds": 3770.375963,
+        "started_at": "2026-11-07T11:30:02.697693Z",
+        "finished_at": "2026-11-07T12:32:53.073656Z",
+        "actual_runner_exit_code": 0,
+        "original_receipt_sha256": "a843f89ea58c91d915ae7f8acd1c9c4e8426ad93835338847d2b8c6ea9e61f61"
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "task_wall_seconds": 1389.715931,
+        "started_at": "2026-11-07T12:32:58.156120Z",
+        "finished_at": "2026-11-07T12:56:07.872051Z",
+        "actual_runner_exit_code": 0,
+        "original_receipt_sha256": "c43a955ab9e868096bef1cd8152cd19661ff9d0f924c7a31568015ecc34b8955"
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "task_wall_seconds": 241.666558,
+        "started_at": "2026-11-07T12:56:13.340002Z",
+        "finished_at": "2026-11-07T13:00:15.006560Z",
+        "actual_runner_exit_code": 0,
+        "original_receipt_sha256": "07e14b4cdf75df837448aeea3fff127b1e46da6d03ce3fc8ea1afab2a0d4c02c"
+      }
+    ],
+    "read_only": true,
+    "new_model_request": false,
+    "raw_interaction_transferred": false
+  }
+}

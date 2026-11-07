@@ -45,8 +45,8 @@ selected. Build/export/checker failures and actual successful compilation/CTests
 are preserved separately. No new model PP/TG or numerical-default change.
 
 [Current original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
-runs with no thinking and embedded MTP on .157. At12:39:39UTC, one of19tasks
-is terminal with `BadRequestError` and no reward; the second task is live.
+runs with no thinking and embedded MTP on .157. At13:03:27UTC, three of19tasks
+are terminal: two PASS and one `BadRequestError`/no reward;the fourth is live.
 The original suite, server and post-release observer remain unchanged.
 
 [Previous completed original Mini R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)

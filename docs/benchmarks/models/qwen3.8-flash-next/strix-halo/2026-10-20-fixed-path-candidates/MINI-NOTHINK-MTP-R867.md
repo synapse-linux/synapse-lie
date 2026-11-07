@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 12:39:39 UTC: **running, 1/19 terminal results, 0 PASS**.
-The second original task, `fix-ocaml-gc`, started at 12:32:54 UTC and its
-original runner, keeper and server identities are verified live. The first
+Status at 2026-11-07 13:03:27 UTC: **running, 3/19 terminal results, 2 PASS**.
+The fourth original task, `nginx-request-logging`, started at 13:00:16 UTC and
+its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
 This is a fresh execution; R848 results and failures remain preserved.
@@ -154,3 +154,19 @@ and source stay intact;the Q8 build still follows actual complete Mini release.
 Evidence: `terminal-task01-counter-deltas-20261107T125317555519Z.json`,
 `terminal-task01-native-metadata-20261107T125522141951Z.json`,and
 `message-count-diagnostic/{check.c,run.py,result.json,custody.json}`.
+
+## First three native verdicts, 13:04:10 UTC
+
+| Original task | Native outcome | Task wall time |
+| --- | --- | --- |
+| break-filter-js-from-html | BadRequestError, no reward | 62m50.376s |
+| fix-ocaml-gc | PASS, reward1, no exception | 23m09.716s |
+| pypi-server | PASS, reward1, no exception | 4m01.667s |
+
+All three original CLI commands exit0;only the latter two task receipts pass.
+These are actual native task wall times,not API-only time or canonical PP/TG.
+Sixteen tasks remain unresolved,including the live fourth runner. Same original
+keeper/server,source,timeout and sampling;no retry or suite restart. Q8controller
+remains alive in local wait and has made no remote call.
+Evidence: `terminal-tasks01-03-metadata-20261107T130410877404Z.json` and
+`metadata-live-state-20261107T130327813367Z.json`.

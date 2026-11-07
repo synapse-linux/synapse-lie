@@ -1,0 +1,37 @@
+{
+  "actual_exit_code": 0,
+  "reader_source": "import datetime,hashlib,json\nfrom pathlib import Path\nr=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r867')\nraw=(r/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\ndef live(pid,start):\n try:f=Path('/proc',str(pid),'stat').read_text().rsplit(') ',1)[1].split()\n except(FileNotFoundError,ProcessLookupError):return False\n return f[0]not in('Z','X')and int(f[19])==start\nfor retry in range(3):\n try:s=json.loads((r/'q2/session.json').read_bytes());break\n except json.JSONDecodeError:\n  if retry==2:raise\n  import time;time.sleep(.1)\na=json.loads((r/'admission.json').read_bytes());server=s.get('server')or{};active=[]\nfor row in s['commands']:\n if row['name'].startswith('runner-')and 'actual_exit_code'not in row:\n  i=row['identity'];active.append(dict(name=row['name'],pid=i['pid'],start_ticks=i['start_ticks'],live=live(i['pid'],i['start_ticks']),started_at=row['started_at']))\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256=hashlib.sha256(raw).hexdigest(),\n keeper=dict(pid=a['supervisor_pid'],start_ticks=a['supervisor_start_ticks'],live=live(a['supervisor_pid'],a['supervisor_start_ticks'])),\n server=dict(pid=server.get('pid'),start_ticks=server.get('start_ticks'),live=bool(server and live(server['pid'],server['start_ticks']))),\n active_commands=active,completed_tasks=len(s.get('task_results',[])),passed_tasks=sum(bool(t.get('passed'))for t in s.get('task_results',[])),\n release_present=(r/'release.json').exists(),read_only=True,new_GPU_work=False,new_model_request=False,raw_interaction_transferred=False)))\n",
+  "reader_source_sha256": "c314c489d4c51bee3d2aff18eb608f4c3c73eedf4d0b9de672348d615a72f074",
+  "stdout": "{\"observed_at\": \"2026-11-07T13:03:27.807476+00:00\", \"plan_sha256\": \"5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3\", \"keeper\": {\"pid\": 1102428, \"start_ticks\": 145214081, \"live\": true}, \"server\": {\"pid\": 1102433, \"start_ticks\": 145214101, \"live\": true}, \"active_commands\": [{\"name\": \"runner-04\", \"pid\": 1191886, \"start_ticks\": 145758682, \"live\": true, \"started_at\": \"2026-11-07T13:00:16.998541+00:00\"}], \"completed_tasks\": 3, \"passed_tasks\": 2, \"release_present\": false, \"read_only\": true, \"new_GPU_work\": false, \"new_model_request\": false, \"raw_interaction_transferred\": false}\n",
+  "stderr": "",
+  "observed": {
+    "observed_at": "2026-11-07T13:03:27.807476+00:00",
+    "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+    "keeper": {
+      "pid": 1102428,
+      "start_ticks": 145214081,
+      "live": true
+    },
+    "server": {
+      "pid": 1102433,
+      "start_ticks": 145214101,
+      "live": true
+    },
+    "active_commands": [
+      {
+        "name": "runner-04",
+        "pid": 1191886,
+        "start_ticks": 145758682,
+        "live": true,
+        "started_at": "2026-11-07T13:00:16.998541+00:00"
+      }
+    ],
+    "completed_tasks": 3,
+    "passed_tasks": 2,
+    "release_present": false,
+    "read_only": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "raw_interaction_transferred": false
+  }
+}

@@ -40122,3 +40122,10 @@ Pinned Harbor history updates support the1025-message rejection hypothesis,
 but the actual failed request/code is not captured. Raising a limit alone does
 not repair417prior parsing errors/318repetitions. Product/Mini/harness/Q8pins
 unchanged;later LIE-side diagnosis remains separate from Q8performance admission.
+
+
+At13:03:27UTC same R867keeper/server are live with runner04PID1191886/start145758682.
+Three native receipts are terminal: firstBadRequestError/no reward62m50.376s,
+fix-ocaml-gcPASS23m09.716s,pypi-serverPASS4m01.667s. TwoPASS/oneexception,
+sixteen pending. Original task wall times are not canonical PP/TG. Q8controller
+session84325 is live in local wait;no remote Q8stage/build/benchmark has begun.
