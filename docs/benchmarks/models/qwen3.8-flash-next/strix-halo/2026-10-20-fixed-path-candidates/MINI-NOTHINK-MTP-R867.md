@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 14:02:41 UTC: **running, 12/19 terminal results, 8 PASS,
-three verifier FAILs and one exception**.
-The thirteenth original task, `llm-inference-batching-scheduler`, started at
-14:00:30 UTC and
+Status at 2026-11-07 14:24:34 UTC: **running, 14/19 terminal results, 8 PASS,
+five verifier FAILs and one exception**.
+The fifteenth original task, `build-cython-ext`, started at
+14:22:21 UTC and
 its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
@@ -31,6 +31,21 @@ and`133c051d1f008c24981fddcd0995e3a0a58859958d25f880dc5bd6cd58afed2b`.
 Evidence:`terminal-verifier-metadata-reader.py` and
 `terminal-verifiers-metadata-20261107T141333493575Z.json` under the R867evidence
 directory. Only hashes,counts and public test node names are exported.
+
+The original scheduler-task receipt now reports reward0, no exception and
+1080.429467 seconds (18m00.429s) of native task wall time. Original runner14
+PID1277334/start146228569, keeper and server are live in the14:21:02UTC
+observer snapshot. Six original tasks remain unresolved. This is neither a
+retry nor final collection or canonical PP/TG evidence.
+Evidence:`interim-task13-projection.json`, bound to the unchanged observer's
+saved status SHA256. The Q8 controller still awaits complete Mini retirement.
+
+At14:24:34UTC, `configure-git-webserver` is also terminal: reward0, no exception,
+221.190424 seconds (3m41.190s) native task wall time. Original runner15
+PID1283683/start146251179 is live under the unchanged keeper/server. Five tasks
+remain unresolved. Evidence:`interim-tasks13-14-projection.json`. The eight
+passes and six non-passes are partial outcomes, not a final suite score or a
+causal comparison with the previous free-generation run.
 
 | Setting | Frozen value |
 | --- | --- |

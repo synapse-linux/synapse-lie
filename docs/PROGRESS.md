@@ -40223,3 +40223,29 @@ change. Exact receipt/stdout hashes and reader custody are retained in
 `evidence/halo-q2-mini-nothink-mtp-20261107-r867/terminal-verifiers-metadata-20261107T141333493575Z.json`.
 Mini task13 and both original local monitors were independently verified live;
 the Q8 controller still has no remote call and awaits complete collection.
+
+## 2026-11-07 — R868 post-build route binding prepared; Mini13/19
+
+Added a network-free intake for the actual future symmetric model link. It
+binds the sealed complete inventory, successful driver/review, strong/release
+and external scans to 10C17/2host-only-HIP units, all31unskipped CTests, the
+numerical-leaf wrapper, preserved HTTP object, exact40images and new captured
+client/identity. It reads the actual inventory count rather than assuming870.
+Eighteen negative controls pass, including the real saved R863 outer-owner
+receipt. The positive is modeled CPU data only; unbuilt R868 is rejected
+without network access or a binding output. Final child exit0, peakCPU50C.
+The initial passing check and exact earlier source remain preserved.
+Actual new link, model route and canonical PP/TG still await Mini release.
+
+At14:21:02UTC original Mini has13terminal/8PASS/4verifierFAILs/1exception.
+The scheduler task is reward0/no exception after1080.429467s native wall time.
+Original runner14PID1277334/start146228569 is live under the same keeper/server;
+six tasks remain unresolved. Source-bound task13 projection only, no retry,
+harness change or final inventory claim. R868 controller and original observer
+are untouched; no additional numerical variant or model window is created.
+
+At14:24:34UTC task14configure-git-webserver is reward0/no exception after
+221.190424s;14terminal/8PASS/5verifierFAILs/1exception. Original runner15
+PID1283683/start146251179 is live;five tasks remain. Both checkpoints are
+retained as metadata-only projections. Q8 controller check-only mode verifies
+all552 frozen inputs, exit0, peakCPU49.75C, zero remote calls or controller start.

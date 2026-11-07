@@ -317,3 +317,33 @@ new variant or performance/default claim is created. The original Mini R867
 and its existing observer/controller remain unchanged.
 Evidence: `r868-q8-weight-hint-symmetric-build/route-method/`,including
 `reference-intake.json`,its source and complete local thermal result.
+
+## R868 post-build binding prepared while Mini continues
+
+`route-method/bind-build.py` now validates the actual future R868 collection
+before producing a reusable route binding. It requires the sealed inventory,
+matching strong/release receipts, successful driver and independent review,
+two clean retirement scans, unchanged model metadata and the release registry
+event. Inventory size is read from the actual receipt; the obsolete fixed870
+count is not reused. All collected files must belong to that sealed inventory.
+
+The build proof must contain 10C17/2host-only-HIP units, 31 actual unskipped
+CTest cases, the numerical-leaf wrapper in every client, the qualified HTTP
+object, all39 original images plus the exact hint, and successful masked
+metadata commands. The output binds the newly produced captured-client hash
+and identity. It does not create a run ID, perform remote access or grant GPU
+admission; fresh live checks and actual model-route proof remain necessary.
+
+CPU controls reject18 invalid cases, including the actual saved R863 outer-
+owner receipt, missing hint image, outer wrapping, lost HTTP fix, failed
+metadata command and skipped/duplicate CTests. The positive receipt is explicitly
+modeled CPU data, not an actual R868 build. Current unbuilt R868 is rejected
+before any network call or binding output. Final checks exit0, peakCPU50C.
+The initial passing check and its exact source are preserved separately before
+adding the full-inventory and strong-future-grant checks.
+The existing controller's check-only mode revalidates all552 frozen input pins,
+exits0 at peakCPU49.75C, and makes no remote call or new controller start.
+
+Evidence:`route-method/{bind-build.py,check-build-binding.py,build-binding-method-checks.json}`
+and both thermal records under R868. Actual R868 link, runtime route and model
+performance remain unverified; Mini remains the sole live model scope.
