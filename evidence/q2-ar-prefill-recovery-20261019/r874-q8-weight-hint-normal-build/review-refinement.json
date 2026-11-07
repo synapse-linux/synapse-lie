@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "remote_access": false,
+  "source_preparation_not_GPU_plan": true,
+  "original_records_preserved": [
+    "workspace-export.json",
+    "validation-fixture.json",
+    "normal-method-checks.json",
+    "masked-build-method-checks.json"
+  ],
+  "changed_sidecar": "build-review.py",
+  "old_review_sha256": "012b83162785ea2a405412c34f6a6ba18574b1ab7fc0075db4f12e9d998b5593",
+  "new_review_sha256": "540c403eb9a30d5b8f4867d4a97a5b9a7ccbbeeba7cdb4133842fd7d41049f63",
+  "package_bytes_unchanged": true,
+  "source_manifest_unchanged": true,
+  "future_grant": false
+}

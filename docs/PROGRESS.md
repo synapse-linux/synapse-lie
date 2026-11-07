@@ -40528,3 +40528,17 @@ receipt, not inferred from ambient Ninja. Its feature/optimization flags stay
 unchanged; current canonical numerical ID and R790 headers are required.
 No remote stage/build/model/GPU request or future grant. R871 remains sole
 admitted scope. Full next-build checklist:Q8-WEIGHT-HINT-BUILD-INTAKE-R873.md.
+
+## 2026-11-07 — R874 coherent normal hint build locally packaged
+
+No remote action.7183inputs/72227724bytes,106retained linker inputs and141SDK
+pins prepared. Public CMake hint/C17 objects, canonical source composition,
+unchanged MTP/HTTP, real capability object/key,38CTest, shared bench/server/
+captured archives/images and independent raw member/function/metadata/descriptor
+review are required. Only captured frontend --wrap=main is retained; numerical
+leaf wrappers are forbidden. Actual package replay,29recipe and48transport
+refusals pass;18lifecycle functions stay exact. Compiler/CTest/HIP/model/GPU
+execution is NOT claimed. Package34247e3c/manifestc239bb23 retained unchanged
+through sidecar review refinement,with initial records preserved. R871 Mini
+remains sole admitted scope. New freeze/stage follows actual Mini retirement
+and fresh live gates; no future grant. Checklist:Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md.
