@@ -1,0 +1,1 @@
+{"passed": true, "actual_commands": 6, "CPU_checker_processes": 3, "private_C17_ABI_compiled": true, "prior_R878_source_pins_match": true, "complete_HIP_operator_compiled": false, "sentinel_compiled": false, "numerical_GPU_qualified": false, "performance_measured": false, "normal_default_changed": false, "CTest_executed": false}

@@ -7,6 +7,11 @@ There is **no full HIP-operator build, GPU qualification, timing or default
 change**. R871 Mini remains the sole active model scope. The queued R874 normal
 Q8 delivery retains priority after its verified retirement and collection.
 
+[R879](SSM-WEIGHT-STREAM-QUALIFIER-R879.md) subsequently binds the complete
+qualification source, unlinked native-policy control and full WGP intake.
+Its CPU checks pass; the actual full HIP/GPU and performance gates below remain
+open. No earlier source, qualification record or measured result is rewritten.
+
 ## Attribution and hypothesis
 
 The closed R842 control, analyzed by [R844](CURRENT-FIXED-STAGES-AND-HC-REUSE-R844.md),

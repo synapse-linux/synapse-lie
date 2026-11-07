@@ -1,0 +1,200 @@
+{
+  "passed": true,
+  "actual_commands": 6,
+  "CPU_checker_processes": 3,
+  "private_C17_ABI_compiled": true,
+  "prior_R878_source_pins_match": true,
+  "complete_HIP_operator_compiled": false,
+  "sentinel_compiled": false,
+  "numerical_GPU_qualified": false,
+  "performance_measured": false,
+  "normal_default_changed": false,
+  "CTest_executed": false,
+  "source_sha256": {
+    "tools/qualification/ssm-weight-stream-probe.h": "c1150339b4b22dac582f7f9b736f177883bcc2669113f6b81c6da7e0d261939c",
+    "tools/qualification/ssm-weight-stream-qualification-compose.py": "c91a3723a6e1b1fdae041201d0998d7d3c0ba8186156ef39fe6ffc85d29be86e",
+    "tools/qualification/test-ssm-weight-stream-qualification.py": "ad6caa0c02d81cc93ccd46427614f7c601ad3df790f504a94536898ff03faf0a",
+    "tools/qualification/ssm-weight-stream-audit.py": "cc0dfb1e2c6b584a50392d650e11fbbf7f58245f61cd17d8b337be565bb5815b",
+    "tools/qualification/ssm-weight-stream-sentinel-compose.py": "88a9c8360f65dcefcea3f6efefe3175371d3f7d35e58d5eb171aa0614a81dd39",
+    "tools/qualification/test-ssm-weight-stream-audit.py": "e6b31898a53ea397c70c1d0ee9d7fb370ee80ac91cf57ce14a13b5744f0a19ac",
+    "tools/qualification/ssm_weight_stream_component/CMakeLists.txt": "2f48af356e5a557fb5b837480d881f07cdac11983f103d54cf09bb06b241dca6",
+    "tools/qualification/ssm_weight_stream_build/CMakeLists.txt": "6c4b35f6b9184a7f87dd8a400f9687e7efe8e0e71385efdfdb4e2827f45b620d",
+    "tools/qualification/ssm-cu-mode-qualification-compose.py": "0d2bafbe951af0fcb565790994ad7e7a478b232e747c30debb9ca7f4b8e13854",
+    "tools/qualification/ssm-epilogue-vector-audit.py": "8747eca7187da782193e4d57a74dc23475a3c43cb6e119c02077e8598c471a11",
+    "tools/qualification/ssm-wave16-gpu.cpp": "4508c9fb9e7d0ddedefede5e9a15c804dd3e18b926ffe52e0c5e0eef6e9d46fb",
+    "tools/qualification/review-ssm-wave16.py": "d163eb2e0b6ce0217c185d87e4c7fede78d668f765c4999903d46bc5a2697a43",
+    "tools/qualification/review-ssm-register-b.py": "26d023c7f61048699cc49fe92c4347aadf52a4536e67e2621a37484d93bd169f",
+    "tools/qualification/review-ssm-grid4-fixed.py": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5",
+    "tools/qualification/test-ssm-reviewer-dispatch.py": "f1d4bf01a470d28cf28466da771c21b927ca38efee73930a8740bb0f7c3f1255",
+    "tools/qualification/test-ssm-cu-mode-qualification.py": "d68f2262c53c3e21d4f0465209b05adc490af81340c087c34a7eca646e7887fe",
+    "tools/qualification/test-ssm-epilogue-vector-audit.py": "300757f0692167228166823c62e6f60237effec008bfe396eede8a12d2660c9a",
+    "evidence/q2-ar-prefill-recovery-20261019/r879-ssm-weight-stream-qualification/run-cpu.py": "5f3da1f58868007707f706c70a7516f4543e35649076bd824be8c4d73fdb3acf"
+  },
+  "qualifier_composition": {
+    "passed": true,
+    "schema": "synapse-lie.ssm-weight-stream-component.v1",
+    "source_coordinate_edits_reversible": true,
+    "reverse_projection_exact": true,
+    "numerical_values_or_event_scope_changed": false,
+    "unchanged_oracle_AST": [
+      "header_check",
+      "required_store_check",
+      "chunk_check",
+      "pair_check",
+      "witness_check",
+      "timing_check",
+      "conditioning_check",
+      "compact_spans",
+      "compact_edges"
+    ],
+    "parent": {
+      "passed": true,
+      "source_sha256": {
+        "ssm-wave16-gpu.cpp": "4508c9fb9e7d0ddedefede5e9a15c804dd3e18b926ffe52e0c5e0eef6e9d46fb",
+        "review-ssm-wave16.py": "d163eb2e0b6ce0217c185d87e4c7fede78d668f765c4999903d46bc5a2697a43",
+        "review-ssm-register-b.py": "26d023c7f61048699cc49fe92c4347aadf52a4536e67e2621a37484d93bd169f",
+        "review-ssm-grid4-fixed.py": "9b81cbb721dbdb95f6d1966f6b1745131c5445fdcf33e41332fa9ec951a351d5"
+      },
+      "generated_sha256": {
+        "review-ssm-wave16.py": "3186ec343bec943ddd45fed88221dd62046b78b931bebcb28db78ac505178350",
+        "review-ssm-register-b.py": "e9aed08ac5e9e82cb7ee4d58409cfefc56fe86f218d5dec77a0be7f95e3c77e0",
+        "ssm-cu-mode-gpu.cpp": "a17e5a10a1c61b05281ed91a62b47b076812b719f4b1f434934a1f2361bccd70",
+        "review-ssm-cu-mode.py": "75552d906428cc658e6de4a99ef93539b1339d2369693bfd88753120989077b1"
+      },
+      "unchanged_oracle_AST": [
+        "header_check",
+        "required_store_check",
+        "chunk_check",
+        "pair_check",
+        "witness_check",
+        "timing_check",
+        "conditioning_check",
+        "compact_spans",
+        "compact_edges"
+      ],
+      "reverse_projection_exact": true,
+      "native_entry": "lie_hip_qwen_f16_ssm",
+      "candidate_entry": "lie_qualify_ssm_cu_mode",
+      "distinct_projection_and_boundary_symbols_required": true,
+      "distinct_complete_loaded_images_required": true,
+      "numerical_values_or_event_scope_changed": false,
+      "HIP_compiled": false,
+      "GPU_tested": false,
+      "performance_measured": false
+    },
+    "candidate_entry": "lie_qualify_ssm_weight_stream",
+    "unchanged_native_tail_controls_not_candidate_qualification": true,
+    "distinct_complete_loaded_images_required": true,
+    "GPU_tested": false,
+    "performance_measured": false,
+    "normal_default_changed": false,
+    "generated_sha256": {
+      "review-ssm-wave16.py": "ddea37ebb897d1bdecd5f21471b493769c25d72f5b7aaf9b2636b94928f7d1d1",
+      "review-ssm-register-b.py": "e4032c152b9c4f901f9988d72641164d4ca07c502eadaec7109370766cf224eb",
+      "ssm-weight-stream-gpu.cpp": "4c54206861722b9f7bc9c110d0187f251eaa07b0678fc9947c013e8442a87cdc",
+      "review-ssm-weight-stream.py": "fbaae2c8ce8e46e933eb2a09807aa1eda734c7bd0c3e22a91f289a0279f97bcc"
+    }
+  },
+  "sentinel_composition": {
+    "schema": "synapse-lie.ssm-weight-stream-unlinked-sentinel.v1",
+    "only_difference_from_candidate": "original native cache policy aux0",
+    "candidate_source": {
+      "schema": "synapse-lie.ssm-weight-stream-source.v1",
+      "source_axis": "original Q8 weight raw-buffer cache policy: aux0 to aux2",
+      "native_body_sha256": "42f80424b6e5a522bd6a8d9bb8f466f669c4ef2d0a606f7a2ddd77708a11478f",
+      "selected_geometry": {
+        "BM": 256,
+        "BN": 128,
+        "BK": 2,
+        "WM": 8,
+        "WN": 1,
+        "threads": 256
+      },
+      "reached_shape": {
+        "features": 16384,
+        "K": 2560,
+        "tokens": 2048,
+        "channels": 10240,
+        "taps": 4
+      },
+      "cache_policy": {
+        "native": 0,
+        "candidate": 2,
+        "changed_bit": "SLC",
+        "GLC": 0,
+        "DLC": 0
+      },
+      "reversible_weight_load_edits": 3,
+      "numerical_values_or_order_changed": false,
+      "resource_or_address_or_load_width_changed": false,
+      "WMMA_or_barriers_or_geometry_changed": false,
+      "original_two_launch_entry_preserved": true,
+      "native_input_and_convolution_staging_preserved": true,
+      "quantization_or_persistent_mirror_changed": false,
+      "normal_default_changed": false,
+      "HIP_compiled": false,
+      "launch_verified": false,
+      "GPU_tested": false,
+      "performance_measured": false,
+      "inherited_source_isolation": {
+        "passed": true,
+        "numerical_source_values_or_order_changed": false,
+        "body_proof": {
+          "canonical_sha256": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+          "reversible_coordinate_edits": 1,
+          "reverse_projection_exact": true,
+          "numerical_values_or_order_changed": false,
+          "no_guard_removed": true,
+          "no_persistent_numerical_copy": true,
+          "grid": [
+            16,
+            64,
+            1
+          ],
+          "rows": 2048
+        },
+        "complete_two_launch_entry_preserved": true,
+        "original_C17_owner_and_borrowed_arguments_preserved": true,
+        "mode_scope": "Complete SSM projection and convolution-boundary kernels only",
+        "native_exports_recompiled": false,
+        "normal_default_changed": false,
+        "HIP_compiled": false,
+        "GPU_tested": false,
+        "performance_measured": false,
+        "source_sha256": {
+          "owner": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+          "body": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+          "declaration": "487a579f18c50b8eb41963533637871185f63fe05464c71846a2527d7b3350f6",
+          "entry": "9828b9a9f577a97c6f20510ffab380bf6d2c531d67974207d7cb74a9b9b09a74",
+          "test": "26e107ba900d7817c79f259d077c8f5048758fa62da5092966c68f44423e79d3"
+        },
+        "generated_sha256": {
+          "ssm-cu-mode-preamble.inc": "2a577f5f309814b8a0cf4e09f733a18e05b8a5eaebfd29b3af0f73c6ea841b9c",
+          "ssm-cu-mode-body.inc": "42f80424b6e5a522bd6a8d9bb8f466f669c4ef2d0a606f7a2ddd77708a11478f",
+          "ssm-cu-mode-kernel.inc": "e748d6053505c9c1fd0bd5f4ea2ca2eaf1c4507c0014b9d5e5fb0893c34fb477",
+          "ssm-cu-mode-entry.inc": "ef97bd3650c88effe29df04910ed350cd859c437f244df1d9e3f40b48463b473",
+          "test-entry.cpp": "428919654df6f1d813571a4cfdec3f367bb59e85dccd27c3f2d1b129ac86d532"
+        }
+      },
+      "generated_sha256": {
+        "ssm-weight-stream-preamble.inc": "8024b1da6d6c5a644ff4e1eb86646017e8dac4e5fe4c7c5aaa55886ef539676f",
+        "ssm-weight-stream-body.inc": "cb6aa4a5e0db585912d23c65203c4f5026821c77df60816b7700f2710f864bc6",
+        "ssm-weight-stream-kernel.inc": "ffc8a5ba30ada267c1717a9155a405cda612708d121a53ef8a430ae3e40d42a7",
+        "ssm-weight-stream-entry.inc": "4b0ee51f9d7fd377bb95f6d4fe73c1732c38f6f4457ff7acaf23a6f24a0c212c",
+        "test-entry.cpp": "3ad68284118b71ebc1888113eb31047a9e013b0bf3806a3a6816c153f5609f13"
+      }
+    },
+    "reverse_projection_exact": true,
+    "native_arithmetic_or_entry_changed": false,
+    "linked_into_fixture": false,
+    "HIP_compiled": false,
+    "GPU_tested": false,
+    "generated_sha256": {
+      "ssm-weight-stream-preamble.inc": "8024b1da6d6c5a644ff4e1eb86646017e8dac4e5fe4c7c5aaa55886ef539676f",
+      "ssm-weight-stream-body.inc": "31512beb25889519c3205061401a7358b13572e71e9ed92dc06df06ef72661e6",
+      "ssm-weight-stream-kernel.inc": "ffc8a5ba30ada267c1717a9155a405cda612708d121a53ef8a430ae3e40d42a7",
+      "ssm-weight-stream-entry.inc": "4b0ee51f9d7fd377bb95f6d4fe73c1732c38f6f4457ff7acaf23a6f24a0c212c",
+      "test-entry.cpp": "3ad68284118b71ebc1888113eb31047a9e013b0bf3806a3a6816c153f5609f13"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "name": "qualification-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-weight-stream-qualification.py"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "WGP-sentinel-policy-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-weight-stream-audit.py"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "original-numerical-oracle-controls",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-ssm-reviewer-dispatch.py"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "sentinel-source",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-sentinel-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r879-ssm-weight-stream-qualification/verified/sentinel"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "complete-qualifier-source",
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/ssm-weight-stream-qualification-compose.py",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r879-ssm-weight-stream-qualification/verified/qualifier"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  },
+  {
+    "name": "C17-private-ABI",
+    "argv": [
+      "clang",
+      "-std=c17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification",
+      "-fsyntax-only",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r879-ssm-weight-stream-qualification/verified/private-ABI.c"
+    ],
+    "actual_exit_code": 0,
+    "expected_exit_code": 0
+  }
+]

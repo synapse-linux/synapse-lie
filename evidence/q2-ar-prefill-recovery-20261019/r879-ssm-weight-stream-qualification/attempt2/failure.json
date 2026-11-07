@@ -1,0 +1,9 @@
+{
+  "actual_checker_exit_code": 1,
+  "actual_driver_exit_code": 1,
+  "actual_thermal_wrapper_exit_code": 1,
+  "failure": "second retained metadata assertion requires numerical_values_or_event_scope_changed; source wrapper omitted that field",
+  "source_sha256": "41d007e0c268aabe0a52807b7122792893c8b329e49f96c6fd3ad9606f285cf0",
+  "numerical_oracle_changed": false,
+  "GPU_used": false
+}

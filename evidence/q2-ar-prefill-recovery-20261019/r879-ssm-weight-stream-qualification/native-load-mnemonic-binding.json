@@ -1,0 +1,16 @@
+{
+  "schema": "synapse-lie.retained-native-SSM-load-spellings.v1",
+  "source_scope": "Closed R812 actual native static audit; no new module or GPU execution",
+  "native_function_sha256": "5191cbe2afcc10f95829ec25097ccce70c860e225bd383abab7033f5ffee8176",
+  "buffer_load_packets": {
+    "buffer_load_u16": 4,
+    "buffer_load_b128": 8
+  },
+  "native_flags_absent": true,
+  "all_function_bytes_previously_checked": true,
+  "input_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/lie-ssm-epilogue-vector-build-20261106-r812/independent-numerical-images/ISA-audit.json": "93ec6f0c0364295ac40fa67d795d718fd3d726a8f427daac1c9ba4613dc1e4ad",
+    "evidence/q2-ar-prefill-recovery-20261019/r812-ssm-epilogue-vector-build/lie-ssm-epilogue-vector-build-20261106-r812/independent-numerical-images/native-projection-ISA.txt": "ac8a8f7c1c777882ce66f0bf32417d23e68aa09926b24c5c7332c17e505bc8c4"
+  },
+  "candidate_instruction_or_numerical_qualification": false
+}

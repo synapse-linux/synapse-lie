@@ -3881,3 +3881,8 @@ CPU binding/sanitizer and helper-only gfx1151 compiler checks pass; complete
 HIP/GPU numerical qualification and timing remain pending. The original Mini
 and queued normal Q8 delivery are unchanged. See
 [the source and remaining gates](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-PREPARATION-R878.md).
+
+R879 connects that candidate to the original complete SSM verifier and an
+unlinked native-policy control. The22CPU checker tests pass; full HIP build,
+GPU output qualification and timing are pending. No normal default changes.
+[Verifier and acceptance work](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-QUALIFIER-R879.md).

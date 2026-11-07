@@ -40695,3 +40695,28 @@ verified Mini retirement, the existing normal Q8 build remains next; the
 separate SSM full-module/numerical/timing gates remain pending. No concurrent
 GPU scope,normal promotion or future grant. Full record and checklist:
 SSM-WEIGHT-STREAM-PREPARATION-R878.md.
+
+## R879 — complete SSM cache-policy verifier, unlinked control and WGP intake
+
+New private source coordinates reuse the complete numerical/graph/timing
+verifier; nine numerical/timing oracle functions stay AST-identical. A separate
+aux0 extraction sentinel retains every candidate operation except the cache
+policy and is never linked. The full WGP validator/descriptor checks are reused
+unchanged, with native/sentinel exact machine bytes and unchanged boundary
+required. Every actual candidate buffer load must have SLC only, with identical
+load counts/widths and no hidden flags. CMake fixture linking requires a pinned
+full-intake receipt matching object and all four symbols. Recipes are unexecuted.
+
+Verified CPU method/wrapper0:6actual commands,3checker processes/22tests,
+including original numerical poison/nonfinite/FP64 controls and438descriptor
+bit refusals. C17private entry ABI compiles. First two field-contract failures1
+are retained without changing the original assertions or oracles. Earlier
+successful sources stay separate from current verified inputs a2e7b025.
+No complete HIP build,GPU/module qualification,timing or normal selection.
+
+At22:21:55UTC R871 keeper/server/task10 remain verified live:9complete/7PASS,
+2FAIL. Both local observers live;34R874source/two package pins remain exact,
+no normal-build plan. Original Mini then queued normal Q8 delivery retain their
+order; new SSM files stay outside the immutable capsule. No overlapping stage,
+job,reservation or future grant. Full details:SSM-WEIGHT-STREAM-QUALIFIER-R879.md;
+evidence/q2-ar-prefill-recovery-20261019/r879-ssm-weight-stream-qualification/.
