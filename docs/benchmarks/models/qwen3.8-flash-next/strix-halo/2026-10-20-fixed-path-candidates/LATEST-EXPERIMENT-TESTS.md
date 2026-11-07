@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 live extract-elf repeats; original JSON warning observed
+
+At08:30:19UTC live runner16 has54consecutive identical agent turns out of75.
+The same filesystem search returns to the prompt without new output; all54
+turns have nonempty observations. Native output records tolerated extra text
+before JSON, while the command is parsed/executed. No task verdict, native
+tool-ID, cache, kernel, MTP or sampling cause is inferred. No live patch/retry,
+new inference or GPU scope. Bounded snapshot and compact source/hash receipt
+retained. [Exact live scope and evidence](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R848 three more PASS; Cython task/API times separated
 
 Scheduler, git webserver and Cython pass in1060.362298/262.357497/2026.813321s.

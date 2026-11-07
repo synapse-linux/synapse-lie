@@ -18718,3 +18718,14 @@ at08:18:30UTC with runner16PID1049765/start144035737,from08:13:07UTC.15/19termin
 11PASS,2reward0,2context exceptions;four pending,no release. The existing completion
 monitor remains live;HC/Q8 qualification stays after strong closure/release and
 external verification.
+
+## 2026-11-07 — R848 bounded live extract-elf content read only
+
+Existing plan/boot and runner16PID1049765/start144035737 are verified before
+reading its original trajectory. Snapshot08:30:19UTC records54exact repeated
+turns and a tolerated extra-text-before-JSON warning with command output present.
+No original command is executed by the diagnostic;no task/harness/server patch,
+new model/GPU request,remote build,admission,waiter,reservation or future grant.
+The task is still active/unscored. R848 remains sole .157 scope under the same
+keeper/server;the original completion monitor remains responsible for actual
+release and collection before HC/Q8 qualification.

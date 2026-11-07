@@ -39817,3 +39817,21 @@ PASS projections and timing receipts retained. Same keeper/server run task16
 extract-elf,PID1049765/start144035737 from08:13:07UTC,verified08:18:30UTC.
 15/19terminal,11PASS,2reward0,2context exceptions;four pending,no release. HC/Q8
 actual qualification remains after complete Mini closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R848 live extract-elf repetition and original content warning
+
+At08:30:19UTC runner16PID1049765/start144035737 is verified live,75agent turns,
+54exact consecutive message/full-command repeats. All54single-command turns
+have nonempty observations; the latest has an exact call-ID link. Repeated
+filesystem search returns to its prompt without output. Native warning reports
+extra text before JSON;Harbor tolerates it and executes the parsed command.
+This is a live anomaly,not a terminal verdict or an independent complete-file
+recount. No native tool-ID/KV/MTP/kernel/template/sampling cause is proven.
+
+Bounded snapshot and compact hash/source/observation receipt retained. Effective
+per-request sampling policy remains uncaptured; the older conditional default
+comparison is not a witness. The HTTP400mapping fix addresses a separate case.
+No harness/server/limits/task patch or retry,new model/GPU request,admission or
+kernel promotion. Mini remains sole scope,15/19terminal and11PASS at the last
+whole-suite observation;HC/Q8 qualification still follows verified release.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

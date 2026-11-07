@@ -3,14 +3,16 @@
 
 ## Running, 2026-11-07
 
-Latest verified suite status, **08:18:30 UTC**: fifteen of19 tasks are terminal.
+Latest verified suite status, **08:28:47 UTC**: fifteen of19 tasks are terminal.
 Eleven tasks are PASS, reward1.0; `headless-terminal` and `sparql-university`
 are FAIL, reward0.0 without an agent exception. Both `break-filter-js-from-html`
 and `mailman` end with `BadRequestError`, reward `{}`. Task16,
 `extract-elf`, is active under the original keeper/server,
 with no release yet. These are partial results from the unchanged original
 suite. The complete mailman trajectory has288consecutive identical turns with
-combined terminal output present; their cause is unproven.
+combined terminal output present. A separate08:30:19UTC live extract-elf
+snapshot has54identical turns and a tolerated extra-text-before-JSON warning.
+The cause of these repetitions is unproven.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
 occurred at **02:53:30 UTC** on `.157`; keeper725898/start142118029 owns the
@@ -398,3 +400,36 @@ collection remains pending. At 08:18:30 UTC runner16 PID1049765/start144035737
 is live from 08:13:07 UTC under the same keeper/server: **15/19 terminal,
 11 PASS, 2 reward0, 2 context exceptions; 4 pending.** No release or new GPU scope;
 HC/Q8 qualification remains after full Mini closure.
+
+## Live extract-elf repetition and tolerated JSON warning
+
+At08:30:19UTC original runner16PID1049765/start144035737 is live. Its native
+trajectory has75agent turns, with54consecutive identical message/complete-command
+turns, steps23through76. All54single-command turns have one nonempty observation;
+the latest observation links to its exact call ID. This is a bounded live
+observation, not a terminal task verdict or an independent final-file recount.
+
+The repeated command searches the container filesystem for references to the
+input/output filenames and verifier-related strings. The recorded terminal
+returns to its shell prompt without search output. It is not merely an
+unchanged poll waiting for an already-running compilation to finish.
+The same observation contains the original warning:
+`Extra text detected before JSON object`. Harbor tolerates that response,
+parses the command and records its execution output. The warning must not be
+reported as absent or as a task exception; its cause remains unproven.
+
+The first repeated turn reports21720prompt tokens; the latest reports a larger
+prompt while the response/command remain identical. Earlier first-task/mailman
+onsets differ. These observations do not establish a common context threshold,
+native tool-ID failure, incorrect KV reuse, MTP error or kernel defect.
+The captured telemetry does not witness effective per-request sampling policy;
+the older conditional default comparison remains insufficient for that claim.
+The HTTP400context classification correction covers a separate response case
+and does not rewrite successful response content to remove this warning.
+
+Evidence: `active-native-detail-20261107T083019422508Z.json` retains the exact
+bounded reader, original last command/message/output and live identity.
+`extract-live-repetition-20261107T083019Z.json` pins its SHA256 and reconciles
+all54observation records. The native task, harness, sampling, server and limits
+remain unchanged. No command is executed by this read-only diagnostic, no new
+GPU request or admission occurs, and task16remains unscored at this observation.
