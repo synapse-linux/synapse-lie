@@ -40155,3 +40155,12 @@ No command/response/prompt/feedback payload is transferred or executed. Actual
 review0,zero model/GPU calls,original benchmark/harness/server/source untouched.
 Output-contract failure is now classified;engine/MTP/cache/sampling cause and
 message-limit live causality remain open. Q8hint remains unselected in Mini.
+
+
+At13:29:50UTC R867original observer reports9terminal/7PASS/1verifierFAIL/1exception.
+New task times:cobolPASS4m50.418s,regexFAIL8m38.484s(no exception),headlessPASS
+4m04.945s. Regex failure cause remains unproven and is distinct from the first
+BadRequestError/parsing-loop diagnosis. Original runner10PID1231107/start145932644
+mailman is live under the same keeper/server;ten tasks remain unresolved.
+Source-bound local interim projection only,zero extra remote/model requests;
+final inventory and Q8link/route/canonical measurement still await Mini closure.

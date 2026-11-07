@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 13:12:55 UTC: **running, 6/19 terminal results, 5 PASS**.
-The seventh original task, `cobol-modernization`, started at 13:11:26 UTC and
+Status at 2026-11-07 13:29:50 UTC: **running, 9/19 terminal results, 7 PASS,
+one verifier FAIL and one exception**.
+The tenth original task, `mailman`, started at 13:29:16 UTC and
 its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
@@ -212,3 +213,20 @@ current Q8hint candidate is not selected in this Mini. No parser permissiveness
 change or automatic output rewrite is introduced.
 
 Evidence: `parser-protocol-review/{source-intake.json,PROVENANCE.md,review-terminal.py,category-replay.json}`.
+
+## Original observer projection through task9, 13:29 UTC
+
+| Original task | Native outcome | Task wall time |
+| --- | --- | --- |
+| cobol-modernization | PASS, reward1, no exception | 4m50.418s |
+| regex-log | Verifier FAIL, reward0, no exception | 8m38.484s |
+| headless-terminal | PASS, reward1, no exception | 4m04.945s |
+
+`regex-log` is a native verifier failure,not the first task's client exception;
+its cause is not established by the outcome projection. No retry or task fix
+is applied. SevenPASS/one verifierFAIL/oneexception are observed through nine
+terminal tasks;ten remain unresolved,including original live runner10. Same
+keeper/server and original task/agent/sampling configuration. The Q8controller
+still waits for complete collection;no new GPU/model/build scope is admitted.
+Evidence: `interim-tasks01-09-projection.json`,bound to the original observer's
+saved status and reader hashes. Full final inventory verification is pending.
