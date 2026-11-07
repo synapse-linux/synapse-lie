@@ -187,3 +187,28 @@ an independently rehashed full inventory or canonical PP/TG evidence. The Q8
 controller remains live and waiting for actual complete collection/release.
 Evidence: `interim-tasks01-06-projection.json`,which binds the original saved
 status and reader hashes;no interaction/command payload is published.
+
+
+## Original parser replay of first-task failures, 13:26:54 UTC
+
+The unchanged installed Harbor0.20.0JSON parser is read/hash-verified against
+its wheel RECORD and inspected before a CPU-only replay of the finished
+trajectory. Apache-2.0license/provenance is retained. The replay sends no model
+request and executes no generated command;only fixed category counts are
+returned. Three synthetic parser checks pass first.
+
+All417native parsing-error turns are reproduced by the original parser:
+416have no recognizable JSON object and one has invalid JSON syntax. None is
+a missing-required-field or command-field-type rejection. Direct standalone
+JSON parsing also rejects all417responses. There are18distinct failed response
+hashes;one recurs355times overall. This is separate from the318consecutive
+identical turns in the earlier full-message/call-tuple count.
+
+The result identifies the violated output contract,not why generation entered
+that behavior. Model state/MTP/cache/sampling/numerical causes remain unproven.
+An increased message limit alone would extend the same malformed-response
+recovery loop. Original Mini, Harbor, sampling and live server remain unchanged;
+current Q8hint candidate is not selected in this Mini. No parser permissiveness
+change or automatic output rewrite is introduced.
+
+Evidence: `parser-protocol-review/{source-intake.json,PROVENANCE.md,review-terminal.py,category-replay.json}`.

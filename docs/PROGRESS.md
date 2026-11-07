@@ -40141,3 +40141,17 @@ projection reuses the existing status;zero additional remote/model calls.
 Full collection/inventory remains pending,as does actual Q8link/31CTest/route/
 canonical performance. Controller4134682/start27916156 is verified live in
 session84325 and local wait;no new Q8admission/reservation/default change.
+
+
+## 2026-11-07 — R867 exact original parser replay classifies all417failures
+
+Unmodified installed Harbor0.20.0parser verifies against wheelRECORD,source
+SHAba7eeaeb;Apache-2.0license/provenance retained. Source inspected before CPU
+replay of the SHA-bound terminal trajectory. Three synthetic parser checks
+then all417native errors reproduce:416no recognizable JSON object,1invalid
+JSONsyntax,0missing-field/type rejection.18distinct failed response hashes;
+one repeats355times overall,distinct from318consecutive identical turns.
+No command/response/prompt/feedback payload is transferred or executed. Actual
+review0,zero model/GPU calls,original benchmark/harness/server/source untouched.
+Output-contract failure is now classified;engine/MTP/cache/sampling cause and
+message-limit live causality remain open. Q8hint remains unselected in Mini.
