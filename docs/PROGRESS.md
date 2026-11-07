@@ -39779,3 +39779,23 @@ At07:08:58UTC same keeper/server run task11sqlite-with-gcov,PID1000553/
 start143631456 from07:05:44UTC.10/19terminal,7PASS,one reward0,two context
 exceptions;nine pending. No release,new GPU scope or kernel promotion;HC
 actual build remains next after full closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R848 SQLite PASS and original SPARQL result mismatch
+
+SQLite passes in 321.186248 s. SPARQL ends after 345.245374 s, reward0, no agent
+exception. Native verifier executes three checks: two pass; the expected-country
+comparison fails. Recorded query applies an EU filter to the aggregated country
+variable, omitting expected US/CH. Six native files hash-verify; local read-only
+review executes no solution/query. Its initial traceback selector failure1/source/
+log is retained; the corrected rendered-line selector review exits0. The complete
+14-turn trajectory has no adjacent exact repeated message/full-call pair;
+semantic-loop absence and any kernel/KV/MTP/sampler cause remain unproven.
+All 581 dependency warnings are preserved, with no harness/dependency/task patch
+or task retry.
+
+Original application phase counters retain cache/MTP scope,not canonical
+performance. Twelve-task partial projection retained;full-suite collection
+pending. Same keeper/server and runner13PID1017977/start143699187 are verified
+live07:21:43UTC,from07:17:02UTC.12/19terminal,8PASS,2reward0,2context exceptions;
+seven pending,no release or new GPU scope. HC/Q8 qualification remains after
+complete closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

@@ -39,9 +39,10 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 # Synapse LIE
 
 [Current original Mini: no thinking and embedded MTP, R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
-is running on .157: ten tasks finished, seven PASS, one verifier FAIL and two
-context-budget exceptions; task11 is active. Mailman's full native trajectory
-confirms288repeated turns with terminal output present; the cause is unproven. A local HTTP
+is running on .157: twelve tasks finished, eight PASS, two verifier FAILs and two
+context-budget exceptions; task13 is active. SPARQL fails its expected-country
+comparison after passing query execution. Mailman's full native trajectory
+confirms 288 repeated turns with terminal output present; the cause is unproven. A local HTTP
 error-classification fix passes CPU/sanitizer checks;
 it is not deployed into the frozen run. The private
 [Q8 weight-hint preparation R851](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md)

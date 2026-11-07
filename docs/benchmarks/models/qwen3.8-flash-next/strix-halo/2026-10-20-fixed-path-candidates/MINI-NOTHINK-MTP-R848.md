@@ -3,13 +3,14 @@
 
 ## Running, 2026-11-07
 
-Latest verified suite status, **07:08:58 UTC**: ten of19 tasks are terminal.
-Seven tasks are PASS, reward1.0; `headless-terminal` is FAIL, reward0.0 without
-an agent exception. Both `break-filter-js-from-html` and `mailman` end with
-`BadRequestError`, reward `{}`. Task11, `sqlite-with-gcov`, is active under the
-original keeper/server, with no release yet. These are partial results from
-the unchanged original suite. The complete mailman trajectory has288consecutive
-identical turns with combined terminal output present; their cause is unproven.
+Latest verified suite status, **07:21:43 UTC**: twelve of19 tasks are terminal.
+Eight tasks are PASS, reward1.0; `headless-terminal` and `sparql-university`
+are FAIL, reward0.0 without an agent exception. Both `break-filter-js-from-html`
+and `mailman` end with `BadRequestError`, reward `{}`. Task13,
+`llm-inference-batching-scheduler`, is active under the original keeper/server,
+with no release yet. These are partial results from the unchanged original
+suite. The complete mailman trajectory has288consecutive identical turns with
+combined terminal output present; their cause is unproven.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
 occurred at **02:53:30 UTC** on `.157`; keeper725898/start142118029 owns the
@@ -300,3 +301,54 @@ The review executes no generated solution, changes no server/harness/task and
 performs no GPU work. Task11runner1000553/start143631456 begins07:05:44UTC;
 original keeper/server are verified live at07:08:58UTC. **10/19terminal:
 7PASS,1reward0,2context exceptions;9pending.** No release or new GPU scope.
+
+## SQLite PASS and SPARQL verifier FAIL
+
+| Original task | Verdict | Native wall time |
+| --- | --- | ---: |
+| sqlite-with-gcov | PASS, reward1, no exception | 321.186248s |
+| sparql-university | FAIL, reward0, no exception | 345.245374s |
+
+SQLite application PP 1006.177/TG 45.380 tok/s records 1812 MTP drafts/1420 accepts
+and zero reasoning tokens. SPARQL application PP 946.909/TG 45.940 tok/s records
+3810 drafts/3097 accepts and zero reasoning tokens. These retain the varying
+request/cache/MTP scope, not canonical fixed-prompt performance.
+
+The original SPARQL verifier executes all three checks: file existence and
+query execution pass; `test_sparql_query_results` fails. Expected country lists
+include `CH, ES, US` for Alex Dimakis and `GR, US` for Giorgos Stamou; actual
+lists are `ES` and `GR`. The other two professor/country pairs match. Reward0
+is preserved; two passing subchecks do not make the task PASS.
+
+The native task asks for all countries where each selected professor works.
+The recorded final `cat /app/solution.sparql` output filters the same aggregated
+`?country` variable to 27 EU codes, excluding US and CH. This explains the specific
+native result mismatch at the submitted-query level. The original container-file
+hash is not captured: the review hashes an explicitly bounded substring of the
+recorded terminal output, without executing or changing the query. No kernel,
+KV, MTP, sampling or template root cause follows from this task-level error.
+
+The complete SPARQL trajectory has 14 agent turns and no consecutive identical
+message/complete-call pair under the existing exact normalization. This does
+not exclude every semantic repetition. The original verifier also reports 581
+dependency deprecation warnings while executing all checks; its failing
+assertion concerns returned countries, with no agent exception. No dependency
+installation or harness/verifier patch is performed.
+
+Six native files hash-verify under `sparql-terminal-20261107T071823934369Z/`.
+`review-sparql-terminal.py` and `sparql-reconciliation.json` retain the review;
+`review-invocation.json` records exit0 and actual output hashes. The first local
+reader matches pytest's displayed format-string source instead of rendered
+error output and exits1. `sparql-review-local-failure-bytes.json` preserves that
+exact source and repeated failure capture; the corrected reader targets rendered
+pytest error lines. Neither reader executes a generated solution or GPU code.
+Native result SHA256:
+`2da50e1fd4de5c57bf742ed20de91e4f00907eb7f234a5e217452be9c64c23a8`;
+CTRF SHA256 `9945ef34b0eebf30bcb1764c624f74a65cf2022d710a116625bbf1d577b1dfde`.
+
+The compact twelve-task projection is retained in
+`suite-after-sparql-20261107T071749Z.json`; full-suite collection remains pending.
+Task 13 runner1017977/start143699187 begins at 07:17:02 UTC and is independently
+verified live at 07:21:43 UTC with the same keeper/server. **12/19 terminal:
+8 PASS, 2 reward0, 2 context exceptions; 7 pending.** No release, restart or new GPU
+scope. HC/Q8 qualification remains after complete Mini retirement and release.

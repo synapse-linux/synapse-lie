@@ -1,0 +1,130 @@
+{
+  "schema": "synapse-lie.original-mini-sparql-review.v1",
+  "artifact_hashes_verified": 6,
+  "original_reward": {
+    "reward": 0.0
+  },
+  "original_exception": null,
+  "original_wall_seconds": 345.245374,
+  "original_runner_exit": 0,
+  "native_verifier_summary": {
+    "tests": 3,
+    "passed": 2,
+    "failed": 1,
+    "skipped": 0,
+    "pending": 0,
+    "other": 0,
+    "start": 1794035802.9872499,
+    "stop": 1794035803.26389
+  },
+  "native_tests": [
+    {
+      "name": "test_outputs.py::test_sparql_file_exists",
+      "status": "passed",
+      "duration": 0.00029803207144141197
+    },
+    {
+      "name": "test_outputs.py::test_sparql_runs_without_error",
+      "status": "passed",
+      "duration": 0.11676150420680642
+    },
+    {
+      "name": "test_outputs.py::test_sparql_query_results",
+      "status": "failed",
+      "duration": 0.0304450539406389
+    }
+  ],
+  "native_result_countries": {
+    "Alex Dimakis": [
+      "ES"
+    ],
+    "Aristotle Tympas": [
+      "GR"
+    ],
+    "Chrysoula Zerva": [
+      "GR",
+      "PT"
+    ],
+    "Giorgos Stamou": [
+      "GR"
+    ]
+  },
+  "native_expected_countries": {
+    "Alex Dimakis": [
+      "CH",
+      "ES",
+      "US"
+    ],
+    "Aristotle Tympas": [
+      "GR"
+    ],
+    "Chrysoula Zerva": [
+      "GR",
+      "PT"
+    ],
+    "Giorgos Stamou": [
+      "GR",
+      "US"
+    ]
+  },
+  "missing_countries": {
+    "Alex Dimakis": [
+      "CH",
+      "US"
+    ],
+    "Giorgos Stamou": [
+      "US"
+    ]
+  },
+  "recorded_cat_step": 14,
+  "recorded_query_text_sha256": "cb76d335214e7e678ab6e99c66822c6446c7810467a3a9fa6a2dd1f46566421b",
+  "recorded_query_span": {
+    "start": 151,
+    "end_exclusive": 1406,
+    "scope": "Native combined observation text; exclude the newline introducing the final shell prompt."
+  },
+  "actual_container_query_file_hash_captured": false,
+  "source_observation": "Recorded query filters the aggregated ?country to EU codes; required and native expected country lists also contain US/CH.",
+  "SPARQL_query_executed_by_review": false,
+  "original_task_or_verifier_changed": false,
+  "recorded_dependency_warning_count": 581,
+  "agent_turns": 14,
+  "longest_exact_consecutive_message_and_full_call_run": 1,
+  "normalization": "Preserve native step boundaries; remove only generated tool_call_id fields.",
+  "semantic_loop_absence_proven": false,
+  "kernel_KV_MTP_or_sampling_root_cause_proven": false,
+  "reasoning_tokens": 0,
+  "MTP": {
+    "mtp_drafted_tokens": 3810,
+    "mtp_accepted_tokens": 3097
+  },
+  "application_phase_counters": {
+    "prefill": {
+      "calls": 19,
+      "tokens": 11628,
+      "duration_ns": 12279951960,
+      "failed_calls": 0,
+      "tokens_per_second": 946.9092418175877
+    },
+    "decode": {
+      "calls": 1426,
+      "tokens": 4519,
+      "duration_ns": 98366672514,
+      "failed_calls": 0,
+      "tokens_per_second": 45.940356469380774
+    }
+  },
+  "canonical_fixed_prompt_throughput": false,
+  "new_GPU_scope": false,
+  "full_suite_complete": false,
+  "inputs": {
+    "sparql-university__Cb3pXbZ/result.json": "2da50e1fd4de5c57bf742ed20de91e4f00907eb7f234a5e217452be9c64c23a8",
+    "sparql-university__Cb3pXbZ/trial.log": "e711166e69c8fef75a02843723648752be487687213c1e9c99544a9da417bb48",
+    "sparql-university__Cb3pXbZ/agent/trajectory.json": "5dec0aad981d6aec57b5d3495c2badf4311dfeea5e13f23cf05ea865f9c107eb",
+    "sparql-university__Cb3pXbZ/verifier/ctrf.json": "9945ef34b0eebf30bcb1764c624f74a65cf2022d710a116625bbf1d577b1dfde",
+    "sparql-university__Cb3pXbZ/verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "sparql-university__Cb3pXbZ/verifier/test-stdout.txt": "0ebf937d905f676527898e12d476e7e0a1ff98e83d196662a686a7efca4274d2"
+  },
+  "partial_receipt_sha256": "dd67d896afcdc182ac644ca5d54fd1a5cd2a438744c05dc094a673e8f8b29700",
+  "reviewer_sha256": "af7b3b3ba99092724398de0def3fa2f9a7227817d827abf418192212bc787a39"
+}

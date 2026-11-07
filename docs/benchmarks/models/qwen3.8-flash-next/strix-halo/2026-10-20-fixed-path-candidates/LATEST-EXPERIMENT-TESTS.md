@@ -1,6 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 SQLite PASS; SPARQL expected-country mismatch
+
+SQLite passes in 321.186248 s. SPARQL ends in 345.245374 s, reward0, no exception:
+file/query execution pass; the expected-country comparison fails. The recorded
+query filters the aggregated country to EU codes, omitting expected US/CH.
+Six original artifacts and a corrected read-only review verify; the original
+local reader failure/source/exit are retained. No exact repeated adjacent turns
+occur in 14 agent turns; this is not a blanket semantic-loop or engine-quality
+verdict. All 581 dependency warnings remain original; no query/harness/server
+patch or retry. At 07:21:43 UTC task13 is live: 12/19 terminal, 8 PASS,
+2 reward0, 2 context exceptions.
+[Native failure,counters,remaining scope](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R848 mailman terminal: second native context exception
 
 Mailman ends after3632.146483s with reward{},BadRequestError/context_budget_exceeded.
