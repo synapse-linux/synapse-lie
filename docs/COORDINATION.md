@@ -18408,3 +18408,23 @@ and release`1f04e927f14059c81c9fd1b2809cb9be9820c387c22984eeeceab22dbb4b69c5`.
 A later private target build/model comparison needs a fresh predecessor-bound
 scope and live gates. Owner-waived leases/ports unchanged;normalR757 stays
 selected. Thirty target CTests are declared,not executed by this local step.
+
+## 2026-11-07 — Frozen R840 shared indexer word model build
+
+Plan`dc6a0c6adc427936c3145d998d3891a28e6e3cf480d2fab73c138443a7a7f04a`,label`lie-indexer-word-model-build-20261107-r840`. Fresh R838 strong/release/all34hashes,external retirement,boot,registry,KFD,model-stat,SDK/retained linker inputs,storage/memory and thermal gates pass and repeat before stage. One selected four-query scorer device compile plus one shared C17 policy and one shared executor;qualified word object and all unrelated archive members reused. Thirty actual CPU CTests,complete executor inverse/retained ABI/scorer machine function+descriptor and three full-client image audits. GPU remains masked;CPU100C,build2700s/review600s/whole3600s. Bounded owned closure/release/two independent external scans;owner-waived leases=[]/ports=[] unchanged. No model forward,payload hash/conversion,install,tuning,cleanup,deployment/default change or future grant. Frozen scope is not admission.
+
+## R840 actual admission and read-only progress
+
+Admitted2026-11-07T00:11:41.572330UTC,supervisor723283/start141147091. Same exact keeper verified live at00:13:13UTC,KFDempty;contract configure/compile exit0 and actual CTest phase pending. GPU visibility remains masked,no model forward. Original bounded keeper owns review,strong closure,release and external verification;no restart or future grant. Local driver session1073,launcher3458997/start23405844.
+
+## R840 masked model build FINE,external retirement verified
+
+Build/30CTest/independent review/driver/collector exit0;7539hashes verify.
+Strong`d74199aeada28f7456955e02520450b0b7e477bebb1122f99d7ebde0fd994758`;release`32db5b2a443173e35b3cf95916a032ffe51f8ced5e18e3630a83465dc471960a`
+at2026-11-07T00:14:02.948883+00:00. Two external owned PID/start/group scans and KFD
+are empty;boot/model-stat/registry links match. CPU peak71.375C<100C.
+All61retained executor ABI symbols and three complete40-image client contracts
+verify;scorer function/descriptor match the selected four-query body. No GPU/
+model forward,owned workload,lease/reservation,restart or future grant remains.
+Owner-waived leases/ports unchanged;next model scope must pin R840 and repeat
+fresh live gates. R757 remains normal;no performance result is implied.

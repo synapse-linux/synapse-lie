@@ -64,9 +64,10 @@ remain retained as negative or inconclusive evidence.
 - [x] Shared C17 policy and private bench/server recipe.
 - [x] Direct two-entry HIP host binding, without qualification interception.
 - [x] Actual normal/sanitized CPU policy, ABI and composed-caller checks.
-- [ ] Actual target CTest execution and full shared-model compile/link.
+- [x] Actual target CTest execution and full shared-model compile/link,R840.
 - [ ] Exact compiled scorer function/ABI/numerical-control audit and complete
-  linked/loaded image identities.
+  linked/loaded image identities. R840 closes compiled/linked checks;actual
+  model loaded-image/dispatch evidence remains pending.
 - [ ] Actual eager model route proof, including native short-context fallback.
 - [ ] Matched original-model warmup/ABBA corpus walk, PP2048/chunk2048/TG128,
   same physical IDs/cache protocol, through256K; retain all samples.

@@ -39483,3 +39483,17 @@ actual HIP/model compile,compiled/loaded-image verification and matched original
 model PP2048/TG128 walk remain pending. No new GPU/model work or normal default
 change. R838 remains the latest released GPU scope,R757 selected,MTP optimization
 paused. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-INTEGRATION-R839.md`.
+
+## 2026-11-07 — R840 actual shared indexer model build qualified
+
+All30target CTests,40contract compile units,one C17policy/one shared executor/
+one HIPscorer compile and independent review pass. All61retained executor ABI
+symbols and unrelated archive members remain exact;the scorer's14980machine
+bytes and descriptor controls match selected four-query arithmetic. Bench,
+server and diagnostic client each contain the complete40-image contract.
+
+All7539hashes and two external retirement scans verify;strong`d74199aeada28f7456955e02520450b0b7e477bebb1122f99d7ebde0fd994758`,
+release`32db5b2a443173e35b3cf95916a032ffe51f8ced5e18e3630a83465dc471960a`at2026-11-07T00:14:02.948883+00:00.
+No GPU/model forward,new PP/TG,normal default change or future grant. R757
+remains selected;next is actual model route/loaded-image diagnostics,then the
+matched PP2048/TG128 curve. Report:`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL-BUILD-R840.md`.

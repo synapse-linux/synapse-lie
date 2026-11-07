@@ -1275,3 +1275,13 @@ interceptor. Scope is exactly the final512 queries ending at256K. Thirty
 target CTests/full HIP+model compile/loaded route/model performance remain
 pending. No new GPU/model test or normal promotion;R838 remains the latest
 actual GPU operator result. See[report](INDEXER-WORD-MODEL-INTEGRATION-R839.md).
+
+## R840 — actual shared model build,not a throughput result
+
+Thirty actual target CTests and independent review pass;the common C17/model
+path links into bench/server/diagnostic clients. The scorer's machine function
+and descriptor controls match selected four-query arithmetic;all61executor ABI
+symbols and each client's complete40-image inventory verify.7539hashes and
+two external retirement scans pass. No model/GPU forward or new PP/TG.
+Actual route diagnostics and matched model curve remain pending;normalR757
+unchanged. See[report](INDEXER-WORD-MODEL-BUILD-R840.md).

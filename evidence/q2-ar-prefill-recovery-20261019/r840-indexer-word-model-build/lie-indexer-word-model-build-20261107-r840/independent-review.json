@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "plan_sha256": "dc6a0c6adc427936c3145d998d3891a28e6e3cf480d2fab73c138443a7a7f04a",
+  "actual_CTests": 30,
+  "actual_contract_compile_units": 40,
+  "actual_main_compile_units": 3,
+  "numerical_GPU_compilations": 1,
+  "qualified_word_object_recompiled": false,
+  "complete_source_inverse_exact": true,
+  "executor_header_and_retained_ABI_exact": true,
+  "scorer_full_machine_function_and_descriptor_exact": true,
+  "untouched_archive_members_and_complete_images_exact": true,
+  "binaries": {
+    "bench": {
+      "sha256": "fffde4065c259a6567ac52efd8a61e56b6004c1d60e58262d394c9327b4147fe",
+      "images": 40
+    },
+    "server": {
+      "sha256": "6efe1e7ec0bfb0a917576e3a82dc5e1c6f11926a50a77bd38af0eafeecf00165",
+      "images": 40
+    },
+    "captured": {
+      "sha256": "2192f706fca1b8b5f86bec4de1008af3454cefb7b26638287d651173298a1c45",
+      "images": 40
+    }
+  },
+  "GPU_used": false,
+  "model_inference": false,
+  "actual_model_launch_verified": false,
+  "model_performance_measured": false,
+  "normal_artifact_promoted": false,
+  "future_grant": false
+}

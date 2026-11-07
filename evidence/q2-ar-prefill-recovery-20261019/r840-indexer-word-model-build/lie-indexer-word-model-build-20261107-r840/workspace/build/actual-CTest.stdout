@@ -1,0 +1,65 @@
+Test project /home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-indexer-word-model-build-20261107-r840/workspace/build/contracts
+      Start  1: indexer-word-model-policy-normal
+ 1/30 Test  #1: indexer-word-model-policy-normal ...................   Passed    0.00 sec
+      Start  2: indexer-word-model-entry-normal
+ 2/30 Test  #2: indexer-word-model-entry-normal ....................   Passed    0.00 sec
+      Start  3: indexer-word-model-private-normal-unset
+ 3/30 Test  #3: indexer-word-model-private-normal-unset ............   Passed    0.00 sec
+      Start  4: indexer-word-model-private-normal-0
+ 4/30 Test  #4: indexer-word-model-private-normal-0 ................   Passed    0.00 sec
+      Start  5: indexer-word-model-private-normal-1
+ 5/30 Test  #5: indexer-word-model-private-normal-1 ................   Passed    0.00 sec
+      Start  6: indexer-word-model-private-normal-invalid
+ 6/30 Test  #6: indexer-word-model-private-normal-invalid ..........   Passed    0.00 sec
+      Start  7: indexer-word-model-normal-normal-unset
+ 7/30 Test  #7: indexer-word-model-normal-normal-unset .............   Passed    0.00 sec
+      Start  8: indexer-word-model-normal-normal-0
+ 8/30 Test  #8: indexer-word-model-normal-normal-0 .................   Passed    0.00 sec
+      Start  9: indexer-word-model-normal-normal-1
+ 9/30 Test  #9: indexer-word-model-normal-normal-1 .................   Passed    0.00 sec
+      Start 10: indexer-word-model-normal-normal-invalid
+10/30 Test #10: indexer-word-model-normal-normal-invalid ...........   Passed    0.00 sec
+      Start 11: indexer-word-model-unqualified-normal-unset
+11/30 Test #11: indexer-word-model-unqualified-normal-unset ........   Passed    0.00 sec
+      Start 12: indexer-word-model-unqualified-normal-0
+12/30 Test #12: indexer-word-model-unqualified-normal-0 ............   Passed    0.00 sec
+      Start 13: indexer-word-model-unqualified-normal-1
+13/30 Test #13: indexer-word-model-unqualified-normal-1 ............   Passed    0.00 sec
+      Start 14: indexer-word-model-unqualified-normal-invalid
+14/30 Test #14: indexer-word-model-unqualified-normal-invalid ......   Passed    0.00 sec
+      Start 15: indexer-word-model-policy-sanitized
+15/30 Test #15: indexer-word-model-policy-sanitized ................   Passed    0.01 sec
+      Start 16: indexer-word-model-entry-sanitized
+16/30 Test #16: indexer-word-model-entry-sanitized .................   Passed    0.01 sec
+      Start 17: indexer-word-model-private-sanitized-unset
+17/30 Test #17: indexer-word-model-private-sanitized-unset .........   Passed    0.01 sec
+      Start 18: indexer-word-model-private-sanitized-0
+18/30 Test #18: indexer-word-model-private-sanitized-0 .............   Passed    0.01 sec
+      Start 19: indexer-word-model-private-sanitized-1
+19/30 Test #19: indexer-word-model-private-sanitized-1 .............   Passed    0.01 sec
+      Start 20: indexer-word-model-private-sanitized-invalid
+20/30 Test #20: indexer-word-model-private-sanitized-invalid .......   Passed    0.01 sec
+      Start 21: indexer-word-model-normal-sanitized-unset
+21/30 Test #21: indexer-word-model-normal-sanitized-unset ..........   Passed    0.01 sec
+      Start 22: indexer-word-model-normal-sanitized-0
+22/30 Test #22: indexer-word-model-normal-sanitized-0 ..............   Passed    0.01 sec
+      Start 23: indexer-word-model-normal-sanitized-1
+23/30 Test #23: indexer-word-model-normal-sanitized-1 ..............   Passed    0.01 sec
+      Start 24: indexer-word-model-normal-sanitized-invalid
+24/30 Test #24: indexer-word-model-normal-sanitized-invalid ........   Passed    0.01 sec
+      Start 25: indexer-word-model-unqualified-sanitized-unset
+25/30 Test #25: indexer-word-model-unqualified-sanitized-unset .....   Passed    0.01 sec
+      Start 26: indexer-word-model-unqualified-sanitized-0
+26/30 Test #26: indexer-word-model-unqualified-sanitized-0 .........   Passed    0.01 sec
+      Start 27: indexer-word-model-unqualified-sanitized-1
+27/30 Test #27: indexer-word-model-unqualified-sanitized-1 .........   Passed    0.01 sec
+      Start 28: indexer-word-model-unqualified-sanitized-invalid
+28/30 Test #28: indexer-word-model-unqualified-sanitized-invalid ...   Passed    0.01 sec
+      Start 29: indexer-word-model-composition
+29/30 Test #29: indexer-word-model-composition .....................   Passed    0.03 sec
+      Start 30: indexer-word-model-provider-recipe
+30/30 Test #30: indexer-word-model-provider-recipe .................   Passed  118.68 sec
+
+100% tests passed out of 30
+
+Total Test time (real) = 118.89 sec
