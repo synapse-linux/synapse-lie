@@ -1,0 +1,87 @@
+{
+  "schema": "lie.original-Mini-interim-task-projection.v1",
+  "observed_at": "2026-11-07T14:50:31.961870+00:00",
+  "source": "evidence/halo-q2-mini-nothink-mtp-20261107-r867/status-20261107T145031983229Z.json",
+  "source_sha256": "4aec4593b3d6fc28a6787c9aece310a589438c297d2252dbfccd5db4963d6681",
+  "source_reader_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+  "keeper_live": {
+    "pid": 1102428,
+    "state": "S",
+    "parent": 1,
+    "group": 1102428,
+    "start_ticks": 145214081
+  },
+  "server_live": {
+    "pid": 1102433,
+    "state": "S",
+    "parent": 1102432,
+    "group": 1102432,
+    "start_ticks": 145214101
+  },
+  "active_commands": [
+    {
+      "name": "runner-16",
+      "live_identity": {
+        "pid": 1296857,
+        "state": "S",
+        "parent": 1102432,
+        "group": 1102432,
+        "start_ticks": 146414948
+      },
+      "started_at": "2026-11-07T14:49:39.654563+00:00"
+    }
+  ],
+  "terminal_tasks": 15,
+  "passes": 9,
+  "verifier_failures": 5,
+  "exceptions": 1,
+  "tasks": [
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "original_wall_seconds": 1080.429467,
+      "exception_type": null,
+      "MTP": {
+        "mtp_drafted_tokens": 22224,
+        "mtp_accepted_tokens": 18549
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "original_wall_seconds": 221.190424,
+      "exception_type": null,
+      "MTP": {
+        "mtp_drafted_tokens": 1836,
+        "mtp_accepted_tokens": 1487
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1632.769395,
+      "exception_type": null,
+      "MTP": {
+        "mtp_drafted_tokens": 7651,
+        "mtp_accepted_tokens": 5902
+      },
+      "reasoning_tokens": 0
+    }
+  ],
+  "new_remote_call": false,
+  "new_model_request": false,
+  "raw_interaction_transferred": false,
+  "final_collection_verified": false
+}

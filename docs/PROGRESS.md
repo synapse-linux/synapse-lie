@@ -40282,3 +40282,15 @@ and token counts only, no raw interaction/log export, model request, retry or
 harness/server modification. Source-bound compact observation:
 `evidence/halo-q2-mini-nothink-mtp-20261107-r867/parser-protocol-review/response-shapes-projection.json`.
 The original Mini and existing post-release Q8 controller remain untouched.
+
+## 2026-11-07 — R867 Cython passes; actual task MTP confirmed
+
+At14:50:31UTC original observer reports15terminal/9PASS/5verifierFAILs/1exception.
+Cython is PASS/reward1/no exception after1632.769395s native wall time. Its
+task diagnostics record7651MTP drafted/5902accepted tokens and zero reasoning;
+actual speculation is witnessed beyond the initial unscored admission probes.
+These counters and task wall time do not establish causal PP/TG or quality gains.
+Original extract-elf runner16PID1296857/start146414948 is live under the same
+keeper/server;four tasks remain unresolved. Metadata-only task13–15 projection
+binds the source status/reader hashes. No new remote/model call,retry,harness
+change or final inventory claim. Q8 waits for complete Mini collection/release.

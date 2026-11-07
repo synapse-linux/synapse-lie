@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 14:24:34 UTC: **running, 14/19 terminal results, 8 PASS,
+Status at 2026-11-07 14:50:31 UTC: **running, 15/19 terminal results, 9 PASS,
 five verifier FAILs and one exception**.
-The fifteenth original task, `build-cython-ext`, started at
-14:22:21 UTC and
+The sixteenth original task, `extract-elf`, started at
+14:49:39 UTC and
 its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
@@ -67,6 +67,19 @@ Only hashes,fixed categories and public test names are exported; no raw log,
 response or command text. The original Mini and its sampling remain unchanged.
 Evidence:`terminal-verifier-tasks13-14-metadata-reader.py` and
 `terminal-verifiers-tasks13-14-metadata-20261107T142814770919Z.json`.
+
+At14:50:31UTC the original Cython task is PASS/reward1/no exception after
+1632.769395 seconds (27m12.769s) native task wall time. Its original task
+diagnostics contain7651MTP drafted tokens,5902accepted tokens and zero
+reasoning tokens. This proves actual speculation during that task, not only
+a configured switch or admission probe. Acceptance counters are not a causal
+throughput or model-quality comparison.
+
+Original runner16PID1296857/start146414948 is live under the same keeper/server;
+four tasks remain unresolved. No retry, task/sampling/timeout/server change or
+final collection claim. Evidence:`interim-tasks13-15-projection.json`, with the
+exact original observer status/reader hashes. Task wall time and heterogeneous
+server diagnostics are separate from canonical PP2048/TG128 measurements.
 
 | Setting | Frozen value |
 | --- | --- |

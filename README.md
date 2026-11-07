@@ -45,9 +45,10 @@ selected. Build/export/checker failures and actual successful compilation/CTests
 are preserved separately. No new model PP/TG or numerical-default change.
 
 [Current original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
-runs with no thinking and embedded MTP on .157. At14:24:34UTC, fourteen of19tasks
-are terminal: eight PASS,five verifierFAILs and one `BadRequestError`/no
-reward;`build-cython-ext` is live.
+runs with no thinking and embedded MTP on .157. At14:50:31UTC, fifteen of19tasks
+are terminal: nine PASS,five verifierFAILs and one `BadRequestError`/no
+reward;`extract-elf` is live. Cython passes in27m12.769s with actual MTP
+7651drafted/5902accepted tokens and zero reasoning tokens.
 The original suite, server and post-release observer remain unchanged.
 Metadata-only verifier inspection identifies Mailman's
 `test_join_announce_leave_flow` and SPARQL's `test_sparql_query_results` as
