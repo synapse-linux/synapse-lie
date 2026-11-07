@@ -15,6 +15,13 @@ set(CMAKE_HIP_STANDARD_REQUIRED ON)
 set(CMAKE_HIP_EXTENSIONS OFF)
 get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+if(NOT IS_ABSOLUTE "${LIE_HCD_REFERENCE_IMAGE}" OR NOT EXISTS "${LIE_HCD_REFERENCE_IMAGE}")
+  message(FATAL_ERROR "Pin the retained actual-model HC image")
+endif()
+file(SHA256 "${LIE_HCD_REFERENCE_IMAGE}" native_actual)
+if(NOT native_actual STREQUAL LIE_HCD_REFERENCE_IMAGE_SHA256)
+  message(FATAL_ERROR "Actual-model HC image SHA256 mismatch")
+endif()
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   "${LIE_ROOT}/kernels/hip/qwen_flash/hc_down_f16_body.inc"
   "${CMAKE_CURRENT_LIST_DIR}/../hc-down-panel-pair-compose.py"
@@ -67,3 +74,9 @@ foreach(mode IN ITEMS normal sanitized)
 endforeach()
 add_test(NAME hc-down-panel-pair-composition COMMAND "${Python3_EXECUTABLE}" -B
   "${CMAKE_CURRENT_LIST_DIR}/../test-hc-down-panel-pair-compose.py")
+add_test(NAME hc-down-panel-pair-audit-controls COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/../test-hc-down-panel-pair-audit.py"
+  --reference "${LIE_HCD_REFERENCE_IMAGE}"
+  --readelf /opt/rocm/llvm/bin/llvm-readelf --objdump /opt/rocm/llvm/bin/llvm-objdump
+  --output "${CMAKE_CURRENT_BINARY_DIR}/audit-controls")
+set_tests_properties(hc-down-panel-pair-audit-controls PROPERTIES TIMEOUT 180)

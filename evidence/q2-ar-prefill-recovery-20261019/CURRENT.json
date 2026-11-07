@@ -6,12 +6,10 @@
   "goal_achieved": false,
   "mtp": "MTP optimization remains paused; embedded MTP is explicitly enabled only for owner-requested original Mini R792 with thinking off.",
   "latest_completed_block": {
-    "record": "evidence/q2-ar-prefill-recovery-20261019/r845-hc-down-panel-pair-preparation/preparation.json",
-    "sha256": "493e048eeb82cce4380dc25a1db421e450cddee1bed44189256371effe9b1ed7",
-    "status": "PRIVATE_IMPLEMENTATION_CPU_QUALIFIED_GPU_PENDING",
+    "record": "evidence/q2-ar-prefill-recovery-20261019/r846-hc-down-panel-pair-build-preparation/preparation.json",
+    "sha256": "f66f140884b29e390c57a9fd443c26fb241782a3557b799f4d785bacff3aedd2",
     "CPU_only": true,
-    "GPU_compiled": false,
-    "performance_measured": false,
+    "actual_HIP_compilation": false,
     "normal_default_changed": false
   },
   "selected": "Normal R757 remains selected. R822 actual Q8 routes,full256K ABBA,all output arrays,collection,exact replay and external retirement pass. NEGATIVE_AR_BOTH_ORDERS_RETAIN_COMPONENT_POSITIVES. Every R806 component positive and full R822 context/order evidence remains retained;no fitted context selector or normal artifact promotion. R785 mixed PP and original failures remain preserved. MTP optimization paused.",
@@ -60,8 +58,8 @@
     "label": "lie-indexer-word-model256k-20261107-r843",
     "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
     "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
-    "observed_at": "2026-11-07T02:02:18.790912+00:00",
-    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "observed_at": "2026-11-07T02:22:18.258079+00:00",
+    "observation_sha256": "e8673ebd0fe7443718f8b50c99c5ca067f3d95ffeaac6df5a361ebda00547138",
     "admission": {
       "at": "2026-11-07T01:18:24.012948+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -75,7 +73,7 @@
     },
     "keeper_live": true,
     "KFD": [
-      "725204"
+      "725399"
     ],
     "case_exits": {
       "0-control-warmup-exit.json": {
@@ -101,6 +99,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 866.9449232730549
+      },
+      "3-candidate-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.9534771689214
       }
     },
     "released": false,
@@ -3308,7 +3314,7 @@
     "counter_persistence_qualified": false,
     "preparation_commit": "be8705b9"
   },
-  "next_action": "Complete and collect the same R843. After its actual strong/release/external retirement, freeze a fresh masked HC panel build and full static/resource audit; no new GPU stage before then.",
+  "next_action": "Finish and collect R843;then freeze fresh predecessor-bound masked HC build, six actual CTests and full native/candidate audit. No intervening GPU stage.",
   "latest_preparation_commit": "0c1ac1934",
   "r185_local_ssm_stage_preparation": {
     "record": "docs/development/validation/qwen-ssm-stage-preparation-2026-10-21.json",
@@ -3768,7 +3774,7 @@
     "model_launch_verified": true,
     "PP_positive_pairs": 8
   },
-  "current_work": "R843 live canonical model ABBA; R845 paired-feature HC private implementation and CPU controls complete",
+  "current_work": "R843 same admitted model ABBA still live;R846 actual-build/audit driver and552member source capsule CPU-verified",
   "r222": {
     "status": "closed_verified",
     "plan_sha256": "a022435a42b1166643fc15cf6cf0913c9ed595fa46ac59eda2682305ea974137",
@@ -7057,7 +7063,7 @@
     "selected_control_objects_retained": true,
     "commit": "3f6abe3a9831ed7ae1c896430d86d605b4cc77c3"
   },
-  "current_goal_turn_classification": "progress: implemented private HC numerical/entry/graph/reader path and executed19CPU controls;R843 verified live",
+  "current_goal_turn_classification": "progress: implemented actual-build/full-machine audit and verified55+99CPU refusals/source capsule",
   "last_completed_block": "R806 actual generic-Q8 CU operator:90numeric/reference pairs,204408FP64rows,594full outputs,21graphs/27changed-input replays,exact loaded native/CU images,168timings,29hashes and independent saved CPU replay/external retirement. Four small positive shape/route cells retained;no global promotion or model PP/TG result.",
   "r339": {
     "status": "failed-post-main-image-binding-retired",
@@ -7115,8 +7121,8 @@
     "label": "lie-indexer-word-model256k-20261107-r843",
     "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
     "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
-    "observed_at": "2026-11-07T02:02:18.790912+00:00",
-    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "observed_at": "2026-11-07T02:22:18.258079+00:00",
+    "observation_sha256": "e8673ebd0fe7443718f8b50c99c5ca067f3d95ffeaac6df5a361ebda00547138",
     "admission": {
       "at": "2026-11-07T01:18:24.012948+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -7130,7 +7136,7 @@
     },
     "keeper_live": true,
     "KFD": [
-      "725204"
+      "725399"
     ],
     "case_exits": {
       "0-control-warmup-exit.json": {
@@ -7156,6 +7162,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 866.9449232730549
+      },
+      "3-candidate-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.9534771689214
       }
     },
     "released": false,
@@ -12337,7 +12351,7 @@
     "stage_files": 14,
     "cases": 8
   },
-  "updated_at": "2026-11-07T02:04:28.871440+00:00",
+  "updated_at": "2026-11-07T02:26:22.793852+00:00",
   "previous_selected_normal_build_R420": {
     "build_root": "build/q2-indexer-query-reuse4-model-r420",
     "binaries": {
@@ -12468,8 +12482,8 @@
     "label": "lie-indexer-word-model256k-20261107-r843",
     "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
     "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
-    "observed_at": "2026-11-07T02:02:18.790912+00:00",
-    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "observed_at": "2026-11-07T02:22:18.258079+00:00",
+    "observation_sha256": "e8673ebd0fe7443718f8b50c99c5ca067f3d95ffeaac6df5a361ebda00547138",
     "admission": {
       "at": "2026-11-07T01:18:24.012948+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -12483,7 +12497,7 @@
     },
     "keeper_live": true,
     "KFD": [
-      "725204"
+      "725399"
     ],
     "case_exits": {
       "0-control-warmup-exit.json": {
@@ -12509,6 +12523,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 866.9449232730549
+      },
+      "3-candidate-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.9534771689214
       }
     },
     "released": false,
@@ -14968,8 +14990,8 @@
     "label": "lie-indexer-word-model256k-20261107-r843",
     "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
     "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
-    "observed_at": "2026-11-07T02:02:18.790912+00:00",
-    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "observed_at": "2026-11-07T02:22:18.258079+00:00",
+    "observation_sha256": "e8673ebd0fe7443718f8b50c99c5ca067f3d95ffeaac6df5a361ebda00547138",
     "admission": {
       "at": "2026-11-07T01:18:24.012948+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -14983,7 +15005,7 @@
     },
     "keeper_live": true,
     "KFD": [
-      "725204"
+      "725399"
     ],
     "case_exits": {
       "0-control-warmup-exit.json": {
@@ -15009,6 +15031,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 866.9449232730549
+      },
+      "3-candidate-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.9534771689214
       }
     },
     "released": false,
@@ -23021,8 +23051,8 @@
     "label": "lie-indexer-word-model256k-20261107-r843",
     "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
     "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
-    "observed_at": "2026-11-07T02:02:18.790912+00:00",
-    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "observed_at": "2026-11-07T02:22:18.258079+00:00",
+    "observation_sha256": "e8673ebd0fe7443718f8b50c99c5ca067f3d95ffeaac6df5a361ebda00547138",
     "admission": {
       "at": "2026-11-07T01:18:24.012948+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -23036,7 +23066,7 @@
     },
     "keeper_live": true,
     "KFD": [
-      "725204"
+      "725399"
     ],
     "case_exits": {
       "0-control-warmup-exit.json": {
@@ -23062,6 +23092,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 866.9449232730549
+      },
+      "3-candidate-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.9534771689214
       }
     },
     "released": false,
@@ -24214,8 +24252,8 @@
     "label": "lie-indexer-word-model256k-20261107-r843",
     "state": "ADMITTED_CANONICAL_UNPROFILED_ABBA_RUNNING",
     "plan_sha256": "a2bf7380cdcde4dd6606dd54d3adb55171e16316b7c59f1d4c0b132109160711",
-    "observed_at": "2026-11-07T02:02:18.790912+00:00",
-    "observation_sha256": "9455113940820023465b13b2244e54fdacc68cac3776547740bded5e3421e046",
+    "observed_at": "2026-11-07T02:22:18.258079+00:00",
+    "observation_sha256": "e8673ebd0fe7443718f8b50c99c5ca067f3d95ffeaac6df5a361ebda00547138",
     "admission": {
       "at": "2026-11-07T01:18:24.012948+00:00",
       "lease_policy": "owner-waived-five-fds",
@@ -24229,7 +24267,7 @@
     },
     "keeper_live": true,
     "KFD": [
-      "725204"
+      "725399"
     ],
     "case_exits": {
       "0-control-warmup-exit.json": {
@@ -24255,6 +24293,14 @@
         "error": null,
         "independent_case_review_exit": 0,
         "elapsed_s": 866.9449232730549
+      },
+      "3-candidate-a-exit.json": {
+        "actual_exit_code": 0,
+        "model_exit_code": 0,
+        "model_timed_out": false,
+        "error": null,
+        "independent_case_review_exit": 0,
+        "elapsed_s": 864.9534771689214
       }
     },
     "released": false,
@@ -27432,12 +27478,10 @@
     }
   },
   "latest_local_qualifier_preparation": {
-    "record": "evidence/q2-ar-prefill-recovery-20261019/r845-hc-down-panel-pair-preparation/preparation.json",
-    "sha256": "493e048eeb82cce4380dc25a1db421e450cddee1bed44189256371effe9b1ed7",
-    "status": "PRIVATE_IMPLEMENTATION_CPU_QUALIFIED_GPU_PENDING",
+    "record": "evidence/q2-ar-prefill-recovery-20261019/r846-hc-down-panel-pair-build-preparation/preparation.json",
+    "sha256": "f66f140884b29e390c57a9fd443c26fb241782a3557b799f4d785bacff3aedd2",
     "CPU_only": true,
-    "GPU_compiled": false,
-    "performance_measured": false,
+    "actual_HIP_compilation": false,
     "normal_default_changed": false
   },
   "completed_R758_first_pair": {
