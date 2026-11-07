@@ -44,10 +44,11 @@ both original-model profiles,55hashes, independent review, saved CPU replay
 and external retirement pass. Matched unprofiled throughput through256K
 remains pending. No default change or model speed claim.
 
-[Canonical Q8 comparison R870](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL256K-R870.md):
-same-binary PP2048/TG128/C1/cache0, two process warmups then ABBA through256K;
-86CPU refusal controls and current predecessor checks pass. Admitted16:15:50UTC,
-both256K warmups exit0, measured ABBA in progress; no result/default promotion yet.
+[Canonical Q8 result R870](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL256K-R870-DECISION.md):
+ordinary AR improves+0.240081%..+0.461049% in all128contexts and both order pairs.
+All768samples,108hashes,saved replay and external retirement pass. Prefill
+guards are mixed and fully retained;no PP gain claimed. Keep the small AR
+benefit for shared normal-delivery integration;the normal default is unchanged.
 
 [HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
 full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator

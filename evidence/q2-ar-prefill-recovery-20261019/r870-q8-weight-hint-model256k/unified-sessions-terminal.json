@@ -1,0 +1,16 @@
+{
+  "schema": "lie.q8-canonical-unified-sessions-terminal.v1",
+  "benchmark_session": {
+    "id": 99986,
+    "actual_exit_code": 0,
+    "receipt": "actual-window-driver-result.json"
+  },
+  "completion_session": {
+    "id": 82799,
+    "actual_exit_code": 0,
+    "receipt": "completion-result.json"
+  },
+  "observed_tool_handles_terminal": true,
+  "restarted": false,
+  "future_grant": false
+}

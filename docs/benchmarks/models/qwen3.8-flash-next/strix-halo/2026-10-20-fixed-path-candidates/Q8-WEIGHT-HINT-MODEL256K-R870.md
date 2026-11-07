@@ -110,3 +110,37 @@ it is not an unimplemented new suggestion. The later SSM vector-epilogue
 [R814](SSM-EPILOGUE-VECTOR-OPERATOR-R814.md) changes sign with pair order,
 so it is not a qualified shape-specific improvement. No unchanged retry or
 additional numerical variant is prepared while R870 remains active.
+
+## Completed canonical comparison
+
+All six original-Q2 walks and independent review exit0. All768 samples
+(256 warmup,512 measured) and all128 context points are retained.
+The shared C17 frontend, PP2048/TG128, original physical input, cache0,
+snapshot/restore timing and duration aggregation follow the frozen plan.
+The selector changes ordinary-AR Q8 weight loads. PP is an unchanged
+dispatch guard; a PP timing difference alone is not an isolated kernel effect.
+
+| Context | Control PP | Hint PP | PP delta | Control AR | Hint AR | AR delta | AR faster pairs |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2048 | 1711.921 | 1709.589 | -0.1362% | 27.79866 | 27.90926 | +0.3979% | 2/2 |
+| 4096 | 1607.391 | 1606.821 | -0.0354% | 27.76312 | 27.88182 | +0.4275% | 2/2 |
+| 6144 | 1582.283 | 1579.614 | -0.1687% | 27.79819 | 27.92152 | +0.4437% | 2/2 |
+| 8192 | 1575.058 | 1575.697 | +0.0406% | 27.79733 | 27.90154 | +0.3749% | 2/2 |
+| 16384 | 1536.075 | 1535.840 | -0.0153% | 27.73805 | 27.85212 | +0.4112% | 2/2 |
+| 32768 | 1499.259 | 1499.793 | +0.0357% | 27.58950 | 27.70763 | +0.4282% | 2/2 |
+| 65536 | 1460.035 | 1459.295 | -0.0507% | 27.27247 | 27.38183 | +0.4010% | 2/2 |
+| 131072 | 1391.532 | 1391.321 | -0.0152% | 26.63149 | 26.73158 | +0.3759% | 2/2 |
+| 196608 | 1343.133 | 1342.851 | -0.0210% | 26.00710 | 26.10613 | +0.3808% | 2/2 |
+| 262144 | 1291.183 | 1290.577 | -0.0469% | 25.44629 | 25.51370 | +0.2649% | 2/2 |
+
+[All128 context comparisons and both order pairs](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r870-q8-weight-hint-model256k/all-contexts.csv).
+[All768 original samples including warmups](../../../../../../evidence/q2-ar-prefill-recovery-20261019/r870-q8-weight-hint-model256k/all-samples.csv).
+No minimum gain threshold or sample exclusion is used. Separate the
+observed aggregate deltas from pair spread and unchanged-path drift.
+Default selection remains unchanged pending the measured decision.
+All108 hashes, exact saved-walk replay and two external retirement scans pass.
+Strong SHA256: `ab81afa7597090ea5d32d23e5c1bcdc5d070bcdba3455e824e84e6add7ec4c5a`.
+Release SHA256: `9009c963d6ed07d9c08ddb3385e59cd9122ed852a61b9a7049e9aeb6f95ab890` at `2026-11-07T17:42:41.278649+00:00`.
+Observed temperature peaks(C): `{"amdgpu/temp1_input": 83.0, "k10temp/temp1_input": 87.0}`.
+Full measured output-ID equality: `True`; diagnostic only.
+No quality, whole-goal completion or future-window grant follows from this benchmark.

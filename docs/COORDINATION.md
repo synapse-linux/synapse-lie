@@ -18977,3 +18977,19 @@ zero remote calls while waiting,no benchmark start/restart/termination path.
 Only after the original terminal driver receipt may it collect the already
 released scope and publish saved measurements under local98C guards. Current
 remote keeper/window ownership is unchanged;no future grant.
+
+## 2026-11-07 — R870 canonical curve strongly closed and collected
+
+All six walks,two masked preflights and independent review exit0. Strong
+ab81afa7597090ea5d32d23e5c1bcdc5d070bcdba3455e824e84e6add7ec4c5a;
+release9009c963d6ed07d9c08ddb3385e59cd9122ed852a61b9a7049e9aeb6f95ab890
+at17:42:41.278649UTC.108collected hashes and two external owned PID/start/
+group/KFD scans pass;boot/model metadata/registry receipt links unchanged.
+Actual owner-waived FD/port policy remains explicit;no waived check claimed.
+
+Original session99986exit0/driver5216.329055s. The one completion observer
+session82799then collects15.007201s/publishes8.804518s,both actual child0;
+observer exits0,sourcepins unchanged,no benchmark restart. Complete saved
+walk replay matches the frozen review. No current owned job,FD,waiter,
+reservation or future grant from R870. A normal-delivery build/run requires
+a fresh frozen predecessor and live gates;this positive result is not admission.

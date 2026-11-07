@@ -40453,3 +40453,26 @@ control-b has reached2048tokens. Three measured arms and both warmups are
 terminal. Same original keeper/launcher/observer;the complete inverse order,
 review, strong closure and external retirement are still pending. No partial
 promotion or new numerical variant is introduced during the comparison.
+
+## 2026-11-07 — R870 complete: small positive AR curve, normal delivery next
+
+All six original model walks and independent review exit0.108hashes,complete
+saved CPU walk replay and both external retirement scans pass. Same executable,
+PP2048/TG128/C1/cache0, two process warmups and four measured ABBA arms through
+all128context points to256K;all768samples retained,512measured,no exclusions.
+All measured output-ID streams match as diagnostics,not a quality gate.
+
+Ordinary AR improves in both orders at every context:+0.240081%..+0.461049%.
+At2K27.79866to27.90926t/s;8K27.79733to27.90154;128K26.63149to26.73158;
+256K25.44629to25.51370. Retain this small measured benefit without an arbitrary
+minimum threshold. The normal default has not changed;existing shared C17
+delivery,actual normal link/module/caller checks and PP guards are next.
+
+Prefill dispatch is unchanged but observed guards are mixed:18cells positive
+in both pairs,34negative in both,76opposing. Pooled heterogeneous-curve PP is
+-0.023333%,with opposite order signs;individual2KPP1711.921to1709.589 and256K
+1291.183to1290.577 are retained. No PP benefit or isolated guard cause claimed.
+Remote sampled CPU/GPU peaks87/83C;local publication86.875C under98C.
+Strongab81afa7/release9009c963 at17:42:41UTC;both original unified sessions
+99986/82799exit0. No retry,new numerical variant,owned job or future grant.
+Larger PP/AR targets remain open. Report:`Q8-WEIGHT-HINT-MODEL256K-R870-DECISION.md`.

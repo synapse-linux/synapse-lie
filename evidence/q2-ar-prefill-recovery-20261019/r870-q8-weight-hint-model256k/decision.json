@@ -1,0 +1,57 @@
+{
+  "schema": "lie.q8-weight-hint-completed-decision.v1",
+  "passed": true,
+  "state": "AR_PERFORMANCE_QUALIFIED_NORMAL_DELIVERY_PENDING",
+  "plan_sha256": "5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880",
+  "analysis_sha256": "0ad812eabf9096e93f0571f713ad3c23001e2af94e5ec5d96ba5fa35efb76882",
+  "publication_sha256": "ce175ef58811d0ca4bb576088a92e9b1aa88d0abb8f82b2addc8505fed4f2215",
+  "completion_sha256": "49d7390acbf762e196dcf780aea70e6b57976feb7fdc6f80c92292126f1e670e",
+  "all_contexts": 128,
+  "AR_contexts_positive_both_orders": 128,
+  "AR_delta_range_percent": [
+    0.24008124702303846,
+    0.46104920457361587
+  ],
+  "PP_guard_positive_pair_counts": {
+    "1": 76,
+    "0": 34,
+    "2": 18
+  },
+  "PP_guard_delta_range_percent": [
+    -0.2210756191970198,
+    0.29804428313298104
+  ],
+  "pooled_different_context_curve_descriptive_only": {
+    "PP": {
+      "control": 1400.0720667100193,
+      "candidate": 1399.7453889050685,
+      "delta_percent": -0.023332927834096573,
+      "pair_a_delta_percent": 0.005149168643292512,
+      "pair_b_delta_percent": -0.05178280519623213
+    },
+    "AR": {
+      "control": 26.611410903545895,
+      "candidate": 26.70943816283623,
+      "delta_percent": 0.3683655092382665,
+      "pair_a_delta_percent": 0.3196786274266783,
+      "pair_b_delta_percent": 0.41703182519039483
+    }
+  },
+  "minimum_gain_threshold": null,
+  "all_measured_output_IDs_equal": true,
+  "quality_assessed": false,
+  "prefill_improvement_claimed": false,
+  "PP_guard_cause_not_isolated": true,
+  "requires_normal_delivery_guard_check": true,
+  "retain_small_AR_improvement": true,
+  "next_action": "Integrate the qualified hint in the existing shared C17 ordinary-AR delivery; qualify actual normal link, loaded modules, caller/fallback and PP guards before default promotion.",
+  "normal_default_changed": false,
+  "additional_numerical_variant_started": false,
+  "strong_sha256": "ab81afa7597090ea5d32d23e5c1bcdc5d070bcdba3455e824e84e6add7ec4c5a",
+  "release_sha256": "9009c963d6ed07d9c08ddb3385e59cd9122ed852a61b9a7049e9aeb6f95ab890",
+  "released_at": "2026-11-07T17:42:41.278649+00:00",
+  "source_sha256": "3db3ce5f85f09b766cdf4d362f5b61224fa32ea265cca77ea098a785072d63c3",
+  "remote_calls": 0,
+  "GPU_used": false,
+  "future_grant": false
+}
