@@ -40422,3 +40422,13 @@ keeper1327981/start146931541 remains live. This is warmup completion, not a
 measured speed result. Bounded metadata-only progress reads inspect at most
 64KiB per case and export only context/exit/temperature fields, no token arrays
 or interaction text. The existing ABBA and post-release workflow are unchanged.
+
+R870normal-delivery source intake pins13existing files and the actual symmetric
+link binding. Normal CU entry is already attached to the common model target;
+the hint is diagnostic only. Explicit ordinary/non-MTP/non-speculative caller
+semantics must accompany the one-row Q8 shape gate: rows alone are insufficient.
+No implementation/default change or new numerical variant. Historical R844HC
+proposal is resolved by the actual R857negative; older R647fixed-grid proposal
+was subsequently measured in R653. The current benchmark must close before
+any hint admission or distinct numerical experiment. At16:40:53UTC its candidate
+warmup is at190464tokens under the same verified keeper; no measured verdict.

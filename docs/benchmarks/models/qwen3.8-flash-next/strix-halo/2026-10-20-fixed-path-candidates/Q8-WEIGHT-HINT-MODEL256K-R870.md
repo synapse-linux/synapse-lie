@@ -52,3 +52,38 @@ The frozen preparation above is retained; live admission is recorded separately.
 No performance improvement is claimed before complete measurement.
 No build, installation, model mutation, tuning, cleanup, default change or
 future grant. Overall performance targets remain unverified.
+
+## Existing integration boundary, pending measured decision
+
+A GPU-masked source intake pins13 existing source/recipe files and the actual
+R868 symmetric-link binding. The normal native CU leaf is attached to the
+shared `gufo_qwen38_flash_next` model target by
+`cmake/gufo-runtime/CMakeLists.txt` and `cmake/qwen-q8-cu-mode.cmake`.
+Both bench and server link the same model provider. The current C17 owner is
+`lie_hip_qwen_q8_vector_k_cooperative_automatic`; the experiment intercepts
+only `lie_hip_qwen_q8_cu_mode_enqueue`, preserving that owner in both arms.
+The hint still has a diagnostic selector with default false. It is not a
+normal performance admission or a reason to introduce separate client paths.
+
+The caller carries `ordinary_decode && !session.mtp_enabled_ && !speculative
+&& !prefill_phase`. The shared C17 shape gate then requires one row, original
+Q8_0, K2560 and M16384 or M13312. One row alone does not exclude MTP.
+Any later normal integration must retain both layers of the contract, the
+optimized gfx1151 target envelope, unsupported fallbacks and borrowed-span
+validation. A failed submitted enqueue must propagate; it must not be
+followed by a second fallback launch. Actual normal-link/module/caller checks
+would still be required after an implementation change.
+
+This intake changes no model/kernel source, normal selector, active process or
+frozen benchmark. `normal-integration-intake.json` retains all source hashes.
+It does not close any normal-delivery or model-performance gate.
+
+Historical preparation records are kept intact: the HC paired-feature idea
+from R844 was subsequently measured by
+[R857](HC-DOWN-PANEL-PAIR-OPERATOR-R857.md) at+9.457% latency,0/12 favorable
+pairs, so it stays OFF. The SSM fixed-grid proposal in the older R647 intake
+was subsequently tested by [R653](SSM-GRID4-FIXED-MODEL256K-R653.md);
+it is not an unimplemented new suggestion. The later SSM vector-epilogue
+[R814](SSM-EPILOGUE-VECTOR-OPERATOR-R814.md) changes sign with pair order,
+so it is not a qualified shape-specific improvement. No unchanged retry or
+additional numerical variant is prepared while R870 remains active.
