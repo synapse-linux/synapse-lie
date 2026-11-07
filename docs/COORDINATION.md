@@ -19091,3 +19091,15 @@ preserved. CMake/CTest/server-link/live-model qualification is pending. R874's
 frozen inventory is verified against the prior source and excludes all R875
 core/header changes; its source pins and armed follow-up remain untouched.
 Active R871 Mini server is unchanged. See PROMPT-BUDGET-OBSERVATION-R875.md.
+
+R871 read-only metadata update20:27–20:44UTC:299 saved agent turns include298
+positive usage rows and one0/0 metadata row;last positive261872prompt/190output
+leaves82of262144tokens. Its275 identical turns are nonempty file reads with
+duration0.3s,not empty-key polling. Valid polling,semantic loop and primary
+context-refusal cause remain unproven. No raw interactions/logs exported;
+Harbor/server/task/timeouts/sampling and active scope stay unchanged. Summary
+cf33eba6 retains four successful projections and two failed reader observations.
+Original keeper/server/task2 are verified live20:44:25UTC,both local observers
+live20:44:44UTC. R874's34source/two package pins rehash unchanged,no build plan
+or new admission exists. No model request,remote build,waiter,reservation or
+future grant is introduced. Pending normal-build gates remain unchanged.

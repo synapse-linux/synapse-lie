@@ -1,0 +1,63 @@
+{
+  "schema": "lie.Mini-live-and-normal-build-wait-observation.v1",
+  "observed_at": "2026-11-07T20:44:44.458718+00:00",
+  "local_live_observers": [
+    {
+      "name": "Mini-collector",
+      "pid": 314306,
+      "start_ticks": 29841016,
+      "group": 314306,
+      "state": "S"
+    },
+    {
+      "name": "after-Mini-build-observer",
+      "pid": 385915,
+      "start_ticks": 30285327,
+      "group": 385915,
+      "state": "S"
+    }
+  ],
+  "remote_observed_at": "2026-11-07T20:44:25.659841+00:00",
+  "remote_status_sha256": "95e3ded7e492c7ebe16dc043410c00ecb45d390c3dae7ff1fcb7522410bf0217",
+  "remote_keeper": {
+    "pid": 1329241,
+    "state": "S",
+    "parent": 1,
+    "group": 1329241,
+    "start_ticks": 147575952
+  },
+  "remote_server": {
+    "pid": 1329246,
+    "state": "S",
+    "parent": 1329245,
+    "group": 1329245,
+    "start_ticks": 147575971
+  },
+  "active_commands": [
+    {
+      "name": "runner-02",
+      "live_identity": {
+        "pid": 1335885,
+        "state": "S",
+        "parent": 1329245,
+        "group": 1329245,
+        "start_ticks": 147613507
+      },
+      "started_at": "2026-11-07T18:09:25.252905+00:00"
+    }
+  ],
+  "completed_tasks": 1,
+  "passed_tasks": 0,
+  "MTP": true,
+  "reasoning_tokens": 0,
+  "release_present": false,
+  "R874_source_pins_verified": 34,
+  "R874_package_pins_verified": 2,
+  "R874_frozen_inputs_sha256": "8912907f849a2738ed1ec3e0808f61c48a909e406d73c820dc9e7b3313455594",
+  "R874_build_plan_present": false,
+  "previous_goal_turn_classification": "verified_wait",
+  "current_turn_classification": "progress",
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "future_grant": false
+}

@@ -40590,3 +40590,25 @@ link/live model requirement still pending. Frozen R874 capsule and R871 server
 verified unchanged;new observation is excluded from both. No GPU/model run,
 primary-cause fix,performance result or default promotion. Remaining checklist:
 PROMPT-BUDGET-OBSERVATION-R875.md.
+
+## 2026-11-07 — R871 native usage/repeat diagnosis narrows the open issue
+
+Four successful read-only projections bind the same serialized trajectory:
+298 positive prompt-usage records and one0/0 metadata row;last positive usage
+261872 prompt/190 output leaves82of262144 configured tokens. Zero metadata
+is not evidence of an empty inference. The275 identical turns contain one
+nonempty40-byte file read,duration0.3s;feedback has14hashes,largest group177.
+This excludes empty-key polling,not valid file polling or other errors,and
+does not prove a semantic loop or kernel/MTP cause. Two failed reader
+observations remain preserved;the actual glob correction rejects unhandled
+canonical continuations and excludes two non-segment JSON files. Exact refused
+prompt/output requirements and same-request client estimate remain open.
+Original task/Harbor/server scope is unchanged. Summarycf33eba6 and six
+observations are retained;raw interaction/log text stays remote.
+
+Fresh20:44:25UTC observation verifies original Mini keeper/server/task2 live;
+one completed task,MTPtrue/reasoning0,no release. Both local collectors are
+independently live at20:44:44UTC;34source/two package R874 pins still match,
+no normal-build plan exists. This turn produces new diagnostic evidence,not
+a model-performance result or a new GPU window. Normal Q8 delivery and larger
+prefill/ordinary-AR objectives remain pending. Details:MINI-NOTHINK-MTP-R871.md.

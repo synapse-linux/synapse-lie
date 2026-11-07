@@ -1,0 +1,41 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "0d04c3931d12f801079d7ce4a042b9e319bf6c21a0a7db1c90a67747e4fd51dd",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "observed": {
+    "schema": "lie.Mini-longest-repeat-shape-projection.v1",
+    "observed_at": "2026-11-07T20:39:35.699730+00:00",
+    "task": "fix-ocaml-gc",
+    "trajectory_sha256": "b14babbd86435e6b8a4c09395206601872876f8913dbc3872fc79aa849f5da45",
+    "longest_recorded_repeat": {
+      "sha256": "3dd4496679b168921827b3d81ecf99977b28d4a7dc5ec8ddc913ee38abed7a35",
+      "repeat_count": 275,
+      "first_step": 24,
+      "last_step": 298,
+      "first_at": "2026-11-07T18:15:34.612715+00:00",
+      "last_at": "2026-11-07T18:57:38.493850+00:00",
+      "native_tool_call_shape": {
+        "command_fields": 1,
+        "empty_command_fields": 0,
+        "whitespace_only_nonempty_fields": 0,
+        "control_only_nonempty_fields": 0,
+        "duration_field_count": 1,
+        "duration_min": 0.3,
+        "duration_max": 0.3
+      },
+      "plain_JSON_command_list_present": false,
+      "model_JSON_command_shape": null
+    },
+    "present_native_segments": [
+      0
+    ],
+    "all_present_native_segments_covered": true,
+    "non_segment_trajectory_JSON_files_excluded": 2,
+    "terminal_effects_or_model_loop_cause_proven": false,
+    "raw_command_or_response_text_exported": false,
+    "read_only": true,
+    "new_model_request": false,
+    "new_GPU_work": false
+  }
+}

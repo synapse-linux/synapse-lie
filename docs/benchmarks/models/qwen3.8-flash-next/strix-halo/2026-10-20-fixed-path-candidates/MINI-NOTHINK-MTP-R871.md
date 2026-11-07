@@ -102,3 +102,40 @@ six bounded reader sources, exact metadata observations and source references.
 Raw interactions/logs remain on the original host; the public-source projection
 is retained locally and represented by hash/name references in the small
 `task02-context-budget-projection.json`. This is not a final suite/quality score.
+
+## Native usage and repeat classification, 20:27–20:44 UTC
+
+The same saved trajectory has298 positive recorded prompt-usage rows and one
+0/0 row. The last positive row, saved at18:58:05UTC, records261872 prompt and
+190 completion tokens against262144 configured tokens:82 remain after that
+recorded output. This is native usage metadata, not a fresh tokenization or
+the refused request's required prompt length. Actual requested output budget
+and the same-request client estimate remain unavailable. The0/0 metadata row
+does not establish an empty model inference; its capacity arithmetic is left
+unavailable in the corrected projection.
+
+All275 identical turns, steps24–298 from18:15:34 to18:57:38UTC, contain one
+nonempty40-byte file-reading command with a newline and requested duration0.3s.
+They are not empty-key polling. The275 feedback records have14 distinct exact
+hashes;the largest identical group has177 entries. None matches the reader's
+closed parsing-error/warning-prefix or missing-tmux-server categories. This
+does not exclude other errors. Repeated file reading can itself be legitimate
+polling;these categories do not establish command effects, process progress,
+a semantic model loop or a numerical/MTP regression.
+
+The first repeat reader exited1 because a broad filename glob also counted
+two non-segment JSON files. Its source, original status and metadata-only
+failure localization are preserved. The corrected reader covers the single
+canonical segment and refuses unhandled native continuations. Four successful
+read-only projections and the two failed reader observations are digest-bound
+in `task02-usage-repeat-diagnostic.json`, SHA256
+`cf33eba64c847d75e97836c6d18e0d4a5dfed4b9dcef66ea5458c4aa58cbd1c8`.
+No raw interaction, command or log text is exported;the original server,
+Harbor,tasks,sampling and timeouts remain unchanged.
+
+At20:44:25UTC the exact original keeper,server and task2 runner remain live,
+with one completed task,MTPtrue/reasoning0 and no release. Both local observers
+are independently verified live at20:44:44UTC. All34 R874 source pins and both
+package pins still match;no normal-build plan exists. The pending Q8 delivery
+and larger PP/ordinary-AR objective remain open. No new model request,build,
+task retry or GPU window is introduced by these observations.

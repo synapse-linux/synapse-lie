@@ -1,0 +1,89 @@
+{
+  "schema": "lie.Mini-partial-native-usage-repeat-diagnostic.v1",
+  "metadata_projection_verified": true,
+  "not_a_suite_or_quality_or_cause_verdict": true,
+  "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "previous_diagnostic_sha256": "30576d3a5a7af9940513f1af851f4bdabedc59effb2ada61cfbc6748b2ce45c2",
+  "task": "fix-ocaml-gc",
+  "serialized_trajectory_sha256": "b14babbd86435e6b8a4c09395206601872876f8913dbc3872fc79aa849f5da45",
+  "serialized_snapshot_at": "2026-11-07T18:58:05.078591+00:00",
+  "serialized_agent_turns": 299,
+  "recorded_positive_prompt_usage_rows": 298,
+  "recorded_zero_zero_usage_rows": 1,
+  "zero_usage_does_not_prove_empty_model_response": true,
+  "last_positive_recorded_usage": {
+    "segment": 0,
+    "step_id": 300,
+    "at": "2026-11-07T18:58:05.078591+00:00",
+    "prompt_tokens": 261872,
+    "completion_tokens": 190,
+    "cached_prompt_tokens": null,
+    "context_minus_recorded_prompt_tokens": 272,
+    "context_minus_recorded_prompt_and_completion_tokens": 82
+  },
+  "configured_context_tokens": 262144,
+  "actual_rejected_prompt_requirement_known": false,
+  "same_request_client_estimate_available": false,
+  "effective_requested_output_budget_known": false,
+  "longest_repeat": {
+    "sha256": "3dd4496679b168921827b3d81ecf99977b28d4a7dc5ec8ddc913ee38abed7a35",
+    "repeat_count": 275,
+    "first_step": 24,
+    "last_step": 298,
+    "first_at": "2026-11-07T18:15:34.612715+00:00",
+    "last_at": "2026-11-07T18:57:38.493850+00:00",
+    "native_tool_call_shape": {
+      "command_fields": 1,
+      "empty_command_fields": 0,
+      "whitespace_only_nonempty_fields": 0,
+      "control_only_nonempty_fields": 0,
+      "duration_field_count": 1,
+      "duration_min": 0.3,
+      "duration_max": 0.3
+    },
+    "plain_JSON_command_list_present": false,
+    "model_JSON_command_shape": null
+  },
+  "repeat_categories": {
+    "file_reader": 275
+  },
+  "distinct_feedback_hashes": 14,
+  "largest_identical_feedback_count": 177,
+  "feedback_parsing_error_prefixes": 0,
+  "feedback_warning_prefixes": 0,
+  "feedback_no_tmux_server_mentions": 0,
+  "repeated_file_reading_may_be_valid_polling": true,
+  "semantic_model_loop_or_GPU_regression_proven": false,
+  "failed_reader_attempts_preserved": [
+    {
+      "file": "task02-repeat-shape-20261107T203305021486Z.json",
+      "actual_exit_code": 1
+    },
+    {
+      "file": "task02-repeat-shape-failure-20261107T203833221959Z.json",
+      "actual_exit_code": 1
+    }
+  ],
+  "fixed_reader_refuses_native_continuations_it_does_not_cover": true,
+  "non_segment_JSON_files_excluded": 2,
+  "source_sha256": {
+    "task02-prompt-usage-reader-v1.py": "12b9e8e87760cae36858b33f9b7a186440db07959d8aaec39b2e10f4b2ffd9c7",
+    "task02-prompt-usage-reader.py": "6cbfdae02b64539f6fb422edc367790cd45cb60a98bdd8485072c296c9417ce1",
+    "task02-repeat-shape-reader-attempt1.py": "5efa1d22b2c4aa4d61df8354987df8f720849428e83dacb75bd56f7ef33a0829",
+    "task02-repeat-shape-reader.py": "0d04c3931d12f801079d7ce4a042b9e319bf6c21a0a7db1c90a67747e4fd51dd",
+    "task02-repeat-category-reader.py": "358a66a1f4533309b2d9d0068d71188e3ad32a4783c2ec769b1579b4f5116f30"
+  },
+  "observation_sha256": {
+    "task02-prompt-usage-20261107T202743478952Z.json": "8b08c80a818ac5e5bf17da4de6b4e4f93e98c8c4b8217eb1785c5eeca86722aa",
+    "task02-prompt-usage-20261107T204235709891Z.json": "953da38719847a4535448e885603b212b890b8c87b98e25851ea507433e44cc4",
+    "task02-repeat-shape-20261107T203305021486Z.json": "44987677f813a599b34fed864ded4f692380d676d09b82095cb5b292ccdb8d31",
+    "task02-repeat-shape-failure-20261107T203833221959Z.json": "e47d2b3875b89a8b7e0f0e19550d230ca434a541fdf380b9ecf3a9cfd653c79a",
+    "task02-repeat-shape-20261107T203935716662Z.json": "ccf4f0fa6be0e0d4dbbebc6a90f83a200df9247b250d82de38d13c53be627b73",
+    "task02-repeat-category-20261107T204100278325Z.json": "4fa2742f64edb968d35719921b4d0f2ede196bc479306a46b9373411da213623"
+  },
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "server_harness_tasks_timeouts_sampling_unchanged": true,
+  "R874_frozen_inputs_unchanged": true,
+  "future_grant": false
+}
