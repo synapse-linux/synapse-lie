@@ -40249,3 +40249,16 @@ At14:24:34UTC task14configure-git-webserver is reward0/no exception after
 PID1283683/start146251179 is live;five tasks remain. Both checkpoints are
 retained as metadata-only projections. Q8 controller check-only mode verifies
 all552 frozen inputs, exit0, peakCPU49.75C, zero remote calls or controller start.
+
+## 2026-11-07 — R867 task13/task14 failed verifier nodes identified
+
+The unchanged metadata reader body, with only finished task indices/names
+rebound, passes six format controls and reads both finished native receipts.
+Scheduler: `test_performance_thresholds`, native summary1failed/5passed.
+Webserver: `test_hello_html_exists`, native summary1failed. Both have assertion
+markers, reward0, no exception and original runner exit0. Counts/node names do
+not establish the exact assertion cause or measure LIE inference PP/TG.
+Base/derived source hashes and original receipt/stdout hashes are retained in
+`terminal-verifiers-tasks13-14-metadata-20261107T142814770919Z.json` under R867.
+No raw interaction/log export, new inference, retry, harness or server change.
+Mini task15 remains live; Q8 still awaits its complete release and collection.

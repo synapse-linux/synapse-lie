@@ -47,6 +47,27 @@ remain unresolved. Evidence:`interim-tasks13-14-projection.json`. The eight
 passes and six non-passes are partial outcomes, not a final suite score or a
 causal comparison with the previous free-generation run.
 
+At14:28:14UTC, the same six-control metadata reader is applied to the completed
+task13/task14 receipts. Only the target indices/names change; the base source
+SHA256 and exact derived source are retained. Both original CLI commands exit0,
+both task rewards are0, and neither task has an exception.
+
+| Finished task | Failed public pytest node | Last native summary count mentions |
+| --- | --- | --- |
+| llm-inference-batching-scheduler | `test_outputs.py::test_performance_thresholds` | 1failed,5passed |
+| configure-git-webserver | `test_outputs.py::test_hello_html_exists` | 1failed |
+
+Both stdout files contain assertion markers and none of the checked file,
+syntax,permission,collection,JSONDecode or missing-command markers. This names
+the failing task checks; it does not establish the exact assertion cause,
+whole-task infrastructure health or a model/MTP/numerical-kernel cause. In
+particular, a node named `test_performance_thresholds` is not a canonical LIE
+PP/TG measurement. No inference throughput verdict follows from these counts.
+Only hashes,fixed categories and public test names are exported; no raw log,
+response or command text. The original Mini and its sampling remain unchanged.
+Evidence:`terminal-verifier-tasks13-14-metadata-reader.py` and
+`terminal-verifiers-tasks13-14-metadata-20261107T142814770919Z.json`.
+
 | Setting | Frozen value |
 | --- | --- |
 | Target/model | .157, original read-only Qwen3.8-Flash-Next Q2 |
