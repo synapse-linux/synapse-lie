@@ -1,0 +1,112 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "new_model_or_profile_request": false,
+  "plan_sha256": "e8bf98c6b7da38b9768850e4091b2f4c26aa7ef01c8172a42d2cb322ec63b661",
+  "review_sha256": "873be3c2b76bb8e854fa1d2c7db07de97dd10488b4453d106cded289ee3db8fc",
+  "artifact_hashes_verified": 55,
+  "CPU_trace_replay_identical": true,
+  "actual_model_hint_launch_verified": true,
+  "exact_hint_calls": 192,
+  "cases": [
+    {
+      "case": "profile-control-8192",
+      "candidate": false,
+      "actual_Q8_kernel_calls": 192,
+      "calls_by_M": {
+        "16384": 144,
+        "13312": 48
+      },
+      "loaded_images": {
+        "hint": {
+          "sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+          "bytes": 57144
+        },
+        "cu": {
+          "sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+          "bytes": 56896
+        }
+      },
+      "graph_API": {
+        "passed": true,
+        "graph_API_counts": {
+          "hipStreamBeginCapture": 2,
+          "hipStreamEndCapture": 2,
+          "hipGraphInstantiate": 2,
+          "hipGraphLaunch": 6
+        },
+        "first_graph_launch_start_ns": 1468932540982946,
+        "Q8_calls_before_first_graph_launch": 48,
+        "Q8_calls_after_first_graph_launch": 144,
+        "actual_eager_Q8_observed": true,
+        "actual_graph_replay_and_Q8_observed": true,
+        "exact_graph_node_membership_inferred": false,
+        "api_trace_sha256": "57fc5f041fab5568fbba2b6b9af5d71755574214457c754b4a184bdad0f0b1d8"
+      },
+      "host_submissions": {
+        "event": "q8_weight_cache_hint_model",
+        "selected": false,
+        "native_submissions": 96,
+        "hint_submissions": 0,
+        "failed_submissions": 0
+      }
+    },
+    {
+      "case": "profile-candidate-8192",
+      "candidate": true,
+      "actual_Q8_kernel_calls": 192,
+      "calls_by_M": {
+        "16384": 144,
+        "13312": 48
+      },
+      "loaded_images": {
+        "hint": {
+          "sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04",
+          "bytes": 57144
+        },
+        "cu": {
+          "sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+          "bytes": 56896
+        }
+      },
+      "graph_API": {
+        "passed": true,
+        "graph_API_counts": {
+          "hipStreamBeginCapture": 2,
+          "hipStreamEndCapture": 2,
+          "hipGraphInstantiate": 2,
+          "hipGraphLaunch": 6
+        },
+        "first_graph_launch_start_ns": 1468953009013890,
+        "Q8_calls_before_first_graph_launch": 48,
+        "Q8_calls_after_first_graph_launch": 144,
+        "actual_eager_Q8_observed": true,
+        "actual_graph_replay_and_Q8_observed": true,
+        "exact_graph_node_membership_inferred": false,
+        "api_trace_sha256": "281a6394fffb36b3c2ee0b59f0203cae8b6979280002952577ce83fc0fce88eb"
+      },
+      "host_submissions": {
+        "event": "q8_weight_cache_hint_model",
+        "selected": true,
+        "native_submissions": 0,
+        "hint_submissions": 96,
+        "failed_submissions": 0
+      }
+    }
+  ],
+  "all_other_kernel_counts_geometry_unchanged": true,
+  "exact_target_loaded_images_verified": true,
+  "actual_capture_replay_API_verified": true,
+  "exact_graph_node_membership_verified": false,
+  "external_retirement_passed": true,
+  "strong_sha256": "20fa9360ba1accdc8df5735da52259ad71ec463f531ed3f188db3d416ed8cc5b",
+  "release_sha256": "3f5fb411a6a14a65340cf088276471abae808d337b5706630501d86653af5868",
+  "output_ID_equality_diagnostic": true,
+  "output_ID_gate": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_default_changed": false,
+  "source_sha256": "aa5fc593f7308d84c83fd6489386a7fd6b29af06dfb70ff2a31f4da35f9151ba",
+  "future_grant": false
+}

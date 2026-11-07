@@ -40381,3 +40381,22 @@ SDK/thermal/resource/cache checks pass against R868releaseb9cf4f60. No stage
 or model request from preparation; bounded live admission/route verification
 and then canonical unprofiled warmup/ABBA256K remain. No default or future grant.
 See `Q8-WEIGHT-HINT-SYMMETRIC-MODEL-ROUTE-R869.md` in the fixed-path reports.
+
+R869actual qualification now passes:192native versus192hint GPU calls,
+144/48reached shapes;96host submissions are distinct from graph replay counts.
+Both full loaded images and eager/capture/replay API evidence verify,all other
+kernel counts/geometry unchanged. Four output IDs diagnostic equal.55hashes,
+saved exact CPU trace replay and two external retirement scans pass. Strong
+20fa9360/release3f5fb411 at16:09:45UTC;no current owned GPU process or future
+grant. Profile timings are not a model throughput verdict. Prepare canonical
+same-binary unprofiled PP2048/TG128 warmup+ABBA through256K next.
+
+## 2026-11-07 — R870 canonical Q8 comparison frozen
+
+Plan5629b7bd binds the actual R869route/release and same R868captured client.
+Two process warmups then four ABBA walks:PP2048/TG128/C1/cache0,all128points
+through256K, no profiler/hot counters. Existing canonical timing,checkpoint
+and rate arithmetic preserved.86CPU refusal controls/full saved walk/real
+child7 pass,peak84.125C; fresh read-only target gates pass. No stage or run
+from preparation and no new speed/default claim. GPU comparison remains next;
+see `Q8-WEIGHT-HINT-MODEL256K-R870.md` in the fixed-path reports.

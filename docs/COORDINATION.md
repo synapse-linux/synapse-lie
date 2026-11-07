@@ -18943,3 +18943,23 @@ gates before stage; owned retirement/review/strong/release/external checks
 remain mandatory. No build,install,tuning,cleanup,waiter,reservation,default
 change or future grant. Local method preparation is GPU-masked,76 refusal
 cases pass; this record is not a model-route or throughput qualification.
+
+R869admits16:09:04UTC,keeper1327787/start146889872,after fresh live gates and
+two actual masked preflights0. Both original-Q2 8K/TG4 profiles and independent
+review0;strong20fa9360ba1accdc8df5735da52259ad71ec463f531ed3f188db3d416ed8cc5b;
+release3f5fb411a6a14a65340cf088276471abae808d337b5706630501d86653af5868
+at16:09:45UTC.55hashes/exact saved trace replay/two external owned-group/KFD
+scans pass;model metadata unchanged and registrytail matches. Owner-waived
+FD/port policy explicit. No job,waiter,reservation,default change or future
+grant. Any canonical follow-up must freeze a fresh predecessor and live scope.
+
+## 2026-11-07 — R870 canonical Q8 comparison prepared
+
+Frozen5629b7bdb0e05f38f6ddf63da36cfba4003cbb65c087fd6e9a70db10b7f77880
+pins R869strong20fa9360/release3f5fb411 and the actual symmetric captured
+clientb7c5d117. Six canonical2K–256K walks,two warmups then ABBA,PP2048/TG128/
+C1/cache0/noMTP/no profiler.1500s per process/12000s whole/CPU100C. Preparation
+is GPU-masked;fresh read-only registry/KFD/boot/model/SDK/resource/cache gates
+pass. No admission inferred. Standing owner-waived FD/ports explicit;live
+admission and automatic review/owned strong closure/release/external scans
+still required. No current job,reservation or future grant from this preparation.

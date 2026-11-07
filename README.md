@@ -39,9 +39,15 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 # Synapse LIE
 
 [Symmetric Q8 model-route R869](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SYMMETRIC-MODEL-ROUTE-R869.md):
-actual R868 shared-owner client bound;76 CPU refusal controls and fresh read-only
-target checks pass. Two diagnostic profiles are frozen, not yet admitted;
-matched unprofiled throughput through256K remains pending. No default change.
+actual R868 shared-owner client reaches192 native versus192 hint dispatches;
+both original-model profiles,55hashes, independent review, saved CPU replay
+and external retirement pass. Matched unprofiled throughput through256K
+remains pending. No default change or model speed claim.
+
+[Canonical Q8 comparison R870](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL256K-R870.md):
+same-binary PP2048/TG128/C1/cache0, two process warmups then ABBA through256K;
+86CPU refusal controls and current predecessor checks pass. Frozen only,
+no new performance result or default promotion yet.
 
 [HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
 full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator
