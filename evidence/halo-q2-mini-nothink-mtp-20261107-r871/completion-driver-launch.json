@@ -1,0 +1,11 @@
+{
+  "pid": 314306,
+  "start_ticks": 29841016,
+  "process_group": 314306,
+  "source_sha256": "f6bf08933700852810ce2250f5d2ad5f8e1d9ae602f1b7a8c65d79136dabf2c1",
+  "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "observes_only_existing_Mini": true,
+  "restart": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

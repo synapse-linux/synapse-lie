@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "observed_at": "2026-11-07T18:04:42.783544+00:00",
+  "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "admission": {
+    "at": "2026-11-07T18:03:09.831352+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "masked_preflights_exit": [
+      0,
+      0
+    ],
+    "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+    "supervisor_pid": 1329241,
+    "supervisor_start_ticks": 147575952
+  },
+  "keeper": {
+    "pid": 1329241,
+    "state": "S",
+    "parent": 1,
+    "group": 1329241,
+    "start_ticks": 147575952
+  },
+  "server": {
+    "pid": 1329246,
+    "state": "S",
+    "parent": 1329245,
+    "group": 1329245,
+    "start_ticks": 147575971
+  },
+  "actual_active_command": [
+    {
+      "name": "runner-01",
+      "live_identity": {
+        "pid": 1329376,
+        "state": "S",
+        "parent": 1329245,
+        "group": 1329245,
+        "start_ticks": 147578790
+      },
+      "started_at": "2026-11-07T18:03:38.077282+00:00"
+    }
+  ],
+  "masked_preflights_passed": true,
+  "doctor_exit_code": 0,
+  "actual_MTP": true,
+  "mtp_drafted_tokens": 777,
+  "reasoning_tokens": 0,
+  "tasks_complete": 0,
+  "completion_monitor_live": {
+    "pid": 314306,
+    "start_ticks": 29841016,
+    "process_group": 314306,
+    "source_sha256": "f6bf08933700852810ce2250f5d2ad5f8e1d9ae602f1b7a8c65d79136dabf2c1",
+    "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+    "observes_only_existing_Mini": true,
+    "restart": false,
+    "new_GPU_work": false,
+    "future_grant": false
+  },
+  "quality_verdict": null,
+  "future_grant": false
+}

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "derived_from": "evidence/halo-q2-mini-nothink-mtp-20261107-r867/completion-monitor-v2.py",
+  "source_sha256": "cb743ea0aef68c7dc1430f741956f7f1a56fd049959d7b751cf2b8e8c68b9b85",
+  "controller_sha256": "f6bf08933700852810ce2250f5d2ad5f8e1d9ae602f1b7a8c65d79136dabf2c1",
+  "sole_changes": {
+    "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+    "1102428": "1329241",
+    "145214081": "147575952"
+  },
+  "read_only_until_actual_retirement": true,
+  "restart_path": false,
+  "new_GPU_work": false,
+  "collector_helpers_identical": true
+}

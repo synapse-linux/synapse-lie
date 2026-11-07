@@ -11,7 +11,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "        k_cooperative ? LIE_QWEN_DENSE_Q8_K_COOPERATIVE : LIE_QWEN_DENSE_Q8_VEC);",
-      "new": "#if defined(LIE_QWEN_Q8_CU_MODE_ENABLED) && LIE_QWEN_Q8_CU_MODE_ENABLED\n        k_cooperative ? LIE_QWEN_DENSE_Q8_K_CU_MODE : LIE_QWEN_DENSE_Q8_VEC);\n#else\n        k_cooperative ? LIE_QWEN_DENSE_Q8_K_COOPERATIVE : LIE_QWEN_DENSE_Q8_VEC);\n#endif"
+      "new": "#if defined(LIE_QWEN_Q8_CU_MODE_ENABLED) && LIE_QWEN_Q8_CU_MODE_ENABLED\n        k_cooperative ? lie_qwen_model_q8_cu_route() : LIE_QWEN_DENSE_Q8_VEC);\n#else\n        k_cooperative ? LIE_QWEN_DENSE_Q8_K_COOPERATIVE : LIE_QWEN_DENSE_Q8_VEC);\n#endif"
     }
   ]
 }

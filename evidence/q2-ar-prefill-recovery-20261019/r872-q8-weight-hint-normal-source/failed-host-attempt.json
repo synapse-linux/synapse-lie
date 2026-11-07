@@ -1,0 +1,19 @@
+{
+  "passed": false,
+  "actual_exit_code": 1,
+  "last_command": {
+    "name": "policy-off-san",
+    "argv": [
+      "/tmp/lie-r872-host-gc5cxgxd/policy-off-san"
+    ],
+    "actual_exit_code": 1,
+    "expected_exit_code": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "3eabd22c6afa691abec10b57ae710e43cf7f17730db2e430af607eed04830867"
+  },
+  "source_sha256": "67345811a9eed7ca6d5af013b250c868024f1f5e86fed19e04fe67d061837ad2",
+  "failure": "LeakSanitizer cannot run under the sandbox ptrace restriction",
+  "numerical_GPU_work": false,
+  "sanitizer_disabled": false,
+  "prior_normal_executions": 7
+}

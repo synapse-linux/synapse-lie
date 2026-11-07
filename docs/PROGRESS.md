@@ -40476,3 +40476,40 @@ Remote sampled CPU/GPU peaks87/83C;local publication86.875C under98C.
 Strongab81afa7/release9009c963 at17:42:41UTC;both original unified sessions
 99986/82799exit0. No retry,new numerical variant,owned job or future grant.
 Larger PP/AR targets remain open. Report:`Q8-WEIGHT-HINT-MODEL256K-R870-DECISION.md`.
+
+## 2026-11-07 — R871 fresh owner-requested Mini frozen
+
+Plan b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b,
+label halo-q2-mini-nothink-mtp-20261107-r871. Original Core-19 Mini/Harbor,
+no thinking, embedded MTP, C1/context256K/Yarn2/chunk2048/cacheautoON,
+one attempt per task, original10800s timeout. Exact qualified R866 server;
+normal Q8 hint integration remains unbuilt and is not included. Fresh read-only
+boot/registry/KFD/model metadata/original sources/resources/thermal gates pass
+against R870 release9009c963. Scope preparation/CPU controls pass; no admission
+inferred. Standing owner-waived FD/port policy, CPU100C, bounded owned closure,
+review, release and external verification retained. No retry or future grant.
+
+R871 admitted2026-11-07T18:03:09.831352UTC,keeper1329241/start147575952,
+server1329246/start147575971. Both masked preflights and original doctor exit0.
+First task break-filter-js-from-html running from18:03:38UTC; at18:04:24UTC,
+actual MTP510drafts/475accepted and0reasoning tokens are observed, including
+the unscored admission requests. No task verdict yet. One read-only completion
+monitor314306/start29841016 waits for this exact keeper's actual retirement,
+then collects/rechecks hashes and publishes the original task summary; it has
+no task restart path. Automatic owned closure/release/external checks retained.
+
+## 2026-11-07 — R872 normal Q8 hint source/CPU block closed
+
+Shared provider CMake now binds the qualified hint and one pure C17 compiled-route
+query. Bench/server use that provider; observer policy14/route13 distinguish
+actual selected host submissions. Original ordinary/non-MTP semantic gates,
+native prefill/batch/MTP fallbacks, C17 submit/residency/error handling and all
+numerical source bodies remain unchanged.14actual normal/sanitized CPU processes
+pass,1728observer cases per build; one invalid compile and six materializer
+negative controls reject. The first sandbox LeakSanitizer environment failure
+is retained; separate unrestricted host ASan/UBSan attempt passes without
+suppression/tuning. No actual CMake/CTest/HIP/client link/GPU proof is claimed.
+R871 Mini is the only admitted .157 scope; its saved R866 server is unchanged.
+Normal coherent build, selected-module trace and PP/AR guards follow only after
+its strong closure/release/external verification. No new numerical axis or
+future grant. Source status and remaining checklist: Q8-WEIGHT-HINT-NORMAL-SOURCE-R872.md.

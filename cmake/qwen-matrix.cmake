@@ -290,6 +290,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   cmake/qwen-q8-cu-mode.cmake
   src/models/qwen_q8_cu_submit.c
+  src/models/qwen_q8_cu_policy.c
   kernels/hip/qwen_flash/q8_cu_residency.hip
   adapters/gufo-state/qwen-q8-cu-mode-owned-edits.json
   third_party/gufo/qwen-q8-cu-mode.json
@@ -299,7 +300,13 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   tools/qualification/q8-compact-scales-binding.h
   tools/qualification/q8-k-row-pairs-binding.h)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
-  tools/qualification/q8-cu-mode-probe.hip)
+  tools/qualification/q8-cu-mode-probe.hip
+  tools/qualification/q8-weight-cache-hint-probe.hip)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  tools/qualification/q8-weight-cache-hint-compose.py
+  tools/qualification/q8-weight-cache-hint-probe.h
+  tools/qualification/q8-weight-cache-hint-loads.h
+  third_party/gufo/qwen-q8-weight-hint.json)
 # Opt-in qualifier source/provenance is hashed, not compiled or model-selected.
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/q2_pair_load.hip

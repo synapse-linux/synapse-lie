@@ -41,8 +41,8 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 [Symmetric Q8 model-route R869](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SYMMETRIC-MODEL-ROUTE-R869.md):
 actual R868 shared-owner client reaches192 native versus192 hint dispatches;
 both original-model profiles,55hashes, independent review, saved CPU replay
-and external retirement pass. Matched unprofiled throughput through256K
-remains pending. No default change or model speed claim.
+and external retirement pass. Matched unprofiled throughput through256K is
+recorded in R870 below; R869 itself is a route diagnostic.
 
 [Canonical Q8 result R870](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MODEL256K-R870-DECISION.md):
 ordinary AR improves+0.240081%..+0.461049% in all128contexts and both order pairs.
@@ -50,13 +50,23 @@ All768samples,108hashes,saved replay and external retirement pass. Prefill
 guards are mixed and fully retained;no PP gain claimed. Keep the small AR
 benefit for shared normal-delivery integration;the normal default is unchanged.
 
+[Normal Q8 delivery source R872](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-SOURCE-R872.md):
+shared provider selection, distinct plan identity and native MTP/prefill fallbacks
+pass14 actual normal/sanitized CPU executions. Actual normal CMake/client build,
+GPU route and PP/AR delivery guards remain open; no artifact is promoted.
+
 [HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
 full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator
 latency rises0.726872to0.795612ms (+9.457%), with all12pairs slower; native stays
 selected. Build/export/checker failures and actual successful compilation/CTests
 are preserved separately. No new model PP/TG or numerical-default change.
 
-[Current original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
+[Fresh original Mini R871](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R871.md)
+is admitted on .157 with thinking OFF and embedded MTP, one attempt per original
+task and the unchanged qualified R866 server. Collection and retirement are
+automatic. Its current outcomes are partial; it has no final suite score yet.
+
+[Completed original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
 completed all19 tasks with no thinking and embedded MTP on .157: **12 PASS,
 six verifier FAILs and one BadRequestError**. All792 artifact hashes, original
 operational review and both external retirement scans pass. Released at

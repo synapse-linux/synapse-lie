@@ -1152,6 +1152,29 @@ if(BUILD_TESTING)
   target_link_libraries(test-qwen-q8-cu-automatic PRIVATE lie_qwen_matrix Threads::Threads)
   add_test(NAME qwen-q8-cu-automatic COMMAND test-qwen-q8-cu-automatic)
   add_test(NAME qwen-q8-cu-sticky-residency COMMAND test-qwen-q8-cu-automatic failed-residency)
+  foreach(q8_delivery IN ITEMS off native hint)
+    add_executable(test-qwen-q8-cu-policy-${q8_delivery}
+      tests/test_qwen_q8_cu_policy.c src/models/qwen_q8_cu_policy.c)
+    target_compile_options(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE -UNDEBUG)
+    target_include_directories(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE include)
+    if(q8_delivery STREQUAL "hint")
+      target_compile_definitions(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE
+        LIE_QWEN_Q8_CU_MODE_ENABLED=1 LIE_QWEN_Q8_WEIGHT_HINT_ENABLED=1
+        LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT)
+    elseif(q8_delivery STREQUAL "native")
+      target_compile_definitions(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE
+        LIE_QWEN_Q8_CU_MODE_ENABLED=1
+        LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_K_CU_MODE)
+    else()
+      target_compile_definitions(test-qwen-q8-cu-policy-${q8_delivery} PRIVATE
+        LIE_TEST_Q8_EXPECTED_ROUTE=LIE_QWEN_DENSE_Q8_VEC)
+    endif()
+    add_test(NAME qwen-q8-linked-policy-${q8_delivery} COMMAND test-qwen-q8-cu-policy-${q8_delivery})
+  endforeach()
+  add_executable(test-qwen-q8-weight-hint-plan tests/test_qwen_q8_weight_hint_plan.c)
+  target_compile_options(test-qwen-q8-weight-hint-plan PRIVATE -UNDEBUG)
+  target_link_libraries(test-qwen-q8-weight-hint-plan PRIVATE lie_qwen_matrix)
+  add_test(NAME qwen-q8-weight-hint-plan COMMAND test-qwen-q8-weight-hint-plan)
   add_executable(test-qwen-q8-generic-cu-context tests/test_qwen_q8_generic_cu_context.c
     src/models/qwen_q8_generic_cu_submit.c)
   target_compile_options(test-qwen-q8-generic-cu-context PRIVATE -UNDEBUG)

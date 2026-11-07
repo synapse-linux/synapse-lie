@@ -38,7 +38,8 @@ typedef enum {
     LIE_QWEN_DENSE_HC_DOWN_SILU_HALF,
     LIE_QWEN_DENSE_Q8_K_COOPERATIVE,
     LIE_QWEN_DENSE_Q8_K_CU_MODE,
-    LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE
+    LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE,
+    LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT
 } lie_qwen_dense_route;
 typedef struct {
     uint32_t storage_type, k, m, rows;
@@ -85,7 +86,12 @@ bool lie_qwen_shared_rows_candidate(const lie_qwen_gated_dense_request *);
  * storage_type in the public snapshot remains the original GGUF type, even
  * when the existing uploader creates an F16 numerical view of a router. */
 enum { LIE_QWEN_POLICY_Q8=8,LIE_QWEN_POLICY_F32,LIE_QWEN_POLICY_F16,LIE_QWEN_POLICY_BF16,
-       LIE_QWEN_POLICY_Q8_PLANAR,LIE_QWEN_POLICY_Q8_GENERIC_CU };
+       LIE_QWEN_POLICY_Q8_PLANAR,LIE_QWEN_POLICY_Q8_GENERIC_CU,
+       LIE_QWEN_POLICY_Q8_WEIGHT_HINT };
+/* The linked model provider reports its actual compiled CU leaf. This pure
+ * C17 query performs no device work and is shared by caller and observation.
+ * Q8_VEC means the provider did not compile the optimized CU delivery. */
+lie_qwen_dense_route lie_qwen_model_q8_cu_route(void);
 typedef struct {
     lie_kernel_plan_info plan;
     uint32_t device_type[LIE_KERNEL_PLAN_MAX_ENTRIES];
@@ -111,6 +117,10 @@ lie_status lie_qwen_matrix_observer_bind_planar(lie_qwen_matrix_observer *,
  * the selection in the fingerprint, and retain native route fallbacks.
  * A model without matching roles is unsupported, not a successful empty plan. */
 lie_status lie_qwen_matrix_observer_bind_generic_cu(lie_qwen_matrix_observer *,lie_error *);
+/* Before any dispatch: admit only the original-Q8 stacked input decode roles.
+ * LIE_UNSUPPORTED leaves a model without eligible roles unchanged. Caller
+ * ordinary/non-MTP semantics are still required at numerical selection. */
+lie_status lie_qwen_matrix_observer_bind_q8_weight_hint(lie_qwen_matrix_observer *,lie_error *);
 /* Called only after a successful Dense or qualified HC-down-chain launcher return. This is a host call
  * witness, including graph construction, not a count of replayed GPU kernels.
  * Bounds/type/route mismatch is sticky and refuses the next owner snapshot. */

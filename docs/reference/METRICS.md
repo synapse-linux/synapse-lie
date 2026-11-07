@@ -1,5 +1,12 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+R872 adds Q8 matrix-plan policy14/observed route13 for weight-hint delivery.
+These provider-scoped IDs distinguish static selection and successful host
+submissions from the old CU leaf. Native MTP/batch/prefill observations remain
+valid. Metric names, units and PP/TG token/time boundaries are unchanged;
+host dispatch counts, including graph construction, do not count replayed GPU
+kernels. Normal GPU delivery remains unverified by the local CPU checks.
+
 R556 adds the explicit `consumer` field (`native` or `panel`) to the private
 ready diagnostic. Prepared-native pays the same allocation/preparation/loan
 accounting but does not claim a panel consumer launch. The field is metadata,

@@ -135,12 +135,35 @@ lie_status lie_qwen_matrix_observer_bind_generic_cu(lie_qwen_matrix_observer *o,
     if(!o->plan.fingerprint)o->plan.fingerprint=1;
     return LIE_OK;
 }
+lie_status lie_qwen_matrix_observer_bind_q8_weight_hint(lie_qwen_matrix_observer *o,lie_error *e) {
+    if(!o||o->failed)return invalid(e,"Invalid Q8 weight-hint observer binding");
+    unsigned count=0;
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        if(o->plan.entries[i].dispatch_count)
+            return invalid(e,"Q8 weight hints must be bound before dispatch");
+        count+=q8_input_binding(&o->plan.entries[i],o->device_type[i]);
+    }
+    if(!count) {
+        if(e)snprintf(e->message,sizeof(e->message),"No eligible original Q8 weight-hint roles");
+        return LIE_UNSUPPORTED;
+    }
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        lie_kernel_plan_entry *entry=&o->plan.entries[i];
+        if(!q8_input_binding(entry,o->device_type[i])||
+           entry->selected_variant==LIE_QWEN_POLICY_Q8_WEIGHT_HINT)continue;
+        entry->selected_variant=LIE_QWEN_POLICY_Q8_WEIGHT_HINT;
+        o->allowed_routes[i]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT;
+        o->plan.fingerprint=word(word(o->plan.fingerprint,i),entry->selected_variant);
+    }
+    if(!o->plan.fingerprint)o->plan.fingerprint=1;
+    return LIE_OK;
+}
 void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
     const lie_qwen_dense_request *r,lie_qwen_dense_route route) {
     if(!o||o->failed)return;
     /* Selection already occurred once at the numerical boundary. Do not
      * repeat shape resolution, allocation or synchronization while observing. */
-    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE||
+    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT||
        !(o->allowed_routes[index]&(UINT64_C(1)<<route))){o->failed=true;return;}
     lie_kernel_plan_entry *entry=&o->plan.entries[index];
     if(r->storage_type!=o->device_type[index]||r->k!=entry->k||r->m!=entry->m||
@@ -156,6 +179,11 @@ void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
     if(route==LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE&&
        (entry->selected_variant!=LIE_QWEN_POLICY_Q8_GENERIC_CU||
         !q8_generic_cu_binding(entry,r->storage_type)||r->prefill||r->rows!=1)){
+        o->failed=true;return;
+    }
+    if(route==LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT&&
+       (entry->selected_variant!=LIE_QWEN_POLICY_Q8_WEIGHT_HINT||
+        !q8_input_binding(entry,r->storage_type)||r->prefill||r->rows!=1)){
         o->failed=true;return;
     }
     const bool planar=entry->selected_variant==LIE_QWEN_POLICY_Q8_PLANAR&&r->rows==1&&!r->prefill;

@@ -35,7 +35,7 @@ foreach(fragment
     "lie_hip_qwen_q8_vector_k_cooperative(w.data, q.data, out, &request, stream_)"
     "lie_hip_qwen_q8_vector_k_cooperative_automatic(w.data, q.data, out, &request, stream_)"
     "LIE_QWEN_Q8_CU_MODE_ENABLED"
-    "LIE_QWEN_DENSE_Q8_K_CU_MODE"
+    "k_cooperative ? lie_qwen_model_q8_cu_route()"
     "LIE_QWEN_Q8_K_COOPERATIVE_DIAGNOSTIC"
     "LIE_QWEN_Q8_K_COOPERATIVE_ENABLED"
     "std::getenv(\"LIE_DIAG_Q8_K_COOPERATIVE\")"

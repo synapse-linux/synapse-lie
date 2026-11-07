@@ -5325,3 +5325,19 @@ borrowed-span structure and16argument HIP enqueue. Public structure layouts,
 persisted State,HTTP and metrics contracts are unchanged. Core and numerical
 consumers must rebuild together to resolve the additive C symbol. Host/link and
 component evidence do not establish original-model dispatch or serving parity.
+## 2026-11-07 — shared Q8 weight-hint delivery identity
+
+The additive pure C17 provider query `lie_qwen_model_q8_cu_route()` reports the
+leaf compiled into the linked model provider. It performs no GPU work and is
+not inferred from bench/server adapter flags. The normal provider always binds
+this symbol, including OFF builds. Its shared owner and numerical entry ABI
+remain unchanged; old provider artifacts require a new coherent build.
+
+Pre-dispatch observer admission adds policy14 and successful host route13 for
+the original-Q8 stacked input roles. Existing IDs and ABI2 structures retain
+their values/layout. No eligible role returns UNSUPPORTED without mutation;
+late admission and unadmitted observations fail. Ordinary/non-MTP semantic
+selection remains in the actual caller. Native MTP, batch and prefill paths
+remain valid observations of their existing route. Host counts are not GPU
+execution proof. R872 local normal/sanitized checks pass; actual normal provider
+link, CTest, GPU route and performance qualification remain pending.
