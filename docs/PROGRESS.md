@@ -40164,3 +40164,16 @@ BadRequestError/parsing-loop diagnosis. Original runner10PID1231107/start1459326
 mailman is live under the same keeper/server;ten tasks remain unresolved.
 Source-bound local interim projection only,zero extra remote/model requests;
 final inventory and Q8link/route/canonical measurement still await Mini closure.
+
+
+## 2026-11-07 — R868 route-method reuse verified without new GPU work
+
+Nine existing case/review/trace/input/image files rehash against actual R864
+strong/staged records and current R868contract. Native39-image parent and
+same hint images agree;AR8K/TG4/C1/chunk2048/cache0 protocol remains applicable.
+Old freezer binds8C17/870artifacts and cannot act as current admission. Actual
+R86831CTest/10C17/2host-only-HIP receipt,binary/preflight,inventory/strong/release/
+external and fresh live predecessor bindings are still required,then actual
+runtime route before the unprofiled canonical curve. Local intake0,peakCPU
+81.375C,zero network/stage/model/GPU calls;no new run/reservation/default claim.
+The original Mini and source-pinned post-release controller remain untouched.

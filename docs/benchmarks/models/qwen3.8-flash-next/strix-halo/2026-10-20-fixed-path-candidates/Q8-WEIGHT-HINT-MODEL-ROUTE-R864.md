@@ -291,3 +291,29 @@ PP/TG measurement remain open. No new model-throughput gain is claimed.
 
 Evidence: `after-mini-build.py`, `after-mini-controller-inputs.json`,
 `after-mini-controller-checks.json` and `after-mini-check-thermal/` within R868.
+
+
+## R868 route-method reuse intake
+
+A local source/receipt audit binds nine original inputs and readers to the
+actual R864strong receipt:case/review helpers,both trace readers,storage reader,
+physical token file,full normalized census and native/hint numerical images.
+Current bytes match the saved staged copies and original hashes. The same
+native image belongs to R868's39-image parent set;the hint image is identical.
+The original AR8K/TG4/shared-core/cache0/chunk2048 protocol remains applicable;
+no algorithm or trace-reader change is needed for the repaired host seam.
+
+This does not make the old R864admission plan current. Its freezer binds the
+old8C17/870-artifact link. After R868actual31CTest/10C17/2host-only-HIP build,
+metadata must bind the new captured executable/hash/preflight,actual inventory,
+strong/release/external retirement and fresh registry/boot/KFD/model/resources.
+The resulting runtime witness must still prove selected GPU kernels and full
+loaded-image identity before the canonical unprofiled comparison. Exact
+whole-model graph-node membership remains unclaimed.
+
+The local intake exits0,peakCPU81.375C,zero network/stage/model/GPU calls.
+Actual R868link and runtime remain absent;no run ID,reservation,admission plan,
+new variant or performance/default claim is created. The original Mini R867
+and its existing observer/controller remain unchanged.
+Evidence: `r868-q8-weight-hint-symmetric-build/route-method/`,including
+`reference-intake.json`,its source and complete local thermal result.
