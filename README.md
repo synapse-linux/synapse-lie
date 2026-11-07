@@ -44,7 +44,12 @@ latency rises0.726872to0.795612ms (+9.457%), with all12pairs slower; native stay
 selected. Build/export/checker failures and actual successful compilation/CTests
 are preserved separately. No new model PP/TG or numerical-default change.
 
-[Current original Mini: no thinking and embedded MTP, R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
+[Current original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
+runs with no thinking and embedded MTP on .157. At12:39:39UTC, one of19tasks
+is terminal with `BadRequestError` and no reward; the second task is live.
+The original suite, server and post-release observer remain unchanged.
+
+[Previous completed original Mini R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
 has completed on .157: **19/19 tasks, twelve PASS, five verifier FAILs and two
 context-budget exceptions**. All790 artifact hashes and external retirement
 checks pass; the machine was released at09:02:42UTC. Cython passes in 33m46.8s, with

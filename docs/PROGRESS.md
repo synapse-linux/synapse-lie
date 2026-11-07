@@ -40066,3 +40066,20 @@ ABBA arithmetic retained. One full saved128-point walk replay,15negative
 conditions and original CPU child exit7 pass locally;peakCPU80.25C.
 CPU-created loaded receipts are not GPU evidence;no real current-model speed,
 link/31CTest,runtime route or curve is claimed. R867Mini remains sole .157scope.
+
+
+## 2026-11-07 — R868 one-build handover controller validated locally
+
+The CPU-only controller accepts actual complete R848 retirement despite native
+quality failures and rejects ten bad collection/source/authority conditions.
+Final local input check verifies552pins, with zero network calls or stage.
+After actual R867 collection it can freeze, perform one GPU-masked Q8 host
+link and collect, then stop; no numerical compilation, model request or
+benchmark is delegated. Fresh live gates and actual target31CTest remain.
+Peak local validation53.25C; sources/checks/thermal records are retained.
+
+At12:39:39UTC R867 keeper1102428/start145214081 and server1102433/start145214101
+are live with original runner02PID1153181/start145594448. First task finishes
+in3770.375963s with original BadRequestError/no reward; runner exit0 is not
+quality PASS. The exact original local observer4053995/start27477571 is live
+outside the sandbox. No duplicate suite, task retry or harness/server change.

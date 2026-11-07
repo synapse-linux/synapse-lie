@@ -1,8 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 11:30:30 UTC: **running, 0/19 terminal results**.
-First original task `break-filter-js-from-html` started at 11:29:59 UTC.
+Status at 2026-11-07 12:39:39 UTC: **running, 1/19 terminal results, 0 PASS**.
+The second original task, `fix-ocaml-gc`, started at 12:32:54 UTC and its
+original runner, keeper and server identities are verified live. The first
+task's original receipt records `BadRequestError`, no reward, and 3770.375963
+seconds of task wall time. Its runner exits0; this is not a task PASS.
 This is a fresh execution; R848 results and failures remain preserved.
 
 | Setting | Frozen value |
@@ -81,3 +84,17 @@ Evidence: `live-delay-reconciliation.json`, SHA-bound metadata/count readers,
 10-turn payload snapshot stays local;the compact published findings contain
 no generated command or response body. Q8 qualification follows actual Mini
 retirement; its candidate remains unselected in this suite.
+
+## First terminal receipt and continued execution, 12:40:32 UTC
+
+The original first-task receipt is finished at12:32:53UTC and hashes to
+`a843f89ea58c91d915ae7f8acd1c9c4e8426ad93835338847d2b8c6ea9e61f61`.
+It reports `BadRequestError` and no reward; the exception's detailed cause is
+not inferred from its type. The metadata-only reader transfers no exception
+body, prompt, generated command, response or raw log. No retry, harness patch,
+server restart or duplicate suite is launched. The original suite continues
+under its frozen19-task scope. The original local completion observer is
+independently verified live by exact PID/start/script hash outside the sandbox.
+
+Evidence: `metadata-live-state-20261107T123939827084Z.json` and
+`terminal-task01-metadata-20261107T124032359063Z.json`.

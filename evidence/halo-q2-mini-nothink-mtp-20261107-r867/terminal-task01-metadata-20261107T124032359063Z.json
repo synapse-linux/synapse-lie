@@ -1,0 +1,23 @@
+{
+  "actual_exit_code": 0,
+  "reader_source": "import datetime,hashlib,json\nfrom pathlib import Path\nr=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r867')\nraw=(r/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\ns=json.loads((r/'q2/session.json').read_bytes());c=next(x for x in s['commands']if x['name']=='runner-01');assert 'actual_exit_code'in c\njob=p['evaluation']['jobs'][0];paths=list((r/'q2/benchmark/jobs'/job['job_name']).glob('*__*/result.json'));assert len(paths)==1\nb=paths[0].read_bytes();v=json.loads(b);assert v.get('finished_at');assert v['task_name']in(job['task'],'terminal-bench/'+job['task'])\ne=v.get('exception_info');reward=(v.get('verifier_result')or{}).get('rewards')or{}\na=datetime.datetime.fromisoformat(v['started_at']);z=datetime.datetime.fromisoformat(v['finished_at'])\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256=hashlib.sha256(raw).hexdigest(),task=job['task'],task_finished=True,started_at=v['started_at'],finished_at=v['finished_at'],task_wall_seconds=(z-a).total_seconds(),passed=reward.get('reward')==1 and e is None,reward=reward.get('reward'),exception_type=e.get('exception_type')if e else None,actual_runner_exit_code=c['actual_exit_code'],original_receipt_sha256=hashlib.sha256(b).hexdigest(),read_only=True,raw_interaction_transferred=False)))\n",
+  "reader_source_sha256": "dacd65ade2253c2cc1f2ae4bda429343f9de7372d84f2ccbe20287a9b8276987",
+  "stdout": "{\"observed_at\": \"2026-11-07T12:40:32.293792+00:00\", \"plan_sha256\": \"5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3\", \"task\": \"break-filter-js-from-html\", \"task_finished\": true, \"started_at\": \"2026-11-07T11:30:02.697693Z\", \"finished_at\": \"2026-11-07T12:32:53.073656Z\", \"task_wall_seconds\": 3770.375963, \"passed\": false, \"reward\": null, \"exception_type\": \"BadRequestError\", \"actual_runner_exit_code\": 0, \"original_receipt_sha256\": \"a843f89ea58c91d915ae7f8acd1c9c4e8426ad93835338847d2b8c6ea9e61f61\", \"read_only\": true, \"raw_interaction_transferred\": false}\n",
+  "stderr": "",
+  "observed": {
+    "observed_at": "2026-11-07T12:40:32.293792+00:00",
+    "plan_sha256": "5f851422e793d31bece391c2008326309e8d700dcba0668e7a19cca232c68ce3",
+    "task": "break-filter-js-from-html",
+    "task_finished": true,
+    "started_at": "2026-11-07T11:30:02.697693Z",
+    "finished_at": "2026-11-07T12:32:53.073656Z",
+    "task_wall_seconds": 3770.375963,
+    "passed": false,
+    "reward": null,
+    "exception_type": "BadRequestError",
+    "actual_runner_exit_code": 0,
+    "original_receipt_sha256": "a843f89ea58c91d915ae7f8acd1c9c4e8426ad93835338847d2b8c6ea9e61f61",
+    "read_only": true,
+    "raw_interaction_transferred": false
+  }
+}

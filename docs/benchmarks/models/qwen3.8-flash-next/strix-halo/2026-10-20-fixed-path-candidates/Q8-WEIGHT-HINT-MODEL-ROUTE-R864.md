@@ -270,3 +270,24 @@ live gates and the real six-process comparison remain unexecuted. Current Mini
 R867 still owns .157;no stage,model request,build,waiter or reservation is added.
 Evidence: `r868-q8-weight-hint-symmetric-build/canonical-method/`,including
 `method-contract.json`,`method-checks.json`and actual thermal/child statuses.
+
+## Post-Mini host-build controller
+
+The prepared controller waits locally for R867's verified inventory, external
+release checks and complete19-task summary. Task quality is reported separately:
+the saved R848 outcome with12PASS is accepted as a retired predecessor. Ten
+invalid readiness/source/authority conditions are refused by the CPU checks;
+no remote calls or model requests are made in those checks. PeakCPU53.25C.
+The final check validates552 source/capsule/helper pins without network access.
+
+After collection, it invokes the existing freezer for fresh live predecessor,
+boot/KFD/model/SDK/resource checks. Only then may it run the one GPU-masked
+R868 host link and its collector, preserving actual nonzero exits and stopping
+without retry. It cannot launch a numerical build, model profile or benchmark.
+The pinned source, absolute observation deadline and exclusive start record
+prevent a silent second controller or restart. While waiting it owns no GPU,
+FD, lease or reservation. Actual link/31CTest, route witness and canonical
+PP/TG measurement remain open. No new model-throughput gain is claimed.
+
+Evidence: `after-mini-build.py`, `after-mini-controller-inputs.json`,
+`after-mini-controller-checks.json` and `after-mini-check-thermal/` within R868.
