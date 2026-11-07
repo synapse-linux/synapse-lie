@@ -40407,3 +40407,11 @@ session99986 supervises the original launcher185440/start29190371. No repeat
 launch,default change or benchmark result. Prepared post-release publisher
 requires all768original samples, full saved replay and external retirement;
 it is not yet executed. Scope remains bounded and ownership unchanged.
+
+R870completion observer197593/start29233128 is now live in unified session82799,
+source d9a79acc. It validates only the existing launcher185440/start29190371;
+no remote calls while waiting and no restart path. After the original terminal
+driver receipt it verifies unchanged source pins, then runs the existing
+collector and prepared publisher under local98C guards. Actual benchmark stays
+in session99986 with the same remote keeper. Collection/publication are not
+yet executed; their final receipts will distinguish success from interruption.

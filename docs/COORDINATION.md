@@ -18970,3 +18970,10 @@ original first warmup, no exit/review/release yet. Original local launcher
 185440/start29190371 is supervised by unified session99986 with current
 heartbeat. No second launcher,waiter,reservation or future grant. The same
 keeper retains bounded owned closure/release responsibility.
+
+One local completion observer197593/start29233128,session82799,now watches
+only the existing R870launcher185440/start29190371. Source d9a79acc is retained;
+zero remote calls while waiting,no benchmark start/restart/termination path.
+Only after the original terminal driver receipt may it collect the already
+released scope and publish saved measurements under local98C guards. Current
+remote keeper/window ownership is unchanged;no future grant.
