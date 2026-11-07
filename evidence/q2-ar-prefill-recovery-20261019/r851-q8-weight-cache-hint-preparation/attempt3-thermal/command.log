@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r851-q8-weight-cache-hint-preparation/check.py", line 135, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r851-q8-weight-cache-hint-preparation/check.py", line 68, in main
+    command(argv,stem+'-compile')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r851-q8-weight-cache-hint-preparation/check.py", line 32, in command
+    assert (child.returncode==expected if expected is not None else child.returncode!=0),record
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'argv': ['/usr/bin/clang', '-x', 'c', '-std=c17', '-O3', '-fno-vectorize', '-fno-slp-vectorize', '-Wall', '-Wextra', '-Werror', '-Wpedantic', '-DLIE_Q8_WEIGHT_CACHE_HINT_ENABLED=1', '-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/test-q8-weight-cache-hint-loads.c', '-o', '/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r851-q8-weight-cache-hint-preparation/attempt3/c-1-san', '-fsanitize=address,undefined', '-fno-omit-frame-pointer'], 'actual_exit_code': -6, 'expected_exit': 0, 'elapsed_s': 0.22136599602526985, 'stdout_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'stderr_sha256': 'e4652e41b5ed1019fc29a2dfed71d3c1c3cdd36b8318ca9d614ed77635b3df1f'}

@@ -1,0 +1,215 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_sha256": "500df7fbe43b8b8b7d5515cefd640c44da6fdb0aa87ddefba33d9204306312d1",
+  "source_sha256_map": {
+    "tools/qualification/q8-weight-cache-hint-loads.h": "f0a724b61bdba5e7bab9fab925582f79fb20032cf82d8d5d9f24fc773c36574c",
+    "tools/qualification/test-q8-weight-cache-hint-loads.c": "37c582827fd8ba01fb2e601f68a29e16e6892d2f366a82e0136d4c57999ea065",
+    "tools/qualification/q8-weight-cache-hint-host-adapter.c": "2379a7796e9e8d7849a793439554a961e0d905b14bed8894d07e7bdb438f2724",
+    "tools/qualification/q8-weight-cache-hint-codegen.c": "4a25a1d66b7256494d90fe2f8760cc7c1a21087dee9bc254d35ed7f06f3a39b9",
+    "kernels/hip/qwen_flash/q8_k_cooperative_body.inc": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "kernels/hip/qwen_flash/vector.hip": "4da80646e98dd7f3c7a657758d01bb99b30c6ee30172baea20d92bc33ab5c63a",
+    "tools/qualification/q8-weight-cache-hint-compose.py": "421f72fcca1e99d9eaf3d8cb302d97a7338eaaee072797598e44582716ccfddf",
+    "tools/qualification/q8-weight-cache-hint-probe.hip": "645ae44dfcd583d3330c09a5d608899930f6d32bfa2c808d765379e8d7b9fb6a",
+    "tools/qualification/q8-weight-cache-hint-probe.h": "47692f23b9637851c09a76891cebfad50d7ee5fa5f17e22231dc241ca1b67124",
+    "kernels/hip/qwen_flash/q8_compact_scales_entry.inc": "1e9a37d5e4fb89743c8158c0ce3d1a9a4987cd5a96449acca3ab0994c7f40078",
+    "tools/qualification/q8-compact-scales-binding.h": "c7f5a8e6a3d3622425ade50cb41f6577b7b0c472c44409839c07a0afd2c1bb40",
+    "tools/qualification/q8-k-row-pairs-binding.h": "f83d7a3ad429a9c4661d9abfc17a2cb3394b2bf148e7d75e2b603eb9b41ea1b8",
+    "tools/qualification/q8_weight_cache_hint/CMakeLists.txt": "26bd65b466d153bfa1dbea2a6de4b85db442844383c5adb1f3293018c1c457f2",
+    "tests/test_qwen_q8_compact_scale_binding.cpp": "fa725b6118b57003923cef1e9181c3cd26436c40ecfeca0c1aa4103b956bbf54",
+    "src/models/qwen_vector.c": "2db851f1a432f6a7139e77d6eb656b7c3a2d47800a68779b77ec5f5c2d16124e"
+  },
+  "compiler_sha256": "b53890006355553d68159ddeafd47586f74d9bf8febee4132763fa0ec84e3b44",
+  "actual_host_executions": [
+    {
+      "language": "c17",
+      "hint": 0,
+      "sanitizers": false,
+      "passed": true,
+      "hint_mode": 0,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    },
+    {
+      "language": "c17",
+      "hint": 0,
+      "sanitizers": true,
+      "passed": true,
+      "hint_mode": 0,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    },
+    {
+      "language": "c17",
+      "hint": 1,
+      "sanitizers": false,
+      "passed": true,
+      "hint_mode": 1,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    },
+    {
+      "language": "c17",
+      "hint": 1,
+      "sanitizers": true,
+      "passed": true,
+      "hint_mode": 1,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    },
+    {
+      "language": "c++20",
+      "hint": 0,
+      "sanitizers": false,
+      "passed": true,
+      "hint_mode": 0,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    },
+    {
+      "language": "c++20",
+      "hint": 0,
+      "sanitizers": true,
+      "passed": true,
+      "hint_mode": 0,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    },
+    {
+      "language": "c++20",
+      "hint": 1,
+      "sanitizers": false,
+      "passed": true,
+      "hint_mode": 1,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    },
+    {
+      "language": "c++20",
+      "hint": 1,
+      "sanitizers": true,
+      "passed": true,
+      "hint_mode": 1,
+      "scale_bit_checks": 262144,
+      "code_word_checks": 2097152,
+      "alignments": 4,
+      "all_65536_scale_patterns": true,
+      "model_forward": false
+    }
+  ],
+  "actual_C17_owner_and_CXX20_entry_tests": [
+    {
+      "sanitizers": false,
+      "host_launch_recorder": true,
+      "GPU_used": false,
+      "actual_3arg_launches": 2,
+      "pre_enqueue_refusals": 40,
+      "sticky_error": true
+    },
+    {
+      "sanitizers": true,
+      "host_launch_recorder": true,
+      "GPU_used": false,
+      "actual_3arg_launches": 2,
+      "pre_enqueue_refusals": 40,
+      "sticky_error": true
+    }
+  ],
+  "standalone_CMake_recipe_prepared": true,
+  "standalone_CMake_configured": false,
+  "reversible_native_body_composition": {
+    "passed": true,
+    "source_sha256": "5d36001af905e8f3d6803305d85715670354428ed4bc55fd5a5de2d041f93d78",
+    "candidate_sha256": "4bc0c57cfb9389b5436641b433d839f56a7f966f3038145dbf756ef0470092dc",
+    "edits": 2,
+    "inverse_exact": true,
+    "only_axis": "Original Q8 weight code/scale non-temporal load hint",
+    "activation_loads_unchanged": true,
+    "original_codes_and_scale_bits_preserved": true,
+    "arithmetic_barrier_and_reduction_source_unchanged": true,
+    "intended_M": [
+      16384,
+      13312
+    ],
+    "intended_K": 2560,
+    "intended_threads": 64,
+    "intended_LDS_bytes": 2560,
+    "new_precision_narrowing": false,
+    "new_mirror_bytes": 0,
+    "actual_HIP_kernel_compiled": false,
+    "launch_verified": false,
+    "performance_measured": false
+  },
+  "negative_controls": [
+    "missing-0",
+    "duplicate-0",
+    "already-edited-0",
+    "missing-1",
+    "duplicate-1",
+    "already-edited-1",
+    "already-composed",
+    "invalid-hint-2",
+    "invalid-hint--1"
+  ],
+  "compiled_local_gfx1151_load_sentinels": [
+    {
+      "function": "lie_q8_hint_code_probe",
+      "control_loads": [
+        "global_load_b32 v1, v1, s[0:1] offset:2"
+      ],
+      "hint_loads": [
+        "global_load_b32 v1, v1, s[0:1] offset:2 slc dlc"
+      ],
+      "full_asm_function_identical": false
+    },
+    {
+      "function": "lie_q8_hint_scale_probe",
+      "control_loads": [
+        "global_load_u16 v1, v1, s[0:1]"
+      ],
+      "hint_loads": [
+        "global_load_u16 v1, v1, s[0:1] slc dlc"
+      ],
+      "full_asm_function_identical": false
+    },
+    {
+      "function": "lie_q8_hint_input_probe",
+      "control_loads": [
+        "global_load_b32 v1, v0, s[0:1]"
+      ],
+      "hint_loads": [
+        "global_load_b32 v1, v0, s[0:1]"
+      ],
+      "full_asm_function_identical": true
+    }
+  ],
+  "local_sentinel_is_not_complete_HIP_or_loaded_GPU_evidence": true,
+  "actual_numerical_HIP_candidate_compiled": false,
+  "actual_model_caller_changed": false,
+  "numerical_GPU_parity_verified": false,
+  "performance_measured": false,
+  "Mini_R848_unchanged": true,
+  "new_GPU_window": false,
+  "future_grant": false
+}

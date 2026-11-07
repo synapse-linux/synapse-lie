@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R851 private weight hints: local CPU/codegen checks only
+
+Eight real C17/C++20 normal/sanitized transport binaries, two actual shared
+entry recorders, reversible native composition and local gfx1151 load-only
+sentinels pass. Original LLVM/frontend failures are retained. Full HIP build,
+GPU arrays, graph/image custody and timing remain open; no model/default gain.
+[Exact scope and remaining checklist](Q8-WEIGHT-HINT-PREPARATION-R851.md).
+The owner-requested [original Mini R848](MINI-NOTHINK-MTP-R848.md) remains the
+sole live .157 scope, no-thinking and embedded MTP verified, no final task
+verdict yet. Its saved build and original harness remain unchanged.
+
 ## 2026-11-07 — R838 actual indexer arrays/graphs/images pass;256K component positive
 
 One saved GPU command and independent full-array review exit0:39operand

@@ -1,0 +1,11 @@
+{
+  "source_sha256": {
+    "tools/qualification/q8-weight-cache-hint-loads.h": "7ec2b04d7cbd884037498e1963260c75a65e3be657940de3d0d9ad5b7d273bd4",
+    "tools/qualification/test-q8-weight-cache-hint-loads.c": "2c53a26407a939f08ec8c78e4946d206088834822bb883bec0bd64728ac431ea",
+    "tools/qualification/q8-weight-cache-hint-codegen.c": "4a25a1d66b7256494d90fe2f8760cc7c1a21087dee9bc254d35ed7f06f3a39b9"
+  },
+  "check_source_sha256": "0068bc6c0dfc25d838fd8918e89df2fa5f0a64b5f1bdc0d1a1a6bff5495719e2",
+  "actual_outer_exit_code": 1,
+  "compiler_actual_exit_code": -6,
+  "phase": "Clang23 x86 ASan compilation of four-byte vector non-temporal load; no GPU compilation or execution started"
+}

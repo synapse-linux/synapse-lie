@@ -18587,3 +18587,16 @@ Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-p
 Mini R848 remains sole .157 owner; no build, GPU/model request, default change,
 foreign action or future grant from this audit. Goal and HC actual-build/device
 qualification remain open.
+
+## 2026-11-07 — R851 local-only private Q8 preparation
+
+Original weight code/scale hints have real CPU transport/entry/sanitizer and
+local freestanding gfx1151 load-codegen checks, independent saved-output review
+and a prepared standalone HIP object recipe. Full HIP compilation, native
+extraction neutrality, GPU arrays/graphs/images and timing remain pending.
+Original compiler/frontend failures are retained. No .157 staging/admission,
+resource ownership, model modification or future grant follows from this work.
+R848 original Mini remains sole live GPU scope, its saved server and frozen
+harness unchanged. R847 HC build remains never staged/admitted and needs a
+fresh predecessor only after actual Mini strong closure/release/keeper checks.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md`.

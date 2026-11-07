@@ -38,6 +38,12 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[Current original Mini: no thinking and embedded MTP, R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
+is running on .157; final task verdicts remain pending. The private
+[Q8 weight-hint preparation R851](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md)
+passes local transport/entry/sanitizer and load-sentinel checks only. Full HIP,
+GPU numerics and performance remain unqualified; Mini's saved build is unchanged.
+
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 
 [Private four-wave Q2 prefill preparation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md):

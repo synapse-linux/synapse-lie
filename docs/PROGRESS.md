@@ -39627,3 +39627,20 @@ Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-p
 Mini R848 remains sole .157 owner; no build, GPU/model request, default change,
 foreign action or future grant from this audit. Goal and HC actual-build/device
 qualification remain open.
+
+## 2026-11-07 — R851 private Q8 weight hints, local checks complete
+
+Distinct original-weight code/half-scale non-temporal load hints are composed
+into the selected two-wave CU body with exact numerical-body inverse. Eight
+actual C17/C++20 normal+ASan/UBSan/LSan1 transport binaries pass 2097152 scale
+and16777216 word checks; two shared C17/C++20 entry recorders retain both shapes,
+80 refusals and sticky errors. Three local gfx1151 load-only sentinels show
+weight slc/dlc and exact unchanged activation function; these are not full HIP
+kernel/resource, GPU numerical or speed evidence. Thirty final commands and
+independent saved review pass at62.125C<98C. Original three LLVM compiler
+crashes and one driver-flag failure remain, with exact input snapshots/exits.
+Standalone HIP object/six CPU CTest recipe is prepared but not configured/run.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md`.
+MiniR848 remains sole .157 owner and unchanged; no new remote scope, default,
+model/quality/performance claim or future grant. HC actual build stays next
+after Mini release; broad optimization targets remain open.

@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "saved_output_only": true,
+  "verification_sha256": "88e0b2eac386521daf81fc52a4ea7c654392ff1d39c0bf3edf8287c35a9d5a4b",
+  "actual_commands": 30,
+  "actual_transport_executions": 8,
+  "scale_bit_checks": 2097152,
+  "code_word_checks": 16777216,
+  "actual_entry_executions": 2,
+  "host_recorded_launches": 4,
+  "pre_enqueue_refusals": 80,
+  "complete_local_sentinel_output_sha256": {
+    "sentinel-0.ll": "1561eaa908623d6a3e17cefca303f4a96f68ab8c2cf916682e05f27322532653",
+    "sentinel-0.s": "f14543b6a002a470afd4151a2aa6e34c3ec81c2fa4fb039246125cccb1534d5b",
+    "sentinel-1.ll": "65f4fcfe02b6afca174f9a45d9c0ba94968eacd27968fe1e6f4268c49e5e6f4b",
+    "sentinel-1.s": "c98f0fc35b01a0aa913b8365381054bd678e96d669211029da25e04909e00821"
+  },
+  "original_failures": [
+    {
+      "scope": ".",
+      "actual_exit_code": -6,
+      "commands_sha256": "60d4f9574a16740275d278c1a19d8547e78e7af0c0a38c89540f39c5ff1d4bae",
+      "source_sha256": "0068bc6c0dfc25d838fd8918e89df2fa5f0a64b5f1bdc0d1a1a6bff5495719e2"
+    },
+    {
+      "scope": "attempt2",
+      "actual_exit_code": -6,
+      "commands_sha256": "28d6d0698c5efab244dd869feab6cbee4d0049e08f031a56686a72e143feb065",
+      "source_sha256": "b14393749c5605d05af8861059ed38e6ca2751ba459769c244ed84366d0d6cbf"
+    },
+    {
+      "scope": "attempt3",
+      "actual_exit_code": -6,
+      "commands_sha256": "54eec98317a3206da2a56df5c53dad77208ca7a0eabd402c4336b6bfe1bed19b",
+      "source_sha256": "ef32683d8b446a51d3493394ebce8a8893c417308b35fe61a49a04225f44077e"
+    },
+    {
+      "scope": "attempt4",
+      "actual_exit_code": 1,
+      "commands_sha256": "80e15806a51975037d867b86d6cf9c73c1606d442d0e8669dd054a6d8fbd829c",
+      "source_sha256": "078abeacba54d1de98497a1db6aac0ecb15a54d6add114091767488f435a921c"
+    }
+  ],
+  "peak_local_c": 62.125,
+  "actual_HIP_kernel_compiled": false,
+  "numerical_GPU_parity": false,
+  "performance_measured": false,
+  "new_GPU_scope": false,
+  "Mini_unchanged": true,
+  "future_grant": false
+}

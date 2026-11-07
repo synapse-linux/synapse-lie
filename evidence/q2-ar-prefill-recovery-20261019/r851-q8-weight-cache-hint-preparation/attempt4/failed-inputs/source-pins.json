@@ -1,0 +1,6 @@
+{
+  "tools/qualification/q8-weight-cache-hint-codegen.c": "4a25a1d66b7256494d90fe2f8760cc7c1a21087dee9bc254d35ed7f06f3a39b9",
+  "tools/qualification/q8-weight-cache-hint-loads.h": "f0a724b61bdba5e7bab9fab925582f79fb20032cf82d8d5d9f24fc773c36574c",
+  "tools/qualification/q8-weight-cache-hint-host-adapter.c": "2379a7796e9e8d7849a793439554a961e0d905b14bed8894d07e7bdb438f2724",
+  "tools/qualification/test-q8-weight-cache-hint-loads.c": "37c582827fd8ba01fb2e601f68a29e16e6892d2f366a82e0136d4c57999ea065"
+}
