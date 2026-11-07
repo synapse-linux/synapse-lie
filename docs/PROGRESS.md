@@ -39607,3 +39607,23 @@ Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-p
 R848 original no-thinking/MTP Mini remains the sole admitted .157 scope, unchanged.
 R847 masked build never staged/admitted and needs fresh predecessor-bound scope
 after Mini closure. No new GPU work, optimization default, cleanup or future grant.
+
+
+## 2026-11-07 — R850 saved changed-call Q8 closure
+
+CPU-only replay of both R822 profiles matches all5901 normalized AR dispatches
+and488 generic-Q8 pairs, on one target queue per step. The228 actually changed
+CU calls add9054ns;260unchanged generic calls add62159ns;other AR kernels
+subtract68348ns. Total kernel delta2865ns, gap62352ns and span65217ns close
+with zero residual. Ten altered-order/shape/queue/route/interval cases fail.
+A JSON integer-key comparison error remains as original exit1; the exact
+serialization-domain correction and independent integer CSV review pass.
+
+The earlier R806 positives and R822 unprofiled AR-0.133417% result remain.
+No whole-model or physical cache/clock/host cause is inferred from two profiles;
+no retrospectively fitted graph-only selector or unchanged retry is introduced.
+R849's dominant8.710ms Q8 CU input is a different unchanged path.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-CHANGED-CALL-CLOSURE-R850.md`.
+Mini R848 remains sole .157 owner; no build, GPU/model request, default change,
+foreign action or future grant from this audit. Goal and HC actual-build/device
+qualification remain open.

@@ -36549,5 +36549,21 @@
     "linked_image_join_is_not_full_runtime_module_capture": true,
     "GPU_started": false,
     "future_grant": false
+  },
+  "r850_changed_Q8_call_attribution": {
+    "state": "SAVED_COMPLETE_ORDER_AND_PHASE_LEDGER_REPLAY_PASSED",
+    "evidence": "evidence/q2-ar-prefill-recovery-20261019/r850-q8-changed-call-closure/verification.json",
+    "verification_sha256": "493a71f4b95d610149de1a045a7efeb5cd69ec13cde70dc3617c4cbd00c67cec",
+    "all_generic_Q8_calls": 488,
+    "changed_calls": 228,
+    "changed_delta_ns": 9054,
+    "unchanged_generic_delta_ns": 62159,
+    "other_AR_delta_ns": -68348,
+    "total_kernel_delta_ns": 2865,
+    "span_delta_ns": 65217,
+    "causal_host_cache_or_clock_claim": false,
+    "new_default_or_kernel": false,
+    "GPU_started": false,
+    "future_grant": false
   }
 }
