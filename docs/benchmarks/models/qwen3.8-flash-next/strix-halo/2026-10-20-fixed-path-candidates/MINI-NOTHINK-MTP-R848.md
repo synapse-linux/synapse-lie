@@ -1,17 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and embedded MTP: R848
 
-## Running, 2026-11-07
+## Completed, 2026-11-07
 
-Latest verified suite status, **08:48:30 UTC**: seventeen of19 tasks are terminal.
-Twelve tasks are PASS, reward1.0; `headless-terminal`, `sparql-university` and
-`extract-elf` are FAIL, reward0.0 without an agent exception. Both
+All **19/19 original tasks** finished: **12 PASS, five verifier FAILs with
+reward0 and two context-budget exceptions without a verifier score**. The
+original keeper strongly closed and released at **09:02:42 UTC**. Independent
+evidence review and external retirement pass; all790 collected artifact hashes
+verify. Evidence-review success does not turn a failed task into a pass.
+
+`headless-terminal`, `sparql-university`, `extract-elf`, `overfull-hbox` and
+`mteb-retrieve` fail their native verifiers without an agent exception.
 `break-filter-js-from-html` and `mailman` end with `BadRequestError`, reward `{}`.
-Task18, `overfull-hbox`, is active under the original keeper/server,
-with no release yet. These are partial results from the unchanged original
-suite. The complete trajectories contain288consecutive identical mailman turns
-and100extract-elf turns. The latter also records tolerated extra text before
-JSON. Their root cause remains unproven; earlier live snapshots are retained.
+Complete trajectories contain230consecutive identical first-task turns,
+288mailman turns and100extract-elf turns. The latter also records tolerated
+extra text before JSON. Their root cause remains unproven. Historical live
+observations below remain timestamped; they are not current activity.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
 occurred at **02:53:30 UTC** on `.157`; keeper725898/start142118029 owns the
@@ -55,8 +59,10 @@ external checks. No further GPU window is authorized by this monitor.
 R843 has fully retired before admission. R847 was frozen but never staged or
 admitted and is deferred until this Mini closes; its old plan cannot admit
 against the changed registry. Owner-waived leases/ports remain explicitly empty.
-The original suite can take hours; an observation timeout is not task failure,
-termination or authority to restart. Final task results and PP/TG remain pending.
+The original suite took hours; an observation timeout was not task failure,
+termination or authority to restart. Final results and phase counters are
+retained below. No task, verifier, sampling policy or live server was patched
+or retried during the run.
 
 ## Live trajectory finding, 03:50:08 UTC
 
@@ -479,3 +485,88 @@ At08:48:30UTC task18overfull-hbox is live,runner1083197/start144220959 from
 08:43:59UTC,under the same keeper/server. **17/19terminal:12PASS,3reward0,
 2context exceptions;2pending.** No release or new GPU scope. HC/Q8 qualification
 remains after full Mini retirement,release and external verification.
+
+## Final original results and verified retirement
+
+All19 native task results were collected after actual release. The evidence
+review exits0 and inventory verification passes790/790 hashes, including the
+saved server binary checked locally. These operational checks are independent
+of the **12/19 task PASS rate (63.16%)**; five native reward0 failures and two
+unscored context exceptions remain unchanged.
+
+| Original task | Result | Task wall h:mm:ss | Application PP tok/s | Application TG tok/s |
+| --- | --- | ---: | ---: | ---: |
+| break-filter-js-from-html | Context error | 2:03:31 | 756.585 | 51.877 |
+| fix-ocaml-gc | PASS | 0:25:46 | 857.009 | 43.934 |
+| pypi-server | PASS | 0:04:06 | 671.613 | 48.008 |
+| nginx-request-logging | PASS | 0:04:24 | 934.932 | 47.762 |
+| git-leak-recovery | PASS | 0:02:40 | 750.209 | 45.650 |
+| fix-git | PASS | 0:03:20 | 795.721 | 44.861 |
+| cobol-modernization | PASS | 0:14:55 | 1047.338 | 48.163 |
+| regex-log | PASS | 0:08:01 | 1155.011 | 50.682 |
+| headless-terminal | FAIL | 0:03:39 | 722.692 | 44.238 |
+| mailman | Context error | 1:00:32 | 822.217 | 51.271 |
+| sqlite-with-gcov | PASS | 0:05:21 | 1006.177 | 45.380 |
+| sparql-university | FAIL | 0:05:45 | 946.909 | 45.940 |
+| llm-inference-batching-scheduler | PASS | 0:17:40 | 1029.309 | 44.210 |
+| configure-git-webserver | PASS | 0:04:22 | 884.192 | 45.614 |
+| build-cython-ext | PASS | 0:33:47 | 859.749 | 44.079 |
+| extract-elf | FAIL | 0:28:30 | 625.516 | 52.453 |
+| openssl-selfsigned-cert | PASS | 0:02:12 | 876.998 | 46.972 |
+| overfull-hbox | FAIL | 0:05:18 | 843.264 | 44.503 |
+| mteb-retrieve | FAIL | 0:13:10 | 811.300 | 46.326 |
+
+Task wall times are rounded from native Harbor seconds. Their sum is
+22019.019447seconds (6h06m59s). Admission-to-release is approximately6h09m12s;
+it includes server/preflight/control/retirement work and is a separate scope.
+Application PP/TG use varying histories and live RAM KV reuse; they are not
+fixed2048-token, cache-off corpus-walk benchmarks. No AR-to-MTP acceleration
+factor can be inferred without a matched AR comparison. All19 reasoning-token
+deltas are0. MTP records252257drafts and233668accepts; drafts are not output
+throughput tokens.
+
+### Final two native failures
+
+`overfull-hbox` finishes317.559835seconds, reward0, no agent exception.
+Three of four verifier checks pass, including compilation and no-overfull
+checks. Input preservation fails: `natures -> traits` uses a synonym outside
+the native allowed family. The complete18-turn trajectory has no adjacent
+exact repeated turn; no observation contains the specifically checked JSON
+prefix warning. This does not exclude semantic repetition or every warning.
+The read-only reconciliation exits0 without executing TeX or modifying a task.
+The R848 root retains `review-overfull-terminal.py`; its small receipts are
+under `overfull-terminal-20261107T085510895352Z/`.
+
+`mteb-retrieve` finishes790.329410seconds, reward0, no agent exception.
+File existence passes; `test_data_matches` fails. The original verifier reads
+`HumanEval: Benchmarking Python code generation via functional examples`
+where it expects `MTEB: Massive Text Embedding Benchmark`. The native result
+SHA256 is `23989527db6632aa10582e49d5f4ca8ba4ddf09e41ead7d54f923e17ec39c9fa`;
+CTRF SHA256 is `1e7d29156dce06837a53121409a9811e4f91e07c75dd9e36df28b1f4dc64b83f`.
+This records a wrong submitted result, not a demonstrated kernel/KV/MTP cause.
+
+### Closure and remaining limitations
+
+Strong closure at09:02:42UTC has SHA256
+`b9f7d5c733484a87ddd3fc9eb87e9ef419914795a1f335294e9fb1effd7cef44`;
+release SHA256 is
+`4fd98024a5fbe4849fdaa42741559afbc024c6bf4b55f61033a78776cdeaa2f1`.
+Two external scans find no owned PID/group or KFD client, no owned container
+remains and model metadata is unchanged. The registry tail matches this
+release. The owner-waived FD/port policy remains explicit; no lock or port
+verification is invented. No future window is granted.
+
+The pinned completion monitor collects once after release. Actual collection
+and summary commands both exit0; local thermal peaks are53.25C and51.875C.
+`collection-verification.json`, `task-summary.json`, `task-summary.csv` and
+`final-reconciliation.json` retain the result/receipt bindings. Raw original
+trajectories, task logs and verifier files remain in the local collected tree.
+No harness/verifier/sampling/server change or retry occurred in this run.
+
+Cross-response repetition remains observed in the first task, mailman and
+extract-elf. Effective per-request sampling policy and the loop root cause
+remain uncaptured/unproven. The local HTTP context-classification correction
+is committed and CPU/sanitizer checked, but was not deployed into this frozen
+Mini; SDK recovery and new task quality with that correction remain untested.
+The Mini is retired. HC/Q8 candidate qualification remains separate; no new
+candidate, kernel default or performance improvement is established here.

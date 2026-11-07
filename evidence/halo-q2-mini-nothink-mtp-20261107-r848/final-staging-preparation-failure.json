@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "reason": "Initial small-evidence size guard incorrectly included existing tracked documentation.",
+  "path": "README.md",
+  "observed_bytes": 298528,
+  "git_add_started": false,
+  "model_or_GPU_used": false
+}

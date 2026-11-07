@@ -18744,3 +18744,21 @@ are live with task18runner1083197/start144220959,started08:43:59UTC.
 17/19terminal,12PASS,3reward0,2context exceptions;two pending,no release.
 The existing completion monitor continues;HC/Q8 qualification follows complete
 Mini retirement,strong closure,release and external verification.
+
+## 2026-11-07 — R848 complete original Mini retirement and local collection
+
+The original admitted R848 scope completes19/19 tasks,12PASS,5native reward0,
+2context exceptions. Evidence review0 is separate from quality. Strong closure
+b9f7d5c733484a87ddd3fc9eb87e9ef419914795a1f335294e9fb1effd7cef44 and release
+4fd98024a5fbe4849fdaa42741559afbc024c6bf4b55f61033a78776cdeaa2f1
+at09:02:42UTC bind plan2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5.
+The external verifier reports two empty owned PID/group/KFD scans, no owned
+container and unchanged model metadata; registry tail matches release. The
+original keeper/server are absent before collection. Owner-waived five-FD/port
+policy stays explicit; no release of unacquired locks is claimed.
+
+The existing completion monitor collects once after release;790artifact hashes
+and19original result receipts verify locally. Collection and summary actual0;
+no model/GPU request, remote build, task/server/harness mutation or retry.
+No job, FD, lease, waiter, reservation or future grant remains from R848.
+A later HC/Q8 scope needs its own fresh plan and live admission checks.

@@ -39854,3 +39854,26 @@ keeper/server run task18overfull-hbox,PID1083197/start144220959 from08:43:59UTC,
 verified08:48:30UTC.17/19terminal,12PASS,3reward0,2context exceptions;two pending,
 no release,new GPU scope or selected-kernel change. HC/Q8 qualification remains
 after full closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R848 original Mini complete: 12 PASS, five verifier failures, two context exceptions
+
+All19 original nothink/embedded-MTP tasks finish. The final two native results
+are overfull-hbox FAIL317.559835s (forbidden natures-to-traits substitution) and
+mteb-retrieve FAIL790.329410s (HumanEval instead of expected MTEB). No task
+retry, harness/verifier/sampling/server change or score rewrite occurs.
+Reasoning0;MTP252257drafts/233668accepts. Native task wall sum22019.019447s;
+application PP/TG remain separate from canonical corpus-walk throughput.
+
+Independent evidence review0,19original result receipts and790artifact hashes
+verify. Strong b9f7d5c733484a87ddd3fc9eb87e9ef419914795a1f335294e9fb1effd7cef44;
+release4fd98024a5fbe4849fdaa42741559afbc024c6bf4b55f61033a78776cdeaa2f1
+at09:02:42UTC. Two external owned PID/group/KFD scans empty, owned containers
+absent, model metadata unchanged, registry tail matches. Owner-waived FD/port
+policy is retained. Collection/summary actual0,local peaks53.25/51.875C.
+
+Full per-task table, native failure details and receipt bindings are retained.
+First-task/mailman/extract repetition root cause remains unproven. Local HTTP
+context mapping remains undeployed in this frozen run; it proves no recovery
+or task-quality gain. HC/Q8 actual candidate qualification remains separate,
+with no promotion, new GPU scope or future grant from Mini completion.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

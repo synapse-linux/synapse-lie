@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 original Mini completed and independently retired
+
+Original nothink/embedded-MTP Mini completes19/19 tasks:12PASS,5native reward0
+results and2context-budget exceptions. All790 collected artifact hashes verify;
+independent evidence review and two external retirement scans pass. Release is
+09:02:42UTC. No task/harness/sampling/server patch or retry occurs. Reasoning
+tokens remain0;252257MTPdrafts and233668accepts are recorded across tasks.
+
+Overfull-hbox fails the native allowed-synonym check (`natures` to `traits`);
+mteb-retrieve submits HumanEval instead of the expected MTEB line. These are
+original verifier failures, not established kernel/KV/MTP causes. Exact task
+times and application PP/TG are retained separately from canonical benchmarks.
+[Complete results, anomalies and retirement receipts](MINI-NOTHINK-MTP-R848.md).
+HC/Q8 candidates remain private and unqualified on device; this Mini result
+does not promote them or grant another GPU window.
+
 ## 2026-11-07 — R848 extract-elf verifier FAIL; OpenSSL PASS
 
 Extract-elf ends in1710.314272s,reward0,no exception. Its script exists and

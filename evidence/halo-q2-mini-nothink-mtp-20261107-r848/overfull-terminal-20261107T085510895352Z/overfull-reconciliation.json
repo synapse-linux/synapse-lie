@@ -1,0 +1,96 @@
+{
+  "schema": "synapse-lie.original-mini-overfull-review.v1",
+  "artifact_hashes_verified": 6,
+  "original_reward": {
+    "reward": 0.0
+  },
+  "original_exception": null,
+  "original_wall_seconds": 317.559835,
+  "original_runner_exit": 0,
+  "native_verifier_summary": {
+    "tests": 4,
+    "passed": 3,
+    "failed": 1,
+    "skipped": 0,
+    "pending": 0,
+    "other": 0,
+    "start": 1794041329.7777808,
+    "stop": 1794041344.6484764
+  },
+  "native_tests": [
+    {
+      "name": "test_outputs.py::test_main_synonyms_not_modified",
+      "status": "passed",
+      "duration": 14.831989797065035
+    },
+    {
+      "name": "test_outputs.py::test_compilation_successful",
+      "status": "passed",
+      "duration": 0.00018234504386782646
+    },
+    {
+      "name": "test_outputs.py::test_no_overfull_hboxes",
+      "status": "passed",
+      "duration": 0.00014742696657776833
+    },
+    {
+      "name": "test_outputs.py::test_input_file_matches",
+      "status": "failed",
+      "duration": 0.0010826720390468836
+    }
+  ],
+  "native_disallowed_substitution": {
+    "from": "natures",
+    "to": "traits",
+    "allowed_family_from_native_trace": [
+      "characters",
+      "dispositions",
+      "essences",
+      "natures",
+      "personalities",
+      "temperaments"
+    ]
+  },
+  "task_or_synonyms_file_patched": false,
+  "TeX_or_generated_commands_executed_by_review": false,
+  "agent_turns": 18,
+  "longest_exact_message_and_complete_call_run": 1,
+  "turns_with_observed_extra_text_warning": 0,
+  "normalization": "Preserve native step boundaries; remove only generated tool_call_id fields.",
+  "semantic_loop_absence_proven": false,
+  "kernel_KV_MTP_template_or_sampling_root_cause_proven": false,
+  "reasoning_tokens": 0,
+  "MTP": {
+    "mtp_drafted_tokens": 2552,
+    "mtp_accepted_tokens": 2009
+  },
+  "application_phase_counters": {
+    "prefill": {
+      "calls": 22,
+      "tokens": 8733,
+      "duration_ns": 10356192287,
+      "failed_calls": 0,
+      "tokens_per_second": 843.2636009436043
+    },
+    "decode": {
+      "calls": 966,
+      "tokens": 2974,
+      "duration_ns": 66826498376,
+      "failed_calls": 0,
+      "tokens_per_second": 44.50330441177327
+    }
+  },
+  "canonical_fixed_prompt_throughput": false,
+  "new_GPU_scope": false,
+  "full_suite_complete": false,
+  "inputs": {
+    "overfull-hbox__xXNNRVT/result.json": "bbf061761dc0c3ddf3cfb6af6dcbd52c9079d9edc1099ecea7d6adb88d4a69a8",
+    "overfull-hbox__xXNNRVT/trial.log": "4eb5632dd93ea58f3e763450c42f63cc738f21c9e71ccf89ae1ec624f3128c44",
+    "overfull-hbox__xXNNRVT/agent/trajectory.json": "e05856c875971b23a59ec455cdafbce1bd587cdf7d6a718d1177f1bd7fe8edc9",
+    "overfull-hbox__xXNNRVT/verifier/ctrf.json": "400666706f165494ef6ceb557e53090d3c690687e9aa09f092a4684eb059980c",
+    "overfull-hbox__xXNNRVT/verifier/reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "overfull-hbox__xXNNRVT/verifier/test-stdout.txt": "11c71faa45614e058c39e1e9279084e4a7ede1d2b7cb621a971be0575393b161"
+  },
+  "receipt_sha256": "a285feade1ff43c52e8eee0dd2b89ee9a1bb4374e3ffb1286a0b9f2f6264486d",
+  "reviewer_sha256": "cdf39d45b261154126f9b51f95ab12248315347d18006ff751743c12543569e2"
+}
