@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_started": false,
+  "analysis_sha256": "57f01802725672b1472d69a9610ae72a3e8b59bf0d818c95ab32bf00f17cce84",
+  "source_sha256": "c4c3dc7aae0e429743964208b5659c93f6e59e9aefc8d5a092ca2b42892a8ba9",
+  "exact_tile_coverage": 320,
+  "source_byte_price_independently_enumerated": true,
+  "all128_tables_reconciled": true,
+  "report_sha256": "f4cf29c4fa78e4188d84ec60ae6527eb936480632dd844ca1fadedae66ca29e1",
+  "previous_CURRENT_sha256": "cd1c7a1c45e49611c9169cc11a7dc39ee7524fc588cb891afe7694d0fe1b327f",
+  "updated_CURRENT_sha256": "bfa5c65b844e7575e6facaf3e5bd0e172aba7f54f1f05cf25b1790a20160443e",
+  "selected_and_canonical_rate_values_preserved": true,
+  "existing_raw_performance_evidence_unchanged": true,
+  "R843_snapshot_observed_at": "2026-11-07T01:43:12.039214+00:00",
+  "R843_frozen_inputs_unchanged": true,
+  "future_grant": false
+}

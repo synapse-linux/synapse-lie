@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r844-current-stage-and-HC-reuse-audit/analyze.py", line 181, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r844-current-stage-and-HC-reuse-audit/analyze.py", line 166, in main
+    inputs.update({str(path.relative_to(ROOT)):sha(path)for path in [b/'window-plan.json',r/'strong-closure.json',r/'release.json',r/'independent-review.json',
+                                                                     ~^~~~~~~~~~~~~~~~~~~
+TypeError: unsupported operand type(s) for /: 'int' and 'str'
