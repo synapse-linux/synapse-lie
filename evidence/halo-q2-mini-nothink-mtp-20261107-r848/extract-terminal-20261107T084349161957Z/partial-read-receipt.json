@@ -1,0 +1,165 @@
+{
+  "observed_at": "2026-11-07T08:43:48.053858+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "selected_terminal_task": {
+    "task": "extract-elf",
+    "original_task_name": "terminal-bench/extract-elf",
+    "passed": false,
+    "rewards": {
+      "reward": 0.0
+    },
+    "exception_info": null,
+    "result_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261107-r848/q2/benchmark/jobs/lie-q2-mini-mtp-r848-16-extract-elf/extract-elf__FGTy6Aw/result.json",
+    "result_sha256": "e617524743c29aaa307af23a3c4360279aaefab3d5c0f61c4acd69a40a205a1f",
+    "started_at": "2026-11-07T08:13:10.971631Z",
+    "finished_at": "2026-11-07T08:41:41.285903Z",
+    "runner_exit": 0,
+    "diagnostics": {
+      "task": "extract-elf",
+      "canonical_phase_deltas": {
+        "prefill": {
+          "calls": 137,
+          "tokens": 32320,
+          "duration_ns": 51669320808,
+          "failed_calls": 0,
+          "tokens_per_second": 625.5162540281711
+        },
+        "decode": {
+          "calls": 7336,
+          "tokens": 30405,
+          "duration_ns": 579658104353,
+          "failed_calls": 0,
+          "tokens_per_second": 52.45333373530127
+        }
+      },
+      "mtp": {
+        "mtp_drafted_tokens": 25152,
+        "mtp_accepted_tokens": 23090
+      },
+      "task_wall_seconds": 1710.314272,
+      "generated_tokens": 30405,
+      "reasoning_tokens": 0,
+      "completions_before": {
+        "retired_jobs": 854,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 834,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 854,
+          "output_tokens": 193,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "completions_after": {
+        "retired_jobs": 980,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 960,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0,
+        "last": {
+          "finish": "stop",
+          "job_id": 980,
+          "output_tokens": 187,
+          "reasoning_tokens": 0,
+          "pending_close_bytes": 0,
+          "thinking": false,
+          "reasoning_open": false,
+          "close_seen": false,
+          "has_answer": true,
+          "stop_string": false,
+          "answer_whitespace_only": false,
+          "terminal_token": 248046
+        }
+      },
+      "loops_before": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 284563,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "loops_after": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 314968,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "task_receipt_sha256": "e617524743c29aaa307af23a3c4360279aaefab3d5c0f61c4acd69a40a205a1f",
+      "scope": "Original Harbor task wall time and separately measured shared-core phase counters; MTP drafts are not output tokens."
+    }
+  },
+  "files": [
+    {
+      "path": "extract-elf__FGTy6Aw/result.json",
+      "bytes": 9047,
+      "sha256": "e617524743c29aaa307af23a3c4360279aaefab3d5c0f61c4acd69a40a205a1f"
+    },
+    {
+      "path": "extract-elf__FGTy6Aw/trial.log",
+      "bytes": 34990,
+      "sha256": "07aee34ce2025ced7d04efc6c1ee445966a9ccdfc37a62a58ca02a4b17f10a54"
+    },
+    {
+      "path": "extract-elf__FGTy6Aw/agent/trajectory.json",
+      "bytes": 237435,
+      "sha256": "68cf74829d75236828ce002124ec25fc44b45b0d6149bc4932862c4bbd66b428"
+    },
+    {
+      "path": "extract-elf__FGTy6Aw/verifier/ctrf.json",
+      "bytes": 4631,
+      "sha256": "d429c32346f4ad1947b2f97d94cdff18baf2db64e698aaf3cfe026d16c80d8ed"
+    },
+    {
+      "path": "extract-elf__FGTy6Aw/verifier/reward.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "extract-elf__FGTy6Aw/verifier/test-stdout.txt",
+      "bytes": 7086,
+      "sha256": "cc8fa96e89b86b278816c8ff7130d7fc95af86d23b92c2762f8068bfdbdc9580"
+    }
+  ],
+  "read_only": true,
+  "new_GPU_scope": false,
+  "new_task": false,
+  "full_suite_collected": false,
+  "released": false,
+  "actual_exit_code": 0,
+  "reader_source": "import base64,datetime,hashlib,json\nfrom pathlib import Path\nr=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run')/'halo-q2-mini-nothink-mtp-20261107-r848'\nraw=(r/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5'\np=json.loads(raw);assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\ns=json.loads((r/'q2/session.json').read_bytes());task=s['task_results'][15];j=p['evaluation']['jobs'][15]\ncommands=[c for c in s['commands']if c['name']=='runner-16'];assert len(commands)==1 and commands[0]['actual_exit_code']==task['runner_exit']\nassert task['task']==j['task']=='extract-elf'and task['passed']is False and task['rewards']=={'reward':0.0}and task['exception_info']is None\nbase=r/'q2/benchmark/jobs'/j['job_name'];trials=list(base.glob('*__*'));assert len(trials)==1 and trials[0].is_dir()\nt=trials[0]\npaths=[t/'result.json',t/'trial.log',t/'agent/trajectory.json']\nverifier=t/'verifier';assert verifier.is_dir()\npaths+=sorted(f for f in verifier.iterdir()if f.is_file());assert len(paths)<=24\nfiles=[];total=0\nfor f in paths:\n assert not f.is_symlink()and f.resolve().is_relative_to(base.resolve())and f.stat().st_size<=4*1024**2\n raw=f.read_bytes();total+=len(raw);assert total<=16*1024**2\n if f==t/'result.json':assert hashlib.sha256(raw).hexdigest()==task['result_sha256']\n files.append(dict(path=str(f.relative_to(base)),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),base64=base64.b64encode(raw).decode()))\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),plan_sha256='2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5',selected_terminal_task=task,files=files,read_only=True,new_GPU_scope=False,new_task=False,full_suite_collected=False,released=False)))\n",
+  "reader_source_sha256": "592bc5e9b720a595262219dcd4a9e006b833df3eb25ac1d0c96636f9e80d29a0",
+  "parent_reader_source_sha256": "4dcb2b939b069c6f36415c488edbde272c60c83e63ed6065cbdebb930357c20c"
+}

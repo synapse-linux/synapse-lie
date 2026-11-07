@@ -3,16 +3,15 @@
 
 ## Running, 2026-11-07
 
-Latest verified suite status, **08:28:47 UTC**: fifteen of19 tasks are terminal.
-Eleven tasks are PASS, reward1.0; `headless-terminal` and `sparql-university`
-are FAIL, reward0.0 without an agent exception. Both `break-filter-js-from-html`
-and `mailman` end with `BadRequestError`, reward `{}`. Task16,
-`extract-elf`, is active under the original keeper/server,
+Latest verified suite status, **08:48:30 UTC**: seventeen of19 tasks are terminal.
+Twelve tasks are PASS, reward1.0; `headless-terminal`, `sparql-university` and
+`extract-elf` are FAIL, reward0.0 without an agent exception. Both
+`break-filter-js-from-html` and `mailman` end with `BadRequestError`, reward `{}`.
+Task18, `overfull-hbox`, is active under the original keeper/server,
 with no release yet. These are partial results from the unchanged original
-suite. The complete mailman trajectory has288consecutive identical turns with
-combined terminal output present. A separate08:30:19UTC live extract-elf
-snapshot has54identical turns and a tolerated extra-text-before-JSON warning.
-The cause of these repetitions is unproven.
+suite. The complete trajectories contain288consecutive identical mailman turns
+and100extract-elf turns. The latter also records tolerated extra text before
+JSON. Their root cause remains unproven; earlier live snapshots are retained.
 
 Fresh owner-requested execution of the original 19-task Core-19 Mini. Admission
 occurred at **02:53:30 UTC** on `.157`; keeper725898/start142118029 owns the
@@ -433,3 +432,50 @@ bounded reader, original last command/message/output and live identity.
 all54observation records. The native task, harness, sampling, server and limits
 remain unchanged. No command is executed by this read-only diagnostic, no new
 GPU request or admission occurs, and task16remains unscored at this observation.
+
+## Extract-ELF terminal FAIL and OpenSSL PASS
+
+| Original task | Verdict | Native wall time |
+| --- | --- | ---: |
+| extract-elf | FAIL, reward0, no exception | 1710.314272s |
+| openssl-selfsigned-cert | PASS, reward1, no exception | 131.984872s |
+
+The ELF verifier executes both checks: script existence passes; reference-output
+coverage fails. Its recorded assertion reports0.00% of expected entries against
+the required75%. Candidate and reference execution and JSON loading reach this
+coverage comparison without error. Valid JSON and a zero script exit do not
+establish correct extraction or correct values at the required addresses.
+
+The complete trajectory has126agent turns and100consecutive identical message/
+complete-command turns, steps23through122. All100turns have a single command
+with an exact native call-ID link to a nonempty observation. Every one of these
+turns records the tolerated extra-text-before-JSON warning;119agent turns in
+the complete trajectory mention that warning. This is a count of native
+observations, not rejected HTTP requests or a proven model/template defect.
+
+The agent leaves the repeated search and writes a JS solution at step124, then
+confirms completion. The recorded heredoc reads raw-file little-endian32-bit
+words and assigns keys at fixed `0x400000 + file offset`. The original verifier
+independently reports the failed coverage. The review hashes the exact recorded
+513-byte heredoc, including its final newline, without claiming a captured
+container-file hash. It does not execute, replace or correct the submitted JS.
+The loop, content warning and wrong solution are distinct observations; no
+kernel, KV, MTP, sampling or template root cause is established.
+
+Six native artifacts hash-verify under `extract-terminal-20261107T084349161957Z/`.
+`review-extract-terminal.py` and `extract-reconciliation.json` retain the full
+recount and native verifier checks; `review-invocation.json` records exit0.
+Original result SHA256:
+`e617524743c29aaa307af23a3c4360279aaefab3d5c0f61c4acd69a40a205a1f`;
+trajectory SHA256:
+`68cf74829d75236828ce002124ec25fc44b45b0d6149bc4932862c4bbd66b428`.
+No original task, dependency, verifier, harness, server or sampling is changed.
+
+OpenSSL passes with no exception and zero reasoning tokens. Its original
+application counters record1133MTPdrafts/932accepts. Partial projections are
+retained in `suite-after-extract-20261107T084255Z.json` and
+`suite-after-openssl-20261107T084830Z.json`; full-suite collection is pending.
+At08:48:30UTC task18overfull-hbox is live,runner1083197/start144220959 from
+08:43:59UTC,under the same keeper/server. **17/19terminal:12PASS,3reward0,
+2context exceptions;2pending.** No release or new GPU scope. HC/Q8 qualification
+remains after full Mini retirement,release and external verification.

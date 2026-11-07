@@ -1,0 +1,61 @@
+{
+  "schema": "synapse-lie.original-mini-partial-after-extract.v1",
+  "observed_at": "2026-11-07T08:42:55.242982+00:00",
+  "plan_sha256": "2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5",
+  "source_status": "evidence/halo-q2-mini-nothink-mtp-20261107-r848/status-20261107T084255372608Z.json",
+  "source_status_sha256": "54d129f38dcad3d60a1584965c6a3e78137e68070c9963f5d7860cc898bd5fe9",
+  "keeper_live": {
+    "pid": 725898,
+    "state": "S",
+    "parent": 1,
+    "group": 725898,
+    "start_ticks": 142118029
+  },
+  "server_live": {
+    "pid": 725903,
+    "state": "S",
+    "parent": 725902,
+    "group": 725902,
+    "start_ticks": 142118048
+  },
+  "active_commands": [
+    {
+      "name": "runner-17",
+      "live_identity": {
+        "pid": 1078841,
+        "state": "S",
+        "parent": 725902,
+        "group": 725902,
+        "start_ticks": 144207252
+      },
+      "started_at": "2026-11-07T08:41:42.694964+00:00"
+    }
+  ],
+  "terminal": 16,
+  "passed": 11,
+  "verifier_failed": 3,
+  "exceptions": 2,
+  "pending": 3,
+  "new_terminal_task": {
+    "task": "extract-elf",
+    "passed": false,
+    "rewards": {
+      "reward": 0.0
+    },
+    "exception": null,
+    "original_wall_seconds": 1710.314272,
+    "phase_rates": {
+      "prefill": 625.5162540281711,
+      "decode": 52.45333373530127
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 25152,
+      "mtp_accepted_tokens": 23090
+    },
+    "reasoning_tokens": 0
+  },
+  "full_suite_complete": false,
+  "released": false,
+  "new_GPU_work": false,
+  "restarted": false
+}

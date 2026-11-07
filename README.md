@@ -39,12 +39,12 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 # Synapse LIE
 
 [Current original Mini: no thinking and embedded MTP, R848](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md)
-is running on .157: fifteen tasks finished, eleven PASS, two verifier FAILs and two
-context-budget exceptions; task16 is active. Cython passes in 33m46.8s, with
+is running on .157: seventeen tasks finished, twelve PASS, three verifier FAILs and two
+context-budget exceptions; task18 is active. Cython passes in 33m46.8s, with
 4m18.3s in the native recorded API intervals; the remaining wall time is
-unassigned by those measurements. A live extract-elf snapshot shows repeated
-responses and a tolerated extra-text-before-JSON warning; the cause remains
-unproven. SPARQL fails its expected-country
+unassigned by those measurements. Extract-elf fails expected-output coverage
+after100repeated turns and tolerated extra-text-before-JSON warnings; their
+root cause remains unproven. SPARQL fails its expected-country
 comparison after passing query execution. Mailman's full native trajectory
 confirms 288 repeated turns with terminal output present; the cause is unproven. A local HTTP
 error-classification fix passes CPU/sanitizer checks;

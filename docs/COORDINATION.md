@@ -18729,3 +18729,18 @@ new model/GPU request,remote build,admission,waiter,reservation or future grant.
 The task is still active/unscored. R848 remains sole .157 scope under the same
 keeper/server;the original completion monitor remains responsible for actual
 release and collection before HC/Q8 qualification.
+
+## 2026-11-07 — R848 terminal ELF artifacts read; task18 still owns scope
+
+Six already-terminal owned ELF artifacts are read/hash-verified under the same
+plan/boot. Original reward0/no exception and native0%-coverage failure are
+preserved. Local review recounts100exact repeated turns and original warnings;
+it executes no submitted JS,task command,model or verifier. No task/harness/
+server/sampling mutation,new GPU request,build,admission,waiter or future grant.
+OpenSSL original PASS is separately retained;full-suite collection is pending.
+
+At08:48:30UTC original keeper725898/start142118029 and server725903/start142118048
+are live with task18runner1083197/start144220959,started08:43:59UTC.
+17/19terminal,12PASS,3reward0,2context exceptions;two pending,no release.
+The existing completion monitor continues;HC/Q8 qualification follows complete
+Mini retirement,strong closure,release and external verification.

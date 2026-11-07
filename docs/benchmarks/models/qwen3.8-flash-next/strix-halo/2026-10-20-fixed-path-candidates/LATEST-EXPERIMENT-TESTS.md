@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R848 extract-elf verifier FAIL; OpenSSL PASS
+
+Extract-elf ends in1710.314272s,reward0,no exception. Its script exists and
+reaches the native output comparison;reported coverage0% is below75% required.
+Six native files hash-verify. Full126turn trajectory recounts100identical
+consecutive turns,all with linked observations and tolerated JSON-prefix
+warnings;119turns mention that warning. The agent then submits a flat raw-file
+JS interpretation,which is not executed by this review. Root cause in LIE is
+unproven. OpenSSL passes in131.984872s. At08:48:30UTC task18is live:
+17/19terminal,12PASS,3reward0,2context exceptions. No new GPU scope or patch.
+[Original results,full recount and remaining scope](MINI-NOTHINK-MTP-R848.md).
+
 ## 2026-11-07 — R848 live extract-elf repeats; original JSON warning observed
 
 At08:30:19UTC live runner16 has54consecutive identical agent turns out of75.

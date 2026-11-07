@@ -39835,3 +39835,22 @@ No harness/server/limits/task patch or retry,new model/GPU request,admission or
 kernel promotion. Mini remains sole scope,15/19terminal and11PASS at the last
 whole-suite observation;HC/Q8 qualification still follows verified release.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.
+
+## 2026-11-07 — R848 original ELF FAIL and OpenSSL PASS
+
+Extract-elf ends1710.314272s,reward0,no exception. Native verifier2checks:
+file existence passes,reference-output coverage fails at0% versus75% required.
+Six original files hash-verify. Full126agent turns recount100exact consecutive
+message/full-command repeats,all with individual nonempty observation links
+and tolerated extra-text-before-JSON warnings.119turns mention that warning.
+The agent leaves the loop and submits a flat raw-file/0x400000 JS interpretation.
+Recorded513-byte heredoc hash includes its newline,not a captured container
+file hash. Local review exits0 without running JS,commands,model or verifier.
+No native tool-ID/KV/kernel/MTP/template/sampler root cause is established.
+
+OpenSSL passes131.984872s,no exception;MTP1133drafted/932accepted,reasoning0.
+Two partial result projections retained;full-suite collection pending. Same
+keeper/server run task18overfull-hbox,PID1083197/start144220959 from08:43:59UTC,
+verified08:48:30UTC.17/19terminal,12PASS,3reward0,2context exceptions;two pending,
+no release,new GPU scope or selected-kernel change. HC/Q8 qualification remains
+after full closure. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

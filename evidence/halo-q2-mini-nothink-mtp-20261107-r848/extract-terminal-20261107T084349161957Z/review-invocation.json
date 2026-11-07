@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/review-extract-terminal.py",
+    "evidence/halo-q2-mini-nothink-mtp-20261107-r848/extract-terminal-20261107T084349161957Z"
+  ],
+  "actual_exit_code": 0,
+  "reviewer_sha256": "8fa719854ddd2163005382640d5c22506e632e7e8dc67a4dd33f79406ec6d159",
+  "stdout_sha256": "c358b053d6890debe9d95fee56ae9379193c9c380d2b89e8c6cc75f43aa053a8",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Offline original-artifact reconciliation only; no task, submitted JS, model or GPU execution."
+}
