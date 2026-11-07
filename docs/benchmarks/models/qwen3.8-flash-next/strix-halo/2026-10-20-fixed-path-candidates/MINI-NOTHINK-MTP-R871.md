@@ -198,3 +198,9 @@ configure-git-webserver;no retry is added. MTP remains active, and all14
 completed trials report zero reasoning tokens. This is a partial suite result,
 not a final score or isolated MTP speed measurement. Original closure and
 collection continue;the pending normal Q8 build has not started.
+
+At23:32:25UTC the original keeper/server and task16 are verified live:
+15/19complete,11PASS/4FAIL. Original task15 `build-cython-ext` passes in
+996.011324s native whole-task time with zero reasoning tokens. This remains
+a partial original-suite result,not a final score or isolated MTP timing.
+No task retry,server change or overlapping build is introduced.

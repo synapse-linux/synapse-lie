@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "actual_CPU_unittest_cases": 3,
+  "positive_freeze_is_synthetic_CPU_fixture_only": true,
+  "no_target_access_on_incomplete_predecessor": true,
+  "GPU_used": false,
+  "future_grant": false,
+  "source_sha256": {
+    "freeze-build.py": "c909254d533563aea415de9b6b610fe04b008d64f28bab22aabc3faa85dc7f3b",
+    "predecessor.py": "1cc44a11f42f9ddb3ab81db5b166c737e742feb9d589ddf08676b3cd30e2d15d",
+    "test-freeze.py": "fd5b64b65b96d38b9bca5b6ab5632458767ecaf3cf3bdf7e88ccfbde94fd68c6"
+  }
+}

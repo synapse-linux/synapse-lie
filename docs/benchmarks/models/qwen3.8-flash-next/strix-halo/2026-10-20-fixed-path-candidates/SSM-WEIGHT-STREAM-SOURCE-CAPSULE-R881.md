@@ -77,6 +77,8 @@ inventory and small actual result/journal files are retained for review.
 - [x] R881 source/code capsule, independent extraction and packaged CPU checks.
 - [x] R882 separate actual-build review procedure and CPU method controls;
   its complete build/artifact review remains unexecuted.
+- [x] R883 bounded build/collection/retirement kit and predecessor/freezer
+  controls; actual freeze returns wait75 before target contact.
 - [ ] Fresh predecessor-bound build scope after the active Mini and pending
   normal-Q8 delivery, with live target gates; no build is admitted here.
 - [ ] Actual complete HIP candidate/sentinel compilation, original CTests,

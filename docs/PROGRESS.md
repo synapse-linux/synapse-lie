@@ -40792,3 +40792,30 @@ unchanged and the new reviewer is not staged or admitted. Original Mini then
 queued normal Q8 delivery retain priority;no extra waiter or future grant.
 See SSM-WEIGHT-STREAM-INDEPENDENT-REVIEW-R882.md and
 evidence/q2-ar-prefill-recovery-20261019/r882-ssm-weight-stream-independent-review/.
+
+## R883 — SSM bounded build kit, original lifecycle and fresh-predecessor gate
+
+Local execution kit references the exact R881 capsule without duplicating its
+35MBpayload. All18lifecycle helpers and transport/retirement functions remain
+exact to R874/R812;only controller schema/scope identity changes. R882 review
+function ASTs are preserved in a keeper-compatible generated footer. All141
+installed input pins (31SDK/system plus110retained LIE code artifacts),
+CPU100C/build2700s/review600s/whole3600s bounds and waived-FD/port policy
+remain explicit. No model/fixture GPU execution belongs to this masked build.
+
+Before target contact,freeze requires R874's real collected normal-client
+build/review38CTest,complete hashes,receipt links,driver0 and external scans.
+Fresh boot/registry/KFD/model/SDK/resource/thermal checks precede any plan;
+the original keeper repeats live gates before admission/stage. No new observer,
+reservation or automatic retry. Actual local freeze returns child/wrapper75
+before SSH because original Q8 collection is absent;no frozen plan exists.
+
+Final CPU method checks:48transport refusals plus positive local extraction,
+five predecessor tests and three freezer tests pass;highest CPU72.5C below98C.
+Positive remote replies/receipts are explicitly synthetic temporary fixtures,
+not GPU evidence. One intermediate test-placement error exits1;failed source,
+logs and original status are retained. Production receipt/hash checks unchanged.
+Actual HIP build/static replay/link,GPU qualification and timing remain pending.
+No numerical/default/Mini/R874 input change or future grant. See
+SSM-WEIGHT-STREAM-BUILD-KIT-R883.md and
+evidence/q2-ar-prefill-recovery-20261019/r883-ssm-weight-stream-build-kit/.

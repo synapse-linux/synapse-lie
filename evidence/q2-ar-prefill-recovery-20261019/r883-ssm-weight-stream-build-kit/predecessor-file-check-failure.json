@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "source_sha256": "6dd9d7da573a207ad6153d445cb9a5734a7eae669fd97b8680c27e57bc43bf47",
+  "localization": "The incomplete-receipt fixture tail was appended inside the completed-receipt custody test; no production predecessor rejection was relaxed.",
+  "GPU_used": false,
+  "remote_access": false,
+  "future_grant": false
+}

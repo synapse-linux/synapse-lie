@@ -3900,3 +3900,8 @@ pass; complete HIP compilation and device qualification remain pending.
 R882 adds independent SSM build/compile/link/image review, with7CPU method
 tests passing; actual HIP build and GPU gates remain pending.
 [Review method and limits](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-INDEPENDENT-REVIEW-R882.md).
+
+R883 connects the SSM capsule/reviewer to the preserved bounded build lifecycle.
+Eight final CPU method tests and48transport refusals pass;actual freeze returns
+wait75 before target contact. Mini and normal Q8 delivery retain priority.
+[Execution kit and remaining device work](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md).
