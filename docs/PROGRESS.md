@@ -40369,3 +40369,15 @@ No build/GPU retry. Local peaks81.125C/79.625C;Mini final projection53.75C.
 Next: fresh current-link model-route witness,then canonical unprofiled warmup/
 ABBA PP2048/TG128/C1/cache0 through256K. Current model performance/defaults
 remain unchanged;overall optimization target is still unverified.
+
+## 2026-11-07 — R869 symmetric Q8 route plan frozen
+
+Plan e8bf98c6 binds the actual R868 b7c5d117 captured client in both arms;
+the C17 owner is retained and only numerical-leaf weight hints differ. Two
+8K/TG4 C1 diagnostic profiles, not throughput trials.76 CPU refusal cases,
+real child exit7 and unchanged owned main/control flow pass, local64.25C.
+All874 build artifacts are rebound; fresh read-only .157 registry/KFD/model/
+SDK/thermal/resource/cache checks pass against R868releaseb9cf4f60. No stage
+or model request from preparation; bounded live admission/route verification
+and then canonical unprofiled warmup/ABBA256K remain. No default or future grant.
+See `Q8-WEIGHT-HINT-SYMMETRIC-MODEL-ROUTE-R869.md` in the fixed-path reports.

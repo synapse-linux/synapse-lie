@@ -18931,3 +18931,15 @@ at15:20:02UTC. Unified session84325exit0; controller terminates. No model/GPU
 forward,numerical compile,default promotion,waiter,reservation or future grant.
 A later actual model-route/benchmark requires a fresh frozen scope and live
 registry/boot/KFD/model/resource/thermal checks; this host release is not admission.
+
+## 2026-11-07 — R869 symmetric Q8 diagnostic frozen, not yet admitted
+
+Plan e8bf98c6b7da38b9768850e4091b2f4c26aa7ef01c8172a42d2cb322ec63b661
+binds the actual R868 captured client and releaseb9cf4f60. Fresh read-only
+lookup confirms boot/registry/KFD/model/SDK/resource/thermal/cache state.
+Two original-Q2 C1 AR8K/TG4 profiles only;900s each/2400s whole/CPU100C.
+Standing owner-waived FD/port policy is explicit. Admission must repeat live
+gates before stage; owned retirement/review/strong/release/external checks
+remain mandatory. No build,install,tuning,cleanup,waiter,reservation,default
+change or future grant. Local method preparation is GPU-masked,76 refusal
+cases pass; this record is not a model-route or throughput qualification.

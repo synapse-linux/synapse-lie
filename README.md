@@ -38,6 +38,11 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[Symmetric Q8 model-route R869](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SYMMETRIC-MODEL-ROUTE-R869.md):
+actual R868 shared-owner client bound;76 CPU refusal controls and fresh read-only
+target checks pass. Two diagnostic profiles are frozen, not yet admitted;
+matched unprofiled throughput through256K remains pending. No default change.
+
 [HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
 full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator
 latency rises0.726872to0.795612ms (+9.457%), with all12pairs slower; native stays
