@@ -1,0 +1,4 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/worker.c:121:20: error: use of undeclared identifier 'LIE_DIRECTIONAL_STEERING'
+  121 |     if(steering&&(!LIE_DIRECTIONAL_STEERING||steering->abi_version!=LIE_STEERING_MODEL_ABI||
+      |                    ^~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.

@@ -14,6 +14,7 @@
 #include "lie/token_loop.h"
 #include "lie/throughput.h"
 #include "lie/preparation.h"
+#include "lie/prompt_budget.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -108,6 +109,9 @@ void lie_completion_info_init(lie_completion_info *);
  * live provider. Latest job is bounded; counters include every retired job. */
 lie_status lie_job_completion_snapshot(lie_job *, lie_job_completion_info *, lie_error *);
 lie_status lie_core_completion_snapshot(lie_core *, lie_completion_info *, lie_error *);
+/* Bounded latest-retirement observation. Match job_id before joining a
+ * separately obtained completion snapshot; reads never run the tokenizer. */
+lie_status lie_core_prompt_budget_snapshot(lie_core *, lie_prompt_budget_info *, lie_error *);
 typedef struct {
     const char *model_path;
     const char *mtp_model_path; /* Optional sidecar; NULL with draft tokens uses model_path. */

@@ -35,6 +35,27 @@ lie_status lie_core_completion_snapshot(lie_core *w,lie_completion_info *out,lie
   }
   pthread_mutex_lock(&w->gate);*out=w->completions;pthread_mutex_unlock(&w->gate);return LIE_OK;
 }
+void lie_prompt_budget_info_init(lie_prompt_budget_info *out) {
+  if (out)
+    *out = (lie_prompt_budget_info){.abi_version = LIE_PROMPT_BUDGET_ABI,
+                                  .struct_bytes = sizeof(*out)};
+}
+lie_status lie_core_prompt_budget_snapshot(lie_core *w,
+                                           lie_prompt_budget_info *out,
+                                           lie_error *error) {
+  if (!w || !out || out->abi_version != LIE_PROMPT_BUDGET_ABI ||
+      out->struct_bytes != sizeof(*out)) {
+    if (error)
+      snprintf(error->message, sizeof(error->message), "invalid prompt budget snapshot");
+    return LIE_INVALID;
+  }
+  pthread_mutex_lock(&w->gate);
+  *out = w->prompt_budget;
+  out->abi_version = LIE_PROMPT_BUDGET_ABI;
+  out->struct_bytes = sizeof(*out);
+  pthread_mutex_unlock(&w->gate);
+  return LIE_OK;
+}
 lie_status lie_core_set_loop_policy(lie_core *w,const lie_loop_options *o,lie_error *e){
   if(!w||!lie_loop_options_valid(o)){
     if(e)snprintf(e->message,sizeof(e->message),"invalid token loop policy");

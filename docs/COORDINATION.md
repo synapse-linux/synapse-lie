@@ -19078,3 +19078,16 @@ reservation and cannot launch/restart model requests. Actual fresh R871
 keeper1329241/start147575952,server1329246/start147575971 and task2 runner
 1335885/start147613507 remain live. No build plan/admission exists; no future
 grant. Source/receipt bindings and later fresh admission remain mandatory.
+
+## 2026-11-07 — R875 local CPU prompt-budget observation
+
+Source and local normal/sanitized fixtures only:43 current C17 core units per
+configuration,106 actual commands/eight executables pass,CPUpeak70C under98C
+local guard. No model/device execution,remote stage/build/admission,ports,
+waiter,reservation or future grant. The new ABI/HTTP numeric observation does
+not change context admission,cache/MTP/numerical/closure policies. Four failed
+manual compile/link recipes and one failed observation assertion remain
+preserved. CMake/CTest/server-link/live-model qualification is pending. R874's
+frozen inventory is verified against the prior source and excludes all R875
+core/header changes; its source pins and armed follow-up remain untouched.
+Active R871 Mini server is unchanged. See PROMPT-BUDGET-OBSERVATION-R875.md.

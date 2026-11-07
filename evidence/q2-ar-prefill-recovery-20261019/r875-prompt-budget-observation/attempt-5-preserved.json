@@ -1,0 +1,11 @@
+{
+  "actual_test_exit_code": -6,
+  "actual_wrapper_exit_code": 250,
+  "failed_command": "normal-budget-execute",
+  "failure": "New metadata reports captured automatic cap as an explicit caller output request",
+  "driver_sha256": "b98459971d8fca3ca4c00cecb197264a15992ec60953125eefb7bdc1ea0eb89d",
+  "producer_source_sha256": "e664b521308fac1e7c75aa523bbe2437fb89288f87f458b5a324cf9e75fbab8a",
+  "result_sha256": "8c3d06ce3d325dc5fbe17efbf1e8206fdc4a023f13066fc6ca46b27a776ae54e",
+  "original_failure_relabelled": false,
+  "model_or_GPU_executed": false
+}

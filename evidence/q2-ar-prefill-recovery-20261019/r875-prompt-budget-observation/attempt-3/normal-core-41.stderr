@@ -1,0 +1,15 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/prefix_cache.c:14:28: error: use of undeclared identifier 'LIE_CACHE_UTILITY'; did you mean 'LIE_CACHE_EVICT'?
+   14 |     c->info.utility_policy=LIE_CACHE_UTILITY!=0;c->info.compression_enabled=lie_state_compression_enabled();}
+      |                            ^~~~~~~~~~~~~~~~~
+      |                            LIE_CACHE_EVICT
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/cache_policy.h:10:61: note: 'LIE_CACHE_EVICT' declared here
+   10 |     LIE_CACHE_UNKNOWN, LIE_CACHE_COLD, LIE_CACHE_CONTINUED, LIE_CACHE_EVICT,
+      |                                                             ^
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/prefix_cache.c:88:9: error: use of undeclared identifier 'LIE_CACHE_UTILITY'; did you mean 'LIE_CACHE_EVICT'?
+   88 |     if(!LIE_CACHE_UTILITY)return false;
+      |         ^~~~~~~~~~~~~~~~~
+      |         LIE_CACHE_EVICT
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include/lie/cache_policy.h:10:61: note: 'LIE_CACHE_EVICT' declared here
+   10 |     LIE_CACHE_UNKNOWN, LIE_CACHE_COLD, LIE_CACHE_CONTINUED, LIE_CACHE_EVICT,
+      |                                                             ^
+2 errors generated.

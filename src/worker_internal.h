@@ -92,6 +92,7 @@ struct lie_job {
   bool executing;      /* Protected by owner gate; cancellation observation. */
   bool output_blocked; /* Worker-owned, aggregate snapshot under owner gate. */
   uint64_t diagnostic_decode_end, diagnostic_service_end, diagnostic_blocked;
+  lie_prompt_budget_info prompt_budget; /* Owner only, published at retirement. */
 };
 typedef struct {
   lie_sequence *sequence;
@@ -152,6 +153,7 @@ struct lie_core {
   uint32_t preparation_outstanding;
   lie_work_clock prefill_clock; /* Owner only; public counters use the gate. */
   lie_work_clock_info prefill_published;
+  lie_prompt_budget_info prompt_budget; /* Latest retirement; core gate. */
 };
 /* Owner-only admission data. Keep the public aggregate snapshot out of the
  * prefill/decode turn while reading every decision field under one core gate. */

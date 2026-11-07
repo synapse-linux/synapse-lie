@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: MIT */
+#include "prompt_budget_wire.h"
 #include "telemetry_detail.h"
 #include "telemetry_state.h"
 #include <stdio.h>
@@ -293,6 +294,10 @@ void lie_http_telemetry_detail_json(lie_http_telemetry_view *s, json_object *j) 
     if(s->worker&&lie_core_completion_snapshot(s->worker,&completions,NULL)==LIE_OK){
         publish_completions(s,&completions);json_object_object_add(j,"completions",completions_json(&completions));
     }else json_object_object_add(j,"completions",NULL);
+    lie_prompt_budget_info budget;lie_prompt_budget_info_init(&budget);
+    if(s->worker&&lie_core_prompt_budget_snapshot(s->worker,&budget,NULL)==LIE_OK)
+        json_object_object_add(j,"prompt_budget",lie_http_prompt_budget_json(&budget));
+    else json_object_object_add(j,"prompt_budget",NULL);
     lie_preparation_info preparation;lie_preparation_info_init(&preparation);
     if(s->worker&&lie_core_preparation_snapshot(s->worker,&preparation,NULL)==LIE_OK){
         publish_preparation(s,&preparation,false);

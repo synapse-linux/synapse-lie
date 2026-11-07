@@ -152,6 +152,35 @@ names). Logs, API and metrics share the core snapshot. The log prints the
 latest record at each update, not a lossless per-request journal. No output
 text, sampling override or extra inference worker is introduced.
 
+## Prompt-preparation budget observation
+
+`/actuator/llm.prompt_budget` projects the shared C17
+`lie_core_prompt_budget_snapshot` (ABI1). It retains the latest retired job's
+prompt-preparation result, including refusals. `job_id` identifies that job;
+match it before joining the separately sampled `completions.last`. Neither
+snapshot is a complete per-request journal. Before a retirement, job_id is0.
+
+`observed` says preparation reached the tokenizer/context check. Early refusals
+can have a job ID with observed=false; unavailable budget/status fields are
+JSON null. `prompt_tokens_valid` is true only for the provider's returned OK
+or BUFFER_SMALL requirement. `prompt_tokens_required` can exceed allocated
+prompt storage; it never grants access to unprepared physical token IDs.
+
+`context_tokens` is the configured core capacity. `requested_output_tokens`
+preserves zero for an automatic request; `automatic_output` distinguishes it
+from an explicit caller reservation. `output_limit` is the captured cap on a
+refusal and the resolved cap after successful context preparation. Automatic
+clamping, explicit-budget refusal and opt-in history truncation are unchanged.
+`tokenizer_status` is the numeric LIE status, not a new HTTP error code.
+
+`fits_context_budget` describes this preparation check only: subsequent
+sequence creation, inference, cancellation or retirement can still fail.
+The field contains no prompt, token IDs, error text or client identity and
+does not run tokenization on GET. It is available only in a newly built server;
+the active R871 Mini and frozen R874 source capsule do not contain this block.
+Synthetic CPU validation does not establish a rejected original-model prompt's
+physical count or solve the observed R871 recovery cycle.
+
 ## Optional pipeline diagnostics
 
 `--diagnostics` enables the shared-core ledger without printing.

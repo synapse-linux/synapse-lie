@@ -231,6 +231,20 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
       error = (lie_error){0};
     } while (true);
   }
+  /* Retain the returned requirement even when it exceeds prompt storage.
+   * Never publish it as prepared token IDs or use it to alter admission. */
+  j->prompt_budget = (lie_prompt_budget_info){
+      .abi_version = LIE_PROMPT_BUDGET_ABI,
+      .struct_bytes = sizeof(j->prompt_budget),
+      .job_id = j->trace_id,
+      .context_tokens = w->options.context,
+      .prompt_tokens_required = j->tokens,
+      .requested_output_tokens = j->automatic_output ? 0 : r->max_tokens,
+      .output_limit = j->output_limit,
+      .tokenizer_status = rc,
+      .observed = true,
+      .prompt_tokens_valid = rc == LIE_OK || rc == LIE_BUFFER_SMALL,
+      .automatic_output = j->automatic_output};
   if (rc != LIE_OK || !j->tokens || j->tokens >= w->options.context ||
       (!j->automatic_output &&
        j->request.max_tokens > w->options.context - j->tokens)) {
@@ -243,6 +257,8 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
   }
   if (j->automatic_output && j->output_limit > w->options.context - j->tokens)
     j->output_limit = (unsigned)(w->options.context - j->tokens);
+  j->prompt_budget.output_limit = j->output_limit;
+  j->prompt_budget.fits_context_budget = true;
   if (r->chat.reasoning.budget_tokens &&
       r->chat.reasoning.mode == LIE_THINKING_ON) {
     unsigned budget = r->chat.reasoning.budget_tokens;

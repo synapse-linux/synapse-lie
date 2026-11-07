@@ -1,0 +1,7 @@
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/core_config.c:48:52: error: use of undeclared identifier 'LIE_MTP'
+   48 |     if (o->mtp_draft_tokens && (!o->model_path || !LIE_MTP ||
+      |                                                    ^~~~~~~
+/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/core_config.c:51:50: error: use of undeclared identifier 'LIE_MTP'
+   51 |     if (o->mtp_model_path && (!o->model_path || !LIE_MTP ||
+      |                                                  ^~~~~~~
+2 errors generated.

@@ -98,6 +98,8 @@ void fake_chat_anchor(size_t position){atomic_store(&chat_anchor,position);}
 static atomic_bool merge_tokenizer;
 void fake_tokenizer_merge(bool enabled){atomic_store(&merge_tokenizer,enabled);}
 static atomic_bool control_tokenizer;
+static atomic_bool tokenizer_fault;
+void fake_tokenizer_fault(bool enabled){atomic_store(&tokenizer_fault,enabled);}
 void fake_tokenizer_controls(bool enabled){atomic_store(&control_tokenizer,enabled);}
 void fake_state_padding(unsigned bytes){atomic_store(&state_padding,bytes);}
 void fake_state_fault(unsigned value){atomic_store(&state_fault,value);}
@@ -131,6 +133,7 @@ void fake_barrier_arm(void) { fake_barrier_arm_phase(FAKE_DECODE); }
 void fake_barrier_wait(void) { pthread_mutex_lock(&gate); while (!entered) pthread_cond_wait(&condition,&gate); pthread_mutex_unlock(&gate); }
 void fake_barrier_release(void) { pthread_mutex_lock(&gate); held=false; pthread_cond_broadcast(&condition); pthread_mutex_unlock(&gate); }
 void fake_calls_reset(void) {
+    fake_tokenizer_fault(false);
     fake_retained_sequence_close(0,false);fake_retained_model_close(0,false);
     fake_partial_sequence_create(false);fake_configure_fault(false);
     atomic_store(&model_close_calls,0);
@@ -329,6 +332,9 @@ lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_template *t, in
     return lie_model_chat_tokens(m,t->messages,t->count,out,cap,needed,e);
 }
 lie_status lie_model_tokenize(lie_model *m, const char *s, size_t n, int32_t *out, size_t cap, size_t *needed, lie_error *e) {
+    if(atomic_load(&tokenizer_fault)){
+        owner(m);return error(e,LIE_INVALID,"synthetic_tokenizer_failure");
+    }
     owner(m);bool merged=atomic_load(&merge_tokenizer)&&n>=5&&s[0]=='a'&&s[1]=='b';
     if(atomic_load(&merge_tokenizer)&&n>=2&&s[0]=='x'){
         size_t count=0;

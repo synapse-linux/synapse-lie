@@ -37,4 +37,5 @@ void fake_live_sessions(bool); /* Optional synthetic resident capability. */
 void fake_chat_anchor(size_t); /* Explicit synthetic anchor position. */
 void fake_tokenizer_merge(bool);
 void fake_tokenizer_controls(bool);
+void fake_tokenizer_fault(bool); /* Synthetic invalid status before token count. */
 #endif

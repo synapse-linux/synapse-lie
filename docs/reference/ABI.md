@@ -1,3 +1,37 @@
+## 2026-11-07 — additive C17 prompt-budget observation
+
+`lie/prompt_budget.h` defines version1 `lie_prompt_budget_info`, initialized by
+`lie_prompt_budget_info_init`. `lie_core_prompt_budget_snapshot` validates the
+version and complete structure size before copying the latest retired job's
+observation under the existing core gate; invalid output headers remain
+unchanged. It adds no pointer borrow, thread, tokenizer invocation or model
+forward. Existing request/completion/executor/state ABI layouts are unchanged;
+private core/job layouts require their normal coherent rebuild.
+
+The preparation owner records the provider's required physical token count
+and status, configured context, original explicit/automatic output request
+and current output cap. BUFFER_SMALL may report a count larger than the prompt
+allocation. Existing prepared-ID access stays invalid on such a refusal;
+never use the requirement as a readable token array length. Non-counting
+provider failures publish prompt_tokens_valid=false, not a fabricated zero.
+
+Retirement publishes one bounded record even for early failures, with observed
+false when preparation was not reached. The stable job ID must match any
+separately sampled completion before correlation. Budget fit does not imply
+successful inference or successful resource closure. No refusal, truncation,
+automatic-output, cache, MTP, numerical or error-classification policy changes.
+
+R875 compiles all43 current core sources in two configurations and runs eight
+actual CPU fixture executables (normal and ASan/UBSan, LeakSanitizer enabled).
+The seven budget cases include full/overflow prompts, explicit output refusal,
+automatic clamping, opt-in truncation and a provider error; JSON and ABI
+refusals and original scheduler/context regressions pass. Unchanged24 CPU
+helper archives are digest-bound but not all sanitizer-instrumented. CMake
+registers two focused CTests; actual CMake/CTest, final server link and live
+original-model observations remain pending. This block is excluded from the
+already frozen R874 capsule and active R871 server. No GPU qualification or
+throughput improvement is claimed by these fixtures.
+
 ## 2026-11-06 — retained C++helper ABI and C17 ownership preserved
 
 R819 shows an additional boundary:appending a private Moe argument removes

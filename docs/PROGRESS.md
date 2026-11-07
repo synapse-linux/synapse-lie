@@ -40573,3 +40573,20 @@ No1024-message diagnosis or physical-token/quality/kernel/cache cause is
 established. Next work is exact rejected prompt/output-budget attribution;
 Harbor,server,tasks and sampling remain unchanged. R874 build follow-up and
 pending qualification stay unchanged. Full evidence/limits:MINI-NOTHINK-MTP-R871.md.
+
+## 2026-11-07 — R875 shared prompt-budget source/CPU observation
+
+New additive C17 ABI1 latest-retirement observation records physical prompt
+requirement/status,context capacity,explicit/automatic output request and core
+cap. Isolated HTTP JSON projects it; unprepared IDs remain inaccessible and
+non-counting provider errors stay unavailable. Existing refusal, truncation,
+MTP/cache/numerical and closure decisions are unchanged. All43 private core
+sources rebuilt twice;106 commands/eight real CPU executables pass normal and
+ASan/UBSan/LeakSanitizer-requested checks,peak70C. Old private core not linked;
+24 retained helper archives are digest-bound,not all sanitized. Four recipe
+failures and a diagnostic-value assertion failure remain distinct from passing
+attempt6. Local CMake/CTest absent:two tests registered,actual CTest/server
+link/live model requirement still pending. Frozen R874 capsule and R871 server
+verified unchanged;new observation is excluded from both. No GPU/model run,
+primary-cause fix,performance result or default promotion. Remaining checklist:
+PROMPT-BUDGET-OBSERVATION-R875.md.

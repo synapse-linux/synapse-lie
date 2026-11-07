@@ -60,6 +60,11 @@ the exact package, real38-test build method and collected-predecessor gate are
 locally checked. One local follow-up waits for Mini R871 collection and fresh
 target admission before the GPU-masked build; no normal build or promotion yet.
 
+[Prompt-budget observation R875](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PROMPT-BUDGET-OBSERVATION-R875.md):
+shared C17 diagnostics and isolated HTTP JSON pass eight normal/sanitized CPU
+executables. Coherent server/CTest and actual rejected-model prompt counts
+remain pending. The active Mini and frozen Q8 capsule are unchanged.
+
 [HC paired-feature GPU result R857](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md):
 full arrays, FP64, guards, changed graphs and actual loaded images pass. Operator
 latency rises0.726872to0.795612ms (+9.457%), with all12pairs slower; native stays

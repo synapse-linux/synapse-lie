@@ -4166,6 +4166,14 @@ if(BUILD_TESTING)
   target_link_libraries(test-core-scheduler PRIVATE lie_core)
   add_test(NAME core-scheduler-mixed-arrival COMMAND test-core-scheduler)
   set_tests_properties(core-scheduler-mixed-arrival PROPERTIES TIMEOUT 20)
+  add_executable(test-prompt-budget tests/test_prompt_budget.c tests/fake_executor.c)
+  target_link_libraries(test-prompt-budget PRIVATE lie_core)
+  add_test(NAME core-prompt-budget-observation COMMAND test-prompt-budget)
+  set_tests_properties(core-prompt-budget-observation PROPERTIES TIMEOUT 20)
+  add_executable(test-http-prompt-budget tests/test_http_prompt_budget.c src/http/prompt_budget_wire.c)
+  target_include_directories(test-http-prompt-budget PRIVATE include src/http)
+  target_link_libraries(test-http-prompt-budget PRIVATE PkgConfig::JSON)
+  add_test(NAME http-prompt-budget-numeric-projection COMMAND test-http-prompt-budget)
   add_executable(test-core-prefill tests/test_core_prefill.c tests/fake_executor.c)
   target_link_libraries(test-core-prefill PRIVATE lie_core)
   add_test(NAME core-prefill-runtime COMMAND test-core-prefill)
@@ -4309,6 +4317,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/actuator.c
   src/http/telemetry.c
   src/http/telemetry_detail.c
+  src/http/prompt_budget_wire.c
   src/http/telemetry_registration.c
   src/http/telemetry_bridge.c
   src/http/url.c)
