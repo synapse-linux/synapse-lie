@@ -1,0 +1,17 @@
+386:   store ptr addrspace(1) %0, ptr %42, align 8
+387:   %80 = load ptr, ptr %42, align 8, !tbaa !2867
+392:   store ptr %80, ptr %45, align 8, !tbaa !2867
+473:   %104 = load ptr, ptr %45, align 8, !dbg !2921, !tbaa !2867
+477:   %108 = getelementptr inbounds nuw %"struct.lie::hip_formats::block_q8_0", ptr %104, i64 %107, !dbg !2924
+480:   %111 = getelementptr inbounds %"struct.lie::hip_formats::block_q8_0", ptr %108, i64 %110, !dbg !2926
+481:   store ptr %111, ptr %65, align 8, !dbg !2920, !tbaa !2867
+505:   %121 = load ptr, ptr %65, align 8, !dbg !2939, !tbaa !2867
+506:   %122 = getelementptr inbounds nuw %"struct.lie::hip_formats::block_q8_0", ptr %121, i32 0, i32 1, !dbg !2941
+511:   %127 = call noundef i32 @_ZN3lie8qwen_hip6vector21Q8CacheHintWeightWordEPKvi(ptr noundef %123, i32 noundef %126) #22, !dbg !2945
+546:   %151 = load ptr, ptr %65, align 8, !dbg !2966, !tbaa !2867
+547:   %152 = getelementptr inbounds nuw %"struct.lie::hip_formats::block_q8_0", ptr %151, i32 0, i32 0, !dbg !2967
+548:   %153 = call i16 @_ZN3lie8qwen_hip6vector22Q8CacheHintWeightScaleEPKv(ptr noundef %152) #22, !dbg !2965
+821:   %13 = call noundef i32 @_ZL21lie_q8_hint_word_bitsPKvj(ptr noundef %11, i32 noundef %12) #22, !dbg !3121
+858:   %7 = call noundef zeroext i16 @_ZL22lie_q8_hint_scale_bitsPKv(ptr noundef %6) #22, !dbg !3143
+1040:   %21 = load i32, ptr %20, align 2, !dbg !3228, !tbaa !2784, !nontemporal !3229
+1086:   %11 = load i16, ptr %10, align 2, !dbg !3261, !tbaa !2784, !nontemporal !3229

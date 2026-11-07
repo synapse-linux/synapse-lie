@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q8 selected-control machine gate and priced saved calls: R853
 
+**Update,2026-11-07:** actual R858/R860 builds,15 CTests,complete machine/IR
+and loaded-image audits and R861 GPU qualification now pass. Latency improves
+0.226%/0.588% on the two reached shapes,12/12 pairs each. Model integration and
+canonical model PP/TG remain open;R757/MTP unchanged. Historical preparation
+observations below retain their original scope.
+[Actual result,failures and remaining checklist](Q8-WEIGHT-HINT-OPERATOR-R861.md).
+
 The R851/R852 numerical candidate and qualifier are unchanged. This block adds
 the missing complete-machine audit to its isolated build recipe and checks that
 auditor against the real retained selected CU function. It does not compile or
@@ -85,11 +92,11 @@ changes accompany this gate. Final audit/cost/review thermal peaks are 76.75 C,
 - [x] Complete selected-function/ABI/descriptor audit implemented and CPU-checked.
 - [x] Original tensor groups and actual saved call counts/costs reconciled.
 - [x] Mandatory control-before-candidate build/audit recipe prepared.
-- [ ] Actual HIP/CMake build and six target CTests, including full native-control
+- [x] Actual HIP/CMake build and six target CTests, including full native-control
   extraction neutrality and actual candidate resource/instruction inspection.
-- [ ] Original full GPU arrays/FP64, changed-input graphs and actual loaded images.
-- [ ] Balanced complete-operator timing, then separately qualified shared-core
-  ordinary-AR integration/model comparison only for an accepted concrete result.
+- [x] Original full GPU arrays/FP64, changed-input graphs and actual loaded images.
+- [x] Balanced complete-operator timing: R861, both reached shapes improve.
+- [ ] Separate shared-core ordinary-AR integration and canonical model comparison.
 
 R845/R846 HC-down remains the first already-prepared numerical build after
 Mini strong closure/release/external verification. R847's never-staged old plan

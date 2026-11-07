@@ -1,0 +1,29 @@
+{
+  "raw_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/build/numerical-compile.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/candidate-notes.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/control-notes.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/reference-notes.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/first-sandbox-preflight.stderr",
+    "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/freeze-thermal/command.log",
+    "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/build/numerical/machine-audit/reference-notes.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/candidate-notes.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/control-notes.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/reference-notes.stdout",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/post-review/alias-controls/native-notes.stdout"
+  ],
+  "wrapper_paths": [
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/build/numerical-compile.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/candidate-notes.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/control-notes.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/reference-notes.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/first-sandbox-preflight.stderr.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/freeze-thermal/command.log.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r859-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/build/numerical/machine-audit/reference-notes.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/candidate-notes.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/control-notes.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/reference-notes.stdout.exact-bytes.json",
+    "evidence/q2-ar-prefill-recovery-20261019/r860-q8-weight-cache-hint-finish/post-review/alias-controls/native-notes.stdout.exact-bytes.json"
+  ],
+  "publication": "evidence/q2-ar-prefill-recovery-20261019/r861-q8-weight-cache-hint-component/publication-verification.json"
+}

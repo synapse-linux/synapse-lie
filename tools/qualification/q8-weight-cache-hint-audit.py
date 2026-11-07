@@ -94,8 +94,17 @@ def validate_descriptor(raw, notes):
 def inspect_function(image, symbol, disassembly):
     row = count_function(image, symbol, disassembly)
     ops = row['instructions']
+    # ROCm LLVM22 prints the exact signed-dot packets as iu8 plus neg_lo;
+    # LLVM23 prints the i8 alias. count_function already binds every packet
+    # byte to the ELF. Accept only the signed operand form of the older text.
+    signed_dots = ops.get('v_dot4_i32_i8', 0)
+    old_dots = [line for line in disassembly.splitlines()
+                if re.match(r'^\s*v_dot4_i32_iu8\b', line)]
+    if any(not re.search(r'\bneg_lo:\[1,\s*1,\s*0\]', line) for line in old_dots):
+        raise ValueError('Q8 dot operands must retain the signed-byte contract')
+    signed_dots += len(old_dots)
     if (ops.get('s_barrier') != 1 or ops.get('global_store_b32') != 1 or
-            not ops.get('v_dot4_i32_i8') or not ops.get('v_cvt_f32_f16_e32') or
+            not signed_dots or not ops.get('v_cvt_f32_f16_e32') or
             not ops.get('v_cvt_f32_i32_e32') or not ops.get('v_fmac_f32_e32') or
             not ops.get('ds_load_b32') or not ops.get('ds_store_b32')):
         raise ValueError('Missing original Q8 dot/float/reduction/publication operations')

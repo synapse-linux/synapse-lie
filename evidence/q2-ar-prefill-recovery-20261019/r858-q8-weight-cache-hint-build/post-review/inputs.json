@@ -1,0 +1,11 @@
+{
+  "reference": "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/inputs/selected-cu.hsaco",
+  "control": "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/build/numerical/CMakeFiles/q8_weight_control_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-cu-mode-probe.hip.o",
+  "candidate": "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/build/numerical/CMakeFiles/q8_weight_hint_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-weight-cache-hint-probe.hip.o",
+  "readelf": "/usr/bin/llvm-readelf",
+  "objdump": "/usr/bin/llvm-objdump",
+  "original_scope_failed": true,
+  "original_compile_return_code": 1,
+  "numerical_objects_built": true,
+  "original_failure": "Ninja precreates the declared audit output directory; auditor exclusive mkdir refuses it."
+}

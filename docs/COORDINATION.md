@@ -18783,3 +18783,23 @@ model metadata unchanged, registry tail matches release. Owner-waived FD/port
 policy stays explicit. No job/FD/lease/waiter/reservation/future grant remains.
 Candidate regresses operator latency; native selected. Later Q8 work needs its
 own fresh frozen scope and live gates, with no implicit grant from this receipt.
+
+
+## 2026-11-07 — R858–R861 Q8 build and operator scopes retired
+
+R858 numerical build failure and R859 checker failure preserve their original
+nonzero receipts and complete collections/external verification. R860masked
+reused-object link/test/review0 verifies774hashes and releases5bcb96d42b77819a20430189fdfffbe14f316bdd4e844b29146e10e31e6f63cf.
+No kernel numerical recompilation is used to erase either failure.
+
+R861plan076ce3f3a9dac534520087a5544f32120ae315e36c3fac774fa1658d5cf14278
+admits10:23:12UTC,keeper1100950/start144816245 after fresh boot/registry/KFD/
+model/SDK/thermal/resource checks and actual masked preflight0. One bounded
+synthetic Q8 operator runs,then CPU review0 and owned retirement. Strong closure
+0120cfe4b7a82432c15b075e37609aff725a0b0aae77ab6bb1a648c0881d5c00;
+releaseec79d24943a54a3c50e71b287b618db38a84bb927b4b74af607cd294909eae43
+at10:23:21UTC. Two external PID/start/group/KFD scans empty,model metadata
+unchanged,registrytail matches release;32hashes and saved full-array replay
+verify. Owner-waived FD/port policy remains explicit. No model inference,
+installation,tuning,cleanup,deployment,job,waiter,reservation or future grant.
+Any subsequent common-core/model scope needs a fresh frozen plan and live gates.

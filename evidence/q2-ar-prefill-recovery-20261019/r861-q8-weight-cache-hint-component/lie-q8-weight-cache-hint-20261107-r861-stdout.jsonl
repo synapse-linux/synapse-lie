@@ -1,0 +1,3 @@
+{"admitted": true, "label": "lie-q8-weight-cache-hint-20261107-r861", "plan_sha256": "076ce3f3a9dac534520087a5544f32120ae315e36c3fac774fa1658d5cf14278"}
+{"case": "numerical", "index": 0, "actual_exit_code": 0}
+{"passed": true, "admitted": true, "run": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-20261107-r861", "error": null}

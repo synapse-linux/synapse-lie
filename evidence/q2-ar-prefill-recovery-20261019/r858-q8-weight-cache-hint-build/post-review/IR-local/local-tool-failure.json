@@ -1,0 +1,6 @@
+{
+  "input": "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/build/numerical/CMakeFiles/q8_weight_control_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-cu-mode-probe-hip-amdgcn-amd-amdhsa-gfx1151.bc",
+  "actual_exit_code": 1,
+  "stderr": "/usr/bin/llvm-dis: error: Invalid record\n",
+  "GPU_used": false
+}

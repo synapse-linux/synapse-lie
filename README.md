@@ -56,14 +56,13 @@ comparison after passing query execution. Overfull-hbox uses a forbidden synonym
 mteb-retrieve writes HumanEval instead of the expected MTEB result. Mailman's full native trajectory
 confirms 288 repeated turns with terminal output present; the cause is unproven. A local HTTP
 error-classification fix passes CPU/sanitizer checks;
-it is not deployed into the frozen run. The private
-[Q8 weight-hint preparation R851](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-PREPARATION-R851.md)
-passes local transport/entry/sanitizer and load-sentinel checks only. Full HIP,
-GPU numerics and performance remain unqualified; Mini's saved build is unchanged.
-[R852 binds its qualifier to the selected CU control](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SELECTED-CONTROL-R852.md)
-and passes local dispatch/reader checks; actual HIP/device qualification remains.
-[R853 adds the full-machine gate and reconciled original Q8 tensor costs](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-MACHINE-GATE-R853.md).
-The actual candidate build, GPU arrays and performance remain unqualified.
+it is not deployed into the frozen run.
+[Actual Q8 weight-hint result R861](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-OPERATOR-R861.md):
+15actual CTests,bit-exact GPU arrays/graphs/loaded images and independent replay
+pass. Complete one-row operator latency improves0.226%/0.588% for K2560,
+M16384/13312,all12pairs per shape and both orders. Both candidates are retained
+for common-core ordinary-AR integration. No new model PP/TG or default change;
+original build/checker failures and verified retirement remain preserved.
 
 [Latest experiment tests and measured results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
 

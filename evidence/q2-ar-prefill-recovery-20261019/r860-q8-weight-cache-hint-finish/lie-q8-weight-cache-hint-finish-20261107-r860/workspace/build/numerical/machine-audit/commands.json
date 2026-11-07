@@ -1,0 +1,56 @@
+[
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-readelf",
+      "--notes",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/selected-cu.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-objdump",
+      "--mcpu=gfx1151",
+      "--disassemble-symbols=_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "-d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/inputs/selected-cu.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-readelf",
+      "--notes",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/control-images/co00.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-objdump",
+      "--mcpu=gfx1151",
+      "--disassemble-symbols=_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "-d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/control-images/co00.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-readelf",
+      "--notes",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/candidate-images/co00.hsaco"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "argv": [
+      "/opt/rocm/llvm/bin/llvm-objdump",
+      "--mcpu=gfx1151",
+      "--disassemble-symbols=_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+      "-d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r860/workspace/build/numerical/machine-audit/candidate-images/co00.hsaco"
+    ],
+    "actual_exit_code": 0
+  }
+]

@@ -51,7 +51,10 @@ endforeach()
 # output prevents an incremental rebuild from silently replacing old evidence.
 add_dependencies(q8_weight_hint_numeric q8_weight_control_numeric)
 set(machine_audit "${CMAKE_CURRENT_BINARY_DIR}/machine-audit")
-add_custom_command(OUTPUT "${machine_audit}/audit.json"
+# Ninja creates parents of declared outputs before running the command. Keep
+# its stamp outside the auditor's exclusively created evidence directory.
+set(machine_audit_stamp "${CMAKE_CURRENT_BINARY_DIR}/q8-weight-hint-machine-audit.stamp")
+add_custom_command(OUTPUT "${machine_audit_stamp}"
   COMMAND "${Python3_EXECUTABLE}" -B
     "${LIE_ROOT}/tools/qualification/q8-weight-cache-hint-audit.py"
     --reference "${LIE_Q8_HINT_SELECTED_CONTROL_IMAGE}"
@@ -59,6 +62,7 @@ add_custom_command(OUTPUT "${machine_audit}/audit.json"
     --candidate-object $<TARGET_OBJECTS:q8_weight_hint_numeric>
     --readelf "${LIE_Q8_HINT_READELF}" --objdump "${LIE_Q8_HINT_OBJDUMP}"
     --output "${machine_audit}"
+  COMMAND "${CMAKE_COMMAND}" -E touch "${machine_audit_stamp}"
   DEPENDS q8_weight_control_numeric q8_weight_hint_numeric
     $<TARGET_OBJECTS:q8_weight_control_numeric> $<TARGET_OBJECTS:q8_weight_hint_numeric>
     "${LIE_Q8_HINT_SELECTED_CONTROL_IMAGE}"
@@ -67,7 +71,7 @@ add_custom_command(OUTPUT "${machine_audit}/audit.json"
     "${LIE_ROOT}/tools/qualification/amdgpu_metadata.py"
     "${LIE_ROOT}/tools/qualification/hip_codeobjects.py"
   COMMAND_EXPAND_LISTS VERBATIM)
-add_custom_target(q8_weight_hint_machine_audit ALL DEPENDS "${machine_audit}/audit.json")
+add_custom_target(q8_weight_hint_machine_audit ALL DEPENDS "${machine_audit_stamp}")
 include(CTest)
 foreach(mode IN ITEMS normal sanitized)
   foreach(hint IN ITEMS 0 1)

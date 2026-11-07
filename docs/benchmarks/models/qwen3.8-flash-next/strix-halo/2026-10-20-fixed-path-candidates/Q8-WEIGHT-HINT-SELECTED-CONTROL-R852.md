@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Weight-hint qualifier with the selected CU control: R852
 
+**Update,2026-11-07:** actual R858/R860 builds,15 CTests,complete machine/IR
+and loaded-image audits and R861 GPU qualification now pass. Latency improves
+0.226%/0.588% on the two reached shapes,12/12 pairs each. Model integration and
+canonical model PP/TG remain open;R757/MTP unchanged. Historical preparation
+observations below retain their original scope.
+[Actual result,failures and remaining checklist](Q8-WEIGHT-HINT-OPERATOR-R861.md).
+
 The private R851 candidate now has source-bound full-operator client wiring
 and a complete saved-result reader. Actual local dispatch/reader checks pass.
 The HIP numerical candidate/client, actual GPU outputs and performance remain
@@ -79,11 +86,11 @@ not been configured or executed on this SDK-less local machine.
 - [x] Wrong source/role configurations and stale WGP reader scope are refused.
 - [x] Complete reader/oracles pass their explicitly synthetic CPU fixtures.
 - [x] Imported-object component build and CLI checks are prepared.
-- [ ] Actual pinned candidate HIP build and complete native extraction-neutrality
+- [x] Actual pinned candidate HIP build and complete native extraction-neutrality
   / function / descriptor / resource audit; no load-sentinel substitution.
-- [ ] Actual imported-object client link, masked build-info/CLI and declared CTests.
-- [ ] Full GPU arrays, changed-input graph replay and actual loaded-image custody.
-- [ ] Balanced original-format full-operator timing for both supported M shapes.
+- [x] Actual imported-object client link, masked build-info/CLI and declared CTests.
+- [x] Full GPU arrays, changed-input graph replay and actual loaded-image custody.
+- [x] Balanced original-format full-operator timing for both supported M shapes.
 - [ ] Only after those gates, separate common-core model integration and a
   canonical model comparison. No predicted speed or fitted default selection.
 

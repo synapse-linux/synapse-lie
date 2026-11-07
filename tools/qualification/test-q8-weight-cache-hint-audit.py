@@ -64,6 +64,19 @@ def run(reference, readelf, objdump, output):
         else:
             raise AssertionError('Invalid Q8 audit fixture accepted: ' + label)
 
+    # Both tool versions must accept the same byte-checked signed-dot packets.
+    # Change disassembly spelling only, preserving the encoded ELF bytes.
+    signed_alias = re.sub(r'(?m)^(\s*)v_dot4_i32_i8\b(.*?)(\s*//.*)$',
+        r'\1v_dot4_i32_iu8\2 neg_lo:[1,1,0]\3', isa_text)
+    alias_isa = audit.inspect_function(reference, audit.NATIVE, signed_alias)
+    assert alias_isa['code_sha256'] == isa['code_sha256']
+    assert alias_isa['instruction_packets'] == isa['instruction_packets']
+    assert alias_isa['instructions']['v_dot4_i32_iu8'] == 10
+    reject('unsigned-dot-operand', lambda: audit.inspect_function(reference,
+        audit.NATIVE, signed_alias.replace('neg_lo:[1,1,0]', 'neg_lo:[0,1,0]', 1)))
+    reject('missing-dot-sign', lambda: audit.inspect_function(reference,
+        audit.NATIVE, signed_alias.replace('neg_lo:[1,1,0]', '', 1)))
+
     for key, value in [('.name', audit.NATIVE), ('.symbol', 'wrong.kd'),
             ('.group_segment_fixed_size', 0), ('.private_segment_fixed_size', 4),
             ('.kernarg_segment_size', 32), ('.kernarg_segment_align', 16),
@@ -136,6 +149,7 @@ def run(reference, readelf, objdump, output):
     reject('truncated-function', lambda: audit.inspect_function(reference, audit.NATIVE, isa_text[:end.start()]))
 
     result = dict(passed=True, CPU_only=True, GPU_used=False, commands=commands,
+        LLVM_signed_dot_alias_verified=True,
         real_selected_image_sha256=audit.sha(reference), real_selected_function=isa,
         native_VGPR=36, native_SGPR=11, native_allocation=allocation,
         negative_controls=rejected, negative_control_count=len(rejected),

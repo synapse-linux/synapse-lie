@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/tools/qualification/q8-weight-cache-hint-audit.py", line 196, in <module>
+    report = audit(a.reference, a.control_object, a.candidate_object, a.output, a.readelf, a.objdump)
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/tools/qualification/q8-weight-cache-hint-audit.py", line 172, in audit
+    ISA=inspect_function(image, symbol, text), allocation=allocation,
+        ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-finish-20261107-r859/workspace/tools/qualification/q8-weight-cache-hint-audit.py", line 101, in inspect_function
+    raise ValueError('Missing original Q8 dot/float/reduction/publication operations')
+ValueError: Missing original Q8 dot/float/reduction/publication operations

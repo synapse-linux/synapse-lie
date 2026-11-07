@@ -39906,3 +39906,32 @@ at09:36:55UTC. Two external owned process/group/KFD scans empty; model metadata
 unchanged and registry matches. No outstanding scope or future grant. Existing
 R845/R846checklists updated; Q8 R851–R853actual qualification remains next.
 Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/HC-DOWN-PANEL-PAIR-OPERATOR-R857.md`.
+
+
+## 2026-11-07 — R858–R861 actual Q8 weight-hint qualification and retained gains
+
+R858 actually compiles both numerical HIP objects but preserves build1 at the
+Ninja/exclusive-audit-directory collision. R859 imports those objects and
+preserves auditor1 at LLVM22's signed-dot spelling. Stamp placement and exact
+signed-alias recognition are corrected without changing numerical code;63
+reader negative controls pass. R860 reuses the original objects/test binaries,
+passes6numerical+9component CTests,full machine/linked-image replay and actual
+compiler IR inspection. Same1032bytes/175packets/36VGPR/2560LDS/no spills;the
+only10word differences are weight-only cache bits. No new numerical recompile.
+
+R861 actual synthetic GPU fixture/review/driver/collection/replay0 qualifies
+103complete bit-exact pairs,76FP64 witnesses,168timedarrays and original graphs,
+actual loaded images and21refusals. K2560/M16384 native0.1901647663 versus
+candidate0.1897350301ms(-0.225981%latency);M13312 native0.1554366175 versus
+candidate0.1545220598ms(-0.588380%). All12/12pairs improve per shape,both orders.
+Retain both small concrete gains for ordinary-AR integration;no modelPP/TG,
+physical bandwidth,quality/default/MTP change is claimed.
+
+All32R861hashes and external two-scan retirement pass;R858/R859 original680/665
+failed-scope hashes and R860774successful-scope hashes remain verified.
+R861strong0120cfe4b7a82432c15b075e37609aff725a0b0aae77ab6bb1a648c0881d5c00;
+releaseec79d24943a54a3c50e71b287b618db38a84bb927b4b74af607cd294909eae43
+at10:23:21UTC. No active ownedGPU/group/waiter/reservation/future grant remains.
+Existing R851–R853checklists now close actual operator gates;common-core
+ordinary-AR selection,exact shared-client model link and canonical comparison
+remain open. Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-OPERATOR-R861.md`.

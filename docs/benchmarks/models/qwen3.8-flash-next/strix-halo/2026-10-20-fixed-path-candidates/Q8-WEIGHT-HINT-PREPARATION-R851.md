@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Q8 weight-load hint preparation: R851
 
+**Update,2026-11-07:** actual R858/R860 builds,15 CTests,complete machine/IR
+and loaded-image audits and R861 GPU qualification now pass. Latency improves
+0.226%/0.588% on the two reached shapes,12/12 pairs each. Model integration and
+canonical model PP/TG remain open;R757/MTP unchanged. Historical preparation
+observations below retain their original scope.
+[Actual result,failures and remaining checklist](Q8-WEIGHT-HINT-OPERATOR-R861.md).
+
 Private source and CPU checks are complete. The actual HIP numerical kernel,
 GPU arrays, graph integration and performance are **not qualified**. Selected
 R757 and the running R848 original Mini binary remain unchanged.
@@ -113,13 +120,13 @@ preserves every earlier unexpected exit. None of these attempts ran on .157.
 - [x] Actual C17/C++20 normal and sanitizer byte transport / shared entry checks.
 - [x] Actual local load-only gfx1151 code generation and independent saved review.
 - [x] Standalone object / CPU CTest recipe prepared, no model registration.
-- [ ] Actual pinned HIP compile and complete native-control extraction-neutrality
+- [x] Actual pinned HIP compile and complete native-control extraction-neutrality
   check; reject unintended input, arithmetic, ABI, scheduling or resource changes.
-- [ ] Full-function code/descriptor audit: original CU mode, all loads, LDS,
+- [x] Full-function code/descriptor audit: original CU mode, all loads, LDS,
   barriers, registers and scratch. The sentinels cannot satisfy this gate.
-- [ ] Complete GPU output arrays and numerical reference, changed-input graph
+- [x] Complete GPU output arrays and numerical reference, changed-input graph
   replay, original operands and actual loaded-image custody.
-- [ ] Balanced full-operator timing for both original shapes, native selected CU
+- [x] Balanced full-operator timing for both original shapes, native selected CU
   control, fixed original values and all samples/order strata retained.
 - [ ] Only if qualified, common-core ordinary-AR eligibility and a separate
   canonical model comparison. No retrospective selector or predicted speedup.

@@ -1,0 +1,375 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "GPU_used": false,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/llvm-readelf",
+        "--notes",
+        "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/inputs/selected-cu.hsaco"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-objdump",
+        "--mcpu=gfx1151",
+        "--disassemble-symbols=_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "-d",
+        "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/inputs/selected-cu.hsaco"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-readelf",
+        "--notes",
+        "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/control-images/co00.hsaco"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-objdump",
+        "--mcpu=gfx1151",
+        "--disassemble-symbols=_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "-d",
+        "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/control-images/co00.hsaco"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-readelf",
+        "--notes",
+        "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/candidate-images/co00.hsaco"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/llvm-objdump",
+        "--mcpu=gfx1151",
+        "--disassemble-symbols=_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "-d",
+        "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/post-review/machine-audit/candidate-images/co00.hsaco"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "reference_image_sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c",
+  "reference_function_sha256": "ceebbfbd80a04fcbc8d9d3ee1c90d21a179e91d2c38c0ef10380600bbed27f8f",
+  "control_extraction_machine_function_metadata_descriptor_exact": true,
+  "roles": {
+    "reference": {
+      "notes": {
+        "fields": {
+          ".name": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+          ".group_segment_fixed_size": 2560,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 24,
+          ".max_flat_workgroup_size": 64,
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 11,
+          ".sgpr_spill_count": 0,
+          ".uniform_work_group_size": 1,
+          ".vgpr_count": 36,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 0,
+          ".uses_dynamic_stack": false,
+          ".symbol": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd"
+        },
+        "complete_selected_block": "      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  write_only\n        .address_space:  global\n        .offset:         16\n        .size:           8\n        .value_kind:     global_buffer\n    .group_segment_fixed_size: 2560\n    .kernarg_segment_align: 8\n    .kernarg_segment_size: 24\n    .language:       OpenCL C\n    .language_version:\n      - 2\n      - 0\n    .max_flat_workgroup_size: 64\n    .name:           _ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf\n    .private_segment_fixed_size: 0\n    .sgpr_count:     11\n    .sgpr_spill_count: 0\n    .symbol:         _ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd\n    .uniform_work_group_size: 1\n    .uses_dynamic_stack: false\n    .vgpr_count:     36\n    .vgpr_spill_count: 0\n    .wavefront_size: 32\n    .workgroup_processor_mode: 0",
+        "kernel_count": 1,
+        "target": "amdgcn-amd-amdhsa--gfx1151",
+        "family_ABI_validated": false
+      },
+      "descriptor": "000a000000000000180000000000000080100000000000000000000000000000000000000000000000000000900000000400afc0840000000804000000000000",
+      "ISA": {
+        "symbol": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "address": 6144,
+        "byte_size": 1032,
+        "code_sha256": "ceebbfbd80a04fcbc8d9d3ee1c90d21a179e91d2c38c0ef10380600bbed27f8f",
+        "instruction_packets": 175,
+        "instructions": {
+          "s_load_b128": 1,
+          "v_lshrrev_b32_e32": 1,
+          "v_bfe_u32": 1,
+          "v_lshlrev_b32_e32": 2,
+          "s_mul_i32": 2,
+          "s_mul_hi_u32": 1,
+          "v_lshl_or_b32": 1,
+          "v_and_b32_e32": 2,
+          "s_waitcnt": 26,
+          "s_add_u32": 2,
+          "s_delay_alu": 9,
+          "v_mad_u64_u32": 2,
+          "s_addc_u32": 2,
+          "v_add_co_u32": 2,
+          "v_add_co_ci_u32_e64": 2,
+          "s_clause": 3,
+          "global_load_b32": 5,
+          "global_load_b64": 10,
+          "global_load_d16_b16": 3,
+          "global_load_d16_hi_b16": 2,
+          "v_cmp_gt_u32_e32": 1,
+          "v_mov_b32_e32": 3,
+          "v_cvt_f32_f16_e32": 10,
+          "v_dot4_i32_i8": 10,
+          "v_cvt_f32_i32_e32": 5,
+          "v_dual_mul_f32": 2,
+          "v_or_b32_e32": 3,
+          "v_mul_f32_e32": 3,
+          "ds_store_b32": 10,
+          "s_waitcnt_depctr": 1,
+          "s_barrier": 1,
+          "s_and_saveexec_b32": 1,
+          "s_cbranch_execz": 2,
+          "ds_load_b32": 20,
+          "s_mov_b32": 2,
+          "v_cmp_eq_u32_e32": 1,
+          "v_fmac_f32_e32": 9,
+          "v_permlanex16_b32": 1,
+          "v_add_f32_e32": 2,
+          "v_add_f32_dpp": 3,
+          "v_mov_b32_dpp": 1,
+          "s_and_b32": 1,
+          "s_load_b64": 1,
+          "s_lshl_b64": 1,
+          "global_store_b32": 1,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment",
+        "cache_flagged_global_load_lines": [],
+        "cache_flags_prove_weight_address_domain": false
+      },
+      "allocation": {
+        "descriptor_reserved_VGPR": 40,
+        "instruction_prefetch_bytes": 1152
+      },
+      "image_sha256": "d7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c"
+    },
+    "control": {
+      "notes": {
+        "fields": {
+          ".name": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+          ".group_segment_fixed_size": 2560,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 24,
+          ".max_flat_workgroup_size": 64,
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 11,
+          ".sgpr_spill_count": 0,
+          ".uniform_work_group_size": 1,
+          ".vgpr_count": 36,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 0,
+          ".uses_dynamic_stack": false,
+          ".symbol": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd"
+        },
+        "complete_selected_block": "      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  write_only\n        .address_space:  global\n        .offset:         16\n        .size:           8\n        .value_kind:     global_buffer\n    .group_segment_fixed_size: 2560\n    .kernarg_segment_align: 8\n    .kernarg_segment_size: 24\n    .language:       OpenCL C\n    .language_version:\n      - 2\n      - 0\n    .max_flat_workgroup_size: 64\n    .name:           _ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf\n    .private_segment_fixed_size: 0\n    .sgpr_count:     11\n    .sgpr_spill_count: 0\n    .symbol:         _ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd\n    .uniform_work_group_size: 1\n    .uses_dynamic_stack: false\n    .vgpr_count:     36\n    .vgpr_spill_count: 0\n    .wavefront_size: 32\n    .workgroup_processor_mode: 0",
+        "kernel_count": 1,
+        "target": "amdgcn-amd-amdhsa--gfx1151",
+        "family_ABI_validated": false
+      },
+      "descriptor": "000a000000000000180000000000000080100000000000000000000000000000000000000000000000000000900000000400afc0840000000804000000000000",
+      "ISA": {
+        "symbol": "_ZN3lie8qwen_hip6vectorL24mul_mat_vec_q8_k_cu_modeEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "address": 6144,
+        "byte_size": 1032,
+        "code_sha256": "ceebbfbd80a04fcbc8d9d3ee1c90d21a179e91d2c38c0ef10380600bbed27f8f",
+        "instruction_packets": 175,
+        "instructions": {
+          "s_load_b128": 1,
+          "v_lshrrev_b32_e32": 1,
+          "v_bfe_u32": 1,
+          "v_lshlrev_b32_e32": 2,
+          "s_mul_i32": 2,
+          "s_mul_hi_u32": 1,
+          "v_lshl_or_b32": 1,
+          "v_and_b32_e32": 2,
+          "s_waitcnt": 26,
+          "s_add_u32": 2,
+          "s_delay_alu": 9,
+          "v_mad_u64_u32": 2,
+          "s_addc_u32": 2,
+          "v_add_co_u32": 2,
+          "v_add_co_ci_u32_e64": 2,
+          "s_clause": 3,
+          "global_load_b32": 5,
+          "global_load_b64": 10,
+          "global_load_d16_b16": 3,
+          "global_load_d16_hi_b16": 2,
+          "v_cmp_gt_u32_e32": 1,
+          "v_mov_b32_e32": 3,
+          "v_cvt_f32_f16_e32": 10,
+          "v_dot4_i32_i8": 10,
+          "v_cvt_f32_i32_e32": 5,
+          "v_dual_mul_f32": 2,
+          "v_or_b32_e32": 3,
+          "v_mul_f32_e32": 3,
+          "ds_store_b32": 10,
+          "s_waitcnt_depctr": 1,
+          "s_barrier": 1,
+          "s_and_saveexec_b32": 1,
+          "s_cbranch_execz": 2,
+          "ds_load_b32": 20,
+          "s_mov_b32": 2,
+          "v_cmp_eq_u32_e32": 1,
+          "v_fmac_f32_e32": 9,
+          "v_permlanex16_b32": 1,
+          "v_add_f32_e32": 2,
+          "v_add_f32_dpp": 3,
+          "v_mov_b32_dpp": 1,
+          "s_and_b32": 1,
+          "s_load_b64": 1,
+          "s_lshl_b64": 1,
+          "global_store_b32": 1,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment",
+        "cache_flagged_global_load_lines": [],
+        "cache_flags_prove_weight_address_domain": false
+      },
+      "allocation": {
+        "descriptor_reserved_VGPR": 40,
+        "instruction_prefetch_bytes": 1152
+      },
+      "image_sha256": "a531692dbdb635a827c7893a0d61fa0c77589f8407efe268b0e4d91c5cda0b5f"
+    },
+    "candidate": {
+      "notes": {
+        "fields": {
+          ".name": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+          ".group_segment_fixed_size": 2560,
+          ".kernarg_segment_align": 8,
+          ".kernarg_segment_size": 24,
+          ".max_flat_workgroup_size": 64,
+          ".private_segment_fixed_size": 0,
+          ".sgpr_count": 11,
+          ".sgpr_spill_count": 0,
+          ".uniform_work_group_size": 1,
+          ".vgpr_count": 36,
+          ".vgpr_spill_count": 0,
+          ".wavefront_size": 32,
+          ".workgroup_processor_mode": 0,
+          ".uses_dynamic_stack": false,
+          ".symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd"
+        },
+        "complete_selected_block": "      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         0\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  read_only\n        .address_space:  global\n        .offset:         8\n        .size:           8\n        .value_kind:     global_buffer\n      - .actual_access:  write_only\n        .address_space:  global\n        .offset:         16\n        .size:           8\n        .value_kind:     global_buffer\n    .group_segment_fixed_size: 2560\n    .kernarg_segment_align: 8\n    .kernarg_segment_size: 24\n    .language:       OpenCL C\n    .language_version:\n      - 2\n      - 0\n    .max_flat_workgroup_size: 64\n    .name:           _ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf\n    .private_segment_fixed_size: 0\n    .sgpr_count:     11\n    .sgpr_spill_count: 0\n    .symbol:         _ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf.kd\n    .uniform_work_group_size: 1\n    .uses_dynamic_stack: false\n    .vgpr_count:     36\n    .vgpr_spill_count: 0\n    .wavefront_size: 32\n    .workgroup_processor_mode: 0",
+        "kernel_count": 1,
+        "target": "amdgcn-amd-amdhsa--gfx1151",
+        "family_ABI_validated": false
+      },
+      "descriptor": "000a000000000000180000000000000040100000000000000000000000000000000000000000000000000000900000000400afc0840000000804000000000000",
+      "ISA": {
+        "symbol": "_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf",
+        "address": 6144,
+        "byte_size": 1032,
+        "code_sha256": "69674ee0510df7ddb596161a7632e963d655b8d1eba0266d8cce3ad295c70547",
+        "instruction_packets": 175,
+        "instructions": {
+          "s_load_b128": 1,
+          "v_lshrrev_b32_e32": 1,
+          "v_bfe_u32": 1,
+          "v_lshlrev_b32_e32": 2,
+          "s_mul_i32": 2,
+          "s_mul_hi_u32": 1,
+          "v_lshl_or_b32": 1,
+          "v_and_b32_e32": 2,
+          "s_waitcnt": 26,
+          "s_add_u32": 2,
+          "s_delay_alu": 9,
+          "v_mad_u64_u32": 2,
+          "s_addc_u32": 2,
+          "v_add_co_u32": 2,
+          "v_add_co_ci_u32_e64": 2,
+          "s_clause": 3,
+          "global_load_b32": 5,
+          "global_load_b64": 10,
+          "global_load_d16_b16": 3,
+          "global_load_d16_hi_b16": 2,
+          "v_cmp_gt_u32_e32": 1,
+          "v_mov_b32_e32": 3,
+          "v_cvt_f32_f16_e32": 10,
+          "v_dot4_i32_i8": 10,
+          "v_cvt_f32_i32_e32": 5,
+          "v_dual_mul_f32": 2,
+          "v_or_b32_e32": 3,
+          "v_mul_f32_e32": 3,
+          "ds_store_b32": 10,
+          "s_waitcnt_depctr": 1,
+          "s_barrier": 1,
+          "s_and_saveexec_b32": 1,
+          "s_cbranch_execz": 2,
+          "ds_load_b32": 20,
+          "s_mov_b32": 2,
+          "v_cmp_eq_u32_e32": 1,
+          "v_fmac_f32_e32": 9,
+          "v_permlanex16_b32": 1,
+          "v_add_f32_e32": 2,
+          "v_add_f32_dpp": 3,
+          "v_mov_b32_dpp": 1,
+          "s_and_b32": 1,
+          "s_load_b64": 1,
+          "s_lshl_b64": 1,
+          "global_store_b32": 1,
+          "s_endpgm": 1
+        },
+        "excluded_padding_packets": 0,
+        "excluded_padding": {},
+        "full_function_byte_coverage": true,
+        "scope": "Static ELF function packets; includes all return blocks, excludes trailing alignment",
+        "cache_flagged_global_load_lines": [
+          "global_load_b64 v[12:13], v[10:11], off offset:2 slc dlc   // 0000000018B0: DC56A002 0C7C000A",
+          "global_load_b64 v[14:15], v[10:11], off offset:546 slc dlc // 0000000018B8: DC56A222 0E7C000A",
+          "global_load_b64 v[16:17], v[10:11], off offset:1090 slc dlc// 0000000018C0: DC56A442 107C000A",
+          "global_load_b64 v[18:19], v[10:11], off offset:1634 slc dlc// 0000000018C8: DC56A662 127C000A",
+          "global_load_d16_b16 v5, v[3:4], off slc dlc                // 0000000018D0: DC82A000 057C0003",
+          "global_load_d16_hi_b16 v5, v[3:4], off offset:544 slc dlc  // 0000000018D8: DC8EA220 057C0003",
+          "global_load_d16_b16 v6, v[3:4], off offset:1088 slc dlc    // 0000000018E0: DC82A440 067C0003",
+          "global_load_d16_hi_b16 v6, v[3:4], off offset:1632 slc dlc // 0000000018E8: DC8EA660 067C0003",
+          "global_load_d16_b16 v7, v[3:4], off offset:2176 slc dlc    // 0000000018F0: DC82A880 077C0003",
+          "global_load_b64 v[10:11], v[10:11], off offset:2178 slc dlc// 000000001924: DC56A882 0A7C000A"
+        ],
+        "cache_flags_prove_weight_address_domain": false
+      },
+      "allocation": {
+        "descriptor_reserved_VGPR": 40,
+        "instruction_prefetch_bytes": 1152
+      },
+      "image_sha256": "11f5bfe778970184722205bdc64369d2f4110db557618efeafdbc06f5dee9a04"
+    }
+  },
+  "objects": {
+    "control": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/build/numerical/CMakeFiles/q8_weight_control_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-cu-mode-probe.hip.o",
+      "sha256": "041ce987b120740051abfa1ac4f976113d945c4fcb26ce097ad98f5036d9066c"
+    },
+    "candidate": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r858-q8-weight-cache-hint-build/lie-q8-weight-cache-hint-build-20261107-r858/workspace/build/numerical/CMakeFiles/q8_weight_hint_numeric.dir/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-cache-hint-build-20261107-r858/workspace/tools/qualification/q8-weight-cache-hint-probe.hip.o",
+      "sha256": "7214452cbef82fec231d9815e816ff773e792688431cab3fd0ee7190c8a367a8"
+    }
+  },
+  "tools": {
+    "/usr/bin/llvm-readelf": "ec6aa834e023e4397243c23ff6ab125f3a856425d32674c9f4f94181c1cf8ccc",
+    "/usr/bin/llvm-objdump": "aedf9e1a0b7db6453c1cbf58e01c71b90caf7225f5a713ea2183d6121725482f"
+  },
+  "source_sha256": "c28c4a7e4b5044321b552e86f7e32d00576eb7967c51d028a83a5e0bce7e3d10",
+  "numerical_GPU_qualified": false,
+  "weight_only_cache_domain_verified": false,
+  "loaded_image_verified": false,
+  "performance_measured": false,
+  "physical_bandwidth_or_occupancy_measured": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

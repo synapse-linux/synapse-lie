@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## 2026-11-07 — R861 Q8 weight hints qualify; both reached shapes improve
+
+Actual R858 numerical compilation and R860 reused-object link pass complete
+machine/IR/loaded-image checks and15 CTests. R861 passes103full output pairs,
+76FP64 witnesses,168timed-array checks,graphs and exact saved CPU replay.
+K2560/M16384 latency190.164766→189.735030us(-0.225981%);M13312
+155.436618→154.522060us(-0.588380%). Every12/12 measured pair improves in
+both balanced orders. Retain both small gains for semantic common-core
+ordinary-AR integration and canonical model comparison;R757/MTP unchanged.
+Original R858/R859 build/auditor failures remain nonzero;32R861hashes and two
+external retirement scans verify. [Actual result and remaining gates](Q8-WEIGHT-HINT-OPERATOR-R861.md).
+
 ## 2026-11-07 — R857 paired HC qualifies numerically, regresses latency
 
 Actual R854 HIP build/six CTests and complete native/candidate machine audit
