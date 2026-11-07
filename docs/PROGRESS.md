@@ -40415,3 +40415,10 @@ driver receipt it verifies unchanged source pins, then runs the existing
 collector and prepared publisher under local98C guards. Actual benchmark stays
 in session99986 with the same remote keeper. Collection/publication are not
 yet executed; their final receipts will distinguish success from interruption.
+
+At16:31:00UTC the original R870control warmup has completed262144tokens with
+actual/model exit0; the candidate warmup is already at2048tokens. The same
+keeper1327981/start146931541 remains live. This is warmup completion, not a
+measured speed result. Bounded metadata-only progress reads inspect at most
+64KiB per case and export only context/exit/temperature fields, no token arrays
+or interaction text. The existing ABBA and post-release workflow are unchanged.
