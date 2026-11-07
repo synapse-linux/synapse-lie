@@ -39644,3 +39644,16 @@ Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-p
 MiniR848 remains sole .157 owner and unchanged; no new remote scope, default,
 model/quality/performance claim or future grant. HC actual build stays next
 after Mini release; broad optimization targets remain open.
+
+## 2026-11-07 — R848 live cross-response repetition retained
+
+Original first task remains nonterminal. At03:50:08UTC its native Harbor
+trajectory has147agent steps and90consecutive identical agent messages
+(steps59..148), with the latest tool call executing and returning terminal
+output. The separate LIE counters report no within-response token loop or
+executor failure; those counters cannot rule out this cross-request loop.
+Bounded original trajectory/log observations and hashes are retained; no final
+task verdict or MTP/cache/model cause is inferred. No harness, sampling, server,
+deadline, restart or additional GPU scope is introduced. The same Mini keeper
+and completion monitor remain responsible for the frozen19-task run.
+Report: `docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R848.md`.

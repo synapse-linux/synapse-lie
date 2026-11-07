@@ -47,3 +47,27 @@ admitted and is deferred until this Mini closes; its old plan cannot admit
 against the changed registry. Owner-waived leases/ports remain explicitly empty.
 The original suite can take hours; an observation timeout is not task failure,
 termination or authority to restart. Final task results and PP/TG remain pending.
+
+## Live trajectory finding, 03:50:08 UTC
+
+The first task is still active, with zero completed task verdicts. A bounded
+read-only snapshot of its original Harbor trajectory contains 147 agent steps;
+the last **90 consecutive agent messages are identical**, step59 through148.
+The latest recorded tool call runs and returns normal terminal output, but the
+agent keeps returning to the same unsuccessful browser/DOM investigation.
+This is a cross-response agent repetition, not a completed task failure yet.
+
+The preceding03:47:34UTC LIE snapshot reports MTP drafts/accepts, zero formal
+reasoning tokens, zero failed executor calls and zero within-response token
+loop episodes. Those counters do not detect identical responses across separate
+requests and therefore do **not** establish that the agent is making progress.
+The sampled original trial/job logs have no matches for the specified
+ERROR/WARNING/JSON-parser error strings; that limited check is not a blanket
+claim that all harness errors or loop types are absent.
+
+Evidence: `native-repetition-observation-20261107T035008Z.json` and
+`native-trajectory-observation-20261107T034923Z.json` in the R848 directory.
+They retain the native-file hashes, timestamp, count and latest tool/terminal
+observation. No root cause is assigned to MTP, cache or model from this live
+snapshot. Harness, sampling, server, deadline and task sequence remain frozen;
+the original keeper and completion monitor continue on this same admitted run.
