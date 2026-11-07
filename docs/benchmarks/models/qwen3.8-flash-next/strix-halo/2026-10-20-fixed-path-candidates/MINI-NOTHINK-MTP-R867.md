@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 15:02:16 UTC: **running, 17/19 terminal results, 11 PASS,
-five verifier FAILs and one exception**.
-The eighteenth original task, `overfull-hbox`, started at
-14:59:25 UTC and
+Status at 2026-11-07 15:03:48 UTC: **running, 18/19 terminal results, 11 PASS,
+six verifier FAILs and one exception**.
+The nineteenth original task, `mteb-retrieve`, started at
+15:03:22 UTC and
 its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
@@ -93,6 +93,22 @@ At15:02:16UTC, OpenSSL is PASS/reward1/no exception after163.245408seconds
 Original runner18PID1310462/start146473567 is live under the same keeper/server;
 two tasks remain unresolved. Evidence:`interim-tasks16-17-projection.json`.
 This records original task results, not final inventory or canonical throughput.
+
+At15:03:48UTC, overfull-hbox is reward0/no exception after231.664436seconds
+(3m51.664s), with1303MTP drafted/1030accepted tokens and zero reasoning. The
+last original runner19PID1318292/start146497279 is live under the same keeper
+and server. Evidence:`interim-task18-projection.json`; final collection and
+the last task verdict are pending.
+
+A bounded metadata-only verifier read at15:05:05UTC identifies
+`test_outputs.py::test_input_file_matches`, with last native summary counts
+1failed/3passed. Assertion markers are present; checked file/syntax/permission/
+collection/JSONDecode/missing-command markers are absent. This names the check,
+not the exact assertion cause or infrastructure health. Six reader format
+controls pass; only the finished target index/name differs from the qualified
+base reader. Original receipt/stdout hashes are bound in
+`terminal-verifier-task18-metadata-20261107T150505836322Z.json`; no raw log,
+response or command export, new inference, retry or harness change.
 
 | Setting | Frozen value |
 | --- | --- |

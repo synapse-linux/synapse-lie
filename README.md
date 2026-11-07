@@ -45,9 +45,9 @@ selected. Build/export/checker failures and actual successful compilation/CTests
 are preserved separately. No new model PP/TG or numerical-default change.
 
 [Current original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
-runs with no thinking and embedded MTP on .157. At15:02:16UTC, seventeen of19tasks
-are terminal: eleven PASS,five verifierFAILs and one `BadRequestError`/no
-reward;`overfull-hbox` is live. Extract-elf passes in6m51.602s and OpenSSL
+runs with no thinking and embedded MTP on .157. At15:03:48UTC, eighteen of19tasks
+are terminal: eleven PASS,six verifierFAILs and one `BadRequestError`/no
+reward;the last original task,`mteb-retrieve`,is live. Extract-elf passes in6m51.602s and OpenSSL
 passes in2m43.245s.
 Cython passes in27m12.769s with actual MTP
 7651drafted/5902accepted tokens and zero reasoning tokens.

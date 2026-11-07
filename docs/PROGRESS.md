@@ -40318,3 +40318,20 @@ now17terminal/11PASS/5verifierFAILs/1exception; original overfull-hbox runner18
 PID1310462/start146473567 is live, two tasks remain. Source-bound projection
 `interim-tasks16-17-projection.json` retains both latest passes; same original
 suite/keeper/server and unchanged post-release Q8 controller.
+
+## 2026-11-07 — R867 final task live; overfull verifier failure classified
+
+At15:03:48UTC original observer reports18terminal/11PASS/6verifierFAILs/1exception.
+Overfull-hbox is reward0/no exception after231.664436s native wall time, with
+1303MTP drafted/1030accepted tokens and zero reasoning. Original last-task
+runner19PID1318292/start146497279 is live under the same keeper/server.
+Source-bound `interim-task18-projection.json` preserves this partial state;
+final collection and retirement are pending.
+
+Same six-control metadata reader, rebound only to finished task18, identifies
+`test_input_file_matches`, native summary1failed/3passed. Assertion markers
+are present and inspected file/syntax/permission/collection/JSONDecode/missing-
+command markers absent; exact assertion cause remains unproven. Original
+receipt/stdout hashes and base/derived reader hashes are retained. No raw
+interaction/log export, inference, retry or benchmark/server modification.
+Q8 remains in local wait for complete collected Mini release;no new admission.
