@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, no thinking and MTP: R867
 
-Status at 2026-11-07 13:03:27 UTC: **running, 3/19 terminal results, 2 PASS**.
-The fourth original task, `nginx-request-logging`, started at 13:00:16 UTC and
+Status at 2026-11-07 13:12:55 UTC: **running, 6/19 terminal results, 5 PASS**.
+The seventh original task, `cobol-modernization`, started at 13:11:26 UTC and
 its original runner, keeper and server identities are verified live. The first
 task's original receipt records `BadRequestError`, no reward, and 3770.375963
 seconds of task wall time. Its runner exits0; this is not a task PASS.
@@ -170,3 +170,20 @@ keeper/server,source,timeout and sampling;no retry or suite restart. Q8controlle
 remains alive in local wait and has made no remote call.
 Evidence: `terminal-tasks01-03-metadata-20261107T130410877404Z.json` and
 `metadata-live-state-20261107T130327813367Z.json`.
+
+## Original observer projection through task6, 13:12 UTC
+
+| Original task | Native outcome | Task wall time |
+| --- | --- | --- |
+| nginx-request-logging | PASS, reward1, no exception | 4m31.159s |
+| git-leak-recovery | PASS, reward1, no exception | 3m26.878s |
+| fix-git | PASS, reward1, no exception | 2m54.362s |
+
+The same source-pinned original observer checks the live keeper/server and
+runner07identities before reporting these results. This local projection makes
+no additional remote or model call. FivePASS/oneexception are observed across
+six terminal tasks;thirteen remain unresolved. It is not final suite collection,
+an independently rehashed full inventory or canonical PP/TG evidence. The Q8
+controller remains live and waiting for actual complete collection/release.
+Evidence: `interim-tasks01-06-projection.json`,which binds the original saved
+status and reader hashes;no interaction/command payload is published.

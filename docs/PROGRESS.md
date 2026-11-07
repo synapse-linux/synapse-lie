@@ -40129,3 +40129,15 @@ Three native receipts are terminal: firstBadRequestError/no reward62m50.376s,
 fix-ocaml-gcPASS23m09.716s,pypi-serverPASS4m01.667s. TwoPASS/oneexception,
 sixteen pending. Original task wall times are not canonical PP/TG. Q8controller
 session84325 is live in local wait;no remote Q8stage/build/benchmark has begun.
+
+
+## 2026-11-07 — R867 six original task verdicts;Q8 wait verified
+
+Original unchanged observer reports6terminal/5PASS/1exception at13:12:55UTC.
+NewPASS task times:nginx4m31.159s,git-leak3m26.878s,fix-git2m54.362s. Same Mini
+keeper1102428/start145214081 and server1102433/start145214101 are live with
+runner07PID1210344/start145825608,cobol-modernization. Local source-bound
+projection reuses the existing status;zero additional remote/model calls.
+Full collection/inventory remains pending,as does actual Q8link/31CTest/route/
+canonical performance. Controller4134682/start27916156 is verified live in
+session84325 and local wait;no new Q8admission/reservation/default change.
