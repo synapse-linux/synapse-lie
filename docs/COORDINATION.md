@@ -19103,3 +19103,15 @@ Original keeper/server/task2 are verified live20:44:25UTC,both local observers
 live20:44:44UTC. R874's34source/two package pins rehash unchanged,no build plan
 or new admission exists. No model request,remote build,waiter,reservation or
 future grant is introduced. Pending normal-build gates remain unchanged.
+
+## 2026-11-07 — R876 downstream reader method, local CPU only
+
+Two saved R869 kernel/API trace replays and two synthetic future normal AR/MTP
+host frames exercise the downstream event guard.56wrong-evidence controls
+refuse; actual C17 static assertions bind the public ABI/limit/route/policy.
+Final method/wrapper0,localCPUpeak74.375C under98C,devices masked. Initial
+method1 remains failed and source-bound; no original numerical control or
+model is rerun. This is not a normal build,model/GPU qualification,performance
+measurement,admission,reservation or future grant. Active R871 and immutable
+R874 capsule/follow-up remain untouched. Actual normal delivery gates stay
+open;receipt7b690094 and Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md.

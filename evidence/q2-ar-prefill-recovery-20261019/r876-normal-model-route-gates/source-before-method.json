@@ -1,0 +1,11 @@
+{
+  "source_sha256": {
+    "tools/qualification/q8-weight-hint-normal-model-gates.py": "cb39f8997029ca99c11cece795ecbd91bfdf20452e34b50378aad46449d92b37",
+    "tools/qualification/test-q8-weight-hint-normal-model-gates.py": "e192306c393de41c11a5b65485caae69d37095a9d88a78612bec35b2028d099a"
+  },
+  "scope": "Local CPU-only guard method and saved-trace replay; not new model qualification",
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "new_numerical_variant": false,
+  "future_grant": false
+}

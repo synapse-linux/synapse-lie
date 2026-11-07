@@ -60,6 +60,11 @@ the exact package, real38-test build method and collected-predecessor gate are
 locally checked. One local follow-up waits for Mini R871 collection and fresh
 target admission before the GPU-masked build; no normal build or promotion yet.
 
+[Normal Q8 model guards R876](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md):
+two saved-trace replays, synthetic AR/MTP metadata and56 refusals pass; actual
+C17 header assertions bind the IDs and128-entry limit. Host observations stay
+distinct from GPU replays. Actual normal-build/model/PP/AR gates remain open.
+
 [Prompt-budget observation R875](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/PROMPT-BUDGET-OBSERVATION-R875.md):
 shared C17 diagnostics and isolated HTTP JSON pass eight normal/sanitized CPU
 executables. Coherent server/CTest and actual rejected-model prompt counts

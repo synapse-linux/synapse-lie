@@ -40612,3 +40612,22 @@ independently live at20:44:44UTC;34source/two package R874 pins still match,
 no normal-build plan exists. This turn produces new diagnostic evidence,not
 a model-performance result or a new GPU window. Normal Q8 delivery and larger
 prefill/ordinary-AR objectives remain pending. Details:MINI-NOTHINK-MTP-R871.md.
+
+## 2026-11-07 — R876 normal Q8 event/trace guard method passes
+
+One downstream reader independently checks ready/static and final/host plan
+projections, policy14/route13 on the two reached original-Q8 ordinary roles,
+prefill/MTP exclusion and fixed8K/TG4 physical inputs/cache/corpus semantics.
+Two actual saved R869 traces replay exactly; the real private host plan is
+refused as normal admission. Its96host observations and192GPU launches remain
+distinct. Two synthetic future normal AR/MTP frames and56negative controls
+pass; they are not new model runs. Actual C17 syntax assertions bind ABI2,
+128entries and the route/policy constants. Final method/wrapper exit0,
+CPUpeak74.375C<98C, GPU masked. Initial ready-scope reader failure1 and the
+intermediate success are preserved with their source/thermal records.
+
+No numerical source, normal default, active Mini or frozen R874 input changes.
+Actual normal build/38CTest, loaded-module custody, eager/graph/MTP device
+witnesses and canonical normal PP2048/TG128 guards remain open. No new GPU
+scope or throughput/quality claim. Receipt7b690094; full explicit checklist:
+Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md.

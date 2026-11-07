@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Shared normal Q8 hint build: R874 local preparation
 
+The downstream event/trace guard method now passes its separate local R876
+checks: two saved R869 trace replays, synthetic normal AR/MTP host frames,
+56 refusals and actual C17 header assertions. This changes neither this frozen
+build capsule nor its pending actual build/38CTest/model gates.
+[Method evidence and remaining runtime gates](Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md).
+
 The next coherent build is packaged and locally checked. **It is not admitted,
 built or model-qualified.** Mini R871 retains the .157 scope; no remote action
 is performed by this preparation. The larger PP/ordinary-AR objective remains open.

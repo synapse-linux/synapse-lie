@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/thermal-run.py",
+    "--output",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r876-normal-model-route-gates/method-thermal",
+    "--timeout",
+    "180",
+    "--limit-c",
+    "98",
+    "--",
+    "/usr/bin/python3",
+    "-B",
+    "tools/qualification/test-q8-weight-hint-normal-model-gates.py"
+  ],
+  "actual_exit_code": 1,
+  "stdout_sha256": "3e5b0e2e8990cd5254356911a581352ee5a12521f23441e808c4fdce1684482b",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_sha256": {
+    "tools/qualification/q8-weight-hint-normal-model-gates.py": "cb39f8997029ca99c11cece795ecbd91bfdf20452e34b50378aad46449d92b37",
+    "tools/qualification/test-q8-weight-hint-normal-model-gates.py": "e192306c393de41c11a5b65485caae69d37095a9d88a78612bec35b2028d099a"
+  },
+  "new_model_request": false,
+  "new_GPU_work": false
+}
