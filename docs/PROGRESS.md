@@ -1,3 +1,23 @@
+## 2026-11-08 — Finished regex trace confirms cross-turn repetition
+
+The unchanged count auditor on the exact finished native regex trajectory
+finds473consecutive identical message/action/observation roundtrips and479
+consecutive empty action lists;505of512turns have no tool action. These are
+cross-turn repetitions despite zero per-response token-loop counters. They
+establish observed repetition,not its model/cache/MTP/kernel cause. Two private
+warning fingerprints account for505+1markers;the one literal extra-text warning
+can be mapped to public source. Saved normalized trajectory messages are not
+wire JSON;their512non-JSON strings are not512malformed model responses.
+
+The original pinned client appends a user/assistant pair per completed request.
+Its actual rejected wire array remains unobserved;the1024-message bound remains
+a candidate explanation,not a proven branch. Two additionally observed parser
+file hashes are explicitly not frozen-plan pins. All inspection is read-only;
+one observer template syntax failure is retained separately,corrected retry0
+adds pre-SSH AST validation. No test retry,harness/server change or new model
+request. The same live keeper/server/original mailman runner remain confirmed.
+[Exact audit and limitations](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — Mini reaches7PASS; regex HTTP rejection remains visible
 
 At07:42:11UTC original R893 has8/18 completed:7PASS and one native

@@ -87,6 +87,45 @@ All three read-only observer commands exit0;the largest recorded local peak
 is85C under98C. No model request,task retry,live-server/harness/settings change
 or additional GPU scope is introduced.
 
+## Finished regex trajectory: cross-turn repetition is observed
+
+The read-only07:46:25UTC audit reuses the exact shared count auditor on the
+finished regex trajectory hash
+`e564fd2625c1163c080c8498c811e9768d115d5b6a95cc7ffc1837db392b33c6`.
+There are27distinct message/action/observation roundtrips across512agent turns,
+with473consecutive identical roundtrips.505turns have an empty action list,
+including479consecutive empty lists. These are observed cross-turn repetitions;
+zero per-response token-loop episodes cannot exclude them. No underlying
+model,MTP,KV-state,kernel or unproductive-work cause is established by hashes.
+
+The506warning markers split into two exact private warning fingerprints with
+counts505and1. Only the one extra-text-before-JSON marker is mapped here to a
+public literal. No unknown warning text is exported or invented. The original
+JSON/XML parser files are newly observed/hash-bound public source,not additional
+files retroactively pinned by the frozen run. Five originally declared Harbor
+source files retain their existing frozen hash checks.
+
+The512saved agent messages are normalized trajectory presentation fields;
+all fail a whole-string JSON parse,which is **not evidence of512invalid JSON
+wire responses**. The pinned original `llms/chat.py` appends one user/assistant
+pair per completed call;`llms/lite_llm.py` constructs history plus a new prompt.
+This supports investigating the1024-message bound but is not the actual
+rejected request after the client stack. The native agent directory contains
+one trajectory and two other artifact shapes;no full wire request is claimed
+from this bounded inspection.
+
+Evidence: `inspect-regex-parser-structure.py`,
+`regex-parser-structure-audit.json`,
+`inspect-regex-warning-and-request-log-retry.py`,
+`regex-warning-request-log-retry-audit.json` and their actual thermal records.
+The initial warning-observer source has a generated-code placeholder collision
+and exits1 at Python syntax parsing;it never executes the remote read program.
+Its exact source/raw error remain preserved;the compact
+`regex-observer-initial-error-summary.json` publishes only category/status/hashes.
+The separate retry validates generated AST before SSH and exits0. No live
+server,task,timeout,sampling,harness or numerical source is altered. Mini and
+the prepared post-retirement SSM optimization retain their existing order.
+
 ## Final consolidated publication prepared, not yet produced
 
 `tools/qualification/mini_combined_report.py` now prepares the final19distinct
