@@ -1,0 +1,12 @@
+test_all128_saved_private_cells_match_original_review_without_a_new_normal_result (__main__.Publication.test_all128_saved_private_cells_match_original_review_without_a_new_normal_result) ... ok
+test_missing_actual_collection_returns_wait_before_hash_or_publication (__main__.Publication.test_missing_actual_collection_returns_wait_before_hash_or_publication) ... ok
+test_partial_or_reordered_runs_and_wrong_phase_flags_refuse (__main__.Publication.test_partial_or_reordered_runs_and_wrong_phase_flags_refuse) ... ok
+test_saved_rate_disagreement_cannot_publish (__main__.Publication.test_saved_rate_disagreement_cannot_publish) ... ok
+test_token_time_aggregation_excludes_warmups_and_checkpoint_ns (__main__.Publication.test_token_time_aggregation_excludes_warmups_and_checkpoint_ns) ... ok
+test_wrong_ns_and_checkpoint_counters_refuse (__main__.Publication.test_wrong_ns_and_checkpoint_counters_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.134s
+
+OK
+{"passed": true, "CPU_only": true, "actual_CPU_unittest_cases": 6, "private_R870_saved_frontiers_replayed": 768, "private_R870_measured_cells_replayed": 128, "original_private_review_sha256": "3a3e9b225bc0f7bc3b61cffdf83521f1f4d552951d593106d8e16642453d77e0", "current_R888_result": false, "new_GPU_work": false, "source_sha256": {"publish-comparison.py": "e0d885d9ef24e6e05a7e255894d114621f9ada112cd37e034775ebdc76c2a769", "test-publication.py": "449752084c6aeaa4e661e67ac8192975651071a6bc1bdf338642cb53efa81f76"}, "future_grant": false}

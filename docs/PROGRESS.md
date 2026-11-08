@@ -1,3 +1,22 @@
+## 2026-11-08 — R888 first pair complete; full numeric export prepared
+
+At02:10:13.073479UTC keeper1704085/start150123079 is live. Candidate-a joins
+control-a with model/case-review0 through all128frontiers;256of512reviewed
+measured frontiers are complete. Candidate-a whole-process elapsed862.392955s
+is not an isolated phase rate. Candidate-b/control-b and final closure remain.
+No complete result,promotion or new model scope is claimed.
+
+Six CPU publication-method tests pass,including saved full768-frontier R870
+replay and an asymmetric token/time aggregation witness. The actual exporter
+returns75 before collection,without a partial table. Publisher895109/start32744622
+waits for the existing original collector,then rechecks the complete receipt/
+inventory chain and every derived rate against final review. All128context
+rows,four arms,both order strata,observed ranges and separate checkpoint ns
+will be retained in CSV/JSON;warmups are excluded and token values not exported.
+This local publisher has no SSH/GPU/restart path and changes no frozen input.
+No current normal-build speedup is inferred from the historical method replay.
+[Current complete/open checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-CANONICAL256K-R888.md).
+
 ## 2026-11-08 — saved Mini verifier failures independently classified
 
 CPU audit joins five R871 reward0/no-exception tasks to their exact native

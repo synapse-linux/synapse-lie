@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"at\": \"2026-11-08T02:10:13.073479+00:00\", \"keeper_live\": true, \"admission\": {\"at\": \"2026-11-08T01:07:55.242536+00:00\", \"lease_policy\": \"owner-waived-five-fds\", \"plan_sha256\": \"a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d\", \"preflight_exits\": {\"0-fixture-control\": 0, \"1-fixture-candidate\": 0}, \"supervisor_pid\": 1704085, \"supervisor_start_ticks\": 150123079}, \"case_exits\": {\"0-control-warmup-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 884.7742057358846}, \"1-candidate-warmup-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 862.8802554670256}, \"2-control-a-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 863.7516898110043}, \"3-candidate-a-exit.json\": {\"actual_exit_code\": 0, \"model_exit_code\": 0, \"model_timed_out\": false, \"error\": null, \"independent_case_review_exit\": 0, \"elapsed_s\": 862.3929545220453}}, \"review_present\": false, \"released\": false, \"KFD\": [\"1704750\"]}\n",
+  "stderr": "",
+  "source_sha256": "b6ee2f98446df60340439dadf56122f2bcfa879274934c30ca403824f2b986a2",
+  "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+  "remote_read_only": true,
+  "new_GPU_work": false
+}

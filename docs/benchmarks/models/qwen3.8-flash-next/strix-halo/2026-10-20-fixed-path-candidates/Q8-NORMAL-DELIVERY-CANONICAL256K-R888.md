@@ -17,6 +17,12 @@ Completed measured coverage is128of512frontiers;no paired speedup is claimed.
 The requested R890 Mini controller is verified live and waits for actual final
 R888 collection/retirement,with no Mini admission,stage or failure.
 
+At02:10:13.073479UTC the same keeper remains live and candidate-a also passes
+all128frontiers,model0 and independent case review0,elapsed862.392955s for its
+whole process. Both first-order arms are complete,256of512reviewed measured
+frontiers. Candidate-b/control-b and final review/retirement remain unfinished;
+there is no complete two-order result or promotion yet.
+
 ## Unchanged canonical protocol
 
 Original Qwen3.8-Flash-Next Q2,shared reactive core,corpus-walk-v2,C1 AR,
@@ -75,10 +81,35 @@ Owner-waived leases=[]/ports=[]remain;no lock acquisition or future grant.
 - [x] CPU method/canonical replay,fresh live gates and actual R888 admission.
 - [x] Two complete process warmups,each model and independent case review0.
 - [ ] Four complete unprofiled ABBA walks and all512measured frontiers.
-  Control-a is complete128/128;three measured walks remain at01:53:12UTC.
+  Control-a/candidate-a are complete256/256;two measured walks remain at02:10:13UTC.
 - [ ] Complete independent review,collection/hash,strong closure and external
  release verification;publish every context and both order pairs.
 - [ ] Assess normal-delivery promotion only from the complete result.
+
+## Complete numeric export prepared on CPU
+
+A separate local publisher waits for the original collector's actual result
+and complete verified receipts. It has no SSH,model restart or GPU execution.
+It rechecks the full inventory/retirement chain,then independently recomputes
+all128context cells from raw phase nanoseconds and checks every rate against
+the original final review. Warmups and checkpoint capture/restore never enter
+PP/AR aggregates. Each original arm's ns/tps,both order deltas,observed sample
+range and checkpoint/whole-job counters remain in the CSV. Output-ID equality
+is retained only as a boolean diagnostic;no token values are exported.
+
+Six actual CPU unit cases pass,including an exact768-frontier replay of the
+completed private R870 data and an asymmetric arithmetic witness that rejects
+averaging rates. Partial/reordered arms,invalid ns,wrong phase flags and
+producer/recomputed disagreement refuse publication. Actual early invocation
+returns75 with no output table because R888 collection is not complete.
+Local peak75.75C<98C. This method evidence is not a new R888 performance result.
+
+Local publisher895109/start32744622 waits for the already live original
+collector793246/start32430701. On completion it writes
+`complete-comparison/all128-contexts.csv` and `comparison.json` once under the
+R888 evidence directory,with source/receipt/CSV hashes. It changes no frozen
+benchmark input,normal default,task score,ownership or future grant. Promotion
+and the documentation of actual rates remain separate from table generation.
 
 Evidence:`evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/`.
 `inflight-state.json` records a timestamped verified-live observation and the

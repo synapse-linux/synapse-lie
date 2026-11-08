@@ -1,0 +1,20 @@
+{
+  "pid": 895109,
+  "start_ticks": 32744622,
+  "source_sha256": {
+    "publish-comparison.py": "e0d885d9ef24e6e05a7e255894d114621f9ada112cd37e034775ebdc76c2a769",
+    "test-publication.py": "449752084c6aeaa4e661e67ac8192975651071a6bc1bdf338642cb53efa81f76",
+    "publication-method-checks.json": "e731f62a3f5eac687cd4e53009ff1c8db1027cc520c5b30ad661645749bc8d5c",
+    "publish-when-complete.py": "aacda0ccd9e780f716eddce5f932612abcd1e24d918407c92c5164ffa5813cc7",
+    "window-plan.json": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d"
+  },
+  "original_collector_pid": 793246,
+  "original_collector_start_ticks": 32430701,
+  "thermal_wrapper_sha256": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670",
+  "actual_GPU_ownership": false,
+  "new_GPU_work": false,
+  "no_SSH": true,
+  "no_model_restart": true,
+  "no_automatic_retry": true,
+  "future_grant": false
+}
