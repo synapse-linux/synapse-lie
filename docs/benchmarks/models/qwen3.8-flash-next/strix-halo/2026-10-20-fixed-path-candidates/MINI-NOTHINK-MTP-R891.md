@@ -67,6 +67,27 @@ The original controller/server/harness remain unchanged. Thinking ON remains
 queued after actual full collection and retirement;download recovery must not
 be credited as a thinking-quality improvement.
 
+### Overfull-hbox remains active,12:19UTC
+
+The actual original runner PID2359758/start154022012,keeper and server are
+live. Its saved trajectory ends12:19:24UTC,three seconds before the read-only
+probe:87agent steps,zero zero-usage steps,zero empty terminal waits. Per-task
+core deltas show87completed requests,zero failed/cancelled/output-validation
+errors and zero recorded per-response token-loop episodes.
+
+There are65distinct full message/action/feedback fingerprints among87turns;
+22occurrences repeat earlier turns. The longest identical consecutive run is1.
+No period1..32has at least three complete cycles in this snapshot. These
+bounded observations do not prove productive progress,physical KV correctness
+or eventual task success;nonconsecutive recurrence remains visible. The native
+result is not yet published,so no verifier outcome or completion time is inferred.
+
+Evidence:`active-periodic-task-audit-20261108T121927659975Z.json`and
+`overfull-active-phase-thermal/`,under R893. The existing observer is reused
+unchanged;actual read command exits0,peak local CPU50.625C<98C. No task,harness,
+server or running-controller input is modified and no extra inference is run.
+Original OFF remains16/18complete;thinking ON is still waiting for retirement.
+
 ## Native mailman timeout at10:42:18UTC; original suite continues
 
 R893 has9/18completed:7PASS,one regex HTTP exception and the original mailman

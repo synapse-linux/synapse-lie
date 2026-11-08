@@ -41499,3 +41499,14 @@ At12:08UTC:R89316/18complete,9PASS,five reward0/no exception,two exceptions;
 combined17/19includes the original first-task timeout,with two tasks unresolved.
 Original OFF remains active;ON waits for actual full collection and retirement.
 [Verifier evidence and comparison limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#verifier-infrastructure-is-separate-from-mode-comparison).
+## 2026-11-08 — Penultimate original task is active with recent agent output
+
+The reused read-only observer confirms overfull-hbox's actual runner,keeper
+and server live at12:19UTC. The saved last agent step is three seconds old;
+87requests completed with no failed/cancelled/output-validation delta. Among
+87roundtrips,65are distinct and22repeat nonconsecutively;no period1..32has
+three cycles. Zero-usage steps,empty waits and core token-loop episodes are0.
+This does not prove eventual success or a loop-free agent. No native result
+exists yet;OFF remains16/18complete,ON waits. Probe exits0,local CPU50.625C<98C,
+no harness/runtime edits or new inference. Existing processes are not restarted.
+[Snapshot and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#overfull-hbox-remains-active1219utc).
