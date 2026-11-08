@@ -1,3 +1,26 @@
+## 2026-11-08 — Native batching length recovery contributes to sparse saved turns
+
+At22:52:33UTC,the unchanged original trial log contains three literal
+"Output length exceeded:"prefixes and two "Parser warnings:"prefixes;
+the saved trajectory advances to11agent turns,last timestamp22:41:24.
+These are literal log occurrences,not distinct native failures or complete
+response coverage. The task/server remain active;12/19tasks complete,11PASS.
+
+The pinned Harbor output-length handler attempts truncated-response salvage,
+then parsing for warnings;without salvage,it adds the truncated response to
+history and requests a shorter reissue. This supplies an observed recovery
+contribution compatible with sparse saved turns;it does not prove an exact
+request-to-log mapping,a parser/model/kernel precision cause or an unnecessary
+retry. Three actual original source digests match the frozen plan. No harness
+patch,extra request,server policy change or task retry is introduced.
+
+The bounded OFF reader is reused with only the exact ON plan identity changed.
+Reference/transformed wrapper/sent-body reconstruction and source pins pass;
+actual read0,CPU50.75C<98C. Evidence:R895/native-recovery-audit-
+20261108T225234844060Z.json,inspect-native-recovery.py,its source binding and
+active-batching-recovery-read-thermal/. Original-F32 GPU qualification and
+the full thinking comparison remain open after current-suite retirement.
+
 ## 2026-11-08 — Active batching: answerless STOP and reasoning token-repeat
 
 The unchanged bounded observer at22:40:56UTC still finds nine distinct saved

@@ -33,6 +33,10 @@ task remains active;zero recorded failed jobs do not exclude these output anomal
 The frozen server's separate reasoning budget is0(disabled),with a
 16384total output cap;per-request budget values remain unobserved. This does
 not prove a nonzero-budget enforcement bug or a numerical-kernel cause.
+The original active-task log records three output-length and two parser-warning
+prefixes. Its saved trajectory advances to11agent turns;the native length
+recovery branch requests a shorter reissue. This is a partial diagnostic,
+not a final task verdict or permission to patch Harbor.
 A tiny CPU retention diagnostic confirms that protecting a complete input can
 evict a shorter prefix under an explicit constrained budget;it does not establish
 the native miss cause or tokenizer behavior. Normal/sanitized runs pass;

@@ -11,6 +11,38 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
+## Active batching22:52UTC: original length recovery and saved-turn progress
+
+The original bounded recovery reader,reused with only the exact ON plan
+identity,reads the2714-byte trial log and three hash-pinned Harbor sources.
+At22:52:33UTC,the log has three literal"Output length exceeded:"prefixes,
+two"Parser warnings:"prefixes and eight"Trajectory dumped to"prefixes.
+These are literal occurrences,not necessarily distinct failures or a complete
+view of requests/recovery. The native trajectory has advanced to11agent turns,
+last saved timestamp22:41:24,after the earlier nine-turn observation.
+
+The pinned native output-length handler first attempts truncated-response
+salvage where supported,then parses for warning feedback. Without salvage it
+adds the truncated response to history and requests a shorter reissue using
+the existing response-chain handling. Native handling therefore can issue
+multiple model calls before a saved agent turn. The observed length-recovery
+messages and turn progress are compatible with this delay contribution;they
+do not prove an exact mapping of sampled completions to recovery events,
+a malformed-JSON cause,an unnecessary retry or a kernel/precision cause.
+The two parser-warning prefixes do not identify their contents or severity.
+
+Reference reader SHA256
+`8b4a47af164081ad318887fe2c339f92d2bf9b61786cdc695e11ac2b65adb6d4`;
+the exact ON plan substitution reverses byte-for-byte. Whole wrapper,rendered
+remote source and all three native-source pins independently reconstruct.
+Actual reader0,CPU50.75C<98C. Evidence:
+`native-recovery-audit-20261108T225234844060Z.json`,
+`native-recovery-reader-source-binding.json`,`inspect-native-recovery.py`and
+`active-batching-recovery-read-thermal/`. No raw private text,token IDs,new
+model request,task retry or Harbor/server/controller/policy change. Task13
+remains active;full19-task native comparison and original-F32 GPU control
+remain open. Source behavior is not a license to alter the benchmark harness.
+
 ## Active batching22:40UTC: answerless STOP and token-level repeat
 
 The same bounded read-only observer at22:40:56UTC still sees nine saved agent
