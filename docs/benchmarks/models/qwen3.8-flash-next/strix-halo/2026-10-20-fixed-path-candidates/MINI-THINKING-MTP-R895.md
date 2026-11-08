@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08,16:50UTC:**thinking ON6/19complete,5PASS,one reward0**,task7active. The first
+Status,2026-11-08,19:10UTC:**thinking ON8/19complete,7PASS,one reward0**,task9active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,79 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Seventh and eighth native results; cache investigation
+
+Cobol-modernization passes with reward1/no exception in7409.135055s
+(123min29s),versus1136.542423s(18min57s)OFF. Regex-log also passes with
+reward1/no exception,in729.789575s,versus the OFF BadRequestError after
+2164.031225s. Both original CLI commands and qualified reads exit0.
+Native receipt hashes are respectively
+`1f484547c95333b0ccbc8f1364df6bea07da3f5b666af65b4b50aaa12db65652`and
+`36272b13771aa408aafafe2d64f1bfd0ab59ee374a4104b6f977851b6f10c74c`.
+The eight partial pairs now show two fail-to-pass and one pass-to-fail;
+all five shared-success pairs take longer ON. This is one attempt per mode,
+not an overall quality conclusion or repeatability measurement.
+
+| Completed COBOL measurement | OFF | ON |
+|---|---:|---:|
+| New physically executed prefill tokens | 37604 | 1529015 |
+| Confirmed prefill phase wall seconds | 40.453980200 | 1126.346051672 |
+| Generated decode tokens | 28930 | 217637 |
+| Confirmed decode phase wall seconds | 597.334143891 | 5359.128566699 |
+| Reasoning tokens | 0 | 196198 |
+| Cache hits / lookups | 55 / 56 | 0 / 46 |
+| Reported reused tokens | 1925198 | 0 |
+| Captures / evictions | 122 / 127 | 259 / 260 |
+
+No prefill/decode failure or cancelled job is recorded for either new ON task.
+COBOL MTP drafts/accepted are178557/131579;regex-log19287/14826.
+The phase measurements are core-confirmed wall counters for different generated
+histories and work volumes,not GPU-only times or fixed PP2048/TG128 throughput.
+They are not subtracted from native wall time to manufacture a CPU/tool/cache
+overhead attribution. Cache counters report attempted retention/reuse;they do
+not qualify physical KV correctness. The two earlier sampled answerless LENGTH
+cases remain valid observations even though the native task eventually passes.
+
+The frozen cache is enabled and captures snapshots. Source inspection finds
+that generated-frontier retention protects the longest matching input prefix,
+which can be the complete previous prompt. It does not guarantee preserving a
+shorter prefix reusable after a suffix changes. A tiny NOT-INFERENCE C17
+diagnostic links the actual cache/state/retention implementations with a toy
+provider:with a budget fitting two states,a generated capture evicts the shorter
+four-token prefix while protecting the six-token input. A supplied next prompt
+sharing four tokens then misses. A budget fitting three states retains it and
+reuses four tokens;an unchanged six-token prompt hits under both budgets.
+Normal and ASan/UBSan builds/runs all exit0,local CPU60.375C<98C.
+
+This diagnostic uses explicit budgets,not the native automatic budget,and
+deliberately supplies a token mismatch. It proves neither the original
+tokenizer boundary behavior nor which actual entries were evicted. Twelve
+cache/state/renderer/adapter source files match retained R886 byte-for-byte;
+the generation-policy initializer also matches,while the surrounding
+core_control.c file has added prompt-budget accessors. No production cache
+policy,precision,model,live server or original harness is changed. The actual
+cause of the native ON cache misses remains open;more RAM or weaker identity
+checks are not assumed to be appropriate fixes.
+
+Evidence:`completed-task-{7,8}-phase-timing-qualified-audit.json`,their source
+bindings,`native-progress-{07,08}.json`,
+`completed-cobol-cache-phase-comparison.json`,and`cache-retention-host/`.
+An initial offline setup check incorrectly selected the18-task continuation
+instead of the original19-task setup;its exit1is preserved and the corrected
+check exits0. An overbroad whole-file source-equality assertion is likewise
+retained;the corrected check distinguishes the unchanged initializer from
+added accessors. Neither is a native failure or a production change.
+
+At19:09UTC,the unchanged active observer finds headless-terminal at four
+distinct agent roundtrips/four completed requests,2699reasoning tokens and
+no observed exact periodic recurrence or checked terminal-error markers.
+Failed/cancelled/output-validation and loop increments are zero in that sample.
+It does not exclude later or semantic loops. The reader selects the actual
+current task:the directory name active-regex-read-thermal describes when the
+read was requested,not a claim that regex-log was still active.
+Evidence:`active-periodic-task-audit-20261108T190905592881Z.json`;read0,
+local CPU79.625C<98C. The original suite continues to task9without a restart.
 
 ## Comparison held fixed
 

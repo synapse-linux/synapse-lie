@@ -1,0 +1,104 @@
+{
+  "schema": "lie.synthetic-prefix-retention-diagnostic.v1",
+  "source_sha256": {
+    "evidence/halo-q2-mini-thinking-mtp-20261108-r895/cache-retention-host/reproduce.c": "eafd3f706fff84bc391f8ffa1c3547a68a6444077c971cecfc6c6fc54ee36557",
+    "src/prefix_cache.c": "3dee135dbb9574a7fe6d881d90da96d83eb02da9cd3b045683321658f202b726",
+    "src/state.c": "e6e2029dc8ca0041af22786a7a9151b4e20f2c8f8c95837758043f7e42719d10",
+    "src/state_layout.c": "751f90b93e467ec138bf7bdf1e7419c1446c63f7b6115459168895d0232977f7",
+    "src/state_compression.c": "c34f76d7dc635df75c8223c001205f124f91f25994f87f0fba565551c0845ac6",
+    "src/cache_policy.c": "fe5d36088311f21f9ba069634a1f66d344cbc718a4767d31a6cfa5a3edecffaa",
+    "src/cache_ram.c": "717122ce804e5cebb23add7cd1c0c74156680d6f37786baae375ac2986bd9f51",
+    "src/retention.c": "d4465c417425d7567b68a298e6ddc9a61b22571b167985ff27364d491787109e"
+  },
+  "commands": [
+    {
+      "configuration": "normal",
+      "phase": "compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-DLIE_CACHE_UTILITY=1",
+        "-DLIE_CHECKPOINT_COMPRESSION=0",
+        "-Wall",
+        "-Wextra",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src",
+        "-O1",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/cache-retention-host/reproduce.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/prefix_cache.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/state.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/state_layout.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/state_compression.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/cache_policy.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/cache_ram.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/retention.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/cache-retention-host/normal.bin"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "configuration": "normal",
+      "phase": "run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/cache-retention-host/normal.bin"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "{\"budget_case\":\"two_states\",\"budget_bytes\":33040,\"captures\":3,\"evictions\":1,\"changed_suffix_reused\":0,\"identical_prompt_reused\":6,\"NOT_INFERENCE\":true}\n{\"budget_case\":\"three_states\",\"budget_bytes\":49548,\"captures\":3,\"evictions\":0,\"changed_suffix_reused\":4,\"identical_prompt_reused\":6,\"NOT_INFERENCE\":true}\n",
+      "stderr": ""
+    },
+    {
+      "configuration": "sanitized",
+      "phase": "compile",
+      "argv": [
+        "cc",
+        "-std=c17",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-DLIE_CACHE_UTILITY=1",
+        "-DLIE_CHECKPOINT_COMPRESSION=0",
+        "-Wall",
+        "-Wextra",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/cache-retention-host/reproduce.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/prefix_cache.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/state.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/state_layout.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/state_compression.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/cache_policy.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/cache_ram.c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/src/retention.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/cache-retention-host/sanitized.bin"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "configuration": "sanitized",
+      "phase": "run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/cache-retention-host/sanitized.bin"
+      ],
+      "actual_exit_code": 0,
+      "stdout": "{\"budget_case\":\"two_states\",\"budget_bytes\":33040,\"captures\":3,\"evictions\":1,\"changed_suffix_reused\":0,\"identical_prompt_reused\":6,\"NOT_INFERENCE\":true}\n{\"budget_case\":\"three_states\",\"budget_bytes\":49548,\"captures\":3,\"evictions\":0,\"changed_suffix_reused\":4,\"identical_prompt_reused\":6,\"NOT_INFERENCE\":true}\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true,
+  "actual_model_or_tokenizer_used": false,
+  "production_policy_changed": false,
+  "native_cause_established": false,
+  "performance_claim": false,
+  "future_grant": false
+}

@@ -1,3 +1,32 @@
+## 2026-11-08 — Thinking ON eight native results; COBOL cache misses investigated
+
+R895 is8/19complete,seven PASS/one reward0;headless-terminal is active.
+Cobol-modernization passes in7409.135055s versus1136.542423s OFF,with196198
+reasoning tokens. Regex-log passes in729.789575s;the OFF native result was
+BadRequestError after2164.031225s. All new original commands/reads exit0;
+no failed prefill/decode or cancelled jobs occur in their audits.
+The eight partial pairs have two fail-to-pass/one pass-to-fail;all five shared
+PASS pairs take longer ON. Full collection/review/retirement/comparison are open.
+
+COBOL ON records1,529,015new executed prefill tokens versus37,604OFF,
+zero cache hits/46lookups versus55/56OFF,and no reported reused tokens versus
+1,925,198OFF. Captures/evictions are259/260ON and122/127OFF. These are
+different generated histories/work volumes;the phase wall counters are not
+GPU-only times,fixed PP2048/TG128 throughput or an exclusive wall decomposition.
+The earlier sampled answerless LENGTH cases remain relevant observations.
+
+A tiny explicit-budget CPU diagnostic reproduces eviction of a shorter reusable
+prefix while retaining the longest full input before a generated capture.
+Normal/ASan/UBSan commands all exit0,CPU60.375C<98C. Actual native automatic
+budget entries/tokenizer boundaries are unobserved;the native miss cause is
+not established. Cache/state/renderer/adapter sources match retained R886;
+the policy initializer matches independently of added prompt-budget accessors.
+No production cache/precision/harness/runtime change or new model request.
+Evidence:completed-cobol-cache-phase-comparison.json,native-progress-08.json,
+cache-retention-host/. Initial offline proof assertion failures are retained
+and corrected separately;they are not native failures.
+[Completed native pairs and scope](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#seventh-and-eighth-native-results-cache-investigation).
+
 ## 2026-11-08 — Two sampled answerless LENGTH responses; seventh task still open
 
 Original cobol snapshots through18:09:24UTC contain at least two distinct

@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 1,
+  "stage": "offline preliminary pair validation",
+  "reason": "Used the 18-task OFF continuation plan as if it were the original 19-task setup reference",
+  "new_model_request": false,
+  "native_task_failed": false,
+  "production_code_changed": false
+}

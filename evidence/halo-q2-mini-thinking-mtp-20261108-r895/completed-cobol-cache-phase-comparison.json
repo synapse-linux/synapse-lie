@@ -1,0 +1,107 @@
+{
+  "schema": "lie.original-mini-completed-cobol-observation.v1",
+  "task": "cobol-modernization",
+  "source_sha256": {
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/halo-q2-mini-nothink-mtp-20261108-r893/q2/cobol-modernization-before.json": "6b1ec419c92bca136b9d469ec9be15a6bcf2d0c6461981c1e62ffe432442bd99",
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/halo-q2-mini-nothink-mtp-20261108-r893/q2/cobol-modernization-after.json": "b37fc4d073d81f60cd5503257f51a28a46523994576a3e682fd87307812a33fb",
+    "evidence/halo-q2-mini-nothink-mtp-20261108-r893/halo-q2-mini-nothink-mtp-20261108-r893/q2/task-metrics/cobol-modernization-audit.json": "39b35773c03103dec9ab2c2ff89b5374672a91b11289090754f1c616ca60f958"
+  },
+  "ON_native_audit_sha256": "7f0eb5520afc3ef4461a5005fc3625fa807418271ca03a1819d3683e21e6f86b",
+  "OFF_completed": {
+    "native_seconds": 1136.542423,
+    "cache": {
+      "captures": 122,
+      "lookups": 56,
+      "hits": 55,
+      "misses": 1,
+      "reused_tokens": 1925198,
+      "evictions": 127,
+      "skipped": 0,
+      "compressed_captures": 0
+    },
+    "canonical_phase_deltas": {
+      "prefill": {
+        "calls": 62,
+        "tokens": 37604,
+        "duration_ns": 40453980200,
+        "failed_calls": 0,
+        "tokens_per_second": 929.5500668683276
+      },
+      "decode": {
+        "calls": 8450,
+        "tokens": 28930,
+        "duration_ns": 597334143891,
+        "failed_calls": 0,
+        "tokens_per_second": 48.431853922750264
+      }
+    }
+  },
+  "ON_completed": {
+    "native_seconds": 7409.135055,
+    "cache": {
+      "captures": 259,
+      "lookups": 46,
+      "hits": 0,
+      "misses": 46,
+      "reused_tokens": 0,
+      "evictions": 260,
+      "skipped": 0,
+      "compressed_captures": 0
+    },
+    "canonical_phase_deltas": {
+      "prefill": {
+        "calls": 772,
+        "tokens": 1529015,
+        "duration_ns": 1126346051672,
+        "failed_calls": 0,
+        "tokens_per_second": 1357.50020851075
+      },
+      "decode": {
+        "calls": 86069,
+        "tokens": 217637,
+        "duration_ns": 5359128566699,
+        "failed_calls": 0,
+        "tokens_per_second": 40.61052040295711
+      }
+    },
+    "reasoning_tokens": 196198,
+    "mtp": {
+      "mtp_drafted_tokens": 178557,
+      "mtp_accepted_tokens": 131579
+    },
+    "native_timestamp_phases": {
+      "environment_setup": {
+        "available": true,
+        "started_at": "2026-11-08T16:50:22.697580Z",
+        "finished_at": "2026-11-08T16:50:30.340986Z",
+        "seconds": 7.643406
+      },
+      "agent_setup": {
+        "available": true,
+        "started_at": "2026-11-08T16:50:30.341048Z",
+        "finished_at": "2026-11-08T16:50:56.689534Z",
+        "seconds": 26.348486
+      },
+      "agent_execution": {
+        "available": true,
+        "started_at": "2026-11-08T16:50:56.689667Z",
+        "finished_at": "2026-11-08T18:53:17.146108Z",
+        "seconds": 7340.456441
+      },
+      "verifier": {
+        "available": true,
+        "started_at": "2026-11-08T18:53:22.744518Z",
+        "finished_at": "2026-11-08T18:53:35.742896Z",
+        "seconds": 12.998378
+      }
+    }
+  },
+  "phase_scope": "Core-confirmed executed token/phase wall counters; not GPU-only timings or fixed PP2048/TG128 benchmark",
+  "attribution_limit": "Different generated histories/work volumes. No exclusive task wall closure or kernel speed/cause claim.",
+  "cache_cause_established": false,
+  "cache_correctness_qualified": false,
+  "production_change": false,
+  "original_harness_modified": false,
+  "new_model_request": false,
+  "future_grant": false
+}

@@ -1,8 +1,8 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At16:50UTC,six of19original tasks are complete:five PASS and one reward0.
-Task7,cobol-modernization,is active.
+At19:10UTC,eight of19original tasks are complete:seven PASS and one reward0.
+Task9,headless-terminal,is active.
 The first task passes in4277.194827s,versus the OFF timeout10872.239108s.
 The next two pass in both modes,but ON takes2194.495098s versus1560.700709s
 for fix-ocaml-gc,and845.762461s versus268.519238s for pypi-server.
@@ -11,11 +11,17 @@ runs eight checks,seven pass and one fails,with no bootstrap failure observed.
 Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
 276.072016s/323.435446s versus147.710022s/181.311662s OFF. A late read of
 fix-git finds11distinct turns and no observed exact periodic recurrence.
-These preliminary pairs show one fail-to-pass and one pass-to-fail plus mixed
+Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
+hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
+ended with BadRequestError. These preliminary pairs show two fail-to-pass and one pass-to-fail plus mixed
 timing results;the full comparison is open.
 Cobol samples through18:09UTC confirm at least two distinct16384-token,
 length-finished completions containing only reasoning and no answer. Existing empty-STOP
 counters do not cover LENGTH;their zero increments do not exclude this case.
+A tiny CPU retention diagnostic confirms that protecting a complete input can
+evict a shorter prefix under an explicit constrained budget;it does not establish
+the native miss cause or tokenizer behavior. Normal/sanitized runs pass;
+no production policy or live test is changed.
 Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.
 An exact-source private F32 preparation control now passes230 normal/sanitized
