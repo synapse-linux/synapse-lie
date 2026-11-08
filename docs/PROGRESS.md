@@ -1,3 +1,25 @@
+## 2026-11-08 — Original context-recovery no-op localized without harness edits
+
+All100mailman recovery entries retain918messages and report32556estimated free
+tokens. Pinned original Harbor source uses a local LiteLLM token counter;
+proactive summarization requires free<8000 and unwinding free<4000. Neither
+branch triggers for that logged estimate;no proactive marker occurs. The native
+configuration supplies262144input tokens,while positive response accounting
+reaches261487prompt tokens. The effective client lookup limit and rejected wire
+array are not directly observed;no exact tokenizer-error size is inferred.
+Original R886 core already clamps automatic output to remaining context;the
+fixed16384cap is not always reserved in full. Explicit output limits stay
+strict. The existing context-error HTTP mapping is present,not removed;empty
+native exception strings do not recover a precise HTTP status or wire error.
+This localizes terminal recovery without establishing the earlier alternating
+command-loop cause. No truncation,harness/runtime/controller change or new GPU
+work. Original source reads0,local CPU peaks51.75C/53.5C<98C.
+At11:07UTC SQLite/SPARQL are native verifier FAIL/reward0/no exception,
+493.249061/658.251207s. R89311/18complete/7PASS;combined12/19,7PASS/two verifier
+FAILs/3exceptions,seven unresolved. The original LLM scheduling task is active;
+thinking still waits for actual retirement.
+[Source,logged estimates and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#terminal-context-recovery-does-not-unwind-the-history).
+
 ## 2026-11-08 — Native mailman timeout retained; original suite advances
 
 The original mailman receipt ends10:42:18UTC with reward0/AgentTimeoutError,

@@ -1,0 +1,59 @@
+{
+  "schema": "lie.native-context-recovery-mechanism.v1",
+  "observed_at": "2026-11-08T11:03:31.716144+00:00",
+  "passed": true,
+  "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+  "audit_hashes": {
+    "completed-mailman-recovery-codes-audit.json": "4773bc1decbe5bc0e0ec2ad5f228ee87c7107d99225fc9c3004255e9fabf8beb",
+    "original-context-policy-source-audit.json": "141862e9183de1d5c27e4ed2b4cb0e22fca83af3b48a8dcf70e334432dfba340",
+    "completed-mailman-unwind-estimates-audit.json": "74f0e395d303680024f86e5ee4db9fbaa1cd9bb606f73173b256619f1e606ecd"
+  },
+  "retained_build_strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "retained_and_current_sources": {
+    "src/core_prompt.c": {
+      "retained_sha256": "774382d797d84f619889f0b390bd46a334b528cd7dcd287e20c872f19e9f6d3e",
+      "current_sha256": "822957f7245457110103fc45722475cb9ed2dcfedbc4627d5558b1c2ceb33bea",
+      "current_equal": false
+    },
+    "src/http/response.c": {
+      "retained_sha256": "b33930f613a12acab32c8d5ae88e78e0df92975fae3e7c72cb756a9ab7f01dfa",
+      "current_sha256": "b33930f613a12acab32c8d5ae88e78e0df92975fae3e7c72cb756a9ab7f01dfa",
+      "current_equal": true
+    },
+    "src/http/openai_models.c": {
+      "retained_sha256": "f42d7f972b1314ca551b1ca2a373e893bc18b2341a8af618ad7e73450eb63bc9",
+      "current_sha256": "f42d7f972b1314ca551b1ca2a373e893bc18b2341a8af618ad7e73450eb63bc9",
+      "current_equal": true
+    }
+  },
+  "configured_context_tokens": 262144,
+  "client_proactive_threshold": 8000,
+  "client_unwind_threshold": 4000,
+  "observed_unwind_entries": 100,
+  "observed_remaining_messages": 918,
+  "observed_estimated_free_tokens": 32556,
+  "observed_proactive_markers": 0,
+  "reported_positive_prompt_high_water": 261487,
+  "server_always_reserves_full_16384_output_cap": false,
+  "client_uses_local_token_estimator_not_server_usage_for_unwind": true,
+  "observed_estimate_skips_unwind_condition": true,
+  "exact_runtime_client_context_limit_observed": false,
+  "actual_rejected_wire_request_observed": false,
+  "earlier_command_repetition_cause_established": false,
+  "recovery_error_payloads_are_empty_except_whitespace": true,
+  "error_status_or_code_recovered_from_log_strings": false,
+  "thermal": {
+    "mailman-recovery-codes-thermal": {
+      "exit_code": 0,
+      "CPU_peak_c": 51.75
+    },
+    "original-context-policy-source-thermal": {
+      "exit_code": 0,
+      "CPU_peak_c": 53.5
+    }
+  },
+  "harness_modified": false,
+  "runtime_or_controller_modified": false,
+  "new_model_or_GPU_request": false,
+  "future_grant": false
+}

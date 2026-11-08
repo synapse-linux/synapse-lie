@@ -8,10 +8,12 @@ An exact-source private F32 preparation control now passes230 normal/sanitized
 host checks;actual GPU/model qualification and any default change remain open.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
-at10:44UTC, R893 has9/18 completed:7PASS, the `regex-log` HTTP400
-`invalid_messages` exception and a `mailman` AgentTimeoutError after10881.064097s.
-`sqlite-with-gcov` is active. Combined distinct coverage10/19 includes the
-original first-task timeout:7PASS/3exceptions,nine tasks unresolved.
+at11:07UTC, R893 has11/18 completed:7PASS,two verifier FAILs and two exceptions.
+SQLite/SPARQL have reward0/no exception in493.249061/658.251207s;the LLM
+scheduling task is active. Combined distinct coverage12/19 includes the original
+first-task timeout:7PASS/two verifier FAILs/3exceptions,seven unresolved. Mailman's terminal
+context recovery logs32,556estimated free tokens,so the original client's
+4,000-token unwind never removes messages;earlier command recurrence is separate.
 Final window review/collection are pending;this is not a complete Mini score.
 
 [Requested no-thinking/MTP Mini R891](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):

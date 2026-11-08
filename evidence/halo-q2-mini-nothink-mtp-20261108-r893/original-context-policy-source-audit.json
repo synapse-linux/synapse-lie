@@ -1,0 +1,1804 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "42bfa442f0d626b8166f885fe0694189e38cb34d918e552ec4c7709d250ef367",
+  "sent_source_sha256": "8d053bfc6704f4289f268787e99c4d2e0a7358af7c31f8b846c58440be8dd77a",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T10:58:20.789936+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "public_sources": {
+      "agents/terminus_2/terminus_2.py": {
+        "sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+        "method_inventory": [
+          {
+            "name": "_terminal_observation_source_call_id",
+            "first_line": 61,
+            "last_line": 66
+          },
+          {
+            "name": "_init_llm",
+            "first_line": 82,
+            "last_line": 154
+          },
+          {
+            "name": "__init__",
+            "first_line": 156,
+            "last_line": 344
+          },
+          {
+            "name": "_resolve_model_info",
+            "first_line": 346,
+            "last_line": 358
+          },
+          {
+            "name": "name",
+            "first_line": 362,
+            "last_line": 363
+          },
+          {
+            "name": "version",
+            "first_line": 366,
+            "last_line": 367
+          },
+          {
+            "name": "setup",
+            "first_line": 370,
+            "last_line": 389
+          },
+          {
+            "name": "_get_parser",
+            "first_line": 391,
+            "last_line": 400
+          },
+          {
+            "name": "_get_prompt_template_path",
+            "first_line": 402,
+            "last_line": 411
+          },
+          {
+            "name": "_get_timeout_template_path",
+            "first_line": 413,
+            "last_line": 415
+          },
+          {
+            "name": "_parse_skill_frontmatter",
+            "first_line": 418,
+            "last_line": 433
+          },
+          {
+            "name": "_build_skills_section",
+            "first_line": 435,
+            "last_line": 486
+          },
+          {
+            "name": "_get_error_response_type",
+            "first_line": 488,
+            "last_line": 500
+          },
+          {
+            "name": "_get_completion_confirmation_message",
+            "first_line": 502,
+            "last_line": 523
+          },
+          {
+            "name": "_count_total_tokens",
+            "first_line": 525,
+            "last_line": 529
+          },
+          {
+            "name": "_limit_output_length",
+            "first_line": 531,
+            "last_line": 567
+          },
+          {
+            "name": "_unwind_messages_to_free_tokens",
+            "first_line": 569,
+            "last_line": 593
+          },
+          {
+            "name": "_collect_subagent_rollout_detail",
+            "first_line": 595,
+            "last_line": 617
+          },
+          {
+            "name": "_update_subagent_metrics",
+            "first_line": 619,
+            "last_line": 631
+          },
+          {
+            "name": "_extract_usage_metrics",
+            "first_line": 633,
+            "last_line": 650
+          },
+          {
+            "name": "_track_api_request_time",
+            "first_line": 652,
+            "last_line": 660
+          },
+          {
+            "name": "_run_subagent",
+            "first_line": 662,
+            "last_line": 739
+          },
+          {
+            "name": "_summarize",
+            "first_line": 741,
+            "last_line": 955
+          },
+          {
+            "name": "_check_proactive_summarization",
+            "first_line": 957,
+            "last_line": 981
+          },
+          {
+            "name": "_query_llm",
+            "first_line": 995,
+            "last_line": 1155
+          },
+          {
+            "name": "_handle_llm_interaction",
+            "first_line": 1157,
+            "last_line": 1197
+          },
+          {
+            "name": "_execute_commands",
+            "first_line": 1199,
+            "last_line": 1229
+          },
+          {
+            "name": "_run_agent_loop",
+            "first_line": 1231,
+            "last_line": 1540
+          },
+          {
+            "name": "_reset_per_run_state",
+            "first_line": 1542,
+            "last_line": 1556
+          },
+          {
+            "name": "run",
+            "first_line": 1559,
+            "last_line": 1643
+          },
+          {
+            "name": "_remove_metrics_from_copied_steps",
+            "first_line": 1648,
+            "last_line": 1665
+          },
+          {
+            "name": "_prepare_copied_trajectory_steps",
+            "first_line": 1667,
+            "last_line": 1681
+          },
+          {
+            "name": "_append_subagent_response_step",
+            "first_line": 1683,
+            "last_line": 1733
+          },
+          {
+            "name": "_save_subagent_trajectory",
+            "first_line": 1735,
+            "last_line": 1800
+          },
+          {
+            "name": "_convert_chat_messages_to_steps",
+            "first_line": 1802,
+            "last_line": 1860
+          },
+          {
+            "name": "_split_trajectory_on_summarization",
+            "first_line": 1862,
+            "last_line": 1887
+          },
+          {
+            "name": "_dump_trajectory_with_continuation_index",
+            "first_line": 1889,
+            "last_line": 1955
+          },
+          {
+            "name": "_dump_trajectory",
+            "first_line": 1957,
+            "last_line": 1959
+          }
+        ],
+        "selected_methods": [
+          {
+            "name": "_resolve_model_info",
+            "first_line": 346,
+            "last_line": 358,
+            "public_source": [
+              {
+                "line": 346,
+                "text": "    def _resolve_model_info("
+              },
+              {
+                "line": 347,
+                "text": "        self, model_name: str | None, provided_model_info: dict[str, Any] | None"
+              },
+              {
+                "line": 348,
+                "text": "    ) -> dict[str, Any] | None:"
+              },
+              {
+                "line": 349,
+                "text": "        if provided_model_info:"
+              },
+              {
+                "line": 350,
+                "text": "            return provided_model_info"
+              },
+              {
+                "line": 351,
+                "text": "        if model_name and \"hosted_vllm\" in model_name:"
+              },
+              {
+                "line": 352,
+                "text": "            self.logger.warning("
+              },
+              {
+                "line": 353,
+                "text": "                \"Model info is required when using hosted_vllm models. \""
+              },
+              {
+                "line": 354,
+                "text": "                \"Please set `model_info` in your Terminus 2 configuration with \""
+              },
+              {
+                "line": 355,
+                "text": "                \"`max_input_tokens`, `max_output_tokens`, and cost fields. \""
+              },
+              {
+                "line": 356,
+                "text": "                \"Falling back to LiteLLM defaults, which may cause context or pricing issues.\""
+              },
+              {
+                "line": 357,
+                "text": "            )"
+              },
+              {
+                "line": 358,
+                "text": "        return None"
+              }
+            ]
+          },
+          {
+            "name": "_count_total_tokens",
+            "first_line": 525,
+            "last_line": 529,
+            "public_source": [
+              {
+                "line": 525,
+                "text": "    def _count_total_tokens(self, chat: Chat) -> int:"
+              },
+              {
+                "line": 526,
+                "text": "        \"\"\"Count total tokens across all messages in the chat.\"\"\""
+              },
+              {
+                "line": 527,
+                "text": "        from litellm.utils import token_counter"
+              },
+              {
+                "line": 528,
+                "text": ""
+              },
+              {
+                "line": 529,
+                "text": "        return token_counter(model=self._model_name, messages=chat.messages)"
+              }
+            ]
+          },
+          {
+            "name": "_unwind_messages_to_free_tokens",
+            "first_line": 569,
+            "last_line": 593,
+            "public_source": [
+              {
+                "line": 569,
+                "text": "    def _unwind_messages_to_free_tokens("
+              },
+              {
+                "line": 570,
+                "text": "        self, chat: Chat, target_free_tokens: int = 4000"
+              },
+              {
+                "line": 571,
+                "text": "    ) -> None:"
+              },
+              {
+                "line": 572,
+                "text": "        \"\"\"Remove recent messages until we have enough free tokens.\"\"\""
+              },
+              {
+                "line": 573,
+                "text": "        context_limit = self._llm.get_model_context_limit()"
+              },
+              {
+                "line": 574,
+                "text": ""
+              },
+              {
+                "line": 575,
+                "text": "        while len(chat.messages) > 1:  # Keep at least the first message"
+              },
+              {
+                "line": 576,
+                "text": "            current_tokens = self._count_total_tokens(chat)"
+              },
+              {
+                "line": 577,
+                "text": "            free_tokens = context_limit - current_tokens"
+              },
+              {
+                "line": 578,
+                "text": ""
+              },
+              {
+                "line": 579,
+                "text": "            if free_tokens >= target_free_tokens:"
+              },
+              {
+                "line": 580,
+                "text": "                break"
+              },
+              {
+                "line": 581,
+                "text": ""
+              },
+              {
+                "line": 582,
+                "text": "            # Remove the most recent pair of messages (user + assistant)"
+              },
+              {
+                "line": 583,
+                "text": "            if len(chat.messages) >= 2:"
+              },
+              {
+                "line": 584,
+                "text": "                chat._messages = chat.messages[:-2]"
+              },
+              {
+                "line": 585,
+                "text": "            else:"
+              },
+              {
+                "line": 586,
+                "text": "                break"
+              },
+              {
+                "line": 587,
+                "text": ""
+              },
+              {
+                "line": 588,
+                "text": "        chat.reset_response_chain()"
+              },
+              {
+                "line": 589,
+                "text": "        free_tokens = context_limit - self._count_total_tokens(chat)"
+              },
+              {
+                "line": 590,
+                "text": "        self.logger.debug("
+              },
+              {
+                "line": 591,
+                "text": "            f\"Unwound messages. Remaining messages: {len(chat.messages)}, \""
+              },
+              {
+                "line": 592,
+                "text": "            f\"Free tokens: approximately {free_tokens}\""
+              },
+              {
+                "line": 593,
+                "text": "        )"
+              }
+            ]
+          },
+          {
+            "name": "_check_proactive_summarization",
+            "first_line": 957,
+            "last_line": 981,
+            "public_source": [
+              {
+                "line": 957,
+                "text": "    async def _check_proactive_summarization("
+              },
+              {
+                "line": 958,
+                "text": "        self, chat: Chat, original_instruction: str, session: TmuxSession"
+              },
+              {
+                "line": 959,
+                "text": "    ) -> tuple[str, list[SubagentTrajectoryRef] | None] | None:"
+              },
+              {
+                "line": 960,
+                "text": "        \"\"\"Check if we should proactively summarize due to token usage."
+              },
+              {
+                "line": 961,
+                "text": ""
+              },
+              {
+                "line": 962,
+                "text": "        Returns:"
+              },
+              {
+                "line": 963,
+                "text": "            tuple: (summary_prompt, subagent_trajectory_ref) if summarization occurred, None otherwise"
+              },
+              {
+                "line": 964,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 965,
+                "text": "        context_limit = self._llm.get_model_context_limit()"
+              },
+              {
+                "line": 966,
+                "text": "        current_tokens = self._count_total_tokens(chat)"
+              },
+              {
+                "line": 967,
+                "text": "        free_tokens = context_limit - current_tokens"
+              },
+              {
+                "line": 968,
+                "text": ""
+              },
+              {
+                "line": 969,
+                "text": "        if free_tokens < self._proactive_summarization_threshold:"
+              },
+              {
+                "line": 970,
+                "text": "            self.logger.debug("
+              },
+              {
+                "line": 971,
+                "text": "                f\"Proactively summarizing. Free tokens: approximately {free_tokens}\""
+              },
+              {
+                "line": 972,
+                "text": "            )"
+              },
+              {
+                "line": 973,
+                "text": "            try:"
+              },
+              {
+                "line": 974,
+                "text": "                summary_prompt, subagent_trajectory_refs = await self._summarize("
+              },
+              {
+                "line": 975,
+                "text": "                    chat, original_instruction, session"
+              },
+              {
+                "line": 976,
+                "text": "                )"
+              },
+              {
+                "line": 977,
+                "text": "                return (summary_prompt, subagent_trajectory_refs)"
+              },
+              {
+                "line": 978,
+                "text": "            except Exception as e:"
+              },
+              {
+                "line": 979,
+                "text": "                self.logger.error(f\"Error in proactively summarizing: {e}\")"
+              },
+              {
+                "line": 980,
+                "text": ""
+              },
+              {
+                "line": 981,
+                "text": "        return None"
+              }
+            ]
+          }
+        ]
+      },
+      "llms/chat.py": {
+        "sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+        "method_inventory": [
+          {
+            "name": "__init__",
+            "first_line": 9,
+            "last_line": 21
+          },
+          {
+            "name": "total_input_tokens",
+            "first_line": 24,
+            "last_line": 25
+          },
+          {
+            "name": "total_output_tokens",
+            "first_line": 28,
+            "last_line": 29
+          },
+          {
+            "name": "total_cache_tokens",
+            "first_line": 32,
+            "last_line": 33
+          },
+          {
+            "name": "total_cost",
+            "first_line": 36,
+            "last_line": 37
+          },
+          {
+            "name": "messages",
+            "first_line": 40,
+            "last_line": 41
+          },
+          {
+            "name": "rollout_details",
+            "first_line": 44,
+            "last_line": 81
+          },
+          {
+            "name": "chat",
+            "first_line": 83,
+            "last_line": 123
+          },
+          {
+            "name": "reset_response_chain",
+            "first_line": 125,
+            "last_line": 132
+          },
+          {
+            "name": "_accumulate_rollout_details",
+            "first_line": 134,
+            "last_line": 155
+          }
+        ],
+        "selected_methods": [
+          {
+            "name": "total_input_tokens",
+            "first_line": 24,
+            "last_line": 25,
+            "public_source": [
+              {
+                "line": 24,
+                "text": "    def total_input_tokens(self) -> int:"
+              },
+              {
+                "line": 25,
+                "text": "        return self._cumulative_input_tokens"
+              }
+            ]
+          },
+          {
+            "name": "total_output_tokens",
+            "first_line": 28,
+            "last_line": 29,
+            "public_source": [
+              {
+                "line": 28,
+                "text": "    def total_output_tokens(self) -> int:"
+              },
+              {
+                "line": 29,
+                "text": "        return self._cumulative_output_tokens"
+              }
+            ]
+          },
+          {
+            "name": "total_cache_tokens",
+            "first_line": 32,
+            "last_line": 33,
+            "public_source": [
+              {
+                "line": 32,
+                "text": "    def total_cache_tokens(self) -> int:"
+              },
+              {
+                "line": 33,
+                "text": "        return self._cumulative_cache_tokens"
+              }
+            ]
+          },
+          {
+            "name": "messages",
+            "first_line": 40,
+            "last_line": 41,
+            "public_source": [
+              {
+                "line": 40,
+                "text": "    def messages(self) -> list[Any]:"
+              },
+              {
+                "line": 41,
+                "text": "        return self._messages"
+              }
+            ]
+          }
+        ]
+      },
+      "llms/lite_llm.py": {
+        "sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+        "method_inventory": [
+          {
+            "name": "__init__",
+            "first_line": 62,
+            "last_line": 130
+          },
+          {
+            "name": "_lookup_model_name",
+            "first_line": 133,
+            "last_line": 139
+          },
+          {
+            "name": "_display_name",
+            "first_line": 142,
+            "last_line": 147
+          },
+          {
+            "name": "get_model_context_limit",
+            "first_line": 150,
+            "last_line": 180
+          },
+          {
+            "name": "get_model_output_limit",
+            "first_line": 183,
+            "last_line": 204
+          },
+          {
+            "name": "_clean_value",
+            "first_line": 206,
+            "last_line": 227
+          },
+          {
+            "name": "_init_logger_fn",
+            "first_line": 229,
+            "last_line": 255
+          },
+          {
+            "name": "call",
+            "first_line": 275,
+            "last_line": 450
+          },
+          {
+            "name": "_extract_token_ids",
+            "first_line": 452,
+            "last_line": 483
+          },
+          {
+            "name": "_extract_logprobs",
+            "first_line": 485,
+            "last_line": 510
+          },
+          {
+            "name": "_extract_provider_extra",
+            "first_line": 512,
+            "last_line": 543
+          },
+          {
+            "name": "_extract_cost",
+            "first_line": 545,
+            "last_line": 566
+          },
+          {
+            "name": "_extract_usage_info",
+            "first_line": 568,
+            "last_line": 603
+          },
+          {
+            "name": "_extract_responses_usage_info",
+            "first_line": 605,
+            "last_line": 627
+          },
+          {
+            "name": "_handle_litellm_error",
+            "first_line": 629,
+            "last_line": 641
+          },
+          {
+            "name": "_build_base_kwargs",
+            "first_line": 643,
+            "last_line": 654
+          },
+          {
+            "name": "_is_context_length_error",
+            "first_line": 656,
+            "last_line": 676
+          },
+          {
+            "name": "_call_responses",
+            "first_line": 678,
+            "last_line": 778
+          },
+          {
+            "name": "logger_fn",
+            "first_line": 230,
+            "last_line": 253
+          }
+        ],
+        "selected_methods": [
+          {
+            "name": "get_model_context_limit",
+            "first_line": 150,
+            "last_line": 180,
+            "public_source": [
+              {
+                "line": 150,
+                "text": "    def get_model_context_limit(self) -> int:"
+              },
+              {
+                "line": 151,
+                "text": "        \"\"\"Get the context limit (max input tokens) for the current model."
+              },
+              {
+                "line": 152,
+                "text": ""
+              },
+              {
+                "line": 153,
+                "text": "        Returns:"
+              },
+              {
+                "line": 154,
+                "text": "            int: The maximum input tokens the model can accept, or a fallback value if unavailable."
+              },
+              {
+                "line": 155,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 156,
+                "text": "        fallback_context_limit = 1000000"
+              },
+              {
+                "line": 157,
+                "text": ""
+              },
+              {
+                "line": 158,
+                "text": "        try:"
+              },
+              {
+                "line": 159,
+                "text": "            model_info = get_model_info(self._lookup_model_name)"
+              },
+              {
+                "line": 160,
+                "text": "            max_input_tokens = model_info.get(\"max_input_tokens\")"
+              },
+              {
+                "line": 161,
+                "text": ""
+              },
+              {
+                "line": 162,
+                "text": "            # Fallback to max_tokens if max_input_tokens not available"
+              },
+              {
+                "line": 163,
+                "text": "            if max_input_tokens is None:"
+              },
+              {
+                "line": 164,
+                "text": "                max_input_tokens = model_info.get(\"max_tokens\")"
+              },
+              {
+                "line": 165,
+                "text": ""
+              },
+              {
+                "line": 166,
+                "text": "            if max_input_tokens is not None:"
+              },
+              {
+                "line": 167,
+                "text": "                return max_input_tokens"
+              },
+              {
+                "line": 168,
+                "text": ""
+              },
+              {
+                "line": 169,
+                "text": "            # Model info exists but doesn't have context limit info"
+              },
+              {
+                "line": 170,
+                "text": "            self._logger.warning("
+              },
+              {
+                "line": 171,
+                "text": "                f\"Model '{self._display_name}' info found but missing context limit fields. \""
+              },
+              {
+                "line": 172,
+                "text": "                f\"Using fallback context limit: {fallback_context_limit}\""
+              },
+              {
+                "line": 173,
+                "text": "            )"
+              },
+              {
+                "line": 174,
+                "text": "        except Exception as e:"
+              },
+              {
+                "line": 175,
+                "text": "            self._logger.debug("
+              },
+              {
+                "line": 176,
+                "text": "                f\"Failed to retrieve model info for '{self._display_name}': {e}. \""
+              },
+              {
+                "line": 177,
+                "text": "                f\"Using fallback context limit: {fallback_context_limit}\""
+              },
+              {
+                "line": 178,
+                "text": "            )"
+              },
+              {
+                "line": 179,
+                "text": ""
+              },
+              {
+                "line": 180,
+                "text": "        return fallback_context_limit"
+              }
+            ]
+          },
+          {
+            "name": "call",
+            "first_line": 275,
+            "last_line": 450,
+            "public_source": [
+              {
+                "line": 275,
+                "text": "    async def call("
+              },
+              {
+                "line": 276,
+                "text": "        self,"
+              },
+              {
+                "line": 277,
+                "text": "        prompt: str,"
+              },
+              {
+                "line": 278,
+                "text": "        message_history: list[dict[str, Any] | Message] = [],"
+              },
+              {
+                "line": 279,
+                "text": "        response_format: dict[str, Any] | type[BaseModel] | None = None,"
+              },
+              {
+                "line": 280,
+                "text": "        logging_path: Path | None = None,"
+              },
+              {
+                "line": 281,
+                "text": "        **kwargs,"
+              },
+              {
+                "line": 282,
+                "text": "    ) -> LLMResponse:"
+              },
+              {
+                "line": 283,
+                "text": "        if self._use_responses_api:"
+              },
+              {
+                "line": 284,
+                "text": "            return await self._call_responses("
+              },
+              {
+                "line": 285,
+                "text": "                prompt, message_history, response_format, logging_path, **kwargs"
+              },
+              {
+                "line": 286,
+                "text": "            )"
+              },
+              {
+                "line": 287,
+                "text": ""
+              },
+              {
+                "line": 288,
+                "text": "        if response_format is not None and not self._supports_response_format:"
+              },
+              {
+                "line": 289,
+                "text": "            if isinstance(response_format, dict):"
+              },
+              {
+                "line": 290,
+                "text": "                schema = json.dumps(response_format, indent=2)"
+              },
+              {
+                "line": 291,
+                "text": "            else:"
+              },
+              {
+                "line": 292,
+                "text": "                schema = json.dumps(response_format.model_json_schema(), indent=2)"
+              },
+              {
+                "line": 293,
+                "text": "            prompt = self._structured_response_prompt_template.format("
+              },
+              {
+                "line": 294,
+                "text": "                schema=schema, prompt=prompt"
+              },
+              {
+                "line": 295,
+                "text": "            )"
+              },
+              {
+                "line": 296,
+                "text": "            response_format = None"
+              },
+              {
+                "line": 297,
+                "text": ""
+              },
+              {
+                "line": 298,
+                "text": "        # Prepare messages with caching for Anthropic models"
+              },
+              {
+                "line": 299,
+                "text": "        messages = message_history + [{\"role\": \"user\", \"content\": prompt}]"
+              },
+              {
+                "line": 300,
+                "text": "        messages = add_anthropic_caching(messages, self._model_name)"
+              },
+              {
+                "line": 301,
+                "text": ""
+              },
+              {
+                "line": 302,
+                "text": "        try:"
+              },
+              {
+                "line": 303,
+                "text": "            # Build completion_kwargs with all parameters"
+              },
+              {
+                "line": 304,
+                "text": "            completion_kwargs = {"
+              },
+              {
+                "line": 305,
+                "text": "                **self._build_base_kwargs(logging_path),"
+              },
+              {
+                "line": 306,
+                "text": "                \"messages\": messages,"
+              },
+              {
+                "line": 307,
+                "text": "                \"response_format\": response_format,"
+              },
+              {
+                "line": 308,
+                "text": "                \"reasoning_effort\": self._reasoning_effort,"
+              },
+              {
+                "line": 309,
+                "text": "            }"
+              },
+              {
+                "line": 310,
+                "text": "            if self._temperature is not None:"
+              },
+              {
+                "line": 311,
+                "text": "                completion_kwargs[\"temperature\"] = self._temperature"
+              },
+              {
+                "line": 312,
+                "text": ""
+              },
+              {
+                "line": 313,
+                "text": "            # Add logprobs and return_token_ids if rollout details collection is enabled"
+              },
+              {
+                "line": 314,
+                "text": "            if self._collect_rollout_details:"
+              },
+              {
+                "line": 315,
+                "text": "                completion_kwargs[\"logprobs\"] = True"
+              },
+              {
+                "line": 316,
+                "text": "                # Request token IDs from provider (supported by vLLM)"
+              },
+              {
+                "line": 317,
+                "text": "                # Note: Some providers (e.g., OpenAI) will reject this parameter, but we'll catch and retry without it"
+              },
+              {
+                "line": 318,
+                "text": "                if \"extra_body\" not in completion_kwargs:"
+              },
+              {
+                "line": 319,
+                "text": "                    completion_kwargs[\"extra_body\"] = {}"
+              },
+              {
+                "line": 320,
+                "text": "                extra_body: dict[str, Any] = completion_kwargs[\"extra_body\"]  # ty: ignore[invalid-assignment]"
+              },
+              {
+                "line": 321,
+                "text": "                extra_body[\"return_token_ids\"] = True"
+              },
+              {
+                "line": 322,
+                "text": ""
+              },
+              {
+                "line": 323,
+                "text": "            # Add any additional kwargs, deep-merging extra_body to preserve"
+              },
+              {
+                "line": 324,
+                "text": "            # internally-set fields (e.g., return_token_ids) when caller also"
+              },
+              {
+                "line": 325,
+                "text": "            # passes extra_body via llm_call_kwargs."
+              },
+              {
+                "line": 326,
+                "text": "            if \"extra_body\" in completion_kwargs and \"extra_body\" in kwargs:"
+              },
+              {
+                "line": 327,
+                "text": "                existing_extra_body: dict[str, Any] = completion_kwargs[\"extra_body\"]  # ty: ignore[invalid-assignment]"
+              },
+              {
+                "line": 328,
+                "text": "                new_extra_body: dict[str, Any] = kwargs.pop(\"extra_body\")"
+              },
+              {
+                "line": 329,
+                "text": "                completion_kwargs[\"extra_body\"] = {"
+              },
+              {
+                "line": 330,
+                "text": "                    **existing_extra_body,"
+              },
+              {
+                "line": 331,
+                "text": "                    **new_extra_body,"
+              },
+              {
+                "line": 332,
+                "text": "                }"
+              },
+              {
+                "line": 333,
+                "text": "            elif \"extra_body\" in kwargs:"
+              },
+              {
+                "line": 334,
+                "text": "                kwargs[\"extra_body\"] = {**kwargs[\"extra_body\"]}"
+              },
+              {
+                "line": 335,
+                "text": "            completion_kwargs.update(kwargs)"
+              },
+              {
+                "line": 336,
+                "text": ""
+              },
+              {
+                "line": 337,
+                "text": "            # Add thinking parameter for Anthropic models if max_thinking_tokens is set"
+              },
+              {
+                "line": 338,
+                "text": "            if self._max_thinking_tokens is not None and ("
+              },
+              {
+                "line": 339,
+                "text": "                \"anthropic\" in self._model_name.lower()"
+              },
+              {
+                "line": 340,
+                "text": "                or \"claude\" in self._model_name.lower()"
+              },
+              {
+                "line": 341,
+                "text": "            ):"
+              },
+              {
+                "line": 342,
+                "text": "                budget = self._max_thinking_tokens"
+              },
+              {
+                "line": 343,
+                "text": "                if budget < 1024:"
+              },
+              {
+                "line": 344,
+                "text": "                    self._logger.warning("
+              },
+              {
+                "line": 345,
+                "text": "                        f\"max_thinking_tokens={budget} is below minimum of 1024. \""
+              },
+              {
+                "line": 346,
+                "text": "                        \"Using minimum value of 1024.\""
+              },
+              {
+                "line": 347,
+                "text": "                    )"
+              },
+              {
+                "line": 348,
+                "text": "                    budget = 1024"
+              },
+              {
+                "line": 349,
+                "text": "                completion_kwargs[\"thinking\"] = {"
+              },
+              {
+                "line": 350,
+                "text": "                    \"type\": \"enabled\","
+              },
+              {
+                "line": 351,
+                "text": "                    \"budget_tokens\": budget,"
+              },
+              {
+                "line": 352,
+                "text": "                }"
+              },
+              {
+                "line": 353,
+                "text": ""
+              },
+              {
+                "line": 354,
+                "text": "            # Add session_id to extra_body if available"
+              },
+              {
+                "line": 355,
+                "text": "            if self._session_id is not None:"
+              },
+              {
+                "line": 356,
+                "text": "                if \"extra_body\" not in completion_kwargs:"
+              },
+              {
+                "line": 357,
+                "text": "                    completion_kwargs[\"extra_body\"] = {}"
+              },
+              {
+                "line": 358,
+                "text": "                extra_body: dict[str, Any] = completion_kwargs[\"extra_body\"]  # ty: ignore[invalid-assignment]"
+              },
+              {
+                "line": 359,
+                "text": "                extra_body[\"session_id\"] = self._session_id"
+              },
+              {
+                "line": 360,
+                "text": ""
+              },
+              {
+                "line": 361,
+                "text": "                # Also send the session id as the X-Session-ID HTTP header. Some routers like"
+              },
+              {
+                "line": 362,
+                "text": "                # vLLM router (consistent_hash policy) key session affinity on this"
+              },
+              {
+                "line": 363,
+                "text": "                # header"
+              },
+              {
+                "line": 364,
+                "text": "                if \"extra_headers\" not in completion_kwargs:"
+              },
+              {
+                "line": 365,
+                "text": "                    completion_kwargs[\"extra_headers\"] = {}"
+              },
+              {
+                "line": 366,
+                "text": "                extra_headers: dict[str, Any] = completion_kwargs[\"extra_headers\"]  # ty: ignore[invalid-assignment]"
+              },
+              {
+                "line": 367,
+                "text": "                extra_headers[\"X-Session-ID\"] = self._session_id"
+              },
+              {
+                "line": 368,
+                "text": ""
+              },
+              {
+                "line": 369,
+                "text": "            try:"
+              },
+              {
+                "line": 370,
+                "text": "                response = await litellm.acompletion(**completion_kwargs)"
+              },
+              {
+                "line": 371,
+                "text": "            except LiteLLMBadRequestError as e:"
+              },
+              {
+                "line": 372,
+                "text": "                # If provider (e.g., OpenAI) rejects extra_body parameters, retry without them"
+              },
+              {
+                "line": 373,
+                "text": "                # Some providers reject custom parameters like: return_token_ids, session_id, etc."
+              },
+              {
+                "line": 374,
+                "text": "                error_msg = str(e)"
+              },
+              {
+                "line": 375,
+                "text": "                if ("
+              },
+              {
+                "line": 376,
+                "text": "                    \"Unrecognized request argument\" in error_msg"
+              },
+              {
+                "line": 377,
+                "text": "                    and \"extra_body\" in completion_kwargs"
+              },
+              {
+                "line": 378,
+                "text": "                ):"
+              },
+              {
+                "line": 379,
+                "text": "                    rejected_params = []"
+              },
+              {
+                "line": 380,
+                "text": "                    if \"return_token_ids\" in error_msg:"
+              },
+              {
+                "line": 381,
+                "text": "                        rejected_params.append(\"return_token_ids\")"
+              },
+              {
+                "line": 382,
+                "text": "                    if \"session_id\" in error_msg:"
+              },
+              {
+                "line": 383,
+                "text": "                        rejected_params.append(\"session_id\")"
+              },
+              {
+                "line": 384,
+                "text": ""
+              },
+              {
+                "line": 385,
+                "text": "                    if rejected_params:"
+              },
+              {
+                "line": 386,
+                "text": "                        self._logger.warning("
+              },
+              {
+                "line": 387,
+                "text": "                            f\"Provider {self._model_name} rejected extra_body parameters: {', '.join(rejected_params)}. \""
+              },
+              {
+                "line": 388,
+                "text": "                            f\"Retrying without them. Token IDs will not be available.\""
+              },
+              {
+                "line": 389,
+                "text": "                        )"
+              },
+              {
+                "line": 390,
+                "text": "                        extra_body_val = completion_kwargs.get(\"extra_body\")"
+              },
+              {
+                "line": 391,
+                "text": "                        if extra_body_val and isinstance(extra_body_val, dict):"
+              },
+              {
+                "line": 392,
+                "text": "                            extra_body: dict[str, Any] = extra_body_val"
+              },
+              {
+                "line": 393,
+                "text": "                            for param in rejected_params:"
+              },
+              {
+                "line": 394,
+                "text": "                                if param in extra_body:"
+              },
+              {
+                "line": 395,
+                "text": "                                    del extra_body[param]"
+              },
+              {
+                "line": 396,
+                "text": ""
+              },
+              {
+                "line": 397,
+                "text": "                            if not extra_body:"
+              },
+              {
+                "line": 398,
+                "text": "                                del completion_kwargs[\"extra_body\"]"
+              },
+              {
+                "line": 399,
+                "text": ""
+              },
+              {
+                "line": 400,
+                "text": "                        response = await litellm.acompletion(**completion_kwargs)"
+              },
+              {
+                "line": 401,
+                "text": "                    else:"
+              },
+              {
+                "line": 402,
+                "text": "                        raise e"
+              },
+              {
+                "line": 403,
+                "text": "                else:"
+              },
+              {
+                "line": 404,
+                "text": "                    raise e"
+              },
+              {
+                "line": 405,
+                "text": "        except Exception as e:"
+              },
+              {
+                "line": 406,
+                "text": "            self._handle_litellm_error(e)"
+              },
+              {
+                "line": 407,
+                "text": ""
+              },
+              {
+                "line": 408,
+                "text": "        if isinstance(response, CustomStreamWrapper):"
+              },
+              {
+                "line": 409,
+                "text": "            raise NotImplementedError(\"Streaming is not supported for T bench yet\")"
+              },
+              {
+                "line": 410,
+                "text": ""
+              },
+              {
+                "line": 411,
+                "text": "        # Extract usage information"
+              },
+              {
+                "line": 412,
+                "text": "        usage_info = self._extract_usage_info(response)"
+              },
+              {
+                "line": 413,
+                "text": ""
+              },
+              {
+                "line": 414,
+                "text": "        # Extract and process token IDs if rollout details collection is enabled"
+              },
+              {
+                "line": 415,
+                "text": "        prompt_token_ids = None"
+              },
+              {
+                "line": 416,
+                "text": "        completion_token_ids = None"
+              },
+              {
+                "line": 417,
+                "text": "        logprobs = None"
+              },
+              {
+                "line": 418,
+                "text": "        extra = None"
+              },
+              {
+                "line": 419,
+                "text": ""
+              },
+              {
+                "line": 420,
+                "text": "        if self._collect_rollout_details:"
+              },
+              {
+                "line": 421,
+                "text": "            prompt_token_ids, completion_token_ids = self._extract_token_ids(response)"
+              },
+              {
+                "line": 422,
+                "text": "            logprobs = self._extract_logprobs(response)"
+              },
+              {
+                "line": 423,
+                "text": "            extra = self._extract_provider_extra(response)"
+              },
+              {
+                "line": 424,
+                "text": ""
+              },
+              {
+                "line": 425,
+                "text": "        choice = response[\"choices\"][0]"
+              },
+              {
+                "line": 426,
+                "text": "        message = choice[\"message\"]"
+              },
+              {
+                "line": 427,
+                "text": "        content = message.get(\"content\") or \"\""
+              },
+              {
+                "line": 428,
+                "text": "        reasoning_content = message.get(\"reasoning_content\")"
+              },
+              {
+                "line": 429,
+                "text": ""
+              },
+              {
+                "line": 430,
+                "text": "        # Sometimes the LLM returns a response with a finish reason of \"length\""
+              },
+              {
+                "line": 431,
+                "text": "        # This typically means we hit the max_tokens limit, not the context window"
+              },
+              {
+                "line": 432,
+                "text": "        if choice.get(\"finish_reason\") == \"length\":"
+              },
+              {
+                "line": 433,
+                "text": "            # Create exception with truncated response attached"
+              },
+              {
+                "line": 434,
+                "text": "            exc = OutputLengthExceededError("
+              },
+              {
+                "line": 435,
+                "text": "                f\"Model {self._model_name} hit max_tokens limit. \""
+              },
+              {
+                "line": 436,
+                "text": "                f\"Response was truncated. Consider increasing max_tokens if possible.\","
+              },
+              {
+                "line": 437,
+                "text": "                truncated_response=content,"
+              },
+              {
+                "line": 438,
+                "text": "            )"
+              },
+              {
+                "line": 439,
+                "text": "            raise exc"
+              },
+              {
+                "line": 440,
+                "text": ""
+              },
+              {
+                "line": 441,
+                "text": "        return LLMResponse("
+              },
+              {
+                "line": 442,
+                "text": "            content=content,"
+              },
+              {
+                "line": 443,
+                "text": "            reasoning_content=reasoning_content,"
+              },
+              {
+                "line": 444,
+                "text": "            model_name=response.get(\"model\"),"
+              },
+              {
+                "line": 445,
+                "text": "            usage=usage_info,"
+              },
+              {
+                "line": 446,
+                "text": "            prompt_token_ids=prompt_token_ids,"
+              },
+              {
+                "line": 447,
+                "text": "            completion_token_ids=completion_token_ids,"
+              },
+              {
+                "line": 448,
+                "text": "            logprobs=logprobs,"
+              },
+              {
+                "line": 449,
+                "text": "            extra=extra,"
+              },
+              {
+                "line": 450,
+                "text": "        )"
+              }
+            ]
+          },
+          {
+            "name": "_extract_token_ids",
+            "first_line": 452,
+            "last_line": 483,
+            "public_source": [
+              {
+                "line": 452,
+                "text": "    def _extract_token_ids(self, response) -> tuple[list[int] | None, list[int] | None]:"
+              },
+              {
+                "line": 453,
+                "text": "        \"\"\"Extract token IDs from a response."
+              },
+              {
+                "line": 454,
+                "text": ""
+              },
+              {
+                "line": 455,
+                "text": "        Returns:"
+              },
+              {
+                "line": 456,
+                "text": "            Tuple of (prompt_token_ids, completion_token_ids) where:"
+              },
+              {
+                "line": 457,
+                "text": "            - prompt_token_ids: Full prompt token IDs including conversation history"
+              },
+              {
+                "line": 458,
+                "text": "            - completion_token_ids: Token IDs for the generated completion as provided by the provider"
+              },
+              {
+                "line": 459,
+                "text": "        \"\"\""
+              },
+              {
+                "line": 460,
+                "text": "        try:"
+              },
+              {
+                "line": 461,
+                "text": "            # Extract completion token IDs"
+              },
+              {
+                "line": 462,
+                "text": "            completion_token_ids = None"
+              },
+              {
+                "line": 463,
+                "text": "            choices = response.get(\"choices\", [])"
+              },
+              {
+                "line": 464,
+                "text": "            if choices:"
+              },
+              {
+                "line": 465,
+                "text": "                choice = choices[0]"
+              },
+              {
+                "line": 466,
+                "text": "                if ("
+              },
+              {
+                "line": 467,
+                "text": "                    hasattr(choice, \"provider_specific_fields\")"
+              },
+              {
+                "line": 468,
+                "text": "                    and choice.provider_specific_fields"
+              },
+              {
+                "line": 469,
+                "text": "                ):"
+              },
+              {
+                "line": 470,
+                "text": "                    provider_token_ids = choice.provider_specific_fields.get("
+              },
+              {
+                "line": 471,
+                "text": "                        \"token_ids\""
+              },
+              {
+                "line": 472,
+                "text": "                    )"
+              },
+              {
+                "line": 473,
+                "text": "                    if provider_token_ids and isinstance(provider_token_ids, list):"
+              },
+              {
+                "line": 474,
+                "text": "                        completion_token_ids = provider_token_ids"
+              },
+              {
+                "line": 475,
+                "text": ""
+              },
+              {
+                "line": 476,
+                "text": "            # Extract full prompt token IDs (including conversation history)"
+              },
+              {
+                "line": 477,
+                "text": "            prompt_token_ids = getattr(response, \"prompt_token_ids\", None)"
+              },
+              {
+                "line": 478,
+                "text": ""
+              },
+              {
+                "line": 479,
+                "text": "            return prompt_token_ids, completion_token_ids"
+              },
+              {
+                "line": 480,
+                "text": ""
+              },
+              {
+                "line": 481,
+                "text": "        except Exception as e:"
+              },
+              {
+                "line": 482,
+                "text": "            self._logger.debug(f\"Error extracting token IDs: {e}\")"
+              },
+              {
+                "line": 483,
+                "text": "            return None, None"
+              }
+            ]
+          },
+          {
+            "name": "_is_context_length_error",
+            "first_line": 656,
+            "last_line": 676,
+            "public_source": [
+              {
+                "line": 656,
+                "text": "    def _is_context_length_error(self, error: LiteLLMBadRequestError) -> bool:"
+              },
+              {
+                "line": 657,
+                "text": "        \"\"\"Check provider error payloads for context-length overflow signals.\"\"\""
+              },
+              {
+                "line": 658,
+                "text": ""
+              },
+              {
+                "line": 659,
+                "text": "        parts = ["
+              },
+              {
+                "line": 660,
+                "text": "            str(error),"
+              },
+              {
+                "line": 661,
+                "text": "            str(getattr(error, \"body\", \"\")),"
+              },
+              {
+                "line": 662,
+                "text": "            str(getattr(error, \"message\", \"\")),"
+              },
+              {
+                "line": 663,
+                "text": "            str(getattr(error, \"error\", \"\")),"
+              },
+              {
+                "line": 664,
+                "text": "        ]"
+              },
+              {
+                "line": 665,
+                "text": ""
+              },
+              {
+                "line": 666,
+                "text": "        combined = \" \".join(part.lower() for part in parts if part)"
+              },
+              {
+                "line": 667,
+                "text": "        phrases = ("
+              },
+              {
+                "line": 668,
+                "text": "            \"context length exceeded\","
+              },
+              {
+                "line": 669,
+                "text": "            \"context_length_exceeded\","
+              },
+              {
+                "line": 670,
+                "text": "            \"maximum context length\","
+              },
+              {
+                "line": 671,
+                "text": "            \"`inputs` tokens + `max_new_tokens`\","
+              },
+              {
+                "line": 672,
+                "text": "            \"model's context length\",  # vllm 0.16.0 error message"
+              },
+              {
+                "line": 673,
+                "text": "            \"prompt is too long\",  # Anthropic via OpenAI-compatible proxies"
+              },
+              {
+                "line": 674,
+                "text": "            \"input is too long for requested model\",  # Bedrock via proxy"
+              },
+              {
+                "line": 675,
+                "text": "        )"
+              },
+              {
+                "line": 676,
+                "text": "        return any(phrase in combined for phrase in phrases)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "public_source_only": true,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_modified": false,
+    "server_modified": false,
+    "raw_private_text_exported": false,
+    "future_grant": false
+  }
+}

@@ -84,6 +84,61 @@ not establish the primary cause of the earlier repeated commands.
 `completed-mailman-zero-usage-thermal/`retain the read-only command0 and
 CPU52.875C<98C. Original prompts,history handling,limits and harness stay exact.
 
+## Terminal context recovery does not unwind the history
+
+The completed mailman log contains100numeric unwind records:every one retains
+918messages and reports32556estimated free tokens. Pinned original
+`Terminus2._count_total_tokens` calls LiteLLM's local `token_counter` on chat
+messages. Proactive summarization requires estimated free<8000;unwinding removes
+message pairs only while free<4000. The observed32556therefore skips removal,
+and the log has no proactive-summarization marker. The short fallback builds
+a fresh standalone prompt,but the subsequent `Chat.chat` still passes its
+retained message history. This explains how terminal context recovery can
+repeat without reducing that history;it does not explain the earlier repeated
+commands or establish a model/kernel/MTP/KV/weight-precision cause.
+
+The original task configuration supplies max_input_tokens262144 and threshold
+8000. Positive native response accounting reaches261487prompt tokens and
+261779prompt-plus-completion tokens. These are the observed reported usage;
+the exact runtime model-info lookup limit and rejected wire request remain
+unobserved. Do not subtract32556from262144and call the result a measured
+tokenizer count,or claim a precise tokenizer-error size from different scopes.
+
+The exact R886 core source already clamps automatic output to remaining
+context. The full16384output cap is not always a reserved input deduction;
+explicit requested output limits retain their strict checks. Its source hash
+differs from current `core_prompt.c` only by later diagnostic-budget fields;
+that unbuilt diagnostic is not claimed to be loaded into the active server.
+The original/current HTTP context-error mapping and model metadata files are
+byte-identical. No removed context-error fix or mandatory full-cap reservation
+is established here. Both full-summary/fallback error strings contain only
+whitespace;their log text does not recover a precise HTTP status/code.
+
+Source/read-only evidence under R893:`completed-mailman-recovery-codes-audit.json`,
+`original-context-policy-source-audit.json`,
+`completed-mailman-unwind-estimates-audit.json`and
+`context-recovery-mechanism-binding.json`. All three remote reads exit0;
+the first two thermal records show CPU51.75C/53.5C<98C. The numeric probe stores
+its exact public read program;no raw commands,prompts,token IDs or payloads
+are exported. No harness patch,history truncation,new model request,server
+change or relaxation of a failed task is applied. Thinking comparison and the
+separate original-F32 GPU qualification remain open.
+
+At10:52:38UTC the existing observer also records sqlite-with-gcov reward0,
+no native exception,493.249061s. That is a verifier FAIL,not another timeout.
+R89310/18complete/7PASS;combined R891/R893 coverage11/19,7PASS/one verifier
+FAIL/3exceptions,eight unresolved. Original SPARQL is active. The redacted
+`native-counts-20261108T105238.880384Z.json`binds the existing private observer
+snapshot without exporting its token-identity diagnostics. Full native
+collection and final independent review remain pending.
+
+At11:07:24UTC SPARQL also has native verifier reward0/no exception,658.251207s.
+The original LLM scheduling task is active. The existing observer projection
+`native-counts-20261108T110724.740484Z.json`records R89311/18complete/7PASS,
+two verifier FAILs/two exceptions. Combined distinct coverage12/19includes
+R891's original timeout:7PASS/two verifier FAILs/3exceptions,seven unresolved.
+These live receipt projections do not replace final collection/native replay.
+
 The following live observations are historical snapshots, not the final task
 duration or a canonical throughput benchmark.
 
