@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08:**thinking ON1/19complete,1PASS**,task2active. The first
+Status,2026-11-08:**thinking ON3/19complete,3PASS**,task4active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
+Tasks2and3pass in both modes but take longer with thinking enabled.
 The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
@@ -63,6 +64,49 @@ observed. This comparison can measure end-to-end outcomes under that bound,
 but cannot qualify the bound or isolate a primary recurrence/precision cause.
 No parser,harness or frozen controller is changed between the two modes.
 
+## Three completed native pairs,16:34UTC
+
+The original ON tasks complete without task retries,server/controller edits
+or new model requests. The same admitted keeper/server continues task4,
+nginx-request-logging. Results below use native task timestamps;the original
+CLI durations remain separate in the hash-bound preliminary records.
+
+| Original task | OFF result | OFF native seconds | ON result | ON native seconds |
+|---|---|---:|---|---:|
+| break-filter-js-from-html | reward0/AgentTimeoutError | 10872.239108 | PASS | 4277.194827 |
+| fix-ocaml-gc | PASS | 1560.700709 | PASS | 2194.495098 |
+| pypi-server | PASS | 268.519238 | PASS | 845.762461 |
+
+This preserves one observed fail-to-pass and two slower successful ON tasks.
+It establishes neither an overall suite benefit nor a kernel-throughput gain.
+Every task has positive recorded reasoning/MTP usage. Tasks2and3each have
+zero failed prefill/decode or cancelled jobs,matching their original audits.
+
+Task2native receipt SHA256
+`d0dad723cf0a960c584339004b2c21924f0637eeefb27ef0947a844ab74c077b`;
+task3receipt
+`67496d996a7808a2710df13fcb085571d42ccacb8d2af132a33cfead888fd5e5`.
+Their original CLI walls are2199.6924408019986s and851.3188081099652s,
+both exit0. ON reasoning counts are27758and12298,respectively.
+
+Evidence under R895 includes the generic`inspect-completed-task.py`,
+`completed-task-{2,3}-source-binding.json`,the corresponding phase-timing
+audits,and`native-progress-02.json`/`native-progress-03.json`.
+The generic reader reuses the qualified frozen native reader;only plan,
+task/index,runner and output coordinates change. Both reads exit0 with local
+CPU52.125C/52.25C<98C. Local progress assembly revalidates the closed OFF
+report hash,strict scored-setup equality and all actual reader/source hashes.
+No private interactions or token IDs are exported. Earlier partial records
+remain immutable;final`thinking-off-vs-on.json/.csv`remain absent until full
+ON collection,review and retirement.
+
+The initial local proof check exits1because it compares the complete
+transformed reader hash with the remote-body hash. These cover different
+source layers. The corrected offline check reconstructs and verifies each
+layer separately for both tasks,exit0;both validation records are retained
+as`completed-pair-proof-check-{initial,corrected}.json`. This validation error
+does not alter the native task,reader,remote controller or result.
+
 ## First completed native pair,15:43UTC
 
 The original first task,break-filter-js-from-html,finishes15:43:11.027365UTC
@@ -94,7 +138,8 @@ not a matched kernel-throughput speedup. ON observed variable-workload phase
 rates1332.485121PP/40.271636TG are retained in the audit,not promoted as fixed
 PP2048/TG128 benchmarks. This does not close the original-F32 precision gate.
 
-The original second task,fix-ocaml-gc,is active. Complete ON collection,
+At this15:43UTC observation,the original second task,fix-ocaml-gc,was active.
+Complete ON collection,
 window review/retirement and the final19-task publisher remain pending.
 `thinking-off-vs-on.json/.csv`have not been created for this partial pair.
 Evidence under R895:`inspect-completed-first.py`,
@@ -527,8 +572,9 @@ executor policy are hash-pinned rather than copied or weakened.
 - Preserve slower results,all failures,and the OFF reference's two scopes.
 
 One attempt per setting is a descriptive original-suite comparison,not proof
-of a universal quality or throughput gain. No thinking benefit is measured yet.
-Full collection/review/retirement and the actual ON results remain open.
+of a universal quality or throughput gain. The first three native pairs above
+are preliminary;full collection/review/retirement and the overall verdict
+remain open.
 
 ## Qualified comparison publisher prepared
 

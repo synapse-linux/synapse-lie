@@ -1,3 +1,25 @@
+## 2026-11-08 — Thinking ON: three native passes; timing tradeoffs retained
+
+R895 completes its first three original tasks with reward1/no exception.
+Task4,nginx-request-logging,is active under the same admitted keeper/server.
+The first task changes from the OFF timeout10872.239108s to ON PASS4277.194827s.
+Fix-ocaml-gc passes in both modes but takes2194.495098s ON versus1560.700709s
+OFF. Pypi-server also passes in both modes and takes845.762461s ON versus
+268.519238s OFF. These are original native task walls;CLI walls stay separate.
+The slower successful results remain visible alongside the observed fail-to-pass.
+
+The shared qualified completed-task reader now accepts a one-based task
+number;only frozen plan/task/index/output coordinates change. Independent
+native receipts,counter audits and stored outcomes agree for tasks2and3.
+Both have positive reasoning/MTP counts and zero failed prefill/decode or
+cancelled jobs. Read-only inspections exit0,CPU52.125C/52.25C<98C.
+The local preliminary-pair assembly rechecks the exact OFF report hash,
+actual scored plans and all three reader/receipt bindings;no final comparison
+is published. Earlier dated observations remain historical. Server,model,
+harness,budgets and the one-shot controller remain unchanged;no extra model
+request or GPU scope. Full19-task collection/review/retirement remains open.
+[Three verified preliminary pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#three-completed-native-pairs1634utc).
+
 ## 2026-11-08 — F32 numerical oracle activation-precision gap closed on CPU
 
 A new deliberately wrong F16-input control exposes a real fixture-coverage

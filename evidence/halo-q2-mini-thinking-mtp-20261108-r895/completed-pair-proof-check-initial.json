@@ -1,0 +1,8 @@
+{
+  "scope": "Local proof-validation assertion only; no task, reader or runtime failure",
+  "actual_exit_code": 1,
+  "failed_check": "whole transformed local reader SHA compared directly with sent remote body SHA",
+  "reason": "These identify different source layers; reconstruct each layer independently",
+  "model_or_GPU_work": false,
+  "task_data_changed": false
+}
