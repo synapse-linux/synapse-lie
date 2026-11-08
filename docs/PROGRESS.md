@@ -1,3 +1,16 @@
+## 2026-11-08 — R888 both warmups and measured control-a pass
+
+At01:53:12.881240UTC the exact original keeper1704085/start150123079 is live.
+Both128-frontier process warmups and complete measured control-a exit0,
+including independent case reviews. Whole-process elapsed884.774206s,
+862.880255s and863.751690s are not isolated PP/TG rates.128of512measured
+frontiers are complete;the remaining original cases continue. No final paired
+result,review,release or promotion exists. Actual read-only status is retained
+under R888;the unchanged original launcher/collector are not restarted.
+Mini controller855255/start32573692 is live,with unchanged input pins,
+no failure and no admission;it awaits this exact verified release. R889 remains
+local CPU preparation only. No competing GPU scope or future grant.
+
 ## 2026-11-08 — R889 SSM kit CPU checks complete; no competing GPU window
 
 Refreshes the same single-axis SSM-prefill weight-cache-policy experiment.

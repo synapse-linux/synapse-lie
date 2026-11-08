@@ -81,7 +81,8 @@ is admitted:two full process warmups,then four unprofiled ABBA walks,C1
 PP2048/TG128 at every2Kfrontier through256K. Qualified R790 normal control
 versus R886 normal candidate,same five frontend object pins and unchanged
 canonical timing/cache/input. Net normal-build comparison,not isolated-leaf
-attribution. Warmup is active;no measured result or promotion claimed yet.
+attribution. Both full warmups and measured control-a pass;three measured
+walks remain at01:53:12UTC. No paired result or promotion is claimed yet.
 
 The next owner-requested original Terminal Bench Mini is prepared as R890,
 with `--thinking off --mtp`, C1, all19 Core-19 tasks and one attempt per task.

@@ -7,6 +7,16 @@ control process warmup has completed its75776-token frontier. CPU77.375C/GPU56C
 at that snapshot. No measured ABBA result,completed scope or promotion yet.
 Warmup points are not reported as measured improvement.
 
+At2026-11-08T01:53:12.881240UTC the same keeper1704085/start150123079 is
+verified live. Both complete128-frontier warmups pass model/case review0,
+followed by complete measured control-a with model/case review0. Whole-process
+elapsed times are884.774206s,862.880255s and863.751690s respectively;these
+include process loading and the entire walk,not isolated PP/TG. One KFD client
+is active for the next frozen case. No final review or release exists yet.
+Completed measured coverage is128of512frontiers;no paired speedup is claimed.
+The requested R890 Mini controller is verified live and waits for actual final
+R888 collection/retirement,with no Mini admission,stage or failure.
+
 ## Unchanged canonical protocol
 
 Original Qwen3.8-Flash-Next Q2,shared reactive core,corpus-walk-v2,C1 AR,
@@ -63,8 +73,9 @@ Owner-waived leases=[]/ports=[]remain;no lock acquisition or future grant.
 - [x] Qualified normal inputs,exact frontend object pins/38original GPU images.
 - [x] Actual R887 AR/MTP route and complete loaded-image proof.
 - [x] CPU method/canonical replay,fresh live gates and actual R888 admission.
-- [ ] Two complete process warmups.
+- [x] Two complete process warmups,each model and independent case review0.
 - [ ] Four complete unprofiled ABBA walks and all512measured frontiers.
+  Control-a is complete128/128;three measured walks remain at01:53:12UTC.
 - [ ] Complete independent review,collection/hash,strong closure and external
  release verification;publish every context and both order pairs.
 - [ ] Assess normal-delivery promotion only from the complete result.
