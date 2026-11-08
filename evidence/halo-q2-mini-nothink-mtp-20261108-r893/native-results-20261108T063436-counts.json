@@ -1,0 +1,55 @@
+{
+  "schema": "lie.original-mini-observation-counts.v1",
+  "original_private_observation_sha256": "bdb02fefa471a6d399c72a403db9816bf0dc9c2fc37dc1db5dd4cce1ef6d7f09",
+  "observed_at": "2026-11-08T06:34:36.782345+00:00",
+  "label": "halo-q2-mini-nothink-mtp-20261108-r893",
+  "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+  "state": "ADMITTED",
+  "session_state": "RUNNER-03",
+  "tasks": [
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1560.700709,
+      "phase_rates": {
+        "prefill": 892.3679355269193,
+        "decode": 44.34499568451747
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 5084,
+        "mtp_accepted_tokens": 3976
+      },
+      "reasoning_tokens": 0
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 268.519238,
+      "phase_rates": {
+        "prefill": 798.6287328491736,
+        "decode": 46.640149734303506
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2054,
+        "mtp_accepted_tokens": 1658
+      },
+      "reasoning_tokens": 0
+    }
+  ],
+  "active_command_names": [
+    "runner-03"
+  ],
+  "completed": 2,
+  "reward_one": 2,
+  "complete_window_review_pending": true,
+  "raw_text_exported": false,
+  "raw_token_ID_values_exported": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

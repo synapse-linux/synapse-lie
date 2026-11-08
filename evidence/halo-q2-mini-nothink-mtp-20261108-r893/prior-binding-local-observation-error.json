@@ -1,0 +1,1 @@
+{"actual_exit_code": 1, "error_type": "JSONDecodeError", "scope": "Local publication read met an unfinished automatic observation file; no model/task failure", "remote_restart": false, "new_GPU_work": false}

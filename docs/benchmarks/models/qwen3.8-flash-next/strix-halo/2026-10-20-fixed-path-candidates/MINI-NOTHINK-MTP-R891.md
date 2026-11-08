@@ -38,6 +38,57 @@ repeated context recovery. Native log markers show full-summary failures and
 short-summary successes, without a new saved main-agent step. Earlier snapshots
 below remain dated evidence;none is a task verdict or primary-loop diagnosis.
 
+## Native results observed at06:34UTC, 2026-11-08
+
+R893 has2/18completed original tasks, both reward1/no exception. The original
+R891 timeout remains separate: combined distinct coverage3/19,2PASS/1timeout,
+not a completed Mini score. `nginx-request-logging` is active at this dated
+observation. Final collection/window review remain pending.
+
+| Original task | Previous complete R871 | Current R891/R893 |
+|---|---|---|
+| break-filter-js-from-html | FAIL, verifier reward0/no exception,341.300739s | R891 FAIL, native AgentTimeoutError,10872.239108s |
+| fix-ocaml-gc | FAIL, native AgentTimeoutError,11138.106520s | R893 PASS/reward1/no exception,1560.700709s |
+| pypi-server | Outside this two-task historical audit | R893 PASS/reward1/no exception,268.519238s (dated live receipt observation) |
+
+The first current PASS is independently checked against its native finished
+trial JSON/hash, exact identity, original CLI exit0, before/after telemetry,
+monotonic phase deltas and strict C1 outcome policy. Both phase failure counts
+are0; actual MTP drafts5084/accepted3976 and reasoning tokens0. Task wall
+1560.700709s differs from whole original CLI wall1566.264275s. Observed task
+core rates PP892.368/TG44.345t/s summarize this variable agent workload; they
+are **not** fixed PP2048/corpus-walk measurements or an isolated speedup claim.
+
+## Matched-input and historical-error comparison
+
+Server flags, automatic/live KV settings, original admission requests, model
+metadata, Mini source manifest and Harbor source hashes match R871/R891/R893.
+Saved server binaries differ. All551retained `src`/`include` files from R866
+are checked against original build inventories and R886 source/build pins:
+550are byte-identical;only `include/lie/qwen_matrix.h` changes, adding Q8 route
+declarations. This does not cover all C++/device code or prove all compiled
+algorithms identical.
+
+The HTTP context-error fix is concretely retained: the current R886 server
+link uses the **same pinned R866 `response.c.o`**,16000bytes,
+SHA256`51efc3226652cd2d1bd814880f41b2f0e483f19d09adb55fe64ac0fcdff179a6`.
+The physical old artifact, original inventory, new installed-input pin and
+actual server link argv match. These failures must not be attributed to
+removal of that object without contradictory evidence. Physical KV/sampling/
+numerical correctness and the primary repetition cause remain unproven.
+
+Actual old native receipt/trajectory replay finds13agent turns/12distinct
+action lists in the first-task verifier failure. The old `fix-ocaml-gc` timeout
+has1193agent turns,23distinct action lists,longest identical-action run894,
+and895turns with zero **accounted** tokens. Zero usage metadata alone does not
+prove895empty model completions. Those errors existed in the reference;
+conversely,the current first task's longer timeout is a real difference.
+Different free-generated actions are not an isolated kernel-timing comparison.
+
+Count/hash-only evidence under R893: `prior-mini-comparison-verified.json`,
+`completed-task-1-audit.json` and `prior-and-first-task-binding.json`.
+No model payload, active harness, sampling, server or kernel changes here.
+
 ## Remaining18 continuation R893, admitted
 
 Run `halo-q2-mini-nothink-mtp-20261108-r893` is admitted at

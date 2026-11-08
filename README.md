@@ -1,3 +1,8 @@
+[Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
+`fix-ocaml-gc` and `pypi-server` PASS in26m01s/4m29s;nginx active at06:34UTC.
+Combined distinct coverage3/19 includes the original first-task timeout.
+Final window review/collection are pending;this is not a complete Mini score.
+
 [Requested no-thinking/MTP Mini R891](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 retired1/19 after the native first-task timeout; original failures retained,
 308hashes/external retirement pass. R893 is admitted for only the18unattempted original

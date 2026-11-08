@@ -1,0 +1,443 @@
+{
+  "passed": true,
+  "scope": "Read-only retained inputs/source/link custody and historical original task evidence",
+  "equal_configuration_fields": [
+    "server_arguments",
+    "inference_profile",
+    "admission_request",
+    "admission_cache_reuse_steps",
+    "benchmark_source",
+    "benchmark_source_manifest",
+    "harbor_original_sources",
+    "harbor_executable_sha256",
+    "model_assets"
+  ],
+  "old_server_sha256": "42263a12997be5119f20f0972fcb9d518582f19d1d05bdc3c1b3d92c677b26a6",
+  "current_server_sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04",
+  "source_comparison": {
+    "identical_retained_src_include_files": 550,
+    "changed_files": [
+      "include/lie/qwen_matrix.h"
+    ],
+    "all_compared_bytes_bound_to_build_inventories": true,
+    "CPP_device_adapter_code_outside_scope": true,
+    "all_compiled_code_claimed_identical": false
+  },
+  "exact_HTTP_response_fix_object": {
+    "bytes": 16000,
+    "sha256": "51efc3226652cd2d1bd814880f41b2f0e483f19d09adb55fe64ac0fcdff179a6",
+    "old_build_artifact_hash_verified": true,
+    "current_build_installed_input_pin_verified": true,
+    "current_server_link_uses_same_pinned_object": true
+  },
+  "historical_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "task_wall_seconds": 341.300739,
+      "exception_type": null,
+      "phase_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "native_result_sha256": "964a86cdcf91126ae7e4a4929fd331e3fb62df903699e056fb2d5cc511e4708b",
+      "native_trajectory_sha256": "2eb47deaa4ca15d8df476935586cec26eb4b1d995216976db2222d350b8a7def",
+      "native_trajectory_counts": {
+        "schema": "lie.native-mini-trajectory-counts.v1",
+        "native_steps": 14,
+        "sources": {
+          "user": 1,
+          "agent": 13
+        },
+        "agent_steps": 13,
+        "prompt_tokens_accounted": 64750,
+        "completion_tokens_accounted": 3241,
+        "zero_usage_agent_steps": 0,
+        "terminal_empty_wait_calls": 0,
+        "exact_messages": {
+          "total": 13,
+          "distinct": 13,
+          "occurrences_beyond_first": 0,
+          "maximum_count": 1,
+          "longest_consecutive": 1,
+          "most_frequent": [
+            {
+              "sha256": "e572977597041209953f9ec24dadc66cf9a6317bfbc2ede992d642a423b7c1f8",
+              "count": 1
+            },
+            {
+              "sha256": "873fc47e93bad8ce4905ab41e7581562a00b70a0d5fe70271ef95960482b91fa",
+              "count": 1
+            },
+            {
+              "sha256": "86ee141e5cec618f37ba4b9419f29a52b4d7c3b9a3f8815dc70dbd33d123b2f0",
+              "count": 1
+            },
+            {
+              "sha256": "5a5e6697f0e8443db163742de7b156b146a9035bc94f1c9cc3bc4d0c85e6b4f7",
+              "count": 1
+            },
+            {
+              "sha256": "c91a55c389e0e323a23eadbeb54ed2c6945b940c7195dda5af76d5defb74fe3a",
+              "count": 1
+            }
+          ]
+        },
+        "exact_tool_calls": {
+          "total": 28,
+          "distinct": 25,
+          "occurrences_beyond_first": 3,
+          "maximum_count": 3,
+          "longest_consecutive": 2,
+          "most_frequent": [
+            {
+              "sha256": "caa1d70c3b48e7edc3e08cca888aa83f515af4c7f7adc0b5421a8e52b9dcf432",
+              "count": 3
+            },
+            {
+              "sha256": "ec110c3771e60b6bcb08a93238e3c7c715eac0f26249be048e259bb77ddc956e",
+              "count": 2
+            },
+            {
+              "sha256": "68046fc48978a028d8925209328244bb73fd01d4082282a6591d8ad6ddc0b9af",
+              "count": 1
+            },
+            {
+              "sha256": "74fce85975264eb6231b9b3a775cc91d808cda7a5ac4613b2222981e734e15f6",
+              "count": 1
+            },
+            {
+              "sha256": "ca4022b1524e825cf9838c1c577bbc5c381a652ed1e65a8169392a42a706a58c",
+              "count": 1
+            }
+          ]
+        },
+        "exact_turn_action_lists": {
+          "total": 13,
+          "distinct": 12,
+          "occurrences_beyond_first": 1,
+          "maximum_count": 2,
+          "longest_consecutive": 2,
+          "most_frequent": [
+            {
+              "sha256": "16b3bcb5936998fe3f6d0d177e353a5e75568b45348b09c179b0d5f231e7923c",
+              "count": 2
+            },
+            {
+              "sha256": "d478387cda1907022a13bf9375d17d24435b5051c652c184d25bbf46489a0f5b",
+              "count": 1
+            },
+            {
+              "sha256": "1d565abc15080dd415e674571d0efa9f7554ce3341e496152a4a7c97c56c8996",
+              "count": 1
+            },
+            {
+              "sha256": "465be7ed62ec218412ecbc27e099a8b114f4ba821942f9501f8b57427a4bc6fb",
+              "count": 1
+            },
+            {
+              "sha256": "f42a08a03173044691fcaeb83d8d22d57ffcea8be0ebebc6a8d6588eff3c3560",
+              "count": 1
+            }
+          ]
+        },
+        "steps_with_observations": 13,
+        "exact_observation_content_lists": {
+          "total": 13,
+          "distinct": 13,
+          "occurrences_beyond_first": 0,
+          "maximum_count": 1,
+          "longest_consecutive": 1,
+          "most_frequent": [
+            {
+              "sha256": "3718db87a2f23374df81ff1e9108f88ad3493d3a12cd2613c227d118240d6a58",
+              "count": 1
+            },
+            {
+              "sha256": "0509808307364447d171999266a337ae5179951ee097169db60c74fa54ee92aa",
+              "count": 1
+            },
+            {
+              "sha256": "78a2fa20fc9e0ca559336a6e9cb17cdbd7b80e07672aa15dd9c56861652a5854",
+              "count": 1
+            },
+            {
+              "sha256": "1f057b9848c7f7941225135da41e72c60d1e2a387ab744ba97b5183b26cbc3c3",
+              "count": 1
+            },
+            {
+              "sha256": "c644f560a8044039b01f6a5ad17e8fa0350e7ab25b1d2372518a2320ad15fe73",
+              "count": 1
+            }
+          ]
+        },
+        "exact_message_action_observation_roundtrips": {
+          "total": 13,
+          "distinct": 13,
+          "occurrences_beyond_first": 0,
+          "maximum_count": 1,
+          "longest_consecutive": 1,
+          "most_frequent": [
+            {
+              "sha256": "293548389f684c086348f88bb5ce24c8be800ddd0805973d360cea6d433bb2e1",
+              "count": 1
+            },
+            {
+              "sha256": "481d8934b09730eb7fb0d750624ec0c7d8ccfa29a4f3cc56a543683a374416b4",
+              "count": 1
+            },
+            {
+              "sha256": "b0ccf8527350d7833e898863d51caf8111011299faf581e8372c9138c8e93842",
+              "count": 1
+            },
+            {
+              "sha256": "f77d47fbc8804b5d7cd2d8856c6624915029ba67bdab569201b0151e02c50cee",
+              "count": 1
+            },
+            {
+              "sha256": "af284069207c1c7f104688b1003b37aa4a5a08942f9d87ac17fea63db8d57117",
+              "count": 1
+            }
+          ]
+        },
+        "terminal_program_categories": {
+          "cat": 15,
+          "python3": 2,
+          "python": 6,
+          "ls": 1,
+          "OTHER": 2
+        },
+        "observation_text_marker_occurrences": {
+          "assertion_marker": 0,
+          "traceback_marker": 0,
+          "syntax_error_marker": 0,
+          "JSON_error_marker": 0,
+          "missing_file_marker": 2,
+          "connection_refused_marker": 0,
+          "timeout_marker": 0,
+          "tmux_absent_marker": 0
+        },
+        "observation_markers_are_not_distinct_exceptions": true,
+        "first_agent_timestamp": "2026-11-07T18:04:26.255906+00:00",
+        "last_agent_timestamp": "2026-11-07T18:08:39.570014+00:00",
+        "exports_raw_text": false,
+        "task_verdict_inferred": false,
+        "unproductive_loop_proven": false,
+        "GPU_numerics_assessed": false
+      }
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": false,
+      "task_wall_seconds": 11138.10652,
+      "exception_type": "AgentTimeoutError",
+      "phase_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "native_result_sha256": "0e27937ddc719b5041ee4a5df9188b4a224b0da200985f4a1e108c49a0ef22bb",
+      "native_trajectory_sha256": "da1e65462e8f2760138adfdfbb97b51c4d3cf46610636b67ac9a3779cfafddf7",
+      "native_trajectory_counts": {
+        "schema": "lie.native-mini-trajectory-counts.v1",
+        "native_steps": 1194,
+        "sources": {
+          "user": 1,
+          "agent": 1193
+        },
+        "agent_steps": 1193,
+        "prompt_tokens_accounted": 40716625,
+        "completion_tokens_accounted": 38596,
+        "zero_usage_agent_steps": 895,
+        "terminal_empty_wait_calls": 0,
+        "exact_messages": {
+          "total": 1193,
+          "distinct": 25,
+          "occurrences_beyond_first": 1168,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "d95fec6a7d51803a37482bcb48147397fa70d259df50c5d25e25809ac019f9ef",
+              "count": 895
+            },
+            {
+              "sha256": "5c0fe452b65460895cb00733e6f9c64dde0acbb67f802857302e232380f05aee",
+              "count": 275
+            },
+            {
+              "sha256": "52032fa0a17bd1acc837bbf9b1ed13d9aee6ff1215ba9f9f029d9284a87687a5",
+              "count": 1
+            },
+            {
+              "sha256": "39066ed45b9ff214ed31c85fe79df65acc75432f2747c1fd6a6d97bef206b1b8",
+              "count": 1
+            },
+            {
+              "sha256": "d3e05318e53acf06af1dd36eca6142a75568f4c505a53a57db21b502eb84b4e3",
+              "count": 1
+            }
+          ]
+        },
+        "exact_tool_calls": {
+          "total": 315,
+          "distinct": 36,
+          "occurrences_beyond_first": 279,
+          "maximum_count": 278,
+          "longest_consecutive": 276,
+          "most_frequent": [
+            {
+              "sha256": "f2853fb625efc732cabb32db3ef3acd4c207a5408c976fbbfe4df549df2a6cfc",
+              "count": 278
+            },
+            {
+              "sha256": "27a37c4849e2487f873e9ac8c544eee76ab41e6a389c004d7ac9d4cc4517c807",
+              "count": 2
+            },
+            {
+              "sha256": "c859eb1e1aedbd42fc7515f5686d3796e80136f6b2f3bec9e3b3dacb3c2bf155",
+              "count": 2
+            },
+            {
+              "sha256": "052d2013f3b519293504937456fdefb05ce538cfa00a64d0219ad8a656af0012",
+              "count": 1
+            },
+            {
+              "sha256": "738dd3712a7e0cc2faff4b5388fd7fa9ff74c88dd34d909012435c9c3a13d888",
+              "count": 1
+            }
+          ]
+        },
+        "exact_turn_action_lists": {
+          "total": 1193,
+          "distinct": 23,
+          "occurrences_beyond_first": 1170,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "count": 895
+            },
+            {
+              "sha256": "fbc473afb86e3164572237658a09f107e872bab5546322c2c3156bebc0e2ca36",
+              "count": 277
+            },
+            {
+              "sha256": "252a0090aa8600a4981dbf8189a97dae481ac606bfee0f8020adcd15513a12b2",
+              "count": 1
+            },
+            {
+              "sha256": "814f561450148dec4ae0e673dcbefa13bf51ce67e03e8eb0dd49d0cd9a9d5f6d",
+              "count": 1
+            },
+            {
+              "sha256": "010f513872e16f0c2192fe89db0bda78a1e6858aab99d712878ce871017c7601",
+              "count": 1
+            }
+          ]
+        },
+        "steps_with_observations": 1193,
+        "exact_observation_content_lists": {
+          "total": 1193,
+          "distinct": 36,
+          "occurrences_beyond_first": 1157,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "34a7316fac6a3a9b191f8e2805989c8a041e3e253ffa0883ea12ea9eb4a22e2f",
+              "count": 895
+            },
+            {
+              "sha256": "30f5c5079ae5738d58cd2adbedc51fcc33b1e36c6f39fd11e02f6890236c265c",
+              "count": 178
+            },
+            {
+              "sha256": "c3b87db4abd14611d53549c461650d18e4b0f85ec2dc2da5d9457c3f10d9e2d2",
+              "count": 33
+            },
+            {
+              "sha256": "df3f46eb95f0f20aecfc380344de605d5a05c3ed19f86e4bb440cca2a764dd16",
+              "count": 17
+            },
+            {
+              "sha256": "82ddf3b8093071a5f0386f00f5116b5b3c3e96bebe6c545c4896ee9835a39f6d",
+              "count": 12
+            }
+          ]
+        },
+        "exact_message_action_observation_roundtrips": {
+          "total": 1193,
+          "distinct": 38,
+          "occurrences_beyond_first": 1155,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "7b8dd287fee1631f04c3ab1babc7be0c184b8cb512768526b9539be7bb99cb16",
+              "count": 895
+            },
+            {
+              "sha256": "bae4c899d293ccc6f820236403bd02055e49f52146f77755c58cc0a77c01e11d",
+              "count": 177
+            },
+            {
+              "sha256": "e33073b50041e807837f794dfe2122bceb836b7e1174bd821beac32ba9dc03b3",
+              "count": 33
+            },
+            {
+              "sha256": "ebbdf64d91b59f1bc48a87f2b908e6fc623e75c53c5295e544c08ed017c3164e",
+              "count": 17
+            },
+            {
+              "sha256": "d4b7d9c3ec4107b8b9bc696bc06b7d3c603bff38dbe6c0613a8c8b91c4e31160",
+              "count": 12
+            }
+          ]
+        },
+        "terminal_program_categories": {
+          "ls": 5,
+          "cat": 4,
+          "OTHER": 4,
+          "git": 2,
+          "grep": 10,
+          "find": 1,
+          "sed": 289
+        },
+        "observation_text_marker_occurrences": {
+          "assertion_marker": 0,
+          "traceback_marker": 0,
+          "syntax_error_marker": 0,
+          "JSON_error_marker": 0,
+          "missing_file_marker": 1,
+          "connection_refused_marker": 0,
+          "timeout_marker": 0,
+          "tmux_absent_marker": 0
+        },
+        "observation_markers_are_not_distinct_exceptions": true,
+        "first_agent_timestamp": "2026-11-07T18:10:14.768488+00:00",
+        "last_agent_timestamp": "2026-11-07T21:09:59.018912+00:00",
+        "exports_raw_text": false,
+        "task_verdict_inferred": false,
+        "unproductive_loop_proven": false,
+        "GPU_numerics_assessed": false
+      }
+    }
+  ],
+  "current_first_task_timeout_preserved": true,
+  "source_sha256": "db69feb18d2bdc562c790cdff5fc97b5bd53a242627c0b58c150ac19ab3137ff",
+  "auditor_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+  "build_proof_sha256": [
+    "223f33af483d7c4936e656e3cd836ffe9bea1b3e030e39c45e022871b1ca590c",
+    "6558e9006a9b00fcae4e59569c529ea9577c758fe4303e3354e7584ae7fdccac"
+  ],
+  "original_summary_sha256": "70054d9343af883c19d7388f3ec5ecd8a17a25e0c681cb1747318e4f6bd0ca2e",
+  "primary_cause_identified": false,
+  "current_task_verdict_inferred": false,
+  "performance_benchmark": false,
+  "model_payload_opened": false,
+  "GPU_used": false,
+  "remote_access": false,
+  "active_harness_changed": false,
+  "future_grant": false
+}

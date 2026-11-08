@@ -1,3 +1,18 @@
+## 2026-11-08 — Mini advances; prior HTTP fix remains linked
+
+R893 `fix-ocaml-gc` PASS/reward1 in1560.700709s is independently checked against
+native receipt/hash and before/after counters;actual MTP drafts,no phase failure
+or reasoning tokens. Dated observation also records `pypi-server` PASS in
+268.519238s,then `nginx-request-logging` active. Combined original coverage3/19
+retains the first timeout;no complete score or isolated task-wall speedup claim.
+Historical R871 `fix-ocaml-gc` already timed out at11138.106520s with repeated
+actions/zero-accounted-token steps. Old/new flags,harness and model metadata
+match.550retained source/header files are byte-identical and one Q8 header
+differs;the actual current server link retains R866's exact16000-byte HTTP-fix
+object and input pin. Removal of that object is contradicted,not all possible
+engine/cache/numerical causes. Original receipts are unchanged.
+[Native results and bounded comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — R894 closes SSM freezer integration without GPU admission
 
 The new CPU kit wires the exact shared remaining18 reader and policy into the
