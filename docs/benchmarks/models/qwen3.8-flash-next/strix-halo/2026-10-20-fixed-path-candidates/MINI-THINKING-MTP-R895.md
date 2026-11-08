@@ -84,6 +84,18 @@ read was requested,not a claim that regex-log was still active.
 Evidence:`active-periodic-task-audit-20261108T190905592881Z.json`;read0,
 local CPU79.625C<98C. The original suite continues to task9without a restart.
 
+The saved headless interval19:06:37to19:25:05UTC adds eight completed requests,
+35329generated/33290reasoning tokens,25073new executed prefill tokens and
+16384reported reused tokens. Failed/cancelled/output-validation and
+length_in_reasoning increments are zero;one request remains active and output
+is not blocked. The last sampled completion contains11964output/11638reasoning
+tokens,closed reasoning and an answer. This establishes live request progress,
+not a final task verdict or exhaustive response coverage. The nonzero reuse
+also rules out a global absence of cache reuse in this ON scope;it does not
+explain the completed COBOL misses or qualify physical KV correctness.
+Evidence:`headless-partial-1925.json`,with exact plan/keeper/server identity
+and SHA bindings to the private original snapshots. No new request or change.
+
 ## Comparison held fixed
 
 Run identity:`halo-q2-mini-thinking-mtp-20261108-r895`.

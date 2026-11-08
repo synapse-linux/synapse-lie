@@ -1,3 +1,15 @@
+## 2026-11-08 — Active headless progress and nonzero thinking cache reuse
+
+Saved original task9observations19:06:37to19:25:05UTC add eight completed
+requests,35329generated/33290reasoning tokens and16384reported reused tokens.
+No failed/cancelled/output-validation or length-in-reasoning increment occurs;
+one request is active with no output block. The last sampled completion has
+closed reasoning and an answer. This is live progress,not a native task verdict,
+all-response coverage or physical KV proof. Nonzero reuse excludes a global
+disabled-cache explanation for the separate COBOL misses. Evidence:
+headless-partial-1925.json,hash-bound to private snapshots with the same exact
+plan/keeper/server. No model request,source edit or live settings change.
+
 ## 2026-11-08 — Original-F32 device fixture input extraction prepared
 
 The numerical client previously lacked a tool to bind its input files to
