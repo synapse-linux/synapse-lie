@@ -7,10 +7,12 @@
   evidence identifies four uv archive HTTP503 failures before pytest and one
   ELF assertion failure among two tests. Five classifier/six comparison CPU
   methods plus actual retired/native-data replays pass;raw outcomes remain.
-- [ ] Complete actual OFF collection/retirement,then the prepared full19-task
-  thinking-ON/MTP campaign. Publish original paired outcomes and times with
-  infrastructure-confounded/unknown rows explicit. No ON GPU task or measured
-  thinking benefit is claimed by the completed report-method checks.
+- [x] Complete actual OFF collection/retirement and native outcome/time
+  publication:19distinct tasks/10PASS over R891+R893,two scopes;760R893hashes,
+  operational review/external retirement pass. First failed review preserved.
+- [ ] Complete the full19-task thinking-ON/MTP campaign and publish original
+  paired outcomes/times with infrastructure-confounded/unknown rows explicit.
+  Actual admission14:31:17UTC/plan4436fba3,first task active;no ON benefit yet.
 - [x] Retain completed overfull-hbox native HTTP400 invalid_messages failure,
   7877.58098s/512agent steps,with exact receipt/trajectory/phase hashes and no
   failed core dispatch. R89317/18complete,combined18/19;last MTEB task active.

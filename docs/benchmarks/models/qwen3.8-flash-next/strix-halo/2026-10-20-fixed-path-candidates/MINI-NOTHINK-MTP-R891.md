@@ -1,7 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original no-thinking and embedded-MTP Mini R891
 
-Status: retired after **1/19 original tasks**, not a complete Mini result.
+Status: **R891+R893 complete all19distinct original tasks**,10PASS,five
+reward0/no exception,four exceptions. This is two process scopes,not a single
+continuous19-task execution. The first R891 scope retired after1/19tasks.
 The original first task `break-filter-js-from-html` has reward0 and
 `AgentTimeoutError` after10,872.239108s. Its CLI exits0, while the LIE
 qualification session/reviewer exit1. All308collected artifact hashes and
@@ -19,15 +21,73 @@ pass. These are CPU contract checks, not a new model/quality result.
 
 Strong `ce7b6f38f21e22982ef9db363e1c0dae97cd45e014b13ea6bd286507978cd8bd`;
 release `83a1f35f0887b04b8c863c55b99541a4ad8f9532536653fe2ca01156a8585b14`.
-A new R893 scope prepares only the18unattempted tasks, in original order, with
-a fresh process and unchanged saved R886 server, original Mini/Harbor and
-settings. Task1 will not be retried. R893 alone is not a full19-task score.
+R893 completes only the18unattempted tasks,in original order,with a fresh
+process and unchanged saved R886server,original Mini/Harbor and settings.
+Task1 was not retried. R893 alone is not a full19-task score.
 
 Evidence: `evidence/halo-q2-mini-nothink-mtp-20261108-r891/`
 `task-summary.json`, `collection-verification.json` and
 `native-timeout-qualification.json`. No Harbor or numerical patch was applied.
 
-## Native overfull-hbox failure at14:08:51UTC
+## Completed OFF campaign R891+R893
+
+All19distinct original receipts are collected. Native results are10PASS,
+five reward0/no exception and four exceptions. Four reward0s failed verifier
+bootstrap on HTTP503 without testing the solution;ELF's two tests have one
+actual assertion failure. The exceptions are two agent timeouts and two
+HTTP400 invalid_messages responses. These categories retain the original
+rewards and do not establish a single engine/model failure cause.
+
+R893's760artifact hashes,original operational review and external retirement
+pass. Strong SHA256
+`ad4e3e36792585f93b144d4f737de6a5952826f8c70bd06149c7779c7116534d`;
+release SHA256
+`d525c036096b8defc969d588acb6f41e63612c57aa78cd64021b147338bc5dd0`.
+The first R891 failed operational review remains failed. This publication
+does not convert a two-scope campaign into one continuous run or hide the
+timeout cancellation. The owner-waived-five-fds policy remains in both
+receipts;no five-lock acquisition/release is claimed.
+
+The CPU publisher replays exact frozen native/phase readers and verifies both
+retired scopes before creating the immutable combined JSON/CSV. Actual exit0,
+peak local CPU51.5C<98C. The verifier classifier binds original source/native/
+stdout/CTRF hashes and confirms10native PASS/four bootstrap failures/one
+evaluated verifier failure/four agent-service exceptions. No raw task output,
+token IDs,harness edit,retry,model request or new GPU work is included.
+
+| Original task | Native outcome | Task wall (s) | CLI wall (s) |
+|---|---|---:|---:|
+| break-filter-js-from-html | AgentTimeoutError | 10872.239108 | 10877.057595 |
+| fix-ocaml-gc | PASS | 1560.700709 | 1566.264275 |
+| pypi-server | PASS | 268.519238 | 274.124012 |
+| nginx-request-logging | PASS | 186.101387 | 191.068351 |
+| git-leak-recovery | PASS | 147.710022 | 153.041980 |
+| fix-git | PASS | 181.311662 | 187.051315 |
+| cobol-modernization | PASS | 1136.542423 | 1141.778902 |
+| regex-log | BadRequestError | 2164.031225 | 2168.959936 |
+| headless-terminal | PASS | 196.841309 | 202.070545 |
+| mailman | AgentTimeoutError | 10881.064097 | 10886.822502 |
+| sqlite-with-gcov | 0 (bootstrap HTTP503) | 493.249061 | 498.290150 |
+| sparql-university | 0 (bootstrap HTTP503) | 658.251207 | 663.357521 |
+| llm-inference-batching-scheduler | 0 (bootstrap HTTP503) | 899.358979 | 904.318536 |
+| configure-git-webserver | 0 (bootstrap HTTP503) | 477.650323 | 483.193301 |
+| build-cython-ext | PASS | 1333.225834 | 1338.316638 |
+| extract-elf | 0 (verifier test failure) | 462.609639 | 468.099644 |
+| openssl-selfsigned-cert | PASS | 148.649693 | 154.045911 |
+| overfull-hbox | BadRequestError | 7877.580980 | 7882.923014 |
+| mteb-retrieve | PASS | 1156.690126 | 1161.407453 |
+
+[Full native CSV and variable-workload phase rates](MINI-NOTHINK-MTP-R891-R893.csv).
+Task wall and original CLI wall remain separate. PP/TG on agent workloads
+are not canonical fixed PP2048/TG128/corpus-walk throughput comparisons.
+
+Evidence under R893:`combined-native-results.json/.csv`,
+`completed-verifier-evidence.json`,`collection-verification.json`,
+`automatic-result.json`and`combined-native-publication-thermal/`.
+The requested thinking-ON run R895 has now passed fresh admission14:31:17UTC
+under plan4436fba3;no ON task result or improvement is inferred from admission.
+
+## Historical native overfull-hbox failure at14:08:51UTC
 
 R893 has17/18completed tasks:9PASS,five reward0/no exception and three native
 exceptions. The final original task,mteb-retrieve,is active. Combined distinct

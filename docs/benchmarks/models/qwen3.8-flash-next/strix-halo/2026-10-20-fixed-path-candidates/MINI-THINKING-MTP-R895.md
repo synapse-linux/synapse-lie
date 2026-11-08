@@ -1,8 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08:prepared and locally waiting for the complete original
-thinking-OFF campaign R891+R893. **No thinking-ON GPU task is admitted yet.**
+Status,2026-11-08:**thinking ON admitted14:31:17UTC**,first original task
+active. The complete original thinking-OFF campaign R891+R893 is collected
+and retired,19distinct tasks/10PASS. No ON result or benefit is claimed yet.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
@@ -35,6 +36,23 @@ requires nonempty reasoning and answer channels,positive actual reasoning
 counter deltas,positive MTP drafts and actual prefix-cache reuse. Exercised
 original tasks must record positive reasoning;an ON label alone does not pass.
 The default reasoning budget remains unset/0,not an additional per-task limit.
+
+Actual frozen plan SHA256
+`4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b`,
+keeper2526635/start154944691,both masked preflights0. It is bound to R893's
+actual final strong/release,not the earlier draft plan. The owner-waived-five-fds
+policy is explicit;no locks are claimed. The one-shot lifecycle controller
+was neither restarted nor edited. Actual OFF publication verifies760final
+artifacts and preserves the first scope's failed operational review.
+
+An independent14:33:43UTC read of the actual saved admission proof confirms
+nonempty reasoning/answer checks,positive reasoning and MTP drafts,and22062
+cached tokens across the three unscored prefix probes. Proof SHA256
+`4759f02507eb1d95a2c8be130ee8afa05d9d85647f14adc6d8193d069f93ff6f`.
+The read-only inspector verifies the remote frozen plan and boot identity;
+actual exit0,local CPU49.875C<98C. It issues no additional model request.
+Evidence:`actual-thinking-probe-read.json`,its reader and thermal record.
+This proves mode activation/reuse,not an ON task PASS or physical KV correctness.
 
 At14:09UTC OFF distinct coverage is18/19,with the final MTEB task active.
 Overfull-hbox and regex-log each end after512agent steps with HTTP400
@@ -304,8 +322,8 @@ actual thermal record retain exit0/CPU51.875C;no new model/GPU command occurs.
 
 ## Execution and qualification
 
-The one-shot local controller waits for the shared strict1+18 retirement
-reader. It requires all original OFF native receipts,collection hashes,
+The one-shot local controller waited for the shared strict1+18 retirement
+reader. It required all original OFF native receipts,collection hashes,
 classification of each executor outcome,owned process/container retirement,
 strong/release/external checks and the completed original collection driver.
 It preserves the failed R891 operational review and native timeout rather than
@@ -326,12 +344,13 @@ All20unchanged runner function ASTs match the existing keeper;only the static
 scope validator differs. The same actual server/model/harness and all scored
 geometry except thinking are independently compared. CPU peaks77.125C<98C.
 
-An actual premature freezer invocation returns75 before SSH and creates no
-frozen plan. The local wait controller is live with a specific PID/start and
-has not initiated GPU work. The draft SHA256
+The earlier premature freezer invocation returned75 before SSH and created no
+frozen plan. Its preparation/wait record is historical;the same controller
+subsequently passed actual OFF retirement and admitted the ON run above.
+The draft SHA256
 `4150c592d7512836007e6506d2ff1fd427dd4dffffe7d64c378c83a18f2d4326`
-is **not** a frozen/admitted-plan identity. A final plan hash will only exist
-after actual OFF retirement and fresh live checks.
+is **not** the frozen/admitted-plan identity. The actual plan is4436fba3above,
+created after real OFF retirement and fresh live checks.
 
 Evidence:`evidence/halo-q2-mini-thinking-mtp-20261108-r895/`,including
 `preparation.json`,`host-controls.json`,`comparison-preparation-binding.json`,

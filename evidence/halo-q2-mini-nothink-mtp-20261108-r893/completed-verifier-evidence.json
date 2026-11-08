@@ -1,0 +1,606 @@
+{
+  "schema": "lie.completed-original-mini-verifier-evidence.v1",
+  "report_sha256": "0a43583b10f803b69f76c4449786e4c35dd3121e553d98bbc0b9f1a251bed1d8",
+  "reader_source_sha256": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+  "distinct_original_tasks": 19,
+  "counts": {
+    "NATIVE_AGENT_OR_SERVICE_EXCEPTION": 4,
+    "NATIVE_PASS": 10,
+    "VERIFIER_BOOTSTRAP_HTTP_503": 4,
+    "NATIVE_VERIFIER_REPORT": 1
+  },
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r891",
+      "native_receipt_sha256": "a0e61a5a976a0d50caf85e3b308a9ef78e845b66517837e13e737d6b5f4f4e7f",
+      "classification": "NATIVE_AGENT_OR_SERVICE_EXCEPTION",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r891-01-break-filter-js-from-html/break-filter-js-from-html__oSUbGeS/result.json": "a0e61a5a976a0d50caf85e3b308a9ef78e845b66517837e13e737d6b5f4f4e7f",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r891-01-break-filter-js-from-html/break-filter-js-from-html__oSUbGeS/verifier/ctrf.json": "a464c963201a90627088d9f847500f7557ae8ea3fdbda30ae79cee72256124f9",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r891-01-break-filter-js-from-html/break-filter-js-from-html__oSUbGeS/verifier/test-stdout.txt": "549c12a2d5dc9bd5da13631e39ed38413cefe575ca7d2a197c3d440d06c979f5",
+        "q2/benchmark/tasks/break-filter-js-from-html/tests/test.sh": "09386b7e4929216fe490deb7d32c99841c03be2471897181dda2bd11f8922c00"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "c423b1fd1718867da5813560088da87190e4306c52b8b2fd7b530d0608ba0e97",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-02-fix-ocaml-gc/fix-ocaml-gc__f2QJNH9/result.json": "c423b1fd1718867da5813560088da87190e4306c52b8b2fd7b530d0608ba0e97",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-02-fix-ocaml-gc/fix-ocaml-gc__f2QJNH9/verifier/ctrf.json": "5ccf11ad444416b06792ca4d0d49567dea1d3d57325b621a09641351f886353f",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-02-fix-ocaml-gc/fix-ocaml-gc__f2QJNH9/verifier/test-stdout.txt": "e83712ca5e55169019b00b6491f7846c464b00e227bfa610da7f7a06d3b1240e",
+        "q2/benchmark/tasks/fix-ocaml-gc/tests/test.sh": "9a2114729f090f351fb8e8bf055f013f299946108d032e845f5d01e725fa2719"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "pypi-server",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "74ab7293ae7bf561de6d595bbd47549fc9c6220700afe4070278d333eb91a9ff",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-03-pypi-server/pypi-server__GpDKqs9/result.json": "74ab7293ae7bf561de6d595bbd47549fc9c6220700afe4070278d333eb91a9ff",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-03-pypi-server/pypi-server__GpDKqs9/verifier/ctrf.json": "47ac3cfec0fe122f7f54257c94bf9950300f3cb5691aaec7891bb02f828bca41",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-03-pypi-server/pypi-server__GpDKqs9/verifier/test-stdout.txt": "17bfcd7fbe6e1b017a2b7e28cda72812391fa043cf228b8a971d230ca5dfee83",
+        "q2/benchmark/tasks/pypi-server/tests/test.sh": "d2b1220e42bcfdcce87907ac5bbd69ac210a3c94926545ca2439636786e7784e"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "nginx-request-logging",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "93a4d595eb5cd6d2e7f2aaeace011d4c3f05de13e310aa7bd478db6875f52269",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 8,
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-04-nginx-request-logging/nginx-request-logging__dDbKDV7/result.json": "93a4d595eb5cd6d2e7f2aaeace011d4c3f05de13e310aa7bd478db6875f52269",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-04-nginx-request-logging/nginx-request-logging__dDbKDV7/verifier/ctrf.json": "7798cbbe700c99d2e3266831336f1484c5ed73e13055ff10a819ce8ec95b05f7",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-04-nginx-request-logging/nginx-request-logging__dDbKDV7/verifier/test-stdout.txt": "9e1aca72b17133d4930c1d41aa2a3209e6a21d965aab24ae96c7e0354f21b839",
+        "q2/benchmark/tasks/nginx-request-logging/tests/test.sh": "27761195f53cbfe5941fe39b573631f6c926869e64b7c43220377e1e116528e7"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "git-leak-recovery",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "002e6f7ef50c2b7386b0037d5f1ea683a34636764a04520396f455529a88cc80",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-05-git-leak-recovery/git-leak-recovery__aorheoc/result.json": "002e6f7ef50c2b7386b0037d5f1ea683a34636764a04520396f455529a88cc80",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-05-git-leak-recovery/git-leak-recovery__aorheoc/verifier/ctrf.json": "b2ead0a172e1840b27051d32b71e0de0116e3fd07a9b1d185c924ef2ddb84b92",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-05-git-leak-recovery/git-leak-recovery__aorheoc/verifier/test-stdout.txt": "f67e13a9e270772063840c9ca0ea1d91cf710988bbf3644f7e4100b6fb014daa",
+        "q2/benchmark/tasks/git-leak-recovery/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "fix-git",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "94f0ea471c90cfc472ea329e3da03f19b17fc052a9458816628d2e8595154719",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-06-fix-git/fix-git__FXmzX7c/result.json": "94f0ea471c90cfc472ea329e3da03f19b17fc052a9458816628d2e8595154719",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-06-fix-git/fix-git__FXmzX7c/verifier/ctrf.json": "7c102b52c22a62cb2b5b8dc6d864394c01d19ffa51da11929c69e8b64a7e9902",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-06-fix-git/fix-git__FXmzX7c/verifier/test-stdout.txt": "e47da21879fcc5281859c7f7720ccb7cac2c5f1611ba0defa76d0db3e9098e7f",
+        "q2/benchmark/tasks/fix-git/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "cobol-modernization",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "958fae6ac69eb01b62acd7a6af602cf944e920756bd02dc3651958a759c38755",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-07-cobol-modernization/cobol-modernization__jP5w6e9/result.json": "958fae6ac69eb01b62acd7a6af602cf944e920756bd02dc3651958a759c38755",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-07-cobol-modernization/cobol-modernization__jP5w6e9/verifier/ctrf.json": "ca13e3783a2ae3bab02983debd4fd0bd1a45f58e4919f5a54935351097928fd6",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-07-cobol-modernization/cobol-modernization__jP5w6e9/verifier/test-stdout.txt": "0ba8e252e789d21047b99b4c8747cd22e7f07ab4cb0a7c7fd69cd25d1ecc924a",
+        "q2/benchmark/tasks/cobol-modernization/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "regex-log",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+      "classification": "NATIVE_AGENT_OR_SERVICE_EXCEPTION",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": false,
+        "CTRF_present": false,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": null,
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-08-regex-log/regex-log__RQVr9fX/result.json": "56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb",
+        "q2/benchmark/tasks/regex-log/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "headless-terminal",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "4376ef15b41a2900ad2dcfc5d6f66a2aa66905b6d8685ac6c6a3d810618b3733",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": false,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 7,
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-09-headless-terminal/headless-terminal__44ZaqXE/result.json": "4376ef15b41a2900ad2dcfc5d6f66a2aa66905b6d8685ac6c6a3d810618b3733",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-09-headless-terminal/headless-terminal__44ZaqXE/verifier/ctrf.json": "1210e01753fd8d4a550e20d37caf09b0785add8815ed984ea24db6c95bdb325a",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-09-headless-terminal/headless-terminal__44ZaqXE/verifier/test-stdout.txt": "a85376e7986f35a5418500cffb88789e5d7d5467bda46e936b84b9cc4d247a4e",
+        "q2/benchmark/tasks/headless-terminal/tests/test.sh": "bfaa32131cbbef985f9b0bbc3cb231ac51eb90579e6e3db55a2f09b5fa0f46b7"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "mailman",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "8f4133297cb4e2a74e8c21f7e140297f5b72f4595d2fdb6b0f4ea3f1ea755fbb",
+      "classification": "NATIVE_AGENT_OR_SERVICE_EXCEPTION",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": false,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": false,
+        "CTRF_present": false,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": null,
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-10-mailman/mailman__Bx797Un/result.json": "8f4133297cb4e2a74e8c21f7e140297f5b72f4595d2fdb6b0f4ea3f1ea755fbb",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-10-mailman/mailman__Bx797Un/verifier/test-stdout.txt": "7ee254faceb2ee6795fe858d7c924aec54a5fe3b3f309054e4aa5a2df1a55dab",
+        "q2/benchmark/tasks/mailman/tests/test.sh": "82c7dd138ef047c84a63c2c924eef586695dff03bb80a4c6ba0ced96e9bc8cf2"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "af493a03be6e7ed4daf44309a9a82d4647fff3ae0fe3bcbaff220755e80dc196",
+      "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+      "comparison_eligible": false,
+      "infrastructure_failure_observed": true,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": true,
+        "public_archive_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_observed": false,
+        "CTRF_present": false,
+        "verifier_bootstrap_failure_observed": true
+      },
+      "native_CTRF_summary": null,
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-11-sqlite-with-gcov/sqlite-with-gcov__CWTUwsY/result.json": "af493a03be6e7ed4daf44309a9a82d4647fff3ae0fe3bcbaff220755e80dc196",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-11-sqlite-with-gcov/sqlite-with-gcov__CWTUwsY/verifier/test-stdout.txt": "711bed3773dfaee56b55c7e18861f6139d7e1f8359feb119d6ce4ad9771f5867",
+        "q2/benchmark/tasks/sqlite-with-gcov/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "sparql-university",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "aa03c470992256d233ae4f2cda57df344f5f68685094a7ab8bc64682e02f41d3",
+      "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+      "comparison_eligible": false,
+      "infrastructure_failure_observed": true,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": true,
+        "public_archive_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_observed": false,
+        "CTRF_present": false,
+        "verifier_bootstrap_failure_observed": true
+      },
+      "native_CTRF_summary": null,
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-12-sparql-university/sparql-university__YsWqQUa/result.json": "aa03c470992256d233ae4f2cda57df344f5f68685094a7ab8bc64682e02f41d3",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-12-sparql-university/sparql-university__YsWqQUa/verifier/test-stdout.txt": "ab140bb4d5f174e5926d8dd1b034fb82e42ae4d084e428ffcd5d8465cabb17d8",
+        "q2/benchmark/tasks/sparql-university/tests/test.sh": "45902b57bd0f1dd6959216bc9943ab27bb349edc7ff557035a1ecc8732e4cc6b"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "20299f02f952f1f21c9911009675ce6024e2ce71b60eb497fe03cbc3a7700773",
+      "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+      "comparison_eligible": false,
+      "infrastructure_failure_observed": true,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": true,
+        "public_archive_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_observed": false,
+        "CTRF_present": false,
+        "verifier_bootstrap_failure_observed": true
+      },
+      "native_CTRF_summary": null,
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-13-llm-inference-batching-scheduler/llm-inference-batching-scheduler__SzpxH2j/result.json": "20299f02f952f1f21c9911009675ce6024e2ce71b60eb497fe03cbc3a7700773",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-13-llm-inference-batching-scheduler/llm-inference-batching-scheduler__SzpxH2j/verifier/test-stdout.txt": "99bdc6c8a532eb8317727ead4c21d5ca6682b9644d0b11bfc8ab788984f55588",
+        "q2/benchmark/tasks/llm-inference-batching-scheduler/tests/test.sh": "005f980332355e2fe143d4ff4aac11828adf070594bbe7055399c238f06953ca"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "configure-git-webserver",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "c2b11dcd3cba6529c40f1377254306719d84a21c85b7f11eb49072000fc733cd",
+      "classification": "VERIFIER_BOOTSTRAP_HTTP_503",
+      "comparison_eligible": false,
+      "infrastructure_failure_observed": true,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": true,
+        "public_archive_download_failed": true,
+        "installed_uv_environment_missing": true,
+        "uvx_command_not_found": true,
+        "pytest_session_header_observed": false,
+        "CTRF_present": false,
+        "verifier_bootstrap_failure_observed": true
+      },
+      "native_CTRF_summary": null,
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-14-configure-git-webserver/configure-git-webserver__DgovP6i/result.json": "c2b11dcd3cba6529c40f1377254306719d84a21c85b7f11eb49072000fc733cd",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-14-configure-git-webserver/configure-git-webserver__DgovP6i/verifier/test-stdout.txt": "48b0696073f72440edaf058f82dcfe5ec9fcbf1ff45be82ae784927bf01f3c6b",
+        "q2/benchmark/tasks/configure-git-webserver/tests/test.sh": "afafc3ffdaf911f7a93003c0746f217188099c174e5d3eb7dada17133df15895"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "build-cython-ext",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "4d36c4d646139d77ca5d5709c4295c9c6d7fe072c807b7d8ef062070d49fd0c9",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": false,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-15-build-cython-ext/build-cython-ext__4ScieJo/result.json": "4d36c4d646139d77ca5d5709c4295c9c6d7fe072c807b7d8ef062070d49fd0c9",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-15-build-cython-ext/build-cython-ext__4ScieJo/verifier/ctrf.json": "66441edde2cb64dec0df938fe08e5cb2d1ba59574d7ec867e801b285c1e0f8bc",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-15-build-cython-ext/build-cython-ext__4ScieJo/verifier/test-stdout.txt": "c4aef9245656766f79519b069b32e949aabc01eb849b162bf14f3b0ff6d4e20a",
+        "q2/benchmark/tasks/build-cython-ext/tests/test.sh": "0156c9c4085258b696ce424cf1ce96cba44d1263c5d73bdf54083fd80237f915"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "extract-elf",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "2cd4d3900e99568b838a8d2e5d6ab61ea57e63a2c1c902cf20573964410beceb",
+      "classification": "NATIVE_VERIFIER_REPORT",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 2,
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-16-extract-elf/extract-elf__drXVHCU/result.json": "2cd4d3900e99568b838a8d2e5d6ab61ea57e63a2c1c902cf20573964410beceb",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-16-extract-elf/extract-elf__drXVHCU/verifier/ctrf.json": "0d6043626929b0226821a6ec51b602b218a6f5297ecbbd6ca58182ff4f4d5bbf",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-16-extract-elf/extract-elf__drXVHCU/verifier/test-stdout.txt": "b60f120e60d598acbb9532199d225b160a8760e5f7b58a3f03fa9466d781712e",
+        "q2/benchmark/tasks/extract-elf/tests/test.sh": "84ee50194effb4c72b9cbd0306cccaf0f855f3634227cd8359928722a53bbdaf"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "52518edb3336318fbff066c1c6f853ab76fe7a30183d3275b4d913cc8c06efd4",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-17-openssl-selfsigned-cert/openssl-selfsigned-cert__LS7ftWN/result.json": "52518edb3336318fbff066c1c6f853ab76fe7a30183d3275b4d913cc8c06efd4",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-17-openssl-selfsigned-cert/openssl-selfsigned-cert__LS7ftWN/verifier/ctrf.json": "785bb63df2267bd8f713a17cf098b259b843b4b01fa50674cb483247fea4317d",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-17-openssl-selfsigned-cert/openssl-selfsigned-cert__LS7ftWN/verifier/test-stdout.txt": "1afc9528401aaa29177986bfab33a2e9a789fc055f39a6b67ab0440cafaebb17",
+        "q2/benchmark/tasks/openssl-selfsigned-cert/tests/test.sh": "4770437ea96c3cc84684b4f99d55fb148fcac09f9ea1e8ef49de487716e6c334"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "overfull-hbox",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "713685d4c223ced990c94a1c08df5b7565618615666ec5cbc5362b541394be16",
+      "classification": "NATIVE_AGENT_OR_SERVICE_EXCEPTION",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": false,
+        "CTRF_present": false,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": null,
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-18-overfull-hbox/overfull-hbox__wxGFAMW/result.json": "713685d4c223ced990c94a1c08df5b7565618615666ec5cbc5362b541394be16",
+        "q2/benchmark/tasks/overfull-hbox/tests/test.sh": "ab4ef5988c8694f6049eac703b7683a7f846c4714a61b764bd8e66e116abe16f"
+      },
+      "raw_private_text_exported": false
+    },
+    {
+      "task": "mteb-retrieve",
+      "window": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "native_receipt_sha256": "079ca643f677da7198efc1f043f9d584c1b2566c7ce15fe5b230cf3713cf8f9c",
+      "classification": "NATIVE_PASS",
+      "comparison_eligible": true,
+      "infrastructure_failure_observed": false,
+      "bootstrap_observation": {
+        "official_uv_setup": true,
+        "curl_HTTP_503_observed": false,
+        "public_archive_download_failed": false,
+        "installed_uv_environment_missing": false,
+        "uvx_command_not_found": false,
+        "pytest_session_header_observed": true,
+        "CTRF_present": true,
+        "verifier_bootstrap_failure_observed": false
+      },
+      "native_CTRF_summary": {
+        "tests": 2,
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "input_sha256": {
+        "plan.json": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-19-mteb-retrieve/mteb-retrieve__BhjXXtG/result.json": "079ca643f677da7198efc1f043f9d584c1b2566c7ce15fe5b230cf3713cf8f9c",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-19-mteb-retrieve/mteb-retrieve__BhjXXtG/verifier/ctrf.json": "3358890282023b95789b1879f09d8aebe5fe19eb742adb21e974779da101fd17",
+        "q2/benchmark/jobs/lie-q2-mini-mtp-r893-19-mteb-retrieve/mteb-retrieve__BhjXXtG/verifier/test-stdout.txt": "3827dfd9237fd011efedbb12159dec15f95dba0bc1403860e607579e75d8f40d",
+        "q2/benchmark/tasks/mteb-retrieve/tests/test.sh": "404ce42339d0b4df9912282a16f7c875ebc2453d40a9312b671f356208238215"
+      },
+      "raw_private_text_exported": false
+    }
+  ],
+  "original_rewards_unchanged": true,
+  "new_GPU_work": false,
+  "raw_private_text_exported": false,
+  "future_grant": false
+}

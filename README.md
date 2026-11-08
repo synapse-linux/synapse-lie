@@ -1,7 +1,7 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
-Prepared controller waits for verified OFF-suite retirement before fresh
-freeze/stage;no ON GPU task admitted yet,no quality or speed benefit claimed.
+The ON campaign was admitted14:31:17UTC after verified OFF retirement;the
+first original task is active. No ON quality or speed benefit is claimed yet.
 Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.
 An exact-source private F32 preparation control now passes230 normal/sanitized
@@ -10,11 +10,12 @@ The source-derived predictor-inclusive budget adds139.614258MiB resident stack
 requests and preserves the half-capacity maximum;total device peak is unmeasured.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
-at14:09UTC, R893 has17/18 completed:9PASS,five reward0/no-exception results
-and three exceptions;the last task,mteb-retrieve,is active. Four reward0s are verifier bootstrap HTTP503
+R893 is fully collected and retired18/18:10PASS,five reward0/no-exception
+results and three exceptions. Four reward0s are verifier bootstrap HTTP503
 failures before pytest;their solution quality was not assessed. ELF ran two
 tests,one passed and one failed. Native rewards stay unchanged. Combined
-distinct coverage is18/19:9PASS,five reward0s/four exceptions,one unresolved.
+distinct coverage is19/19 across R891/R893:10PASS,five reward0s/four exceptions.
+The first scope's failed operational review stays failed;task1 was not retried.
 Overfull-hbox ends after7877.58098s with HTTP400 invalid_messages and512agent
 steps,as regex-log did earlier. The1024-message source limit is a concrete
 capacity concern;the rejected wire array and primary recurrence cause remain
@@ -24,7 +25,9 @@ from evaluated outcomes;it cannot credit a later download recovery to thinking.
 Mailman's terminal
 context recovery logs32,556estimated free tokens,so the original client's
 4,000-token unwind never removes messages;earlier command recurrence is separate.
-Final window review/collection are pending;this is not a complete Mini score.
+All760continuation artifact hashes,operational review and external retirement
+pass. This is complete distinct-task coverage over two scopes,not one continuous
+19-task execution. Native per-task outcomes and wall times are published.
 
 [Requested no-thinking/MTP Mini R891](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 retired1/19 after the native first-task timeout; original failures retained,

@@ -1,3 +1,28 @@
+## 2026-11-08 — OFF complete and retired; thinking ON actually admitted
+
+Original R893 finishes its18unattempted tasks,10PASS/five reward0s/three
+exceptions;MTEB passes in1156.690126s. Combined distinct R891/R893 coverage
+is19/19:10PASS,five reward0s,four exceptions. The first native timeout and
+failed operational review are preserved,no task was retried. All760R893
+artifact hashes,operational review,collection and independent external
+retirement pass. Strongad4e3e36/released525c036;the owner's waived five-FD
+policy remains explicit,no lock acquisition/release is claimed.
+
+Actual completed-data publication exits0,CPU51.5C<98C. Original native task
+and CLI walls,variable-workload PP/TG,source/native hashes and four-bootstrap/
+one-assertion distinctions are retained. Four infra-confounded rows are not
+credited as thinking gains and rewards remain unchanged.
+
+The existing one-shot thinking controller then freezes plan4436fba3 and
+passes fresh live admission14:31:17UTC,keeper2526635/start154944691. Both
+masked preflights exit0;the first original task is active. Same R886server,
+model/MTP,19original tasks,budgets and harness,only scored thinking OFF/ON
+changes. No new build,precision/default change or ON quality claim.
+Independent14:33UTC actual-proof read also verifies reasoning/MTP activation
+and22062cached tokens over three unscored prefix probes;exit0,CPU49.875C.
+This is activation evidence,not a task outcome or physical KV proof.
+[Complete OFF outcomes and times](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#completed-off-campaign-r891r893).
+
 ## 2026-11-08 — Second native invalid-messages failure; last OFF task active
 
 Original overfull-hbox ends14:08:51UTC with BadRequestError/HTTP400
