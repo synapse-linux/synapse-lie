@@ -1,3 +1,30 @@
+## 2026-11-08 — R890 requested original Mini prepared; waits for active R888
+
+Owner requests a new Terminal Bench Mini with thinking OFF and embedded MTP ON.
+Prepared `halo-q2-mini-nothink-mtp-20261108-r890`: original Core-19/Harbor0.20.0/
+Terminus-2, C1, one attempt per task, original order/sampling/verifiers/timeouts.
+Saved normal R886 server SHA
+`b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04`
+binds to the actual38-CTest/three-client build and complete7662-file inventory.
+Context262144/Yarn2/chunk2048/output16384,auto RAM KV/live cache,`--thinking off
+--mtp`. Admission checks actual drafts and disabled thinking before tasks.
+
+All original session/reviewer/collector helpers are exact to completed R871.
+Twenty runner functions remain exact;only its owned job prefix changes.
+Actual CPU controls pass10scope refusals,6task-loop cases and10review refusals;
+local peak76.875C<98C. The actual early freeze returns75 before SSH,stage or
+admission because R888 is still active. No CPU check is model/task evidence.
+
+One local controller855255/start32573692 waits for R888's original collector
+and verified terminal receipts. It will freeze fresh against that exact release,
+repeat boot/registry/KFD/model/thermal/original-source checks,launch once,monitor,
+collect and retain native task verdicts/timings. It has no retry path and grants
+no future window. CPU100C and owner-waived leases=[]/ports=[]remain explicit;
+no five-lock acquisition is claimed. No R890 stage or GPU task has started at
+this snapshot. Existing R888 and historical R871 remain unchanged. Evidence:
+`evidence/halo-q2-mini-nothink-mtp-20261108-r890/automatic-start.json`,
+`host-controls.json`,`early-freeze-exit.json` and `preparation.json`.
+
 ## 2026-11-06 — R830 actual indexer HIP/7CTest pass;R832 offline static gate complete
 
 Two private HIP objects and7actual focused CTests pass. R830 final audit exits1

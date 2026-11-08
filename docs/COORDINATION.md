@@ -1,3 +1,22 @@
+## 2026-11-08 — R890 original Mini requested; no overlapping GPU admission
+
+`halo-q2-mini-nothink-mtp-20261108-r890` is prepared, not frozen/admitted.
+One local controller waits for the active exact R888 campaign's actual complete
+collection, strong closure, release and external verification. It then binds
+that release and repeats fresh live checks before stage. No GPU reservation,
+new ownership, peer ACK or five-lock acquisition is inferred from this wait.
+
+One original Core-19 Mini,19tasks/C1/one attempt,unchanged Harbor/Terminus-2,
+sampling/verifiers/timeouts. Saved qualified R886 server with `--thinking off
+--mtp`,context262144/Yarn2/chunk2048/output16384,auto RAM KV/live cache. Actual
+MTP drafts and disabled thinking must pass before task1. CPU100C,218700s whole
+bound; original owned container/process retirement, independent review,
+strong/release/external verification and local collection remain automatic.
+Standing owner-waived leases=[]/ports=[]remain. No remote build,install,tuning,
+model payload hash/conversion,foreign cleanup,automatic retry or future grant.
+Actual early freeze75 proves no SSH/stage while R888 remains active. Controller
+855255/start32573692 and exact source pins are in R890/automatic-start.json.
+
 ## 2026-11-08 — R888 canonical normal-build PP2048/TG128 through256K frozen
 
 Plan`a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d`,

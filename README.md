@@ -83,6 +83,13 @@ versus R886 normal candidate,same five frontend object pins and unchanged
 canonical timing/cache/input. Net normal-build comparison,not isolated-leaf
 attribution. Warmup is active;no measured result or promotion claimed yet.
 
+The next owner-requested original Terminal Bench Mini is prepared as R890,
+with `--thinking off --mtp`, C1, all19 Core-19 tasks and one attempt per task.
+Its one-shot local controller waits for R888's actual verified collection and
+retirement before fresh admission checks. It uses the saved qualified R886
+server, context256K/Yarn2/chunk2048, automatic RAM KV and live cache. Original
+Harbor/tasks remain unchanged; no Mini task has started at this snapshot.
+
 [Fixed-weight pricing R877](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-WEIGHT-BYTE-PRICING-R877.md):
 all327 Q8 and194 HC matrices bind to six reached names/ten roles and67.7509%
 of retained AR kernel time. Sixteen refusals and independent exact sums pass;
