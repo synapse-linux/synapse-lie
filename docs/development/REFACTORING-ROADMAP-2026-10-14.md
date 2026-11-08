@@ -22,6 +22,14 @@
   preserve bounded storage,tool ordering,validation and ownership;do not
   enlarge fixed/stack arrays blindly or patch the original harness. Keep the
   running OFF/ON comparison's saved server unchanged.
+- [x] Prepare the existing original-F32 control's concrete C17 numerical client:
+  real object compilation,105independent oracle cases and actual file helpers
+  pass normal/ASan/UBSan;all21API imports exist in four retained archives.
+  No new kernel,selected path,client link or device result. Initial ABI-reader
+  count failure is preserved and corrected with an exact symbol set.
+- [ ] Close that control's actual post-thinking build,input/image,numerical/
+  graph/resource/model-quality/performance gates. Two CTest entries are wired,
+  but no CTest is claimed from local direct compilation. Keep ON/OFF frozen.
 
 [Original verifier evidence and remaining comparison](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#verifier-infrastructure-is-separate-from-mode-comparison).
 

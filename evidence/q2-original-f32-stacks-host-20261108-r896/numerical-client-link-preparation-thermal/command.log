@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/prepare-numerical-client-link.py", line 27, in <module>
+    assert len(required)==22
+           ^^^^^^^^^^^^^^^^^
+AssertionError

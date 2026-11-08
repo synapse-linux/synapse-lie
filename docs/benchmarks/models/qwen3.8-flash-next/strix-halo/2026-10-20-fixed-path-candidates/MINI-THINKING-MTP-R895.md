@@ -103,6 +103,85 @@ The verifier's original logs and task sources remain private and unchanged.
 The earlier coarse newline-spanning `503 failed` match is not a test count.
 Host HEAD200 later does not qualify the task-container GET/install path.
 
+## Original-F32 numerical client prepared in C17
+
+`tools/qualification/qwen_f32_stack_gpu.c`uses the actual shared C17 resource,
+transfer,graph,matrix and typed SmallGemm boundaries. It compiles without HIP
+SDK headers and imports21project ABI symbols present in four hash-verified
+retained R886 archives. Twelve public contract headers match the retained
+build. This is a standalone qualification client,not a model executor or a new
+selected kernel;normal model/server/controller inputs stay unchanged.
+
+The admitted future runner must supply an exact-sized,finite original-F32
+router513x2560or alpha/beta96x2560stack. Its allowed row counts cover scalar,
+small/speculative,tail and full2048-row prefill cases. Dense uses the existing
+shared policy;batch rows>8retain the actual DenseBatch non-Q8 SmallGemm rule.
+No new precision conversion is inserted. GPU resources and borrowed buffers
+retire after graphs,then queue,transfers,matrix and resource roots;failure never
+becomes permission to free possibly live consumers.
+
+Implemented numerical checks compare every output against an independent
+FP64 reference from original F32 values. Two exact basis epochs require the
+original coefficient,including tiny nonzero values,and jointly cover every
+Kcolumn at2048rows. The middle epoch uses dense asymmetric small-batch input
+or two sparse terms at full prefill,keeping the CPU fixture bounded. It retains
+complete actual/reference arrays privately,checks both output canaries and
+requires eager warmup,capture,then changed-input replay with only two body
+invocations. These are implemented future GPU gates,not executed GPU evidence.
+Device denormal behavior is not waived if the exact basis fails.
+
+The actual independent oracle test passes105row/epoch cases normally and with
+ASan/UBSan,including deliberate final-output corruption,NaN,changed input and
+an F16-underflow substitution that must fail. Separate actual client helper
+tests pass finite/exact-size/type/symlink/short-or-trailing-data refusals,zero
+tail padding and no-overwrite output. Uncalled GPU sections are discarded from
+these CPU helper binaries;nm confirms no GPU API references,with no fake HIP
+functions. Fast-math compilation intentionally exits1with the exact oracle
+refusal diagnostic. The real standalone GPU client compiles to a C17 object;
+it is **not linked or executed**. Two CTest targets are added,but CMake/CTest
+are unavailable locally;direct C17 executions are not called a CTest pass.
+
+The existing matched link recipe is adapted by replacing only the three bench
+entry objects/output/dependency/map coordinates and using the retained original
+numerical archive. The fixture itself does not exercise the private loader.
+Fresh actual link/dependency/image proof,original stack input binding,device
+arrays/graphs,total resource fit,actual model-owner/AR/MTP fallback binding,
+quality and fixed-input PP2048/TG128 remain required after the thinking run.
+No GPU scope is created by preparation. The initial ABI-reader exit1expected
+22imports;the corrected explicit set has21and all are resolved. Both reader
+versions and exit codes remain,not a product ABI failure.
+
+Evidence under R896:`numerical-client-host-controls.json`,
+`numerical-client-file-host-controls.json`,`numerical-client-link-preparation.json`,
+the actual command logs and normal/sanitized thermal records. Local peaks
+78.125C/55.375C/51C<98C;objects/binaries remain private. No model payload or
+device operation was used for these host checks.
+
+## First active thinking task: dated recurrence observations
+
+The unchanged read-only OFF observer is reused with only the frozen ON plan
+identity;both source versions and the exact configuration binding are retained.
+At14:40:31UTC it sees one saved agent step,20359task reasoning tokens and
+zero failed/cancelled core jobs. At15:06:18UTC it sees5saved agent steps,
+three distinct full message/action/feedback fingerprints and three identical
+consecutive roundtrips. The bounded periodic detector identifies a period1
+segment with three complete cycles. All saved agent steps have positive usage.
+
+The later task deltas have8completed requests,83489reasoning tokens,three
+empty-open completions,five reasoning-loop episodes over three detected jobs,
+zero stopped jobs and zero failed/cancelled/output-validation errors. A nearby
+ordinary snapshot independently reports three length-in-reasoning and three
+reasoning-only stops;these are counters,not three task outcomes. No JSON-error,
+traceback or timeout marker appears in the saved observation-text census.
+The first original task remains active. Mode activation has therefore not
+eliminated the observed repetition,but its final result and full comparison
+are still pending. No primary kernel/MTP/KV/precision cause is established.
+
+Evidence under R895:`active-periodic-task-audit-*.json`,
+`active-observer-source-binding.json`and both actual trajectory-read thermal
+records. Reads exit0,CPU50.875C/49.75C<98C;no extra model request,task retry,
+budget/harness/server/controller change or new GPU scope.
+
 ## Separate precision boundary after the owner's Spark update
 
 The owner's report that quality-penalizing Spark optimizations were removed

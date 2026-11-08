@@ -1,0 +1,164 @@
+{
+  "schema": "lie.original-F32-numerical-client-host-controls.v1",
+  "passed": true,
+  "source_sha256": {
+    "tests/test_qwen_f32_stack_oracle.c": "9a5688ecd2cb3084fdc065b04c70e16155723457d541a5a0f061202a60f1c4e2",
+    "tools/qualification/qwen_f32_stack_gpu.c": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff",
+    "tools/qualification/qwen_f32_stack_oracle.h": "324db5ae60a22f709ac17b07f1bddf7b27c627ae9f7c1be3bbd1c65dfde2f08c",
+    "CMakeLists.txt": "cbac4324474265c68bbff186bff2839124744726c3e942134b7e40c240a0e15c",
+    "include/lie/hip_gpu_graphs.h": "57753e0042a8c91c49da8e61d3d7a02c132f4d3de5de2c48bd2f1d389ec1b72e",
+    "include/lie/hip_gpu_resources.h": "6e4417e275d08a5dc23d4ebd63b51c7872d7da82419e4ae12ac957aa1f7dc91b",
+    "include/lie/hip_gpu_transfers.h": "ead34b6007b7df529c3d653142db78785825b39058c036d93332bb04dfc0e39b",
+    "include/lie/hip_qwen_matrix.h": "213e0fd3e91c2ef175333dfe57a814fa1418e0699ca8a68fee59760a15c88515",
+    "include/lie/hip_qwen_small.h": "c3e9558c5fdb6af2f1e1a2f3554cf876a8860d779013893c6b5a8b373ea1f7d6",
+    "include/lie/qwen_blas.h": "d4acf17011f3bae6d06416010f2253f8df18dbd7d4889d4b00d2573e198a4fc0",
+    "include/lie/qwen_matrix.h": "77deca88fcaf837779fa6b3094dff2bce83005ed9a2006f1f2ef696ba6d410bb",
+    "include/lie/gpu_resources.h": "fc62bfe0c1b4f39ba1e24674db069215a4823c54ff649848b205c2f8f10a5752",
+    "include/lie/gpu_transfers.h": "a90a656885dd1a20e473127c3af82e1a9f16f4daa964e10030ab47bc36d60df2",
+    "include/lie/gpu_graphs.h": "c6d595e119a6e01dcf6670119c9f26110554496466eafc35c3673aad66fb80dc",
+    "include/lie/matrix_runtime.h": "f0f218bc69f930316d62398256692c6cb932b9526525d3333e5158bfd623f0da",
+    "include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7"
+  },
+  "commands": [
+    {
+      "name": "compiler-version",
+      "argv": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "normal-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O2",
+        "tests/test_qwen_f32_stack_oracle.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-controls/oracle-normal"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "normal-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-controls/oracle-normal"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "sanitized-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "tests/test_qwen_f32_stack_oracle.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-controls/oracle-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "sanitized-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-controls/oracle-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "actual-GPU-client-object",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O2",
+        "-c",
+        "tools/qualification/qwen_f32_stack_gpu.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-controls/actual-GPU-client.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "fast-math-refused",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-ffast-math",
+        "-c",
+        "tests/test_qwen_f32_stack_oracle.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-controls/must-not-exist.o"
+      ],
+      "actual_exit_code": 1,
+      "expected_exit_code": 1
+    }
+  ],
+  "actual_GPU_client_object_sha256": "9abd42c376f58c9c37211fa84e6b5d6bb2fc2e45421750e04826b4ecc90be937",
+  "actual_GPU_client_compiled": true,
+  "actual_GPU_client_linked": false,
+  "normal_and_sanitized_CPU_oracle_executed": true,
+  "controls": [
+    "independent asymmetric direct dots",
+    "all105row/epoch positive cases",
+    "corrupt final output",
+    "NaN output",
+    "changed input",
+    "F16-underflow substitution",
+    "nonfinite original weight",
+    "all2560basis columns covered",
+    "fast-math refusal"
+  ],
+  "cmake_executable": null,
+  "ctest_executable": null,
+  "CTest_executed": false,
+  "original_model_payload_read": false,
+  "GPU_used": false,
+  "GPU_numerics_or_graphs_or_images_qualified": false,
+  "model_quality_or_performance_qualified": false,
+  "future_grant": false
+}

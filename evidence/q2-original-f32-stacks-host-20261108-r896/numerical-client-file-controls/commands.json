@@ -1,0 +1,86 @@
+[
+  {
+    "name": "normal-compile",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-O2",
+      "tests/test_qwen_f32_stack_client.c",
+      "-Wl,--gc-sections",
+      "-lm",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-compile",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-fast-math",
+      "-ffp-contract=off",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-Iinclude",
+      "-Itools/qualification",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "tests/test_qwen_f32_stack_client.c",
+      "-Wl,--gc-sections",
+      "-lm",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal-undefined-symbols",
+    "argv": [
+      "nm",
+      "-u",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized-undefined-symbols",
+    "argv": [
+      "nm",
+      "-u",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-sanitized"
+    ],
+    "actual_exit_code": 0
+  }
+]

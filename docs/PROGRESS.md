@@ -1,3 +1,35 @@
+## 2026-11-08 — Original-F32 numerical client compiles; ON recurrence observed
+
+New standalone C17 qualification client composes existing shared GPU resource,
+transfer,graph,matrix and SmallGemm contracts,without SDK headers or a new
+numerical kernel. All-output FP64 reference/strict basis checks,output canaries
+and eager/capture/changed-input replay are implemented;actual GPU execution is
+still open. Basis epochs jointly cover all2560columns at2048rows and must
+reject F16-zero substitution for small original F32 coefficients.
+
+105row/epoch CPU oracle cases and asymmetric corruption/NaN/input/underflow
+controls pass normally and with ASan/UBSan. Actual client file helpers also
+pass normal/sanitized tests:exact finite regular input,tail padding,symlink/
+extent refusals and no-overwrite output. CPU-only helper binaries contain no
+GPU API references and use no fake vendor functions. Two CTest entries are
+wired;CMake/CTest are absent locally,so these are direct C17 executions,not a
+CTest pass. Real GPU client object compilation0,unlinked. All21imported project
+symbols resolve in four hash-verified retained R886 archives;12public headers
+match retained inputs. Initial binding reader1on a wrong expected count22is
+preserved;explicit exact-set correction0. No active comparison input changes.
+Peaks78.125C/55.375C/51C<98C. Fresh post-thinking build/input/image/numerical/
+resource/quality/performance gates remain open.
+
+Read-only thinking-ON inspection15:06UTC finds5saved agent steps/3distinct
+roundtrips,including three consecutive identical full roundtrips. Task deltas:
+83489reasoning tokens,three empty-open completions,five reasoning-loop
+episodes and zero failed/cancelled core jobs. A nearby ordinary snapshot has
+three length-in-reasoning/three reasoning-only stops. The original first task
+is still active,not a final FAIL or a proven primary cause. No budget,harness,
+server or controller change;read-only inspection0,CPU49.75C. The earlier
+14:40snapshot has one saved agent step and is retained separately.
+[Client,executed checks and actual remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#original-f32-numerical-client-prepared-in-c17).
+
 ## 2026-11-08 — OFF complete and retired; thinking ON actually admitted
 
 Original R893 finishes its18unattempted tasks,10PASS/five reward0s/three

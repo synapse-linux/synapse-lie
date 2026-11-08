@@ -1,0 +1,108 @@
+{
+  "schema": "lie.original-F32-client-file-host-controls.v1",
+  "passed": true,
+  "commands": [
+    {
+      "name": "normal-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O2",
+        "tests/test_qwen_f32_stack_client.c",
+        "-Wl,--gc-sections",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "normal-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "sanitized-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "tests/test_qwen_f32_stack_client.c",
+        "-Wl,--gc-sections",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "sanitized-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "normal-undefined-symbols",
+      "argv": [
+        "nm",
+        "-u",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "sanitized-undefined-symbols",
+      "argv": [
+        "nm",
+        "-u",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/numerical-client-file-controls/client-sanitized"
+      ],
+      "actual_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tests/test_qwen_f32_stack_client.c": "97455b8f7c18e03b1821a71af093f3f012d679ad06e9c749e6c82a7b4a6f03d1",
+    "tools/qualification/qwen_f32_stack_gpu.c": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff",
+    "tools/qualification/qwen_f32_stack_oracle.h": "324db5ae60a22f709ac17b07f1bddf7b27c627ae9f7c1be3bbd1c65dfde2f08c",
+    "CMakeLists.txt": "846da915b0d0ec195e498160de1f6b89a84d982743834fb2a1606fb95e91d1ac"
+  },
+  "original_client_helpers_used": true,
+  "no_fake_GPU_functions": true,
+  "no_GPU_API_references_in_host_binaries": true,
+  "normal_and_ASan_UBSan_runs_passed": true,
+  "CTest_executed": false,
+  "cmake_executable": null,
+  "ctest_executable": null,
+  "original_model_payload_read": false,
+  "GPU_used": false,
+  "actual_GPU_client_linked": false,
+  "GPU_numerics_qualified": false,
+  "future_grant": false
+}

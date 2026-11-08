@@ -8,6 +8,10 @@ An exact-source private F32 preparation control now passes230 normal/sanitized
 host checks;actual GPU/model qualification and any default change remain open.
 The source-derived predictor-inclusive budget adds139.614258MiB resident stack
 requests and preserves the half-capacity maximum;total device peak is unmeasured.
+The original-F32 numerical client now compiles as C17 against shared resource,
+transfer,graph and matrix contracts. Its independent CPU oracle and actual
+file helpers pass normal/sanitized checks;actual device linking/numerics remain
+open. This adds no selected kernel,precision change or live-server modification.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 R893 is fully collected and retired18/18:10PASS,five reward0/no-exception

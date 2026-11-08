@@ -1,0 +1,11 @@
+{
+  "actual_command": [
+    "/usr/bin/cc",
+    "--version"
+  ],
+  "actual_exit_code": 0,
+  "version_line": "cc (GCC) 16.2.1 20260810",
+  "original_stdout_sha256": "52fa390d1b33ef5e0b20f39de6624190ade494b52dd543bd8121f350ec88e0e5",
+  "original_stdout_bytes": 227,
+  "original_verbatim_stdout_retained_locally": true
+}
