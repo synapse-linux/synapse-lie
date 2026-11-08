@@ -149,6 +149,29 @@ Evidence:`active-periodic-task-audit-20261108T193846964440Z.json`,
 The bounded read exits0,CPU51.875C<98C. The original task/server/harness/
 budgets continue unchanged;no retry or additional model request is issued.
 
+## Reasoning-frame source check while mailman runs
+
+The retained normal-build strong receipt authenticates both the pristine
+gufo-f783fedb and selected Qwen chat_template.cpp/.hpp/reference Jinja files.
+All three selected/reference file pairs are byte-identical. The actual C17
+renderer also matches the saved R886 C source. In the checked branches,both
+render historical reasoning with open_text="<think>\n"and
+close_text="\n</think>\n\n". Empty echoed reasoning therefore produces the
+same two-newline frame in both implementations. Both source defaults preserve
+historical reasoning;the adapter maps preserve_thinking to the inverse of
+LIE's discard_history flag. The source generation prefixes also agree for ON
+and OFF. A recent C-port divergence in these particular frame/default branches
+is not supported by this review.
+
+This is a limited source check,not complete template equivalence,actual
+per-request resolved-option evidence,or a comparison with the original model's
+GGUF template/BPE tokenization. It does not explain cache misses or the observed
+answerless STOP. The existing independent differential-test source covers both
+modes,efforts and discard settings;unchanged tests are not rerun for this source
+review. Evidence:`reasoning-frame-source-review.json`,with the exact normal
+strong/source hashes and generation-policy initializer binding. No model
+payload read,GPU command,renderer/default change or live suite intervention.
+
 ## Comparison held fixed
 
 Run identity:`halo-q2-mini-thinking-mtp-20261108-r895`.

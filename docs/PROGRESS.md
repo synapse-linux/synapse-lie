@@ -1,3 +1,19 @@
+## 2026-11-08 — Reasoning-frame source comparison narrows the regression hypothesis
+
+The retained R886 strong inventory authenticates six pristine/selected Gufo
+Qwen renderer/header/Jinja files;each selected/reference pair matches exactly.
+LIE's C17 renderer matches the actual saved source. The inspected history
+open/close strings,default preservation flag and ON/OFF generation-prefix
+strings agree. Empty echoed reasoning has the same two-newline frame in both;
+this review does not support a recent C-port divergence in those branches.
+
+Scope stays limited:complete template/per-request options/original GGUF/BPE/
+physical cache equivalence and the answerless STOP cause are unproved. The
+existing differential-test source covers mode/effort/discard combinations;
+no unchanged test is rerun or newly claimed PASS. Source/hash-only evidence:
+reasoning-frame-source-review.json. No production/model/harness/runtime change;
+the original thinking suite continues on mailman.
+
 ## 2026-11-08 — Thinking ON ninth task PASS; original mailman active
 
 Headless-terminal completes with native reward1/no exception in3620.057114s
