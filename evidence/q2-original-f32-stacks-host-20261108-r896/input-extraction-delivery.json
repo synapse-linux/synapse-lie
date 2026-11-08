@@ -1,0 +1,32 @@
+{
+  "schema": "lie.original-F32-input-extraction-delivery.v1",
+  "source_sha256": {
+    "tools/qualification/qwen_f32_stack_inputs.py": "13d31c0ce456d3eaab3603614a3640f2c28c5239967204f7c8e049ddf5a67f7a",
+    "tests/test-qwen-f32-stack-inputs.py": "b0dc071a0ae12396f849874782f1eb3b1d5a6a707726ea740b22a92de9324cf2",
+    "tools/glm53-inspect-header.py": "afb988df3c7e8db3b60d7730ac39330dd067ca93bb8563d23b66ce32296b20e1",
+    "CMakeLists.txt": "b3dce8849fcb47c32695fa52be20ded84108fd99a11a2567c617a769f376126a"
+  },
+  "command_evidence_sha256": {
+    "evidence/q2-original-f32-stacks-host-20261108-r896/input-extraction-controls-thermal/plan.json": "484bc4295aa04203b4746feee1d92f4bdc06f85da53cfadc854f4b1088bcfb6a",
+    "evidence/q2-original-f32-stacks-host-20261108-r896/input-extraction-controls-thermal/temperatures.jsonl": "cbdf0fd4556fd58487d9c2228acd8c566bf8d036d360127c54da463313772d4f",
+    "evidence/q2-original-f32-stacks-host-20261108-r896/input-extraction-controls-thermal/command.log": "32c26a0899e654680088d0d47afcc687c0bd9f4bce628f2d68c1bac9224b04ec",
+    "evidence/q2-original-f32-stacks-host-20261108-r896/input-extraction-controls-thermal/result.json": "5d29c8e9e547e9cb1c23fafc31ee5efdcd19054b14a54ccb4a90ebdd4cd3efd8"
+  },
+  "actual_test_exit_code": 0,
+  "direct_CPU_test_methods": 8,
+  "CTest_registered": true,
+  "CTest_executed": false,
+  "CTest_unavailable": true,
+  "synthetic_GGUF_and_payload_only": true,
+  "original_model_payload_read": false,
+  "extraction_payload_bound_bytes": 6236160,
+  "catalog_bound_bytes": 33554432,
+  "exact_F32_byte_copy_not_value_conversion": true,
+  "actual_original_inputs_extracted": false,
+  "actual_device_client_linked": false,
+  "GPU_used": false,
+  "private_model_loader_exercised": false,
+  "model_quality_or_performance_qualified": false,
+  "live_Mini_or_server_modified": false,
+  "future_grant": false
+}

@@ -529,6 +529,35 @@ historical preparation. A future fresh build must use the current source and
 recheck all actual dependencies. CPU peaks52.25C/74.75C<98C;no extra GPU/model
 work or live Mini/harness/controller change.
 
+### Bounded original-stack input preparation
+
+The numerical fixture requires exact original-F32 input files;it is not
+qualified using arbitrary synthetic weights. The new helper
+`tools/qualification/qwen_f32_stack_inputs.py`reuses the existing
+`tools/glm53-inspect-header.py`catalog reader,pinned by the future input plan.
+It selects only layer0 router/shared-gate and alpha/beta matrices,checks the
+original identity/catalog/geometry/offsets/payload hashes,and copies raw finite
+F32 bytes in the same part order as the loader. Payload traversal is bounded
+to6,236,160bytes plus the existing32MiB maximum catalog;there is no whole-model
+hash,floating conversion or model mutation. The input opens read-only with
+O_NOATIME/O_NOFOLLOW. Destination files must be new;changed identity,truncated
+or nonfinite payload,hash mismatch and overlapping selected extents refuse.
+Partial failure evidence is retained without a successful inputs.json record.
+
+Eight direct CPU unittest methods pass using only synthetic GGUF files with
+the actual bounded catalog parser,including reverse catalog/loader ordering,
+exact non-half-exact/negative-zero/subnormal/large-finite bytes,metadata,
+symlink/no-overwrite and changed-original detection. Actual command exits0,
+CPU59.375C<98C. A CTest entry is registered but not run because CMake/CTest are
+not installed locally. This does not qualify a GPU,real model,quality or speed.
+
+R896 evidence:`input-extraction-delivery.json`and
+`input-extraction-controls-thermal/`. No original tensor is extracted now:
+the actual original input copy,device client link,all-output/graph checks and
+model/AR/MTP binding still await a separately admitted post-Mini window.
+The two classes of representative layer0 inputs do not qualify all85stacks,
+predictor values or the full model. No new admission,reservation or future grant.
+
 ## First active thinking task: dated recurrence observations
 
 The unchanged read-only OFF observer is reused with only the frozen ON plan

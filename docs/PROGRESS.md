@@ -1,3 +1,28 @@
+## 2026-11-08 — Original-F32 device fixture input extraction prepared
+
+The numerical client previously lacked a tool to bind its input files to
+original stack tensors. tools/qualification/qwen_f32_stack_inputs.py now
+reuses the existing bounded GGUF catalog reader and copies only the layer0
+router/shared-gate and alpha/beta inputs in actual loader part order:6,236,160
+payload bytes,without floating conversion. It verifies the pinned reader,
+complete original-file identity/catalog,shape/type/offset/extent and each
+tensor hash,then rechecks identity. Originals open read-only/O_NOATIME;
+outputs must be new,and a failed extraction never publishes inputs.json.
+
+Eight direct CPU unittest methods pass,including exact signed-zero/subnormal/
+non-half-exact/large-finite copies,ordering,identity/hash/geometry refusals,
+symlink/no-overwrite/nonfinite/truncated-input and replaced-original detection.
+All test GGUF/payloads are synthetic private temporary files;no original model
+is read and no GPU operation is used. Actual exit0,CPU59.375C<98C.
+A focused CTest entry is registered,but local CMake/CTest are unavailable;
+this is not a CTest pass. No unchanged numerical test is repeated.
+
+Actual original input extraction,client/device link,numerical arrays/graphs,
+private loader/model binding,resource fit,quality and performance remain open
+after the current Mini suite retires. The live server/harness/default and
+frozen suite are unchanged. R896 evidence:input-extraction-delivery.json and
+input-extraction-controls-thermal/.
+
 ## 2026-11-08 — Thinking ON eight native results; COBOL cache misses investigated
 
 R895 is8/19complete,seven PASS/one reward0;headless-terminal is active.
