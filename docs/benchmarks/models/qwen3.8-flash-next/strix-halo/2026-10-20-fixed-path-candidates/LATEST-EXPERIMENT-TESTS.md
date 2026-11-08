@@ -19,7 +19,7 @@ actual model-delivery result; no minimum gain threshold is introduced.
 | SSM weight-stream,R878–R892 | Source/capsule/reviewer and14CPU kit unit cases;48transport/56Mini-retirement/4canonical refusals,actual R888 replay | Receipt-reader/R891 exact-plan refresh complete. Actual freezer returns75 before SSH while R891 is active. Actual HIP/GPU/timing remain open;no automatic build admission. |
 | Original Mini,R871 | All19tasks,13PASS/five verifier failures/one timeout,797hashes | Closed and retained. The five no-exception failures are native verifier assertions;their primary engine/model cause is not established. |
 | Initial local Mini attempt,R890 | Receipt reader fails1 before SSH/freeze/stage;no model/task started | Preserved,not retried under the same identity. Canonical-walk reader is corrected and actual109-artifact replay passes. |
-| Requested original Mini,R891 | Fresh live gates/two masked preflights0;first task active. Read-only03:21UTC native audit:159agent steps,136identical consecutive action/feedback lists,127identical full roundtrips | Same R886 server,thinking OFF/MTP ON,C1/19original tasks. Recorded core failures/empty replies/token-loop episodes0do not exclude the observed cross-turn repetition. Cause/task verdict remain open;original suite unchanged. |
+| Requested original Mini,R891 | First task active. Read-only03:36UTC audit:214agent steps,191identical consecutive action/feedback lists,182full roundtrips;sequence begins at12,406prompt tokens | Same R886 server,thinking OFF/MTP ON,C1/19original tasks. Prompt accounting grows each turn;latest cached-prefix/new-suffix arithmetic agrees,below256K. KV contents/root cause/task verdict remain unproven. Core error counters0do not exclude cross-turn repetition;original suite unchanged. |
 
 R843's separate machine-readable decision already closes the admission choice:
 `NO_REPRODUCIBLE_MODEL_GAIN_256K_KEEP_WORD_PRIVATE_RETAIN_OPERATOR_POSITIVE`.
@@ -52,6 +52,13 @@ CPU controls and two saved historical trajectory replays pass. Current native
 action/feedback repetition is observed despite zero recorded core errors;
 its engine/model/MTP/cache cause is not established. No task or harness patch,
 retry,early stop or additional GPU window is introduced by this inspection.
+Three additional CPU controls locate its exact observed boundary;prompt usage
+grows12,406to114,991tokens with no equal/decreasing step. The reported115,409
+cached prefix plus122new tokens agrees with the115,531frontier below256K;
+this is bookkeeping evidence,not physical KV correctness. A separate later
+host-build follow-up records the historical adapter recipe's missing explicit
+optimization argument;no compiler-mode speedup,cause,candidate or new scope is
+claimed. Actual SSM device qualification remains the prepared next family.
 
 ## 2026-11-07 — R867 original Mini active;R868matched Q8 link prepared locally
 

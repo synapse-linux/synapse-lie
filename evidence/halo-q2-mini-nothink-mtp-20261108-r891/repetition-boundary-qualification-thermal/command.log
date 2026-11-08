@@ -1,0 +1,1 @@
+{"passed": true, "boundary_controls": 3, "repeat_start_agent_index": 23, "start_prompt_tokens": 12406, "current_prompt_tokens": 114991, "reported_frontier_matches": true, "physical_KV_state_proven": false, "host_adapter_optimization_hypothesis_only": true, "new_GPU_window": false}

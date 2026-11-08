@@ -1,3 +1,15 @@
+## 2026-11-08 — R891 boundary observation remains read-only
+
+The qualified observer is reused with an additional count-only projection.
+At03:36:14UTC keeper/server identities and plan checks pass;the first task is
+active with214native steps and a191-exchange repeated action/feedback sequence
+starting near12Ktokens. Prompt counts grow;reported cached/new-prefix arithmetic
+is coherent below256K,but actual KV correctness/cause are not established.
+Three CPU boundary controls and local binding replay pass. No task,model,GPU
+window,remote build,settings change,restart,reservation or future grant is added.
+The separate host-compiler-mode observation is recorded only for later study.
+R891 remains the sole admitted scope;R892SSM is still unadmitted.
+
 ## 2026-11-08 — R891 read-only native-trajectory observation
 
 Two bounded GPU-masked SSH inspections read only the original first-task native

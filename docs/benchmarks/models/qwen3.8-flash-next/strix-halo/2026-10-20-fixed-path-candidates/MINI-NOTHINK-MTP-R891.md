@@ -5,6 +5,11 @@ Status: active. No task verdict or complete quality result is available in this
 publication. The partial observation below is not the final task duration or
 a canonical throughput benchmark.
 
+Latest bounded observation:2026-11-08T03:36:14UTC. The first task remains
+active with214 native agent steps,191consecutive repeated action/feedback
+lists and182identical complete roundtrips. Earlier snapshots below remain
+dated evidence;none is a task verdict.
+
 ## Frozen execution
 
 - Run: `halo-q2-mini-nothink-mtp-20261108-r891`, admitted
@@ -68,6 +73,68 @@ identical command lists and119 identical consecutive agent messages. The
 second snapshot adds observation-content and complete-roundtrip comparisons.
 Both observations preserve the exact native-file hashes and live identities.
 
+## Repetition boundary and growing history, 03:36:14UTC
+
+The repeated action/feedback sequence starts at zero-based agent index23,
+02:46:52.190605UTC,with12,406accounted prompt tokens. It reaches the saved
+snapshot's final agent step213:191consecutive exchanges spanning2,954.610434s
+between native timestamps. The completely identical message/action/feedback
+sequence starts at index32,02:49:10.116557UTC,and continues182turns. These
+spans describe native step timestamps,not isolated device or model latency.
+
+Within the191-exchange sequence,the accounted prompt grows strictly at every
+transition:12,406to114,991tokens,190increases,no equal or decreasing count.
+The latest recorded answer accounts for418tokens. A subsequently reported
+prefill frontier has115,409cached/context tokens and122new tokens:
+
+```text
+114991 previous prompt + 418 previous answer = 115409 reported cached prefix
+115409 reported context + 122 new tokens = 115531 reported observed tokens
+115531 < 262144 configured context capacity
+```
+
+These counts contradict an explanation based only on a fixed prompt length or
+context overflow at the observed start. They do not prove physical token-ID
+identity,correct recurrent/KV contents or correct use of all earlier messages.
+The trajectory and management telemetry are consecutive live reads,not one
+atomic per-request trace. No cache/MTP/kernel root cause is inferred.
+
+The automatic RAM cache reports a12,189,292,407byte budget at this observation,
+with three retained entries;it is not a fixed4GB setting. Snapshot/cache-policy
+and timing totals remain application observations,not the canonical PP2048
+benchmark. The first repeated sequence already begins around12K,well before
+the current reported115Kfrontier and256Kcapacity.
+
+Three additional asymmetric CPU controls verify the longest-run boundary,
+preceding step,growing usage,changed feedback under unchanged actions,privacy
+and rejection of invalid/empty usage or reversed timestamps. They pass;the
+source/observation binding replay also exits0,CPU peaks51.875/51.625C.
+The qualified original count reader is reused without altering its admission,
+identity,read-size,timeout or no-restart behavior.
+
+`inspect-repetition-boundary.py`,
+`active-repetition-boundary-20261108T033614518349Z.json`,
+`qualify-boundary.py` and `repetition-boundary-qualification.json` retain this
+read-only observation and all source hashes. Shared analysis and controls are
+`tools/qualification/mini_trajectory_boundary.py` and its test file.
+
+## Separate host-build follow-up, not a loop diagnosis
+
+The actual R886 adapter compile command contains no explicit `-O` argument;
+it preserves a historical qualification recipe. The executor's recorded
+command contains`-O2`,and the new Q8 numerical unit uses its qualified`-O3`
+recipe. The public product build driver explicitly requests`Release`.
+The missing explicit adapter setting is a follow-up to inspect,not proof of
+the compiler driver's effective mode or of a measured host bottleneck.
+
+A controlled host-only optimization comparison may be useful after the active
+Mini and already prepared SSM work. It must preserve assertions,feature macros,
+floating-point contract,all numerical objects and the matched benchmark. No
+such candidate is built/admitted here. The same historical host profile was
+retained in R888's comparison;this finding does not identify the PP2K delta or
+explain the repeated agent exchanges. Actual command/receipt hashes are bound
+in `repetition-boundary-qualification.json`.
+
 ## Audit qualification and limits
 
 Five local CPU unit cases cover unequal messages/actions, zero-usage steps,
@@ -102,6 +169,8 @@ the latter.
 - [x] Verify actual thinking-OFF/MTP-ON execution and exact live identities.
 - [x] Inspect the first native trajectory and distinguish action repetition
   from within-response token repetition and empty/zero-usage turns.
+- [x] Locate the observed repetition boundary and check growing prompt/frontier
+  accounting without claiming correct physical KV state.
 - [ ] Collect all19 original task verdicts, wall times, warnings and exceptions.
 - [ ] Investigate the repetition cause using complete native evidence; no
   kernel/MTP/cache cause or unproductive-loop root cause is established yet.

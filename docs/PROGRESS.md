@@ -1,3 +1,23 @@
+## 2026-11-08 — R891 repetition starts around12K; history accounting grows
+
+Read-only03:36:14UTC native observation locates the repeated action/feedback
+sequence at agent index23,02:46:52UTC,prompt12,406tokens. It continues191turns;
+182complete message/action/feedback exchanges are identical. Prompt accounting
+grows strictly every transition to114,991tokens. The reported subsequent cache
+frontier matches114,991prompt+418answer=115,409cached,then122new=115,531tokens,
+below262,144capacity. This narrows fixed-prompt/overflow explanations;physical
+KV/recurrent correctness and the model/MTP/cache cause remain unproved.
+Three additional asymmetric CPU controls and bound replay pass,peaks51.875/
+51.625C. Original Mini/server/harness/settings remain unchanged;no new inference.
+
+Actual R886 receipts also show no explicit optimization flag in the historical
+adapter compile recipe,while executor hasO2 and the new numerical unitO3;the
+public product driver requestsRelease. This is an unmeasured host-only follow-up,
+not a loop/PP-delta diagnosis or a built/admitted candidate. Preserve assertions,
+numerical objects and matched protocol if subsequently tested. The current Mini
+and already prepared SSM qualification retain their order.
+[Exact boundary,counts,limits and receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — R891 native agent roundtrip repetition observed
 
 At03:21:50UTC the original first task is active with159native agent steps.
