@@ -1,6 +1,41 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Latest Qwen kernel experiments: actual tests and open gates
 
+## Current checkpoint, 2026-11-08
+
+This table supersedes the pending/running descriptions in the older dated
+snapshots below. Existing numerical objects,decisions and hash-bound historical
+reports are preserved. A small operator gain is retained separately from its
+actual model-delivery result; no minimum gain threshold is introduced.
+
+| Existing work | Actual completed evidence | Current disposition / remaining work |
+|---|---|---|
+| Indexer word,R838–R843 | Full GPU arrays/graphs/images and complete128-context model ABBA,768samples | Keep private. Sole changed256K PP mean+0.0087468%,pair signs+0.0969962%/-0.0793978%. Native remains;no unchanged rerun planned. R838 operator gain remains retained. |
+| Paired HC-down,R857 | Full numerical/images and12balanced operator pairs | Closed negative:+9.456984%latency,0/12faster. Retain native;no full-model test for the unchanged candidate. |
+| Private ordinary-AR Q8 weight hints,R861/R870 | Operator gates and all128model context cells positive in both orders | Retain the small AR gain for normal delivery. It is not a prefill gain or the result of the later normal-build comparison. |
+| Normal Q8 build,R886 | Actual38/38CTest,three clients,39images and7662hashes | Build qualified. Failed R874 remains failed;build success alone is not a model speedup. |
+| Normal AR/MTP routes,R887 | Actual192AR hint calls,positive MTP drafts with0hint calls,complete loaded-image proof | Runtime gate complete. No throughput claim from these diagnostic profiles. |
+| Normal delivery,R888 | Two complete process warmups and first two measured walks passed at02:10:13UTC | Original remaining ABBA walks and final review/collection/retirement in progress. Complete128-row export is armed;normal promotion remains undecided. |
+| SSM weight-stream,R878–R889 | Source/capsule/reviewer and12CPU kit unit cases;48transport and54Mini-retirement refusals | Actual complete HIP/link/static review,GPU arrays/graphs/images and balanced timing remain open,after the requested Mini. No automatic build admission. |
+| Original Mini,R871 | All19tasks,13PASS/five verifier failures/one timeout,797hashes | Closed and retained. The five no-exception failures are native verifier assertions;their primary engine/model cause is not established. |
+| Requested original Mini,R890 | Original harness/source controls and qualified saved normal R886 server | One-shot local controller waits for actual R888 release/verification;thinking OFF,embedded MTP ON,C1,one attempt/task. No automatic retry or future grant. |
+
+R843's separate machine-readable decision already closes the admission choice:
+`NO_REPRODUCIBLE_MODEL_GAIN_256K_KEEP_WORD_PRIVATE_RETAIN_OPERATOR_POSITIVE`.
+Its old completed report still says decision pending because that immutable
+publication's hash is part of the saved decision. Read the later decision here,
+not that historical sentence as a missing model test. Likewise,the old HC
+report's next-Q8-build note is superseded by actual R861/R870/R886/R887 and the
+running R888 scope. No previously completed test is queued again by this index.
+
+The checked source/decision/table hashes and independent HC timing arithmetic
+are in
+`evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/existing-experiment-gates-audit.json`.
+Immediate device order remains R888 completion,then owner-requested R890 Mini,
+then a separately frozen/live-checked SSM build if still appropriate. Larger
+prefill/ordinary-AR targets and quality checks remain open;this status audit
+introduces no kernel,model request,precision change or GPU ownership.
+
 ## 2026-11-07 — R867 original Mini active;R868matched Q8 link prepared locally
 
 Fresh owner-requested no-thinking/embedded-MTP Mini is admitted with the

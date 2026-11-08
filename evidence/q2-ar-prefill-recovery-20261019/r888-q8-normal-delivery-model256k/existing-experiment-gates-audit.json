@@ -1,0 +1,68 @@
+{
+  "schema": "lie.existing-experiment-gates-audit.v1",
+  "observed_at": "2026-11-08T02:16:17.628272+00:00",
+  "passed": true,
+  "inputs_sha256": {
+    "evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/decision.json": "3f4680a0936bb203e9be3ffd2391e982eee9f0e31577b3c79c228b8204886f01",
+    "evidence/q2-ar-prefill-recovery-20261019/r843-indexer-word-model256k/analysis.json": "8df79de93d7dbf5c1296e2fd6d8ee43fb59ca4f943e4549d3ac114f90ee5a46f",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/INDEXER-WORD-MODEL256K-R843.md": "6920761241d778338de29b6dbe2f1a89ba8e6852cc4af5a5049021f5002672bf",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/window-plan.json": "05e3b724cbffe3988e2cd3cf540da05ab62043d7b00ba39ed54061478bf632c8",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/verification.json": "1733bda203cd00578be69af227a1a01ee934d5b0bc52cf9955f0e338888ff780",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/lie-hc-down-panel-pair-20261107-r857/strong-closure.json": "b20378d2e0a7789b211c0f123a5b1b68245069a036f81c4019a1e40f707aeb8d",
+    "evidence/q2-ar-prefill-recovery-20261019/r857-hc-down-panel-pair-component/lie-hc-down-panel-pair-20261107-r857/independent-review.json": "531c3fbc9797f9b023ca98c7bc3ed439d788637ff215ea6096460b34eec0ecab",
+    "evidence/q2-ar-prefill-recovery-20261019/r870-q8-weight-hint-model256k/decision.json": "98d057f9d841978441eeef3663283d630a35ebde3018a1f6e0188c9828d31232",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/qualification.json": "3efb0356f3f2aa6821ee2941135531f2e499b2ddaad8a378223c1844ebb5d1d8",
+    "evidence/q2-ar-prefill-recovery-20261019/r887-q8-normal-delivery-model-gates/qualification.json": "d29fa07b0fbdde0955222359a91a4fe19a1224c3633bd8b7310bec0ef3c0161c",
+    "evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/qualification.json": "69e578bb39a5f839398e8b8f3ce872218864de1a608b5980de6f4269842627f7"
+  },
+  "indexer": {
+    "state": "NO_REPRODUCIBLE_MODEL_GAIN_256K_KEEP_WORD_PRIVATE_RETAIN_OPERATOR_POSITIVE",
+    "private_operator_gain_retained": true,
+    "model_test_complete": true,
+    "model_context": 262144,
+    "PP_mean_delta_percent": 0.008746806803250351,
+    "PP_pair_delta_percent": [
+      0.09699620414245214,
+      -0.07939779125175628
+    ],
+    "same_candidate_rerun_planned": false,
+    "minimum_gain_threshold": null,
+    "historical_report_pin_preserved": true
+  },
+  "HC_paired": {
+    "state": "NUMERICALLY_QUALIFIED_OPERATOR_NEGATIVE_RETAIN_NATIVE",
+    "measured_pairs": 12,
+    "faster_pairs": 0,
+    "operator_latency_delta_percent": 9.456983841533017,
+    "model_gate_not_warranted_for_unchanged_candidate": true
+  },
+  "Q8_private": {
+    "state": "AR_PERFORMANCE_QUALIFIED_NORMAL_DELIVERY_PENDING",
+    "contexts_positive_both_orders": 128,
+    "retain_small_AR_improvement": true,
+    "minimum_gain_threshold": null,
+    "normal_delivery_result_not_inferred": true
+  },
+  "normal_Q8_build": {
+    "actual_CTests": 38,
+    "artifact_hashes": 7662,
+    "qualified": true
+  },
+  "normal_Q8_route": {
+    "actual_AR_hint_calls": 192,
+    "actual_MTP_hint_calls": 0,
+    "throughput_result": false
+  },
+  "SSM": {
+    "CPU_kit_ready": true,
+    "actual_HIP_build": false,
+    "actual_GPU_arrays": false,
+    "actual_timing": false,
+    "requires_requested_Mini_retirement": true
+  },
+  "GPU_started": false,
+  "new_numerical_variant": false,
+  "performance_remeasured": false,
+  "existing_decisions_rewritten": false,
+  "future_grant": false
+}

@@ -1,3 +1,22 @@
+## 2026-11-08 — existing experiment gates reconciled; no duplicate GPU tests
+
+The current experiment index now separates actual completed tests,admission
+decisions and remaining device gates. R843 already completed the full768-sample
+model comparison and has a saved keep-private decision:the sole selected256K
+PP mean+0.0087468% has opposing+0.0969962%/-0.0793978%pairs. Its positive R838
+operator result remains retained;no unchanged model rerun is planned. The
+historical report's pending sentence is preserved because its exact hash is
+bound into that later decision. Independent selected-row/CSV/decision hash
+checks pass. R857's actual12operator pairs independently recompute+9.456984%
+latency with0faster pairs;no unchanged full-model test is warranted.
+
+The same audit distinguishes R870's retained private AR gain,R886's actual
+38CTest build,R887's actual192AR-hint/MTP-exclusion route proof,and the running
+R888normal-delivery comparison. R889SSM remains CPU-ready,not HIP/GPU-tested.
+Requested R890Mini retains priority after R888. Existing decisions,frozen
+sources,numerical images and hash-bound historical publications are unchanged.
+No new model/GPU work or performance measurement. [Current experiment index](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/LATEST-EXPERIMENT-TESTS.md).
+
 ## 2026-11-08 — R888 first pair complete; full numeric export prepared
 
 At02:10:13.073479UTC keeper1704085/start150123079 is live. Candidate-a joins
