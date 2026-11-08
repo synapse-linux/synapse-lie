@@ -36,6 +36,31 @@ counter deltas,positive MTP drafts and actual prefix-cache reuse. Exercised
 original tasks must record positive reasoning;an ON label alone does not pass.
 The default reasoning budget remains unset/0,not an additional per-task limit.
 
+## Separate precision boundary after the owner's Spark update
+
+The owner's report that quality-penalizing Spark optimizations were removed
+has one concrete source confirmation:commit`5c58c51bdfa1dfe9e200172626551db6f2f3503b`
+sets the CUDA Q8-to-FP8 budget to0 and rejects a nonzero override. Its current
+Spark policy file matches that committed file byte-for-byte. This check does
+not inventory every other quality removal or prove a native task failure cause.
+
+The hash-bound R886 HIP source used by both Mini settings still contains a
+different precision change:`Uploader::Stack` prepares router/shared-gate and
+SSM alpha/beta F32 weights as F16,then calls`NarrowActivations(...,false,...)`.
+The exact source and its HIP/C++20 compilation recipe match the retained R886
+strong inventory. The CUDA policy change does not alter this HIP preparation.
+The earlier original-value precision witness remains relevant evidence of
+rounding risk;this source check performs no new tensor read,device comparison
+or task-quality measurement. It does not establish a loop/MTP/cache cause.
+
+Thinking ON/OFF holds that same preparation fixed. An eventual ON improvement
+therefore cannot qualify the F32-to-F16 conversion or count as an original-F32
+control. The existing precision gate stays open:qualify original-value storage,
+activation/accumulation contracts and a controlled model-quality comparison
+before calling that preparation harmless. Current server/harness/controller
+inputs stay unchanged. Evidence:`spark-original-weight-policy-crosscheck.json`;
+all named R886 source pins,committed Spark policy and live input pins pass.
+
 ## Execution and qualification
 
 The one-shot local controller waits for the shared strict1+18 retirement

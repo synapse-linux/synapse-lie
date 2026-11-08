@@ -2,6 +2,8 @@
 same saved server/model and19original tasks,only scored thinking mode changes.
 Prepared controller waits for verified OFF-suite retirement before fresh
 freeze/stage;no ON GPU task admitted yet,no quality or speed benefit claimed.
+Both settings retain the same HIP weight preparation. The separately documented
+F32-to-F16 precision gate is not closed by a thinking-mode comparison.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 at07:42UTC, R893 has8/18 completed:7PASS and one `regex-log` HTTP400

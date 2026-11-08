@@ -1,3 +1,16 @@
+## 2026-11-08 — Spark quality-removal crosscheck exposes retained HIP precision gate
+
+Read-only source review confirms Spark commit5c58c51bd disables and refuses
+additional Q8-to-FP8 weight quantization;its current policy is byte-exact.
+The actual retained R886 HIP source/compilation recipe,strong inventory and
+server identity still bind F32-to-F16 router/shared-gate and SSM alpha/beta
+stack preparation. These are different backend paths. The earlier original-value
+precision witness is retained;this is not a new tensor/device/quality test or
+proof of the current repetition cause. Thinking ON/OFF keeps this preparation
+fixed,so cannot close the separate original-F32 quality gate. Existing live
+server/harness/controller inputs are unchanged;no merge or GPU work is added.
+[Exact scope and evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#separate-precision-boundary-after-the-owners-spark-update).
+
 ## 2026-11-08 — Mailman recurrence persists; thinking comparison still waits
 
 At08:51:59UTC the unchanged read-only observer sees195agent turns but still
