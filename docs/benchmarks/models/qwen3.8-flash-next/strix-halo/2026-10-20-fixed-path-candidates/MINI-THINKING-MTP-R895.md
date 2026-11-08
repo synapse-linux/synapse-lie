@@ -11,6 +11,41 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
+## Active batching22:40UTC: answerless STOP and token-level repeat
+
+The same bounded read-only observer at22:40:56UTC still sees nine saved agent
+turns,all nine full roundtrips distinct,and last saved agent step22:16:20.
+No exact period1..32has three complete cycles. Its task counters now include
+one reasoning token-repeat episode/one detected job and one empty-open STOP.
+No stop-on-loop event,failed job,cancellation or output-validation
+failure is recorded. Native result is absent. The token-level observation is
+not contradicted by distinct full roundtrips;neither proves a primary cause.
+
+The saved22:00:25to22:41:35interval adds13completed requests,89686generated/
+83055reasoning tokens,two length-in-reasoning and one reasoning-only STOP.
+The13sampled distinct retirement states include these direct witnesses:
+
+|Observed UTC|Finish|Output tokens|Reasoning tokens|Closing marker|Answer|
+|---|---|---:|---:|---|---|
+|22:23:17|length|16384|16384|absent|absent|
+|22:28:15|stop|11023|11023|absent|absent|
+|22:35:23|length|16384|16384|absent|absent|
+
+All three have reasoning_open=true and stop_string=false. The observation
+does not expose private token IDs/raw responses,establish full response
+coverage,infer a native verdict or isolate a numerical/template/precision
+cause. In particular,the uncapped reasoning policy is compatible with a
+LENGTH completion but does not by itself explain the natural answerless STOP.
+
+The plan,keeper/server identities and four actual observer source hashes match
+the preceding bounded read. Actual reader0,CPU50.25C<98C;local exact-source/
+identity and saved snapshot projection checks pass. Evidence:
+`active-periodic-task-audit-20261108T224056778669Z.json`,
+`active-batching-2243-read-thermal/`and`batching-partial-2240.json`.
+No new model request,task retry,server/controller/harness or precision change.
+The same original task remains in progress within its existing native budget;
+full19-task comparison and separate original-F32 GPU qualification remain open.
+
 ## Active batching observation: answerless LENGTH and configured budget0
 
 The unchanged original observer at22:24:25UTC reads9agent turns/all9exact

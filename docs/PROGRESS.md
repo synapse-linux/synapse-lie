@@ -1,3 +1,27 @@
+## 2026-11-08 — Active batching: answerless STOP and reasoning token-repeat
+
+The unchanged bounded observer at22:40:56UTC still finds nine distinct saved
+agent roundtrips,last saved step22:16:20,and no exact period1..32with three
+cycles. Its counters now include one reasoning token-repeat episode and one
+empty-open STOP. No native result is present;the original task remains active.
+Exact-roundtrip non-recurrence does not exclude the token-level observation.
+
+Saved22:00:25to22:41:35snapshots add13completed requests,89686generated/
+83055reasoning tokens,two length-in-reasoning and one reasoning-only STOP;
+failed/cancelled/output-validation and forced-reasoning deltas are zero.
+Direct sampled metadata confirms two16384-output/16384-reasoning LENGTHs and
+one11023-output/11023-reasoning STOP,all reasoning-open,without a closing marker
+or answer. No stop string is reported. These are sampled retirement witnesses,
+not complete response coverage,a native task failure or a precision-cause proof.
+
+Four actual observer source hashes,plan,keeper and server match the earlier
+read;actual read0,CPU50.25C<98C. Safe local projection/hash checks pass.
+Evidence:R895/active-periodic-task-audit-20261108T224056778669Z.json,
+active-batching-2243-read-thermal/and batching-partial-2240.json. No private
+IDs/raw tokens exported,no new model request,runtime/harness change or retry.
+Suite remains12/19with11PASS. The original-F32 target qualification is still
+the next separate precision control after complete current-suite retirement.
+
 ## 2026-11-08 — Active batching task has an answerless LENGTH; budget0is explicit
 
 Original observer22:24:25UTC finds9distinct turns/10completed requests/

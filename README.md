@@ -26,8 +26,11 @@ The sampled answerless STOP and terminal markers remain in its audit.
 Cobol samples through18:09UTC confirm at least two distinct16384-token,
 length-finished completions containing only reasoning and no answer. Existing empty-STOP
 counters do not cover LENGTH;their zero increments do not exclude this case.
-The active batching task also has a sampled16384-token reasoning-only LENGTH
-response. The frozen server's separate reasoning budget is0(disabled),with a
+The active batching task has two sampled16384-token reasoning-only LENGTH
+responses and one11023-token answerless STOP. One reasoning token-repeat
+episode is recorded despite nine distinct saved agent roundtrips. The native
+task remains active;zero recorded failed jobs do not exclude these output anomalies.
+The frozen server's separate reasoning budget is0(disabled),with a
 16384total output cap;per-request budget values remain unobserved. This does
 not prove a nonzero-budget enforcement bug or a numerical-kernel cause.
 A tiny CPU retention diagnostic confirms that protecting a complete input can
