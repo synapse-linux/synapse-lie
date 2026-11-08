@@ -29,6 +29,32 @@ def fixture():
 
 
 class Comparison(unittest.TestCase):
+    def test_bootstrap_failure_cannot_be_credited_as_a_thinking_gain(self):
+        off,on=fixture()
+        for rows in (off['tasks'],on):
+            for row in rows:
+                state=('NATIVE_PASS' if row['passed'] else 'NATIVE_AGENT_OR_SERVICE_EXCEPTION'
+                       if row['exception_type'] else 'NATIVE_VERIFIER_REPORT')
+                row.update(verifier_evidence=state,verifier_comparison_eligible=True,
+                           verifier_infrastructure_failure_observed=False,verifier_evidence_sha256='1'*64)
+        index=next(i for i,row in enumerate(off['tasks']) if not row['passed'] and row['exception_type'] is None)
+        off['tasks'][index].update(verifier_evidence='VERIFIER_BOOTSTRAP_HTTP_503',
+            verifier_comparison_eligible=False,verifier_infrastructure_failure_observed=True)
+        on[index].update(passed=True,reward=1,exception_type=None,verifier_evidence='NATIVE_PASS')
+        result=comparison.assemble(off,on)
+        self.assertEqual((result['fail_to_pass'],result['pass_to_fail']),(2,1))
+        self.assertEqual(result['infrastructure_confounded_pairs'],1)
+        self.assertEqual(result['mode_attribution_eligible_pairs'],18)
+        self.assertEqual((result['comparable_fail_to_pass'],result['comparable_pass_to_fail']),(1,1))
+        self.assertEqual(result['tasks'][index]['comparison_qualification'],'VERIFIER_BOOTSTRAP_FAILURE')
+        self.assertEqual(result['off_reward_one']+1,result['on_reward_one'])
+        for mode in ('contradictory','private_classification','unsafe_proof'):
+            bad=copy.deepcopy(off)
+            if mode=='contradictory':bad['tasks'][index]['verifier_comparison_eligible']=True
+            if mode=='private_classification':bad['tasks'][index]['verifier_evidence']='PRIVATE_SENTINEL'
+            if mode=='unsafe_proof':bad['tasks'][index]['verifier_evidence_sha256']='PRIVATE_SENTINEL'
+            with self.subTest(mode=mode),self.assertRaises(AssertionError):comparison.assemble(bad,on)
+
     def test_paired_native_outcomes_slower_rows_timeout_and_privacy(self):
         off, on = fixture()
         on[0]['PRIVATE_response'] = 'PRIVATE_SENTINEL'

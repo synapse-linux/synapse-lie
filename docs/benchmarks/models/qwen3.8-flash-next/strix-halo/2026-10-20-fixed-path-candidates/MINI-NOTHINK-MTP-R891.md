@@ -27,6 +27,46 @@ Evidence: `evidence/halo-q2-mini-nothink-mtp-20261108-r891/`
 `task-summary.json`, `collection-verification.json` and
 `native-timeout-qualification.json`. No Harbor or numerical patch was applied.
 
+## Current native outcomes and verifier evidence,12:08UTC
+
+R893 has16/18 completed tasks:9PASS,five reward0/no exception and two native
+exceptions. Overfull-hbox is active. Combined R891+R893 distinct coverage is
+17/19:9PASS,five reward0s and three exceptions,including the original R891
+first-task timeout. Two tasks are unresolved;no final Mini score is published.
+The later PASS receipts are Cython1333.225834s and OpenSSL148.649693s.
+
+The four reward0s previously described in live snapshots as verifier FAILs
+have a more precise cause now. Their original verifier logs show HTTP503 while
+downloading the public uv0.9.5 archive,then missing environment/uvx. None has
+a pytest session header or CTRF report. They are failed native verification
+attempts with unassessed solution quality,not four demonstrated assertion or
+model-quality failures. Rewards and exception fields are unchanged.
+
+| Native task | Reward / exception | Verifier evidence |
+|---|---|---|
+| sqlite-with-gcov | 0 /none | bootstrap HTTP503;pytest did not start |
+| sparql-university | 0 /none | bootstrap HTTP503;pytest did not start |
+| llm-inference-batching-scheduler | 0 /none | bootstrap HTTP503;pytest did not start |
+| configure-git-webserver | 0 /none | bootstrap HTTP503;pytest did not start |
+| extract-elf | 0 /none | CTRF:2tests,1passed/1failed;462.609639s task wall |
+
+Original source manifests for the first four match historical R871 byte for
+byte. A later host-only HEAD to that public archive returns200 after one
+redirect;no task-container GET,installation or repair was performed. This
+does not invalidate the recorded503s. The initial coarse regex crossed the
+newline between `503` and `failed to download`;it does not mean503failed tests.
+The refined classifier never derives a pytest count from that text.
+
+Evidence under R893:`completed-native-verifier-failure-audit.json`,
+`completed-verifier-execution-log-audit.json`,
+`verifier-bootstrap-failure-classification.json`,
+`uv-archive-host-head-probe.json`and
+`native-counts-20261108T120852.965667Z.json`. Actual read-only classifier replay
+under R895 confirms all five distinctions with source/native/log hashes.
+The original controller/server/harness remain unchanged. Thinking ON remains
+queued after actual full collection and retirement;download recovery must not
+be credited as a thinking-quality improvement.
+
 ## Native mailman timeout at10:42:18UTC; original suite continues
 
 R893 has9/18completed:7PASS,one regex HTTP exception and the original mailman

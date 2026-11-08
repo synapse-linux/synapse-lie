@@ -10,10 +10,14 @@ The source-derived predictor-inclusive budget adds139.614258MiB resident stack
 requests and preserves the half-capacity maximum;total device peak is unmeasured.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
-at11:33UTC, R893 has13/18 completed:7PASS,four verifier FAILs and two exceptions.
-LLM scheduling/git-webserver have reward0/no exception in899.358979/477.650323s;
-build-cython-ext is active. Combined distinct coverage14/19 includes the original
-first-task timeout:7PASS/four verifier FAILs/3exceptions,five unresolved. Mailman's terminal
+at12:08UTC, R893 has16/18 completed:9PASS,five reward0/no-exception results
+and two exceptions. Four of those reward0s are verifier bootstrap HTTP503
+failures before pytest;their solution quality was not assessed. ELF ran two
+tests,one passed and one failed. Native rewards stay unchanged. Combined
+distinct coverage is17/19:9PASS,five reward0s/three exceptions,two unresolved.
+The thinking comparison distinguishes these infrastructure-confounded rows
+from evaluated outcomes;it cannot credit a later download recovery to thinking.
+Mailman's terminal
 context recovery logs32,556estimated free tokens,so the original client's
 4,000-token unwind never removes messages;earlier command recurrence is separate.
 Final window review/collection are pending;this is not a complete Mini score.

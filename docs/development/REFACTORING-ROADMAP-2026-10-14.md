@@ -1,5 +1,19 @@
 <!-- SPDX-License-Identifier: MIT -->
 
+## November8 — existing P05 original Mini comparison evidence
+
+- [x] Separate native verifier setup failures from evaluated results without
+  changing rewards,harness or running controller inputs. Actual read-only
+  evidence identifies four uv archive HTTP503 failures before pytest and one
+  ELF assertion failure among two tests. Five classifier/six comparison CPU
+  methods plus actual retired/native-data replays pass;raw outcomes remain.
+- [ ] Complete actual OFF collection/retirement,then the prepared full19-task
+  thinking-ON/MTP campaign. Publish original paired outcomes and times with
+  infrastructure-confounded/unknown rows explicit. No ON GPU task or measured
+  thinking benefit is claimed by the completed report-method checks.
+
+[Original verifier evidence and remaining comparison](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#verifier-infrastructure-is-separate-from-mode-comparison).
+
 ## November 6 — existing P01/P05: model positive retained, normal build qualified
 
 - [x] R777 complete GPU attention operator correctness, graphs, FP64, images,

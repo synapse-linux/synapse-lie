@@ -41476,3 +41476,26 @@ actual saved128-frontier replay pass. At01:12:01UTC control warmup completed
 benefit or completed comparison. CPU100C/1500s per process/12000s whole;
 owned strong/release/collection/external checks pending,no future grant.
 [Fixed protocol,scope and completion checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-CANONICAL256K-R888.md).
+## 2026-11-08 — Original verifier bootstrap failures separated from evaluated tasks
+
+Read-only original logs prove four R893 reward0/no-exception results never
+started pytest:the official uv0.9.5 archive download returned HTTP503,then the
+environment file and uvx command were absent. SQLite,SPARQL,scheduling and
+git-webserver keep their native reward0;solution quality is unassessed. ELF is
+different:its native CTRF has two tests,one passed/one failed. No raw task text,
+test names,reward rewriting or benchmark/harness patch is introduced.
+
+The offline thinking comparison now retains raw verdict changes and separately
+qualifies comparable pairs. Four bootstrap failures cannot become attributed
+thinking gains if later downloads recover. Five classifier/six comparison CPU
+methods pass,as do real retired R891 replay and current five-task native-log
+replay;peak local CPU55.875C<98C. Actual incomplete comparison exits75 and
+publishes neither final file. Live OFF/ON controller and retirement source
+pins remain unchanged. Host-only HEAD later returns200;container GET/install
+was not tested or repaired. A coarse `503` newline `failed` match is explicitly
+not a pytest failed-test count.
+
+At12:08UTC:R89316/18complete,9PASS,five reward0/no exception,two exceptions;
+combined17/19includes the original first-task timeout,with two tasks unresolved.
+Original OFF remains active;ON waits for actual full collection and retirement.
+[Verifier evidence and comparison limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#verifier-infrastructure-is-separate-from-mode-comparison).

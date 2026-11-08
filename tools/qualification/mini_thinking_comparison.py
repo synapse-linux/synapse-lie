@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 import mini_combined_report as original
+import mini_verifier_evidence as verifier
 
 R = original.R
 read, sha = original.read, original.sha
@@ -191,11 +192,49 @@ def assemble(off, on):
             for key, value in (('off', a), ('on', b)):
                 row[key+'_'+phase+'_observed_core_tps'] = value[phase+'_observed_core_tps']
                 row[key+'_'+phase+'_failed_calls'] = value[phase+'_failed_calls']
+        eligible = []
+        infrastructure = False
+        for prefix, value in (('off', a), ('on', b)):
+            state = value.get('verifier_evidence', 'VERIFIER_DETAILS_UNAVAILABLE')
+            valid = value.get('verifier_comparison_eligible')
+            failed = value.get('verifier_infrastructure_failure_observed')
+            proof = value.get('verifier_evidence_sha256')
+            assert valid is None or type(valid) is bool
+            assert failed is None or type(failed) is bool
+            assert state in {'NATIVE_PASS','NATIVE_AGENT_OR_SERVICE_EXCEPTION','VERIFIER_BOOTSTRAP_HTTP_503',
+                             'NATIVE_VERIFIER_REPORT','VERIFIER_DETAILS_UNAVAILABLE'}
+            assert proof is None or (type(proof) is str and len(proof)==64 and all(c in '0123456789abcdef' for c in proof))
+            if state == 'VERIFIER_DETAILS_UNAVAILABLE':
+                assert valid is None and failed is None
+            else:
+                assert proof is not None
+                if state == 'VERIFIER_BOOTSTRAP_HTTP_503':
+                    assert valid is False and failed is True and not value['passed'] and value['exception_type'] is None
+                elif state == 'NATIVE_AGENT_OR_SERVICE_EXCEPTION':
+                    assert valid is True and type(failed) is bool and value['exception_type'] is not None
+                else:
+                    assert valid is True and failed is False and value['exception_type'] is None
+                    assert value['passed'] is (state == 'NATIVE_PASS')
+            row[prefix+'_verifier_evidence'] = state
+            row[prefix+'_verifier_infrastructure_failure_observed'] = failed
+            row[prefix+'_verifier_evidence_sha256'] = proof
+            eligible.append(valid)
+            infrastructure |= state == 'VERIFIER_BOOTSTRAP_HTTP_503'
+        row['comparison_eligible_for_mode_attribution'] = all(v is True for v in eligible)
+        row['comparison_qualification'] = ('VERIFIER_BOOTSTRAP_FAILURE' if infrastructure else
+            'NATIVE_TASK_OUTCOMES_COMPARABLE' if row['comparison_eligible_for_mode_attribution'] else
+            'VERIFIER_DETAILS_UNAVAILABLE')
         rows.append(row)
     return dict(schema='lie.original-mini-thinking-comparison.v1', original_tasks=19,
         off_process_scopes=2, on_process_scopes=1, original_first_timeout_preserved=True,
         off_reward_one=sum(r['off_passed'] for r in rows), on_reward_one=sum(r['on_passed'] for r in rows),
         fail_to_pass=sum(r['outcome']=='FAIL_TO_PASS' for r in rows), pass_to_fail=sum(r['outcome']=='PASS_TO_FAIL' for r in rows),
+        mode_attribution_eligible_pairs=sum(r['comparison_eligible_for_mode_attribution'] for r in rows),
+        infrastructure_confounded_pairs=sum(r['comparison_qualification']=='VERIFIER_BOOTSTRAP_FAILURE' for r in rows),
+        unclassified_verifier_pairs=sum(r['comparison_qualification']=='VERIFIER_DETAILS_UNAVAILABLE' for r in rows),
+        comparable_fail_to_pass=sum(r['outcome']=='FAIL_TO_PASS' and r['comparison_eligible_for_mode_attribution'] for r in rows),
+        comparable_pass_to_fail=sum(r['outcome']=='PASS_TO_FAIL' and r['comparison_eligible_for_mode_attribution'] for r in rows),
+        raw_verdict_changes_are_mode_quality_gains=False,
         tasks=rows, raw_text_exported=False, raw_token_ID_values_exported=False,
         paired_repetitions_or_statistical_quality_gain=False, fixed_PP2048_benchmark=False,
         quality_promoted=False, new_GPU_work=False, future_grant=False)
@@ -206,7 +245,15 @@ def publish(off_directory, on_directory):
     off = original.prepare(off_directory)
     reference = read(off_directory.parent/original.retirement.FIRST_LABEL/'window-plan.json')
     on, binding = prepared_on(on_directory, reference)
+    off_plan = read(off_directory/'window-plan.json')
+    assert sha(off_directory/'window-plan.json') == off['source_receipts']['continuation_plan_sha256']
+    off_evidence = verifier.annotate(off_directory, off['tasks'], {
+        original.retirement.FIRST_LABEL: off_plan['previous_strong_sha256'],
+        original.retirement.LABEL: off['source_receipts']['final_strong_sha256']})
+    on_evidence = verifier.annotate(on_directory, on, {LABEL: binding['strong_sha256']})
     report = assemble(off, on)
+    report['verifier_evidence'] = dict(off=off_evidence, on=on_evidence,
+        classifier_source_sha256=sha(Path(verifier.__file__)))
     report['off_source_receipts'] = off['source_receipts']
     report['on_source_receipts'] = binding
     report['reporter_source_sha256'] = sha(Path(__file__))
@@ -233,7 +280,8 @@ def main():
     except original.retirement.NotReady:
         print(json.dumps(dict(state='WAITING_FOR_BOTH_ACTUAL_ORIGINAL_MINI_COLLECTIONS',comparison_published=False,new_GPU_work=False)))
         return 75
-    print(json.dumps({k:report[k] for k in ('original_tasks','off_reward_one','on_reward_one','fail_to_pass','pass_to_fail')}))
+    print(json.dumps({k:report[k] for k in ('original_tasks','off_reward_one','on_reward_one','fail_to_pass','pass_to_fail',
+        'mode_attribution_eligible_pairs','infrastructure_confounded_pairs','comparable_fail_to_pass','comparable_pass_to_fail')}))
     return 0
 
 

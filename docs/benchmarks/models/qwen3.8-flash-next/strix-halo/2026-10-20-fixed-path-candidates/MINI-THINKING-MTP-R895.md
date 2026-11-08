@@ -36,6 +36,47 @@ counter deltas,positive MTP drafts and actual prefix-cache reuse. Exercised
 original tasks must record positive reasoning;an ON label alone does not pass.
 The default reasoning budget remains unset/0,not an additional per-task limit.
 
+## Verifier infrastructure is separate from mode comparison
+
+Four actual OFF reward0/no-exception results failed before pytest because the
+official uv0.9.5 archive download returned HTTP503. SQLite,SPARQL,scheduling
+and git-webserver have no CTRF report;missing environment/uvx confirms setup
+did not complete. Their solutions were not assessed. ELF is different:its
+saved CTRF contains two tests,one passed and one failed. Native results stay
+unchanged and visible;the original first-task timeout is also retained.
+
+The offline publisher now reads only bounded,hash-bound original receipts,
+test scripts,stdout and optional CTRF after its existing complete-collection/
+retirement gates. It emits closed classifications,counts and input hashes;
+private tool output,test names and traces are not report fields. Native
+agent/service exceptions remain failures even if a later verifier also fails
+to bootstrap. Missing evidence stays unclassified;it is not presumed valid.
+
+Raw `off_reward_one`,`on_reward_one`,`fail_to_pass` and `pass_to_fail` remain
+the original results. Added fields separate comparable changes from
+`VERIFIER_BOOTSTRAP_FAILURE` and unknown-evidence pairs. In particular,an ON
+PASS after an OFF503 is not an attributed thinking gain. Even comparable
+one-attempt changes do not establish statistical or universal quality gains.
+No result masking,retry,harness patch or live-controller change is applied.
+
+Five classifier and six comparison CPU methods pass,including custody/privacy
+refusals and a fixture where raw score improvement remains visible but a
+bootstrap-confounded pair is excluded from the qualified comparison. Actual
+retired R891 replay passes with reward0/AgentTimeoutError preserved;the actual
+incomplete publisher exits75 and produces neither final file. Read-only replay
+on all five current native reward0/no-exception results confirms four503setup
+failures and one evaluated ELF failure. Local peaks55.875C/55.75C/55.25C/53.625C
+stay below98C. No new model request or GPU scope is involved.
+
+Evidence under R895:`verifier-evidence-controls-thermal/`,
+`verifier-qualified-comparison-controls-thermal/`,
+`verifier-original-collection-thermal/`,
+`verifier-live-classification-thermal/`,
+`original-collected-verifier-replay.json`and`original-live-verifier-replay.json`.
+The verifier's original logs and task sources remain private and unchanged.
+The earlier coarse newline-spanning `503 failed` match is not a test count.
+Host HEAD200 later does not qualify the task-container GET/install path.
+
 ## Separate precision boundary after the owner's Spark update
 
 The owner's report that quality-penalizing Spark optimizations were removed
@@ -242,7 +283,7 @@ calls remain visible. Cross-turn repetition analysis remains a separate audit
 of the exact saved native trajectories,not a conclusion from this pair table.
 
 Three unchanged shared-report methods retain their qualification. The current
-comparison suite passes five CPU methods,including19row/setup refusals,privacy
+comparison suite originally passed five CPU methods,including19row/setup refusals,privacy
 and incomplete-publication controls,plus a complete synthetic19-task collected
 layout. This catches and repairs a reporter-only local/remote argv-path mixup.
 Three further controls rehash their synthetic strong/release chains before

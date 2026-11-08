@@ -1,0 +1,34 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "sent_source_sha256": "ee04dea2f33c599f95c5a8c6efcc61b9b2e1d22c9b5b49cad0ef7aad79cff1bd",
+  "sent_public_probe_source": "import datetime,hashlib,json,os,shutil,subprocess\nfrom pathlib import Path\nbase=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-nothink-mtp-20261108-r893')\nraw=(base/'plan.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741'\nurl='https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz'\nargv=['curl','--head','--location','--max-redirs','5','--connect-timeout','10','--max-time','35','--silent','--show-error','--output','/dev/null','--write-out','%{http_code} %{num_redirects} %{time_total}',url]\nr=subprocess.run(argv,capture_output=True,timeout=40)\nfields=r.stdout.decode().strip().split();status=None;redirects=None;seconds=None\nif len(fields)==3:\n assert len(fields[0])==3 and fields[0].isdigit()\n status=int(fields[0]);redirects=int(fields[1]);seconds=float(fields[2])\ndisk=shutil.disk_usage(base)\nprint(json.dumps(dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope='Host HEAD request only;not a task-container dependency installation or model request',\n public_archive_url=url,method='HEAD',body_downloaded=False,installed=False,curl_actual_exit_code=r.returncode,reported_HTTP_status=status,\n redirects=redirects,elapsed_seconds=seconds,stderr_sha256=hashlib.sha256(r.stderr).hexdigest(),stderr_bytes=len(r.stderr),\n proxy_environment_variable_present={k:bool(os.environ.get(k))for k in('HTTP_PROXY','HTTPS_PROXY','ALL_PROXY','NO_PROXY')},\n host_run_filesystem_free_bytes=disk.free,host_run_filesystem_total_bytes=disk.total,\n container_network_verified=False,new_model_request=False,new_GPU_work=False,harness_or_runtime_modified=False,future_grant=False)))\n",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T11:50:34.002594+00:00",
+    "scope": "Host HEAD request only;not a task-container dependency installation or model request",
+    "public_archive_url": "https://github.com/astral-sh/uv/releases/download/0.9.5/uv-x86_64-unknown-linux-gnu.tar.gz",
+    "method": "HEAD",
+    "body_downloaded": false,
+    "installed": false,
+    "curl_actual_exit_code": 0,
+    "reported_HTTP_status": 200,
+    "redirects": 1,
+    "elapsed_seconds": 0.498394,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_bytes": 0,
+    "proxy_environment_variable_present": {
+      "HTTP_PROXY": false,
+      "HTTPS_PROXY": false,
+      "ALL_PROXY": false,
+      "NO_PROXY": false
+    },
+    "host_run_filesystem_free_bytes": 259036409856,
+    "host_run_filesystem_total_bytes": 2044111147008,
+    "container_network_verified": false,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_or_runtime_modified": false,
+    "future_grant": false
+  }
+}
