@@ -59,6 +59,64 @@ are0; actual MTP drafts5084/accepted3976 and reasoning tokens0. Task wall
 core rates PP892.368/TG44.345t/s summarize this variable agent workload; they
 are **not** fixed PP2048/corpus-walk measurements or an isolated speedup claim.
 
+## Actual first-PASS timing budget
+
+The native result and saved before/after counters now support two separate
+ledgers for `fix-ocaml-gc`. Neither is a new kernel profile or matched corpus
+benchmark. All timestamps, counter arithmetic and the original PASS are bound
+to the same native result/before/after hashes.
+
+| Native original task interval | Seconds |
+|---|---:|
+| Environment setup | 7.559869 |
+| Agent setup | 28.384169 |
+| Agent execution | 986.190155 |
+| Original verifier | 516.150666 |
+| Remaining setup/gaps/teardown | 22.415850 |
+| Total native task wall | 1560.700709 |
+
+The four timestamped intervals are checked nonoverlapping and inside the native
+task. Their sum plus the remaining22.415850s closes task wall exactly. The
+verifier's8m36s is original task verification, not model decoding or evidence
+that the harness should be patched.
+
+| Completed core-owner partition | Seconds |
+|---|---:|
+| Diagnostic prefill clock | 31.103305024 |
+| Diagnostic decode clock | 132.123138351 |
+| RAM cache lookup/restore | 0.561509025 |
+| Cache capture | 4.986210658 |
+| Other completed owner-turn work | 7.098571439 |
+| Total completed owner wall | 175.872734497 |
+
+The owner partition closes with **0ns residual**, as defined by the exact R886
+`src/diagnostics.c` contract. The canonical PP timer is31.129536253s: its separate
+scope differs by0.026231229s here, so it is not silently substituted into this
+partition. Cache lookups hit43/44;KV SSD is disabled with0recorded KV SSD read/
+write time. This does not describe all filesystem/model-weight I/O or all
+contexts. Cache work totals5.547719683s in this case and does not by itself
+explain the26-minute task.
+
+Completed idle owner polls total848.742882211s;active polls0.000074309s. Ongoing
+polls are charged only on return, and snapshot brackets differ from native task
+timestamps. Polls therefore do not close native task wall or establish that all
+remaining time belongs to Harbor. Owner-other wall can include provider work;
+it is not pure scheduler cost. The173.113155168s thread-CPU observation overlaps
+provider/wall work and does not establish CPU model forwarding or a CPU-bound
+kernel. Named CPU call-site counters/preparation waits are likewise not an
+additive wall partition.
+
+The top-level `/actuator/llm.latency` field is a hard-coded unknown/null
+placeholder in the exact qualified `src/http/telemetry.c`, **not an implemented
+per-request latency measurement**. The first observer label suggesting request
+latency is explicitly corrected in the final qualified extraction. No HTTP
+request-latency value or primary slowdown cause is inferred from that null.
+
+Source/receipt-bound report: `task-1-timing-budget.json`;final read-only input:
+`completed-task-1-phase-timing-qualified-audit.json`, under R893. Only counts,
+timestamps and hashes are exported. Original test/server settings stay fixed;
+no source, precision, sampling, new model request or GPU benchmark changes.
+
 ## Matched-input and historical-error comparison
 
 Server flags, automatic/live KV settings, original admission requests, model

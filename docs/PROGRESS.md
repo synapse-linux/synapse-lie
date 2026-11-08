@@ -1,3 +1,16 @@
+## 2026-11-08 — First-PASS task and owner time budgets close separately
+
+Read-only original `fix-ocaml-gc` timestamps split1560.700709s into environment
+7.559869,agent setup28.384169,agent execution986.190155,verifier516.150666 and
+22.415850s remaining gaps/teardown. The independent completed-owner ledger is
+175.872734497s: PP31.103305024,TG132.123138351,RAM restore0.561509025,capture
+4.986210658,other7.098571439;0ns partition residual. Cache hits43/44 and KV SSD
+is disabled. Different outer windows,pending polls,overlapping CPU/provider
+counters and the unimplemented/null latency placeholder preclude a whole-HTTP
+or primary-cause attribution. No new kernel benchmark,harness or live-server
+change. The separate canonical PP timer is preserved;no speedup is inferred.
+[Exact ledgers and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — Mini advances; prior HTTP fix remains linked
 
 R893 `fix-ocaml-gc` PASS/reward1 in1560.700709s is independently checked against
