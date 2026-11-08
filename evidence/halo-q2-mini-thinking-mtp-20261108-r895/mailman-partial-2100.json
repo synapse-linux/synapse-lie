@@ -1,0 +1,92 @@
+{
+  "schema": "lie.original-mini-mailman-partial-observation.v1",
+  "task": "mailman",
+  "original_task_number": 10,
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "start": "2026-11-08T20:06:43.652017+00:00",
+  "end": "2026-11-08T21:00:15.546785+00:00",
+  "source_sha256": {
+    "automatic-observe-617.json": "c61ad91c50def1ca9306a09b0ade490f883355079f877708310fd0566b1d6af5",
+    "automatic-observe-717.json": "653ff4c92b6c9dc2a0304896091f2077cd48e281c1c869371c7fbb4ff4df065a"
+  },
+  "same_actual_keeper_server_and_plan_checked": true,
+  "delta": {
+    "scheduler": {
+      "generated_tokens": 104396,
+      "reasoning_tokens": 96017,
+      "completed": 41,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 2
+    },
+    "completions": {
+      "retired_jobs": 41,
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "whitespace_only": 0
+    },
+    "token_loops": {
+      "detected_jobs": 1,
+      "episodes": 1,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 1,
+      "answer_episodes": 0
+    }
+  },
+  "sampled_distinct_retirements": 30,
+  "skipped_incomplete_or_missing_snapshots": [],
+  "retained_observation_command_failures": [
+    {
+      "source": "automatic-observe-697.json",
+      "source_sha256": "d69830e9aba8477b1ee00a1a3b64b902d739b66c89338ab396102dd41088d674",
+      "actual_exit_code": 255
+    }
+  ],
+  "reasoning_LENGTH_witnesses": [
+    {
+      "observed_at": "2026-11-08T20:18:52.635831+00:00",
+      "retired_total": 196,
+      "source": "automatic-observe-639.json",
+      "source_sha256": "9ebbc8ce6d340804306642c5726c72f975dbd6551166e150cb6a4edb53a2737e",
+      "completion": {
+        "finish": "length",
+        "output_tokens": 16384,
+        "reasoning_tokens": 16384,
+        "reasoning_open": true,
+        "close_seen": false,
+        "has_answer": false,
+        "stop_string": false
+      }
+    },
+    {
+      "observed_at": "2026-11-08T20:51:42.269454+00:00",
+      "retired_total": 211,
+      "source": "automatic-observe-701.json",
+      "source_sha256": "08cac8cd11c5a70ccfa4d70e3c12aa7f3d6ad77555370baf5812e74a54682b32",
+      "completion": {
+        "finish": "length",
+        "output_tokens": 16384,
+        "reasoning_tokens": 16384,
+        "reasoning_open": true,
+        "close_seen": false,
+        "has_answer": false,
+        "stop_string": false
+      }
+    }
+  ],
+  "current_scheduler": {
+    "active": 0,
+    "queued": 0,
+    "output_blocked": 0
+  },
+  "raw_private_tokens_exported": false,
+  "all_request_responses_observed": false,
+  "native_task_verdict_inferred": false,
+  "primary_model_or_kernel_cause_proven": false,
+  "new_model_request": false,
+  "original_suite_or_server_changed": false,
+  "future_grant": false
+}

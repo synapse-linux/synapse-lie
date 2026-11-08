@@ -151,6 +151,28 @@ budgets continue unchanged;no retry or additional model request is issued.
 
 ## Initial active mailman observation
 
+The saved20:06:43to21:00:15UTC interval adds41completed requests,
+104396generated/96017reasoning tokens,two length-in-reasoning completions and
+one token-repeat reasoning episode. Direct samples at20:18:52and20:51:42show
+finish=length,16384output/16384reasoning tokens,reasoning_open=true,
+close_seen=false,has_answer=false and stop_string=false. These are two
+answerless budget-exhaustion observations,not natural empty STOPs. The zero
+empty-STOP counter does not cover them. Failed/cancelled/output-validation
+counters remain zero. Thirty distinct retirement states are sampled out of
+41completed requests;exhaustive response coverage and a native outcome are
+not claimed. The repetition detector alone establishes no semantic-loop or
+precision/template cause.
+
+Every successful snapshot checks the exact frozen plan/keeper/server identity.
+One retained observation command exits255;later snapshots verify the same
+server/keeper without restarting anything. The initial local projection exits1
+on the failure record's absent plan field;its error is retained separately.
+The corrected offline projection explicitly records that observation failure,
+exits0and exports only whitelisted counters/completion metadata with source
+hashes. No raw token IDs,remote read,new request or runtime/harness edit is
+introduced. Evidence:`mailman-partial-2100.json`and
+`mailman-partial-2100-initial-error.json`. Original task10remains active.
+
 At20:25:42UTC,the unchanged qualified observer reads14agent turns/14distinct
 exact roundtrips and15completed requests,36213reasoning tokens. It finds no
 exact period1..32repeated at least three times and none of the checked terminal

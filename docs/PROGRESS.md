@@ -1,3 +1,22 @@
+## 2026-11-08 — Mailman has two sampled answerless reasoning-LENGTH responses
+
+Saved original task10snapshots20:06:43to21:00:15UTC add41completed requests,
+104396generated/96017reasoning tokens,two length-in-reasoning completions and
+one token-repeat reasoning episode. Failed/cancelled/output-validation and
+empty-STOP counters stay zero. The last-completion samples directly witness
+both LENGTH cases at20:18:52and20:51:42:16384output/16384reasoning tokens,
+reasoning open,no closing marker and no answer. Zero empty-STOP counters do
+not cover LENGTH responses. Thirty distinct retirements are sampled out of
+41;this is not a lossless response journal or a final native task verdict.
+
+All successful snapshots retain the exact plan/keeper/server identities.
+Observation command697has SSH exit255and is retained separately;subsequent
+successful snapshots verify the same server/keeper without restart. The first
+offline analyzer's missing-plan KeyError/exit1is preserved;the corrected local
+projection exits0and does not issue remote/model requests. Native task10and
+the suite continue unchanged;primary numerical/model/template cause remains
+unproved. Evidence:mailman-partial-2100.json and its initial-error record.
+
 ## 2026-11-08 — Mailman advances to25distinct turns; token-repeat count stable
 
 The second unchanged original task10observer at20:45:32UTC finds25distinct
