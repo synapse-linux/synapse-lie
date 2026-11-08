@@ -1,3 +1,20 @@
+## 2026-11-08 — Active SPARQL partial read retains a terminal traceback marker
+
+The unchanged original observer at21:50:38UTC finds sparql-university at
+seven distinct agent roundtrips/seven completed requests,18393reasoning tokens,
+zero empty terminal waits/zero-usage turns and no observed exact period1..32
+with three cycles. One traceback text marker is present;other checked markers
+are zero. Failed/cancelled/output-validation/empty-STOP and token-repeat
+increments are zero. These do not exclude answerless LENGTH responses or
+semantic/longer loops;the marker is not a classified native exception.
+
+Native result is absent;last saved agent step21:46:58. Exact frozen plan,
+keeper/server and four unchanged reader hashes match the previous observation.
+Read0,CPU79.25C<98C. The same original suite remains active,11/19complete/
+10PASS;no retry,new model request or runtime/harness change. Evidence:
+active-periodic-task-audit-20261108T215038573057Z.json and
+active-sparql-read-thermal/. The OFF bootstrap confound remains separate.
+
 ## 2026-11-08 — Thinking ON SQLite PASS; OFF verifier never assessed its solution
 
 Original sqlite-with-gcov completes21:40:36UTC,reward1/no exception,in

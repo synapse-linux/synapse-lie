@@ -11,6 +11,25 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
+## Active SPARQL observation21:50UTC
+
+The unchanged bounded observer finds seven agent turns/seven distinct exact
+roundtrips and seven completed requests,18393reasoning tokens. Zero empty
+terminal waits/zero-usage turns are observed. A traceback text marker occurs
+once;other checked terminal-marker categories are zero. No exact period1..32
+has three complete cycles,and token-repeat,failed/cancelled/output-validation
+and empty-STOP deltas are zero. This is not semantic/longer-loop exclusion,
+exhaustive response coverage or proof that no answerless LENGTH response exists.
+The traceback marker is not by itself a classified native exception or outcome.
+
+Observed21:50:38UTC,last saved native agent step21:46:58,native result absent.
+The exact plan/keeper/server and four reader source hashes match the prior
+observation. Actual read0,CPU79.25C<98C. Evidence:
+`active-periodic-task-audit-20261108T215038573057Z.json`and
+`active-sparql-read-thermal/`. The original task/server/harness continue
+unchanged;no new model request,retry or native verdict is inferred. The OFF
+SPARQL verifier bootstrap failure remains a separate comparison limitation.
+
 ## Eleventh native result: sqlite-with-gcov; OFF pair infrastructure-confounded
 
 The original task finishes21:40:36UTC with reward1/no exception in641.135210s
