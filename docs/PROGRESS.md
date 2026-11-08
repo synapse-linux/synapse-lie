@@ -1,3 +1,24 @@
+## 2026-11-08 — Thinking ON ninth task PASS; original mailman active
+
+Headless-terminal completes with native reward1/no exception in3620.057114s
+(60min20s),versus196.841309s OFF. Original CLI wall3625.588150s/exit0;
+the qualified native reader exits0,CPU50.625C<98C. Receipt SHA256
+976a80d4a87492b1808a814f81ece3599408f0668c4279fc4e3cd12c7bb18b1f.
+R895 is9/19complete,eight PASS/one reward0;task10mailman is active under the
+same keeper/server. Two fail-to-pass/one pass-to-fail remain;all six common
+PASS pairs take longer ON. Full suite quality/comparison remain open.
+
+Headless generates88624tokens including72290reasoning tokens;MTP drafts/
+accepted65999/45308. It executes433236new prefill tokens and reports458752
+reused tokens,36hits/40lookups,four misses,151captures/154evictions. No
+prefill/decode failure or cancelled job occurs. Prefill/decode phase wall
+320.081305409s/2409.275770079s are variable-work counters,not isolated kernel
+throughput or an exclusive wall decomposition. The slowdown coexists with
+substantial cache reuse;the earlier sampled answerless STOP/terminal markers
+stay retained. Evidence:completed-task-9-phase-timing-qualified-audit.json,
+its source binding/read thermal record,and native-progress-09.json. No task
+retry,harness/server/settings/default change or additional model request.
+
 ## 2026-11-08 — Headless late sample: distinct turns and an answerless STOP
 
 The unchanged qualified observer reads active task9at19:38:46UTC:23distinct

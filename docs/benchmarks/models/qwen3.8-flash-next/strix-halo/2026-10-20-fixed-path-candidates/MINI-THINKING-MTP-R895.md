@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08,19:10UTC:**thinking ON8/19complete,7PASS,one reward0**,task9active. The first
+Status,2026-11-08,20:08UTC:**thinking ON9/19complete,8PASS,one reward0**,task10active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,37 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Ninth completed native pair: headless-terminal
+
+The original task finishes20:06:31UTC with reward1/no exception:
+3620.057114s native wall(60min20s),3625.588150s original CLI wall/exit0.
+The OFF task also passes,in196.841309s(3min17s). Native ON receipt SHA256
+`976a80d4a87492b1808a814f81ece3599408f0668c4279fc4e3cd12c7bb18b1f`.
+The native reader and independent reconstruction of its reference/whole-reader/
+transformed remote-body sources pass;actual read exit0,CPU50.625C<98C.
+
+The completed ON task has88624generated tokens,72290reasoning tokens,and
+65999MTP drafts/45308accepted. New executed prefill tokens433236in230calls;
+confirmed prefill phase wall320.081305409s. Decode phase has43329calls,
+2409.275770079s. No failed prefill/decode call or cancelled job is recorded.
+Cache counters add36hits/40lookups,four misses,458752reported reused tokens,
+151captures/154evictions,zero skipped/compressed captures. Thus the observed
+slow native task coexists with substantial reported reuse. Different histories,
+outputs and work volumes prevent an isolated kernel-speed or precision-cause
+claim from these numbers;phase wall times are not GPU-only or exclusive native
+wall attribution. Native timestamps separately show7.595757s environment setup,
+25.043353s agent setup,3544.915532s agent execution and20.716288s verifier.
+
+The earlier direct291-token answerless STOP and traceback/missing-file
+observations remain in the audit. An eventual task PASS does not establish
+that every intermediate response was useful. The original suite advances
+to task10,mailman,under the same keeper/server,without a task retry. Nine
+native pairs now contain two fail-to-pass and one pass-to-fail;all six
+shared-success pairs take longer ON. Full19-task comparison,collection,
+review and strong retirement remain pending. Evidence:
+`completed-task-9-phase-timing-qualified-audit.json`,its source binding and
+read thermal record,`native-progress-09.json`. No model or harness change.
 
 ## Seventh and eighth native results; cache investigation
 

@@ -1,8 +1,8 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At19:10UTC,eight of19original tasks are complete:seven PASS and one reward0.
-Task9,headless-terminal,is active.
+At20:08UTC,nine of19original tasks are complete:eight PASS and one reward0.
+Task10,mailman,is active.
 The first task passes in4277.194827s,versus the OFF timeout10872.239108s.
 The next two pass in both modes,but ON takes2194.495098s versus1560.700709s
 for fix-ocaml-gc,and845.762461s versus268.519238s for pypi-server.
@@ -15,6 +15,9 @@ Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
 hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
 ended with BadRequestError. These preliminary pairs show two fail-to-pass and one pass-to-fail plus mixed
 timing results;the full comparison is open.
+Headless-terminal passes in3620.057114s versus196.841309s OFF,with72290
+reasoning tokens and36cache hits/40lookups,458752reported reused tokens.
+The sampled answerless STOP and terminal markers remain in its audit.
 Cobol samples through18:09UTC confirm at least two distinct16384-token,
 length-finished completions containing only reasoning and no answer. Existing empty-STOP
 counters do not cover LENGTH;their zero increments do not exclude this case.
