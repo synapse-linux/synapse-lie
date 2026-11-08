@@ -29,6 +29,10 @@
   pass normal/ASan/UBSan;all21API imports exist in four retained archives.
   No new kernel,selected path,client link or device result. Initial ABI-reader
   count failure is preserved and corrected with an exact symbol set.
+  The later activation-input coverage gap is demonstrated with negative unit1
+  on the old half-exact inputs;corrected full-F32 inputs reject the simulated
+  bad transform,normal/sanitized0. Current fixture object/recipe re-bound;
+  old source/results retained and live Mini unaffected.
 - [ ] Close that control's actual post-thinking build,input/image,numerical/
   graph/resource/model-quality/performance gates. Two CTest entries are wired,
   but no CTest is claimed from local direct compilation. Keep ON/OFF frozen.

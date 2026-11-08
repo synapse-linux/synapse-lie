@@ -199,6 +199,44 @@ the actual command logs and normal/sanitized thermal records. Local peaks
 78.125C/55.375C/51C<98C;objects/binaries remain private. No model payload or
 device operation was used for these host checks.
 
+### Activation-input precision coverage correction
+
+The first oracle's middle-epoch activations used small integer/power-of-two
+fractions and0.5/-0.25sparse terms. They are already exactly representable
+in F16. A new CPU-only deliberately wrong backend-input transform rounds those
+normal values to binary16 precision while keeping weights and the oracle's
+input in F32. The old input set changes zero values and the checker accepts
+that result. The added negative unit therefore exits1at`!narrowed_accepted`.
+Its actual failed output and old header identity at commit8b7a487c4are retained;
+this does not demonstrate a fault in an actual GPU implementation.
+
+The corrected middle epoch uses dense asymmetric full-F32 mantissas. One
+sparse row uses a non-half-exact coefficient near a half rounding midpoint;
+full-prefill sparse coefficients are also non-half-exact. This discriminates
+hidden activation rounding without concealing it in a K-wide error bound.
+The strict original-weight basis epochs,full-output/reference comparison,
+canaries and changed-input graph sequence remain unchanged. Finite/IEEE and
+fast-math refusals are retained. No numerical kernel or original-model bytes
+are changed by this qualification-input correction.
+
+Corrected normal and ASan/UBSan unit runs exit0,including all105positive
+row/epoch cases and earlier corrupt/NaN/input/underflow controls. The new
+bad-input control now changes one scalar-probe input and is rejected. The
+actual C17 numerical client object is recompiled0against the current oracle;
+its21project imports match the earlier bound archive symbols. No client link,
+GPU numerical execution,physical model-state proof or speed/quality promotion
+is inferred. Existing file-helper results cover their unchanged selected code;
+those tests are not rerun solely for a discarded oracle section.
+
+R896 records:`qualify-activation-input-oracle.py`,
+`activation-input-initial-result.json`,`activation-input-corrected-result.json`,
+the two actual command/thermal directories and
+`numerical-client-activation-link-preparation.json`. The latter is the current
+versioned numerical-fixture recipe;the old recipe/object hashes remain valid
+historical preparation. A future fresh build must use the current source and
+recheck all actual dependencies. CPU peaks52.25C/74.75C<98C;no extra GPU/model
+work or live Mini/harness/controller change.
+
 ## First active thinking task: dated recurrence observations
 
 The unchanged read-only OFF observer is reused with only the frozen ON plan

@@ -1,0 +1,123 @@
+{
+  "schema": "lie.original-F32-activation-input-oracle-control.v1",
+  "phase": "corrected",
+  "command_results": [
+    {
+      "name": "normal-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O2",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_f32_stack_oracle.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/activation-input-corrected-controls/oracle-normal"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "normal-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/activation-input-corrected-controls/oracle-normal"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "sanitized-compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-fno-pie",
+        "-no-pie",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tests/test_qwen_f32_stack_oracle.c",
+        "-lm",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/activation-input-corrected-controls/oracle-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "sanitized-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/activation-input-corrected-controls/oracle-sanitized"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "current-GPU-client-object",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-Iinclude",
+        "-Itools/qualification",
+        "-O2",
+        "-c",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/tools/qualification/qwen_f32_stack_gpu.c",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/activation-input-corrected-controls/actual-GPU-client.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    },
+    {
+      "name": "current-GPU-client-imports",
+      "argv": [
+        "nm",
+        "-u",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/activation-input-corrected-controls/actual-GPU-client.o"
+      ],
+      "actual_exit_code": 0,
+      "expected_exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "tools/qualification/qwen_f32_stack_oracle.h": "12292e13b537243b1176eb44c62b0522f224ff23e785d2e134ff0838865c72f1",
+    "tests/test_qwen_f32_stack_oracle.c": "2766cc3bd285bf7217e3922b5ff8a02bc37bd11a08c8520d0a55256883cbc40f",
+    "tools/qualification/qwen_f32_stack_gpu.c": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff"
+  },
+  "old_oracle_commit": "8b7a487c4",
+  "old_oracle_header_sha256": "324db5ae60a22f709ac17b07f1bddf7b27c627ae9f7c1be3bbd1c65dfde2f08c",
+  "diagnostic": {
+    "deliberate_F16_input_transform": true,
+    "changed_input_values": 1,
+    "checker_accepted_wrong_input_precision": false
+  },
+  "initial_gap_demonstrated": false,
+  "corrected_normal_and_ASan_UBSan_passed": true,
+  "actual_GPU_client_recompiled": true,
+  "actual_client_linked": false,
+  "original_model_payload_read": false,
+  "GPU_used": false,
+  "active_Mini_or_kernel_changed": false,
+  "quality_or_performance_qualified": false,
+  "future_grant": false
+}

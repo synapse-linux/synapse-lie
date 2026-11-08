@@ -8,8 +8,16 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 #ifdef __FAST_MATH__
 #error "The original-F32 qualification oracle requires finite/IEEE checks"
+#endif
+#if defined(__cplusplus)
+static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 &&
+              sizeof(float) == sizeof(uint32_t), "IEEE F32 fixture required");
+#else
+_Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 &&
+               sizeof(float) == sizeof(uint32_t), "IEEE F32 fixture required");
 #endif
 
 typedef struct {
@@ -37,11 +45,21 @@ static inline float lie_qual_f32_stack_value(size_t row, size_t col, size_t k,
         return col == lie_qual_f32_stack_column(row, k, epoch) ? 1.0f : 0.0f;
     if (rows > 32) {
         size_t a = row % k, b = (row + k / 2) % k;
-        return (col == a ? 0.5f : 0.0f) + (col == b ? -0.25f : 0.0f);
+        /* Deliberately not representable in F16. The two-term bound can
+         * distinguish hidden activation narrowing at full prefill as well. */
+        return (col == a ? 0x1.002002p0f : 0.0f) +
+               (col == b ? -0x1.002002p-2f : 0.0f);
     }
+    /* One non-half-exact sparse row discriminates input precision without
+     * hiding the error in a K-wide absolute-sum bound. Other rows exercise
+     * dense asymmetric F32 mantissas instead of half-exact integer fractions. */
+    if (row == 0) return col == 0 ? 0x1.002002p0f : 0.0f;
     uint32_t bits = (uint32_t)(row + 1) * UINT32_C(2654435761) ^
                     (uint32_t)(col + 7) * UINT32_C(2246822519);
-    return (float)((int)(bits % 1023u) - 511) * 0x1p-10f;
+    bits = (bits & UINT32_C(0x807fffff)) | UINT32_C(0x3f000000);
+    float value;
+    memcpy(&value, &bits, sizeof(value));
+    return value;
 }
 
 static inline bool lie_qual_f32_stack_input(float *input, size_t m, size_t k,

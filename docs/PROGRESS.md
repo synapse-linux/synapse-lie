@@ -1,3 +1,28 @@
+## 2026-11-08 — F32 numerical oracle activation-precision gap closed on CPU
+
+A new deliberately wrong F16-input control exposes a real fixture-coverage
+gap:old generated activations are all half-exact,so the old oracle accepts
+the transformed result. The new negative unit exits1at that assertion;the
+original header is bound to commit8b7a487c4and its output/source hashes remain.
+This is a checker limitation,not evidence that a live kernel narrows input.
+
+The middle fixture epoch now has dense full-F32 mantissas,a discriminating
+non-half-exact sparse row and non-half-exact full-prefill coefficients. Exact
+weight-basis epochs,all-output FP64 reference,bounds,guards and graph sequence
+are unchanged. Corrected normal/ASan/UBSan unit runs exit0;the simulated bad
+input transform changes one scalar-probe input and is rejected. The real C17
+GPU client object is recompiled0with the current header,still unlinked;
+its21project API imports are unchanged. Updated versioned link preparation
+binds that object/current oracle;the earlier recipe/results stay historical.
+Original file-helper tests are reused for their unchanged selected code.
+
+Initial demonstration/corrected controls peak52.25C/74.75C<98C. No device/model
+operation,selected kernel or active Mini input changes. Actual original-F32
+GPU numerics/loaded images/graphs,model binding,quality and performance stay
+open after the active thinking campaign. The previous observer SSH45s timeout
+was followed by a successful observation of the same live task;no restart.
+[Coverage gap,failed control and current input gate](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#activation-input-precision-coverage-correction).
+
 ## 2026-11-08 — First thinking-ON native task passes; original suite advances
 
 Original break-filter-js-from-html finishes15:43:11UTC with reward1/no

@@ -13,6 +13,8 @@ The original-F32 numerical client now compiles as C17 against shared resource,
 transfer,graph and matrix contracts. Its independent CPU oracle and actual
 file helpers pass normal/sanitized checks;actual device linking/numerics remain
 open. This adds no selected kernel,precision change or live-server modification.
+The numerical input set now also discriminates hidden F16 activation rounding;
+the old half-exact-input coverage gap and its failed negative test are retained.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 R893 is fully collected and retired18/18:10PASS,five reward0/no-exception

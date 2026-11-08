@@ -1,0 +1,2 @@
+{"deliberate_F16_input_transform":true,"changed_input_values":1,"checker_accepted_wrong_input_precision":false}
+F32 stack oracle: asymmetric full outputs, small/large row paths, NaN, changed input, weight underflow, activation precision and complete K coverage verified; CPU fixture only

@@ -1,0 +1,1 @@
+{"phase": "corrected", "initial_unit_exit_code": 0, "diagnostic": {"deliberate_F16_input_transform": true, "changed_input_values": 1, "checker_accepted_wrong_input_precision": false}, "GPU_used": false, "actual_client_linked": false}

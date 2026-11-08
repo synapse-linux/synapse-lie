@@ -7,6 +7,17 @@
     fprintf(stderr,"F32 fixture oracle failed at line %d: %s\n",__LINE__,#x); \
     return 1; }} while (0)
 
+/* Deliberately incorrect backend-input transform, for the finite normal
+ * input range generated here. Round mantissas to binary16 precision with
+ * ties to even; this is not a general F16 codec or product implementation. */
+static bool reduced_input(float value,float *out) {
+    if(!isfinite(value)||(value!=0.0f&&
+       (fabsf(value)<0x1p-14f||fabsf(value)>2.0f)))return false;
+    uint32_t bits;memcpy(&bits,&value,sizeof(bits));
+    bits=(bits+UINT32_C(0xfff)+((bits>>13)&1u))&UINT32_C(0xffffe000);
+    memcpy(out,&bits,sizeof(bits));return true;
+}
+
 int main(void) {
     /* Deliberately asymmetric dimensions, signs, row ordering and small F32
      * coefficients that become zero in F16. No GPU or original model data. */
@@ -64,6 +75,23 @@ int main(void) {
         for (unsigned row=0;row<2048;++row)
             covered[lie_qual_f32_stack_column(row,2560,epoch)]=true;
     for (unsigned k=0;k<2560;++k)CHECK(covered[k]);
-    puts("F32 stack oracle: asymmetric full outputs, small/large row paths, NaN, changed input, underflow and complete K coverage verified; CPU fixture only");
+    CHECK(lie_qual_f32_stack_input(input,M,K,1,1));
+    weights[2]=0.125f; /* Restore the earlier nonfinite refusal operand. */
+    float narrowed[K];size_t changed=0;
+    for(unsigned k=0;k<K;++k){
+        CHECK(reduced_input(input[k],&narrowed[k]));
+        changed+=narrowed[k]!=input[k];
+    }
+    for(unsigned m=0;m<M;++m){
+        double sum=0;
+        for(unsigned k=0;k<K;++k)sum+=(double)weights[m*K+k]*narrowed[k];
+        actual[m]=(float)sum;
+    }
+    bool narrowed_accepted=lie_qual_f32_stack_check(weights,input,actual,M,K,1,1,NULL,&summary);
+    printf("{\"deliberate_F16_input_transform\":true,\"changed_input_values\":%zu,"
+           "\"checker_accepted_wrong_input_precision\":%s}\n",changed,narrowed_accepted?"true":"false");
+    CHECK(!narrowed_accepted);
+    CHECK(changed>0);
+    puts("F32 stack oracle: asymmetric full outputs, small/large row paths, NaN, changed input, weight underflow, activation precision and complete K coverage verified; CPU fixture only");
     return 0;
 }
