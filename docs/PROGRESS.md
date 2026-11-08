@@ -1,3 +1,23 @@
+## 2026-11-08 — First thinking-ON native task passes; original suite advances
+
+Original break-filter-js-from-html finishes15:43:11UTC with reward1/no
+exception,4277.194827s task wall and4282.3765113840345s CLI wall/exit0.
+The retired OFF reference is reward0/AgentTimeoutError,10872.239108s task
+wall. The existing strict scored-setup comparator passes on both actual plans;
+same R886server/model/MTP,harness,budgets and19tasks,only thinking changes.
+One observed fail-to-pass is recorded,not a completed suite,causal quality
+proof or kernel-throughput gain. First OFF failed review remains failed.
+
+Read-only frozen native reader/task audit/C1classifier agree;receipt5dcbad0c,
+zero failed prefill/decode or cancelled jobs,148274reasoning tokens and
+110962MTPdrafts/86175accepted. Native verifier duration16.64784s. Earlier
+reasoning-loop and repeated-turn observations remain true and retained;
+they did not prevent this eventual PASS. Task2fix-ocaml-gc is now active,
+ON1/19complete/1PASS. Full collection/review/retirement and final comparison
+remain open. Actual reads/CPU pair record0,peaks50.875C/52.5C<98C;no task
+retry,harness/server/controller change or extra model request.
+[Actual preliminary pair and receipt](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#first-completed-native-pair1543utc).
+
 ## 2026-11-08 — Original-F32 numerical client compiles; ON recurrence observed
 
 New standalone C17 qualification client composes existing shared GPU resource,

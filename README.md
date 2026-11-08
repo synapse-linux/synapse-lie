@@ -1,7 +1,8 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
-The ON campaign was admitted14:31:17UTC after verified OFF retirement;the
-first original task is active. No ON quality or speed benefit is claimed yet.
+The ON campaign was admitted14:31:17UTC after verified OFF retirement. Its
+first original task passes in4277.194827s,versus the OFF timeout10872.239108s;
+task2is active. This is one preliminary native pair;the full comparison is open.
 Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.
 An exact-source private F32 preparation control now passes230 normal/sanitized

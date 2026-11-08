@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08:**thinking ON admitted14:31:17UTC**,first original task
-active. The complete original thinking-OFF campaign R891+R893 is collected
-and retired,19distinct tasks/10PASS. No ON result or benefit is claimed yet.
+Status,2026-11-08:**thinking ON1/19complete,1PASS**,task2active. The first
+original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
+The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
+10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
@@ -61,6 +62,47 @@ the same saved server for both modes;the actual rejected arrays are not
 observed. This comparison can measure end-to-end outcomes under that bound,
 but cannot qualify the bound or isolate a primary recurrence/precision cause.
 No parser,harness or frozen controller is changed between the two modes.
+
+## First completed native pair,15:43UTC
+
+The original first task,break-filter-js-from-html,finishes15:43:11.027365UTC
+with reward1/no exception. Its native receipt and independently recomputed
+per-task counters agree with the actual session and saved task audit. The
+shared strict scored-setup comparator passes on the actual OFF and ON plans.
+
+| Original first-task field | OFF reference R891 | ON R895 |
+|---|---:|---:|
+| Native result | reward0/AgentTimeoutError | reward1/no exception |
+| Native task wall seconds | 10872.239108 | 4277.194827 |
+| Original CLI wall seconds | 10877.057595293969 | 4282.3765113840345 |
+| Original CLI exit | 0 | 0 |
+| Accounted reasoning tokens | 0 | 148274 |
+
+ON native receipt SHA256
+`5dcbad0c3d8e3d38eabde9355201f0de1d0d1ac5209b0b87f2d6e845b307baa7`.
+Native phases:environment setup7.632323s,agent setup23.754752s,agent
+execution4207.381209s,verifier16.64784s. The full task wall includes other
+native transitions;the CLI wall is separately measured. ON haszero failed
+prefill/decode or cancelled jobs and110962MTPdrafts/86175accepted tokens.
+
+The earlier dated reasoning-loop/three-identical-turn observations remain
+retained;this task nevertheless eventually passes. This is one observed
+fail-to-pass over one attempt per mode,not a complete suite or statistical/
+universal thinking benefit. The failed OFF trial was not rerun and its failed
+operational review is unchanged. A successful solution versus a timeout is
+not a matched kernel-throughput speedup. ON observed variable-workload phase
+rates1332.485121PP/40.271636TG are retained in the audit,not promoted as fixed
+PP2048/TG128 benchmarks. This does not close the original-F32 precision gate.
+
+The original second task,fix-ocaml-gc,is active. Complete ON collection,
+window review/retirement and the final19-task publisher remain pending.
+`thinking-off-vs-on.json/.csv`have not been created for this partial pair.
+Evidence under R895:`inspect-completed-first.py`,
+`completed-first-source-binding.json`,
+`completed-task-1-phase-timing-qualified-audit.json`,
+`record-first-native-pair.py`,`first-native-pair.json`and the actual thermal
+records. Reads/pair record exit0,CPU50.875C/52.5C<98C;no extra model request,
+task retry,server/harness/controller edit or new GPU scope.
 
 ## Verifier infrastructure is separate from mode comparison
 
