@@ -1,3 +1,22 @@
+## 2026-11-08 — Thinking ON fourth task: evaluated verifier failure retained
+
+Nginx-request-logging completes with native reward0/no exception,359.397710s
+task wall/365.101021s CLI wall,CLI exit0. Its OFF reference passes in186.101387s.
+The pinned verifier reader confirms an actual CTRF report:eight checks,seven
+passed and one failed. Pytest starts;no uv download/installation bootstrap
+failure is observed. The raw failure stays comparison-eligible and visible.
+Zero failed prefill/decode or cancelled jobs is a separate executor result,
+not permission to change task reward. Positive reasoning/MTP counters remain.
+
+R895 is now4/19complete,three PASS,one reward0/no exception;task5,
+git-leak-recovery,is active under the same keeper/server. Four preliminary
+pairs contain one fail-to-pass and one pass-to-fail;no aggregate thinking or
+kernel-quality conclusion is established. Native/source/classifier layers
+are independently reconstructed and hash-verified. Native and verifier reads
+exit0,local CPU59.375C/52.75C<98C. No retry,harness/runtime/controller change,
+extra model request or new GPU scope. Full collection/retirement remains open.
+[Fourth task and actual verifier evidence](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#fourth-completed-native-pair1640utc).
+
 ## 2026-11-08 — Thinking ON: three native passes; timing tradeoffs retained
 
 R895 completes its first three original tasks with reward1/no exception.

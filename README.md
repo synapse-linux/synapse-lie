@@ -1,11 +1,15 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-Three of19original tasks now pass;task4,nginx-request-logging,is active.
+Four of19original tasks are complete:three PASS and one reward0.
+Task5,git-leak-recovery,is active.
 The first task passes in4277.194827s,versus the OFF timeout10872.239108s.
 The next two pass in both modes,but ON takes2194.495098s versus1560.700709s
 for fix-ocaml-gc,and845.762461s versus268.519238s for pypi-server.
-These preliminary pairs show mixed timing results;the full comparison is open.
+Nginx-request-logging changes from OFF PASS to ON reward0:its native verifier
+runs eight checks,seven pass and one fails,with no bootstrap failure observed.
+These preliminary pairs show one fail-to-pass and one pass-to-fail plus mixed
+timing results;the full comparison is open.
 Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.
 An exact-source private F32 preparation control now passes230 normal/sanitized

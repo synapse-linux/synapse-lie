@@ -1,0 +1,24 @@
+{
+  "reference_source_sha256": "e4eaa08e0bc5a1490e40c66c433b03af5e040f853aadfb50ec41a365f6eefc0d",
+  "classifier_source_sha256": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "original_task_number": 4,
+  "task": "nginx-request-logging",
+  "native_receipt_sha256": "0965fc4edd217968883bb66d8d3ed5072df485120d36c9736b1c5b1e3a0fdd58",
+  "prior_native_read_sha256": "1261c92e4fc870cee1c5d6ce2e861d0de70d7cd04a154242a91a9710e02fc11b",
+  "transformed_local_reader_sha256": "813e8bc1623285ecd8f19a43c760ab108d436bd49f637ef80b11cb62566aa65f",
+  "scoped_reader_changes": {
+    "off = HOME.parent/'halo-q2-mini-nothink-mtp-20261108-r893'": "off = HOME",
+    "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "run/halo-q2-mini-nothink-mtp-20261108-r893": "run/halo-q2-mini-thinking-mtp-20261108-r895",
+    "for job in plan['evaluation']['jobs']:": "for job in [plan['evaluation']['jobs'][3]]:",
+    " task=job['task'];assert native['task_name'] in(task,'terminal-bench/'+task)": " assert sha(native_raw)=='0965fc4edd217968883bb66d8d3ed5072df485120d36c9736b1c5b1e3a0fdd58'\n task=job['task'];assert native['task_name'] in(task,'terminal-bench/'+task)",
+    "assert len(rows)>=4": "assert len(rows)==1",
+    "original-live-verifier-replay.json": "completed-task-4-verifier-evidence.json"
+  },
+  "read_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "native_rewards_unchanged": true,
+  "future_grant": false
+}

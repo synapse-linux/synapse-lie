@@ -1,0 +1,18 @@
+{
+  "reference_source_sha256": "7860e2b10123d509f5f20b44a3d18bbc391867ba36bb6e55d4028e9e3a970578",
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "task": "nginx-request-logging",
+  "original_task_number": 4,
+  "configuration_only_changes": {
+    "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "job=p['evaluation']['jobs'][0];task=job['task'];assert task=='fix-ocaml-gc'": "job=p['evaluation']['jobs'][3];task=job['task'];assert task=='nginx-request-logging'",
+    "stored=session['task_results'][0]": "stored=session['task_results'][3]",
+    "row['name']=='runner-01'": "row['name']=='runner-04'",
+    "completed-task-1-phase-timing-qualified-audit.json": "completed-task-4-phase-timing-qualified-audit.json"
+  },
+  "transformed_source_sha256": "a698ec9eb7d8633f57c012eafd843921426f5ceebeea7b2e7a39854fc3be5fe7",
+  "read_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "future_grant": false
+}

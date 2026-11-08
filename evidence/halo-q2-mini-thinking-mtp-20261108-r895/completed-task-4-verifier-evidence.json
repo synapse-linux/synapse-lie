@@ -1,0 +1,54 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "22fc44068ef7ee2a3930660cbee9114910e04102fb6e88fdf13565f34a968c3f",
+  "classifier_source_sha256": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+  "sent_source_sha256": "b8b7b0d9a878b29b06fc7d8b529ffe0cba3be38e419e56fcefab2fa15772675d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0,
+  "observation": {
+    "observed_at": "2026-11-08T16:43:10.935962+00:00",
+    "classifier_source_sha256": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+    "actual_plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "tasks": [
+      {
+        "task": "nginx-request-logging",
+        "native_receipt_sha256": "0965fc4edd217968883bb66d8d3ed5072df485120d36c9736b1c5b1e3a0fdd58",
+        "script_sha256": "27761195f53cbfe5941fe39b573631f6c926869e64b7c43220377e1e116528e7",
+        "stdout_sha256": "7756f7d9ed6a9fc57c0469feb12920490cfbf1342ef8ed8a8d01db4b98e819a8",
+        "CTRF_sha256": "9cc98bff287d5a62ed62456b91c040909c1cf035659ea7f5ac716b20b208a6fe",
+        "native_reward": 0,
+        "native_exception_type": null,
+        "classification": "NATIVE_VERIFIER_REPORT",
+        "comparison_eligible": true,
+        "infrastructure_failure_observed": false,
+        "bootstrap_observation": {
+          "official_uv_setup": true,
+          "curl_HTTP_503_observed": false,
+          "public_archive_download_failed": false,
+          "installed_uv_environment_missing": false,
+          "uvx_command_not_found": false,
+          "pytest_session_header_observed": true,
+          "CTRF_present": true,
+          "verifier_bootstrap_failure_observed": false
+        },
+        "native_CTRF_summary": {
+          "tests": 8,
+          "passed": 7,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0
+        }
+      }
+    ],
+    "timing_or_quality_gain_claimed": false,
+    "live_read_is_not_final_collection": true,
+    "native_rewards_unchanged": true,
+    "new_GPU_work": false,
+    "new_model_request": false,
+    "harness_or_runtime_modified": false,
+    "raw_private_text_exported": false,
+    "future_grant": false
+  }
+}

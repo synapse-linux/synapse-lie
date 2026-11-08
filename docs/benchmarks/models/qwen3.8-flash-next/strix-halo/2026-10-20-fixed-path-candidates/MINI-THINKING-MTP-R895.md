@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08:**thinking ON3/19complete,3PASS**,task4active. The first
+Status,2026-11-08:**thinking ON4/19complete,3PASS,one reward0**,task5active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
+Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
+seven pass and one fails. No verifier bootstrap failure is observed.
 The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
@@ -63,6 +65,39 @@ the same saved server for both modes;the actual rejected arrays are not
 observed. This comparison can measure end-to-end outcomes under that bound,
 but cannot qualify the bound or isolate a primary recurrence/precision cause.
 No parser,harness or frozen controller is changed between the two modes.
+
+## Fourth completed native pair,16:40UTC
+
+Nginx-request-logging finishes16:40:06.786210UTC with reward0/no exception.
+The original native wall is359.397710s;the original CLI wall is365.101021s,
+exit0. OFF passes in186.101387s. Native result SHA256
+`0965fc4edd217968883bb66d8d3ed5072df485120d36c9736b1c5b1e3a0fdd58`.
+The per-task counters have7162reasoning tokens,6909MTPdrafts/5316accepted,
+and zero failed prefill/decode or cancelled jobs. These executor facts do
+not change the native task reward.
+
+An independent read with the existing pinned verifier classifier confirms
+the actual CTRF contains eight tests,seven passed and one failed. Pytest
+starts and no official uv-download/environment/uvx failure is observed.
+Classification is`NATIVE_VERIFIER_REPORT`,comparison eligible. This is an
+evaluated task failure;its cause is not established as a kernel,precision,
+MTP,cache or thinking defect by this one pair.
+
+The first four pairs now contain one fail-to-pass,one pass-to-fail and two
+passes in both modes. Task5,git-leak-recovery,is active under the same admitted
+keeper/server. No final19-task comparison or full-window retirement is claimed.
+No task is retried and the original harness remains unchanged.
+
+Evidence under R895:`completed-task-4-phase-timing-qualified-audit.json`,
+`completed-task-4-source-binding.json`,`completed-task-4-verifier-evidence.json`,
+`completed-task-4-verifier-source-binding.json`and`native-progress-04.json`.
+The reusable`inspect-completed-verifier.py`binds the preceding native read,
+exact plan and receipt before reusing the pinned classifier;only observer
+coordinates and one-task selection change. Both complete local-reader and
+sent-remote-body layers are reconstructed separately. Original test source,
+stdout and CTRF hashes are retained;private test output is not exported.
+Both actual read-only commands exit0,local CPU59.375C/52.75C<98C,with no
+extra model request,GPU scope,server or controller edit.
 
 ## Three completed native pairs,16:34UTC
 
