@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/qualify-comparison-report.py", line 32, in <module>
+    assert len(row_body) == 12 and isinstance(row_body[10],ast.For) and isinstance(row_body[-1],ast.Return)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

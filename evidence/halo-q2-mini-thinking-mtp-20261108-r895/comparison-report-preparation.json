@@ -1,0 +1,49 @@
+{
+  "schema": "lie.original-thinking-mini-report-preparation.v1",
+  "passed": true,
+  "GPU_used": false,
+  "unchanged_OFF_retirement_and_native_replay_gate_AST": true,
+  "unchanged_existing_row_validation_AST": true,
+  "additional_safe_fields": [
+    "reasoning_tokens",
+    "MTP_drafted_tokens",
+    "MTP_accepted_tokens"
+  ],
+  "shared_report_CPU_methods": 3,
+  "thinking_comparison_CPU_methods": 4,
+  "synthetic_row_refusals": 9,
+  "actual_draft_setup_refusals": 10,
+  "incomplete_collection_controls": true,
+  "synthetic_ON_fixture_is_not_inference": true,
+  "actual_comparison_CLI_wait_exit": 75,
+  "actual_OFF_and_ON_full_collections_pending": true,
+  "final_comparison_published": false,
+  "source_sha256": {
+    "tools/qualification/mini_combined_report.py": "984484d3dd2bba12a5dd73dc7073097912c24ef6d201cfd71e9d035d093d8ec2",
+    "tools/qualification/test-mini-combined-report.py": "5c037a86b0f705d32f5658ba01a4a0436b81621bd569799af072f7651f8bf8ed",
+    "tools/qualification/mini_thinking_comparison.py": "c208619a4b7c8d14201fb717c7a7426b9ffd1f0528d16f199337469c60627abc",
+    "tools/qualification/test-mini-thinking-comparison.py": "b464c9f267a04b54deed9c2a7316d2e7534d3933e8e72ba39ce2a5f200e452e6"
+  },
+  "actual_commands": {
+    "comparison-report-controls-thermal": {
+      "actual_exit_code": 0,
+      "result_sha256": "fea0484acd1e2a5673e0fb4b757be59ccab4959bf85131cc50423320c4ddfba9",
+      "peak_c": 51.0
+    },
+    "shared-native-report-controls-thermal": {
+      "actual_exit_code": 0,
+      "result_sha256": "9e9af6a4125148297e087a79e658779d61aa8cafb242b68baad33e46cf7690be",
+      "peak_c": 52.5
+    },
+    "comparison-report-actual-wait-thermal": {
+      "actual_exit_code": 75,
+      "result_sha256": "54a6743b05559200f1ab3b2fe82789d1d7ab7da59f87d52e9aa13f0fb4eeca12",
+      "peak_c": 50.25
+    }
+  },
+  "new_model_request": false,
+  "original_harness_or_server_changed": false,
+  "future_grant": false,
+  "initial_binding_failure_preserved": true,
+  "initial_binding_source_sha256": "cc9067c564e75a68f5eca7f8b39647aa53b05f7fd9467ef018e019bc2cc5d731"
+}

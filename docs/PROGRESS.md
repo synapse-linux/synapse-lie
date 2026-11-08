@@ -1,3 +1,17 @@
+## 2026-11-08 — Thinking comparison publisher prepared without inventing results
+
+Read-only native OFF preparation/shared row normalization preserve the previous
+retirement/native replay/check ASTs. A separate ON reader requires actual full
+collection/inventory/19native results,counter arithmetic,real reasoning/MTP/cache
+proof and strong/release/external retirement before pair-table publication.
+The table retains timeout/error/slower rows,phase failures and both OFF scopes;
+reasoning/MTP numeric counters are included without raw conversations or IDs.
+Three shared/four new CPU methods pass,with19row/setup refusals and publication
+refusal for incomplete data. Synthetic ON fixtures are not model results.
+Initial checker-coordinate failure is retained;exact-AST retry0. Actual CLI
+waits75 and publishes nothing. Same two Mini controllers continue unchanged.
+[Method,command and remaining actual test gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md).
+
 ## 2026-11-08 — Owner-requested thinking-ON Mini prepared after OFF suite
 
 Same R886 server/model/MTP and all19 original Mini tasks/parameters;only scored

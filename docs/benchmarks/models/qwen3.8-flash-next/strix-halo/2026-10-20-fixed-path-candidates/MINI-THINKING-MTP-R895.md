@@ -78,12 +78,50 @@ executor policy are hash-pinned rather than copied or weakened.
 - Compare the same19original tasks by native reward and exception category.
 - Compare exact cross-turn repetition and parser/recovery-warning counts.
 - Report native task wall separately from original CLI wall and phase PP/TG.
-- Report actual answer/reasoning/MTP counts;drafts are not output tokens.
+- Report recorded reasoning/MTP counters and native usage;drafts are not
+  answer-token counts and unavailable counts must not be inferred.
 - Preserve slower results,all failures,and the OFF reference's two scopes.
 
 One attempt per setting is a descriptive original-suite comparison,not proof
 of a universal quality or throughput gain. No thinking benefit is measured yet.
 Full collection/review/retirement and the actual ON results remain open.
+
+## Qualified comparison publisher prepared
+
+The shared original-result reporter now exposes read-only preparation and
+one shared row normalizer;its previous retirement/native replay and row
+validation ASTs are preserved. Safe numeric reasoning/drafted/accepted fields
+are added without exporting private interactions. The OFF reporter still
+preserves both process scopes,the first failed review and timeout/cancel counts.
+
+`tools/qualification/mini_thinking_comparison.py` requires that complete OFF
+reader and the complete actual ON collection,driver,plan/source/hash inventory,
+original19native results/counter arithmetic,reasoning/MTP/cache admission proof,
+strong/release and owned process/group/container/external checks. It compares
+the identical scored setup before producing per-task verdict/exception/wall,
+reasoning/MTP and descriptive core-rate columns. Slower rows and failed phase
+calls remain visible. Cross-turn repetition analysis remains a separate audit
+of the exact saved native trajectories,not a conclusion from this pair table.
+
+Three shared-report and four new comparison CPU methods pass,including19
+row/setup refusals,privacy controls and incomplete-collection publication
+refusals. The ON fixture is a synthetic view of historical records,not thinking
+inference. One initial AST-coordinate checker failure is preserved;the corrected
+binding uses exact statement matching and exits0. No server/harness/controller
+input is edited by this reporting work. Actual CLI returns75 and creates
+neither final report while collections are incomplete;no ON result is claimed.
+
+After actual complete collection,run:
+
+```
+python3 -B tools/qualification/mini_thinking_comparison.py evidence/halo-q2-mini-nothink-mtp-20261108-r893 evidence/halo-q2-mini-thinking-mtp-20261108-r895
+```
+
+The outputs will be `thinking-off-vs-on.json` and `thinking-off-vs-on.csv`
+under R895;both are currently absent. Evidence:
+`comparison-report-preparation.json`,the four actual report/control thermal
+records and retained initial checker source/log/status. These are publication
+method checks,not a finished comparison or a new GPU/model request.
 
 The requested thinking comparison takes priority over the prepared SSM
 prefill experiment. Its build kit remains retained but is not automatically

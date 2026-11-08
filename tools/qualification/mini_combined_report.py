@@ -27,6 +27,34 @@ def seconds(value):
     return value
 
 
+def task_row(row,label):
+    reward=row['rewards'].get('reward')
+    if reward is not None:assert type(reward)in(int,float)and math.isfinite(reward)
+    exception=row['exception'];kind=exception.get('exception_type')if exception else None
+    assert kind is None or(type(kind)is str and len(kind)<=128 and all(c.isalnum()or c in'._'for c in kind))
+    assert type(row['passed'])is bool and row['passed']is(reward==1 and exception is None)
+    value=dict(task=row['task'],window=label,passed=row['passed'],reward=reward,exception_type=kind,
+        task_wall_seconds=seconds(row['task_wall_seconds']),command_wall_seconds=seconds(row['command_wall_seconds']),
+        original_runner_exit_code=row['actual_runner_exit_code'],native_receipt_sha256=row['original_receipt_sha256'])
+    assert type(value['original_runner_exit_code'])is int
+    value['reasoning_tokens']=row['reasoning_tokens']
+    for source,target in (('mtp_drafted_tokens','MTP_drafted_tokens'),('mtp_accepted_tokens','MTP_accepted_tokens')):
+        value[target]=row['MTP'][source]
+    assert all(type(value[k])is int and value[k]>=0 for k in ('reasoning_tokens','MTP_drafted_tokens','MTP_accepted_tokens'))
+    for phase,short in (('prefill','PP'),('decode','TG')):
+        values=row['phase_deltas'][phase]
+        for key in('calls','tokens','duration_ns','failed_calls'):
+            assert type(values[key])is int and values[key]>=0
+        assert values['failed_calls']<=values['calls']
+        rate=values['tokens']*1e9/values['duration_ns']if values['duration_ns']else None
+        assert values['tokens']==0 or values['duration_ns']>0
+        assert rate==row[short+'_tps']
+        value[short+'_observed_core_tps']=rate
+        value[short+'_failed_calls']=values['failed_calls']
+        value[short+'_contains_no_failed_calls']=values['failed_calls']==0
+    return value
+
+
 def assemble(first,tail,binding):
     combined=binding['combined_original_Mini']
     assert type(first['completed'])is int and type(first['requested'])is int and first['requested']==19
@@ -41,26 +69,7 @@ def assemble(first,tail,binding):
     rows=[]
     for label,summary in ((retirement.FIRST_LABEL,first),(retirement.LABEL,tail)):
         for row in summary['tasks']:
-            reward=row['rewards'].get('reward')
-            if reward is not None:assert type(reward)in(int,float)and math.isfinite(reward)
-            exception=row['exception'];kind=exception.get('exception_type')if exception else None
-            assert kind is None or(type(kind)is str and len(kind)<=128 and all(c.isalnum()or c in'._'for c in kind))
-            assert type(row['passed'])is bool and row['passed']is(reward==1 and exception is None)
-            value=dict(task=row['task'],window=label,passed=row['passed'],reward=reward,exception_type=kind,
-                task_wall_seconds=seconds(row['task_wall_seconds']),command_wall_seconds=seconds(row['command_wall_seconds']),
-                original_runner_exit_code=row['actual_runner_exit_code'],native_receipt_sha256=row['original_receipt_sha256'])
-            assert type(value['original_runner_exit_code'])is int
-            for phase,short in (('prefill','PP'),('decode','TG')):
-                values=row['phase_deltas'][phase]
-                for key in('calls','tokens','duration_ns','failed_calls'):
-                    assert type(values[key])is int and values[key]>=0
-                assert values['failed_calls']<=values['calls']
-                rate=values['tokens']*1e9/values['duration_ns']if values['duration_ns']else None
-                assert values['tokens']==0 or values['duration_ns']>0
-                assert rate==row[short+'_tps']
-                value[short+'_observed_core_tps']=rate
-                value[short+'_failed_calls']=values['failed_calls']
-                value[short+'_contains_no_failed_calls']=values['failed_calls']==0
+            value=task_row(row,label)
             rows.append(value)
     assert [r['task']for r in rows]==combined['original_order']
     assert len(rows)==len({r['task']for r in rows})==19
@@ -77,7 +86,7 @@ def assemble(first,tail,binding):
         raw_text_exported=False,raw_token_ID_values_exported=False,quality_promoted=False,new_GPU_work=False,future_grant=False)
 
 
-def publish(directory):
+def prepare(directory):
     directory=Path(directory)
     binding=retirement.bind_collected(directory)
     first_directory=directory.parent/retirement.FIRST_LABEL
@@ -113,6 +122,12 @@ def publish(directory):
         first_summary_sha256=sha(first_directory/'task-summary.json'),continuation_summary_sha256=sha(directory/'task-summary.json'),
         final_strong_sha256=binding['strong_sha256'],final_release_sha256=binding['release_sha256'])
     report['reporter_source_sha256']=sha(Path(__file__))
+    return report
+
+
+def publish(directory):
+    directory=Path(directory)
+    report=prepare(directory)
     encoded=(json.dumps(report,indent=2,allow_nan=False)+'\n').encode()
     table=io.StringIO();writer=csv.DictWriter(table,fieldnames=list(report['tasks'][0]),lineterminator='\n')
     writer.writeheader();writer.writerows(report['tasks'])
