@@ -38,6 +38,55 @@ repeated context recovery. Native log markers show full-summary failures and
 short-summary successes, without a new saved main-agent step. Earlier snapshots
 below remain dated evidence;none is a task verdict or primary-loop diagnosis.
 
+## Native continuation at07:42UTC:7PASS and one HTTP exception
+
+Original R893 now has8/18 completed tasks:7PASS and one native exception.
+`headless-terminal` passes in196.841309s; `mailman` is active. Combined distinct
+R891/R893 coverage is9/19,7PASS/2exceptions,10remaining. The first R891 timeout
+is not retried or removed. Final collection and independent window review
+remain pending;these observations are not a complete19-task score.
+
+| Newly completed original task | Native result | Native task seconds |
+|---|---|---:|
+| regex-log | BadRequestError,HTTP400 `invalid_messages`,reward{} | 2164.031225 |
+| headless-terminal | PASS,reward1,no exception | 196.841309 |
+
+The exact frozen native reader, counter audit and executor-outcome classifier
+independently replay the finished regex receipt
+`56ca6832585f90fa383542cbbfa8ad0c1a6bb27deb22ba7819df1c9403b13ddb`.
+The original finished main trajectory contains512agent steps and no separate
+summary/continuation files. Earlier live reads were partial saves at33steps,
+not proof that the original agent had stopped advancing at that point.
+The task has512completed core requests and0failed/cancelled/output-validation
+counts. Its phase failure counts are0;embedded MTP drafts40104/accepted38282,
+reasoning tokens0. Zero executor errors does not clear the original HTTP error
+or demonstrate that the agent's repeated exchanges were productive.
+
+The original trial log contains506literal `Parser warnings:` markers and
+three `Unknown Error in LLM interaction:` markers. These are source-defined
+log occurrences,not506distinct parse errors or three independent task failures.
+Public original source hashes match the frozen plan;raw commands,responses,
+logs and token IDs are not exported. The original native error is preserved.
+
+The retained R886 and current `src/chat_tools.c` and `include/lie/executor.h`
+are byte-identical. They retain the1024-message bound and generic
+`invalid_messages` rejection. The512completed exchanges are consistent with
+reaching that bound,but the actual rejected wire message array is unobserved;
+no exact rejection branch or primary-loop cause is claimed. In particular,
+there is no basis here to patch Harbor,increase a limit blindly or attribute
+the failure to a kernel. Requested terminal durations in the earlier33-step
+save total11.7seconds/max2seconds;they are requested minima,not measured wall
+times and cannot close the36-minute task budget.
+
+Evidence under R893: `inspect-native-wait.py`, `native-wait-audit.json`,
+`inspect-native-recovery.py`, `native-recovery-audit-20261108T073831728411Z.json`,
+`inspect-completed-regex.py`, `completed-regex-audit.json`,
+`regex-interpretation-binding.json` and
+`native-counts-20261108T074211.901832Z.json`, with actual thermal command records.
+All three read-only observer commands exit0;the largest recorded local peak
+is85C under98C. No model request,task retry,live-server/harness/settings change
+or additional GPU scope is introduced.
+
 ## Final consolidated publication prepared, not yet produced
 
 `tools/qualification/mini_combined_report.py` now prepares the final19distinct

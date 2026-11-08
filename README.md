@@ -1,6 +1,7 @@
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
-`fix-ocaml-gc` and `pypi-server` PASS in26m01s/4m29s;nginx active at06:34UTC.
-Combined distinct coverage3/19 includes the original first-task timeout.
+at07:42UTC, R893 has8/18 completed:7PASS and one `regex-log` HTTP400
+`invalid_messages` exception; `mailman` is active. `headless-terminal` PASS
+in196.841309s. Combined distinct coverage9/19 includes the original first-task timeout.
 Final window review/collection are pending;this is not a complete Mini score.
 
 [Requested no-thinking/MTP Mini R891](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
@@ -49,11 +50,10 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 # Synapse LIE
 
 [Original no-thinking/MTP Mini R891](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
-the first task is still active. Repeated agent/tool exchanges begin around12K
-tokens. Later the reported frontier reaches256K and core failures rise; native
-context recovery repeatedly attempts full summaries and succeeds on short
-summaries,without a new saved main-agent step. Physical KV correctness,primary
-cause and task verdict remain open;the original suite and server are unchanged.
+the first-task timeout and failed operational review are preserved. The unchanged
+server runs the18 unattempted tasks in R893, with no retry of that first task.
+Historical repetition and later context-recovery evidence do not establish
+physical KV correctness or a primary cause. The original harness is unchanged.
 The known conditional API-default difference is rechecked on actual R886
 sources:24 Chat/Responses cases pass normally and under ASan/UBSan,including
 core copying. Effective Mini wire controls and a causal explanation remain open.

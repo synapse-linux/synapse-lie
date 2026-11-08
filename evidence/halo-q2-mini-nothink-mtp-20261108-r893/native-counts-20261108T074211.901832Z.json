@@ -1,0 +1,158 @@
+{
+  "schema": "lie.original-mini-live-counts.v1",
+  "observed_at": "2026-11-08T07:42:11.901832+00:00",
+  "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+  "source_sha256": "4a1442ca4b77a5d253f37a721ef9d4e873d0bf6a9bcd1c77fe05b956bba9b19e",
+  "session_state": "RUNNER-09",
+  "keeper_live": true,
+  "server_live": true,
+  "release_present": false,
+  "tasks": [
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1560.700709,
+      "phase_rates": {
+        "prefill": 892.3679355269193,
+        "decode": 44.34499568451747
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 5084,
+        "mtp_accepted_tokens": 3976
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 268.519238,
+      "phase_rates": {
+        "prefill": 798.6287328491736,
+        "decode": 46.640149734303506
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2054,
+        "mtp_accepted_tokens": 1658
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 186.101387,
+      "phase_rates": {
+        "prefill": 1057.3581540684058,
+        "decode": 48.09355208135074
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1599,
+        "mtp_accepted_tokens": 1334
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 147.710022,
+      "phase_rates": {
+        "prefill": 868.493950886593,
+        "decode": 43.85426280545289
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1040,
+        "mtp_accepted_tokens": 791
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 181.311662,
+      "phase_rates": {
+        "prefill": 755.1828784899317,
+        "decode": 45.26196459230502
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 1778,
+        "mtp_accepted_tokens": 1403
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1136.542423,
+      "phase_rates": {
+        "prefill": 929.5500668683276,
+        "decode": 48.431853922750264
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 23603,
+        "mtp_accepted_tokens": 20496
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    },
+    {
+      "task": "regex-log",
+      "passed": false,
+      "rewards": {},
+      "original_wall_seconds": 2164.031225,
+      "phase_rates": {
+        "prefill": 358.05444500664345,
+        "decode": 53.16970128351773
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 40104,
+        "mtp_accepted_tokens": 38282
+      },
+      "reasoning_tokens": 0,
+      "exception_type": "BadRequestError"
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 196.841309,
+      "phase_rates": {
+        "prefill": 792.773101979227,
+        "decode": 47.37326002267938
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 2148,
+        "mtp_accepted_tokens": 1773
+      },
+      "reasoning_tokens": 0,
+      "exception_type": null
+    }
+  ],
+  "live_partial_observation": true,
+  "final_window_review_pending": true,
+  "new_model_or_GPU_request": false,
+  "raw_private_text_exported": false
+}

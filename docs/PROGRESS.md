@@ -1,3 +1,23 @@
+## 2026-11-08 — Mini reaches7PASS; regex HTTP rejection remains visible
+
+At07:42:11UTC original R893 has8/18 completed:7PASS and one native
+`regex-log` BadRequestError/HTTP400 `invalid_messages`, with no task retry.
+`headless-terminal` passes in196.841309s; original `mailman` is active.
+Combined distinct R891/R893 coverage is9/19,7PASS/2exceptions,10remaining;
+this is not a complete single-process score or final window review.
+
+Read-only frozen-reader replay binds the regex result hash,2164.031225s wall,
+512completed core jobs/512native agent steps,506literal parser-warning markers,
+zero prefill/decode failed calls and positive embedded-MTP drafts. The live
+trajectory had been a stale partial save;the finished original has512steps.
+There are no summary/continuation files in this finished regex trial. Parser
+warnings are not relabelled506distinct parse errors. The actual retained/current
+C17 parser and header match and retain the1024-message guard, but the rejected
+wire message array is unobserved:that guard is a hypothesis,not a proven cause.
+No harness,server,sampling,timeout or kernel is changed during the suite.
+All new observer commands exit0;local thermal peaks stay below98C.
+[Dated results,source binding and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — Final distinct19-task publication gate prepared
 
 The consolidated native-result JSON/CSV reporter requires actual verified1+18
