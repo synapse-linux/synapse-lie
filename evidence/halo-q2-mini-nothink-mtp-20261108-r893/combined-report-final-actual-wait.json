@@ -1,0 +1,8 @@
+{
+  "actual_exit_code": 75,
+  "stdout": "{\"state\": \"WAITING_FOR_ACTUAL_ORIGINAL_MINI_COLLECTION\", \"complete_report_published\": false, \"new_GPU_work\": false}\n",
+  "stderr": "",
+  "source_sha256": "afd54351a99cc216134e5bfbd0096dd6fdec6f0b74be496e00f171a59c465719",
+  "read_only": true,
+  "new_GPU_work": false
+}

@@ -38,6 +38,32 @@ repeated context recovery. Native log markers show full-summary failures and
 short-summary successes, without a new saved main-agent step. Earlier snapshots
 below remain dated evidence;none is a task verdict or primary-loop diagnosis.
 
+## Final consolidated publication prepared, not yet produced
+
+`tools/qualification/mini_combined_report.py` now prepares the final19distinct
+original-task JSON/CSV without pretending either process completed19tasks.
+It first requires the exact compound retirement reader and actual full local
+collection, then rechecks original native verdicts/receipt hashes, task/CLI wall
+and executor counter arithmetic. Existing frozen native/phase readers are
+reused. The original timeout and failed first-window review stay visible;
+failed/cancelled phase calls retain their arithmetic rates and explicit flags.
+Only verdicts,times,counters and hashes are published,no raw task text/token IDs.
+
+Three CPU methods pass, including13malformed/reordered/duplicate/incomplete/
+fabricated-result refusals and privacy controls. The historical18-task suffix
+is a synthetic publication fixture,not actual R893 inference. The real CLI exits
+75 on incomplete collection and creates neither final output. This closes
+reporter preparation only,not actual final review/publication or a model score.
+
+After actual collection,run once:
+
+```
+python3 -B tools/qualification/mini_combined_report.py evidence/halo-q2-mini-nothink-mtp-20261108-r893
+```
+
+No build,model request,task retry or automatic GPU admission is introduced.
+Evidence: `combined-report-preparation-qualification.json` under R893.
+
 ## Native continuation advances, 2026-11-08T07:03UTC
 
 The unchanged original R893 loop records6/18completed tasks, all reward1;

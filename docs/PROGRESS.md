@@ -1,3 +1,14 @@
+## 2026-11-08 — Final distinct19-task publication gate prepared
+
+The consolidated native-result JSON/CSV reporter requires actual verified1+18
+retirement/collection and original receipt/time/counter checks before writing.
+It preserves the timeout,failed first review,two process scopes and failed-call
+flags;it exports no raw text/token IDs. Three CPU methods/13negative cases pass;
+a synthetic historical suffix is not a new Mini result. Actual CLI waits75 and
+creates no final report while original R893 remains incomplete. No new GPU or
+model request,benchmark/harness change or automatic next window.
+[Publication contract and command](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — Original Mini reaches6PASS; active-task audit stays scoped
 
 Original `cobol-modernization` completes PASS in1136.542423s. The continuation

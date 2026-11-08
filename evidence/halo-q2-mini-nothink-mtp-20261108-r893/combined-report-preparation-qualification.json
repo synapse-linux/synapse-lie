@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "scope": "CPU-only preparation of a final two-process original-Mini publication; no complete result exists yet",
+  "actual_CPU_unittest_methods": 3,
+  "negative_metadata_and_result_cases": 13,
+  "synthetic_historical_suffix_is_not_R893_inference": true,
+  "actual_publication_wait_exit_code": 75,
+  "report_outputs_created": false,
+  "remote_access": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "raw_text_exported": false,
+  "raw_token_ID_values_exported": false,
+  "first_native_timeout_preserved": true,
+  "original_first_operational_review_stays_failed": true,
+  "single_continuous19_task_run_claimed": false,
+  "source_sha256": {
+    "tools/qualification/mini_combined_report.py": "afd54351a99cc216134e5bfbd0096dd6fdec6f0b74be496e00f171a59c465719",
+    "tools/qualification/test-mini-combined-report.py": "5c037a86b0f705d32f5658ba01a4a0436b81621bd569799af072f7651f8bf8ed",
+    "tools/qualification/mini_continuation_retirement.py": "a87a1ec35d05f6a72191684adc2719c8be2856f3e28d0173a968a1df6a5a12af"
+  },
+  "control_result_sha256": "144caa4618f5834dd64bc54bd1ef992ba73a86b80d5f2a710fe34a6e1ed8dfb9",
+  "control_log_sha256": "59c6193b245be82b8cb24d46c753448ec6010b06166b65e486db00fd23986010",
+  "actual_wait_sha256": "675f11681b5be5d140da777eed24438a5a519f8bc925d61e4a21b05ae5c314e0",
+  "actual_final_collection_and_publication_qualified": false,
+  "future_grant": false
+}
