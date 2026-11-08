@@ -40859,3 +40859,20 @@ source-reference inversion; CTest8,build failed,no client/model promotion.
 All7373 collection hashes and external retirement pass. Strongc7057fb4 and
 release8676f19e are distinct from successful compilation/test acceptance.
 [Actual failed build and preserved preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md).
+
+## 2026-11-08 — R884 image custody method passes;R885 exact source-reference repair
+
+Seven CPU cases and two original R869 ordinary-AR HSA captures verify complete
+image bytes and the1032-byte hint function. Initial control-role replay1 is
+preserved; corrected replay0 follows the actual original dual-module capture.
+No new normal-model/MTP/GPU qualification or performance is claimed.
+
+R874's actual37/38 failure is the historical attention-source test omitting
+three already-qualified MTP views. Exact three-coordinate test-only inversion
+recovers unchanged R654 hash61c3606d. Actual read-only CMake projection0 and
+local source verifier0 (CPU76.125/74C) preserve compiler inputs/runtime/kernels.
+Nine partial/duplicate CMake refusals are added to the existing attention test;
+actual fresh38CTest/client build still pending. Original failed build is not
+restarted or promoted. Goal remains normal delivery,then next measured axis.
+[Byte custody](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-IMAGE-CUSTODY-R884.md)
+and [reference repair](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-REFERENCE-REPAIR-R885.md).

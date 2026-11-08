@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "actual_retained_executor_sha256": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+  "actual_before_MTP_projection_sha256": "450ce6136d91828bc154340d12cf7be18d3b2d149f826c5d14d0a2286dc9b478",
+  "historical_reference_sha256": "61c3606d9920b7af46729289b73f22898f57bfcbda8ecf211c203c7e0037dbd7",
+  "exact_MTP_view_coordinates": 3,
+  "historical_hash_unchanged": true,
+  "projection_is_not_a_compiler_input": true,
+  "actual_CMake_projection_query_exit_code": 0,
+  "actual_full_CTest_retry": false,
+  "nine_CMake_refusal_cases_added_but_not_executed_yet": true,
+  "numerical_runtime_source_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false,
+  "source_sha256": {
+    "tests/qwen_attention_tagged_model_recipe.cmake": "ead5afb196ced2c3e5869bd67baa7aa54aefa5dd9dc1fe43ebb6fb202a8997fd",
+    "tests/qwen_mtp_view_reference.cmake": "a40c563e4df0acf45d47db579a75f702baab6c50a4b8246095fc505ac832217f",
+    "tests/qwen_mtp_view_reference_edits.json": "fa51e98319d1dd4985de01a52605c30a3ffca56014720677e48264ddbae9538e"
+  }
+}

@@ -88,3 +88,12 @@ Final receipt: `method-qualification.json`, SHA256
 `7b690094d97eec40dde57209a8fd0c5a2920135a1bf4f3e453f68ab9bf099329`.
 The two original R869 raw traces stay in their existing retained scope; no raw
 interaction, model payload, executable, object or new trace is committed here.
+
+## R884 byte-custody method and R885 reference correction
+
+The complete-image/saved-HSA byte reader now passes seven CPU unit cases and
+two immutable historical ordinary-AR captures. This closes the reader method,
+not any actual normal-model gate above. R874's37/38 build failure is retained;
+a precise test-only MTP historical projection is prepared for a fresh retry.
+[Image custody and exact limits](Q8-WEIGHT-HINT-NORMAL-IMAGE-CUSTODY-R884.md).
+[Historical-reference cause,correction and remaining build](Q8-WEIGHT-HINT-REFERENCE-REPAIR-R885.md).
