@@ -1,0 +1,729 @@
+{
+  "observed_at": "2026-11-08T04:59:05.451725+00:00",
+  "label": "halo-q2-mini-nothink-mtp-20261108-r891",
+  "plan_sha256": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26",
+  "source_findings": [
+    {
+      "source": "agents/terminus_2/terminus_2.py",
+      "source_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+      "sampling_source_findings": [
+        {
+          "line": 163,
+          "kind": "argument_default",
+          "parameter": "temperature",
+          "value": null
+        },
+        {
+          "line": 258,
+          "kind": "call_keyword",
+          "parameter": "temperature",
+          "constant": false,
+          "value": null,
+          "expression": "temperature"
+        }
+      ],
+      "public_context_recovery_source": [
+        {
+          "line": 735,
+          "public_source": "            filename_suffix=filename_suffix,"
+        },
+        {
+          "line": 736,
+          "public_source": "            summary_text=summary_text,"
+        },
+        {
+          "line": 737,
+          "public_source": "        )"
+        },
+        {
+          "line": 738,
+          "public_source": ""
+        },
+        {
+          "line": 739,
+          "public_source": "        return response, trajectory_ref"
+        },
+        {
+          "line": 740,
+          "public_source": ""
+        },
+        {
+          "line": 741,
+          "public_source": "    async def _summarize("
+        },
+        {
+          "line": 742,
+          "public_source": "        self, chat: Chat, original_instruction: str, session: TmuxSession"
+        },
+        {
+          "line": 743,
+          "public_source": "    ) -> tuple[str, list[SubagentTrajectoryRef] | None]:"
+        },
+        {
+          "line": 744,
+          "public_source": "        \"\"\"Create a summary of the agent's work to pass to a new agent instance."
+        },
+        {
+          "line": 745,
+          "public_source": ""
+        },
+        {
+          "line": 746,
+          "public_source": "        This method implements a three-step context summarization process using separate"
+        },
+        {
+          "line": 747,
+          "public_source": "        subagents to compress conversation history while preserving critical information:"
+        },
+        {
+          "line": 748,
+          "public_source": ""
+        },
+        {
+          "line": 749,
+          "public_source": "        **Step 1: Summary Generation (SUBAGENT 1)**"
+        },
+        {
+          "line": 750,
+          "public_source": "        - Message history: Unwound chat.messages (limited context after token freeing)"
+        },
+        {
+          "line": 751,
+          "public_source": "        - Prompt: Generate comprehensive summary of all work completed so far"
+        },
+        {
+          "line": 752,
+          "public_source": "        - Response: summary_response.content (detailed narrative of progress)"
+        },
+        {
+          "line": 753,
+          "public_source": ""
+        },
+        {
+          "line": 754,
+          "public_source": "        **Step 2: Question Asking (SUBAGENT 2)**"
+        },
+        {
+          "line": 755,
+          "public_source": "        - Message history: [] (fresh start, no conversation context)"
+        },
+        {
+          "line": 756,
+          "public_source": "        - Prompt: Given the original task, summary from Step 1, and current terminal screen,"
+        },
+        {
+          "line": 757,
+          "public_source": "        generate questions about information missing from the summary."
+        },
+        {
+          "line": 1011,
+          "public_source": ""
+        },
+        {
+          "line": 1012,
+          "public_source": "            return llm_response"
+        },
+        {
+          "line": 1013,
+          "public_source": ""
+        },
+        {
+          "line": 1014,
+          "public_source": "        except ContextLengthExceededError:"
+        },
+        {
+          "line": 1015,
+          "public_source": "            # First, we check whether we want to summarize or not"
+        },
+        {
+          "line": 1016,
+          "public_source": "            if not self._enable_summarize:"
+        },
+        {
+          "line": 1017,
+          "public_source": "                self.logger.debug(\"Context length exceeded and summarization is OFF.\")"
+        },
+        {
+          "line": 1018,
+          "public_source": "                raise"
+        },
+        {
+          "line": 1019,
+          "public_source": ""
+        },
+        {
+          "line": 1020,
+          "public_source": "            self.logger.debug(\"Context length exceeded. Using fallback summarization.\")"
+        },
+        {
+          "line": 1021,
+          "public_source": ""
+        },
+        {
+          "line": 1022,
+          "public_source": "            if session is None:"
+        },
+        {
+          "line": 1023,
+          "public_source": "                raise RuntimeError(\"Cannot handle context length error without session\")"
+        },
+        {
+          "line": 1024,
+          "public_source": ""
+        },
+        {
+          "line": 1025,
+          "public_source": "            self._unwind_messages_to_free_tokens(chat, target_free_tokens=4000)"
+        },
+        {
+          "line": 1026,
+          "public_source": ""
+        },
+        {
+          "line": 1027,
+          "public_source": "            summary_prompt = None"
+        },
+        {
+          "line": 1028,
+          "public_source": "            # Fallback 1: Try full summary"
+        },
+        {
+          "line": 1029,
+          "public_source": "            try:"
+        },
+        {
+          "line": 1030,
+          "public_source": "                self.logger.debug(\"SUMMARIZATION: Attempting full summary\")"
+        },
+        {
+          "line": 1031,
+          "public_source": "                summary_prompt, subagent_trajectory_refs = await self._summarize("
+        },
+        {
+          "line": 1032,
+          "public_source": "                    chat, original_instruction, session"
+        },
+        {
+          "line": 1033,
+          "public_source": "                )"
+        },
+        {
+          "line": 1034,
+          "public_source": "                # Store subagent_refs to include in the trajectory"
+        },
+        {
+          "line": 1035,
+          "public_source": "                self._pending_subagent_refs = subagent_trajectory_refs"
+        },
+        {
+          "line": 1036,
+          "public_source": "                # Store handoff prompt to add as a user step"
+        },
+        {
+          "line": 1037,
+          "public_source": "                self._pending_handoff_prompt = summary_prompt"
+        },
+        {
+          "line": 1038,
+          "public_source": "                self.logger.debug(\"SUMMARIZATION: Full summary succeeded\")"
+        },
+        {
+          "line": 1039,
+          "public_source": "            except Exception as e:"
+        },
+        {
+          "line": 1040,
+          "public_source": "                self.logger.debug(f\"SUMMARIZATION: Full summary failed: {e}\")"
+        },
+        {
+          "line": 1041,
+          "public_source": ""
+        },
+        {
+          "line": 1042,
+          "public_source": "            # Fallback 2: Try short summary"
+        },
+        {
+          "line": 1043,
+          "public_source": "            if summary_prompt is None:"
+        },
+        {
+          "line": 1044,
+          "public_source": "                try:"
+        },
+        {
+          "line": 1045,
+          "public_source": "                    self.logger.debug(\"SUMMARIZATION: Attempting short summary\")"
+        },
+        {
+          "line": 1046,
+          "public_source": "                    current_screen = await session.capture_pane(capture_entire=False)"
+        },
+        {
+          "line": 1047,
+          "public_source": "                    limited_screen = current_screen[-1000:] if current_screen else \"\""
+        },
+        {
+          "line": 1048,
+          "public_source": ""
+        },
+        {
+          "line": 1049,
+          "public_source": "                    short_prompt = f\"Briefly continue this task: {original_instruction}\\n\\nCurrent state: {limited_screen}\\n\\nNext steps (2-3 sentences):\""
+        },
+        {
+          "line": 1050,
+          "public_source": ""
+        },
+        {
+          "line": 1051,
+          "public_source": "                    short_llm_response: LLMResponse = await self._llm.call("
+        },
+        {
+          "line": 1052,
+          "public_source": "                        prompt=short_prompt,"
+        },
+        {
+          "line": 1053,
+          "public_source": "                        **self._llm_call_kwargs,"
+        },
+        {
+          "line": 1054,
+          "public_source": "                    )"
+        },
+        {
+          "line": 1055,
+          "public_source": "                    summary_prompt = f\"{original_instruction}\\n\\nSummary: {short_llm_response.content}\""
+        },
+        {
+          "line": 1056,
+          "public_source": "                    self.logger.debug(\"SUMMARIZATION: Short summary succeeded\")"
+        },
+        {
+          "line": 1057,
+          "public_source": "                except Exception as e:"
+        },
+        {
+          "line": 1058,
+          "public_source": "                    self.logger.error(f\"SUMMARIZATION: Short summary failed: {e}\")"
+        },
+        {
+          "line": 1059,
+          "public_source": ""
+        },
+        {
+          "line": 1060,
+          "public_source": "            # Fallback 3: Ultimate fallback (no LLM calls)"
+        },
+        {
+          "line": 1061,
+          "public_source": "            if summary_prompt is None:"
+        },
+        {
+          "line": 1062,
+          "public_source": "                self.logger.debug(\"SUMMARIZATION: Using ultimate fallback\")"
+        },
+        {
+          "line": 1063,
+          "public_source": "                current_screen = await session.capture_pane(capture_entire=False)"
+        },
+        {
+          "line": 1064,
+          "public_source": "                limited_screen = current_screen[-1000:] if current_screen else \"\""
+        },
+        {
+          "line": 1065,
+          "public_source": "                summary_prompt = ("
+        },
+        {
+          "line": 1066,
+          "public_source": "                    f\"{original_instruction}\\n\\nCurrent state: {limited_screen}\""
+        },
+        {
+          "line": 1067,
+          "public_source": "                )"
+        },
+        {
+          "line": 1068,
+          "public_source": ""
+        },
+        {
+          "line": 1069,
+          "public_source": "            try:"
+        },
+        {
+          "line": 1070,
+          "public_source": "                start_time = time.time()"
+        },
+        {
+          "line": 1071,
+          "public_source": "                llm_response = await chat.chat("
+        },
+        {
+          "line": 1072,
+          "public_source": "                    summary_prompt,"
+        },
+        {
+          "line": 1073,
+          "public_source": "                    **self._llm_call_kwargs,"
+        },
+        {
+          "line": 1074,
+          "public_source": "                )"
+        },
+        {
+          "line": 1075,
+          "public_source": "                end_time = time.time()"
+        },
+        {
+          "line": 1076,
+          "public_source": "                request_time_ms = (end_time - start_time) * 1000"
+        },
+        {
+          "line": 1077,
+          "public_source": "                self._api_request_times.append(request_time_ms)"
+        },
+        {
+          "line": 1078,
+          "public_source": ""
+        },
+        {
+          "line": 1079,
+          "public_source": "            except Exception as e:"
+        },
+        {
+          "line": 1080,
+          "public_source": "                self.logger.error(f\"Even fallback chat failed: {e}\")"
+        },
+        {
+          "line": 1081,
+          "public_source": "                llm_response = LLMResponse("
+        },
+        {
+          "line": 1082,
+          "public_source": "                    content=\"Technical difficulties. Please continue with the task.\""
+        },
+        {
+          "line": 1083,
+          "public_source": "                )"
+        },
+        {
+          "line": 1084,
+          "public_source": ""
+        },
+        {
+          "line": 1085,
+          "public_source": "            return llm_response"
+        }
+      ]
+    },
+    {
+      "source": "llms/chat.py",
+      "source_sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+      "sampling_source_findings": [],
+      "public_context_recovery_source": []
+    },
+    {
+      "source": "llms/lite_llm.py",
+      "source_sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+      "sampling_source_findings": [
+        {
+          "line": 65,
+          "kind": "argument_default",
+          "parameter": "temperature",
+          "value": null
+        }
+      ],
+      "public_context_recovery_source": [
+        {
+          "line": 9,
+          "public_source": "    AuthenticationError as LiteLLMAuthenticationError,"
+        },
+        {
+          "line": 10,
+          "public_source": ")"
+        },
+        {
+          "line": 11,
+          "public_source": "from litellm.exceptions import ("
+        },
+        {
+          "line": 12,
+          "public_source": "    BadRequestError as LiteLLMBadRequestError,"
+        },
+        {
+          "line": 13,
+          "public_source": ")"
+        },
+        {
+          "line": 14,
+          "public_source": "from litellm.exceptions import ("
+        },
+        {
+          "line": 15,
+          "public_source": "    ContextWindowExceededError as LiteLLMContextWindowExceededError,"
+        },
+        {
+          "line": 16,
+          "public_source": ")"
+        },
+        {
+          "line": 17,
+          "public_source": "from litellm.litellm_core_utils.get_supported_openai_params import ("
+        },
+        {
+          "line": 18,
+          "public_source": "    get_supported_openai_params,"
+        },
+        {
+          "line": 19,
+          "public_source": ")"
+        },
+        {
+          "line": 20,
+          "public_source": "from litellm.utils import get_model_info"
+        },
+        {
+          "line": 21,
+          "public_source": "from pydantic import BaseModel"
+        },
+        {
+          "line": 22,
+          "public_source": "from tenacity import ("
+        },
+        {
+          "line": 23,
+          "public_source": "    retry,"
+        },
+        {
+          "line": 24,
+          "public_source": "    retry_if_exception_type,"
+        },
+        {
+          "line": 25,
+          "public_source": "    retry_if_not_exception_type,"
+        },
+        {
+          "line": 26,
+          "public_source": "    stop_after_attempt,"
+        },
+        {
+          "line": 27,
+          "public_source": "    wait_exponential,"
+        },
+        {
+          "line": 28,
+          "public_source": ")"
+        },
+        {
+          "line": 29,
+          "public_source": ""
+        },
+        {
+          "line": 30,
+          "public_source": "from harbor.llms.base import ("
+        },
+        {
+          "line": 31,
+          "public_source": "    BaseLLM,"
+        },
+        {
+          "line": 628,
+          "public_source": ""
+        },
+        {
+          "line": 629,
+          "public_source": "    def _handle_litellm_error(self, e: Exception) -> NoReturn:"
+        },
+        {
+          "line": 630,
+          "public_source": "        \"\"\"Translate litellm exceptions into harbor exceptions."
+        },
+        {
+          "line": 631,
+          "public_source": ""
+        },
+        {
+          "line": 632,
+          "public_source": "        Always re-raises; never returns normally."
+        },
+        {
+          "line": 633,
+          "public_source": "        \"\"\""
+        },
+        {
+          "line": 634,
+          "public_source": "        if isinstance(e, LiteLLMContextWindowExceededError):"
+        },
+        {
+          "line": 635,
+          "public_source": "            raise ContextLengthExceededError"
+        },
+        {
+          "line": 636,
+          "public_source": "        if isinstance(e, LiteLLMAuthenticationError):"
+        },
+        {
+          "line": 637,
+          "public_source": "            raise e"
+        },
+        {
+          "line": 638,
+          "public_source": "        if isinstance(e, LiteLLMBadRequestError):"
+        },
+        {
+          "line": 639,
+          "public_source": "            if self._is_context_length_error(e):"
+        },
+        {
+          "line": 640,
+          "public_source": "                raise ContextLengthExceededError from e"
+        },
+        {
+          "line": 641,
+          "public_source": "        raise e"
+        },
+        {
+          "line": 642,
+          "public_source": ""
+        },
+        {
+          "line": 643,
+          "public_source": "    def _build_base_kwargs(self, logging_path: Path | None = None) -> dict[str, Any]:"
+        },
+        {
+          "line": 644,
+          "public_source": "        \"\"\"Build the base kwargs shared by both completion and responses API calls.\"\"\""
+        },
+        {
+          "line": 645,
+          "public_source": "        logger_fn = ("
+        },
+        {
+          "line": 646,
+          "public_source": "            self._init_logger_fn(logging_path) if logging_path is not None else None"
+        },
+        {
+          "line": 647,
+          "public_source": "        )"
+        },
+        {
+          "line": 648,
+          "public_source": "        return {"
+        },
+        {
+          "line": 649,
+          "public_source": "            **self._llm_kwargs,"
+        },
+        {
+          "line": 650,
+          "public_source": "            \"model\": self._model_name,"
+        },
+        {
+          "line": 662,
+          "public_source": "            str(getattr(error, \"message\", \"\")),"
+        },
+        {
+          "line": 663,
+          "public_source": "            str(getattr(error, \"error\", \"\")),"
+        },
+        {
+          "line": 664,
+          "public_source": "        ]"
+        },
+        {
+          "line": 665,
+          "public_source": ""
+        },
+        {
+          "line": 666,
+          "public_source": "        combined = \" \".join(part.lower() for part in parts if part)"
+        },
+        {
+          "line": 667,
+          "public_source": "        phrases = ("
+        },
+        {
+          "line": 668,
+          "public_source": "            \"context length exceeded\","
+        },
+        {
+          "line": 669,
+          "public_source": "            \"context_length_exceeded\","
+        },
+        {
+          "line": 670,
+          "public_source": "            \"maximum context length\","
+        },
+        {
+          "line": 671,
+          "public_source": "            \"`inputs` tokens + `max_new_tokens`\","
+        },
+        {
+          "line": 672,
+          "public_source": "            \"model's context length\",  # vllm 0.16.0 error message"
+        },
+        {
+          "line": 673,
+          "public_source": "            \"prompt is too long\",  # Anthropic via OpenAI-compatible proxies"
+        },
+        {
+          "line": 674,
+          "public_source": "            \"input is too long for requested model\",  # Bedrock via proxy"
+        },
+        {
+          "line": 675,
+          "public_source": "        )"
+        },
+        {
+          "line": 676,
+          "public_source": "        return any(phrase in combined for phrase in phrases)"
+        },
+        {
+          "line": 677,
+          "public_source": ""
+        },
+        {
+          "line": 678,
+          "public_source": "    async def _call_responses("
+        },
+        {
+          "line": 679,
+          "public_source": "        self,"
+        },
+        {
+          "line": 680,
+          "public_source": "        prompt: str,"
+        },
+        {
+          "line": 681,
+          "public_source": "        message_history: list[dict[str, Any] | Message] = [],"
+        },
+        {
+          "line": 682,
+          "public_source": "        response_format: dict[str, Any] | type[BaseModel] | None = None,"
+        },
+        {
+          "line": 683,
+          "public_source": "        logging_path: Path | None = None,"
+        },
+        {
+          "line": 684,
+          "public_source": "        **kwargs,"
+        }
+      ]
+    }
+  ],
+  "native_config_sha256": "20f6134c70876253749628dcf7955f24124a8df38ae9d257dfb2c279a2f5bb8f",
+  "native_explicit_numeric_sampling_settings": [],
+  "task": "break-filter-js-from-html",
+  "keeper_pid": 1705220,
+  "keeper_start_ticks": 150669674,
+  "read_only": true,
+  "harness_modified": false,
+  "new_model_request": false,
+  "new_GPU_window": false,
+  "server_effective_sampler_not_proven_from_AST_only": true,
+  "root_cause_isolated": false,
+  "future_grant": false
+}

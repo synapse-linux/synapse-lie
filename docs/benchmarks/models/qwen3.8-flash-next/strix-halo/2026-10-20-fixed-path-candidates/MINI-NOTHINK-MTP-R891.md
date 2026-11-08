@@ -5,11 +5,13 @@ Status: active. No task verdict or complete quality result is available in this
 publication. The partial observation below is not the final task duration or
 a canonical throughput benchmark.
 
-Latest bounded observation:2026-11-08T04:21:57UTC. The first task remains
-active with383 native agent steps and360consecutive identical action lists.
-The longest identical action/feedback and full-roundtrip sequences are293
-and284turns; neither reaches this later snapshot's end. Earlier snapshots
-below remain dated evidence;none is a task verdict.
+Latest bounded observation:2026-11-08T04:57:47UTC. The first task remains
+active. Its saved main trajectory has481 agent steps; the preceding capacity
+snapshot records458consecutive identical action lists. After the reported
+context reaches262,144tokens, core failures rise and the original client enters
+repeated context recovery. Native log markers show full-summary failures and
+short-summary successes, without a new saved main-agent step. Earlier snapshots
+below remain dated evidence;none is a task verdict or primary-loop diagnosis.
 
 ## Frozen execution
 
@@ -170,6 +172,74 @@ Evidence: `active-repetition-boundary-20261108T042157622217Z.json`,
 `qualify-repetition-followup.py`, `repetition-followup-qualification.json` and
 the two follow-up thermal records.
 
+## Capacity transition and native fallback recovery, 04:46–04:57UTC
+
+At04:46:51UTC the first trajectory has471 accounted agent steps,448identical
+consecutive action lists, and no recorded failed core job. Its last saved
+prompt accounts for256,201tokens; subsequent cache telemetry reports257,159
+observed tokens, below262,144capacity. The repetition still starts at12,406
+tokens; exhaustion cannot explain its initial onset.
+
+At04:50:57UTC the reported observed-token frontier reaches262,144. The saved
+main trajectory has481steps,458consecutive identical action lists, and a last
+prompt of261,601tokens. Core deltas now record494completed plus38failed jobs,
+matching532retired jobs. These consecutive live reads are not an atomic
+per-request trace. The reported27.203GBcache budget and four entries do not
+prove the physical contents of any KV/recurrent state.
+
+At04:57:47UTC the saved main trajectory still has481steps, while core deltas
+reach554completed plus218failed jobs, matching772retirements. Native trial-log
+line counts, matched to exact static messages in the pinned original Harbor
+source, show:
+
+| Public native recovery message category | Matching lines |
+| --- | ---: |
+| Context exceeded; fallback summarization entered | 73 |
+| Full summary attempted | 73 |
+| Full summary failed | 73 |
+| Short summary attempted | 73 |
+| Short summary succeeded | 72 |
+| Full summary succeeded | 0 |
+| Short summary failed / ultimate fallback used | 0 / 0 |
+
+These are diagnostic marker-line counts, not counts of distinct model faults,
+successful tasks or confirmed primary causes. One operation may be in flight
+between reads. Native internal summary calls also explain why core request
+counts need not equal saved main-agent steps; missing trajectory steps are not
+inferred from that difference.
+
+The hash-bound public handler catches `ContextLengthExceededError`, asks to
+free4000tokens, attempts a full summary, then tries a short independent model
+call. It subsequently calls `chat.chat(summary_prompt)` on the same Chat object.
+This identifies the original recovery path, but does not prove the effective
+history/budget of the final call or successful return to ordinary agent work.
+The handler and task are unchanged. No external agent or new model request is
+launched by these read-only observers.
+
+The exact saved R886 server contains the original context-error response
+literals, including `context_length_exceeded`; the native client recognizes
+context errors and enters fallback handling. Literal presence is not a proof
+of a particular function launch or exact response body. The qualified binary
+does not contain the later `prompt_budget` metadata key, and that field is
+absent from its live management response. Treat this as missing per-request
+evidence, never a zero budget or proof of a removed numerical fix. Exact
+rejected request budgets and the causes of individual failed jobs remain open.
+
+All six bounded read-only observations exit0; local CPU peaks stay below98C.
+The final source/counter/provenance replay exits0,peak49.5C. It hashes only the
+saved56.7MBserver artifact, not the heavyweight model. Owned log content stays
+private; exported data contain category counts, hashes and pinned public source
+excerpts. No task, client, server, timeout, model or numerical kernel is patched
+or restarted. No new GPU scope or canonical throughput result is produced.
+
+Evidence includes the04:46/04:50 `active-repetition-boundary` snapshots,
+`active-capacity-errors-20261108T045350619882Z.json`,
+`active-context-recovery-errors-20261108T045747680469Z.json`,
+the two `original-context-recovery` public-source records,
+`inspect-capacity-errors.py`, `inspect-context-recovery.py`,
+`inspect-context-recovery-logs.py`, `inspect-context-recovery-handler.py`,
+`qualify-capacity-recovery.py` and `capacity-recovery-qualification.json`.
+
 ## Existing API-default difference rechecked on the actual R886 inputs
 
 This is an extension of the conditional finding already recorded in
@@ -264,8 +334,12 @@ the latter.
   accounting without claiming correct physical KV state.
 - [x] Recheck the known conditional sampling-default difference on actual R886
   parser inputs, both APIs and core conversion, with normal/sanitized controls.
+- [x] Observe the capacity transition and distinguish original short-summary
+  success markers from resumed main-agent work or task success.
 - [ ] Establish final wire and effective request controls before attributing
   the repeated exchanges to sampling or qualifying a model-default change.
+- [ ] Establish effective request history/budgets through native recovery;
+  the repeated actions and later capacity errors have no isolated primary cause.
 - [ ] Collect all19 original task verdicts, wall times, warnings and exceptions.
 - [ ] Investigate the repetition cause using complete native evidence; no
   kernel/MTP/cache cause or unproductive-loop root cause is established yet.

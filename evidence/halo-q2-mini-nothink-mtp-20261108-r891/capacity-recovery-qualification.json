@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "source": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-capacity-recovery.py",
+    "bytes": 6139,
+    "sha256": "f59f975571c386d4a4e6310b36e583d533e55cde437971264374dd77aa52c064"
+  },
+  "before_capacity": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/active-repetition-boundary-20261108T044651829678Z.json",
+    "bytes": 42829,
+    "sha256": "51c325f0b133759bfe8a0d5a0fec94cd189948d951220ae38ea7014acfcf40b6"
+  },
+  "at_capacity": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/active-repetition-boundary-20261108T045057569590Z.json",
+    "bytes": 42819,
+    "sha256": "696e86277d65e64215c9448f3d4166ce8ca48c312a7a0fa07f7918508fc12d97"
+  },
+  "native_recovery": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/active-context-recovery-errors-20261108T045747680469Z.json",
+    "bytes": 22437,
+    "sha256": "cf2f76f61f23ac1440bdc8b3f483f6e9c1043a611c6b93be0f3c448bf7dc8711"
+  },
+  "pinned_public_handler": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/original-context-recovery-handler-20261108T045905430988Z.json",
+    "bytes": 23015,
+    "sha256": "b546c46e8ad810e49357e127f37108d74cff24e1e171523a396b4f8fd275f675"
+  },
+  "CPU_thermal": [
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/repetition-capacity-followup-thermal/result.json",
+      "bytes": 441,
+      "sha256": "c18b6c0fa8e07d602034c99dded34f981e2c3f4b5066d5e79030a4511a7be5b8"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/repetition-capacity-transition-thermal/result.json",
+      "bytes": 440,
+      "sha256": "f3920e50f8da8f6931495744b3b76e492ea3ee99fe37ddc3c5aa3efc0cd95b9c"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/capacity-error-categories-thermal/result.json",
+      "bytes": 438,
+      "sha256": "066664d0f3659788934817f1d5976bc50dd15810b127f30d869d65c98b2c32f0"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/context-recovery-source-thermal/result.json",
+      "bytes": 439,
+      "sha256": "d77353d09ff00cb08ac2425ce4abb0af4343540fcd6dd70c62b6982c6be7fcbb"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/context-recovery-log-categories-thermal/result.json",
+      "bytes": 444,
+      "sha256": "6f7a13573705fe989af5f6fba4401af6aef558890360448a8e91d5933f230d1a"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/context-recovery-handler-source-thermal/result.json",
+      "bytes": 447,
+      "sha256": "ca5a3746804864b79578682ca6f04ccc5384599b04e54095f2d9b756b33fc1ff"
+    }
+  ],
+  "frozen_server": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/synapse-lie-server",
+    "bytes": 56695176,
+    "sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04"
+  },
+  "server_literal_counts": {
+    "context_budget_exceeded": 3,
+    "context_length_exceeded": 1,
+    "Context length exceeded: request exceeds the available context ": 1,
+    "prompt_budget": 0
+  },
+  "server_literals_are_not_function_launch_proof": true,
+  "native_log_marker_counts_are_not_distinct_model_failures": true,
+  "native_context_recovery_recognized": true,
+  "successful_main_agent_recovery_proven": false,
+  "short_summary_success_does_not_mean_task_success": true,
+  "original_actions_repeat_before_capacity": true,
+  "capacity_explains_initial_loop": false,
+  "physical_KV_correctness_proven": false,
+  "exact_rejected_request_token_budget_unavailable": true,
+  "new_model_request": false,
+  "new_GPU_window": false,
+  "original_harness_modified": false,
+  "task_verdict_inferred": false,
+  "original_task_stopped_or_retried": false,
+  "primary_loop_or_recovery_root_cause_isolated": false,
+  "future_grant": false
+}

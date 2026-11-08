@@ -1,3 +1,17 @@
+## 2026-11-08 — R891 reaches capacity; original summary recovery repeats
+
+At04:46UTC,448identical action lists and no failed core job precede capacity.
+At04:50UTC the reported frontier reaches262,144tokens;38core failures appear.
+At04:57UTC the main native trajectory still has481steps,while554completed plus
+218failed jobs match772retirements. Hash-bound native log markers show73full
+summary attempts/failures and72short-summary successes. A short summary is not
+resumed main-agent work or task success. These are line counts,not distinct
+model faults;individual failure causes and effective request budgets stay open.
+The initial action repetition already began around12K,so capacity is a later
+event. Original handler/source/settings remain unchanged;the observers start
+no inference or device scope. Six observations and final binding exit0.
+[Capacity transition,exact public handler and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — R891 repeats actions beyond200K; feedback changes
 
 The unchanged observer at04:21:57UTC records383 accounted agent steps and360
