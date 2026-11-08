@@ -2010,6 +2010,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           Device fallback/graphs/numerics/memory/quality/performance stay open;
           no production numerical or active Mini input changes.
           [Guard and consumer evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#actual-host-guard-and-additional-batched-consumers).
+        - [x] R896 matched parent/F32 host-loader recipes prepared from
+          retained source/generated C++20 row/actual client links. Both arms
+          replace one archive member;two compiler recipes/six links independently
+          checked. HC-enabled layout derives from preserved header/default
+          defines;no missing-macro defect established. Two local preparations0,
+          no build/stage/admission. Actual compile/dependencies/symbols/images
+          and device/model gates remain open after the thinking comparison.
+          [Matched recipes](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#matched-host-loader-build-recipes-prepared-locally).
     - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step

@@ -41529,3 +41529,21 @@ CPU75.875Cmaximum<98C. No production numerical,Mini/controller or private
 loader change;GPU original-value/graph/image/memory/quality/performance gates
 stay open. Thinking comparison remains first.
 [Consumer map,actual tests and preserved failures](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#actual-host-guard-and-additional-batched-consumers).
+## 2026-11-08 — Matched original-F32 loader recipes pinned; no build admission
+
+Prepared parent-recompile/original-F32 arms from retained R886 source,archive,
+generated C++20 recipe and actually executed client links. Each future arm
+replaces one model-archive member and links bench/server/captured clients;
+other linker arguments and optimizer/format defines stay equal. Independent
+argument replay passes both compiler recipes/six links. Generated recipe is
+not mislabeled as the historically executed loader command. Actual old object
+DWARF is GNU C++20 16.2.1/O2/O2,host-only;HC methods exist and the header derives
+enabled1from default1/diagnostic0. No missing-macro ABI defect is established.
+
+Two local preparations0,CPU50.875C/57C<98C;initial recipe/source are retained
+beside the completed input ledger. No compiler,linker,stage,GPU/model request,
+default or active Mini/controller change is executed. Full actual dependencies,
+symbol/ABI/member/image proof,masked clients and GPU/quality/performance gates
+remain open. Thinking comparison stays first;the future build needs its actual
+later predecessor and fresh admission.
+[Matched recipe and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#matched-host-loader-build-recipes-prepared-locally).

@@ -199,6 +199,47 @@ Evidence under R896:`consumer-guard-delivery.json`,
 sources,initial/retry command records and three thermal records. Compiled
 test binaries/objects remain private. No new device window is admitted.
 
+### Matched host-loader build recipes prepared locally
+
+The later private control now has two matched host-build recipes:recompiled
+parent loader and original-F32 loader. Each copies the read-only R886 model
+archive to its own new destination and replaces only`device_model.cpp.o`.
+Bench,server and captured-diagnostic clients each reuse their actually executed
+R886 link command;only the model archive and output/dependency/map coordinates
+change. No full source-workspace or model copy is requested. This is local
+recipe preparation,not execution,admission or a future grant.
+
+The retained generated CMake loader command supplies the same C++20/O2/O2
+flags and defines to both arms,with added dependency-file recording. It is
+explicitly not proof of the historical executed loader argv. The actual old
+archive member's DWARF reports GNU C++20 16.2.1/O2/O2;that object has no HIP
+image. Its HC panel methods are present. The header derives
+`MODEL_ENABLED=(MODEL_DEFAULT || MODEL_DIAGNOSTIC)`and the generated flags are
+1/0,so HC layout stays enabled. The initially suspected missing explicit
+`MODEL_ENABLED`argument is not an established recipe or ABI defect.
+
+Using a freshly rebuilt parent arm avoids attributing generic recompilation
+effects to original-F32 storage. Independent argument replay checks both
+compiler recipes and all six links. Existing strong receipt binds the source,
+generated database,executed link log and archives. The complete preparation
+also records the older link-input lookup;only actually reached inputs must be
+resolved and rehashed by a later admitted build,not unused historical files.
+Both preparation commands exit0,local CPU50.875C/57C<98C. The initial recipe
+and exact generator source remain retained separately from the completed input
+ledger;neither receipt is rewritten.
+
+Actual compile,full dependency closure,host-only symbol/ABI checks,one-member
+archive proof,all39numerical images in all three clients,and masked build-info
+remain required. Actual device original-value numerics,graphs,types,memory,
+fixed-input AR/MTP timings and task quality remain later gates. A fresh build
+plan must bind the actual post-thinking predecessor and live admission checks.
+No remote source/build/service/default or running Mini/controller is changed.
+
+Evidence under R896:`prepare-build-recipes.py`,
+`original-f32-build-recipes-complete.json`,
+`build-recipes-independent-binding.json`and the two preparation thermal
+records. The preliminary recipe and its exact generator are also preserved.
+
 ### Source-derived resource budget including the predictor
 
 The older value audit covers168trunk tensors,not the embedded predictor. The
