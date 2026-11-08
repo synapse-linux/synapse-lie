@@ -1,7 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM cache-policy build lifecycle prepared: R883
 
-## Current refresh: R892, 2026-11-08
+## Current prerequisite repair after R891, 2026-11-08
+
+R892's reader expected19complete R891 tasks. R891 instead retired after1/19
+with a native timeout and failed operational review. That old kit/reader remains
+preserved and must not be presented as ready to freeze against R893.
+
+The shared `tools/qualification/mini_continuation_retirement.py` now checks the
+exact R893 remaining18 plan/complete collection, all artifact hashes, original
+review/exit status, two owned/KFD scans, container retirement and receipt chain.
+It then binds the original R891 failed first task, independently recomputes its
+strict timeout-cancellation classification, checks unchanged server/model/
+settings/Harbor and exact distinct task order1+18. Original scores and failed
+R891 reviews remain failed. It explicitly reports two process scopes and does
+not call them one continuous19-task run or an all-reviews-pass result.
+
+Four CPU test methods pass, including actual308-artifact R891 replay plus
+synthetic18-task metadata controls and malformed/stale/unsafe-chain refusals.
+The synthetic tail is not R893 completion or GPU/model evidence. Incomplete
+collection refuses before any artifact hash or first-reader import. Local
+peak52.75C<98C. No numerical kernel, original benchmark or active server changed.
+
+Still open: actual R893 completion/collection/retirement; a new SSM kit refresh
+that wires this shared compound reader and verifies the original R888 canonical
+ancestor separately from R893's immediate R891 predecessor; fresh live
+freeze/admission; actual HIP/static/link/GPU/numerical/timing gates. The new
+reader alone does not close these steps and launches no build automatically.
+Evidence: `evidence/halo-q2-mini-nothink-mtp-20261108-r893/`
+`split-retirement-qualification.json`.
+
+## Preserved refresh: R892, 2026-11-08
 
 R892 supersedes R889's unstarted kit prerequisites. The initial R890 Mini never
 staged; the requested original Mini is actually R891, plan SHA256

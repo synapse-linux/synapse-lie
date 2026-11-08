@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "GPU_used": false,
+  "model_inference": false,
+  "target_access_for_reader_tests": false,
+  "scope": "CPU validation of strict remaining18 retirement and original1+18 coverage, not completed R893 evidence or GPU admission",
+  "source_sha256": {
+    "tools/qualification/mini_continuation_retirement.py": "a87a1ec35d05f6a72191684adc2719c8be2856f3e28d0173a968a1df6a5a12af",
+    "tools/qualification/test-mini-continuation-retirement.py": "ca1f402afb09f7a9cfcc6f523857d5c66688975c2e326e558941b69cc9371926",
+    "tools/qualification/mini_executor_outcomes.py": "9b829ad3bfc27bf63f593b5909d4daf67c29af7e1a20f20f6413842f9a95eb2a"
+  },
+  "CPU_tests": {
+    "methods": 4,
+    "result_path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/split-retirement-deterministic-controls-thermal/result.json",
+    "result_sha256": "1d26818c367680fdfd345ca2af74449a71b0e3888a496c4685638eecf038a9cc",
+    "log_sha256": "908976219ee699229e752b8112cc30cf2e32231080f5e4b5749e3d6c1f26ab21",
+    "actual_CTest": false
+  },
+  "actual_first_window": {
+    "label": "halo-q2-mini-nothink-mtp-20261108-r891",
+    "completed": 1,
+    "passed": 0,
+    "original_operational_review_passed": false,
+    "original_quality_verdict_rewritten": false
+  },
+  "synthetic_remaining18_metadata_is_not_real_completion": true,
+  "refusal_coverage": [
+    "incomplete tail before hash/import",
+    "wrong plan/scope/counts",
+    "failed operational review",
+    "occupied or missing retirement scans",
+    "changed model/server/settings/harness",
+    "task retry/omission/reorder",
+    "first failed review rewritten",
+    "cancellation counters rewritten",
+    "wrong native timeout",
+    "stale receipt chain"
+  ],
+  "live_Mini_observation": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/active-task-audit-20261108T061035787768Z.json",
+    "sha256": "af3dffaa3edd05860498afab211ff9056729e4f189ebc6b8e410e7cb54baa185",
+    "at": "2026-11-08T06:10:35.730279+00:00",
+    "task": "fix-ocaml-gc",
+    "original_session_state": "RUNNER-01",
+    "agent_steps": 26,
+    "distinct_action_lists": 26,
+    "task_verdict_inferred": false
+  },
+  "old_R892_scope_not_modified": true,
+  "SSM_freezer_integration_complete": false,
+  "next_required": "After actual R893 collection/review/retirement, refresh the SSM kit against this compound reader and repeat fresh live admission; no automatic launch",
+  "future_grant": false
+}

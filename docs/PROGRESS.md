@@ -1,3 +1,17 @@
+## 2026-11-08 — Strict Mini continuation receipt bridge, CPU-only
+
+The original Mini continuation remains on `.157`. The new shared retirement
+reader checks exact1+18original coverage over two process scopes, preserving
+the failed R891 review/native timeout and refusing retries, changed settings,
+missing collection, unsafe retirement or rewritten counters. Four CPU methods
+pass; the18-task tail fixture is synthetic, not actual R893 completion. The
+actual R891308-artifact chain and one healthy native-timeout cancellation are
+replayed. SSM kit/freezer integration and real R893 completion remain open;
+no GPU build/qualification is admitted by this change. A06:10UTC read-only
+R893 snapshot shows26distinct action-list turns,27completed requests and no
+recorded core failure/empty completion; `fix-ocaml-gc` is still active.
+[Prerequisite and remaining SSM gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md).
+
 ## 2026-11-08 — Native Mini timeout retained; remaining18 continuation admitted
 
 R891 retires after1/19: original first-task reward0/AgentTimeoutError at

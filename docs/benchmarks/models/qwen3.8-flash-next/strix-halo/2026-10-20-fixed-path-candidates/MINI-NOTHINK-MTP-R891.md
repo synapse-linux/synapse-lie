@@ -54,6 +54,21 @@ Local lifecycle PID1152199/start34146759 automatically observes, collects,
 checks hashes and publishes original results after external retirement. No
 complete Mini result or future GPU window is inferred from admission.
 
+## R893 live observation, 2026-11-08T06:10:35UTC
+
+The first continuation task `fix-ocaml-gc` remains active. A bounded read-only
+native trajectory snapshot has26agent turns and26distinct ordered action lists;
+no exact consecutive action-list or full-roundtrip repetition is present in
+this snapshot.27core requests retire with0recorded failures/output-validation
+errors,0empty completions and0reasoning tokens. One missing-file text marker
+in terminal feedback is not classified as a model/runtime exception. The data
+does not prove task success or GPU numerical correctness. Only counts/hashes
+are exported; no original agent/tool text or token-ID values are published.
+
+The existing count auditor is reused byte-exact; the observer changes only the
+plan identity and adds a task-boundary guard. Source/hash binding and read-only
+observation exit0; no new model request or device workload starts.
+
 ## Frozen execution
 
 - Run: `halo-q2-mini-nothink-mtp-20261108-r891`, admitted
