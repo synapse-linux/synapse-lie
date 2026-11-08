@@ -1,3 +1,48 @@
+## 2026-11-08 — Thinking ON Mailman PASS; suite10/19with9PASS
+
+Original Mailman completes21:29:50UTC with reward1/no exception in4993.035493s
+(83min13s),versus the OFF AgentTimeoutError after10881.064097s. Original CLI
+wall4997.986514804s/exit0;the bounded native read exits0,CPU51.5C<98C. Reference,
+transformed reader,remote body and unchanged scored-setup bindings independently
+reconstruct. Native receipt89357e282965105cd70a529e3ac1919ab208fcc8c39308d1eeaf72db58f42a2f.
+Three fail-to-pass and one pass-to-fail across ten pairs remain preliminary;
+all six common-success pairs still take longer ON. Task11sqlite-with-gcov
+continues under the same original keeper/server,without retry or settings edit.
+
+Mailman generates151312tokens including137166reasoning tokens,MTP116063drafts/
+85197accepted. New executed prefill655099tokens/353calls/488.232274148s;
+decode66130calls/3867.727131385s. Reported cache62hits/64lookups,919552reused
+tokens,242captures/239evictions,skipped/compressed0. No failed phase call or
+cancelled job. Different task histories/work volumes prevent isolated kernel
+speed or numerical-cause claims. Partial token-repeat and answerless LENGTH
+witnesses remain valid despite the native PASS. An initial local projection
+import-path error1is retained;corrected projection0changes no reporter source.
+Evidence:completed-task-10-phase-timing-qualified-audit.json,source binding,
+read thermal record,native-progress-10.json. Full19-task comparison stays open.
+
+## 2026-11-08 — Retained small-batch F32 GPU code inspected without a device run
+
+The R886 strong inventory authenticates the actual server image and SmallGemm
+source. The unchanged skill ISA/metadata gates pass for the F32 selector and
+whole image. Nine compiled F32 variants use wave32,17..68VGPR,zero static LDS,
+scratch or reported spills. Their3424parsed instructions contain no F16/BF16/
+FP8-related opcode;the F16-storage positive control has27F16-to-F32 conversions.
+This confirms a compiled existing F32 leaf,not the private loader's selection,
+original-value numerics,the large-prefill rocBLAS route or a throughput gain.
+Metadata max-workgroup1024is a compiler bound,not an observed launch geometry.
+
+The first extraction fails1because stock objcopy removes the empty temporary
+file before the carver unlinks it. A direct authenticated EM_AMDGPU-input
+adapter preserves the unchanged instruction/metadata/invariant functions.
+Its second attempt refuses1because PyYAML is missing,even though the stock
+tool's instruction-only passes return0. Both failures/source versions remain.
+Using the already cached pure-Python PyYAML6.0.3(no installation),the complete
+reader and two actual tool commands exit0,CPU76.625C<98C. Source/package/tool/
+image hashes and metadata coverage are checked;no raw ISA listing is published.
+No compile,model payload,new device request or live-suite change occurs.
+Evidence:R896/retained-small-f32-isa-audit-complete.json,its reader,retained
+initial/direct failures,actual count logs and three thermal records.
+
 ## 2026-11-08 — Mailman token-repeat observations grow while task remains active
 
 The unchanged original read-only observer at21:09:27UTC finds43agent turns,

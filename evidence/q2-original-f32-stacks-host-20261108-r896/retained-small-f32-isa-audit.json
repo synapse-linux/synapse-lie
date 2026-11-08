@@ -1,0 +1,49 @@
+{
+  "passed": false,
+  "source_sha256": "c334a16e45f73e6e69f2a69c5ecbca01f343e7798458f7d202a5ee5a3dc2f2cd",
+  "commands": [
+    {
+      "name": "selected-F32",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/home/paperboy/.codex/skills/kernel-specialization/scripts/isa_audit.py",
+        "--target",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/review-images-server/co00.hsaco",
+        "--keys",
+        "WeightTypeE0"
+      ],
+      "actual_exit_code": 1
+    }
+  ],
+  "original_model_read": false,
+  "GPU_or_model_run": false,
+  "compiler_run": false,
+  "private_loader_selected": false,
+  "numerics_or_quality_or_performance_qualified": false,
+  "live_suite_changed": false,
+  "future_grant": false,
+  "strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "image_sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+  "source_contract_sha256": "2e17fe3bd497a81bd6561765b21d66cf7d1d78e6a7be423a8e861180d999a115",
+  "audit_tool_sha256": "ebd5d9961ac9170a7c76fa11ecf4bea105b7116b9e8e3c108ad64ca0b8a9c92d",
+  "tools": {
+    "llvm-objdump": {
+      "path": "/usr/bin/llvm-objdump",
+      "sha256": "aedf9e1a0b7db6453c1cbf58e01c71b90caf7225f5a713ea2183d6121725482f"
+    },
+    "llvm-readelf": {
+      "path": "/usr/bin/llvm-readobj",
+      "sha256": "ec6aa834e023e4397243c23ff6ab125f3a856425d32674c9f4f94181c1cf8ccc"
+    },
+    "objcopy": {
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    "c++filt": {
+      "path": "/usr/bin/c++filt",
+      "sha256": "d6e6c8f8b3e0290cb7deab90038c72e5d7ee4d64b15d41b4c284f1a5b94f5a51"
+    }
+  },
+  "error": "AssertionError('selected-F32')"
+}

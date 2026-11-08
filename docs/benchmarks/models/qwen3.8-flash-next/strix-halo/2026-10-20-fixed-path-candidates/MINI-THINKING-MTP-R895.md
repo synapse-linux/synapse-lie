@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08,20:08UTC:**thinking ON9/19complete,8PASS,one reward0**,task10active. The first
+Status,2026-11-08,21:29UTC:**thinking ON10/19complete,9PASS,one reward0**,task11active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,40 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Tenth completed native pair: mailman
+
+The original task finishes21:29:50UTC with reward1/no exception in4993.035493s
+(83min13s). OFF ends with AgentTimeoutError after10881.064097s(181min21s).
+Original ON CLI wall4997.986514804s,exit0. Native receipt SHA256
+`89357e282965105cd70a529e3ac1919ab208fcc8c39308d1eeaf72db58f42a2f`.
+The qualified read exits0,CPU51.5C<98C. Its unchanged reference source,
+transformed reader and sent remote body are independently reconstructed;
+the same scored-setup check passes. The initial offline projection's missing
+sibling-module import path/exit1is retained;the corrected local import path
+requires no reporter,server or harness source modification.
+
+ON Mailman generates151312tokens,including137166reasoning tokens;MTP reports
+116063drafts/85197accepted. It executes655099new prefill tokens in353calls/
+488.232274148s;decode has66130calls/3867.727131385s. No failed prefill/decode
+call or cancelled job is recorded. Cache counters add62hits/64lookups,
+919552reported reused tokens,two misses,242captures/239evictions and zero
+skipped/compressed captures. These variable-work phase counters are neither
+GPU-only timings nor fixed PP2048/TG128 benchmark results;they do not establish
+physical cache correctness or exclusive native-wall attribution.
+
+The earlier two sampled answerless LENGTH responses and three token-repeat
+episodes remain positive observations,not erased by a final PASS. Their
+primary numerical/template/model cause is unproved. Ten native pairs now show
+three fail-to-pass/one pass-to-fail,and all six common-success pairs take
+longer ON. Single attempts and incomplete coverage do not establish an overall
+quality/performance gain. The original suite advances to task11,
+sqlite-with-gcov,under the same server/keeper,without retry or settings change.
+
+Evidence:`completed-task-10-phase-timing-qualified-audit.json`,its source
+binding/read thermal record,`native-progress-10.json`and the retained local
+projection error. Full collection,review,strong retirement and19-task final
+comparison remain pending;no new model request is added by this reading.
 
 ## Ninth completed native pair: headless-terminal
 
@@ -827,6 +861,35 @@ audit. Evidence:`original-f32-existing-gpu-path-audit.json`. It supplements
 the existing precision gate;the requested thinking comparison remains first.
 
 ## Private original-F32 preparation control R896: CPU gates only
+
+The later retained-binary audit authenticates R886's existing SmallGemm image
+and source against its strong inventory. Unchanged ISA/metadata gates pass
+both the F32 selector and aggregate image. There are nine compiled F32 variants
+with wave32,17..68VGPR and zero static LDS,scratch or reported register spills.
+The3424parsed F32 instructions contain no F16/BF16/FP8-related mnemonic;the
+separate F16-storage branch has27F16-to-F32 conversions as a positive extraction
+control. These are static counts,not executed instruction frequencies,measured
+memory traffic,occupancy or speed. Metadata max-workgroup1024is the compilation
+bound,not an observed1024-thread launch.
+
+Two analysis failures are preserved. The stock code-object carver exits1on an
+absent objcopy temporary file. An adapter checks the hash/ELF64/EM_AMDGPU input
+and bypasses only extraction;the original skill's instruction/metadata/gate
+functions remain unchanged. That attempt's two tool commands return0but omit
+metadata because PyYAML is unavailable. The surrounding reader correctly
+refuses the missing nine-variant coverage with exit1. The final run uses an
+already cached,source-hashed pure-Python PyYAML6.0.3 distribution,without
+installation or C-extension loading. Both tool commands and complete reader
+exit0,CPU76.625C<98C;no warning or absent metadata is accepted as qualification.
+
+Evidence under R896:`retained-small-f32-isa-audit-complete.json`,
+`inspect-retained-small-f32-isa.py`,its initial/direct source versions/results,
+three thermal records and count-only logs. No compilation,model payload read,
+new GPU/model request,active test/controller/default change or instruction
+listing publication occurs. Actual private-loader selection,linked/loaded
+images,large-prefill rocBLAS instructions,original-value GPU arrays/graphs,
+quality and performance remain open. This supplements the source audit above;
+it does not substitute static kernel presence for runtime integration.
 
 `tools/qualification/qwen_original_f32_stacks.py`now prepares one private loader
 from the exact retained R886 source SHA655f501e. It uses the existing raw

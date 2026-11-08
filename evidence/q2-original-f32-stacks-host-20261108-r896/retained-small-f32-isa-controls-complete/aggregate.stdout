@@ -1,0 +1,19 @@
+code objects: 1
+metadata kernels: 32
+  VGPR med=47 p90=61 max=68 | <=64: 90.6% | fat (VGPR>=128 & wgs>=256): 0.0%
+  wgs med=1024 hist=[(1024, 32)]
+  LDS>0: 3.1% | med(>0) 64 B | max 64 B
+
+== specialization depth ==
+  families: 4 over 32 kernels | largest SmallGemmKernel 27 (84.4%) | top3 share 96.9%
+  variants/family med=3 max=27 | single-variant families: 50.0%
+  kernarg med=288 p90=288 max=288 B | >128 B: 84.4% | params med=18 max=18
+  spilling kernels: 0 (0.0%) | scratch>0: 0.0%
+  workgroup dominant: 1024 (100.0%) | distinct 1 | uniform flag: 100.0%
+
+family                        n wide128 narrow32  lds128  ldsAny   bperm    bcnt    bfmt     dpp    pl16    perm    dot2    wmma    mfma     fma     cvt     bfe     cnd     cmp  maxmin addrMath  atomic     bar
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*                         11553     2.4    48.8     0.0     0.2    68.8     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    42.3     2.4     0.0    13.3    31.2     0.0   146.3     0.0     0.1
+
+== invariant gate ==
+  PASS: fields and mnemonics behave as expected

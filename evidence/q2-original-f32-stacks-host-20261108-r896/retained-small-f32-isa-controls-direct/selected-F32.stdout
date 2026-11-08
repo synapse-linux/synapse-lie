@@ -1,0 +1,8 @@
+code objects: 1
+
+family                        n wide128 narrow32  lds128  ldsAny   bperm    bcnt    bfmt     dpp    pl16    perm    dot2    wmma    mfma     fma     cvt     bfe     cnd     cmp  maxmin addrMath  atomic     bar
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+WeightTypeE0               3424     0.0    61.9     0.0     0.0    64.3     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    35.6     0.0     0.0    12.9    31.5     0.0   142.8     0.0     0.0
+
+== invariant gate ==
+  PASS: fields and mnemonics behave as expected

@@ -1,0 +1,9 @@
+{
+  "schema": "lie.partial-native-report-initial-error.v1",
+  "actual_exit_code": 1,
+  "exception_type": "ModuleNotFoundError",
+  "module": "mini_combined_report",
+  "native_result_or_reader_failure": false,
+  "successful_progress_output_created": false,
+  "correction": "Add the existing qualification tools directory to the local import path; no reporter or native input is edited."
+}

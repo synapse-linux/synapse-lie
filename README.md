@@ -1,8 +1,9 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At20:08UTC,nine of19original tasks are complete:eight PASS and one reward0.
-Task10,mailman,is active.
+At21:29UTC,ten of19original tasks are complete:nine PASS and one reward0.
+Mailman passes in4993.035493s versus the OFF timeout10881.064097s;
+the suite advances to sqlite-with-gcov.
 The first task passes in4277.194827s,versus the OFF timeout10872.239108s.
 The next two pass in both modes,but ON takes2194.495098s versus1560.700709s
 for fix-ocaml-gc,and845.762461s versus268.519238s for pypi-server.
@@ -13,7 +14,7 @@ Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
 fix-git finds11distinct turns and no observed exact periodic recurrence.
 Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
 hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
-ended with BadRequestError. These preliminary pairs show two fail-to-pass and one pass-to-fail plus mixed
+ended with BadRequestError. These preliminary pairs show three fail-to-pass and one pass-to-fail plus mixed
 timing results;the full comparison is open.
 Headless-terminal passes in3620.057114s versus196.841309s OFF,with72290
 reasoning tokens and36cache hits/40lookups,458752reported reused tokens.
@@ -44,6 +45,10 @@ still require a separately admitted post-suite window.
 Current full-dependency recipes include system headers;two local client objects
 remain byte-identical under the metadata-only change. Actual target build/link
 and numerical/quality qualification remain open.
+Retained binary inspection now confirms nine compiled small-batch F32 variants,
+wave32 and no F16/BF16/FP8-related instructions in those variants. This is
+static code-object evidence;the private loader's actual selection,large-prefill
+library path and original-value GPU correctness remain unqualified.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 R893 is fully collected and retired18/18:10PASS,five reward0/no-exception

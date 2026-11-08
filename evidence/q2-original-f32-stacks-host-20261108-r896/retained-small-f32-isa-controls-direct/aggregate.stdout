@@ -1,0 +1,8 @@
+code objects: 1
+
+family                        n wide128 narrow32  lds128  ldsAny   bperm    bcnt    bfmt     dpp    pl16    perm    dot2    wmma    mfma     fma     cvt     bfe     cnd     cmp  maxmin addrMath  atomic     bar
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+*                         11553     2.4    48.8     0.0     0.2    68.8     0.0     0.0     0.0     0.0     0.0     0.0     0.0     0.0    42.3     2.4     0.0    13.3    31.2     0.0   146.3     0.0     0.1
+
+== invariant gate ==
+  PASS: fields and mnemonics behave as expected
