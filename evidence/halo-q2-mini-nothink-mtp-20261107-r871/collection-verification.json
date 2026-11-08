@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "inventory_verified": true,
+  "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "strong_sha256": "ac884f2bcf9a5191199e48aad0b936dbe7fee47d604b5554db64fb76db7fc62d",
+  "release_sha256": "a196b60bb134a049cd2db194c66470da730e1a93865846d8b0e92f83b359ec62",
+  "external_passed": true,
+  "artifact_hashes_verified": 797,
+  "original_operational_passed": true,
+  "original_review_passed": true,
+  "original_all_tasks_passed": false,
+  "original_reward_one": 13,
+  "extraction": {
+    "headers": 1050,
+    "file_bytes": 34389709
+  },
+  "archive_sha256": "7add0c6c3035ee5b70372abd172bb69e476a559afe4a5cda819c444008a6ca62",
+  "archive_bytes": 14543090,
+  "new_GPU_work": false,
+  "quality_verdicts_unchanged": true,
+  "elapsed_s": 3.8868208790081553
+}

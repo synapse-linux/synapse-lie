@@ -40837,3 +40837,25 @@ are not GPU-fault/numerical/quality-causality qualification. Six original task
 failures and active task19remain;no retry or final score. No raw interaction,
 log text or token values exported;no server/harness/model request change.
 See MINI-NOTHINK-MTP-R871.md and R871/task-loop-attribution-summary.json.
+
+## 2026-11-08 — Original Mini R871 complete:13of19 PASS,no thinking,embedded MTP
+
+All19 original Mini/Harbor0.20.0/Terminus2 tasks complete without harness,
+task,sampling,timeout or verifier changes and without retries. Result13PASS,
+five reward0 failures without exception and one `AgentTimeoutError` in
+`fix-ocaml-gc`. Every task records positive embedded-MTP drafts and zero
+reasoning tokens. Native task wall times total21104.691964s; per-task PP/TG
+reflect actual task phase mix and are not canonical PP2048/TG128 comparisons.
+All797 artifact hashes, original operational review and independent external
+retirement verification pass. Strongac884f2b/releasea196b60b at23:57:06UTC
+November7. Owner-waived FD/port lists stay empty; no lock acquisition claimed.
+The fallback/context-recovery cycle in task2 and the two repetition-detector
+episodes in passing `cobol-modernization` remain separate diagnostics.
+[Final score,all19times and exact receipts](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R871.md).
+
+The subsequent masked normal-Q8 build R874 is also retired and collected:
+37of38 actual CTests pass, with `q8-cu-attention-caller` failing its retained
+source-reference inversion; CTest8,build failed,no client/model promotion.
+All7373 collection hashes and external retirement pass. Strongc7057fb4 and
+release8676f19e are distinct from successful compilation/test acceptance.
+[Actual failed build and preserved preparation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md).

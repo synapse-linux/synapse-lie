@@ -1,0 +1,332 @@
+{
+  "schema": "lie.original-mini-final-publication.v1",
+  "run_id": "halo-q2-mini-nothink-mtp-20261107-r871",
+  "plan_sha256": "b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b",
+  "thinking": "off",
+  "MTP": "embedded",
+  "requested": 19,
+  "completed": 19,
+  "reward_one": 13,
+  "failed": 6,
+  "exceptions": 1,
+  "harness_changed": false,
+  "new_GPU_work": false,
+  "all_tasks_passed": false,
+  "task_wall_seconds_sum": 21104.691963999998,
+  "source_summary_sha256": "70054d9343af883c19d7388f3ec5ecd8a17a25e0c681cb1747318e4f6bd0ca2e",
+  "source_csv_sha256": "9c20af1bd1011f5e6c333debd4149e2fb5c410d4c60fef6c279d3d195779ff6c",
+  "collection_verification_sha256": "3da469a97d0488564b02a60ec58ec77a06df60f35e2de67bd30d86edb1bf3d21",
+  "artifact_hashes_verified": 797,
+  "strong_sha256": "ac884f2bcf9a5191199e48aad0b936dbe7fee47d604b5554db64fb76db7fc62d",
+  "release_sha256": "a196b60bb134a049cd2db194c66470da730e1a93865846d8b0e92f83b359ec62",
+  "released_at": "2026-11-07T23:57:06.853137+00:00",
+  "external_passed": true,
+  "lease_policy": "owner-waived-five-fds",
+  "timing_scope": "Harbor task wall time and whole original CLI duration are separate from canonical shared-core PP/TG; MTP drafts are not generated output tokens.",
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": false,
+      "task_wall_seconds": 341.300739,
+      "command_wall_seconds": 347.153732819017,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 744.2738974186487,
+      "TG_tps": 43.872008573447175,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2832,
+        "mtp_accepted_tokens": 2156
+      },
+      "original_receipt_sha256": "964a86cdcf91126ae7e4a4929fd331e3fb62df903699e056fb2d5cc511e4708b",
+      "exception_type": null
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": false,
+      "task_wall_seconds": 11138.10652,
+      "command_wall_seconds": 11142.746006004047,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 908.8347911966736,
+      "TG_tps": 36.791494520227296,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 132943,
+        "mtp_accepted_tokens": 92103
+      },
+      "original_receipt_sha256": "0e27937ddc719b5041ee4a5df9188b4a224b0da200985f4a1e108c49a0ef22bb",
+      "exception_type": "AgentTimeoutError"
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "task_wall_seconds": 269.507487,
+      "command_wall_seconds": 275.1094019978773,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 760.1465210404732,
+      "TG_tps": 47.306669406117216,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2369,
+        "mtp_accepted_tokens": 1957
+      },
+      "original_receipt_sha256": "29c135195735eef99917ddc9850e447970fb779473fbaffd4cff2927374f02c5",
+      "exception_type": null
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "task_wall_seconds": 163.26172,
+      "command_wall_seconds": 169.0640918549616,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1019.9651690630711,
+      "TG_tps": 48.583495610824905,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1205,
+        "mtp_accepted_tokens": 1030
+      },
+      "original_receipt_sha256": "6b6dc2f2172b39a4a6bd48012c93990a6f64192237cd8b5edf1ce5e80fa098b7",
+      "exception_type": null
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "task_wall_seconds": 152.350752,
+      "command_wall_seconds": 158.0436352340039,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 783.9730690110525,
+      "TG_tps": 45.91588176594199,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1064,
+        "mtp_accepted_tokens": 843
+      },
+      "original_receipt_sha256": "23f1d11f1960db173ca3913ac07a372c63bf77480d052ff58df8f4a21da5bd77",
+      "exception_type": null
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "task_wall_seconds": 156.970429,
+      "command_wall_seconds": 162.04487306112424,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 825.1347906642828,
+      "TG_tps": 45.59016608164644,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1407,
+        "mtp_accepted_tokens": 1106
+      },
+      "original_receipt_sha256": "5ae626ed3b97b7ae16daa31b707683fc9315ae95e4a4ff018ce9e18d91d5108b",
+      "exception_type": null
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "task_wall_seconds": 1005.4543,
+      "command_wall_seconds": 1010.2028072159737,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 942.5177270203357,
+      "TG_tps": 56.34237520646464,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 34650,
+        "mtp_accepted_tokens": 33013
+      },
+      "original_receipt_sha256": "46b1d6cabc8d3d9f88f6c060a346b4158c4e360bf757a4765c337b8d4b2ab5ee",
+      "exception_type": null
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "task_wall_seconds": 643.717571,
+      "command_wall_seconds": 649.1234521809965,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1049.0569332010261,
+      "TG_tps": 52.500158335570845,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 19464,
+        "mtp_accepted_tokens": 18339
+      },
+      "original_receipt_sha256": "bd0140af41c5156ec078cfe884ef9d1a9543678032ec8142459f8ad91ad87664",
+      "exception_type": null
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "task_wall_seconds": 224.376672,
+      "command_wall_seconds": 230.09223599289544,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 799.1206526461942,
+      "TG_tps": 43.919373884424175,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2178,
+        "mtp_accepted_tokens": 1641
+      },
+      "original_receipt_sha256": "8c1179f5f8efdedf5d05f44e560800f06477df765041da992ffa1208edbe9961",
+      "exception_type": null
+    },
+    {
+      "task": "mailman",
+      "passed": true,
+      "task_wall_seconds": 1977.642561,
+      "command_wall_seconds": 1982.5927460910752,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 653.7143486202804,
+      "TG_tps": 48.600214675917094,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 23245,
+        "mtp_accepted_tokens": 20783
+      },
+      "original_receipt_sha256": "423b0173f1da894473e1f1285e9db8063aa6bce2c197476c65b226c9c02e6a92",
+      "exception_type": null
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "task_wall_seconds": 403.470394,
+      "command_wall_seconds": 409.16429619910195,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 784.9083795254153,
+      "TG_tps": 44.28931049083421,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2861,
+        "mtp_accepted_tokens": 2199
+      },
+      "original_receipt_sha256": "fb9fda00cc30aa58ba4b0a1ac58b47fef4eef82907eb3868888f9cf960edd225",
+      "exception_type": null
+    },
+    {
+      "task": "sparql-university",
+      "passed": false,
+      "task_wall_seconds": 394.235092,
+      "command_wall_seconds": 399.1790190769825,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 987.3996223517228,
+      "TG_tps": 44.411133806223525,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 3749,
+        "mtp_accepted_tokens": 2977
+      },
+      "original_receipt_sha256": "7026009ca906c5e9b14f60197ddf11ee288299ba2cc53dcd3c54dd4e555844da",
+      "exception_type": null
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "task_wall_seconds": 1349.071475,
+      "command_wall_seconds": 1353.9369693330955,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1051.6658625454477,
+      "TG_tps": 44.71470911191833,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 27035,
+        "mtp_accepted_tokens": 22232
+      },
+      "original_receipt_sha256": "3b660aebf92007d1b16d9f5458a2116f68a9f78dbec0e48c7bdeb30e0dc7d92f",
+      "exception_type": null
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": false,
+      "task_wall_seconds": 233.975665,
+      "command_wall_seconds": 239.07671886100434,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1018.362835076316,
+      "TG_tps": 45.73076578631877,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2036,
+        "mtp_accepted_tokens": 1629
+      },
+      "original_receipt_sha256": "6add060bb86bea1b6e92e9cebb7a688a0b64bf97e51d9c8f2b333da7d4609d88",
+      "exception_type": null
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "task_wall_seconds": 996.011324,
+      "command_wall_seconds": 1000.6650906149298,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 883.0522187807925,
+      "TG_tps": 43.84214596633689,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 4747,
+        "mtp_accepted_tokens": 3706
+      },
+      "original_receipt_sha256": "096d034625d2f9e6cf8b8d759903d51a58118bf11059bc95d734f41df58451cc",
+      "exception_type": null
+    },
+    {
+      "task": "extract-elf",
+      "passed": false,
+      "task_wall_seconds": 399.318163,
+      "command_wall_seconds": 405.0961681739427,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1002.2534367483279,
+      "TG_tps": 43.42986176307122,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 7347,
+        "mtp_accepted_tokens": 5672
+      },
+      "original_receipt_sha256": "0abb52a5dea1ca4df5b50499f2107420f4775bdb99ef7a69aea8ca0005111942",
+      "exception_type": null
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": true,
+      "task_wall_seconds": 166.922796,
+      "command_wall_seconds": 172.04688220191747,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 873.895353074773,
+      "TG_tps": 48.627698938280204,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 2003,
+        "mtp_accepted_tokens": 1701
+      },
+      "original_receipt_sha256": "2803fc688fbdfe0660cb0e0a1e2862f3fe6da52d7dbb0496e53e4e9796db6de2",
+      "exception_type": null
+    },
+    {
+      "task": "overfull-hbox",
+      "passed": false,
+      "task_wall_seconds": 214.396487,
+      "command_wall_seconds": 220.0619329039473,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1070.8035574291218,
+      "TG_tps": 43.44427101029028,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 1257,
+        "mtp_accepted_tokens": 989
+      },
+      "original_receipt_sha256": "1864422decb8ad6c4d68a87c7f36475dbd0502cf04c5f788b4ff22020a39e6a3",
+      "exception_type": null
+    },
+    {
+      "task": "mteb-retrieve",
+      "passed": true,
+      "task_wall_seconds": 874.601817,
+      "command_wall_seconds": 879.2698307058308,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 900.4391782101422,
+      "TG_tps": 41.500522463434876,
+      "reasoning_tokens": 0,
+      "MTP": {
+        "mtp_drafted_tokens": 3075,
+        "mtp_accepted_tokens": 2377
+      },
+      "original_receipt_sha256": "d691642ccd1ef8341ad856fe71e1206323663f7771dd9fcb3377aecbc971f2e0",
+      "exception_type": null
+    }
+  ]
+}

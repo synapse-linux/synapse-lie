@@ -1,5 +1,24 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Shared normal Q8 hint build: R874 local preparation
+# Shared normal Q8 hint build: R874 actual outcome
+
+## Actual build outcome, November8 UTC
+
+The build ran after verified Mini R871 collection and retirement. Numerical
+and C17 objects compiled, and full hint function/metadata/descriptor checks
+passed. Actual CTest exits8: **37 PASS / 38**, with `q8-cu-attention-caller`
+failing its retained R654 attention-source inversion check. Normal client
+links and model qualification were not reached. The actual build remains
+failed; no artifact is promoted and no model inference was run.
+
+All7373 collected artifact hashes verify, and independent external retirement
+passes. Strong SHA256:
+`c7057fb48653efa029608f93d625252a962d661b0c27e87eec5450db5c3fd104`.
+Release SHA256:
+`8676f19e05de49943ee72eec43895487ed3a7343549cbff08e3976e444899e58`.
+The failure is preserved separately from successful collection and release.
+Any corrected retry requires a fresh bounded plan; R874 is not restarted.
+
+## Historical local preparation
 
 The downstream event/trace guard method now passes its separate local R876
 checks: two saved R869 trace replays, synthetic normal AR/MTP host frames,

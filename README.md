@@ -55,10 +55,11 @@ shared provider selection, distinct plan identity and native MTP/prefill fallbac
 pass14 actual normal/sanitized CPU executions. Actual normal CMake/client build,
 GPU route and PP/AR delivery guards remain open; no artifact is promoted.
 
-[Normal Q8 build preparation R874](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md):
-the exact package, real38-test build method and collected-predecessor gate are
-locally checked. One local follow-up waits for Mini R871 collection and fresh
-target admission before the GPU-masked build; no normal build or promotion yet.
+[Normal Q8 build R874](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-PREPARATION-R874.md):
+the GPU-masked build ran after Mini retirement. Actual CTest exits8:37of38
+pass, with the retained attention-source reference check failing. All7373
+artifact hashes and external retirement checks pass; the build remains failed
+and unpromoted. No model inference was run in this build scope.
 
 [Normal Q8 model guards R876](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md):
 two saved-trace replays, synthetic AR/MTP metadata and56 refusals pass; actual
@@ -81,20 +82,15 @@ latency rises0.726872to0.795612ms (+9.457%), with all12pairs slower; native stay
 selected. Build/export/checker failures and actual successful compilation/CTests
 are preserved separately. No new model PP/TG or numerical-default change.
 
-[Fresh original Mini R871](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R871.md)
-is admitted on .157 with thinking OFF and embedded MTP, one attempt per original
-task and the unchanged qualified R866 server. Collection and retirement are
-automatic. Its current outcomes are partial; it has no final suite score yet.
-Read-only task2 diagnosis locates a repeated context-recovery cycle despite
-successful short summaries; exact rejected physical input/output budgets remain
-to identify. Original Harbor/server and the pending Q8 build stay unchanged.
-The saved trajectory reaches261872 prompt/190 output tokens with82 remaining;
-its275 identical turns are nonempty file reads,not empty-key polling. Their
-semantic cause and the refused request's requirement remain unproven.
-Final task2 export has895 parsing-error records,all with0/0 usage and exact
-matches to the pinned client's fallback literal;these are not895 demonstrated
-malformed neural outputs. Task2 times out. At21:37UTC the partial suite has
-four PASS/two FAIL of19,task7 active;MTP/zero reasoning remain verified.
+[Completed original Mini R871](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R871.md)
+finishes all19 original tasks with thinking OFF and embedded MTP: **13 PASS,
+five verifier FAILs and one timeout**. Every task has MTP drafts and zero
+reasoning tokens. Native task wall times sum to5h51m44.692s; per-task PP/TG
+and completion times are in the report. All797 artifact hashes, the original
+operational review and independent external retirement checks pass. Released
+at23:57:06UTC on November7; no task or harness patch, retry or future grant.
+The context-recovery/fallback cycle in timed-out `fix-ocaml-gc` remains distinct
+from two repetition-detector episodes in passing `cobol-modernization`.
 
 [Completed original Mini R867](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R867.md)
 completed all19 tasks with no thinking and embedded MTP on .157: **12 PASS,

@@ -1,9 +1,68 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Terminal Bench Mini, thinking off and embedded MTP: R871
 
-Fresh owner-requested run, separate from the completed R867 trial.
-Preparation and CPU refusal checks pass; fresh read-only target admission
-checks pass. Frozen preparation alone is not GPU admission or completion.
+Completed original suite: **13 PASS / 19 (68.42%)**, with five verifier
+failures and one `AgentTimeoutError` (`fix-ocaml-gc`). All19 tasks use embedded
+MTP and record zero reasoning tokens. The original operational review and
+797 artifact hashes pass; these checks do not turn failed tasks into PASS.
+The owned scope is strongly closed, independently verified and released.
+
+## Final original task results
+
+Native task wall time totals **21104.691964s (5h51m44.692s)**. It includes
+terminal commands and the original task lifecycle. PP/TG below are shared-core
+phase rates from each task, with its own prompt mix and cache reuse. They are
+not the fixed PP2048/TG128 corpus-walk benchmark, an AR control or an isolated
+MTP speedup. The10800s agent limit is distinct from whole-task wall time.
+
+| Original task | Result | Task wall, s | PP tok/s | MTP TG tok/s |
+|---|---|---:|---:|---:|
+| break-filter-js-from-html | FAIL | 341.301 | 744.27 | 43.87 |
+| fix-ocaml-gc | TIMEOUT | 11138.107 | 908.83 | 36.79 |
+| pypi-server | PASS | 269.507 | 760.15 | 47.31 |
+| nginx-request-logging | PASS | 163.262 | 1019.97 | 48.58 |
+| git-leak-recovery | PASS | 152.351 | 783.97 | 45.92 |
+| fix-git | PASS | 156.970 | 825.13 | 45.59 |
+| cobol-modernization | PASS | 1005.454 | 942.52 | 56.34 |
+| regex-log | PASS | 643.718 | 1049.06 | 52.50 |
+| headless-terminal | PASS | 224.377 | 799.12 | 43.92 |
+| mailman | PASS | 1977.643 | 653.71 | 48.60 |
+| sqlite-with-gcov | PASS | 403.470 | 784.91 | 44.29 |
+| sparql-university | FAIL | 394.235 | 987.40 | 44.41 |
+| llm-inference-batching-scheduler | PASS | 1349.071 | 1051.67 | 44.71 |
+| configure-git-webserver | FAIL | 233.976 | 1018.36 | 45.73 |
+| build-cython-ext | PASS | 996.011 | 883.05 | 43.84 |
+| extract-elf | FAIL | 399.318 | 1002.25 | 43.43 |
+| openssl-selfsigned-cert | PASS | 166.923 | 873.90 | 48.63 |
+| overfull-hbox | FAIL | 214.396 | 1070.80 | 43.44 |
+| mteb-retrieve | PASS | 874.602 | 900.44 | 41.50 |
+
+Only `fix-ocaml-gc` has an exception. The other five failures have reward0
+without an exception. No original task, verifier, sampling, timeout or harness
+was patched, and no task was retried.
+
+The retained diagnosis distinguishes two output-ID repetition episodes in
+passing `cobol-modernization` from the context-recovery/fallback cycle in
+`fix-ocaml-gc`. The latter has895 native fallback-literal parsing-error records
+with zero recorded usage, not895 demonstrated malformed neural outputs.
+The exact physical input/output budget of the rejected histories remains
+unobserved. Detailed partial observations below are historical snapshots.
+
+Final collection and release:
+
+- Plan SHA256: `b21e1f71b6b86f8f4114dacf2782bf5dc7a15969c78eef4d0d219c7b1d9c2a9b`.
+- Strong SHA256: `ac884f2bcf9a5191199e48aad0b936dbe7fee47d604b5554db64fb76db7fc62d`.
+- Release SHA256: `a196b60bb134a049cd2db194c66470da730e1a93865846d8b0e92f83b359ec62`.
+- Released: `2026-11-07T23:57:06.853137+00:00`; external retirement verification passes.
+- Final numeric projection: `evidence/halo-q2-mini-nothink-mtp-20261107-r871/final-publication.json`.
+- Exact task timings: `evidence/halo-q2-mini-nothink-mtp-20261107-r871/task-summary.csv`.
+- Original summary SHA256: `70054d9343af883c19d7388f3ec5ecd8a17a25e0c681cb1747318e4f6bd0ca2e`.
+
+The owner-waived FD policy is recorded as `owner-waived-five-fds` with
+empty lock/port lists; no five-lock acquisition is claimed. The release
+grants no future window. No new GPU work is introduced by this publication.
+
+## Frozen configuration and chronological observations
 
 - Original Qwen3.8-Flash-Next Q2, embedded predictor: `--thinking off --mtp`.
 - Original Mini/Harbor 0.20.0 and Terminus-2, Core-19, one attempt per task,
