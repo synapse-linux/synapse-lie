@@ -19358,3 +19358,16 @@ server1927572/start151891063 is live. Local controller1152199/start34146759
 retains automatic observation/collection; remote keeper retains bounded owned
 closure/release/external verification. Only remaining18 original tasks are
 admitted; no retry of original task1, no complete-result or future-grant claim.
+
+
+## 2026-11-08 — R894 CPU integration only; original Mini retains .157
+
+R894 SSM build-kit preparation and CPU transport/bridge tests pass. Its actual
+freezer exits75 before SSH on the incomplete R893 collection. There is no frozen
+masked-build plan, stage, build, GPU context, waiter, reservation or future grant.
+The exact R8911+R89318 original coverage/retirement reader is wired; R891's native
+timeout and failed reviews remain preserved. Fresh freeze after real collection
+must bind the immediate tail, original R888 canonical ancestor and both windows'
+receipt/owned-process absence before existing live model/KFD/boot/SDK/resource/
+thermal gates. Standing owner-waived FD/ports remain explicit. This CPU check
+does not admit a later window or overlap the active original Mini.

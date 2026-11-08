@@ -1,3 +1,17 @@
+## 2026-11-08 — R894 closes SSM freezer integration without GPU admission
+
+The new CPU kit wires the exact shared remaining18 reader and policy into the
+actual freezer, verifies R888 as canonical ancestor separately from the immediate
+R891/R893 chain, preserves the original failed first review and checks both
+windows' remote retirement identities/receipts when eventually eligible.
+Three new bridge cases/11ancestor refusals and48transport refusals pass;
+308R891/109R888/7662normal-build hashes replay. Five unchanged artifact-reader
+tests are reused by exact source/record hashes. All18lifecycle bodies remain
+exact and the original source capsule is reused without duplication. Actual
+freezer exits75 before SSH while Mini remains incomplete. No build/admission,
+new GPU request, precision/default change or speedup is claimed;local peak60C.
+[Integrated kit and remaining numerical/timing gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md).
+
 ## 2026-11-08 — Strict Mini continuation receipt bridge, CPU-only
 
 The original Mini continuation remains on `.157`. The new shared retirement

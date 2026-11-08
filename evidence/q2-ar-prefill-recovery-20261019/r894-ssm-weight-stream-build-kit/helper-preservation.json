@@ -1,0 +1,58 @@
+{
+  "exact_function_bodies": {
+    "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+    "digest": "50b76bfffc27cbd7a792c95d031f6fd8e49777b6241b96ed8c4c4773edc356cb",
+    "sha_file": "87a240c459c48cbcaf4708b35f3c9cc4f0ac6a881754668cfe1a8dc84705f553",
+    "save": "5a34a6191af7b76156a48f2b977a1dcb393777120e90dd0240502d29f0307a99",
+    "receive_plan": "75ca660708b309723d1357770eb2f05870e024adf88a7bed10ed6c69b911ec7a",
+    "abort_signal": "1131b4e8fa6c1405ec4f1f82cd730a44622c6d102f1b779fbeea419675154088",
+    "stat": "3878b3f6893542052173694fab00d3ccf04b99ca32f7f25faa0075e5a7ee9f87",
+    "kfd": "e2f13dd11331bf092c2f30b171970144bf4676fbc58c7e23d3002598f92336c0",
+    "proc_group": "abc54264c300d302b085794ae79c96c4a1d997071f886bda001de54ec0d3a2f3",
+    "proc_start": "378d23abd1dc571b70849c2ef94121a0e65587af56debc9bef8cc7ee19fec0a2",
+    "group_members": "9160a630bf25aa046e20adaa40c36e5a5391b68930d59b611c75f173fa02365e",
+    "retire_group": "064e7ad320a6a72d46ee9c1c483d3bdbaef433493cb9822090c28dff6d942adc",
+    "thermal": "b22a37db3abe1c90d4d50c10cdccb4d8ed01f672c5d401f56af9fab02321885f",
+    "precheck": "801faf51559e5267a1aaa1e6e54a802f2baf5ebdad370e8a2c3b384376af71dc",
+    "event": "6746258bc23686c448eea77e01c72f4847b0732decec7478710a31d0f3ae0a31",
+    "observe": "c7968688a7e5f432055416aff75b99d76521b85a78d26f271db6e90b7fbbac64",
+    "owned_kfd_snapshot": "da207463349ac019269b52eebfb43740482dd2f872bd3cdfcf2aaf93d7d3afe6",
+    "run_command": "aad8ea079bd775c632b6394333b500a2694af085f61d1ee9df14a7fab14634af"
+  },
+  "exact_transport_functions": {
+    "build-controller.py": {
+      "helpers": "c887d043477d422d57965dbebb23c2b07ee8b48af07e52a28c833bc11527cbad",
+      "stage": "0622e8fcce9c4bedd90b47b57c6162da1537de4ce06aebcfb205b1d74461841b",
+      "main": "cb7a96d96dc79b6f344baf12618a2053d5d6462d114cc9288c638e5a64b60b86"
+    },
+    "launch-build.py": {
+      "sha256": "e77a55e648524af4ec26174d5655816e9bf8bf7da2cce192f8cd829aaaab49d1",
+      "run": "178f310985c3dfd2285f232b3b89133f506d6eb6f2e92dac3624ca4c5859bbbe"
+    },
+    "drive-build.py": {
+      "proc_start": "22bcdc16d0ca58aa8f11ef47dbc10d0c03de42ccc5704ce5d8285d58f49bfd9c",
+      "supervise": "bb443e87e437a0775d79f1915e2dd258c1a768dec945b3bdb2e9c6eb933ce1ee",
+      "interrupted": "5ea5160ebf10398980621731efa729fb18296479d75d39487d3476df03dbbcd9"
+    },
+    "collect-build.py": {
+      "sha": "2cc0fde0e63eccef63730c984e5ea35748e8cf8c3d1af9bcd94b20e8ee8bc525",
+      "read": "d446bc7ad8cfc7f459e64b0a5b0308efc9845910a3e8ad4f033461eb109e8b85",
+      "extract_module": "c6d0290674f5c1c6a20bf89c28d92a0c97df6caf3bbd5b440a761bb35b08811d",
+      "main": "732c62a44b1dd43af8075f9d20bc567c3d23caf47e837cb7fc3a57ab7efad5ea"
+    },
+    "external-build-check.py": {},
+    "safe-extraction.py": {
+      "validate_member": "332286772ab964e3901eecc4565718197d078218cbd9070002f3705efcbf50d9",
+      "extract_archive": "e66cca775b1cfcdf252552592ef9cc371c681f65bf99376ef8c2edfe6e13c5e6"
+    },
+    "test-build-method.py": {
+      "load": "410dd6c538921059be2a84d710ebd08c4fad84db9036245105dfe291c69d4f9d",
+      "reject": "941729633d3f791134093cb5685bd149aefe5e4fc0d55f4ca584119faf86a4dd",
+      "tar_bytes": "d9e03d8fdc01fcdd71d62467197a69b4dadd13e9d9e5b0506a46a9f48513e382"
+    }
+  },
+  "preserved_from": "evidence/q2-ar-prefill-recovery-20261019/r874-q8-weight-hint-normal-build",
+  "actual_lifecycle_changes": false,
+  "build_case_exact_from": "r812-ssm-epilogue-vector-build",
+  "installed_SDK_file_count": 141
+}

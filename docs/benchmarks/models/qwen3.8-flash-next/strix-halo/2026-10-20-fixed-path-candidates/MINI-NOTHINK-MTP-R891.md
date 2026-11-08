@@ -69,6 +69,16 @@ The existing count auditor is reused byte-exact; the observer changes only the
 plan identity and adds a task-boundary guard. Source/hash binding and read-only
 observation exit0; no new model request or device workload starts.
 
+## R893 follow-up, 2026-11-08T06:19:42UTC
+
+The same read-only observer now records42agent turns and39distinct action
+lists on active `fix-ocaml-gc`. The longest exact consecutive action-list run is4;
+this establishes repetition in the snapshot, not its cause or an ultimate task
+failure.42requests retire with0recorded core failures/output-validation errors,
+0empty completions and0reasoning tokens. The original task remains active;
+no success, absence of future loops or primary kernel/cache/sampling cause is
+inferred. Observer/source/hash binding passes, with no task/model/harness change.
+
 ## Frozen execution
 
 - Run: `halo-q2-mini-nothink-mtp-20261108-r891`, admitted

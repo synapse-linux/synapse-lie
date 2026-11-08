@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "read_only": true,
+  "observer_source_sha256": "ceb3e7f70736a4f5bdfd2b7815d0440a8010cdbdef868e0b22133ae2f7c84324",
+  "audit_source_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+  "observation_sha256": "8abe84cb73c08ebe6478d36213a15e36ed38137455deb3af64c3fff752930133",
+  "observation_path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/active-task-audit-20261108T061942239003Z.json",
+  "observed_at": "2026-11-08T06:19:42.181325+00:00",
+  "task": "fix-ocaml-gc",
+  "agent_steps": 42,
+  "distinct_action_lists": 39,
+  "longest_identical_action_list_run": 4,
+  "task_verdict_inferred": false,
+  "primary_repetition_cause_identified": false,
+  "original_harness_modified": false,
+  "new_model_request": false,
+  "future_grant": false
+}

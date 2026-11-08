@@ -1,7 +1,40 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM cache-policy build lifecycle prepared: R883
 
-## Current prerequisite repair after R891, 2026-11-08
+## Current integrated kit: R894, 2026-11-08
+
+The R894 CPU refresh wires the strict shared1+18 retirement reader into the
+actual SSM freezer. It distinguishes the immediate R891/R893 receipt chain
+from the original R888 canonical ancestor and keeps R891's failed review and
+native timeout visible. Fresh target preflight will additionally recheck both
+windows' receipt hashes and original PID/start/group absence. No condition is
+replaced by a success marker or a complete19-task claim for either process.
+
+Actual CPU integration checks pass: three bridge cases with11ancestor-chain
+refusals,48transport/scope refusals, actual R891308-artifact and R888109-artifact
+replays, and7662normal-build artifact hashes reverified. The unchanged five-case
+artifact-reader proof is reused with exact source/record hashes, not rerun or
+claimed as a new test. The existing source/code capsule is referenced in place;
+no archive is duplicated. All18owned-lifecycle function bodies remain exact.
+The refreshed keeper label and freezer input reader are the only changed build
+coordination. All31installed SDK/system pins and original source/ABI/image/
+numerical-review gates remain required.
+
+The actual R894 freezer exits75 before SSH because original R893 collection is
+not complete. No masked-build plan exists; there is no build admission, queue,
+remote stage, numerical GPU result, timing claim or automatic next window.
+Peak local sensor60C<98C. Only after actual Mini collection/retirement can the
+same freezer verify the real compound receipts and fresh target state.
+
+CPU integration is closed. Remaining work is actual Mini retirement, fresh
+freeze/admission, complete HIP/static/link review, full-array/FP64/guards/graph/
+loaded-image qualification, balanced operator timing, then model integration
+and canonical regression if qualified. The sole SSM aux0-to-aux2 raw-weight
+cache-policy hypothesis, arithmetic and native control remain unchanged.
+Evidence: `evidence/q2-ar-prefill-recovery-20261019/`
+`r894-ssm-weight-stream-build-kit/qualification.json`.
+
+## Preserved prerequisite repair after R891, 2026-11-08
 
 R892's reader expected19complete R891 tasks. R891 instead retired after1/19
 with a native timeout and failed operational review. That old kit/reader remains
@@ -22,10 +55,9 @@ The synthetic tail is not R893 completion or GPU/model evidence. Incomplete
 collection refuses before any artifact hash or first-reader import. Local
 peak52.75C<98C. No numerical kernel, original benchmark or active server changed.
 
-Still open: actual R893 completion/collection/retirement; a new SSM kit refresh
-that wires this shared compound reader and verifies the original R888 canonical
-ancestor separately from R893's immediate R891 predecessor; fresh live
-freeze/admission; actual HIP/static/link/GPU/numerical/timing gates. The new
+At this earlier checkpoint, actual R893 completion and the SSM kit refresh
+were open. The later R894 section above closes CPU freezer integration only;
+actual Mini retirement and all build/device/timing gates remain open. The new
 reader alone does not close these steps and launches no build automatically.
 Evidence: `evidence/halo-q2-mini-nothink-mtp-20261108-r893/`
 `split-retirement-qualification.json`.
