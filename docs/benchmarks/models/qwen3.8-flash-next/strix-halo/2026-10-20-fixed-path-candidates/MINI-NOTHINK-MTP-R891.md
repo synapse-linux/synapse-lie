@@ -139,6 +139,13 @@ two verifier FAILs/two exceptions. Combined distinct coverage12/19includes
 R891's original timeout:7PASS/two verifier FAILs/3exceptions,seven unresolved.
 These live receipt projections do not replace final collection/native replay.
 
+At11:33:42UTC scheduling/git-webserver also have native verifier reward0,
+no exception,899.358979/477.650323s. Cython is active. The unchanged observer
+projection`native-counts-20261108T113342.131318Z.json`records R89313/18complete:
+7PASS/four verifier FAILs/two exceptions. Combined distinct coverage14/19
+includes the original R891 timeout:7PASS/four verifier FAILs/3exceptions,five
+unresolved. Thinking ON remains queued after actual full collection/retirement.
+
 The following live observations are historical snapshots, not the final task
 duration or a canonical throughput benchmark.
 

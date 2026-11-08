@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/inspect-resource-bounds.py", line 76, in <module>
+    assert match and len(tensor['shape'])==2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

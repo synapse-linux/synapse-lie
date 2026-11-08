@@ -1979,6 +1979,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           These are synthetic host callbacks,not GPU/model qualification;
           normal recipe/default and active thinking comparison stay exact.
           [Private control and remaining actual-device gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#private-original-f32-preparation-control-r896-cpu-gates-only).
+        - [x] R896 source-derived stack budget includes the predictor's two
+          F32 tensors:170tensors/85stacks,139.614258MiB more resident requested
+          bytes. Unchanged HC F16 Copy/actual parent trace lower-bound10240
+          preserves the half maximum after removing2560-column contributions.
+          Total device peak/BLAS workspace,private launches and quality stay
+          open. Initial rank1-vector reader failure/source retained;corrected
+          source/metadata/actual saved-trace audit exits0 without a new run.
+          [Budget scope and evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#source-derived-resource-budget-including-the-predictor).
     - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step

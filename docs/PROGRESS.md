@@ -1,3 +1,24 @@
+## 2026-11-08 — Original-F32 control resource bound includes embedded MTP
+
+Actual retained source/metadata and both saved parent trace CSVs bind the
+170tensor/85stack control,including two predictor F32 tensors absent from the
+older168tensor value audit. Requested resident bytes rise146396160(139.614258MiB);
+before-conversion stack requests fall146744320bytes. Unchanged F16 HC Copy
+contributes at least10240columns,while removed stacks contribute2560,so the
+shared half-capacity maximum and its Q8 predicates stay unchanged by that field.
+This is a source-derived budget,not private GPU allocation/residency,BLAS
+workspace,model resource-fit,original-value numerics,quality or performance.
+The initial reader1on a rank1gate vector is preserved;the corrected audit0uses
+the actual binder's one-row interpretation,CPU53.5C<98C. Twentyinput hashes,
+unchanged private preparation and actual parent traces are bound. No model
+payload,new GPU scope,normal default or Mini/thinking-controller change.
+The independent parent-startup census also verifies84AR/85MTPconversion calls
+and grid spans matching the source dimensions;count arguments/predictor values
+are not directly observed. Actual read-only replay0,CPU51.875C.
+Original Mini at11:33UTC:combined14/19complete,7PASS/four verifier FAILs/three
+exceptions,Cython active. Thinking controller remains live and waiting.
+[Budget and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#source-derived-resource-budget-including-the-predictor).
+
 ## 2026-11-08 — Original context-recovery no-op localized without harness edits
 
 All100mailman recovery entries retain918messages and report32556estimated free

@@ -1,0 +1,129 @@
+{
+  "observed_at": "2026-11-08T11:33:42.131318+00:00",
+  "source_snapshot_sha256": "86e9e2c0cfc467aa46e909c8fe6cbedf76c2bea926911fda963de97c0405a4f7",
+  "local_private_source": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/automatic-observe-617.json",
+  "completed": 13,
+  "passed": 7,
+  "exceptions": 2,
+  "session_state": "RUNNER-14",
+  "tasks": [
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 1560.700709
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 268.519238
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 186.101387
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 147.710022
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 181.311662
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 1136.542423
+    },
+    {
+      "task": "regex-log",
+      "passed": false,
+      "rewards": {},
+      "exception_type": "BadRequestError",
+      "original_wall_seconds": 2164.031225
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 196.841309
+    },
+    {
+      "task": "mailman",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_type": "AgentTimeoutError",
+      "original_wall_seconds": 10881.064097
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 493.249061
+    },
+    {
+      "task": "sparql-university",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 658.251207
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 899.358979
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception_type": null,
+      "original_wall_seconds": 477.650323
+    }
+  ],
+  "raw_private_text_exported": false,
+  "new_model_request": false,
+  "future_grant": false
+}

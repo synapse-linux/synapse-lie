@@ -1,0 +1,64 @@
+{
+  "schema": "lie.original-F32-source-resource-delivery.v1",
+  "observed_at": "2026-11-08T11:33:20.749779+00:00",
+  "passed": true,
+  "artifact_sha256": {
+    "inspect-resource-bounds.py": "83ef431af81afd27a4b5147cfcd5087471aca0286d3d734572c2651e0f6d28a4",
+    "inspect-resource-bounds-initial.py": "f8c129d4e2a2d095104bc5a2c69cfb935d3f93c9347d7558dab65b54c637e98c",
+    "inspect-startup-stack-census.py": "7f148247d6c0dc99e9948570f23ce1e57e783920e7f5a25fe828e6f7c178880e",
+    "resource-bounds-audit.json": "beb0de6a059139eb4f982787d6c2e1d055ff237d131c66f13dc6195b91be1697",
+    "startup-stack-census.json": "9c46c9f49b648d8e3bf9e8a4298850332586bb46be74f1578796922ea16722af",
+    "resource-bounds-thermal/command.log": "17a143d1c062a99ebefc41fab81eb3083f44e2ad2219fa0309d66ed4694e0749",
+    "resource-bounds-thermal/plan.json": "ca1bf1bfb47b97a1c054bde2d400d46635f0280081d6c395194bd22e0050c26d",
+    "resource-bounds-thermal/result.json": "4ee128ef1ed9fc86ff4f84cd9f4e007e8f074e788b01fe9765e7d8c56095d5e2",
+    "resource-bounds-thermal/temperatures.jsonl": "b3eb60bca0dc3417ea1164e8d7f01f299ba743cae7de28c84017c3126755a50c",
+    "resource-bounds-retry-thermal/command.log": "fe7fe34216216914334484b26e84cbe516db04046d9a396086fbf126e22e8a6b",
+    "resource-bounds-retry-thermal/plan.json": "ca1bf1bfb47b97a1c054bde2d400d46635f0280081d6c395194bd22e0050c26d",
+    "resource-bounds-retry-thermal/result.json": "b64b9b8e813ef69a100bc161c38b545d5d1e8e83ad8175cf4945992c7fcf5380",
+    "resource-bounds-retry-thermal/temperatures.jsonl": "8ddd9cb5e744cbf77f7907a27fbb0db36f9f917f240a3944f8c137bdfb3883db",
+    "startup-stack-census-thermal/command.log": "6fb8f2dc4c28771a9460abd900932ffe2fdbd072fa67c8a0b6a7b1ac04f82642",
+    "startup-stack-census-thermal/plan.json": "8bb14b77071b6127b466fa99f45fa7c42367542d97c2f68b3bb74ff7cbd836b4",
+    "startup-stack-census-thermal/result.json": "887589ac559bf22b4c80d019839e51ee80f1ba56f3775ca4f8bc7e466bfce79d",
+    "startup-stack-census-thermal/temperatures.jsonl": "68d6fc21638c8ef79e908a0dac625ad3a6d8a47a895921f00db799c9c649bec8"
+  },
+  "thermal": [
+    {
+      "path": "evidence/q2-original-f32-stacks-host-20261108-r896/resource-bounds-thermal",
+      "actual_exit_code": 1,
+      "CPU_peak_c": 54.875
+    },
+    {
+      "path": "evidence/q2-original-f32-stacks-host-20261108-r896/resource-bounds-retry-thermal",
+      "actual_exit_code": 0,
+      "CPU_peak_c": 53.5
+    },
+    {
+      "path": "evidence/q2-original-f32-stacks-host-20261108-r896/startup-stack-census-thermal",
+      "actual_exit_code": 0,
+      "CPU_peak_c": 51.875
+    }
+  ],
+  "initial_rank1_reader_failure_preserved": true,
+  "initial_local_delivery_validator": {
+    "actual_exit_code": 1,
+    "category": "SyntaxError before validation execution; no SSH or model/device activity"
+  },
+  "corrected_local_delivery_validator": {
+    "actual_exit_code": 0
+  },
+  "original_host_qualification_artifacts_unchanged": true,
+  "controller_inputs": {
+    "halo-q2-mini-nothink-mtp-20261108-r893": {
+      "source_pins_verified": 9,
+      "start_when_ready_sha256": "49492453257633d3dfa2ab3f11dd6c311d48b396a0beb5034d3281f5f6ac1768"
+    },
+    "halo-q2-mini-thinking-mtp-20261108-r895": {
+      "source_pins_verified": 10,
+      "start_when_ready_sha256": "07db0db5128148913ed5b5d98d49660884b785c9f57bfcd1d43133a2861f9f22"
+    }
+  },
+  "source_derived_allocation_bound_passed": true,
+  "actual_private_GPU_or_quality_qualification": false,
+  "new_GPU_or_model_request": false,
+  "future_grant": false
+}

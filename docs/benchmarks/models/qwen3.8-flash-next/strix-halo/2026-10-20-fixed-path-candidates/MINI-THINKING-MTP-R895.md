@@ -120,6 +120,60 @@ on this local host;these are direct compiler/fixture executions,not CTest passes
 The requested thinking comparison remains first,and no later GPU admission or
 speed/quality benefit is inferred from this private preparation.
 
+### Source-derived resource budget including the predictor
+
+The older value audit covers168trunk tensors,not the embedded predictor. The
+actual R886 C17 catalogue binds the predictor as a non-linear block and requires
+matching hidden width/expert count. Its router/shared-gate are F32-only and add
+two tensors,one stack,1313280elements;there is no predictor alpha/beta stack.
+This is a source-derived predictor census,not another payload-value audit.
+The complete control therefore covers170tensors/85stacks/73198080F32elements.
+
+| Requested bytes for these stacks only | Parent | Original-F32 control |
+|---|---:|---:|
+| After upload/conversion retirement,including tails | 146744320 | 293140480 |
+| Before conversion retirement,including tails | 439884800 | 293140480 |
+
+Retaining F32 adds146396160resident bytes(139.614258MiB),while the requested
+stack-allocation peak before conversion falls146744320bytes. These are byte
+requests derived from the original source and metadata,not measured total
+device residency/peak. Allocator rounding,BLAS workspaces and subsequent model
+execution remain unpriced and need actual qualification.
+
+The removed F32 stacks contribute columns2560to the parent half bound. Unchanged
+F16 HC-down weights already contribute at least10240columns. Their actual parent
+AR trace has384fixed-surface launches;that function/caller contract requires
+original F16 down weights with K10240,and `Uploader::Copy` retains them. Removing
+the smaller2560bound contribution therefore preserves the maximum,whatever any
+larger unchanged tensor contributes. The shared half arena remains
+`sizeof(uint16_t)*T*max_half_cols`,and Q8 eligibility cannot change solely through
+that capacity field. No exact runtime maximum or private GPU allocation was
+observed. The predictor uses the same hidden/expert geometry checked at binding.
+
+Both actual retained R887 AR/MTP trace CSVs are hash-checked against their strong
+inventory;the staged reference census is deliberately not treated as a new
+trace. MTP has384generic BK256 HC-down calls and zero fixed-surface calls;that
+zero does not mean missing HC work. Original-value AR/MTP computation,changed
+F32 routes/graphs,resource fit,quality and performance remain open.
+
+`inspect-resource-bounds.py`and`resource-bounds-audit.json`under R896 bind20source/
+metadata/trace inputs and the unchanged private source. The first audit exits1
+on an original rank1shared-gate vector;its exact source and thermal log remain
+preserved. The corrected reader uses the same implicit one-row interpretation
+as the actual C17 binder and exits0,CPU53.5C<98C. No model payload is read and
+no new GPU work starts;attention keeps the existing residual-WMMA path.
+The current Mini and thinking-wait controller inputs remain unchanged.
+
+An independent saved-startup census checks kernel records ending before the
+first Embed launch:84Narrow-to-half calls in AR,85with embedded MTP. Global
+grid spans match36alpha/beta stacks of245760elements and48/49router stacks
+of1313280elements. The actual `Blocks(count)`/256-thread source is hash-bound;
+raw timestamp/grid/unique-dispatch checks pass. The kernel count argument is
+not directly observed,and grid rounding alone cannot recover that argument.
+This supports the source-derived predictor census,not a new predictor-value
+audit. `inspect-startup-stack-census.py`,`startup-stack-census.json`and its
+actual thermal record retain exit0/CPU51.875C;no new model/GPU command occurs.
+
 ## Execution and qualification
 
 The one-shot local controller waits for the shared strict1+18 retirement

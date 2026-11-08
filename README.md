@@ -6,12 +6,14 @@ Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.
 An exact-source private F32 preparation control now passes230 normal/sanitized
 host checks;actual GPU/model qualification and any default change remain open.
+The source-derived predictor-inclusive budget adds139.614258MiB resident stack
+requests and preserves the half-capacity maximum;total device peak is unmeasured.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
-at11:07UTC, R893 has11/18 completed:7PASS,two verifier FAILs and two exceptions.
-SQLite/SPARQL have reward0/no exception in493.249061/658.251207s;the LLM
-scheduling task is active. Combined distinct coverage12/19 includes the original
-first-task timeout:7PASS/two verifier FAILs/3exceptions,seven unresolved. Mailman's terminal
+at11:33UTC, R893 has13/18 completed:7PASS,four verifier FAILs and two exceptions.
+LLM scheduling/git-webserver have reward0/no exception in899.358979/477.650323s;
+build-cython-ext is active. Combined distinct coverage14/19 includes the original
+first-task timeout:7PASS/four verifier FAILs/3exceptions,five unresolved. Mailman's terminal
 context recovery logs32,556estimated free tokens,so the original client's
 4,000-token unwind never removes messages;earlier command recurrence is separate.
 Final window review/collection are pending;this is not a complete Mini score.
