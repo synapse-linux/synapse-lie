@@ -1,6 +1,48 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM cache-policy build lifecycle prepared: R883
 
+## Later refresh: R889, 2026-11-08
+
+The R883 execution kit below is historical. Its R874 prerequisite later failed
+37/38 CTests and must not be treated as a qualified normal build. The R889
+refresh instead rechecks all7662 actual R886 normal-build artifacts, its38CTest/
+three-client review and the exact original SSM code image. Artifact qualification
+is separate from immediate device ownership: R888 canonical comparison must
+complete, then the newly requested R890 original Mini takes priority. A fresh
+SSM freeze requires both campaigns' verified collection and R890's final receipt.
+No SSM build is automatically queued behind the Mini.
+
+All18 lifecycle helper bodies, every controller function AST and the canonical
+reviewer functions remain exact. The existing R881 capsule supplies all four
+imported numerical artifacts and every source/metadata input. No archive is
+duplicated. Its self-contained build needs31 actual installed SDK/system pins;
+110 inherited remote LIE artifact prerequisites, unused by this build, are
+removed. Those numerical inputs remain fully hash-bound inside the capsule.
+
+Actual local CPU checks pass:48 transport/scope refusals, five artifact-custody
+unit cases and seven bridge cases with54 Mini scope/retirement refusals. The
+bridge also replays completed original R871 collection, preserving13PASS/five
+verifier failures/one timeout; this is not a new Mini or R890 qualification.
+The real freezer returns75 before SSH while the requested Mini is unfinished.
+Highest local sensor value80.875C<98C, including preparation. All sources compile
+as Python; no new CMake/CTest/HIP build or GPU execution is claimed.
+
+The full staged formatting check exits2 on the inherited helper's existing
+blank line at EOF. Its complete bytes remain identical to qualified R883
+SHA256`41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d`;
+the frozen helper is preserved. The check excluding only that exact file exits0.
+Both actual outcomes are retained in R889's format-check records.
+
+R889 evidence is in
+`evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/qualification.json`.
+The single SSM-prefill aux0-to-aux2 hypothesis, native code, capsule, complete
+numerical verifier and later GPU acceptance gates are unchanged. Open work is
+still: fresh post-Mini freeze/admission; actual complete HIP/static/link review;
+full-array/FP64/guards/graph and loaded-image checks; balanced operator timing;
+then shared-core integration and canonical regression only if qualified.
+
+## Original R883 preparation
+
 R883 connects the unchanged R881 source/code capsule and R882 independent
 reviewer to the previously qualified masked-build lifecycle. This is local
 preparation, not a frozen or admitted device scope. No HIP build or timing

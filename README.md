@@ -3925,3 +3925,11 @@ R883 connects the SSM capsule/reviewer to the preserved bounded build lifecycle.
 Eight final CPU method tests and48transport refusals pass;actual freeze returns
 wait75 before target contact. Mini and normal Q8 delivery retain priority.
 [Execution kit and remaining device work](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md).
+
+R889 refreshes that same kit against the successful R886 normal artifact and
+the actual R888/R890 retirement order. Twelve CPU unit cases,48 transport
+refusals and54 Mini-retirement refusals pass. The original numerical capsule
+and18 lifecycle helpers remain exact;31 actual SDK/system prerequisites replace
+141 inherited pins. All four numerical code inputs remain capsule-bound.
+The actual freezer waits before SSH for the requested Mini; HIP/GPU qualification
+and timing remain open. No SSM build, model gain or default change is claimed.

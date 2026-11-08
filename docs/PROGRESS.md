@@ -1,3 +1,23 @@
+## 2026-11-08 — R889 SSM kit CPU checks complete; no competing GPU window
+
+Refreshes the same single-axis SSM-prefill weight-cache-policy experiment.
+All7662 actual R886 normal-build hashes,38CTest/three-client review and exact
+original SSM image rebind; failed R874 is not accepted as a successful build.
+Thirty-one actual SDK/system prerequisites remain. The110 unconsumed inherited
+remote LIE prerequisites are removed;all numerical artifacts remain in the
+unchanged hash-bound R881 capsule,without a duplicate archive. All18 lifecycle
+helpers/controller functions and canonical reviewer functions remain exact.
+
+Actual CPU checks pass48 transport/scope refusals,five artifact unit cases and
+seven bridge unit cases including54 Mini-retirement refusals. An exact saved
+R871 replay preserves its13PASS/five verifier failures/one timeout. No new task,
+model or GPU result is inferred. Actual freezer returns75 before SSH because
+the newly requested R890 Mini has priority after R888. Highest local sensor
+value80.875C<98C. No SSM plan,stage,build,automatic admission or future grant.
+Complete HIP/link/static review,numerical GPU arrays/graphs and balanced timing
+remain open;no normal default or precision changes.
+[Updated execution kit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md).
+
 ## 2026-11-08 — R890 requested original Mini prepared; waits for active R888
 
 Owner requests a new Terminal Bench Mini with thinking OFF and embedded MTP ON.

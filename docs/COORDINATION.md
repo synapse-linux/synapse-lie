@@ -1,3 +1,16 @@
+## 2026-11-08 — R889 SSM CPU kit respects the requested R890 Mini
+
+No SSM scope is frozen or admitted. Its updated freezer requires actual R890
+original Mini completion, collection, strong/release/external checks and final
+local receipt, in addition to preceding R888 canonical collection. Historical
+R886 normal-build qualification is bound separately. An actual local invocation
+returns75 before SSH while Mini is unfinished;no remote stage or new window.
+Twelve CPU unit cases,48 transport/scope controls and54 Mini-retirement refusals
+pass. Original18 lifecycle helpers and the exact numerical capsule remain;
+31 actual SDK/system prerequisites replace unused inherited LIE prerequisites.
+After Mini, a new frozen/live-checked scope is still required. No automatic SSM
+admission, ownership, reservation or future grant is created by this CPU work.
+
 ## 2026-11-08 — R890 original Mini requested; no overlapping GPU admission
 
 `halo-q2-mini-nothink-mtp-20261108-r890` is prepared, not frozen/admitted.

@@ -1,0 +1,240 @@
+{
+  "GPU_masked": true,
+  "authorization": "CPU-only local preparation. Exact successful R886 normal-build artifact is separate from fresh retired R888 benchmark ordering; no target access/admission/build until full original R888 collection and live gates.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_seconds": 2700,
+  "cpu_limit_mc": 100000,
+  "future_grant": false,
+  "installed_files": [
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 178158016,
+      "path": "/opt/rocm/llvm/bin/clang++",
+      "sha256": "4fe3d39c0f2cf06ff4dee0635db82000ab1a2ee5a8f1547eaac8d9bf4710f525"
+    },
+    {
+      "bytes": 4084464,
+      "path": "/opt/rocm/llvm/bin/llvm-dis",
+      "sha256": "c4ce322ba8c2ea3b9094beb36988b7ef06a60e6b10df0ba48072a11efbb6659b"
+    },
+    {
+      "bytes": 26816096,
+      "path": "/opt/rocm/llvm/bin/llvm-objdump",
+      "sha256": "8d1c2f0df92e192df9283295ec0acaf16e3a22c8ec7d77979b62fa054ab38f62"
+    },
+    {
+      "bytes": 10092192,
+      "path": "/opt/rocm/llvm/bin/llvm-readelf",
+      "sha256": "e9da690c1e0317ca39934edbe88424ddfeca916feff9f225fe5e5ca9a83c053a"
+    },
+    {
+      "bytes": 55792,
+      "path": "/usr/bin/ar",
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 132728,
+      "path": "/usr/bin/clang++",
+      "sha256": "955bd814c506adcea90adb82ad5aca6c2271ce60db5519d702e7cd60818b39aa"
+    },
+    {
+      "bytes": 12020760,
+      "path": "/usr/bin/cmake",
+      "sha256": "8a0d109053a767de42872c666bfbf637b4214b69bc91a3f1e5c01ad6904c100e"
+    },
+    {
+      "bytes": 13161048,
+      "path": "/usr/bin/ctest",
+      "sha256": "d93db925702c7d6c1d6adb9fc77f753ab184edbbd29187ac3c7cf325e9610792"
+    },
+    {
+      "bytes": 415928,
+      "path": "/usr/bin/ninja",
+      "sha256": "f1c4d25e6f5719c2596c5996c37e838f9d0460b93f4d34baa1a61d90eaee14a2"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 6954536,
+      "path": "/usr/lib/libcrypto.so",
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "bytes": 1054232,
+      "path": "/usr/lib/libcurl.so",
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "bytes": 4024880,
+      "path": "/usr/lib/libicui18n.so",
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "bytes": 2451504,
+      "path": "/usr/lib/libicuuc.so",
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "bytes": 686104,
+      "path": "/usr/lib/libjpeg.so",
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "bytes": 92472,
+      "path": "/usr/lib/libjson-c.so",
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "bytes": 75648,
+      "path": "/usr/lib/libllhttp.so",
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "bytes": 362520,
+      "path": "/usr/lib/libpng.so",
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 1439688,
+      "path": "/usr/lib/libzstd.so",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "bytes": 25220,
+      "path": "/usr/lib/python3.14/site-packages/numpy/__init__.py",
+      "sha256": "09295a80660f17925ae23765ce8cbd7ff7ceae968d5f2f89349f1cb74c0b9e11"
+    },
+    {
+      "bytes": 8280296,
+      "path": "/usr/lib/python3.14/site-packages/numpy/_core/_multiarray_umath.cpython-314-x86_64-linux-gnu.so",
+      "sha256": "8e1e393f6f9d253d030f08374511491219f0c446afade33d9dc92e40a162b341"
+    }
+  ],
+  "label": "lie-ssm-weight-stream-build-20261108-r889",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_inputs": {
+    "build-case.py": "evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/build-case.py",
+    "build-controller.py": "evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/build-controller.py",
+    "build-review.py": "evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/build-review.py",
+    "owned-build-helpers.py": "evidence/q2-ar-prefill-recovery-20261019/r889-ssm-weight-stream-build-kit/owned-build-helpers.py",
+    "workspace-inputs.json": "evidence/q2-ar-prefill-recovery-20261019/r881-ssm-weight-stream-source-capsule/package/workspace-inputs.json",
+    "workspace.tar.gz": "evidence/q2-ar-prefill-recovery-20261019/r881-ssm-weight-stream-source-capsule/package/workspace.tar.gz"
+  },
+  "local_source_inventory_sha256": "08d8aaeb8af311f6cba8596c678e197f1751e7952b1e5797697e7242a4542f42",
+  "min_disk_free_bytes": 8589934592,
+  "min_memory_available_kib": 8388608,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_payload_access": false,
+  "normal_artifact_promoted": false,
+  "ports": [],
+  "previous_registry_event": {
+    "at": "2026-11-06T16:58:13.970695+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q2-feature64-operator-20261106-r810",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q2-feature64-operator-20261106-r810/release.json",
+    "receipt_sha256": "2f0997fba254ed4f8b83fe38dbad258c3fed291064b14a5e7382c4e7648964fd",
+    "strong_closure_sha256": "0a986f9e88b2dc0c6031cf317199a77669f9ba3488dd502bc4141441ca66e1a2"
+  },
+  "previous_registry_sha256": "9cb874054085296b8634d8c50dd942561d71c4f44d5167a1a9b4daf13a923f5a",
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "remote_installation": false,
+  "review_seconds": 600,
+  "runner_source_sha256": "1cfa14f137d6631ad2cd719254c41549fafe211767d06acf2f89e33f5f61d1b9",
+  "runtime_min_memory_available_kib": 4194304,
+  "schema": "synapse-lie.ssm-weight-stream-build.v1",
+  "source_commit": "87611ce1d20a22f1dddcd2408d43daf7d3f7c12d",
+  "source_has_frozen_uncommitted_qualification_updates": true,
+  "staged_sha256": {
+    "build-case.py": "4ad233fd324b043b54e5d6986def2e937b13c27017b0369545e66c95392c58e0",
+    "build-controller.py": "1cfa14f137d6631ad2cd719254c41549fafe211767d06acf2f89e33f5f61d1b9",
+    "build-review.py": "fe156a8a81fc4912643b57aa71f0d7a96a1d0ab1a853d575ebf67d3bc933dd5a",
+    "owned-build-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "workspace-inputs.json": "08d8aaeb8af311f6cba8596c678e197f1751e7952b1e5797697e7242a4542f42",
+    "workspace.tar.gz": "3876a867a9071caca62c64051f9f85b196639f80f47024102261cf346dc12579"
+  },
+  "staged_sizes": {
+    "build-case.py": 3630,
+    "build-controller.py": 21645,
+    "build-review.py": 13173,
+    "owned-build-helpers.py": 11463,
+    "workspace-inputs.json": 154329,
+    "workspace.tar.gz": 10065042
+  },
+  "whole_seconds": 3600,
+  "test_fixture_only_not_admission": true,
+  "normal_build_artifact": {
+    "label": "lie-q8-weight-hint-normal-build-20261108-r886",
+    "plan_sha256": "5a3a6692eaf00b20b012e5d96c5fe28e32fb77f9e9e9ab2ebf3aadd83f252a41",
+    "strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+    "release_sha256": "72ea33bc8559f0ec62c7a99e6565fc07a335a5b19dd5f405f63bd404fdca20fc"
+  }
+}

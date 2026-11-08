@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "actual_GPU_build": false,
+  "target_access": false,
+  "tests_run": 7,
+  "refused_mutations": 54,
+  "historical_Mini_replayed_label": "halo-q2-mini-nothink-mtp-20261107-r871",
+  "historical_reward_one": 13,
+  "historical_exceptions": 1,
+  "current_R890_qualified": false,
+  "live_retirement_inferred": false,
+  "pending_requested_Mini_blocks_SSM_before_SSH": true,
+  "source_sha256": {
+    "test-bridge.py": "c104b254e2ce7a918e1300246704a564751e2092840f745d6d5111fee8ea30b0",
+    "mini-predecessor.py": "472dc99d498add79722e0e90dc67b6d5bbc99f9ad4ef0a176bfe691fc9c53f0a",
+    "predecessor.py": "4f3cabf583690aa386b473a2d096c9e852c0fa5d47599e8496d583147e909832",
+    "freeze-build.py": "cedbc4ae29fe806e28c61901b5a24f106ac0b8f3d5239769813706e551a5d3ee",
+    "artifact.py": "f0cb3585077d20cdadc61f2eac1bb7868ae920c29fd615dcfcdc4b78ad8ffd57",
+    "validation-fixture.json": "3c4ef31c350abcd8e9564a86f0a1106a530e0f0a571b15e7b3d434b33f2f93cd",
+    "normal-build-binding.json": "f7503cedd462d3621f88c7edbe023af7f761231891c758266d8bdf2185d72e5e"
+  },
+  "future_grant": false
+}
