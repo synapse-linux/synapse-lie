@@ -127,6 +127,18 @@ validates exact PID/start/group/state,exit0. Initial record:
 is a connection timeout;the following read confirms the same keeper/server.
 No task/server restart,model request,production edit or budget change.
 
+The existing [completion observation contract](../../../../../reference/METRICS.md#completion-observations)
+also specifies that logs and snapshots expose the latest retired job at each
+update. The original publication block is byte-identical in current/retained
+R886 source;the full source files are not claimed identical. The log includes
+a retired-total index,but publication does not guarantee one row per request.
+Consequently,the actual answerless LENGTH case above is an observed lower
+bound;sampled records must not be presented as an exhaustive response count
+without independently verified complete coverage. Native task verdicts and
+aggregate counters retain their distinct meanings. Source-only binding:
+`completion-observation-contract-review.json`. No new parser,production edit
+or unchanged-test replay is needed for this contract clarification.
+
 ## Six completed native pairs,16:50UTC
 
 The fifth and sixth original ON tasks both pass with reward1/no exception.

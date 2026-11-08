@@ -16,6 +16,15 @@ per-completion metadata already exposes the case. No production source,
 budget,task or harness change is needed to observe it. A wider semantic-loop,
 primary delay or precision cause remains unproved.
 
+The existing completion-observation contract also states that debug logs
+publish only the latest retired job at each update. The publication block
+matches retained R886 source byte-for-byte;whole-file identity is not claimed.
+Sampled logs do not guarantee per-request coverage. Observed answerless
+LENGTH cases stay lower bounds until complete coverage is independently
+verified;aggregate counters keep their existing meanings. Source-only review
+is retained in completion-observation-contract-review.json. No new parser or
+production source is added and native quality verdicts remain authoritative.
+
 The same-task interval16:50:19through17:38:08records95072generated tokens,
 88073reasoning tokens,one length_in_reasoning increment,and zero failed,
 cancelled,output-validation or reasoning_only_stops increments. These are

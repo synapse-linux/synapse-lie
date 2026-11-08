@@ -1,0 +1,20 @@
+{
+  "schema": "lie.original-mini-completion-observation-contract.v1",
+  "scope": "Source-only verification of the existing completion observation contract",
+  "current_source_sha256": "37ae9bc7c8e76299b88e381f612a636e039eb8cf91fa837bc04bd3cf6853e25f",
+  "retained_R886_source_sha256": "e279a78ca1e64589df52a63221e8d4c61b50e6231813d9ce9d4d73b70b95f0d3",
+  "identical_publication_block_sha256": "24e258d27d12fcbaccfb42670c338f8239fce74eaa20e987d84d21eb714b0c66",
+  "reference_metrics_contract_sha256": "5b5dc2bc11d97fd7c481284aabce6c93117be02117de7fed8755179c6be242e7",
+  "publications_select_only_last_retired_completion": true,
+  "retired_total_index_is_present": true,
+  "log_is_not_guaranteed_to_capture_every_request": true,
+  "partial_snapshots_do_not_prove_absence_of_answerless_LENGTH": true,
+  "observed_answerless_LENGTH_cases_are_lower_bounds_unless_complete_coverage_verified": true,
+  "existing_aggregate_counter_meanings_preserved": true,
+  "native_quality_verdicts_unchanged": true,
+  "new_parser_or_production_source_added": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "raw_private_text_or_token_IDs_exported": false,
+  "future_grant": false
+}
