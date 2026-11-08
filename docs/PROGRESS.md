@@ -1,3 +1,25 @@
+## 2026-11-08 — Thinking ON SQLite PASS; OFF verifier never assessed its solution
+
+Original sqlite-with-gcov completes21:40:36UTC,reward1/no exception,in
+641.135210s(10min41s),original CLI646.300599506s/exit0. The bounded original
+read exits0,CPU50.125C<98C;reference/transformed/remote source and scored-setup
+bindings independently pass. Receipt82ab2a7057b654fc9861b72dcb8b79e9df424ab61024a1ede638d7ce9991ca69.
+Suite11/19with10PASS/one reward0;task12sparql-university active,same server.
+
+Raw fail-to-pass pairs rise to4,pass-to-fail stays1. SQLite is explicitly
+infrastructure-confounded:the unchanged OFF classifier and exact collected
+stdout hash rebind to the closed OFF strong receipt. Original curl503/download/
+missing-uvx evidence precedes pytest;OFF solution quality was unassessed.
+The new PASS is not credited as a thinking quality gain;native reward0 remains.
+
+ON SQLite:6312generated/3471reasoning tokens,MTP4871drafts/3539accepted;
+prefill46360new tokens/29calls/34.737783660s,decode2774calls/161.244977270s.
+Cache9hits/13lookups,32768reported reused tokens,35captures/32evictions.
+No failed phase call or cancelled job;variable-work counters are not a fixed
+throughput benchmark or physical cache proof. Evidence:task11native read/source
+binding/thermal record and native-progress-11.json. No retry,new model request,
+harness/runtime change,final comparison or full-suite quality claim.
+
 ## 2026-11-08 — Thinking ON Mailman PASS; suite10/19with9PASS
 
 Original Mailman completes21:29:50UTC with reward1/no exception in4993.035493s

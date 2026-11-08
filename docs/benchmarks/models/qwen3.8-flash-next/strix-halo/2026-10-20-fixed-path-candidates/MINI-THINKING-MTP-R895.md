@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08,21:29UTC:**thinking ON10/19complete,9PASS,one reward0**,task11active. The first
+Status,2026-11-08,21:40UTC:**thinking ON11/19complete,10PASS,one reward0**,task12active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,36 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Eleventh native result: sqlite-with-gcov; OFF pair infrastructure-confounded
+
+The original task finishes21:40:36UTC with reward1/no exception in641.135210s
+(10min41s). Original CLI646.300599506s,exit0. Native receipt SHA256
+`82ab2a7057b654fc9861b72dcb8b79e9df424ab61024a1ede638d7ce9991ca69`.
+Actual read exits0,CPU50.125C<98C;reference/transformed reader/remote-body
+sources independently reconstruct and scored setup remains identical apart
+from thinking. The original suite advances to task12,sparql-university.
+
+The OFF native reward0 is preserved. The previous four-task bootstrap
+classification and its exact SQLite stdout digest independently rebind to
+the collected OFF strong inventory. The same original file confirms curl503,
+failed dependency download and missing uvx,before pytest. The solution was
+never assessed there,so the new ON PASS is not credited as a thinking quality
+gain. Raw pairs now contain four fail-to-pass/one pass-to-fail,including this
+known infrastructure-confounded pair. Overall quality comparison remains open.
+
+ON SQLite generates6312tokens,3471reasoning tokens;MTP4871drafts/3539accepted.
+New executed prefill46360tokens/29calls/34.737783660s;decode2774calls/
+161.244977270s. Cache adds9hits/13lookups,32768reported reused tokens,
+35captures/32evictions,skipped/compressed0. No phase-call failure or cancelled
+job is recorded. These variable-work phase counters do not establish fixed
+PP2048/TG128 throughput,physical cache correctness or exclusive wall attribution.
+
+Evidence:`completed-task-11-phase-timing-qualified-audit.json`,its source
+binding/read thermal record and`native-progress-11.json`,which retains the
+OFF infrastructure binding and explicit non-comparable-pair annotation.
+No original task retry,extra model request,server/harness/controller change
+or final19-task comparison is introduced.
 
 ## Tenth completed native pair: mailman
 
