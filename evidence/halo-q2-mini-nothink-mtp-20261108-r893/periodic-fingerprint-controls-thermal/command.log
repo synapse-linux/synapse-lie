@@ -1,0 +1,10 @@
+test_alternation_can_repeat_without_identical_neighbors (__main__.Periods.test_alternation_can_repeat_without_identical_neighbors) ... ok
+test_bad_inputs_and_raw_text_refuse_and_exports_remain_counts (__main__.Periods.test_bad_inputs_and_raw_text_refuse_and_exports_remain_counts) ... ok
+test_identical_run_prefers_fundamental_period (__main__.Periods.test_identical_run_prefers_fundamental_period) ... ok
+test_offset_and_partial_tail_have_exact_bounds (__main__.Periods.test_offset_and_partial_tail_have_exact_bounds) ... ok
+test_unique_and_short_repeats_do_not_manufacture_cycles (__main__.Periods.test_unique_and_short_repeats_do_not_manufacture_cycles) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

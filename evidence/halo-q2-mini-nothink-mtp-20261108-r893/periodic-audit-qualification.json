@@ -1,0 +1,46 @@
+{
+  "schema": "lie.native-periodic-audit-binding.v1",
+  "passed": true,
+  "CPU_methods": 5,
+  "source_sha256": {
+    "counter": {
+      "path": "tools/qualification/mini_trajectory_audit.py",
+      "sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a"
+    },
+    "periods": {
+      "path": "tools/qualification/mini_periodic_fingerprints.py",
+      "sha256": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6"
+    },
+    "controls": {
+      "path": "tools/qualification/test-mini-periodic-fingerprints.py",
+      "sha256": "9c692ee6560372570df8ddb92d8ba3d2d1259853409fb1a5021a36847e01cd31"
+    },
+    "observer": {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/inspect-active-task-periods.py",
+      "sha256": "1cf48afdef84536a4846a466b1d0bbd24fe451f896f18bef9df5b07ea05508d3"
+    }
+  },
+  "observation_file": "active-periodic-task-audit-20261108T084245026175Z.json",
+  "observation_sha256": "cdf9813a45ed3d54d52f06f5fa104a7d4d9df59f4f97ca224c7f4e326aa9b4f9",
+  "observed_at": "2026-11-08T08:42:44.902686+00:00",
+  "actual_original_task": "mailman",
+  "observed_agent_steps": 170,
+  "distinct_roundtrips": 63,
+  "strongest_period": {
+    "period_turns": 2,
+    "start_agent_index": 57,
+    "end_agent_index_exclusive": 87,
+    "span_turns": 30,
+    "complete_cycles": 15,
+    "partial_final_cycle_turns": 0,
+    "pattern_sha256": "ca41601f3a7d27d2f5f6f2579c0c03f0c1b4bc8566a9e9afe8f94bf67a080591"
+  },
+  "normalizer_invariants_checked": true,
+  "maximum_period_searched": 32,
+  "observation_is_partial": true,
+  "unproductive_loop_cause_proven": false,
+  "native_verdict_inferred": false,
+  "harness_or_model_or_server_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

@@ -1,3 +1,16 @@
+## 2026-11-08 — Mailman alternating cycle observed without task mutation
+
+Read-only08:42:44UTC trace:170agent turns,63distinct roundtrips,adjacent-run1;
+a period2segment at agent indices[57,87) has15complete cycles/30turns. This
+does not mean that segment extends to the current end or establish an
+unproductive model/cache/MTP cause. Zero per-response detectors/phase failures
+do not exclude alternating cross-turn recurrence;native task verdict is pending.
+Five CPU methods qualify bounded periods1..32/at least3cycles and privacy/
+bad-input controls. Actual normalizer count/hash/run invariants and remote
+read-only observation pass;no raw text/IDs,new model request or harness/server/
+controller change. Thinking comparison stays queued after full OFF retirement.
+[Dated cycle,method and limitations](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — Complete collected-layout fixture fixes reporter path custody
 
 The full synthetic19-task collection exercises the ON reader's positive path

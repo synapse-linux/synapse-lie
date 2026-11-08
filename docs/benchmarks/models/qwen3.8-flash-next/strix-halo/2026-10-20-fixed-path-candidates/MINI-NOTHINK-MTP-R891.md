@@ -126,6 +126,37 @@ The separate retry validates generated AST before SSH and exits0. No live
 server,task,timeout,sampling,harness or numerical source is altered. Mini and
 the prepared post-retirement SSM optimization retain their existing order.
 
+## Mailman partial trace: alternating repetition,08:42:44UTC
+
+Mailman remains the original active task,with170saved agent turns/63distinct
+message/action/observation roundtrips and no adjacent identical roundtrips.
+However,the read-only fingerprint analysis finds a period2run spanning30turns,
+15complete cycles,in zero-based agent indices[57,87). That dated segment is
+not claimed to extend through the current170thturn. Earlier observed turn-count
+growth and absence of adjacent identical turns do not prove productive progress
+or absence of alternating cycles.
+
+The task's170completed core jobs have0failed/cancelled/output-validation and
+0per-response token-loop episodes. These are separate counters and do not
+exclude the cross-turn cycle. A repeated exact roundtrip is an observation,
+not proof of the model/MTP/cache cause or of an unproductive wait;native task
+verdict remains unavailable. No command,response or token IDs are exported.
+
+The helper searches exact SHA256 sequences with periods1..32 and at least3
+complete cycles,retaining partial final-cycle length separately. Five CPU
+methods cover unique/nonqualifying inputs,identical/alternating cycles,offsets,
+partial tails,privacy and malformed bounds/raw-text refusal. The actual live
+normalizer's counts,most-frequent hashes and adjacent-run length are checked
+against the unchanged previously qualified counter before periodic analysis.
+CPU controls and remote read-only observation exit0,peaks50C/49.375C<98C.
+The original benchmark/server/controller is unchanged;the observation does not
+stop,retry or otherwise alter the active task or the queued thinking comparison.
+
+Evidence under R893:`inspect-active-task-periods.py`,
+`active-periodic-task-audit-20261108T084245026175Z.json`,
+`periodic-audit-qualification.json` and actual thermal records.
+Shared method:`tools/qualification/mini_periodic_fingerprints.py`.
+
 ## Final consolidated publication prepared, not yet produced
 
 `tools/qualification/mini_combined_report.py` now prepares the final19distinct
