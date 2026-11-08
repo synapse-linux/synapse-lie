@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "evidence/q2-original-f32-stacks-host-20261108-r896/consumer-guard-controls-retry/sanitized-original-dispatch"
+  ],
+  "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+  "sensors": [
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp1_input",
+      "limit_c": 82.85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "nvme",
+      "path": "/sys/class/hwmon/hwmon4/temp2_input",
+      "limit_c": 85,
+      "policy": "operating-ceiling"
+    },
+    {
+      "name": "amdgpu",
+      "path": "/sys/class/hwmon/hwmon5/temp1_input",
+      "limit_c": null,
+      "policy": "observe-only"
+    },
+    {
+      "name": "k10temp",
+      "path": "/sys/class/hwmon/hwmon6/temp1_input",
+      "limit_c": 98.0,
+      "policy": "operating-ceiling"
+    }
+  ],
+  "timeout_s": 120.0,
+  "pid": 1523279,
+  "scope": "Owned child process group only; no power/fan/clock changes"
+}

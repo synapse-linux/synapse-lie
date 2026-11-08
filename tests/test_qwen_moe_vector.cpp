@@ -24,6 +24,54 @@ static void require(bool ok, const char *what) {
         throw std::runtime_error(what);
 }
 static unsigned cases = 0;
+static bool same_plan_fields(const lie_qwen_moe_vector_plan &a,
+                             const lie_qwen_moe_vector_plan &b) {
+    if (a.count != b.count || a.row_group != b.row_group || a.row_stride != b.row_stride ||
+        a.output_stride != b.output_stride || a.expert_stride != b.expert_stride ||
+        a.group_bytes != b.group_bytes || a.wave64 != b.wave64)
+        return false;
+    for (unsigned i = 0; i < 3; ++i) {
+        const auto &x = a.steps[i];
+        const auto &y = b.steps[i];
+        if (x.operation != y.operation || x.block_x != y.block_x || x.block_y != y.block_y ||
+            x.grid.x != y.grid.x || x.grid.y != y.grid.y || x.grid.z != y.grid.z ||
+            x.grid.threads != y.grid.threads)
+            return false;
+    }
+    return true;
+}
+static void plan_comparison_contract() {
+    lie_qwen_moe_vector_plan a{}, b{};
+    // ABI padding is not a plan field. All named fields, including unused
+    // steps, remain compared. Refusal tests below still require byte identity.
+    constexpr auto end = offsetof(lie_qwen_moe_vector_plan, wave64) + sizeof(a.wave64);
+    std::memset(reinterpret_cast<unsigned char *>(&a) + end, 0xa5, sizeof(a) - end);
+    std::memset(reinterpret_cast<unsigned char *>(&b) + end, 0x5a, sizeof(b) - end);
+    require(same_plan_fields(a, b), "plan comparison depended on trailing padding");
+    for (auto field : {&lie_qwen_moe_vector_plan::count, &lie_qwen_moe_vector_plan::row_group,
+                       &lie_qwen_moe_vector_plan::row_stride, &lie_qwen_moe_vector_plan::output_stride,
+                       &lie_qwen_moe_vector_plan::expert_stride}) {
+        auto changed = a; changed.*field = 1;
+        require(!same_plan_fields(a, changed), "changed plan field was ignored");
+    }
+    auto changed = a; changed.group_bytes = 1;
+    require(!same_plan_fields(a, changed), "changed workspace was ignored");
+    changed = a; changed.wave64 = true;
+    require(!same_plan_fields(a, changed), "changed wave mode was ignored");
+    for (unsigned i = 0; i < 3; ++i) {
+        changed = a; changed.steps[i].operation = LIE_QWEN_MOE_IQ2_FRAGMENT;
+        require(!same_plan_fields(a, changed), "changed step operation was ignored");
+        for (auto field : {&lie_qwen_moe_vector_step::block_x, &lie_qwen_moe_vector_step::block_y}) {
+            changed = a; changed.steps[i].*field = 1;
+            require(!same_plan_fields(a, changed), "changed block geometry was ignored");
+        }
+        for (auto field : {&lie_gpu_launch_grid::x, &lie_gpu_launch_grid::y,
+                           &lie_gpu_launch_grid::z, &lie_gpu_launch_grid::threads}) {
+            changed = a; changed.steps[i].grid.*field = 1;
+            require(!same_plan_fields(a, changed), "changed launch grid was ignored");
+        }
+    }
+}
 static void same(const ref::Launch &a, const ref::Launch &b) {
     require(std::string(a.tag.name) == b.tag.name && a.tag.type == b.tag.type &&
                 a.tag.rows == b.tag.rows && a.tag.tokens == b.tag.tokens &&
@@ -112,7 +160,7 @@ static void fragment_candidate_contract() {
         require(candidate.steps[1].operation == LIE_QWEN_MOE_IQ2_FRAGMENT,
                 "fragment plan did not select candidate");
         candidate.steps[1].operation = parent.steps[1].operation;
-        require(std::memcmp(&parent, &candidate, sizeof(parent)) == 0,
+        require(same_plan_fields(parent, candidate),
                 "fragment changed grouping geometry or scratch layout");
         ref::launches.clear();
         require(lie_hip_qwen_moe_vector(&s, gate, up, input, ids, groups, output, nullptr),
@@ -160,6 +208,7 @@ static void fragment_candidate_contract() {
 }
 int main() {
     try {
+        plan_comparison_contract();
         fragment_candidate_contract();
         // Sweep real and unsupported formats/row counts. Neither prefill nor
         // singleton decode may enter the diagnostic router reuse envelope.

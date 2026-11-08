@@ -1,0 +1,111 @@
+{
+  "schema": "lie.original-F32-consumer-guard-delivery.v1",
+  "parent_strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "source_sha256": {
+    "tests/test_qwen_moe_vector.cpp": "6d8706c9c6ba8b9984a02d2bfc06be786b6623cf987c08fe450728b406bf3c3a",
+    "evidence/q2-original-f32-stacks-host-20261108-r896/qualify-original-consumer-guards.py": "440a62f2dc53b76dee5ca23b6946b7c40bc8c988913bb939d7872ee414c1e3c2",
+    "evidence/q2-original-f32-stacks-host-20261108-r896/qualify-original-consumer-guards-initial.py": "4e0f8ac4d5048dc60e83f2f7f4ddebadcecfb23bcaddcada0a194c5248b0d634",
+    "retained-workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/batch.cpp": "8cd1bb94b8157d3f2a524e533356a4ae6c927c5c96132c6f4c260d9aa743f112",
+    "retained-workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+    "retained-workspace/kernels/hip/qwen_flash/small.hip": "2e17fe3bd497a81bd6561765b21d66cf7d1d78e6a7be423a8e861180d999a115"
+  },
+  "actual_dependency_sha256": {
+    "workspace/src/models/qwen_moe_vector.c": "8e26890a163a0bc584692bfeef238c0419d9df7c64d0d7db9d558bf04c4718c8",
+    "workspace/include/lie/qwen_moe_vector.h": "ffb2fc10947c4d551aa615770a539a37dc608b253eb6720412bbd83c59d1e93c",
+    "workspace/include/lie/gpu_launch.h": "576945a7f5c4ad93f5c3d68f550bc42bcf06d0413aade698de22a01dcadfd2ef",
+    "workspace/include/lie/gguf.h": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530",
+    "workspace/include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "workspace/include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7",
+    "workspace/include/lie/penalties.h": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4",
+    "workspace/include/lie/dry.h": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138",
+    "workspace/include/lie/reasoning_format.h": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d",
+    "workspace/include/lie/rope.h": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186",
+    "workspace/include/lie/dispatch.h": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020",
+    "workspace/include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "workspace/include/lie/gguf_string.h": "81d4d597c236837488bd9719f011173fd6ae5af4f31b2d0393fb73ccd927bd61",
+    "workspace/include/lie/qwen_hc_state.h": "9b8a42a58034abcad81545c95a57eae11ce46cdc9ff119e21cddc997feef1d6d",
+    "workspace/include/lie/qwen_matrix.h": "77deca88fcaf837779fa6b3094dff2bce83005ed9a2006f1f2ef696ba6d410bb",
+    "workspace/src/models/qwen_hc_state.c": "07ccfeb3b2f1a86b4fa868e53a97eee6c9ebb889076fd4233a789fea5f0f597b",
+    "workspace/tests/reference/qwen_moe_vector_launch.hpp": "86c05f9f91937f6dcb394826fed6d8b95027d581e97d9b35786214d377472f14",
+    "workspace/tests/reference/qwen_moe_vector_recorder.hpp": "5b995edcb372d4d549a888ee38990ba5517779fba30422777b004ee5ed5e35b4",
+    "workspace/kernels/hip/qwen_flash/moe_vector.hip": "288859516962ce74003c5bcc08b1ac3b680893e94b97ce7cbd0ee3c420e7cc59",
+    "workspace/include/lie/hip_qwen_moe_vector.h": "2fee21584d69f63dd782ece98b2ca9f25b92bb40ae9a301062afa54c93f9c88a",
+    "workspace/kernels/hip/qwen_flash/moe_vector.hpp": "44bcd74f77afbe07988176ad6425fd9cee038df313e7770b02f3369a01128185",
+    "workspace/kernels/hip/qwen_flash/moe_batch_wave64.hip": "b85d871a8183c403d3e9d18a8de3a2012ddc0aacec94a5715c7864faaaf07660",
+    "workspace/kernels/hip/qwen_flash/moe_batch_wave64.hpp": "1ac33937aaa7f2641d0e96df2d32d9ffda7023dfcb39fe5ff4ebd0afc3f90a9b"
+  },
+  "artifact_pins_sha256": "96c6b42f83bd59b5e75a67e3149930e8a2aa074c59079a908d3ce35ec8d7fd2a",
+  "actual_original_test_exit_code": 1,
+  "original_failure": "Positive whole-struct comparison includes trailing ABI padding",
+  "original_failure_preserved": true,
+  "actual_normal_corrected_test_exit_code": 0,
+  "actual_sanitized_sandbox_exit_code": 1,
+  "sandbox_failure": "LeakSanitizer cannot run under sandbox ptrace",
+  "actual_exact_sanitized_host_exit_code": 0,
+  "binary_recompiled_for_host": false,
+  "actual_original_dispatch_cases_each": 13751,
+  "router_candidate_sweep": {
+    "storage_types": [
+      0,
+      31
+    ],
+    "rows": [
+      0,
+      128
+    ],
+    "prefill": [
+      false,
+      true
+    ],
+    "F32_candidate_eligible": false
+  },
+  "corrected_test_other_behavior_unchanged": true,
+  "all_named_plan_fields_compared": true,
+  "refusal_byte_identity_tests_retained": true,
+  "actual_padding_diagnostic": {
+    "actual_plan_pairs": 1792,
+    "all_named_fields_equal": true,
+    "byte_different_pairs": 1792,
+    "only_trailing_padding_differed": true,
+    "padding_difference_bytes": 12544,
+    "struct_bytes": 120,
+    "last_named_field_end": 113,
+    "GPU_used": false
+  },
+  "source_only_consumer_map": [
+    {
+      "caller": "Executor::Dense",
+      "input": "DeviceTensor.type",
+      "F32_route": "SMALL or F32_BLAS"
+    },
+    {
+      "caller": "Executor::DenseBatch",
+      "input": "DeviceTensor.type",
+      "F32_route": "Dense for rows<=8; SmallGemm(kF32) otherwise"
+    },
+    {
+      "caller": "Executor::MoeExactGroupedGate",
+      "F32_router_ready": false,
+      "topk_ready": false,
+      "source_fallback": "per-row MoePrepare -> Dense"
+    }
+  ],
+  "original_F32_private_source_changed": false,
+  "current_runtime_or_controller_changed": false,
+  "GPU_used": false,
+  "model_payload_read": false,
+  "CPU_fixture_only": true,
+  "actual_private_GPU_routes_graphs_images_numerics_memory_quality_performance_qualified": false,
+  "future_grant": false,
+  "original_private_loader_sha256": "334d92f45283b57d1bf022b7705ce47b8093eefd862a599920bb63a32f7b8b98",
+  "execution_record_sha256": {
+    "consumer-guard-controls/commands.json": "90399906254d732a5709e113a0bf022c0abfcf17e2120dbe024a27093dc4aeb7",
+    "consumer-guard-controls-retry/commands.json": "96f270aea7654f64b7c80c76202429dda8e5d1fd027e80882418b22121b31419",
+    "consumer-guard-controls-thermal/result.json": "d4caa0c3aeb4042741a75cbee8f6c001728e142a09639bd07a199328c6168e49",
+    "consumer-guard-controls-retry-thermal/result.json": "f368f3a6b960a4893a9419760b4e1a87bbdfa1d38eac678fff90af89ee03243e",
+    "consumer-sanitized-host-execution-thermal/result.json": "b85be2f58601bcb58ae7c9ef72563912a0edcca774616613d7c21a20da179bb5",
+    "consumer-sanitized-host-execution-thermal/command.log": "d0022a7df640c1545cf9a35c4aff6a167a203ad1f730042f8e0999b76bdb0df0",
+    "plan-fields-diagnosis.json": "2cae1f96bb086587701155ccc81cd950789e0cedf9f568730a57a017724c4cd5",
+    "diagnose-plan-fields.cpp": "d6cdab17696b4aa02810d6bf2c7792e685345a7c0c8dab94118c85027d92305c"
+  }
+}

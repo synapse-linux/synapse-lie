@@ -161,6 +161,44 @@ on this local host;these are direct compiler/fixture executions,not CTest passes
 The requested thinking comparison remains first,and no later GPU admission or
 speed/quality benefit is inferred from this private preparation.
 
+### Actual host guard and additional batched consumers
+
+Retained `batch.cpp` adds two consumers absent from the earlier eight-file
+map:batched router and alpha/beta projections call`DenseBatch`. Up to eight
+rows it delegates to`Dense`;above eight,non-Q8 weights use`SmallGemm`with the
+original mapped type. Both type mappers explicitly preserve F32. The small
+launcher groups eight rows plus a tail with its F32 template. This is source
+evidence,not observed private-device execution.
+
+The grouped MTP router opt-in requires F16 in the actual C17 guard. F32 makes
+`router_ready`false,which also disables the dependent top-k reuse;the per-row
+`MoePrepare`then calls`Dense`with the original F32 descriptor. The existing
+dispatch test sweeps32types,129row counts and both phases. It is not included
+in R886's later focused38CTest set,so that set alone does not close this gate.
+
+New standalone normal and ASan/UBSan/LeakSanitizer host runs of that actual test
+pass13,751recorded dispatch/scratch cases each,plus its existing format sweep.
+Twenty-three dependency hashes match retained R886 inputs. No production
+numerical source changes. The first unmodified test exits1because a positive
+whole-struct`memcmp`includes seven trailing padding bytes. An independent
+1,792pair C17 diagnostic verifies every named field equal and every differing
+byte in that padding. The current unit test now compares every named plan/
+step/grid field;mutations ensure fields are not skipped. Refusal tests still
+require byte identity. This changes our unit test,not original Mini/Harbor.
+
+The first corrected-test wrapper also exits1at LeakSanitizer shutdown under
+sandbox ptrace. Both failures/logs remain. Its exact already-built sanitized
+binary then exits0on the host without recompilation or disabling sanitizers;
+normal output matches. Local peaks75.125C/75.875C/52Cstay below98C. These are
+standalone host tests,not newly executed CTest or device numerics. Actual private
+MTP/batch launches,graphs,images,memory fit,model quality and performance stay
+open. Mini/controller inputs and original-F32 private loader remain unchanged.
+
+Evidence under R896:`consumer-guard-delivery.json`,
+`plan-fields-diagnosis.json`,`diagnose-plan-fields.cpp`,both original qualifier
+sources,initial/retry command records and three thermal records. Compiled
+test binaries/objects remain private. No new device window is admitted.
+
 ### Source-derived resource budget including the predictor
 
 The older value audit covers168trunk tensors,not the embedded predictor. The

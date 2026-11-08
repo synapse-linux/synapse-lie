@@ -2001,6 +2001,15 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
           open. Initial rank1-vector reader failure/source retained;corrected
           source/metadata/actual saved-trace audit exits0 without a new run.
           [Budget scope and evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#source-derived-resource-budget-including-the-predictor).
+        - [x] R896 actual host router guard/dispatch test in normal and
+          ASan/UBSan/LSan executions:13751dispatch cases each plus32format/
+          129row/2phase sweep,23retained input hashes. Source map adds batched
+          router/alpha-beta and grouped-MTP F32 fallback. Original test1from
+          trailing ABI padding and sandbox-LSan1are preserved;fix only our
+          unit-test positive plan comparison,then exact sanitized host binary0.
+          Device fallback/graphs/numerics/memory/quality/performance stay open;
+          no production numerical or active Mini input changes.
+          [Guard and consumer evidence](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#actual-host-guard-and-additional-batched-consumers).
     - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step

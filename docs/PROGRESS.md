@@ -41510,3 +41510,22 @@ This does not prove eventual success or a loop-free agent. No native result
 exists yet;OFF remains16/18complete,ON waits. Probe exits0,local CPU50.625C<98C,
 no harness/runtime edits or new inference. Existing processes are not restarted.
 [Snapshot and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#overfull-hbox-remains-active1219utc).
+## 2026-11-08 — Original-F32 MTP guard tested without changing inference
+
+The retained batched router/alpha-beta consumers map F32 explicitly through
+DenseBatch;the grouped-MTP F16-only guard falls back to per-row Dense for F32.
+Actual C17/host enqueue tests now pass13,751dispatch cases each in standalone
+normal and ASan/UBSan/LeakSanitizer runs,plus the existing32type/129row/2phase
+guard sweep;23retained dependency hashes match. Source-only batch/MTP mapping
+is not actual private GPU execution. R886's focused38CTest set did not run this
+unit test;no new CTest result is claimed.
+
+The original test1is preserved:all named plan fields match,but seven trailing
+ABI padding bytes differ in1,792actual C17 pairs. Fix only the positive unit
+comparison to named fields;keep byte-identity refusal assertions and add field
+mutation checks. The corrected wrapper's sandbox LSan-ptrace1also remains;
+the exact compiled sanitized binary exits0on host without disabling sanitizers.
+CPU75.875Cmaximum<98C. No production numerical,Mini/controller or private
+loader change;GPU original-value/graph/image/memory/quality/performance gates
+stay open. Thinking comparison remains first.
+[Consumer map,actual tests and preserved failures](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#actual-host-guard-and-additional-batched-consumers).

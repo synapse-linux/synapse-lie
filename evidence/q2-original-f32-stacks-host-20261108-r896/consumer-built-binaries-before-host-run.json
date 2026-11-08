@@ -1,0 +1,18 @@
+{
+  "artifact_sha256": {
+    "sanitized-original-dispatch": "10bef422231fe566c7b762db10771ab4df5f4ec393212dd198947c9ffe6c2adc",
+    "normal-original-dispatch": "aa785d3820dda660d2456d163846dd1745338dc15db60e7db5e2e19a5e4ee026",
+    "original-dispatch-fields.cpp": "6d8706c9c6ba8b9984a02d2bfc06be786b6623cf987c08fe450728b406bf3c3a",
+    "commands.json": "96f270aea7654f64b7c80c76202429dda8e5d1fd027e80882418b22121b31419",
+    "normal-qwen_moe_vector.o": "30d81155e231344614f78ab220f50e94f713e58499182f69087844778d713ce5",
+    "normal-qwen_hc_state.o": "565c77411bbe18d6ac4ae270f9a1d95fa2d38c0cedb50ff5e5e0e0b490c53bcb",
+    "sanitized-qwen_moe_vector.o": "8098d183751de6b8a3d37bbb73ac5b192d769c82e533b749e5dcc78afcf30859",
+    "sanitized-qwen_hc_state.o": "8804d7e0f99159d5b3183a513ad20f8e01328627cfc882318ceb4623141a1fdd"
+  },
+  "original_qualifier_exit_code": 1,
+  "normal_test_exit_code": 0,
+  "sandbox_LeakSanitizer_exit_code": 1,
+  "sandbox_LeakSanitizer_ptrace_failure": true,
+  "host_binary_not_recompiled": true,
+  "GPU_used": false
+}
