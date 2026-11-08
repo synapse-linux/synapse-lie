@@ -1,0 +1,115 @@
+{
+  "passed": true,
+  "source": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/annotate-host-audit.py",
+    "bytes": 5316,
+    "sha256": "34256b323fbabf5d2910cd0c81d4e7feeace4b538da33554cad51841993e0c4a"
+  },
+  "audit": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/host-audit-recovered/summary.json",
+    "bytes": 28834,
+    "sha256": "8a45a6d1df6199a99869b26bf265d8c71ecc59edb452bf9f159c26d3a565245b"
+  },
+  "source_pins": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r790-mtp-matrix-views-normal-build-r2/lie-mtp-matrix-views-normal-build-20261106-r790/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "bytes": 205554,
+      "sha256": "82d6b700ee0ef5e6e91c18e4dafec263841c643380ff89b34fef006c1d143c63"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "bytes": 205555,
+      "sha256": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/adapters/gufo.cpp",
+      "bytes": 104924,
+      "sha256": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20"
+    }
+  ],
+  "source_executor_difference": [
+    "--- \n",
+    "+++ \n",
+    "@@ -1073,7 +1073,7 @@\n",
+    "         w.cols, w.rows, q.n, prefill_phase, model_->max_half_cols(),",
+    "         planar_bound ? LIE_QWEN_DENSE_Q8_PLANAR :",
+    " #if defined(LIE_QWEN_Q8_CU_MODE_ENABLED) && LIE_QWEN_Q8_CU_MODE_ENABLED",
+    "-        k_cooperative ? LIE_QWEN_DENSE_Q8_K_CU_MODE : LIE_QWEN_DENSE_Q8_VEC);",
+    "+        k_cooperative ? lie_qwen_model_q8_cu_route() : LIE_QWEN_DENSE_Q8_VEC);",
+    " #else",
+    "         k_cooperative ? LIE_QWEN_DENSE_Q8_K_COOPERATIVE : LIE_QWEN_DENSE_Q8_VEC);",
+    " #endif"
+  ],
+  "source_executor_only_change": "Constant cooperative-decode observation route replaced by capability call",
+  "sole_adapter_binding_occurrence": "LIE_MODEL_OPEN_BIND",
+  "function_counts": {
+    "core/qwen_kernel_plan.c.o": {
+      "common_functions": 7,
+      "text_exact": 5,
+      "text_and_relocations_exact": 3,
+      "relocation_only_changes": 2
+    },
+    "matrix/qwen_kernel_plan.c.o": {
+      "common_functions": 7,
+      "text_exact": 5,
+      "text_and_relocations_exact": 3,
+      "relocation_only_changes": 2
+    },
+    "model/executor.cpp.o": {
+      "common_functions": 187,
+      "text_exact": 158,
+      "text_and_relocations_exact": 155,
+      "relocation_only_changes": 3
+    },
+    "model/q8-cu-mode-bound.o": {
+      "common_functions": 3,
+      "text_exact": 3,
+      "text_and_relocations_exact": 3,
+      "relocation_only_changes": 0
+    },
+    "model/qwen_q8_cu_policy.c.o": {
+      "common_functions": 0,
+      "text_exact": 0,
+      "text_and_relocations_exact": 0,
+      "relocation_only_changes": 0
+    },
+    "adapter/gufo.cpp.o": {
+      "common_functions": 2387,
+      "text_exact": 2386,
+      "text_and_relocations_exact": 2188,
+      "relocation_only_changes": 198
+    }
+  },
+  "forward_body_symbol": "_ZNK4gufo6models17qwen38_flash_next4rocm8Executor11ForwardBodyERNS2_7SessionEjjbbbbbjjjjPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+  "forward_body_normalized_instruction_lines": 1279,
+  "forward_body_normalized_instruction_sha256": "56bf4dccfa18b139be9a5f1fa22b512b77348c036a4fa133041fe306900b55ee",
+  "normalization": "Remove leading instruction addresses and addresses with printed symbolic targets only; preserve opcodes, registers, constants and symbol-relative offsets",
+  "recovery": {
+    "initial_source": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/audit-host-inputs-initial.py",
+      "bytes": 11441,
+      "sha256": "76bce439bdac11ced177a978e4be06a69df05a180106ca5fd29ea2262ca21838"
+    },
+    "initial_result": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/host-audit-thermal/result.json",
+      "bytes": 457,
+      "sha256": "4493643522e851fd222378bb52d65b5aabe2c8418bca1238ecf6585bd50a6e8b"
+    },
+    "initial_failure": "Reader incorrectly prohibited the frozen added capability object",
+    "corrected_result": {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/host-audit-recovered-thermal/result.json",
+      "bytes": 459,
+      "sha256": "f8f4c460213d2a78e506896b336206827c251c2143bd2abf822eb1a725eb8274"
+    },
+    "removed_members_still_rejected": true,
+    "changed_or_added_members_match_frozen_recipe": true
+  },
+  "PP_guard_cause_isolated": false,
+  "timing_closure_available": false,
+  "keep_small_AR_improvement": true,
+  "PP_guard_open": true,
+  "normal_default_changed": false,
+  "GPU_used": false,
+  "new_GPU_window": false,
+  "future_grant": false
+}

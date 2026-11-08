@@ -37,6 +37,14 @@ scope needs refreshed receipt/identity gates and a fresh live-checked freeze. La
 prefill/ordinary-AR targets and quality checks remain open;this status audit
 introduces no kernel,model request,precision change or GPU ownership.
 
+The [R888 host-input audit](Q8-NORMAL-DELIVERY-HOST-AUDIT-R888.md) now checks all
+actual changed archive members and independent function extents. The executor
+source has one cooperative-decode observation-line change;2,386of2,387 common
+adapter function bodies are exact,the remaining body is model-opening binding.
+The per-dispatch observer is larger but remains bounded. Static inspection
+does not explain the2.7064495ms PP2K delta:the PP guard and promotion remain
+open,with no correctness-check removal or additional GPU window.
+
 ## 2026-11-07 — R867 original Mini active;R868matched Q8 link prepared locally
 
 Fresh owner-requested no-thinking/embedded-MTP Mini is admitted with the

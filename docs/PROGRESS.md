@@ -1,3 +1,17 @@
+## 2026-11-08 — R888 host audit narrows the open prefill guard
+
+CPU archive and independent ELF/nm checks verify all changed R888 members and
+104identical shared retained-input records. The composed executor source changes
+one cooperative-decode observation line. Of2,387common adapter functions,2,386
+have identical text;the changed body is model-opening matrix binding. The C17
+record function grows520to679bytes,but contains no allocation,synchronization
+or catalog scan. The normal small AR gain remains retained;none of these static
+facts identifies the2.7064495ms PP2K cause or clears its guard. Matched dynamic
+attribution remains open. Initial reader failure1 on the expected added archive
+member is preserved;corrected audit and annotation exit0,CPU peaks55.25/50.75C.
+No runtime source,precision,default,GPU request or active R891 Mini is changed.
+[Findings,limits and remaining checks](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-HOST-AUDIT-R888.md).
+
 ## 2026-11-08 — R888 completed; R891 original no-thinking/MTP Mini starts
 
 All768normal-Q8 benchmark frontiers complete:512measured/256warmup,no samples

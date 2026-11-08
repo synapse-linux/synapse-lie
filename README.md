@@ -38,6 +38,13 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[Normal Q8 host-input audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-HOST-AUDIT-R888.md):
+exact retained archive/member and independent host-symbol checks narrow the
+open2K prefill guard. Model-opening binding is separate from dispatch recording;
+no cause or additional speedup is claimed. The small measured ordinary-AR gain
+is retained,while prefill attribution and broad promotion remain open. The
+requested original no-thinking/MTP Mini R891 continues as the sole active scope.
+
 [Symmetric Q8 model-route R869](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-SYMMETRIC-MODEL-ROUTE-R869.md):
 actual R868 shared-owner client reaches192 native versus192 hint dispatches;
 both original-model profiles,55hashes, independent review, saved CPU replay

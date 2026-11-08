@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/audit-host-inputs.py", line 243, in <module>
+    main()
+    ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/audit-host-inputs.py", line 188, in main
+    raise ValueError('Archive member set changed')
+ValueError: Archive member set changed
