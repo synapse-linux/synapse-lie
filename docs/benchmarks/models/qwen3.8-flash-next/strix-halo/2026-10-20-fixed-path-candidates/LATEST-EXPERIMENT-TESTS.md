@@ -20,6 +20,7 @@ actual model-delivery result; no minimum gain threshold is introduced.
 | Original Mini,R871 | All19tasks,13PASS/five verifier failures/one timeout,797hashes | Closed and retained. The five no-exception failures are native verifier assertions;their primary engine/model cause is not established. |
 | Initial local Mini attempt,R890 | Receipt reader fails1 before SSH/freeze/stage;no model/task started | Preserved,not retried under the same identity. Canonical-walk reader is corrected and actual109-artifact replay passes. |
 | Requested original Mini,R891 | First task active. Read-only03:36UTC audit:214agent steps,191identical consecutive action/feedback lists,182full roundtrips;sequence begins at12,406prompt tokens | Same R886 server,thinking OFF/MTP ON,C1/19original tasks. Prompt accounting grows each turn;latest cached-prefix/new-suffix arithmetic agrees,below256K. KV contents/root cause/task verdict remain unproven. Core error counters0do not exclude cross-turn repetition;original suite unchanged. |
+| R891 actual-input sampling audit | 24 real Chat/Responses/core-copy cases,normal+ASan/UBSan;6 official CPU-policy cases;4 comparator refusals | Reconfirms the known R792 conditional defaults difference on R886 inputs,not a new loop diagnosis. Original client None temperature is conditionally omitted;final wire/effective controls remain unobserved. No production/default/harness/device change. |
 
 R843's separate machine-readable decision already closes the admission choice:
 `NO_REPRODUCIBLE_MODEL_GAIN_256K_KEEP_WORD_PRIVATE_RETAIN_OPERATOR_POSITIVE`.

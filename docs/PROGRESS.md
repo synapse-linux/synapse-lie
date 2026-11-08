@@ -1,3 +1,24 @@
+## 2026-11-08 — R891 actual parser defaults and original client source checked
+
+The conditional API-default difference already documented in R792 is
+reconfirmed on the twelve actual R886 parser/support inputs.24 Chat/Responses
+cases cover omission/null, explicit values, thinking modes and invalid fields;
+real core-request conversion preserves parsed values. Normal and ASan/UBSan
+runs agree. Six compiled official CPU-policy cases and four deliberately wrong
+observation refusals pass; nine upstream files match the recorded source pin.
+Original hash-bound Harbor source conditionally omits its None temperature;
+the native config supplies no numeric override. Final wire/effective controls
+and the loop cause are still unproved. No model/default/harness change occurs.
+
+The first sanitizer run exits1 because sandbox ptrace blocks LeakSanitizer;
+it remains retained. Rerunning the same fixture outside that sandbox passes
+without disabling checks,3.426630s, CPU peak68.875C. Final source/provenance
+binding passes,peak50.375C. This is CPU evidence,not CTest/GPU/model qualification.
+The next policy implementation needs validated model metadata, explicit field
+presence, effective thinking and the shared core; canonical greedy benchmark
+controls must remain unchanged. R891 stays the sole active device scope.
+[Actual checks,prior-finding link and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — R891 repetition starts around12K; history accounting grows
 
 Read-only03:36:14UTC native observation locates the repeated action/feedback

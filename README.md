@@ -44,6 +44,9 @@ agent/tool roundtrips despite zero recorded core errors and token-loop episodes.
 The sequence begins around12Ktokens while prompt accounting continues growing;
 reported cache/frontier counts agree below256K. Physical KV correctness,cause
 and task verdict remain open;the original suite and server are unchanged.
+The known conditional API-default difference is rechecked on actual R886
+sources:24 Chat/Responses cases pass normally and under ASan/UBSan,including
+core copying. Effective Mini wire controls and a causal explanation remain open.
 
 [SSM build-kit refresh R892](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md):
 14CPU unit cases and exact canonical/Mini receipt controls pass. The requested

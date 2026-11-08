@@ -1,0 +1,17 @@
+{
+  "name": "compile-reference-policy",
+  "argv": [
+    "c++",
+    "-std=c++20",
+    "-O1",
+    "-g",
+    "-UNDEBUG",
+    "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/.deps/gufo-f783fedb",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r891/reference-sampling-witness.cpp",
+    "-o",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/reference-policy"
+  ],
+  "actual_exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

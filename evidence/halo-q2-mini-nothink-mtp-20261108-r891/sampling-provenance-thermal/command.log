@@ -1,0 +1,1 @@
+{"passed": true, "actual_R886_CPU_cases": 24, "actual_reference_cases": 6, "sanitizer_run_verified": true, "upstream_files_bound": 9, "new_discovery_claim": false, "actual_wire_controls_observed": false, "root_cause_isolated": false, "new_GPU_window": false}

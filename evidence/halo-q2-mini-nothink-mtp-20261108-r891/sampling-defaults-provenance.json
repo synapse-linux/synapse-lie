@@ -1,0 +1,160 @@
+{
+  "passed": true,
+  "source": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-sampling-provenance.py",
+    "bytes": 6680,
+    "sha256": "50a6a5609aa092a874c286124e2bca17b0da12a3133609137f334c5b0447f64e"
+  },
+  "actual_R886_CPU_witness": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-qualification.json",
+    "bytes": 12076,
+    "sha256": "f84effd618a8c67c12b853664b5f80d25d7d36893c8fa7039eb939f26c4887fb"
+  },
+  "actual_normal_sanitized_and_reference_runs": [
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/compile-parser-normal.json",
+      "bytes": 1081,
+      "sha256": "8eafd02df9541254176168d9e537b75ab72d35b93dccae90ab89d4dc047afbd1"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/compile-parser-sanitized.json",
+      "bytes": 1154,
+      "sha256": "fc493b02e055a9f988128eda65d32086774a5c86e5beecde59a9a6d1f412b86b"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/compile-reference-policy.json",
+      "bytes": 699,
+      "sha256": "cf2b89b1784ef67fac0cded2bbcf758203a0b74d95270898d051dce01ca62c46"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/json-c-flags.json",
+      "bytes": 196,
+      "sha256": "10559b731fae822cc15bad0316191ba5bd33c54ed62c074c36455044c0e195b4"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/run-parser-normal.json",
+      "bytes": 5192,
+      "sha256": "e3e6caf3fb12f23924612d1e1bd2464f65591b07cd05bba28c69b910b7fb33ef"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/run-parser-sanitized.json",
+      "bytes": 5198,
+      "sha256": "0fea967f4b51dc300b93b21a5e85d88928d8a6fabd8c5737c0e080bb550ff89f"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-build-retry/run-reference-policy.json",
+      "bytes": 1044,
+      "sha256": "eb2c790f9190e6df153a4fe2133012890a9debc65476a968ebf6f825f04c0be1"
+    }
+  ],
+  "CPU_thermal": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/sampling-defaults-cpu-retry-thermal/result.json",
+    "bytes": 471,
+    "sha256": "c9a540e96615ce54efc93dfc613afe8045b8660ff650a4ac2e46fddaddc5822a"
+  },
+  "upstream_manifest": {
+    "path": "third_party/gufo-source.json",
+    "bytes": 120375,
+    "sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51"
+  },
+  "upstream_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "upstream_files_match_manifest": [
+    {
+      "path": ".deps/gufo-f783fedb/src/core/text_sampling_defaults.hpp",
+      "bytes": 2727,
+      "sha256": "f900b8c6fba112234da5f35708b1868404f5ccccf708737f8535a58c29a50b29"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/core/model_config.hpp",
+      "bytes": 3091,
+      "sha256": "b51f341f4239f35a3b011ee32efc4ce8a333abe711f591692b3cf6160b6bae96"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/core/sampling.hpp",
+      "bytes": 6737,
+      "sha256": "61af1ccf511bb2772fdb9a83c281128b73875cb759f329e9a6222e33129e9027"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/core/json_constraint.hpp",
+      "bytes": 3565,
+      "sha256": "25ea44ca2011e3aabfe5966563c9f61e1f692ad1695d85e552f80a17b6f352f1"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/core/json.hpp",
+      "bytes": 16141,
+      "sha256": "abe26aa93f76be30d07aeef1a4aa5875ae6312689f499a5b53f8a6e7fae5368d"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/core/json_schema_lexeme.hpp",
+      "bytes": 2033,
+      "sha256": "c0d98f31ecdfe84886815c774fe09f326ccc77b100d5b692420fe540ac14357a"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/cli/serve/openai_chat.cpp",
+      "bytes": 86661,
+      "sha256": "90d5fcbfc1786d09c8710a864535e497f5426d59e15d1600d602b84a1dcab72f"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/cli/serve/text_generation_backend.hpp",
+      "bytes": 15375,
+      "sha256": "69fa78b3415b58fa6144dbadfa8772001d635af433739e71c9d22102592136b7"
+    },
+    {
+      "path": ".deps/gufo-f783fedb/src/cli/serve/inference_backend.cpp",
+      "bytes": 149547,
+      "sha256": "2206e97ffd9c4f1f17a4ebc198c774e44e3a338a223eaa27bc6ffe894146cbff"
+    }
+  ],
+  "client_source_observer": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/inspect-original-sampling.py",
+    "bytes": 6316,
+    "sha256": "26004d075cc1efe3b13f7191957d842060c806ee508a26f773bdd10d2e3848b2"
+  },
+  "client_forwarding_observer": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/inspect-sampling-forwarding.py",
+    "bytes": 1285,
+    "sha256": "b4b70953034716f459ff97381feff8ec9daf4babb2485cd2e9889ee5295fa090"
+  },
+  "original_client_read_only_observation": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/original-sampling-forwarding-20261108T040057636320Z.json",
+    "bytes": 3859,
+    "sha256": "ae5f9d742d8842427d5986b165c9ae9a9952037066bb1c1ca5f816abd40d5be3"
+  },
+  "known_prior_finding": {
+    "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R792.md",
+    "bytes": 27316,
+    "sha256": "789e14a43a06e6ffb999a791a82d25b8a302fc9f6ec26a0204d651c574090ccd"
+  },
+  "new_discovery_claim": false,
+  "extension": "Rechecks the known R792 conditional defaults difference on actual R886 parser inputs, both API normalizers and core-request copying, with ASan/UBSan and explicit refusal cases",
+  "demonstrated": {
+    "omitted_and_null_values_become_zero_temperature_in_both_API_paths": true,
+    "copied_to_core_unchanged": true,
+    "explicit_positive_temperature_preserved": true,
+    "explicit_zero_presence_override_is_marked": true,
+    "model_preset_differs_when_no_overrides": true,
+    "original_client_none_temperature_conditionally_omitted": true
+  },
+  "still_unverified": [
+    "Final HTTP wire controls after all client-library processing",
+    "Effective per-request policy in the running server",
+    "Physical KV/recurrent correctness",
+    "Sampled MTP numerical/model qualification",
+    "Causal relationship between these defaults and repeated tool exchanges"
+  ],
+  "implementation_boundary": {
+    "model_identity": "Validated immutable backend metadata; never request model alias",
+    "resolution": "Shared C17 core policy after effective thinking/default policy is resolved",
+    "explicit_values": "Track presence separately; explicit zero overrides a model preset",
+    "low_level_contract": "Keep explicit low-level greedy and canonical corpus benchmark controls unchanged",
+    "compatibility": "Unknown model preserves configured controls; preserve grammar, DRY and all explicit controls",
+    "observability": "Record numeric effective controls without private prompts or generated text",
+    "activation": "Separate future source/build qualification; do not hot-patch the frozen Mini"
+  },
+  "original_Mini_modified": false,
+  "original_Mini_restarted": false,
+  "new_GPU_window": false,
+  "new_model_request": false,
+  "cause_isolated": false,
+  "future_grant": false
+}

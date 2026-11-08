@@ -135,6 +135,62 @@ retained in R888's comparison;this finding does not identify the PP2K delta or
 explain the repeated agent exchanges. Actual command/receipt hashes are bound
 in `repetition-boundary-qualification.json`.
 
+## Existing API-default difference rechecked on the actual R886 inputs
+
+This is an extension of the conditional finding already recorded in
+[R792](MINI-NOTHINK-MTP-R792.md), not a newly discovered root cause.
+The read-only client-source observation at04:00:57UTC binds the exact three
+original Harbor source hashes and native configuration hash. Terminus-2 and
+LiteLLM initialize their temperature to `None`; the latter adds the completion
+keyword only under `self._temperature is not None`. The native configuration
+has no explicit numeric sampling setting. These source/configuration facts
+do not establish the final wire request after all client-library processing.
+
+A CPU witness now compiles the actual twelve unchanged R886 parser/support
+inputs, both Chat and Responses normalizers, and their real core-request
+conversion. Across24 API cases, omission and standard null values retain
+temperature0,top_p1,top_k0 and presence penalty0, including requests that
+explicitly enable or disable thinking. Explicit temperature0.7 and explicit
+presence penalty0 survive conversion. Six invalid numeric cases are rejected
+across the two APIs. No substitute parser, backend stub or model forward is
+used. Grammar/vision/device qualification is outside this text-only witness.
+
+The separately compiled, untouched official Gufo CPU policy at the recorded
+`f783fedb9bea2ec7de941f6da4e02f4a4596b29e` pin gives a Qwen no-thinking
+request without overrides temperature0.7,top_p0.8,top_k20,presence penalty1.5.
+Its thinking-on and unspecified-thinking cases give temperature1/top_p0.95.
+Explicit zeros override the relevant preset fields; an unknown preset preserves
+the configured values. The file manifest verifies all nine policy/header and
+actual serving-caller inputs. This is a policy comparison, not a measurement
+of another live deployment's effective settings.
+
+Normal and ASan/UBSan executions agree for all24 API cases; all six reference
+policy cases match the separately checked expected values. Four deliberately
+incomplete or wrong observations are refused by the comparators. The first
+sanitized execution exits1 because sandbox ptrace prevents LeakSanitizer
+inspection; its source, stderr and exit are retained. The same fixture rerun
+outside that sandbox exits0 without disabling sanitizer checks or changing
+host settings. The successful batch takes3.426630s, CPU peak68.875C; the final
+source/provenance binding exits0, peak50.375C. CMake/CTest and GPU inference are
+not run by this witness.
+
+The remaining implementation boundary is model-aware policy in the shared C17
+core, sourced from validated immutable backend metadata, with field-presence
+tracking and resolution after effective thinking is known. Explicit zero must
+remain an override; direct low-level greedy and canonical corpus controls,
+unknown-model fallback, grammar and explicit penalty settings must be preserved.
+Per-request numeric effective controls need observable evidence before a causal
+comparison. No live default, kernel, MTP path, task or harness is changed here.
+
+Evidence: `inspect-original-sampling.py`, `inspect-sampling-forwarding.py`,
+`original-sampling-forwarding-20261108T040057636320Z.json`,
+`sampling-defaults-witness.c`, `reference-sampling-witness.cpp`,
+`qualify-sampling-defaults.py`, `sampling-defaults-qualification.json`,
+`qualify-sampling-provenance.py` and `sampling-defaults-provenance.json`.
+Actual compile/run JSON and thermal records retain successful and initial
+failed CPU commands. Physical KV correctness, sampled-MTP numerical correctness
+and the cause of the repeated tool exchanges remain unproved.
+
 ## Audit qualification and limits
 
 Five local CPU unit cases cover unequal messages/actions, zero-usage steps,
@@ -171,6 +227,10 @@ the latter.
   from within-response token repetition and empty/zero-usage turns.
 - [x] Locate the observed repetition boundary and check growing prompt/frontier
   accounting without claiming correct physical KV state.
+- [x] Recheck the known conditional sampling-default difference on actual R886
+  parser inputs, both APIs and core conversion, with normal/sanitized controls.
+- [ ] Establish final wire and effective request controls before attributing
+  the repeated exchanges to sampling or qualifying a model-default change.
 - [ ] Collect all19 original task verdicts, wall times, warnings and exceptions.
 - [ ] Investigate the repetition cause using complete native evidence; no
   kernel/MTP/cache cause or unproductive-loop root cause is established yet.

@@ -1,0 +1,124 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "b4b70953034716f459ff97381feff8ec9daf4babb2485cd2e9889ee5295fa090",
+  "sent_source_sha256": "67333b2bb2d60171742975ebdfc43d93bc294b6609f39f2e67f625b702bb5bdb",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T04:00:57.599984+00:00",
+    "label": "halo-q2-mini-nothink-mtp-20261108-r891",
+    "plan_sha256": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26",
+    "source_findings": [
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "source_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+        "sampling_source_findings": [
+          {
+            "line": 163,
+            "kind": "argument_default",
+            "parameter": "temperature",
+            "value": null
+          },
+          {
+            "line": 258,
+            "kind": "call_keyword",
+            "parameter": "temperature",
+            "constant": false,
+            "value": null,
+            "expression": "temperature"
+          }
+        ],
+        "public_source_forwarding": [
+          {
+            "line": 123,
+            "kind": "condition",
+            "expression": "temperature is not None"
+          },
+          {
+            "line": 271,
+            "kind": "assignment",
+            "target": "self._temperature",
+            "value": "temperature"
+          },
+          {
+            "line": 1912,
+            "kind": "condition",
+            "expression": "self._temperature is not None"
+          },
+          {
+            "line": 124,
+            "kind": "assignment",
+            "target": "constructor_kwargs['temperature']",
+            "value": "temperature"
+          },
+          {
+            "line": 1913,
+            "kind": "assignment",
+            "target": "agent_extra['temperature']",
+            "value": "self._temperature"
+          }
+        ]
+      },
+      {
+        "source": "llms/chat.py",
+        "source_sha256": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+        "sampling_source_findings": [],
+        "public_source_forwarding": []
+      },
+      {
+        "source": "llms/lite_llm.py",
+        "source_sha256": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+        "sampling_source_findings": [
+          {
+            "line": 65,
+            "kind": "argument_default",
+            "parameter": "temperature",
+            "value": null
+          }
+        ],
+        "public_source_forwarding": [
+          {
+            "line": 78,
+            "kind": "assignment",
+            "target": "self._temperature",
+            "value": "temperature"
+          },
+          {
+            "line": 310,
+            "kind": "condition",
+            "expression": "self._temperature is not None"
+          },
+          {
+            "line": 711,
+            "kind": "condition",
+            "expression": "self._temperature is not None"
+          },
+          {
+            "line": 311,
+            "kind": "assignment",
+            "target": "completion_kwargs['temperature']",
+            "value": "self._temperature"
+          },
+          {
+            "line": 712,
+            "kind": "assignment",
+            "target": "responses_kwargs['temperature']",
+            "value": "self._temperature"
+          }
+        ]
+      }
+    ],
+    "native_config_sha256": "20f6134c70876253749628dcf7955f24124a8df38ae9d257dfb2c279a2f5bb8f",
+    "native_explicit_numeric_sampling_settings": [],
+    "task": "break-filter-js-from-html",
+    "keeper_pid": 1705220,
+    "keeper_start_ticks": 150669674,
+    "read_only": true,
+    "harness_modified": false,
+    "new_model_request": false,
+    "new_GPU_window": false,
+    "server_effective_sampler_not_proven_from_AST_only": true,
+    "root_cause_isolated": false,
+    "future_grant": false
+  }
+}
