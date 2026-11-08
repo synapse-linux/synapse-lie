@@ -66,6 +66,25 @@ observed. This comparison can measure end-to-end outcomes under that bound,
 but cannot qualify the bound or isolate a primary recurrence/precision cause.
 No parser,harness or frozen controller is changed between the two modes.
 
+## Active seventh task,17:08UTC
+
+An unchanged qualified read of active cobol-modernization finds17agent
+turns/17distinct exact message/action/observation roundtrips,no zero-usage
+turns,no empty terminal waits and no observed exact periodic recurrence.
+Task counter deltas contain17completed calls,22950reasoning tokens and zero
+failed/cancelled/output-validation calls,empty completions or token-loop
+episodes. The sample contains one terminal missing-file marker;it contains
+no JSON/traceback/syntax/timeout/tmux markers. Marker occurrences are not
+distinct exceptions and do not establish a task failure or primary cause.
+
+The snapshot is partial and does not prove the absence of every semantic
+loop. The original seventh task remains active;the six completed native
+results and their recorded timing comparisons stay unchanged. Evidence:
+`active-periodic-task-audit-20261108T170805669694Z.json`and
+`active-cobol-read-thermal/`. Actual read exits0,local CPU72.875C<98C.
+Observer/audit/periodicity source hashes match the earlier qualified reads.
+No private interaction text,task retry,model request or live runtime change.
+
 ## Six completed native pairs,16:50UTC
 
 The fifth and sixth original ON tasks both pass with reward1/no exception.

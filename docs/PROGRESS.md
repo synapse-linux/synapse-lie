@@ -1,3 +1,21 @@
+## 2026-11-08 — Active cobol snapshot: distinct turns; one terminal file marker retained
+
+Read-only observation17:08:05UTC confirms the original seventh task remains
+active under the admitted keeper/server. Its saved trajectory has17agent
+turns/17distinct exact roundtrips,no zero-usage turns or empty terminal waits,
+and no detected exact periodic recurrence. Task counters contain17completed
+requests,22950reasoning tokens,zero failed/cancelled/output-validation calls,
+zero empty completions and zero token-loop episodes. One missing-file marker
+is present in terminal output. A marker is not a distinct exception,executor
+fault or final task verdict;its context/cause is not established here.
+
+The unchanged qualified observer exits0,CPU72.875C<98C;source/helper hashes
+match the prior active reads. The dated redacted audit and actual thermal
+record are retained,without raw interactions,model requests,runtime changes
+or a final thinking comparison. Coverage remains6/19,five PASS/one reward0;
+the seventh native task is still open.
+[Bounded seventh-task observation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#active-seventh-task1708utc).
+
 ## 2026-11-08 — Six thinking-ON tasks complete; late fix-git sample has no exact loop
 
 The actual fifth and sixth native receipts are PASS/reward1/no exception.
