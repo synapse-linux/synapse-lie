@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08:**thinking ON4/19complete,3PASS,one reward0**,task5active. The first
+Status,2026-11-08,16:50UTC:**thinking ON6/19complete,5PASS,one reward0**,task7active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -65,6 +65,48 @@ the same saved server for both modes;the actual rejected arrays are not
 observed. This comparison can measure end-to-end outcomes under that bound,
 but cannot qualify the bound or isolate a primary recurrence/precision cause.
 No parser,harness or frozen controller is changed between the two modes.
+
+## Six completed native pairs,16:50UTC
+
+The fifth and sixth original ON tasks both pass with reward1/no exception.
+The same keeper/server proceeds to task7,cobol-modernization. Both OFF
+references also pass;these two ON task walls are longer.
+
+| Original task | OFF native seconds | ON native seconds | ON original CLI seconds |
+|---|---:|---:|---:|
+| git-leak-recovery | 147.710022 | 276.072016 | 281.072868 |
+| fix-git | 181.311662 | 323.435446 | 329.066926 |
+
+ON native receipt SHA256 for git-leak-recovery:
+`599ea39ec3de9ddd1cb23a1d71a46aa7341afb14525bb4ef382962ead810ab47`;
+for fix-git:
+`433f76846f0af58c823cf66e3671e371b15d32f42258eddb2745115828db1c18`.
+The actual task reads and original CLI commands exit0. Reasoning counts
+are2283/2635,and MTPdrafts/accepted are3444/2416and4489/3358. Each task
+has zero failed prefill/decode or cancelled jobs in its original audit.
+
+An unchanged qualified active observer reads fix-git16:50:15UTC;the native
+task subsequently finishes16:50:17UTC. The saved sample has11agent turns and
+11distinct exact message/action/observation roundtrips,zero zero-usage turns,
+one empty terminal wait and no exact period1..32repeated at least three
+times. It observes no JSON/traceback/syntax/timeout/tmux markers. Task counter
+deltas have11completed calls,2635reasoning tokens and zero failed/cancelled,
+output-validation,empty-completion or token-loop episodes. These observations
+cover that saved sample;they do not exclude every possible semantic loop or
+establish a primary timing cause.
+
+The six partial pairs preserve one fail-to-pass and one pass-to-fail. All four
+shared-success pairs so far take longer ON. Overall suite quality/performance,
+complete collection/review/retirement and final comparison remain open.
+
+Evidence:`completed-task-{5,6}-phase-timing-qualified-audit.json`,their source
+bindings,`native-progress-06.json`,
+`active-periodic-task-audit-20261108T165015522055Z.json`,and the actual
+`completed-tasks-5-6-read-thermal/`/`active-fix-git-read-thermal/`records.
+Both native reads exit0,local CPU50.375C<98C;the active read exits0,51.125C.
+The existing observer binding is reused unchanged. All closed OFF/native
+input hashes,strict scored geometry,and both whole-reader/remote-body source
+layers are rechecked. No extra model request,task retry or live runtime edit.
 
 ## Fourth completed native pair,16:40UTC
 

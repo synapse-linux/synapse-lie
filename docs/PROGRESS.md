@@ -1,3 +1,28 @@
+## 2026-11-08 — Six thinking-ON tasks complete; late fix-git sample has no exact loop
+
+The actual fifth and sixth native receipts are PASS/reward1/no exception.
+Git-leak-recovery takes276.072016s ON versus147.710022s OFF;fix-git takes
+323.435446s ON versus181.311662s OFF. Native/CLI durations remain separate.
+Both record positive reasoning/MTP,zero failed prefill/decode and zero
+cancelled jobs. Reused qualified native reader exits0for both under one
+thermal guard,CPU50.375C<98C. All reader/remote-body layers,actual receipt
+hashes and fixed scored setup are independently checked in native-progress-06.
+
+A read-only active snapshot16:50:15UTC,just before fix-git finishes,contains
+11agent turns/11distinct full roundtrips,zero zero-usage turns,one empty wait,
+no exact periodic recurrence at the checked1..32periods and no observed
+JSON/traceback/timeout/tmux markers. Task counters contain11completed calls
+and zero failed/cancelled/empty completions or token-loop episodes. This
+bounded sample does not prove the absence of every semantic loop. The same
+unchanged qualified observer exits0,CPU51.125C<98C,without model requests.
+
+R895 is6/19complete,five PASS/one reward0. Task7,cobol-modernization,is active.
+The partial six pairs retain one fail-to-pass and one pass-to-fail. All four
+shared-success pairs so far have longer ON task walls. Overall quality,
+complete collection/retirement and the final19-task comparison remain open.
+No server,harness,controller or selected kernel change is applied.
+[Six-task checkpoint and exact timing pairs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#six-completed-native-pairs1650utc).
+
 ## 2026-11-08 — Thinking ON fourth task: evaluated verifier failure retained
 
 Nginx-request-logging completes with native reward0/no exception,359.397710s
