@@ -5,10 +5,11 @@ Status: active. No task verdict or complete quality result is available in this
 publication. The partial observation below is not the final task duration or
 a canonical throughput benchmark.
 
-Latest bounded observation:2026-11-08T03:36:14UTC. The first task remains
-active with214 native agent steps,191consecutive repeated action/feedback
-lists and182identical complete roundtrips. Earlier snapshots below remain
-dated evidence;none is a task verdict.
+Latest bounded observation:2026-11-08T04:21:57UTC. The first task remains
+active with383 native agent steps and360consecutive identical action lists.
+The longest identical action/feedback and full-roundtrip sequences are293
+and284turns; neither reaches this later snapshot's end. Earlier snapshots
+below remain dated evidence;none is a task verdict.
 
 ## Frozen execution
 
@@ -134,6 +135,40 @@ such candidate is built/admitted here. The same historical host profile was
 retained in R888's comparison;this finding does not identify the PP2K delta or
 explain the repeated agent exchanges. Actual command/receipt hashes are bound
 in `repetition-boundary-qualification.json`.
+
+## Later context and repetition observation, 04:21:57UTC
+
+The same qualified observer records383 native agent steps, all with positive
+accounted usage.360consecutive ordered command lists repeat from index23 to
+the last saved step382. Their prompt usage grows at every transition from
+12,406to207,223tokens. The longest identical command/feedback run now spans293
+turns and the longest complete roundtrip284;both end at index315,04:03:29UTC.
+Subsequent feedback is not continuously identical, while the ordered actions
+continue repeating. Do not extend the earlier identical-feedback claim to all
+360turns or infer unchanged hidden task state from the commands.
+
+Core counters show383 completed/retired requests, no scheduler failure,
+output-validation error, empty reply, reasoning token or per-request token-loop
+episode. Calls are completing; this observation does not support a stalled
+model executor. It also does not establish productive agent progress or a task
+verdict. The task still has its original timeout and has not been stopped.
+
+The subsequently read diagnostics report207,101cached/context tokens and122
+new tokens, matching the last saved prompt207,223. Its418answer tokens give
+207,641reported observed tokens, below262,144capacity. These are consecutive
+live reads, not an atomic token/KV snapshot. The RAM cache reports21,621,148,653
+budget bytes and three entries; its earlier12.2GBbudget has grown with context.
+This confirms automatic reported budget growth, not physical KV correctness,
+actual per-request sampling or an explanation for the repeated actions.
+
+No additional model request, device scope, task/harness change or numerical
+test is introduced. The existing observer and count/boundary modules are
+unchanged. Observation exits0 in4.287415s with local CPU peak52.5C; source and
+counter/frontier binding exits0,peak50.375C. Existing asymmetric counter tests
+remain applicable; no unchanged test suite or model benchmark is rerun.
+Evidence: `active-repetition-boundary-20261108T042157622217Z.json`,
+`qualify-repetition-followup.py`, `repetition-followup-qualification.json` and
+the two follow-up thermal records.
 
 ## Existing API-default difference rechecked on the actual R886 inputs
 

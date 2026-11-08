@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "source": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-repetition-followup.py",
+    "bytes": 4763,
+    "sha256": "ead3d3bf04d4c2297731903bebd07b18b7d77caa644e727024704f44b701e51e"
+  },
+  "observation": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/active-repetition-boundary-20261108T042157622217Z.json",
+    "bytes": 42807,
+    "sha256": "1d08d2828c620a03d9ecd05b8d765983c4019540f7ff9c6e0717c195271cda20"
+  },
+  "thermal": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/repetition-context-followup-thermal/result.json",
+    "bytes": 440,
+    "sha256": "fe29aa0e467452178c66e56bf0b3279daafa0a36c359dec27cb8a6a52b12cba3"
+  },
+  "observed_at": "2026-11-08T04:21:57.521118+00:00",
+  "task": "break-filter-js-from-html",
+  "agent_steps": 383,
+  "consecutive_same_actions": 360,
+  "maximum_same_actions_and_feedback": 293,
+  "maximum_full_roundtrip": 284,
+  "actions_repeat_through_snapshot_end": true,
+  "feedback_not_identical_through_snapshot_end": true,
+  "accounted_prompt_tokens": 207223,
+  "accounted_answer_tokens": 418,
+  "reported_cached_context_tokens": 207101,
+  "reported_new_suffix_tokens": 122,
+  "reported_observed_tokens": 207641,
+  "context_capacity": 262144,
+  "reported_cache_budget_bytes": 21621148653,
+  "repeated_actions_begin_at_prompt_tokens": 12406,
+  "native_calls_continue_to_retire": true,
+  "physical_KV_contents_proven": false,
+  "source_or_harness_changed": false,
+  "task_verdict_inferred": false,
+  "new_model_request": false,
+  "new_GPU_window": false,
+  "root_cause_isolated": false,
+  "snapshot_reads_are_atomic": false,
+  "new_performance_measurement": false,
+  "future_grant": false
+}

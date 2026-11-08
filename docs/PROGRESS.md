@@ -1,3 +1,16 @@
+## 2026-11-08 — R891 repeats actions beyond200K; feedback changes
+
+The unchanged observer at04:21:57UTC records383 accounted agent steps and360
+consecutive identical command lists. The longest identical feedback/full
+roundtrip runs end at index315;later feedback changes while the same actions
+continue.383requests retire with no recorded core error,so this is not evidence
+of an executor stall. Prompt/frontier accounting reaches207,641tokens below
+256K,and the automatic cache budget grows to21.62GB. Physical KV correctness,
+sampling and the cause of repetition remain open;no task verdict is inferred.
+Original Mini/settings/timeout continue unchanged. Read-only observation and
+binding exit0,local CPU peaks52.5/50.375C;no new model/device scope.
+[Dated evidence and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — R891 actual parser defaults and original client source checked
 
 The conditional API-default difference already documented in R792 is
