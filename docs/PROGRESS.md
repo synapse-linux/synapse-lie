@@ -1,3 +1,21 @@
+## 2026-11-08 — Headless late sample: distinct turns and an answerless STOP
+
+The unchanged qualified observer reads active task9at19:38:46UTC:23distinct
+agent roundtrips/23completed requests,43566reasoning tokens,no observed exact
+period1..32with three cycles. Failed/cancelled/output-validation and token-loop
+increments are zero. Terminal markers include one traceback and three missing
+files;these counts are not native exceptions or an inferred task failure.
+
+One empty_open STOP increment has a direct saved completion witness at19:32:13:
+finish=stop,291output/291reasoning tokens,reasoning still open,no close marker
+and no final answer,stop_string=false. This is distinct from answerless LENGTH.
+The sampled observation is a lower bound,not an exhaustive response journal;
+zero executor errors do not prove answer quality. Primary precision/kernel
+cause and the native headless verdict remain open. Exact plan/keeper/server/
+retired-total/hash bindings pass. Evidence:headless-late-observation.json and
+the dated original observer record/read thermal log;exit0,CPU51.875C<98C.
+No source/harness/server/budget change,retry or new model request.
+
 ## 2026-11-08 — Active headless progress and nonzero thinking cache reuse
 
 Saved original task9observations19:06:37to19:25:05UTC add eight completed

@@ -96,6 +96,28 @@ explain the completed COBOL misses or qualify physical KV correctness.
 Evidence:`headless-partial-1925.json`,with exact plan/keeper/server identity
 and SHA bindings to the private original snapshots. No new request or change.
 
+At19:38:46UTC,the same qualified observer finds23agent turns/23distinct exact
+roundtrips and23completed requests,43566reasoning tokens. No period1..32
+repeated at least three times is found. Failed/cancelled/output-validation and
+token-loop deltas remain zero. The terminal observation markers now include
+one traceback and three missing-file occurrences;other checked categories are
+zero. These are textual marker counts,not distinct exceptions or a task verdict.
+
+The empty_open STOP counter has increased by one. An actual saved19:32:13UTC
+completion independently confirms finish=stop,291output/291reasoning tokens,
+reasoning_open=true,close_seen=false,has_answer=false and stop_string=false.
+This is a natural STOP without a final answer,not the earlier16384-token
+LENGTH case. Exact plan/keeper/server and retired-total index are verified;
+raw job and terminal-token IDs remain excluded. Observations are sampled,
+not a lossless per-request journal. Zero executor failures do not imply that
+all responses are useful or contain answers. Conversely,this witness does
+not establish a precision/kernel cause or the eventual native task result.
+
+Evidence:`active-periodic-task-audit-20261108T193846964440Z.json`,
+`headless-late-observation.json`and`active-headless-late-read-thermal/`.
+The bounded read exits0,CPU51.875C<98C. The original task/server/harness/
+budgets continue unchanged;no retry or additional model request is issued.
+
 ## Comparison held fixed
 
 Run identity:`halo-q2-mini-thinking-mtp-20261108-r895`.
