@@ -1,0 +1,100 @@
+{
+  "actual_exit_code": 0,
+  "source_sha256": "4e7e265dcc84eb3bea8c521add982620889007189d4bc8542407ab23b2cc1c9c",
+  "source": "import datetime,hashlib,json,os,stat\nfrom pathlib import Path\nBASE=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-thinking-mtp-20261108-r895')\nassert hashlib.sha256((BASE/'plan.json').read_bytes()).hexdigest()=='4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b'\np=json.loads((BASE/'plan.json').read_bytes());assert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==p['boot_id']\nregistry=Path(p['registry_path']);prior=registry.read_bytes();tail=json.loads(prior.splitlines()[-1]);assert tail['label']==p['label']and tail['event']=='window_admit'\nfor pid,start in [(2526635,154944691),(2526643,154944713)]:\n f=Path('/proc',str(pid),'stat').read_text().rsplit(') ',1)[1].split();assert f[0]not in('Z','X')and int(f[19])==start\npaths=['/usr/lib/libyaml.so','/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42','/opt/rocm/lib/libhipblas.so.3.2','/opt/rocm/lib/libhipblaslt.so.1.2','/opt/rocm/lib/librocblas.so.5.2']\nfields=('st_dev','st_ino','st_size','st_mtime_ns','st_ctime_ns');identity=lambda s:{k:getattr(s,k)for k in fields}\nrows=[];total=0\nfor name in paths:\n for hw in Path('/sys/class/hwmon').glob('hwmon*'):\n  if(hw/'name').is_file()and(hw/'name').read_text().strip()=='k10temp':\n   for sensor in hw.glob('temp*_input'):assert -20000<int(sensor.read_text())<=100000\n original=Path(name);real=original.resolve(strict=True);assert real.is_relative_to('/usr/lib')or real.is_relative_to('/opt/rocm')\n fd=os.open(real,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW)\n try:\n  before=os.fstat(fd);assert stat.S_ISREG(before.st_mode)and 0<before.st_size\n  if before.st_size>128*1024**2:\n   rows.append(dict(path=name,resolved_path=str(real),bytes=before.st_size,sha256=None,identity=identity(before),metadata_only=True,contents_verified=False,not_hashed_reason='File exceeds the unchanged128MiB per-file read bound; defer complete hash until post-suite build preflight'))\n   continue\n  total+=before.st_size;assert total<=256*1024**2\n  h=hashlib.sha256();seen=0\n  while chunk:=os.read(fd,1024**2):h.update(chunk);seen+=len(chunk);assert seen<=before.st_size\n  assert seen==before.st_size and identity(before)==identity(os.fstat(fd))==identity(real.stat())and original.resolve(strict=True)==real\n  rows.append(dict(path=name,resolved_path=str(real),bytes=seen,sha256=h.hexdigest(),identity=identity(before),content_identity_unchanged=True))\n finally:os.close(fd)\nassert registry.read_bytes()==prior\nprint(json.dumps(dict(passed=True,observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),scope='Bounded read-only system library input audit under the same verified live Mini owner; not new admission',plan_sha256='4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b',rows=rows,total_bytes_read=total,registry_unchanged=True,all_requested_library_contents_hashed=all(row['sha256']is not None for row in rows),per_file_hash_read_bound_bytes=128*1024**2,new_model_request=False,new_GPU_work=False,remote_stage=False,model_payload_read=False,library_contents_changed=False,future_grant=False)))\n",
+  "previous_bounded_refusal_sha256": "5ca29958d6711923952f62f33a4a33f3d5e39c01c5a1188eab70679fe04d7856",
+  "read_only": true,
+  "stderr": "",
+  "new_GPU_work": false,
+  "future_grant": false,
+  "observation": {
+    "passed": true,
+    "observed_at": "2026-11-08T20:23:18.327368+00:00",
+    "scope": "Bounded read-only system library input audit under the same verified live Mini owner; not new admission",
+    "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "rows": [
+      {
+        "path": "/usr/lib/libyaml.so",
+        "resolved_path": "/usr/lib/libyaml-0.so.2.0.9",
+        "bytes": 141256,
+        "sha256": "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3",
+        "identity": {
+          "st_dev": 36,
+          "st_ino": 270356,
+          "st_size": 141256,
+          "st_mtime_ns": 1720821148000000000,
+          "st_ctime_ns": 1782476854836770730
+        },
+        "content_identity_unchanged": true
+      },
+      {
+        "path": "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42",
+        "resolved_path": "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42",
+        "bytes": 28625040,
+        "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea",
+        "identity": {
+          "st_dev": 36,
+          "st_ino": 276208,
+          "st_size": 28625040,
+          "st_mtime_ns": 1780389891000000000,
+          "st_ctime_ns": 1782477586471331776
+        },
+        "content_identity_unchanged": true
+      },
+      {
+        "path": "/opt/rocm/lib/libhipblas.so.3.2",
+        "resolved_path": "/opt/rocm/lib/libhipblas.so.3.2",
+        "bytes": 697536,
+        "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f",
+        "identity": {
+          "st_dev": 36,
+          "st_ino": 287136,
+          "st_size": 697536,
+          "st_mtime_ns": 1780387907000000000,
+          "st_ctime_ns": 1782477587979969302
+        },
+        "content_identity_unchanged": true
+      },
+      {
+        "path": "/opt/rocm/lib/libhipblaslt.so.1.2",
+        "resolved_path": "/opt/rocm/lib/libhipblaslt.so.1.2",
+        "bytes": 66299912,
+        "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3",
+        "identity": {
+          "st_dev": 36,
+          "st_ino": 313756,
+          "st_size": 66299912,
+          "st_mtime_ns": 1780239594000000000,
+          "st_ctime_ns": 1782477596222003004
+        },
+        "content_identity_unchanged": true
+      },
+      {
+        "path": "/opt/rocm/lib/librocblas.so.5.2",
+        "resolved_path": "/opt/rocm/lib/librocblas.so.5.2",
+        "bytes": 287095592,
+        "sha256": null,
+        "identity": {
+          "st_dev": 36,
+          "st_ino": 1853956,
+          "st_size": 287095592,
+          "st_mtime_ns": 1788125096000000000,
+          "st_ctime_ns": 1788415159028833850
+        },
+        "metadata_only": true,
+        "contents_verified": false,
+        "not_hashed_reason": "File exceeds the unchanged128MiB per-file read bound; defer complete hash until post-suite build preflight"
+      }
+    ],
+    "total_bytes_read": 95763744,
+    "registry_unchanged": true,
+    "all_requested_library_contents_hashed": false,
+    "per_file_hash_read_bound_bytes": 134217728,
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "remote_stage": false,
+    "model_payload_read": false,
+    "library_contents_changed": false,
+    "future_grant": false
+  }
+}

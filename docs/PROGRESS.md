@@ -1,3 +1,33 @@
+## 2026-11-08 — Initial mailman sample: distinct actions and token-repeat episode
+
+The original task10snapshot20:25:42UTC contains14distinct agent roundtrips,
+15completed requests and36213reasoning tokens. No exact period1..32with three
+cycles or checked terminal-error marker is found;failed/cancelled/output-
+validation/empty-STOP deltas are zero. The separate token-repeat detector has
+one reasoning episode in one job,zero stopped jobs. This positive observation
+remains visible;the roundtrip check does not erase it or prove semantic-loop
+absence. Native outcome and primary cause remain open. The unchanged qualified
+reader exits0,CPU51.375C<98C;no task or model request is added or modified.
+Evidence:dated202542265092Z observer and active-mailman-initial-read-thermal/.
+
+## 2026-11-08 — Explicit original-F32 build inputs; SDK closure still open
+
+The existing matched recipes reference120unique explicit file inputs. All now
+have expected hashes:project records,historical SDK pins,and a bounded exact
+target-file audit for missing libyaml and three versioned ROCm libraries. The
+three versioned hashes match the historical alias expectations. This remains
+preparation,not an actual build or complete compiler/header/loader closure.
+
+The local missing-yaml refusal1and initial remote128MiB read-bound refusal1
+are preserved. Scoped read-only recovery0keeps the same limit,hashes95763744
+bytes across four files and records metadata only for287095592-byte rocBLAS.
+Its full exact-path hash remains open for post-suite preflight. The live Mini
+plan/keeper/server and registry match throughout;no stage,GPU/model work,
+library-content or runtime change occurs. The original -MMD recipe also omits
+isystem headers;full header/dependency binding remains a required later gate.
+R896 records:explicit-build-input-preparation.json and the retained initial/
+bounded SDK audits. Numerical/model/quality/performance qualification stays open.
+
 ## 2026-11-08 — Reasoning-frame source comparison narrows the regression hypothesis
 
 The retained R886 strong inventory authenticates six pristine/selected Gufo

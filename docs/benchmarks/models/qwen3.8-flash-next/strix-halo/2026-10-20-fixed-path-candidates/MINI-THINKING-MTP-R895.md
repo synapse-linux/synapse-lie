@@ -149,6 +149,24 @@ Evidence:`active-periodic-task-audit-20261108T193846964440Z.json`,
 The bounded read exits0,CPU51.875C<98C. The original task/server/harness/
 budgets continue unchanged;no retry or additional model request is issued.
 
+## Initial active mailman observation
+
+At20:25:42UTC,the unchanged qualified observer reads14agent turns/14distinct
+exact roundtrips and15completed requests,36213reasoning tokens. It finds no
+exact period1..32repeated at least three times and none of the checked terminal
+error markers. Failed/cancelled/output-validation and empty-STOP counter deltas
+are zero. The token-repeat detector separately records one episode in one job,
+classified as reasoning,with zero stopped jobs. Token repetition and periodic
+agent-action roundtrips are different observations;neither measurement alone
+establishes a semantic unproductive loop or its cause. The positive token
+episode must not be hidden by reporting only the negative roundtrip check.
+
+This is an initial partial snapshot,not a native verdict or exhaustive response
+record. Evidence:`active-periodic-task-audit-20261108T202542265092Z.json`and
+`active-mailman-initial-read-thermal/`;actual read0,CPU51.375C<98C. The original
+mailman task continues under the same plan/keeper/server,without a retry,
+new model request or modified prompt/budget/harness.
+
 ## Reasoning-frame source check while mailman runs
 
 The retained normal-build strong receipt authenticates both the pristine
@@ -833,6 +851,40 @@ Evidence under R896:`prepare-build-recipes.py`,
 `original-f32-build-recipes-complete.json`,
 `build-recipes-independent-binding.json`and the two preparation thermal
 records. The preliminary recipe and its exact generator are also preserved.
+
+### Explicit build-input preparation and remaining SDK closure
+
+The matched recipe projection now resolves120unique explicit loader/link file
+arguments against recorded project inputs or historical installed-library pins.
+An initial local assertion correctly refuses a missing libyaml.so pin. A bounded
+read-only target audit,under the exact verified live Mini plan/keeper/server
+and unchanged registry,now binds libyaml.so to
+`/usr/lib/libyaml-0.so.2.0.9`and hashes three exact versioned ROCm paths.
+The three hashes match their historical unversioned-alias expectations.
+Reading an alias is not substituted for reading the explicit versioned pathname.
+
+The first audit refuses rocBLAS because287095592bytes exceeds its128MiB
+per-file read limit. That exit1is preserved. A scoped recovery keeps the same
+hash-read limit,records metadata only for that file,and completes four hashes
+with95763744bytes read in total,exit0. No model payload,GPU command,remote stage,
+build,library-content change or new admission occurs. The exact rocBLAS content
+hash remains deferred to the post-suite build preflight;its current expected
+pin is still explicitly alias-derived,not a newly verified library identity.
+
+This closes expected-pin assignment for explicit arguments only. Compilers,
+implicit linker inputs,full SDK/header dependencies and fresh pre-build rehashes
+remain required. The prepared `-MMD`flag excludes isystem headers;full dependency
+capture(e.g.`-MD`in both matched arms,without changing code-generation options)
+or a complete separate SDK inventory is needed before declaring full input
+closure. No original recipe or private loader source is changed by this review.
+An input-count inventory is not a build,numerical,quality or performance result.
+
+R896 evidence:`explicit-build-input-preparation-initial.json`,
+`read-only-versioned-SDK-audit.json`,
+`read-only-versioned-SDK-bounded-audit.json`,and
+`explicit-build-input-preparation.json`. Live Mini/controller inputs and all
+normal defaults stay unchanged. Fresh post-suite ownership/admission and actual
+compile/link/image/numerical/model/resource/quality gates remain open.
 
 ### Source-derived resource budget including the predictor
 
