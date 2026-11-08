@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "Read-only active original task selection and unchanged native count auditor",
+  "observer_source_sha256": "b12accd918b791707c86ba90e7af13131b0525b470e5cc0a81886c5c3bed898b",
+  "audit_source_sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+  "observation_path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/active-any-task-audit-20261108T070242201519Z.json",
+  "observation_sha256": "fe96dd2bfd9ec060b2fc12f0398abad3f65cc5cfde1893b5fde5824c94c0c481",
+  "observed_at": "2026-11-08T07:02:42.188840+00:00",
+  "actual_task": "regex-log",
+  "frozen_plan_index_zero_based": 6,
+  "frozen_plan_ordinal": 7,
+  "legacy_index_field_scope": "original_task_index in the observer means the frozen remaining18 jobs index, not the global Core19 position",
+  "previous_cobol_task_completed_before_observation": true,
+  "actual_live_original_runner": {
+    "pid": 2005707,
+    "start_ticks": 152245238,
+    "group": 1927571
+  },
+  "same_active_task_at_start_and_end": true,
+  "agent_steps": 2,
+  "distinct_action_lists": 2,
+  "current_native_verdict_claimed": false,
+  "new_task_started": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "original_harness_modified": false,
+  "unchanged_auditor_CPU_controls_reused": true,
+  "future_grant": false
+}

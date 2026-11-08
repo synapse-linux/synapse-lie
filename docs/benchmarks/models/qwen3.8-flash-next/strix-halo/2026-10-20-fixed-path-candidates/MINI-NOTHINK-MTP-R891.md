@@ -38,7 +38,29 @@ repeated context recovery. Native log markers show full-summary failures and
 short-summary successes, without a new saved main-agent step. Earlier snapshots
 below remain dated evidence;none is a task verdict or primary-loop diagnosis.
 
-## Native results observed at06:34UTC, 2026-11-08
+## Native continuation advances, 2026-11-08T07:03UTC
+
+The unchanged original R893 loop records6/18completed tasks, all reward1;
+`cobol-modernization` finishes PASS in1136.542423s(18m57s). Earlier new PASS
+results include `fix-git`181.311662s,`git-leak-recovery`147.710022s and
+`nginx-request-logging`186.101387s. Combined R891/R893 distinct coverage is7/19,
+6PASS/1retained original timeout.12tasks remain;full window review/collection
+are still pending. This does not replace the dated earlier observations below.
+
+The bounded active-task observer now selects the exact live original runner
+from the frozen plan instead of assuming task1. It verifies runner PID/start,
+planned task argv, completed-prefix count and unchanged task boundary after
+sampling. Cobol had already ended:the actual07:02:42UTC observation is of
+`regex-log`,with2native agent turns/2distinct action lists,2completed core jobs,
+0recorded core/output-validation failures,0empty completions and0reasoning
+tokens. No regex verdict or absence of future loops is inferred. The legacy
+observer index field denotes the zero-based remaining18 plan index,not the
+global Core19 index. The original count auditor is byte-exact and its existing
+CPU controls are reused. Only counts/hashes are exported,no task/harness/model
+change or new inference request. `active-selector-qualification.json` binds
+this observation;the target-state and task-boundary guards refuse stale data.
+
+## Historical native results observed at06:34UTC, 2026-11-08
 
 R893 has2/18completed original tasks, both reward1/no exception. The original
 R891 timeout remains separate: combined distinct coverage3/19,2PASS/1timeout,

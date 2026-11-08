@@ -1,3 +1,16 @@
+## 2026-11-08 — Original Mini reaches6PASS; active-task audit stays scoped
+
+Original `cobol-modernization` completes PASS in1136.542423s. The continuation
+is6/18PASS;combined distinct coverage7/19 retains the initial R891 timeout,
+with12tasks remaining and final review/collection pending. A bounded read-only
+probe selects the actual next original task `regex-log` from its live runner,
+checks argv/PID/start and the same task before/after sampling,and exports only
+counts/hashes. Two early native turns have distinct action lists,with no
+recorded core error or empty completion. No verdict or future-loop absence is
+inferred. The existing count auditor/CPU controls are reused unchanged;no
+server,harness,model request or numerical change.
+[Native results and dated audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — First-PASS task and owner time budgets close separately
 
 Read-only original `fix-ocaml-gc` timestamps split1560.700709s into environment
