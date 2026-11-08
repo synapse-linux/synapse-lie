@@ -1,3 +1,14 @@
+## 2026-11-08 — Mailman recurrence persists; thinking comparison still waits
+
+At08:51:59UTC the unchanged read-only observer sees195agent turns but still
+63distinct roundtrips,versus170/63at08:42UTC. A later84-turn segment repeats
+with period22;the earlier period2segment stays preserved. Task verdict is
+pending,core failures/token-loop counters remain0,and no cause is inferred.
+Actual inspection exit0,CPU50C;no new model request or live input change.
+The original OFF continuation remains8/18complete,7PASS;the owner-requested
+thinking-ON/MTP controller is still waiting,no ON admission/result.
+[Dated observations and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — Mailman alternating cycle observed without task mutation
 
 Read-only08:42:44UTC trace:170agent turns,63distinct roundtrips,adjacent-run1;

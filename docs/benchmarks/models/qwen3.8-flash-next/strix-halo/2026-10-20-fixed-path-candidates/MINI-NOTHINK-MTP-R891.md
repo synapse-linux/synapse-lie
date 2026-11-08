@@ -667,6 +667,25 @@ the live server. Per-request token repetition and repeated cross-turn actions
 remain separate observations. Zero recorded errors is never an all-clear for
 the latter.
 
+## Mailman observation refresh,08:51:59UTC
+
+The same unchanged read-only periodic observer now sees195agent turns and still
+63distinct complete message/action/observation roundtrips,compared with170/63
+at08:42UTC. The later25turns add no new distinct roundtrip. Its strongest
+observed periodic segment is[111,195),84turns with period22:three complete
+cycles and18turns of a partial fourth cycle. The earlier period2segment is
+preserved;it was not the whole trajectory or an assertion about later turns.
+
+The task is still active with no native result file. Telemetry records196
+completed core requests,zero failed/cancelled/output-validation errors,zero
+reasoning tokens and zero per-response token-loop episodes. Those counters
+do not exclude the observed cross-turn recurrence or establish its cause.
+No task,harness,server or thinking-controller input changes. Actual observer
+exit0,local CPU peak50C;GPU temperature77.375C is observed locally,not a target
+inference measurement. Evidence:`active-periodic-task-audit-20261108T085159313563Z.json`
+and`active-mailman-periods-refresh-thermal/`under R893. Thinking-ON/MTP remains
+queued after verified complete OFF retirement;no ON result is available yet.
+
 ## Remaining work
 
 - [x] Verify actual thinking-OFF/MTP-ON execution and exact live identities.
