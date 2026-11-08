@@ -1,3 +1,22 @@
+## 2026-11-08 — Two sampled answerless LENGTH responses; seventh task still open
+
+Original cobol snapshots through18:09:24UTC contain at least two distinct
+retired completions with finish=length,16384output/16384reasoning tokens,
+reasoning still open and has_answer=false. Distinct retired-total indices
+and stable safe fields prevent counting repeated snapshots as new responses.
+Each source snapshot is hash-bound to the same frozen plan and exact live
+keeper/server identities;private job and terminal-token IDs stay excluded.
+
+The same-task interval contains30completed requests,158836generated tokens,
+145323reasoning tokens and two length_in_reasoning increments. Failed,
+cancelled,output-validation and reasoning_only_stops increments remain zero.
+The observed cases agree with the two open-reasoning length increments;
+complete per-request snapshot/log coverage is not claimed. The additional
+17:38to18:09interval has eight completed calls/63764generated/57250reasoning
+tokens. These are partial token observations,not a final native task verdict,
+usefulness score or fixed-input performance comparison. Evidence:
+observed-cobol-length-cases-1809.json. No model request or source change.
+
 ## 2026-11-08 — Actual answerless LENGTH completion; stop-counter interpretation corrected
 
 The later cobol read17:37UTC has21distinct agent roundtrips,22completed

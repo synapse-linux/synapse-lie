@@ -13,8 +13,8 @@ Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
 fix-git finds11distinct turns and no observed exact periodic recurrence.
 These preliminary pairs show one fail-to-pass and one pass-to-fail plus mixed
 timing results;the full comparison is open.
-The later cobol snapshot includes an actual16384-token,length-finished
-completion containing only reasoning and no answer. Existing empty-STOP
+Cobol samples through18:09UTC confirm at least two distinct16384-token,
+length-finished completions containing only reasoning and no answer. Existing empty-STOP
 counters do not cover LENGTH;their zero increments do not exclude this case.
 Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.

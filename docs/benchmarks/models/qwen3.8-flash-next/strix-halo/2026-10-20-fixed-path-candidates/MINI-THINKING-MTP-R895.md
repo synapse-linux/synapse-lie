@@ -139,6 +139,30 @@ aggregate counters retain their distinct meanings. Source-only binding:
 `completion-observation-contract-review.json`. No new parser,production edit
 or unchanged-test replay is needed for this contract clarification.
 
+### Two distinct sampled LENGTH cases,18:09UTC
+
+Saved original cobol snapshots through18:09:24UTC confirm at least two
+distinct answerless LENGTH completions,first observed17:34:12and17:40:46UTC.
+Both contain16384output/16384reasoning tokens,reasoning_open=true,
+close_seen=false and has_answer=false. Retired-total indices distinguish
+responses;repeated snapshots must have identical safe metadata for that index.
+Every selected witness retains the same frozen-plan/exact keeper/server
+identity and a SHA256binding to its private source snapshot. No raw job or
+terminal-token IDs are exported.
+
+The interval16:50:19to18:09:24contains30completed calls,158836generated and
+145323reasoning tokens,two length_in_reasoning increments and zero failed,
+cancelled,output-validation or reasoning_only_stops increments. Observed
+cases agree with the two open-reasoning length increments. This does not
+claim exhaustive coverage of all response types or a final task outcome.
+Relative to17:38,the interval adds eight completed calls,63764generated and
+57250reasoning tokens;token-loop counters do not increase. These counts are
+token observations,not evidence of useful work or canonical PP2048/TG128.
+
+Evidence:`observed-cobol-length-cases-1809.json`,assembled entirely from
+already saved original observations. Native task/quality/primary-cause
+conclusions remain open. No model request,production change or task retry.
+
 ## Six completed native pairs,16:50UTC
 
 The fifth and sixth original ON tasks both pass with reward1/no exception.

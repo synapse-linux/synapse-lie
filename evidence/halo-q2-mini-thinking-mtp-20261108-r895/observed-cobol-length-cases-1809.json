@@ -1,0 +1,63 @@
+{
+  "schema": "lie.original-mini-observed-length-cases.v1",
+  "scope": "Two sampled answerless length completions during active original cobol task; not a final native verdict",
+  "task": "cobol-modernization",
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "read_status_source_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "interval": {
+    "start_observed_at": "2026-11-08T16:50:19.630261+00:00",
+    "end_observed_at": "2026-11-08T18:09:24.830215+00:00",
+    "private_start_snapshot_sha256": "c886708427d33c8d5e6d38d30d6c95f7dedb3aed86957c5597cfdd5382d500f3",
+    "private_end_snapshot_sha256": "9f3490b75b8a9ff76503cfbb6db337f04df5f6955f42257775ed0dc5498e2b3d",
+    "scheduler_counter_deltas": {
+      "completed": 30,
+      "failed": 0,
+      "cancelled": 0,
+      "generated_tokens": 158836,
+      "reasoning_tokens": 145323,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 2,
+      "length_in_answer": 0,
+      "output_validation_errors": 0
+    },
+    "final_task_deltas": false
+  },
+  "observed_distinct_answerless_length_count_lower_bound": 2,
+  "cases": [
+    {
+      "first_observed_at": "2026-11-08T17:34:12.887357+00:00",
+      "retired_total_index": 116,
+      "private_source_snapshot_sha256": "f323ca34ddac2fb844654bd9cf2797151def186dab7e1aac341bbae0844ece9b",
+      "safe_completion_fields": {
+        "finish": "length",
+        "output_tokens": 16384,
+        "reasoning_tokens": 16384,
+        "reasoning_open": true,
+        "close_seen": false,
+        "has_answer": false
+      }
+    },
+    {
+      "first_observed_at": "2026-11-08T17:40:46.568393+00:00",
+      "retired_total_index": 117,
+      "private_source_snapshot_sha256": "b16d7036a7d25754d970b8bcdc760446c71dfe283d93a5ef8da38d1ce5a541a0",
+      "safe_completion_fields": {
+        "finish": "length",
+        "output_tokens": 16384,
+        "reasoning_tokens": 16384,
+        "reasoning_open": true,
+        "close_seen": false,
+        "has_answer": false
+      }
+    }
+  ],
+  "observed_cases_agree_with_interval_length_in_reasoning_delta": true,
+  "exhaustive_response_coverage_claimed": false,
+  "primary_delay_precision_or_native_quality_cause_proven": false,
+  "native_task_verdict_inferred": false,
+  "raw_private_text_or_token_IDs_exported": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "original_harness_or_runtime_modified": false,
+  "future_grant": false
+}
