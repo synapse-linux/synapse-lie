@@ -1,0 +1,78 @@
+{
+  "schema": "lie.canonical-normal-comparison.inflight.v1",
+  "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+  "label": "lie-q8-normal-delivery-model256k-20261108-r888",
+  "valid_at_utc": "2026-11-08T01:12:01.622131+00:00",
+  "admission": {
+    "at": "2026-11-08T01:07:55.242536+00:00",
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+    "preflight_exits": {
+      "0-fixture-control": 0,
+      "1-fixture-candidate": 0
+    },
+    "supervisor_pid": 1704085,
+    "supervisor_start_ticks": 150123079
+  },
+  "actual_preflight_exit_codes": {
+    "0-fixture-control": 0,
+    "1-fixture-candidate": 0
+  },
+  "keeper_process_identity_verified_live": true,
+  "local_exec_session_id": 42176,
+  "local_launcher_pid": 775992,
+  "local_launcher_start_ticks": 32381882,
+  "current_cases": [
+    {
+      "case": "control-warmup",
+      "warmup": true,
+      "started": true,
+      "last_complete_context_in_bounded_tail": 75776
+    },
+    {
+      "case": "candidate-warmup",
+      "warmup": true,
+      "started": false,
+      "last_complete_context_in_bounded_tail": null
+    },
+    {
+      "case": "control-a",
+      "warmup": false,
+      "started": false,
+      "last_complete_context_in_bounded_tail": null
+    },
+    {
+      "case": "candidate-a",
+      "warmup": false,
+      "started": false,
+      "last_complete_context_in_bounded_tail": null
+    },
+    {
+      "case": "candidate-b",
+      "warmup": false,
+      "started": false,
+      "last_complete_context_in_bounded_tail": null
+    },
+    {
+      "case": "control-b",
+      "warmup": false,
+      "started": false,
+      "last_complete_context_in_bounded_tail": null
+    }
+  ],
+  "sensors_c": {
+    "amdgpu/temp1_input": 56.0,
+    "k10temp/temp1_input": 77.375
+  },
+  "progress_record_sha256": "c3b63ee12fc3a71984dae8d378db489c6916543575d706edecc6b02535681616",
+  "status_record_sha256": "bccb10a161a9e9553afd692c8c2c68251184b3d8b512e9e04b098dc76bf169ef",
+  "released": false,
+  "complete": false,
+  "performance_result_available": false,
+  "comparison_scope": "net-normal-build-upgrade",
+  "next_action": "Poll the same live handle/identities; never restart on an observation timeout. Collect/review only after actual terminal closure.",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "future_grant": false
+}

@@ -1,0 +1,17 @@
+{
+  "pid": 793246,
+  "start_ticks": 32430701,
+  "observed_original_launcher_pid": 775992,
+  "observed_original_launcher_start_ticks": 32381882,
+  "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+  "source_sha256": {
+    "window-plan.json": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+    "window-plan.sha256": "a50d6a34854b7d18d2535341072799d8dd1c89ddba00d858aca778a87df3473b",
+    "collect.py": "c110a33ac3ba61ef99b70479bd5a205a842301f22babe5cdcda1cb24920c1068",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "external-check.py": "58505ba6cb23521ec382d42f4edb578b3da12d11bb9ccd4122a005fd637b09a3"
+  },
+  "new_GPU_work": false,
+  "restart": false,
+  "future_grant": false
+}

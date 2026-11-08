@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 0,
+  "stdout": "{\"at\": \"2026-11-08T01:12:01.622131+00:00\", \"keeper_live\": true, \"keeper_pid\": 1704085, \"keeper_start_ticks\": 150123079, \"cases\": [{\"case\": \"control-warmup\", \"warmup\": true, \"started\": true, \"last_complete_context_in_bounded_tail\": 75776}, {\"case\": \"candidate-warmup\", \"warmup\": true, \"started\": false, \"last_complete_context_in_bounded_tail\": null}, {\"case\": \"control-a\", \"warmup\": false, \"started\": false, \"last_complete_context_in_bounded_tail\": null}, {\"case\": \"candidate-a\", \"warmup\": false, \"started\": false, \"last_complete_context_in_bounded_tail\": null}, {\"case\": \"candidate-b\", \"warmup\": false, \"started\": false, \"last_complete_context_in_bounded_tail\": null}, {\"case\": \"control-b\", \"warmup\": false, \"started\": false, \"last_complete_context_in_bounded_tail\": null}], \"sensors_c\": {\"amdgpu/temp1_input\": 56.0, \"k10temp/temp1_input\": 77.375}, \"released\": false, \"tail_bytes_per_file\": 65536, \"missing_point_in_tail_does_not_establish_idle\": true, \"performance_assessed\": false, \"new_GPU_work\": false}\n",
+  "stderr": "",
+  "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+  "reader_source_sha256": "983d70ae5d760f00e6d329b7f3e5bdd949128ab01413e77d515526bde63535f8",
+  "remote_source_sha256": "eeddf4d3f9242330ccc60bb9cabe8d9a92605dae53cdc839671ce25068c7070a",
+  "remote_read_only": true,
+  "new_model_or_profile_request": false
+}

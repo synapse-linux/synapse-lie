@@ -40902,3 +40902,18 @@ exact19named lifecycle functions,64refusals and seven CPU reader cases pass.
 221hashes/two external retirement scans pass;stronge8b18703/release539737f5.
 No throughput/quality claim or promotion;canonical warmup+ABBA PP2048/TG128
 through256K remains open. [Actual cases and closed/open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R887.md).
+
+## 2026-11-08 — R888 actual canonical normal-build comparison admitted
+
+Plan a42aba42 admits01:07:55UTC,keeper1704085/start150123079,both masked
+preflights0. Two whole-process warmups and measured ABBA planned at every
+physical2Kfrontier through256K,C1 PP2048/TG128,unchanged shared-core protocol,
+input/cache/Yarn2/context262273 and checkpoint timing. Five frontend object
+hash/size pins and38original GPU images match between R790 normal control
+and R886 normal candidate;net normal upgrade includes observability,without
+private override or profiler.72CPU refusals,18exact lifecycle helpers and
+actual saved128-frontier replay pass. At01:12:01UTC control warmup completed
+75776frontier,CPU77.375C/GPU56C. This is verified-live progress,not a measured
+benefit or completed comparison. CPU100C/1500s per process/12000s whole;
+owned strong/release/collection/external checks pending,no future grant.
+[Fixed protocol,scope and completion checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-CANONICAL256K-R888.md).

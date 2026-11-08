@@ -76,6 +76,13 @@ The private-image intake assumption is corrected before admission,with initial
 failures retained. Normal canonical PP2048/TG128 through256K remains open;
 these profiles claim no throughput gain or artifact promotion.
 
+[Canonical normal comparison R888](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-CANONICAL256K-R888.md)
+is admitted:two full process warmups,then four unprofiled ABBA walks,C1
+PP2048/TG128 at every2Kfrontier through256K. Qualified R790 normal control
+versus R886 normal candidate,same five frontend object pins and unchanged
+canonical timing/cache/input. Net normal-build comparison,not isolated-leaf
+attribution. Warmup is active;no measured result or promotion claimed yet.
+
 [Fixed-weight pricing R877](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-WEIGHT-BYTE-PRICING-R877.md):
 all327 Q8 and194 HC matrices bind to six reached names/ten roles and67.7509%
 of retained AR kernel time. Sixteen refusals and independent exact sums pass;

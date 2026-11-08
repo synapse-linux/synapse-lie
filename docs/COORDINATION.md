@@ -1,3 +1,27 @@
+## 2026-11-08 — R888 canonical normal-build PP2048/TG128 through256K frozen
+
+Plan`a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d`,
+label`lie-q8-normal-delivery-model256k-20261108-r888`. Fresh live boot/registry/
+KFD/model/SDK/resource/thermal checks pass against actual R887 stronge8b18703/
+release539737f5. Prior221hashes,normal AR192hint/MTP-exclusion proof and both
+qualified normal binaries bind. All five frontend object hash/size pins match
+between R790 control and R886 candidate;all38original GPU images remain exact.
+
+Six canonical original-Q2 C1 AR walks:two whole-process warmups,then measured
+control/candidate/candidate/control. All128physical2Kfrontiers through256K,
+PP2048/chunk2048/TG128,identical token input/context262273/Yarn2/cache0 and
+unchanged snapshot/new-suffix timing. Actual saved128-frontier reader replay,
+72scope/transport/failure controls and18exact owned lifecycle functions pass.
+Same frontend/protocol,two saved normal builds;this measures net normal-build
+upgrade including observability,not an isolated leaf claim. No private hint
+override or profiler;all samples/PP guards retained,output IDs diagnostic only.
+
+CPU100C,1500s/process,whole12000s,stop first failure;collection/hash,independent
+CPU review,strong owned closure,release and external two-scan verification.
+Standing owner-waived leases=[]/ports=[]remain. No build/install/tuning,heavy
+model hash/conversion,foreign cleanup,automatic promotion,reservation or future
+grant. Frozen plan is not admission;runtime repeats fresh gates before stage.
+
 ## 2026-11-08 — R887 actual normal AR/MTP strongly closed and externally retired
 
 Plan04bf6f4a:model/case/final-review/driver/collection0,221hashes verified.
