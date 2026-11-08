@@ -1,3 +1,18 @@
+## 2026-11-08 — Private original-F32 stack control prepared and host-qualified
+
+One exact-R886 loader transform preserves original F32 stack bytes and the
+existing Q8 raw-copy/tail path;no normal recipe/default or live Mini input
+changes. Extracted parent/private methods,synthetic callbacks and two actual
+retained C17 policy units pass230checks normally and with ASan/UBSan,zero
+allocations retained. Five wrong source controls refuse;16 dependency hashes
+match the original build inventory. Eight command exits0,CPU71.875C<98C.
+No CMake/CTest/HIP SDK is available locally;direct C17/C++20 checks are CPU
+fixtures,not inference or GPU async/numerical/quality/performance qualification.
+Actual HIP build,original-value GPU arrays/graphs/images,shared-model binding,
+memory and original-model quality/performance remain open. Thinking comparison
+stays first;no new device admission or future grant is created.
+[Private control,executed checks and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#private-original-f32-preparation-control-r896-cpu-gates-only).
+
 ## 2026-11-08 — Original-F32 GPU control path mapped without a new variant
 
 Eight actual R886 source files rehash against the retained strong inventory.
@@ -29,7 +44,7 @@ At08:51:59UTC the unchanged read-only observer sees195agent turns but still
 63distinct roundtrips,versus170/63at08:42UTC. A later84-turn segment repeats
 with period22;the earlier period2segment stays preserved. Task verdict is
 pending,core failures/token-loop counters remain0,and no cause is inferred.
-Actual inspection exit0,CPU50C;no new model request or live input change.
+Actual inspection exit0,CPU77.375C;no new model request or live input change.
 The original OFF continuation remains8/18complete,7PASS;the owner-requested
 thinking-ON/MTP controller is still waiting,no ON admission/result.
 [Dated observations and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).

@@ -1,0 +1,1 @@
+{"passed": true, "source_refusals": 5, "runs": {"normal": {"CPU_fixture_only": true, "checks": 230, "live_allocations": 0, "GPU_used": false, "model_forward": false}, "sanitized": {"CPU_fixture_only": true, "checks": 230, "live_allocations": 0, "GPU_used": false, "model_forward": false}}, "CPU_fixture_only": true, "GPU_used": false, "production_default_changed": false}

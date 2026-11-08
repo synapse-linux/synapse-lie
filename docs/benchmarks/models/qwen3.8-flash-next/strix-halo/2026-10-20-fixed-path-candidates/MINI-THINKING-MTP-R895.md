@@ -85,6 +85,41 @@ new build,GPU request,production patch or controller change occurs in this
 audit. Evidence:`original-f32-existing-gpu-path-audit.json`. It supplements
 the existing precision gate;the requested thinking comparison remains first.
 
+## Private original-F32 preparation control R896: CPU gates only
+
+`tools/qualification/qwen_original_f32_stacks.py`now prepares one private loader
+from the exact retained R886 source SHA655f501e. It uses the existing raw
+copy/tail path for both original F32 and Q8 stacks,retains the original F32
+pointer/type and queues no narrowing conversion for these stacks. Only Q8
+updates the Q8 input-staging bound. Unrelated layers,HC widening and upload
+draining remain byte-exact. Wrong/modified/already-transformed source refuses;
+the tool writes a new file exclusively and changes no normal recipe or default.
+
+The actual parent and changed `Uploader::Stack` methods are extracted into a
+CPU C++20 fixture with synthetic staging/resource callbacks. Two actual retained
+C17 policy units are compiled alongside it. Normal and ASan/UBSan executions
+each pass230checks with zero retained allocations;five wrong source inputs
+refuse. Sixteen actual dependency files rehash against the R886 strong inventory.
+The checks cover F32 bit-pattern retention,identical raw Q8/tail handling,
+asymmetric stacked rows/shard offsets,allocation/copy/tail failures and deliberate
+payload/tail corruption. Actual C17 policy is exercised for both phases at
+1/2/4/8/9/32/96/2048rows,and a BF16 descriptor is distinguished from F32.
+
+These are **CPU fixtures**,not GPU memory/async/numerical or original-model
+inference evidence. No CPU model forward,model payload read,HIP build,new device
+window,normal default change or active Mini input change occurs. The parent
+F32-to-F16 device conversion is observed only as a queued operation;it is not
+emulated or called numerically equivalent. The full GPU/build/model gates
+listed above remain open;no additional model task is implied by fixture counts.
+
+Evidence:`evidence/q2-original-f32-stacks-host-20261108-r896/controls/qualification.json`,
+generated source,actual eight command exits and dependency files;`host-thermal/`
+records exit0 in3.310210s,CPU peak71.875C<98C (`k10temp`);the49C reading is
+the local GPU sensor (`amdgpu`). CMake/CTest and a HIP SDK are unavailable
+on this local host;these are direct compiler/fixture executions,not CTest passes.
+The requested thinking comparison remains first,and no later GPU admission or
+speed/quality benefit is inferred from this private preparation.
+
 ## Execution and qualification
 
 The one-shot local controller waits for the shared strict1+18 retirement

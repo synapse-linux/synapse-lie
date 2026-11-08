@@ -1,0 +1,155 @@
+[
+  {
+    "name": "normal-qwen_dense",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/include",
+      "-MMD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-qwen_dense.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_dense.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-qwen_dense.o"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 0.031564570032060146
+  },
+  {
+    "name": "normal-qwen_blas",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/include",
+      "-MMD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-qwen_blas.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_blas.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-qwen_blas.o"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 0.015471237013116479
+  },
+  {
+    "name": "normal-driver",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/include",
+      "-MMD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-driver.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/stack-host.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-qwen_dense.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-qwen_blas.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-stack-host"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 0.6145100650028326
+  },
+  {
+    "name": "normal-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/normal-stack-host"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 0.0012916710111312568
+  },
+  {
+    "name": "sanitized-qwen_dense",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O1",
+      "-g",
+      "-fno-omit-frame-pointer",
+      "-fsanitize=address,undefined",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/include",
+      "-MMD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-qwen_dense.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_dense.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-qwen_dense.o"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 0.06355130102019757
+  },
+  {
+    "name": "sanitized-qwen_blas",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-O1",
+      "-g",
+      "-fno-omit-frame-pointer",
+      "-fsanitize=address,undefined",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/include",
+      "-MMD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-qwen_blas.o.d",
+      "-c",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/models/qwen_blas.c",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-qwen_blas.o"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 0.031586782017257065
+  },
+  {
+    "name": "sanitized-driver",
+    "argv": [
+      "/usr/bin/c++",
+      "-std=c++20",
+      "-O1",
+      "-g",
+      "-fno-omit-frame-pointer",
+      "-fsanitize=address,undefined",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/include",
+      "-MMD",
+      "-MF",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-driver.d",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/stack-host.cpp",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-qwen_dense.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-qwen_blas.o",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-stack-host"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 1.766976765007712
+  },
+  {
+    "name": "sanitized-run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/controls/sanitized-stack-host"
+    ],
+    "actual_exit_code": 0,
+    "elapsed_seconds": 0.007497703016269952
+  }
+]

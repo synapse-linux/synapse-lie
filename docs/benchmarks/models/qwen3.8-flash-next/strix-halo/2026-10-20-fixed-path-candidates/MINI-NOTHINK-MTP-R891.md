@@ -681,10 +681,14 @@ completed core requests,zero failed/cancelled/output-validation errors,zero
 reasoning tokens and zero per-response token-loop episodes. Those counters
 do not exclude the observed cross-turn recurrence or establish its cause.
 No task,harness,server or thinking-controller input changes. Actual observer
-exit0,local CPU peak50C;GPU temperature77.375C is observed locally,not a target
+exit0,local CPU peak77.375C;GPU temperature50C is observed locally,not a target
 inference measurement. Evidence:`active-periodic-task-audit-20261108T085159313563Z.json`
 and`active-mailman-periods-refresh-thermal/`under R893. Thinking-ON/MTP remains
 queued after verified complete OFF retirement;no ON result is available yet.
+
+Sensor-label correction:the earlier prose reversed the CPU/GPU names for this
+08:51observation. The recorded thermal plan identifies`k10temp`as77.375C and
+`amdgpu`as50C. Raw readings/exits are unchanged and the CPU stays below98C.
 
 ## Remaining work
 

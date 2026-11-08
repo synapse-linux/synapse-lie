@@ -1971,6 +1971,14 @@ R258 context-selection follow-up, within the existing IQ2 optimization work:
         changing the weight descriptor is not a storage-only fix. Separate
         storage and compute contracts before an original-F32-controlled trial;
         any exponent codec must pay its complete reader/operand-delivery cost.
+        - [x] R896 private original-F32 stack preparation from exact R886
+          loader source;existing Q8 raw-copy/tail path and unrelated HC
+          widening stay. Extracted parent/private methods plus actual C17
+          policy pass230 normal and230 ASan/UBSan CPU checks;five bad-source
+          inputs refuse,16dependency pins match,zero retained allocations.
+          These are synthetic host callbacks,not GPU/model qualification;
+          normal recipe/default and active thinking comparison stay exact.
+          [Private control and remaining actual-device gates](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#private-original-f32-preparation-control-r896-cpu-gates-only).
     - [ ] Complete remaining activation/state/KV/PLE read/dependency budgets and
       distinguish first eager, capture and established AR replay. Two initial
       routed-path gaps account for5.908136 of9.554121ms in the single cold-step
