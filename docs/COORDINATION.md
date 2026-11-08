@@ -1,3 +1,36 @@
+## 2026-11-08 — R886 normal Q8 build strongly closed and independently retired
+
+Plan5a3a6692:build/review/driver/collection0,38/38CTest,three shared clients,
+all7662artifact hashes verified. Strong
+`25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536`;
+release`72ea33bc8559f0ec62c7a99e6565fc07a335a5b19dd5f405f63bd404fdca20fc`
+at2026-11-08T00:38:06.382777UTC. Independent two-scan external check0:owned
+PID/start/groups absent,KFD empty,boot/model metadata and exact registry links
+match. GPU masked throughout,no model inference or promotion. Owner-waived
+leases=[]/ports=[]remain. No owned job/waiter/reservation/future grant;next
+normal-model gate requires its own fresh frozen predecessor and live checks.
+
+## 2026-11-08 — R886 corrected normal Q8 masked build frozen
+
+Plan`5a3a6692eaf00b20b012e5d96c5fe28e32fb77f9e9e9ab2ebf3aadd83f252a41`,
+label`lie-q8-weight-hint-normal-build-20261108-r886`. Fresh live .157 checks
+verify exact failed-but-retired R874 strongc7057fb4/release8676f19e,boot,
+registry,KFD-empty,model metadata,141 retained code/SDK inputs,resources and
+thermal bounds. All7373 original artifact hashes are independently rechecked.
+Original failure remains failed;no old scope is restarted.
+
+GPU visibility masked;one unchanged public numerical HIP unit,shared C17
+objects,38 actual CTests including nine new source-reference refusals,shared
+bench/server/captured links and independent39-image/member/function review.
+The7185-input capsule differs from R874 only in three exact R885 test files
+and contract metadata; runtime/numerical sources and all18 lifecycle helpers
+remain exact.29compiler-recipe and48transport refusals pass locally.
+CPU100C,build2700s/review600s/whole3600s;owner-waived leases=[]/ports=[]remain.
+Keeper owns two retirement scans,strong closure,release;independent external
+verification and complete collection follow. No model/GPU inference,heavy
+model hash,install,tuning,deployment,foreign cleanup,promotion or future grant.
+Frozen plan is not admission;the actual keeper repeats the live checks.
+
 ## 2026-11-06 — R830 failed masked build retired;R831/R832 local audit only
 
 R830 plan`90a5cf8ecf46302614ed033c8257ca23e1373b582838cdd879049d16323b7a4f`

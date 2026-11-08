@@ -1,0 +1,39 @@
+{
+  "label": "lie-q8-weight-hint-normal-build-20261107-r874",
+  "plan_sha256": "d1f2c90be16abed3d5baa44796921adc0e51eb5451502eeff2e4f8b961e4edca",
+  "strong_sha256": "c7057fb48653efa029608f93d625252a962d661b0c27e87eec5450db5c3fd104",
+  "release_sha256": "8676f19e05de49943ee72eec43895487ed3a7343549cbff08e3976e444899e58",
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261107-r874",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "registry_tail": {
+    "at": "2026-11-08T00:01:06.071152+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-weight-hint-normal-build-20261107-r874",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261107-r874/release.json",
+    "receipt_sha256": "8676f19e05de49943ee72eec43895487ed3a7343549cbff08e3976e444899e58",
+    "strong_closure_sha256": "c7057fb48653efa029608f93d625252a962d661b0c27e87eec5450db5c3fd104"
+  },
+  "supervisor_pid": 1700409,
+  "supervisor_start_ticks": 149706898,
+  "owned_identities": [
+    {
+      "pid": 1700412,
+      "process_group": 1700412,
+      "start_ticks": 149707326
+    }
+  ],
+  "original_operational_passed": false,
+  "original_failure_preserved": true,
+  "artifact_hashes_reverified": 7373,
+  "local_terminal_receipt_sha256": {
+    "plan.json": "d1f2c90be16abed3d5baa44796921adc0e51eb5451502eeff2e4f8b961e4edca",
+    "admission.json": "065ac71aa14956491bb83a1481c61140ff02eafde4e85b7b98864a81a0d0b79c",
+    "strong-closure.json": "c7057fb48653efa029608f93d625252a962d661b0c27e87eec5450db5c3fd104",
+    "release.json": "8676f19e05de49943ee72eec43895487ed3a7343549cbff08e3976e444899e58"
+  },
+  "local_external_verification_sha256": "f7d2ff4a66d8aab7ed70540a1eb99cdd9eca265753dd56245498de7ef308b08e",
+  "future_grant": false
+}

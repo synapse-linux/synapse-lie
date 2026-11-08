@@ -60,7 +60,7 @@ The intermediate successful sources remain separately digest-bound.
 
 ## Remaining actual delivery gates
 
-- [ ] R874 actual masked provider/client build and38 CTests; independent
+- [x] Corrected R886 actual masked provider/client build and38 CTests; independent
   numerical function/metadata/descriptor, archive and all39-image review.
 - [ ] Bind these readers to that actual collected artifact and its complete
   loaded module identities. The reader itself deliberately does not attest

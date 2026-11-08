@@ -36,8 +36,9 @@ These are source/projection checks, not a completed38-CTest rebuild.
 - [x] Actual CMake helper positive query and independent source verifier0.
 - [x] Test-only exact-coordinate correction; nine actual CMake refusal cases
   added to the existing test.
-- [ ] Fresh bounded normal build: execute38 CTests including the nine refusals,
-  link all three clients and independently verify39 images/unchanged members.
+- [x] Fresh actual R886 build:38 CTests including all nine refusals,three
+  linked clients and independently verified39 images/unchanged members.
+  [Complete actual outcome](Q8-WEIGHT-HINT-NORMAL-BUILD-R886.md).
 - [ ] Actual normal AR/MTP dispatch and canonical PP2048/TG128 delivery guards.
 
 R874 remains a failed, strongly retired build; it is never restarted or

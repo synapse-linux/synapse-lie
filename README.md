@@ -61,6 +61,13 @@ pass, with the retained attention-source reference check failing. All7373
 artifact hashes and external retirement checks pass; the build remains failed
 and unpromoted. No model inference was run in this build scope.
 
+[Corrected normal Q8 build R886](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-R886.md):
+all38 actual CTests,three shared clients and independent39-image/function/
+metadata/member review pass. All7662 hashes and external retirement pass.
+The historical-source test correction preserves runtime,kernels and MTP fixes.
+Actual normal AR/MTP route and canonical delivery benchmarks remain open;
+this build alone promotes no artifact and claims no new speedup.
+
 [Normal Q8 model guards R876](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md):
 two saved-trace replays, synthetic AR/MTP metadata and56 refusals pass; actual
 C17 header assertions bind the IDs and128-entry limit. Host observations stay

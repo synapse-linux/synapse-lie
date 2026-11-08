@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "script": "test-normal-method.py",
+      "actual_exit_code": 0
+    },
+    {
+      "script": "test-build-method.py",
+      "actual_exit_code": 0
+    }
+  ],
+  "GPU_used": false,
+  "remote_access": false,
+  "future_grant": false
+}

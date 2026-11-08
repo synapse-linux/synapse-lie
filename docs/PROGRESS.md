@@ -40876,3 +40876,16 @@ actual fresh38CTest/client build still pending. Original failed build is not
 restarted or promoted. Goal remains normal delivery,then next measured axis.
 [Byte custody](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-IMAGE-CUSTODY-R884.md)
 and [reference repair](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-REFERENCE-REPAIR-R885.md).
+
+## 2026-11-08 — R886 actual normal Q8 build closes all38 CTests and three clients
+
+Fresh masked plan5a3a6692 changes only R885 test coordinates/contract metadata
+from failed R874. Actual public HIP/C17 objects,38unsuppressed CTests (including
+all8envelope/9historical-view refusals),shared bench/server/captured links and
+independent39-image/full-function/metadata/descriptor/unaffected-member review
+all pass. R790 MTP views,R866 HTTP fix and all numerical/runtime sources stay
+preserved. Build/review/driver/collection0;7662hashes and two external retirement
+scans pass,strong25907168/release72ea33bc at00:38:06UTC. Owner-waived[]/[]remain.
+Original R874 stays failed;normal AR/MTP real dispatch/loaded images and
+canonical PP2048/TG128 through256K remain open before promotion.
+[Actual build,client hashes and closed/open checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-R886.md).
