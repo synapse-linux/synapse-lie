@@ -41,6 +41,37 @@ Only `fix-ocaml-gc` has an exception. The other five failures have reward0
 without an exception. No original task, verifier, sampling, timeout or harness
 was patched, and no task was retried.
 
+## Saved native verifier audit, 2026-11-08
+
+CPU-only reinspection binds each original trial receipt, CTRF verifier report,
+task audit and both counter snapshots to its collected strong inventory.
+The five reward0/no-exception tasks contain11 native verifier subtests:
+six PASS and five FAIL. Each task has exactly one failed native subtest with
+an assertion marker in its saved trace. Marker occurrences are not a count
+of distinct exceptions or proof of the primary cause.
+
+| Original failed task | Native subtests passed / total | Failed scheduler requests | Recorded repetition episodes |
+|---|---:|---:|---:|
+| break-filter-js-from-html | 0 / 1 | 0 | 0 |
+| sparql-university | 2 / 3 | 0 | 0 |
+| configure-git-webserver | 0 / 1 | 0 | 0 |
+| extract-elf | 1 / 2 | 0 | 0 |
+| overfull-hbox | 3 / 4 | 0 | 0 |
+
+All five original CLIs exit0, all five have positive MTP drafts/zero reasoning
+tokens and zero failed completed prefill/decode calls. Those operational facts
+do not turn task reward0 into PASS, prove GPU numerical equivalence or exclude
+an unobserved engine issue. The closed trace categories find assertion markers;
+they do not identify which model/server/kernel behavior caused the assertions.
+The separate context-recovery timeout and passing cobol repetition episodes
+described below remain unresolved in their original scope.
+
+Reader and thermal wrapper exit0,local peak80.625C<98C. No log/interaction text,
+commands or output token values are exported; only task names, native counts,
+closed categories and hashes are retained in `verifier-failure-audit.json`.
+This is historical R871 evidence, not a result from the newly requested R890
+Mini. No GPU work, task retry, harness patch or quality promotion is introduced.
+
 The retained diagnosis distinguishes two output-ID repetition episodes in
 passing `cobol-modernization` from the context-recovery/fallback cycle in
 `fix-ocaml-gc`. The latter has895 native fallback-literal parsing-error records

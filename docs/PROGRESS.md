@@ -1,3 +1,17 @@
+## 2026-11-08 — saved Mini verifier failures independently classified
+
+CPU audit joins five R871 reward0/no-exception tasks to their exact native
+CTRF reports and strong-inventory-bound before/after task counters.11native
+subtests contain6PASS/5FAIL,one failed subtest per task with assertion markers.
+All five original CLIs exit0;positive MTP drafts/zero reasoning,zero failed
+scheduler requests,zero completed PP/TG failed calls and zero recorded repetition
+episodes remain separate from task correctness. No engine/kernel root cause,
+numerical equivalence or absence of other faults is proved. The task2 timeout
+and passing cobol repetition episodes retain their earlier distinct diagnosis.
+Reader/wrapper0,local peak80.625C<98C;only counts/categories/hashes exported.
+No task,harness,server or current R890 input is modified;no new GPU/model job.
+[Native verifier table and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R871.md).
+
 ## 2026-11-08 — R888 both warmups and measured control-a pass
 
 At01:53:12.881240UTC the exact original keeper1704085/start150123079 is live.
