@@ -77,19 +77,24 @@ failures retained. Normal canonical PP2048/TG128 through256K remains open;
 these profiles claim no throughput gain or artifact promotion.
 
 [Canonical normal comparison R888](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-CANONICAL256K-R888.md)
-is admitted:two full process warmups,then four unprofiled ABBA walks,C1
+is complete:two full process warmups,then four unprofiled ABBA walks,C1
 PP2048/TG128 at every2Kfrontier through256K. Qualified R790 normal control
 versus R886 normal candidate,same five frontend object pins and unchanged
 canonical timing/cache/input. Net normal-build comparison,not isolated-leaf
-attribution. Both full warmups and measured control-a/candidate-a pass;two
-measured walks remain at02:10:13UTC. No complete result or promotion is claimed.
+attribution. All768samples/109hashes and external retirement pass. AR improves
+at all128contexts in both orders,+0.187530%..+0.412705%;retain the small gain.
+PP2K regresses-0.225565%in both pairs;other PP guards are mixed. No prefill
+gain or broad non-regression is claimed;its cause and normal promotion remain open.
 
-The next owner-requested original Terminal Bench Mini is prepared as R890,
-with `--thinking off --mtp`, C1, all19 Core-19 tasks and one attempt per task.
-Its one-shot local controller waits for R888's actual verified collection and
-retirement before fresh admission checks. It uses the saved qualified R886
-server, context256K/Yarn2/chunk2048, automatic RAM KV and live cache. Original
-Harbor/tasks remain unchanged; no Mini task has started at this snapshot.
+The owner-requested original Terminal Bench Mini is active as R891,
+with `--thinking off --mtp`,C1,all19 Core-19 tasks and one attempt per task.
+It admitted02:38:47UTC after verified R888 retirement and fresh live gates.
+R890 failed locally before SSH/stage on a collection-schema reader mismatch;
+its actual exit1 is retained. The corrected reader rechecks all109artifacts.
+R891 uses the same saved qualified R886 server,context256K/Yarn2/chunk2048,
+automatic RAM KV/live cache and original Harbor/tasks. At02:39:20UTC its first
+task is running,MTPdrafts366/accepts363/reasoning0;these include admission probes.
+No task verdict is inferred from this startup observation.
 
 [Fixed-weight pricing R877](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-WEIGHT-BYTE-PRICING-R877.md):
 all327 Q8 and194 HC matrices bind to six reached names/ten roles and67.7509%

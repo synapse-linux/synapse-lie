@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "observed_at": "2026-11-08T02:45:41.957397+00:00",
+  "plan_sha256": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26",
+  "label": "halo-q2-mini-nothink-mtp-20261108-r891",
+  "admitted_at": "2026-11-08T02:38:47.049555+00:00",
+  "keeper": {
+    "pid": 1705220,
+    "state": "S",
+    "parent": 1,
+    "group": 1705220,
+    "start_ticks": 150669674
+  },
+  "server": {
+    "pid": 1705225,
+    "state": "S",
+    "parent": 1705224,
+    "group": 1705224,
+    "start_ticks": 150669693
+  },
+  "original_status_projection_sha256": "8926f0acc1a894d1bce6c27a54fcfa8191c582f585e8bb679b04b8edb87c103d",
+  "MTP_enabled": true,
+  "MTP_drafted_tokens": 5338,
+  "MTP_accepted_tokens": 4116,
+  "reasoning_tokens": 0,
+  "includes_original_unscored_admission_probes": true,
+  "session_state": "RUNNER-01",
+  "completed_tasks": 0,
+  "active_commands": [
+    "runner-01"
+  ],
+  "server_sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04",
+  "previous_R890_failed_before_SSH_stage": true,
+  "new_task_retries": 0,
+  "original_harness_unchanged": true,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "future_grant": false
+}

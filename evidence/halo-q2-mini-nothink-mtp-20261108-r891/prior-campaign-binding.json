@@ -1,0 +1,83 @@
+{
+  "label": "lie-q8-normal-delivery-model256k-20261108-r888",
+  "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+  "strong_sha256": "896933c25d4c00883b0aeecf412f4f5e23de37206f856782b4c3ff490b726bb1",
+  "release_sha256": "300d70384c09683e144d3ed02182156f42eba5a0f9d90dba47bc0d005fc50da4",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "remote_root": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-normal-delivery-model256k-20261108-r888",
+  "registry_tail": {
+    "at": "2026-11-08T02:34:46.345139+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-q8-normal-delivery-model256k-20261108-r888",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-normal-delivery-model256k-20261108-r888/release.json",
+    "receipt_sha256": "300d70384c09683e144d3ed02182156f42eba5a0f9d90dba47bc0d005fc50da4",
+    "strong_closure_sha256": "896933c25d4c00883b0aeecf412f4f5e23de37206f856782b4c3ff490b726bb1"
+  },
+  "supervisor_pid": 1704085,
+  "supervisor_start_ticks": 150123079,
+  "owned_identities": [
+    {
+      "pid": 1704101,
+      "process_group": 1704101,
+      "start_ticks": 150124506
+    },
+    {
+      "pid": 1704255,
+      "process_group": 1704255,
+      "start_ticks": 150213005
+    },
+    {
+      "pid": 1704379,
+      "process_group": 1704379,
+      "start_ticks": 150299334
+    },
+    {
+      "pid": 1704562,
+      "process_group": 1704562,
+      "start_ticks": 150385763
+    },
+    {
+      "pid": 1704749,
+      "process_group": 1704749,
+      "start_ticks": 150472048
+    },
+    {
+      "pid": 1704967,
+      "process_group": 1704967,
+      "start_ticks": 150558246
+    },
+    {
+      "pid": 1705086,
+      "process_group": 1705086,
+      "start_ticks": 150644686
+    }
+  ],
+  "original_operational_passed": true,
+  "original_performance_verdict_not_promoted": true,
+  "live_process_absence_verified_by_this_CPU_function": false,
+  "future_grant": false,
+  "local_terminal_receipt_sha256": {
+    "plan.json": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+    "strong-closure.json": "896933c25d4c00883b0aeecf412f4f5e23de37206f856782b4c3ff490b726bb1",
+    "release.json": "300d70384c09683e144d3ed02182156f42eba5a0f9d90dba47bc0d005fc50da4",
+    "admission.json": "2cb8dca69654adb69d7bf1c7afa688bfc6eb2475f7f12cfcbd910fed1ac8ccf4",
+    "independent-review.json": "e332821c9bcf9cab9dc82c289ceca0b423caac098db489ea385eaf724923c0d3"
+  },
+  "collection_verification_sha256": "e944c988e31a2880a82eb86a4a7c67c5543964cdaed47e08ae36329c5d04906a"
+}

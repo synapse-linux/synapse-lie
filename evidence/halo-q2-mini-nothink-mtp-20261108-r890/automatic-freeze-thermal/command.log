@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r890/freeze.py", line 93, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r890/freeze.py", line 28, in main
+    prior = predecessor.bind_collected(PRIOR)
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r890/predecessor.py", line 65, in bind_collected
+    out=validate(read(root/'plan.json'),PLAN_SHA,s,sha(root/'strong-closure.json'),read(root/'release.json'),sha(root/'release.json'),read(root/'admission.json'),
+     read(directory/'external-check.json'),read(directory/'verification.json'),read(directory/'actual-window-driver-result.json'),read(root/'independent-review.json'))
+  File "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-nothink-mtp-20261108-r890/predecessor.py", line 18, in validate
+    assert verified['passed']is verified['external_passed']is verified['complete_model_profiles_collected']is True
+                                                              ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'complete_model_profiles_collected'

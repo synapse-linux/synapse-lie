@@ -1,3 +1,33 @@
+## 2026-11-08 — R891 original no-thinking/MTP Mini admitted after R888 retirement
+
+Plan`305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26`,
+label`halo-q2-mini-nothink-mtp-20261108-r891`,admitted02:38:47.049555UTC.
+Keeper1705220/start150669674,server1705225/start150669693. Both masked
+preflights exit0;fresh boot/registry/KFD/model/resource/temperature/original
+Mini/Harbor source checks pass. First original task is active at02:39:20UTC,
+MTPdrafts366/accepts363/reasoning0including the original unscored admission probes.
+
+Exactly the requested original19-task Core-19 Mini,C1/one attempt/original
+sampling/verifiers/timeouts,thinking OFF and embedded MTP ON. Same qualified
+R886 server,context262144/Yarn2/chunk2048/output16384,auto RAM KV/live cache.
+CPU100C/whole218700s;owned task/container/process closure,CPU review,strong
+release,independent external verification and local collection remain automatic.
+Standing owner-waived leases=[]/ports=[]remain;no acquired-lock claim. No
+remote build/install/tuning,foreign cleanup,task retry or future grant.
+
+R888 is actually complete/retired:768frontiers,109hashes,strong
+`896933c25d4c00883b0aeecf412f4f5e23de37206f856782b4c3ff490b726bb1`,
+release`300d70384c09683e144d3ed02182156f42eba5a0f9d90dba47bc0d005fc50da4`
+at02:34:46.345103UTC,external checks0. R890 never freezes or stages:its local
+reader incorrectly requested a profiler-collection field. Original failure1
+and sources remain;the corrected canonical-walk reader rehashes all109actual
+artifacts and rejects four wrong schema/completeness records. R891 is a fresh
+identity for the same unstarted user-requested suite,no task or GPU rerun.
+
+R889 has no frozen/admitted SSM scope. Its old R890 prerequisite and inherited
+canonical-reader schema must be refreshed against actual R891 retirement before
+any SSM freeze. Local CPU kit results do not grant another device window.
+
 ## 2026-11-08 — R889 SSM CPU kit respects the requested R890 Mini
 
 No SSM scope is frozen or admitted. Its updated freezer requires actual R890

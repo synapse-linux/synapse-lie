@@ -1,0 +1,77 @@
+{
+  "contexts": 128,
+  "measured_frontiers": 512,
+  "warmup_frontiers": 256,
+  "excluded_samples": 0,
+  "totals": {
+    "PP": {
+      "control_ns": 375364036127,
+      "control_tps": 1396.745424547314,
+      "candidate_ns": 375337947236,
+      "candidate_tps": 1396.8425091597392,
+      "delta_pct": 0.0069507736140561605,
+      "order_strata": {
+        "a": {
+          "control_ns": 187435794461,
+          "candidate_ns": 187608741651,
+          "delta_pct": -0.09218503811604384
+        },
+        "b": {
+          "control_ns": 187928241666,
+          "candidate_ns": 187729205585,
+          "delta_pct": 0.10602297089563617
+        }
+      },
+      "contexts_positive_both_pairs": 30,
+      "contexts_negative_both_pairs": 28,
+      "contexts_mixed_or_tied": 70
+    },
+    "AR": {
+      "control_ns": 1230273617147,
+      "control_tps": 26.63472543285848,
+      "candidate_ns": 1226690669578,
+      "candidate_tps": 26.712520778586082,
+      "delta_pct": 0.2920824016891421,
+      "order_strata": {
+        "a": {
+          "control_ns": 615211990587,
+          "candidate_ns": 613744105340,
+          "delta_pct": 0.23916893608075807
+        },
+        "b": {
+          "control_ns": 615061626560,
+          "candidate_ns": 612946564238,
+          "delta_pct": 0.3450647161436393
+        }
+      },
+      "contexts_positive_both_pairs": 128,
+      "contexts_negative_both_pairs": 0,
+      "contexts_mixed_or_tied": 0
+    }
+  },
+  "all_measured_output_IDs_equal": true,
+  "same_frontier_phase_token_counts": {
+    "PP": 2048,
+    "AR": 128
+  },
+  "timing": "Original new-suffix core phase ns. Checkpoint capture/restore and whole-job ns retained separately, excluded from PP/AR rates.",
+  "spread": "Range of two observed tps samples divided by the token/time aggregate tps; not a confidence interval.",
+  "aggregation": "Sum tokens divided by sum phase ns. All128 depth cells are matched between arms; warmups never enter totals.",
+  "schema": "lie.canonical-normal-Q8-comparison.v1",
+  "plan_sha256": "a42aba427ccbe9b49298f089b327e565c321780a47f8493a61a49593c5638f4d",
+  "publication_source_sha256": "78348ae8b2b58cd2876697d656ff9292cdec2793f34ad0b9456649f3c7aef1d2",
+  "retirement_reader_sha256": "09f0a97a55b71544de3233b37e19d4d9aae49e74e7e3f5b1959ba3d059c6367a",
+  "strong_sha256": "896933c25d4c00883b0aeecf412f4f5e23de37206f856782b4c3ff490b726bb1",
+  "release_sha256": "300d70384c09683e144d3ed02182156f42eba5a0f9d90dba47bc0d005fc50da4",
+  "independent_review_sha256": "e332821c9bcf9cab9dc82c289ceca0b423caac098db489ea385eaf724923c0d3",
+  "collection_verification_sha256": "e944c988e31a2880a82eb86a4a7c67c5543964cdaed47e08ae36329c5d04906a",
+  "CSV_sha256": "20d5c9ccac09f5decabff72693b8afa9e009be1ddc9a77f9762ae908b20fc259",
+  "original_review_matches": true,
+  "comparison_scope": "Net normal-build delivery, including host observability; not an isolated numerical-leaf effect.",
+  "actual_new_model_requests": 0,
+  "new_GPU_work": false,
+  "quality_assessed": false,
+  "promotion_decided": false,
+  "normal_default_changed": false,
+  "future_grant": false
+}

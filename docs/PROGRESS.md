@@ -1,3 +1,30 @@
+## 2026-11-08 — R888 completed; R891 original no-thinking/MTP Mini starts
+
+All768normal-Q8 benchmark frontiers complete:512measured/256warmup,no samples
+excluded,all109hashes and two independent retirement scans pass. AR improves
+in both orders at all128contexts,+0.187530%..+0.412705%;descriptive pooled gain
++0.292082%. Retain the small AR benefit. PP2K1710.734to1706.875t/s is-0.225565%
+with both pairs negative;pooled PP+0.006951%and mixed guards do not hide it.
+Prefill guard cause and broad normal promotion remain open. Full128-row report
+and CSV preserve every arm,pair,range and checkpoint/phase boundary.
+
+The initial local publisher and queued R890Mini freeze fail1 on the same
+wrong profiler-collection field,after actual R888 retirement,before any new
+SSH/stage. Both failures/sources remain. Corrected shared canonical-walk reader
+rechecks all109actual artifacts and four refusal controls;CPU publication
+recovery0 keeps every numerical aggregation function unchanged. No GPU rerun.
+Strong896933c2/release300d7038 at02:34:46.345103UTC.
+
+Fresh R891Mini plan305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26
+passes fresh live gates and admits02:38:47.049555UTC,keeper1705220/start150669674.
+Same saved R886 server/19original tasks/C1/one attempt,thinking OFF/MTP ON,
+context256K/Yarn2/chunk2048/auto RAM KV/live cache;original harness unchanged.
+First task active at02:39:20UTC,MTP366drafts/363accepted/reasoning0including
+admission probes. No task verdict yet. R890 never stages;R891 owns automatic
+review/strong closure/release/external verification/collection,no future grant.
+R889SSM remains unadmitted;refresh its superseded R890 and receipt-reader gates
+before a new post-Mini scope. No runtime/numerical source changes in this repair.
+
 ## 2026-11-08 — existing experiment gates reconciled; no duplicate GPU tests
 
 The current experiment index now separates actual completed tests,admission
