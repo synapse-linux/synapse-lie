@@ -68,10 +68,13 @@ The historical-source test correction preserves runtime,kernels and MTP fixes.
 Actual normal AR/MTP route and canonical delivery benchmarks remain open;
 this build alone promotes no artifact and claims no new speedup.
 
-[Normal Q8 model guards R876](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R876.md):
-two saved-trace replays, synthetic AR/MTP metadata and56 refusals pass; actual
-C17 header assertions bind the IDs and128-entry limit. Host observations stay
-distinct from GPU replays. Actual normal-build/model/PP/AR gates remain open.
+[Normal Q8 model gates R887](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R887.md):
+actual normal AR8K/TG4 executes192hint calls with eager/graph evidence;the
+host records96observations. Actual MTP drafts4/accepts2 with no hint calls.
+All39images,complete loaded storage,221hashes and external retirement pass.
+The private-image intake assumption is corrected before admission,with initial
+failures retained. Normal canonical PP2048/TG128 through256K remains open;
+these profiles claim no throughput gain or artifact promotion.
 
 [Fixed-weight pricing R877](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/FIXED-WEIGHT-BYTE-PRICING-R877.md):
 all327 Q8 and194 HC matrices bind to six reached names/ten roles and67.7509%

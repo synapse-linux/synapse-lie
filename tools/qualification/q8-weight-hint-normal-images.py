@@ -12,7 +12,9 @@ from pathlib import Path
 from hip_codeobjects import extract_codeobjects
 from amdgpu_function_isa import function_extent
 
-NATIVE_CU_IMAGE = 'd7240da676142ef6ad7013ebf63a1e45e8acc52bf89f8d4f0dea6b735f017f3c'
+# Normal delivery keeps the original vector module for MTP/native fallbacks;
+# the private symmetric CU probe used a different, separate image.
+NATIVE_FALLBACK_IMAGE = 'c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e'
 HINT_SYMBOL = '_ZN3lie8qwen_hip6vectorL28mul_mat_vec_q8_k_weight_hintEPKNS_11hip_formats10block_q8_0EPKNS2_10block_q8_1EPf'
 HINT_FUNCTION = '69674ee0510df7ddb596161a7632e963d655b8d1eba0266d8cce3ad295c70547'
 
@@ -73,10 +75,9 @@ def loaded_images(directory, expected, *, mtp):
         capture_origin_verified_by_this_reader=False, GPU_launch_verified=False)
 
 
-def check(binary, contract_path, receipt_path, captures, output, *,
-          binary_sha256, contract_sha256, receipt_sha256, native_image_sha256, mtp):
+def artifact_images(binary, contract_path, receipt_path, output, *,
+                    binary_sha256, contract_sha256, receipt_sha256, native_image_sha256):
     """Artifact pins must come from the enclosing frozen, verified build scope."""
-    require(type(mtp) is bool, 'Invalid MTP regime')
     binary_raw = bounded(binary, 128 * 1024**2, ELF=True)
     contract_raw = bounded(contract_path, 4 * 1024**2)
     receipt_raw = bounded(receipt_path, 4 * 1024**2)
@@ -105,7 +106,7 @@ def check(binary, contract_path, receipt_path, captures, output, *,
     require(isinstance(original, list) and len(original) == 38, 'Missing original complete-image catalog')
     for value in original: pin(value)
     native = pin(native_image_sha256);hint = pin(receipt.get('normal_hint_image_sha256'))
-    require(native == NATIVE_CU_IMAGE and original.count(native) == 1 and native != hint and hint not in original,
+    require(native == NATIVE_FALLBACK_IMAGE and original.count(native) == 1 and native != hint and hint not in original,
             'Native/hint identities are not distinct original and added images')
     require(contract.get('hint_symbol') == HINT_SYMBOL and
             contract.get('qualified_hint_function_sha256') == receipt.get('qualified_hint_function_sha256') == HINT_FUNCTION and
@@ -120,15 +121,25 @@ def check(binary, contract_path, receipt_path, captures, output, *,
     _, size, body = function_extent(images[hashes.index(hint)], HINT_SYMBOL)
     require(size == 1032 and digest(body) == HINT_FUNCTION, 'Actual bound hint function bytes differ')
     selected = {role: raw_images[hashes.index(value)] for role, value in [('native', native), ('hint', hint)]}
-    capture = loaded_images(captures, selected, mtp=mtp)
     result = dict(passed=True, normal_artifact_bytes_bound=True, binary_sha256=binary_sha256,
         contract_sha256=contract_sha256, build_receipt_sha256=receipt_sha256,
-        complete_embedded_images=39, capture=capture, mode='mtp' if mtp else 'ordinary-ar',
+        complete_embedded_images=39,
         original_build_retirement_checked_by_this_reader=False,
         actual_process_origin_checked_by_this_reader=False, hint_dispatch_exclusion_checked=False,
         GPU_launch_verified=False, numerical_GPU_qualified=False, performance_assessed=False,
         quality_assessed=False, normal_artifact_promoted=False, new_GPU_work=False, future_grant=False)
-    (output / 'byte-custody.json').write_text(json.dumps(result, indent=2) + '\n')
+    return result, selected
+
+
+def check(binary, contract_path, receipt_path, captures, output, *,
+          binary_sha256, contract_sha256, receipt_sha256, native_image_sha256, mtp):
+    require(type(mtp) is bool, 'Invalid MTP regime')
+    result, selected = artifact_images(binary, contract_path, receipt_path, output,
+        binary_sha256=binary_sha256, contract_sha256=contract_sha256,
+        receipt_sha256=receipt_sha256, native_image_sha256=native_image_sha256)
+    result.update(capture=loaded_images(captures, selected, mtp=mtp),
+                  mode='mtp' if mtp else 'ordinary-ar')
+    (Path(output) / 'byte-custody.json').write_text(json.dumps(result, indent=2) + '\n')
     return result
 
 

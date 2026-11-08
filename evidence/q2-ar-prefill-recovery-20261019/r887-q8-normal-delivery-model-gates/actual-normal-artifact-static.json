@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "normal_artifact_bytes_bound": true,
+  "binary_sha256": "bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6",
+  "contract_sha256": "d9cd657e010ef8202184b33d15155d72bb5154db98d64b1fc3d2d71a08a800b6",
+  "build_receipt_sha256": "6558e9006a9b00fcae4e59569c529ea9577c758fe4303e3354e7584ae7fdccac",
+  "complete_embedded_images": 39,
+  "original_build_retirement_checked_by_this_reader": false,
+  "actual_process_origin_checked_by_this_reader": false,
+  "hint_dispatch_exclusion_checked": false,
+  "GPU_launch_verified": false,
+  "numerical_GPU_qualified": false,
+  "performance_assessed": false,
+  "quality_assessed": false,
+  "normal_artifact_promoted": false,
+  "new_GPU_work": false,
+  "future_grant": false,
+  "native_fallback_image_sha256": "c01bc61e12889382d01573c2415f58657a8167df43316b580074cce74658844e",
+  "hint_image_sha256": "b6a92336ff5b537d3b466f81e13761ffa1ae273b330e613466ef4f4d48cb6e50",
+  "original_private_CU_image_refused": true,
+  "reader_sha256": "5a05097198a8bedbcbcf25ee3f1668babd3e7a5557231d8d32041220ec85629e",
+  "actual_saved_HSA_capture_checked": false
+}

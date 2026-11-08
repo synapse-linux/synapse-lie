@@ -51,8 +51,8 @@ Owner-waived leases=[]/ports=[]remain;no acquired-lock/port claim.
 - [x] Actual public HIP/C17 build and38 unsuppressed CTests.
 - [x] Three shared clients,all39 images,full function/descriptor/member replay.
 - [x] Full collection/hash and independent post-release verification.
-- [ ] Actual normal AR8K/TG4 eager/graph and host-route diagnostic.
-- [ ] Positive-draft MTP exclusion and actual loaded-image binding.
+- [x] R887 actual normal AR8K/TG4 eager/graph and host-route diagnostic.
+- [x] R887 positive-draft MTP exclusion and actual loaded-image binding.
 - [ ] Canonical normal-delivery PP2048/TG128 through256K before promotion.
 
 This is a build-level result. No GPU model forward,performance or quality test

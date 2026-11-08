@@ -64,7 +64,7 @@ def checked(data, output, **changes):
     pins = dict(data['pins'], **changes)
     # Override selected identities only inside this synthetic CPU fixture.
     # No original build or runtime evidence is supplied by this test.
-    with patch.object(subject, 'NATIVE_CU_IMAGE', data['pins']['native_image_sha256']), \
+    with patch.object(subject, 'NATIVE_FALLBACK_IMAGE', data['pins']['native_image_sha256']), \
          patch.object(subject, 'HINT_SYMBOL', data['contract']['hint_symbol']), \
          patch.object(subject, 'HINT_FUNCTION', subject.digest(data['body'])), \
          patch.object(subject, 'extract_codeobjects', return_value=data['images']), \

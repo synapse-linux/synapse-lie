@@ -1,3 +1,38 @@
+## 2026-11-08 — R887 actual normal AR/MTP strongly closed and externally retired
+
+Plan04bf6f4a:model/case/final-review/driver/collection0,221hashes verified.
+Strong`e8b18703f7b65fc8fdd3e7ff93b1856f2b8cdcd9e64918d9b44870d22561af55`;
+release`539737f5010459eaa31a983c8f9b584aa140799140bd051c9dcca5fb8afaf413`.
+External two scans confirm owned PID/start/groups absent,KFD empty,unchanged
+boot/model metadata and exact registry release links. AR192hint calls/MTP4
+positive drafts with hint absent;this diagnostic is not a throughput result.
+Owner-waived leases=[]/ports=[]remain. No job/waiter/reservation/future grant;
+new canonical benchmark needs its own fresh predecessor/live admission.
+
+## 2026-11-08 — R887 actual normal Q8 AR/MTP diagnostics frozen
+
+Plan`04bf6f4ae471bc564d1c08376ac83fa26e4032537bc7000fa39950b387e5e155`,
+label`lie-q8-normal-delivery-model-gates-20261108-r887`. Fresh read-only boot,
+registry,KFD-empty,model metadata,SDK/resource/thermal gates pass against exact
+R886 strong25907168/release72ea33bc.7662build hashes and actual normal39-image
+binary are rebound;the obsolete private CU image is explicitly refused.
+
+Exactly two original-Q2 C1 physical8K/TG4 diagnostic rocprof requests:normal
+AR then embedded MTP,same saved R886 captured client,chunk2048/cache0/Yarn2,
+context262273. Actual normal host-plan/trace/eager-graph/loaded-image guards,
+MTP positive drafts and exact hint exclusion;no numerical wrapper or private
+hint override.19owned lifecycle functions exact;main changes only the old
+private preflight environment override.64CPU scope/transport/failure controls
+and seven reader tests pass. Initial local image-assumption/cardinality
+failures remain preserved;no earlier R887 remote work occurred.
+
+CPU100C,900s/case,whole2400s,stop first failure;collection/hash,independent
+CPU review,strong owned closure,release and external two-scan verification.
+Standing owner-waived leases=[]/ports=[]remain. No build/install/tuning,
+model hash/conversion,foreign cleanup,promotion,performance/quality claim,
+reservation or future grant. Frozen plan is not admission;runtime repeats
+fresh checks before stage and actual admission.
+
 ## 2026-11-08 — R886 normal Q8 build strongly closed and independently retired
 
 Plan5a3a6692:build/review/driver/collection0,38/38CTest,three shared clients,

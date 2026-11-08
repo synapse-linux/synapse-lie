@@ -25,8 +25,8 @@ corrected replay0, CPU peak70C<98C; initial unit method peak51.5C.
 - [x] Typed38-test/one-HIP-unit actual build contract, three shared clients,
   original38 plus one hint image, exact full function and saved storage checks.
 - [x] Seven actual CPU cases and two immutable historical HSA capture replays.
-- [ ] Bind a successful new normal build to actual normal AR/MTP captures.
-- [ ] Real AR eager/graph launch attribution and MTP dispatch exclusion.
+- [x] R887 binds the actual R886 artifact to normal AR/MTP captures.
+- [x] R887 real AR eager/graph evidence and MTP dispatch exclusion.
 - [ ] Canonical unprofiled normal-delivery PP2048/TG128 through256K.
 
 Source: `tools/qualification/q8-weight-hint-normal-images.py` and its adjacent
@@ -36,3 +36,11 @@ Source: `tools/qualification/q8-weight-hint-normal-images.py` and its adjacent
 both replay sources and the preserved failed replay result. Actual code images
 and model traces remain in their original qualified evidence, not duplicated
 into Git. No normal artifact is promoted by this method.
+
+R887 corrects this reader's initial static normal-fallback assumption:the
+private CU module is not in the normal original38catalog. The normal preserved
+vector module is now bound exactly;static artifact and dynamic byte checks are
+separate functions. Actual unmocked artifact intake rejects the obsolete pin;
+seven CPU reader tests and actual normal AR/MTP captures pass. Historical R869
+capture replays above remain private ordinary-AR evidence,not normal MTP proof.
+[Actual correction and GPU evidence](Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R887.md).

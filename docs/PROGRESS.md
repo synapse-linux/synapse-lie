@@ -40889,3 +40889,16 @@ scans pass,strong25907168/release72ea33bc at00:38:06UTC. Owner-waived[]/[]remain
 Original R874 stays failed;normal AR/MTP real dispatch/loaded images and
 canonical PP2048/TG128 through256K remain open before promotion.
 [Actual build,client hashes and closed/open checklist](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-BUILD-R886.md).
+
+## 2026-11-08 — R887 actual normal AR/MTP delivery gates pass
+
+Saved R886 normal client,actual original-Q2 C1 8K/TG4 AR then embedded MTP:
+model/case/final-review/driver/collection0. AR192hint GPU calls,96host observations,
+eager and graph APIs,unchanged other-kernel census. MTP4drafted/2accepted,
+4output,2decode calls,exact hint absent. All39images and complete saved HSA
+bytes bind to actual normal vector/hint modules;obsolete private-CU pin is
+refused. Initial local image/count assumptions fail1 and stay preserved;
+exact19named lifecycle functions,64refusals and seven CPU reader cases pass.
+221hashes/two external retirement scans pass;stronge8b18703/release539737f5.
+No throughput/quality claim or promotion;canonical warmup+ABBA PP2048/TG128
+through256K remains open. [Actual cases and closed/open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R887.md).

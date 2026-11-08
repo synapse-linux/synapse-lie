@@ -58,36 +58,18 @@ A final third method adds the real128-entry bound, strict timestamp typing,
 per-layer host consistency and actual header compilation; it also passes.
 The intermediate successful sources remain separately digest-bound.
 
-## Remaining actual delivery gates
+## Actual delivery checklist after R886/R887
 
-- [x] Corrected R886 actual masked provider/client build and38 CTests; independent
-  numerical function/metadata/descriptor, archive and all39-image review.
-- [ ] Bind these readers to that actual collected artifact and its complete
-  loaded module identities. The reader itself deliberately does not attest
-  artifact/runtime custody or normal promotion.
-- [ ] Execute the real normal C1 8K/TG4 AR route diagnostic, checking both
-  eager and graph execution, unchanged prefill and exact reached hint shape.
-- [ ] Execute an actual MTP exclusion witness with positive drafts and the
-  exact bound hint absent from both host observations and the device trace.
-  The exclusion predicate alone does not audit the complete MTP trace or quality.
-- [ ] Run normal-delivery unprofiled canonical PP2048/TG128 guards and the
-  required context coverage before promotion, preserving MTP and quality scope.
+- [x] R886 actual public provider/client build and38 unsuppressed CTests;
+ independent39-image/function/descriptor/untouched-member review.
+- [x] R887 actual complete normal artifact and HSA storage binding. Correct
+ normal fallback vector module is distinct from the old private CU module.
+- [x] R887 real normal C1 8K/TG4 AR host/192GPU/eager+graph diagnostic.
+- [x] R887 actual MTP positive drafts and exact hint exclusion.
+- [ ] Normal-delivery canonical unprofiled PP2048/TG128 warmup+ABBA through256K
+ before promotion. No speedup is inferred from profiled diagnostic intervals.
 
-No new numerical hypothesis, default switch, normal GPU admission, remote
-build or future grant is introduced. The existing R870 positive ordinary-AR
-result remains valid in its own symmetric-client scope; it is not transferred
-to an unbuilt normal artifact. The larger PP/ordinary-AR goal remains open.
-
-At21:08:23 UTC the exact original Mini keeper/server/task2 remain live with
-MTP enabled and zero reasoning tokens. Both local observers are verified live
-at21:08:35 UTC; all34 R874 source and two package pins still match, with no
-normal build plan. `active-scope-preservation.json` retains this observation.
-
-Evidence: `evidence/q2-ar-prefill-recovery-20261019/r876-normal-model-route-gates/`.
-Final receipt: `method-qualification.json`, SHA256
-`7b690094d97eec40dde57209a8fd0c5a2920135a1bf4f3e453f68ab9bf099329`.
-The two original R869 raw traces stay in their existing retained scope; no raw
-interaction, model payload, executable, object or new trace is committed here.
+[Actual normal AR/MTP proof and preserved preparation failures](Q8-WEIGHT-HINT-NORMAL-MODEL-GATES-R887.md).
 
 ## R884 byte-custody method and R885 reference correction
 
