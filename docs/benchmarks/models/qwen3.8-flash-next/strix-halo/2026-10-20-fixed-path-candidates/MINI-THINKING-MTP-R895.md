@@ -167,6 +167,20 @@ record. Evidence:`active-periodic-task-audit-20261108T202542265092Z.json`and
 mailman task continues under the same plan/keeper/server,without a retry,
 new model request or modified prompt/budget/harness.
 
+At20:45:32UTC,a second unchanged observer finds25distinct agent roundtrips,
+26completed calls and72819reasoning tokens. Relative to20:25,it adds11turns,
+11completed requests and36606reasoning tokens. The token-repeat episode/job/
+reasoning-episode counts remain at one,with no stopped jobs. No exact periodic
+roundtrip recurrence is observed. Two missing-file text markers are now present;
+other checked terminal markers remain zero. Failed/cancelled/output-validation
+and empty-STOP counter increments remain zero. These counter scopes do not
+establish the absence of all response problems or semantic loops.
+
+Evidence:`active-periodic-task-audit-20261108T204532061134Z.json`,
+`mailman-late-observation.json`and`active-mailman-late-read-thermal/`;actual
+read0,CPU52.625C<98C. Exact source/plan/keeper/server bindings match the first
+observation. The task is still active;no native outcome is inferred or changed.
+
 ## Reasoning-frame source check while mailman runs
 
 The retained normal-build strong receipt authenticates both the pristine

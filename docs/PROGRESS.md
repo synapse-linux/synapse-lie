@@ -1,3 +1,16 @@
+## 2026-11-08 — Mailman advances to25distinct turns; token-repeat count stable
+
+The second unchanged original task10observer at20:45:32UTC finds25distinct
+roundtrips/26completed requests/72819reasoning tokens. Relative to20:25,it adds
+11turns,11requests and36606reasoning tokens. One token-repeat reasoning episode
+in one job remains,zero stopped jobs. No exact periodic roundtrip is observed.
+Two missing-file markers are present;other checked terminal markers and failed/
+cancelled/output-validation/empty-STOP increments remain zero. This is partial
+progress,not a native verdict,all-response proof or semantic-loop exclusion.
+Exact plan/keeper/server/source/hash bindings pass;read0,CPU52.625C<98C.
+Evidence:mailman-late-observation.json,the dated204532061134Z observer and
+active-mailman-late-read-thermal/. No task/model request or runtime change.
+
 ## 2026-11-08 — Full dependency recipes and matched local object proof
 
 Versioned original-F32 loader/client recipes replace -MMD with -MD in both
