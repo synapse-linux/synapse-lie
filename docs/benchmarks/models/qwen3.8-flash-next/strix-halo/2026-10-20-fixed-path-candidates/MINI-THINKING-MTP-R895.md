@@ -1,0 +1,90 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Original Mini thinking comparison R895
+
+Status,2026-11-08:prepared and locally waiting for the complete original
+thinking-OFF campaign R891+R893. **No thinking-ON GPU task is admitted yet.**
+The owner explicitly requested the same tests with thinking enabled to see
+whether results improve. The previous native failures remain in the comparison.
+
+## Comparison held fixed
+
+Run identity:`halo-q2-mini-thinking-mtp-20261108-r895`.
+Same saved R886 server SHA256
+`b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04`,
+original Qwen Q2 model and embedded MTP,original Mini/Core-19/Harbor0.20.0/
+Terminus2 sources,prompts,sampling,history,verifiers,timeouts and one attempt
+per task. No new server build,harness patch or model conversion.
+
+| Setting | OFF reference | Requested ON run |
+|---|---|---|
+| Server thinking | `--thinking off` | `--thinking on` |
+| MTP | `--mtp`,embedded | unchanged |
+| Context/scaling | 262144/Yarn2 | unchanged |
+| Prefill chunk/capacity | 2048/2048 | unchanged |
+| Concurrency | C1 | unchanged |
+| KV | RAM auto,live session on,ds4 policy | unchanged |
+| Scored output cap | 16384 | unchanged |
+| Native agent timeout | 10800s | unchanged |
+| Original interleaved-thinking history option | false | unchanged |
+| Core-19 tasks | distinct1+18 over two process scopes | all19 in one fresh process |
+
+The unscored admission and three prefix-reuse probes enable thinking and raise
+their output cap128to512 so the reasoning channel and final answer have room.
+That probe-only adjustment is not a scored-task budget change. Admission
+requires nonempty reasoning and answer channels,positive actual reasoning
+counter deltas,positive MTP drafts and actual prefix-cache reuse. Exercised
+original tasks must record positive reasoning;an ON label alone does not pass.
+The default reasoning budget remains unset/0,not an additional per-task limit.
+
+## Execution and qualification
+
+The one-shot local controller waits for the shared strict1+18 retirement
+reader. It requires all original OFF native receipts,collection hashes,
+classification of each executor outcome,owned process/container retirement,
+strong/release/external checks and the completed original collection driver.
+It preserves the failed R891 operational review and native timeout rather than
+declaring all original reviews successful. A missing/dead OFF controller or
+failed lifecycle is not inferred to be successful completion.
+
+Only then may it freeze a new plan against the real latest predecessor,perform
+fresh boot/registry/KFD/model-metadata/resource/thermal/endpoint checks and stage
+the saved binary. The same bounded keeper owns eventual shutdown,collection,
+review,strong closure,release and external verification. Owner-waived FD/port
+lists stay empty;no lock acquisition or generalized future grant is claimed.
+
+Actual local controls pass:10scope refusals,six task-loop cases and10review
+refusals. Native reward0 and timeout cases continue as original results;
+unclassified executor failures,missing thinking and cancellation refuse or
+stop at the tested boundary. These use synthetic CPU fixtures,not inference.
+All20unchanged runner function ASTs match the existing keeper;only the static
+scope validator differs. The same actual server/model/harness and all scored
+geometry except thinking are independently compared. CPU peaks77.125C<98C.
+
+An actual premature freezer invocation returns75 before SSH and creates no
+frozen plan. The local wait controller is live with a specific PID/start and
+has not initiated GPU work. The draft SHA256
+`4150c592d7512836007e6506d2ff1fd427dd4dffffe7d64c378c83a18f2d4326`
+is **not** a frozen/admitted-plan identity. A final plan hash will only exist
+after actual OFF retirement and fresh live checks.
+
+Evidence:`evidence/halo-q2-mini-thinking-mtp-20261108-r895/`,including
+`preparation.json`,`host-controls.json`,`comparison-preparation-binding.json`,
+actual preparation/control/early-freeze thermal records,`local-wait-start.json`
+and the one-shot controller source. The exact shared retirement reader and
+executor policy are hash-pinned rather than copied or weakened.
+
+## What determines whether thinking helps
+
+- Compare the same19original tasks by native reward and exception category.
+- Compare exact cross-turn repetition and parser/recovery-warning counts.
+- Report native task wall separately from original CLI wall and phase PP/TG.
+- Report actual answer/reasoning/MTP counts;drafts are not output tokens.
+- Preserve slower results,all failures,and the OFF reference's two scopes.
+
+One attempt per setting is a descriptive original-suite comparison,not proof
+of a universal quality or throughput gain. No thinking benefit is measured yet.
+Full collection/review/retirement and the actual ON results remain open.
+
+The requested thinking comparison takes priority over the prepared SSM
+prefill experiment. Its build kit remains retained but is not automatically
+admitted;its future plan must use the later actual thinking-run predecessor.

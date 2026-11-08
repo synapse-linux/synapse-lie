@@ -1,3 +1,20 @@
+## 2026-11-08 — Owner-requested thinking-ON Mini prepared after OFF suite
+
+Same R886 server/model/MTP and all19 original Mini tasks/parameters;only scored
+thinking mode changes OFFtoON. Unscored admission probes also enable thinking
+and use output512rather than128;scored output16384 and native10800stimeout
+stay exact. Actual reasoning/MTP/cache reuse must pass admission;exercised
+original tasks must have reasoning counters,not only an ON label.
+
+10scope/six loop/10review CPU controls pass;20keeper AST functions remain
+unchanged outside validate. Same binary/model/harness/geometry binding passes,
+peak77.125C. Actual freezer returns75 before SSH while OFF is incomplete.
+The live one-shot local controller waits for strict verified1+18collection
+before fresh predecessor/live admission;no ON stage/GPU or measured benefit.
+Native failures stay preserved. This requested comparison takes priority over
+SSM;its later build plan must refresh against the eventual thinking release.
+[Scope,controls and comparison endpoints](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md).
+
 ## 2026-11-08 — Finished regex trace confirms cross-turn repetition
 
 The unchanged count auditor on the exact finished native regex trajectory

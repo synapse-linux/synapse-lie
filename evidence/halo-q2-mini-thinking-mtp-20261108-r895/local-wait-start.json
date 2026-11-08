@@ -1,0 +1,10 @@
+{
+  "pid": 1274862,
+  "start_ticks": 34860133,
+  "prior_label": "halo-q2-mini-nothink-mtp-20261108-r893",
+  "prior_plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+  "state": "WAITING_FOR_COMPLETE_OFF_COLLECTION",
+  "GPU_admitted": false,
+  "remote_stage": false,
+  "future_grant": false
+}
