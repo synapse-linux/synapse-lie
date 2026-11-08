@@ -91,11 +91,12 @@ def prepared_on(directory, reference):
             assert scan['kfd'] == scan.get('owned_pids', []) == []
             assert set(scan['groups']) == groups and all(v == [] for v in scan['groups'].values())
     tail = external['registry_tail']
+    remote_root = Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run')/LABEL
     assert tail['event'] == 'window_release' and tail['label'] == LABEL and tail['future_grant'] is False
     assert tail['receipt_sha256'] == verified['release_sha256']
     assert tail['strong_closure_sha256'] == verified['strong_sha256']
     assert tail['boot_id'] == plan['boot_id'] and tail['owner'] == 'synapse-lie-root'
-    assert tail['receipt'] == str(Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run')/LABEL/'release.json')
+    assert tail['receipt'] == str(remote_root/'release.json')
     expected = (set(strong['artifact_hashes'])-{'synapse-lie-server'}) | {
         'strong-closure.json', 'release.json', 'external-check.json', 'external-check-exit.json', 'external-check.stderr'}
     assert {str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()} == expected
@@ -108,6 +109,13 @@ def prepared_on(directory, reference):
         if name != 'synapse-lie-server':
             assert file.resolve().is_relative_to(root.resolve())
         assert sha(file) == pin, name
+    assert plan['staged_sha256']['synapse-lie-server'] == plan['server_sha256']
+    for name, pin in plan['staged_sha256'].items():
+        assert strong['artifact_hashes'][name] == pin, name
+    for name, pin in plan['benchmark_source_manifest']['files'].items():
+        path = Path(name)
+        assert not path.is_absolute() and '..' not in path.parts
+        assert sha(root/'q2/benchmark'/path) == pin, name
     proof = read(root/'q2/admission-proof.json')
     assert proof['passed'] is proof['actual_MTP_drafts'] is proof['thinking_enabled'] is proof['actual_reasoning_tokens'] is True
     before_probe, after_probe, reuse_probe = [read(root/'q2'/name) for name in
@@ -122,7 +130,7 @@ def prepared_on(directory, reference):
     phase_reader = original.load('thinking_original_phase_reader', directory/'make-summary.py')
     session = read(root/'q2/session.json')
     assert session['actual_exit_code'] == 0 and len(session['task_results']) == 19
-    assert session['server_argv'] == [str(root/'synapse-lie-server'), *plan['server_arguments']]
+    assert session['server_argv'] == [str(remote_root/'synapse-lie-server'), *plan['server_arguments']]
     rows = []
     for index, (entry, job) in enumerate(zip(summary['tasks'], plan['evaluation']['jobs'])):
         assert entry['task'] == job['task']

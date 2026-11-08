@@ -103,10 +103,15 @@ reasoning/MTP and descriptive core-rate columns. Slower rows and failed phase
 calls remain visible. Cross-turn repetition analysis remains a separate audit
 of the exact saved native trajectories,not a conclusion from this pair table.
 
-Three shared-report and four new comparison CPU methods pass,including19
-row/setup refusals,privacy controls and incomplete-collection publication
-refusals. The ON fixture is a synthetic view of historical records,not thinking
-inference. One initial AST-coordinate checker failure is preserved;the corrected
+Three unchanged shared-report methods retain their qualification. The current
+comparison suite passes five CPU methods,including19row/setup refusals,privacy
+and incomplete-publication controls,plus a complete synthetic19-task collected
+layout. This catches and repairs a reporter-only local/remote argv-path mixup.
+Three further controls rehash their synthetic strong/release chains before
+refusing a local argv substituted into a remote session,changed Mini source or
+changed saved binary. They exercise semantic custody,not just stale file hashes.
+Neither the historical-row ON fixture nor the complete-layout fixture is real
+thinking inference. One initial AST-coordinate checker failure is preserved;the corrected
 binding uses exact statement matching and exits0. No server/harness/controller
 input is edited by this reporting work. Actual CLI returns75 and creates
 neither final report while collections are incomplete;no ON result is claimed.
@@ -122,6 +127,9 @@ under R895;both are currently absent. Evidence:
 `comparison-report-preparation.json`,the four actual report/control thermal
 records and retained initial checker source/log/status. These are publication
 method checks,not a finished comparison or a new GPU/model request.
+The later `collected-layout-qualification.json` and two actual layout-control
+thermal records bind the corrected reader. Running controller inputs stay exact;
+actual ON collection and final table remain pending.
 
 The requested thinking comparison takes priority over the prepared SSM
 prefill experiment. Its build kit remains retained but is not automatically

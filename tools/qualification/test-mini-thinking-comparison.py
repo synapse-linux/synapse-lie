@@ -96,6 +96,38 @@ class Comparison(unittest.TestCase):
                     comparison.publish(directory,directory)
             self.assertEqual(list(directory.iterdir()),[])
 
+    def test_retired_collection_distinguishes_remote_argv_from_local_artifacts(self):
+        import mini_thinking_collection_fixture as collection
+        with tempfile.TemporaryDirectory(prefix='thinking-retired-collection-') as temp:
+            directory,root,reference = collection.make(temp)
+            with patch.object(comparison,'R',Path(temp)):
+                rows,binding = comparison.prepared_on(directory,reference)
+                self.assertEqual(len(rows),19)
+                self.assertEqual(sum(r['reasoning_tokens']for r in rows),38)
+                self.assertEqual(binding['plan_sha256'],comparison.sha(directory/'window-plan.json'))
+                session_path = root/'q2/session.json'
+                before = session_path.read_bytes()
+                session = comparison.read(session_path)
+                session['server_argv'][0] = str(root/'synapse-lie-server')
+                collection.write(session_path,session)
+                collection.reseal_synthetic(directory,root)
+                with self.assertRaises(AssertionError):comparison.prepared_on(directory,reference)
+                session_path.write_bytes(before)
+                collection.reseal_synthetic(directory,root)
+                benchmark = root/'q2/benchmark/terminal_bench.py'
+                before = benchmark.read_bytes();benchmark.write_text('# altered source\n')
+                collection.reseal_synthetic(directory,root)
+                with self.assertRaises(AssertionError):comparison.prepared_on(directory,reference)
+                benchmark.write_bytes(before)
+                collection.reseal_synthetic(directory,root)
+                binary = Path(temp)/'synthetic-server'
+                before = binary.read_bytes();binary.write_bytes(b'changed CPU fixture\n')
+                collection.reseal_synthetic(directory,root)
+                with self.assertRaises(AssertionError):comparison.prepared_on(directory,reference)
+                binary.write_bytes(before)
+                collection.reseal_synthetic(directory,root)
+                self.assertEqual(len(comparison.prepared_on(directory,reference)[0]),19)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

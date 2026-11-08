@@ -1,3 +1,16 @@
+## 2026-11-08 — Complete collected-layout fixture fixes reporter path custody
+
+The full synthetic19-task collection exercises the ON reader's positive path
+and catches a local-evidence/remote-runtime argv mixup before actual ON results.
+The reader now uses the retained remote receipt namespace and checks frozen
+stage pins and original Mini source pins in addition to collected file hashes.
+Five CPU methods pass. Three semantic mutations have their synthetic strong/
+release chains rehashed first,then refuse local runtime argv,changed benchmark
+source or changed binary. These are CPU custody fixtures,not19new model tasks.
+Latest source hashes and actual0exits/peaks<98C are bound;both running controller
+input sets stay unchanged. No actual ON result or final comparison exists yet.
+[Current reader qualification and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md).
+
 ## 2026-11-08 — Thinking comparison publisher prepared without inventing results
 
 Read-only native OFF preparation/shared row normalization preserve the previous
