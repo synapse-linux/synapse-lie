@@ -1,9 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original no-thinking and embedded-MTP Mini R891
 
-Status: active. No task verdict or complete quality result is available in this
-publication. The partial observation below is not the final task duration or
-a canonical throughput benchmark.
+Status: retired after **1/19 original tasks**, not a complete Mini result.
+The original first task `break-filter-js-from-html` has reward0 and
+`AgentTimeoutError` after10,872.239108s. Its CLI exits0, while the LIE
+qualification session/reviewer exit1. All308collected artifact hashes and
+independent external retirement pass. The original failed reviews remain failed.
+
+The suite stopped because our orchestration treated every failed phase call as
+an executor fault. Actual saved C1 evidence has one decode cancellation at the
+native agent timeout, a READY/quiescent backend, matching returned dispatches
+and no prefill/output-validation failure. The retained C17 inference contract
+counts a cancelled row as a failed phase call; genuine non-cancellation faults
+poison the owner. The shared qualification classifier accepts only that strict
+matched timeout case; counters, timeout and reward remain unchanged. Seven
+actual C17 normal/sanitized fixture cases and asymmetric fault/refusal controls
+pass. These are CPU contract checks, not a new model/quality result.
+
+Strong `ce7b6f38f21e22982ef9db363e1c0dae97cd45e014b13ea6bd286507978cd8bd`;
+release `83a1f35f0887b04b8c863c55b99541a4ad8f9532536653fe2ca01156a8585b14`.
+A new R893 scope prepares only the18unattempted tasks, in original order, with
+a fresh process and unchanged saved R886 server, original Mini/Harbor and
+settings. Task1 will not be retried. R893 alone is not a full19-task score.
+
+Evidence: `evidence/halo-q2-mini-nothink-mtp-20261108-r891/`
+`task-summary.json`, `collection-verification.json` and
+`native-timeout-qualification.json`. No Harbor or numerical patch was applied.
+
+The following live observations are historical snapshots, not the final task
+duration or a canonical throughput benchmark.
 
 Latest bounded observation:2026-11-08T04:57:47UTC. The first task remains
 active. Its saved main trajectory has481 agent steps; the preceding capacity
@@ -12,6 +37,22 @@ context reaches262,144tokens, core failures rise and the original client enters
 repeated context recovery. Native log markers show full-summary failures and
 short-summary successes, without a new saved main-agent step. Earlier snapshots
 below remain dated evidence;none is a task verdict or primary-loop diagnosis.
+
+## Remaining18 continuation R893, admitted
+
+Run `halo-q2-mini-nothink-mtp-20261108-r893` is admitted at
+`2026-11-08T06:02:20.745550+00:00` after fresh boot/registry/KFD/model/resource/thermal
+and original-source gates. Keeper PID/start
+`1927567/151891043` owns bounded closure;
+two GPU-masked saved-server preflights exit0. Plan SHA256
+`201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741`. This is a fresh process for only the18previously
+unattempted tasks, starting with `fix-ocaml-gc`. R891's first-task timeout and
+failed reviews remain preserved. Server/settings/harness are unchanged;
+`--thinking off --mtp`, context262144, chunk2048, automatic RAM KV/live cache.
+Standing owner-waived FD/port policy is explicit; no acquired-lock claim.
+Local lifecycle PID1152199/start34146759 automatically observes, collects,
+checks hashes and publishes original results after external retirement. No
+complete Mini result or future GPU window is inferred from admission.
 
 ## Frozen execution
 
@@ -31,8 +72,8 @@ below remain dated evidence;none is a task verdict or primary-loop diagnosis.
 - Original owned task/container/process closure, independent review,
   strong/release/external checks and local collection remain automatic.
 
-Keeper1705220/start150669674 and server1705225/start150669693 are verified live
-in both observations below. R890's earlier receipt-reader failure occurred
+Keeper1705220/start150669674 and server1705225/start150669693 were live
+in the historical observations below; both are now absent. R890's earlier receipt-reader failure occurred
 locally before SSH/stage; it never started a task or model request.
 
 ## Live first-task repetition, 2026-11-08T03:21:50UTC

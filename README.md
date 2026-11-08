@@ -1,3 +1,8 @@
+[Requested no-thinking/MTP Mini R891](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
+retired1/19 after the native first-task timeout; original failures retained,
+308hashes/external retirement pass. R893 is admitted for only the18unattempted original
+tasks, same saved server/settings/harness; task1 is not retried.
+
 [Compatible Q8 model build R821](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-COMPATIBLE-MODEL-BUILD-R821.md):
 13actual CTests,six clients,all61original executor symbols and all40numerical
 images pass independent review. The earlier R819 legacy-batch link failure

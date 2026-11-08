@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "source": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-native-timeout.py",
+    "bytes": 5824,
+    "sha256": "c3eba411e4de3ebbbf02477b3bd78c150c33c41c7d2f5797c389d548050f9873"
+  },
+  "policy": {
+    "path": "tools/qualification/mini_executor_outcomes.py",
+    "bytes": 5434,
+    "sha256": "9b829ad3bfc27bf63f593b5909d4daf67c29af7e1a20f20f6413842f9a95eb2a"
+  },
+  "policy_controls": {
+    "path": "tools/qualification/test-mini-executor-outcomes.py",
+    "bytes": 5092,
+    "sha256": "75166d3dcb44d1b5fcee3c5fa3aeea0104320894c3508b4d99479235ffb4ce02"
+  },
+  "actual_saved_before": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/halo-q2-mini-nothink-mtp-20261108-r891/q2/break-filter-js-from-html-before.json",
+    "bytes": 11757,
+    "sha256": "7ebcddde2b54a6dc37ee4458eff7a750d9ec49c85d987572d788d6f0f9d82276"
+  },
+  "actual_saved_after": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/halo-q2-mini-nothink-mtp-20261108-r891/q2/break-filter-js-from-html-after.json",
+    "bytes": 11985,
+    "sha256": "2cee649cefe4e482131093c4c0b91d8dabf3c93963cd2e1e151c0c1aae7a7750"
+  },
+  "original_collection": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/collection-verification.json",
+    "bytes": 799,
+    "sha256": "d66008d621da865da1a75702e4209a344338bf1ddc37f9f8c40dcec41b261262"
+  },
+  "original_failed_receipts": [
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/task-summary.json",
+      "bytes": 29452,
+      "sha256": "d09e6cdbb75af8ceb9f305ea288f9d0083918193d81653fd129e9733bd6b3b56"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/halo-q2-mini-nothink-mtp-20261108-r891/strong-closure.json",
+      "bytes": 41901,
+      "sha256": "ce7b6f38f21e22982ef9db363e1c0dae97cd45e014b13ea6bd286507978cd8bd"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/halo-q2-mini-nothink-mtp-20261108-r891/release.json",
+      "bytes": 376,
+      "sha256": "83a1f35f0887b04b8c863c55b99541a4ad8f9532536653fe2ca01156a8585b14"
+    }
+  ],
+  "original_failed_receipts_unchanged": true,
+  "posthoc_decision": {
+    "allowed_to_continue": true,
+    "classification": "one_decode_cancellation_at_native_agent_timeout",
+    "original_failed_calls": {
+      "prefill": 0,
+      "decode": 1
+    },
+    "original_cancelled_jobs": 1,
+    "original_cancel_during_decode": 1,
+    "original_cancel_during_prefill": 0,
+    "native_passed": false,
+    "native_exception_type": "AgentTimeoutError",
+    "quality_verdict_changed": false,
+    "counters_rewritten": false,
+    "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+  },
+  "qualified_source_pins": [
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/inference.c",
+      "bytes": 5261,
+      "sha256": "3820dabd2065e2d3835b0ca6daf7ff381e8ba68dbb2df5e4d575bb02ffa26faf"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/sequence_policy.c",
+      "bytes": 10631,
+      "sha256": "773c8c0ffca8401c3a57a3aa60d12296571a7dc2037d8e97f86ad211646b7119"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/throughput.c",
+      "bytes": 1740,
+      "sha256": "0348286d1f5d35cb4c10a407deb6f5d34f67439a403792a2989c456a46a35f8f"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/core_decode_dispatch.c",
+      "bytes": 6457,
+      "sha256": "55a776ed951e9aae7f57141052fbb979c45c077914217421d2c01c5d3b611eb3"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/core_decode.c",
+      "bytes": 4169,
+      "sha256": "0b1e845124815abc1a4d231d820784d9a592eed2a16b872e5384e88d533aeea2"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/core_decode_validate.c",
+      "bytes": 4838,
+      "sha256": "ce31081e7896900e20382eeeab9a9ab4ad95df798f74e332ef6c75f58c2d0977"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/core_decode_publish.c",
+      "bytes": 7363,
+      "sha256": "0f9858948f1e7a00527d46ac0f39370af94bd68715a5d35214ba106941d5c091"
+    },
+    {
+      "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/core_retire.c",
+      "bytes": 10508,
+      "sha256": "e82e07253357f23576551bfe257cf1dba50d1a4724a3814a85d90f88a9de1fbc"
+    }
+  ],
+  "qualified_source_receipt": {
+    "path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/build-receipt.json",
+    "bytes": 745681,
+    "sha256": "6558e9006a9b00fcae4e59569c529ea9577c758fe4303e3354e7584ae7fdccac"
+  },
+  "retained_initial_source_check_failure": {
+    "source": {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-native-timeout-initial.py",
+      "bytes": 5315,
+      "sha256": "54ec87252214c3e9bb962f6883afb2d9f75e2dc48ebc4c568e5c6e94882aac65"
+    },
+    "thermal": {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/native-timeout-C17-thermal/result.json",
+      "bytes": 438,
+      "sha256": "f17378a892917d530435ae7959860ea0c08b188cf17e9c9256cddfd35ada4574"
+    },
+    "reason": "Current core_retire.c differs from R886; use the exact retained R886 source/include snapshot, keeping all original source-hash checks"
+  },
+  "C17_fixture": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/inference-cancellation-contract.c",
+    "bytes": 3275,
+    "sha256": "a91e852879658bb518119276e932d196ee0fb8c2fd839400fda4d585fdee626f"
+  },
+  "C17_cases": 7,
+  "C17_normal_and_ASan_UBSan_match": true,
+  "actual_CTest": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "Harbor_modified": false,
+  "original_task_retried": false,
+  "original_quality_outcome_changed": false,
+  "original_operational_review_rewritten": false,
+  "new_GPU_scope_admitted": false,
+  "future_grant": false
+}

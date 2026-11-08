@@ -16,10 +16,11 @@ actual model-delivery result; no minimum gain threshold is introduced.
 | Normal Q8 build,R886 | Actual38/38CTest,three clients,39images and7662hashes | Build qualified. Failed R874 remains failed;build success alone is not a model speedup. |
 | Normal AR/MTP routes,R887 | Actual192AR hint calls,positive MTP drafts with0hint calls,complete loaded-image proof | Runtime gate complete. No throughput claim from these diagnostic profiles. |
 | Normal delivery,R888 | All768frontiers,512measured/256warmup,109hashes and external retirement pass | AR positive at all128contexts in both orders,+0.187530%..+0.412705%. Retain it. PP2K-0.225565%in both pairs;PP cause/broad promotion remain open. Full table/CSV published. |
-| SSM weight-stream,R878–R892 | Source/capsule/reviewer and14CPU kit unit cases;48transport/56Mini-retirement/4canonical refusals,actual R888 replay | Receipt-reader/R891 exact-plan refresh complete. Actual freezer returns75 before SSH while R891 is active. Actual HIP/GPU/timing remain open;no automatic build admission. |
+| SSM weight-stream,R878–R892 | Source/capsule/reviewer and14CPU kit unit cases;48transport/56Mini-retirement/4canonical refusals,actual R888 replay | Receipt-reader/R891 exact-plan refresh complete. R891 retired incomplete1/19; the complete-Mini prerequisite remains open. Actual HIP/GPU/timing remain open;no automatic build admission. |
 | Original Mini,R871 | All19tasks,13PASS/five verifier failures/one timeout,797hashes | Closed and retained. The five no-exception failures are native verifier assertions;their primary engine/model cause is not established. |
 | Initial local Mini attempt,R890 | Receipt reader fails1 before SSH/freeze/stage;no model/task started | Preserved,not retried under the same identity. Canonical-walk reader is corrected and actual109-artifact replay passes. |
-| Requested original Mini,R891 | First task active. Action repetition starts around12K;later reported frontier reaches256K and failed jobs rise.04:57UTC main trajectory481steps,554completed/218failed jobs | Native markers show73full-summary failures/72short-summary successes,without resumed saved main-agent work. Core requests include original internal recovery calls. Same frozen R886 server/settings/harness;individual failure causes,physical KV correctness,request budgets and task verdict remain open. |
+| Requested original Mini,R891 | Retired1/19: first task native AgentTimeoutError/reward0;308hashes and external retirement pass | Original orchestration/review remain failed. Strict C1 cancellation classification qualified separately; fresh R893 prepares only18unattempted tasks, unchanged server/harness/settings and no task1 retry. |
+| Original Mini continuation,R893 | Admitted06:02:20UTC, two masked preflights0, same saved server/flags; only18unattempted tasks | Fresh process; first task `fix-ocaml-gc`. Original task1 not retried. Collection/review/retirement automatic; no complete quality verdict yet. |
 | R891 actual-input sampling audit | 24 real Chat/Responses/core-copy cases,normal+ASan/UBSan;6 official CPU-policy cases;4 comparator refusals | Reconfirms the known R792 conditional defaults difference on R886 inputs,not a new loop diagnosis. Original client None temperature is conditionally omitted;final wire/effective controls remain unobserved. No production/default/harness/device change. |
 
 R843's separate machine-readable decision already closes the admission choice:
@@ -33,9 +34,9 @@ running R888 scope. No previously completed test is queued again by this index.
 The checked source/decision/table hashes and independent HC timing arithmetic
 are in
 `evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/existing-experiment-gates-audit.json`.
-R888 is retired and R891 is now the sole active requested Mini. R892 refreshes
-the SSM receipt/identity gates;actual complete R891 retirement and a fresh
-live-checked freeze remain required. Larger
+R888 and R891 are retired. R891 completed1/19; R893 prepares the remaining18.
+R892 refreshes the SSM receipt/identity gates, but complete original Mini
+coverage and a fresh predecessor refresh/live-checked freeze remain required. Larger
 prefill/ordinary-AR targets and quality checks remain open;this status audit
 introduces no kernel,model request,precision change or GPU ownership.
 

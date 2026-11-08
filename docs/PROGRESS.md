@@ -1,3 +1,17 @@
+## 2026-11-08 — Native Mini timeout retained; remaining18 continuation admitted
+
+R891 retires after1/19: original first-task reward0/AgentTimeoutError at
+10,872.239108s. Original qualification/review exit1 remain retained;308hashes
+and independent external retirement pass. Our runner's broad failed-call check
+stopped the suite on one expected native-timeout cancellation. Shared strict C1
+classification requires READY/quiescent ownership, matching returns/counters
+and one native timeout cancellation; genuine faults still refuse. Seven actual
+C17 normal+ASan/UBSan cases and asymmetric CPU controls pass, with no Harbor,
+model, numerical or production-metrics change. R893 admits06:02:20UTC under keeper1927567/start151891043 for only18unattempted
+tasks, same saved R886 server/`--thinking off --mtp`, cache/settings and original
+harness. No retry of task1 or single continuous19-task claim.
+[Original result and continuation](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — R891 reaches capacity; original summary recovery repeats
 
 At04:46UTC,448identical action lists and no failed core job precede capacity.

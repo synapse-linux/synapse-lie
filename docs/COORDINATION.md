@@ -19335,3 +19335,26 @@ da1e6546,pinnedclientc6b72b8c. Original Mini scope stays active:at21:37:21UTC
 observers live21:37:50UTC;R87434source/two package pins unchanged,no build plan,
 admission,device waiter/reservation or future grant. Final scope retirement
 and fresh target gates remain mandatory for the one prepared later build.
+
+
+## 2026-11-08 — R891 failed task preserved; R893 remaining18 prepared
+
+R891 is retired and externally verified:308collected hashes, two empty owned
+PID/group/KFD scans and no owned containers. Original workload/review remain
+failed after1/19 (native AgentTimeoutError/reward0). Strong
+`ce7b6f38f21e22982ef9db363e1c0dae97cd45e014b13ea6bd286507978cd8bd`, release
+`83a1f35f0887b04b8c863c55b99541a4ad8f9532536653fe2ca01156a8585b14`.
+R893 is a fresh continuation of only the18unattempted original tasks, not a
+retry of task1 or a claim R891 completed. Saved R886 server/settings/Harbor
+unchanged. A strictly contract-tested cancellation classifier changes only our
+orchestration: preserve native timeout/counters/reward and refuse other faults.
+Standing owner-waived FDs/ports stay explicit; fresh boot/registry/KFD/model/
+resource/thermal/original-source checks are mandatory before stage/admission.
+No GPU ownership or future grant is inferred from this preparation record.
+
+R893 actual admission `2026-11-08T06:02:20.745550+00:00`,keeper1927567/start151891043,
+plan `201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741`. Both saved-server masked preflights exit0;
+server1927572/start151891063 is live. Local controller1152199/start34146759
+retains automatic observation/collection; remote keeper retains bounded owned
+closure/release/external verification. Only remaining18 original tasks are
+admitted; no retry of original task1, no complete-result or future-grant claim.
