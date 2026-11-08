@@ -10,11 +10,15 @@ The source-derived predictor-inclusive budget adds139.614258MiB resident stack
 requests and preserves the half-capacity maximum;total device peak is unmeasured.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
-at12:08UTC, R893 has16/18 completed:9PASS,five reward0/no-exception results
-and two exceptions. Four of those reward0s are verifier bootstrap HTTP503
+at14:09UTC, R893 has17/18 completed:9PASS,five reward0/no-exception results
+and three exceptions;the last task,mteb-retrieve,is active. Four reward0s are verifier bootstrap HTTP503
 failures before pytest;their solution quality was not assessed. ELF ran two
 tests,one passed and one failed. Native rewards stay unchanged. Combined
-distinct coverage is17/19:9PASS,five reward0s/three exceptions,two unresolved.
+distinct coverage is18/19:9PASS,five reward0s/four exceptions,one unresolved.
+Overfull-hbox ends after7877.58098s with HTTP400 invalid_messages and512agent
+steps,as regex-log did earlier. The1024-message source limit is a concrete
+capacity concern;the rejected wire array and primary recurrence cause remain
+unobserved. No harness or active server change is applied.
 The thinking comparison distinguishes these infrastructure-confounded rows
 from evaluated outcomes;it cannot credit a later download recovery to thinking.
 Mailman's terminal

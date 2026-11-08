@@ -36,6 +36,14 @@ counter deltas,positive MTP drafts and actual prefix-cache reuse. Exercised
 original tasks must record positive reasoning;an ON label alone does not pass.
 The default reasoning budget remains unset/0,not an additional per-task limit.
 
+At14:09UTC OFF distinct coverage is18/19,with the final MTEB task active.
+Overfull-hbox and regex-log each end after512agent steps with HTTP400
+invalid_messages. The shared1024-message parser/storage bound is retained in
+the same saved server for both modes;the actual rejected arrays are not
+observed. This comparison can measure end-to-end outcomes under that bound,
+but cannot qualify the bound or isolate a primary recurrence/precision cause.
+No parser,harness or frozen controller is changed between the two modes.
+
 ## Verifier infrastructure is separate from mode comparison
 
 Four actual OFF reward0/no-exception results failed before pytest because the

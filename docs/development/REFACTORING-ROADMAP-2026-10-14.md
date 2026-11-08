@@ -11,6 +11,15 @@
   thinking-ON/MTP campaign. Publish original paired outcomes and times with
   infrastructure-confounded/unknown rows explicit. No ON GPU task or measured
   thinking benefit is claimed by the completed report-method checks.
+- [x] Retain completed overfull-hbox native HTTP400 invalid_messages failure,
+  7877.58098s/512agent steps,with exact receipt/trajectory/phase hashes and no
+  failed core dispatch. R89317/18complete,combined18/19;last MTEB task active.
+- [ ] Investigate the shared1024-message capacity across parser/history/core/
+  model/replay and the two512-step invalid_messages outcomes. Actual rejected
+  wire arrays/primary recurrence cause are unobserved. Any correction must
+  preserve bounded storage,tool ordering,validation and ownership;do not
+  enlarge fixed/stack arrays blindly or patch the original harness. Keep the
+  running OFF/ON comparison's saved server unchanged.
 
 [Original verifier evidence and remaining comparison](../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#verifier-infrastructure-is-separate-from-mode-comparison).
 

@@ -1,3 +1,30 @@
+## 2026-11-08 — Second native invalid-messages failure; last OFF task active
+
+Original overfull-hbox ends14:08:51UTC with BadRequestError/HTTP400
+invalid_messages,reward{},7877.58098s native wall and7882.923013651045s CLI
+wall. CLI exit0 is retained alongside the native failure. Its512agent steps
+contain77distinct full roundtrips,435occurrences beyond the first,zero
+zero-usage steps and zero failed/cancelled core phase calls. No exact period
+1..32with three cycles is found;this does not establish productive progress
+or absence of nonconsecutive recurrence. Accepted positive-usage responses
+report at most206929prompt tokens;the rejected request is not observed.
+
+Regex-log also ends with invalid_messages after512agent steps. Current/shared
+source retains LIE_CHAT_MAX_MESSAGES1024 across parser,history,core,model and
+replay consumers. This is an open capacity issue,not proof of the actual
+rejected array or primary neural cause;raising the constant alone would also
+grow several fixed/stack arrays. No harness,live server,controller or parser
+change is applied during the matched thinking comparison.
+
+R893 now17/18complete:9PASS,five reward0/no exception,three exceptions;
+combined R891/R893 distinct coverage18/19:9PASS,five reward0s,four exceptions.
+MTEB is the final active task. Four verifier-bootstrap503results remain
+unassessed solution quality. Thinking ON is still waiting for actual complete
+OFF collection/retirement. Read-only native/trajectory audit0,CPU49.625C<98C;
+no task retry,new model request or new GPU scope. The earlier dated live
+snapshots remain unchanged.
+[Native receipt,counts and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#native-overfull-hbox-failure-at140851utc).
+
 ## 2026-11-08 — Original-F32 control resource bound includes embedded MTP
 
 Actual retained source/metadata and both saved parent trace CSVs bind the

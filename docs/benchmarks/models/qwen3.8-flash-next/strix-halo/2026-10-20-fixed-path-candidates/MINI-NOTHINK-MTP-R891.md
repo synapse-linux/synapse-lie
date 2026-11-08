@@ -27,7 +27,57 @@ Evidence: `evidence/halo-q2-mini-nothink-mtp-20261108-r891/`
 `task-summary.json`, `collection-verification.json` and
 `native-timeout-qualification.json`. No Harbor or numerical patch was applied.
 
-## Current native outcomes and verifier evidence,12:08UTC
+## Native overfull-hbox failure at14:08:51UTC
+
+R893 has17/18completed tasks:9PASS,five reward0/no exception and three native
+exceptions. The final original task,mteb-retrieve,is active. Combined distinct
+R891/R893 coverage is18/19:9PASS,five reward0s and four exceptions,including
+the original R891 first-task timeout. Full collection/review/retirement and
+the final Mini score remain pending. Thinking ON waits for that actual closure.
+
+| Actual original overfull-hbox evidence | Value |
+|---|---|
+| Native start/finish UTC | 11:57:33.775304 /14:08:51.356284 |
+| Native result | BadRequestError,HTTP400 invalid_messages,reward{} |
+| Native task wall | 7877.58098s |
+| Original CLI wall/exit | 7882.923013651045s /0 |
+| Failed prefill/decode,cancelled jobs | 0/0,0 |
+| Agent steps /zero-usage steps | 512/0 |
+| Distinct full roundtrips /occurrences beyond first | 77/435 |
+| Longest identical consecutive roundtrip run | 1 |
+| Exact period1..32with at least three cycles | none observed |
+| Largest accepted positive-usage prompt report | 206929tokens |
+
+Native receipt SHA256:
+`713685d4c223ced990c94a1c08df5b7565618615666ec5cbc5362b541394be16`.
+Its actual result remains a failure even though the CLI exits0 and the C1
+executor classifier observes no failed core dispatch. The two literal400
+occurrences in native evidence are not counted as two distinct requests.
+
+Per-task phase deltas are93203prefill tokens/188.614817729s and113912decode
+tokens/2211.177826774s;87975MTPdrafts/85037accepted,zero reasoning tokens.
+These variable agent workloads are not canonical PP2048/TG128 benchmarks or
+evidence of a thinking/performance gain. Nonconsecutive recurrence remains
+substantial despite the bounded periodic detector finding no exact cycle.
+
+Both this task and regex-log reach512agent steps before invalid_messages.
+The source still has LIE_CHAT_MAX_MESSAGES1024 and rejects larger arrays;
+parser/history/core/model/replay paths also use that bound for fixed storage.
+The rejected wire array and its count are not captured,so the correspondence
+is a capacity hypothesis,not proved request causality or a primary model-loop
+diagnosis. The206929token maximum describes accepted usage reports,not the
+rejected request. A future shared conversation-storage correction must retain
+tool ordering,validation,ownership/cleanup and bounded accounting;blindly
+raising the constant would enlarge several stack/fixed arrays.
+
+Read-only evidence under R893:`inspect-completed-overfull.py`,
+`completed-overfull-audit.json`,`completed-overfull-audit-thermal/`and
+`native-counts-20261108T140947.996259Z.json`. Actual audit exit0,local peak
+49.625C<98C. No task,harness,server,controller or parser was changed and no
+extra inference was run. The earlier12:08/12:19/13:07snapshots below remain
+dated evidence,not current task status.
+
+## Historical native outcomes and verifier evidence,12:08UTC
 
 R893 has16/18 completed tasks:9PASS,five reward0/no exception and two native
 exceptions. Overfull-hbox is active. Combined R891+R893 distinct coverage is
