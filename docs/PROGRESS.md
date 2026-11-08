@@ -41547,3 +41547,15 @@ symbol/ABI/member/image proof,masked clients and GPU/quality/performance gates
 remain open. Thinking comparison stays first;the future build needs its actual
 later predecessor and fresh admission.
 [Matched recipe and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#matched-host-loader-build-recipes-prepared-locally).
+## 2026-11-08 — Original overfull task still advances,with high recurrence
+
+Fresh read-only13:07UTC evidence shows279agent turns/75distinct full
+roundtrips,up from the dated87/65snapshot. The204beyond-first occurrences
+stay visible;no useful progress or loop-free-agent claim follows. No exact
+period1..32has three cycles;longest identical consecutive run1. Task core
+deltas:280completed,zero failed/cancelled/output-validation errors,zero
+token-loop episodes/zero-usage steps/empty waits. Last saved agent step is
+about14seconds old,so this is continuing activity,not only a live PID.
+Native result absent;OFF16/18/9PASS,ON waits. Observer0,local CPU51.375C<98C,
+no model request added,no harness/runtime/input/budget changes or restart.
+[Dated recurrence evidence and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#overfull-hbox-remains-active1219utc).

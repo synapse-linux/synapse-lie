@@ -88,6 +88,24 @@ unchanged;actual read command exits0,peak local CPU50.625C<98C. No task,harness,
 server or running-controller input is modified and no extra inference is run.
 Original OFF remains16/18complete;thinking ON is still waiting for retirement.
 
+At13:07:50UTC a fresh run of the same observer confirms continuing original
+activity:279saved agent turns,75distinct full roundtrips and204occurrences
+beyond their first instances. The dated12:19snapshot had87turns/65distinct.
+Thus the larger turn count does not establish useful solution progress.
+The longest identical consecutive run remains1,and no exact period1..32has
+three cycles. No claim of a loop-free agent follows from that bounded result.
+
+The saved last agent timestamp is13:07:37UTC,about14seconds before this read.
+Per-task counters have280completed requests,zero failed/cancelled/output
+validation errors,zero recorded token-loop episodes,zero zero-usage agent
+steps and zero empty waits. Trajectory and counters are sampled at different
+instants;the one-request difference is not treated as an accounting fault.
+The native result remains absent. No command,verifier,history,budget or
+runtime change is made. This is ongoing model/agent activity and observed
+nonconsecutive recurrence,not a new throughput result or final quality verdict.
+Evidence:`active-periodic-task-audit-20261108T130751051656Z.json`and
+`overfull-progress-refresh-thermal/`;actual read0,local CPU51.375C<98C.
+
 ## Native mailman timeout at10:42:18UTC; original suite continues
 
 R893 has9/18completed:7PASS,one regex HTTP exception and the original mailman
