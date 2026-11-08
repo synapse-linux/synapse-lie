@@ -1,6 +1,49 @@
 <!-- SPDX-License-Identifier: MIT -->
 # SSM cache-policy build lifecycle prepared: R883
 
+## Current refresh: R892, 2026-11-08
+
+R892 supersedes R889's unstarted kit prerequisites. The initial R890 Mini never
+staged; the requested original Mini is actually R891, plan SHA256
+`305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26`.
+The new retirement reader requires this exact plan, not only its label. A
+coherent synthetic receipt chain for another plan with the same label rejects.
+No Mini task failure is hidden or converted into an all-tasks-pass condition.
+
+The canonical prerequisite is the already completed R888 walk, using the exact
+corrected shared reader SHA256
+`09f0a97a55b71544de3233b37e19d4d9aae49e74e7e3f5b1959ba3d059c6367a`.
+Actual saved collection replay rechecks its109 artifacts. An incomplete walk,
+the obsolete profiler-only field alias, a missing frontier and a boolean exit
+code all reject. R889's stale reader and historical CPU evidence remain intact.
+
+Fourteen CPU unit cases pass:five artifact controls and nine bridge cases,
+including full historical R871 replay. Forty-eight transport/scope,56Mini
+retirement and four canonical-walk mutations reject. The real new freezer
+returns75 before SSH because R891 collection/final retirement is absent.
+No masked-build plan,launcher inputs,remote access or automatic build is created.
+
+The18 lifecycle helper bodies,controller function ASTs,canonical numerical
+reviewer,31SDK/system prerequisites and exact R881 source/code capsule remain
+unchanged. No source archive is duplicated. Successful R886 artifact custody
+is rechecked separately from immediate device ordering. Maximum local sensor
+value across preparation and tests is61.25C<98C.
+
+The full staged formatting check retains the inherited helper's extra blank
+line at EOF (exit2);checking against an empty file uses `--no-index` and returns3.
+The helper's complete SHA256 remains the previously qualified41d7e47c value.
+The check excluding only that exact file exits0. Actual outcomes are retained;
+no lifecycle source is edited to hide this formatting debt.
+
+Evidence is in
+`evidence/q2-ar-prefill-recovery-20261019/r892-ssm-weight-stream-build-kit/qualification.json`.
+The proposed SSM-prefill raw-weight aux0-to-aux2 cache-policy axis is unchanged;
+values,arithmetic,layout,native code and actual numerical/GPU/timing gates are
+preserved. After complete R891 collection and independent retirement,a fresh
+live-checked build scope is still needed. Actual HIP/static/link qualification,
+full GPU arrays/FP64/guards/graphs/loaded images and balanced timing remain open.
+This CPU preparation claims no speedup and grants no future device window.
+
 ## Later refresh: R889, 2026-11-08
 
 The R883 execution kit below is historical. Its R874 prerequisite later failed

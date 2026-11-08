@@ -38,6 +38,11 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[SSM build-kit refresh R892](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md):
+14CPU unit cases and exact canonical/Mini receipt controls pass. The requested
+Mini must actually finish before a fresh build scope;no automatic device work,
+numerical qualification or performance gain is inferred from preparation.
+
 [Normal Q8 host-input audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q8-NORMAL-DELIVERY-HOST-AUDIT-R888.md):
 exact retained archive/member and independent host-symbol checks narrow the
 open2K prefill guard. Model-opening binding is separate from dispatch recording;

@@ -1,3 +1,12 @@
+## 2026-11-08 — R892 CPU kit refreshed; no additional target scope
+
+The SSM freezer now requires exact R891 plan305b4878 and corrected complete R888
+canonical collection.14CPU unit cases,48transport/56Mini/4canonical refusals pass.
+Its actual invocation returns75 before SSH because the original requested Mini
+has no final collected retirement receipt. No build plan,stage,target access,
+automatic start or future grant is created. R891 remains the sole active scope;
+the old R889 sources and qualification remain historical and unchanged.
+
 ## 2026-11-08 — local host audit only; R891 remains the sole active scope
 
 R888host archive/function/source inspection and its independent CPU annotation

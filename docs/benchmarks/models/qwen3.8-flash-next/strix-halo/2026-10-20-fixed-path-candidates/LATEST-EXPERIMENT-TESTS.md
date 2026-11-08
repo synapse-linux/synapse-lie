@@ -16,7 +16,7 @@ actual model-delivery result; no minimum gain threshold is introduced.
 | Normal Q8 build,R886 | Actual38/38CTest,three clients,39images and7662hashes | Build qualified. Failed R874 remains failed;build success alone is not a model speedup. |
 | Normal AR/MTP routes,R887 | Actual192AR hint calls,positive MTP drafts with0hint calls,complete loaded-image proof | Runtime gate complete. No throughput claim from these diagnostic profiles. |
 | Normal delivery,R888 | All768frontiers,512measured/256warmup,109hashes and external retirement pass | AR positive at all128contexts in both orders,+0.187530%..+0.412705%. Retain it. PP2K-0.225565%in both pairs;PP cause/broad promotion remain open. Full table/CSV published. |
-| SSM weight-stream,R878–R889 | Source/capsule/reviewer and12CPU kit unit cases;48transport and54Mini-retirement refusals | Actual HIP/GPU/timing remain open. Refresh the inherited collection-field reader and superseded R890 prerequisite to actual R891 retirement before any freeze. No automatic build admission. |
+| SSM weight-stream,R878–R892 | Source/capsule/reviewer and14CPU kit unit cases;48transport/56Mini-retirement/4canonical refusals,actual R888 replay | Receipt-reader/R891 exact-plan refresh complete. Actual freezer returns75 before SSH while R891 is active. Actual HIP/GPU/timing remain open;no automatic build admission. |
 | Original Mini,R871 | All19tasks,13PASS/five verifier failures/one timeout,797hashes | Closed and retained. The five no-exception failures are native verifier assertions;their primary engine/model cause is not established. |
 | Initial local Mini attempt,R890 | Receipt reader fails1 before SSH/freeze/stage;no model/task started | Preserved,not retried under the same identity. Canonical-walk reader is corrected and actual109-artifact replay passes. |
 | Requested original Mini,R891 | Fresh live gates/two masked preflights0,admitted02:38:47UTC;first task active | Same R886 server,thinking OFF/embedded MTP ON,C1/19original tasks/one attempt. Positive MTP drafts/zero reasoning observed;no task verdict inferred. Automatic bounded closure/collection,no future grant. |
@@ -32,8 +32,9 @@ running R888 scope. No previously completed test is queued again by this index.
 The checked source/decision/table hashes and independent HC timing arithmetic
 are in
 `evidence/q2-ar-prefill-recovery-20261019/r888-q8-normal-delivery-model256k/existing-experiment-gates-audit.json`.
-R888 is retired and R891 is now the sole active requested Mini. A post-Mini SSM
-scope needs refreshed receipt/identity gates and a fresh live-checked freeze. Larger
+R888 is retired and R891 is now the sole active requested Mini. R892 refreshes
+the SSM receipt/identity gates;actual complete R891 retirement and a fresh
+live-checked freeze remain required. Larger
 prefill/ordinary-AR targets and quality checks remain open;this status audit
 introduces no kernel,model request,precision change or GPU ownership.
 

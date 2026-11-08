@@ -1,0 +1,1 @@
+{"state": "WAITING_FOR_REQUESTED_MINI_RETIREMENT", "reason": "Requested R891 Mini has not completed verified collection and final local receipt", "admitted": false, "remote_action": false, "new_GPU_work": false, "future_grant": false}

@@ -1,3 +1,17 @@
+## 2026-11-08 — R892 SSM kit refresh complete; actual Mini still has priority
+
+The unstarted SSM kit now binds the actual requested R891 exact plan and uses
+the corrected shared R888 canonical-walk reader.14CPU unit cases pass,including
+actual109-artifact canonical replay and historical Mini replay preserving its
+failed task scores.48transport,56Mini-retirement and4canonical mutations reject.
+Real freezer returns75 before SSH while R891 has no completed collection/final
+receipt. No frozen build plan or automatic start is created. The18lifecycle
+helpers,controller function ASTs,canonical numerical reviewer and original
+source/code capsule remain exact;no archive duplication or new numerical work.
+Local preparation/test peak61.25C<98C. HIP/static/link,GPU full-array/FP64/graph/
+image checks and balanced timing remain open after actual Mini retirement.
+[Current kit and remaining gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md).
+
 ## 2026-11-08 — R888 host audit narrows the open prefill guard
 
 CPU archive and independent ELF/nm checks verify all changed R888 members and

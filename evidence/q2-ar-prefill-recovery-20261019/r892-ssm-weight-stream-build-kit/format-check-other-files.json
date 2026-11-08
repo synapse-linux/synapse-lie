@@ -1,0 +1,7 @@
+{
+  "actual_exit_code": 0,
+  "excluded_only_inherited_helper": "evidence/q2-ar-prefill-recovery-20261019/r892-ssm-weight-stream-build-kit/owned-build-helpers.py",
+  "stdout": "",
+  "stderr": "",
+  "original_full_staged_check_exit_code": 2
+}
