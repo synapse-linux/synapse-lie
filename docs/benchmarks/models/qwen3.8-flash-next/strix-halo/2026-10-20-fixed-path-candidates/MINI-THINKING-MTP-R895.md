@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08,21:40UTC:**thinking ON11/19complete,10PASS,one reward0**,task12active. The first
+Status,2026-11-08,22:00UTC:**thinking ON12/19complete,11PASS,one reward0**,task13active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,39 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Twelfth native result: SPARQL PASS; OFF verifier bootstrap confound retained
+
+The original sparql-university task finishes21:59:55UTC with reward1/no
+exception in1154.172654s(19min14s). Original CLI1159.291762854s,exit0.
+Native receipt SHA256
+`df3036a12f6cc125eeaecd6bd5c452c4540cfd471d61a16d5c4092d691699319`.
+Actual bounded read0,CPU51.125C<98C. Its reference/transformed/remote-body
+source bindings reconstruct independently;the same scored setup remains.
+Original task13,llm-inference-batching-scheduler,is active under the same
+keeper/server,without retry or a change to the harness/runtime/settings.
+
+The exact original OFF SPARQL verifier stdout digest independently rebinds to
+the collected strong inventory and unchanged bootstrap classification. It
+confirms curl503/dependency-download failure/missing uvx before pytest. The
+OFF native reward0and unassessed solution quality remain preserved. Raw
+pairs now show five fail-to-pass/one pass-to-fail;two raw gains(SQLite/SPARQL)
+are known OFF-infrastructure-confounded pairs and are not credited as thinking
+quality gains. One attempt per mode and incomplete coverage do not establish
+an overall quality/performance result.
+
+ON SPARQL generates35390tokens,31475reasoning;MTP28413drafts/21261accepted.
+New prefill42014tokens/26calls/31.858820892s;decode14134calls/862.391799406s.
+Cache adds12hits/14lookups,57344reported reused tokens,41captures/39evictions,
+skipped/compressed0. No failed phase call or cancelled job is recorded. These
+are different-work phase counters,not GPU-only/fixed PP2048/TG128 throughput,
+physical cache correctness or exclusive native-wall attribution. The earlier
+positive traceback marker remains observed despite the eventual native PASS;
+the partial seven-turn sample is not full-response or loop-free qualification.
+
+Evidence:`completed-task-12-phase-timing-qualified-audit.json`,its source
+binding/read thermal record and`native-progress-12.json`. Final19-task
+collection/review/retirement/comparison remain pending;no extra model request.
 
 ## Active SPARQL observation21:50UTC
 

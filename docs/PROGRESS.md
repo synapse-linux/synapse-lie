@@ -1,3 +1,25 @@
+## 2026-11-08 — Thinking ON SPARQL PASS; suite12/19with11PASS
+
+Original sparql-university completes21:59:55UTC,reward1/no exception,in
+1154.172654s(19min14s),original CLI1159.291762854s/exit0. Actual bounded read0,
+CPU51.125C<98C;reference/transformed/remote source and unchanged scored setup
+independently reconstruct. Receiptdf3036a12f6cc125eeaecd6bd5c452c4540cfd471d61a16d5c4092d691699319.
+Same keeper/server now runs task13llm-inference-batching-scheduler;no retry.
+
+Raw fail-to-pass pairs5,pass-to-fail1. Two raw gains(SQLite/SPARQL)have known
+OFF verifier bootstrap confounds. The exact original SPARQL stdout hash
+rebinds to OFF strong/curl503/download/missing-uvx-before-pytest evidence;
+OFF solution quality remains unassessed and reward0is preserved. The new
+PASS is not credited as a thinking quality gain. Full comparison stays open.
+
+ON SPARQL:35390generated/31475reasoning tokens,MTP28413drafts/21261accepted;
+prefill42014new tokens/26calls/31.858820892s,decode14134calls/862.391799406s.
+Cache12hits/14lookups,57344reported reused tokens,41captures/39evictions.
+No failed phase call/cancelled job;variable-work counters are not fixed-input
+throughput or physical-cache qualification. The earlier traceback text marker
+remains valid despite the native PASS. Evidence:task12read/source/thermal and
+native-progress-12.json. No harness/runtime/controller/settings changes.
+
 ## 2026-11-08 — Active SPARQL partial read retains a terminal traceback marker
 
 The unchanged original observer at21:50:38UTC finds sparql-university at

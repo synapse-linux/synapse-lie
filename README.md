@@ -1,11 +1,12 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At21:40UTC,eleven of19original tasks are complete:ten PASS and one reward0.
+At22:00UTC,twelve of19original tasks are complete:eleven PASS and one reward0.
 Mailman passes in4993.035493s versus the OFF timeout10881.064097s;
-sqlite-with-gcov passes in641.135210s and the suite advances to sparql-university.
-SQLite's OFF reward0 preceded pytest because of verifier download HTTP503;
-that pair is not credited as a thinking quality gain.
+sqlite-with-gcov passes in641.135210s and sparql-university in1154.172654s.
+The suite advances to llm-inference-batching-scheduler. Both SQLite/SPARQL
+OFF reward0s preceded pytest because of verifier download HTTP503;
+those pairs are not credited as thinking quality gains.
 The first task passes in4277.194827s,versus the OFF timeout10872.239108s.
 The next two pass in both modes,but ON takes2194.495098s versus1560.700709s
 for fix-ocaml-gc,and845.762461s versus268.519238s for pypi-server.
@@ -16,8 +17,8 @@ Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
 fix-git finds11distinct turns and no observed exact periodic recurrence.
 Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
 hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
-ended with BadRequestError. The raw preliminary pairs show four fail-to-pass
-(including the SQLite infrastructure-confounded pair)and one pass-to-fail plus mixed
+ended with BadRequestError. The raw preliminary pairs show five fail-to-pass
+(including two infrastructure-confounded pairs)and one pass-to-fail plus mixed
 timing results;the full comparison is open.
 Headless-terminal passes in3620.057114s versus196.841309s OFF,with72290
 reasoning tokens and36cache hits/40lookups,458752reported reused tokens.
