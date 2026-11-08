@@ -1,0 +1,115 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "observer_source_sha256": "d580a59d84c6093f6f8752b93f62e20d6a3f680d3907e4e5a19fae7ea9d1f84c",
+  "sent_source_sha256": "f21aeac3c3d3e957b2ac17cb2caacf9baca0eb684e9f2728c28105e198660c16",
+  "finished_audit_sha256": "d8130a4ae8205ee7a015493829aef9cbc87720c2aa5e50d59f8884c1e720a37b",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T10:47:21.296727+00:00",
+    "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+    "task": "mailman",
+    "native_result_sha256": "8f4133297cb4e2a74e8c21f7e140297f5b72f4595d2fdb6b0f4ea3f1ea755fbb",
+    "native_trajectory_sha256": "07730a857245a51e97ea2ca7f29b2ff531a47bbefc2631ae93f16b13d767f2dc",
+    "zero_accounted_usage_spans": [
+      {
+        "start_agent_index": 458,
+        "end_agent_index_exclusive": 558,
+        "turns": 100
+      }
+    ],
+    "native_log_sha256": "5f3737c94cb13f85c1af0029dae16ae428cff78ec741ea2f9f5268095b52c554",
+    "native_log_bytes": 134902,
+    "public_log_category_counts": [
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 590,
+        "level": "debug",
+        "public_prefix": "Unwound messages. Remaining messages:",
+        "count": 100
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1179,
+        "level": "debug",
+        "public_prefix": "Parser warnings:",
+        "count": 105
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1953,
+        "level": "debug",
+        "public_prefix": "Trajectory dumped to",
+        "count": 459
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1020,
+        "level": "debug",
+        "public_prefix": "Context length exceeded. Using fallback summarization.",
+        "count": 100
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1088,
+        "level": "debug",
+        "public_prefix": "Output length exceeded:",
+        "count": 1
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1030,
+        "level": "debug",
+        "public_prefix": "SUMMARIZATION: Attempting full summary",
+        "count": 100
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1040,
+        "level": "debug",
+        "public_prefix": "SUMMARIZATION: Full summary failed:",
+        "count": 100
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1045,
+        "level": "debug",
+        "public_prefix": "SUMMARIZATION: Attempting short summary",
+        "count": 100
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1056,
+        "level": "debug",
+        "public_prefix": "SUMMARIZATION: Short summary succeeded",
+        "count": 100
+      },
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1080,
+        "level": "error",
+        "public_prefix": "Even fallback chat failed:",
+        "count": 100
+      }
+    ],
+    "literal_occurrences_are_not_distinct_failures": true,
+    "trajectory_files": [
+      {
+        "kind": "main",
+        "file_sha256": "07730a857245a51e97ea2ca7f29b2ff531a47bbefc2631ae93f16b13d767f2dc",
+        "bytes": 1235327,
+        "agent_steps": 558,
+        "copied_agent_steps": 0,
+        "native_steps": 559,
+        "has_continued_reference": false
+      }
+    ],
+    "new_model_request": false,
+    "new_GPU_work": false,
+    "harness_modified": false,
+    "task_retried": false,
+    "raw_private_text_exported": false,
+    "primary_repetition_cause_established": false,
+    "future_grant": false
+  }
+}

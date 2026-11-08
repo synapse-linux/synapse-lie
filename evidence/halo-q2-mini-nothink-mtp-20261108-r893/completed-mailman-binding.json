@@ -1,0 +1,62 @@
+{
+  "schema": "lie.completed-native-mailman-binding.v1",
+  "observed_at": "2026-11-08T10:50:23.590134+00:00",
+  "passed": true,
+  "plan_sha256": "201b69841d7fedea965e4eafb425e21a3c0f718387fd6a262e323e71f3953741",
+  "artifact_sha256": {
+    "inspect-completed-mailman.py": "d5dc2273209f758a8e04c2281ec32829fc476a3b57e6c7683f74e2c1e4b6f6da",
+    "completed-mailman-audit.json": "d8130a4ae8205ee7a015493829aef9cbc87720c2aa5e50d59f8884c1e720a37b",
+    "inspect-mailman-zero-usage.py": "d580a59d84c6093f6f8752b93f62e20d6a3f680d3907e4e5a19fae7ea9d1f84c",
+    "completed-mailman-zero-usage-audit.json": "210595ffd5f7dff1352548a01a4007bc90205d9ce4f83869fce2602282158a72",
+    "active-periodic-task-audit-20261108T104233696287Z.json": "4b758cf47178dd632d989237b034e1b986c458321a584598c245a190d56c22d9",
+    "active-mailman-periods-followup5-thermal/command.log": "600cd147a8c75d4ac1d4d4ab0682b94ee8d527806279f57e08f276f3fe93723f",
+    "active-mailman-periods-followup5-thermal/plan.json": "d012f2405493616aca49c0e6e9c283465c861bacb472c91d2887fe3acbd2be9b",
+    "active-mailman-periods-followup5-thermal/result.json": "4f537421f4fa733a26a66bc9a25cfb4a8e0170cbb99f861805bac6534088777d",
+    "active-mailman-periods-followup5-thermal/temperatures.jsonl": "ddd729b4ae9bc81f625227355d8c43ba173e78128f4d409f3792a374ccd6e963",
+    "completed-mailman-audit-thermal/command.log": "df87989c589ba20ef9efa14906df6ebd12fcff4efdf7b1dfbb101eede5511034",
+    "completed-mailman-audit-thermal/plan.json": "97dbce0ee8995c9ab6a2da5bccc3a0c8a248d76ca91e22112c9723558a60d9af",
+    "completed-mailman-audit-thermal/result.json": "ce511b04baeaae988841b1cc7d9580fbbf6853f28f1009a4e991d0b56721f975",
+    "completed-mailman-audit-thermal/temperatures.jsonl": "8d2d94f3ab9a78da411d4dd6b713d544277d6107ceb5c4382dd04e9262a68974",
+    "completed-mailman-zero-usage-thermal/command.log": "b9c7fa599c4149810579c367c0819d27ab593185ac0f6e5b1303c28011bd5c50",
+    "completed-mailman-zero-usage-thermal/plan.json": "44d5d818e70f1fa7939ab4f629e1fdf9c93a9c49f68f936aef83d4e8d6f78e46",
+    "completed-mailman-zero-usage-thermal/result.json": "af924718507b3697c489b0b5142dcb9fe5f3deb42fe19b19c493c5b07efe4033",
+    "completed-mailman-zero-usage-thermal/temperatures.jsonl": "15771576e506470ef9c77f9aae1b93b91e6f94663ead7864d1584fafc953e6a8"
+  },
+  "native_result_sha256": "8f4133297cb4e2a74e8c21f7e140297f5b72f4595d2fdb6b0f4ea3f1ea755fbb",
+  "native_trajectory_sha256": "07730a857245a51e97ea2ca7f29b2ff531a47bbefc2631ae93f16b13d767f2dc",
+  "native_task_passed": false,
+  "native_exception_type": "AgentTimeoutError",
+  "native_task_seconds": 10881.064097,
+  "thermal": [
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/active-mailman-periods-followup5-thermal",
+      "actual_exit_code": 0,
+      "CPU_peak_c": 52.0
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/completed-mailman-audit-thermal",
+      "actual_exit_code": 0,
+      "CPU_peak_c": 55.375
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r893/completed-mailman-zero-usage-thermal",
+      "actual_exit_code": 0,
+      "CPU_peak_c": 52.875
+    }
+  ],
+  "controller_inputs": {
+    "halo-q2-mini-nothink-mtp-20261108-r893": {
+      "prepared_source_pins_verified": 9,
+      "start_when_ready_sha256": "49492453257633d3dfa2ab3f11dd6c311d48b396a0beb5034d3281f5f6ac1768"
+    },
+    "halo-q2-mini-thinking-mtp-20261108-r895": {
+      "prepared_source_pins_verified": 10,
+      "start_when_ready_sha256": "07db0db5128148913ed5b5d98d49660884b785c9f57bfcd1d43133a2861f9f22"
+    }
+  },
+  "full_OFF_collection_complete": false,
+  "thinking_ON_result_present": false,
+  "new_model_or_GPU_request": false,
+  "runtime_or_harness_modified": false,
+  "future_grant": false
+}

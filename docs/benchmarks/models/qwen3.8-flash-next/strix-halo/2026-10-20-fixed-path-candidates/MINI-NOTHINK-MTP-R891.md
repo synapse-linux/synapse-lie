@@ -27,6 +27,63 @@ Evidence: `evidence/halo-q2-mini-nothink-mtp-20261108-r891/`
 `task-summary.json`, `collection-verification.json` and
 `native-timeout-qualification.json`. No Harbor or numerical patch was applied.
 
+## Native mailman timeout at10:42:18UTC; original suite continues
+
+R893 has9/18completed:7PASS,one regex HTTP exception and the original mailman
+timeout. Combined R891/R893 coverage is10/19distinct tasks,7PASS/3exceptions,
+nine unresolved. The original sqlite-with-gcov command is now active under the
+same keeper/server. No task is retried or removed;full collection,window review
+and retirement remain pending. Thinking ON has not been admitted.
+
+| Completed original task | Native result | Native task seconds | Original CLI seconds / exit |
+|---|---|---:|---|
+| mailman | reward0,AgentTimeoutError | 10881.064097 | 10886.82250240515 /0 |
+
+The native receipt starts07:40:57.151745UTC and finishes10:42:18.215842UTC,
+SHA256`8f4133297cb4e2a74e8c21f7e140297f5b72f4595d2fdb6b0f4ea3f1ea755fbb`.
+The exact frozen native reader,stored verdict,per-task counter audit and owned
+executor classifier independently agree. There are zero failed prefill/decode
+calls and zero cancelled jobs. The classifier permits the original task loop
+to continue;it does not change reward0 or the native timeout into a PASS.
+
+The finished main trajectory hash is
+`07730a857245a51e97ea2ca7f29b2ff531a47bbefc2631ae93f16b13d767f2dc`.
+It contains558agent turns,66distinct exact message/action/observation roundtrips
+and492occurrences beyond the first. The last100turns,indices[458,558),repeat
+one exact roundtrip and have zero accounted prompt/completion usage. Those are
+not100new malformed neural replies. There are1834tool calls/149distinct and
+17empty terminal-wait calls. Earlier dated period2/22segments remain evidence,
+but the final longest segment is now the100-turn period1suffix. Exact repeated
+exchanges establish recurrence,not its model,MTP,KV,kernel or precision cause.
+
+Embedded MTP drafts111233/accepted103645,reasoning0. Per-task phase arithmetic
+reports635.061549PP and49.499915TG tok/s;these are mixed variable-request/MTP
+observations,not the fixed PP2048/TG128 corpus-walk benchmark. The zero phase
+failure count does not establish model quality or productive agent progress.
+Native prompt accounting is cumulative across turns,not context capacity.
+
+Evidence under R893:`inspect-completed-mailman.py`,`completed-mailman-audit.json`
+and`completed-mailman-audit-thermal/`;the actual source-bound read-only command
+exits0,CPU55.375C<98C. The earlier active observer at10:42:33UTC independently
+finds the next original runner,keeper/server live and no newly published
+trajectory yet. Its record is`active-periodic-task-audit-20261108T104233696287Z.json`
+and`active-mailman-periods-followup5-thermal/`(CPU52C). Neither inspection starts
+a model request,changes a native task/harness/server/controller or waives an
+executor fault. The final OFF/ON pair report still requires full actual suites.
+
+The10:47UTC follow-up independently checks the exact usage interval[458,558)
+against the finished trajectory and frozen original Harbor source hashes.
+Its public log categories show100context-length recovery entries,100full-summary
+failures,100short-summary successes,100fallback-chat failures and100history-unwind
+markers. These are literal log counts,not100distinct failures or100new invalid
+neural replies. There are105parser-warning markers and only the main trajectory,
+with no separate saved summary/continuation trajectory. Earlier alternating
+recurrence precedes this terminal recovery suffix;context recovery alone does
+not establish the primary cause of the earlier repeated commands.
+`inspect-mailman-zero-usage.py`,`completed-mailman-zero-usage-audit.json` and
+`completed-mailman-zero-usage-thermal/`retain the read-only command0 and
+CPU52.875C<98C. Original prompts,history handling,limits and harness stay exact.
+
 The following live observations are historical snapshots, not the final task
 duration or a canonical throughput benchmark.
 

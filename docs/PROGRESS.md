@@ -1,3 +1,24 @@
+## 2026-11-08 — Native mailman timeout retained; original suite advances
+
+The original mailman receipt ends10:42:18UTC with reward0/AgentTimeoutError,
+10881.064097s native wall and10886.822502s CLI wall;the original CLI exits0.
+Actual frozen native reader,per-task phase audit and executor classifier agree:
+no failed prefill/decode calls or cancelled jobs. The failure remains a native
+task failure,not an executor success or a full-window review result.
+Finished trace has558agent turns/66distinct roundtrips;the last100turns repeat
+one exact roundtrip and all100have zero accounted usage. They are not counted
+as100new neural malformed replies. Earlier alternating-cycle snapshots remain
+dated evidence;no kernel/MTP/cache/precision cause is established.
+Actual frozen-source log categories independently show100context recoveries,
+100full-summary failures,100short-summary successes and100fallback-chat
+failures;these are literal markers,not distinct neural-failure counts. The
+exact final100zero-usage interval is independently rechecked,command0/CPU52.875C.
+R893 now9/18complete/7PASS,sqlite-with-gcov active. Combined R891/R893 distinct
+coverage10/19,7PASS/3exceptions,nine unresolved,no retry. Thinking ON still waits
+for full actual collection/retirement. Two read-only inspections exit0,CPU
+52C/55.375C<98C,no new model requests or runtime/harness/controller edits.
+[Native receipt,finished trace and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#native-mailman-timeout-at104218utc-original-suite-continues).
+
 ## 2026-11-08 — Private original-F32 stack control prepared and host-qualified
 
 One exact-R886 loader transform preserves original F32 stack bytes and the
