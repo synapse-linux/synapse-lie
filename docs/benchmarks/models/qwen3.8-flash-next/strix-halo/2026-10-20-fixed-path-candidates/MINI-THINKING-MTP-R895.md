@@ -72,7 +72,7 @@ An unchanged qualified read of active cobol-modernization finds17agent
 turns/17distinct exact message/action/observation roundtrips,no zero-usage
 turns,no empty terminal waits and no observed exact periodic recurrence.
 Task counter deltas contain17completed calls,22950reasoning tokens and zero
-failed/cancelled/output-validation calls,empty completions or token-loop
+failed/cancelled/output-validation calls,empty-STOP counter increments or token-loop
 episodes. The sample contains one terminal missing-file marker;it contains
 no JSON/traceback/syntax/timeout/tmux markers. Marker occurrences are not
 distinct exceptions and do not establish a task failure or primary cause.
@@ -84,6 +84,48 @@ results and their recorded timing comparisons stay unchanged. Evidence:
 `active-cobol-read-thermal/`. Actual read exits0,local CPU72.875C<98C.
 Observer/audit/periodicity source hashes match the earlier qualified reads.
 No private interaction text,task retry,model request or live runtime change.
+
+### Later cobol sample and an answerless LENGTH completion,17:37UTC
+
+The later unchanged observer reads21agent turns/21distinct exact roundtrips,
+22completed calls and85927reasoning tokens. It observes no exact period1..32
+repeated at least three times. The missing-file marker remains one;other
+checked terminal markers stay zero. Compared with17:08,the saved trajectory
+adds four agent turns and task counters add five completed calls/62977reasoning
+tokens. These measurements do not prove the absence of semantic recurrence.
+
+The saved17:34:12UTC completion details directly record finish=`length`,
+output_tokens=16384,reasoning_tokens=16384,reasoning_open=true,
+close_seen=false and has_answer=false. This request exhausted its output
+budget while still reasoning and produced no final answer. The details are
+already present in the original server;no runtime change is made to obtain
+this evidence. Raw terminal-token and job IDs are not exported.
+
+The retained R886 retirement source increments empty_open/empty_closed/
+empty_no_reasoning only under STOP and increments reasoning_only_stops only
+under STOP with reasoning/no answer. LENGTH is outside both guards. The prior
+zero deltas in those counters are therefore evidence about their STOP cases;
+they do not establish that every completion has an answer. This corrects the
+earlier coarse interpretation without changing counter semantics or the test.
+
+A separately bounded same-task telemetry interval16:50:19to17:38:08contains
+95072generated/88073reasoning tokens,one length_in_reasoning increment,
+zero reasoning_only_stops and zero failed/cancelled/output-validation counts.
+These are partial interval deltas,not final task counters or fixed PP/TG.
+The actual request evidence establishes one answerless LENGTH response;
+its role in the final native task outcome and the primary delay/quality/
+precision cause remain unproved. The original task remains in progress.
+
+Evidence:`active-periodic-task-audit-20261108T173717811024Z.json`,
+`active-cobol-late-read-thermal/`and`active-cobol-late-interval.json`.
+The original read exits0,local CPU51.25C<98C. The projection binds both
+trajectory samples and private telemetry snapshots by SHA256. Its first
+offline metadata check exits1because raw live-process fields contain verified
+identity dictionaries rather than display booleans;the corrected check
+validates exact PID/start/group/state,exit0. Initial record:
+`active-cobol-late-interval-initial.json`. A separate saved SSH observation255
+is a connection timeout;the following read confirms the same keeper/server.
+No task/server restart,model request,production edit or budget change.
 
 ## Six completed native pairs,16:50UTC
 

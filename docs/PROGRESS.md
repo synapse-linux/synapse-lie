@@ -1,3 +1,32 @@
+## 2026-11-08 — Actual answerless LENGTH completion; stop-counter interpretation corrected
+
+The later cobol read17:37UTC has21distinct agent roundtrips,22completed
+requests and85927reasoning tokens;no exact periodic recurrence is observed.
+Relative to17:08,it adds four saved agent turns,five completed requests and
+62977reasoning tokens. Its terminal missing-file marker remains at one.
+The actual observer exits0,CPU51.25C<98C,with unchanged source/helper hashes.
+
+A saved17:34completion records finish=length,16384output/16384reasoning
+tokens,reasoning still open and has_answer=false. This is direct evidence
+of one answerless length completion. Retained R886 retirement source guards
+empty_* and reasoning_only_stops with STOP;LENGTH lies outside those guards.
+Zero increments in those counters therefore cannot exclude answerless LENGTH
+responses. The summary-counter interpretation is corrected;the existing
+per-completion metadata already exposes the case. No production source,
+budget,task or harness change is needed to observe it. A wider semantic-loop,
+primary delay or precision cause remains unproved.
+
+The same-task interval16:50:19through17:38:08records95072generated tokens,
+88073reasoning tokens,one length_in_reasoning increment,and zero failed,
+cancelled,output-validation or reasoning_only_stops increments. These are
+partial interval counters,not a completed task verdict or canonical PP/TG.
+One read-only SSH timeout255is followed by successful exact PID/start/state
+checks of the same keeper/server. The first offline interval validator1
+incorrectly expects booleans instead of the reader's identity dictionaries;
+corrected identity validation0and the initial failure are retained. No live
+controller restart or source change. Coverage remains6/19,five PASS/one reward0.
+[Observed length completion and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#later-cobol-sample-and-an-answerless-length-completion1737utc).
+
 ## 2026-11-08 — Active cobol snapshot: distinct turns; one terminal file marker retained
 
 Read-only observation17:08:05UTC confirms the original seventh task remains
@@ -5,7 +34,7 @@ active under the admitted keeper/server. Its saved trajectory has17agent
 turns/17distinct exact roundtrips,no zero-usage turns or empty terminal waits,
 and no detected exact periodic recurrence. Task counters contain17completed
 requests,22950reasoning tokens,zero failed/cancelled/output-validation calls,
-zero empty completions and zero token-loop episodes. One missing-file marker
+zero empty-STOP counter increments and zero token-loop episodes. One missing-file marker
 is present in terminal output. A marker is not a distinct exception,executor
 fault or final task verdict;its context/cause is not established here.
 

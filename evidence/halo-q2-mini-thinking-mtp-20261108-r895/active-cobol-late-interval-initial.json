@@ -1,0 +1,8 @@
+{
+  "scope": "Offline interval metadata validation only",
+  "actual_exit_code": 1,
+  "failed_check": "Raw keeper_live/server_live compared with literal True",
+  "reason": "The original reader returns verified PID/start/state dictionaries; the controller projects booleans for display",
+  "native_or_model_failure": false,
+  "runtime_or_task_changed": false
+}
