@@ -1,0 +1,45 @@
+[
+  {
+    "name": "linker-version",
+    "argv": [
+      "/usr/bin/ld",
+      "--version"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "relocatable-link",
+    "argv": [
+      "/usr/bin/ld",
+      "-r",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/client-relocatable-link-controls/client-with-retained-owners.o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/full-dependency-controls/MD.o",
+      "--start-group",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_gufo.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a",
+      "--end-group"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "remaining-imports",
+    "argv": [
+      "/usr/bin/nm",
+      "-u",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/client-relocatable-link-controls/client-with-retained-owners.o"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "host-ELF-header",
+    "argv": [
+      "/usr/bin/readelf",
+      "-h",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-original-f32-stacks-host-20261108-r896/client-relocatable-link-controls/client-with-retained-owners.o"
+    ],
+    "actual_exit_code": 0
+  }
+]

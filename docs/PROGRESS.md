@@ -1,3 +1,28 @@
+## 2026-11-08 — Actual local relocatable F32 client link; target link still open
+
+The current full-dependency C17 client object and four R886 strong-authenticated
+archives are actually linked with GNUld2.47in relocatable mode. All21required
+C17 imports resolve,and no other lie_ import remains. The new host ELF contains
+six numerical GPU images,all exact members of the qualified39-image server,
+including the previously ISA-audited SmallGemm image with nine F32 variants.
+Remaining imports explicitly include HIP,hipblasSgemm,hipBLASLt,C/C++runtime;
+they are retained,not treated as resolved or loaded.
+
+Four actual linker/nm/readelf commands exit0,CPU50.0C<98C. Independent source,
+recipe,input,output/journal checks pass. The initial observer exits1before any
+linker command because it bases a repository-relative path at the evidence
+directory. Its exact source/failure/thermal record remain;the corrected reader
+changes only that path base. No recipe/client object/numerical source changed.
+
+Evidence:R896/client-relocatable-link-audit.json,inspect-client-relocatable-link.py,
+initial-failure record,commands and both thermal records. The relocatable ELF
+is retained locally,not published as an executable or qualified target build.
+Raw readelf output stays exact;its reversible JSON publication preserves the
+initial whitespace-check2without editing or rerunning any actual command.
+Actual target C++loader build/full client link/dependency and library closure,
+private runtime binding,GPU arrays/graphs/numerics,quality and PP/TG stay open.
+No target access,model payload read,new GPU work,admission or current Mini change.
+
 ## 2026-11-08 — Native batching length recovery contributes to sparse saved turns
 
 At22:52:33UTC,the unchanged original trial log contains three literal

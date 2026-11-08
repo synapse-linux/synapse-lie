@@ -818,6 +818,43 @@ The verifier's original logs and task sources remain private and unchanged.
 The earlier coarse newline-spanning `503 failed` match is not a test count.
 Host HEAD200 later does not qualify the task-container GET/install path.
 
+## Actual local relocatable client link:21C17 imports and six retained images
+
+The current full-dependency C17 client object and four exact R886 archives
+are actually linked locally with GNUld2.47in relocatable mode. All21required
+C17 symbols resolve,and no remaining import begins with lie_. A real x86-64
+relocatable ELF is produced;this is stronger than the previous archive-symbol
+lookup but is not a target executable link or runtime ABI qualification.
+
+The unchanged bounded HIP image extractor finds six embedded images. Each
+matches an exact member of the strong-authenticated39-image server inventory,
+including SmallGemm SHA256
+`1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c`,
+whose nine F32 variants have already passed the separate retained ISA audit.
+This establishes inclusion,not selection,launch,loaded-library identity or
+GPU numerical correctness. The full model clients still need their complete
+expected image set;this component's subset is not substituted for that gate.
+
+Unresolved external imports remain explicitly listed,including HIP,
+hipblasSgemm,hipBLASLt and C/C++runtime. Full target library/dependency closure
+is open. All four actual commands exit0,CPU50.0C<98C. The original object,
+recipes and archives rehash unchanged before and after the link. Independent
+source/input/recipe/output/journal checks pass. An initial observer path-base
+error exits1before any linker command;its source,thermal record and failure
+are preserved separately. Correction changes only the observer's interpretation
+of the recipe's repository-relative object path,no actual recipe or object.
+
+Evidence under R896:`client-relocatable-link-audit.json`,
+`inspect-client-relocatable-link.py`,`client-relocatable-link-initial-failure.json`,
+`client-relocatable-link-controls/commands.json`and both thermal records.
+The raw readelf header remains unmodified;reversible JSON and a publication
+record retain its exact bytes and initial Git whitespace-check2without a rerun.
+The linked object/extracted device images stay local and are not promoted or
+committed as binaries. No recompilation,new numerical kernel,target access,
+GPU/model run or live Mini/server/controller/harness change. Actual target
+loader compilation,full executable link,private dispatch,original-value
+arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
+
 ## Original-F32 numerical client prepared in C17
 
 `tools/qualification/qwen_f32_stack_gpu.c`uses the actual shared C17 resource,
