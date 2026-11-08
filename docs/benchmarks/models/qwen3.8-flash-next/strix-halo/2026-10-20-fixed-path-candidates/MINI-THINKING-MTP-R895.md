@@ -151,6 +151,25 @@ budgets continue unchanged;no retry or additional model request is issued.
 
 ## Initial active mailman observation
 
+At21:09:27UTC,the same qualified reader finds43agent turns/all43exact full
+roundtrips distinct,46completed requests and117231reasoning tokens. Relative
+to20:45,the task adds18turns/20completed requests/44412reasoning tokens. The
+token-repeat detector increases from one episode/one job to three reasoning
+episodes/two jobs,with zero stopped jobs. Eight empty terminal-wait calls and
+three missing-file text markers are observed. No exact period1..32has three
+complete cycles. Distinct roundtrips are not proof of useful progress or
+semantic-loop absence,and do not erase the positive token-repeat observation.
+
+Failed/cancelled/output-validation and empty-STOP deltas stay zero. The
+separately sampled answerless LENGTH responses below remain valid;this reader
+does not claim complete response coverage. Last native agent step21:08:09,
+native result absent,same actual plan/keeper/server and four unchanged reader
+source pins verified. Actual bounded read and local projection exit0,
+CPU50.875C<98C. Evidence:`mailman-2109-observation.json`,dated
+`active-periodic-task-audit-20261108T210927866593Z.json`and
+`active-mailman-2109-read-thermal/`. No new task/model request,harness/runtime
+change,restart or native outcome is inferred.
+
 The saved20:06:43to21:00:15UTC interval adds41completed requests,
 104396generated/96017reasoning tokens,two length-in-reasoning completions and
 one token-repeat reasoning episode. Direct samples at20:18:52and20:51:42show

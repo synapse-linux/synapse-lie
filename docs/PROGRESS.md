@@ -1,3 +1,20 @@
+## 2026-11-08 — Mailman token-repeat observations grow while task remains active
+
+The unchanged original read-only observer at21:09:27UTC finds43agent turns,
+all43exact full roundtrips distinct,46completed requests/117231reasoning tokens.
+Since20:45,it adds18turns/20requests/44412reasoning tokens. The token-repeat
+detector now records three reasoning episodes in two jobs,zero stopped jobs;
+the previous counts were one episode/one job. Eight empty terminal-wait calls
+and three missing-file markers are recorded. No checked exact period1..32has
+three full cycles;this does not exclude semantic loops or erase token repeats.
+
+Failed/cancelled/output-validation/empty-STOP deltas stay zero;the separately
+sampled answerless LENGTH responses remain valid. The last saved agent step
+is21:08:09;native result is absent. Exact plan/keeper/server and all four reader
+source pins match the prior observer. Actual read and local projection exit0,
+CPU50.875C<98C. No task/model request,runtime/harness change or restart. Evidence:
+mailman-2109-observation.json,dated210927866593Z audit and its thermal record.
+
 ## 2026-11-08 — Mailman has two sampled answerless reasoning-LENGTH responses
 
 Saved original task10snapshots20:06:43to21:00:15UTC add41completed requests,
