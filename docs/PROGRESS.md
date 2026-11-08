@@ -1,3 +1,15 @@
+## 2026-11-08 — Original-F32 GPU control path mapped without a new variant
+
+Eight actual R886 source files rehash against the retained strong inventory.
+C17 F32 dense policy/common matrix owner reach existing GPU hipblasSgemm with
+F32 inputs/weights/output;small batches have an existing F32 SmallGemm leaf.
+Actual router/alpha-beta callers,source/device-type observation and F16-only
+MTP router-row guard are mapped. This is source evidence,not a new F32 model
+or numerical qualification. Loader retention/tails/budget,phase/graph/MTP
+binding and original-value GPU/performance/quality checks remain open.
+No runtime/controller input changes;thinking comparison still takes priority.
+[Caller map and explicit open gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#existing-gpu-path-for-a-later-original-f32-control).
+
 ## 2026-11-08 — Spark quality-removal crosscheck exposes retained HIP precision gate
 
 Read-only source review confirms Spark commit5c58c51bd disables and refuses

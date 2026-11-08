@@ -61,6 +61,30 @@ before calling that preparation harmless. Current server/harness/controller
 inputs stay unchanged. Evidence:`spark-original-weight-policy-crosscheck.json`;
 all named R886 source pins,committed Spark policy and live input pins pass.
 
+## Existing GPU path for a later original-F32 control
+
+Eight additional R886 source files match the retained strong inventory. The
+existing C17 route policy maps F32 matrix storage to`LIE_QWEN_DENSE_F32_BLAS`;
+the common matrix owner reaches`hipblasSgemm`with F32 weights,input and output.
+Small batches use the existing`SmallGemmForType<WeightType::kF32>`GPU leaf.
+`LinearAttention`is called with`projections_ready=false`and consumes the
+alpha/beta stack through`Dense`;`MoePrepare`likewise consumes the router stack.
+The shared observer records source and prepared device types separately.
+
+These source paths mean a future original-F32 control need not invent a new
+numerical kernel. They do not implement or qualify that control. The loader
+must retain the original F32 pointer/type/tail and budget its allocation rather
+than simply relabel the current half buffer. Bind actual prepared types in the
+shared model owner,and verify the phase routes,graphs,AR/MTP consumers and
+F16-only router-row opt-in fallbacks. In particular,the MTP row-reuse selector
+requires F16 and must not reinterpret original F32 bytes as half values.
+
+Actual original-value GPU arrays/FP64/guards/changed graphs/loaded images,
+memory/PP2048/TG128 and task-quality comparison remain open. No model payload,
+new build,GPU request,production patch or controller change occurs in this
+audit. Evidence:`original-f32-existing-gpu-path-audit.json`. It supplements
+the existing precision gate;the requested thinking comparison remains first.
+
 ## Execution and qualification
 
 The one-shot local controller waits for the shared strict1+18 retirement
