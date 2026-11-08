@@ -1,3 +1,15 @@
+## 2026-11-08 — R891 read-only native-trajectory observation
+
+Two bounded GPU-masked SSH inspections read only the original first-task native
+trajectory and existing management telemetry. Exact R891 plan/admission/boot/
+keeper/server checks pass;no commands are sent to the task or model. Exported
+records contain only counts,closed categories,metadata and hashes. At03:21UTC
+159agent steps include136identical consecutive action/feedback lists and127
+identical complete roundtrips,despite zero recorded core errors/token episodes.
+This is not a new model/GPU window,task verdict or cause attribution. Original
+suite/controller/server/settings and automatic retirement remain unchanged;
+R891 remains the sole admitted scope,no reservation or future grant.
+
 ## 2026-11-08 — R892 CPU kit refreshed; no additional target scope
 
 The SSM freezer now requires exact R891 plan305b4878 and corrected complete R888

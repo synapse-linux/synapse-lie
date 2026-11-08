@@ -1,0 +1,99 @@
+# SPDX-License-Identifier: MIT
+"""Counts and fingerprints from native Mini trajectories, without exporting text.
+
+Exact repeated actions are observations, not proof of an unproductive loop.
+Reported zero-usage steps are not counted as neural malformed responses.
+"""
+import collections
+import datetime
+import hashlib
+import json
+
+
+def fingerprint(value):
+    raw = json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=True).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
+def summarize(trajectory):
+    if not isinstance(trajectory, dict) or not isinstance(trajectory.get('steps'), list):
+        raise ValueError('Native trajectory steps missing')
+    if not trajectory['steps'] or len(trajectory['steps']) > 100000:
+        raise ValueError('Empty or excessive native trajectory')
+    agent, tools, messages, action_keys = [], [], [], []
+    sources = collections.Counter()
+    prompt_tokens = completion_tokens = zero_usage = waiting = 0
+    for step in trajectory['steps']:
+        if not isinstance(step, dict) or not isinstance(step.get('source'), str):
+            raise ValueError('Invalid native step')
+        # Unknown source labels are fingerprints, not arbitrary exported text.
+        sources[step['source'] if step['source'] in ('system', 'user', 'agent')
+                else 'other'] += 1
+        if step['source'] != 'agent':
+            continue
+        metrics = step.get('metrics')
+        if not isinstance(metrics, dict):
+            raise ValueError('Agent step metrics missing')
+        for name in ('prompt_tokens', 'completion_tokens'):
+            if type(metrics.get(name)) is not int or metrics[name] < 0:
+                raise ValueError('Invalid native token counter')
+        prompt_tokens += metrics['prompt_tokens']
+        completion_tokens += metrics['completion_tokens']
+        zero_usage += metrics['prompt_tokens'] == metrics['completion_tokens'] == 0
+        messages.append(fingerprint(step.get('message')))
+        calls = step.get('tool_calls', [])
+        if calls is None:
+            calls = []
+        if not isinstance(calls, list):
+            raise ValueError('Invalid native tool call list')
+        turn_actions = []
+        for call in calls:
+            if not isinstance(call, dict) or not isinstance(call.get('arguments'), dict):
+                raise ValueError('Invalid native tool arguments')
+            args = call['arguments']
+            key = fingerprint(dict(function=call.get('function_name'), arguments=args))
+            tools.append(key)
+            turn_actions.append(key)
+            if call.get('function_name') == 'bash_command':
+                text = args.get('keystrokes')
+                if not isinstance(text, str):
+                    raise ValueError('Invalid native terminal keystrokes')
+                waiting += not text.strip()
+        action_keys.append(fingerprint(turn_actions))
+        agent.append(step)
+    if not agent:
+        raise ValueError('No native agent steps')
+
+    def repeated(keys):
+        counts = collections.Counter(keys)
+        longest = run = 0
+        previous = None
+        for key in keys:
+            run = run + 1 if key == previous else 1
+            longest = max(longest, run)
+            previous = key
+        return dict(total=len(keys), distinct=len(counts),
+                    occurrences_beyond_first=sum(value - 1 for value in counts.values()),
+                    maximum_count=max(counts.values(), default=0),
+                    longest_consecutive=longest,
+                    most_frequent=[dict(sha256=key, count=value)
+                                   for key, value in counts.most_common(5)])
+
+    def timestamp(step):
+        value = step.get('timestamp')
+        if value is None:
+            return None
+        if not isinstance(value, str) or len(value) > 64:
+            raise ValueError('Invalid native timestamp')
+        return datetime.datetime.fromisoformat(value).isoformat()
+
+    return dict(schema='lie.native-mini-trajectory-counts.v1',
+                native_steps=len(trajectory['steps']), sources=dict(sources),
+                agent_steps=len(agent), prompt_tokens_accounted=prompt_tokens,
+                completion_tokens_accounted=completion_tokens, zero_usage_agent_steps=zero_usage,
+                terminal_empty_wait_calls=waiting, exact_messages=repeated(messages),
+                exact_tool_calls=repeated(tools), exact_turn_action_lists=repeated(action_keys),
+                first_agent_timestamp=timestamp(agent[0]),
+                last_agent_timestamp=timestamp(agent[-1]),
+                exports_raw_text=False, task_verdict_inferred=False,
+                unproductive_loop_proven=False, GPU_numerics_assessed=False)

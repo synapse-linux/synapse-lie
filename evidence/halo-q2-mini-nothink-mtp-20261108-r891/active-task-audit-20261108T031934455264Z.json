@@ -1,0 +1,170 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "audit_source_sha256": "8c4be3bfe447ac12e9634ee059473323b87bf485e4b91becb3abcaa87133c05b",
+  "observer_source_sha256": "f9ca233fe0d2dfdb2d46489ff40837e5ffec14c7ece103589f8f4af884a62ad0",
+  "sent_source_sha256": "440602f0ba6632f4fbfb0f3c219049472791efdd6b15bbb0e04376fc75e94649",
+  "stdout": "{\"observed_at\": \"2026-11-08T03:19:34.319630+00:00\", \"label\": \"halo-q2-mini-nothink-mtp-20261108-r891\", \"plan_sha256\": \"305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26\", \"task\": \"break-filter-js-from-html\", \"keeper\": {\"pid\": 1705220, \"start_ticks\": 150669674, \"group\": 1705220}, \"server\": {\"pid\": 1705225, \"start_ticks\": 150669693, \"group\": 1705224}, \"original_session_state\": \"RUNNER-01\", \"admission_sha256\": \"25cf605cb8ec2c2e7f09052b51ecd2aacd843852648dccbdabf08f010916d20f\", \"session_snapshot_sha256\": \"81e832272f5faaf0a793951a36048a637abf473d62704b8b847672ed6203ec8d\", \"new_task\": false, \"new_model_request\": false, \"GPU_work_started\": false, \"original_harness_modified\": false, \"future_grant\": false, \"state\": \"ORIGINAL_TRAJECTORY_SNAPSHOT\", \"native_trajectory_sha256\": \"2bee782fcb59e05e7869999290ffffc2d1b29b1e7ed610fa5325515aef0efa7e\", \"native_trajectory_bytes\": 384348, \"trajectory\": {\"schema\": \"lie.native-mini-trajectory-counts.v1\", \"native_steps\": 152, \"sources\": {\"user\": 1, \"agent\": 151}, \"agent_steps\": 151, \"prompt_tokens_accounted\": 6127388, \"completion_tokens_accounted\": 60680, \"zero_usage_agent_steps\": 0, \"terminal_empty_wait_calls\": 0, \"exact_messages\": {\"total\": 151, \"distinct\": 28, \"occurrences_beyond_first\": 123, \"maximum_count\": 120, \"longest_consecutive\": 119, \"most_frequent\": [{\"sha256\": \"2071eeecba38818f208701eb611092b66ae2238883f140d6df9373a234bba5ba\", \"count\": 120}, {\"sha256\": \"9bac787d4d5a398133943856e9d6f989dcd42f5af9bdd2a46b00c8177053cb08\", \"count\": 3}, {\"sha256\": \"30b849d815018a695a848b066ff6b5e0d43c9b38054406d794444705571433e3\", \"count\": 2}, {\"sha256\": \"e8dafa8c904f1e5a351f36d13f8f9ac3f212c862b49a932cbbde97e3e40ae0ed\", \"count\": 2}, {\"sha256\": \"12b3709f306ce22914af59cfce8ab1101b0fda220be5426a0466447ffc9b1041\", \"count\": 1}]}, \"exact_tool_calls\": {\"total\": 446, \"distinct\": 26, \"occurrences_beyond_first\": 420, \"maximum_count\": 148, \"longest_consecutive\": 1, \"most_frequent\": [{\"sha256\": \"b2c77479962f76cc09ba2b98d8754f407c32e6bd6085c192dfdc0037e6044d17\", \"count\": 148}, {\"sha256\": \"9caaf728834ff5e656050cd64d34cff51b0803e3542d552f98e90f8f8c6e4cab\", \"count\": 144}, {\"sha256\": \"655b612fa5f392e6ee13ed43a91d29c5321d5ee412ebd2540c2642989328d5eb\", \"count\": 129}, {\"sha256\": \"65ecf56bc819f9e695d59d4d7f0b7ada5974dc6552dc437da78a1e34c32c19b2\", \"count\": 2}, {\"sha256\": \"9e93c52a27383fa4665b78f4d408cbde39753a51da08b3007c8013e2c240ea01\", \"count\": 2}]}, \"exact_turn_action_lists\": {\"total\": 151, \"distinct\": 23, \"occurrences_beyond_first\": 128, \"maximum_count\": 129, \"longest_consecutive\": 128, \"most_frequent\": [{\"sha256\": \"91ab50dcc51013a2e40940297ef4dc75379f68fe235af88f3a20e72b6ef38159\", \"count\": 129}, {\"sha256\": \"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945\", \"count\": 1}, {\"sha256\": \"72ab058d6b25ff6d7eb8b93cd7f75b18c2c3ef504bba13974f7557fc408177a6\", \"count\": 1}, {\"sha256\": \"8d13676f48c43acef3c946838beaaa357a6be5a2538c453f41140dafc3d92fb3\", \"count\": 1}, {\"sha256\": \"85e571554351fb67e807e7aaf85118575c966d9b9f7f55898f55a934369c6a3b\", \"count\": 1}]}, \"first_agent_timestamp\": \"2026-11-08T02:39:57.830242+00:00\", \"last_agent_timestamp\": \"2026-11-08T03:19:32.702919+00:00\", \"exports_raw_text\": false, \"task_verdict_inferred\": false, \"unproductive_loop_proven\": false, \"GPU_numerics_assessed\": false}, \"live_partial_observation\": true, \"task_before_sha256\": \"7ebcddde2b54a6dc37ee4458eff7a750d9ec49c85d987572d788d6f0f9d82276\", \"telemetry_snapshot_sha256\": \"eb42ea2aa40dd587c37372dfde144b40f914e54b83efa9d663d811e9a55cbd58\", \"telemetry_not_a_task_verdict\": true, \"task_counter_deltas\": {\"scheduler\": {\"completed\": 151, \"cancelled\": 0, \"failed\": 0, \"output_validation_errors\": 0, \"reasoning_tokens\": 0}, \"token_loops\": {\"episodes\": 0, \"detected_jobs\": 0, \"stopped_jobs\": 0, \"reasoning_episodes\": 0, \"answer_episodes\": 0}, \"completions\": {\"retired_jobs\": 151, \"empty_open\": 0, \"empty_closed\": 0, \"empty_no_reasoning\": 0, \"whitespace_only\": 0}}, \"task_verdict_inferred\": false}\n",
+  "stderr": "",
+  "observation": {
+    "observed_at": "2026-11-08T03:19:34.319630+00:00",
+    "label": "halo-q2-mini-nothink-mtp-20261108-r891",
+    "plan_sha256": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26",
+    "task": "break-filter-js-from-html",
+    "keeper": {
+      "pid": 1705220,
+      "start_ticks": 150669674,
+      "group": 1705220
+    },
+    "server": {
+      "pid": 1705225,
+      "start_ticks": 150669693,
+      "group": 1705224
+    },
+    "original_session_state": "RUNNER-01",
+    "admission_sha256": "25cf605cb8ec2c2e7f09052b51ecd2aacd843852648dccbdabf08f010916d20f",
+    "session_snapshot_sha256": "81e832272f5faaf0a793951a36048a637abf473d62704b8b847672ed6203ec8d",
+    "new_task": false,
+    "new_model_request": false,
+    "GPU_work_started": false,
+    "original_harness_modified": false,
+    "future_grant": false,
+    "state": "ORIGINAL_TRAJECTORY_SNAPSHOT",
+    "native_trajectory_sha256": "2bee782fcb59e05e7869999290ffffc2d1b29b1e7ed610fa5325515aef0efa7e",
+    "native_trajectory_bytes": 384348,
+    "trajectory": {
+      "schema": "lie.native-mini-trajectory-counts.v1",
+      "native_steps": 152,
+      "sources": {
+        "user": 1,
+        "agent": 151
+      },
+      "agent_steps": 151,
+      "prompt_tokens_accounted": 6127388,
+      "completion_tokens_accounted": 60680,
+      "zero_usage_agent_steps": 0,
+      "terminal_empty_wait_calls": 0,
+      "exact_messages": {
+        "total": 151,
+        "distinct": 28,
+        "occurrences_beyond_first": 123,
+        "maximum_count": 120,
+        "longest_consecutive": 119,
+        "most_frequent": [
+          {
+            "sha256": "2071eeecba38818f208701eb611092b66ae2238883f140d6df9373a234bba5ba",
+            "count": 120
+          },
+          {
+            "sha256": "9bac787d4d5a398133943856e9d6f989dcd42f5af9bdd2a46b00c8177053cb08",
+            "count": 3
+          },
+          {
+            "sha256": "30b849d815018a695a848b066ff6b5e0d43c9b38054406d794444705571433e3",
+            "count": 2
+          },
+          {
+            "sha256": "e8dafa8c904f1e5a351f36d13f8f9ac3f212c862b49a932cbbde97e3e40ae0ed",
+            "count": 2
+          },
+          {
+            "sha256": "12b3709f306ce22914af59cfce8ab1101b0fda220be5426a0466447ffc9b1041",
+            "count": 1
+          }
+        ]
+      },
+      "exact_tool_calls": {
+        "total": 446,
+        "distinct": 26,
+        "occurrences_beyond_first": 420,
+        "maximum_count": 148,
+        "longest_consecutive": 1,
+        "most_frequent": [
+          {
+            "sha256": "b2c77479962f76cc09ba2b98d8754f407c32e6bd6085c192dfdc0037e6044d17",
+            "count": 148
+          },
+          {
+            "sha256": "9caaf728834ff5e656050cd64d34cff51b0803e3542d552f98e90f8f8c6e4cab",
+            "count": 144
+          },
+          {
+            "sha256": "655b612fa5f392e6ee13ed43a91d29c5321d5ee412ebd2540c2642989328d5eb",
+            "count": 129
+          },
+          {
+            "sha256": "65ecf56bc819f9e695d59d4d7f0b7ada5974dc6552dc437da78a1e34c32c19b2",
+            "count": 2
+          },
+          {
+            "sha256": "9e93c52a27383fa4665b78f4d408cbde39753a51da08b3007c8013e2c240ea01",
+            "count": 2
+          }
+        ]
+      },
+      "exact_turn_action_lists": {
+        "total": 151,
+        "distinct": 23,
+        "occurrences_beyond_first": 128,
+        "maximum_count": 129,
+        "longest_consecutive": 128,
+        "most_frequent": [
+          {
+            "sha256": "91ab50dcc51013a2e40940297ef4dc75379f68fe235af88f3a20e72b6ef38159",
+            "count": 129
+          },
+          {
+            "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "count": 1
+          },
+          {
+            "sha256": "72ab058d6b25ff6d7eb8b93cd7f75b18c2c3ef504bba13974f7557fc408177a6",
+            "count": 1
+          },
+          {
+            "sha256": "8d13676f48c43acef3c946838beaaa357a6be5a2538c453f41140dafc3d92fb3",
+            "count": 1
+          },
+          {
+            "sha256": "85e571554351fb67e807e7aaf85118575c966d9b9f7f55898f55a934369c6a3b",
+            "count": 1
+          }
+        ]
+      },
+      "first_agent_timestamp": "2026-11-08T02:39:57.830242+00:00",
+      "last_agent_timestamp": "2026-11-08T03:19:32.702919+00:00",
+      "exports_raw_text": false,
+      "task_verdict_inferred": false,
+      "unproductive_loop_proven": false,
+      "GPU_numerics_assessed": false
+    },
+    "live_partial_observation": true,
+    "task_before_sha256": "7ebcddde2b54a6dc37ee4458eff7a750d9ec49c85d987572d788d6f0f9d82276",
+    "telemetry_snapshot_sha256": "eb42ea2aa40dd587c37372dfde144b40f914e54b83efa9d663d811e9a55cbd58",
+    "telemetry_not_a_task_verdict": true,
+    "task_counter_deltas": {
+      "scheduler": {
+        "completed": 151,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0,
+        "reasoning_tokens": 0
+      },
+      "token_loops": {
+        "episodes": 0,
+        "detected_jobs": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0
+      },
+      "completions": {
+        "retired_jobs": 151,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "whitespace_only": 0
+      }
+    },
+    "task_verdict_inferred": false
+  }
+}

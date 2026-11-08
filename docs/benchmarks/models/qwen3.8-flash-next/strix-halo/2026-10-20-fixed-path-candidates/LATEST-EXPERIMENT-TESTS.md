@@ -19,7 +19,7 @@ actual model-delivery result; no minimum gain threshold is introduced.
 | SSM weight-stream,R878–R892 | Source/capsule/reviewer and14CPU kit unit cases;48transport/56Mini-retirement/4canonical refusals,actual R888 replay | Receipt-reader/R891 exact-plan refresh complete. Actual freezer returns75 before SSH while R891 is active. Actual HIP/GPU/timing remain open;no automatic build admission. |
 | Original Mini,R871 | All19tasks,13PASS/five verifier failures/one timeout,797hashes | Closed and retained. The five no-exception failures are native verifier assertions;their primary engine/model cause is not established. |
 | Initial local Mini attempt,R890 | Receipt reader fails1 before SSH/freeze/stage;no model/task started | Preserved,not retried under the same identity. Canonical-walk reader is corrected and actual109-artifact replay passes. |
-| Requested original Mini,R891 | Fresh live gates/two masked preflights0,admitted02:38:47UTC;first task active | Same R886 server,thinking OFF/embedded MTP ON,C1/19original tasks/one attempt. Positive MTP drafts/zero reasoning observed;no task verdict inferred. Automatic bounded closure/collection,no future grant. |
+| Requested original Mini,R891 | Fresh live gates/two masked preflights0;first task active. Read-only03:21UTC native audit:159agent steps,136identical consecutive action/feedback lists,127identical full roundtrips | Same R886 server,thinking OFF/MTP ON,C1/19original tasks. Recorded core failures/empty replies/token-loop episodes0do not exclude the observed cross-turn repetition. Cause/task verdict remain open;original suite unchanged. |
 
 R843's separate machine-readable decision already closes the admission choice:
 `NO_REPRODUCIBLE_MODEL_GAIN_256K_KEEP_WORD_PRIVATE_RETAIN_OPERATOR_POSITIVE`.
@@ -45,6 +45,13 @@ adapter function bodies are exact,the remaining body is model-opening binding.
 The per-dispatch observer is larger but remains bounded. Static inspection
 does not explain the2.7064495ms PP2K delta:the PP guard and promotion remain
 open,with no correctness-check removal or additional GPU window.
+
+[R891 live Mini audit](MINI-NOTHINK-MTP-R891.md) separates repeated agent/tool
+roundtrips from per-response token loops and zero-usage fallback steps. Five
+CPU controls and two saved historical trajectory replays pass. Current native
+action/feedback repetition is observed despite zero recorded core errors;
+its engine/model/MTP/cache cause is not established. No task or harness patch,
+retry,early stop or additional GPU window is introduced by this inspection.
 
 ## 2026-11-07 — R867 original Mini active;R868matched Q8 link prepared locally
 

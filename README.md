@@ -38,6 +38,11 @@ path;full GPU numerical/graph/loaded-image/timing gates remain open.
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
+[Original no-thinking/MTP Mini R891](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
+the first task is still active. Native trajectory inspection finds repeated
+agent/tool roundtrips despite zero recorded core errors and token-loop episodes.
+Cause and task verdict remain open;the original suite and server are unchanged.
+
 [SSM build-kit refresh R892](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md):
 14CPU unit cases and exact canonical/Mini receipt controls pass. The requested
 Mini must actually finish before a fresh build scope;no automatic device work,

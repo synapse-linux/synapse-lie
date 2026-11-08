@@ -1,3 +1,21 @@
+## 2026-11-08 — R891 native agent roundtrip repetition observed
+
+At03:21:50UTC the original first task is active with159native agent steps.
+Its command lists and observation-content lists repeat136times consecutively;
+127consecutive complete message/action/feedback roundtrips are identical.
+All159steps have positive accounted usage. Recorded scheduler/output errors,
+empty replies and within-response token-loop episodes remain0;these counters
+do not exclude the observed cross-turn repetition. No model/kernel/MTP/cache/
+template/harness cause or completed quality verdict is established.
+
+Bounded read-only inspection exports only counts,closed categories,identities
+and hashes. Five CPU controls and exact saved R871 first-task/timeout replays
+pass,including895historical zero-usage steps without claiming895neural errors.
+CPU peaks51.375/51.875C. Both live snapshots and the initial audit source remain
+bound. Original Mini/server/settings are unchanged;no task stop/retry or new
+model/GPU request. Full19task verdicts and actual retirement remain pending.
+[Scope,actual counts and remaining checks](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md).
+
 ## 2026-11-08 — R892 SSM kit refresh complete; actual Mini still has priority
 
 The unstarted SSM kit now binds the actual requested R891 exact plan and uses

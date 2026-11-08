@@ -1,0 +1,658 @@
+{
+  "passed": true,
+  "audit_controls": 5,
+  "source_pins": [
+    {
+      "path": "tools/qualification/mini_trajectory_audit.py",
+      "bytes": 7128,
+      "sha256": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a"
+    },
+    {
+      "path": "tools/qualification/test-mini-trajectory-audit.py",
+      "bytes": 4041,
+      "sha256": "1a0444de5005d5837048a01f26cac534753184a2ee789b20191b179eec6b6239"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/inspect-active-task.py",
+      "bytes": 5403,
+      "sha256": "f9ca233fe0d2dfdb2d46489ff40837e5ffec14c7ece103589f8f4af884a62ad0"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/qualify-live-audit.py",
+      "bytes": 5760,
+      "sha256": "d3f784f0905ef4cc509b98cb6017338d210431515d27202ec4a63b63c9f56515"
+    }
+  ],
+  "live_observation_pins": [
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/active-task-audit-20261108T031934455264Z.json",
+      "bytes": 9899,
+      "sha256": "7c57b34c6653c8b123efc1e55cf6b8c57a122e88dda3e57d2c41ae79b0a8faf5"
+    },
+    {
+      "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/active-task-audit-20261108T032151062210Z.json",
+      "bytes": 14137,
+      "sha256": "054d3b3ef58a2d5acd815c37f2788fa7956c709523343f46dd80be73c8d995c4"
+    }
+  ],
+  "thermal": {
+    "path": "evidence/halo-q2-mini-nothink-mtp-20261108-r891/live-roundtrip-controls-thermal/result.json",
+    "bytes": 414,
+    "sha256": "11a0201621103cb8478eb854120adc79b1a8762b5a7ecf71bf79eb23a1a0661c"
+  },
+  "original_Mini_plan_sha256": "305b487836e28e86d951b23e07f36ed8bdc3651b10f62774a13e38416c612b26",
+  "partial_observed_at": "2026-11-08T03:21:50.861036+00:00",
+  "task": "break-filter-js-from-html",
+  "finding": "AGENT_ROUNDTRIP_REPETITION_WITH_ZERO_RECORDED_CORE_ERRORS",
+  "historical_original_trajectory_replays": [
+    {
+      "task": "break-filter-js-from-html",
+      "source": {
+        "path": "evidence/halo-q2-mini-nothink-mtp-20261107-r871/halo-q2-mini-nothink-mtp-20261107-r871/q2/benchmark/jobs/lie-q2-mini-mtp-r871-01-break-filter-js-from-html/break-filter-js-from-html__Y33Pet5/agent/trajectory.json",
+        "bytes": 35210,
+        "sha256": "2eb47deaa4ca15d8df476935586cec26eb4b1d995216976db2222d350b8a7def"
+      },
+      "counts": {
+        "schema": "lie.native-mini-trajectory-counts.v1",
+        "native_steps": 14,
+        "sources": {
+          "user": 1,
+          "agent": 13
+        },
+        "agent_steps": 13,
+        "prompt_tokens_accounted": 64750,
+        "completion_tokens_accounted": 3241,
+        "zero_usage_agent_steps": 0,
+        "terminal_empty_wait_calls": 0,
+        "exact_messages": {
+          "total": 13,
+          "distinct": 13,
+          "occurrences_beyond_first": 0,
+          "maximum_count": 1,
+          "longest_consecutive": 1,
+          "most_frequent": [
+            {
+              "sha256": "e572977597041209953f9ec24dadc66cf9a6317bfbc2ede992d642a423b7c1f8",
+              "count": 1
+            },
+            {
+              "sha256": "873fc47e93bad8ce4905ab41e7581562a00b70a0d5fe70271ef95960482b91fa",
+              "count": 1
+            },
+            {
+              "sha256": "86ee141e5cec618f37ba4b9419f29a52b4d7c3b9a3f8815dc70dbd33d123b2f0",
+              "count": 1
+            },
+            {
+              "sha256": "5a5e6697f0e8443db163742de7b156b146a9035bc94f1c9cc3bc4d0c85e6b4f7",
+              "count": 1
+            },
+            {
+              "sha256": "c91a55c389e0e323a23eadbeb54ed2c6945b940c7195dda5af76d5defb74fe3a",
+              "count": 1
+            }
+          ]
+        },
+        "exact_tool_calls": {
+          "total": 28,
+          "distinct": 25,
+          "occurrences_beyond_first": 3,
+          "maximum_count": 3,
+          "longest_consecutive": 2,
+          "most_frequent": [
+            {
+              "sha256": "caa1d70c3b48e7edc3e08cca888aa83f515af4c7f7adc0b5421a8e52b9dcf432",
+              "count": 3
+            },
+            {
+              "sha256": "ec110c3771e60b6bcb08a93238e3c7c715eac0f26249be048e259bb77ddc956e",
+              "count": 2
+            },
+            {
+              "sha256": "68046fc48978a028d8925209328244bb73fd01d4082282a6591d8ad6ddc0b9af",
+              "count": 1
+            },
+            {
+              "sha256": "74fce85975264eb6231b9b3a775cc91d808cda7a5ac4613b2222981e734e15f6",
+              "count": 1
+            },
+            {
+              "sha256": "ca4022b1524e825cf9838c1c577bbc5c381a652ed1e65a8169392a42a706a58c",
+              "count": 1
+            }
+          ]
+        },
+        "exact_turn_action_lists": {
+          "total": 13,
+          "distinct": 12,
+          "occurrences_beyond_first": 1,
+          "maximum_count": 2,
+          "longest_consecutive": 2,
+          "most_frequent": [
+            {
+              "sha256": "16b3bcb5936998fe3f6d0d177e353a5e75568b45348b09c179b0d5f231e7923c",
+              "count": 2
+            },
+            {
+              "sha256": "d478387cda1907022a13bf9375d17d24435b5051c652c184d25bbf46489a0f5b",
+              "count": 1
+            },
+            {
+              "sha256": "1d565abc15080dd415e674571d0efa9f7554ce3341e496152a4a7c97c56c8996",
+              "count": 1
+            },
+            {
+              "sha256": "465be7ed62ec218412ecbc27e099a8b114f4ba821942f9501f8b57427a4bc6fb",
+              "count": 1
+            },
+            {
+              "sha256": "f42a08a03173044691fcaeb83d8d22d57ffcea8be0ebebc6a8d6588eff3c3560",
+              "count": 1
+            }
+          ]
+        },
+        "steps_with_observations": 13,
+        "exact_observation_content_lists": {
+          "total": 13,
+          "distinct": 13,
+          "occurrences_beyond_first": 0,
+          "maximum_count": 1,
+          "longest_consecutive": 1,
+          "most_frequent": [
+            {
+              "sha256": "3718db87a2f23374df81ff1e9108f88ad3493d3a12cd2613c227d118240d6a58",
+              "count": 1
+            },
+            {
+              "sha256": "0509808307364447d171999266a337ae5179951ee097169db60c74fa54ee92aa",
+              "count": 1
+            },
+            {
+              "sha256": "78a2fa20fc9e0ca559336a6e9cb17cdbd7b80e07672aa15dd9c56861652a5854",
+              "count": 1
+            },
+            {
+              "sha256": "1f057b9848c7f7941225135da41e72c60d1e2a387ab744ba97b5183b26cbc3c3",
+              "count": 1
+            },
+            {
+              "sha256": "c644f560a8044039b01f6a5ad17e8fa0350e7ab25b1d2372518a2320ad15fe73",
+              "count": 1
+            }
+          ]
+        },
+        "exact_message_action_observation_roundtrips": {
+          "total": 13,
+          "distinct": 13,
+          "occurrences_beyond_first": 0,
+          "maximum_count": 1,
+          "longest_consecutive": 1,
+          "most_frequent": [
+            {
+              "sha256": "293548389f684c086348f88bb5ce24c8be800ddd0805973d360cea6d433bb2e1",
+              "count": 1
+            },
+            {
+              "sha256": "481d8934b09730eb7fb0d750624ec0c7d8ccfa29a4f3cc56a543683a374416b4",
+              "count": 1
+            },
+            {
+              "sha256": "b0ccf8527350d7833e898863d51caf8111011299faf581e8372c9138c8e93842",
+              "count": 1
+            },
+            {
+              "sha256": "f77d47fbc8804b5d7cd2d8856c6624915029ba67bdab569201b0151e02c50cee",
+              "count": 1
+            },
+            {
+              "sha256": "af284069207c1c7f104688b1003b37aa4a5a08942f9d87ac17fea63db8d57117",
+              "count": 1
+            }
+          ]
+        },
+        "terminal_program_categories": {
+          "cat": 15,
+          "python3": 2,
+          "python": 6,
+          "ls": 1,
+          "OTHER": 2
+        },
+        "observation_text_marker_occurrences": {
+          "assertion_marker": 0,
+          "traceback_marker": 0,
+          "syntax_error_marker": 0,
+          "JSON_error_marker": 0,
+          "missing_file_marker": 2,
+          "connection_refused_marker": 0,
+          "timeout_marker": 0,
+          "tmux_absent_marker": 0
+        },
+        "observation_markers_are_not_distinct_exceptions": true,
+        "first_agent_timestamp": "2026-11-07T18:04:26.255906+00:00",
+        "last_agent_timestamp": "2026-11-07T18:08:39.570014+00:00",
+        "exports_raw_text": false,
+        "task_verdict_inferred": false,
+        "unproductive_loop_proven": false,
+        "GPU_numerics_assessed": false
+      },
+      "new_task": false
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "source": {
+        "path": "evidence/halo-q2-mini-nothink-mtp-20261107-r871/halo-q2-mini-nothink-mtp-20261107-r871/q2/benchmark/jobs/lie-q2-mini-mtp-r871-02-fix-ocaml-gc/fix-ocaml-gc__JidF8uN/agent/trajectory.json",
+        "bytes": 1648080,
+        "sha256": "da1e65462e8f2760138adfdfbb97b51c4d3cf46610636b67ac9a3779cfafddf7"
+      },
+      "counts": {
+        "schema": "lie.native-mini-trajectory-counts.v1",
+        "native_steps": 1194,
+        "sources": {
+          "user": 1,
+          "agent": 1193
+        },
+        "agent_steps": 1193,
+        "prompt_tokens_accounted": 40716625,
+        "completion_tokens_accounted": 38596,
+        "zero_usage_agent_steps": 895,
+        "terminal_empty_wait_calls": 0,
+        "exact_messages": {
+          "total": 1193,
+          "distinct": 25,
+          "occurrences_beyond_first": 1168,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "d95fec6a7d51803a37482bcb48147397fa70d259df50c5d25e25809ac019f9ef",
+              "count": 895
+            },
+            {
+              "sha256": "5c0fe452b65460895cb00733e6f9c64dde0acbb67f802857302e232380f05aee",
+              "count": 275
+            },
+            {
+              "sha256": "52032fa0a17bd1acc837bbf9b1ed13d9aee6ff1215ba9f9f029d9284a87687a5",
+              "count": 1
+            },
+            {
+              "sha256": "39066ed45b9ff214ed31c85fe79df65acc75432f2747c1fd6a6d97bef206b1b8",
+              "count": 1
+            },
+            {
+              "sha256": "d3e05318e53acf06af1dd36eca6142a75568f4c505a53a57db21b502eb84b4e3",
+              "count": 1
+            }
+          ]
+        },
+        "exact_tool_calls": {
+          "total": 315,
+          "distinct": 36,
+          "occurrences_beyond_first": 279,
+          "maximum_count": 278,
+          "longest_consecutive": 276,
+          "most_frequent": [
+            {
+              "sha256": "f2853fb625efc732cabb32db3ef3acd4c207a5408c976fbbfe4df549df2a6cfc",
+              "count": 278
+            },
+            {
+              "sha256": "27a37c4849e2487f873e9ac8c544eee76ab41e6a389c004d7ac9d4cc4517c807",
+              "count": 2
+            },
+            {
+              "sha256": "c859eb1e1aedbd42fc7515f5686d3796e80136f6b2f3bec9e3b3dacb3c2bf155",
+              "count": 2
+            },
+            {
+              "sha256": "052d2013f3b519293504937456fdefb05ce538cfa00a64d0219ad8a656af0012",
+              "count": 1
+            },
+            {
+              "sha256": "738dd3712a7e0cc2faff4b5388fd7fa9ff74c88dd34d909012435c9c3a13d888",
+              "count": 1
+            }
+          ]
+        },
+        "exact_turn_action_lists": {
+          "total": 1193,
+          "distinct": 23,
+          "occurrences_beyond_first": 1170,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+              "count": 895
+            },
+            {
+              "sha256": "fbc473afb86e3164572237658a09f107e872bab5546322c2c3156bebc0e2ca36",
+              "count": 277
+            },
+            {
+              "sha256": "252a0090aa8600a4981dbf8189a97dae481ac606bfee0f8020adcd15513a12b2",
+              "count": 1
+            },
+            {
+              "sha256": "814f561450148dec4ae0e673dcbefa13bf51ce67e03e8eb0dd49d0cd9a9d5f6d",
+              "count": 1
+            },
+            {
+              "sha256": "010f513872e16f0c2192fe89db0bda78a1e6858aab99d712878ce871017c7601",
+              "count": 1
+            }
+          ]
+        },
+        "steps_with_observations": 1193,
+        "exact_observation_content_lists": {
+          "total": 1193,
+          "distinct": 36,
+          "occurrences_beyond_first": 1157,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "34a7316fac6a3a9b191f8e2805989c8a041e3e253ffa0883ea12ea9eb4a22e2f",
+              "count": 895
+            },
+            {
+              "sha256": "30f5c5079ae5738d58cd2adbedc51fcc33b1e36c6f39fd11e02f6890236c265c",
+              "count": 178
+            },
+            {
+              "sha256": "c3b87db4abd14611d53549c461650d18e4b0f85ec2dc2da5d9457c3f10d9e2d2",
+              "count": 33
+            },
+            {
+              "sha256": "df3f46eb95f0f20aecfc380344de605d5a05c3ed19f86e4bb440cca2a764dd16",
+              "count": 17
+            },
+            {
+              "sha256": "82ddf3b8093071a5f0386f00f5116b5b3c3e96bebe6c545c4896ee9835a39f6d",
+              "count": 12
+            }
+          ]
+        },
+        "exact_message_action_observation_roundtrips": {
+          "total": 1193,
+          "distinct": 38,
+          "occurrences_beyond_first": 1155,
+          "maximum_count": 895,
+          "longest_consecutive": 894,
+          "most_frequent": [
+            {
+              "sha256": "7b8dd287fee1631f04c3ab1babc7be0c184b8cb512768526b9539be7bb99cb16",
+              "count": 895
+            },
+            {
+              "sha256": "bae4c899d293ccc6f820236403bd02055e49f52146f77755c58cc0a77c01e11d",
+              "count": 177
+            },
+            {
+              "sha256": "e33073b50041e807837f794dfe2122bceb836b7e1174bd821beac32ba9dc03b3",
+              "count": 33
+            },
+            {
+              "sha256": "ebbdf64d91b59f1bc48a87f2b908e6fc623e75c53c5295e544c08ed017c3164e",
+              "count": 17
+            },
+            {
+              "sha256": "d4b7d9c3ec4107b8b9bc696bc06b7d3c603bff38dbe6c0613a8c8b91c4e31160",
+              "count": 12
+            }
+          ]
+        },
+        "terminal_program_categories": {
+          "ls": 5,
+          "cat": 4,
+          "OTHER": 4,
+          "git": 2,
+          "grep": 10,
+          "find": 1,
+          "sed": 289
+        },
+        "observation_text_marker_occurrences": {
+          "assertion_marker": 0,
+          "traceback_marker": 0,
+          "syntax_error_marker": 0,
+          "JSON_error_marker": 0,
+          "missing_file_marker": 1,
+          "connection_refused_marker": 0,
+          "timeout_marker": 0,
+          "tmux_absent_marker": 0
+        },
+        "observation_markers_are_not_distinct_exceptions": true,
+        "first_agent_timestamp": "2026-11-07T18:10:14.768488+00:00",
+        "last_agent_timestamp": "2026-11-07T21:09:59.018912+00:00",
+        "exports_raw_text": false,
+        "task_verdict_inferred": false,
+        "unproductive_loop_proven": false,
+        "GPU_numerics_assessed": false
+      },
+      "new_task": false
+    }
+  ],
+  "current_partial_counts": {
+    "schema": "lie.native-mini-trajectory-counts.v1",
+    "native_steps": 160,
+    "sources": {
+      "user": 1,
+      "agent": 159
+    },
+    "agent_steps": 159,
+    "prompt_tokens_accounted": 6794596,
+    "completion_tokens_accounted": 64024,
+    "zero_usage_agent_steps": 0,
+    "terminal_empty_wait_calls": 0,
+    "exact_messages": {
+      "total": 159,
+      "distinct": 28,
+      "occurrences_beyond_first": 131,
+      "maximum_count": 128,
+      "longest_consecutive": 127,
+      "most_frequent": [
+        {
+          "sha256": "2071eeecba38818f208701eb611092b66ae2238883f140d6df9373a234bba5ba",
+          "count": 128
+        },
+        {
+          "sha256": "9bac787d4d5a398133943856e9d6f989dcd42f5af9bdd2a46b00c8177053cb08",
+          "count": 3
+        },
+        {
+          "sha256": "30b849d815018a695a848b066ff6b5e0d43c9b38054406d794444705571433e3",
+          "count": 2
+        },
+        {
+          "sha256": "e8dafa8c904f1e5a351f36d13f8f9ac3f212c862b49a932cbbde97e3e40ae0ed",
+          "count": 2
+        },
+        {
+          "sha256": "12b3709f306ce22914af59cfce8ab1101b0fda220be5426a0466447ffc9b1041",
+          "count": 1
+        }
+      ]
+    },
+    "exact_tool_calls": {
+      "total": 470,
+      "distinct": 26,
+      "occurrences_beyond_first": 444,
+      "maximum_count": 156,
+      "longest_consecutive": 1,
+      "most_frequent": [
+        {
+          "sha256": "b2c77479962f76cc09ba2b98d8754f407c32e6bd6085c192dfdc0037e6044d17",
+          "count": 156
+        },
+        {
+          "sha256": "9caaf728834ff5e656050cd64d34cff51b0803e3542d552f98e90f8f8c6e4cab",
+          "count": 152
+        },
+        {
+          "sha256": "655b612fa5f392e6ee13ed43a91d29c5321d5ee412ebd2540c2642989328d5eb",
+          "count": 137
+        },
+        {
+          "sha256": "65ecf56bc819f9e695d59d4d7f0b7ada5974dc6552dc437da78a1e34c32c19b2",
+          "count": 2
+        },
+        {
+          "sha256": "9e93c52a27383fa4665b78f4d408cbde39753a51da08b3007c8013e2c240ea01",
+          "count": 2
+        }
+      ]
+    },
+    "exact_turn_action_lists": {
+      "total": 159,
+      "distinct": 23,
+      "occurrences_beyond_first": 136,
+      "maximum_count": 137,
+      "longest_consecutive": 136,
+      "most_frequent": [
+        {
+          "sha256": "91ab50dcc51013a2e40940297ef4dc75379f68fe235af88f3a20e72b6ef38159",
+          "count": 137
+        },
+        {
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "count": 1
+        },
+        {
+          "sha256": "72ab058d6b25ff6d7eb8b93cd7f75b18c2c3ef504bba13974f7557fc408177a6",
+          "count": 1
+        },
+        {
+          "sha256": "8d13676f48c43acef3c946838beaaa357a6be5a2538c453f41140dafc3d92fb3",
+          "count": 1
+        },
+        {
+          "sha256": "85e571554351fb67e807e7aaf85118575c966d9b9f7f55898f55a934369c6a3b",
+          "count": 1
+        }
+      ]
+    },
+    "steps_with_observations": 159,
+    "exact_observation_content_lists": {
+      "total": 159,
+      "distinct": 23,
+      "occurrences_beyond_first": 136,
+      "maximum_count": 137,
+      "longest_consecutive": 136,
+      "most_frequent": [
+        {
+          "sha256": "c8919774a948f1af7ea90eada985e0ee4708c54b552c8cde5c77611a11d4f40e",
+          "count": 137
+        },
+        {
+          "sha256": "18b1a666b8cdcd643649a77957e91dc05885bf44d09acd40b5b1d371a0bbf5db",
+          "count": 1
+        },
+        {
+          "sha256": "19afb3ca41cf186159486ac621ee61a844ffae091b677eaa79b0fc6330d78f8a",
+          "count": 1
+        },
+        {
+          "sha256": "4d3366d7f05900ae2e8e47b99b353c30f85cbebc9b742eb5ee0a3d928fb1556d",
+          "count": 1
+        },
+        {
+          "sha256": "f209b6f9d978e385d12f170d342c7ac2d992c0f35df4f4efc0598c806c7db1d8",
+          "count": 1
+        }
+      ]
+    },
+    "exact_message_action_observation_roundtrips": {
+      "total": 159,
+      "distinct": 28,
+      "occurrences_beyond_first": 131,
+      "maximum_count": 128,
+      "longest_consecutive": 127,
+      "most_frequent": [
+        {
+          "sha256": "48b8c9e7c63f4207d7208c7f137bc11907d2c83efa0445ffeb90585136d4645b",
+          "count": 128
+        },
+        {
+          "sha256": "1823132e822c77fac3efa42a3e841879fb60d9e4e249a0c3191e30e98cf85786",
+          "count": 3
+        },
+        {
+          "sha256": "cffd11df49324c44a8f81bcfafc883919926fd5062ee06f349146a9f93677240",
+          "count": 2
+        },
+        {
+          "sha256": "986cc20d9a5ba0183545e1b46256f384323f2822ef50f4be49c049094364b667",
+          "count": 2
+        },
+        {
+          "sha256": "4299795f726dcecaa58c0bec5996df089024bf235a566b278cc821199af5bdc7",
+          "count": 1
+        }
+      ]
+    },
+    "terminal_program_categories": {
+      "cat": 308,
+      "python": 156,
+      "printf": 2,
+      "OTHER": 4
+    },
+    "observation_text_marker_occurrences": {
+      "assertion_marker": 2,
+      "traceback_marker": 2,
+      "syntax_error_marker": 0,
+      "JSON_error_marker": 0,
+      "missing_file_marker": 1,
+      "connection_refused_marker": 0,
+      "timeout_marker": 0,
+      "tmux_absent_marker": 0
+    },
+    "observation_markers_are_not_distinct_exceptions": true,
+    "first_agent_timestamp": "2026-11-08T02:39:57.830242+00:00",
+    "last_agent_timestamp": "2026-11-08T03:21:38.133631+00:00",
+    "exports_raw_text": false,
+    "task_verdict_inferred": false,
+    "unproductive_loop_proven": false,
+    "GPU_numerics_assessed": false
+  },
+  "current_task_counter_deltas": {
+    "scheduler": {
+      "completed": 160,
+      "cancelled": 0,
+      "failed": 0,
+      "output_validation_errors": 0,
+      "reasoning_tokens": 0
+    },
+    "token_loops": {
+      "episodes": 0,
+      "detected_jobs": 0,
+      "stopped_jobs": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0
+    },
+    "completions": {
+      "retired_jobs": 160,
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0,
+      "whitespace_only": 0
+    }
+  },
+  "root_cause_isolated": false,
+  "completed_task_verdict": false,
+  "quality_promotion": false,
+  "original_harness_modified": false,
+  "model_source_or_settings_changed": false,
+  "original_task_stopped": false,
+  "original_task_retried": false,
+  "new_GPU_window": false,
+  "new_model_request": false,
+  "new_performance_measurement": false,
+  "future_grant": false,
+  "limitations": [
+    "Exact repeated actions and content do not identify a kernel, MTP, cache or model cause",
+    "Trajectory and telemetry are consecutive live reads, not an atomic snapshot",
+    "Observed text-marker counts are not counts of distinct exceptions",
+    "Zero per-request token repetition episodes does not exclude repeated agent turns",
+    "No raw task commands, responses or token-ID values are exported"
+  ]
+}
