@@ -1,3 +1,22 @@
+## 2026-11-08 — Full dependency recipes and matched local object proof
+
+Versioned original-F32 loader/client recipes replace -MMD with -MD in both
+matched arms,retaining source/math/optimization/link geometry. Two local C17
+client compilations exit0and produce byte-identical unlinked objects
+(f885da90...). Dependency capture expands25to101files,including system headers;
+all21project imports remain. Deliberate optimization/source-path mutations are
+refused. Actual local CPU54.625C<98C. Unchanged numerical units are not rerun.
+
+The authoritative selector is R896/full-dependency-current-delivery.json:
+original-f32-build-recipes-full-deps-current.json and
+numerical-client-full-deps-current.json explicitly reference the current MD
+object/new recipe. Earlier derivations and provenance remain preserved;the
+finalizer only rehashes/rebinds metadata and does not recompile. Actual target
+compiler/C++ header closure,rocBLAS hash,link/images,GPU/model/numerical/resource/
+quality/performance gates stay open after Mini retirement. No source/default/
+model/harness/live-controller or GPU change. Evidence:full-dependency-preparation-
+result.json,the current delivery,actual commands/dependencies and thermal log.
+
 ## 2026-11-08 — Initial mailman sample: distinct actions and token-repeat episode
 
 The original task10snapshot20:25:42UTC contains14distinct agent roundtrips,

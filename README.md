@@ -41,6 +41,9 @@ The bounded original-stack input extractor now has eight passing synthetic
 file/catalog checks. It reuses the existing GGUF reader and copies exact F32
 bytes in loader part order;actual original-file extraction and GPU execution
 still require a separately admitted post-suite window.
+Current full-dependency recipes include system headers;two local client objects
+remain byte-identical under the metadata-only change. Actual target build/link
+and numerical/quality qualification remain open.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 R893 is fully collected and retired18/18:10PASS,five reward0/no-exception

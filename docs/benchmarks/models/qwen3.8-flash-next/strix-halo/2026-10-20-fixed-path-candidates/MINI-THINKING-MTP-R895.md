@@ -629,11 +629,44 @@ those tests are not rerun solely for a discarded oracle section.
 R896 records:`qualify-activation-input-oracle.py`,
 `activation-input-initial-result.json`,`activation-input-corrected-result.json`,
 the two actual command/thermal directories and
-`numerical-client-activation-link-preparation.json`. The latter is the current
-versioned numerical-fixture recipe;the old recipe/object hashes remain valid
-historical preparation. A future fresh build must use the current source and
+`numerical-client-activation-link-preparation.json`. The latter records the
+activation-input preparation;the full-dependency delivery below supersedes its
+dependency mode/local object binding for future execution. Earlier recipe/object
+hashes remain valid historical preparation. A future fresh build must use the current source and
 recheck all actual dependencies. CPU peaks52.25C/74.75C<98C;no extra GPU/model
 work or live Mini/harness/controller change.
+
+### Current full-dependency recipes
+
+Both matched loader arms and the numerical client now have versioned compile
+recipes using`-MD`instead of`-MMD`. Only dependency capture changes;original
+source/math/optimization/link options and archive-member geometry remain equal
+to their preceding recipes. Deliberate optimization/source-path mutations are
+rejected by the metadata-only comparison. Original recipe files remain intact.
+
+Two actual local C17 client compilations,MMD and MD,both exit0and produce
+byte-identical unlinked objects,SHA256
+`f885da90efc96e854b9ca376ebdc162ae58cf20937509438f6983e727408ba6a`.
+Dependencies expand from25to101files,including system headers,and the same
+21project imports remain. The actual local dependency files are hash-bound.
+CPU54.625C<98C. No unchanged numerical unit is rerun;this compiler metadata
+check does not qualify the target compiler,the actual C++ loader or a GPU.
+
+`full-dependency-current-delivery.json`selects the authoritative future recipes:
+`original-f32-build-recipes-full-deps-current.json`and
+`numerical-client-full-deps-current.json`. They explicitly bind the latest MD
+object and the new loader-recipe identity. The initial derived records retain
+their base geometry provenance;the finalizer preserves them and binds the
+current pointers without recompiling or rerunning tests. The historical
+activation/full-dependency versions are not substituted as current inputs.
+
+R896 evidence:`prepare-full-dependency-recipes.py`,
+`full-dependency-preparation-result.json`,`finalize-full-dependency-recipes.py`,
+`full-dependency-current-delivery.json`,and the actual compile/dependency/
+thermal logs. Objects remain private. Actual post-suite target dependency
+capture/rehash,the deferred rocBLAS hash,compile/link/image proof,all-output
+GPU/graph checks,model binding,resources,quality and performance remain open.
+No model payload,new GPU scope or live Mini/server/default change.
 
 ### Bounded original-stack input preparation
 
