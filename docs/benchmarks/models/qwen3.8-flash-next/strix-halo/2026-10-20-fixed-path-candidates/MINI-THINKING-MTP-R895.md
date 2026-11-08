@@ -11,6 +11,43 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
+## Active batching observation: answerless LENGTH and configured budget0
+
+The unchanged original observer at22:24:25UTC reads9agent turns/all9exact
+roundtrips distinct,10completed requests and45353reasoning tokens. One
+traceback and one missing-file text marker are observed. No exact period1..32
+has three cycles;token-repeat,failed/cancelled/output-validation and empty-STOP
+deltas are zero. This excludes neither semantic/longer loops nor answerless
+LENGTH responses. Native result is absent;last saved agent step22:16:20.
+
+The saved22:00:25to22:25:31interval adds10completed requests,53791generated/
+47858reasoning tokens and one length-in-reasoning completion. A direct
+22:23:17snapshot confirms finish=length,16384output/16384reasoning tokens,
+reasoning_open=true,close_seen=false,has_answer=false,stop_string=false.
+Ten distinct retirement states are sampled,but raw responses/full response
+coverage and a native task verdict are not claimed. The same plan/keeper/
+server identities and source hashes are checked;no private token IDs exported.
+
+The frozen setup has server default reasoning budget0and total output cap16384.
+Six retained R886 source files bind to its actual strong inventory. The C17
+contract explicitly defines0as disabling the separate reasoning cap. Core
+prompt preparation requests a closing suffix only with a positive budget;
+decode then limits speculative rows at that boundary and emits the complete
+forced suffix as bounded single rows. In the saved interval forced-reasoning
+tokens increase by0. Actual per-request budget values are not available here,
+so this does not prove a configured positive budget was ignored or qualify
+positive-budget GPU enforcement. Unlimited separate reasoning can consume the
+total output cap;this is a compatible explanation,not a proved numerical,
+template,parser-retry or primary quality-failure cause.
+
+Evidence:`active-periodic-task-audit-20261108T222425414979Z.json`,
+`active-batching-read-thermal/`,`batching-partial-2226.json`and
+`reasoning-budget-source-review.json`. Actual bounded observer0,CPU55.25C<98C;
+local saved-snapshot/source projection checks0. No new model request,CPU
+forward,runtime/harness/default change or retry. The current frozen comparison
+remains thinking-only;any later bounded-budget experiment would use a separate
+post-retirement plan and would not be treated as an already qualified fix.
+
 ## Twelfth native result: SPARQL PASS; OFF verifier bootstrap confound retained
 
 The original sparql-university task finishes21:59:55UTC with reward1/no

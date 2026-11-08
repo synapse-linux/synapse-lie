@@ -1,3 +1,29 @@
+## 2026-11-08 — Active batching task has an answerless LENGTH; budget0is explicit
+
+Original observer22:24:25UTC finds9distinct turns/10completed requests/
+45353reasoning tokens;one traceback and one missing-file marker,zero exact
+periodic recurrence/token-repeat/failed/cancelled/output-validation/empty-STOP
+deltas. The saved22:00:25to22:25:31interval adds53791generated/47858reasoning
+tokens and one length-in-reasoning completion. Its22:23:17sample directly
+shows16384output/16384reasoning,reasoning open,no closing marker or answer.
+The native task is still active;no task failure or primary cause is inferred.
+
+Six actual R886 source files rehash to the running build's strong inventory.
+The frozen plan sets server reasoning budget0and output cap16384;the public
+C17 contract says0disables the separate cap. Core preparation activates a
+closing sequence only for a positive budget;decode limits speculative rows
+at that boundary and forces the complete suffix in single rows. No forced
+reasoning tokens occur in the saved interval. Per-request budget values and
+positive-budget GPU enforcement are not observed here;this is not a proved
+bug ignoring a configured nonzero limit,nor a kernel/precision/parser cause.
+
+The unchanged observer exits0,CPU55.25C<98C;local source/projection checks0.
+No runtime/harness/policy change,extra model request or original task retry.
+A separately configured budget comparison would need its own later plan;
+the current thinking-only comparison stays unchanged. Evidence:dated
+222425414979Z observer,active-batching-read-thermal/,batching-partial-2226.json
+and reasoning-budget-source-review.json. Suite remains12/19with11PASS.
+
 ## 2026-11-08 — Retained parent profile separates precision work from speed targets
 
 R896 replays the unchanged R887 phase checker on its hash-authenticated AR
