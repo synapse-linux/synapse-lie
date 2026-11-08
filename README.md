@@ -53,6 +53,10 @@ Retained binary inspection now confirms nine compiled small-batch F32 variants,
 wave32 and no F16/BF16/FP8-related instructions in those variants. This is
 static code-object evidence;the private loader's actual selection,large-prefill
 library path and original-value GPU correctness remain unqualified.
+Replaying a retained8K AR captured-bench profile accounts for all52prefill/
+34decode families:the matching current F16-stack proxies are1.58%/5.38%of
+phase kernel time,while selected Q8+HC decode families total68.13%. These are
+diagnostic profiled costs,not ordinary-bench throughput or the future F32 cost.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 R893 is fully collected and retired18/18:10PASS,five reward0/no-exception

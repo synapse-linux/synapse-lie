@@ -1,3 +1,31 @@
+## 2026-11-08 — Retained parent profile separates precision work from speed targets
+
+R896 replays the unchanged R887 phase checker on its hash-authenticated AR
+trace:one8192-token frontier,four2048prefill chunks/four ordinary forwards.
+The result exactly matches the closed case proof. All52prefill/34decode
+families sum exactly to5094.419304/136.374239ms kernel time. This is the saved
+R886 synapse-lie-bench-captured ELF(bf61df07),not the ordinary bench(5a59db4d)
+or current Mini server. Three binary hashes bind to R886 strong;no new run.
+
+Matching current F16 family proxies cost80.532143ms/336calls in prefill
+(1.580791%)and7.331247ms/336calls in decode(5.375830%). Counts/grids agree
+with source stack buckets;grid alone does not prove operands,K or unique role.
+The84startup narrowing kernels total2.093114ms once,excluding other loading/
+allocation/copy work. The original-F32 counterfactual cost remains unmeasured.
+
+Three routed projection families total28.445852%of prefill kernel time;
+the remainder includes routed preparation/epilogues,not only uncompressed
+weights. Selected Q8 and HC up/down decode families total68.126835%. No
+DRAM-bandwidth ceiling,ordinary-host overhead,Mini/long-context attribution,
+numerical qualification or speedup follows from these profiled counts.
+Actual CPU replay0,54.375C<98C,no compile/device/model-payload access.
+Evidence:R896/retained-parent-costs.json/.csv,actual reader/thermal records and
+retained-parent-client-binding.json. Original-F32 qualification remains first;
+the complete thinking suite stays active before any separate target admission.
+CSV publication changes only CRLF to LF;all headers/86data rows remain exact.
+The original/failing Git check2and reversible byte binding are retained in
+retained-parent-costs-publication.json;no analysis or device work is rerun.
+
 ## 2026-11-08 — Thinking ON SPARQL PASS; suite12/19with11PASS
 
 Original sparql-university completes21:59:55UTC,reward1/no exception,in

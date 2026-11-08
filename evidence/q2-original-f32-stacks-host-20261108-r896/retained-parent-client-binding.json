@@ -1,0 +1,27 @@
+{
+  "schema": "lie.retained-parent-profile-client-custody.v1",
+  "analysis_sha256": "a196f27952743ddfdb7e5f5f72aeaa96fd586558e34b2c9fd55ffa9faebcd676",
+  "parent_strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "actual_command_sha256": "353e8f97ecd1a1fcfd5d6c688be9b8c49a6b838af872d62ebf6f58b95e380111",
+  "clients": {
+    "ordinary_bench": {
+      "artifact": "workspace/build/model/synapse-lie-bench",
+      "sha256": "5a59db4d0364decc708430998214a26303b20f674fbd23908d41a69dd7c5b20d"
+    },
+    "ordinary_server": {
+      "artifact": "workspace/build/model/synapse-lie-server",
+      "sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04"
+    },
+    "captured_bench": {
+      "artifact": "workspace/build/model/synapse-lie-bench-captured",
+      "sha256": "bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6"
+    }
+  },
+  "profiled_client": "captured_bench",
+  "profiled_client_is_ordinary_bench": false,
+  "diagnostic_GPU_kernel_times_only": true,
+  "unwrapped_CPU_overhead_inferred_from_profile_gaps": false,
+  "Mini_or_MTP_or_long_context_attribution_qualified": false,
+  "new_GPU_or_model_or_build": false,
+  "future_grant": false
+}

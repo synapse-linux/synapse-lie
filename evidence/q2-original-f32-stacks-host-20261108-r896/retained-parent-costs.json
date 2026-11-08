@@ -1,0 +1,696 @@
+{
+  "passed": true,
+  "source_sha256": "1e54a766bf6c0161043b7e9cebb6c74fbe719b0f74d3875a857bc3b9e3b08eeb",
+  "saved_profile_only": true,
+  "new_GPU_run": false,
+  "new_model_payload_read": false,
+  "new_compilation": false,
+  "live_suite_changed": false,
+  "future_grant": false,
+  "input_sha256": {
+    "0-profile-normal-ar-8192-case-review.json": "a80417fe8121aaa1b287fdbbdc74661d67c54e2e3b4208c64576f69d2f8337a2",
+    "indexer-word-model-trace.py": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5",
+    "0-profile-normal-ar-8192-profile/cachyos-x8664/1703791_kernel_trace.csv": "73192921e8db4dc90c9c67e8abf5c900aa650ffae2e3038dd7beeef5a9665cf5"
+  },
+  "strong_sha256": "e8b18703f7b65fc8fdd3e7ff93b1856f2b8cdcd9e64918d9b44870d22561af55",
+  "family_taxonomy_source_sha256": "ebd5d9961ac9170a7c76fa11ecf4bea105b7116b9e8e3c108ad64ca0b8a9c92d",
+  "actual_saved_binary_sha256": "bf61df0713739f29fde8b1fcae040ff50d69755370bd7153d1ea7021a5e547a6",
+  "physical_prefix_tokens": 8192,
+  "chunk_tokens": 2048,
+  "AR_decode_forwards": 4,
+  "MTP": false,
+  "trace_rows": 14291,
+  "exact_recorded_phase_proof_replayed": true,
+  "phase_summaries": {
+    "prefill": {
+      "kernel_ns": 5094419304,
+      "union_ns": 5094419304,
+      "span_ns": 5263941329,
+      "gap_ns": 169522025,
+      "families": 52,
+      "all_families_accounted": true
+    },
+    "decode": {
+      "kernel_ns": 136374239,
+      "union_ns": 136374239,
+      "span_ns": 181799883,
+      "gap_ns": 45425644,
+      "families": 34,
+      "all_families_accounted": true
+    }
+  },
+  "family_ledger": [
+    {
+      "phase": "prefill",
+      "family": "RoutedQ2HalfStorageKernel",
+      "calls": 192,
+      "kernel_ns": 599231831,
+      "share_of_phase_kernel_pct": 11.76251492548914
+    },
+    {
+      "phase": "prefill",
+      "family": "DenseF16SsmGrid4FixedKernel",
+      "calls": 144,
+      "kernel_ns": 584156980,
+      "share_of_phase_kernel_pct": 11.466605811997763
+    },
+    {
+      "phase": "prefill",
+      "family": "RoutedIq2FeatureWideKernel",
+      "calls": 192,
+      "kernel_ns": 519724948,
+      "share_of_phase_kernel_pct": 10.20184866981652
+    },
+    {
+      "phase": "prefill",
+      "family": "DenseF16GEMMKernel",
+      "calls": 688,
+      "kernel_ns": 430587678,
+      "share_of_phase_kernel_pct": 8.452144440916245
+    },
+    {
+      "phase": "prefill",
+      "family": "HcDownFixedSurfaceKernel",
+      "calls": 384,
+      "kernel_ns": 350109451,
+      "share_of_phase_kernel_pct": 6.872411360507831
+    },
+    {
+      "phase": "prefill",
+      "family": "GdnRowSplitKernel",
+      "calls": 144,
+      "kernel_ns": 336120661,
+      "share_of_phase_kernel_pct": 6.597820888753447
+    },
+    {
+      "phase": "prefill",
+      "family": "WmmaQkTaggedAttentionKernel",
+      "calls": 36,
+      "kernel_ns": 332205440,
+      "share_of_phase_kernel_pct": 6.520967752677156
+    },
+    {
+      "phase": "prefill",
+      "family": "RoutedIq2FixedBoundsKernel",
+      "calls": 192,
+      "kernel_ns": 330194212,
+      "share_of_phase_kernel_pct": 6.481488709434272
+    },
+    {
+      "phase": "prefill",
+      "family": "HcMoeHalfIssueFenceKernel",
+      "calls": 184,
+      "kernel_ns": 289492173,
+      "share_of_phase_kernel_pct": 5.68253525524879
+    },
+    {
+      "phase": "prefill",
+      "family": "HcQ8NormViewRegisterEvenProducer",
+      "calls": 192,
+      "kernel_ns": 219426860,
+      "share_of_phase_kernel_pct": 4.307200622997639
+    },
+    {
+      "phase": "prefill",
+      "family": "AttentionFixedShapeKernel",
+      "calls": 48,
+      "kernel_ns": 186406213,
+      "share_of_phase_kernel_pct": 3.659027690430564
+    },
+    {
+      "phase": "prefill",
+      "family": "HcQ8NormViewPanelMix",
+      "calls": 192,
+      "kernel_ns": 170227229,
+      "share_of_phase_kernel_pct": 3.3414451940840872
+    },
+    {
+      "phase": "prefill",
+      "family": "HcMixDeferredPanelKernel",
+      "calls": 184,
+      "kernel_ns": 160944025,
+      "share_of_phase_kernel_pct": 3.1592221879661753
+    },
+    {
+      "phase": "prefill",
+      "family": "WKQuantA8BlockedWmmaGEMMKernel",
+      "calls": 48,
+      "kernel_ns": 87831302,
+      "share_of_phase_kernel_pct": 1.7240689617173295
+    },
+    {
+      "phase": "prefill",
+      "family": "GdnEpilogueKernel",
+      "calls": 144,
+      "kernel_ns": 87192331,
+      "share_of_phase_kernel_pct": 1.7115263938235108
+    },
+    {
+      "phase": "prefill",
+      "family": "SharedQ8PairKernel",
+      "calls": 192,
+      "kernel_ns": 80622493,
+      "share_of_phase_kernel_pct": 1.5825649242632502
+    },
+    {
+      "phase": "prefill",
+      "family": "PackQ2ScaledWaveRowsKernel",
+      "calls": 192,
+      "kernel_ns": 57255911,
+      "share_of_phase_kernel_pct": 1.1238947480244552
+    },
+    {
+      "phase": "prefill",
+      "family": "WmmaCausalAttentionKernel",
+      "calls": 12,
+      "kernel_ns": 44071528,
+      "share_of_phase_kernel_pct": 0.8650942407782616
+    },
+    {
+      "phase": "prefill",
+      "family": "SelectScoreKernel",
+      "calls": 96,
+      "kernel_ns": 41092484,
+      "share_of_phase_kernel_pct": 0.8066176250497342
+    },
+    {
+      "phase": "prefill",
+      "family": "GdnPrepKqKernel",
+      "calls": 144,
+      "kernel_ns": 26190756,
+      "share_of_phase_kernel_pct": 0.5141067987755882
+    },
+    {
+      "phase": "prefill",
+      "family": "SsmConvBoundaryKernel",
+      "calls": 144,
+      "kernel_ns": 21966627,
+      "share_of_phase_kernel_pct": 0.43119000791223444
+    },
+    {
+      "phase": "prefill",
+      "family": "QuantizeQ8TiledVec4Kernel",
+      "calls": 96,
+      "kernel_ns": 20948458,
+      "share_of_phase_kernel_pct": 0.4112040401454949
+    },
+    {
+      "phase": "prefill",
+      "family": "RmsNormKernel",
+      "calls": 60,
+      "kernel_ns": 20049595,
+      "share_of_phase_kernel_pct": 0.3935599683413888
+    },
+    {
+      "phase": "prefill",
+      "family": "mul_mat_vec_q8",
+      "calls": 4,
+      "kernel_ns": 12295559,
+      "share_of_phase_kernel_pct": 0.24135349421171243
+    },
+    {
+      "phase": "prefill",
+      "family": "RouterTopKKernel",
+      "calls": 192,
+      "kernel_ns": 11750140,
+      "share_of_phase_kernel_pct": 0.23064728870617518
+    },
+    {
+      "phase": "prefill",
+      "family": "W8A8BlockedWmmaGEMMKernel",
+      "calls": 84,
+      "kernel_ns": 11682457,
+      "share_of_phase_kernel_pct": 0.22931871726434555
+    },
+    {
+      "phase": "prefill",
+      "family": "IndexerQueryFloatCarry4Score",
+      "calls": 48,
+      "kernel_ns": 8358537,
+      "share_of_phase_kernel_pct": 0.16407241927332333
+    },
+    {
+      "phase": "prefill",
+      "family": "PleGateKernel",
+      "calls": 4,
+      "kernel_ns": 7376927,
+      "share_of_phase_kernel_pct": 0.14480407991167585
+    },
+    {
+      "phase": "prefill",
+      "family": "HcCombineMoeHalfDeferredNormKernel",
+      "calls": 4,
+      "kernel_ns": 6325474,
+      "share_of_phase_kernel_pct": 0.12416476977137333
+    },
+    {
+      "phase": "prefill",
+      "family": "PleInjectKernel",
+      "calls": 4,
+      "kernel_ns": 6140481,
+      "share_of_phase_kernel_pct": 0.12053348249482843
+    },
+    {
+      "phase": "prefill",
+      "family": "SelectMarkKernel",
+      "calls": 144,
+      "kernel_ns": 5539818,
+      "share_of_phase_kernel_pct": 0.10874287469133695
+    },
+    {
+      "phase": "prefill",
+      "family": "NarrowKernel",
+      "calls": 12,
+      "kernel_ns": 5464426,
+      "share_of_phase_kernel_pct": 0.10726298080155044
+    },
+    {
+      "phase": "prefill",
+      "family": "PleConvKernel",
+      "calls": 4,
+      "kernel_ns": 4510242,
+      "share_of_phase_kernel_pct": 0.08853299524164962
+    },
+    {
+      "phase": "prefill",
+      "family": "HcCombineVec4Kernel",
+      "calls": 4,
+      "kernel_ns": 3289474,
+      "share_of_phase_kernel_pct": 0.06457014634459307
+    },
+    {
+      "phase": "prefill",
+      "family": "HcMixEpilogueVec4Kernel",
+      "calls": 8,
+      "kernel_ns": 3255395,
+      "share_of_phase_kernel_pct": 0.06390119865955973
+    },
+    {
+      "phase": "prefill",
+      "family": "MoeEpilogueVec4Kernel",
+      "calls": 4,
+      "kernel_ns": 2714289,
+      "share_of_phase_kernel_pct": 0.05327965442241501
+    },
+    {
+      "phase": "prefill",
+      "family": "EmbedKernel",
+      "calls": 4,
+      "kernel_ns": 1857673,
+      "share_of_phase_kernel_pct": 0.036464862610374564
+    },
+    {
+      "phase": "prefill",
+      "family": "__amd_rocclr_copyBuffer",
+      "calls": 392,
+      "kernel_ns": 1387804,
+      "share_of_phase_kernel_pct": 0.027241652427595308
+    },
+    {
+      "phase": "prefill",
+      "family": "__amd_rocclr_fillBufferAligned",
+      "calls": 576,
+      "kernel_ns": 1004249,
+      "share_of_phase_kernel_pct": 0.019712727596087172
+    },
+    {
+      "phase": "prefill",
+      "family": "GdnPrepAbKernel",
+      "calls": 144,
+      "kernel_ns": 964779,
+      "share_of_phase_kernel_pct": 0.01893795823289382
+    },
+    {
+      "phase": "prefill",
+      "family": "RoutedPadBoundsKernel",
+      "calls": 192,
+      "kernel_ns": 920367,
+      "share_of_phase_kernel_pct": 0.01806618075738981
+    },
+    {
+      "phase": "prefill",
+      "family": "RoutedScatterKernel",
+      "calls": 192,
+      "kernel_ns": 891741,
+      "share_of_phase_kernel_pct": 0.01750427176851794
+    },
+    {
+      "phase": "prefill",
+      "family": "ExpertCountsKernel",
+      "calls": 192,
+      "kernel_ns": 518026,
+      "share_of_phase_kernel_pct": 0.01016849947143652
+    },
+    {
+      "phase": "prefill",
+      "family": "RopeKernel",
+      "calls": 36,
+      "kernel_ns": 417509,
+      "share_of_phase_kernel_pct": 0.008195418851215943
+    },
+    {
+      "phase": "prefill",
+      "family": "HistoryShiftKernel",
+      "calls": 148,
+      "kernel_ns": 395466,
+      "share_of_phase_kernel_pct": 0.007762729693048446
+    },
+    {
+      "phase": "prefill",
+      "family": "PoolBlocksKernel",
+      "calls": 48,
+      "kernel_ns": 345109,
+      "share_of_phase_kernel_pct": 0.00677425589466163
+    },
+    {
+      "phase": "prefill",
+      "family": "StoreRowsKernel",
+      "calls": 48,
+      "kernel_ns": 300992,
+      "share_of_phase_kernel_pct": 0.005908269069325904
+    },
+    {
+      "phase": "prefill",
+      "family": "CopyKernel",
+      "calls": 148,
+      "kernel_ns": 262315,
+      "share_of_phase_kernel_pct": 0.005149065758957795
+    },
+    {
+      "phase": "prefill",
+      "family": "HcDownF16VecKernel",
+      "calls": 4,
+      "kernel_ns": 208634,
+      "share_of_phase_kernel_pct": 0.004095344092234148
+    },
+    {
+      "phase": "prefill",
+      "family": "HcScalarUpMixKernel",
+      "calls": 4,
+      "kernel_ns": 178315,
+      "share_of_phase_kernel_pct": 0.0035002026601931233
+    },
+    {
+      "phase": "prefill",
+      "family": "quantize_q8_1",
+      "calls": 4,
+      "kernel_ns": 7840,
+      "share_of_phase_kernel_pct": 0.00015389388921803598
+    },
+    {
+      "phase": "prefill",
+      "family": "SiluScaleKernel",
+      "calls": 4,
+      "kernel_ns": 6080,
+      "share_of_phase_kernel_pct": 0.00011934628143439526
+    },
+    {
+      "phase": "decode",
+      "family": "mul_mat_vec_q8_k_weight_hint",
+      "calls": 192,
+      "kernel_ns": 34920850,
+      "share_of_phase_kernel_pct": 25.606632349383815
+    },
+    {
+      "phase": "decode",
+      "family": "mul_mat_vec_q8",
+      "calls": 680,
+      "kernel_ns": 21582684,
+      "share_of_phase_kernel_pct": 15.826071080770614
+    },
+    {
+      "phase": "decode",
+      "family": "HcScalarUpMixKernel",
+      "calls": 388,
+      "kernel_ns": 12958517,
+      "share_of_phase_kernel_pct": 9.502173647326458
+    },
+    {
+      "phase": "decode",
+      "family": "HcDownF16VecKernel",
+      "calls": 388,
+      "kernel_ns": 12000622,
+      "share_of_phase_kernel_pct": 8.799771927599904
+    },
+    {
+      "phase": "decode",
+      "family": "Q8PlanarVocabularyKernel",
+      "calls": 4,
+      "kernel_ns": 11444780,
+      "share_of_phase_kernel_pct": 8.392186151814201
+    },
+    {
+      "phase": "decode",
+      "family": "mul_mat_vec_q_moe",
+      "calls": 192,
+      "kernel_ns": 9810555,
+      "share_of_phase_kernel_pct": 7.193847659160906
+    },
+    {
+      "phase": "decode",
+      "family": "Q2DownRowsKernel",
+      "calls": 192,
+      "kernel_ns": 8568656,
+      "share_of_phase_kernel_pct": 6.283192531692148
+    },
+    {
+      "phase": "decode",
+      "family": "SmallGemmKernel",
+      "calls": 336,
+      "kernel_ns": 7331247,
+      "share_of_phase_kernel_pct": 5.3758298148963455
+    },
+    {
+      "phase": "decode",
+      "family": "GdnKernel",
+      "calls": 144,
+      "kernel_ns": 3787383,
+      "share_of_phase_kernel_pct": 2.777198265429001
+    },
+    {
+      "phase": "decode",
+      "family": "AttentionKernel",
+      "calls": 48,
+      "kernel_ns": 3642065,
+      "share_of_phase_kernel_pct": 2.670640017283616
+    },
+    {
+      "phase": "decode",
+      "family": "HcCombineKernel",
+      "calls": 384,
+      "kernel_ns": 3251040,
+      "share_of_phase_kernel_pct": 2.383910644590288
+    },
+    {
+      "phase": "decode",
+      "family": "quantize_q8_1",
+      "calls": 1256,
+      "kernel_ns": 1777753,
+      "share_of_phase_kernel_pct": 1.3035841761874103
+    },
+    {
+      "phase": "decode",
+      "family": "RouterTopKKernel",
+      "calls": 192,
+      "kernel_ns": 1165885,
+      "share_of_phase_kernel_pct": 0.8549158613453381
+    },
+    {
+      "phase": "decode",
+      "family": "MoeEpilogueKernel",
+      "calls": 192,
+      "kernel_ns": 656938,
+      "share_of_phase_kernel_pct": 0.4817170785458975
+    },
+    {
+      "phase": "decode",
+      "family": "SiluScaleKernel",
+      "calls": 388,
+      "kernel_ns": 470784,
+      "share_of_phase_kernel_pct": 0.3452147586319437
+    },
+    {
+      "phase": "decode",
+      "family": "SsmConv4Kernel",
+      "calls": 144,
+      "kernel_ns": 461704,
+      "share_of_phase_kernel_pct": 0.3385566096541151
+    },
+    {
+      "phase": "decode",
+      "family": "GdnEpilogueKernel",
+      "calls": 144,
+      "kernel_ns": 411793,
+      "share_of_phase_kernel_pct": 0.30195805528931313
+    },
+    {
+      "phase": "decode",
+      "family": "RmsNormKernel",
+      "calls": 72,
+      "kernel_ns": 391469,
+      "share_of_phase_kernel_pct": 0.2870549473790281
+    },
+    {
+      "phase": "decode",
+      "family": "GdnPrepKernel",
+      "calls": 144,
+      "kernel_ns": 286027,
+      "share_of_phase_kernel_pct": 0.20973682573583416
+    },
+    {
+      "phase": "decode",
+      "family": "SelectMarkKernel",
+      "calls": 48,
+      "kernel_ns": 281879,
+      "share_of_phase_kernel_pct": 0.20669519556402438
+    },
+    {
+      "phase": "decode",
+      "family": "SelectScoreKernel",
+      "calls": 48,
+      "kernel_ns": 223639,
+      "share_of_phase_kernel_pct": 0.16398918273707103
+    },
+    {
+      "phase": "decode",
+      "family": "PrepareAttentionKernel",
+      "calls": 48,
+      "kernel_ns": 212356,
+      "share_of_phase_kernel_pct": 0.15571562602816796
+    },
+    {
+      "phase": "decode",
+      "family": "AttentionMergeKernel",
+      "calls": 48,
+      "kernel_ns": 137186,
+      "share_of_phase_kernel_pct": 0.10059524511810475
+    },
+    {
+      "phase": "decode",
+      "family": "StoreRowsKernel",
+      "calls": 48,
+      "kernel_ns": 99760,
+      "share_of_phase_kernel_pct": 0.07315164559781705
+    },
+    {
+      "phase": "decode",
+      "family": "RopeKernel",
+      "calls": 48,
+      "kernel_ns": 96480,
+      "share_of_phase_kernel_pct": 0.07074649927102435
+    },
+    {
+      "phase": "decode",
+      "family": "__amd_rocclr_copyBuffer",
+      "calls": 13,
+      "kernel_ns": 86519,
+      "share_of_phase_kernel_pct": 0.0634423338560298
+    },
+    {
+      "phase": "decode",
+      "family": "PoolBlocksKernel",
+      "calls": 48,
+      "kernel_ns": 79557,
+      "share_of_phase_kernel_pct": 0.058337264122148465
+    },
+    {
+      "phase": "decode",
+      "family": "SigmoidMulKernel",
+      "calls": 48,
+      "kernel_ns": 63878,
+      "share_of_phase_kernel_pct": 0.046840224714287865
+    },
+    {
+      "phase": "decode",
+      "family": "PleGateKernel",
+      "calls": 4,
+      "kernel_ns": 47597,
+      "share_of_phase_kernel_pct": 0.03490175296230251
+    },
+    {
+      "phase": "decode",
+      "family": "HistoryShiftKernel",
+      "calls": 4,
+      "kernel_ns": 34959,
+      "share_of_phase_kernel_pct": 0.025634606840959164
+    },
+    {
+      "phase": "decode",
+      "family": "PleConvKernel",
+      "calls": 4,
+      "kernel_ns": 29039,
+      "share_of_phase_kernel_pct": 0.021293611031625994
+    },
+    {
+      "phase": "decode",
+      "family": "EmbedKernel",
+      "calls": 4,
+      "kernel_ns": 28759,
+      "share_of_phase_kernel_pct": 0.021088293662265643
+    },
+    {
+      "phase": "decode",
+      "family": "CopyKernel",
+      "calls": 4,
+      "kernel_ns": 19679,
+      "share_of_phase_kernel_pct": 0.014430144684437067
+    },
+    {
+      "phase": "decode",
+      "family": "PleInjectKernel",
+      "calls": 4,
+      "kernel_ns": 12200,
+      "share_of_phase_kernel_pct": 0.008945971093558219
+    }
+  ],
+  "current_F16_family_proxies": {
+    "prefill": {
+      "calls": 336,
+      "kernel_ns": 80532143,
+      "share_of_phase_kernel_pct": 1.580791414965948,
+      "source_stack_counts_and_launch_buckets_consistent": true,
+      "operands_K_or_unique_role_proven_by_grid_alone": false
+    },
+    "decode": {
+      "calls": 336,
+      "kernel_ns": 7331247,
+      "share_of_phase_kernel_pct": 5.3758298148963455,
+      "source_stack_counts_and_launch_buckets_consistent": true,
+      "operands_K_or_unique_role_proven_by_grid_alone": false
+    }
+  },
+  "startup_weight_narrowing": {
+    "calls": 84,
+    "kernel_ns": 2093114,
+    "once_per_process": true,
+    "part_of_prefill_or_decode": false
+  },
+  "explicit_family_groups": {
+    "prefill_routed_projection_families": {
+      "families": [
+        "RoutedIq2FeatureWideKernel",
+        "RoutedIq2FixedBoundsKernel",
+        "RoutedQ2HalfStorageKernel"
+      ],
+      "kernel_ns": 1449150991,
+      "share_of_phase_kernel_pct": 28.445852304739933
+    },
+    "decode_Q8_and_HC_up_down_families": {
+      "families": [
+        "HcDownF16VecKernel",
+        "HcScalarUpMixKernel",
+        "Q8PlanarVocabularyKernel",
+        "mul_mat_vec_q8",
+        "mul_mat_vec_q8_k_weight_hint"
+      ],
+      "kernel_ns": 92907453,
+      "share_of_phase_kernel_pct": 68.12683515689498
+    }
+  },
+  "remaining_prefill_families_include_routed_preparation_and_epilogues": true,
+  "original_F32_counterfactual_cost_measured": false,
+  "unprofiled_throughput_or_speedup_claimed": false,
+  "Mini_or_long_context_attribution_claimed": false,
+  "DRAM_bandwidth_or_occupancy_measured": false,
+  "original_F32_GPU_numerics_or_quality_qualified": false
+}

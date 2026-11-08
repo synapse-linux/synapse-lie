@@ -944,6 +944,52 @@ the existing precision gate;the requested thinking comparison remains first.
 
 ## Private original-F32 preparation control R896: CPU gates only
 
+### Retained parent cost attribution; captured-bench diagnostic only
+
+The exact R887 phase checker is replayed on its authenticated saved trace and
+reproduces the entire closed proof. Scope:one8192-token AR frontier,four2048
+prefill chunks,four decode forwards,no MTP,zero warmups,RAM cache0 and live
+session cache off. The recorded ELF is R886`synapse-lie-bench-captured`
+(SHA bf61df07),distinct from ordinary bench5a59db4d and Mini serverb1bf6562.
+All three artifact hashes bind to R886 strong;the captured-client distinction
+is explicit in`retained-parent-client-binding.json`. This is diagnostic GPU
+kernel attribution,not an unprofiled throughput measurement or a model-quality
+comparison. Inter-kernel gaps are not assigned to ordinary-server CPU overhead.
+
+| Matching current F16-family proxy | Calls | Profile kernel ms | Share of phase kernel time |
+|---|---:|---:|---:|
+| Matching F16 prefill dense family | 336 | 80.532143 | 1.580791% |
+| Decode F16 SmallGemm family | 336 | 7.331247 | 5.375830% |
+
+The observed grids/call counts agree with source stack buckets,but grid alone
+does not prove actual operands,K or unique caller role. These are whole-family
+proxies,not a claim that every timestamp belongs uniquely to an F32-origin
+tensor. Eighty-four startup narrowing kernels total2.093114ms once per process,
+outside prefill/decode. That excludes allocation,upload and other loading work.
+It is not a recurring per-token conversion cost. No future original-F32 route
+cost or absence of regression is inferred from the current F16 timings.
+
+The complete family ledger covers52prefill/34decode families without discarded
+or unnamed work;totals5094.419304/136.374239ms exactly match the phase proof.
+Largest prefill families are routed Q2 down599.231831ms,SSM Grid4 projection
+584.156980ms,and routed IQ2 feature-wide519.724948ms. The three routed
+projection families jointly occupy28.445852%;remaining families include routed
+preparation and epilogues,so the complement is not equated with uncompressed
+weights. Selected Q8 vector/vocabulary and HC up/down families occupy68.126835%
+of decode kernel time. This directs later speed work toward large measured
+families while original-F32 numerical/quality qualification remains required.
+
+Actual CPU replay exits0,54.375C<98C;no compilation,new GPU/model request or
+model payload read. Evidence under R896:`attribute-retained-parent-costs.py`,
+`retained-parent-costs.json`,the complete family CSV,thermal records and client
+binding. CSV publication only normalizes CRLF to LF;the original bytes remain
+locally retained and exactly reconstructable,all headers/86rows unchanged.
+`retained-parent-costs-publication.json`preserves Git check2and both hashes;
+the source/result JSON and CPU analysis are not rerun or rewritten.
+No measured DRAM ceiling,Mini/MTP/long-context transfer,physical cache
+qualification,new speedup or production default is claimed. Future ordinary
+PP2048/TG128 and original-F32 GPU/control gates remain open after this suite.
+
 The later retained-binary audit authenticates R886's existing SmallGemm image
 and source against its strong inventory. Unchanged ISA/metadata gates pass
 both the F32 selector and aggregate image. There are nine compiled F32 variants
