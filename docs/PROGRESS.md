@@ -1,3 +1,20 @@
+## 2026-11-09 — R898 standalone F32 numerical scope connected
+
+The saved R897C17client is reused unchanged,no new host link or HIP compile.
+The new bounded adapter plans48role/row/regime cases(144eager/capture/changed-
+replay epochs),copies exactly6236160original F32bytes and bounds all catalog
+reads. Independent saved-array FP64fsum review checks every output/guard and
+retains original failures. Thirteen scope mutations and nine array-corruption
+controls pass CPU-only,peak75.5C<98C;qualified lifecycle helper bytes stay exact.
+Two diagnostic traces cover the SmallGemm and BLAS routes;no throughput claim.
+Fresh masked read verifies retired R897keeper/release,KFD,model metadata and
+saved client SHA b705fc7a. Actual freeze/admission/extraction/GPUreview remains
+separate;loaded-code-object bytes and private model-owner/quality/default gates
+remain open. No stage,model inference,normal/default change or future grant.
+Evidence:E/r898-original-f32-numerical/{preparation.json,scope-method-checks.json,
+read-live-exit.json}and CPU thermal records;review source is
+`tools/qualification/qwen_f32_stack_run_review.py`.
+
 ## 2026-11-09 — R897 actual matched original-F32 build closed and collected
 
 The frozen masked scope37170b59 executes both C++20 host-loader translations,

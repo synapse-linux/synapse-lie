@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "new_scope_mutations_refused": [
+    "label",
+    "schema",
+    "GPU_masked",
+    "model_inference",
+    "model_payload_access",
+    "leases",
+    "ports",
+    "future_grant",
+    "cpu_limit_mc",
+    "numerical_client_sha256",
+    "profiled_case_indices",
+    "case_specs",
+    "performance_assessed"
+  ],
+  "new_array_positive_epochs": 3,
+  "new_array_corruptions_refused": 9,
+  "original_lifecycle_helpers_exact": true,
+  "fixture_oracle_unchanged": true,
+  "source_sha256": {
+    "window-runner.py": "9b8e94504c3a0f7b8994809c9ab2d27020fd42fc4107a9c3054c58a1e230ef6a",
+    "owned-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "core-case.py": "a5261dff14aa2c8f1d757e9300931e098c3cc0bacef77f8360a15746fa08e91c",
+    "review.py": "8ed54d0ff92e2dee2a3d25ef81931134b00f068bc3fb699c268e0376c371ceb1",
+    "extract.py": "13d31c0ce456d3eaab3603614a3640f2c28c5239967204f7c8e049ddf5a67f7a",
+    "catalog.py": "afb988df3c7e8db3b60d7730ac39330dd067ca93bb8563d23b66ce32296b20e1",
+    "launch-window.py": "ddfb70508e79067ad3fdae0e5726bf8e4b03c042786c0904b1c70f9582a65334",
+    "drive-window.py": "37e82c324cc4792c4e53138a7442b956d4a81c55031e0b3150496d2b63c2d06a",
+    "collect.py": "4b0d2e8585ff27fbdddf7c9311a5ce862886b7625b3f4f569a3e9644f20fe63f",
+    "external-check.py": "f336ef0bd71f8ad0ba8790ae7532ad126f487071c5921abfb2470ff4b206d134",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897"
+  },
+  "future_grant": false
+}
