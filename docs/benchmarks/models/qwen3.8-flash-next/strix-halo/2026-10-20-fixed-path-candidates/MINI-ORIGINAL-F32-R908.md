@@ -1,0 +1,52 @@
+# Original-F32 Mini R908 — partial native results
+
+The optimization campaign is closed. This is the original19-task Mini on the
+saved R897 original-F32 server, thinkingON and embeddedMTP, C1/one attempt.
+The unqualified tiled candidate is excluded. Original Mini/Harbor prompts,
+sampling, history, verifiers and timeouts are unchanged. Context262144,
+Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
+
+## Current result
+
+At2026-11-09T10:10:22UTC, **1/19tasks is complete and PASS**, with no native
+exception. `fix-ocaml-gc` is active. Keeper2764398/start161796795 and its
+server remain live under frozen plan
+`06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
+Whole-suite task quality, independent terminal review, collection and external
+retirement remain pending. A partial PASS is not whole-build qualification.
+
+| Task | Native result | Native task seconds | Shared-core PP tok/s | Shared-core TG tok/s |
+|---|---|---:|---:|---:|
+| break-filter-js-from-html | PASS, reward1, no exception | 1954.370730 | 1284.862476 | 36.938809 |
+
+This is32min34s of original task wall. The prior thinkingON R895 task passed
+in71min17s. These are different generated agent workloads, one attempt per
+build; the wall difference is descriptive and does not prove a causal or
+statistical precision/quality/speed benefit. The phase rates above measure
+that task's variable shared-core work, not a fixed PP2048/TG128 benchmark.
+Its native MTP counters report41847drafted/29533accepted and54888reasoning
+tokens; draft counts are not generated output token counts.
+
+## Positive anomalies remain visible
+
+The partial live whole-run counters record two accepted-token repetition
+episodes in reasoning, zero in the answer, one LENGTH finish during reasoning,
+zero empty-open completions and zero executor failed requests. These counts
+include the admitted run's observations; they are distinct from the native
+task verdict. They do not prove a semantic loop or a numerical cause. PASS
+does not erase them. No additional attempt, task patch or active-run change
+is made in response.
+
+The CPU-only final comparison reader replays all19actual R895reference tasks
+and exactly reconciles their native verdicts and diagnostic totals. It refuses
+the incomplete current scope. Once current native19-task collection completes,
+it will compare verdicts, exceptions, native walls and unchanged trajectory/
+period metrics. It exports counts/hashes only, with no private text, physical
+or generated token IDs, or logical job IDs. Neither an old18/19score nor a
+passing reader control is substituted for this build's pending full result.
+
+Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
+contains `native-progress-01.json`, `quality-report-controls.json`, the exact
+frozen plan and automatic live observations. Scope: CPU100C, owner-waived
+FD/ports, automatic owned process/group/container closure, release and external
+check. No locks, full completion, quality promotion or future grant are claimed.
