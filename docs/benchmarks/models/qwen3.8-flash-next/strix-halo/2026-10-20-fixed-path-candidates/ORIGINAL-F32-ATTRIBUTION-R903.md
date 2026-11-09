@@ -59,3 +59,8 @@ changed-input graph replay with the existing discriminating oracle;actual
 reached model/image proof and matched unprofiled PP2048/TG128 comparison.
 No speedup,quality result,default change,reservation or future grant is claimed.
 Evidence:`E/r903-original-f32-saved-profile-audit/delivery.json`.
+
+The later [R905 masked build and exact-function ISA](ORIGINAL-F32-TILED-BUILD-R905.md)
+now passes. It preserves the old numerical modules and adds one F32module;
+this closes compilation/static inspection only. Actual GPU arrays,model
+selection and performance remain separate and unverified.

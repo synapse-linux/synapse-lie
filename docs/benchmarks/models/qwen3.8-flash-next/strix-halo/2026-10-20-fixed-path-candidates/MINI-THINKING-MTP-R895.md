@@ -1345,6 +1345,9 @@ Concrete R896 execution checklist:
   Original-F32 costs8.922%AR/8.326%MTP prefill;AR TGis stable,MTP TGincreases
   with changed sequences/draft acceptance. **Original-task quality remains
   open**,so this combined qualification item and the default stay unchanged.
+  The [R905 F32 tiled candidate](ORIGINAL-F32-TILED-BUILD-R905.md) passes a
+  separately masked compile/link and static ISA audit only;its actual device
+  arrays/model selection/speed are not yet qualified and do not close this item.
 
 ## Post-thinking predecessor reader: actual full success now verified
 

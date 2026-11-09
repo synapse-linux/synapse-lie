@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "schema": "lie.original-f32-tiled-masked-build-delivery.v1",
+  "plan_sha256": "b4d8ff53a4f49ce69923c8f28ac18e8fae30179c639b743e351586b83268ce0a",
+  "source_commit": "263e1e1e6fe70f8d29601aa80e0093b650cfb91b",
+  "strong_sha256": "e6a4d0116e22168c914e87836c095a7efa878f6cb7bd0f0371fdfea0e3d9cd23",
+  "release_sha256": "5909aa2fa5477e7db58deed0895d7b6cf8c98673be35b2fcef438e38a2b6fbf6",
+  "artifact_hashes_verified": 144,
+  "external_retirement_passed": true,
+  "compile_units": 2,
+  "client_links": 2,
+  "new_module_bytes": 55144,
+  "new_module_sha256": "6160aefae9b1824ad0bf6bb4bdff9c95e74a2ac8dad51761387d3073f2c437a4",
+  "clients": {
+    "captured": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-tiled-build-20261109-r905/build/synapse-lie-bench-captured",
+      "sha256": "d08d1e70d9aff129efd999d4cdcddc12dfc6e832142aa50c5528684036ab4a43",
+      "bytes": 56698256
+    },
+    "numerical": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-tiled-build-20261109-r905/build/qwen-f32-stack-gpu",
+      "sha256": "3ef740aa3cb227e2013489db926a473a03aba7d8eacea6c5268d5c55a2e067b0",
+      "bytes": 4892680
+    }
+  },
+  "original_numerical_images_preserved": true,
+  "client_image_counts": {
+    "captured": 40,
+    "numerical": 7
+  },
+  "ISA_function_bytes_coverage_verified": true,
+  "static_ISA_sha256": "f46ca42c0df6521d025a5ce455a7f68517e021c503a513fea73132374920ada4",
+  "shader_profiles": [
+    {
+      "metadata": {
+        "vgpr_count": 87,
+        "sgpr_count": 14,
+        "group_segment_fixed_size": 8448,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "wavefront_size": 32,
+        "kernarg_segment_size": 24
+      },
+      "F32_FMA_operations_including_VOPD": 128,
+      "wide128_global_load_packets": 2,
+      "static_barrier_packets": 2,
+      "byte_size": 1916
+    },
+    {
+      "metadata": {
+        "vgpr_count": 87,
+        "sgpr_count": 14,
+        "group_segment_fixed_size": 8448,
+        "private_segment_fixed_size": 0,
+        "vgpr_spill_count": 0,
+        "sgpr_spill_count": 0,
+        "max_flat_workgroup_size": 256,
+        "wavefront_size": 32,
+        "kernarg_segment_size": 24
+      },
+      "F32_FMA_operations_including_VOPD": 128,
+      "wide128_global_load_packets": 2,
+      "static_barrier_packets": 2,
+      "byte_size": 2000
+    }
+  ],
+  "remote_CPU_peak_C": 54.375,
+  "initial_local_E2BIG_R904_preserved": true,
+  "initial_SSH_timeout_255_R905_preserved": true,
+  "successful_transport_reuses_same_frozen_plan_and_sources": true,
+  "GPU_masked": true,
+  "actual_GPU_launch": false,
+  "model_inference": false,
+  "numerical_GPU_qualified": false,
+  "speed_measured": false,
+  "normal_default_changed": false,
+  "leases": [],
+  "ports": [],
+  "future_grant": false,
+  "public_report_sha256": "07ccb202ae64e1d858201bbfc2cba8d625c4fa4037031edbed4967a3eb770817",
+  "publisher_source_sha256": "e4849e53952b1520acb0566ca500159cc971ffdcb9551d99d3d229bbdd60c9bc"
+}

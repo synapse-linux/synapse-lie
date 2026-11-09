@@ -1,3 +1,31 @@
+## 2026-11-09 — R905 masked F32 tile build and exact-function ISA pass
+
+Actual C++20/HIP compile pair,two client links,independent review,driver,
+collection/external retirement0;144artifact hashes verify. Captured client
+retains39numerical images plus one new F32module;numerical client6plus the
+same module. No old archive or original-F32 loader/frontends are rewritten.
+Full actual header/link dependencies bind. No GPU context/model request runs.
+
+The55144-byte gfx1151module's two M96/M513functions pass exact ELF function/
+descriptor-byte disassembly coverage:311/309packets,128F32FMAs including both
+VOPDslots,two wide128global loads/two static barriers each,87VGPR/14SGPR,
+8448LDS,wave32/workgroup256,kernarg24,zero private/spill bytes. No F16/BF16
+operation or scratch instruction in either function. Static counts do not
+measure dynamic occupancy or performance;87VGPR remains a measurement concern.
+
+R904local E2BIG/exit1and initial R905SSH timeout255remain preserved. Canonical
+contract digests remove controller duplication without weakening its16scope
+refusals. After actual read-only SSH recovery,the same frozen plan/source bytes
+use separate local transport logs;only that attempt admits/builds. Strong
+e6a4d0116e22168c914e87836c095a7efa878f6cb7bd0f0371fdfea0e3d9cd23;
+release5909aa2fa5477e7db58deed0895d7b6cf8c98673be35b2fcef438e38a2b6fbf6.
+External own PID/start/group/KFD/boot/model-stat/registry checks0. Remote CPU
+54.375C<100C;local collection72.25C<98C. Waived FD/ports,no locks/future grant.
+Actual GPU numerics/model/image proof,speed and quality/default gates stay
+open. Report ORIGINAL-F32-TILED-BUILD-R905.md;successful local evidence is under
+E/r905-original-f32-tiled-build-transport2,canonical plan/initial timeout under
+E/r905-original-f32-tiled-build-retry. No failed attempt is overwritten.
+
 ## 2026-11-09 — R903 localizes F32 prefill cost;concrete tiled candidate
 
 Authenticated R887/R900saved8K AR traces replay physical phases/all names and

@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "transport_only": true,
+  "actual_child_exit_code": 255,
+  "SSH_connection_timed_out": true,
+  "remote_admission_created": false,
+  "model_inference": false,
+  "GPU_used": false,
+  "driver_sha256": "20bcc9960d5545785fd958e18aac7a40aecfb92f3a3b921bdc1ce16bccee5e2c",
+  "stderr_sha256": "e6b96713d431665894be48542e261282437a308c71f8f8d59e762c82ce845ab4",
+  "later_same_plan_successful_transport": "evidence/q2-ar-prefill-recovery-20261019/r905-original-f32-tiled-build-transport2",
+  "future_grant": false
+}

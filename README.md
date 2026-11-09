@@ -20,6 +20,12 @@ both modes. MTP drafts/accepts change85/60→113/77;these are end-to-end rates,
 not an isolated kernel gain or task-quality result. Complete BLAS/runtime byte
 custody,original-task quality and long-context cost remain open. No default promotion.
 
+[F32 tiled candidate build and ISA](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-TILED-BUILD-R905.md):
+the measured prefill-cost family now has a source-wired F32-only candidate.
+Two target functions compile/link with original modules retained;exact-function
+ISA confirms full F32operations and no half conversion. Actual GPU numerical,
+model and performance qualification remain pending;normal defaults stay unchanged.
+
 [Completed thinking-ON/MTP Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 all19original tasks are collected and retired. Thinking ON has18PASS,one
 reward0/no exception;OFF has10PASS,five reward0and four exceptions. Nine raw
