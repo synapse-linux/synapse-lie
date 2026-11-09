@@ -9,8 +9,8 @@ pending; the older R89518/19result does not qualify this different build.
 cobol-modernization active. Nginx also passes after the prior thinkingON attempt failed.
 Exact native times and descriptive phase rates stay in the linked table;
 one observed verdict change does not prove a general quality improvement.
-Two reasoning-repeat episodes,three LENGTH-in-reasoning increments and one
-empty-open increment remain recorded;
+Two reasoning-repeat episodes,three LENGTH-in-reasoning increments and at least
+two empty-open increments remain recorded;
 the partial PASS is not whole-build qualification.
 
 [Original-F32 GPU diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-NUMERICS-R899.md):

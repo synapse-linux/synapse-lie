@@ -22,6 +22,15 @@ repeat episodes2/LENGTH-in-reasoning3remain. Latest completion is STOP/closed
 reasoning/nonempty answer,not assumed to identify the earlier empty event.
 Native verdict and numerical/protocol cause remain unproven. Original run
 unchanged;metadata active-cobol-empty-open-observation.json.
+Later12:47:52UTCqualified read-only native observation0:31agent turns,
+30distinct exact roundtrips,no exact periodic sequence/empty terminal wait;
+this does not exclude semantic loops or prove useful work. Task deltas retain
+33completed/zero failed/cancelled/output-validation errors,two empty-open
+increments. Tool-text markers:one traceback/three missing-file occurrences,
+not native exception counts. Same plan/keeper/server/task boundary verifies;
+only plan SHA changes from the qualified prior observer,no model/task command
+or active-source change. Local CPU75.625C<98C. Source/evidence binding:
+active-cobol-native-read-binding.json. Native verdict still pending.
 
 R906's two original-F32 GPU commands exit0. Its original reader failure1 is
 retained: declared8448LDS differs from actual8704-byte dispatch allocation.

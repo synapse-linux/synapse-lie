@@ -1,0 +1,10 @@
+{
+  "reference_source_sha256": "1cf48afdef84536a4846a466b1d0bbd24fe451f896f18bef9df5b07ea05508d3",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "transformed_source_sha256": "626f1c2bf917ae0fa6131c69f21bbdf0d21c1902471600ae508a8aba4d3cdfbc",
+  "configuration_only_change": true,
+  "read_only": true,
+  "new_model_request": false,
+  "original_harness_modified": false,
+  "future_grant": false
+}

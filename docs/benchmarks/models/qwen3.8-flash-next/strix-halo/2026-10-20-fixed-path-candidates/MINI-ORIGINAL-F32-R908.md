@@ -59,6 +59,21 @@ Metadata-only observations:`active-cobol-length-observation.json` and
 `active-cobol-empty-open-observation.json`. No private response/token/job IDs
 export or numerical/protocol-cause claim.
 
+The later12:47:52UTCread reuses the qualified R893/R895native-trajectory
+observer with only the frozen plan SHA changed. Actual masked CPU read0,
+local peak75.625C<98C;keeper/server/original runner identities and the same
+task boundary verify. Its31agent turns contain30distinct exact roundtrips,
+one nonconsecutive repeated roundtrip,no exact periodic sequence at the
+method's minimum three cycles,and zero empty terminal wait calls. This partial
+fingerprint observation does not exclude semantic loops or prove useful work.
+Tool-output markers include one traceback occurrence and three missing-file
+occurrences;these are not counts of native task exceptions. Partial task
+deltas retain33completed requests,zero failed/cancelled/output-validation
+errors,and two empty-open increments. The original native verdict remains
+pending. No command is sent to the model/task and no source/settings change.
+Evidence:`active-cobol-native-read-binding.json`and its referenced source-bound
+observation/thermal record. Private contents stay on the target.
+
 The CPU-only final comparison reader replays all19actual R895reference tasks
 and exactly reconciles their native verdicts and diagnostic totals. It refuses
 the incomplete current scope. Once current native19-task collection completes,
