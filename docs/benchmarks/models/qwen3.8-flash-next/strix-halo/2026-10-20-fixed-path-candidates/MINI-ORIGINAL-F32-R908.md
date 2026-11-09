@@ -8,8 +8,8 @@ Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
 
 ## Current result
 
-At2026-11-09T20:46:32UTC, **14/19tasks are complete and PASS**, with no native
-exception. `build-cython-ext` is active.
+At2026-11-09T22:00:57UTC, **15/19tasks are complete and PASS**, with no native
+exception. `extract-elf` is active.
 Keeper2764398/start161796795 and its
 server remain live under frozen plan
 `06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
@@ -32,6 +32,7 @@ retirement remain pending. A partial PASS is not whole-build qualification.
 | sparql-university | PASS, reward1, no exception | 1435.033790 | 1290.375291 | 39.859469 |
 | llm-inference-batching-scheduler | PASS, reward1, no exception | 5594.018054 | 1255.496426 | 38.759508 |
 | configure-git-webserver | PASS, reward1, no exception | 806.554860 | 1221.149253 | 37.536499 |
+| build-cython-ext | PASS, reward1, no exception | 4510.555671 | 1255.235324 | 39.256213 |
 
 The first task takes32min34s of original task wall. The prior thinkingON R895 task passed
 in71min17s. These are different generated agent workloads, one attempt per
@@ -70,10 +71,14 @@ LENGTH-in-reasoning increments recorded during its original attempt.
 `configure-git-webserver` passes in13min27s,with12360MTPdrafts/8793accepted
 and11362reasoning tokens. Its phase rates remain descriptive variable-work
 observations rather than fixed-input kernel measurements.
+`build-cython-ext` passes in1h15min11s,with58083MTPdrafts/41770accepted
+and53384reasoning tokens. The timed passive read below preceded this native
+verdict;neither its fingerprints nor these variable-work rates establish an
+isolated performance or numerical-cause claim.
 
 ## Positive anomalies remain visible
 
-At20:46:32UTC,the saved whole-run snapshot records three reasoning-repeat
+At22:00:57UTC,the saved whole-run snapshot records three reasoning-repeat
 episodes,one answer-repeat episode,six LENGTH-in-reasoning increments,four
 empty-open increments and zero executor failures. The next original task is already active;
 these global counters are not attributed solely to the preceding task. Earlier timed
@@ -218,7 +223,7 @@ or generated token IDs, or logical job IDs. Neither an old18/19score nor a
 passing reader control is substituted for this build's pending full result.
 
 Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
-contains `native-progress-01.json` through `native-progress-14.json`,
+contains `native-progress-01.json` through `native-progress-15.json`,
 `quality-report-controls.json`, the exact
 frozen plan and automatic live observations. Scope: CPU100C, owner-waived
 FD/ports, automatic owned process/group/container closure, release and external

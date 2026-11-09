@@ -1,9 +1,9 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at20:46:32UTC:fourteen native PASS/reward1,no exceptions;
-build-cython-ext active. Latest configure-git-webserver passes in
-806.554860native seconds,descriptive core PP1221.149253/TG37.536499,
-MTP12360drafted/8793accepted,11362reasoning tokens.
+Current partial result at22:00:57UTC:fifteen native PASS/reward1,no exceptions;
+extract-elf active. Latest build-cython-ext passes in
+4510.555671native seconds,descriptive core PP1255.235324/TG39.256213,
+MTP58083drafted/41770accepted,53384reasoning tokens.
 Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
@@ -11,7 +11,7 @@ rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
 retain three reasoning-repeat episodes/one answer-repeat episode/six
 LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..14.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..15.json.
 The batching-scheduler native PASS does not erase its two recorded LENGTH
 increments;the whole19-task quality/review/retirement scope remains incomplete.
 At21:17:42UTC,a qualified passive read of active build-cython-ext finds25
