@@ -120,7 +120,10 @@ int main(int argc,char **argv) {
     RUN("Stream acquisition",lie_gpu_resources_take(resources,&stream_request,&stream,&error));
     RUN("Stream binding",lie_gpu_resources_bind_stream(resources,stream,&error));
     RUN("Transfer open",lie_hip_gpu_transfers_open(stream,&transfers,&error));
-    RUN("Matrix open",lie_hip_qwen_matrix_open(stream,NULL,&matrix,&error));
+    const lie_matrix_runtime_options matrix_options={
+        .abi_version=LIE_MATRIX_RUNTIME_ABI,
+        .struct_bytes=sizeof(lie_matrix_runtime_options)};
+    RUN("Matrix open",lie_hip_qwen_matrix_open(stream,&matrix_options,&matrix,&error));
     RUN("Graph open",lie_hip_gpu_graphs_open(0,stream,&graphs,&error));
     RUN("Weight allocation",lie_gpu_resources_array(resources,wb,1,10,&dw,NULL,&error));
     RUN("Input allocation",lie_gpu_resources_array(resources,xb,1,10,&dx,NULL,&error));

@@ -1,0 +1,24 @@
+{
+  "passed": false,
+  "commands": [
+    {
+      "index": 0,
+      "actual_exit_code": 1,
+      "timed_out": false,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/numerical-client/qwen-f32-stack-gpu",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/inputs/router.original-f32.bin",
+        "router",
+        "1",
+        "decode",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/00-router-1-decode"
+      ],
+      "profiled": false
+    }
+  ],
+  "model_inference": false,
+  "performance_assessed": false,
+  "loaded_code_object_bytes_verified": false,
+  "future_grant": false,
+  "error": "AssertionError()"
+}

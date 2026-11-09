@@ -1,0 +1,12 @@
+{
+  "actual_child_exit_code": 1,
+  "timeout": false,
+  "error": null,
+  "elapsed_s": 3.4021383540239185,
+  "identity": {
+    "pid": 2701219,
+    "start_ticks": 43026876
+  },
+  "heartbeats": 1,
+  "future_grant": false
+}

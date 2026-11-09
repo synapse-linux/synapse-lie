@@ -1,0 +1,22 @@
+{
+  "schema": "lie.original-f32-numerical-failure.v1",
+  "workload_passed": false,
+  "independent_review_executed": false,
+  "first_case_exit_code": 1,
+  "executed_cases": 1,
+  "executed_numerical_epochs": 0,
+  "error": "Matrix open: Invalid matrix runtime operations/options",
+  "cause": "Qualification client passed NULL mandatory lie_matrix_runtime_options; actual model executor uses initialized ABI/size options.",
+  "original_input_extraction_passed": true,
+  "original_tensor_payload_bytes_read": 6236160,
+  "full_model_hash": false,
+  "model_inference": false,
+  "quality_or_performance_result": false,
+  "strong_sha256": "56d6b34d9187fc2e6bc5d09f32141051369796d762fb525b51ca335706961f44",
+  "release_sha256": "9dd7fa803dbfe11e73c6c5d09502fecfa3a6270a47146b3e6d8113f3f71d227f",
+  "hashes_verified": 19,
+  "external_retirement_passed": true,
+  "actual_client_source_fixed_after_retired_scope": true,
+  "frozen_source_or_receipts_rewritten": false,
+  "future_grant": false
+}

@@ -1,3 +1,21 @@
+## 2026-11-09 — R898 first device attempt exposes missing fixture options
+
+The actual standalone client exits1at Matrix open before any projection epoch:
+NULL mandatory matrix-runtime options. Source inspection confirms the real
+model executor supplies ABI/struct size;this is a qualification-client defect,
+not evidence of model/ABI incompatibility or numerical error. Exact extraction
+of6236160original F32bytes passes. All19collected hashes and external retirement
+pass;original workload remains failed and independent numerical review is not
+run. Strong56d6b34d9187fc2e6bc5d09f32141051369796d762fb525b51ca335706961f44;
+release9dd7fa803dbfe11e73c6c5d09502fecfa3a6270a47146b3e6d8113f3f71d227f.
+
+Only the qualification C17client now supplies the required initialized options.
+Frozen R898sources/receipts and all model clients/kernels remain unchanged.
+A new masked C17translation/link and separately frozen retry are required;
+no successful numerical,quality or performance result is claimed. Existing
+host helper tests discard the uncalled GPU main,so did not cover this call.
+Evidence:E/r898-original-f32-numerical/failure-diagnosis.json and actual logs.
+
 ## 2026-11-09 — R898 standalone F32 numerical scope connected
 
 The saved R897C17client is reused unchanged,no new host link or HIP compile.

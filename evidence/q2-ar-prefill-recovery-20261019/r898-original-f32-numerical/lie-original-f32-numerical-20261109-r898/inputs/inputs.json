@@ -1,0 +1,42 @@
+{
+  "schema": "lie.original-f32-stack-inputs.v1",
+  "passed": true,
+  "model_identity": {
+    "st_dev": 52,
+    "st_ino": 3116203,
+    "st_size": 147207127040,
+    "st_mtime_ns": 1789830972390000000,
+    "st_ctime_ns": 1790245042601989314,
+    "st_atime_ns": 1790234493243992223
+  },
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "stacks": [
+    {
+      "role": "router",
+      "filename": "router.original-f32.bin",
+      "sha256": "b27c458619c72da76089cb1adcba563d9945809f81ca089d6d342bdee68e29cc",
+      "bytes": 5253120,
+      "source_tensors": [
+        "blk.0.ffn_gate_inp.weight",
+        "blk.0.ffn_gate_inp_shexp.weight"
+      ]
+    },
+    {
+      "role": "alpha-beta",
+      "filename": "alpha-beta.original-f32.bin",
+      "sha256": "4b241395c26579178e0bfcd6983a032a452d96f8ca5f5572e93e9b010ed5e4bc",
+      "bytes": 983040,
+      "source_tensors": [
+        "blk.0.ssm_alpha.weight",
+        "blk.0.ssm_beta.weight"
+      ]
+    }
+  ],
+  "original_tensor_payload_bytes_read": 6236160,
+  "value_conversion": false,
+  "full_model_hash": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "numerical_or_quality_or_performance_qualified": false,
+  "future_grant": false
+}
