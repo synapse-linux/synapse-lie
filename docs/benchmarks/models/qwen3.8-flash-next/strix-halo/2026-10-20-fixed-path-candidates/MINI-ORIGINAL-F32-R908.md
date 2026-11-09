@@ -8,8 +8,8 @@ Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
 
 ## Current result
 
-At2026-11-09T22:42:23UTC, **17/19tasks are complete and PASS**, with no native
-exception. `overfull-hbox` is active.
+At2026-11-09T23:03:11UTC, **18/19tasks are complete and PASS**, with no native
+exception. `mteb-retrieve` is active.
 Keeper2764398/start161796795 and its
 server remain live under frozen plan
 `06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
@@ -35,6 +35,7 @@ retirement remain pending. A partial PASS is not whole-build qualification.
 | build-cython-ext | PASS, reward1, no exception | 4510.555671 | 1255.235324 | 39.256213 |
 | extract-elf | PASS, reward1, no exception | 1726.456777 | 1256.287084 | 38.699185 |
 | openssl-selfsigned-cert | PASS, reward1, no exception | 716.271013 | 1249.344152 | 42.298848 |
+| overfull-hbox | PASS, reward1, no exception | 1228.113368 | 1269.525396 | 37.860267 |
 
 The first task takes32min34s of original task wall. The prior thinkingON R895 task passed
 in71min17s. These are different generated agent workloads, one attempt per
@@ -84,10 +85,14 @@ rates do not establish a fixed-input kernel speedup.
 `openssl-selfsigned-cert` passes in11min56s,with18726MTPdrafts/14216accepted
 and16729reasoning tokens. Its native verifier outcome is independent of the
 descriptive variable-work phase rates;full19-task qualification remains open.
+`overfull-hbox` passes in20min28s,with22597MTPdrafts/16101accepted and26401
+reasoning tokens. The final original task,`mteb-retrieve`,is still active;
+these descriptive phase rates do not replace full native coverage or terminal
+review,collection and retirement.
 
 ## Positive anomalies remain visible
 
-At22:42:23UTC,the saved whole-run snapshot records three reasoning-repeat
+At23:03:11UTC,the saved whole-run snapshot records three reasoning-repeat
 episodes,one answer-repeat episode,six LENGTH-in-reasoning increments,four
 empty-open increments and zero executor failures. The next original task is already active;
 these global counters are not attributed solely to the preceding task. Earlier timed
@@ -244,7 +249,7 @@ or generated token IDs, or logical job IDs. Neither an old18/19score nor a
 passing reader control is substituted for this build's pending full result.
 
 Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
-contains `native-progress-01.json` through `native-progress-17.json`,
+contains `native-progress-01.json` through `native-progress-18.json`,
 `quality-report-controls.json`, the exact
 frozen plan and automatic live observations. Scope: CPU100C, owner-waived
 FD/ports, automatic owned process/group/container closure, release and external
