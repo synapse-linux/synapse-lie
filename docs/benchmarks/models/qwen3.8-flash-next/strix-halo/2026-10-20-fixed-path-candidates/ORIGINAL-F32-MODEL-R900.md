@@ -70,8 +70,9 @@ waived; no acquired locks or future grant are claimed.
 - Complete BLAS/dynamic-runtime loaded-byte custody;SmallGemm is now verified.
 - Full original-stack payload readback is not performed;do not describe the
   typed-consumer trace as an all-weight GPU byte comparison.
-- Original-task quality and unprofiled fixed PP2048/TG128 corpus-walk AR/MTP
-  comparisons before any precision/default promotion.
+- Original-task quality before any precision/default promotion. The later
+  [unprofiled fixed PP2048/TG128 AR/MTP comparison](ORIGINAL-F32-COST-R902.md)
+  is complete;its bounded2K costs do not qualify long contexts or task quality.
 
 The generic collector's broad `actual_GPU_qualification=false` remains truthful
 for the complete acceptance gate. The delivery separately records actual

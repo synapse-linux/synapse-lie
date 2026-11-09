@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "parent",
+    "mode": "ar",
+    "actual_exit_code": 0,
+    "GPU_masked": true
+  },
+  {
+    "arm": "parent",
+    "mode": "mtp",
+    "actual_exit_code": 0,
+    "GPU_masked": true
+  },
+  {
+    "arm": "original-f32",
+    "mode": "ar",
+    "actual_exit_code": 0,
+    "GPU_masked": true
+  },
+  {
+    "arm": "original-f32",
+    "mode": "mtp",
+    "actual_exit_code": 0,
+    "GPU_masked": true
+  }
+]

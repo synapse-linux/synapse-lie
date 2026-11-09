@@ -1,3 +1,27 @@
+## 2026-11-09 — R902 actual original-F32 fixed2K cost comparison completes
+
+All12original-model processes complete:four predeclared process warmups and
+eight measured samples,separate AR/MTP ABBA. All commands,independent review,
+driver,collection/external verification exit0;191hashes verify. Unchanged
+physical2048/chunk2048/TG128/C1/cache0/Yarn2/capacity262273,shared core bench,
+39numerical images,exact timing/rate math and owned lifecycle remain bound.
+
+AR parent→original-F32:PP1719.687→1566.258(-8.922%),TG27.880→27.891(+0.039%).
+MTP PP1582.203→1450.466(-8.326%),TG40.690→45.200(+11.084%). Both order pairs
+confirm the PP cost. Each arm reproduces its128output sequence,but the parent/
+candidate hashes differ in both modes;MTP drafts/accepts85/60→113/77. Therefore
+these are end-to-end rates,not isolated leaf speed or quality evidence. All
+raw samples/order pairs/spread,warmups and sequence hashes are published.
+
+Strong ece89d5b7234f6c0088df07979dbf590cf776ec45cb9755f41a0d7827bd07d2f;
+release86b8d2d55faf9f580535bf4a193d1a37a05f60e657beef287d66c19a858d3a34.
+External own PID/start/group/KFD,boot/model/registry checks pass;source/cache
+unchanged,actual SmallGemm HSA bytes match every case. Remote CPUpeak74.5C<100C.
+FDs/ports remain owner-waived,no acquired locks/future grant. Original-task
+quality,long-context F32cost and complete BLAS/runtime byte custody remain
+open;no default/precision promotion. Existing checklist updated in place.
+Report ORIGINAL-F32-COST-R902.md/CSV;E/r902-original-f32-cost2k-retry/delivery.json.
+
 ## 2026-11-09 — R901 reader failure retired;R902 same comparison prepared
 
 R901's first predeclared control warmup completes the original model request,

@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "verified_delivery_sha256": "ae8268da6d7657f616f4fe38d4bf6b8edc9d6260d4e76f85fa551a653e41fc1a",
+  "initial_publication_preserved": true,
+  "output_sequence_diagnostics": {
+    "ar": {
+      "each_arm_output_reproducible": true,
+      "parent_candidate_output_hashes_equal": false,
+      "drafts_accepted_by_arm": {
+        "parent": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "original-f32": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "mtp": {
+      "each_arm_output_reproducible": true,
+      "parent_candidate_output_hashes_equal": false,
+      "drafts_accepted_by_arm": {
+        "parent": [
+          [
+            85,
+            60
+          ],
+          [
+            85,
+            60
+          ]
+        ],
+        "original-f32": [
+          [
+            113,
+            77
+          ],
+          [
+            113,
+            77
+          ]
+        ]
+      }
+    }
+  },
+  "final_documentation_sha256": {
+    "README.md": "a3fb813f0c65ecae47de4f69f6fad988c17f12ad954e70dc379cbb49f628fef2",
+    "docs/PROGRESS.md": "94ad163a8ebc76076a88f72f8211e4e36078eeea80d624ce9a2c3193d06419ee",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-COST-R902.md": "2cd45da8df6c3ec923a9d901280f4ffee197802922b45530d8bf414b4e94097e",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-COST-R902.csv": "c68a7fc960148bcaf7bd360ae1d371801768c9d0a68cee8a41af4eb8d3b9ca34",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-MODEL-R900.md": "6e32518152eaa5762906c3b559e3ce7558c21bef27149a623ca4182ecc112b40",
+    "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md": "47298d6baf80f4c0210a2dd64efa7172355b3f0a9154a852a480e8d605dd81c1"
+  },
+  "task_quality_assessed": false,
+  "normal_default_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

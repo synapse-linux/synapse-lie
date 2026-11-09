@@ -1340,6 +1340,11 @@ Concrete R896 execution checklist:
   all-weight GPUreadback,allocator peak,long-generation or full256K/cohort proof.
 - [ ] Complete separate original-task quality and fixed-input corpus-walk
   PP2048/TG128 AR/MTP comparisons before any production/default qualification.
+  [R902fixed2K AR/MTP comparison](ORIGINAL-F32-COST-R902.md) now passes all
+  twelve processes,independent review,191hashes and external retirement.
+  Original-F32 costs8.922%AR/8.326%MTP prefill;AR TGis stable,MTP TGincreases
+  with changed sequences/draft acceptance. **Original-task quality remains
+  open**,so this combined qualification item and the default stay unchanged.
 
 ## Post-thinking predecessor reader: actual full success now verified
 

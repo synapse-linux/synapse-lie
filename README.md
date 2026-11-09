@@ -12,8 +12,13 @@ four matching AR/MTP output tokens and complete HSA SmallGemm image bytes.
 Both cases fit the admitted262273-capacity configuration at8K;sampled owned-client
 GTT peaks are53.735GiB AR/54.573GiB MTP,not allocator or full256K/cohort proofs.
 All63model-diagnostic hashes/external retirement pass,CPUpeak88.125C<100C.
-Complete BLAS/runtime byte custody,original-task quality and unprofiled
-PP2048/TG128 comparisons remain open. No precision/default promotion or future grant.
+The [matched unprofiled PP2048/TG128 comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-COST-R902.md)
+now completes with191verified hashes:AR PP1719.687→1566.258(-8.922%),
+TG27.880→27.891;MTP PP1582.203→1450.466(-8.326%),TG40.690→45.200.
+Each arm reproduces its128outputs,but parent/candidate sequences differ in
+both modes. MTP drafts/accepts change85/60→113/77;these are end-to-end rates,
+not an isolated kernel gain or task-quality result. Complete BLAS/runtime byte
+custody,original-task quality and long-context cost remain open. No default promotion.
 
 [Completed thinking-ON/MTP Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 all19original tasks are collected and retired. Thinking ON has18PASS,one

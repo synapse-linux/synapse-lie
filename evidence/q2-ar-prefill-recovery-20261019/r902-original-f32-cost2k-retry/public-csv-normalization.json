@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "original_csv_sha256": "c68a7fc960148bcaf7bd360ae1d371801768c9d0a68cee8a41af4eb8d3b9ca34",
+  "final_csv_sha256": "5c7b6c7c0a6e50117cb2fe428157aa124a76ed16cd1e5804a41d8ede5b1a52aa",
+  "all_fields_unchanged": true,
+  "native_evidence_changed": false,
+  "new_GPU_work": false
+}

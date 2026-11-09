@@ -1,0 +1,279 @@
+{
+  "passed": true,
+  "plan_sha256": "14b202815512fa3300546f6716a2b522b92a982af0730ef3bf01d9aa25082653",
+  "groups": {
+    "ar": {
+      "PP": {
+        "control_tps": 1719.686999483729,
+        "candidate_tps": 1566.2577944703469,
+        "delta_percent": -8.921926202817339,
+        "control_ns": 2381828787,
+        "candidate_ns": 2615150593,
+        "tokens_per_arm": 4096
+      },
+      "TG": {
+        "control_tps": 27.88022894894639,
+        "candidate_tps": 27.89120130944588,
+        "delta_percent": 0.039355345752668545,
+        "control_ns": 9182134066,
+        "candidate_ns": 9178521827,
+        "tokens_per_arm": 256
+      },
+      "pair_deltas": {
+        "PP": {
+          "a": -9.094838486365818,
+          "b": -8.748293361192234
+        },
+        "TG": {
+          "a": -0.04423276377904623,
+          "b": 0.12287340593193898
+        }
+      },
+      "raw_warmup_and_measured_samples": 6,
+      "measured_samples": 4,
+      "raw_samples": [
+        {
+          "name": "ar-control-warmup",
+          "arm": "parent",
+          "warmup": true,
+          "context": 2048,
+          "prefill_ns": 1189079616,
+          "decode_ns": 4584289019,
+          "job_prepared_phase_ns": 1189070137,
+          "total_ns": 5940503445,
+          "PP": 1722.340516515927,
+          "TG": 27.92145073521596,
+          "mtp_drafted_tokens": 0,
+          "mtp_accepted_tokens": 0,
+          "output_ID_sha256": "6442071c8571eb3ca7fc19cd216447904e92d31cd6c2699beb6a74c2fbd6992d",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "ar-candidate-warmup",
+          "arm": "original-f32",
+          "warmup": true,
+          "context": 2048,
+          "prefill_ns": 1307924686,
+          "decode_ns": 4590056739,
+          "job_prepared_phase_ns": 1307914396,
+          "total_ns": 6065127343,
+          "PP": 1565.839395740253,
+          "TG": 27.886365524075497,
+          "mtp_drafted_tokens": 0,
+          "mtp_accepted_tokens": 0,
+          "output_ID_sha256": "0be687fc2954652ce4cb3da1d993f77c910c328191cb902447782685f4158fa9",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "ar-control-a",
+          "arm": "parent",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1191124957,
+          "decode_ns": 4585308032,
+          "job_prepared_phase_ns": 1191116328,
+          "total_ns": 5943330484,
+          "PP": 1719.3829983700023,
+          "TG": 27.915245629456546,
+          "mtp_drafted_tokens": 0,
+          "mtp_accepted_tokens": 0,
+          "output_ID_sha256": "6442071c8571eb3ca7fc19cd216447904e92d31cd6c2699beb6a74c2fbd6992d",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "ar-candidate-a",
+          "arm": "original-f32",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1310294088,
+          "decode_ns": 4587337138,
+          "job_prepared_phase_ns": 1310284568,
+          "total_ns": 6065522546,
+          "PP": 1563.0078917062167,
+          "TG": 27.90289794479893,
+          "mtp_drafted_tokens": 0,
+          "mtp_accepted_tokens": 0,
+          "output_ID_sha256": "0be687fc2954652ce4cb3da1d993f77c910c328191cb902447782685f4158fa9",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "ar-candidate-b",
+          "arm": "original-f32",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1304856505,
+          "decode_ns": 4591184689,
+          "job_prepared_phase_ns": 1304847815,
+          "total_ns": 6062918459,
+          "PP": 1569.5212401918477,
+          "TG": 27.87951447622542,
+          "mtp_drafted_tokens": 0,
+          "mtp_accepted_tokens": 0,
+          "output_ID_sha256": "0be687fc2954652ce4cb3da1d993f77c910c328191cb902447782685f4158fa9",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "ar-control-b",
+          "arm": "parent",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1190703830,
+          "decode_ns": 4596826034,
+          "job_prepared_phase_ns": 1190694711,
+          "total_ns": 5955563979,
+          "PP": 1719.991108116281,
+          "TG": 27.845300007713973,
+          "mtp_drafted_tokens": 0,
+          "mtp_accepted_tokens": 0,
+          "output_ID_sha256": "6442071c8571eb3ca7fc19cd216447904e92d31cd6c2699beb6a74c2fbd6992d",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        }
+      ]
+    },
+    "mtp": {
+      "PP": {
+        "control_tps": 1582.203499267931,
+        "candidate_tps": 1450.466098480922,
+        "delta_percent": -8.326198295476052,
+        "control_ns": 2588794679,
+        "candidate_ns": 2823919845,
+        "tokens_per_arm": 4096
+      },
+      "TG": {
+        "control_tps": 40.690101075193354,
+        "candidate_tps": 45.20003418231398,
+        "delta_percent": 11.083612446148708,
+        "control_ns": 6291456478,
+        "candidate_ns": 5663712531,
+        "tokens_per_arm": 256
+      },
+      "pair_deltas": {
+        "PP": {
+          "a": -8.274943653221007,
+          "b": -8.377346629219748
+        },
+        "TG": {
+          "a": 11.079675517027802,
+          "b": 11.087550321235382
+        }
+      },
+      "raw_warmup_and_measured_samples": 6,
+      "measured_samples": 4,
+      "raw_samples": [
+        {
+          "name": "mtp-control-warmup",
+          "arm": "parent",
+          "warmup": true,
+          "context": 2048,
+          "prefill_ns": 1293732865,
+          "decode_ns": 3293712899,
+          "job_prepared_phase_ns": 1293724446,
+          "total_ns": 4774335303,
+          "PP": 1583.0161352513835,
+          "TG": 38.86191781890338,
+          "mtp_drafted_tokens": 85,
+          "mtp_accepted_tokens": 60,
+          "output_ID_sha256": "6442071c8571eb3ca7fc19cd216447904e92d31cd6c2699beb6a74c2fbd6992d",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "mtp-candidate-warmup",
+          "arm": "original-f32",
+          "warmup": true,
+          "context": 2048,
+          "prefill_ns": 1408612835,
+          "decode_ns": 2833551880,
+          "job_prepared_phase_ns": 1408604965,
+          "total_ns": 4428979415,
+          "PP": 1453.912635972822,
+          "TG": 45.17298620980252,
+          "mtp_drafted_tokens": 113,
+          "mtp_accepted_tokens": 77,
+          "output_ID_sha256": "0be687fc2954652ce4cb3da1d993f77c910c328191cb902447782685f4158fa9",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "mtp-control-a",
+          "arm": "parent",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1293776519,
+          "decode_ns": 3145994620,
+          "job_prepared_phase_ns": 1293768319,
+          "total_ns": 4621588097,
+          "PP": 1582.9627218640223,
+          "TG": 40.68665571971004,
+          "mtp_drafted_tokens": 85,
+          "mtp_accepted_tokens": 60,
+          "output_ID_sha256": "6442071c8571eb3ca7fc19cd216447904e92d31cd6c2699beb6a74c2fbd6992d",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "mtp-candidate-a",
+          "arm": "original-f32",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1410494112,
+          "decode_ns": 2832196444,
+          "job_prepared_phase_ns": 1410486292,
+          "total_ns": 4427334912,
+          "PP": 1451.973448578281,
+          "TG": 45.19460515218414,
+          "mtp_drafted_tokens": 113,
+          "mtp_accepted_tokens": 77,
+          "output_ID_sha256": "0be687fc2954652ce4cb3da1d993f77c910c328191cb902447782685f4158fa9",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "mtp-candidate-b",
+          "arm": "original-f32",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1413425733,
+          "decode_ns": 2831516087,
+          "job_prepared_phase_ns": 1413416564,
+          "total_ns": 4430365416,
+          "PP": 1448.9618748153923,
+          "TG": 45.20546451693178,
+          "mtp_drafted_tokens": 113,
+          "mtp_accepted_tokens": 77,
+          "output_ID_sha256": "0be687fc2954652ce4cb3da1d993f77c910c328191cb902447782685f4158fa9",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        },
+        {
+          "name": "mtp-control-b",
+          "arm": "parent",
+          "warmup": false,
+          "context": 2048,
+          "prefill_ns": 1295018160,
+          "decode_ns": 3145461858,
+          "job_prepared_phase_ns": 1295008571,
+          "total_ns": 4623618992,
+          "PP": 1581.4450046013255,
+          "TG": 40.6935470142331,
+          "mtp_drafted_tokens": 85,
+          "mtp_accepted_tokens": 60,
+          "output_ID_sha256": "6442071c8571eb3ca7fc19cd216447904e92d31cd6c2699beb6a74c2fbd6992d",
+          "physical_input_sha256": "484e769adbf21de0aa3a22f98556f993d639488230a4ea79e5c9e86ab239b077"
+        }
+      ]
+    }
+  },
+  "artifact_hashes_verified": 191,
+  "strong_sha256": "ece89d5b7234f6c0088df07979dbf590cf776ec45cb9755f41a0d7827bd07d2f",
+  "release_sha256": "86b8d2d55faf9f580535bf4a193d1a37a05f60e657beef287d66c19a858d3a34",
+  "review_sha256": "cd7410a33ef016fce29c9942f17ba78ef8a14355fca35e20e1b3440160f231db",
+  "external_retirement_passed": true,
+  "remote_CPU_peak_C": 74.5,
+  "original_model_processes": 12,
+  "measured_processes": 8,
+  "warmup_processes": 4,
+  "numerical_GPU_images_unchanged": true,
+  "benchmark_harness_changed": false,
+  "task_quality_assessed": false,
+  "normal_default_changed": false,
+  "causal_per_kernel_cost_claim": false,
+  "public_report_sha256": "5351276ae9fc2a4e773efe2b70e7f8092619b8a09ba6db7090317d1009383b4c",
+  "public_csv_sha256": "c68a7fc960148bcaf7bd360ae1d371801768c9d0a68cee8a41af4eb8d3b9ca34",
+  "future_grant": false
+}
