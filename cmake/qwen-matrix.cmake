@@ -1,5 +1,11 @@
 # SPDX-License-Identifier: MIT
 include_guard(GLOBAL)
+# Original-F32 projection is an unpromoted qualifier. The private matched build
+# defines its matrix-runtime macro and links the HIP unit explicitly; normal
+# provider recipes do not compile/select this numerical variant.
+list(APPEND LIE_QWEN_F32_PROJECTION_DIAGNOSTIC_FILES
+  include/lie/qwen_f32_projection.h include/lie/hip_qwen_f32_projection.h
+  kernels/hip/qwen_flash/f32_projection.hip)
 list(APPEND LIE_QWEN_SSM_OPERAND_FILES include/lie/qwen_ssm_operand.h
   include/lie/hip_qwen_ssm_operand.h src/models/qwen_ssm_operand.c
   kernels/hip/qwen_flash/ssm_operand.hip third_party/gufo/qwen-ssm-operand.json)
@@ -33,6 +39,7 @@ set(LIE_QWEN_DISPATCH_RECEIPT_FILES src/dispatch.c include/lie/dispatch.h
   ${LIE_QWEN_MATRIX_BINDING_SOURCES} ${LIE_QWEN_DENSE_POLICY_SOURCES}
   ${LIE_QWEN_MATRIX_CONTRACT_FILES} include/lie/kernel_plan.h include/lie/gguf.h
   cmake/qwen-matrix.cmake adapters/gufo-state/matrix-plan-edits.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_F32_PROJECTION_DIAGNOSTIC_FILES})
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   include/lie/hip_qwen_attention_wave_model.h
   src/models/qwen_attention_wave_submit.c

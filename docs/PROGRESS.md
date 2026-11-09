@@ -1,3 +1,22 @@
+## 2026-11-09 — R903 localizes F32 prefill cost;concrete tiled candidate
+
+Authenticated R887/R900saved8K AR traces replay physical phases/all names and
+duration exactly. Target336stack projections80.532→519.765ms explain90.027%of
+the recorded487.889ms kernel-sum difference;first2K target20.211→130.661ms.
+These historical profiled scopes are not fresh ABBA or causal closure of the
+unprofiled R9022K difference. Full per-family/per-symbol/chunk ledgers remain.
+
+New first-party SIMT F32tile32/K32 source keeps original F32weights,activations
+and RN products/accumulation;no precision conversion. C17borrowed spans and
+rows2048/K2560/M96/513selection,uniform barriers/tail,enqueue-only HIP entry and
+qualification-only shared matrix-runtime caller are wired. Normal builds do
+not compile/select it. Actual C17/C++20host controls pass;initial LSan/ptrace
+failure stays preserved,same ASan/UBSan/LSan binary untraced passes. No HIPbuild,
+GPUarray/ISA/model selection or speedup is claimed by these CPU checks.
+Report ORIGINAL-F32-ATTRIBUTION-R903.md;E/r903-original-f32-saved-profile-audit.
+Next is a separately frozen masked build;existing quality/default gates stay
+open and no new device scope or future grant follows from source preparation.
+
 ## 2026-11-09 — R902 actual original-F32 fixed2K cost comparison completes
 
 All12original-model processes complete:four predeclared process warmups and
