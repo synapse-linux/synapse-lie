@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-09,00:34UTC:**thinking ON13/19complete,12PASS,one reward0**,task14active. The first
+Status,2026-11-09,00:51UTC:**thinking ON14/19complete,13PASS,one reward0**,task15active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,39 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Fourteenth native result: git webserver PASS; all four OFF confounds bound
+
+The original configure-git-webserver task finishes00:49:51UTC,reward1/no
+exception in984.879680s(16min25s),CLI990.292895458s/exit0. Native receipt
+SHA256`2d6c2ee3a806a9f69ff18357c2f4964b8e94cfb4b69bb05ebf0d9e131ca57b2b`.
+Actual bounded reader0,CPU55.625C<98C. Reference/transformed source/sent
+remote body independently reconstruct,and the same scored setup passes.
+The same original suite proceeds to build-cython-ext,task15,without retry.
+
+OFF reward0/no exception in477.650323s is preserved. Its exact verifier stdout
+SHA256`48b0696073f72440edaf058f82dcfe5ec9fcbf1ff45be82ae784927bf01f3c6b`
+independently rebinds to the closed strong inventory/original classification.
+The unchanged file confirms curl503,failed download and missing uvx before
+pytest;OFF solution correctness was not assessed. All four previously known
+OFF-bootstrap failures are now explicitly bound to their native ON pairs.
+Raw pairs show seven fail-to-pass/one pass-to-fail;four raw gains remain
+infrastructure-confounded and not attributed to thinking quality. One attempt
+per mode and incomplete coverage do not establish an overall quality benefit.
+
+ON produces22950decode tokens,17356reasoning;MTP17472drafts/12012accepted.
+New executed prefill54716tokens/34calls/41.688955589s;decode10940calls/
+614.114394744s. Cache adds13hits/15lookups,two misses,61440reported reused
+tokens,44captures/40evictions,skipped/compressed0. No failed prefill/decode
+call or cancelled job is recorded. Different-work phase counters are not
+GPU-only timings,fixed PP2048/TG128 throughput,physical cache correctness or
+exclusive native-wall attribution. No kernel,policy or precision-cause claim.
+
+Evidence:`completed-task-14-phase-timing-qualified-audit.json`,source binding,
+`completed-task-14-read-thermal/`and`native-progress-14.json`. Earlier native
+failures and sampled intermediate anomalies remain preserved. Full19-task
+collection/review/retirement/comparison and original-F32 target qualification
+remain open. No new model request,harness/server/controller/policy change.
 
 ## Thirteenth native result: batching PASS; third OFF-bootstrap confound
 

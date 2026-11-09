@@ -1,3 +1,31 @@
+## 2026-11-09 — Git webserver PASS; suite14/19with13PASS
+
+Original configure-git-webserver finishes00:49:51UTC,reward1/no exception,
+native984.879680s(16min25s),CLI990.292895458s/0. Native receipt
+2d6c2ee3a806a9f69ff18357c2f4964b8e94cfb4b69bb05ebf0d9e131ca57b2b.
+Bounded reader0,CPU55.625C<98C;reference/transformed/sent-body reconstruction
+and unchanged scored-setup check pass. Task15,build-cython-ext,is active;
+same server/keeper/harness,no original task retry.
+
+The exact OFF verifier stdout rebinds to its closed strong inventory and
+classifier:curl503/download failure/missing uvx before pytest. Its native
+reward0in477.650323s and unassessed solution quality remain. Raw pairs now
+show seven fail-to-pass/one pass-to-fail;all four known OFF-bootstrap-confounded
+raw gains are excluded from attributed thinking quality gains. One attempt
+per mode/incomplete coverage still cannot establish an overall benefit.
+
+ON produces22950decode tokens/17356reasoning;MTP17472drafts/12012accepted.
+Executed prefill54716new tokens/34calls/41.688955589s,decode10940calls/
+614.114394744s. Cache13hits/15lookups,61440reported reuse,44captures/
+40evictions,skipped/compressed0;no failed phase call/cancelled job. These
+variable-work phase timings are not GPU-only/fixed PP2048/TG128 or exclusive
+native-wall attribution;cache reuse counters do not prove physical correctness.
+
+Evidence:R895/completed-task-14-phase-timing-qualified-audit.json,source binding,
+read thermal record and native-progress-14.json. Earlier failures/anomalies
+remain retained. Full19-task collection/review/retirement/comparison and
+separate original-F32 target qualification remain open;no new model request.
+
 ## 2026-11-09 — Batching PASS in9200s; suite13/19with12PASS
 
 Original llm-inference-batching-scheduler finishes00:33:21UTC with reward1,

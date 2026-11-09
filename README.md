@@ -1,11 +1,15 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At2026-11-09T00:34UTC,thirteen of19original tasks are complete:twelve PASS and one reward0.
+At2026-11-09T00:51UTC,fourteen of19original tasks are complete:thirteen PASS and one reward0.
+Configure-git-webserver passes in984.879680s(16min25s);its OFF reward0also
+preceded pytest because of download HTTP503. All four known OFF-bootstrap
+confounds remain excluded from attributed thinking quality gains. The same
+suite advances to build-cython-ext;the full19-task comparison remains open.
 Llm-inference-batching-scheduler passes in9200.345270s(2h33min20s),with
 226820reasoning tokens. Its OFF reward0preceded pytest because of verifier
 download HTTP503;this third infrastructure-confounded pair is not credited
-as a thinking quality gain. The same suite advances to configure-git-webserver.
+as a thinking quality gain.
 Mailman passes in4993.035493s versus the OFF timeout10881.064097s;
 sqlite-with-gcov passes in641.135210s and sparql-university in1154.172654s.
 Both SQLite/SPARQL
@@ -21,8 +25,8 @@ Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
 fix-git finds11distinct turns and no observed exact periodic recurrence.
 Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
 hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
-ended with BadRequestError. The raw preliminary pairs show six fail-to-pass
-(including three infrastructure-confounded pairs)and one pass-to-fail plus mixed
+ended with BadRequestError. The raw preliminary pairs show seven fail-to-pass
+(including four infrastructure-confounded pairs)and one pass-to-fail plus mixed
 timing results;the full comparison is open.
 Headless-terminal passes in3620.057114s versus196.841309s OFF,with72290
 reasoning tokens and36cache hits/40lookups,458752reported reused tokens.
