@@ -8,8 +8,8 @@ Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
 
 ## Current result
 
-At2026-11-09T11:12:24UTC, **3/19tasks are complete and PASS**, with no native
-exception. `nginx-request-logging` is active. Keeper2764398/start161796795 and its
+At2026-11-09T11:19:50UTC, **4/19tasks are complete and PASS**, with no native
+exception. `git-leak-recovery` is active. Keeper2764398/start161796795 and its
 server remain live under frozen plan
 `06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
 Whole-suite task quality, independent terminal review, collection and external
@@ -20,6 +20,7 @@ retirement remain pending. A partial PASS is not whole-build qualification.
 | break-filter-js-from-html | PASS, reward1, no exception | 1954.370730 | 1284.862476 | 36.938809 |
 | fix-ocaml-gc | PASS, reward1, no exception | 2130.753156 | 1283.389973 | 41.522504 |
 | pypi-server | PASS, reward1, no exception | 1762.024521 | 1275.764035 | 38.587466 |
+| nginx-request-logging | PASS, reward1, no exception | 484.140961 | 1216.871705 | 40.921691 |
 
 This is32min34s of original task wall. The prior thinkingON R895 task passed
 in71min17s. These are different generated agent workloads, one attempt per
@@ -33,6 +34,10 @@ reasoning tokens. Both per-task rates remain descriptive variable-work rates.
 The third task passes in29min22s,with21651MTPdrafts/15683accepted and19659
 reasoning tokens. This native PASS preserves the original verifier outcome;
 the different wall time is not an isolated engine-performance measurement.
+Nginx now passes in8min4s,with8730MTPdrafts/6592accepted and7313reasoning
+tokens. The preceding R895thinkingON attempt failed its native verifier
+(seven of eight checks passed). This is one observed fail-to-pass change;
+it does not establish a general or statistical quality improvement.
 
 ## Positive anomalies remain visible
 
@@ -54,7 +59,8 @@ passing reader control is substituted for this build's pending full result.
 
 Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
 contains `native-progress-01.json`, `native-progress-02.json`,
-`native-progress-03.json`, `quality-report-controls.json`, the exact
+`native-progress-03.json`, `native-progress-04.json`,
+`quality-report-controls.json`, the exact
 frozen plan and automatic live observations. Scope: CPU100C, owner-waived
 FD/ports, automatic owned process/group/container closure, release and external
 check. No locks, full completion, quality promotion or future grant are claimed.
