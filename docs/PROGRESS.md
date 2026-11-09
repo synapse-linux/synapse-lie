@@ -1,3 +1,31 @@
+## 2026-11-09 — Batching PASS in9200s; suite13/19with12PASS
+
+Original llm-inference-batching-scheduler finishes00:33:21UTC with reward1,
+no exception and native wall9200.345270s(2h33min20s);CLI9206.081220743s/0.
+Native receipt ece922b244f26a194d07ed74e3cb5087621cb7f6634efba7ac4c21fb480edf61.
+Bounded reader0,CPU50.0C<98C. Exact reference/transformed/sent-body/source
+reconstruction and the unchanged scored-setup check pass. Task14,
+configure-git-webserver,is active under the same server/keeper,no retry.
+
+The OFF reward0remains preserved. Its exact verifier stdout rehashes to the
+closed strong inventory and original classifier:curl503,failed download and
+missing uvx before pytest. OFF solution quality was unassessed. Raw preliminary
+pairs now show six fail-to-pass/one pass-to-fail;three raw gains are known
+OFF-bootstrap-confounded and not credited as thinking quality gains.
+
+ON produces256453decode tokens,226820reasoning;MTP206034drafts/149265accepted.
+Executed prefill1714154new tokens/858calls/1260.688651315s,decode107199calls/
+6469.421531646s. Cache0hits/47lookups,0reported reuse,285captures/296evictions,
+skipped/compressed0. No failed phase call/cancelled job. These are variable-work
+phase counters,not GPU-only/fixed PP2048/TG128 or exclusive wall attribution.
+Earlier answerless LENGTH/STOP,token-repeat and terminal markers remain
+observed despite eventual PASS;no primary numerical/cache/template cause proved.
+
+Evidence:R895/completed-task-13-phase-timing-qualified-audit.json,its source
+binding/read thermal record,native-progress-13.json and retained active samples.
+All earlier progress/native failures remain. Full19-task collection/review/
+retirement/comparison and separate original-F32 GPU qualification stay open.
+
 ## 2026-11-08 — Actual local relocatable F32 client link; target link still open
 
 The current full-dependency C17 client object and four R886 strong-authenticated

@@ -1,10 +1,14 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At22:00UTC,twelve of19original tasks are complete:eleven PASS and one reward0.
+At2026-11-09T00:34UTC,thirteen of19original tasks are complete:twelve PASS and one reward0.
+Llm-inference-batching-scheduler passes in9200.345270s(2h33min20s),with
+226820reasoning tokens. Its OFF reward0preceded pytest because of verifier
+download HTTP503;this third infrastructure-confounded pair is not credited
+as a thinking quality gain. The same suite advances to configure-git-webserver.
 Mailman passes in4993.035493s versus the OFF timeout10881.064097s;
 sqlite-with-gcov passes in641.135210s and sparql-university in1154.172654s.
-The suite advances to llm-inference-batching-scheduler. Both SQLite/SPARQL
+Both SQLite/SPARQL
 OFF reward0s preceded pytest because of verifier download HTTP503;
 those pairs are not credited as thinking quality gains.
 The first task passes in4277.194827s,versus the OFF timeout10872.239108s.
@@ -17,8 +21,8 @@ Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
 fix-git finds11distinct turns and no observed exact periodic recurrence.
 Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
 hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
-ended with BadRequestError. The raw preliminary pairs show five fail-to-pass
-(including two infrastructure-confounded pairs)and one pass-to-fail plus mixed
+ended with BadRequestError. The raw preliminary pairs show six fail-to-pass
+(including three infrastructure-confounded pairs)and one pass-to-fail plus mixed
 timing results;the full comparison is open.
 Headless-terminal passes in3620.057114s versus196.841309s OFF,with72290
 reasoning tokens and36cache hits/40lookups,458752reported reused tokens.
@@ -26,15 +30,15 @@ The sampled answerless STOP and terminal markers remain in its audit.
 Cobol samples through18:09UTC confirm at least two distinct16384-token,
 length-finished completions containing only reasoning and no answer. Existing empty-STOP
 counters do not cover LENGTH;their zero increments do not exclude this case.
-The active batching task has two sampled16384-token reasoning-only LENGTH
-responses and one11023-token answerless STOP. One reasoning token-repeat
-episode is recorded despite nine distinct saved agent roundtrips. The native
-task remains active;zero recorded failed jobs do not exclude these output anomalies.
+The completed batching task has two sampled16384-token reasoning-only LENGTH
+responses and one11023-token answerless STOP. An earlier read records one
+reasoning token-repeat episode despite nine then-saved distinct roundtrips. The
+eventual native PASS does not exclude these intermediate output anomalies.
 The frozen server's separate reasoning budget is0(disabled),with a
 16384total output cap;per-request budget values remain unobserved. This does
 not prove a nonzero-budget enforcement bug or a numerical-kernel cause.
-The original active-task log records three output-length and two parser-warning
-prefixes. Its saved trajectory advances to11agent turns;the native length
+An earlier original active-task log records three output-length and two parser-warning
+prefixes. Its then-saved trajectory has11agent turns;the native length
 recovery branch requests a shorter reissue. This is a partial diagnostic,
 not a final task verdict or permission to patch Harbor.
 A tiny CPU retention diagnostic confirms that protecting a complete input can

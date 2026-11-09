@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-08,22:00UTC:**thinking ON12/19complete,11PASS,one reward0**,task13active. The first
+Status,2026-11-09,00:34UTC:**thinking ON13/19complete,12PASS,one reward0**,task14active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,53 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Thirteenth native result: batching PASS; third OFF-bootstrap confound
+
+The original llm-inference-batching-scheduler task finishes00:33:21UTC with
+reward1/no exception in9200.345270s(2h33min20s),CLI9206.081220743s/exit0.
+Native receipt SHA256
+`ece922b244f26a194d07ed74e3cb5087621cb7f6634efba7ac4c21fb480edf61`.
+The bounded reader exits0,CPU50.0C<98C. Reference/transformed reader/sent
+remote body independently reconstruct,and the same scored-setup check passes.
+The unchanged original suite proceeds to configure-git-webserver,task14.
+
+OFF records reward0/no exception in899.358979s,but its original verifier never
+assesses solution correctness. Its exact stdout SHA256
+`99bdc6c8a532eb8317727ead4c21d5ca6682b9644d0b11bfc8ab788984f55588`
+independently rebinds to the collected strong inventory and original classifier.
+The unchanged file confirms curl503,failed dependency download and missing uvx
+before pytest. Its native reward0and quality-unassessed status are preserved.
+Raw pairs now show six fail-to-pass/one pass-to-fail;three raw gains(SQLite,
+SPARQL,batching)are known OFF-infrastructure-confounded pairs and not credited
+as thinking quality gains. Single attempts/incomplete coverage do not establish
+an overall quality or performance benefit.
+
+ON generates256453decode tokens,226820reasoning tokens;MTP206034drafts/
+149265accepted. New executed prefill1714154tokens/858calls/1260.688651315s;
+decode107199calls/6469.421531646s. Cache adds0hits/47lookups,47misses,
+0reported reused tokens,285captures/296evictions,skipped/compressed0.
+No failed prefill/decode call or cancelled job is recorded. These different-work
+phase counters are not GPU-only timings,fixed PP2048/TG128 throughput,physical
+cache correctness or exclusive attribution of the native wall. The zero-hit
+observation does not by itself establish a cache-policy cause.
+
+The sampled answerless LENGTH/STOP,reasoning token-repeat and terminal-marker
+observations remain,despite eventual native PASS. The unchanged bounded
+23:43:22UTC observer finds15saved turns/all15exact roundtrips distinct,
+25completed requests/205459reasoning tokens,two traceback text markers and one
+missing-file marker. No exact period1..32has three complete cycles;this neither
+excludes semantic/longer loops nor contradicts the one observed token-repeat
+episode. That read exits0,CPU50.25C<98C;its four source hashes/plan/keeper/server
+match the preceding observation. No complete-response or primary-cause claim.
+
+Evidence:`completed-task-13-phase-timing-qualified-audit.json`,its source binding,
+`completed-task-13-read-thermal/`,`native-progress-13.json`,
+`active-periodic-task-audit-20261108T234322699084Z.json`and
+`active-batching-late-read-thermal/`. Earlier progress/native failures remain.
+No original task retry,new request,harness/server/controller/policy change or
+numerical optimization. Full19-task review/collection/retirement/comparison
+and the separate original-F32 target qualification remain open.
 
 ## Active batching22:52UTC: original length recovery and saved-turn progress
 
