@@ -107,6 +107,13 @@ cause is established. Local CPU49.25C<98C;same task/keeper/server/source checks
 pass. Evidence:`active-headless-answer-repeat-observation.json`and
 `active-headless-answer-repeat-read-binding.json`. Original run stays unchanged.
 
+At14:53:45UTC,headless is still active with8native PASS,182completed requests
+and zero failed requests. Empty-open rises2to3;three reasoning/one answer
+repeat episodes and four LENGTH-in-reasoning increments remain. This counter
+observation is distinct from task exceptions and does not by itself identify
+the response or its cause. Metadata:`active-headless-empty-open-observation.json`.
+No original-task,model,source or configuration change.
+
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.

@@ -31,6 +31,11 @@ text markers are not native exception counts. No verdict/cause is inferred,
 and no active source or task changes. Local CPU49.25C<98C.
 Evidence:active-headless-answer-repeat-observation.json and
 active-headless-answer-repeat-read-binding.json.
+At14:53:45UTC,headless remains active with8native PASS;182requests completed,
+zero failed,three reasoning/one answer-repeat episodes,four LENGTH-in-reasoning.
+Empty-open rises2to3. This counter increment is retained separately from native
+task exceptions and does not identify its response or establish a cause.
+No active-run changes;metadata active-headless-empty-open-observation.json.
 Read-only Spark source cross-check confirms explicit owner rejection of
 Q8-to-FP8 and HC F16-to-Q8 derivatives,and exactness checks for BF16 weight
 views. This corroborates the owner's precision-policy update;it is not a new

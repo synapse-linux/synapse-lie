@@ -9,7 +9,7 @@ pending; the older R89518/19result does not qualify this different build.
 headless-terminal active. Nginx also passes after the prior thinkingON attempt failed.
 Exact native times and descriptive phase rates stay in the linked table;
 one observed verdict change does not prove a general quality improvement.
-Three reasoning-repeat episodes,one answer-repeat episode,four LENGTH-in-reasoning increments and two
+Three reasoning-repeat episodes,one answer-repeat episode,four LENGTH-in-reasoning increments and three
 empty-open increments remain recorded;
 the partial PASS is not whole-build qualification.
 
