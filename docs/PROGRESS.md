@@ -1,19 +1,27 @@
-## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
+## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 complete
 
-Current partial result at23:03:11UTC:eighteen native PASS/reward1,no exceptions;
-mteb-retrieve active. Latest overfull-hbox passes in
-1228.113368native seconds,descriptive core PP1269.525396/TG37.860267,
-MTP22597drafted/16101accepted,26401reasoning tokens.
-Nginx also passes;its prior R895thinkingON attempt failed
-(seven of eight verifier checks);one observed fail-to-pass is not a general,
-statistical or causal quality improvement. Canonical per-task native times/
-rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
-retain three reasoning-repeat episodes/one answer-repeat episode/six
-LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
-native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..18.json.
-The batching-scheduler native PASS does not erase its two recorded LENGTH
-increments;the whole19-task quality/review/retirement scope remains incomplete.
+Final result: all19original tasks completed,18PASS/1FAIL,zero native exceptions.
+Mteb-retrieve receives reward0 after31min13s: its result file exists but the
+native data comparison fails (one of two checks). No task timeout, server
+request failure or output-validation error. The native failure stays failed;
+no benchmark patch, replay or numerical/MTP cause is claimed.
+R895 also scored18/19; nginx changes FAIL to PASS and mteb PASS to FAIL.
+Scored token-repeat episodes20to4,empty-open16to4,LENGTH-in-reasoning22to6;
+these different generated workloads/single attempts do not prove a causal or
+general quality gain. Exact native times/phase rates stay in the canonical
+MINI-ORIGINAL-F32-R908.md table,not duplicated here.
+Workload CLI, independent review, collector, summary and final CPU comparison0;
+795hashes verified. Release23:33:44UTC;two strong and two external scans find
+owned processes/groups/containers absent,KFD empty,model metadata unchanged.
+Strong060d2238c52fb8fe6301d42bc0191da080aeeb66111b382a5acdf39d97d09fd3;
+release3016d272de3cd05be3fd1128dc3916eeef8e4f79eb6677bdc733c3001eaf3a0b.
+Owner-waived FD/ports; no acquired-lock or port-probe claim. No new GPU window
+or future grant. Full-suite success is not qualified; the requested evaluation
+and optimization-campaign closure are complete. Reports retain the positive
+anomalies, timed native-progress01..18 and final source-bound verification.
+
+The earlier timed observations below remain historical, including their then
+pending native verdicts. Later PASS does not erase the recorded anomalies.
 At23:30:36UTC,the same qualified passive observer reads active mteb-retrieve:
 16distinct complete agent roundtrips,42tool calls/39distinct,max count2;
 no exact three-cycle period or empty terminal wait. Task deltas retain16
@@ -149,15 +157,16 @@ Original Mini/Harbor settings and all native failures stay unchanged. CPU100C,
 owner-waived FD/ports;keeper owns review,strong process/group/container closure,
 release and external check. One local observer2943439/start44054756 monitors
 read-only and collects only after actual retirement;no task restart path.
-Task quality remains pending;R895's earlier18/19does not qualify this server.
+The later complete R908result is18/19with mteb-retrieve failed;R895's earlier
+18/19is not substituted for these actual native receipts.
 The first-task partial09:41UTCtelemetry records one accepted-token repetition
 episode despite zero executor failures;no semantic-loop/numerical cause or
 task verdict is inferred. The original run stays unchanged. A CPU-only final
-quality reader now replays all19actual R895native tasks and exactly matches
-their complete diagnostic totals;it preserves18PASS/oneFAIL/zero exceptions,
-refuses six invalid counters and the incomplete current scope,using unchanged
-trajectory/period methods. It will compare current19-task native outcomes only
-after actual collection;no private payload,token IDs or logical job IDs export.
+quality reader's initial controls replay all19actual R895native tasks and exactly
+match their diagnostic totals,refusing six invalid counters and the then-incomplete
+current scope. The final unchanged reader subsequently compares both complete
+collections,using the actual current19-task receipts and unchanged trajectory/
+period methods. No private payload,token IDs or logical job IDs are exported.
 See ORIGINAL-F32-FINAL-R907.md. No further optimization or future grant.
 
 ## 2026-11-09 — R905 masked F32 tile build and exact-function ISA pass

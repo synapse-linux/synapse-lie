@@ -62,6 +62,11 @@ context262144/Yarn2/chunk2048/output16384/autoRAMKV/live cache. Original
 Mini/Harbor prompts, sampling, history, verifiers, timeouts and native failures
 remain unchanged. Saved R897 server SHA256
 `b6ffc38b0b84c50a16718b9e6fe21f667e300abb128164f7ccc03bf6802d4f41`.
-Its quality remains pending until the native task receipts and independent
-terminal review exist. The earlier R89518/19thinking result belongs to a
-different server and is not reused as this build's qualification.
+R908 now completes all19original tasks with18PASS/one native verifier FAIL and
+zero exceptions. Independent review,795collected hashes and external retirement
+pass; mteb-retrieve's reward0 remains unchanged. Full-suite success is not
+qualified. R895 also scored18/19,but failed nginx instead; one attempt per task
+with different generated work establishes no general quality improvement.
+See [the final R908 report](MINI-ORIGINAL-F32-R908.md) for all native task times,
+counter comparisons, the failed check and exact closure receipts. The tiled
+candidate stays excluded, with no further optimization or future GPU grant.

@@ -1,4 +1,4 @@
-# Original-F32 Mini R908 — partial native results
+# Original-F32 Mini R908 — final native results
 
 The optimization campaign is closed. This is the original19-task Mini on the
 saved R897 original-F32 server, thinkingON and embeddedMTP, C1/one attempt.
@@ -6,15 +6,21 @@ The unqualified tiled candidate is excluded. Original Mini/Harbor prompts,
 sampling, history, verifiers and timeouts are unchanged. Context262144,
 Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
 
-## Current result
+## Final result
 
-At2026-11-09T23:03:11UTC, **18/19tasks are complete and PASS**, with no native
-exception. `mteb-retrieve` is active.
-Keeper2764398/start161796795 and its
-server remain live under frozen plan
+All **19 tasks completed: 18 PASS, 1 FAIL, zero native exceptions**.
+`mteb-retrieve` receives reward0; its original verifier passes the result-file
+existence check and fails `test_outputs.py::test_data_matches` (one of two
+checks). Its runner exits0; a native task failure is distinct from a process
+exception or a successful operational review. The failure remains unchanged.
+
+The scope releases at2026-11-09T23:33:44UTC. Keeper2764398/start161796795
+and server2764403/start161796815 are retired, with two independent external
+scans. Local collection, summary and final CPU comparison exit0. All795
+collected hashes verify. Frozen plan:
 `06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
-Whole-suite task quality, independent terminal review, collection and external
-retirement remain pending. A partial PASS is not whole-build qualification.
+The requested verification is complete; full-suite success is not qualified.
+No task retry, verifier patch, runtime change or further GPU run is added.
 
 | Task | Native result | Native task seconds | Shared-core PP tok/s | Shared-core TG tok/s |
 |---|---|---:|---:|---:|
@@ -36,6 +42,7 @@ retirement remain pending. A partial PASS is not whole-build qualification.
 | extract-elf | PASS, reward1, no exception | 1726.456777 | 1256.287084 | 38.699185 |
 | openssl-selfsigned-cert | PASS, reward1, no exception | 716.271013 | 1249.344152 | 42.298848 |
 | overfull-hbox | PASS, reward1, no exception | 1228.113368 | 1269.525396 | 37.860267 |
+| mteb-retrieve | FAIL, reward0, no exception | 1873.467848 | 1292.115767 | 38.570673 |
 
 The first task takes32min34s of original task wall. The prior thinkingON R895 task passed
 in71min17s. These are different generated agent workloads, one attempt per
@@ -84,17 +91,84 @@ the native verifier independently supplies the later PASS. Variable-work phase
 rates do not establish a fixed-input kernel speedup.
 `openssl-selfsigned-cert` passes in11min56s,with18726MTPdrafts/14216accepted
 and16729reasoning tokens. Its native verifier outcome is independent of the
-descriptive variable-work phase rates;full19-task qualification remains open.
+descriptive variable-work phase rates.
 `overfull-hbox` passes in20min28s,with22597MTPdrafts/16101accepted and26401
-reasoning tokens. The final original task,`mteb-retrieve`,is still active;
-these descriptive phase rates do not replace full native coverage or terminal
-review,collection and retirement.
+reasoning tokens. These descriptive phase rates do not establish a fixed-input
+kernel speedup.
+`mteb-retrieve` fails in31min13s,with15793MTPdrafts/11294accepted and14133
+reasoning tokens. Its data comparison fails without a native exception,
+server request failure, output-validation error or task timeout. Neither a
+precision cause nor an MTP cause is established. The original failed assertion
+and reward0 are preserved; the benchmark is not patched or replayed.
+
+## Comparison with the previous thinking-ON server
+
+The final CPU reader independently replays all19actual native receipts and
+complete trajectories for both R895 and R908. Model assets, server arguments,
+original benchmark/Harbor sources, selected tasks and admission probes match;
+the saved server differs. The previously qualified reader and fingerprint
+methods are unchanged. CPU comparison exits0, local peak54.25C<98C.
+
+| Native outcome or diagnostic | R895 narrowed parent | R908 original F32 |
+|---|---:|---:|
+| Completed tasks | 19 | 19 |
+| PASS / FAIL | 18 / 1 | 18 / 1 |
+| Native exceptions | 0 | 0 |
+| Scored server requests completed / failed | 477 / 0 | 457 / 0 |
+| Output-validation errors | 0 | 0 |
+| Reasoning tokens | 1215253 | 952887 |
+| Token-repeat episodes: reasoning / answer | 20 / 0 | 3 / 1 |
+| Empty-open increments | 16 | 4 |
+| Reasoning-only STOP increments | 15 | 3 |
+| LENGTH-in-reasoning increments | 22 | 6 |
+| Tasks with an exact three-cycle roundtrip period | 1 | 0 |
+
+The score is unchanged. Nginx changes FAIL to PASS; mteb-retrieve changes PASS
+to FAIL. Fewer recorded anomaly events are descriptive observations from one
+attempt per task, with different generated work; they do not prove a causal,
+statistical or general quality improvement. Zero exact periods under this
+method does not exclude semantic loops. Positive token-repeat and empty-output
+counters remain present.
+
+Of17tasks that pass in both runs, eight are faster and nine slower in native
+task wall; the median current/reference wall ratio is1.065986. The total
+native task wall is50287.254470s versus52894.305680s, including the different
+failed tasks. These are not fixed-input engine-speed comparisons. All19paired
+walls and native verdicts are retained in `original-F32-quality-comparison.csv`.
+The current scored-task weighted shared-core rates are PP1260.559592 and
+TG38.178811tok/s. They describe variable agent work, not a fixed PP2048/TG128
+benchmark. MTP totals are885782drafts/625489accepted; drafts are not generated
+output token counts.
+
+## Evidence and retirement
+
+Workload CLI, independent review, collector, summary and final comparison exit0.
+The review verifies evidence and operation; it does not turn reward0 into PASS.
+All795inventory hashes verify. Both strong-closure scans and both independent
+external scans find no owned processes/groups or KFD clients. Owned containers
+are absent, model metadata is unchanged and the registry tail binds this
+release and strong closure. FD/port locks were owner-waived (`leases=[]`,
+`ports=[]`); no lock acquisition/release or port-probe claim is made.
+
+Strong SHA256:
+`060d2238c52fb8fe6301d42bc0191da080aeeb66111b382a5acdf39d97d09fd3`.
+Release SHA256:
+`3016d272de3cd05be3fd1128dc3916eeef8e4f79eb6677bdc733c3001eaf3a0b`.
+External-check SHA256:
+`ee982b226cdceebb3d2ba980e6e2c4b400f00b9b760cf513fdb4c69386e24941`.
+No owned workload, waiter, reservation or future grant remains. The final tiled
+candidate stays excluded; no default performance or all-task quality promotion
+is inferred. This is one completed original Mini, not general model correctness.
 
 ## Positive anomalies remain visible
 
-At23:03:11UTC,the saved whole-run snapshot records three reasoning-repeat
+The final scored-task totals are in the comparison above. The timed observations
+below remain historical; their global counters can include unscored admission
+probes and are not substituted for the per-task deltas.
+
+At23:03:11UTC,the saved whole-run snapshot recorded three reasoning-repeat
 episodes,one answer-repeat episode,six LENGTH-in-reasoning increments,four
-empty-open increments and zero executor failures. The next original task is already active;
+empty-open increments and zero executor failures. The final original task was already active;
 these global counters are not attributed solely to the preceding task. Earlier timed
 observations below remain historical and unchanged.
 
@@ -249,20 +323,22 @@ the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.
 This is read-only source-policy evidence,not a new Spark quality measurement,
 a complete absence proof for every lossy path,or qualification of this Strix
-Halo build. Peer sources and the active Mini remain unchanged. Source hashes
+Halo build. Peer sources and the then-active Mini remain unchanged. Source hashes
 and limits:`spark-original-weight-policy-read-only.json`.
 
-The CPU-only final comparison reader replays all19actual R895reference tasks
-and exactly reconciles their native verdicts and diagnostic totals. It refuses
-the incomplete current scope. Once current native19-task collection completes,
-it will compare verdicts, exceptions, native walls and unchanged trajectory/
-period metrics. It exports counts/hashes only, with no private text, physical
-or generated token IDs, or logical job IDs. Neither an old18/19score nor a
-passing reader control is substituted for this build's pending full result.
+The final CPU comparison has now replayed both complete19-task collections.
+Its prior controls, including refusal of an incomplete scope, remain retained.
+Reporter SHA256 is704d988af460753bece0a28a092d3c99e4804d73657bc2c4e6b3afd18ec5dc3b.
+It exports counts/hashes only, with no private text, physical or generated token
+IDs, or logical job IDs. The actual current native receipts supply this build's
+18/19result; the previous score and passing reader controls are not substitutes.
 
 Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
 contains `native-progress-01.json` through `native-progress-18.json`,
-`quality-report-controls.json`, the exact
-frozen plan and automatic live observations. Scope: CPU100C, owner-waived
-FD/ports, automatic owned process/group/container closure, release and external
-check. No locks, full completion, quality promotion or future grant are claimed.
+the final `final-verification.json`, `original-F32-quality-comparison.json` and
+CSV, `quality-report-controls.json`, the exact frozen plan and historical live
+observations. Scope: CPU100C, owner-waived FD/ports; local CPU comparison54.25C.
+Owned closure/release/external checks are complete. An auxiliary local metadata
+inspection's SyntaxError1 and its corrected0 are retained separately; no model
+or benchmark replay occurs. No lock, all-task quality promotion or future grant
+is claimed.

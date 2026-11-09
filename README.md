@@ -1,18 +1,17 @@
 [Optimization campaign closed; original-F32 Mini](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-FINAL-R907.md):
 the final tiled candidate passes the two saved-array numerical cases but fails
 the actual model loaded-image gate and stays excluded. No speedup is claimed.
-R908 now runs the original19-task Mini with the saved R897 original-F32 server,
-thinkingON/embeddedMTP,C1/one attempt and unchanged Mini/Harbor. Task quality is
-pending; the older R89518/19result does not qualify this different build.
-[Current native results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md):
-18/19PASS,no native exceptions;latest overfull-hbox passes
-in1228.113s,mteb-retrieve active.
-Nginx also passes after the prior thinkingON attempt failed.
-Exact native times and descriptive phase rates stay in the linked table;
-one observed verdict change does not prove a general quality improvement.
-Three reasoning-repeat episodes,one answer-repeat episode,six LENGTH-in-reasoning increments and four
-empty-open increments remain recorded;
-the partial PASS is not whole-build qualification.
+R908 completes the original19-task Mini with the saved R897 original-F32 server,
+thinkingON/embeddedMTP,C1/one attempt and unchanged Mini/Harbor.
+[Final native results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md):
+19/19tasks completed,18PASS/1FAIL,zero native exceptions.
+Mteb-retrieve fails its data comparison; nginx now passes. R895 also scored18/19,
+so no overall score improvement is claimed. All795hashes, independent review,
+collection and external retirement pass; the original task failure stays failed.
+Exact native times and descriptive phase rates are in the linked table.
+Three reasoning-repeat episodes,one answer-repeat episode,six LENGTH-in-reasoning
+increments and four empty-open increments remain recorded. Full-suite success
+and a causal quality improvement are not qualified. No new GPU window is granted.
 
 [Original-F32 GPU diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-NUMERICS-R899.md):
 48cases/144eager,capture and changed-input replay epochs pass independent
@@ -34,7 +33,8 @@ TG27.880→27.891;MTP PP1582.203→1450.466(-8.326%),TG40.690→45.200.
 Each arm reproduces its128outputs,but parent/candidate sequences differ in
 both modes. MTP drafts/accepts change85/60→113/77;these are end-to-end rates,
 not an isolated kernel gain or task-quality result. Complete BLAS/runtime byte
-custody,original-task quality and long-context cost remain open. No default promotion.
+custody and long-context cost remain open. R908 evaluates all original tasks at
+18/19; full-suite success is not qualified. No default promotion.
 
 [F32 tiled candidate build and ISA](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-TILED-BUILD-R905.md):
 the measured prefill-cost family now has a source-wired F32-only candidate.
