@@ -24,6 +24,12 @@ is not a native exception. Native verdict and semantic/numerical cause remain
 unproven. Local CPU52.125C<98C;no active-run/source/task changes.
 Evidence:active-batching-scheduler-length-observation.json and
 active-batching-scheduler-native-read-binding.json.
+At19:41:00UTC,the same active task retains12native PASS,ready true and312
+completed/zero failed requests. LENGTH-in-reasoning rises5to6;three reasoning/
+one answer-repeat episodes and four empty-open increments remain. The later
+counter snapshot is separate from the preceding native-trajectory read;no
+verdict or semantic/numerical cause is inferred. Original run unchanged.
+Metadata:active-batching-scheduler-length-six-observation.json.
 Mailman takes2h32min versus the preceding R895thinkingON1h23min13s;
 its larger generated reasoning workload is not a fixed performance comparison.
 The native PASS does not close the pending19-task quality/retirement scope.

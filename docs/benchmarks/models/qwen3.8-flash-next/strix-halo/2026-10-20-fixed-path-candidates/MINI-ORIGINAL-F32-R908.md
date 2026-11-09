@@ -172,6 +172,14 @@ keeper/server/source checks pass;local CPU peaks52.125C<98C. Evidence:
 `active-batching-scheduler-native-read-binding.json`. No model/task command or
 active source/settings mutation.
 
+At19:41:00UTC,the active task still has no native verdict;the whole-run
+snapshot retains12PASS,312completed requests,zero failures and ready true.
+LENGTH-in-reasoning rises5to6;three reasoning/one answer-repeat episodes and
+four empty-open increments remain. This later counter observation is distinct
+from the preceding timed native-trajectory read and establishes no semantic
+loop or numerical cause. Evidence:
+`active-batching-scheduler-length-six-observation.json`. Original run unchanged.
+
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.

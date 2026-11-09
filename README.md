@@ -10,7 +10,7 @@ llm-inference-batching-scheduler active.
 Nginx also passes after the prior thinkingON attempt failed.
 Exact native times and descriptive phase rates stay in the linked table;
 one observed verdict change does not prove a general quality improvement.
-Three reasoning-repeat episodes,one answer-repeat episode,five LENGTH-in-reasoning increments and four
+Three reasoning-repeat episodes,one answer-repeat episode,six LENGTH-in-reasoning increments and four
 empty-open increments remain recorded;
 the partial PASS is not whole-build qualification.
 
