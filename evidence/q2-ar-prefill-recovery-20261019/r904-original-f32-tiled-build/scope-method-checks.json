@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "scope_refusals": [
+    "label",
+    "GPU_masked",
+    "model_inference",
+    "model_payload_access",
+    "future_grant",
+    "leases",
+    "ports",
+    "cpu_limit_mc",
+    "remote_installation",
+    "performance_assessed",
+    "build_seconds",
+    "build_commands",
+    "parent_image_sha256",
+    "installed_hash",
+    "compile_macro",
+    "staged_digest"
+  ],
+  "original_lifecycle_helpers_exact": true,
+  "original_F32_CPU_controls_bound": true,
+  "source_sha256": {
+    "collect.py": "11e01117a46b0db071a5b560136481ce78f44f441267ef0f99d41e6b87dc9e1a",
+    "core-case.py": "d128da2b0b3ab5abbe7a3b37b113603ce444c554bb092e47c87bb8047ee388d4",
+    "drive-window.py": "37e82c324cc4792c4e53138a7442b956d4a81c55031e0b3150496d2b63c2d06a",
+    "external-check.py": "9c887628a6b6adc1567dba083be81c80972ca813fa2189d84bac13788a6a919e",
+    "f32_projection.hip": "d0ce847b2edd09e9c7a7888e6e3529d947530da9be325f97bdd497fadbc7ec74",
+    "hip_codeobjects.py": "738ef98def2e277fdf8ca0abb1ba2d182748793189b68e2e509b247f0258e881",
+    "hip_qwen_f32_projection.h": "9e1bdf01c62680583ab96b26f7d3c215d8de715f8fa4b64be409ed5277d675c8",
+    "launch-window.py": "ff30bb3f7a96d601bb71fef651c87df50eeb35b6a8dd08731dc45b943f60e9b6",
+    "matrix_runtime.cpp": "3cf5359c8bbd4dea3e35fd0f4ea942dfd974e0881001cac678a88dc3c5c69ca5",
+    "owned-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "qwen_f32_projection.h": "b1e7c5020193fda5b7ffe7c8378f9d37b05301e2b5d0309749f021040bed5fa6",
+    "review.py": "8a56d6f8d5ab9cb8797cad7dbfb1215456340651bc85c817171eab985681877b",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "window-runner.py": "e59157dee5f3b086f3c6f1e7491e1d97f799fb4cf0fb706a0de45a7d2f44e82b"
+  },
+  "future_grant": false
+}
