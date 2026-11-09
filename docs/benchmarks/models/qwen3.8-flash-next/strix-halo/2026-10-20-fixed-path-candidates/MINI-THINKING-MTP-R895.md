@@ -1002,6 +1002,46 @@ GPU/model run or live Mini/server/controller/harness change. Actual target
 loader compilation,full executable link,private dispatch,original-value
 arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
 
+## Independent F32 build reviewer: method controls only
+
+`tools/qualification/qwen_f32_stack_build_review.py`rereads the actual original
+and replacement archive members/order,host-only loader objects,dependency files
+and linked clients instead of accepting the build receipt's flags alone. It
+reconciles recorded command routes with the immutable recipes and re-extracts
+the exact39model/six fixture modules. It never reruns a compile,test or client.
+
+Five CPU methods pass once,exit0,local peak53.625C<98C. They exercise actual
+GNUar unrelated-member corruption,changed/failing journals,incomplete/mutated
+images and false runtime/numerical claims. A separate source-coordinate check
+projects254explicit commands:two host C++20compiles,one C17client compile,six
+model links and one fixture link,no numerical GPU compile. These projected
+commands have not been executed. Builder and earlier passed tests are unchanged.
+
+R896 evidence:`build-review-method-delivery.json`and
+`build-review-method-thermal/`. The first independent review of actual matched
+target outputs,keeper/freezer integration and runtime/GPU/quality/performance
+qualification remain open. Current Mini/server/harness are unchanged.
+
+Concrete R896 execution checklist:
+
+- [x] Matched loader/client recipes,payload and nine CPU method controls.
+- [x] Unchanged original Mini verifier adapter,six CPU controls and actual early75.
+- [x] Independent build-artifact reviewer and five CPU method controls.
+- [ ] Package the exact source/header capsule and connect existing owned build,
+  review,collection and external-retirement helpers;preserve waived leases/ports.
+- [ ] Wire the freezer to actual full thinking Mini retirement and final report.
+- [ ] Freeze fresh target identities for the123literal recipe inputs plus actual
+  ar/readelf/nm/objcopy helpers;complete compiler/header/implicit-dependency binding.
+  The deferred full rocBLAS hash is still required after Mini,not during it.
+- [ ] Execute the separately admitted masked build and independent review of
+  both loader arms/six model clients and the numerical client,without GPU recompiles.
+- [ ] Extract the bounded original stack inputs and qualify actual device arrays,
+  guards,FP64,eager/capture/changed replay and actual loaded libraries/images.
+- [ ] Verify original-F32 prepared types,AR/MTP consumers and memory in the shared
+  model owner;the standalone numerical fixture alone cannot close these.
+- [ ] Complete separate original-task quality and fixed-input corpus-walk
+  PP2048/TG128 AR/MTP comparisons before any production/default qualification.
+
 ## Post-thinking predecessor reader: early refusal checked, full success open
 
 `tools/qualification/mini_thinking_retirement.py`adds a read-only adapter for

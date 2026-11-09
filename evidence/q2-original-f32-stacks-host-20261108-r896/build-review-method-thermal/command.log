@@ -1,0 +1,10 @@
+test_actual_journal_requires_exact_recipe_and_real_zero_exit (__main__.ReviewMethods.test_actual_journal_requires_exact_recipe_and_real_zero_exit) ... ok
+test_complete_metadata_does_not_claim_numerics_or_runtime_loading (__main__.ReviewMethods.test_complete_metadata_does_not_claim_numerics_or_runtime_loading) ... ok
+test_incomplete_or_promoted_metadata_and_changed_images_are_refused (__main__.ReviewMethods.test_incomplete_or_promoted_metadata_and_changed_images_are_refused) ... ok
+test_independent_real_archive_comparison_detects_unrelated_corruption (__main__.ReviewMethods.test_independent_real_archive_comparison_detects_unrelated_corruption) ... ok
+test_review_requires_masked_live_admission_before_creating_outputs (__main__.ReviewMethods.test_review_requires_masked_live_admission_before_creating_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.026s
+
+OK

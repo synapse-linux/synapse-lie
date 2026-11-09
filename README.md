@@ -87,6 +87,10 @@ and reconciles the final comparison table without rewriting failures. Six CPU
 methods pass;its actual call during Mini returns75before remote access because
 collection/comparison/retirement are unfinished. Full collected success and
 connection to the future build keeper remain unqualified.
+The independent matched-build reviewer is now implemented:five CPU method
+controls pass,including real archive corruption and command/image refusals.
+It reads artifacts without rerunning clients or compiles. Its first review of
+actual F32 target outputs and keeper/freezer integration remain pending.
 An actual local relocatable link now resolves all21C17 client imports through
 the four retained archives,with no remaining project imports. Its six embedded
 GPU images are an exact subset of the qualified server,including SmallGemm F32.
