@@ -1,3 +1,21 @@
+## 2026-11-09 — R899 corrected fixture retry prepared; native runtime controls pass
+
+Actual C17matrix-runtime tests add mandatory-NULL/size refusal and pass normal.
+ASan/UBSan compile passes;initial run1is the retained LSan sandbox-ptrace fatal
+error. Only that same executable is rerun untraced with LSan enabled:exit0.
+No passed compile/normal test is repeated. The qualification-client fix is
+ABI/struct-size initialization only;model executor,kernels and math stay fixed.
+
+A fresh bounded scope will compile/link only that C17client with the retained
+six numerical images,and reuse the19hash-verified R898input/retirement chain.
+No new GGUF read. The local generator initially changed an installed-input pin
+path as well as the output path;set equality refuses before freeze/SSH. Exact
+failed source/log/status are retained and the path transform is constrained.
+Twelve fresh-scope refusals pass;unchanged full-array/FP64review functions and
+lifecycle bodies remain exact. Actual target build/device retry is not claimed.
+Evidence:E/r899-original-f32-numerical-retry/{runtime-controls.json,
+initial-scope-failure.json,scope-method-checks.json}and thermal records.
+
 ## 2026-11-09 — R898 first device attempt exposes missing fixture options
 
 The actual standalone client exits1at Matrix open before any projection epoch:

@@ -1,0 +1,2385 @@
+{
+  "GPU_masked": false,
+  "authorization": "Standing direct owner authorization for .157 optimization qualification, CPU100C and owner-waived leases/ports. One bounded GPU-masked matched parent/original-F32 host-loader build after actual full thinking Mini retirement and final OFF/ON report. Two C++20 host translations, six model-client links and one C17 numerical-client translation/link; all 39 model/6 fixture numerical images retained exactly. Full input SHA checks repeat before stage and after build. No GPU execution, model payload access/hash/conversion, numerical GPU compilation, dependency installation, tuning, deployment, service or foreign cleanup. No quality/default promotion or future grant.",
+  "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+  "build_seconds": 1200,
+  "cpu_limit_mc": 100000,
+  "future_grant": false,
+  "installed_files": [
+    {
+      "bytes": 20101142,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-hc-recovery-r372b/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a",
+      "sha256": "a076a4f446df833600035db307b3e46409646d7f0e56972c05a9615af64c7608"
+    },
+    {
+      "bytes": 45808,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-indexer-carry-normal-r406/indexer-carry-normal-main.o",
+      "sha256": "c1e93b3d1157ccbeb9076bf4e1be8d94d153df88421be2c2dc272cfe8a9f45a0"
+    },
+    {
+      "bytes": 124056,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-bench.dir/tools/core-bench.c.o",
+      "sha256": "4086b9d86403a2103767d7d711c3042163c10e3d2e40ee8e461399d6c73be2e0"
+    },
+    {
+      "bytes": 68432,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-bench.dir/tools/lie-bench.c.o",
+      "sha256": "0974b244cfde7fad57a28d90e500cf3d7d3df866542f930c1970a320a04deae9"
+    },
+    {
+      "bytes": 35320,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-bench.dir/tools/state-bench.c.o",
+      "sha256": "d74dfdd7b4a87ac2f86c74204d199cf5573ec26f1a23ad5bb09827f51d47d9ac"
+    },
+    {
+      "bytes": 14248,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/actuator.c.o",
+      "sha256": "8a755c1e7728411033885ec874a113c1624652582b530e0bb6f6f69c734f2625"
+    },
+    {
+      "bytes": 16480,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/connection_transport.c.o",
+      "sha256": "d7628e88a1da5c7ed3fb0c0813499280d5e234161b667f3c056246c1bd904a6c"
+    },
+    {
+      "bytes": 9456,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/debug_witness.c.o",
+      "sha256": "76bacfbd5939bc677d48473e1d8f747ee9b146aacdd3bf0d9a66b78f3bda962e"
+    },
+    {
+      "bytes": 2568,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/event_delivery.c.o",
+      "sha256": "3af89709c2461ad916eebfe0d07161563170176162055fe1261beb2458b22f72"
+    },
+    {
+      "bytes": 4120,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai.c.o",
+      "sha256": "5da5d59c48f039f8a821801d9980cad62578ad76f5a004e2ea36c9009f095515"
+    },
+    {
+      "bytes": 1976,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_admission.c.o",
+      "sha256": "f10dd00e93585766e37c2fe7e459362dd45459c1750325f6165945792ee45ed4"
+    },
+    {
+      "bytes": 5840,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_admission_bridge.c.o",
+      "sha256": "223d225c36d6b1d86c88ecddd032e25ce9656a56f24123a5c53c3b99967b796d"
+    },
+    {
+      "bytes": 11872,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_choices.c.o",
+      "sha256": "d7ffa5a27116f385d8f22355e893933826bae08bfed93140b1e59c6ec3be5440"
+    },
+    {
+      "bytes": 2456,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_models.c.o",
+      "sha256": "2ccecd7407a5b1afac02c1ef88aeda04a5e0865dda6efcb40cfe7b406db42b5f"
+    },
+    {
+      "bytes": 3632,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_replay.c.o",
+      "sha256": "f6515f32a918af180d6ab9265d90bc14ef520b01fa60beec4dadd171a2ef69c2"
+    },
+    {
+      "bytes": 4272,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_request_options.c.o",
+      "sha256": "1f6d2c73c6eb77eac25ac45abccde15902473a9b22f015169b7a3453feaaa4d1"
+    },
+    {
+      "bytes": 8992,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_single.c.o",
+      "sha256": "1970603c71e464fc502dd3a24ece2f0e862621b61a492301eb8456b7f02fcd99"
+    },
+    {
+      "bytes": 5104,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering.c.o",
+      "sha256": "0bcdc2a96029b6f32f35364b6bc7fab5a2105e02191fdcbf5feb99034a8f63ca"
+    },
+    {
+      "bytes": 4152,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering_parse.c.o",
+      "sha256": "684c73cbaa1712dd412ca946a105be98dd756ce04dfb215935cf0cc1143ad4b6"
+    },
+    {
+      "bytes": 7520,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_steering_wire.c.o",
+      "sha256": "87db7d1f0589dc557caa81e740cfea5bbd1859cb6019e2282bbe9644c8bbb76e"
+    },
+    {
+      "bytes": 10136,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored.c.o",
+      "sha256": "75c3fc29f57e64459a8185eed3ca11b4d88a34a44f3f28bd78842e2c6ee24281"
+    },
+    {
+      "bytes": 3200,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored_metadata.c.o",
+      "sha256": "766f99554c23ec6fce0be6f69bf3ff072e19aac9e6cc231883bc2b30cca5ed40"
+    },
+    {
+      "bytes": 7416,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_stored_wire.c.o",
+      "sha256": "874beb404a53cdbb654fd07c72b9fb5e2812dd41e4ef579723a998354f55fbb0"
+    },
+    {
+      "bytes": 11264,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/openai_wire.c.o",
+      "sha256": "be84a2940b53cffbc8e9a471a7f9ff0b55253876aa2efe7ae81a52232200efb1"
+    },
+    {
+      "bytes": 3312,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/request_admission.c.o",
+      "sha256": "ce3ae1886c3c154a27a900ffca7cd87d29310ed44007001237662e8e69408940"
+    },
+    {
+      "bytes": 4672,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/request_lifecycle.c.o",
+      "sha256": "ec0c2cda5aaa538ea6525a1f6c54f7b1758df2e36fa4c3a6915f324ac8290415"
+    },
+    {
+      "bytes": 9912,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/request_transport.c.o",
+      "sha256": "1f222554e20b44b7a5eb9528a3a2817f10ea7e434b13b5d480db65c3ef9c4b62"
+    },
+    {
+      "bytes": 19712,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/server_options.c.o",
+      "sha256": "f0a3b7b130cad204330f1fbdc8ea719d2f30061a61eb391369f0188994104779"
+    },
+    {
+      "bytes": 4616,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/server_views.c.o",
+      "sha256": "3ba71741047842d9d355fbf92836b1400ce869bd4c17a2a2437e2fe15117c8de"
+    },
+    {
+      "bytes": 3264,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_admission.c.o",
+      "sha256": "8fec51c7705f8be634b3ee57d2f4f631522744cd37880dca3ec867c98c72b294"
+    },
+    {
+      "bytes": 2456,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_job_attach.c.o",
+      "sha256": "f9d527812aee2e4e78c356cc00a5b4002c7bbd30998cb31aaae0a021789a7133"
+    },
+    {
+      "bytes": 10232,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_lifecycle.c.o",
+      "sha256": "77c0c138e19865a264c60a0981eed8e4c42f555eb2ff5f8794e27267c26d3877"
+    },
+    {
+      "bytes": 2952,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/stored_record_prepare.c.o",
+      "sha256": "bd24aee04ba9de4c410fee8e5b7db96e7b9efacae13cf0ad6c03958e308c37c2"
+    },
+    {
+      "bytes": 32632,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry.c.o",
+      "sha256": "8066d00cbbb3187e896384fef8b0c8d13f8b73409f63c850a671196087a24ee3"
+    },
+    {
+      "bytes": 4880,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_bridge.c.o",
+      "sha256": "1388a52ab00dc02e35d449ee65763dfe9c9e00e6a112f13ccb8cd58d16531b85"
+    },
+    {
+      "bytes": 34664,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_detail.c.o",
+      "sha256": "5e2b848e990f46711a4415b6e44dc2151b17d7ba0e0d116205bf08d135fc21f7"
+    },
+    {
+      "bytes": 17904,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/telemetry_registration.c.o",
+      "sha256": "80b54c6dfd4a780677215833399dff15fdca885f57c98433c6ac081b667c2e7c"
+    },
+    {
+      "bytes": 1736,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/http/url.c.o",
+      "sha256": "867470c50b2c7f4f47d4c259bd32c6d5a433ba613f1f117f83407b99b1d5b1e5"
+    },
+    {
+      "bytes": 11520,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/CMakeFiles/synapse-lie-server.dir/src/server.c.o",
+      "sha256": "1d4efb393c95ed4a00377ab900049834cc58e3aa553c2c3bd5d78431cce9f5aa"
+    },
+    {
+      "bytes": 1632,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/direct-main.o",
+      "sha256": "4ed38a21013c05489459b25c95a63d01de4febe683067ac7e7e91dd55db74b19"
+    },
+    {
+      "bytes": 468380,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_bench_native.a",
+      "sha256": "56f9c2cc1627eb289c5977a525bbe24eb42da2263c4144e48139fa0ddf3a907a"
+    },
+    {
+      "bytes": 4956,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_byte_bpe.a",
+      "sha256": "02a6f2e546e51315c14665a0068f763c5ad26a64eacee29e4fbf913cc3e7f756"
+    },
+    {
+      "bytes": 3804,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_chat_history.a",
+      "sha256": "c7a88f856cbdcad6da8d304a53e97ca9a2cad443b1a8682021321f6bd637b201"
+    },
+    {
+      "bytes": 361206,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_core.a",
+      "sha256": "dfc283938ab5655f5a1be86225942307a3b9bd0eee6d78c88ca662ce2ab63337"
+    },
+    {
+      "bytes": 6300,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_dispatch.a",
+      "sha256": "d621891075b873e0de142d1951c5defd9f698b0696174ec06886539a93cd22a8"
+    },
+    {
+      "bytes": 5522,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_file_mapping.a",
+      "sha256": "54c339d2a34fa90bfe03481abe09d454a8737a017bef4f0665de75062759fe69"
+    },
+    {
+      "bytes": 12232,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_flow.a",
+      "sha256": "65dd03c1435230f6ba924efaf2cf9569c31fa0c23ba820aff983005b26cc4309"
+    },
+    {
+      "bytes": 47614,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf.a",
+      "sha256": "762a58680f6f6d6fd767241cafccc294be7cec06016fbcdec13b4d6fc7f546db"
+    },
+    {
+      "bytes": 3296,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_geometry.a",
+      "sha256": "be078091a0afd2c8cc81d976bde6fe420f4abff5ef9908596ecd08b2b8e868fa"
+    },
+    {
+      "bytes": 10498,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_metadata.a",
+      "sha256": "767aed7c13fd3b769ab53efef8d91b0d329a80bbec7dc3921f925cb5c56a3ca2"
+    },
+    {
+      "bytes": 16508,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_reader.a",
+      "sha256": "39726dd8bde253b3912f5d317ab9f5d95e9ff241cddb71a61860dafb27e436a5"
+    },
+    {
+      "bytes": 9226,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_tensors.a",
+      "sha256": "6ded6f2d96a4d7e3aa8c863ed67950fd4acc1f0abf0bb16e3fe0bc8d61875bde"
+    },
+    {
+      "bytes": 11866,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_grammar_unicode.a",
+      "sha256": "edf47f7affdf6a8b4f48fffc0ac30de204356304307c827b793371f130e41983"
+    },
+    {
+      "bytes": 7076,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_inference.a",
+      "sha256": "80969de9680ed6e6590882a4a5e9c6879985964190f063e5208db24a3db52ab8"
+    },
+    {
+      "bytes": 5352,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_kernel_plan_json.a",
+      "sha256": "eff6b918d81a9a54e247567ed3331d5df2792a27b809dc628388164db298ee85"
+    },
+    {
+      "bytes": 11926,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_kvc.a",
+      "sha256": "8f175cdba411014b75fed5d6e47c375e8337205a6a601f2445cc86816066f4bb"
+    },
+    {
+      "bytes": 9202,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_memory_live.a",
+      "sha256": "5eff7b850cf9eb99b77e02a1996c8766e33fc69277cadf45cff34ead563140b0"
+    },
+    {
+      "bytes": 2534,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_memory_live_linux.a",
+      "sha256": "702013d1c25507b3ad6d9233397c69769075b1c640f72716d8633f6e2b1ec374"
+    },
+    {
+      "bytes": 23088,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_metrics.a",
+      "sha256": "4ea8e12ce4d800690ce2b716a79adf6accc2c51ada19fb9016e627141bc4ec02"
+    },
+    {
+      "bytes": 60776,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_config.a",
+      "sha256": "d7f7a12010e73713288b609a953735bb62626f5145e8b3ff2798750c3bf3174d"
+    },
+    {
+      "bytes": 7002,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_files.a",
+      "sha256": "00d708168f740308bd385c685418c2df511d7a7b4123ddcbab221d4d69cc9873"
+    },
+    {
+      "bytes": 1516,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_open.a",
+      "sha256": "50e2de3dd042fa6428d190ea8b6bd2b5c42892451b53c9f6a7b1ec2964921401"
+    },
+    {
+      "bytes": 5540,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_root.a",
+      "sha256": "5bc4a8d571f4e4348dc1dca337088cacbb763d8ba1d59fde051986661d736a7b"
+    },
+    {
+      "bytes": 3608,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_prompt.a",
+      "sha256": "7452705f8548fc1fb33a546210f4dbfeb5059e1a0a37573d5107915c70c6f3d5"
+    },
+    {
+      "bytes": 9128,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_prompt_policy.a",
+      "sha256": "8594299d33196b327224e72172e97c671d56562f3aaa29f413f40a2b94824bd7"
+    },
+    {
+      "bytes": 8940,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen35_split.a",
+      "sha256": "d399799b1bb97ae3be19de2748d9412d87a00504d5425e6ae9cc17f47ab3e6a6"
+    },
+    {
+      "bytes": 26460,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_chat.a",
+      "sha256": "5a11ce94aae6a06eb3c901f61422d589f440e9160cf74061c57e62be33889eed"
+    },
+    {
+      "bytes": 48790,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_gguf_catalog.a",
+      "sha256": "297382f68fd8d672f827b4ffaf1ab41cc5cb0d65650c21c41be758e400692b4f"
+    },
+    {
+      "bytes": 46142,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_kvc.a",
+      "sha256": "5e38cdae52f1dd6f6281cdc53666b34eec86f76c1174f74914bd7c86e59b1a97"
+    },
+    {
+      "bytes": 1628,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_model_construction.a",
+      "sha256": "bf26ad682f7f18d478367b075e57379ceb07dffdbf2ca3a557fcedb917b0ac7b"
+    },
+    {
+      "bytes": 18044,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_mtp_batch.a",
+      "sha256": "77ac0825ecc06c029597f801a88bc69206a302e367837636da5e32079c24d10a"
+    },
+    {
+      "bytes": 42026,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_ngram.a",
+      "sha256": "300b4654419b4c95d197e160d92bf4d865705a52cf5fd0f08473cb5061721790"
+    },
+    {
+      "bytes": 28220,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_session_control.a",
+      "sha256": "5be682553f70aef79163bef4bf6d8f7fb596047a6362b7321f21a2b20699a78e"
+    },
+    {
+      "bytes": 3160,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_state.a",
+      "sha256": "b76caffd831dfe06cd030131b8a2ebdf7cb55a603603fb9d4ee3ffd677c06016"
+    },
+    {
+      "bytes": 20194,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_tokenizer.a",
+      "sha256": "4f4ad8aabaa4af18d2263b3bf554cb610da82751645f7e61d3dcc6b6e0958fc6"
+    },
+    {
+      "bytes": 5876,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_reasoning.a",
+      "sha256": "ae5f449350d786cc8c876ea1307d795a75fbd5b5d3292ba9eec9e08083265d53"
+    },
+    {
+      "bytes": 4678,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_release_plan.a",
+      "sha256": "f01c014aaa50883fa232494885b47d38c18ae2d7c400cff59bafc86185808992"
+    },
+    {
+      "bytes": 3670,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_resource_slot.a",
+      "sha256": "4af4c93b337b6fd452b7bf055370a18868bc17bd876662bc67190ce3a2e2cef0"
+    },
+    {
+      "bytes": 15670,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_retention.a",
+      "sha256": "029160ed2fd34e80ee3ad68519564d23e04ab02cf7c30d9e38abaf1efd601123"
+    },
+    {
+      "bytes": 5506,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_rope.a",
+      "sha256": "8bc586bb1a23d28ac3301bb14b6a7c3082b6d6a1d825e332490f8933e6031538"
+    },
+    {
+      "bytes": 19416,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_backing.a",
+      "sha256": "d2075dab4ea3f62b13b8b528c946758f0bdf8b929910a6033b573216f7b784f1"
+    },
+    {
+      "bytes": 18054,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_gather.a",
+      "sha256": "f5dbb10616cbafc607cbcdbb514ff34917305b3753d0994c4e675fcbff6acb0f"
+    },
+    {
+      "bytes": 32192,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_reader.a",
+      "sha256": "3929e598c9c8f5ead57084c867fd7303b075f393866add4f352becde4b71d945"
+    },
+    {
+      "bytes": 156382,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_runtime.a",
+      "sha256": "888a6904caefcd9c3946d554d55f5ded83257e663a1bcb969097dbd8c41b47f0"
+    },
+    {
+      "bytes": 651620,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_sampling.a",
+      "sha256": "db5ec191675d64da646c5ab0b1b27cc55ee9f08c56e4eca7fa6cae848207ce9a"
+    },
+    {
+      "bytes": 3786,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_scheduler.a",
+      "sha256": "b24aca4dfb5bec78eb43c061aa615658c182171d804766c4c1b403435449347c"
+    },
+    {
+      "bytes": 12970,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_sequence_policy.a",
+      "sha256": "a1bafde6e111b5d81ece4261ffabdb64c1fb8680703af11bf58b8a64d7f1afb3"
+    },
+    {
+      "bytes": 25046,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_session_storage.a",
+      "sha256": "a6b4f69751d01b07681ce7425375a8319e42ff4b6392571abd42a04eeee8750f"
+    },
+    {
+      "bytes": 22422,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_state.a",
+      "sha256": "d6bb0212eaafdf9e6b1b3e05c98e71c7841de2ca2442d32444c763975432d908"
+    },
+    {
+      "bytes": 51410,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_steering.a",
+      "sha256": "cbd08aa5c549d5520250cda16ddb911b0b0623f7f1a01a24add0f2f04d483734"
+    },
+    {
+      "bytes": 10748,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_steering_state.a",
+      "sha256": "35ad643d13a1114c2d2e50637bb6896fc20d91e7822f5cb5ec98c4caade9f7cc"
+    },
+    {
+      "bytes": 81782,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_store.a",
+      "sha256": "4dc282eedc9857a58f12fe1a003f111d7703b78bdc4be3860fdfbe7a9539066b"
+    },
+    {
+      "bytes": 3170,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_text.a",
+      "sha256": "37feda6db38ba9ae75c40776fa41312b5494ad107c34e04f4097739362bded69"
+    },
+    {
+      "bytes": 5758,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_tool_arguments.a",
+      "sha256": "f4165b09128ff8ace7594dc960074379643011a727f52f98926db6c73773563c"
+    },
+    {
+      "bytes": 7152,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_vision.a",
+      "sha256": "281803dc1abafdcf14da6590787222544b4cfb64a1137c30b4b33762192a4f27"
+    },
+    {
+      "bytes": 10182,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_vision_image_decode.a",
+      "sha256": "e634d98e1a6454f354d7de5bac29dfdde951fc8a767251326b5f29dffeb1de7b"
+    },
+    {
+      "bytes": 12148,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weight_decode.a",
+      "sha256": "14d4cff4f6414df557eb6689f89d8a6a3761a40ce1491054a86749a8c89ff785"
+    },
+    {
+      "bytes": 17764,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weight_upload.a",
+      "sha256": "c73d2646236a68cb6d426ae89864e64bc99061f6a31cd4e673ddcbdaa255c9c7"
+    },
+    {
+      "bytes": 88690,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weights.a",
+      "sha256": "9ec28137960945c73aadf4cd88424c048dde12315cc9ecc5425475b7c579d428"
+    },
+    {
+      "bytes": 465262,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/third_party/libuv/libuv.a",
+      "sha256": "3917e193667426b0a9c0df89b0743a370b9861a407b4ae00f97b5a761eabd5d0"
+    },
+    {
+      "bytes": 16000,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-context-server-build-20261107-r866/workspace/build/response.c.o",
+      "sha256": "51efc3226652cd2d1bd814880f41b2f0e483f19d09adb55fe64ac0fcdff179a6"
+    },
+    {
+      "bytes": 26736276,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+      "sha256": "9dd8c176280d31287dedc38393579eb47c0109c3f51b170f87eaa640ff10a654"
+    },
+    {
+      "bytes": 26487008,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a",
+      "sha256": "807146a012deb7d3bd2416916f4e550cd4116360cbf4d96a619105f44ab57dbc"
+    },
+    {
+      "bytes": 1512232,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_gufo.a",
+      "sha256": "131910f6da486508234ea94b85191d01a04bf5b6401f510d75ddae657bddd884"
+    },
+    {
+      "bytes": 347540,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a",
+      "sha256": "5e876091e673764ce11a6589dde81f99e2ab4fa613e67d7fd9a425b222a09f5b"
+    },
+    {
+      "bytes": 17318,
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "sha256": "655f501ea7dd689ffdc914dce2a1771b3912956adc2e79d22b1b28bb39babade"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 28625040,
+      "path": "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42",
+      "sha256": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 697536,
+      "path": "/opt/rocm/lib/libhipblas.so.3.2",
+      "sha256": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 66299912,
+      "path": "/opt/rocm/lib/libhipblaslt.so.1.2",
+      "sha256": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3"
+    },
+    {
+      "bytes": 4570184,
+      "path": "/opt/rocm/lib/libhsa-runtime64.so",
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 287095592,
+      "path": "/opt/rocm/lib/librocblas.so.5.2",
+      "sha256": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b"
+    },
+    {
+      "bytes": 55792,
+      "path": "/usr/bin/ar",
+      "sha256": "0c1aceed56dde02eeed19228a4ba712f5e5d571bc7efb84f94960dd191b66656"
+    },
+    {
+      "bytes": 953448,
+      "path": "/usr/bin/as",
+      "sha256": "e6a1297b03cf3318b6a0f889bdecbdd9d41201fc888b11e05e8acd2f7aa145fd"
+    },
+    {
+      "bytes": 2459264,
+      "path": "/usr/bin/c++",
+      "sha256": "ec99e5202f3f819997a480cb3cbc95505e07213be0ffe6a51f8900b91a5b716a"
+    },
+    {
+      "bytes": 2455168,
+      "path": "/usr/bin/cc",
+      "sha256": "c348a945846fa0e76c17c4df61f326b5323b5b527f432abb1f1f5ed787e2e68a"
+    },
+    {
+      "bytes": 1640488,
+      "path": "/usr/bin/ld",
+      "sha256": "239eadb638b144619992d527efbd85cb545977807cee349606b8ade9bc0a47aa"
+    },
+    {
+      "bytes": 48560,
+      "path": "/usr/bin/nm",
+      "sha256": "ec0bfb75038561afe044cd9667a303e16a24cba6d15ca4dc331dad3b8d501b9b"
+    },
+    {
+      "bytes": 169528,
+      "path": "/usr/bin/objcopy",
+      "sha256": "f14a0ba11dac314e7a04a47faf7729c2be10ab91e4bb1337fb5415c5e8303d01"
+    },
+    {
+      "bytes": 867440,
+      "path": "/usr/bin/readelf",
+      "sha256": "76bf1b2996e4374b48174efffa7a3905d67f235aeda560e945bc7bde4f0ba967"
+    },
+    {
+      "bytes": 48729664,
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/cc1",
+      "sha256": "0f013970c9ff3f058a66e5d075884a9499e8ccb0902dc83d21bccb69e1490e3a"
+    },
+    {
+      "bytes": 52793416,
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/cc1plus",
+      "sha256": "8576390823ffa374373b0918bef305c1da0638148587689a5b4f0bd1aa11162d"
+    },
+    {
+      "bytes": 1477704,
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/collect2",
+      "sha256": "d32bc494c707259e3ef7bf671ded789d6a25a211fa49e5476ade9e8ddd08f1e8"
+    },
+    {
+      "bytes": 3294588,
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a",
+      "sha256": "8777abb7a34f4c0f139a70a8b13393d4a7052f714146689979fb3779d2974a1a"
+    },
+    {
+      "bytes": 6954536,
+      "path": "/usr/lib/libcrypto.so",
+      "sha256": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2"
+    },
+    {
+      "bytes": 1054232,
+      "path": "/usr/lib/libcurl.so",
+      "sha256": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241"
+    },
+    {
+      "bytes": 4024880,
+      "path": "/usr/lib/libicui18n.so",
+      "sha256": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022"
+    },
+    {
+      "bytes": 2451504,
+      "path": "/usr/lib/libicuuc.so",
+      "sha256": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27"
+    },
+    {
+      "bytes": 686104,
+      "path": "/usr/lib/libjpeg.so",
+      "sha256": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665"
+    },
+    {
+      "bytes": 92472,
+      "path": "/usr/lib/libjson-c.so",
+      "sha256": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e"
+    },
+    {
+      "bytes": 75648,
+      "path": "/usr/lib/libllhttp.so",
+      "sha256": "6bd93e9b4d2edc3b034937705325619cb9c7ea09d6387c396284725fdd93d450"
+    },
+    {
+      "bytes": 362520,
+      "path": "/usr/lib/libpng.so",
+      "sha256": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222"
+    },
+    {
+      "bytes": 141256,
+      "path": "/usr/lib/libyaml.so",
+      "sha256": "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3"
+    },
+    {
+      "bytes": 239776,
+      "path": "/usr/lib/libz.so",
+      "sha256": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5"
+    },
+    {
+      "bytes": 1439688,
+      "path": "/usr/lib/libzstd.so",
+      "sha256": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/numerical-client/qwen-f32-stack-gpu",
+      "bytes": 4803648,
+      "sha256": "b705fc7a77edfe23571ce395a0d23ff019e87d77342e6e8f9e4da747cf62e7ab"
+    },
+    {
+      "path": "/opt/rocm/bin/rocprofv3",
+      "bytes": 62494,
+      "sha256": "ecae3de73277b3c095b6c2fc1368e84241ea0a664f187ec3d983a5ea056d2efc"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/dispatch.h",
+      "bytes": 1,
+      "sha256": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/dry.h",
+      "bytes": 1,
+      "sha256": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/executor.h",
+      "bytes": 1,
+      "sha256": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gguf.h",
+      "bytes": 1,
+      "sha256": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gguf_string.h",
+      "bytes": 1,
+      "sha256": "81d4d597c236837488bd9719f011173fd6ae5af4f31b2d0393fb73ccd927bd61"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gpu_graphs.h",
+      "bytes": 1,
+      "sha256": "c6d595e119a6e01dcf6670119c9f26110554496466eafc35c3673aad66fb80dc"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gpu_resources.h",
+      "bytes": 1,
+      "sha256": "fc62bfe0c1b4f39ba1e24674db069215a4823c54ff649848b205c2f8f10a5752"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gpu_transfers.h",
+      "bytes": 1,
+      "sha256": "a90a656885dd1a20e473127c3af82e1a9f16f4daa964e10030ab47bc36d60df2"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_gpu_graphs.h",
+      "bytes": 1,
+      "sha256": "57753e0042a8c91c49da8e61d3d7a02c132f4d3de5de2c48bd2f1d389ec1b72e"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_gpu_resources.h",
+      "bytes": 1,
+      "sha256": "6e4417e275d08a5dc23d4ebd63b51c7872d7da82419e4ae12ac957aa1f7dc91b"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_gpu_transfers.h",
+      "bytes": 1,
+      "sha256": "ead34b6007b7df529c3d653142db78785825b39058c036d93332bb04dfc0e39b"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_qwen_matrix.h",
+      "bytes": 1,
+      "sha256": "213e0fd3e91c2ef175333dfe57a814fa1418e0699ca8a68fee59760a15c88515"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_qwen_small.h",
+      "bytes": 1,
+      "sha256": "c3e9558c5fdb6af2f1e1a2f3554cf876a8860d779013893c6b5a8b373ea1f7d6"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/host_allocator.h",
+      "bytes": 1,
+      "sha256": "dc8ba8fb9c576023eb656805f7884177a4009ee0a5a4914308662f4fe0ced9cf"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/kernel_plan.h",
+      "bytes": 1,
+      "sha256": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/matrix_runtime.h",
+      "bytes": 1,
+      "sha256": "f0f218bc69f930316d62398256692c6cb932b9526525d3333e5158bfd623f0da"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/penalties.h",
+      "bytes": 1,
+      "sha256": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/qwen_blas.h",
+      "bytes": 1,
+      "sha256": "d4acf17011f3bae6d06416010f2253f8df18dbd7d4889d4b00d2573e198a4fc0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/qwen_hc.h",
+      "bytes": 1,
+      "sha256": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/qwen_matrix.h",
+      "bytes": 1,
+      "sha256": "77deca88fcaf837779fa6b3094dff2bce83005ed9a2006f1f2ef696ba6d410bb"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/reasoning_format.h",
+      "bytes": 1,
+      "sha256": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/rope.h",
+      "bytes": 1,
+      "sha256": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/status.h",
+      "bytes": 1,
+      "sha256": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/tools/qualification/qwen_f32_stack_gpu.c",
+      "bytes": 1,
+      "sha256": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/tools/qualification/qwen_f32_stack_oracle.h",
+      "bytes": 1,
+      "sha256": "12292e13b537243b1176eb44c62b0522f224ff23e785d2e134ff0838865c72f1"
+    },
+    {
+      "path": "/usr/include/asm-generic/errno-base.h",
+      "bytes": 1,
+      "sha256": "2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c"
+    },
+    {
+      "path": "/usr/include/asm-generic/errno.h",
+      "bytes": 1,
+      "sha256": "651dbafba40d561d5ba2d6dc43263238e3894e91942d30af925971dc92230daf"
+    },
+    {
+      "path": "/usr/include/asm/errno.h",
+      "bytes": 1,
+      "sha256": "4ee384515a4325315992e61dd957f0fa91f3858fe7c079de59f56edded51de86"
+    },
+    {
+      "path": "/usr/include/bits/cloexec.h",
+      "bytes": 1,
+      "sha256": "fe4bf3585d48939dc11fe267943518a6714acc3cd6abd07efab46bb805376946"
+    },
+    {
+      "path": "/usr/include/bits/confname.h",
+      "bytes": 1,
+      "sha256": "dbed2d3724ad68fac2eeb79b553ef113c008c4f3f787e1acec1b874802497182"
+    },
+    {
+      "path": "/usr/include/bits/endian.h",
+      "bytes": 1,
+      "sha256": "112b43d5b891adcb526fbbbd582625d1d92d68612f8251dc2ee5b47ba488899f"
+    },
+    {
+      "path": "/usr/include/bits/endianness.h",
+      "bytes": 1,
+      "sha256": "659a7060004eda113671a38852c4d1e9cb97a35932bcd1d8540f98c09c180747"
+    },
+    {
+      "path": "/usr/include/bits/environments.h",
+      "bytes": 1,
+      "sha256": "26080a9c9e54409330a6e05c9022e03d97c066ea0412fb5a2d04e5f0e527f441"
+    },
+    {
+      "path": "/usr/include/bits/errno.h",
+      "bytes": 1,
+      "sha256": "2c169b750ca9bdf063ae033299426bf1c858213df8ca6df0ef43dd9c7e9d500b"
+    },
+    {
+      "path": "/usr/include/bits/fcntl-linux.h",
+      "bytes": 1,
+      "sha256": "33ca5fffcf66a26c3c115c82ef3458f0147c86a4c6932645839d800a657222a3"
+    },
+    {
+      "path": "/usr/include/bits/fcntl.h",
+      "bytes": 1,
+      "sha256": "385d7a9118790e783bb2c6273602faca25ffe71046606d1e3afbe19d5d67d4a8"
+    },
+    {
+      "path": "/usr/include/bits/floatn-common.h",
+      "bytes": 1,
+      "sha256": "8d5c5517e58c6d7ac4c915037f3af518fadc41ceb47999ee3387e4fb91cb4eaa"
+    },
+    {
+      "path": "/usr/include/bits/floatn.h",
+      "bytes": 1,
+      "sha256": "00524c02db9c4aa6dce6cdee90183bfca40fb254a93f0ea22a397f3355711d1f"
+    },
+    {
+      "path": "/usr/include/bits/flt-eval-method.h",
+      "bytes": 1,
+      "sha256": "a6f8c3b06e50fc4f0df226abbab5bdcfe73a596b0a22b4ade08fb2fd2293b8d1"
+    },
+    {
+      "path": "/usr/include/bits/fp-fast.h",
+      "bytes": 1,
+      "sha256": "e779cf7b858bc3bb506b0145832f66dc31bef4a75dd00edd64f290c81cfcf331"
+    },
+    {
+      "path": "/usr/include/bits/fp-logb.h",
+      "bytes": 1,
+      "sha256": "44fb675f5fd2fee75005ede827719e61fd169f31d27bb9f8de3a42e3fb6b79dc"
+    },
+    {
+      "path": "/usr/include/bits/getopt_core.h",
+      "bytes": 1,
+      "sha256": "238ff9f16662d515d6b191662965bb27e208b04dc929d04a69399de41bcd7d45"
+    },
+    {
+      "path": "/usr/include/bits/getopt_posix.h",
+      "bytes": 1,
+      "sha256": "660e8e89f9b4df5722c3ac2d57320bdf1c1fafcff17db9f0e57c681fcc8d3a79"
+    },
+    {
+      "path": "/usr/include/bits/libc-header-start.h",
+      "bytes": 1,
+      "sha256": "9ec1af1a58b5d6431708a7ca71ef65944622921ca6fce878ae2ab486f3145296"
+    },
+    {
+      "path": "/usr/include/bits/libm-simd-decl-stubs.h",
+      "bytes": 1,
+      "sha256": "bff48d9c0882ed7b833047e463d6f56878c7827cff13b9e9720bbc6a88467bf9"
+    },
+    {
+      "path": "/usr/include/bits/long-double.h",
+      "bytes": 1,
+      "sha256": "9b3fe370666b72e74d2c19c9fa44bd18a72f671e5ca24fbf4cca6a29b114459d"
+    },
+    {
+      "path": "/usr/include/bits/math-vector.h",
+      "bytes": 1,
+      "sha256": "fcf87dafedf439e56ba593a614b78216e3d7a51a661528ee4c6749ef52fda04a"
+    },
+    {
+      "path": "/usr/include/bits/mathcalls-helper-functions.h",
+      "bytes": 1,
+      "sha256": "7587e45507eb8280820251e66530b1341d8eac5d1347a5ee5d99d9bdbf3c58b0"
+    },
+    {
+      "path": "/usr/include/bits/mathcalls-macros.h",
+      "bytes": 1,
+      "sha256": "502a8c7704161110b71b5533d39a20ee986c4abd9ea3321a3e6ebab7c0480d6a"
+    },
+    {
+      "path": "/usr/include/bits/mathcalls.h",
+      "bytes": 1,
+      "sha256": "2cd79b60f1e381ef50d2d9aac13f0a780025f14ac88f04aba50c880b50c06376"
+    },
+    {
+      "path": "/usr/include/bits/posix_opt.h",
+      "bytes": 1,
+      "sha256": "b2825f0ce2b045cff606a35ca14c2e47d990d94cf0092c9a8c7d25042feaff83"
+    },
+    {
+      "path": "/usr/include/bits/stat.h",
+      "bytes": 1,
+      "sha256": "13945ae82e81d5433007b1da37c5a4a98ecd3906e58e6e16abf8880c05e89061"
+    },
+    {
+      "path": "/usr/include/bits/stdint-intn.h",
+      "bytes": 1,
+      "sha256": "ed15fd5be7a39b8145b2beb08fd4a316bb72f0bd5ebca707399b4f5b0c0bf304"
+    },
+    {
+      "path": "/usr/include/bits/stdint-least.h",
+      "bytes": 1,
+      "sha256": "24c527a005947517a1d3032fdf161577e5a62184f4419066a2112a79ab2da788"
+    },
+    {
+      "path": "/usr/include/bits/stdint-uintn.h",
+      "bytes": 1,
+      "sha256": "f0d1ad8c0effab436bebd7a4c177a28a567f0faaae69877e9ccbe3d631a7cd68"
+    },
+    {
+      "path": "/usr/include/bits/stdio.h",
+      "bytes": 1,
+      "sha256": "60242f346c3dcfd974e423c05cc4f7c82192026611c0dbe1c50ea850a9dc4fbe"
+    },
+    {
+      "path": "/usr/include/bits/stdio_lim.h",
+      "bytes": 1,
+      "sha256": "7f6274022abc6b0a4970c9c78280abdf548660656e76f066949fedbfe6445920"
+    },
+    {
+      "path": "/usr/include/bits/stdlib-bsearch.h",
+      "bytes": 1,
+      "sha256": "8866b8758a96c4bb80fb901bece064216ab2e0791edace0c696318871a5c2e4e"
+    },
+    {
+      "path": "/usr/include/bits/stdlib-float.h",
+      "bytes": 1,
+      "sha256": "8900ab8d754778a6df25a040202726097d29f65954c4525de4542abef79c0c01"
+    },
+    {
+      "path": "/usr/include/bits/struct_stat.h",
+      "bytes": 1,
+      "sha256": "b19478cbd3055193a7b184d8f8b7e36b2ebbf637c660c68b184603b247e17f6f"
+    },
+    {
+      "path": "/usr/include/bits/time64.h",
+      "bytes": 1,
+      "sha256": "c502af2b2d265699b53ccb52e7a20521ab3ec4d346deb1366f494d1e22354ff9"
+    },
+    {
+      "path": "/usr/include/bits/timesize.h",
+      "bytes": 1,
+      "sha256": "9d075412fa9c84e68a59e22944daad36905cb2eb19c3a7613d652b85ece4f207"
+    },
+    {
+      "path": "/usr/include/bits/types.h",
+      "bytes": 1,
+      "sha256": "3fcf066dbf9fac9c5a15ff6327ca6a437e955e9aa571de1c3347cd0f4da4f93d"
+    },
+    {
+      "path": "/usr/include/bits/types/FILE.h",
+      "bytes": 1,
+      "sha256": "37515f78be386f2edad4746f2947c928f480728c56d9a94e25302ebbdaef3c96"
+    },
+    {
+      "path": "/usr/include/bits/types/__FILE.h",
+      "bytes": 1,
+      "sha256": "26c909942e8a6bc82725e9c402f393aed9e32d94190257ddf71e1b5f819b4e5e"
+    },
+    {
+      "path": "/usr/include/bits/types/__fpos64_t.h",
+      "bytes": 1,
+      "sha256": "8afae3abf006beb39fd9d4d4bae38745cdf08a91e6217ddf25833c8d4b04751b"
+    },
+    {
+      "path": "/usr/include/bits/types/__fpos_t.h",
+      "bytes": 1,
+      "sha256": "603e58ab31ed75b7e0ab09a2ca94e99955f7fbc63310466321ce27c906227eb4"
+    },
+    {
+      "path": "/usr/include/bits/types/__locale_t.h",
+      "bytes": 1,
+      "sha256": "293f874c654c206b3f18021510b2612487177d9010a333b9313991ae1877fc96"
+    },
+    {
+      "path": "/usr/include/bits/types/__mbstate_t.h",
+      "bytes": 1,
+      "sha256": "c561df72d5b987ccbd022059fdb1bcb6899c3e94b403997a0576ef3e1afb0f94"
+    },
+    {
+      "path": "/usr/include/bits/types/locale_t.h",
+      "bytes": 1,
+      "sha256": "8675fb9fc99a2763f278421e4adf57ecc8838ac5668b2db3cac52fabb440d802"
+    },
+    {
+      "path": "/usr/include/bits/types/struct_FILE.h",
+      "bytes": 1,
+      "sha256": "5e9432ad4ca91afc6849cc610093b81721f425e24f38bb60e756ffa37a09a075"
+    },
+    {
+      "path": "/usr/include/bits/types/struct_timespec.h",
+      "bytes": 1,
+      "sha256": "798e773d0c7f3796033c043910db2b093d1e43116c4b3d2cf3be85f8c4304cf1"
+    },
+    {
+      "path": "/usr/include/bits/types/time_t.h",
+      "bytes": 1,
+      "sha256": "d1cc45e24a80009117f61ee4ae9cae5d12f69f38d691e0a933f989f7a1d27bb0"
+    },
+    {
+      "path": "/usr/include/bits/typesizes.h",
+      "bytes": 1,
+      "sha256": "a52fb9d6cca3d305618b036183fe11fbb1789afea64f5436197bbb058e5edf0f"
+    },
+    {
+      "path": "/usr/include/bits/unistd_ext.h",
+      "bytes": 1,
+      "sha256": "40f5c4a876a8cd22796eb07359505082515db6ef4540b07be0e88c5925579d8f"
+    },
+    {
+      "path": "/usr/include/bits/waitflags.h",
+      "bytes": 1,
+      "sha256": "e9d5a8255131a9b555f35b04c5a1596bb3cdc96e6fd518cf43c473cbf41b6016"
+    },
+    {
+      "path": "/usr/include/bits/waitstatus.h",
+      "bytes": 1,
+      "sha256": "cc93cc0c23d21e2695414318d79124a5ca08e1a0ea60f81c2842a7a566b06711"
+    },
+    {
+      "path": "/usr/include/bits/wchar.h",
+      "bytes": 1,
+      "sha256": "9a3e6e246753da1e142227f6a81a9d0064cbb3189073c367263a491b4044373f"
+    },
+    {
+      "path": "/usr/include/bits/wordsize.h",
+      "bytes": 1,
+      "sha256": "948177c0fc84c4746588f62252029880ec4c6f88b743ba55d952f980303ebfbb"
+    },
+    {
+      "path": "/usr/include/errno.h",
+      "bytes": 1,
+      "sha256": "6af988372fbf273c6e462f4a488674bfe53fd4f535491c52b658357b46ede3dd"
+    },
+    {
+      "path": "/usr/include/fcntl.h",
+      "bytes": 1,
+      "sha256": "91c6a8ff5eee5863af4f6b15b325741ef28c61c9ba5fe6c4e0168d3ecdabd254"
+    },
+    {
+      "path": "/usr/include/features-time64.h",
+      "bytes": 1,
+      "sha256": "c7c33cddd4ffbbca1eb0de042131a51201a42f29139820d0a36c1e1dd0d16ba5"
+    },
+    {
+      "path": "/usr/include/features.h",
+      "bytes": 1,
+      "sha256": "5ac21294ba6a85013ead693eba6b5587ddbb8afd6922e4fb351e858b14833a12"
+    },
+    {
+      "path": "/usr/include/gnu/stubs-64.h",
+      "bytes": 1,
+      "sha256": "3836bee19ddace5e06e967be88015d8492335daa08ce39a236618f520ccc40db"
+    },
+    {
+      "path": "/usr/include/gnu/stubs.h",
+      "bytes": 1,
+      "sha256": "ef444295a0a9e8f5c40918399a00cc91ba0bd79774110cdf6e652baa6cfadb2e"
+    },
+    {
+      "path": "/usr/include/inttypes.h",
+      "bytes": 1,
+      "sha256": "f7b6d71ce5912c40209b716a7e681f69f208b97809397f33fdcedf3eb8ff6e13"
+    },
+    {
+      "path": "/usr/include/linux/errno.h",
+      "bytes": 1,
+      "sha256": "a47fb2f49bce0546a1e88805cec954338abb1b2ac87de042166e8e3a74b23261"
+    },
+    {
+      "path": "/usr/include/math.h",
+      "bytes": 1,
+      "sha256": "c727536544246f3c48d2d116cae82e02539bdec1b905799bf93579ba35527ecf"
+    },
+    {
+      "path": "/usr/include/stdc-predef.h",
+      "bytes": 1,
+      "sha256": "383ff8bd7dcc87deefedd062637f4afe28f85f8be443beda8b41d15e45ef1679"
+    },
+    {
+      "path": "/usr/include/stdint.h",
+      "bytes": 1,
+      "sha256": "fbd21c7a64b876eddd4e179172fb58a4921fd616d103b8107a28a54cf687289b"
+    },
+    {
+      "path": "/usr/include/stdio.h",
+      "bytes": 1,
+      "sha256": "7b9d4ea5a3d988998113785f389c635428dbfd25f503197d81688ec9ef0149fa"
+    },
+    {
+      "path": "/usr/include/stdlib.h",
+      "bytes": 1,
+      "sha256": "936ffcdf6161aa702d9fe433879e59b039731effebea7a9c02506da183a99d02"
+    },
+    {
+      "path": "/usr/include/string.h",
+      "bytes": 1,
+      "sha256": "6284f89702acd61ff489bc6d20b38f6a942c438783076b9b64633d073be3337d"
+    },
+    {
+      "path": "/usr/include/sys/cdefs.h",
+      "bytes": 1,
+      "sha256": "a5a71b01109709190529d0c3532751869d05db6a5e8ce01c8c73229b797cfb83"
+    },
+    {
+      "path": "/usr/include/sys/stat.h",
+      "bytes": 1,
+      "sha256": "5a6911efebb00a64e838cf7a8b88ed8a433a3c640ddcea660040dd4f6fc2c2d7"
+    },
+    {
+      "path": "/usr/include/unistd.h",
+      "bytes": 1,
+      "sha256": "0dfb7a26409b84548986b0cd2d991a25e2f629f724cf68b0fcb4fc22c391f82f"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h",
+      "bytes": 1,
+      "sha256": "28713290dd87e4468602f1e1e013988ca0b6f63b43052b5124f48530b7cdc2b4"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h",
+      "bytes": 1,
+      "sha256": "173a81bfbe88a2da5ed5d238e14e0eaca61b090ee6d7b12b5f9614daeea21600"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h",
+      "bytes": 1,
+      "sha256": "f2a112e8b2128fb1d76e7c0b625cec8760955ebeae5cdf6b419ccf0c6d62768f"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h",
+      "bytes": 1,
+      "sha256": "868352506950054491b9c76a4e2814f4f3601d227d3dea62a3e75875f327f2c1"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h",
+      "bytes": 1,
+      "sha256": "64ab730bb09eba38f01a62174fb8371ef281778ac33f141a6fa4217a9b39466a"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/numerical-client/qwen_f32_stack_gpu.o",
+      "bytes": 1,
+      "sha256": "a6b2f45d471fa1bf5210f617a47fe5a66bb76fb8cd93716d0a9549328cd2bcc2"
+    },
+    {
+      "path": "/opt/rocm/lib/libamd_comgr.so.3",
+      "bytes": 1,
+      "sha256": "97fdbba3f8fa9e903fadd2996fa478229928638185aa63a3dd4f7f453e3cb408"
+    },
+    {
+      "path": "/opt/rocm/lib/libhsa-runtime64.so.1",
+      "bytes": 1,
+      "sha256": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265"
+    },
+    {
+      "path": "/opt/rocm/lib/librocprofiler-register.so.0",
+      "bytes": 1,
+      "sha256": "5022da0fe4b034aa5dd16ca65b74ea9ff743d1b11421b9dc17a1a16440e6c929"
+    },
+    {
+      "path": "/opt/rocm/lib/librocroller.so.1",
+      "bytes": 1,
+      "sha256": "9ac36cdc693cb48e134be6d95da8e393007fc8ae7a81c00c7ded2e211f88523c"
+    },
+    {
+      "path": "/opt/rocm/lib/librocsolver.so.0",
+      "bytes": 1,
+      "sha256": "a263c660c5c10f7b14f17aa2af250b31a33e6b8bf80b377a31396e16a573acfe"
+    },
+    {
+      "path": "/opt/rocm/lib/libroctx64.so.4",
+      "bytes": 1,
+      "sha256": "52b2e7883f68541385f3afb0644d4d6fc1f70728d83712544fed141865f84047"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/Scrt1.o",
+      "bytes": 1,
+      "sha256": "68a772185858b1b27d7aa8d09c811c42925fedeed63458ff612d774ea0ddd91e"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crti.o",
+      "bytes": 1,
+      "sha256": "caf7f0c99019735e97e9bfabf52c376e86e1ef92d1b53a63c36a5bc2688e8fcc"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crtn.o",
+      "bytes": 1,
+      "sha256": "71236f0a232a3686adf2319f3ae172831e8fd8166b9f0764ed184bc4df11be3c"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so",
+      "bytes": 1,
+      "sha256": "362665345c2d0149815700776a1e3e1a7fff45ab16f32352dbe224c55d12c964"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libdl.a",
+      "bytes": 1,
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libgcc_s.so.1",
+      "bytes": 1,
+      "sha256": "3a19e3a7541ddc0277af34957c00d3ad114e2379a6fb8d812364e94046bfae64"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so",
+      "bytes": 1,
+      "sha256": "258e8802b225f70a439bbe23d6ecd468a33ce8875a02a52846a7bb5d21ff34c3"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o",
+      "bytes": 1,
+      "sha256": "d6ac394b6980a3b2d8bd53e3ebac0290e5369cf96c9a011a15fc1e4aab8dd6ae"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o",
+      "bytes": 1,
+      "sha256": "bcbcd1dcbc7b235c96ab3ff1f06e5b7f44677fed502fa22c2a0b2f8360db71fd"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so",
+      "bytes": 1,
+      "sha256": "d3468a545461a95664370d9993e4e3f4cd6f229650de9cf21bd856778f6aa08e"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so",
+      "bytes": 1,
+      "sha256": "7006f9f3ea0a199cca99d3646c3a7ebd5aa0fea2d45894c205cdb6eab4b4a7de"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so",
+      "bytes": 1,
+      "sha256": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd"
+    },
+    {
+      "path": "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so",
+      "bytes": 1,
+      "sha256": "7913c46122fd82b6de363b3ab5c01c727730604e9685ad9103323a2b3d43c12d"
+    },
+    {
+      "path": "/usr/lib/ld-linux-x86-64.so.2",
+      "bytes": 1,
+      "sha256": "68a643913f9499e5a4986b793c202da085e7583714357c244a70727c57bbdb24"
+    },
+    {
+      "path": "/usr/lib/libbrotlicommon.so.1",
+      "bytes": 1,
+      "sha256": "3afb9cc10ea6cc42fa71db49293934c285e9318eff7e684bdae38d4f5275dd5a"
+    },
+    {
+      "path": "/usr/lib/libbrotlidec.so.1",
+      "bytes": 1,
+      "sha256": "30f17680a262758748f4977b21d3e6ea2b0221c11ab4d7f42574c399f031894f"
+    },
+    {
+      "path": "/usr/lib/libbrotlienc.so.1",
+      "bytes": 1,
+      "sha256": "c956eae170e9b514c4cddcc0984fd455242afa84d8a6fcc2255c0ef527039345"
+    },
+    {
+      "path": "/usr/lib/libc.so.6",
+      "bytes": 1,
+      "sha256": "4c8eb6d2e4c3459f5100e44330067db455b7cb873742d8d8f820ee5d6a142080"
+    },
+    {
+      "path": "/usr/lib/libc_nonshared.a",
+      "bytes": 1,
+      "sha256": "80e4f59515f759af448080978f568a716946f6de1f2a7f25e7e3d04366440f30"
+    },
+    {
+      "path": "/usr/lib/libcom_err.so.2",
+      "bytes": 1,
+      "sha256": "9148c96476da1ca7b1945c252f1e66ce9797787534b8f76593768ab20fd8bdee"
+    },
+    {
+      "path": "/usr/lib/libdrm.so.2",
+      "bytes": 1,
+      "sha256": "f41478fe7dcc93b8759d129d163d7d2f14066107d8925850af7be1a16e7ee798"
+    },
+    {
+      "path": "/usr/lib/libdrm_amdgpu.so.1",
+      "bytes": 1,
+      "sha256": "047a8e1df67c147e4f6aeb91e21f0224c0240578a12e35829257cdb984a90822"
+    },
+    {
+      "path": "/usr/lib/libelf.so.1",
+      "bytes": 1,
+      "sha256": "13d3e3cb54d6120d87a0569ac67be05c029f8cd2e4bf44e75936b2721c8e08af"
+    },
+    {
+      "path": "/usr/lib/libfmt.so.12",
+      "bytes": 1,
+      "sha256": "25c13c21114f01f45d2d584763458c7022c943fc04905587fb40ad763bbcd550"
+    },
+    {
+      "path": "/usr/lib/libgflags.so.2.2",
+      "bytes": 1,
+      "sha256": "78d6a2e22935a2e4d375a80e0874be0e57c28501c8ccd2c96ca7059396f268c6"
+    },
+    {
+      "path": "/usr/lib/libglog.so.2",
+      "bytes": 1,
+      "sha256": "5f8b8ea8bb1fb7c9b30006c5e416041aa7afd5e989d1e8615a4a36dc1822de61"
+    },
+    {
+      "path": "/usr/lib/libgssapi_krb5.so.2",
+      "bytes": 1,
+      "sha256": "fd3cd20d2272a721c600cce0ecc4abcd60adbc5cda73307abf5551c3ba355917"
+    },
+    {
+      "path": "/usr/lib/libicudata.so.78",
+      "bytes": 1,
+      "sha256": "d72003b08760852bee4c80cff32c1e6248ae6b1fda5bd313482733a4d5e70dc9"
+    },
+    {
+      "path": "/usr/lib/libidn2.so.0",
+      "bytes": 1,
+      "sha256": "f8b7db5a046b30a5d6e18fe9808b705209147e853c6c4fd3019b397c0efc40b9"
+    },
+    {
+      "path": "/usr/lib/libk5crypto.so.3",
+      "bytes": 1,
+      "sha256": "b527e5da0b4362c598c28e0e7e98a6b3798f4a129c66d4f2a0e3d747b846612a"
+    },
+    {
+      "path": "/usr/lib/libkeyutils.so.1",
+      "bytes": 1,
+      "sha256": "b715b4a16a82b2255b5236889f9a99ab973b2076f1c2fae3019383659252366b"
+    },
+    {
+      "path": "/usr/lib/libkrb5.so.3",
+      "bytes": 1,
+      "sha256": "214fd6fdeac1b0b11b740e157f1ba394d0d3f45df47244b6d8277dcf1ee2c898"
+    },
+    {
+      "path": "/usr/lib/libkrb5support.so.0",
+      "bytes": 1,
+      "sha256": "9982ba28e8c6bd16717fa35e7b19e530055ca08c82261ae7341865a6ac02b569"
+    },
+    {
+      "path": "/usr/lib/libm.so.6",
+      "bytes": 1,
+      "sha256": "6262820f17cd34cd327e5dbb2eefa8a740875c47c6a6f8a02fa6f1ae79152797"
+    },
+    {
+      "path": "/usr/lib/libmvec.so.1",
+      "bytes": 1,
+      "sha256": "d7716349af91fc40ecd47430520846caf30a4e9822ed478f97b8bb88779d58bb"
+    },
+    {
+      "path": "/usr/lib/libnghttp2.so.14",
+      "bytes": 1,
+      "sha256": "0246bf7a831868a1bc596b86a60f4822b26c2bd79a5e80142dd5743277ec9e73"
+    },
+    {
+      "path": "/usr/lib/libnghttp3.so.9",
+      "bytes": 1,
+      "sha256": "61fa60a2d40fb14cfa61847b25ed78e30edb63fb02745017708989273e769838"
+    },
+    {
+      "path": "/usr/lib/libngtcp2.so.16",
+      "bytes": 1,
+      "sha256": "5e7db28802c5a95587e36158ed208c1c43793ab68d3ef53ddd8546455ece0060"
+    },
+    {
+      "path": "/usr/lib/libngtcp2_crypto_ossl.so.0",
+      "bytes": 1,
+      "sha256": "88b90f39c71042e9ce10372acaf69ec4760c73db229b6c62b447503605614327"
+    },
+    {
+      "path": "/usr/lib/libnuma.so.1",
+      "bytes": 1,
+      "sha256": "847c5f5afbe586c2a7592c344080caf3268846af1f3be90175447e12791fad51"
+    },
+    {
+      "path": "/usr/lib/libpsl.so.5",
+      "bytes": 1,
+      "sha256": "4955ece71148fb830960dc10796e4d0ea1c2d3a145e00ca8465847e8c4e96a38"
+    },
+    {
+      "path": "/usr/lib/libresolv.so.2",
+      "bytes": 1,
+      "sha256": "a7d2030e59dca7bc6246bf43565e84b6630504c2d4df467f0328fad2c9cbe84c"
+    },
+    {
+      "path": "/usr/lib/libssh2.so.1",
+      "bytes": 1,
+      "sha256": "a045b989c7690ddd92932316d6ec4b41ef63eaafa2af2c19a2503a2e358c7edf"
+    },
+    {
+      "path": "/usr/lib/libssl.so.3",
+      "bytes": 1,
+      "sha256": "566862b92dfc386fc1908ddad98ebd0c71b1b28a57188f16e03345edf8ee4fee"
+    },
+    {
+      "path": "/usr/lib/libunistring.so.5",
+      "bytes": 1,
+      "sha256": "7ea320ec0065d0523837919a9e18a7756c4cab38a04aeb8b293d2c26f1f5a186"
+    },
+    {
+      "path": "/usr/lib/libyaml-cpp.so.0.9",
+      "bytes": 1,
+      "sha256": "8afa6c22badcbd8ea969c5fcffc936e5c6dcc93c72151c8bac1d8419ee019988"
+    },
+    {
+      "path": "/usr/lib32/libbrotlicommon.so.1",
+      "bytes": 1,
+      "sha256": "a593345797bd25a21f0ffd6b3dea70a8dbd525971386e691bcc4ee07e7a411d7"
+    },
+    {
+      "path": "/usr/lib32/libbrotlidec.so.1",
+      "bytes": 1,
+      "sha256": "8bb4a973e691c3d29f3ccbccdf652a425b39fdbc7ad80e698f7d2e93653998d4"
+    },
+    {
+      "path": "/usr/lib32/libbrotlienc.so.1",
+      "bytes": 1,
+      "sha256": "041133c042d305fef4dfa0836f1d76271ba25b4533738545f517c86cf7aac48c"
+    },
+    {
+      "path": "/usr/lib32/libcom_err.so.2",
+      "bytes": 1,
+      "sha256": "194a9350cb8f8de30c055fc4c1958e0f1aa025c792e6aa39894a2208a6ad33a2"
+    },
+    {
+      "path": "/usr/lib32/libdrm.so.2",
+      "bytes": 1,
+      "sha256": "b5e563962d1b040679abae4773a4f41827cfc405b45e176ac5674752793a8590"
+    },
+    {
+      "path": "/usr/lib32/libdrm_amdgpu.so.1",
+      "bytes": 1,
+      "sha256": "77da0c5dc21f77448e20823abf23832617d3964d1b3137924c7da8bf77facab1"
+    },
+    {
+      "path": "/usr/lib32/libelf.so.1",
+      "bytes": 1,
+      "sha256": "89bc4450945651742676fa27af9be58641e820df430f209fa69ab33d1b0149f1"
+    },
+    {
+      "path": "/usr/lib32/libgssapi_krb5.so.2",
+      "bytes": 1,
+      "sha256": "2fc8a1ab59083ee44e85c2448ffb1461afd605c9cc6e3988f45d5fff135230ca"
+    },
+    {
+      "path": "/usr/lib32/libicudata.so.78",
+      "bytes": 1,
+      "sha256": "14c97d575bcd94662181b23f8f76edf9fa9e295988adebf8aaba4a78707affbe"
+    },
+    {
+      "path": "/usr/lib32/libidn2.so.0",
+      "bytes": 1,
+      "sha256": "0882f65523cedbcff4a5bbdbb200f30d63f69233c28b28a601a1bd986f0e6391"
+    },
+    {
+      "path": "/usr/lib32/libk5crypto.so.3",
+      "bytes": 1,
+      "sha256": "fa66ee1c056300e8045d136ccef2af6c46a353cfa1568ddf32489501cc264b9d"
+    },
+    {
+      "path": "/usr/lib32/libkeyutils.so.1",
+      "bytes": 1,
+      "sha256": "fd355a9a87de0d543210291e645ef5324e791a5de8f1f8237f496168f88f958e"
+    },
+    {
+      "path": "/usr/lib32/libkrb5.so.3",
+      "bytes": 1,
+      "sha256": "536374f2ebdda5bb625716b11545391e938eaa1a388f58fb0f5edded69437dbb"
+    },
+    {
+      "path": "/usr/lib32/libkrb5support.so.0",
+      "bytes": 1,
+      "sha256": "efef2bb678592296ece84dd9d8fe535d37618a4b57f91945eea6c14430fff84b"
+    },
+    {
+      "path": "/usr/lib32/libnghttp2.so.14",
+      "bytes": 1,
+      "sha256": "0830671292fea19461cc837ec8d0184af3371211f8bf8d72f77fb9c94e7a201b"
+    },
+    {
+      "path": "/usr/lib32/libnghttp3.so.9",
+      "bytes": 1,
+      "sha256": "646adccfcbc83c695b6cd30f4aa4ad47fd8025f3084fd0c1a648edfa111a1012"
+    },
+    {
+      "path": "/usr/lib32/libngtcp2.so.16",
+      "bytes": 1,
+      "sha256": "567ec3aab1b722bbe54ae61d57919c6833d86e82b1c3a8a1dd6a1eaab15c4cde"
+    },
+    {
+      "path": "/usr/lib32/libngtcp2_crypto_ossl.so.0",
+      "bytes": 1,
+      "sha256": "37f2e9f28f525d28055fe678ab60d1b35ed253cd564fd5807aaca2d85c963545"
+    },
+    {
+      "path": "/usr/lib32/libpsl.so.5",
+      "bytes": 1,
+      "sha256": "2ac6b1f23e60b81b9da3390cb5543f1dc534ec496b6b361ab59ba1c818002098"
+    },
+    {
+      "path": "/usr/lib32/libresolv.so.2",
+      "bytes": 1,
+      "sha256": "605eac398baad25033bf2751606dac8087c6393a6ac6570f9c95b6d70bcd33f8"
+    },
+    {
+      "path": "/usr/lib32/libssh2.so.1",
+      "bytes": 1,
+      "sha256": "ab163c1cb94ba8247886638995a9a8cf8f68c98dfd80aa1b9f548afc83fb520c"
+    },
+    {
+      "path": "/usr/lib32/libssl.so.3",
+      "bytes": 1,
+      "sha256": "a47fc4870b541121345b19b3a5ea2cf86227d52e8a5a97d8b7a3e1d6899d3800"
+    },
+    {
+      "path": "/usr/lib32/libunistring.so.5",
+      "bytes": 1,
+      "sha256": "bfc9fa9254263970fe18df2f456e4a6043e1842a34fada911a298e451d0b99e0"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/inputs/inputs.json",
+      "bytes": 1229,
+      "sha256": "31a517ede4e57c7816164b87cf7e139811eb295e0d8054fb74f6175048f40fb4"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/inputs/router.original-f32.bin",
+      "bytes": 5253120,
+      "sha256": "b27c458619c72da76089cb1adcba563d9945809f81ca089d6d342bdee68e29cc"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/inputs/alpha-beta.original-f32.bin",
+      "bytes": 983040,
+      "sha256": "4b241395c26579178e0bfcd6983a032a452d96f8ca5f5572e93e9b010ed5e4bc"
+    }
+  ],
+  "label": "lie-original-f32-numerical-20261109-r899",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_freeze_validation": {
+    "freeze-build.py": "51fcd15711679de4dd5ce824ca7a152bc38f27479d9f1b0fa42b2da0d8d5b8e6",
+    "masked-build-method-checks.json": "dc2f3e3c2f9bf3eca677561591b8d15e628c5c891cd8cb4336a34818519d39ab",
+    "preparation.json": "ff30d654a6c312c422fa0f94f1a78a38070ffe47ef4b8795230bdbfa39ff061d",
+    "qualify.py": "9fbe54a1f716ed4de3df4641ec2f7840fb309e2aabe4a8c3dfa9737bb834d3b4",
+    "validation-fixture.json": "c8f6376c4e935bf05fd12b23879a6f462bbf64be875a4338fb4bf33be8457e09"
+  },
+  "local_inputs": {
+    "review.py": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/review.py",
+    "build-method.py": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/build-method.py",
+    "qwen_f32_stack_oracle.h": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/qwen_f32_stack_oracle.h",
+    "window-runner.py": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/window-runner.py",
+    "hip_codeobjects.py": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/hip_codeobjects.py",
+    "build-client.py": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/build-client.py",
+    "owned-helpers.py": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/owned-helpers.py",
+    "qwen_f32_stack_gpu.c": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/qwen_f32_stack_gpu.c",
+    "core-case.py": "evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/core-case.py"
+  },
+  "min_disk_free_bytes": 8589934592,
+  "min_memory_available_kib": 8388608,
+  "model_assets": {
+    "qwen": {
+      "exists": true,
+      "path": "/home/paperboy/ds4-launcher/models/gguf/Qwen3.8-Flash-Next-Q2.gguf",
+      "stat": {
+        "bytes": 147207127040,
+        "ctime_ns": 1790245042601989314,
+        "device": 52,
+        "inode": 3116203,
+        "mtime_ns": 1789830972390000000
+      }
+    }
+  },
+  "model_inference": false,
+  "model_payload_access": true,
+  "normal_artifact_promoted": false,
+  "numerical_contract": {
+    "C17_numerical_client_translations": 1,
+    "actual_GPU_numerics_or_model_quality_qualified": false,
+    "host_CPP20_translations": 2,
+    "model_clients_linked": 6,
+    "new_numerical_GPU_translations": 0,
+    "numerical_clients_linked": 1,
+    "original_F32_weight_values_preserved_in_candidate": true
+  },
+  "ports": [],
+  "predecessor": {
+    "label": "halo-q2-mini-thinking-mtp-20261108-r895",
+    "native_exceptions": 0,
+    "original_operational_passed": true,
+    "original_tasks": 19,
+    "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "release_sha256": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+    "reward_one": 18,
+    "strong_sha256": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa"
+  },
+  "previous_registry_event": {
+    "at": "2026-11-09T06:41:53.631872+00:00",
+    "boot_id": "eb0ad9dd-3e32-48aa-9916-c7e71fc3a597",
+    "event": "window_release",
+    "future_grant": false,
+    "label": "lie-original-f32-numerical-20261109-r898",
+    "owner": "synapse-lie-root",
+    "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/release.json",
+    "receipt_sha256": "9dd7fa803dbfe11e73c6c5d09502fecfa3a6270a47146b3e6d8113f3f71d227f",
+    "strong_closure_sha256": "56d6b34d9187fc2e6bc5d09f32141051369796d762fb525b51ca335706961f44"
+  },
+  "previous_registry_sha256": null,
+  "registry_path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/gpu-coordination/epochs/eb0ad9dd-3e32-48aa-9916-c7e71fc3a597/runs.jsonl",
+  "remote_installation": false,
+  "review_seconds": 600,
+  "runner_source_sha256": "b7b8737d41744e37dfbed33cde64d56818fae903cdc939104c6d25cc9d43d740",
+  "runtime_min_memory_available_kib": 4194304,
+  "schema": "lie.original-f32-numerical.v1",
+  "source_commit": "923533b7f6558a34a08a95233945575c6d74ca38",
+  "staged_sha256": {
+    "review.py": "10fb78046f5d94099db12cff99d55aa67eeb85933593a669cc8100e79ac965f1",
+    "build-method.py": "2721f2c046d88c0dc215b71d755a6e6e85a37f4280ff6fd9c15d6d59036e1aa3",
+    "qwen_f32_stack_oracle.h": "12292e13b537243b1176eb44c62b0522f224ff23e785d2e134ff0838865c72f1",
+    "window-runner.py": "865cb6a308e839043cc6be03742b58ba3a41c8dc574ccbf7929b3e3589531ace",
+    "hip_codeobjects.py": "738ef98def2e277fdf8ca0abb1ba2d182748793189b68e2e509b247f0258e881",
+    "build-client.py": "2df02b445d3c8e78241e33293ba041cbfc5eacca13ab597d8d7e2ee66a1b5197",
+    "owned-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "qwen_f32_stack_gpu.c": "12c9bd50b996acedf900ef2a35d047d0aa83a618a8a3a362b19d1148c6a2bb26",
+    "core-case.py": "f30617a89bf23e7beac89cf9e12037043cbc7df4a8cc65fb12c5647a309eee11"
+  },
+  "staged_sizes": {
+    "review.py": 9455,
+    "build-method.py": 17868,
+    "qwen_f32_stack_oracle.h": 6706,
+    "window-runner.py": 83663,
+    "hip_codeobjects.py": 5559,
+    "build-client.py": 2959,
+    "owned-helpers.py": 11463,
+    "qwen_f32_stack_gpu.c": 10740,
+    "core-case.py": 4320
+  },
+  "whole_seconds": 2400,
+  "performance_assessed": false,
+  "per_case_seconds": 120,
+  "numerical_client": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r899/build/qwen-f32-stack-gpu",
+  "numerical_client_sha256": null,
+  "profiler_path": "/opt/rocm/bin/rocprofv3",
+  "catalog_read_limit_bytes": 0,
+  "original_payload_limit_bytes": 6236160,
+  "full_model_hash": false,
+  "new_numerical_GPU_compile": false,
+  "new_host_compile_or_link": true,
+  "profiled_case_indices": [
+    14,
+    22
+  ],
+  "case_specs": [
+    {
+      "role": "router",
+      "rows": 1,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 1,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 1,
+      "mode": "batch"
+    },
+    {
+      "role": "router",
+      "rows": 2,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 2,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 2,
+      "mode": "batch"
+    },
+    {
+      "role": "router",
+      "rows": 4,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 4,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 4,
+      "mode": "batch"
+    },
+    {
+      "role": "router",
+      "rows": 8,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 8,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 8,
+      "mode": "batch"
+    },
+    {
+      "role": "router",
+      "rows": 9,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 9,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 9,
+      "mode": "batch"
+    },
+    {
+      "role": "router",
+      "rows": 16,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 16,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 16,
+      "mode": "batch"
+    },
+    {
+      "role": "router",
+      "rows": 32,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 32,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 32,
+      "mode": "batch"
+    },
+    {
+      "role": "router",
+      "rows": 2048,
+      "mode": "decode"
+    },
+    {
+      "role": "router",
+      "rows": 2048,
+      "mode": "prefill"
+    },
+    {
+      "role": "router",
+      "rows": 2048,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 1,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 1,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 1,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 2,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 2,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 2,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 4,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 4,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 4,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 8,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 8,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 8,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 9,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 9,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 9,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 16,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 16,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 16,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 32,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 32,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 32,
+      "mode": "batch"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 2048,
+      "mode": "decode"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 2048,
+      "mode": "prefill"
+    },
+    {
+      "role": "alpha-beta",
+      "rows": 2048,
+      "mode": "batch"
+    }
+  ],
+  "original_precision_plan_sha256": "4385db45b09870213711554c55e3b40a07073cbc03bf2cc9001c00fc66e998e0",
+  "original_precision_audit_sha256": "e191d038615d5a2fe610a1d87ad2759e539f6fd4f01196ac3c904b0f7d451af6",
+  "model_owner_or_quality_qualified": false,
+  "loaded_code_object_bytes_verified": false,
+  "authorization_basis": "Standing owner authorization; one corrected C17 fixture compile/link masked, then exact 48-case numerical retry. Reuse verified R898 bounded original inputs, no new GGUF read. Owner-waived leases/ports, fresh live admission/thermal/retirement, no future grant.",
+  "freeze_evidence_sha256": "0177219c6c5b1962c0bc28d20da64f02103904fba3c6ce1c30b7e5aa43ce9669",
+  "original_model_payload_bytes_read": 0,
+  "reused_inputs": {
+    "inputs/inputs.json": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/inputs/inputs.json",
+      "sha256": "31a517ede4e57c7816164b87cf7e139811eb295e0d8054fb74f6175048f40fb4",
+      "bytes": 1229
+    },
+    "inputs/router.original-f32.bin": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/inputs/router.original-f32.bin",
+      "sha256": "b27c458619c72da76089cb1adcba563d9945809f81ca089d6d342bdee68e29cc",
+      "bytes": 5253120
+    },
+    "inputs/alpha-beta.original-f32.bin": {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-numerical-20261109-r898/inputs/alpha-beta.original-f32.bin",
+      "sha256": "4b241395c26579178e0bfcd6983a032a452d96f8ca5f5572e93e9b010ed5e4bc",
+      "bytes": 983040
+    }
+  },
+  "numerical_client_commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fno-fast-math",
+        "-ffp-contract=off",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/tools/qualification",
+        "-MD",
+        "-MF",
+        "<ROOT>/build/client.d",
+        "-c",
+        "<ROOT>/qwen_f32_stack_gpu.c",
+        "-o",
+        "<ROOT>/build/qwen_f32_stack_gpu.o"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace"
+    },
+    {
+      "name": "link",
+      "argv": [
+        "/usr/bin/c++",
+        "-Wl,--dependency-file=<ROOT>/build/link.d",
+        "<ROOT>/build/qwen_f32_stack_gpu.o",
+        "-o",
+        "<ROOT>/build/qwen-f32-stack-gpu",
+        "-Wl,-rpath,/opt/rocm/lib",
+        "liblie_core.a",
+        "liblie_runtime.a",
+        "liblie_bench_native.a",
+        "liblie_model_config.a",
+        "liblie_kernel_plan_json.a",
+        "liblie_core.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_gufo.a",
+        "/usr/lib/libcrypto.so",
+        "-lm",
+        "liblie_inference.a",
+        "liblie_flow.a",
+        "liblie_scheduler.a",
+        "liblie_reasoning.a",
+        "liblie_memory_live_linux.a",
+        "liblie_memory_live.a",
+        "liblie_prompt_policy.a",
+        "/usr/lib/libyaml.so",
+        "/usr/lib/libjson-c.so",
+        "liblie_rope.a",
+        "liblie_steering_state.a",
+        "liblie_steering.a",
+        "liblie_store.a",
+        "liblie_retention.a",
+        "/usr/lib/libcurl.so",
+        "liblie_qwen_tokenizer.a",
+        "liblie_qwen35_split.a",
+        "liblie_byte_bpe.a",
+        "liblie_qwen_kvc.a",
+        "liblie_kvc.a",
+        "-Wl,--start-group",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-hc-recovery-r372b/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a",
+        "liblie_weight_upload.a",
+        "liblie_qwen_gguf_catalog.a",
+        "liblie_qwen_session_control.a",
+        "liblie_qwen_mtp_batch.a",
+        "-Wl,--end-group",
+        "liblie_vision_image_decode.a",
+        "/usr/lib/libpng.so",
+        "/usr/lib/libz.so",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a",
+        "/usr/lib/libcrypto.so",
+        "liblie_dispatch.a",
+        "liblie_gguf.a",
+        "liblie_weights.a",
+        "liblie_row_gather.a",
+        "liblie_release_plan.a",
+        "liblie_gguf_reader.a",
+        "liblie_file_mapping.a",
+        "liblie_gguf_tensors.a",
+        "liblie_gguf_geometry.a",
+        "liblie_gguf_metadata.a",
+        "liblie_session_storage.a",
+        "liblie_sequence_policy.a",
+        "liblie_qwen_chat.a",
+        "liblie_tool_arguments.a",
+        "liblie_text.a",
+        "liblie_chat_history.a",
+        "liblie_sampling.a",
+        "liblie_grammar_unicode.a",
+        "liblie_sampling.a",
+        "liblie_grammar_unicode.a",
+        "-lm",
+        "liblie_vision.a",
+        "liblie_prompt.a",
+        "liblie_model_root.a",
+        "liblie_model_open.a",
+        "liblie_resource_slot.a",
+        "liblie_model_files.a",
+        "liblie_qwen_model_construction.a",
+        "liblie_qwen_state.a",
+        "liblie_state.a",
+        "/usr/lib/libzstd.so",
+        "liblie_qwen_ngram.a",
+        "liblie_row_reader.a",
+        "liblie_weight_decode.a",
+        "liblie_row_backing.a",
+        "/opt/rocm/lib/libhipblas.so.3.2",
+        "/opt/rocm/lib/libhipblaslt.so.1.2",
+        "/opt/rocm/lib/librocblas.so.5.2",
+        "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42",
+        "/usr/lib/libicuuc.so",
+        "-ldl",
+        "/usr/lib/libicui18n.so",
+        "/usr/lib/libjpeg.so",
+        "-Wl,-Map=<ROOT>/build/link.map"
+      ],
+      "cwd": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372"
+    }
+  ],
+  "expected_fixture_image_sha256": [
+    "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+    "a8bda5a3f7ec77233d2e521bdcebf86174dfe6d4e33bea667d57776154464242",
+    "8fd0b3bbe6e5d206db8e991247cfc6350bac45e62d126b7057a84ae5880a6612",
+    "fe9d701bfff837488e03a04f7a286fe1e508adcc502915ca5ef4e16b01207e59",
+    "163725ea05dc428b37e070caf53bfa0e7c8b83555389def23f379a7a3c9790e3",
+    "d433aebf8a799e25fda58239bd7d0607b0e7b3bf0bc5ca5e2a5c6ac63406bfea"
+  ],
+  "external_compile_dependency_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/dispatch.h": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/dry.h": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gguf.h": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gguf_string.h": "81d4d597c236837488bd9719f011173fd6ae5af4f31b2d0393fb73ccd927bd61",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gpu_graphs.h": "c6d595e119a6e01dcf6670119c9f26110554496466eafc35c3673aad66fb80dc",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gpu_resources.h": "fc62bfe0c1b4f39ba1e24674db069215a4823c54ff649848b205c2f8f10a5752",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/gpu_transfers.h": "a90a656885dd1a20e473127c3af82e1a9f16f4daa964e10030ab47bc36d60df2",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_gpu_graphs.h": "57753e0042a8c91c49da8e61d3d7a02c132f4d3de5de2c48bd2f1d389ec1b72e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_gpu_resources.h": "6e4417e275d08a5dc23d4ebd63b51c7872d7da82419e4ae12ac957aa1f7dc91b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_gpu_transfers.h": "ead34b6007b7df529c3d653142db78785825b39058c036d93332bb04dfc0e39b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_qwen_matrix.h": "213e0fd3e91c2ef175333dfe57a814fa1418e0699ca8a68fee59760a15c88515",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/hip_qwen_small.h": "c3e9558c5fdb6af2f1e1a2f3554cf876a8860d779013893c6b5a8b373ea1f7d6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/host_allocator.h": "dc8ba8fb9c576023eb656805f7884177a4009ee0a5a4914308662f4fe0ced9cf",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/matrix_runtime.h": "f0f218bc69f930316d62398256692c6cb932b9526525d3333e5158bfd623f0da",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/penalties.h": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/qwen_blas.h": "d4acf17011f3bae6d06416010f2253f8df18dbd7d4889d4b00d2573e198a4fc0",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/qwen_hc.h": "0f46563d38be74ddf7340e302caa06b5a5e781471820873fb7a774580cba97f1",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/qwen_matrix.h": "77deca88fcaf837779fa6b3094dff2bce83005ed9a2006f1f2ef696ba6d410bb",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/reasoning_format.h": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/rope.h": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/tools/qualification/qwen_f32_stack_gpu.c": "6c5f97ce1698e6899d008cececc4e2f829c50a357dfbaaaea84598fe1b5212ff",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/tools/qualification/qwen_f32_stack_oracle.h": "12292e13b537243b1176eb44c62b0522f224ff23e785d2e134ff0838865c72f1",
+    "/usr/include/asm-generic/errno-base.h": "2c148e92b8318deeb767fabd60822113e575ee664ff09a1873aed8f7a495793c",
+    "/usr/include/asm-generic/errno.h": "651dbafba40d561d5ba2d6dc43263238e3894e91942d30af925971dc92230daf",
+    "/usr/include/asm/errno.h": "4ee384515a4325315992e61dd957f0fa91f3858fe7c079de59f56edded51de86",
+    "/usr/include/bits/cloexec.h": "fe4bf3585d48939dc11fe267943518a6714acc3cd6abd07efab46bb805376946",
+    "/usr/include/bits/confname.h": "dbed2d3724ad68fac2eeb79b553ef113c008c4f3f787e1acec1b874802497182",
+    "/usr/include/bits/endian.h": "112b43d5b891adcb526fbbbd582625d1d92d68612f8251dc2ee5b47ba488899f",
+    "/usr/include/bits/endianness.h": "659a7060004eda113671a38852c4d1e9cb97a35932bcd1d8540f98c09c180747",
+    "/usr/include/bits/environments.h": "26080a9c9e54409330a6e05c9022e03d97c066ea0412fb5a2d04e5f0e527f441",
+    "/usr/include/bits/errno.h": "2c169b750ca9bdf063ae033299426bf1c858213df8ca6df0ef43dd9c7e9d500b",
+    "/usr/include/bits/fcntl-linux.h": "33ca5fffcf66a26c3c115c82ef3458f0147c86a4c6932645839d800a657222a3",
+    "/usr/include/bits/fcntl.h": "385d7a9118790e783bb2c6273602faca25ffe71046606d1e3afbe19d5d67d4a8",
+    "/usr/include/bits/floatn-common.h": "8d5c5517e58c6d7ac4c915037f3af518fadc41ceb47999ee3387e4fb91cb4eaa",
+    "/usr/include/bits/floatn.h": "00524c02db9c4aa6dce6cdee90183bfca40fb254a93f0ea22a397f3355711d1f",
+    "/usr/include/bits/flt-eval-method.h": "a6f8c3b06e50fc4f0df226abbab5bdcfe73a596b0a22b4ade08fb2fd2293b8d1",
+    "/usr/include/bits/fp-fast.h": "e779cf7b858bc3bb506b0145832f66dc31bef4a75dd00edd64f290c81cfcf331",
+    "/usr/include/bits/fp-logb.h": "44fb675f5fd2fee75005ede827719e61fd169f31d27bb9f8de3a42e3fb6b79dc",
+    "/usr/include/bits/getopt_core.h": "238ff9f16662d515d6b191662965bb27e208b04dc929d04a69399de41bcd7d45",
+    "/usr/include/bits/getopt_posix.h": "660e8e89f9b4df5722c3ac2d57320bdf1c1fafcff17db9f0e57c681fcc8d3a79",
+    "/usr/include/bits/libc-header-start.h": "9ec1af1a58b5d6431708a7ca71ef65944622921ca6fce878ae2ab486f3145296",
+    "/usr/include/bits/libm-simd-decl-stubs.h": "bff48d9c0882ed7b833047e463d6f56878c7827cff13b9e9720bbc6a88467bf9",
+    "/usr/include/bits/long-double.h": "9b3fe370666b72e74d2c19c9fa44bd18a72f671e5ca24fbf4cca6a29b114459d",
+    "/usr/include/bits/math-vector.h": "fcf87dafedf439e56ba593a614b78216e3d7a51a661528ee4c6749ef52fda04a",
+    "/usr/include/bits/mathcalls-helper-functions.h": "7587e45507eb8280820251e66530b1341d8eac5d1347a5ee5d99d9bdbf3c58b0",
+    "/usr/include/bits/mathcalls-macros.h": "502a8c7704161110b71b5533d39a20ee986c4abd9ea3321a3e6ebab7c0480d6a",
+    "/usr/include/bits/mathcalls.h": "2cd79b60f1e381ef50d2d9aac13f0a780025f14ac88f04aba50c880b50c06376",
+    "/usr/include/bits/posix_opt.h": "b2825f0ce2b045cff606a35ca14c2e47d990d94cf0092c9a8c7d25042feaff83",
+    "/usr/include/bits/stat.h": "13945ae82e81d5433007b1da37c5a4a98ecd3906e58e6e16abf8880c05e89061",
+    "/usr/include/bits/stdint-intn.h": "ed15fd5be7a39b8145b2beb08fd4a316bb72f0bd5ebca707399b4f5b0c0bf304",
+    "/usr/include/bits/stdint-least.h": "24c527a005947517a1d3032fdf161577e5a62184f4419066a2112a79ab2da788",
+    "/usr/include/bits/stdint-uintn.h": "f0d1ad8c0effab436bebd7a4c177a28a567f0faaae69877e9ccbe3d631a7cd68",
+    "/usr/include/bits/stdio.h": "60242f346c3dcfd974e423c05cc4f7c82192026611c0dbe1c50ea850a9dc4fbe",
+    "/usr/include/bits/stdio_lim.h": "7f6274022abc6b0a4970c9c78280abdf548660656e76f066949fedbfe6445920",
+    "/usr/include/bits/stdlib-bsearch.h": "8866b8758a96c4bb80fb901bece064216ab2e0791edace0c696318871a5c2e4e",
+    "/usr/include/bits/stdlib-float.h": "8900ab8d754778a6df25a040202726097d29f65954c4525de4542abef79c0c01",
+    "/usr/include/bits/struct_stat.h": "b19478cbd3055193a7b184d8f8b7e36b2ebbf637c660c68b184603b247e17f6f",
+    "/usr/include/bits/time64.h": "c502af2b2d265699b53ccb52e7a20521ab3ec4d346deb1366f494d1e22354ff9",
+    "/usr/include/bits/timesize.h": "9d075412fa9c84e68a59e22944daad36905cb2eb19c3a7613d652b85ece4f207",
+    "/usr/include/bits/types.h": "3fcf066dbf9fac9c5a15ff6327ca6a437e955e9aa571de1c3347cd0f4da4f93d",
+    "/usr/include/bits/types/FILE.h": "37515f78be386f2edad4746f2947c928f480728c56d9a94e25302ebbdaef3c96",
+    "/usr/include/bits/types/__FILE.h": "26c909942e8a6bc82725e9c402f393aed9e32d94190257ddf71e1b5f819b4e5e",
+    "/usr/include/bits/types/__fpos64_t.h": "8afae3abf006beb39fd9d4d4bae38745cdf08a91e6217ddf25833c8d4b04751b",
+    "/usr/include/bits/types/__fpos_t.h": "603e58ab31ed75b7e0ab09a2ca94e99955f7fbc63310466321ce27c906227eb4",
+    "/usr/include/bits/types/__locale_t.h": "293f874c654c206b3f18021510b2612487177d9010a333b9313991ae1877fc96",
+    "/usr/include/bits/types/__mbstate_t.h": "c561df72d5b987ccbd022059fdb1bcb6899c3e94b403997a0576ef3e1afb0f94",
+    "/usr/include/bits/types/locale_t.h": "8675fb9fc99a2763f278421e4adf57ecc8838ac5668b2db3cac52fabb440d802",
+    "/usr/include/bits/types/struct_FILE.h": "5e9432ad4ca91afc6849cc610093b81721f425e24f38bb60e756ffa37a09a075",
+    "/usr/include/bits/types/struct_timespec.h": "798e773d0c7f3796033c043910db2b093d1e43116c4b3d2cf3be85f8c4304cf1",
+    "/usr/include/bits/types/time_t.h": "d1cc45e24a80009117f61ee4ae9cae5d12f69f38d691e0a933f989f7a1d27bb0",
+    "/usr/include/bits/typesizes.h": "a52fb9d6cca3d305618b036183fe11fbb1789afea64f5436197bbb058e5edf0f",
+    "/usr/include/bits/unistd_ext.h": "40f5c4a876a8cd22796eb07359505082515db6ef4540b07be0e88c5925579d8f",
+    "/usr/include/bits/waitflags.h": "e9d5a8255131a9b555f35b04c5a1596bb3cdc96e6fd518cf43c473cbf41b6016",
+    "/usr/include/bits/waitstatus.h": "cc93cc0c23d21e2695414318d79124a5ca08e1a0ea60f81c2842a7a566b06711",
+    "/usr/include/bits/wchar.h": "9a3e6e246753da1e142227f6a81a9d0064cbb3189073c367263a491b4044373f",
+    "/usr/include/bits/wordsize.h": "948177c0fc84c4746588f62252029880ec4c6f88b743ba55d952f980303ebfbb",
+    "/usr/include/errno.h": "6af988372fbf273c6e462f4a488674bfe53fd4f535491c52b658357b46ede3dd",
+    "/usr/include/fcntl.h": "91c6a8ff5eee5863af4f6b15b325741ef28c61c9ba5fe6c4e0168d3ecdabd254",
+    "/usr/include/features-time64.h": "c7c33cddd4ffbbca1eb0de042131a51201a42f29139820d0a36c1e1dd0d16ba5",
+    "/usr/include/features.h": "5ac21294ba6a85013ead693eba6b5587ddbb8afd6922e4fb351e858b14833a12",
+    "/usr/include/gnu/stubs-64.h": "3836bee19ddace5e06e967be88015d8492335daa08ce39a236618f520ccc40db",
+    "/usr/include/gnu/stubs.h": "ef444295a0a9e8f5c40918399a00cc91ba0bd79774110cdf6e652baa6cfadb2e",
+    "/usr/include/inttypes.h": "f7b6d71ce5912c40209b716a7e681f69f208b97809397f33fdcedf3eb8ff6e13",
+    "/usr/include/linux/errno.h": "a47fb2f49bce0546a1e88805cec954338abb1b2ac87de042166e8e3a74b23261",
+    "/usr/include/math.h": "c727536544246f3c48d2d116cae82e02539bdec1b905799bf93579ba35527ecf",
+    "/usr/include/stdc-predef.h": "383ff8bd7dcc87deefedd062637f4afe28f85f8be443beda8b41d15e45ef1679",
+    "/usr/include/stdint.h": "fbd21c7a64b876eddd4e179172fb58a4921fd616d103b8107a28a54cf687289b",
+    "/usr/include/stdio.h": "7b9d4ea5a3d988998113785f389c635428dbfd25f503197d81688ec9ef0149fa",
+    "/usr/include/stdlib.h": "936ffcdf6161aa702d9fe433879e59b039731effebea7a9c02506da183a99d02",
+    "/usr/include/string.h": "6284f89702acd61ff489bc6d20b38f6a942c438783076b9b64633d073be3337d",
+    "/usr/include/sys/cdefs.h": "a5a71b01109709190529d0c3532751869d05db6a5e8ce01c8c73229b797cfb83",
+    "/usr/include/sys/stat.h": "5a6911efebb00a64e838cf7a8b88ed8a433a3c640ddcea660040dd4f6fc2c2d7",
+    "/usr/include/unistd.h": "0dfb7a26409b84548986b0cd2d991a25e2f629f724cf68b0fcb4fc22c391f82f",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/float.h": "28713290dd87e4468602f1e1e013988ca0b6f63b43052b5124f48530b7cdc2b4",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdarg.h": "173a81bfbe88a2da5ed5d238e14e0eaca61b090ee6d7b12b5f9614daeea21600",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdbool.h": "f2a112e8b2128fb1d76e7c0b625cec8760955ebeae5cdf6b419ccf0c6d62768f",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h": "868352506950054491b9c76a4e2814f4f3601d227d3dea62a3e75875f327f2c1",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stdint.h": "64ab730bb09eba38f01a62174fb8371ef281778ac33f141a6fa4217a9b39466a"
+  },
+  "external_link_dependency_sha256": {
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-hc-recovery-r372b/src/models/qwen38_flash_next/libgufo_qwen38_flash_next_mmq.a": "a076a4f446df833600035db307b3e46409646d7f0e56972c05a9615af64c7608",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_bench_native.a": "56f9c2cc1627eb289c5977a525bbe24eb42da2263c4144e48139fa0ddf3a907a",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_byte_bpe.a": "02a6f2e546e51315c14665a0068f763c5ad26a64eacee29e4fbf913cc3e7f756",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_chat_history.a": "c7a88f856cbdcad6da8d304a53e97ca9a2cad443b1a8682021321f6bd637b201",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_core.a": "dfc283938ab5655f5a1be86225942307a3b9bd0eee6d78c88ca662ce2ab63337",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_dispatch.a": "d621891075b873e0de142d1951c5defd9f698b0696174ec06886539a93cd22a8",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_file_mapping.a": "54c339d2a34fa90bfe03481abe09d454a8737a017bef4f0665de75062759fe69",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_flow.a": "65dd03c1435230f6ba924efaf2cf9569c31fa0c23ba820aff983005b26cc4309",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf.a": "762a58680f6f6d6fd767241cafccc294be7cec06016fbcdec13b4d6fc7f546db",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_geometry.a": "be078091a0afd2c8cc81d976bde6fe420f4abff5ef9908596ecd08b2b8e868fa",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_metadata.a": "767aed7c13fd3b769ab53efef8d91b0d329a80bbec7dc3921f925cb5c56a3ca2",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_reader.a": "39726dd8bde253b3912f5d317ab9f5d95e9ff241cddb71a61860dafb27e436a5",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_gguf_tensors.a": "6ded6f2d96a4d7e3aa8c863ed67950fd4acc1f0abf0bb16e3fe0bc8d61875bde",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_grammar_unicode.a": "edf47f7affdf6a8b4f48fffc0ac30de204356304307c827b793371f130e41983",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_inference.a": "80969de9680ed6e6590882a4a5e9c6879985964190f063e5208db24a3db52ab8",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_kernel_plan_json.a": "eff6b918d81a9a54e247567ed3331d5df2792a27b809dc628388164db298ee85",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_kvc.a": "8f175cdba411014b75fed5d6e47c375e8337205a6a601f2445cc86816066f4bb",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_memory_live.a": "5eff7b850cf9eb99b77e02a1996c8766e33fc69277cadf45cff34ead563140b0",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_memory_live_linux.a": "702013d1c25507b3ad6d9233397c69769075b1c640f72716d8633f6e2b1ec374",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_config.a": "d7f7a12010e73713288b609a953735bb62626f5145e8b3ff2798750c3bf3174d",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_files.a": "00d708168f740308bd385c685418c2df511d7a7b4123ddcbab221d4d69cc9873",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_open.a": "50e2de3dd042fa6428d190ea8b6bd2b5c42892451b53c9f6a7b1ec2964921401",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_model_root.a": "5bc4a8d571f4e4348dc1dca337088cacbb763d8ba1d59fde051986661d736a7b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_prompt.a": "7452705f8548fc1fb33a546210f4dbfeb5059e1a0a37573d5107915c70c6f3d5",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_prompt_policy.a": "8594299d33196b327224e72172e97c671d56562f3aaa29f413f40a2b94824bd7",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen35_split.a": "d399799b1bb97ae3be19de2748d9412d87a00504d5425e6ae9cc17f47ab3e6a6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_chat.a": "5a11ce94aae6a06eb3c901f61422d589f440e9160cf74061c57e62be33889eed",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_gguf_catalog.a": "297382f68fd8d672f827b4ffaf1ab41cc5cb0d65650c21c41be758e400692b4f",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_kvc.a": "5e38cdae52f1dd6f6281cdc53666b34eec86f76c1174f74914bd7c86e59b1a97",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_model_construction.a": "bf26ad682f7f18d478367b075e57379ceb07dffdbf2ca3a557fcedb917b0ac7b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_mtp_batch.a": "77ac0825ecc06c029597f801a88bc69206a302e367837636da5e32079c24d10a",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_ngram.a": "300b4654419b4c95d197e160d92bf4d865705a52cf5fd0f08473cb5061721790",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_session_control.a": "5be682553f70aef79163bef4bf6d8f7fb596047a6362b7321f21a2b20699a78e",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_state.a": "b76caffd831dfe06cd030131b8a2ebdf7cb55a603603fb9d4ee3ffd677c06016",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_qwen_tokenizer.a": "4f4ad8aabaa4af18d2263b3bf554cb610da82751645f7e61d3dcc6b6e0958fc6",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_reasoning.a": "ae5f449350d786cc8c876ea1307d795a75fbd5b5d3292ba9eec9e08083265d53",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_release_plan.a": "f01c014aaa50883fa232494885b47d38c18ae2d7c400cff59bafc86185808992",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_resource_slot.a": "4af4c93b337b6fd452b7bf055370a18868bc17bd876662bc67190ce3a2e2cef0",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_retention.a": "029160ed2fd34e80ee3ad68519564d23e04ab02cf7c30d9e38abaf1efd601123",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_rope.a": "8bc586bb1a23d28ac3301bb14b6a7c3082b6d6a1d825e332490f8933e6031538",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_backing.a": "d2075dab4ea3f62b13b8b528c946758f0bdf8b929910a6033b573216f7b784f1",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_gather.a": "f5dbb10616cbafc607cbcdbb514ff34917305b3753d0994c4e675fcbff6acb0f",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_row_reader.a": "3929e598c9c8f5ead57084c867fd7303b075f393866add4f352becde4b71d945",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_runtime.a": "888a6904caefcd9c3946d554d55f5ded83257e663a1bcb969097dbd8c41b47f0",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_sampling.a": "db5ec191675d64da646c5ab0b1b27cc55ee9f08c56e4eca7fa6cae848207ce9a",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_scheduler.a": "b24aca4dfb5bec78eb43c061aa615658c182171d804766c4c1b403435449347c",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_sequence_policy.a": "a1bafde6e111b5d81ece4261ffabdb64c1fb8680703af11bf58b8a64d7f1afb3",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_session_storage.a": "a6b4f69751d01b07681ce7425375a8319e42ff4b6392571abd42a04eeee8750f",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_state.a": "d6bb0212eaafdf9e6b1b3e05c98e71c7841de2ca2442d32444c763975432d908",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_steering.a": "cbd08aa5c549d5520250cda16ddb911b0b0623f7f1a01a24add0f2f04d483734",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_steering_state.a": "35ad643d13a1114c2d2e50637bb6896fc20d91e7822f5cb5ec98c4caade9f7cc",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_store.a": "4dc282eedc9857a58f12fe1a003f111d7703b78bdc4be3860fdfbe7a9539066b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_text.a": "37feda6db38ba9ae75c40776fa41312b5494ad107c34e04f4097739362bded69",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_tool_arguments.a": "f4165b09128ff8ace7594dc960074379643011a727f52f98926db6c73773563c",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_vision.a": "281803dc1abafdcf14da6590787222544b4cfb64a1137c30b4b33762192a4f27",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_vision_image_decode.a": "e634d98e1a6454f354d7de5bac29dfdde951fc8a767251326b5f29dffeb1de7b",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weight_decode.a": "14d4cff4f6414df557eb6689f89d8a6a3761a40ce1491054a86749a8c89ff785",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weight_upload.a": "c73d2646236a68cb6d426ae89864e64bc99061f6a31cd4e673ddcbdaa255c9c7",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-attention-tagged-normal-build-20261105-r718-r2/workspace/build/q2-product-recovery-r372/liblie_weights.a": "9ec28137960945c73aadf4cd88424c048dde12315cc9ecc5425475b7c579d428",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-original-f32-matched-build-20261109-r897/workspace/build/numerical-client/qwen_f32_stack_gpu.o": "a6b2f45d471fa1bf5210f617a47fe5a66bb76fb8cd93716d0a9549328cd2bcc2",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_core.a": "9dd8c176280d31287dedc38393579eb47c0109c3f51b170f87eaa640ff10a654",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a": "807146a012deb7d3bd2416916f4e550cd4116360cbf4d96a619105f44ab57dbc",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_gufo.a": "131910f6da486508234ea94b85191d01a04bf5b6401f510d75ddae657bddd884",
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/liblie_qwen_matrix.a": "5e876091e673764ce11a6589dde81f99e2ab4fa613e67d7fd9a425b222a09f5b",
+    "/opt/rocm/lib/libamd_comgr.so.3": "97fdbba3f8fa9e903fadd2996fa478229928638185aa63a3dd4f7f453e3cb408",
+    "/opt/rocm/lib/libamdhip64.so.7.2.53211-3d9ef42": "4472e429b1ebae2a7230cf77ab591fffa20d91e5d1a0405daaae1c438b18f7ea",
+    "/opt/rocm/lib/libhipblas.so.3.2": "97c880fd351c3fee31c867bf7303e894377f3d31a11b6ce83f8cea83d4f9d85f",
+    "/opt/rocm/lib/libhipblaslt.so.1.2": "b968e32e8ad22b1812c2b1502b5eddb0fdabf5fead95b5fd447a8cf0e208bff3",
+    "/opt/rocm/lib/libhsa-runtime64.so.1": "0da170e0171beaa5cccbe8221a9f772121c7a51d27773a36cc3a07fb4fb37265",
+    "/opt/rocm/lib/librocblas.so.5.2": "9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b",
+    "/opt/rocm/lib/librocprofiler-register.so.0": "5022da0fe4b034aa5dd16ca65b74ea9ff743d1b11421b9dc17a1a16440e6c929",
+    "/opt/rocm/lib/librocroller.so.1": "9ac36cdc693cb48e134be6d95da8e393007fc8ae7a81c00c7ded2e211f88523c",
+    "/opt/rocm/lib/librocsolver.so.0": "a263c660c5c10f7b14f17aa2af250b31a33e6b8bf80b377a31396e16a573acfe",
+    "/opt/rocm/lib/libroctx64.so.4": "52b2e7883f68541385f3afb0644d4d6fc1f70728d83712544fed141865f84047",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/Scrt1.o": "68a772185858b1b27d7aa8d09c811c42925fedeed63458ff612d774ea0ddd91e",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crti.o": "caf7f0c99019735e97e9bfabf52c376e86e1ef92d1b53a63c36a5bc2688e8fcc",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crtn.o": "71236f0a232a3686adf2319f3ae172831e8fd8166b9f0764ed184bc4df11be3c",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so": "362665345c2d0149815700776a1e3e1a7fff45ab16f32352dbe224c55d12c964",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libdl.a": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libgcc_s.so.1": "3a19e3a7541ddc0277af34957c00d3ad114e2379a6fb8d812364e94046bfae64",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so": "258e8802b225f70a439bbe23d6ecd468a33ce8875a02a52846a7bb5d21ff34c3",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o": "d6ac394b6980a3b2d8bd53e3ebac0290e5369cf96c9a011a15fc1e4aab8dd6ae",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o": "bcbcd1dcbc7b235c96ab3ff1f06e5b7f44677fed502fa22c2a0b2f8360db71fd",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so": "d3468a545461a95664370d9993e4e3f4cd6f229650de9cf21bd856778f6aa08e",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so": "7006f9f3ea0a199cca99d3646c3a7ebd5aa0fea2d45894c205cdb6eab4b4a7de",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a": "8777abb7a34f4c0f139a70a8b13393d4a7052f714146689979fb3779d2974a1a",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd",
+    "/usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so": "7913c46122fd82b6de363b3ab5c01c727730604e9685ad9103323a2b3d43c12d",
+    "/usr/lib/ld-linux-x86-64.so.2": "68a643913f9499e5a4986b793c202da085e7583714357c244a70727c57bbdb24",
+    "/usr/lib/libbrotlicommon.so.1": "3afb9cc10ea6cc42fa71db49293934c285e9318eff7e684bdae38d4f5275dd5a",
+    "/usr/lib/libbrotlidec.so.1": "30f17680a262758748f4977b21d3e6ea2b0221c11ab4d7f42574c399f031894f",
+    "/usr/lib/libbrotlienc.so.1": "c956eae170e9b514c4cddcc0984fd455242afa84d8a6fcc2255c0ef527039345",
+    "/usr/lib/libc.so.6": "4c8eb6d2e4c3459f5100e44330067db455b7cb873742d8d8f820ee5d6a142080",
+    "/usr/lib/libc_nonshared.a": "80e4f59515f759af448080978f568a716946f6de1f2a7f25e7e3d04366440f30",
+    "/usr/lib/libcom_err.so.2": "9148c96476da1ca7b1945c252f1e66ce9797787534b8f76593768ab20fd8bdee",
+    "/usr/lib/libcrypto.so": "7cbcdaf70b12a69ef8518188e62a0c2cb46838c01f42c002d09625a4eb07c2e2",
+    "/usr/lib/libcurl.so": "32a37411a15ae3a38bac69eb9afb043aa8d4b7a432f97062f26aa0da57289241",
+    "/usr/lib/libdrm.so.2": "f41478fe7dcc93b8759d129d163d7d2f14066107d8925850af7be1a16e7ee798",
+    "/usr/lib/libdrm_amdgpu.so.1": "047a8e1df67c147e4f6aeb91e21f0224c0240578a12e35829257cdb984a90822",
+    "/usr/lib/libelf.so.1": "13d3e3cb54d6120d87a0569ac67be05c029f8cd2e4bf44e75936b2721c8e08af",
+    "/usr/lib/libfmt.so.12": "25c13c21114f01f45d2d584763458c7022c943fc04905587fb40ad763bbcd550",
+    "/usr/lib/libgflags.so.2.2": "78d6a2e22935a2e4d375a80e0874be0e57c28501c8ccd2c96ca7059396f268c6",
+    "/usr/lib/libglog.so.2": "5f8b8ea8bb1fb7c9b30006c5e416041aa7afd5e989d1e8615a4a36dc1822de61",
+    "/usr/lib/libgssapi_krb5.so.2": "fd3cd20d2272a721c600cce0ecc4abcd60adbc5cda73307abf5551c3ba355917",
+    "/usr/lib/libicudata.so.78": "d72003b08760852bee4c80cff32c1e6248ae6b1fda5bd313482733a4d5e70dc9",
+    "/usr/lib/libicui18n.so": "0cf36e645e153271fce2ec1affd463b3535cad4e0c05298a0620aa4b197e6022",
+    "/usr/lib/libicuuc.so": "874d8a44bf66f6a8c30c94d5e3f4f2f7fe1c4483ef0bc660a77d86d74bc9fd27",
+    "/usr/lib/libidn2.so.0": "f8b7db5a046b30a5d6e18fe9808b705209147e853c6c4fd3019b397c0efc40b9",
+    "/usr/lib/libjpeg.so": "d6cd94abf2b7a9aa59a0e056c83bbfdf8900fbf7101bfba8ea0ee1ca45958665",
+    "/usr/lib/libjson-c.so": "9bc832bf8224aea4e161865d4f9ec24de3774eb07e15a984c84336dd8535982e",
+    "/usr/lib/libk5crypto.so.3": "b527e5da0b4362c598c28e0e7e98a6b3798f4a129c66d4f2a0e3d747b846612a",
+    "/usr/lib/libkeyutils.so.1": "b715b4a16a82b2255b5236889f9a99ab973b2076f1c2fae3019383659252366b",
+    "/usr/lib/libkrb5.so.3": "214fd6fdeac1b0b11b740e157f1ba394d0d3f45df47244b6d8277dcf1ee2c898",
+    "/usr/lib/libkrb5support.so.0": "9982ba28e8c6bd16717fa35e7b19e530055ca08c82261ae7341865a6ac02b569",
+    "/usr/lib/libm.so.6": "6262820f17cd34cd327e5dbb2eefa8a740875c47c6a6f8a02fa6f1ae79152797",
+    "/usr/lib/libmvec.so.1": "d7716349af91fc40ecd47430520846caf30a4e9822ed478f97b8bb88779d58bb",
+    "/usr/lib/libnghttp2.so.14": "0246bf7a831868a1bc596b86a60f4822b26c2bd79a5e80142dd5743277ec9e73",
+    "/usr/lib/libnghttp3.so.9": "61fa60a2d40fb14cfa61847b25ed78e30edb63fb02745017708989273e769838",
+    "/usr/lib/libngtcp2.so.16": "5e7db28802c5a95587e36158ed208c1c43793ab68d3ef53ddd8546455ece0060",
+    "/usr/lib/libngtcp2_crypto_ossl.so.0": "88b90f39c71042e9ce10372acaf69ec4760c73db229b6c62b447503605614327",
+    "/usr/lib/libnuma.so.1": "847c5f5afbe586c2a7592c344080caf3268846af1f3be90175447e12791fad51",
+    "/usr/lib/libpng.so": "c7ba08766ef5799ea23464a0aa377559630f925dffaac8affb83c77620668222",
+    "/usr/lib/libpsl.so.5": "4955ece71148fb830960dc10796e4d0ea1c2d3a145e00ca8465847e8c4e96a38",
+    "/usr/lib/libresolv.so.2": "a7d2030e59dca7bc6246bf43565e84b6630504c2d4df467f0328fad2c9cbe84c",
+    "/usr/lib/libssh2.so.1": "a045b989c7690ddd92932316d6ec4b41ef63eaafa2af2c19a2503a2e358c7edf",
+    "/usr/lib/libssl.so.3": "566862b92dfc386fc1908ddad98ebd0c71b1b28a57188f16e03345edf8ee4fee",
+    "/usr/lib/libunistring.so.5": "7ea320ec0065d0523837919a9e18a7756c4cab38a04aeb8b293d2c26f1f5a186",
+    "/usr/lib/libyaml-cpp.so.0.9": "8afa6c22badcbd8ea969c5fcffc936e5c6dcc93c72151c8bac1d8419ee019988",
+    "/usr/lib/libyaml.so": "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3",
+    "/usr/lib/libz.so": "2a252a45a28d93ca2e6a7d2662f6cef5cfa666c9da2f8cfbc90bc521c45a03c5",
+    "/usr/lib/libzstd.so": "c60355be9fecd6434fdf19b824d4fd6758191e19277fd8618f0e255196384e53",
+    "/usr/lib32/libbrotlicommon.so.1": "a593345797bd25a21f0ffd6b3dea70a8dbd525971386e691bcc4ee07e7a411d7",
+    "/usr/lib32/libbrotlidec.so.1": "8bb4a973e691c3d29f3ccbccdf652a425b39fdbc7ad80e698f7d2e93653998d4",
+    "/usr/lib32/libbrotlienc.so.1": "041133c042d305fef4dfa0836f1d76271ba25b4533738545f517c86cf7aac48c",
+    "/usr/lib32/libcom_err.so.2": "194a9350cb8f8de30c055fc4c1958e0f1aa025c792e6aa39894a2208a6ad33a2",
+    "/usr/lib32/libdrm.so.2": "b5e563962d1b040679abae4773a4f41827cfc405b45e176ac5674752793a8590",
+    "/usr/lib32/libdrm_amdgpu.so.1": "77da0c5dc21f77448e20823abf23832617d3964d1b3137924c7da8bf77facab1",
+    "/usr/lib32/libelf.so.1": "89bc4450945651742676fa27af9be58641e820df430f209fa69ab33d1b0149f1",
+    "/usr/lib32/libgssapi_krb5.so.2": "2fc8a1ab59083ee44e85c2448ffb1461afd605c9cc6e3988f45d5fff135230ca",
+    "/usr/lib32/libicudata.so.78": "14c97d575bcd94662181b23f8f76edf9fa9e295988adebf8aaba4a78707affbe",
+    "/usr/lib32/libidn2.so.0": "0882f65523cedbcff4a5bbdbb200f30d63f69233c28b28a601a1bd986f0e6391",
+    "/usr/lib32/libk5crypto.so.3": "fa66ee1c056300e8045d136ccef2af6c46a353cfa1568ddf32489501cc264b9d",
+    "/usr/lib32/libkeyutils.so.1": "fd355a9a87de0d543210291e645ef5324e791a5de8f1f8237f496168f88f958e",
+    "/usr/lib32/libkrb5.so.3": "536374f2ebdda5bb625716b11545391e938eaa1a388f58fb0f5edded69437dbb",
+    "/usr/lib32/libkrb5support.so.0": "efef2bb678592296ece84dd9d8fe535d37618a4b57f91945eea6c14430fff84b",
+    "/usr/lib32/libnghttp2.so.14": "0830671292fea19461cc837ec8d0184af3371211f8bf8d72f77fb9c94e7a201b",
+    "/usr/lib32/libnghttp3.so.9": "646adccfcbc83c695b6cd30f4aa4ad47fd8025f3084fd0c1a648edfa111a1012",
+    "/usr/lib32/libngtcp2.so.16": "567ec3aab1b722bbe54ae61d57919c6833d86e82b1c3a8a1dd6a1eaab15c4cde",
+    "/usr/lib32/libngtcp2_crypto_ossl.so.0": "37f2e9f28f525d28055fe678ab60d1b35ed253cd564fd5807aaca2d85c963545",
+    "/usr/lib32/libpsl.so.5": "2ac6b1f23e60b81b9da3390cb5543f1dc534ec496b6b361ab59ba1c818002098",
+    "/usr/lib32/libresolv.so.2": "605eac398baad25033bf2751606dac8087c6393a6ac6570f9c95b6d70bcd33f8",
+    "/usr/lib32/libssh2.so.1": "ab163c1cb94ba8247886638995a9a8cf8f68c98dfd80aa1b9f548afc83fb520c",
+    "/usr/lib32/libssl.so.3": "a47fc4870b541121345b19b3a5ea2cf86227d52e8a5a97d8b7a3e1d6899d3800",
+    "/usr/lib32/libunistring.so.5": "bfc9fa9254263970fe18df2f456e4a6043e1842a34fada911a298e451d0b99e0"
+  },
+  "fixed_client_source_sha256": "12c9bd50b996acedf900ef2a35d047d0aa83a618a8a3a362b19d1148c6a2bb26",
+  "test_fixture_only_not_admission": true
+}

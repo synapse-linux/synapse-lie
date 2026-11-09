@@ -1,0 +1,64 @@
+[
+  {
+    "name": "normal",
+    "phase": "compile",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-O2",
+      "tests/test_matrix_runtime.c",
+      "src/matrix_runtime.c",
+      "src/models/qwen_blas.c",
+      "-pthread",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/matrix-runtime-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "normal",
+    "phase": "run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/matrix-runtime-normal"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized",
+    "phase": "compile",
+    "argv": [
+      "/usr/bin/cc",
+      "-std=c17",
+      "-g",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-Iinclude",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "-fno-pie",
+      "-no-pie",
+      "tests/test_matrix_runtime.c",
+      "src/matrix_runtime.c",
+      "src/models/qwen_blas.c",
+      "-pthread",
+      "-o",
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/matrix-runtime-sanitized"
+    ],
+    "actual_exit_code": 0
+  },
+  {
+    "name": "sanitized",
+    "phase": "run",
+    "argv": [
+      "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r899-original-f32-numerical-retry/matrix-runtime-sanitized"
+    ],
+    "actual_exit_code": 1
+  }
+]

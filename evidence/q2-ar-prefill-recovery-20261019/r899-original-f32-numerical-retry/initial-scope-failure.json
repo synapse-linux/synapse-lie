@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "actual_exit_code": 1,
+  "cause": "Local generator replaced the historical installed-client pin path as well as the new output path; set equality correctly refused before freeze/SSH.",
+  "remote_stage": false,
+  "GPU_used": false,
+  "future_grant": false
+}
