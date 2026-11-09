@@ -1,0 +1,26 @@
+{
+  "schema": "lie.active-extract-elf-original-length-binding.v1",
+  "passed": true,
+  "sample_record_sha256": "cda47a576af509b381ee1eedae670f5e3c83170a901e460839066f09d26cdfed",
+  "active_audit_sha256": {
+    "active-periodic-task-audit-20261109T024903919440Z.json": "1989638716cd83fb3c208474917fe7cf9492f5059432f6148f137b6ba4374d89",
+    "active-periodic-task-audit-20261109T032020790025Z.json": "13aaf4011a72c7c98221b4605103eed218e97068e98c44c4857281b4911dfef4"
+  },
+  "native_recovery_audit_sha256": "4a3946ec49c2473daef3d9932c115a833b57503e75bf85fa192d8bf37239d352",
+  "original_native_recovery_sources_and_sent_body_unchanged": true,
+  "direct_length_samples_independently_rechecked": 2,
+  "distinct_completed_response_markers_checked_without_exporting_IDs": true,
+  "snapshot_count": 102,
+  "raw_private_snapshots_not_exported": true,
+  "read_exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "peak_local_cpu_sensor_c": 76.25,
+  "native_task_verdict_inferred": false,
+  "partial_not_full_response_coverage": true,
+  "new_model_or_GPU_work": false,
+  "harness_or_budget_changed": false,
+  "future_grant": false
+}

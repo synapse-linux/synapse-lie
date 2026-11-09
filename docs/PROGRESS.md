@@ -1,3 +1,24 @@
+## 2026-11-09 — Active ELF has two reasoning-only LENGTH responses
+
+At02:52:43and03:14:11UTC,direct saved response metadata reports finish=length,
+16384output/16384reasoning tokens,reasoning open,no closing marker or answer.
+Distinct retired-job counter values distinguish the two samples;raw IDs stay private.
+The02:28to03:23partial interval has102same-plan/keeper/server snapshots,14new
+completions,116281generated/112477reasoning tokens and length-in-reasoning+2;
+these streaming token counters can include the active response.
+failed/cancelled/output-validation/reasoning-only-STOP/forced counters stay0.
+Zero empty-STOP counters therefore do not establish absence of answerless LENGTH.
+
+The03:20native trajectory has12distinct turns/33distinct tool calls,with no
+exact period1..32repeating three cycles and no recorded token-repeat episode.
+The03:21original trial log has two output-length warning prefixes;these are
+literal occurrences,not an event mapping or distinct-failure count. Existing
+native recovery source/body and three Harbor source pins remain unchanged.
+Reads0,local peak76.25C<98C. Evidence:R895/extract-elf-active-length-samples.json,
+extract-elf-active-length-binding.json,two active audits,native recovery audit
+and three thermal records. No private raw snapshots/tokens exported,no harness,
+budget,server or optimization changes. ELF verdict remains pending,15/19complete.
+
 ## 2026-11-09 — Cython PASS in5898s; thinking suite15/19with14PASS
 
 Original build-cython-ext finishes02:28:14UTC,reward1/no exception,in

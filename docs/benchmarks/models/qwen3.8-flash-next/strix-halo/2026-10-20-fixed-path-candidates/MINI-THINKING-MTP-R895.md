@@ -1002,6 +1002,34 @@ GPU/model run or live Mini/server/controller/harness change. Actual target
 loader compilation,full executable link,private dispatch,original-value
 arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
 
+## Active ELF: two direct reasoning-only LENGTH samples
+
+At02:52:43.879307and03:14:11.674829UTC,saved completion metadata reports
+finish=length,16384output/16384reasoning tokens,reasoning_open=true,
+close_seen=false,has_answer=false,pending_close_bytes=0. Two distinct retired-job
+counter values distinguish the samples;raw job/token identifiers stay private.
+The first snapshot's carried completion is excluded. In102bounded snapshots
+from02:28:22to03:23:48,the same plan/keeper/server remain active;deltas after
+the first sample include14completions,116281generated/112477reasoning tokens,
+length_in_reasoning+2,reasoning_only_stops/forced/failed/cancelled/validation0.
+Streaming token counters may include the active response. These are partial
+observations,not full final-response coverage.
+
+The03:20trajectory has12distinct agent turns/33distinct tool calls,no exact
+period1..32with three complete cycles,and no recorded token-repeat episode.
+The original03:21trial log contains two `Output length exceeded:` occurrences.
+Its unchanged recovery handler was already reviewed;prefix occurrences alone
+are not distinct failures or an exact request-to-log mapping. Zero empty-STOP
+counters do not exclude the two directly observed answerless LENGTH responses.
+The native ELF verdict is still pending;no quality or numerical cause is inferred.
+
+Evidence:`extract-elf-active-length-samples.json`,
+`extract-elf-active-length-binding.json`,the02:49/03:20active audits,
+the03:21native-recovery audit and their three read thermal records. All reads0,
+local peak76.25C<98C;reader layers and three original Harbor source hashes match
+their earlier qualified versions. Raw snapshots/private tokens stay unexported.
+No settings,harness,server,budget or optimization work changes during this test.
+
 ## Cython PASS: same verdict,4.42times the OFF wall time
 
 The original task finishes2026-11-09T02:28:14.993128Z with reward1,no exception,

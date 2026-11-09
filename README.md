@@ -10,6 +10,10 @@ Configure-git-webserver passes in984.879680s(16min25s);its OFF reward0also
 preceded pytest because of download HTTP503. All four known OFF-bootstrap
 confounds remain excluded from attributed thinking quality gains. The same
 suite advances to extract-elf;the full19-task comparison remains open.
+The active ELF task has two directly sampled16384-token LENGTH completions,
+entirely reasoning,without an answer or closing marker. Its original log also
+has two output-length warning occurrences. Zero empty-STOP/token-repeat counters
+do not exclude these truncated responses;the task's native verdict is pending.
 At01:08UTC,the active Cython task has a sampled3595-token reasoning-only STOP,
 with no closing marker or answer. This is retained independently of its pending
 native verdict;zero failed jobs do not exclude an answerless completion.
