@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-09,00:51UTC:**thinking ON14/19complete,13PASS,one reward0**,task15active. The first
+Status,2026-11-09,02:29UTC:**thinking ON15/19complete,14PASS,one reward0**,task16extract-elf active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -1001,6 +1001,39 @@ committed as binaries. No recompilation,new numerical kernel,target access,
 GPU/model run or live Mini/server/controller/harness change. Actual target
 loader compilation,full executable link,private dispatch,original-value
 arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
+
+## Cython PASS: same verdict,4.42times the OFF wall time
+
+The original task finishes2026-11-09T02:28:14.993128Z with reward1,no exception,
+native5897.725887s(1h38min18s)and CLI5902.854605443s/exit0. Its native receipt
+SHA256 is`55d32be4324f3fe6d5bc0d6a52d4072b38fc82d70f0fd7ef76e92a3572d8b374`.
+OFF also passes,in1333.225834s:ON takes4.423651times longer. This pair shows
+no new native success from thinking. The same original suite continues with
+task16,extract-elf;15/19complete,14PASS,one reward0. All seven raw fail-to-pass
+and one pass-to-fail observations remain,including four OFF-bootstrap confounds.
+Full19-task collection/retirement/comparison is still open.
+
+The bounded read exits0,local CPU74.625C<98C. Reference source,generic wrapper,
+configuration-only transform and sent-body hashes reconstruct independently;
+the original scored-setup relation still passes. Evidence:
+`completed-task-15-phase-timing-qualified-audit.json`,
+`completed-task-15-source-binding.json`,`completed-task-15-read-thermal/`and
+`native-progress-15.json`. No reread/overwrite of earlier task audits or retry.
+
+The02:15partial read has51agent turns,122tool calls(121distinct),49distinct
+roundtrip fingerprints out of51,and no exact period1..32with three complete
+cycles. One reasoning token-repeat episode and three empty-open completions
+are recorded then. PASS does not erase them or prove their cause;these are
+sampled observations,not full final-response counts. The reader/source layers
+are unchanged from the earlier qualified audit. The original task is not patched.
+
+Actual task counters contain79051reasoning tokens,80621MTPdrafts/57362accepted.
+PP1487949new tokens/756calls/1109.502839557s;decode101181tokens/43839calls/
+2607.899568174s. Cache55hits/58lookups,884736reported reused tokens,
+292captures/297evictions;skipped/compressed0,no failed phase call/cancelled job.
+These variable-work core measurements are not GPU-only,fixed PP2048/TG128,
+exclusive native-wall attribution or physical cache-correctness proof.
+No extra GPU/model work,settings/harness change or F32 optimization resumes.
 
 ## Independent F32 build reviewer: method controls only
 

@@ -1,3 +1,30 @@
+## 2026-11-09 — Cython PASS in5898s; thinking suite15/19with14PASS
+
+Original build-cython-ext finishes02:28:14UTC,reward1/no exception,in
+5897.725887s(1h38min18s);CLI5902.854605443s/0. OFF also passes,in1333.225834s;
+ON native wall is4.423651times longer. Native receipt
+55d32be4324f3fe6d5bc0d6a52d4072b38fc82d70f0fd7ef76e92a3572d8b374.
+Task16,extract-elf,is active on the same keeper/server,without retries/settings
+changes. No native quality gain is attributed to this shared-PASS pair.
+
+Qualified bounded read0,local peak74.625C<98C. Reference/generic/transformed/
+sent-body layers and unchanged scored setup reconstruct independently. Native
+progress15preserves all earlier rows,four OFF-bootstrap confounds and raw
+seven fail-to-pass/one pass-to-fail observations;full comparison remains open.
+At02:15the still-active Cython trajectory has51turns/122calls(121distinct),
+49distinct roundtrips,no exact period1..32with three cycles,one recorded reasoning
+token-repeat episode and three empty-open completions. These partial anomalies
+remain despite PASS;no numerical/MTP/cache primary cause is proved.
+
+Task reasoning79051tokens,MTP80621drafts/57362accepted. Executed PP1487949new
+tokens/756calls/1109.502839557s;decode101181tokens/43839calls/2607.899568174s.
+Cache55/58hits,884736reported reuse,292captures/297evictions,skipped/compressed0;
+no failed phase call/cancellation. These variable-work core counters are not
+GPU-only/fixed PP2048/TG128 or exclusive native-wall attribution/physicalKV proof.
+Evidence:R895/completed-task-15-phase-timing-qualified-audit.json,source binding,
+read thermal result,native-progress-15.json and active02:15audit. No F32 work,
+new GPU/model request,original harness modification or resumed optimization.
+
 ## 2026-11-09 — Independent matched F32 build reviewer prepared
 
 qwen_f32_stack_build_review.py independently rereads original/new archive member

@@ -1,11 +1,15 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At2026-11-09T00:51UTC,fourteen of19original tasks are complete:thirteen PASS and one reward0.
+At2026-11-09T02:29UTC,fifteen of19original tasks are complete:fourteen PASS and one reward0.
+Build-cython-ext passes in5897.725887s(1h38min18s),versus1333.225834s OFF:
+both pass,but ON takes4.42365times the native wall time. Its sampled three
+empty-open completions and one reasoning token-repeat episode remain observed;
+those partial counts are not final full-response coverage.
 Configure-git-webserver passes in984.879680s(16min25s);its OFF reward0also
 preceded pytest because of download HTTP503. All four known OFF-bootstrap
 confounds remain excluded from attributed thinking quality gains. The same
-suite advances to build-cython-ext;the full19-task comparison remains open.
+suite advances to extract-elf;the full19-task comparison remains open.
 At01:08UTC,the active Cython task has a sampled3595-token reasoning-only STOP,
 with no closing marker or answer. This is retained independently of its pending
 native verdict;zero failed jobs do not exclude an answerless completion.
