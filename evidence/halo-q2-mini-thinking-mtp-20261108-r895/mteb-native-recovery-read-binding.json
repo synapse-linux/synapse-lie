@@ -1,0 +1,52 @@
+{
+  "schema": "lie.original-mini-mteb-native-recovery-binding.v1",
+  "actual_read_exit_code": 0,
+  "read_only": true,
+  "observation_sha256": "9ff04f9860334c7df00568f21b8ba254938a4126922944190dd646635fe557fd",
+  "previous_qualified_read_sha256": "4a0a2e68d38c128579d1a9a8d0951aee8bbb53b0a068b26f7dda14fece5c21ff",
+  "reference_source_sha256": "8b4a47af164081ad318887fe2c339f92d2bf9b61786cdc695e11ac2b65adb6d4",
+  "transformed_source_sha256": "58e21bb7ad3d969e12028d0fee916a6be0073fbb4e6db48eb0cb41486e9c3e05",
+  "reader_sha256": "932834783aacb72e8ba451da7b0ab5bbce8fd16bf91845164ee06952bf79adc9",
+  "sent_body_sha256": "2c6d13f975180bdd56cb83856f3c9c6a64610a331f687377ccdbc900c27daef2",
+  "original_Harbor_source_sha256": {
+    "agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+    "llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8"
+  },
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "original_task": "mteb-retrieve",
+  "original_task_index": 18,
+  "session_state": "RUNNER-19",
+  "native_log": {
+    "sha256": "010a0029f82d7d4e2e0ed8f906078395a4858555b2d1d143ed0d601ac3dcf06e",
+    "bytes": 7050,
+    "mtime_ns": 1794200695308800719,
+    "public_source_category_counts": [
+      {
+        "source": "agents/terminus_2/terminus_2.py",
+        "line": 1953,
+        "level": "debug",
+        "public_prefix": "Trajectory dumped to",
+        "count": 30
+      }
+    ],
+    "counts_are_literal_occurrences_not_distinct_failures": true
+  },
+  "saved_trajectory": {
+    "sha256": "b7957782d812adcfe97fdf77a3f58fe3741dcaaf5913eb293dc71db408bf93f4",
+    "agent_steps": 30,
+    "last_agent_timestamp": "2026-11-09T05:04:55.306711+00:00"
+  },
+  "thermal_result_sha256": "73fb5334a838996d871c8a04a5471f295cc592349aa31354032e7fb238e55068",
+  "peak_local_cpu_c": 50.75,
+  "category_counts_are_literal_occurrences_not_distinct_failures": true,
+  "all_log_warnings_or_tool_tracebacks_classified": false,
+  "complete_responses_assessed": false,
+  "primary_cause_or_loop_exclusion_established": false,
+  "native_task_verdict_inferred": false,
+  "raw_private_text_exported": false,
+  "new_model_request": false,
+  "new_GPU_work": false,
+  "harness_modified": false,
+  "future_grant": false
+}

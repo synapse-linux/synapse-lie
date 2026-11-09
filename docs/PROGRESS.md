@@ -37,6 +37,13 @@ not assess LENGTH responses. Native verdict remains pending. Same source pins/
 plan/keeper/server/runner,read0/local CPU82.375C<98C. Evidence:R895/active-mteb-
 second-read-binding.json and its exact audit/thermal inputs. No live input changes.
 
+At05:05:59UTC,the original native recovery reader finds30saved MTEB turns and
+a7050-byte log with30matched trajectory-save prefixes only,no matched length/
+parser recovery prefix. This neither classifies all warnings/tool tracebacks
+nor proves a primary cause or task verdict. Three Harbor source hashes and
+reader/source-body pins stay unchanged,read0/local CPU50.75C. Evidence:R895/
+mteb-native-recovery-read-binding.json and its exact native audit/thermal inputs.
+
 ## 2026-11-09 — OpenSSL PASS; thinking suite17/19with16PASS
 
 Original openssl-selfsigned-cert finishes04:00:22UTC,reward1/no exception,

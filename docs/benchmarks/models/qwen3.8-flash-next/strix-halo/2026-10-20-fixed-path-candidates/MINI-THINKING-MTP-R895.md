@@ -64,6 +64,17 @@ plan/keeper/server/original runner match,read0,local CPU82.375C<98C. Evidence:
 `active-mteb-second-read-binding.json`and`active-mteb-second-read-thermal/`.
 Native verdict and complete-suite review/closure/comparison remain pending.
 
+The05:05:59UTC native recovery read finds30saved agent turns,last timestamp
+05:04:55,and a7050-byte original trial log. Its matched public-prefix categories
+contain30"Trajectory dumped to"occurrences only;no matched length/parser
+recovery prefix is reported in this sample. This does not classify all log
+warnings,the previously positive tool-output traceback markers,complete
+responses or the primary delay cause. Reader/reference/transformed/sent-body
+pins and all three Harbor source hashes remain unchanged,read0,local CPU50.75C.
+Evidence:`native-recovery-audit-20261109T050559077856Z.json`,
+`mteb-native-recovery-read-binding.json`and`mteb-native-recovery-read-thermal/`.
+No native task verdict,semantic-loop exclusion or live-input change is inferred.
+
 ## STOP source review and existing scoped-observer contract
 
 Ten exact retained R886 source files independently rehash to its strong
