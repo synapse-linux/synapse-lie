@@ -1,16 +1,19 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at15:51:39UTC:nine native PASS/reward1,no exceptions;
-mailman active. Latest headless-terminal passes in9377.684135native seconds,
-descriptive core PP1258.808641/TG37.279677,MTP117013drafted/81376accepted,
-118504reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
+Current partial result at18:22:43UTC:ten native PASS/reward1,no exceptions;
+sqlite-with-gcov active. Latest mailman passes in9119.869210native seconds,
+descriptive core PP1252.685310/TG35.635329,MTP175179drafted/115348accepted,
+209797reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
 rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
 retain three reasoning-repeat episodes/one answer-repeat episode/four
 LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..09.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..10.json.
+Mailman takes2h32min versus the preceding R895thinkingON1h23min13s;
+its larger generated reasoning workload is not a fixed performance comparison.
+The native PASS does not close the pending19-task quality/retirement scope.
 Headless now takes2h36min18s versus the previous R895thinkingON1h00min20s;
 different generated agent work/single attempts do not isolate engine speed
 or a precision cause. Its PASS does not erase retained repetitions or empty

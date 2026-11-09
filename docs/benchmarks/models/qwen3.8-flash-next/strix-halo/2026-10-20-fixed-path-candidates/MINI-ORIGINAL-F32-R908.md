@@ -8,8 +8,8 @@ Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
 
 ## Current result
 
-At2026-11-09T15:51:39UTC, **9/19tasks are complete and PASS**, with no native
-exception. `mailman` is active. Keeper2764398/start161796795 and its
+At2026-11-09T18:22:43UTC, **10/19tasks are complete and PASS**, with no native
+exception. `sqlite-with-gcov` is active. Keeper2764398/start161796795 and its
 server remain live under frozen plan
 `06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
 Whole-suite task quality, independent terminal review, collection and external
@@ -26,6 +26,7 @@ retirement remain pending. A partial PASS is not whole-build qualification.
 | cobol-modernization | PASS, reward1, no exception | 4864.720151 | 1280.984141 | 40.340274 |
 | regex-log | PASS, reward1, no exception | 1374.592457 | 1286.232041 | 39.767477 |
 | headless-terminal | PASS, reward1, no exception | 9377.684135 | 1258.808641 | 37.279677 |
+| mailman | PASS, reward1, no exception | 9119.869210 | 1252.685310 | 35.635329 |
 
 The first task takes32min34s of original task wall. The prior thinkingON R895 task passed
 in71min17s. These are different generated agent workloads, one attempt per
@@ -48,13 +49,17 @@ reasoning tokens. The previous R895thinkingON task passed in1h00min20s.
 Different generated agent work and one attempt per build prevent an isolated
 engine-speed or precision-cause claim. This task PASS does not erase its
 recorded reasoning/answer repetitions or the whole-run empty completions.
+Mailman passes in2h32min,with175179MTPdrafts/115348accepted and209797reasoning
+tokens. The previous R895thinkingON task passed in1h23min13s,with137166
+reasoning tokens. Different generated work/single attempts do not isolate
+engine speed or establish a numerical cause for the wall-time difference.
 
 ## Positive anomalies remain visible
 
-At15:51:39UTC,the latest whole-run snapshot records three reasoning-repeat
+At18:22:43UTC,the latest whole-run snapshot records three reasoning-repeat
 episodes,one answer-repeat episode,four LENGTH-in-reasoning increments,four
-empty-open increments and zero executor failures. Mailman is already active;
-these global counters are not attributed solely to headless. Earlier timed
+empty-open increments and zero executor failures. Sqlite-with-gcov is already active;
+these global counters are not attributed solely to the preceding task. Earlier timed
 observations below remain historical and unchanged.
 
 At13:14:07UTC,the saved partial whole-run snapshot records two accepted-token repetition
@@ -139,6 +144,8 @@ numerical cause. Different generated work prevents an isolated speed comparison.
 Same-task/keeper/server/source checks pass;local CPU peaks49.625C<98C.
 Evidence:`active-mailman-native-read-binding.json`and its referenced source-bound
 observation/thermal result. No model/task command or active-run mutation.
+The later native mailman PASS is retained in the table;the timed passive read
+remains a partial observation and is not substituted for its verifier.
 
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
@@ -157,7 +164,7 @@ or generated token IDs, or logical job IDs. Neither an old18/19score nor a
 passing reader control is substituted for this build's pending full result.
 
 Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
-contains `native-progress-01.json` through `native-progress-09.json`,
+contains `native-progress-01.json` through `native-progress-10.json`,
 `quality-report-controls.json`, the exact
 frozen plan and automatic live observations. Scope: CPU100C, owner-waived
 FD/ports, automatic owned process/group/container closure, release and external
