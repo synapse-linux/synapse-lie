@@ -1,3 +1,18 @@
+## 2026-11-09 — Two Spark lossy-weight prohibitions confirmed in committed source
+
+Read-only inspection of commit5c58c51b confirms both Q8-to-FP8 budget0/nonzero
+refusal and HC F16-to-Q8 phase-mask0/configuration refusal. The model-weight
+owner also rejects either conversion if a caller bypasses policy resolution.
+Three committed source hashes and all five source checks pass;the previous
+Q8-to-FP8-only crosscheck remains unchanged. This is not a current CUDA binary
+qualification,an inventory of all quality removals or a native failure cause.
+
+Evidence:R895/spark-two-lossy-weight-gates.json. The actual HIP R886 F32-to-F16
+stack preparation is a separate precision boundary;its original-F32 target
+build/numerical/model/quality/performance control remains open. Mini thinking
+ON continues unchanged,14/19complete with13PASS and task15active. No model
+payload,GPU request,other worktree edit,harness change or runtime fix added.
+
 ## 2026-11-09 — STOP source flow and terminal observer contract checked
 
 Ten retained source files rehash to actual R886 strong25907168. Anchor STOP

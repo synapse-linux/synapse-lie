@@ -1,0 +1,56 @@
+{
+  "schema": "lie.spark-lossy-weight-gates-source-audit.v1",
+  "at": "2026-11-09T01:31:42.797072+00:00",
+  "passed": true,
+  "scope": "Read-only committed source inspection; not a current CUDA runtime or quality experiment",
+  "commit": "5c58c51bdfa1dfe9e200172626551db6f2f3503b",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "show",
+        "5c58c51bdfa1dfe9e200172626551db6f2f3503b:CMakeLists.txt"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "428f067d832c39e56affc6f1ef92935a423c0e23329d9b9239615177402fe7e5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "5c58c51bdfa1dfe9e200172626551db6f2f3503b:src/qwen4exp_execution_policy.c"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "185184156b9ef81c6bd5cb049b541a7a08391133b9a2e4107421c46181720bb2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "show",
+        "5c58c51bdfa1dfe9e200172626551db6f2f3503b:src/cuda_qwen4exp_weights.c"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c7d1b23c3e2dd5901d1ebcaf50bb36a4ee53a57fac6c2fca83761ed2e9c09a6d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_checks": {
+    "HC_F16_to_Q8_CMake_default_zero": true,
+    "HC_F16_to_Q8_nonzero_CMake_refused": true,
+    "Q8_to_FP8_policy_budget_zero": true,
+    "Q8_to_FP8_nonzero_policy_refused": true,
+    "both_refused_in_model_weight_owner": true
+  },
+  "previous_read_only_audit_sha256": "0a18ce3858e3cb582b7bcbb7d803840dfc62de55af4134eab84e97aa33d2322e",
+  "new_fact": "The same commit also refuses HC F16-to-Q8, in addition to Q8-to-FP8. The weight owner rejects both even if a caller bypasses policy resolution.",
+  "all_Spark_quality_changes_inventoried": false,
+  "current_Spark_binary_requalified": false,
+  "HIP_F32_to_F16_is_a_separate_preparation": true,
+  "native_failure_cause_established": false,
+  "live_Mini_changed": false,
+  "GPU_work_or_model_payload_read": false,
+  "other_worktree_modified": false,
+  "future_grant": false
+}

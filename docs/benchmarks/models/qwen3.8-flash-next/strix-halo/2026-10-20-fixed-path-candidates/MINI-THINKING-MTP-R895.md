@@ -1171,10 +1171,16 @@ budget/harness/server/controller change or new GPU scope.
 ## Separate precision boundary after the owner's Spark update
 
 The owner's report that quality-penalizing Spark optimizations were removed
-has one concrete source confirmation:commit`5c58c51bdfa1dfe9e200172626551db6f2f3503b`
-sets the CUDA Q8-to-FP8 budget to0 and rejects a nonzero override. Its current
-Spark policy file matches that committed file byte-for-byte. This check does
-not inventory every other quality removal or prove a native task failure cause.
+has concrete source confirmation in commit
+`5c58c51bdfa1dfe9e200172626551db6f2f3503b`:the CUDA Q8-to-FP8 budget is0 and
+nonzero overrides are rejected. The earlier read-only check found the Spark
+policy file byte-identical to that committed file. A further committed-source
+inspection on2026-11-09confirms a second prohibition:HC F16-to-Q8 also requires
+phase mask0 at configuration. The model-weight owner rejects either conversion,
+including a manually constructed configuration bypassing policy resolution.
+Evidence:`spark-two-lossy-weight-gates.json`,three exact committed source hashes
+and five passing source checks. This does not inventory every other quality
+removal,requalify the current CUDA binary or prove a native task failure cause.
 
 The hash-bound R886 HIP source used by both Mini settings still contains a
 different precision change:`Uploader::Stack` prepares router/shared-gate and
