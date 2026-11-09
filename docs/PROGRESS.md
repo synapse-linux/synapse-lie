@@ -1,3 +1,23 @@
+## 2026-11-09 — R901 matched PP2048/TG128 cost comparison prepared
+
+No build/kernel change. Both R897captured clients share the retained frontends,
+all39numerical images and exact options/macros;only the matched host loader's
+F32stack preparation differs. Twelve fresh processes are declared:one control
+and candidate process warmup,then ABBA,separately AR/MTP. Native core corpus-
+walk point durations,physical2048/chunk2048/TG128/C1/cache0/Yarn2/262273capacity
+stay fixed. No profiler,added hot memory observer,benchmark/harness patch,quality
+veto or default promotion. All slow samples remain;four warmup exclusions are
+predeclared. Existing exact rate arithmetic is reused;its legacy ARdecode key
+is relabelled TGonly in the public MTP presentation.
+
+Twelve scope mutations and12bad synthetic metadata frames refuse on CPU,exit0,
+peak81C<98C. Synthetic fixtures are explicitly not original-model or performance
+evidence. Actual numerical/model consumer/HSA/retirement gates from R899/R900
+remain preserved. New freeze/admission/model/performance is still separate.
+Evidence:E/r901-original-f32-cost2k/{prepare.py,scope-method-checks.json}and
+source qwen_f32_cost_review.py. Standing waived FD/ports,fresh live R900release,
+KFD/model/SDK/resource/thermal gates remain mandatory;no future grant.
+
 ## 2026-11-09 — R900 actual original-F32 model AR/MTP diagnostics pass
 
 The saved R897private captured client,without build/kernel/default changes,
