@@ -1,0 +1,53 @@
+{
+  "schema": "lie.original-mini-active-task-partial-observation.v1",
+  "task": "build-cython-ext",
+  "original_task_number": 15,
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "start": "2026-11-09T00:51:58.395751+00:00",
+  "end": "2026-11-09T01:08:45.911733+00:00",
+  "source_sha256": {
+    "automatic-observe-1141.json": "2a635b4f7a62a22f196ca3521e9cbb348c2651db4cc1e5762dd39f064b387151",
+    "automatic-observe-1172.json": "1679adca910e0ee296af5f44625a56e17c16f7c9c245edee12cea5248469c8b3"
+  },
+  "same_actual_keeper_server_and_plan_checked": true,
+  "scheduler_delta": {
+    "generated_tokens": 28663,
+    "reasoning_tokens": 24769,
+    "completed": 9,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "length_in_reasoning": 0,
+    "reasoning_only_stops": 1
+  },
+  "current_scheduler": {
+    "active": 1,
+    "queued": 0,
+    "output_blocked": 0
+  },
+  "sampled_distinct_retirements": 9,
+  "answerless_completion_witnesses": [
+    {
+      "observed_at": "2026-11-09T01:08:13.638655+00:00",
+      "retired_total": 349,
+      "source": "automatic-observe-1171.json",
+      "source_sha256": "f956bddec4d801bb8c07bad165bffafa0fb62b0318657d7fb20c7908369d107d",
+      "completion": {
+        "finish": "stop",
+        "output_tokens": 3595,
+        "reasoning_tokens": 3595,
+        "reasoning_open": true,
+        "close_seen": false,
+        "has_answer": false,
+        "stop_string": false
+      }
+    }
+  ],
+  "raw_private_text_or_tokens_exported": false,
+  "all_request_responses_observed": false,
+  "native_task_verdict_inferred": false,
+  "primary_model_or_kernel_cause_proven": false,
+  "new_model_request": false,
+  "original_suite_or_server_changed": false,
+  "future_grant": false
+}

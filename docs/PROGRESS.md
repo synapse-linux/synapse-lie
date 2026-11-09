@@ -1,3 +1,19 @@
+## 2026-11-09 — Active Cython task has a3595-token answerless STOP
+
+Saved00:51:58to01:08:45observations of the same RUNNER-15add nine completed
+requests,28663generated/24769reasoning tokens and one reasoning-only STOP.
+At01:08:13,direct sampled metadata shows finish=stop,3595output/3595reasoning,
+reasoning_open=true,close_seen=false,has_answer=false,stop_string=false.
+Failed/cancelled/output-validation/length-in-reasoning deltas are zero. The
+original task remains active;no native failure or primary cause is inferred.
+
+All32bounded saved snapshots bind the same plan and exact live keeper/server
+identities. Export contains only scalar metadata/counts/source hashes,no raw
+private text or token IDs. Nine distinct retirements are sampled,not full
+response coverage. Evidence:R895/cython-partial-0108.json. No new model request,
+server/harness/policy change,retry or GPU qualification;14/19complete,13PASS.
+This natural STOP remains separate from earlier LENGTH/budget0observations.
+
 ## 2026-11-09 — Git webserver PASS; suite14/19with13PASS
 
 Original configure-git-webserver finishes00:49:51UTC,reward1/no exception,

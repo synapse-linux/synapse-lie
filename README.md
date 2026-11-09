@@ -6,6 +6,9 @@ Configure-git-webserver passes in984.879680s(16min25s);its OFF reward0also
 preceded pytest because of download HTTP503. All four known OFF-bootstrap
 confounds remain excluded from attributed thinking quality gains. The same
 suite advances to build-cython-ext;the full19-task comparison remains open.
+At01:08UTC,the active Cython task has a sampled3595-token reasoning-only STOP,
+with no closing marker or answer. This is retained independently of its pending
+native verdict;zero failed jobs do not exclude an answerless completion.
 Llm-inference-batching-scheduler passes in9200.345270s(2h33min20s),with
 226820reasoning tokens. Its OFF reward0preceded pytest because of verifier
 download HTTP503;this third infrastructure-confounded pair is not credited

@@ -11,6 +11,26 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
+## Active Cython01:08UTC: a natural answerless STOP
+
+The saved00:51:58to01:08:45interval of the same original build-cython-ext task
+adds nine completed requests,28663generated/24769reasoning tokens and one
+reasoning-only STOP. A direct01:08:13sample confirms finish=stop,3595output/
+3595reasoning tokens,reasoning_open=true,close_seen=false,has_answer=false
+and stop_string=false. This is not the earlier16384-token LENGTH case.
+Failed/cancelled/output-validation/length-in-reasoning deltas are zero;those
+zeros do not establish useful/nonempty answers. Native task verdict is pending.
+
+All32bounded saved snapshots bind the exact plan and same live keeper/server
+identities. Nine distinct retirement states are sampled;complete responses,
+full response coverage,semantic-loop exclusion and a primary numerical,
+template,precision or parser-retry cause are not established. Only scalar
+metadata/counts/source hashes are exported;private token IDs/raw text remain
+unexported. Evidence:`cython-partial-0108.json`,with endpoint/witness hashes.
+No new model request,harness/server/controller/policy change or retry. The same
+original suite remains14/19complete,13PASS;the final comparison and separate
+original-F32 target qualification remain open.
+
 ## Fourteenth native result: git webserver PASS; all four OFF confounds bound
 
 The original configure-git-webserver task finishes00:49:51UTC,reward1/no
