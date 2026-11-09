@@ -1,16 +1,21 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at13:14:07UTC:eight native PASS/reward1,no exceptions;
-headless-terminal active. Latest regex-log passes in1374.592457native seconds,
-descriptive core PP1286.232041/TG39.767477,MTP35457drafted/25926accepted,
-37597reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
+Current partial result at15:51:39UTC:nine native PASS/reward1,no exceptions;
+mailman active. Latest headless-terminal passes in9377.684135native seconds,
+descriptive core PP1258.808641/TG37.279677,MTP117013drafted/81376accepted,
+118504reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
 rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
-retain two reasoning-repeat episodes/three LENGTH-in-reasoning/two empty-open
-increments,zero executor failures/answer-repeat episodes. Full
+retain three reasoning-repeat episodes/one answer-repeat episode/four
+LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..08.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..09.json.
+Headless now takes2h36min18s versus the previous R895thinkingON1h00min20s;
+different generated agent work/single attempts do not isolate engine speed
+or a precision cause. Its PASS does not erase retained repetitions or empty
+completions. The latest whole-run counter snapshot includes the already active
+mailman and is not attributed solely to the preceding task.
 At13:46:52UTC,headless remains active with8/19PASS,147completed requests,
 zero executor failures;whole-run reasoning-repeat episodes rise2to3 and
 LENGTH-in-reasoning3to4,empty-open remains2. A13:48:11UTCqualified passive
