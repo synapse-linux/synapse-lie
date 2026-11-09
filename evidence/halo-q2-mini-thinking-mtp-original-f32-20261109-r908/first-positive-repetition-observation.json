@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-11-09T09:42:50.559731+00:00",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observation_sha256": "1483baa7c64ac4712f66bcffc53ef84e6750a0a912c4e46339489d1a3e582c9f",
+  "completed_original_tasks": 0,
+  "active_commands": [
+    "runner-01"
+  ],
+  "token_loop_counters": {
+    "episodes": 1,
+    "reasoning_episodes": 1,
+    "answer_episodes": 0,
+    "stopped_jobs": 0
+  },
+  "scheduler_counters": {
+    "completed": 6,
+    "failed": 0,
+    "cancelled": 0,
+    "reasoning_tokens": 18029,
+    "reasoning_only_stops": 0,
+    "length_in_reasoning": 0,
+    "length_in_answer": 0
+  },
+  "completion_counters": {
+    "empty_open": 0,
+    "empty_closed": 0,
+    "empty_no_reasoning": 0
+  },
+  "native_task_verdict_pending": true,
+  "semantic_loop_or_numerical_cause_proven": false,
+  "active_run_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

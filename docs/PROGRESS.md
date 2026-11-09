@@ -19,6 +19,14 @@ owner-waived FD/ports;keeper owns review,strong process/group/container closure,
 release and external check. One local observer2943439/start44054756 monitors
 read-only and collects only after actual retirement;no task restart path.
 Task quality remains pending;R895's earlier18/19does not qualify this server.
+The first-task partial09:41UTCtelemetry records one accepted-token repetition
+episode despite zero executor failures;no semantic-loop/numerical cause or
+task verdict is inferred. The original run stays unchanged. A CPU-only final
+quality reader now replays all19actual R895native tasks and exactly matches
+their complete diagnostic totals;it preserves18PASS/oneFAIL/zero exceptions,
+refuses six invalid counters and the incomplete current scope,using unchanged
+trajectory/period methods. It will compare current19-task native outcomes only
+after actual collection;no private payload,token IDs or logical job IDs export.
 See ORIGINAL-F32-FINAL-R907.md. No further optimization or future grant.
 
 ## 2026-11-09 — R905 masked F32 tile build and exact-function ISA pass

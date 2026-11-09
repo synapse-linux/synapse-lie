@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "source_sha256": "704d988af460753bece0a28a092d3c99e4804d73657bc2c4e6b3afd18ec5dc3b",
+  "actual_reference_tasks": 19,
+  "actual_reference_reward_one": 18,
+  "actual_reference_exceptions": 0,
+  "actual_reference_anomaly_totals_match": true,
+  "method_source_sha256": {
+    "mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6"
+  },
+  "reference_receipts": {
+    "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "strong_sha256": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa",
+    "release_sha256": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+    "server_sha256": "b1bf65620194edb9a984c5e70aab42eb944a8ad7ddd7a77f18d34484cdf26b04"
+  },
+  "native_counter_refusals": [
+    "scheduler/failed/-1",
+    "scheduler/failed/True",
+    "completions/empty_open/-1",
+    "completions/empty_open/True",
+    "token_loops/episodes/-1",
+    "token_loops/episodes/True"
+  ],
+  "current_incomplete_scope_refused": true,
+  "no_private_payload_keys_exported": true,
+  "current_Mini_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}
