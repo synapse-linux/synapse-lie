@@ -43,13 +43,17 @@ it does not establish a general or statistical quality improvement.
 
 ## Positive anomalies remain visible
 
-The partial live whole-run counters record two accepted-token repetition
-episodes in reasoning, zero in the answer, one LENGTH finish during reasoning,
+At12:11:02UTC,the partial live whole-run counters record two accepted-token repetition
+episodes in reasoning, zero in the answer, two LENGTH finishes during reasoning,
 zero empty-open completions and zero executor failed requests. These counts
 include the admitted run's observations; they are distinct from the native
 task verdict. They do not prove a semantic loop or a numerical cause. PASS
 does not erase them. No additional attempt, task patch or active-run change
 is made in response.
+The second LENGTH appears during active cobol-modernization; its native
+verdict remains pending. The server is ready with98completed requests and
+zero executor failures. Metadata-only observation:
+`active-cobol-length-observation.json`; no private response/token/job IDs export.
 
 The CPU-only final comparison reader replays all19actual R895reference tasks
 and exactly reconciles their native verdicts and diagnostic totals. It refuses

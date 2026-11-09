@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-11-09T12:12:04.365467+00:00",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observation_sha256": "954308b14fc71a397f5a87a03c9e1aefd5dbd2059be47b99fc3e590482ff773a",
+  "completed_original_tasks": 6,
+  "current_task": "cobol-modernization",
+  "active_commands": [
+    "runner-07"
+  ],
+  "ready": true,
+  "counters": {
+    "completed_requests": 99,
+    "failed_requests": 0,
+    "reasoning_repeat_episodes": 2,
+    "answer_repeat_episodes": 0,
+    "empty_open": 0,
+    "length_in_reasoning": 3
+  },
+  "new_native_verdict": false,
+  "semantic_loop_or_numerical_cause_proven": false,
+  "current_run_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}
