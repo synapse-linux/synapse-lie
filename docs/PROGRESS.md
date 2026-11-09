@@ -16,6 +16,12 @@ Saved12:12:04UTCpartial telemetry retains6/19PASS,cobol active,server ready,
 Both reasoning-repeat episodes remain recorded,no answer-repeat/empty-open
 increment. This is not a task verdict or a semantic-loop/numerical-cause proof;
 the original run stays unchanged. Metadata active-cobol-length-observation.json.
+Saved12:23:38UTCpartial telemetry retains6/19PASS,cobol active,server ready,
+103completed requests/zero executor failures. Empty-open rises0to1;reasoning
+repeat episodes2/LENGTH-in-reasoning3remain. Latest completion is STOP/closed
+reasoning/nonempty answer,not assumed to identify the earlier empty event.
+Native verdict and numerical/protocol cause remain unproven. Original run
+unchanged;metadata active-cobol-empty-open-observation.json.
 
 R906's two original-F32 GPU commands exit0. Its original reader failure1 is
 retained: declared8448LDS differs from actual8704-byte dispatch allocation.

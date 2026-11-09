@@ -43,17 +43,21 @@ it does not establish a general or statistical quality improvement.
 
 ## Positive anomalies remain visible
 
-At12:12:04UTC,the saved partial whole-run snapshot records two accepted-token repetition
+At12:23:38UTC,the saved partial whole-run snapshot records two accepted-token repetition
 episodes in reasoning, zero in the answer, three LENGTH-in-reasoning counter increments,
-zero empty-open completions and zero executor failed requests. These counts
+one empty-open counter increment and zero executor failed requests. These counts
 include the admitted run's observations; they are distinct from the native
 task verdict. They do not prove a semantic loop or a numerical cause. PASS
 does not erase them. No additional attempt, task patch or active-run change
 is made in response.
 The LENGTH-in-reasoning counter rises from1to3during active cobol-modernization;
-its native verdict remains pending. The server is ready with99completed requests and
-zero executor failures. Metadata-only observation:
-`active-cobol-length-observation.json`; no private response/token/job IDs export.
+the later empty-open count rises0to1. Its native verdict remains pending.
+The server is ready with103completed requests and zero executor failures.
+The latest observed completion has STOP,a closed reasoning section and a
+nonempty answer;it is not assumed to identify the earlier empty-open event.
+Metadata-only observations:`active-cobol-length-observation.json` and
+`active-cobol-empty-open-observation.json`. No private response/token/job IDs
+export or numerical/protocol-cause claim.
 
 The CPU-only final comparison reader replays all19actual R895reference tasks
 and exactly reconciles their native verdicts and diagnostic totals. It refuses
