@@ -5,8 +5,8 @@ R908 now runs the original19-task Mini with the saved R897 original-F32 server,
 thinkingON/embeddedMTP,C1/one attempt and unchanged Mini/Harbor. Task quality is
 pending; the older R89518/19result does not qualify this different build.
 [Current native results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md):
-4/19PASS,no native exceptions;latest nginx-request-logging passes in484.141s
-after the prior thinkingON attempt failed. Git-leak-recovery is active.
+5/19PASS,no native exceptions;latest git-leak-recovery passes in294.289s,
+fix-git active. Nginx also passes after the prior thinkingON attempt failed.
 Exact native times and descriptive phase rates stay in the linked table;
 one observed verdict change does not prove a general quality improvement.
 Two reasoning-repeat episodes and one LENGTH-in-reasoning remain recorded;

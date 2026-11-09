@@ -1,16 +1,16 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at11:19:50UTC:four native PASS/reward1,no exceptions;
-git-leak-recovery active. Latest nginx-request-logging passes in484.140961
-native seconds,descriptive core PP1216.871705/TG40.921691,MTP8730drafted/
-6592accepted,7313reasoning tokens. Its prior R895thinkingON attempt failed
+Current partial result at11:25:08UTC:five native PASS/reward1,no exceptions;
+fix-git active. Latest git-leak-recovery passes in294.288969native seconds,
+descriptive core PP1220.469630/TG38.360208,MTP3852drafted/2811accepted,
+3384reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
 rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
 retain two reasoning-repeat episodes/one LENGTH
 in reasoning,zero executor failures/empty-open/answer-repeat episodes. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..04.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..05.json.
 
 R906's two original-F32 GPU commands exit0. Its original reader failure1 is
 retained: declared8448LDS differs from actual8704-byte dispatch allocation.
