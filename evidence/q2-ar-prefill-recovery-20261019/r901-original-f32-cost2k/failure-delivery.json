@@ -1,0 +1,17 @@
+{
+  "passed": false,
+  "model_failure": false,
+  "first_predeclared_warmup_model_exit_code": 0,
+  "first_predeclared_warmup_elapsed_seconds": 16.943435468012467,
+  "failure": "Qualification reader compared JSON serialization SHA256 with the native uint32 little-endian token SHA256; exact physical input array matches.",
+  "measured_processes_completed": 0,
+  "throughput_comparison_available": false,
+  "all_42_collected_hashes_verified": true,
+  "external_retirement_passed": true,
+  "strong_sha256": "8d0f6c40c385523dbe81f44b822f8ed69d15bbb2263b5177e9dc2a89dba4812e",
+  "release_sha256": "99f66af00230bbf779df17b71f24b4e0d68578666c403648840b211ce3c93b8a",
+  "native_failure_stderr_sha256": "f6b7ec5d2698721a7c431e08747fce68afd160cc100baa7776bfaae502b2e722",
+  "source_benchmark_changed": false,
+  "model_or_kernel_changed": false,
+  "future_grant": false
+}

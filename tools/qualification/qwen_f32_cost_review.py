@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import struct
 import sys
 
 read=lambda p:json.loads(p.read_bytes())
@@ -16,6 +17,12 @@ def module(name,path):
     value=importlib.util.module_from_spec(spec);spec.loader.exec_module(value);return value
 
 
+def token_digest(tokens):
+    """Match core-bench.c ids_hash: ordered uint32 little-endian words."""
+    assert type(tokens)is list and all(type(x)is int and 0<=x<248320 for x in tokens)
+    return hashlib.sha256(b''.join(struct.pack('<I',x)for x in tokens)).hexdigest()
+
+
 def frame(events,expected,tokens,mtp,guard):
     counts=collections.Counter(x['event']for x in events)
     assert dict(counts)=={n:1 for n in ('identity','core_ready','input','job','sample','walk_point','kernel_dispatch','complete')}
@@ -23,7 +30,7 @@ def frame(events,expected,tokens,mtp,guard):
     assert events[0]==expected and events[-1]==dict(event='complete',exit_code=0)
     inp=one('input');job=one('job');point=one('walk_point');sample=one('sample')
     assert inp['prompt_tokens']==2048 and inp['physical_ids']==tokens[:2048]
-    assert inp['physical_ids_sha256']==hashlib.sha256(json.dumps(tokens[:2048],separators=(',',':')).encode()).hexdigest()
+    assert inp['physical_ids_sha256']==token_digest(tokens[:2048])
     for key,value in {'prompt_tokens':2048,'prefill_tokens':2048,'output_tokens':128,'prefill_chunk':2048,'prefill_capacity':2048,'prefill_calls':1,'user':0,'rep':0,'warmup':0}.items():
         assert type(job[key])is int and job[key]==value,key
     assert job['finish']=='length' and job['prefill_scope']=='prepared_phase_elapsed'

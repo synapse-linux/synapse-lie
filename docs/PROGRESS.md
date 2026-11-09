@@ -1,3 +1,23 @@
+## 2026-11-09 — R901 reader failure retired;R902 same comparison prepared
+
+R901's first predeclared control warmup completes the original model request,
+exit0,physical2048/output128. The independent reader then fails:it incorrectly
+expects a JSON-array SHA256,while the unchanged core bench hashes ordered
+uint32 little-endian words. Exact physical arrays match. No measured sample or
+paired throughput result is claimed. Driver/fixture exit1 remains preserved;
+all42collected hashes verify and external owned retirement passes. Strong
+8d0f6c40c385523dbe81f44b822f8ed69d15bbb2263b5177e9dc2a89dba4812e;
+release99f66af00230bbf779df17b71f24b4e0d68578666c403648840b211ce3c93b8a.
+
+R902 fixes only the reader's digest encoding and freezes a fresh scope against
+that actual release. Benchmark/model/kernel sources,clients,case commands,
+warmup/ABBA roles,rate arithmetic and all18lifecycle helpers stay unchanged.
+The actual saved native frame now passes;wrong JSON/corrupted hashes,reordered
+IDs and boolean IDs refuse. Existing12scope/12synthetic-frame refusals pass,
+CPU82.75C<98C. This CPU replay is not an additional model run or a completed
+comparison. No default or quality promotion. Evidence:R901failure-delivery.json
+and R902scope-method-checks.json. Fresh live admission remains mandatory.
+
 ## 2026-11-09 — R901 matched PP2048/TG128 cost comparison prepared
 
 No build/kernel change. Both R897captured clients share the retained frontends,

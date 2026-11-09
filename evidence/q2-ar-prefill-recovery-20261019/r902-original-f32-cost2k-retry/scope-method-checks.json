@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "CPU_only": true,
+  "new_GPU_work": false,
+  "new_scope_mutations_refused": [
+    "label",
+    "model_inference",
+    "GPU_masked",
+    "future_grant",
+    "leases",
+    "ports",
+    "cpu_limit_mc",
+    "new_host_compile_or_link",
+    "case_specs",
+    "performance_assessed",
+    "profiler_used",
+    "model_clients"
+  ],
+  "synthetic_frame_positive_modes": [
+    "ar",
+    "mtp"
+  ],
+  "synthetic_wrong_frames_refused": [
+    "ar/wrong_chunk",
+    "ar/short_output",
+    "ar/negative_phase",
+    "ar/cached_input",
+    "ar/draft_bool",
+    "ar/bad_MTP_mode",
+    "mtp/wrong_chunk",
+    "mtp/short_output",
+    "mtp/negative_phase",
+    "mtp/cached_input",
+    "mtp/draft_bool",
+    "mtp/bad_MTP_mode"
+  ],
+  "synthetic_frames_not_original_model_or_performance_evidence": true,
+  "actual_native_frame_replayed": true,
+  "actual_native_input_mutations_refused": [
+    "json_digest",
+    "corrupt_digest",
+    "reordered_ids",
+    "boolean_ID"
+  ],
+  "original_lifecycle_helpers_exact": true,
+  "rate_arithmetic_byte_exact": true,
+  "source_sha256": {
+    "amdgpu_function_isa.py": "8afb629c3595334814d98e4717941a62347376cbadeafacef3779445f67447f3",
+    "collect.py": "9fc605d9cb34e849c6da3fd51490a460c03db53721b6a7ac7f77d424ec32304b",
+    "core-case.py": "615103b598c62e44b8c2eb051739203e20449c346c574b5addda9b1689892717",
+    "drive-window.py": "37e82c324cc4792c4e53138a7442b956d4a81c55031e0b3150496d2b63c2d06a",
+    "external-check.py": "e4c55098e890b773175b6c23d9a21668dc44558927db0e4dbdc9add9596dfc31",
+    "hip_codeobjects.py": "738ef98def2e277fdf8ca0abb1ba2d182748793189b68e2e509b247f0258e881",
+    "indexer-word-model-trace.py": "c033d8ce2b581a213f7d334711217e9b9dcb7f6670189e7d1fb3fcffacb8f3f5",
+    "launch-window.py": "082b3f89d9fb924b0acc17ee725a9b8232ed762821b94149ae7e077024cc67e9",
+    "model-diagnostic-review.py": "f70d3e3fd3f26f2a0d7ca0732cf24cf5ee3fb73c6bc3bb87bb2e58ac3e609633",
+    "model_walk_rates.py": "f71811e8376af69819533a60c4ca4e642d8f51edeaeb2638ecca106efe8b51eb",
+    "owned-helpers.py": "41d7e47c7aa8ac5c3e04dc594403677f2dac1e10ea860df1526816f2bba6ad6d",
+    "q8-weight-hint-model-trace.py": "124d93e9d95f32707a5d18eefaa7295959c74afdcd40623beaaafa0555cf7212",
+    "q8-weight-hint-normal-images.py": "5a05097198a8bedbcbcf25ee3f1668babd3e7a5557231d8d32041220ec85629e",
+    "q8-weight-hint-normal-model-gates.py": "42c8399585c960e8410324a06668f5be206b0c968591c1bda1145b11005a9b32",
+    "review.py": "d1b10a9cd679e7f9c6c3e31d721e44c64933ec975d267358742905f3785c6a4a",
+    "safe-extraction.py": "958bb64a09d2258d6ee520c613d06140c15473f8c39b11555b0f299b23a56897",
+    "storage-inspect.py": "fc97010a04f0e8f2b976c649c38d5037fcd9dc1c67839accdf8722eee59c4c5d",
+    "window-runner.py": "07850edf43267195f6ce74f2ba512ca47ea125f6869196a9ca443d4a7292cc82"
+  },
+  "future_grant": false
+}
