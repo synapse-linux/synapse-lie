@@ -1,17 +1,19 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at19:00:21UTC:twelve native PASS/reward1,no exceptions;
-llm-inference-batching-scheduler active. Latest sparql-university passes in
-1435.033790native seconds,descriptive core PP1290.375291/TG39.859469,
-MTP34368drafted/25447accepted,39899reasoning tokens.
+Current partial result at20:33:18UTC:thirteen native PASS/reward1,no exceptions;
+configure-git-webserver active. Latest llm-inference-batching-scheduler passes in
+5594.018054native seconds,descriptive core PP1255.496426/TG38.759508,
+MTP130888drafted/92672accepted,140330reasoning tokens.
 Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
 rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
-retain three reasoning-repeat episodes/one answer-repeat episode/four
+retain three reasoning-repeat episodes/one answer-repeat episode/six
 LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..12.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..13.json.
+The batching-scheduler native PASS does not erase its two recorded LENGTH
+increments;the whole19-task quality/review/retirement scope remains incomplete.
 Later19:28:30UTCtelemetry retains12native PASS,308completed/zero failed
 requests,ready true;LENGTH-in-reasoning rises4to5 during active
 llm-inference-batching-scheduler. Three reasoning/one answer-repeat episodes
