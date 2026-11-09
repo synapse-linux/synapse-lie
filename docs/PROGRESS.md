@@ -1,16 +1,17 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at18:36:18UTC:eleven native PASS/reward1,no exceptions;
-sparql-university active. Latest sqlite-with-gcov passes in747.968221native seconds,
-descriptive core PP1179.905191/TG38.581478,MTP6946drafted/4881accepted,
-4865reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
+Current partial result at19:00:21UTC:twelve native PASS/reward1,no exceptions;
+llm-inference-batching-scheduler active. Latest sparql-university passes in
+1435.033790native seconds,descriptive core PP1290.375291/TG39.859469,
+MTP34368drafted/25447accepted,39899reasoning tokens.
+Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
 rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
 retain three reasoning-repeat episodes/one answer-repeat episode/four
 LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..11.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..12.json.
 Mailman takes2h32min versus the preceding R895thinkingON1h23min13s;
 its larger generated reasoning workload is not a fixed performance comparison.
 The native PASS does not close the pending19-task quality/retirement scope.
