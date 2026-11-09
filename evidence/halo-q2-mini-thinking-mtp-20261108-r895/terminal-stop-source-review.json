@@ -1,0 +1,119 @@
+{
+  "schema": "lie.original-mini-terminal-stop-source-review.v1",
+  "qualified_with_retained_initial_failure": true,
+  "at": "2026-11-09T01:21:00.871288+00:00",
+  "initial_source_program_sha256": "dbc8d7033abf41b2ed9afcf74137ef67169e48dd3ca8b0cbd2cef60b5d0b5d47",
+  "initial_source_program_completed": false,
+  "initial_source_program_exit_code": 1,
+  "initial_failure_reason": "LSan refuses ptrace; normal contract and both compiles passed",
+  "retained_build_strong_sha256": "25907168bb2ebb31abbe691db5aa77ee4965b9102cbf30d144b39ec525c6a536",
+  "retained_source_sha256": {
+    "adapters/gufo.cpp": "7d43787c1b58735774499d3219413a9265a2d882956a5e9c6dfdc860f7bb2d20",
+    "adapters/gufo_terminal_observer.hpp": "fcefa0d8714206e5b94672ec38c3b1e2f4bbf456973684ce6ed9ff25ee1f16b7",
+    "vendor-selected/src/models/qwen38_flash_next/engine.cpp": "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a",
+    "vendor-selected/src/models/qwen38_flash_next/mtp_sampling.hpp": "ac421578792173136d329bcf559aa1a54033e7a42b513e4cc7f45f14d60f793c",
+    "src/models/qwen_session_control.c": "41101b843c8fbbc854ce98a89769c85b161db12055927052e936146d55415e1a",
+    "src/request_sampler.c": "d40c27093cd56a685f893299f98bab88bf756678615b11e8b2201cc3bf9dc759",
+    "src/core_decode_publish.c": "0f9858948f1e7a00527d46ac0f39370af94bd68715a5d35214ba106941d5c091",
+    "src/core_retire.c": "e82e07253357f23576551bfe257cf1dba50d1a4724a3814a85d90f88a9de1fbc",
+    "src/sequence_policy.c": "773c8c0ffca8401c3a57a3aa60d12296571a7dc2037d8e97f86ad211646b7119",
+    "tests/test_terminal_observer.cpp": "625728037c26583d3f7604490ba16d8c7b28730bdcc14d20624391bc8a454536"
+  },
+  "initial_command_journal_sha256": "fdbbf459d90bcb93ab803d87108b17c276d74abc3db8d06fd8cae8921f4f174e",
+  "initial_commands": [
+    {
+      "name": "normal-compile",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/adapters",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/tests/test_terminal_observer.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/terminal-stop-controls/normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "normal-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/terminal-stop-controls/normal"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "sanitized-compile",
+      "argv": [
+        "/usr/bin/c++",
+        "-std=c++20",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-UNDEBUG",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/adapters",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/tests/test_terminal_observer.cpp",
+        "-o",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/terminal-stop-controls/sanitized"
+      ],
+      "actual_exit_code": 0
+    },
+    {
+      "name": "sanitized-run",
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/halo-q2-mini-thinking-mtp-20261108-r895/terminal-stop-controls/sanitized"
+      ],
+      "actual_exit_code": 1
+    }
+  ],
+  "failed_sanitized_executable_only_retried_untraced": true,
+  "passing_normal_test_and_compilations_repeated": false,
+  "sanitized_executable_sha256": "667062b2c3f922700966134737ae9fb2fc14b115e0dbc0c5aa492f3ab9fb201e",
+  "sanitized_retry_thermal_sha256": "7ba1741d516a85add50612899920fc4aa788eec23cbe0f3016b8bd095dd4ba0c",
+  "sanitized_retry_actual_exit_code": 0,
+  "sanitized_retry_settings": {
+    "ASAN_OPTIONS": "detect_leaks=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+    "LSAN_OPTIONS": ""
+  },
+  "existing_CPU_contract": "tests/test_terminal_observer.cpp",
+  "CPU_contract_normal_and_ASan_UBSan_LSan_passed": true,
+  "CPU_contract_scope": "Terminal marker reset, session isolation and nested observer restoration only; no model/GPU forward",
+  "witness_source_sha256": "f956bddec4d801bb8c07bad165bffafa0fb62b0318657d7fb20c7908369d107d",
+  "witness_observed_at": "2026-11-09T01:08:13.638655+00:00",
+  "witness_finish": "stop",
+  "witness_output_tokens": 3595,
+  "witness_reasoning_tokens": 3595,
+  "terminal_token_available": true,
+  "terminal_token_value_exported": false,
+  "pending_close_bytes": 0,
+  "reasoning_open": true,
+  "close_seen": false,
+  "has_answer": false,
+  "stop_string": false,
+  "manual_retained_source_review": {
+    "anchor": "STOP follows main-model sample",
+    "greedy": "STOP checked on main verification result before comparing proposal",
+    "sampled": "STOP checked on target-verified proposal or residual correction",
+    "deterministic": "STOP checked on main-model sample, not raw proposal",
+    "observer": "Marker reset for each decode scope; getter requires stopped sequence",
+    "retirement": "Known terminal marker copied before sequence retirement; zero pending close bytes observed",
+    "capacity": "Zero-width context-capacity STOP is a separate source branch; it does not observe a token by itself"
+  },
+  "manual_source_review_is_not_GPU_logit_validation": true,
+  "actual_runtime_branch_or_sampling_mode_proven": false,
+  "actual_cause_of_answerless_STOP_proven": false,
+  "raw_private_text_or_tokens_exported": false,
+  "current_suite_or_harness_or_server_changed": false,
+  "new_model_request": false,
+  "GPU_used": false,
+  "future_grant": false
+}

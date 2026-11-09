@@ -9,6 +9,10 @@ suite advances to build-cython-ext;the full19-task comparison remains open.
 At01:08UTC,the active Cython task has a sampled3595-token reasoning-only STOP,
 with no closing marker or answer. This is retained independently of its pending
 native verdict;zero failed jobs do not exclude an answerless completion.
+Its sampled terminal marker is available,with zero pending closing bytes.
+Retained source review checks STOP after target selection/verification;
+the existing scoped-observer CPU contract passes normal and ASan/UBSan/LSan.
+This does not qualify GPU logits or prove the cause of the answerless response.
 Llm-inference-batching-scheduler passes in9200.345270s(2h33min20s),with
 226820reasoning tokens. Its OFF reward0preceded pytest because of verifier
 download HTTP503;this third infrastructure-confounded pair is not credited

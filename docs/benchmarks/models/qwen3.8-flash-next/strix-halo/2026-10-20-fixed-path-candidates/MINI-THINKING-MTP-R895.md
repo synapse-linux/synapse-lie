@@ -11,6 +11,40 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
+## STOP source review and existing scoped-observer contract
+
+Ten exact retained R886 source files independently rehash to its strong
+inventory. PrepareDecode draws the target anchor before checking STOP;
+greedy verification checks the main prediction,sampled verification checks
+the target-verified proposal/residual result,and the deterministic path checks
+a main-model sample. The reviewed policy branches do not stop simply because
+an unverified proposal contains EOS. This is a source-control finding,not
+validation of GPU logit values,row selection or the actual request branch.
+
+The same01:08:13Cython snapshot reports a terminal marker available and zero
+pending closing bytes. Its private token value is not exported. The scoped
+observer resets the marker for every decode call,and the getter requires a
+stopped sequence. A separate zero-context-room STOP branch exists without
+observing a token by itself;the available marker is not classified as that
+branch. The origin of the selected terminal token remains unproved.
+
+The unchanged existing tests/test_terminal_observer.cpp checks reset,session
+isolation and nested observer restoration on CPU. Normal compile/run and
+sanitized compile pass;the initial sanitized run exits1because LSan refuses
+ptrace in the sandbox. Only the same failed executable is retried outside
+tracing with ASan/UBSan/LSan still enabled,and exits0. No passing test/compile
+is replayed,no source is patched,and the initial command/source/failure remain.
+Peak local CPU51.0C<98C. These are observer-contract checks,not a model forward,
+GPU numerical check,task-quality result or exhaustive MTP qualification.
+
+Evidence:`terminal-stop-source-review.json`,`qualify-terminal-stop-source.py`,
+`terminal-stop-controls/commands.json`,`terminal-stop-source-thermal/`and
+`terminal-stop-sanitized-untraced-thermal/`. The review explicitly retains the
+initial program's exit1rather than rewriting it as a passing full invocation.
+No private text/token IDs,new model request,target GPU/build work or live
+server/controller/harness/policy change. Answerless STOP cause and the separate
+original-F32/GPU numerical gate remain open;the original Mini keeps running.
+
 ## Active Cython01:08UTC: an answerless STOP
 
 The saved00:51:58to01:08:45interval of the same original build-cython-ext task

@@ -1,3 +1,27 @@
+## 2026-11-09 — STOP source flow and terminal observer contract checked
+
+Ten retained source files rehash to actual R886 strong25907168. Anchor STOP
+follows a main-model draw;greedy verification checks the main prediction,
+sampled verification checks the verified/residual result,and deterministic
+verification checks a main-model sample. No raw-proposal-only stop is found in
+these reviewed policy branches. This is source review,not GPU logit/selection
+validation or proof of the active request's exact branch/sampling mode.
+
+The Cython01:08:13snapshot has a terminal marker available and zero pending
+closing bytes;its private token value is not exported. Per-decode observer
+scope resets markers,and the getter requires a stopped sequence. The existing
+terminal-observer reset/isolation/nesting contract passes normal and untraced
+ASan/UBSan/LSan. Initial normal/compiles0,sanitized run1because LSan refuses
+sandbox ptrace;only that compiled executable is retried outside tracing,exit0.
+The initial source/command failure remain unchanged. CPU peak51.0C<98C.
+
+Evidence:R895/terminal-stop-source-review.json,qualify-terminal-stop-source.py,
+command journal and original/untraced thermal records. No passing test/compile
+replayed,no numerical/model forward,target access,server/harness/policy change.
+The source has a separate zero-context-room STOP branch;the observed known
+marker is not classified as that branch. The actual cause of the answerless
+STOP remains open;this does not close original-F32 or numerical quality gates.
+
 ## 2026-11-09 — Active Cython task has a3595-token answerless STOP
 
 Saved00:51:58to01:08:45observations of the same RUNNER-15add nine completed
