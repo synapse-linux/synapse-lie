@@ -1,3 +1,25 @@
+## 2026-11-09 — OpenSSL PASS; thinking suite17/19with16PASS
+
+Original openssl-selfsigned-cert finishes04:00:22UTC,reward1/no exception,
+native613.745410s(10min14s),CLI619.147408095s/0. OFF also passes,in148.649693s.
+Native receipt059ddaad039284c0e700d1d3f21628077674654a62a8016808e2b80bc682db53.
+All eight shared-PASS pairs observed so far take longer ON;these are partial
+different-work wall times,not an isolated kernel or overall quality result.
+
+Read0,local peak51.125C<98C;reference/generic/transformed/sent-body layers and
+unchanged scored setup reconstruct independently. Native progress17preserves
+all earlier outcomes/anomalies,four OFF-bootstrap confounds and raw8fail-to-pass/
+1pass-to-fail. Task18overfull-hbox is active;task19mteb-retrieve remains. Same
+original keeper/server,no task retry or settings/harness/optimization change.
+
+Reasoning9168tokens,MTP14201drafts/10867accepted. PP47653new tokens/28calls/
+35.629765136s;decode17279tokens/6416calls/405.423111431s. Cache6hits/9lookups,
+38912reported reuse,29captures/26evictions,skipped/compressed0;no failed phase
+call/cancellation. Variable-work counters do not prove GPU-only/fixed PP2048/
+TG128 speed or physicalKV correctness. Evidence:R895/completed-task-17-phase-
+timing-qualified-audit.json,source binding,read thermal result,native-progress-17.json.
+Full19-task collection/review/retirement/comparison remains open.
+
 ## 2026-11-09 — ELF PASS; thinking suite16/19with15PASS
 
 Original extract-elf finishes03:50:03UTC,reward1/no exception,in4903.675226s

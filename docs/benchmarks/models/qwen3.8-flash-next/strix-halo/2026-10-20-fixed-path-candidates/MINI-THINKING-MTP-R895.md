@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-09,03:51UTC:**thinking ON16/19complete,15PASS,one reward0**,task17openssl-selfsigned-cert active. The first
+Status,2026-11-09,04:01UTC:**thinking ON17/19complete,16PASS,one reward0**,task18overfull-hbox active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -1001,6 +1001,32 @@ committed as binaries. No recompilation,new numerical kernel,target access,
 GPU/model run or live Mini/server/controller/harness change. Actual target
 loader compilation,full executable link,private dispatch,original-value
 arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
+
+## OpenSSL PASS in both modes; eight shared-PASS pairs slower ON so far
+
+Openssl-selfsigned-cert finishes2026-11-09T04:00:22.906834Z with reward1,
+no exception,native613.745410s(10min14s)and CLI619.147408095s/exit0. Native
+receipt SHA256:`059ddaad039284c0e700d1d3f21628077674654a62a8016808e2b80bc682db53`.
+OFF also passes,in148.649693s(2min29s). All eight shared-PASS pairs among the
+first17task pairs have longer ON walls. This is a partial descriptive observation
+of different elapsed work,not a fixed-input kernel comparison or universal
+thinking-quality verdict. The raw8fail-to-pass/1pass-to-fail counts and the four
+known OFF-bootstrap confounds are unchanged. The suite is17/19complete,16PASS,
+one reward0;overfull-hbox is active and mteb-retrieve remains.
+
+Read0/local CPU51.125C<98C. Reference,generic wrapper,configuration-only
+transform and sent-body hashes reconstruct independently;original scored setup
+still passes. Evidence:`completed-task-17-phase-timing-qualified-audit.json`,
+`completed-task-17-source-binding.json`,`completed-task-17-read-thermal/`and
+`native-progress-17.json`. Earlier native failures and sampled anomalies remain;
+no task retry,current server/harness/settings change or resumed optimization.
+
+Task counters contain9168reasoning tokens,MTP14201drafts/10867accepted.
+PP47653new tokens/28calls/35.629765136s;decode17279tokens/6416calls/
+405.423111431s. Cache6hits/9lookups,38912reported reuse,29captures/26evictions,
+skipped/compressed0;no failed phase call/cancelled job. These variable-work
+measurements are not GPU-only,fixed PP2048/TG128 or physicalKV correctness proof.
+Full19-task collection,review,retirement and final comparison remain open.
 
 ## ELF PASS: a native outcome improvement with higher elapsed work
 

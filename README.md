@@ -1,7 +1,10 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At2026-11-09T03:51UTC,sixteen of19original tasks are complete:fifteen PASS and one reward0.
+At2026-11-09T04:01UTC,seventeen of19original tasks are complete:sixteen PASS and one reward0.
+Openssl-selfsigned-cert passes in613.745410s(10min14s),versus148.649693s OFF;
+all eight shared-PASS pairs observed so far have longer ON walls. This is a
+partial variable-work comparison,not a fixed kernel-performance result.
 Extract-elf passes in4903.675226s(1h21min44s),where OFF has reward0in462.609639s.
 The OFF verifier actually runs two pytest checks,one failed/one passed;this pair
 is distinct from the four bootstrap-only confounds. One attempt is not a
@@ -13,7 +16,7 @@ those partial counts are not final full-response coverage.
 Configure-git-webserver passes in984.879680s(16min25s);its OFF reward0also
 preceded pytest because of download HTTP503. All four known OFF-bootstrap
 confounds remain excluded from attributed thinking quality gains. The same
-suite advances to openssl-selfsigned-cert;the full19-task comparison remains open.
+suite advances to overfull-hbox,then mteb-retrieve;the full19-task comparison remains open.
 The earlier active ELF task has two directly sampled16384-token LENGTH completions,
 entirely reasoning,without an answer or closing marker. Its original log also
 has two output-length warning occurrences. Zero empty-STOP/token-repeat counters
