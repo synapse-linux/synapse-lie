@@ -4,8 +4,9 @@ the actual model loaded-image gate and stays excluded. No speedup is claimed.
 R908 now runs the original19-task Mini with the saved R897 original-F32 server,
 thinkingON/embeddedMTP,C1/one attempt and unchanged Mini/Harbor. Task quality is
 pending; the older R89518/19result does not qualify this different build.
-[First current native result](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md):
-break-filter-js-from-html PASS in1954.371s;1/19complete,fix-ocaml-gc active.
+[Current native results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md):
+break-filter-js-from-html PASS in1954.371s,fix-ocaml-gc PASS in2130.753s;
+2/19complete,no native exceptions,pypi-server active.
 Two reasoning-repeat episodes and one LENGTH-in-reasoning remain recorded;
 the partial PASS is not whole-build qualification.
 

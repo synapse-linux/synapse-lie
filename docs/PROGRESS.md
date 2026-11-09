@@ -1,14 +1,16 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at10:10:22UTC:break-filter-js-from-html PASS/reward1,
-no exception,1954.370730native seconds;core variable-work PP1284.862476/
-TG36.938809. MTP41847drafted/29533accepted,54888reasoning tokens. Native
-coverage1/19,fix-ocaml-gc active. Prior thinkingON first-task PASS4277seconds
+Current partial result at10:43:01UTC:two native PASS/reward1,no exceptions.
+Break-filter-js-from-html1954.370730native seconds;core variable-work
+PP1284.862476/TG36.938809,MTP41847drafted/29533accepted,54888reasoning tokens.
+Fix-ocaml-gc2130.753156seconds,PP1283.389973/TG41.522504,MTP25411drafted/
+19298accepted,26805reasoning tokens. Native coverage2/19,pypi-server active.
+Prior thinkingON first-task PASS4277seconds
 is a different generated workload,not a fixed performance or causal quality
 comparison. Partial counters retain two reasoning-repeat episodes/one LENGTH
 in reasoning,zero executor failures/empty-open/answer-repeat episodes. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01/02.json.
 
 R906's two original-F32 GPU commands exit0. Its original reader failure1 is
 retained: declared8448LDS differs from actual8704-byte dispatch allocation.
