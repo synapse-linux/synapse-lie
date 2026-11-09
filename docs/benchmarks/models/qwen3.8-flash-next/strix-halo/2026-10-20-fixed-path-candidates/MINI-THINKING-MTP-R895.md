@@ -11,7 +11,7 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
 
-## Active Cython01:08UTC: a natural answerless STOP
+## Active Cython01:08UTC: an answerless STOP
 
 The saved00:51:58to01:08:45interval of the same original build-cython-ext task
 adds nine completed requests,28663generated/24769reasoning tokens and one

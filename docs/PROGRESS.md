@@ -12,7 +12,7 @@ identities. Export contains only scalar metadata/counts/source hashes,no raw
 private text or token IDs. Nine distinct retirements are sampled,not full
 response coverage. Evidence:R895/cython-partial-0108.json. No new model request,
 server/harness/policy change,retry or GPU qualification;14/19complete,13PASS.
-This natural STOP remains separate from earlier LENGTH/budget0observations.
+This reported STOP remains separate from earlier LENGTH/budget0observations.
 
 ## 2026-11-09 — Git webserver PASS; suite14/19with13PASS
 
