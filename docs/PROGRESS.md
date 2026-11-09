@@ -1,9 +1,9 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at22:30:00UTC:sixteen native PASS/reward1,no exceptions;
-openssl-selfsigned-cert active. Latest extract-elf passes in
-1726.456777native seconds,descriptive core PP1256.287084/TG38.699185,
-MTP35510drafted/25277accepted,37548reasoning tokens.
+Current partial result at22:42:23UTC:seventeen native PASS/reward1,no exceptions;
+overfull-hbox active. Latest openssl-selfsigned-cert passes in
+716.271013native seconds,descriptive core PP1249.344152/TG42.298848,
+MTP18726drafted/14216accepted,16729reasoning tokens.
 Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
@@ -11,7 +11,7 @@ rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
 retain three reasoning-repeat episodes/one answer-repeat episode/six
 LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..16.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..17.json.
 The batching-scheduler native PASS does not erase its two recorded LENGTH
 increments;the whole19-task quality/review/retirement scope remains incomplete.
 At22:27:52UTC,the unchanged qualified passive observer reads active extract-elf:
