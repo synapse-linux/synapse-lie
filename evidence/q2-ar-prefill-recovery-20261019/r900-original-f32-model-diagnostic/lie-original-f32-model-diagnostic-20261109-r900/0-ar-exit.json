@@ -1,0 +1,9 @@
+{
+  "actual_exit_code": 0,
+  "timed_out": false,
+  "error": null,
+  "model_inference": true,
+  "performance_assessed": false,
+  "task_quality_assessed": false,
+  "elapsed_seconds": 17.529981140047312
+}

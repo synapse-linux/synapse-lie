@@ -1,0 +1,112 @@
+{
+  "schema": "lie.original-f32-model-diagnostic-delivery.v1",
+  "passed": true,
+  "plan_sha256": "327683e83c1ca03b0e873b534f367a58541bac2f2355eeffec2f4a3ccc73f657",
+  "source_commit": "cf63de40da87376bd7044858199bf58c43bd65e2",
+  "model_client_sha256": "8c91deb38f4c02c586ed75f59edfe07fd2db2f266f3c36d8dfbf62b98b556001",
+  "same_saved_R897_model_client": true,
+  "new_build": false,
+  "new_kernel": false,
+  "original_model_cases": 2,
+  "physical_input_tokens": 8192,
+  "prefill_chunk": 2048,
+  "output_tokens_per_case": 4,
+  "context_capacity": 262273,
+  "AR_and_MTP_outputs_match_for_four_tokens": true,
+  "case_results": [
+    {
+      "mode": "ar",
+      "source_shape_router_small_calls": 192,
+      "source_shape_alpha_beta_small_calls": 144,
+      "F16_small_target_calls": 0,
+      "HSA_loaded_small_image_bytes_exact": true,
+      "HSA_loaded_small_image_sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+      "actual_MTP_drafted_tokens": 0,
+      "actual_MTP_accepted_tokens": 0,
+      "actual_output_count": 4,
+      "output_ID_sha256": "cba69e6cfd63d451ee15bc669762bc1a4963e667d1c667892a12d97dcbfd87ce",
+      "memory": {
+        "samples": 35,
+        "foreign_processes_read": 0,
+        "DRM_fdinfo_available": true,
+        "owned_client_sampled_peak_bytes": {
+          "drm-memory-gtt": 57696993280,
+          "drm-resident-gtt": 57696993280,
+          "drm-total-vram": 405504,
+          "drm-memory-vram": 405504,
+          "drm-resident-vram": 405504,
+          "drm-total-gtt": 57697005568,
+          "drm-memory-cpu": 0,
+          "drm-total-memory": 67108864,
+          "drm-total-cpu": 432173056
+        },
+        "model_process_status_peaks_bytes": {
+          "VmHWM": 731828224,
+          "VmRSS": 731828224,
+          "RssAnon": 628563968,
+          "RssFile": 117649408
+        },
+        "sampled_device_peak_is_not_allocator_peak": true,
+        "model_inference": true
+      },
+      "original_weight_storage_unchanged": true
+    },
+    {
+      "mode": "mtp",
+      "source_shape_router_small_calls": 295,
+      "source_shape_alpha_beta_small_calls": 72,
+      "F16_small_target_calls": 0,
+      "HSA_loaded_small_image_bytes_exact": true,
+      "HSA_loaded_small_image_sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+      "actual_MTP_drafted_tokens": 4,
+      "actual_MTP_accepted_tokens": 2,
+      "actual_output_count": 4,
+      "output_ID_sha256": "cba69e6cfd63d451ee15bc669762bc1a4963e667d1c667892a12d97dcbfd87ce",
+      "memory": {
+        "samples": 36,
+        "foreign_processes_read": 0,
+        "DRM_fdinfo_available": true,
+        "owned_client_sampled_peak_bytes": {
+          "drm-memory-gtt": 58596638720,
+          "drm-resident-gtt": 58596638720,
+          "drm-total-vram": 405504,
+          "drm-memory-vram": 405504,
+          "drm-total-memory": 67108864,
+          "drm-resident-vram": 405504,
+          "drm-total-gtt": 58596651008,
+          "drm-memory-cpu": 0,
+          "drm-total-cpu": 432173056
+        },
+        "model_process_status_peaks_bytes": {
+          "VmHWM": 752832512,
+          "VmRSS": 752832512,
+          "RssAnon": 638881792,
+          "RssFile": 127811584
+        },
+        "sampled_device_peak_is_not_allocator_peak": true,
+        "model_inference": true
+      },
+      "original_weight_storage_unchanged": true
+    }
+  ],
+  "all_collected_hashes_verified": 63,
+  "workload_exit_code": 0,
+  "review_exit_code": 0,
+  "collection_exit_code": 0,
+  "external_exit_code": 0,
+  "remote_CPU_peak_c": 88.125,
+  "strong_sha256": "72367b7c28d04e649d9fe4a485fe7fb0fa449b7e3743c6a54ccbf304365ee307",
+  "release_sha256": "16913263bdf62d58351d9581a1d742755502ece0dfbe9991a5e380898b2158b7",
+  "independent_review_sha256": "f2330e91fde8c68b7ec5727b18aeb1ad26857bb1b9b9d7023926d054a3150c51",
+  "actual_AR_and_MTP_F32_consumers_observed": true,
+  "HSA_loaded_small_image_bytes_verified": true,
+  "complete_BLAS_and_runtime_library_byte_custody": false,
+  "all_prepared_weight_values_read_back": false,
+  "task_quality_assessed": false,
+  "performance_assessed": false,
+  "normal_default_changed": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "future_grant": false
+}

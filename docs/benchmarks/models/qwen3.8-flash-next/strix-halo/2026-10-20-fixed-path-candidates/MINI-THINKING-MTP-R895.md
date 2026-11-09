@@ -1330,10 +1330,14 @@ Concrete R896 execution checklist:
   Original extraction passes R898;its NULL-options fixture failure stays preserved.
   Corrected R899 passes48cases/144epochs,11619720full outputs/7746480exact basis
   outputs,all guards and independent FP64review. All434hashes/external retirement
-  pass. **Loaded-code bytes and complete dynamic-library custody remain open**,
-  so this combined item is not closed. [Actual result and scope](ORIGINAL-F32-NUMERICS-R899.md).
-- [ ] Verify original-F32 prepared types,AR/MTP consumers and memory in the shared
-  model owner;the standalone numerical fixture alone cannot close these.
+  pass. R900now verifies complete HSA SmallGemm bytes in the actual model.
+  **BLAS/runtime loaded-byte custody remains open**,so this combined item is
+  not closed. [Isolated result](ORIGINAL-F32-NUMERICS-R899.md).
+- [x] Verify original-F32 prepared types,AR/MTP consumers and memory in the shared
+  model owner. [R900bounded8K/TG4 diagnosis](ORIGINAL-F32-MODEL-R900.md) observes
+  all192/144AR source-shape F32calls and positive MTPproposals/acceptance,matching
+  four output IDs,HSA SmallGemm bytes,and sampled own GPUmemory. It is not an
+  all-weight GPUreadback,allocator peak,long-generation or full256K/cohort proof.
 - [ ] Complete separate original-task quality and fixed-input corpus-walk
   PP2048/TG128 AR/MTP comparisons before any production/default qualification.
 

@@ -1,3 +1,32 @@
+## 2026-11-09 — R900 actual original-F32 model AR/MTP diagnostics pass
+
+The saved R897private captured client,without build/kernel/default changes,
+completes the two original8K/TG4 C1/chunk2048/cache0/Yarn2/262273-capacity core
+requests. Both masked preflights,workload,independent review,driver,collection
+and external check exit0;63artifact hashes verify. AR trace observes192router/
+144alpha-beta F32SmallGemm calls,exact four-forward counts,and zero F16SmallGemm
+calls at those shapes. MTP observes295/72F32calls,zero F16targets,4drafts/2accepted;
+all four AR/MTPoutputs match. This is not long-generation or task-quality proof.
+
+HSA post-main capture preserves the complete343904-byte SmallGemm image in both
+modes,byte-identical to the qualified R897/R899image. The two capture roles name
+one distinct image,not independent numerical arms. Original storage/cache
+metadata checks pass with unchanged100GiB unencoded expert coverage/no new
+persistent row copy. Own-client DRMfdinfo is actually available:sampled GTT
+peaks57696993280AR/58596638720MTP bytes. Process VmHWM731828224/752832512bytes.
+These views are not summed and are not allocator/full256K/cohort high-water
+proofs. No foreign process memory read. Remote CPUpeak88.125C<100C.
+
+Strong72367b7c28d04e649d9fe4a485fe7fb0fa449b7e3743c6a54ccbf304365ee307;
+release16913263bdf62d58351d9581a1d742755502ece0dfbe9991a5e380898b2158b7.
+Collector checks keeper termination;external two-scan own PID/group/KFD,boot,
+model-metadata and exact registry-release checks pass. Waived FD/ports remain
+explicit;no acquired locks/future grant. Complete BLAS/runtime byte custody,
+full prepared-weight payload readback,task quality and unprofiled fixed
+PP2048/TG128 AR/MTP comparisons are not claimed. Existing checklist updated
+in place:bounded model consumers/memory are verified;broader gates stay open.
+Report ORIGINAL-F32-MODEL-R900.md;E/r900-original-f32-model-diagnostic/delivery.json.
+
 ## 2026-11-09 — R900 connects saved original-F32 model AR/MTP diagnostics
 
 No build/kernel change. The saved R897original-F32 captured client is bound to

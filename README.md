@@ -6,9 +6,14 @@ R898's failed qualification-client NULL-options call is preserved;R899 fixes
 only that client initialization,compiles/links one C17client and retains all six
 numerical GPU images. Model clients and attention stay unchanged.
 All434collected hashes and external retirement pass,CPUpeak85.25C<100C.
-This closes the isolated output checks,not complete loaded-code/runtime custody,
-the private model loader/AR/MTP/memory,task quality or PP/TG performance gates.
-No precision/default promotion or future grant.
+The later [R900 original-model AR/MTP diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-MODEL-R900.md)
+now also passes:actual F32 router/alpha-beta consumers,embedded MTP proposals,
+four matching AR/MTP output tokens and complete HSA SmallGemm image bytes.
+Both cases fit the admitted262273-capacity configuration at8K;sampled owned-client
+GTT peaks are53.735GiB AR/54.573GiB MTP,not allocator or full256K/cohort proofs.
+All63model-diagnostic hashes/external retirement pass,CPUpeak88.125C<100C.
+Complete BLAS/runtime byte custody,original-task quality and unprofiled
+PP2048/TG128 comparisons remain open. No precision/default promotion or future grant.
 
 [Completed thinking-ON/MTP Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 all19original tasks are collected and retired. Thinking ON has18PASS,one
@@ -42,56 +47,22 @@ receipts remain in the dated report.
 
 Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.
-An exact-source private F32 preparation control now passes230 normal/sanitized
-host checks;actual GPU/model qualification and any default change remain open.
-The source-derived predictor-inclusive budget adds139.614258MiB resident stack
-requests and preserves the half-capacity maximum;total device peak is unmeasured.
-The original-F32 numerical client now compiles as C17 against shared resource,
-transfer,graph and matrix contracts. Its independent CPU oracle and actual
-file helpers pass normal/sanitized checks;actual device linking/numerics remain
-open. This adds no selected kernel,precision change or live-server modification.
-The numerical input set now also discriminates hidden F16 activation rounding;
-the old half-exact-input coverage gap and its failed negative test are retained.
-The bounded original-stack input extractor now has eight passing synthetic
-file/catalog checks. It reuses the existing GGUF reader and copies exact F32
-bytes in loader part order;actual original-file extraction and GPU execution
-still require a separately admitted post-suite window.
-Current full-dependency recipes include system headers;two local client objects
-remain byte-identical under the metadata-only change. Actual target build/link
-and numerical/quality qualification remain open.
-A masked build payload now implements those exact matched recipes:one host
-loader member per arm,six model clients with the same39embedded GPU modules,
-plus the separate C17 numerical client. Nine CPU method tests pass,including
-real archive preservation/mutation refusal and failure journals. Binding exposed
-three missing literal inputs in the older120-file list;the corrected123-file
-record retains that failed check. Keeper/freezer integration,fresh target hashes,
-actual builds,loaded-image and numerical/quality/performance gates remain open.
-A read-only predecessor adapter now reuses the unchanged19-task native verifier
-and reconciles the final comparison table without rewriting failures. Six CPU
-methods pass;the actual during-Mini75refusal is preserved. The later first
-full-success call exits0on all19collected tasks,preserving18PASS/one failure
-and the exact final comparison/retirement chain. A bounded target read verifies
-138build/tool/SDK inputs,including the previously deferred full rocBLAS hash.
-The new matched-build kit packages35source/license/contract members and all23
-transitive parent headers. Actual capsule/scope controls pass;the original
-12-header-cardinality packaging failure remains preserved. No remote build
-or GPU qualification has started;fresh freeze/admission remains required.
-The independent matched-build reviewer is now implemented:five CPU method
-controls pass,including real archive corruption and command/image refusals.
-It reads artifacts without rerunning clients or compiles. Its first review of
-actual F32 target outputs and owned build admission remain pending.
-An actual local relocatable link now resolves all21C17 client imports through
-the four retained archives,with no remaining project imports. Its six embedded
-GPU images are an exact subset of the qualified server,including SmallGemm F32.
-This is not an executable link,dynamic-library load or GPU numerical result.
-Retained binary inspection now confirms nine compiled small-batch F32 variants,
-wave32 and no F16/BF16/FP8-related instructions in those variants. This is
-static code-object evidence;the private loader's actual selection,large-prefill
-library path and original-value GPU correctness remain unqualified.
-Replaying a retained8K AR captured-bench profile accounts for all52prefill/
-34decode families:the matching current F16-stack proxies are1.58%/5.38%of
-phase kernel time,while selected Q8+HC decode families total68.13%. These are
-diagnostic profiled costs,not ordinary-bench throughput or the future F32 cost.
+The separate original-value control progresses through230normal/sanitized host
+checks,the actual R897matched build/review,and R899full-output GPU qualification.
+R898's failed qualification-client NULL-options call is preserved and corrected
+only in the standalone fixture. R900reuses the saved private model client for
+two actual8K/TG4 AR/MTP core diagnostics,including source-shape F32dispatch,
+SmallGemm HSAbyte identity,unchanged original storage and sampled owned GPUmemory.
+Detailed failures,source/dependency/archive/image bindings and open gates remain
+in [the existing checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#independent-f32-build-reviewer-method-controls-only).
+The predictor-inclusive139.614258MiB resident-stack delta is source-derived;
+it is not a measured paired device-memory delta. No default or live server changes.
+
+The retained parent8K AR captured-bench profile attributes52prefill/34decode
+families:current-parent F16-stack proxies are1.58%/5.38%of phase kernel time;
+selected Q8+HC decode families total68.13%. These are historical diagnostic
+profiled costs,not R900F32costs or ordinary-bench throughput. Future throughput
+comparisons retain fixed physical PP2048/TG128 and matched process/cache geometry.
 
 [Original no-thinking/MTP Mini continuation](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md):
 R893 is fully collected and retired18/18:10PASS,five reward0/no-exception
