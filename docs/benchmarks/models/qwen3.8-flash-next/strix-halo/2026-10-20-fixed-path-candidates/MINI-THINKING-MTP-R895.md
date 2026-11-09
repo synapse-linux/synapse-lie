@@ -1002,6 +1002,26 @@ GPU/model run or live Mini/server/controller/harness change. Actual target
 loader compilation,full executable link,private dispatch,original-value
 arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
 
+## Post-thinking predecessor reader: early refusal checked, full success open
+
+`tools/qualification/mini_thinking_retirement.py`adds a read-only adapter for
+the later masked build. It reuses the five source-pinned,unchanged original
+comparison/native-verifier modules. It requires full19-task collection,
+original operational review,strong/release/external checks and the published
+OFF/ON comparison,then reconciles ON native receipts/verdicts/exceptions/times/
+reasoning and exact CSV. Failed tasks and the original OFF timeout remain;
+operational completion never becomes all-task-PASS or quality promotion.
+
+Six CPU methods pass once,exit0,peak51.375C<98C,covering missing terminal files,
+wrong scopes/counts/receipts,rewritten failures and edited CSV. The actual call
+on still-live R895 returns75before remote access or verifier loading. A separate
+actual import/source/plan/scored-setup replay exits0. The full real collected
+success branch and connection to the future keeper/freezer remain unqualified.
+No frozen publisher,server,controller or original harness is edited.
+R896 evidence:`mini-retirement-reader-delivery.json`,
+`mini-retirement-import-binding.json`and the method/early-read thermal records.
+This creates no target access,build,admission,reservation or future grant.
+
 ## Matched original-F32 build payload: CPU methods checked, target not admitted
 
 `tools/qualification/qwen_f32_stack_build.py`executes the two pinned host-loader

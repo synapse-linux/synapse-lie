@@ -1,3 +1,21 @@
+## 2026-11-09 — Thinking Mini predecessor reader refuses unfinished live suite
+
+mini_thinking_retirement.py reuses the unchanged pinned final comparison/native
+verifier and projects the full19-task operational retirement for a later build.
+It reconciles ON task receipts,verdicts,exceptions,times,reasoning and exact CSV;
+native failures and the original OFF timeout remain. No all-task-PASS or quality
+promotion is substituted for operational collection/retirement.
+
+Six CPU methods pass once,exit0,peak51.375C<98C. Its actual call against live
+R895 exits75before verifier loading/SSH because final collection/comparison/
+retirement files are missing. Separate actual imports verify the five unchanged
+source pins,real frozen plan fields and original scored-setup relation,exit0.
+Evidence:R896/mini-retirement-reader-delivery.json,mini-retirement-import-binding.json
+and method/early-reader thermal records. The complete collected-success branch
+is not qualified yet;keeper/freezer wiring and all target build/GPU gates remain
+open. No current publisher/controller/server/harness modification or new target
+action. Live session94994 still reports14/19complete,13PASS,task15active.
+
 ## 2026-11-09 — Matched F32 build payload implemented and CPU methods checked
 
 New qwen_f32_stack_build.py consumes the unchanged pinned full-dependency

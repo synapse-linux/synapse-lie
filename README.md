@@ -82,6 +82,11 @@ real archive preservation/mutation refusal and failure journals. Binding exposed
 three missing literal inputs in the older120-file list;the corrected123-file
 record retains that failed check. Keeper/freezer integration,fresh target hashes,
 actual builds,loaded-image and numerical/quality/performance gates remain open.
+A read-only predecessor adapter now reuses the unchanged19-task native verifier
+and reconciles the final comparison table without rewriting failures. Six CPU
+methods pass;its actual call during Mini returns75before remote access because
+collection/comparison/retirement are unfinished. Full collected success and
+connection to the future build keeper remain unqualified.
 An actual local relocatable link now resolves all21C17 client imports through
 the four retained archives,with no remaining project imports. Its six embedded
 GPU images are an exact subset of the qualified server,including SmallGemm F32.

@@ -1,0 +1,28 @@
+{
+  "schema": "lie.original-F32-thinking-retirement-reader-delivery.v1",
+  "passed": true,
+  "source_sha256": {
+    "tools/qualification/mini_thinking_retirement.py": "097c2a64e26978e0f1fdd46e53454edd2971f180bbbb7647383c796d58fd3cf1",
+    "tools/qualification/test-mini-thinking-retirement.py": "f2834857d553301f5dbe4e7bc95cc3c9cd0708caf92bffd6d6a4c6c77a0f5100"
+  },
+  "CPU_unit_methods": 6,
+  "CPU_unit_exit_code": 0,
+  "unit_thermal_result_sha256": "b9751f3492945ef3939cb23492d8d8891c4972868e47992943758ec8c4909ecb",
+  "actual_early_reader_exit_code": 75,
+  "actual_early_reader_state": {
+    "state": "WAITING_FOR_THINKING_MINI_RETIREMENT",
+    "reason": "Original thinking Mini19 collection, final comparison and external retirement are not complete",
+    "remote_action": false,
+    "admitted": false,
+    "new_GPU_work": false,
+    "future_grant": false
+  },
+  "early_thermal_result_sha256": "a6c5a3d3d6f92ac8e6b1c81fdf8520824091d42a4387e02c86dfc5111d74863e",
+  "peak_local_cpu_sensor_c": 51.375,
+  "original_frozen_publisher_modified": false,
+  "full_collected_19_task_success_branch_qualified": false,
+  "full_target_build_keeper_and_freezer_wired": false,
+  "new_target_access": false,
+  "GPU_used": false,
+  "future_grant": false
+}
