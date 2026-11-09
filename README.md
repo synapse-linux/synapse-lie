@@ -1,79 +1,33 @@
-[Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
-same saved server/model and19original tasks,only scored thinking mode changes.
-The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At2026-11-09T04:19UTC,eighteen of19original tasks are complete:seventeen PASS and one reward0.
-Overfull-hbox passes in1076.629351s(17min57s),versus OFF BadRequestError after
-7877.580980s(2h11min18s). Its OFF solution was not assessed;the native client
-error remains preserved. The last original task,mteb-retrieve,is active.
-Openssl-selfsigned-cert passes in613.745410s(10min14s),versus148.649693s OFF;
-all eight shared-PASS pairs observed so far have longer ON walls. This is a
-partial variable-work comparison,not a fixed kernel-performance result.
-Extract-elf passes in4903.675226s(1h21min44s),where OFF has reward0in462.609639s.
-The OFF verifier actually runs two pytest checks,one failed/one passed;this pair
-is distinct from the four bootstrap-only confounds. One attempt is not a
-statistical or universal quality gain,and the elapsed workloads differ.
-Build-cython-ext passes in5897.725887s(1h38min18s),versus1333.225834s OFF:
-both pass,but ON takes4.42365times the native wall time. Its sampled three
-empty-open completions and one reasoning token-repeat episode remain observed;
-those partial counts are not final full-response coverage.
-Configure-git-webserver passes in984.879680s(16min25s);its OFF reward0also
-preceded pytest because of download HTTP503. All four known OFF-bootstrap
-confounds remain excluded from attributed thinking quality gains. The same
-suite advances to its last task,mteb-retrieve;the full19-task comparison remains open.
-The earlier active ELF task has two directly sampled16384-token LENGTH completions,
-entirely reasoning,without an answer or closing marker. Its original log also
-has two output-length warning occurrences. Zero empty-STOP/token-repeat counters
-do not exclude these truncated responses;its eventual PASS does not erase them.
-At01:08UTC,the active Cython task has a sampled3595-token reasoning-only STOP,
-with no closing marker or answer. This is retained independently of its pending
-native verdict;zero failed jobs do not exclude an answerless completion.
-Its sampled terminal marker is available,with zero pending closing bytes.
-Retained source review checks STOP after target selection/verification;
-the existing scoped-observer CPU contract passes normal and ASan/UBSan/LSan.
-This does not qualify GPU logits or prove the cause of the answerless response.
-Llm-inference-batching-scheduler passes in9200.345270s(2h33min20s),with
-226820reasoning tokens. Its OFF reward0preceded pytest because of verifier
-download HTTP503;this third infrastructure-confounded pair is not credited
-as a thinking quality gain.
-Mailman passes in4993.035493s versus the OFF timeout10881.064097s;
-sqlite-with-gcov passes in641.135210s and sparql-university in1154.172654s.
-Both SQLite/SPARQL
-OFF reward0s preceded pytest because of verifier download HTTP503;
-those pairs are not credited as thinking quality gains.
-The first task passes in4277.194827s,versus the OFF timeout10872.239108s.
-The next two pass in both modes,but ON takes2194.495098s versus1560.700709s
-for fix-ocaml-gc,and845.762461s versus268.519238s for pypi-server.
-Nginx-request-logging changes from OFF PASS to ON reward0:its native verifier
-runs eight checks,seven pass and one fails,with no bootstrap failure observed.
-Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
-276.072016s/323.435446s versus147.710022s/181.311662s OFF. A late read of
-fix-git finds11distinct turns and no observed exact periodic recurrence.
-Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
-hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
-ended with BadRequestError. The raw preliminary pairs now show nine fail-to-pass
-(including four infrastructure-confounded pairs)and one pass-to-fail plus mixed
-timing results;the full comparison is open.
-Headless-terminal passes in3620.057114s versus196.841309s OFF,with72290
-reasoning tokens and36cache hits/40lookups,458752reported reused tokens.
-The sampled answerless STOP and terminal markers remain in its audit.
-Cobol samples through18:09UTC confirm at least two distinct16384-token,
-length-finished completions containing only reasoning and no answer. Existing empty-STOP
-counters do not cover LENGTH;their zero increments do not exclude this case.
-The completed batching task has two sampled16384-token reasoning-only LENGTH
-responses and one11023-token answerless STOP. An earlier read records one
-reasoning token-repeat episode despite nine then-saved distinct roundtrips. The
-eventual native PASS does not exclude these intermediate output anomalies.
-The frozen server's separate reasoning budget is0(disabled),with a
-16384total output cap;per-request budget values remain unobserved. This does
-not prove a nonzero-budget enforcement bug or a numerical-kernel cause.
-An earlier original active-task log records three output-length and two parser-warning
-prefixes. Its then-saved trajectory has11agent turns;the native length
-recovery branch requests a shorter reissue. This is a partial diagnostic,
-not a final task verdict or permission to patch Harbor.
-A tiny CPU retention diagnostic confirms that protecting a complete input can
-evict a shorter prefix under an explicit constrained budget;it does not establish
-the native miss cause or tokenizer behavior. Normal/sanitized runs pass;
-no production policy or live test is changed.
+[Completed thinking-ON/MTP Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
+all19original tasks are collected and retired. Thinking ON has18PASS,one
+reward0/no exception;OFF has10PASS,five reward0and four exceptions. Nine raw
+fail-to-pass changes include four OFF verifier HTTP503bootstrap failures;
+those four do not demonstrate a thinking quality gain. Nginx changes from
+OFF PASS to ON reward0(7of8checks pass). The original first timeout/failed
+operational review and OFF's two process scopes remain preserved.
+
+Every one of the nine shared-PASS tasks takes longer ON;the median ON/OFF
+native-wall ratio is3.15. Different generated work,failures and short verifier
+bootstrap failures make this a descriptive task comparison,not a fixed
+PP2048/TG128 or isolated kernel-performance result. Mteb-retrieve,the final
+task,passes in3393.622197s versus1156.690126s OFF.
+[Exact comparison CSV](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-OFF-ON-R895.csv).
+
+The complete38-primary-trajectory audit retains positive anomalies:ON has
+20accepted-token repetition episodes,16empty-open completions and22LENGTH
+finishes during reasoning. Primary logged exact periodicity appears in3OFF
+tasks/1ON task;these observations do not prove semantic loops or a numerical
+cause. PASS does not erase these anomalies. No quality/precision default is
+promoted from one attempt per mode.
+
+Independent review and795artifact hashes verify. Original external checks and
+an additional keeper/server-child retirement check pass:owned processes,
+groups and containers absent,KFD empty,model metadata/registry release unchanged.
+The five-FD/port-lock requirement was owner-waived;no locks are claimed. The
+frozen comparison publisher and complete diagnostics both exit0on CPU. No new
+GPU/model request or future window is implied. Historical snapshots and full
+receipts remain in the dated report.
+
 Both settings retain the same HIP weight preparation. The separately documented
 F32-to-F16 precision gate is not closed by a thinking-mode comparison.
 An exact-source private F32 preparation control now passes230 normal/sanitized

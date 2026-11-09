@@ -1,3 +1,48 @@
+## 2026-11-09 — Thinking Mini closed:18/19PASS; full OFF/ON report
+
+All19original ON tasks complete,18PASS/one reward0/no exception. The last task,
+mteb-retrieve,passes3393.622197s(native)/3398.649256602s(CLI),receipt
+4de732c430803d0ede3fef0a1a789e446472df9fe45adda19127daa8512244d0.
+OFF's19distinct tasks retain10PASS/five reward0/four exceptions across its two
+process scopes,including the original first timeout and failed operational
+review. Raw changes9fail-to-pass/1pass-to-fail include4OFF HTTP503verifier
+bootstrap confounds. Fifteen operationally comparable pairs have5fail-to-pass/
+1pass-to-fail;timeouts/HTTP400are not isolated model-quality assessments.
+Only nginx fails ON(7of8verifier checks pass). One attempt per mode establishes
+no statistical/universal quality benefit and promotes no default.
+
+All9shared-PASS tasks take longer ON,median per-pair wall ratio3.149727622.
+Native-wall sums41102.327022s OFF/52894.305680s ON include different generated
+work,failures and short infrastructure cases;these are not fixed PP2048/TG128
+or GPU-only performance comparisons. Exact19-row JSON/CSV reconciles all18
+previous native audits and the final collected receipt.
+
+Complete diagnostic analysis binds38primary trajectories and all per-task
+scalar counter deltas to the original strong inventories. ON retains20accepted-
+token repetition episodes(all reasoning,none stops a job),16empty-open and
+15reasoning-only STOP counters,22LENGTH-in-reasoning completions. These distinct
+counters are not assumed to map one-to-one. Logged exact periodicity appears
+in3OFF tasks/1ON task;this does not prove unproductive semantic loops. Tool
+traceback text markers516OFF/23ON are not distinct exceptions. OFF failed-job
+counter1616/ON0is retained without claiming hardware fault attribution. PASS
+does not erase these anomalies or qualify the shared HIP F32-to-F16 preparation.
+
+Independent review0,795hashes verified. Strong7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa;
+release230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931
+at05:15:08UTC. Original external scans and additional two-scan keeper/server-
+child check pass:5owned identities/4groups absent,KFD empty,models/registry
+unchanged,owned containers retired. Owner-waived leases/ports remain unclaimed.
+Frozen comparison publisher0/CPU52.125C,diagnostics0/CPU62.5C<98C;five reader/
+classifier source pins unchanged. No task replay,harness patch,new GPU request
+or future grant. Original-F32 build/device/numerical/task-quality gates remain
+separate and open;no later scope is admitted by this closure.
+
+Evidence:R895/thinking-comparison-delivery.json,thinking-off-vs-on.{json,csv},
+native-diagnostics-off-vs-on.{json,csv},compare-native-diagnostics.py,
+keeper-retirement-read.json and final CPU thermal records. Published exact
+comparison/diagnostic CSVs and all19task walls are linked from
+[the dated report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md).
+
 ## 2026-11-09 — Overfull PASS; thinking suite18/19with17PASS
 
 Original overfull-hbox finishes04:18:24UTC,reward1/no exception,in1076.629351s

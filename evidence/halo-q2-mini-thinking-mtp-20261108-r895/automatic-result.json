@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 0,
+  "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+  "requested": 19,
+  "completed": 19,
+  "reward_one": 18,
+  "exceptions": 0,
+  "elapsed_seconds": 76485.77717018302,
+  "future_grant": false
+}

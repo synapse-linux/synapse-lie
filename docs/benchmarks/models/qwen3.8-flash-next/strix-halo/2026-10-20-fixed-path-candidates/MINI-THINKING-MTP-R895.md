@@ -1,15 +1,108 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-09,04:19UTC:**thinking ON18/19complete,17PASS,one reward0**,last task mteb-retrieve active. The first
-original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
-Tasks2and3pass in both modes but take longer with thinking enabled.
-Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
-seven pass and one fails. No verifier bootstrap failure is observed.
-The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
-10PASS. Full ON comparison and overall quality/performance claims remain open.
-The owner explicitly requested the same tests with thinking enabled to see
-whether results improve. The previous native failures remain in the comparison.
+Status,2026-11-09:**complete and retired**. Thinking ON passes18/19original
+tasks,one reward0/no exception;OFF passes10/19,five reward0and four exceptions.
+There are nine raw fail-to-pass changes and one pass-to-fail(nginx). Four raw
+recoveries are OFF verifier HTTP503bootstrap failures,not demonstrated thinking
+quality gains. Fifteen operationally comparable pairs have five fail-to-pass/
+one pass-to-fail;timeouts and HTTP400remain operational outcomes,not isolated
+model-quality assessments. One attempt per mode proves no statistical or
+universal quality benefit. No quality/precision default is promoted.
+
+The same saved server/model,original prompts/Harbor/verifiers,scored settings,
+embedded MTP and automatic KV policy are retained;only scored thinking mode
+changes. OFF's two process scopes and original failed first review/timeout are
+preserved. ON independent review exits0,795artifact hashes verify. Release at
+05:15:08UTC;two original external scans and two additional keeper/server-child
+retirement scans find no owned identities/groups or KFD clients. Model metadata
+and registry release match. Locks/ports were owner-waived;none are claimed.
+
+Strong SHA256`7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa`;
+release SHA256`230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931`.
+No subsequent GPU scope is admitted or granted by this closure.
+
+## Completed native task pairs
+
+Times are original native task wall,rounded to seconds;the CSV retains exact
+fractions,CLI wall,exceptions,reasoning/MTP counters and descriptive core rates.
+These are variable agent workloads,not fixed PP2048/TG128 or GPU-only timings.
+
+| Task | OFF result | OFF hh:mm:ss | ON result | ON hh:mm:ss |
+|---|---|---:|---|---:|
+| break-filter-js-from-html | TIMEOUT | 03:01:12 | PASS | 01:11:17 |
+| fix-ocaml-gc | PASS | 00:26:01 | PASS | 00:36:34 |
+| pypi-server | PASS | 00:04:29 | PASS | 00:14:06 |
+| nginx-request-logging | PASS | 00:03:06 | FAIL | 00:05:59 |
+| git-leak-recovery | PASS | 00:02:28 | PASS | 00:04:36 |
+| fix-git | PASS | 00:03:01 | PASS | 00:05:23 |
+| cobol-modernization | PASS | 00:18:57 | PASS | 02:03:29 |
+| regex-log | HTTP400 | 00:36:04 | PASS | 00:12:10 |
+| headless-terminal | PASS | 00:03:17 | PASS | 01:00:20 |
+| mailman | TIMEOUT | 03:01:21 | PASS | 01:23:13 |
+| sqlite-with-gcov | FAIL* | 00:08:13 | PASS | 00:10:41 |
+| sparql-university | FAIL* | 00:10:58 | PASS | 00:19:14 |
+| llm-inference-batching-scheduler | FAIL* | 00:14:59 | PASS | 02:33:20 |
+| configure-git-webserver | FAIL* | 00:07:58 | PASS | 00:16:25 |
+| build-cython-ext | PASS | 00:22:13 | PASS | 01:38:18 |
+| extract-elf | FAIL | 00:07:43 | PASS | 01:21:44 |
+| openssl-selfsigned-cert | PASS | 00:02:29 | PASS | 00:10:14 |
+| overfull-hbox | HTTP400 | 02:11:18 | PASS | 00:17:57 |
+| mteb-retrieve | PASS | 00:19:17 | PASS | 00:56:34 |
+
+`FAIL*`means the original OFF verifier bootstrap failed on HTTP503before
+testing the solution. Nginx ON runs eight checks,seven pass/one fails;its reward0
+is retained. Every one of the nine shared-PASS pairs takes longer ON;the median
+per-pair ON/OFF wall ratio is3.149727622. Sum of native walls is41102.327022s OFF
+versus52894.305680s ON,including failures/short infrastructure cases;this is not
+an isolated throughput or overhead comparison. Final mteb-retrieve is PASS in
+3393.622197s,CLI3398.649256602s,receipt SHA256
+`4de732c430803d0ede3fef0a1a789e446472df9fe45adda19127daa8512244d0`.
+
+[Exact per-task comparison CSV](MINI-THINKING-OFF-ON-R895.csv).
+
+## Complete diagnostics: anomalies remain despite native PASS
+
+All38collected primary trajectories and all per-task before/after scalar
+counter deltas bind to the original strong inventories. The same qualified
+fingerprint/period methods are reused without exporting private text/token/job
+IDs. CPU analysis exits0,peak62.5C<98C;the frozen comparison publisher exits0,
+peak52.125C. Its five imported reader/classifier source pins remain unchanged.
+
+| Observation | OFF | ON |
+|---|---:|---:|
+| Primary trajectories available | 19 | 19 |
+| Tasks with exact periodic logged roundtrips | 3 | 1 |
+| Accepted-token repetition episodes reported | 0 | 20 |
+| Empty-open completion counter | 0 | 16 |
+| Reasoning-only STOP counter | 0 | 15 |
+| LENGTH during reasoning | 0 | 22 |
+| LENGTH after answer | 2 | 0 |
+| Scheduler failed-job counter | 1616 | 0 |
+| Cancelled-job counter | 1 | 0 |
+| Output-validation-error counter | 0 | 0 |
+| Tool-output traceback text markers | 516 | 23 |
+
+Exact logged periodicity and accepted-token repetition are different
+observations. The periodic patterns are not by themselves proof of an
+unproductive semantic loop,malformed model responses or a GPU numerical cause;
+zero-usage logged steps can repeat without a new inference. Text markers are
+not distinct exceptions. Failed-job counters are retained without classifying
+them as hardware faults. ON's20token-repeat episodes are all in reasoning;
+none stops a job. The16empty-open/15reasoning-only STOP counters are distinct
+diagnostics and are not assumed to map one-to-one. Full counter totals improve
+on the earlier partial observations but do not parse every response body or
+establish the primary cause of answerless/truncated output.
+
+[Per-task diagnostic CSV](MINI-THINKING-DIAGNOSTICS-R895.csv).
+Private original interactions stay local. Public evidence under R895:
+`thinking-off-vs-on.{json,csv}`,`native-diagnostics-off-vs-on.{json,csv}`,
+`compare-native-diagnostics.py`,`thinking-comparison-delivery.json`,
+`keeper-retirement-read.json`and the two final CPU thermal records.
+The same HIP F32-to-F16 preparation is shared by both modes;this comparison
+does not close original-F32 device/numerical/task-quality qualification. Its
+separate checklist below remains open. The dated progress snapshots that
+follow remain historical evidence,not current incomplete-suite status.
 
 ## Eighteenth native result: overfull PASS; last original task active
 
@@ -1831,9 +1924,10 @@ executor policy are hash-pinned rather than copied or weakened.
 - Preserve slower results,all failures,and the OFF reference's two scopes.
 
 One attempt per setting is a descriptive original-suite comparison,not proof
-of a universal quality or throughput gain. The first three native pairs above
-are preliminary;full collection/review/retirement and the overall verdict
-remain open.
+of a universal quality or throughput gain. The earlier dated native pairs were
+preliminary. Actual full collection/review/retirement and all19pairs are now
+bound by the final report at the top;statistical quality and the primary cause
+of intermediate anomalies remain unproved.
 
 ## Qualified comparison publisher prepared
 
@@ -1871,15 +1965,18 @@ After actual complete collection,run:
 python3 -B tools/qualification/mini_thinking_comparison.py evidence/halo-q2-mini-nothink-mtp-20261108-r893 evidence/halo-q2-mini-thinking-mtp-20261108-r895
 ```
 
-The outputs will be `thinking-off-vs-on.json` and `thinking-off-vs-on.csv`
-under R895;both are currently absent. Evidence:
+The actual final invocation now exits0and writes `thinking-off-vs-on.json` and
+`thinking-off-vs-on.csv`under R895 after strict full collection/retirement.
+The earlier75incomplete-publication refusals remain preserved. Method evidence:
 `comparison-report-preparation.json`,the four actual report/control thermal
 records and retained initial checker source/log/status. These are publication
-method checks,not a finished comparison or a new GPU/model request.
+method checks,separate from the actual final comparison and not new GPU/model work.
 The later `collected-layout-qualification.json` and two actual layout-control
-thermal records bind the corrected reader. Running controller inputs stay exact;
-actual ON collection and final table remain pending.
+thermal records bind the corrected reader. Original controller inputs stayed
+exact. Actual final evidence is `final-thinking-comparison-thermal/`and
+`thinking-comparison-delivery.json`;all19pairs and795ONartifact hashes verify.
 
 The requested thinking comparison takes priority over the prepared SSM
 prefill experiment. Its build kit remains retained but is not automatically
-admitted;its future plan must use the later actual thinking-run predecessor.
+admitted;any later scope needs a fresh plan/live barrier against the then-current
+registry predecessor. The completed thinking comparison is not a future grant.

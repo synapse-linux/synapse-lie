@@ -1,0 +1,138 @@
+{
+  "schema": "lie.original-mini-thinking-final-delivery.v1",
+  "complete_original_task_pairs": 19,
+  "off_native_PASS": 10,
+  "on_native_PASS": 18,
+  "off_native_exceptions": 4,
+  "on_native_exceptions": 0,
+  "raw_fail_to_pass": 9,
+  "raw_pass_to_fail": 1,
+  "known_OFF_verifier_bootstrap_confounds": 4,
+  "mode_comparable_pairs": 15,
+  "mode_comparable_fail_to_pass": 5,
+  "mode_comparable_pass_to_fail": 1,
+  "unclassified_verifier_pairs": 0,
+  "only_ON_native_failure": "nginx-request-logging",
+  "off_first_failed_operational_review_preserved": true,
+  "first_task_retried": false,
+  "same_scored_setup_validated": true,
+  "reporter_import_source_sha256": {
+    "mini_thinking_comparison.py": "a93a746f11a5c867d3164565d7324106a3e559ad1af809d9bb034a86bac4d1d3",
+    "mini_combined_report.py": "984484d3dd2bba12a5dd73dc7073097912c24ef6d201cfd71e9d035d093d8ec2",
+    "mini_verifier_evidence.py": "f10f54e5e39f9bcff74256c869e98d3f67d57b7a4e58250a9773fd99056b92ea",
+    "mini_continuation_retirement.py": "a87a1ec35d05f6a72191684adc2719c8be2856f3e28d0173a968a1df6a5a12af",
+    "mini_executor_outcomes.py": "9b829ad3bfc27bf63f593b5909d4daf67c29af7e1a20f20f6413842f9a95eb2a"
+  },
+  "outputs_sha256": {
+    "thinking-off-vs-on.json": "226c8474379e4673295fdd87a09221c3dd4b619316610d2ca59f3faf206d6765",
+    "thinking-off-vs-on.csv": "b3769f120e8ea0401ae39906ac96f2034c6733fe43168f05b8edfbc94ac85fc4",
+    "native-diagnostics-off-vs-on.json": "6afa25017e912cc693d1e4b069b00a4461c68e2b87367e571911c0d526e3be26",
+    "native-diagnostics-off-vs-on.csv": "379e0bab0a6439fb5803553f80eede9ad0fc8e41e5cf3b4e3c3aa6d11b239a16"
+  },
+  "receipt_sha256": {
+    "admission.json": "4002947c41e07c575a68448d70b18e7a0af67d0225b34f001fa4a193d0839046",
+    "independent-review.json": "e97f9529e1e2516c508fa097f5e791695b558acfc1b1c3a34c00569dc7f0b625",
+    "strong-closure.json": "7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa",
+    "release.json": "230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931",
+    "external-check.json": "cd42859649120cf6fade59e10202d93aa877af1b310c2bbb4ba6f52b1e762b2d",
+    "external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828"
+  },
+  "collected_artifact_hashes_verified": 795,
+  "collection_verification_sha256": "5e03609894651d5fa5b4f2f439913c1495dda9f772d16bbd3c3a24a4a973d14b",
+  "keeper_retirement_read_sha256": "ae66fd5a48d2ebdceba48cdd370662b7fc936f2e41f6662b246b77bd331c2660",
+  "all_native_workload_groups_and_containers_retired": true,
+  "keeper_and_server_child_additionally_retired": true,
+  "two_post_release_KFD_scans_empty": true,
+  "registry_tail_matches_original_release": true,
+  "model_metadata_unchanged": true,
+  "lease_policy": "owner-waived-five-fds",
+  "lease_or_port_locks_claimed": false,
+  "publisher_actual_exit_code": 0,
+  "diagnostics_actual_exit_code": 0,
+  "thermal_result_sha256": {
+    "final-thinking-comparison-thermal": "a7eaa5d77f0a925846e29f081a87126a293d811583d65b8ce3afc55e5a3792b3",
+    "final-native-diagnostics-thermal": "2bd488cf376d11439ec6910e865714fcb2bd39a212da47930321d5df27e420ea"
+  },
+  "peak_local_CPU_sensor_c": {
+    "final-thinking-comparison-thermal": 52.125,
+    "final-native-diagnostics-thermal": 62.5
+  },
+  "summed_native_task_seconds": {
+    "off": 41102.327022,
+    "on": 52894.30568
+  },
+  "shared_PASS_pairs": 9,
+  "shared_PASS_ON_wall_longer": 9,
+  "shared_PASS_median_ON_OFF_wall_ratio": 3.1497276221229265,
+  "complete_scalar_diagnostic_totals": {
+    "off": {
+      "scheduler": {
+        "completed": 2819,
+        "cancelled": 1,
+        "failed": 1616,
+        "output_validation_errors": 0,
+        "reasoning_tokens": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 2,
+        "forced_reasoning_tokens": 0
+      },
+      "completions": {
+        "retired_jobs": 4436,
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 2817,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0
+      },
+      "token_loops": {
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0
+      }
+    },
+    "on": {
+      "scheduler": {
+        "completed": 477,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0,
+        "reasoning_tokens": 1215253,
+        "reasoning_only_stops": 15,
+        "length_in_reasoning": 22,
+        "length_in_answer": 0,
+        "forced_reasoning_tokens": 0
+      },
+      "completions": {
+        "retired_jobs": 477,
+        "empty_open": 16,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0,
+        "stop_token_known": 455,
+        "stop_token_unknown": 0,
+        "whitespace_only": 0
+      },
+      "token_loops": {
+        "detected_jobs": 11,
+        "episodes": 20,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 20,
+        "answer_episodes": 0
+      }
+    }
+  },
+  "primary_trajectory_exact_periodic_tasks": {
+    "off": 3,
+    "on": 1
+  },
+  "timing_scope": "Native task and CLI wall; variable-work core rates, not isolated GPU or fixed PP2048/TG128 benchmark. Sum includes native failures and OFF infrastructure-confounded rows.",
+  "semantic_loop_exclusion_or_primary_numerical_cause_proven": false,
+  "single_attempt_per_mode_not_statistical_quality_gain": true,
+  "new_precision_or_quality_default_promoted": false,
+  "raw_private_text_or_token_ID_values_exported": false,
+  "new_GPU_work_or_model_request_after_original_suite": false,
+  "future_grant": false
+}

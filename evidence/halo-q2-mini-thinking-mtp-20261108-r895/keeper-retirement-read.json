@@ -1,0 +1,45 @@
+{
+  "schema": "lie.original-mini-post-release-owner-check.v1",
+  "actual_exit_code": 0,
+  "read_only": true,
+  "source_sha256": "22e440215f010745c5bd8962f7ea7e597f0a1f2c9cf6c19b47fbf756de676014",
+  "source": "import hashlib,json,time\nfrom pathlib import Path\nbase=Path('/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-mini-thinking-mtp-20261108-r895')\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nplan=json.loads((base/'plan.json').read_bytes())\nassert sha(base/'plan.json')=='4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b'\nassert Path('/proc/sys/kernel/random/boot_id').read_text().strip()==plan['boot_id']\nassert sha(base/'strong-closure.json')=='7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa'\nassert sha(base/'release.json')=='230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931'\nstrong=json.loads((base/'strong-closure.json').read_bytes())\nidentities=[{'pid': 2526635, 'start_ticks': 154944691, 'group': 2526635}, {'pid': 2526643, 'start_ticks': 154944713, 'group': 2526642}]\nfor row in strong['owned_identities']:\n identities.append(dict(pid=row['pid'],start_ticks=row['start_ticks'],group=row['process_group']))\ngroups={r['group']for r in identities}\nscans=[]\nfor _ in range(2):\n matching=[];members={str(g):[]for g in groups}\n for proc in Path('/proc').iterdir():\n  if not proc.name.isdecimal():continue\n  try:fields=(proc/'stat').read_text().rsplit(') ',1)[1].split()\n  except (FileNotFoundError,PermissionError,ProcessLookupError):continue\n  pid=int(proc.name);start=int(fields[19]);group=int(fields[2])\n  if any(pid==r['pid']and start==r['start_ticks']for r in identities):matching.append(pid)\n  if group in groups and fields[0]!='Z':members[str(group)].append(pid)\n kfd=sorted(p.name for p in Path('/sys/class/kfd/kfd/proc').iterdir())\n scans.append(dict(matching_original_identities=matching,groups=members,kfd=kfd))\n time.sleep(.1)\nunchanged=True\nfor asset in plan['model_assets'].values():\n s=Path(asset['path']).stat();actual=dict(device=s.st_dev,inode=s.st_ino,bytes=s.st_size,mtime_ns=s.st_mtime_ns,ctime_ns=s.st_ctime_ns)\n unchanged=unchanged and actual==asset['stat']\ntail=json.loads(Path(plan['registry_path']).read_bytes().splitlines()[-1])\nassert tail['event']=='window_release'and tail['label']==plan['label']and tail['receipt_sha256']==sha(base/'release.json')and tail['strong_closure_sha256']==sha(base/'strong-closure.json')\npassed=unchanged and all(not s['matching_original_identities']and not s['kfd']and not any(s['groups'].values())for s in scans)\nprint(json.dumps(dict(passed=passed,scans=scans,model_metadata_unchanged=unchanged,registry_tail_matches_original_release=True,keeper_and_server_child_included=True,identities_checked=len(identities),groups_checked=len(groups),lease_policy=plan['lease_policy'],lease_or_port_locks_claimed=False,new_GPU_work=False,future_grant=False)))\nraise SystemExit(0 if passed else 1)\n",
+  "identity_source_sha256": "63cacdac2028aa871026d4f21662c703375e55923d8a0dafdce000ebe7600581",
+  "stderr": "",
+  "new_GPU_work": false,
+  "future_grant": false,
+  "observation": {
+    "passed": true,
+    "scans": [
+      {
+        "matching_original_identities": [],
+        "groups": {
+          "2526642": [],
+          "2526635": [],
+          "2760133": [],
+          "2760131": []
+        },
+        "kfd": []
+      },
+      {
+        "matching_original_identities": [],
+        "groups": {
+          "2526642": [],
+          "2526635": [],
+          "2760133": [],
+          "2760131": []
+        },
+        "kfd": []
+      }
+    ],
+    "model_metadata_unchanged": true,
+    "registry_tail_matches_original_release": true,
+    "keeper_and_server_child_included": true,
+    "identities_checked": 5,
+    "groups_checked": 4,
+    "lease_policy": "owner-waived-five-fds",
+    "lease_or_port_locks_claimed": false,
+    "new_GPU_work": false,
+    "future_grant": false
+  }
+}
