@@ -56,13 +56,18 @@ record retains that failed check. Keeper/freezer integration,fresh target hashes
 actual builds,loaded-image and numerical/quality/performance gates remain open.
 A read-only predecessor adapter now reuses the unchanged19-task native verifier
 and reconciles the final comparison table without rewriting failures. Six CPU
-methods pass;its actual call during Mini returns75before remote access because
-collection/comparison/retirement are unfinished. Full collected success and
-connection to the future build keeper remain unqualified.
+methods pass;the actual during-Mini75refusal is preserved. The later first
+full-success call exits0on all19collected tasks,preserving18PASS/one failure
+and the exact final comparison/retirement chain. A bounded target read verifies
+138build/tool/SDK inputs,including the previously deferred full rocBLAS hash.
+The new matched-build kit packages35source/license/contract members and all23
+transitive parent headers. Actual capsule/scope controls pass;the original
+12-header-cardinality packaging failure remains preserved. No remote build
+or GPU qualification has started;fresh freeze/admission remains required.
 The independent matched-build reviewer is now implemented:five CPU method
 controls pass,including real archive corruption and command/image refusals.
 It reads artifacts without rerunning clients or compiles. Its first review of
-actual F32 target outputs and keeper/freezer integration remain pending.
+actual F32 target outputs and owned build admission remain pending.
 An actual local relocatable link now resolves all21C17 client imports through
 the four retained archives,with no remaining project imports. Its six embedded
 GPU images are an exact subset of the qualified server,including SmallGemm F32.

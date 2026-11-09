@@ -1,3 +1,45 @@
+## 2026-11-09 — Original-F32 matched build kit connected to actual Mini retirement
+
+The existing Mini predecessor adapter now passes its first actual complete
+success branch:19original tasks,18PASS/one failed verdict preserved,zero native
+exceptions,exact final comparison/CSV and strong/release/external chain. Earlier
+incomplete75refusal remains. Actual projection SHA256
+dc423c5f42fe1bf8dc7e6c936cce989e3712998dcab0bab7b5439dd7dad14430.
+CPU0/76.0C<98C;no original task or passing method suite is rerun.
+
+A bounded masked read on .157 verifies138reached build/tool/SDK files,
+981349066bytes,including full287095592-byte rocBLAS SHA256
+9f1f808ac10d3aed67d2893ad83a840311362db6b25d0eacdb3c7fcc60923c9b.
+Every available historical pin matches;the current registry remains the Mini
+release,KFD empty,model metadata unchanged,CPU39.875C and GPU38C. Disk241GiB/
+available RAM122GiB. This is file inspection/compiler-path queries,not a build
+or model payload read. Source/failure/status are retained in R896.
+
+The R897kit packages35source/license/contract members(67717compressed bytes),
+the unchanged matched C++20loader/C17client recipes,39retained model images/
+6fixture image hashes and all23transitive owned headers byte-identical to R886.
+Initial local packaging1used the earlier12-header inventory as the complete
+closure;it failed before creating the kit. Source/log/failure are preserved;
+corrected preparation0/50.375C,with complete MD-record binding. An initial
+read-only metadata type error is retained separately;no target work resulted.
+
+Actual capsule unpack/input validation and ten new wrong-scope refusals pass,
+CPU0/53.375C. Eighteen lifecycle helper bodies and the original transport/
+retirement ASTs are reused exactly;new adapters invoke the unchanged F32builder
+and independent reviewer. The evidence-collection cap is4GiB for the seven
+linked clients plus independently extracted images,not a model payload budget.
+The freezer is prepared against actual retired Mini receipts/current138-file
+metadata;it has not frozen or admitted a scope yet. Full target SHA checks
+remain mandatory before stage. Actual masked build,generated dependency/link
+closure,GPU arrays/graphs/loaded images,model consumers/memory,task quality and
+fixed PP2048/TG128 AR/MTP comparisons remain open. No default or future grant.
+
+Evidence:R896/{actual-mini-predecessor.json,read-fresh-build-inputs.py,
+fresh-build-inputs-read.json,prepare-f32-build-kit.py,matched-kit-preparation-
+initial-failure.json};E/r897-original-f32-matched-build-kit/{preparation.json,
+masked-build-method-checks.json,workspace-inputs.json,freeze-build.py}and actual
+CPU thermal records. Existing F32checklist updated without claiming device work.
+
 ## 2026-11-09 — Thinking Mini closed:18/19PASS; full OFF/ON report
 
 All19original ON tasks complete,18PASS/one reward0/no exception. The last task,

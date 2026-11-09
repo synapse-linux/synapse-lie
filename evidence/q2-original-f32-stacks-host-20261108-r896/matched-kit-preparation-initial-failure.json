@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 1,
+  "initial_source_sha256": "161972e0389a915d223005a607f92cd7f49924ca1bd9ddfb821c851c1621585b",
+  "thermal_result_sha256": "42fa86d12e2387be93f754a04b28075871da3f32b0505328e00f2276f55392f5",
+  "failure": "The earlier 12-header inventory was incorrectly assumed to be the full owned-include dependency closure; the actual MD record contains 23 parent-identical headers.",
+  "kit_created": false,
+  "remote_stage_or_build": false,
+  "GPU_used": false,
+  "future_grant": false
+}

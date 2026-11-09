@@ -1300,12 +1300,15 @@ Concrete R896 execution checklist:
 - [x] Matched loader/client recipes,payload and nine CPU method controls.
 - [x] Unchanged original Mini verifier adapter,six CPU controls and actual early75.
 - [x] Independent build-artifact reviewer and five CPU method controls.
-- [ ] Package the exact source/header capsule and connect existing owned build,
+- [x] Package the exact source/header capsule and connect existing owned build,
   review,collection and external-retirement helpers;preserve waived leases/ports.
+  R897has35members/all23transitive parent headers;actual capsule/source validation
+  and ten new scope refusals pass. Actual target build is still separate.
 - [ ] Wire the freezer to actual full thinking Mini retirement and final report.
-- [ ] Freeze fresh target identities for the123literal recipe inputs plus actual
-  ar/readelf/nm/objcopy helpers;complete compiler/header/implicit-dependency binding.
-  The deferred full rocBLAS hash is still required after Mini,not during it.
+- [ ] Complete compiler/header/implicit-dependency binding. The123literal recipe
+  inputs plus actual ar/readelf/nm/objcopy,compiler internals and reached SDK
+  files now have138fresh hashes;full rocBLAS hash is read and matches. Actual
+  generated header/link/runtime closure remains open until the admitted build.
 - [ ] Execute the separately admitted masked build and independent review of
   both loader arms/six model clients and the numerical client,without GPU recompiles.
 - [ ] Extract the bounded original stack inputs and qualify actual device arrays,
@@ -1315,7 +1318,7 @@ Concrete R896 execution checklist:
 - [ ] Complete separate original-task quality and fixed-input corpus-walk
   PP2048/TG128 AR/MTP comparisons before any production/default qualification.
 
-## Post-thinking predecessor reader: early refusal checked, full success open
+## Post-thinking predecessor reader: actual full success now verified
 
 `tools/qualification/mini_thinking_retirement.py`adds a read-only adapter for
 the later masked build. It reuses the five source-pinned,unchanged original
@@ -1328,12 +1331,31 @@ operational completion never becomes all-task-PASS or quality promotion.
 Six CPU methods pass once,exit0,peak51.375C<98C,covering missing terminal files,
 wrong scopes/counts/receipts,rewritten failures and edited CSV. The actual call
 on still-live R895 returns75before remote access or verifier loading. A separate
-actual import/source/plan/scored-setup replay exits0. The full real collected
-success branch and connection to the future keeper/freezer remain unqualified.
+actual import/source/plan/scored-setup replay exits0. After the original Mini
+closes,the first actual full collected-success call exits0,CPU76.0C<98C. Its
+19task/18PASS/zero-exception projection preserves the failed verdict and exact
+final JSON/CSV;SHA256`dc423c5f42fe1bf8dc7e6c936cce989e3712998dcab0bab7b5439dd7dad14430`.
+R897's freezer consumes this actual projection and fresh138-file metadata.
+Actual freeze/admission remains separate and has not run at this checkpoint.
 No frozen publisher,server,controller or original harness is edited.
 R896 evidence:`mini-retirement-reader-delivery.json`,
 `mini-retirement-import-binding.json`and the method/early-read thermal records.
 This creates no target access,build,admission,reservation or future grant.
+
+The later bounded input read does access only build/SDK metadata/code on .157:
+138files/981349066bytes,including full287095592-byte rocBLAS,all available
+historical hashes match. No model payload is read,staged or converted.
+Current-source capsule preparation initially exits1because12previously listed
+headers were mistaken for the full transitive MD closure. All23actual owned
+headers bind to the qualified parent;the failed source/log/status are preserved.
+Corrected packaging0and actual capsule/scope controls0produce a67717-byte,
+35-member source/license capsule. Eighteen lifecycle functions remain exact,
+no passing original method tests are replayed,and the inner builder/reviewer
+stay unchanged. New scope/refusal checks are CPU contract evidence,not an
+actual target compilation,loaded image,numerical result or task-quality proof.
+R897's collection bound is4GiB to retain complete seven-client/image outputs;
+no model data is included. Actual freeze/runtime barriers and device gates
+remain on the checklist above;no future grant is created.
 
 ## Matched original-F32 build payload: CPU methods checked, target not admitted
 
