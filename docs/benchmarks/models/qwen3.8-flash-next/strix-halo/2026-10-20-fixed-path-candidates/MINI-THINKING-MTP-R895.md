@@ -40,6 +40,18 @@ new model request,harness/server/controller/policy or kernel change. Complete
 19-task collection/review/strong/external retirement and final comparison remain
 open;the original-F32 preparation stays parked while the suite is active.
 
+The04:28:03UTC read of active mteb-retrieve finds eight saved agent turns,
+19distinct tool calls and eight distinct complete roundtrip fingerprints.
+No exact periodic recurrence,token-repeat episode,empty completion or failed/
+cancelled executor job is observed in this partial sample. Three traceback
+text-marker occurrences remain positive;they are not distinct exceptions or
+a native task verdict. Semantic loops and later anomalies are not excluded.
+All four observer-source pins match the qualified earlier read,the exact plan/
+keeper/server/runner bind,actual read0,local CPU50.5C. Evidence:
+`active-periodic-task-audit-20261109T042803579788Z.json`,
+`active-mteb-first-read-binding.json`and`active-mteb-first-read-thermal/`.
+No model request or running input is changed;the last native verdict is pending.
+
 ## STOP source review and existing scoped-observer contract
 
 Ten exact retained R886 source files independently rehash to its strong

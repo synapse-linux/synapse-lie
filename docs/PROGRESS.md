@@ -21,6 +21,14 @@ source binding,read thermal result,native-progress-18.json. No retry,new request
 settings/harness change or resumed optimization. Full collection/review/strong
 closure/external retirement and final comparison remain open.
 
+The04:28UTC read of the active last task finds8distinct saved turns/19distinct
+tool calls,no sampled exact periodic recurrence/empty completion/token-repeat
+episode,and3traceback text markers. Those markers remain observed;they are not
+distinct exceptions or a task verdict. Observer source pins/plan/keeper/server/
+runner bind,read0/local CPU50.5C. Evidence:R895/active-mteb-first-read-binding.json
+and its exact audit/thermal inputs. This partial observation excludes neither
+semantic loops nor later anomalies,and adds no model request or policy change.
+
 ## 2026-11-09 — OpenSSL PASS; thinking suite17/19with16PASS
 
 Original openssl-selfsigned-cert finishes04:00:22UTC,reward1/no exception,
