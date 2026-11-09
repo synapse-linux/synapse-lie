@@ -206,6 +206,18 @@ Evidence:`active-build-cython-native-read-binding.json`and its referenced
 source-bound observation/thermal result. No model/task command or active-run
 mutation. The original19-task coverage and final review remain incomplete.
 
+At22:27:52UTC,the same qualified passive observer reads active `extract-elf`:
+19distinct complete agent roundtrips and36distinct tool calls,no exact period
+at three complete cycles and no empty terminal waits. Task deltas retain20
+completed requests/37390reasoning tokens,zero failed/cancelled/validation
+errors,token-repeat episodes or empty completions. One traceback and two
+missing-file text occurrences are not native task exceptions. The native
+result is absent;these partial fingerprints do not exclude semantic loops,
+prove useful work or establish a numerical cause. Same-task/keeper/server/
+source checks pass;local CPU peaks50.125C<98C. Evidence:
+`active-extract-elf-native-read-binding.json`and its source-bound observation/
+thermal result. No model/task command,benchmark change or extra GPU work.
+
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.
