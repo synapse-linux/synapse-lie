@@ -1,3 +1,26 @@
+## 2026-11-09 — Overfull PASS; thinking suite18/19with17PASS
+
+Original overfull-hbox finishes04:18:24UTC,reward1/no exception,in1076.629351s
+(17min57s),CLI1081.318324976s/0. Native receipt
+224ea406b2627b5b97b70bfe7d8a0965cb81e0a07e2f9c3038dea8a7a4f1cbda.
+OFF BadRequestError after7877.580980s is preserved;its solution was not assessed.
+Raw pairs now show9fail-to-pass/1pass-to-fail,including the same four known
+OFF-bootstrap confounds. Eight shared-PASS pairs remain slower ON. These are
+partial different-work outcomes/walls,not an isolated kernel or overall quality
+gain. The last original task,mteb-retrieve,is active on the same keeper/server.
+
+Read0,local peak50.75C<98C;reference/generic/transformed/sent-body layers and
+unchanged scored setup reconstruct independently. Native progress18preserves
+all17earlier rows,anomalies and source pins. Reasoning19653tokens,MTP18717drafts/
+13187accepted. PP101763new tokens/57calls/75.416382957s;decode24454tokens/
+11269calls/643.654390473s. Cache11hits/15lookups,65536reported reuse,
+52captures/51evictions,skipped/compressed0;no failed phase call/cancellation.
+Variable-work counters do not prove GPU-only/fixed PP2048/TG128 speed or physical
+KV correctness. Evidence:R895/completed-task-18-phase-timing-qualified-audit.json,
+source binding,read thermal result,native-progress-18.json. No retry,new request,
+settings/harness change or resumed optimization. Full collection/review/strong
+closure/external retirement and final comparison remain open.
+
 ## 2026-11-09 — OpenSSL PASS; thinking suite17/19with16PASS
 
 Original openssl-selfsigned-cert finishes04:00:22UTC,reward1/no exception,

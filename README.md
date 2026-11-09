@@ -1,7 +1,10 @@
 [Requested thinking-ON/MTP comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 same saved server/model and19original tasks,only scored thinking mode changes.
 The ON campaign was admitted14:31:17UTC after verified OFF retirement.
-At2026-11-09T04:01UTC,seventeen of19original tasks are complete:sixteen PASS and one reward0.
+At2026-11-09T04:19UTC,eighteen of19original tasks are complete:seventeen PASS and one reward0.
+Overfull-hbox passes in1076.629351s(17min57s),versus OFF BadRequestError after
+7877.580980s(2h11min18s). Its OFF solution was not assessed;the native client
+error remains preserved. The last original task,mteb-retrieve,is active.
 Openssl-selfsigned-cert passes in613.745410s(10min14s),versus148.649693s OFF;
 all eight shared-PASS pairs observed so far have longer ON walls. This is a
 partial variable-work comparison,not a fixed kernel-performance result.
@@ -16,7 +19,7 @@ those partial counts are not final full-response coverage.
 Configure-git-webserver passes in984.879680s(16min25s);its OFF reward0also
 preceded pytest because of download HTTP503. All four known OFF-bootstrap
 confounds remain excluded from attributed thinking quality gains. The same
-suite advances to overfull-hbox,then mteb-retrieve;the full19-task comparison remains open.
+suite advances to its last task,mteb-retrieve;the full19-task comparison remains open.
 The earlier active ELF task has two directly sampled16384-token LENGTH completions,
 entirely reasoning,without an answer or closing marker. Its original log also
 has two output-length warning occurrences. Zero empty-STOP/token-repeat counters
@@ -47,7 +50,7 @@ Git-leak-recovery and fix-git pass in both modes,with longer ON native walls:
 fix-git finds11distinct turns and no observed exact periodic recurrence.
 Cobol passes but takes7409.135055s versus1136.542423s OFF;it records zero cache
 hits across46lookups,versus55/56OFF. Regex-log passes in729.789575s,where OFF
-ended with BadRequestError. The raw preliminary pairs show seven fail-to-pass
+ended with BadRequestError. The raw preliminary pairs now show nine fail-to-pass
 (including four infrastructure-confounded pairs)and one pass-to-fail plus mixed
 timing results;the full comparison is open.
 Headless-terminal passes in3620.057114s versus196.841309s OFF,with72290

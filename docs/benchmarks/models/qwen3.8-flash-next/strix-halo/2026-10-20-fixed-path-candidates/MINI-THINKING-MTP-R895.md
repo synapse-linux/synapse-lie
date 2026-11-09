@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-09,04:01UTC:**thinking ON17/19complete,16PASS,one reward0**,task18overfull-hbox active. The first
+Status,2026-11-09,04:19UTC:**thinking ON18/19complete,17PASS,one reward0**,last task mteb-retrieve active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -10,6 +10,35 @@ The complete OFF campaign R891+R893 is collected/retired,19distinct tasks/
 10PASS. Full ON comparison and overall quality/performance claims remain open.
 The owner explicitly requested the same tests with thinking enabled to see
 whether results improve. The previous native failures remain in the comparison.
+
+## Eighteenth native result: overfull PASS; last original task active
+
+Overfull-hbox finishes2026-11-09T04:18:24.950267Z,reward1/no exception,
+in1076.629351s(17min57s),CLI1081.318324976s/exit0. Native receipt SHA256
+`224ea406b2627b5b97b70bfe7d8a0965cb81e0a07e2f9c3038dea8a7a4f1cbda`.
+OFF ends with BadRequestError after7877.580980s(2h11min18s),not a completed
+solution assessment. That error and its native receipt remain unchanged.
+The raw partial comparison now has nine fail-to-pass/one pass-to-fail;four
+known OFF-bootstrap confounds are unchanged. All eight shared-PASS pairs
+observed so far have longer ON walls. These different-work single attempts
+do not establish an overall/statistical quality benefit or isolated kernel
+speed. The unchanged original suite proceeds to its last task,mteb-retrieve.
+
+The bounded read exits0,local CPU50.75C<98C. Reference/generic/transformed
+source/sent body independently reconstruct,and the exact scored setup passes.
+Native progress18preserves every earlier row,source pin and anomaly. Reasoning
+19653tokens,MTP18717drafts/13187accepted. New executed prefill101763tokens/
+57calls/75.416382957s;decode24454tokens/11269calls/643.654390473s. Cache adds
+11hits/15lookups,65536reported reused tokens,52captures/51evictions,
+skipped/compressed0. No failed prefill/decode call or cancellation is recorded.
+These variable-work counters are not GPU-only/fixed PP2048/TG128 throughput,
+exclusive native-wall attribution or physical cache-correctness proof.
+
+Evidence:`completed-task-18-phase-timing-qualified-audit.json`,source binding,
+`completed-task-18-read-thermal/`and`native-progress-18.json`. No task retry,
+new model request,harness/server/controller/policy or kernel change. Complete
+19-task collection/review/strong/external retirement and final comparison remain
+open;the original-F32 preparation stays parked while the suite is active.
 
 ## STOP source review and existing scoped-observer contract
 
