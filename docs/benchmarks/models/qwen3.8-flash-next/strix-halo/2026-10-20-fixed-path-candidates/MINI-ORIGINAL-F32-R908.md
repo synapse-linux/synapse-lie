@@ -65,7 +65,7 @@ are not substituted for a fixed PP2048/TG128 kernel comparison.
 
 ## Positive anomalies remain visible
 
-At19:00:21UTC,the latest whole-run snapshot records three reasoning-repeat
+At19:00:21UTC,the saved whole-run snapshot records three reasoning-repeat
 episodes,one answer-repeat episode,four LENGTH-in-reasoning increments,four
 empty-open increments and zero executor failures. The next original task is already active;
 these global counters are not attributed solely to the preceding task. Earlier timed
@@ -155,6 +155,22 @@ Evidence:`active-mailman-native-read-binding.json`and its referenced source-boun
 observation/thermal result. No model/task command or active-run mutation.
 The later native mailman PASS is retained in the table;the timed passive read
 remains a partial observation and is not substituted for its verifier.
+
+At19:28:30UTC,the active batching-scheduler task has no native verdict;
+the whole-run snapshot retains12PASS,308completed requests,zero failures
+and ready true. LENGTH-in-reasoning rises4to5;three reasoning/one answer-repeat
+episodes and four empty-open increments remain. A19:28:31UTCqualified passive
+read finds7distinct complete agent roundtrips and12distinct tool calls,no exact
+three-cycle period or empty terminal wait. Task deltas retain8completed
+requests/59863reasoning tokens,zero failed/cancelled/output-validation errors,
+detected token repetitions or empty completions. One missing-file text marker
+is not a native task exception;other audited text-marker categories are zero.
+The result file is absent at that observation. These findings do not exclude
+semantic loops,prove useful work or establish a numerical cause. Same-task/
+keeper/server/source checks pass;local CPU peaks52.125C<98C. Evidence:
+`active-batching-scheduler-length-observation.json`and
+`active-batching-scheduler-native-read-binding.json`. No model/task command or
+active source/settings mutation.
 
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8

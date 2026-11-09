@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-11-09T19:28:30.909186+00:00",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observation_sha256": "be5dfe2fdaac332866d4c8d8da8d8ce786d2fdf2bd4bb11d98b8ebf6e4f54ffa",
+  "completed_original_tasks": 12,
+  "current_task": "llm-inference-batching-scheduler",
+  "active_commands": [
+    "runner-13"
+  ],
+  "ready": true,
+  "counters": {
+    "completed_requests": 308,
+    "failed_requests": 0,
+    "reasoning_repeat_episodes": 3,
+    "answer_repeat_episodes": 1,
+    "empty_open": 4,
+    "length_in_reasoning": 5
+  },
+  "new_native_verdict": false,
+  "semantic_loop_or_numerical_cause_proven": false,
+  "current_run_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}

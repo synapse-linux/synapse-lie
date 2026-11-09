@@ -12,6 +12,18 @@ retain three reasoning-repeat episodes/one answer-repeat episode/four
 LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
 Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..12.json.
+Later19:28:30UTCtelemetry retains12native PASS,308completed/zero failed
+requests,ready true;LENGTH-in-reasoning rises4to5 during active
+llm-inference-batching-scheduler. Three reasoning/one answer-repeat episodes
+and four empty-open increments remain. The19:28:31UTCqualified passive read
+finds7distinct complete agent roundtrips,12distinct tool calls,no exact
+three-cycle period or empty terminal wait. Task deltas retain8completed
+requests/59863reasoning tokens,zero failed/cancelled/validation errors,
+detected token repetitions or empty completions. One missing-file text marker
+is not a native exception. Native verdict and semantic/numerical cause remain
+unproven. Local CPU52.125C<98C;no active-run/source/task changes.
+Evidence:active-batching-scheduler-length-observation.json and
+active-batching-scheduler-native-read-binding.json.
 Mailman takes2h32min versus the preceding R895thinkingON1h23min13s;
 its larger generated reasoning workload is not a fixed performance comparison.
 The native PASS does not close the pending19-task quality/retirement scope.
