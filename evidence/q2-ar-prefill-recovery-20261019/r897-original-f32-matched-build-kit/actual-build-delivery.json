@@ -1,0 +1,65 @@
+{
+  "schema": "lie.original-f32-matched-build-delivery.v1",
+  "passed": true,
+  "plan_sha256": "37170b592f02edda938e14e277952f40ee790b43759d8f09f6259cd8cca8fbef",
+  "source_commit": "3bc1c01ea7fc26f8f36ae8526c37e29be55724c3",
+  "build_actual_exit_code": 0,
+  "review_actual_exit_code": 0,
+  "driver_actual_exit_code": 0,
+  "collection_actual_exit_code": 0,
+  "external_actual_exit_code": 0,
+  "artifact_hashes_verified": 1546,
+  "strong_sha256": "dcb9ea38b6929d8a176822b56ae93568ec4b557f6457b898e9e3e9225304365e",
+  "release_sha256": "1b6a57f04da91706a0080c90f19499e5fea71aeb7d8e4371a5c7ed45feebcd48",
+  "review_sha256": "e3c5c28f0745ff9e5c25c974dc4f551ed76f3a666fb35d6b2cfccd8d0f03e645",
+  "build_result_sha256": "9ef588ee2eb01217fd2dc6825b7f8b02a1b7ce0bc781f1e6078df33703bf6d38",
+  "model_clients": {
+    "parent": {
+      "bench": {
+        "sha256": "3ccb4131ef6c6e6762a3011964136327e1c573fc804612e25f68b6aeb0e2e0ec",
+        "embedded_images": 39
+      },
+      "server": {
+        "sha256": "1b3e55e01584627b7feb2c39913dc3d309a366719b395e098dc3fcd5e9e4aa38",
+        "embedded_images": 39
+      },
+      "captured": {
+        "sha256": "838b386a9f06e669f39b163f9068b4714ec4030eecebb215c29ebfc2b571761d",
+        "embedded_images": 39
+      }
+    },
+    "original-f32": {
+      "bench": {
+        "sha256": "c2f1e1a1dc34f5de19a17300ec2e2c1e3f13edbdf3b97039384042035dff8fc5",
+        "embedded_images": 39
+      },
+      "server": {
+        "sha256": "b6ffc38b0b84c50a16718b9e6fe21f667e300abb128164f7ccc03bf6802d4f41",
+        "embedded_images": 39
+      },
+      "captured": {
+        "sha256": "8c91deb38f4c02c586ed75f59edfe07fd2db2f266f3c36d8dfbf62b98b556001",
+        "embedded_images": 39
+      }
+    }
+  },
+  "numerical_client_sha256": "b705fc7a77edfe23571ce395a0d23ff019e87d77342e6e8f9e4da747cf62e7ab",
+  "numerical_embedded_images": 6,
+  "host_cpp20_translations": 2,
+  "host_c17_translations": 1,
+  "model_links": 6,
+  "numerical_links": 1,
+  "exactly_one_host_archive_member_changed_per_arm": true,
+  "GPU_numerical_units_recompiled": false,
+  "actual_loaded_images_verified": false,
+  "dynamic_runtime_closure_verified": false,
+  "model_payload_access": false,
+  "model_inference": false,
+  "actual_GPU_qualification": false,
+  "numerical_or_quality_or_performance_qualified": false,
+  "normal_default_changed": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "ports": [],
+  "future_grant": false
+}

@@ -1,3 +1,32 @@
+## 2026-11-09 — R897 actual matched original-F32 build closed and collected
+
+The frozen masked scope37170b59 executes both C++20 host-loader translations,
+one C17 numerical-client translation,six model links and one fixture link.
+Build0,independent review0,driver0(no timeout),collection0and external0.
+All1546strong-bound artifact hashes verify. Exactly one host archive member
+changes per arm;all six model clients retain the same39numerical GPU images,
+and the standalone numerical client retains its six pinned images. Generated
+header/link dependencies and archive membership/order pass actual replay;
+no numerical HIP translation is recompiled. Both arm clients remain private.
+
+Strong dcb9ea38b6929d8a176822b56ae93568ec4b557f6457b898e9e3e9225304365e;
+release1b6a57f04da91706a0080c90f19499e5fea71aeb7d8e4371a5c7ed45feebcd48
+at06:19:59.994954UTC. Collector verifies keeper termination before transfer;
+external two-scan workload/group/KFD,boot,model-metadata and exact registry-tail
+checks pass. Standing owner-waived FDs/ports are explicit;no locks are claimed.
+Collection CPUpeak77.875C<98C;full local private outputs remain ignored.
+
+This closes the masked build,not loaded-device/runtime-library,numerical,
+private-loader model/memory,task-quality or performance gates. No model payload
+is read,no inference runs,no attention/default changes and no future grant.
+The next separate device scope must use these exact saved outputs and bounded
+original stack inputs. The owner's Spark quality-removal note remains bound
+to the prior source-verified Q8-to-FP8 and HC F16-to-Q8 prohibitions;HIP's
+F32-to-F16 stack preparation is a distinct boundary,not a proven failure cause.
+Evidence:E/r897-original-f32-matched-build-kit/{actual-build-delivery.json,
+verification.json,masked-build-plan.json,external-check.json}and collected
+strong/release/independent-review receipts. Existing checklist updated in place.
+
 ## 2026-11-09 — Original-F32 matched build kit connected to actual Mini retirement
 
 The existing Mini predecessor adapter now passes its first actual complete

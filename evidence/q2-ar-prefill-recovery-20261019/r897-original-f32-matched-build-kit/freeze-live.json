@@ -1,0 +1,10 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "source_sha256": "51fcd15711679de4dd5ce824ca7a152bc38f27479d9f1b0fa42b2da0d8d5b8e6",
+  "remote_source_sha256": "2f2c61a04633ee761b148dad6da9fdd529f25a99c3f68e45f00882cf2e95f448",
+  "admitted": false,
+  "remote_stage": false,
+  "GPU_used": false,
+  "future_grant": false
+}

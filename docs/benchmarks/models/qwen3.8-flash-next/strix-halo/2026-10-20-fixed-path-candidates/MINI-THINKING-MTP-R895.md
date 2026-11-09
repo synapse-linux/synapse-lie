@@ -1295,6 +1295,17 @@ R896 evidence:`build-review-method-delivery.json`and
 target outputs,keeper/freezer integration and runtime/GPU/quality/performance
 qualification remain open. Current Mini/server/harness are unchanged.
 
+Actual R897 masked build,2026-11-09:freeze0,build0,review0,driver0,
+collection0and external0. All1546artifact hashes verify. Both host-loader arms,
+six model clients and standalone numerical client are collected;39model/six
+fixture images match their retained references. Strong`dcb9ea38b6929d8a176822b56ae93568ec4b557f6457b898e9e3e9225304365e`,
+release`1b6a57f04da91706a0080c90f19499e5fea71aeb7d8e4371a5c7ed45feebcd48`.
+Keeper termination is checked before collection;two external owned-process/
+group scans,KFD,boot,model metadata and registry tail pass. Leases/ports are
+owner-waived. No device execution,loaded-runtime proof,model-quality or speed
+claim follows from these build/link checks. Complete private outputs stay local;
+public delivery:`E/r897-original-f32-matched-build-kit/actual-build-delivery.json`.
+
 Concrete R896 execution checklist:
 
 - [x] Matched loader/client recipes,payload and nine CPU method controls.
@@ -1304,13 +1315,16 @@ Concrete R896 execution checklist:
   review,collection and external-retirement helpers;preserve waived leases/ports.
   R897has35members/all23transitive parent headers;actual capsule/source validation
   and ten new scope refusals pass. Actual target build is still separate.
-- [ ] Wire the freezer to actual full thinking Mini retirement and final report.
-- [ ] Complete compiler/header/implicit-dependency binding. The123literal recipe
+- [x] Wire the freezer to actual full thinking Mini retirement and final report.
+  R897 freeze exits0 and binds the completed R895 receipts and final comparison.
+- [x] Complete build-time compiler/header/link-dependency binding. The123literal recipe
   inputs plus actual ar/readelf/nm/objcopy,compiler internals and reached SDK
   files now have138fresh hashes;full rocBLAS hash is read and matches. Actual
-  generated header/link/runtime closure remains open until the admitted build.
-- [ ] Execute the separately admitted masked build and independent review of
+  generated header/link dependencies now pass the actual matched build/review.
+  Dynamically loaded runtime libraries remain a separate open device gate.
+- [x] Execute the separately admitted masked build and independent review of
   both loader arms/six model clients and the numerical client,without GPU recompiles.
+  R897 build0/review0/collection0/external0;1546artifact hashes verified.
 - [ ] Extract the bounded original stack inputs and qualify actual device arrays,
   guards,FP64,eager/capture/changed replay and actual loaded libraries/images.
 - [ ] Verify original-F32 prepared types,AR/MTP consumers and memory in the shared

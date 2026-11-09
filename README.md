@@ -1,3 +1,10 @@
+The separately admitted original-F32 matched build now passes build,independent
+review,collection and external retirement. All1546artifact hashes verify;both
+loader arms link bench/server/captured clients with the same39GPU images.
+This is a masked host build only. Actual device numerics,loaded libraries,
+model consumers/memory,task quality and performance remain to be qualified.
+No precision/attention default changes. [Scope and checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#independent-f32-build-reviewer-method-controls-only).
+
 [Completed thinking-ON/MTP Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 all19original tasks are collected and retired. Thinking ON has18PASS,one
 reward0/no exception;OFF has10PASS,five reward0and four exceptions. Nine raw
