@@ -1,9 +1,9 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at22:00:57UTC:fifteen native PASS/reward1,no exceptions;
-extract-elf active. Latest build-cython-ext passes in
-4510.555671native seconds,descriptive core PP1255.235324/TG39.256213,
-MTP58083drafted/41770accepted,53384reasoning tokens.
+Current partial result at22:30:00UTC:sixteen native PASS/reward1,no exceptions;
+openssl-selfsigned-cert active. Latest extract-elf passes in
+1726.456777native seconds,descriptive core PP1256.287084/TG38.699185,
+MTP35510drafted/25277accepted,37548reasoning tokens.
 Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
@@ -11,7 +11,7 @@ rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
 retain three reasoning-repeat episodes/one answer-repeat episode/six
 LENGTH-in-reasoning/four empty-open increments,zero executor failures. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..15.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..16.json.
 The batching-scheduler native PASS does not erase its two recorded LENGTH
 increments;the whole19-task quality/review/retirement scope remains incomplete.
 At22:27:52UTC,the unchanged qualified passive observer reads active extract-elf:
@@ -23,7 +23,7 @@ are not native exceptions. Native verdict is absent;no semantic-loop exclusion,
 useful-work or numerical cause is inferred. Exact task/keeper/server/source
 checks pass;local CPU50.125C<98C. No original benchmark,server or task mutation.
 Evidence:active-extract-elf-native-read-binding.json and its observation/thermal
-result. The current15PASS do not close the full19-task quality/retirement scope.
+result. The15PASS observed then did not close the full19-task quality/retirement scope.
 At21:17:42UTC,a qualified passive read of active build-cython-ext finds25
 distinct complete agent roundtrips,73distinct tool calls,no exact three-cycle
 period and no empty terminal waits. Task deltas retain26completed requests/
