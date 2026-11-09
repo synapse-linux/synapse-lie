@@ -1,3 +1,37 @@
+## 2026-11-09 — R899 original-F32 GPU arrays pass; full model gates stay open
+
+Actual masked compile/link of the corrected C17fixture0;all six retained
+numerical images remain exact,no numerical HIP translation. All48GPUcases,
+144eager/capture/changed-input epochs and independent review exit0. Full retained
+arrays pass independent FP64fsum checks across11619720outputs,7746480exact basis
+outputs and all guards. Nine corruptions of actual saved arrays refuse. Maximum
+absolute error9.474822306287933e-06is reported under unchanged per-output forward
+error bounds,not substituted as a global tolerance. Actual SmallGemm rows9and
+hipBLAS rows2048dispatches are traced separately;no throughput inference.
+
+R898's original failure stays failed. R899 reuses its authenticated6236160F32
+bytes,no new GGUF read,and changes only mandatory options in the qualification
+client. Neither private model arm nor any model numerical kernel changes.
+R899 workload0/review0/driver0/collection0/external0;434artifact hashes verify.
+Strong336b4a25b2b7c87978c15d3958edd3363f7ca0081fd70033c19dea79e89b139d;
+releasea93490d5e488742fba2f49dda1926beb0103fc3ae8df8362527f9a12dee8f667.
+Collector checks keeper termination;two external owned PID/group/KFD scans,
+boot/model metadata/registry checks pass. Remote CPUpeak85.25C<100C,local
+collection52.875C<98C. Standing waived FD/ports are explicit,no locks claimed.
+
+A source-pinned CPU-only saved-trace supplement binds SmallGemm's file URI to
+its343904-byte pinned client image. rocBLAS's module is memory-only,no snapshots.
+Its profiler JSON has malformed UTF-8;original bytes/initial strict-reader failure
+remain. Explicit partial metadata decoding repairs nothing and does not replace
+the successful CSV/full-array numerical gate. Actual loaded-code-object byte
+custody and dynamic-library closure remain open;
+so do original-F32 private model-loader/AR/MTP/memory,original-task quality and
+fixed PP2048/TG128 AR/MTP performance. The collector's broad GPUqualification
+flag stays false;the bounded delivery separately records standalone GPU outputs
+verified. No default change or future grant. Existing checklist updated in place.
+Evidence:E/r899-original-f32-numerical-retry/delivery.json and actual collected
+independent review/strong/release;report ORIGINAL-F32-NUMERICS-R899.md.
+
 ## 2026-11-09 — R899 corrected fixture retry prepared; native runtime controls pass
 
 Actual C17matrix-runtime tests add mandatory-NULL/size refusal and pass normal.

@@ -1,9 +1,14 @@
-The separately admitted original-F32 matched build now passes build,independent
-review,collection and external retirement. All1546artifact hashes verify;both
-loader arms link bench/server/captured clients with the same39GPU images.
-This is a masked host build only. Actual device numerics,loaded libraries,
-model consumers/memory,task quality and performance remain to be qualified.
-No precision/attention default changes. [Scope and checklist](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md#independent-f32-build-reviewer-method-controls-only).
+[Original-F32 GPU diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-NUMERICS-R899.md):
+48cases/144eager,capture and changed-input replay epochs pass independent
+saved-array FP64 review across11,619,720outputs. All7,746,480basis outputs retain
+original F32coefficients exactly. Buffer guards and nine corruption refusals pass.
+R898's failed qualification-client NULL-options call is preserved;R899 fixes
+only that client initialization,compiles/links one C17client and retains all six
+numerical GPU images. Model clients and attention stay unchanged.
+All434collected hashes and external retirement pass,CPUpeak85.25C<100C.
+This closes the isolated output checks,not complete loaded-code/runtime custody,
+the private model loader/AR/MTP/memory,task quality or PP/TG performance gates.
+No precision/default promotion or future grant.
 
 [Completed thinking-ON/MTP Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 all19original tasks are collected and retired. Thinking ON has18PASS,one

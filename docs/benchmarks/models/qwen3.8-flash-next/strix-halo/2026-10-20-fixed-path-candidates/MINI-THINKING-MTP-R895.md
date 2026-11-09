@@ -1327,6 +1327,11 @@ Concrete R896 execution checklist:
   R897 build0/review0/collection0/external0;1546artifact hashes verified.
 - [ ] Extract the bounded original stack inputs and qualify actual device arrays,
   guards,FP64,eager/capture/changed replay and actual loaded libraries/images.
+  Original extraction passes R898;its NULL-options fixture failure stays preserved.
+  Corrected R899 passes48cases/144epochs,11619720full outputs/7746480exact basis
+  outputs,all guards and independent FP64review. All434hashes/external retirement
+  pass. **Loaded-code bytes and complete dynamic-library custody remain open**,
+  so this combined item is not closed. [Actual result and scope](ORIGINAL-F32-NUMERICS-R899.md).
 - [ ] Verify original-F32 prepared types,AR/MTP consumers and memory in the shared
   model owner;the standalone numerical fixture alone cannot close these.
 - [ ] Complete separate original-task quality and fixed-input corpus-walk

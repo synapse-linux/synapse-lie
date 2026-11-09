@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "scope": "Read-only saved JSON structure inspection, after successful CSV-based numerical review",
+  "error": "Strict UTF-8 decoder rejects one rocprof JSON result; original bytes retained; no numerical gate waived.",
+  "GPU_used": false,
+  "future_grant": false
+}

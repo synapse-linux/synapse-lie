@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "source_sha256": "05ed59aed05005b05ce8feacc331c85026d999cb7865d63cc8fddce27abb27cc",
+  "read_only_saved_metadata_projection": true,
+  "original_bytes_unchanged": true,
+  "records": [
+    {
+      "case": 14,
+      "strict_JSON_UTF8_valid": true,
+      "raw_json_sha256": "3c3ef876d943ffe0a03fcdce541672410e8910020ae1d6167fab591d1e6b9ba2",
+      "code_objects": 2,
+      "file_backed_image_bindings": [
+        {
+          "code_object_id": 2,
+          "source_image_sha256": "1acb5529dff7e68dd40462a25fbc4dbf32b2fb8a3530892752f165f6c879768c",
+          "bytes": 343904,
+          "file_URI_binds_frozen_client": true,
+          "recorded_small_symbols": 27,
+          "HSA_memory_bytes_captured": false
+        }
+      ],
+      "memory_only_module_count": 1,
+      "code_object_snapshots_saved": false,
+      "complete_loaded_byte_custody": false
+    },
+    {
+      "case": 22,
+      "strict_JSON_UTF8_valid": false,
+      "raw_json_sha256": "19aead510fb689f9056ee7940e782b47709abce3fc6ef37abe06f6edf589a8a7",
+      "code_objects": 3,
+      "file_backed_image_bindings": [],
+      "memory_only_module_count": 3,
+      "code_object_snapshots_saved": false,
+      "complete_loaded_byte_custody": false
+    }
+  ],
+  "CSV_and_full_array_numerical_review_unchanged": true,
+  "malformed_JSON_preserved": true,
+  "complete_dynamic_runtime_or_loaded_image_gate_closed": false,
+  "GPU_used": false,
+  "model_inference": false,
+  "performance_assessed": false,
+  "future_grant": false
+}
