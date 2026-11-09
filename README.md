@@ -6,7 +6,8 @@ thinkingON/embeddedMTP,C1/one attempt and unchanged Mini/Harbor. Task quality is
 pending; the older R89518/19result does not qualify this different build.
 [Current native results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md):
 break-filter-js-from-html PASS in1954.371s,fix-ocaml-gc PASS in2130.753s;
-2/19complete,no native exceptions,pypi-server active.
+pypi-server PASS in1762.025s;3/19complete,no native exceptions,
+nginx-request-logging active.
 Two reasoning-repeat episodes and one LENGTH-in-reasoning remain recorded;
 the partial PASS is not whole-build qualification.
 
