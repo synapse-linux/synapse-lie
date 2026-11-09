@@ -47,6 +47,19 @@ original-F32/GPU numerical gate remain open;the original Mini keeps running.
 
 ## Active Cython01:08UTC: an answerless STOP
 
+A later bounded read at01:35:39UTC confirms that the original task is advancing:
+25agent turns,73distinct tool calls,and24distinct complete roundtrip
+fingerprints out of25. No exact period1..32repeats for three complete cycles
+in that saved partial trajectory. This does not establish absence of semantic
+loops:core counters now report one reasoning-token repetition episode and two
+empty-open completions. Failed/cancelled phase jobs and output-validation errors
+remain0. Two traceback text markers are observations,not distinct exceptions.
+The read exits0,local CPU55.125C;all source layers/sent body and the exact same
+plan/keeper/server bind. Evidence:`active-periodic-task-audit-20261109T013539561104Z.json`,
+`active-cython-late-read-binding.json`and`active-cython-late-read-thermal/`.
+The OFF task passed in1333.225834s;ON has exceeded that time but has no native
+verdict yet. No task/server/harness settings are changed or requests added.
+
 The saved00:51:58to01:08:45interval of the same original build-cython-ext task
 adds nine completed requests,28663generated/24769reasoning tokens and one
 reasoning-only STOP. A direct01:08:13sample confirms finish=stop,3595output/
