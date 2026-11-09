@@ -1,0 +1,136 @@
+{
+  "schema": "lie.original-mini-partial-native-progress.v1",
+  "observed_at": "2026-11-09T11:30:17.241305+00:00",
+  "plan_sha256": "06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194",
+  "observation_sha256": "850a2c04e6e0fdaf872b9c8f48dcb3bd97f851dc69ad225c6068a8e477e5797d",
+  "observer_source_sha256": "78dc6b3388cb6a7480a5919a360ee14f6a88b1b556a291d215833a1a22445934",
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1954.37073,
+      "phase_rates": {
+        "prefill": 1284.862476305547,
+        "decode": 36.93880862980304
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 41847,
+        "mtp_accepted_tokens": 29533
+      },
+      "reasoning_tokens": 54888,
+      "exception_type": null
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 2130.753156,
+      "phase_rates": {
+        "prefill": 1283.3899727579676,
+        "decode": 41.52250388905346
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 25411,
+        "mtp_accepted_tokens": 19298
+      },
+      "reasoning_tokens": 26805,
+      "exception_type": null
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1762.024521,
+      "phase_rates": {
+        "prefill": 1275.7640353024585,
+        "decode": 38.5874660895727
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 21651,
+        "mtp_accepted_tokens": 15683
+      },
+      "reasoning_tokens": 19659,
+      "exception_type": null
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 484.140961,
+      "phase_rates": {
+        "prefill": 1216.8717051068854,
+        "decode": 40.92169090920065
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 8730,
+        "mtp_accepted_tokens": 6592
+      },
+      "reasoning_tokens": 7313,
+      "exception_type": null
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 294.288969,
+      "phase_rates": {
+        "prefill": 1220.4696297402427,
+        "decode": 38.360207694043005
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 3852,
+        "mtp_accepted_tokens": 2811
+      },
+      "reasoning_tokens": 3384,
+      "exception_type": null
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 286.370578,
+      "phase_rates": {
+        "prefill": 1296.6147446792147,
+        "decode": 39.94027546189477
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 3800,
+        "mtp_accepted_tokens": 2736
+      },
+      "reasoning_tokens": 2607,
+      "exception_type": null
+    }
+  ],
+  "requested": 19,
+  "completed": 6,
+  "complete": false,
+  "active": [
+    "runner-07"
+  ],
+  "partial_live_counters": {
+    "failed_requests": 0,
+    "reasoning_repeat_episodes": 2,
+    "answer_repeat_episodes": 0,
+    "empty_open": 0,
+    "length_in_reasoning": 1
+  },
+  "terminal_collection_review_and_retirement_pending": true,
+  "causal_quality_or_speed_gain_proven": false,
+  "fixed_PP2048_performance_comparison": false,
+  "current_run_changed": false,
+  "new_GPU_work": false,
+  "future_grant": false
+}
