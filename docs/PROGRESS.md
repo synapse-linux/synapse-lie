@@ -1,3 +1,30 @@
+## 2026-11-09 — ELF PASS; thinking suite16/19with15PASS
+
+Original extract-elf finishes03:50:03UTC,reward1/no exception,in4903.675226s
+(1h21min44s),CLI4908.948284081s/0. Native receipt
+58cca7215c688b493df981fb5e701f2011cf2902619ac97449b2353217cdd94c.
+OFF has reward0/no exception in462.609639s. Its exact verifier stdout rehashes
+to the closed strongad4e3e36and contains one completed pytest session,one
+failed/one passed check. Its solution was assessed;this is not one of the four
+bootstrap-only confounds. This matched pair improves the native outcome with
+more elapsed work;one attempt is not a statistical/overall mode-quality proof.
+
+Qualified read0,local peak75.375C<98C. Reference/generic/transformed/sent-body
+layers and original scored setup reconstruct. Native progress16retains all
+earlier outcomes and at-least-two reasoning-only LENGTH observations;raw
+fail-to-pass8/pass-to-fail1,four known OFF-bootstrap confounds unchanged.
+Task17,openssl-selfsigned-cert,is active on the same keeper/server,no retry.
+
+Reasoning152103tokens,MTP127558drafts/89163accepted. PP301455new tokens/
+161calls/224.597091749s;decode162414tokens/73256calls/4260.107467095s.
+Cache28hits/31lookups,407552reported reuse,127captures/124evictions,
+skipped/compressed0,no failed phase call/cancellation. These variable-work
+counters are not GPU-only/fixed PP2048/TG128 or physicalKV correctness proof.
+Evidence:R895/completed-task-16-phase-timing-qualified-audit.json,source binding,
+read thermal result,completed-elf-off-verifier-binding.json,native-progress-16.json.
+Full19-task collection/review/retirement/comparison remains open. No extra GPU/
+model requests,settings/harness changes or resumed optimization work.
+
 ## 2026-11-09 — Active ELF has two reasoning-only LENGTH responses
 
 At02:52:43and03:14:11UTC,direct saved response metadata reports finish=length,
@@ -17,7 +44,7 @@ native recovery source/body and three Harbor source pins remain unchanged.
 Reads0,local peak76.25C<98C. Evidence:R895/extract-elf-active-length-samples.json,
 extract-elf-active-length-binding.json,two active audits,native recovery audit
 and three thermal records. No private raw snapshots/tokens exported,no harness,
-budget,server or optimization changes. ELF verdict remains pending,15/19complete.
+budget,server or optimization changes. ELF verdict was pending then,15/19complete.
 
 ## 2026-11-09 — Cython PASS in5898s; thinking suite15/19with14PASS
 

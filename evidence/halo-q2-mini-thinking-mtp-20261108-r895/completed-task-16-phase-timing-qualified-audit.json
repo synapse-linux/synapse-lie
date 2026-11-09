@@ -1,0 +1,292 @@
+{
+  "actual_exit_code": 0,
+  "read_only": true,
+  "source_sha256": "0347a2cca8780e5d7a71fb30af94f385d6694a40b50f12fba9ded694a75822ef",
+  "sent_source_sha256": "59fa94c5a7ed011e53543b099beee3b21b326645e9c55b5c015356635f5f5b3a",
+  "stderr": "",
+  "observation": {
+    "passed": true,
+    "scope": "Original task receipt and per-task counter audit, not complete-window review",
+    "observed_at": "2026-11-09T03:51:50.733443+00:00",
+    "label": "halo-q2-mini-thinking-mtp-20261108-r895",
+    "plan_sha256": "4436fba3ecb3adbca40b122160117146f67443da83c6fa5de2550d0164c43f8b",
+    "task": "extract-elf",
+    "native_passed": true,
+    "original_reward": {
+      "reward": 1.0
+    },
+    "exception_type": null,
+    "original_task_seconds": 4903.675226,
+    "command_wall_seconds": 4908.9482840809505,
+    "original_CLI_exit_code": 0,
+    "native_result_sha256": "58cca7215c688b493df981fb5e701f2011cf2902619ac97449b2353217cdd94c",
+    "task_audit_sha256": "eb2c4954d0b7c428d0a7cc08f2d40432973ab7567f9598f00018a1323a856d07",
+    "before_sha256": "68a4ccca56e0807ee275a6168ea4f7c4a663afec45c9324a496f5c70472e1314",
+    "after_sha256": "3b4921a4e34acac30a042094ec350b66d74b6634f652c98f25eda0b4b78907c3",
+    "original_started_at": "2026-11-09T02:28:20.160259Z",
+    "original_finished_at": "2026-11-09T03:50:03.835485Z",
+    "canonical_phase_deltas": {
+      "prefill": {
+        "calls": 161,
+        "tokens": 301455,
+        "duration_ns": 224597091749,
+        "failed_calls": 0,
+        "tokens_per_second": 1342.2034882664157
+      },
+      "decode": {
+        "calls": 73256,
+        "tokens": 162414,
+        "duration_ns": 4260107467095,
+        "failed_calls": 0,
+        "tokens_per_second": 38.12439034800954
+      }
+    },
+    "mtp": {
+      "mtp_drafted_tokens": 127558,
+      "mtp_accepted_tokens": 89163
+    },
+    "reasoning_tokens": 152103,
+    "executor_outcome": {
+      "allowed_to_continue": true,
+      "classification": "no_failed_executor_call",
+      "original_failed_calls": {
+        "prefill": 0,
+        "decode": 0
+      },
+      "original_cancelled_jobs": 0,
+      "original_cancel_during_decode": 0,
+      "original_cancel_during_prefill": 0,
+      "native_passed": true,
+      "native_exception_type": null,
+      "quality_verdict_changed": false,
+      "counters_rewritten": false,
+      "scope": "C1 owned dispatch outcomes; expected cancellation is not a hardware-fault waiver"
+    },
+    "remaining_task_loop_state": "RUNNER-17",
+    "complete_window_collected": false,
+    "final_independent_window_review_pending": true,
+    "GPU_work_started": false,
+    "new_model_request": false,
+    "original_task_retried": false,
+    "harness_modified": false,
+    "future_grant": false,
+    "timing_snapshots": {
+      "before": {
+        "flags": {
+          "enabled": true,
+          "valid": true,
+          "host_cpu_valid": true
+        },
+        "counters": {
+          "owner_turns": 482622,
+          "owner_ns": 33542171320335,
+          "owner_other_ns": 73921866492,
+          "owner_cpu_turns": 482622,
+          "owner_cpu_ns": 33319702316182,
+          "owner_snapshot_cpu_ns": 131054542,
+          "owner_prepare_cpu_ns": 52802983817,
+          "owner_steering_cpu_ns": 117633510,
+          "owner_slot_scan_cpu_ns": 168550964,
+          "owner_store_cpu_ns": 70266371,
+          "poll_active_ns": 0,
+          "poll_idle_ns": 9428560410002,
+          "decode_gaps": 478371,
+          "decode_gap_ns": 9672981510,
+          "gap_other_service_ns": 6359943490,
+          "blocked_intervals": 0,
+          "blocked_ns": 0
+        },
+        "service": {
+          "prefill": {
+            "calls": 3459,
+            "tokens": 6681861,
+            "duration_ns": 4931984955741,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          },
+          "decode": {
+            "calls": 478766,
+            "tokens": 1125929,
+            "duration_ns": 28438704034849,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          },
+          "restore": {
+            "calls": 395,
+            "tokens": 2518574,
+            "duration_ns": 1980657270,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          },
+          "capture": {
+            "calls": 1671,
+            "tokens": 0,
+            "duration_ns": 95579805983,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          }
+        },
+        "preparation": {
+          "available": true,
+          "timing_valid": true,
+          "submitted": 3459,
+          "bound": 3459,
+          "consumed": 3459,
+          "discarded": 0,
+          "io_failures": 0,
+          "observed_wait_ns": 4972638020195,
+          "read_calls": 59019807,
+          "read_bytes": 18886338240,
+          "cache_hits": 15308455
+        },
+        "cache": {
+          "captures": 1671,
+          "lookups": 395,
+          "hits": 219,
+          "misses": 176,
+          "reused_tokens": 2518574,
+          "evictions": 1665,
+          "skipped": 0,
+          "compressed_captures": 0,
+          "ssd_enabled": false
+        },
+        "SSD": {
+          "enabled": false,
+          "writes": 0,
+          "errors": 0,
+          "cancelled": 0,
+          "read_bytes": 0,
+          "written_bytes": 0,
+          "read_ns": 0,
+          "write_ns": 0
+        },
+        "unimplemented_latency_placeholder_nonnull": false
+      },
+      "after": {
+        "flags": {
+          "enabled": true,
+          "valid": true,
+          "host_cpu_valid": true
+        },
+        "counters": {
+          "owner_turns": 556072,
+          "owner_ns": 38039607938844,
+          "owner_other_ns": 79690689104,
+          "owner_cpu_turns": 556072,
+          "owner_cpu_ns": 37791135667860,
+          "owner_snapshot_cpu_ns": 150238215,
+          "owner_prepare_cpu_ns": 56878226752,
+          "owner_steering_cpu_ns": 135192645,
+          "owner_slot_scan_cpu_ns": 193706785,
+          "owner_store_cpu_ns": 80518006,
+          "poll_active_ns": 24359,
+          "poll_idle_ns": 9828894876989,
+          "decode_gaps": 551596,
+          "decode_gap_ns": 11100565333,
+          "gap_other_service_ns": 7317500795,
+          "blocked_intervals": 1,
+          "blocked_ns": 30149
+        },
+        "service": {
+          "prefill": {
+            "calls": 3620,
+            "tokens": 6983316,
+            "duration_ns": 5156382907112,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          },
+          "decode": {
+            "calls": 552022,
+            "tokens": 1288343,
+            "duration_ns": 32698811501944,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          },
+          "restore": {
+            "calls": 426,
+            "tokens": 2926126,
+            "duration_ns": 2277093581,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          },
+          "capture": {
+            "calls": 1798,
+            "tokens": 0,
+            "duration_ns": 102445747103,
+            "failed_calls": 0,
+            "active": 0,
+            "valid": true
+          }
+        },
+        "preparation": {
+          "available": true,
+          "timing_valid": true,
+          "submitted": 3620,
+          "bound": 3620,
+          "consumed": 3620,
+          "discarded": 0,
+          "io_failures": 0,
+          "observed_wait_ns": 5199032547737,
+          "read_calls": 63376682,
+          "read_bytes": 20280538240,
+          "cache_hits": 16531168
+        },
+        "cache": {
+          "captures": 1798,
+          "lookups": 426,
+          "hits": 247,
+          "misses": 179,
+          "reused_tokens": 2926126,
+          "evictions": 1789,
+          "skipped": 0,
+          "compressed_captures": 0,
+          "ssd_enabled": false
+        },
+        "SSD": {
+          "enabled": false,
+          "writes": 0,
+          "errors": 0,
+          "cancelled": 0,
+          "read_bytes": 0,
+          "written_bytes": 0,
+          "read_ns": 0,
+          "write_ns": 0
+        },
+        "unimplemented_latency_placeholder_nonnull": false
+      }
+    },
+    "native_timestamp_phases": {
+      "environment_setup": {
+        "available": true,
+        "started_at": "2026-11-09T02:28:20.167247Z",
+        "finished_at": "2026-11-09T02:28:27.734265Z",
+        "seconds": 7.567018
+      },
+      "agent_setup": {
+        "available": true,
+        "started_at": "2026-11-09T02:28:27.734329Z",
+        "finished_at": "2026-11-09T02:29:41.606269Z",
+        "seconds": 73.87194
+      },
+      "agent_execution": {
+        "available": true,
+        "started_at": "2026-11-09T02:29:41.606398Z",
+        "finished_at": "2026-11-09T03:49:18.903470Z",
+        "seconds": 4777.297072
+      },
+      "verifier": {
+        "available": true,
+        "started_at": "2026-11-09T03:49:24.530229Z",
+        "finished_at": "2026-11-09T03:49:47.679228Z",
+        "seconds": 23.148999
+      }
+    }
+  }
+}

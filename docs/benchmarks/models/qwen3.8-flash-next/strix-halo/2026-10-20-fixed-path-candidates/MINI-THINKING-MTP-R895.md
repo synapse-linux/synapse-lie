@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini thinking comparison R895
 
-Status,2026-11-09,02:29UTC:**thinking ON15/19complete,14PASS,one reward0**,task16extract-elf active. The first
+Status,2026-11-09,03:51UTC:**thinking ON16/19complete,15PASS,one reward0**,task17openssl-selfsigned-cert active. The first
 original task passes in4277.194827s,versus the OFF native timeout10872.239108s.
 Tasks2and3pass in both modes but take longer with thinking enabled.
 Task4changes from OFF PASS to ON reward0;its verifier runs eight checks,
@@ -1002,6 +1002,35 @@ GPU/model run or live Mini/server/controller/harness change. Actual target
 loader compilation,full executable link,private dispatch,original-value
 arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
 
+## ELF PASS: a native outcome improvement with higher elapsed work
+
+Extract-elf finishes2026-11-09T03:50:03.835485Z with reward1,no exception,
+native4903.675226s(1h21min44s),CLI4908.948284081s/exit0. Native receipt SHA256:
+`58cca7215c688b493df981fb5e701f2011cf2902619ac97449b2353217cdd94c`.
+OFF finishes with reward0/no exception in462.609639s(7min43s). Its exact verifier
+stdout matches closed strongad4e3e36and contains a completed pytest session,
+one failed/one passed check. Its solution was assessed;this is distinct from
+the four OFF-bootstrap-only rows. The native outcome improves in this pair,
+with substantially more elapsed work. One attempt per mode does not establish
+statistical or universal quality improvement or an isolated kernel effect.
+
+Read0/local CPU75.375C<98C. Original reference,generic wrapper,configuration
+transform and sent body reconstruct independently;unchanged scored setup still
+passes. Evidence:`completed-task-16-phase-timing-qualified-audit.json`,
+`completed-task-16-source-binding.json`,`completed-task-16-read-thermal/`,
+`completed-elf-off-verifier-binding.json`and`native-progress-16.json`.
+Earlier failures and the at-least-two sampled answerless LENGTH responses remain.
+The raw preliminary pairs show8fail-to-pass/1pass-to-fail,with the same four
+known OFF-bootstrap confounds;the complete comparison remains unpublished.
+
+Actual task counters:152103reasoning tokens,MTP127558drafts/89163accepted.
+PP301455new tokens/161calls/224.597091749s;decode162414tokens/73256calls/
+4260.107467095s. Cache28hits/31lookups,407552reported reused tokens,
+127captures/124evictions,skipped/compressed0;no failed phase call/cancelled job.
+These variable-work counters are not GPU-only,fixed PP2048/TG128 or physical
+cache-correctness proof. The suite continues to openssl-selfsigned-cert under
+the same keeper/server;no original task is retried or settings/harness changed.
+
 ## Active ELF: two direct reasoning-only LENGTH samples
 
 At02:52:43.879307and03:14:11.674829UTC,saved completion metadata reports
@@ -1021,7 +1050,7 @@ The original03:21trial log contains two `Output length exceeded:` occurrences.
 Its unchanged recovery handler was already reviewed;prefix occurrences alone
 are not distinct failures or an exact request-to-log mapping. Zero empty-STOP
 counters do not exclude the two directly observed answerless LENGTH responses.
-The native ELF verdict is still pending;no quality or numerical cause is inferred.
+The native ELF verdict was pending at that read;no quality or numerical cause is inferred.
 
 Evidence:`extract-elf-active-length-samples.json`,
 `extract-elf-active-length-binding.json`,the02:49/03:20active audits,

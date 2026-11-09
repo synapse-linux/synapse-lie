@@ -1,0 +1,17 @@
+{
+  "schema": "lie.original-off-ELF-verifier-binding.v1",
+  "passed": true,
+  "original_strong_sha256": "ad4e3e36792585f93b144d4f737de6a5952826f8c70bd06149c7779c7116534d",
+  "verifier_stdout_relative_path": "q2/benchmark/jobs/lie-q2-mini-mtp-r893-16-extract-elf/extract-elf__drXVHCU/verifier/test-stdout.txt",
+  "verifier_stdout_sha256": "b60f120e60d598acbb9532199d225b160a8760e5f7b58a3f03fa9466d781712e",
+  "native_receipt_sha256": "2cd4d3900e99568b838a8d2e5d6ab61ea57e63a2c1c902cf20573964410beceb",
+  "native_reward_zero_preserved": true,
+  "actual_pytest_session_started": true,
+  "pytest_failed": 1,
+  "pytest_passed": 1,
+  "solution_was_assessed": true,
+  "bootstrap_only_failure": false,
+  "raw_stdout_exported": false,
+  "new_model_request": false,
+  "future_grant": false
+}
