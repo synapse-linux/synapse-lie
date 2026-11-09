@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "cases": 2,
+  "epochs": 6,
+  "outputs_checked": 3741696,
+  "exact_basis_outputs": 2494464,
+  "actual_corruptions_refused": 9,
+  "arrays": [
+    {
+      "role": "router",
+      "epoch": 0,
+      "outputs": 1050624,
+      "maximum_absolute_error": 0.0,
+      "output_sha256": "3b2aa973f7925528445b7d79cd97209c0ecb67ba3dc99e8d6ad8cb24a0cd4e58",
+      "reference_sha256": "f0a2d21ac9db63368407b916fe34dbebd76d009fd1216a0d586e307883e58eca"
+    },
+    {
+      "role": "router",
+      "epoch": 1,
+      "outputs": 1050624,
+      "maximum_absolute_error": 9.426366887055337e-08,
+      "output_sha256": "278bce83deb8afb107218a05c7d74e8e5a14630543f3ee7dd68a4cfcef4bf152",
+      "reference_sha256": "4b16dbb2b8031f441834c81e2c915a23823d81d4d77a6da8756613b656d5e1dd"
+    },
+    {
+      "role": "router",
+      "epoch": 2,
+      "outputs": 1050624,
+      "maximum_absolute_error": 0.0,
+      "output_sha256": "3549f7b012d3360ea4c6aa9a35167c902a88cab9624bd8b77e50866658eb7ea0",
+      "reference_sha256": "bdb57a7cb898816be7771b4c3803ba25fc05605916ee835b01c045a1bd982b67"
+    },
+    {
+      "role": "alpha-beta",
+      "epoch": 0,
+      "outputs": 196608,
+      "maximum_absolute_error": 0.0,
+      "output_sha256": "4f653b68b8c678ee6b436dd3f045b439c2b05fb7e14586a548605ef756909609",
+      "reference_sha256": "48f4defc65e414888c9032cd367f078965a01964e8dce9d5630104ad4412c903"
+    },
+    {
+      "role": "alpha-beta",
+      "epoch": 1,
+      "outputs": 196608,
+      "maximum_absolute_error": 1.0690200724638999e-08,
+      "output_sha256": "d5d12897e4f3f1d8cc394c2deca69eeb094f3100e1f8c1e9fafb6801c9e72edf",
+      "reference_sha256": "7fa1b98b7b5d973bd3f090ca638283bd04d12404d213ab35eb11586bbe296453"
+    },
+    {
+      "role": "alpha-beta",
+      "epoch": 2,
+      "outputs": 196608,
+      "maximum_absolute_error": 0.0,
+      "output_sha256": "2a313301688115fb79e365439a77ed2e029da47c9c79dc2ff82db4edea768a46",
+      "reference_sha256": "3d05343a85e77e0ee8b9ef293a8ab395857e6f111aa32c77487e8045021ba1de"
+    }
+  ],
+  "oracle_unmodified": true
+}
