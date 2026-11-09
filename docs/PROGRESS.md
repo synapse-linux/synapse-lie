@@ -16,6 +16,16 @@ different generated agent work/single attempts do not isolate engine speed
 or a precision cause. Its PASS does not erase retained repetitions or empty
 completions. The latest whole-run counter snapshot includes the already active
 mailman and is not attributed solely to the preceding task.
+At17:46:23UTC,the unchanged qualified passive observer reads active mailman:
+42distinct complete agent roundtrips,157tool calls/154distinct,max count2;
+no exact three-cycle period or empty terminal wait. Task deltas retain43
+completed requests,193423reasoning tokens,zero failed/cancelled/validation
+errors,zero token-repeat episodes/stops and zero empty completions. Nine
+missing-file text markers are not native task exceptions. Its native result
+is absent;no verdict,semantic-loop exclusion,useful-work or numerical cause
+is inferred. Original task/server unchanged;local CPU49.625C<98C.
+Evidence:active-mailman-native-read-binding.json and its source-bound native
+observation/thermal result. No new model or task command.
 At13:46:52UTC,headless remains active with8/19PASS,147completed requests,
 zero executor failures;whole-run reasoning-repeat episodes rise2to3 and
 LENGTH-in-reasoning3to4,empty-open remains2. A13:48:11UTCqualified passive

@@ -126,6 +126,20 @@ observation is distinct from task exceptions and does not by itself identify
 the response or its cause. Metadata:`active-headless-empty-open-observation.json`.
 No original-task,model,source or configuration change.
 
+At17:46:23UTC,a qualified passive read of active mailman finds42distinct
+complete agent roundtrips and157tool calls/154distinct,with a maximum call
+count of two. No exact periodic sequence at three complete cycles or empty
+terminal wait is observed. Task deltas retain43completed requests and193423
+reasoning tokens,zero failed/cancelled/output-validation errors,zero detected
+token repetitions or repeat stops,and zero empty completions. Nine missing-file
+text occurrences are not native task exceptions;other audited text-marker
+categories are zero. The native result is absent at that observation. Exact
+fingerprints do not exclude semantic loops,prove useful work or establish a
+numerical cause. Different generated work prevents an isolated speed comparison.
+Same-task/keeper/server/source checks pass;local CPU peaks49.625C<98C.
+Evidence:`active-mailman-native-read-binding.json`and its referenced source-bound
+observation/thermal result. No model/task command or active-run mutation.
+
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.
