@@ -1,3 +1,10 @@
+[Optimization campaign closed; original-F32 Mini](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-FINAL-R907.md):
+the final tiled candidate passes the two saved-array numerical cases but fails
+the actual model loaded-image gate and stays excluded. No speedup is claimed.
+R908 now runs the original19-task Mini with the saved R897 original-F32 server,
+thinkingON/embeddedMTP,C1/one attempt and unchanged Mini/Harbor. Task quality is
+pending; the older R89518/19result does not qualify this different build.
+
 [Original-F32 GPU diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-NUMERICS-R899.md):
 48cases/144eager,capture and changed-input replay epochs pass independent
 saved-array FP64 review across11,619,720outputs. All7,746,480basis outputs retain
@@ -23,8 +30,9 @@ custody,original-task quality and long-context cost remain open. No default prom
 [F32 tiled candidate build and ISA](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-TILED-BUILD-R905.md):
 the measured prefill-cost family now has a source-wired F32-only candidate.
 Two target functions compile/link with original modules retained;exact-function
-ISA confirms full F32operations and no half conversion. Actual GPU numerical,
-model and performance qualification remain pending;normal defaults stay unchanged.
+ISA confirms full F32operations and no half conversion. R906/R907 now qualify
+the two saved numerical cases, but the model image gate fails; the candidate
+stays excluded and has no qualified speed result. Normal defaults stay unchanged.
 
 [Completed thinking-ON/MTP Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-MTP-R895.md):
 all19original tasks are collected and retired. Thinking ON has18PASS,one

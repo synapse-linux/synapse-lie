@@ -1,0 +1,13 @@
+{
+  "label": "lie-original-f32-matched-build-20261109-r897",
+  "plan_sha256": "37170b592f02edda938e14e277952f40ee790b43759d8f09f6259cd8cca8fbef",
+  "strong_sha256": "dcb9ea38b6929d8a176822b56ae93568ec4b557f6457b898e9e3e9225304365e",
+  "release_sha256": "1b6a57f04da91706a0080c90f19499e5fea71aeb7d8e4371a5c7ed45feebcd48",
+  "build_result_sha256": "9ef588ee2eb01217fd2dc6825b7f8b02a1b7ce0bc781f1e6078df33703bf6d38",
+  "server_sha256": "b6ffc38b0b84c50a16718b9e6fe21f667e300abb128164f7ccc03bf6802d4f41",
+  "original_F32_loader": true,
+  "existing_39_numerical_images_exact": true,
+  "new_tiled_kernel_selected": false,
+  "task_quality_pending": true,
+  "future_grant": false
+}

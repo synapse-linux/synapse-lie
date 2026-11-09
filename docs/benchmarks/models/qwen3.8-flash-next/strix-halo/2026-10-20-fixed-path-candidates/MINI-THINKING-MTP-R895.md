@@ -1346,8 +1346,13 @@ Concrete R896 execution checklist:
   with changed sequences/draft acceptance. **Original-task quality remains
   open**,so this combined qualification item and the default stay unchanged.
   The [R905 F32 tiled candidate](ORIGINAL-F32-TILED-BUILD-R905.md) passes a
-  separately masked compile/link and static ISA audit only;its actual device
-  arrays/model selection/speed are not yet qualified and do not close this item.
+  separately masked compile/link and static ISA audit. R906/R907 now pass
+  the two saved numerical cases, but the model loaded-image gate fails and
+  the candidate stays excluded; no speed result is claimed. The optimization
+  campaign is stopped. Original Mini R908 is active on the saved R897
+  original-F32 SGEMM/SmallGemm server, with the original thinkingON/MTP settings.
+  This item remains open until that build's native task-quality results exist.
+  [Final candidate disposition](ORIGINAL-F32-FINAL-R907.md).
 
 ## Post-thinking predecessor reader: actual full success now verified
 

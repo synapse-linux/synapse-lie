@@ -1,3 +1,26 @@
+## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
+
+R906's two original-F32 GPU commands exit0. Its original reader failure1 is
+retained: declared8448LDS differs from actual8704-byte dispatch allocation.
+R907's corrected independent CPU replay reuses those exact arrays/traces with
+no numerical GPU rerun:3741696outputs/2494464exact basis,nine corruption refusals
+pass unchanged FP64 checks. Its subsequent original-model AR command exits1
+at the strict loaded-image gate;expected tiled image is absent and zero new
+tiled launches are recorded. No MTP profile or cost comparison starts. Both
+failed scopes close/release with external retirement0;56/39hashes verify.
+Candidate stays excluded;no new tuning or performance/quality claim.
+
+Original Mini R908 admits09:33:18UTC,keeper2764398/start161796795,
+server2764403/start161796815,plan06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194.
+It uses saved R897 original-F32 serverb6ffc38b,thinkingON/embeddedMTP,C1,
+19original tasks/one attempt,context256K/Yarn2/chunk2048/output16384/KVauto/liveON.
+Original Mini/Harbor settings and all native failures stay unchanged. CPU100C,
+owner-waived FD/ports;keeper owns review,strong process/group/container closure,
+release and external check. One local observer2943439/start44054756 monitors
+read-only and collects only after actual retirement;no task restart path.
+Task quality remains pending;R895's earlier18/19does not qualify this server.
+See ORIGINAL-F32-FINAL-R907.md. No further optimization or future grant.
+
 ## 2026-11-09 — R905 masked F32 tile build and exact-function ISA pass
 
 Actual C++20/HIP compile pair,two client links,independent review,driver,
