@@ -232,6 +232,18 @@ source checks pass;local CPU peaks50.125C<98C. Evidence:
 `active-extract-elf-native-read-binding.json`and its source-bound observation/
 thermal result. No model/task command,benchmark change or extra GPU work.
 
+At23:30:36UTC,the unchanged qualified observer reads active `mteb-retrieve`:
+16distinct complete agent roundtrips,42tool calls/39distinct,max count2;
+no exact period at three complete cycles or empty terminal wait. Task deltas
+retain16completed requests/14133reasoning tokens,zero failed/cancelled/
+output-validation errors,token-repeat episodes or empty completions. Four
+traceback text occurrences are not native task exceptions. The native result
+is absent;these partial fingerprints do not exclude semantic loops,prove
+useful work or establish a numerical cause. Exact task/keeper/server/source
+checks pass;local CPU peaks51.125C<98C. Evidence:
+`active-mteb-native-read-binding.json`and its source-bound observation/thermal
+result. The original task and model remain unchanged;no additional GPU work.
+
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.

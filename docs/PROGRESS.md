@@ -14,6 +14,16 @@ native coverage,independent review/collection/retirement remain pending.
 Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..18.json.
 The batching-scheduler native PASS does not erase its two recorded LENGTH
 increments;the whole19-task quality/review/retirement scope remains incomplete.
+At23:30:36UTC,the same qualified passive observer reads active mteb-retrieve:
+16distinct complete agent roundtrips,42tool calls/39distinct,max count2;
+no exact three-cycle period or empty terminal wait. Task deltas retain16
+completed requests/14133reasoning tokens,zero failed/cancelled/validation
+errors,token-repeat episodes or empty completions. Four traceback text markers
+are not native exceptions. Its native result is absent;no semantic-loop
+exclusion,useful-work or numerical cause is inferred. Exact task/keeper/server/
+source checks pass;local CPU51.125C<98C. Original task/model unchanged;
+no new GPU work. Evidence:active-mteb-native-read-binding.json and its
+observation/thermal result. Full19-task review and retirement remain pending.
 At22:27:52UTC,the unchanged qualified passive observer reads active extract-elf:
 19distinct complete agent roundtrips,36distinct tool calls,no exact three-cycle
 period and no empty terminal waits. Task deltas retain20completed requests/
