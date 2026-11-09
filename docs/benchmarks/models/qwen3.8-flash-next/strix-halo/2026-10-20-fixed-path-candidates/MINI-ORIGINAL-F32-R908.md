@@ -8,8 +8,8 @@ Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
 
 ## Current result
 
-At2026-11-09T12:50:57UTC, **7/19tasks are complete and PASS**, with no native
-exception. `regex-log` is active. Keeper2764398/start161796795 and its
+At2026-11-09T13:14:07UTC, **8/19tasks are complete and PASS**, with no native
+exception. `headless-terminal` is active. Keeper2764398/start161796795 and its
 server remain live under frozen plan
 `06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
 Whole-suite task quality, independent terminal review, collection and external
@@ -24,6 +24,7 @@ retirement remain pending. A partial PASS is not whole-build qualification.
 | git-leak-recovery | PASS, reward1, no exception | 294.288969 | 1220.469630 | 38.360208 |
 | fix-git | PASS, reward1, no exception | 286.370578 | 1296.614745 | 39.940275 |
 | cobol-modernization | PASS, reward1, no exception | 4864.720151 | 1280.984141 | 40.340274 |
+| regex-log | PASS, reward1, no exception | 1374.592457 | 1286.232041 | 39.767477 |
 
 This is32min34s of original task wall. The prior thinkingON R895 task passed
 in71min17s. These are different generated agent workloads, one attempt per
@@ -44,7 +45,7 @@ it does not establish a general or statistical quality improvement.
 
 ## Positive anomalies remain visible
 
-At12:50:57UTC,the saved partial whole-run snapshot records two accepted-token repetition
+At13:14:07UTC,the saved partial whole-run snapshot records two accepted-token repetition
 episodes in reasoning, zero in the answer, three LENGTH-in-reasoning counter increments,
 two empty-open counter increments and zero executor failed requests. These counts
 include the admitted run's observations; they are distinct from the native
@@ -86,7 +87,7 @@ or generated token IDs, or logical job IDs. Neither an old18/19score nor a
 passing reader control is substituted for this build's pending full result.
 
 Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
-contains `native-progress-01.json` through `native-progress-07.json`,
+contains `native-progress-01.json` through `native-progress-08.json`,
 `quality-report-controls.json`, the exact
 frozen plan and automatic live observations. Scope: CPU100C, owner-waived
 FD/ports, automatic owned process/group/container closure, release and external
