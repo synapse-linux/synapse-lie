@@ -11,8 +11,8 @@ retain two reasoning-repeat episodes/one LENGTH
 in reasoning,zero executor failures/empty-open/answer-repeat episodes. Full
 native coverage,independent review/collection/retirement remain pending.
 Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..06.json.
-Later12:11:02UTCpartial telemetry retains6/19PASS,cobol active,server ready,
-98completed requests/zero executor failures;LENGTH-in-reasoning rises1to2.
+Saved12:12:04UTCpartial telemetry retains6/19PASS,cobol active,server ready,
+99completed requests/zero executor failures;LENGTH-in-reasoning rises1to3.
 Both reasoning-repeat episodes remain recorded,no answer-repeat/empty-open
 increment. This is not a task verdict or a semantic-loop/numerical-cause proof;
 the original run stays unchanged. Metadata active-cobol-length-observation.json.
