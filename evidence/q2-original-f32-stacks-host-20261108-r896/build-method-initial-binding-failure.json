@@ -1,0 +1,19 @@
+{
+  "schema": "lie.original-F32-build-method-initial-binding-failure.v1",
+  "actual_exit_code": 1,
+  "operation": "Initial inline build-method reader: assert found == set(expected)",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 14, in <module>\nAssertionError: (['/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a', '/usr/bin/c++', '/usr/bin/cc'], [])\n",
+  "original_preparation_path": "evidence/q2-original-f32-stacks-host-20261108-r896/explicit-build-input-preparation.json",
+  "original_preparation_sha256": "fd4c9bddc84adc46f735089fd67515d020cf729eacf06c7949bf5b6d14feff0b",
+  "missing_actual_recipe_coordinates": [
+    "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-q8-weight-hint-normal-build-20261108-r886/workspace/build/model/libgufo_qwen38_flash_next.a",
+    "/usr/bin/c++",
+    "/usr/bin/cc"
+  ],
+  "extra_old_coordinates": [],
+  "builder_source_sha256": "2721f2c046d88c0dc215b71d755a6e6e85a37f4280ff6fd9c15d6d59036e1aa3",
+  "target_access_or_build": false,
+  "GPU_work": false,
+  "failure_not_rewritten_as_success": true,
+  "future_grant": false
+}

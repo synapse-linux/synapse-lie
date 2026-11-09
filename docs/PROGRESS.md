@@ -1,3 +1,27 @@
+## 2026-11-09 — Matched F32 build payload implemented and CPU methods checked
+
+New qwen_f32_stack_build.py consumes the unchanged pinned full-dependency
+recipes inside a separately admitted GPU-masked keeper. It discovers headers
+before host compilation,replaces exactly the loader archive member,preserves
+other member bytes/order,links three clients per arm and requires the same39
+numerical modules. A separate C17 numerical-client executable must retain its
+six expected modules;that fixture does not exercise the private loader.
+
+Nine CPU methods pass once,exit0,local peak59.375C<98C:real ar preservation,
+unrelated-member mutation refusal,dependency parsing,image multiset refusals,
+actual failure/timeout journals and unmasked/unadmitted output refusal. The
+source-bound coordinate reader initially exits1:the old120-file list omits
+the two compiler drivers and original model archive used by numerical linking.
+Its failure remains. The corrected expected list has123inputs,using exact R886
+plan/strong pins;fresh target hashing is still required. Corrected local reader0,
+CPU51.5C;three actual retained GNUld dependency files replay,no passing test rerun.
+
+Evidence:R896/build-method-delivery.json,explicit-build-inputs-current.json,
+qualify-build-method.py,initial failure and both thermal records. Target build
+keeper/freezer/fresh input manifest are not wired yet;no target build/link,
+dynamic load,GPU numerical/model/quality/performance qualification or default
+change. Mini stays live and unchanged;no model payload or new target access.
+
 ## 2026-11-09 — Cython advances with two empty-open completions and one token episode
 
 Bounded read01:35:39UTC confirms the same live R895 keeper/server and RUNNER-15.

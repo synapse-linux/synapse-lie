@@ -75,6 +75,13 @@ still require a separately admitted post-suite window.
 Current full-dependency recipes include system headers;two local client objects
 remain byte-identical under the metadata-only change. Actual target build/link
 and numerical/quality qualification remain open.
+A masked build payload now implements those exact matched recipes:one host
+loader member per arm,six model clients with the same39embedded GPU modules,
+plus the separate C17 numerical client. Nine CPU method tests pass,including
+real archive preservation/mutation refusal and failure journals. Binding exposed
+three missing literal inputs in the older120-file list;the corrected123-file
+record retains that failed check. Keeper/freezer integration,fresh target hashes,
+actual builds,loaded-image and numerical/quality/performance gates remain open.
 An actual local relocatable link now resolves all21C17 client imports through
 the four retained archives,with no remaining project imports. Its six embedded
 GPU images are an exact subset of the qualified server,including SmallGemm F32.

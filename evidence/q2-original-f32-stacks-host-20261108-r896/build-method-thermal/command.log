@@ -1,0 +1,14 @@
+test_actual_command_failure_and_timeout_are_retained (__main__.BuildMethods.test_actual_command_failure_and_timeout_are_retained) ... ok
+test_dependency_records_include_system_headers_and_ignore_ld_phony_targets (__main__.BuildMethods.test_dependency_records_include_system_headers_and_ignore_ld_phony_targets) ... ok
+test_explicit_inputs_preserve_reached_old_frontend_and_sdk_coordinates (__main__.BuildMethods.test_explicit_inputs_preserve_reached_old_frontend_and_sdk_coordinates) ... ok
+test_image_multiset_refuses_missing_extra_and_duplicate_module (__main__.BuildMethods.test_image_multiset_refuses_missing_extra_and_duplicate_module) ... ok
+test_model_payload_is_refused_before_hashing_and_inputs_cannot_change (__main__.BuildMethods.test_model_payload_is_refused_before_hashing_and_inputs_cannot_change) ... ok
+test_preprocessor_discovery_keeps_every_codegen_define (__main__.BuildMethods.test_preprocessor_discovery_keeps_every_codegen_define) ... ok
+test_real_archive_changes_one_member_and_preserves_order_and_others (__main__.BuildMethods.test_real_archive_changes_one_member_and_preserves_order_and_others) ... ok
+test_unmasked_and_unadmitted_build_cannot_create_outputs (__main__.BuildMethods.test_unmasked_and_unadmitted_build_cannot_create_outputs) ... ok
+test_unrelated_real_archive_mutation_is_rejected (__main__.BuildMethods.test_unrelated_real_archive_mutation_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.157s
+
+OK

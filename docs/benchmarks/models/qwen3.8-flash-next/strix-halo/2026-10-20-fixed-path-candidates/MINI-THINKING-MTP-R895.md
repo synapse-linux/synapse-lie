@@ -1002,6 +1002,36 @@ GPU/model run or live Mini/server/controller/harness change. Actual target
 loader compilation,full executable link,private dispatch,original-value
 arrays/graphs/numerics,memory,model quality and PP2048/TG128 remain open.
 
+## Matched original-F32 build payload: CPU methods checked, target not admitted
+
+`tools/qualification/qwen_f32_stack_build.py`executes the two pinned host-loader
+recipes only inside a separately admitted masked keeper. It does not stage,
+create admission or run GPU work. Header discovery precedes the unchanged
+C++20 compile;actual dependencies are checked again afterward. Exactly one
+archive member changes per arm,with all others/order preserved. Bench,server
+and captured client link from that arm's archive and must retain all39R886
+numerical modules. The separate C17 numerical client must retain the six
+modules bound by the earlier relocatable proof;it does not exercise the loader.
+Embedded files do not prove actual runtime loads or numerical correctness.
+
+Nine CPU method tests pass once,including real GNUar member preservation,
+an unrelated-member mutation,dependency/duplicate-image refusals,actual child
+failure/timeout journals and refusal to build without masking/admission.
+Peak local sensor59.375C<98C. The first coordinate-binding reader exits1,
+exposing three inputs omitted by the earlier120-file list:both compiler drivers
+and the original model archive reached by numerical linking. That failure is
+retained. The new123-input record uses existing exact R886 plan/strong pins;
+it does not claim freshly checked target inputs. Corrected reader0/51.5C,
+including all three actual retained GNUld dependency records;no passing tests
+repeated. Recipes,private loader and earlier preparation records remain unchanged.
+
+R896 evidence:`build-method-delivery.json`,`explicit-build-inputs-current.json`,
+`build-method-initial-binding-failure.json`,`qualify-build-method.py`and both
+method/binding thermal records. Keeper/freezer/fresh-target-manifest integration,
+actual target compilation/linking,full dependency/runtime-image verification,
+GPU arrays/graphs/memory,original-model quality and PP2048/TG128 remain open.
+The live original Mini is unchanged;this creates no new target window or grant.
+
 ## Original-F32 numerical client prepared in C17
 
 `tools/qualification/qwen_f32_stack_gpu.c`uses the actual shared C17 resource,
