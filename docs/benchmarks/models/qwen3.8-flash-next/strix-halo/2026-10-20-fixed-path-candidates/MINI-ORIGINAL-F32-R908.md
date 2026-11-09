@@ -78,6 +78,29 @@ is sent to the model/task and no source/settings change.
 Evidence:`active-cobol-native-read-binding.json`and its referenced source-bound
 observation/thermal record. Private contents stay on the target.
 
+At13:46:52UTC,headless-terminal is still active with8native PASS. Whole-run
+counters retain147completed requests,zero failed requests,three reasoning
+repetition episodes,four LENGTH-in-reasoning increments and two empty-open
+increments. These are later observations,not replacements for the earlier
+COBOL snapshot. The13:48:11UTCqualified passive read finds21agent turns with
+21distinct complete roundtrips and47distinct tool calls;no exact periodic
+sequence at three complete cycles or empty terminal wait is observed. The
+task's22retired requests include one reasoning-repeat episode and no forced
+repeat stop,failed/cancelled request or output-validation error. Tool-output
+markers include one traceback and one missing-file occurrence,not native
+exception counts. Its native verdict is pending. Semantic loops and numerical
+causes are not established. Same-task identity/source checks pass;local CPU
+peaks50.75C<98C. Evidence:`active-headless-anomaly-observation.json`and
+`active-headless-native-read-binding.json`. No task/model command or mutation.
+
+The owner's DGX Spark update is separately checked against retained source:
+the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
+phase mask,and derived BF16 weight views require exact representability.
+This is read-only source-policy evidence,not a new Spark quality measurement,
+a complete absence proof for every lossy path,or qualification of this Strix
+Halo build. Peer sources and the active Mini remain unchanged. Source hashes
+and limits:`spark-original-weight-policy-read-only.json`.
+
 The CPU-only final comparison reader replays all19actual R895reference tasks
 and exactly reconciles their native verdicts and diagnostic totals. It refuses
 the incomplete current scope. Once current native19-task collection completes,

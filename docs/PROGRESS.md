@@ -11,6 +11,20 @@ retain two reasoning-repeat episodes/three LENGTH-in-reasoning/two empty-open
 increments,zero executor failures/answer-repeat episodes. Full
 native coverage,independent review/collection/retirement remain pending.
 Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..08.json.
+At13:46:52UTC,headless remains active with8/19PASS,147completed requests,
+zero executor failures;whole-run reasoning-repeat episodes rise2to3 and
+LENGTH-in-reasoning3to4,empty-open remains2. A13:48:11UTCqualified passive
+read finds21distinct agent roundtrips,47distinct tool calls,no exact periodic
+sequence or empty terminal waits. One reasoning-token repeat is recorded in
+this task;it was not stopped. No native verdict or semantic-loop/numerical
+cause follows. Local CPU50.75C<98C;original task/server stay unchanged.
+Metadata:active-headless-anomaly-observation.json and
+active-headless-native-read-binding.json.
+Read-only Spark source cross-check confirms explicit owner rejection of
+Q8-to-FP8 and HC F16-to-Q8 derivatives,and exactness checks for BF16 weight
+views. This corroborates the owner's precision-policy update;it is not a new
+Spark quality run or proof that all failures were numerical. No peer source,
+binary or active Mini changes. Metadata:spark-original-weight-policy-read-only.json.
 Saved12:12:04UTCpartial telemetry retains6/19PASS,cobol active,server ready,
 99completed requests/zero executor failures;LENGTH-in-reasoning rises1to3.
 Both reasoning-repeat episodes remain recorded,no answer-repeat/empty-open
