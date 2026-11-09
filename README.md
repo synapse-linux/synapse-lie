@@ -5,12 +5,12 @@ R908 now runs the original19-task Mini with the saved R897 original-F32 server,
 thinkingON/embeddedMTP,C1/one attempt and unchanged Mini/Harbor. Task quality is
 pending; the older R89518/19result does not qualify this different build.
 [Current native results](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md):
-6/19PASS,no native exceptions;latest fix-git passes in286.371s,
-cobol-modernization active. Nginx also passes after the prior thinkingON attempt failed.
+7/19PASS,no native exceptions;latest cobol-modernization passes in4864.720s,
+regex-log active. Nginx also passes after the prior thinkingON attempt failed.
 Exact native times and descriptive phase rates stay in the linked table;
 one observed verdict change does not prove a general quality improvement.
-Two reasoning-repeat episodes,three LENGTH-in-reasoning increments and at least
-two empty-open increments remain recorded;
+Two reasoning-repeat episodes,three LENGTH-in-reasoning increments and two
+empty-open increments remain recorded;
 the partial PASS is not whole-build qualification.
 
 [Original-F32 GPU diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-NUMERICS-R899.md):

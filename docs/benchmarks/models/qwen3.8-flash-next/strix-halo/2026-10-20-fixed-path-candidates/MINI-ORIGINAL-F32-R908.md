@@ -8,8 +8,8 @@ Yarn2,chunk2048,output cap16384,automatic RAMKV and live cache stay enabled.
 
 ## Current result
 
-At2026-11-09T11:30:17UTC, **6/19tasks are complete and PASS**, with no native
-exception. `cobol-modernization` is active. Keeper2764398/start161796795 and its
+At2026-11-09T12:50:57UTC, **7/19tasks are complete and PASS**, with no native
+exception. `regex-log` is active. Keeper2764398/start161796795 and its
 server remain live under frozen plan
 `06b4c56d516b8c96d6cb6e2b786c8deac4a74f56b91debc9ed1fd4d2f990d194`.
 Whole-suite task quality, independent terminal review, collection and external
@@ -23,6 +23,7 @@ retirement remain pending. A partial PASS is not whole-build qualification.
 | nginx-request-logging | PASS, reward1, no exception | 484.140961 | 1216.871705 | 40.921691 |
 | git-leak-recovery | PASS, reward1, no exception | 294.288969 | 1220.469630 | 38.360208 |
 | fix-git | PASS, reward1, no exception | 286.370578 | 1296.614745 | 39.940275 |
+| cobol-modernization | PASS, reward1, no exception | 4864.720151 | 1280.984141 | 40.340274 |
 
 This is32min34s of original task wall. The prior thinkingON R895 task passed
 in71min17s. These are different generated agent workloads, one attempt per
@@ -43,17 +44,18 @@ it does not establish a general or statistical quality improvement.
 
 ## Positive anomalies remain visible
 
-At12:23:38UTC,the saved partial whole-run snapshot records two accepted-token repetition
+At12:50:57UTC,the saved partial whole-run snapshot records two accepted-token repetition
 episodes in reasoning, zero in the answer, three LENGTH-in-reasoning counter increments,
-one empty-open counter increment and zero executor failed requests. These counts
+two empty-open counter increments and zero executor failed requests. These counts
 include the admitted run's observations; they are distinct from the native
 task verdict. They do not prove a semantic loop or a numerical cause. PASS
 does not erase them. No additional attempt, task patch or active-run change
 is made in response.
-The LENGTH-in-reasoning counter rises from1to3during active cobol-modernization;
-the later empty-open count rises0to1. Its native verdict remains pending.
-The server is ready with103completed requests and zero executor failures.
-The latest observed completion has STOP,a closed reasoning section and a
+The LENGTH-in-reasoning counter rises from1to3during cobol-modernization;
+the empty-open count rises0to2. COBOL later passes in81min5s,with117571MTP
+drafts/85735accepted and127682reasoning tokens. Its PASS does not erase these
+observations. The earlier12:23snapshot has103completed requests and zero
+executor failures. Its latest observed completion has STOP,a closed reasoning section and a
 nonempty answer;it is not assumed to identify the earlier empty-open event.
 Metadata-only observations:`active-cobol-length-observation.json` and
 `active-cobol-empty-open-observation.json`. No private response/token/job IDs
@@ -70,7 +72,8 @@ Tool-output markers include one traceback occurrence and three missing-file
 occurrences;these are not counts of native task exceptions. Partial task
 deltas retain33completed requests,zero failed/cancelled/output-validation
 errors,and two empty-open increments. The original native verdict remains
-pending. No command is sent to the model/task and no source/settings change.
+pending at that observation;the later PASS is retained in the table. No command
+is sent to the model/task and no source/settings change.
 Evidence:`active-cobol-native-read-binding.json`and its referenced source-bound
 observation/thermal record. Private contents stay on the target.
 
@@ -83,7 +86,7 @@ or generated token IDs, or logical job IDs. Neither an old18/19score nor a
 passing reader control is substituted for this build's pending full result.
 
 Local evidence: `evidence/halo-q2-mini-thinking-mtp-original-f32-20261109-r908/`
-contains `native-progress-01.json` through `native-progress-06.json`,
+contains `native-progress-01.json` through `native-progress-07.json`,
 `quality-report-controls.json`, the exact
 frozen plan and automatic live observations. Scope: CPU100C, owner-waived
 FD/ports, automatic owned process/group/container closure, release and external

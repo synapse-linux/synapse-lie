@@ -1,16 +1,16 @@
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 admitted
 
-Current partial result at11:30:17UTC:six native PASS/reward1,no exceptions;
-cobol-modernization active. Latest fix-git passes in286.370578native seconds,
-descriptive core PP1296.614745/TG39.940275,MTP3800drafted/2736accepted,
-2607reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
+Current partial result at12:50:57UTC:seven native PASS/reward1,no exceptions;
+regex-log active. Latest cobol-modernization passes in4864.720151native seconds,
+descriptive core PP1280.984141/TG40.340274,MTP117571drafted/85735accepted,
+127682reasoning tokens. Nginx also passes;its prior R895thinkingON attempt failed
 (seven of eight verifier checks);one observed fail-to-pass is not a general,
 statistical or causal quality improvement. Canonical per-task native times/
 rates stay in MINI-ORIGINAL-F32-R908.md,not duplicated here. Partial counters
-retain two reasoning-repeat episodes/one LENGTH
-in reasoning,zero executor failures/empty-open/answer-repeat episodes. Full
+retain two reasoning-repeat episodes/three LENGTH-in-reasoning/two empty-open
+increments,zero executor failures/answer-repeat episodes. Full
 native coverage,independent review/collection/retirement remain pending.
-Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..06.json.
+Report MINI-ORIGINAL-F32-R908.md;metadata-only native-progress-01..07.json.
 Saved12:12:04UTCpartial telemetry retains6/19PASS,cobol active,server ready,
 99completed requests/zero executor failures;LENGTH-in-reasoning rises1to3.
 Both reasoning-repeat episodes remain recorded,no answer-repeat/empty-open
