@@ -93,6 +93,20 @@ causes are not established. Same-task identity/source checks pass;local CPU
 peaks50.75C<98C. Evidence:`active-headless-anomaly-observation.json`and
 `active-headless-native-read-binding.json`. No task/model command or mutation.
 
+At14:22:02UTC,the first answer-token repetition episode is observed. The
+whole-run snapshot retains169completed requests,zero failures,three reasoning
+episodes,four LENGTH-in-reasoning and two empty-open increments,with8native
+PASS and headless still active. A14:22:31UTCqualified passive read finds43
+distinct complete agent roundtrips and78distinct tool calls,no exact period
+at three cycles and no empty terminal waits. Task deltas include44completed
+requests,zero failed/cancelled/output-validation errors,one reasoning and one
+answer-repeat episode,zero repeat stops and zero empty completions. Three
+assertion and five traceback text occurrences are not native task exceptions.
+Native result is absent at that observation;no semantic-loop or numerical
+cause is established. Local CPU49.25C<98C;same task/keeper/server/source checks
+pass. Evidence:`active-headless-answer-repeat-observation.json`and
+`active-headless-answer-repeat-read-binding.json`. Original run stays unchanged.
+
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.

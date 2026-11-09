@@ -20,6 +20,17 @@ this task;it was not stopped. No native verdict or semantic-loop/numerical
 cause follows. Local CPU50.75C<98C;original task/server stay unchanged.
 Metadata:active-headless-anomaly-observation.json and
 active-headless-native-read-binding.json.
+At14:22:02UTC,the first answer-token repeat episode is recorded alongside
+three reasoning episodes/four LENGTH-in-reasoning/two empty-open increments;
+169requests completed,zero failed,8/19native PASS,headless still active.
+The14:22:31UTCqualified passive read has43distinct complete agent roundtrips
+and78distinct tool calls,no exact three-cycle period or empty wait. Task deltas
+retain44completed/zero failed,cancelled or validation errors,one reasoning and
+one answer-repeat episode,zero repeat stops. Three assertion/five traceback
+text markers are not native exception counts. No verdict/cause is inferred,
+and no active source or task changes. Local CPU49.25C<98C.
+Evidence:active-headless-answer-repeat-observation.json and
+active-headless-answer-repeat-read-binding.json.
 Read-only Spark source cross-check confirms explicit owner rejection of
 Q8-to-FP8 and HC F16-to-Q8 derivatives,and exactness checks for BF16 weight
 views. This corroborates the owner's precision-policy update;it is not a new
