@@ -1,3 +1,23 @@
+## 2026-11-09 — R900 connects saved original-F32 model AR/MTP diagnostics
+
+No build/kernel change. The saved R897original-F32 captured client is bound to
+its actual linked SHA and retained SmallGemm image. Two separately profiled
+original core diagnostics retain the qualified8K/TG4 C1/chunk2048/cache0/Yarn2/
+262273capacity contract,first AR then embedded MTP. Existing physical-ID/core/
+MTP guards remain byte-exact. New review checks actual F32 SmallGemm router/
+alpha-beta geometry/counts and complete HSA saved bytes;sampled owned DRMfdinfo
+and process memory are collected,not mistaken for an allocator peak.
+
+Eleven scope mutations,seven wrong F32censuses and one full-image corruption
+refuse on CPU. Final source-pinned controls0;they were refreshed after correcting
+only launcher/collector model-inference metadata for this actual model scope.
+Prior R899standalone arrays remain verified;model/quality/performance and complete
+BLAS/runtime image gates are still separate. No stage/admission/model request
+is claimed by preparation. Standing waived FD/ports and fresh live R899retirement,
+registry/KFD/model/resource/thermal gates remain mandatory. No future grant.
+Evidence:E/r900-original-f32-model-diagnostic/{prepare.py,scope-method-checks.json}
+and final CPU thermal records;review source qwen_f32_model_review.py.
+
 ## 2026-11-09 — R899 original-F32 GPU arrays pass; full model gates stay open
 
 Actual masked compile/link of the corrected C17fixture0;all six retained
