@@ -52,6 +52,18 @@ keeper/server/runner bind,actual read0,local CPU50.5C. Evidence:
 `active-mteb-first-read-binding.json`and`active-mteb-first-read-thermal/`.
 No model request or running input is changed;the last native verdict is pending.
 
+At04:46:00UTC,the same task has20distinct saved turns/46distinct tool calls:
+12more turns and27more calls than the first read. All20complete roundtrips
+remain distinct,no exact periodic recurrence is detected,and traceback text
+markers increase from3to6. These markers are not distinct exceptions. Partial
+telemetry has20completed requests/23262reasoning tokens and zero recorded
+token-repeat/empty-STOP/failed/cancelled counts;zero empty-STOP counters do not
+assess LENGTH responses or establish complete response coverage. Source pins/
+plan/keeper/server/original runner match,read0,local CPU82.375C<98C. Evidence:
+`active-periodic-task-audit-20261109T044600388121Z.json`,
+`active-mteb-second-read-binding.json`and`active-mteb-second-read-thermal/`.
+Native verdict and complete-suite review/closure/comparison remain pending.
+
 ## STOP source review and existing scoped-observer contract
 
 Ten exact retained R886 source files independently rehash to its strong

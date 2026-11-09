@@ -29,6 +29,14 @@ runner bind,read0/local CPU50.5C. Evidence:R895/active-mteb-first-read-binding.j
 and its exact audit/thermal inputs. This partial observation excludes neither
 semantic loops nor later anomalies,and adds no model request or policy change.
 
+At04:46UTC,the same task advances to20distinct turns/46distinct tool calls
+(+12/+27since the first read),all saved roundtrips distinct. Traceback text
+markers rise3to6;they are not distinct exceptions. No exact periodic recurrence
+or recorded token-repeat/empty-STOP/failed/cancelled count;zero STOP counts do
+not assess LENGTH responses. Native verdict remains pending. Same source pins/
+plan/keeper/server/runner,read0/local CPU82.375C<98C. Evidence:R895/active-mteb-
+second-read-binding.json and its exact audit/thermal inputs. No live input changes.
+
 ## 2026-11-09 — OpenSSL PASS; thinking suite17/19with16PASS
 
 Original openssl-selfsigned-cert finishes04:00:22UTC,reward1/no exception,
