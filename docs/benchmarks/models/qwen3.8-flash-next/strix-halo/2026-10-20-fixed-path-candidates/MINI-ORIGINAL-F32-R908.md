@@ -188,6 +188,19 @@ from the preceding timed native-trajectory read and establishes no semantic
 loop or numerical cause. Evidence:
 `active-batching-scheduler-length-six-observation.json`. Original run unchanged.
 
+At21:17:42UTC,the unchanged qualified passive observer reads active
+`build-cython-ext`:25distinct complete agent roundtrips and73distinct tool
+calls,no exact periodic sequence at three complete cycles and no empty terminal
+wait. Task deltas retain26completed requests/44254reasoning tokens,zero
+failed/cancelled/output-validation errors,token-repeat episodes or empty
+completions. Two traceback text occurrences are not native task exceptions.
+Its native result is absent at that observation. These exact fingerprints do
+not exclude semantic loops,prove useful work or establish a numerical cause.
+Same-task/keeper/server/source checks pass;local CPU peaks51.125C<98C.
+Evidence:`active-build-cython-native-read-binding.json`and its referenced
+source-bound observation/thermal result. No model/task command or active-run
+mutation. The original19-task coverage and final review remain incomplete.
+
 The owner's DGX Spark update is separately checked against retained source:
 the CUDA weight owner rejects a nonzero FP8-prefill budget or the HC F16-to-Q8
 phase mask,and derived BF16 weight views require exact representability.
