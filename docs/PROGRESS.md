@@ -1,3 +1,28 @@
+## 2026-11-10 — Original Mini anomalies retained for later correction
+
+Owner requests a persistent anomaly register. Q2-TERMINAL-BENCH-ANOMALIES.md
+tracks eight open TB-A01..TB-A08 items with priority, symptoms, evidence,
+classification gaps, next investigation and explicit closure criteria. README
+and task qualification link the same register; no competing implementation
+roadmap is introduced. Native PASS does not close an anomaly.
+
+At12:23:02UTC R913 has six completed new tasks, five PASS and one native
+RuntimeError (`fix-ocaml-gc`,156.152051s,no reward,zero recorded reasoning);
+the original cobol task is active. Break-filter passes in3031.914219s with
+92202reasoning tokens. Cumulative telemetry retains24reasoning-repeat episodes
+across two requests, two LENGTH-in-reasoning increments, three reasoning-only
+STOPs and three empty-open completions, with zero backend/validation failures.
+Counters include admission probes and can overlap; they are not a per-task
+or semantic-loop verdict. The exception cause is unclassified. A sanitized
+checkpoint hashes the exact private observation and historical sources.
+
+Historical native content failures, long verifier intervals, cross-turn cycles
+and observability/parser distinctions remain separate issues. CUDA owner
+reports are explicitly unverified here. No raw responses/commands/IDs exported;
+no source/harness/runtime changes, task retry or new GPU work. R913 controller
+and final comparison publisher remain unchanged. Final collection/reconciliation
+and subsequent issue fixes are still pending.
+
 ## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
 
 Owner explicitly requests a fresh complete suite with medium and comparison

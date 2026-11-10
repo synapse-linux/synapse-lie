@@ -1,0 +1,153 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Original Mini: anomaly and correction checklist
+
+Owner request, 2026-11-10: retain anomalies for subsequent investigation and
+correction while the original medium/MTP/ROCm10 Core-19 R913 continues unchanged.
+This is the issue register linked from [task qualification](Q2-TERMINAL-BENCH.md),
+not a replacement implementation roadmap or a new GPU/test scope. Keep IDs
+stable; add evidence and closure results to the same item. A task PASS does not
+close an anomaly. No item below is fixed by this documentation change.
+
+## Checkpoint and scope
+
+The [sanitized checkpoint](development/validation/qwen-mini-anomalies-r913-checkpoint-2026-11-10.json)
+binds the private observation, frozen plan and historical sources by SHA256.
+At **2026-11-10 12:23:02 UTC**, six of nineteen new R913 tasks have completed:
+five PASS and one exception; `cobol-modernization` is active. These are partial
+observations, not the final collected inventory or score. The final R913 report
+must reconcile these findings with complete task receipts and per-task deltas.
+
+R913 uses the saved original-F32 server, medium, embedded MTP and portable
+official ROCm10 on `.157`. Neither MTP nor a kernel/runtime cause is established
+by these observations. Original Mini/Harbor, prompts, verifiers and attempt
+counts stay unchanged. Runtime/harness fixes are not applied during this scope.
+Raw model output, commands and logical request identifiers remain private.
+
+## Open checklist
+
+P1 means investigate first after collection; P2 is a separate investigation,
+without changing native rewards or hiding warnings. These are investigation
+priorities, not confirmed product-defect severities.
+
+- [ ] **TB-A01 — P1: excessive reasoning and within-response repetition.**
+  R913 `break-filter-js-from-html` passes in **3031.914219 s (50:32)** with
+  **92,202 reasoning tokens**. The checkpoint has 24 reasoning-repeat episodes
+  across two requests, zero answer-repeat episodes and zero detector stops.
+  Counts are cumulative and cannot all be assigned to the first task. Exact
+  token repetition is a symptom, not proof of a semantic loop; wall time also
+  includes tools and verifier work. **Next:** reconcile complete request/turn
+  intervals, accepted output and phase timing; locate the first divergence and
+  compare matched histories before testing termination/template/KV/MTP causes.
+  **Close when:** the trigger is classified, any applicable LIE fix has focused
+  regression coverage, and a separately authorized original-task run records
+  both task outcome and repeat/reasoning/time counters. Do not close on PASS
+  alone or silently impose a thinking budget.
+
+- [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  R913 cumulative counters record **two LENGTH-in-reasoning increments, three
+  reasoning-only STOPs and three empty-open completions**; forced reasoning
+  tokens, backend failures and output-validation errors remain zero. These
+  counters can describe overlapping events; do not add them as distinct failed
+  responses or infer a current loop from them. R908 also retained four
+  empty-open increments and six LENGTH-in-reasoning increments despite 18 PASS.
+  **Next:** align each saved raw completion with finish reason, close marker,
+  response assembly, parser result, output/context limits and accepted MTP
+  stream. Distinguish an actual selected STOP from a length limit or client
+  cancellation. **Close when:** failing captures have an explained lifecycle
+  and focused empty-final/STOP/LENGTH/MTP regression checks pass without
+  fabricating an answer or suppressing the original failure.
+
+- [ ] **TB-A03 — P1: current OCaml task exception, cause unclassified.**
+  R913 `fix-ocaml-gc` ends after **156.152051 s**, with native **RuntimeError**,
+  no reward and zero recorded reasoning tokens. This is an exception, not an
+  evaluated reward-zero verifier result. The checkpoint retains an exception
+  record digest without exporting its traceback. **Next:** inspect the original
+  completed receipt, runner/environment logs and verifier-start boundary;
+  classify setup/tool/transport/backend/model origin before proposing a fix.
+  Zero reasoning does not by itself prove the agent or model never ran.
+  **Close when:** the actual failing operation is established and the owning
+  component is corrected and verified. Preserve this failed attempt; a later
+  diagnostic or rerun must have a new identity.
+
+- [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
+  R908 `mteb-retrieve` and R910 low fail `test_data_matches` while passing
+  `test_result_exists`, with zero native exceptions/backend failures. R895
+  nginx failed one of eight native checks. Later R908 nginx and R911/R912 MTEB
+  pass; each is only one independent generated attempt and does not establish
+  a universal fix or a causal precision/thinking benefit. **Next:** classify
+  incorrect artifacts using the original assertions and retained trajectories;
+  separate content/reasoning from numerical and executor failures.
+  **Close when:** a demonstrated LIE defect, if any, has focused coverage and
+  independent original-task qualification; otherwise retain an explicit model
+  quality limitation with evidence. Never edit the task or feed its expected
+  answer to the model to close this item.
+
+- [ ] **TB-A05 — P2: long verifier/setup time and bootstrap uncertainty.**
+  Original MTEB verifier intervals are **483.277182 / 475.414674 / 476.100047 s**
+  for low/medium/high, independently of their different agent times. Roughly
+  eight minutes must not be reported as GPU inference or thinking overhead.
+  Historical bootstrap failures also prevented some original checks from
+  starting. **Next:** attribute original verifier logs to environment setup,
+  dependency/network wait and actual checks; determine the slow operation
+  without modifying Harbor or its task. **Close when:** phase attribution is
+  reproducible and any owned environment/transport cause has a verified fix,
+  or an external limitation is documented with measured bounds. Keep aborted
+  verifier setup distinct from an assessed model-quality failure.
+
+- [ ] **TB-A06 — P2: repetition telemetry can look live after retirement.**
+  The cumulative detector retains `last.active_suffix` for a historical request;
+  it must not be interpreted as a loop in the currently active task. R913's
+  live observation and retired counters need request-lifetime reconciliation.
+  **Next:** verify the API/observer contract for historical versus live state,
+  and map the last detector event to an independently observed retirement.
+  **Close when:** the projection makes that distinction explicit and lifecycle
+  tests cover completion, next request and cancellation, preserving cumulative
+  warnings rather than erasing them. This entry does not yet assert that the
+  detector itself is incorrect.
+
+- [ ] **TB-A07 — P2: JSON/framing diagnostics and native parser outcomes differ.**
+  Prior saved Mini audits distinguish incomplete/nonempty JSON, missing final
+  content and failures of the original command parser. A strict diagnostic
+  rejection is not automatically an original Harbor rejection. **Next:** use
+  the exact pinned original parser offline on the same saved bytes, separately
+  record strict JSON, original parser, command execution and task verdict, and
+  trace any LIE-owned template/HTTP/finish-reason defect. **Close when:** the
+  actual failure class has byte-bound regression coverage and the report
+  preserves these separate outcomes. Do not patch Harbor to accept broken LIE
+  output or call parsed commands successful before execution/verifier evidence.
+
+- [ ] **TB-A08 — P2: cross-turn repeated actions are not covered by token counters.**
+  The [complete R895 diagnostic](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-DIAGNOSTICS-R895.csv)
+  records long exact periodic roundtrips in no-thinking break-filter, regex and
+  mailman, including cases with zero within-response token-repeat episodes.
+  Thinking later changes outcomes but does not prove every semantic/action
+  loop fixed. **Next:** compare complete action fingerprints and intervening
+  feedback, command failures and context-recovery behavior; distinguish useful
+  retries from invariant repeated actions. **Close when:** any identified
+  LIE-owned context/transport/termination defect has targeted coverage and
+  subsequent original-task evidence, or the remaining behavior is explicitly
+  classified as a model-policy limitation. Zero token-repeat counters alone
+  cannot close this item.
+
+## Cross-platform reports awaiting independent confirmation
+
+The CUDA `.158` owner has reported long reasoning-only STOP responses without
+final content (TB-A01/A02), a trailing Markdown fence rejected by strict JSON
+but accepted by the original command parser (TB-A07), and verifier bootstrap
+timeouts (TB-A05). These are **peer reports**, not independently verified CUDA
+findings by this register. Preserve their capture/source hashes before making
+a shared-root-cause claim. A peer-reported reward-positive headless result also
+retains an AgentTimeoutError: native reward and exception must both remain
+visible; it is not an exception-free PASS. No `.158` changes or new CUDA scope
+are authorized by this checklist.
+
+## Evidence and closure discipline
+
+Current count-only evidence is in the linked checkpoint. Historical complete
+sources are [R908](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md),
+[R910–R912](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-PROGRESSION-R911-R912.md)
+and their linked validation records. Record an issue's classification,
+implementation commit, actual checks/exits and later run ID before checking it
+off. A completed operational review or later task PASS must not rewrite the
+original failed reward, exception or anomaly counts. Gufo timing comparisons
+remain descriptive and separate from causal performance/quality qualification.

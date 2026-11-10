@@ -1,3 +1,7 @@
+[Open Mini anomalies](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) are tracked with
+stable IDs, evidence, next investigations and closure criteria. A task PASS
+does not erase reasoning repetitions, missing final answers or exceptions.
+
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.
 [Initial scope and automation binding](docs/development/validation/qwen-mini-medium-core19-rocm10-r913-start-2026-11-10.json)

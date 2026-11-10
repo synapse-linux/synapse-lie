@@ -1,7 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
-**Current owner request, 2026-11-06:** original Mini Core-19 with thinking OFF
+**2026-11-10:** the fresh full original medium/MTP/ROCm10 Core-19 R913 is in
+progress. Its [open anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) retains
+reasoning/repetition, empty-final, native task exception, content correctness,
+phase timing and observability findings for later investigation. Partial
+results do not replace a final score; PASS does not close an anomaly. The
+running original suite and harness remain unchanged. See the checklist's
+timestamped sanitized checkpoint and `docs/PROGRESS.md` for scope/evidence.
+
+**Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF
 and embedded MTP ON is prepared as R787 using the selected normal R757 server,
 C1/chunk2048/context256K/Yarn2 and automatic RAM cache/liveKV. A tested CPU-only
 handover observer is running; it waits for the active R785 model comparison's

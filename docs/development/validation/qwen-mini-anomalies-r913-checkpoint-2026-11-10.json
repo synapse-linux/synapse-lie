@@ -1,0 +1,135 @@
+{
+  "schema": "lie.original-mini-anomalies-checkpoint.v1",
+  "status": "PARTIAL_NOT_FINAL",
+  "observed_at": "2026-11-10T12:23:02.884284+00:00",
+  "run": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+  "plan_sha256": "3c3150f81870663f82da6390c0e361c07985447d22c943cb48da0e90925da511",
+  "source": {
+    "path": "evidence/halo-q2-mini-medium-full-rocm10-20261110-r913/automatic-observe-72.stdout",
+    "sha256": "32356d7f11d79b71527e36e0f050c869eab9091673dd73723c42f65628499e5b",
+    "scope": "Private retained read-only observation; not final collected/hash-verified inventory"
+  },
+  "native_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "reward": 1.0,
+      "native_wall_seconds": 3031.914219,
+      "reasoning_tokens": 92202,
+      "exception_type": null,
+      "exception_record_sha256": null
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": false,
+      "reward": null,
+      "native_wall_seconds": 156.152051,
+      "reasoning_tokens": 0,
+      "exception_type": "RuntimeError",
+      "exception_record_sha256": "9194e7b405867572689b3c0b04f87142a94fabbd47d8e80a9f2769a6429cbcb8"
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "reward": 1.0,
+      "native_wall_seconds": 239.874994,
+      "reasoning_tokens": 887,
+      "exception_type": null,
+      "exception_record_sha256": null
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "reward": 1.0,
+      "native_wall_seconds": 182.085301,
+      "reasoning_tokens": 979,
+      "exception_type": null,
+      "exception_record_sha256": null
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "reward": 1.0,
+      "native_wall_seconds": 174.189063,
+      "reasoning_tokens": 670,
+      "exception_type": null,
+      "exception_record_sha256": null
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "reward": 1.0,
+      "native_wall_seconds": 282.59705,
+      "reasoning_tokens": 1590,
+      "exception_type": null,
+      "exception_record_sha256": null
+    }
+  ],
+  "completed_tasks": 6,
+  "passed_tasks": 5,
+  "active_task": "cobol-modernization",
+  "scheduler": {
+    "completed": 62,
+    "active": 1,
+    "failed": 0,
+    "reasoning_tokens": 103038,
+    "generated_tokens": 120050,
+    "length_in_reasoning": 2,
+    "reasoning_only_stops": 3,
+    "output_validation_errors": 0,
+    "forced_reasoning_tokens": 0
+  },
+  "token_loops": {
+    "policy": {
+      "mode": "report",
+      "max_period": 256,
+      "min_repetitions": 4,
+      "min_tokens": 128
+    },
+    "observed_tokens": 120050,
+    "detected_jobs": 2,
+    "episodes": 24,
+    "stopped_jobs": 0,
+    "reasoning_episodes": 24,
+    "answer_episodes": 0
+  },
+  "completions": {
+    "empty_open": 3,
+    "empty_closed": 0,
+    "empty_no_reasoning": 0,
+    "whitespace_only": 0
+  },
+  "counter_scope": "Cumulative server counters include four unscored admission probes. Not per-task deltas; token repetition is report-only, not a semantic-loop verdict.",
+  "open_anomalies": [
+    "TB-A01",
+    "TB-A02",
+    "TB-A03",
+    "TB-A04",
+    "TB-A05",
+    "TB-A06",
+    "TB-A07",
+    "TB-A08"
+  ],
+  "historical_sources": [
+    {
+      "path": "docs/development/validation/qwen-mini-thinking-progression-r911-r912-2026-11-10.json",
+      "sha256": "6845d554dba8a626fdccdb50d3e0bfca9e984bccc5bfa721fdd746018a985484"
+    },
+    {
+      "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-ORIGINAL-F32-R908.md",
+      "sha256": "80110b506e449f38edf1766e5135f7b05f3af4e5f90e742d242ddbbfa91d8f26"
+    },
+    {
+      "path": "docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-DIAGNOSTICS-R895.csv",
+      "sha256": "379e0bab0a6439fb5803553f80eede9ad0fc8e41e5cf3b4e3c3aa6d11b239a16"
+    }
+  ],
+  "policy": {
+    "runtime_changed": false,
+    "harness_changed": false,
+    "retry_started": false,
+    "new_GPU_work": false,
+    "task_pass_does_not_close_anomaly": true
+  },
+  "private_content_exported": false
+}
