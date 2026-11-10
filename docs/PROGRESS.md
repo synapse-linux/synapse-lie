@@ -47,6 +47,10 @@ frozen reproduction reader:fixed-width-eight MTP does not reproduce the old
 decision. Effective HTTP width may be clipped by output credit. The register
 retains this unmatched-schedule limit and failed gate;separate offline analysis
 does not convert it into a causal/quality pass or change the original suites.
+Subsequent peer width-trace plan52d73d87 reportedly reproduces all6000original
+MTP tokens including the period-two loop;effective widths1..7,never8.
+This advances reproduction only. The earlier fixed-eight failure is preserved,
+TB-A01/A02 stay open and scheduling/numerical causality remains unproven.
 
 ## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
 

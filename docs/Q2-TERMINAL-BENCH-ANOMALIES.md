@@ -209,6 +209,19 @@ unchecked here. A useful next comparison must first bind the actual width,
 accepted frontier, context state and output-credit schedule; differing logits
 alone do not establish numerical harm or the cause of the original loop.
 
+**Peer width-traced reproduction, plan
+`52d73d8773eb7f6cfd79aeb0e64958e3408390fb8895b1aa62636f14d25d0acc`:**
+the CUDA owner now reports that the unchanged original core-bench request
+reproduces all6,000retained MTP output IDs, including the period-two loop.
+The traced effective widths are1..7, never8. This supplies a reported
+reproduction missing from the earlier fixed-eight probe; it does not close
+TB-A01/A02 or prove scheduling, MTP or numerical causality. The earlier failed
+probe remains failed and is not relabeled as successful. Sixteen native
+fixture cases, sanitizers, original-model request, independent review and
+external retirement reportedly pass;24public/50remote hashes are retained by
+the peer and remain independently unchecked here. A proposed initial-credit
+comparison is a future experiment, not a completed fix or quality promotion.
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete
