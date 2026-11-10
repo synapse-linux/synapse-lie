@@ -29,6 +29,11 @@ The anomaly register retains this as peer-reported/unverified TB-A01/A02
 evidence. Its proposed same-input AR diagnostic is local preparation only;
 no executed AR comparison or causal MTP verdict is claimed. No cross-owner
 code change, extra GPU window or modification of the original suites follows.
+Subsequent peer checkpoint490a6559b reports that captured response retired at
+the exact context boundary:21939prompt+240205reasoning=262144,LENGTH,no final.
+The task remains pending;the detector suffix is historical. This reported
+boundary is separate from earlier answerless STOPs and remains independently
+unverified here;the register preserves both observations without an MTP verdict.
 
 ## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
 

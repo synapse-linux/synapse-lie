@@ -152,6 +152,17 @@ Any such diagnostic must remain separate from the original benchmark and wait
 for the active CUDA scope's verified retirement. This report adds no work on
 `.157` and changes neither its running R913 suite nor its frozen policy.
 
+**Subsequent peer checkpoint `490a6559b`:** that captured COBOL response has
+now retired. The owner reports **21,939 prompt + 240,205 reasoning = 262,144
+tokens**, LENGTH completion, no EOS/final answer and zero forced reasoning
+tokens; the original parser rejects the empty final. Its retained repetition
+suffix is historical. This supplies a reported context-exhaustion boundary for
+this response, distinct from the earlier answerless STOP reports, and does not
+prove an MTP cause. The COBOL task itself remains nonterminal in that report;
+the suite still has 18 first-round receipts/13 positive rewards. Captures and
+hashes are retained by the CUDA owner but have not been independently verified
+here. The prepared AR diagnostic remains unexecuted and unadmitted.
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete
