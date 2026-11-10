@@ -163,6 +163,22 @@ the suite still has 18 first-round receipts/13 positive rewards. Captures and
 hashes are retained by the CUDA owner but have not been independently verified
 here. The prepared AR diagnostic remains unexecuted and unadmitted.
 
+**Peer first-round checkpoint `58d20ce06`:** all 19 first-round receipts are
+now reported terminal: 13 positive rewards, five zero and one missing reward
+(MTEB verifier timeout). Four exceptions overlap those reward categories,
+including the reward-positive headless timeout; do not count them as four
+additional tasks. COBOL has reward zero/AgentTimeoutError after10800.004279s,
+one of three verifier checks passing and49.994548s verifier time. The reported
+failed assertions concern a missing required file and a nonzero generated
+program exit (TB-A03/A04); no numerical cause is established. Later captured
+responses did contain final answers, so the retired context-exhausted response
+must not be described as continuously active. The original peer benchmark has
+started its conditional Mailman second attempt while retaining its original
+window; this is not this thread's single-attempt R913 scope or a completed
+paired ON/OFF comparison. All these CUDA findings remain peer-reported until
+their receipt/CTRF/capture bindings are independently checked. Preserve first
+attempt failures regardless of subsequent retry outcomes.
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete
