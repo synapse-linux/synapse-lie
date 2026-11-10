@@ -38,6 +38,10 @@ Peer first-round checkpoint58d20ce06 adds19terminal first receipts (13positive,
 5zero,1missingreward) and4overlapping exceptions. COBOL timeout10800.004279s
 and1/3checks remain failed;the peer's original conditional retry is separate
 from R913 and does not erase these records. CUDA findings remain peer-reported.
+The later peer AR diagnostic (plan79a69247) reports6000output tokens without
+the retained period-two onset, but output divergence already starts at index53.
+The bounded result is recorded without an MTP causal/quality/speed verdict;
+TB-A01/A02 and the full paired Mini quality question remain open.
 
 ## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
 

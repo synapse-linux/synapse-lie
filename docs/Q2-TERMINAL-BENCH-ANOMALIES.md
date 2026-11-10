@@ -179,6 +179,20 @@ paired ON/OFF comparison. All these CUDA findings remain peer-reported until
 their receipt/CTRF/capture bindings are independently checked. Preserve first
 attempt failures regardless of subsequent retry outcomes.
 
+**Peer bounded AR result, plan
+`79a69247650c44dd0cb1a159f73c373b69513fc1124a877e5b5b19c34f8d2edb`:**
+the CUDA owner reports one completed same-input diagnostic, 6,430 prompt tokens,
+MTP disabled and 6,000 accepted output tokens. The first 53 output IDs match
+the retained MTP capture; divergence starts at zero-based index53, well before
+the original repetition onset5102. The same period-two repetition is absent
+at that position in the bounded AR output. Because the generated histories
+have already diverged, this is not a causal MTP/precision conclusion, proof
+that AR is loop-free, a performance comparison or task-quality qualification.
+TB-A01/A02 remain open. The peer reports CPU review and external retirement
+successful, with23public/22remote hashes verified; those bindings have not
+been independently checked here. Full paired original Mini quality remains
+open. No new `.157` work or change to its running suite follows.
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete
