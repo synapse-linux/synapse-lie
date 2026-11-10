@@ -59,7 +59,7 @@
   "model_metadata_unchanged": true,
   "lease_policy": "owner-waived-five-fds",
   "acquired_locks": 0,
-  "port_probes": false,
+  "port_probes": true,
   "future_grant": false,
   "full_Core19_score_replaced": false,
   "ROCm10_mapped_libraries_verified": true,
@@ -98,5 +98,6 @@
     },
     "failed_local_direct_build_recipes_preserved": 3,
     "failed_recipe_reason": "Initial standalone recipe omitted production feature definitions, current dependency sources and the Ryu include directory; corrected recipe runs normal and sanitizer test exits0."
-  }
+  },
+  "port_probe_correction": "2026-11-10 audit: the retained freezer/session perform temporary bind availability checks for8000/19880. ports=[] means no port leases or retained locks, not absence of availability probes. Original raw run evidence and reward are unchanged."
 }

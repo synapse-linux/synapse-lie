@@ -1,3 +1,42 @@
+## 2026-11-10 — Requested medium/high thinking progression complete
+
+The same saved original-F32 server8e3d4ead, portable official AMD ROCm10
+runtime, original MTEB task/Harbor source, embedded MTP and cache/context/chunk
+settings are held fixed. Only the named server effort changes. Each level has
+one original attempt and no manual reasoning-token cap. Nine CPU scope refusals
+per kit and independent cross-plan comparisons pass; actual lifecycle helpers
+remain byte-identical. Prior parser/CLI CPU qualification is reused, not rerun
+or relabeled as a new product/kernel build.
+
+R911 medium plan a4161ec413623d784fa26a34b3b505fb1a953ec866a061fb529cc0933929a174
+passes both native MTEB checks in947.174441s, with430.101047s agent time,
+475.414674s verifier time and3,725reasoning tokens across13scored requests.
+R912 high plan166fe043e6bd4e37826c8cd19c379a5b5163e4d1e3811b30578faae29cb49053
+also passes both checks in1270.913073s, with752.743418s agent time,
+476.100047s verifier time and9,307reasoning tokens across18scored requests.
+No native exceptions, backend failures, cancellations, output-validation errors,
+forced reasoning tokens or detected exact-token repeat episodes in either.
+These counters do not exclude every semantic anomaly. Medium uses less time
+and reasoning for the same observed success; one generated trial per level is
+not a statistical or whole-suite quality verdict. R910 low FAIL remains intact.
+Current Qwen minimal/low and high/xhigh aliases do not add distinct prompt
+policies; no duplicate alias trial, global default change or full19-task rescore.
+
+Both operational reviews,310hash inventories and external retirement checks
+pass. Strong/release:medium7aaa01ec/5e9513e6;high974241ed/ea1ba89d.
+Two owned PID/group scans and KFD are empty, containers absent, model metadata
+unchanged. Owner-waived FD/port locks remain; temporary bind probes still run.
+The first medium read-only preflight encountered the local sandbox network
+restriction before SSH. High's first read-only preflight stopped on an occupied
+bind before admission/stage; a subsequent socket observation is empty and the
+unchanged fresh gates pass. The automatic advancement failure and a late
+observer's refusal after medium retirement stay preserved. None is an extra
+original task attempt or a native task exception. No benchmark patch, source/
+kernel/build change, foreign termination or future grant. Final native timings,
+checks and complete receipt hashes are in MINI-THINKING-PROGRESSION-R911-R912.md
+and the matching sanitized validation JSON. The R910 derived port-probe flag is
+corrected with an explicit audit note; its original evidence/reward are unchanged.
+
 ## 2026-11-10 — Named thinking selection; ROCm10 task diagnostic complete
 
 The HTTP API and server startup now share the C17 named-effort parser.

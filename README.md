@@ -1,3 +1,10 @@
+The [completed named-thinking comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-PROGRESSION-R911-R912.md)
+uses the same original MTEB task, saved server, MTP and ROCm10: low FAIL,
+medium PASS and high PASS. Native task walls are14:15/15:47/21:11;
+agent times are5:30/7:10/12:33. Both new scopes independently retire with310
+verified hashes each. This does not replace the complete R908 score or change
+the default xhigh preset; one attempt per level does not qualify a general best.
+
 Named thinking presets are selectable at server startup with
 `--reasoning-effort none|minimal|low|medium|high|xhigh`, using the same C17
 level parser as the API. This selects model prompt policy, not a token cap;

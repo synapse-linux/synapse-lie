@@ -78,7 +78,11 @@ passes real inference/MTP/cache admission before its one task.
 R910 operational review,310collected hashes and external retirement pass.
 Two owned-process/group scans and KFD checks are empty; owned containers are
 absent and model metadata is unchanged. The owner waived FD/port locks; no
-lock acquisition/release or port-probe success is claimed.
+lock acquisition/release is claimed. The retained freezer/session still perform
+temporary bind availability checks on8000/19880; these are not port leases.
+The later progression audit corrects the derived validation record that had
+incorrectly marked port probes absent. Original run evidence and reward remain
+unchanged.
 
 - Plan: `090270c2ee32de9560d035fac131a78217ad9e54579cd4bafbdd5729b78df919`
 - Strong: `c6f01b2fecbd96e7fe2a4cc05ec84f920a4b507ee464d6ad5ec8a7855033ebde`
