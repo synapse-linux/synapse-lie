@@ -51,6 +51,11 @@ Subsequent peer width-trace plan52d73d87 reportedly reproduces all6000original
 MTP tokens including the period-two loop;effective widths1..7,never8.
 This advances reproduction only. The earlier fixed-eight failure is preserved,
 TB-A01/A02 stay open and scheduling/numerical causality remains unproven.
+Peer credit16 plan a1e74feb subsequently reports no exact repetition over6000
+candidate tokens at effective width8 (final4), with one changed C17 submission
+object and42unchanged archive members. This bounded positive diagnostic is
+retained without quality/performance promotion;fresh full Mini qualification
+is still pending and TB-A01/A02 stay open. No `.157` test or default is changed.
 
 ## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
 

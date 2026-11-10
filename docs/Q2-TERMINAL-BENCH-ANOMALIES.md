@@ -222,6 +222,21 @@ external retirement reportedly pass;24public/50remote hashes are retained by
 the peer and remain independently unchecked here. A proposed initial-credit
 comparison is a future experiment, not a completed fix or quality promotion.
 
+**Peer initial-credit experiment, plan
+`a1e74feb633db0808fd1ff9a2da4a1d799bd3c21738ab4b5b904b8829cf09409`:**
+the CUDA owner reports one same-input candidate request with initial credit16,
+changing only one C17 submission object while42other archive members remain
+byte-identical; no CUDA compile or numerical change. Effective verification
+width is eight except a final four, with no early clipping or detected exact
+repetition in6,000output tokens. The retained credit-eight control reproduced
+the pathological capture in full. Candidate output shares53tokens with that
+capture and77with retained AR, then diverges. Four native CTests, sanitizers,
+model/review and external retirement reportedly pass, with24public/53remote
+hashes retained. This is a bounded positive diagnostic, not proof of a general
+loop fix, causal numerical explanation, throughput benefit or full-task quality.
+TB-A01/A02 remain open pending independently bound evidence and fresh original
+Mini qualification; no default change or old-PASS reuse is justified by it.
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete
