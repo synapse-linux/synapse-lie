@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/chat.h"
 #include "lie/tools.h"
+#include "lie/reasoning.h"
 #include <json-c/json.h>
 #include <math.h>
 #include <stdio.h>
@@ -336,15 +337,14 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
   }
   why = "invalid_reasoning_effort";
   if (json_object_object_get_ex(root, "reasoning_effort", &v) && v) {
-    const char *efforts[] = {"none",   "minimal", "low",
-                             "medium", "high",    "xhigh"};
-    size_t i = 0;
-    while (i < 6 && !literal(v, efforts[i]))
-      ++i;
-    if (i == 6)
+    if (!json_object_is_type(v, json_type_string) ||
+        (size_t)json_object_get_string_len(v) !=
+            strlen(json_object_get_string(v)) ||
+        lie_reasoning_effort_parse(json_object_get_string(v),
+                                   &out->reasoning.effort) != LIE_OK)
       goto fail;
-    out->reasoning.mode = i ? LIE_THINKING_ON : LIE_THINKING_OFF;
-    out->reasoning.effort = (lie_reasoning_effort)i;
+    out->reasoning.mode = out->reasoning.effort ? LIE_THINKING_ON
+                                               : LIE_THINKING_OFF;
   }
   why = "invalid_chat_template_kwargs";
   if (json_object_object_get_ex(root, "chat_template_kwargs", &v)) {

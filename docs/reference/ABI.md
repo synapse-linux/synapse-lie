@@ -1,3 +1,13 @@
+## 2026-11-10 — shared named reasoning effort parser
+
+`lie_reasoning_effort_parse` is an additive C17 function. It accepts the exact
+protocol spellings none/minimal/low/medium/high/xhigh; invalid text or pointers
+return LIE_INVALID without changing the destination. The none spelling maps
+to DEFAULT effort and requires the caller to select THINKING_OFF. HTTP and
+server startup use the same mapping. Existing enums, structures, ABI versions
+and default generation policy are unchanged. Named effort is a model prompt
+policy and does not imply a fixed reasoning-token cap.
+
 ## 2026-11-07 — additive C17 prompt-budget observation
 
 `lie/prompt_budget.h` defines version1 `lie_prompt_budget_info`, initialized by

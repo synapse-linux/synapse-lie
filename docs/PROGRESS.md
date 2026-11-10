@@ -1,3 +1,70 @@
+## 2026-11-10 — Named thinking selection; ROCm10 task diagnostic complete
+
+The HTTP API and server startup now share the C17 named-effort parser.
+`--reasoning-effort` selects none/minimal/low/medium/high/xhigh; Qwen's current
+renderer groups minimal/low and high/xhigh, with medium using no extra effort
+instruction. This is independent of an explicit reasoning-token budget; the
+existing xhigh default is unchanged. Six accepted levels, invalid spellings
+and untouched outputs on refusal pass normal and ASan/UBSan local checks.
+Local LSan cannot run under sandbox ptrace; its actual failure is retained.
+Three actual remote CPU CTests pass, including sanitizer execution
+and inspection of the server's resolved default for all six spellings.
+
+The existing ROCm10 image is read only. Its AMD/system-library subset is
+staged under an owned LIE runtime directory, with no system-runtime or DS4
+container changes. All314file hashes and three masked loader checks bind.
+The saved original-F32 numerical archives are unchanged; only startup effort
+selection is linked into the private server8e3d4ead. Earlier CPU tooling
+failures remain preserved. A mistaken linker-map output path was restored
+from the original verified R897 bytes (SHA256a5f18681) and corrected in the
+build script; the erroneous map is retained separately.
+
+R909 plan1eb4cf6f is failed and independently retired, with263hashes verified.
+Its unscored application admission probe stops because the BLAS data directories
+omit the package's gfx1151 subfolder. The files were present; this is a runtime
+configuration error, not missing AMD support or a native MTEB failure.
+No original task was attempted. Workload/review failures1 remain preserved;
+collection/retirement pass. Strong531f6802/release2e0eeb95 bind the failed scope.
+
+R910 plan090270c2 uses the verified official AMD
+amdrocm-core-devel10.0-gfx1151-10.0.0-4 package from the existing image,
+with a separately hash-bound system-library seed. No DS4 source, backend or
+container state is used or changed. Correct per-architecture rocBLAS and
+hipBLASLt data directories,314hashes and three masked loader checks bind.
+The exact same qualified startup-level server is reused, with no kernel or
+server rebuild. The new plan admits one original mteb-retrieve attempt with low thinking,
+embedded MTP, no manual reasoning cap, context262144/chunk2048/autoKV/liveON,
+the original task/verifier/sampling/history and10800s agent timeout. Whole
+scope18000s/CPU100C; standing owner-waived FD/ports, fresh live gates and bounded
+owned retirement remain explicit. This is a task diagnostic, not a new19-task
+score. Both effort and runtime differ from R908; no isolated quality cause is
+claimed. The original18/19score and its MTEB failure remain unchanged.
+
+R910 is now complete: native reward0/no exception in855.388878s. Its result
+file exists, but test_data_matches fails, as in R908. Nine scored model
+requests emit1,513reasoning tokens, with zero failed/cancelled/validation
+errors, forced reasoning tokens or detected exact-token repeat episodes.
+Observed agent-work PP1290.340417/TG44.990791 are not fixedPP2048/TG128
+measurements. Lower thinking did not resolve the content error; both runtime
+and generated history differ, so no isolated cause or quality gain is claimed.
+Operational review,310hashes and external retirement pass;two owned scans/KFD
+are empty,containers absent,model metadata unchanged. No FD or port-lock claim.
+Strongc6f01b2fecbd96e7fe2a4cc05ec84f920a4b507ee464d6ad5ec8a7855033ebde;
+release168b432e52b8b9ad40d2b8500d42c0c7cf66b2f5646b6cc686cb6d7b6563756b.
+No new GPU window or full-suite rescore. Evidence remains in the separate R909
+and R910directories; exact native results and public comparison are in
+`docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-LOW-THINKING-ROCM10-R910.md`.
+
+The requested public Gufo comparison independently checks matching19task
+content digests. Gufo Qwen Q4/MTP7 records19first-attempt passes and a summed
+task wall13:48:35. LIE R895 is14:41:34/18passes; R908 is13:58:07/18passes.
+Quant, context, declared endpoint topology, engine/runtime and generated work
+differ; this is not an isolated engine-speed or precision-cause comparison.
+Public metadata do not explicitly declare Gufo's thinking level. Exact rows,
+source hashes and limits are in
+`evidence/gufo-core19-duration-comparison-20261110-r1/comparison.csv` and
+`source-and-summary.json`.
+
 ## 2026-11-09 — Optimization campaign closed; original-F32 Mini R908 complete
 
 Final result: all19original tasks completed,18PASS/1FAIL,zero native exceptions.

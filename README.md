@@ -1,3 +1,13 @@
+Named thinking presets are selectable at server startup with
+`--reasoning-effort none|minimal|low|medium|high|xhigh`, using the same C17
+level parser as the API. This selects model prompt policy, not a token cap;
+`--reasoning-budget` remains separate. Existing defaults are unchanged.
+The [R910 single-task `low`/MTP/ROCm10 diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-LOW-THINKING-ROCM10-R910.md)
+is complete: mteb-retrieve still fails its content check, with no native
+exception, after14min15s and1,513reasoning tokens. All310collected hashes and
+external retirement pass. This does not replace the completed R908 score below.
+The linked report also compares all19native task durations with published Gufo.
+
 [Optimization campaign closed; original-F32 Mini](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ORIGINAL-F32-FINAL-R907.md):
 the final tiled candidate passes the two saved-array numerical cases but fails
 the actual model loaded-image gate and stays excluded. No speedup is claimed.

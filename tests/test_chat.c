@@ -294,6 +294,34 @@ static void automatic_output_limits(void) {
     rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}],\"max_tokens\":null,\"max_completion_tokens\":null}");
 }
 static void reasoning_requests(void) {
+  const char *const levels[] = {
+      "none", "minimal", "low", "medium", "high", "xhigh"};
+  for (unsigned api = 0; api < 2; ++api) {
+    for (unsigned i = 0; i < sizeof(levels) / sizeof(levels[0]); ++i) {
+      char request[256], error[256];
+      lie_chat_request r;
+      snprintf(request, sizeof(request), api
+          ? "{\"model\":\"m\",\"input\":\"query\",\"reasoning\":{\"effort\":\"%s\"}}"
+          : "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"query\"}],\"reasoning_effort\":\"%s\"}",
+          levels[i]);
+      assert(api ? lie_responses_parse(request, strlen(request), "m", &r, error)
+                 : lie_chat_parse(request, strlen(request), "m", &r, error));
+      assert(r.reasoning.effort == (lie_reasoning_effort)i);
+      assert(r.reasoning.mode == (i ? LIE_THINKING_ON : LIE_THINKING_OFF));
+      assert(r.reasoning.budget_tokens == 0);
+      lie_chat_free(&r);
+    }
+  }
+  const char *const invalid_levels[] = {
+      "\"LOW\"", "\"low \"", "1", "true", "[]", "{}",
+      "\"low\\u0000x\""};
+  for (unsigned i = 0; i < sizeof(invalid_levels) / sizeof(invalid_levels[0]); ++i) {
+    char request[256];
+    snprintf(request, sizeof(request),
+        "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"query\"}],\"reasoning_effort\":%s}",
+        invalid_levels[i]);
+    rejects(request);
+  }
   const char *body = "{\"model\":\"m\",\"messages\":[{\"role\":\"user\","
                      "\"content\":\"query\"},{\"role\":\"assistant\","
                      "\"content\":\"answer\",\"reasoning_content\":\"check "

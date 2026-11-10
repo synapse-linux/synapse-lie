@@ -4,6 +4,7 @@
 #include "lie/state.h"
 #include "lie/wire.h"
 #include "lie/penalties.h"
+#include "lie/reasoning.h"
 #include <locale.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -84,7 +85,9 @@ int lie_http_server_options_parse(int argc, char **argv,
           "FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
-          "[--max-output-tokens N] [--thinking on|off] [--reasoning-budget N] [--request-timeout-ms "
+          "[--max-output-tokens N] [--thinking on|off] "
+          "[--reasoning-effort none|minimal|low|medium|high|xhigh] "
+          "[--reasoning-budget N] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
           "[--debug-request-dir PRIVATE-DIRECTORY] [--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
@@ -178,6 +181,13 @@ int lie_http_server_options_parse(int argc, char **argv,
       if (value < 1)
         return 2;
       generation_policy.max_output_tokens = (uint32_t)value;
+    } else if (!strcmp(key, "--reasoning-effort")) {
+      if (lie_reasoning_effort_parse(argv[++i],
+                                     &generation_policy.reasoning.effort) != LIE_OK)
+        return 2;
+      generation_policy.reasoning.mode = generation_policy.reasoning.effort
+                                            ? LIE_THINKING_ON
+                                            : LIE_THINKING_OFF;
     } else if (!strcmp(key, "--reasoning-budget")) {
       const char *value = argv[++i];
       int budget = !strcmp(value, "0") ? 0 : number(value, LIE_CORE_MAX_OUTPUT);
