@@ -141,6 +141,17 @@ retains an AgentTimeoutError: native reward and exception must both remain
 visible; it is not an exception-free PASS. No `.158` changes or new CUDA scope
 are authorized by this checklist.
 
+**Later peer update, 2026-11-10:** the original CUDA MTP/thinking-ON suite is
+still active, with 18 first-round receipts and 13 positive rewards reported;
+COBOL remains active. The owner reports a seven-token reasoning cycle beyond
+146,000 tokens with no backend failures. This strengthens the open TB-A01/A02
+investigation but is not independently verified here or a final suite result.
+The peer is preparing an offline, same-input AR diagnostic with MTP disabled;
+preparation is not execution, and no AR result or MTP causal verdict exists.
+Any such diagnostic must remain separate from the original benchmark and wait
+for the active CUDA scope's verified retirement. This report adds no work on
+`.157` and changes neither its running R913 suite nor its frozen policy.
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete

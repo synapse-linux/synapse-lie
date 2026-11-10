@@ -23,6 +23,13 @@ no source/harness/runtime changes, task retry or new GPU work. R913 controller
 and final comparison publisher remain unchanged. Final collection/reconciliation
 and subsequent issue fixes are still pending.
 
+A later CUDA owner update reports a seven-token reasoning cycle beyond146000
+tokens while its original ON suite remains active, without backend failures.
+The anomaly register retains this as peer-reported/unverified TB-A01/A02
+evidence. Its proposed same-input AR diagnostic is local preparation only;
+no executed AR comparison or causal MTP verdict is claimed. No cross-owner
+code change, extra GPU window or modification of the original suites follows.
+
 ## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
 
 Owner explicitly requests a fresh complete suite with medium and comparison
