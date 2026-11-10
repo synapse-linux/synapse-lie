@@ -1,3 +1,44 @@
+## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
+
+Owner explicitly requests a fresh complete suite with medium and comparison
+against the retained public Gufo run. Plan
+3c3150f81870663f82da6390c0e361c07985447d22c943cb48da0e90925da511
+is freshly frozen/admitted after actual R912 strong974241ed/releaseea1ba89d
+and fresh live boot/registry/model/resource/thermal/bind checks plus empty KFD.
+Same saved
+server8e3d4ead and314-file portable official AMD ROCm10 runtime as the named
+effort diagnostics; no build/kernel/model change or global default promotion.
+Exactly19original sequential tasks/C1/one attempt each, original order,
+prompts/history/sampling/verifiers/10800s agent timeout; medium/no manual cap,
+embedded MTP,context262144/Yarn2/chunk2048/auto RAM KV/liveON. CPU100C and
+whole218700s bound, owned retirement/collection/review/external check automatic.
+Owner-waived FD/port locks remain; temporary bind probes still run.
+
+At11:09:57UTC first original break-filter task is active after actual inference,
+MTP and cache-reuse admission;no completed new task yet. Early count-only
+telemetry later records reasoning-repeat episodes in one request, with no
+backend/validation failures. These are suspected exact-token repetition,
+not a native task failure or proof of a semantic loop; report-only policy and
+the original task stay unchanged. Preserve the eventual native verdict.
+
+Twelve actual CPU scope-mutation refusals pass. The final comparison reader
+replays all19historical R908 rows and its known18PASS score without changing
+them;four malformed-input refusals pass. Pinned public Gufo task digests all
+match. Gufo baseline remains engine439a73a3/Q4/mtp7/ROCm10/context133760,
+published dataset2026-10-27;its thinking is unrecorded and topology/generated
+work differ. Native task sums are not concurrent campaign wall or fixedPP/TG.
+No failed-task shorter duration is counted as a successful-task speed gain.
+
+At this initial checkpoint,controller and separate CPU-only final publisher
+are running. After complete
+collection the publisher verifies source/receipt hashes, creates the run-specific
+19-row Markdown/CSV/sanitized JSON, and commits only those three paths on this
+same feature branch if the owner index remains clear. It never starts/retries
+a task, merges, pushes or changes other work. Initial source/PID binding is in
+qwen-mini-medium-core19-rocm10-r913-start-2026-11-10.json. Final outcomes/times
+are pending;earlier18/19 and MTEB diagnostic passes remain separate. No future
+GPU window is granted by this single full-suite scope.
+
 ## 2026-11-10 — Requested medium/high thinking progression complete
 
 The same saved original-F32 server8e3d4ead, portable official AMD ROCm10

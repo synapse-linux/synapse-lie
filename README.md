@@ -1,3 +1,12 @@
+At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
+medium/MTP/ROCm10 suite was admitted and the first original task was active.
+[Initial scope and automation binding](docs/development/validation/qwen-mini-medium-core19-rocm10-r913-start-2026-11-10.json)
+records19new sequential single attempts and the retained public Gufo comparison.
+Existing full-suite/diagnostic scores below are not substituted into this run.
+Its separate CPU publisher generates `MINI-MEDIUM-CORE19-ROCM10-R913.md` and
+the adjacent CSV in the existing Qwen Strix Halo benchmark directory only after
+actual collection/retirement; results were pending at this initial checkpoint.
+
 The [completed named-thinking comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-PROGRESSION-R911-R912.md)
 uses the same original MTEB task, saved server, MTP and ROCm10: low FAIL,
 medium PASS and high PASS. Native task walls are14:15/15:47/21:11;
