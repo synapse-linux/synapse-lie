@@ -42,6 +42,11 @@ The later peer AR diagnostic (plan79a69247) reports6000output tokens without
 the retained period-two onset, but output divergence already starts at index53.
 The bounded result is recorded without an MTP causal/quality/speed verdict;
 TB-A01/A02 and the full paired Mini quality question remain open.
+Peer text-boundary GPU plan563fbc2b later completes inference but fails its
+frozen reproduction reader:fixed-width-eight MTP does not reproduce the old
+decision. Effective HTTP width may be clipped by output credit. The register
+retains this unmatched-schedule limit and failed gate;separate offline analysis
+does not convert it into a causal/quality pass or change the original suites.
 
 ## 2026-11-10 — Full original Core-19 medium/MTP/ROCm10 R913 admitted
 

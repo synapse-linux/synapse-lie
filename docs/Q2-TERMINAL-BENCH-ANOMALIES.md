@@ -193,6 +193,22 @@ successful, with23public/22remote hashes verified; those bindings have not
 been independently checked here. Full paired original Mini quality remains
 open. No new `.157` work or change to its running suite follows.
 
+**Peer text-boundary diagnostic, plan
+`563fbc2be427bc8f921b63e030a8ae1ea2abd8a626c85c0d491956b415abe5b2`:**
+the CUDA owner reports a completed three-context model process, but the frozen
+reader exits1 because the original divergent MTP decision is not reproduced.
+The matching first53output prefix is retained. Serial verifier and ordinary AR
+logits reportedly match all248320cells exactly; fresh fixed-width-eight MTP
+logits differ but select the same token as AR. Shared-core output credit can
+clip the effective MTP width, so the fixed-eight probe and historical HTTP
+capture do not establish matched verification schedules. This is an open
+TB-A02 reproduction/method gap, not a passed causal diagnosis or quality gate.
+The peer retains vectors, failed reader and separate successful offline
+analysis, and reports verified retirement. Those artifacts remain independently
+unchecked here. A useful next comparison must first bind the actual width,
+accepted frontier, context state and output-credit schedule; differing logits
+alone do not establish numerical harm or the cause of the original loop.
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete
