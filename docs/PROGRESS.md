@@ -1,3 +1,27 @@
+## 2026-11-11 — R918: restored host and completed HTTP lifecycle qualification
+
+After the owner reboot, `.157` SSH is reachable and the new boot identity is
+verified. The persistent original model inode/size/mtime/ctime and saved R913
+server hash match; this does not reuse old process identities as live owners.
+Autostart `synapse-comfyui.service` has a registered KFD client. It is untouched;
+no new LIE GPU admission, stage, model request or benchmark occurs.
+
+The remaining TB-A06 HTTP smoke is now complete on `.157` using only synthetic
+CPU executors and a coherent current C17 core/header set. Three canonical HTTP
+CTests pass normally and the same three pass with ASan/UBSan/default LSan;
+GPU/provider builds are disabled and both test binaries link no GPU runtime.
+Two compilers only; peak CPU61.25C below the owner100C bound. All19collected
+log/record/cache artifacts verify by SHA256. An initial configuration exit1
+for missing pinned pristine fixture sources is retained; supplying the exact
+1019MIT source files from LIE's independent Gufo pin permits the clean build.
+No benchmark, verifier, package, numerical, MTP-credit or default changes.
+
+TB-A06 is closed for its telemetry/lifecycle contract; seven stable anomaly
+items and the overall goal remain open. A single original-task private witness
+capture is prepared locally, with ten CPU negative controls, but is neither
+frozen nor admitted while KFD is occupied. No automatic task retry or quality/
+performance claim. [Source-bound validation](development/validation/mini-http-lifecycle-r918-2026-11-11.json).
+
 ## 2026-11-11 — Anomaly completion blocked on actual .157 availability
 
 The same reachability condition has recurred across three consecutive goal

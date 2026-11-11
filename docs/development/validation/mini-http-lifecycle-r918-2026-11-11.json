@@ -1,0 +1,205 @@
+{
+  "schema": "lie.mini-http-lifecycle-qualification.v1",
+  "recorded_at": "2026-11-11T21:06:28.231313+00:00",
+  "source_commit": "ab861e2acbbb1a5db4142a3f935f180ddf95ef7c",
+  "repair_commit": "a143798ec",
+  "issue": "TB-A06",
+  "passed": true,
+  "goal_complete": false,
+  "normal_ctests": 3,
+  "sanitized_ctests": 3,
+  "test_names": [
+    "openai-generation-state-http",
+    "token-loop-stop-http",
+    "openai-generation-state-mtp-http"
+  ],
+  "sanitizers": [
+    "address",
+    "undefined",
+    "leak-default-enabled"
+  ],
+  "commands": [
+    {
+      "name": "configure-normal",
+      "args": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/source",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/build-r2-normal",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_CORE_ONLY=OFF",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_SYSTEM_LIBUV=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GLM53_RUNTIME=OFF",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "started_at": "2026-11-11T21:02:51.633613+00:00",
+      "actual_exit_code": 0,
+      "guard": null,
+      "seconds": 2.507472401999962
+    },
+    {
+      "name": "build-r2-normal",
+      "args": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/build-r2-normal",
+        "--target",
+        "test-openai-http",
+        "test-synthetic-server",
+        "--parallel",
+        "2"
+      ],
+      "started_at": "2026-11-11T21:02:54.142109+00:00",
+      "actual_exit_code": 0,
+      "guard": null,
+      "seconds": 4.512697022999987
+    },
+    {
+      "name": "ctest-normal",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/build-r2-normal",
+        "-R",
+        "^(openai-generation-state-http|token-loop-stop-http|openai-generation-state-mtp-http)$",
+        "--output-on-failure"
+      ],
+      "started_at": "2026-11-11T21:02:58.656008+00:00",
+      "actual_exit_code": 0,
+      "guard": null,
+      "seconds": 17.038974996000093
+    },
+    {
+      "name": "configure-asan",
+      "args": [
+        "cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/source",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/build-r2-asan",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_CORE_ONLY=OFF",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_SYSTEM_LIBUV=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GLM53_RUNTIME=OFF",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "started_at": "2026-11-11T21:03:15.696269+00:00",
+      "actual_exit_code": 0,
+      "guard": null,
+      "seconds": 2.5083795169999803
+    },
+    {
+      "name": "build-r2-asan",
+      "args": [
+        "cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/build-r2-asan",
+        "--target",
+        "test-openai-http",
+        "test-synthetic-server",
+        "--parallel",
+        "2"
+      ],
+      "started_at": "2026-11-11T21:03:18.205613+00:00",
+      "actual_exit_code": 0,
+      "guard": null,
+      "seconds": 7.271724881999944
+    },
+    {
+      "name": "ctest-asan",
+      "args": [
+        "ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/mini-http-smoke-20261111-r918/build-r2-asan",
+        "-R",
+        "^(openai-generation-state-http|token-loop-stop-http|openai-generation-state-mtp-http)$",
+        "--output-on-failure"
+      ],
+      "started_at": "2026-11-11T21:03:25.477833+00:00",
+      "actual_exit_code": 0,
+      "guard": null,
+      "seconds": 17.557613524999965
+    }
+  ],
+  "peak_cpu_mc": 61250,
+  "collected_files": 19,
+  "collected_inventory_sha256": "acfcdf4ff69e0a53e2bdf5b277c2fa0674bf707000131bf7f5e7a9fb8aefb0fc",
+  "source_archive_sha256": "a9b80dba629e184e663a8d1ec4fd7ef0efaf9a0d1b2ef08d4df3112aa6f8b896",
+  "source_manifest_sha256": "266305bfb07738d97dc29e009ac3f6d021c95ec5c889d967f2a837dcc758ebd0",
+  "binary_sha256": {
+    "normal/test-synthetic-server": {
+      "sha256": "521a9de59349cdfa7d78bf7b2ba7919d94436fe4e8f16701dae37e38aca53476",
+      "no_GPU_libraries": true
+    },
+    "normal/test-openai-http": {
+      "sha256": "dab275dcaa654d7b7c0c0fc364e69e7e900f8cc7bec34fa194d06f30ccfb5f00",
+      "no_GPU_libraries": true
+    },
+    "asan/test-synthetic-server": {
+      "sha256": "bfb620cb28d06305d5243019520ce588e528397b9373a853e392b5f8fc9c6950",
+      "no_GPU_libraries": true
+    },
+    "asan/test-openai-http": {
+      "sha256": "9872dde00c9ecee1ca0a608c7ff3ddbb41c24064ba405c06dcd32622c6fa4cae",
+      "no_GPU_libraries": true
+    }
+  },
+  "evidence_sha256": {
+    "cpu-result.json": "b1d55c5068e0ba07a2e294d9185b053dfe97195efabb33fa3fd5ca8aa6689edb",
+    "complete.json": "58350428bd6f9d1698e0e05923807fbf5e0ad63c394454f1b019fc32bc3f7cf8",
+    "configure-normal.log": "871b99a3f591ad5d0e238076b776bf5da19f4a62b47f1d24aadd0c9bad64150e",
+    "cpu-result-r2.json": "dc0c520995b43e36039fd516ae6f37ceec86ad14468a463dddbdbede8ccc3d61",
+    "complete-r2.json": "bcb1f96b2f7ef06fec91540760c3dcb84d35700a7035ded20ba88d76091397c8",
+    "configure-normal-r2.log": "2d8a64b10e367d37adcaa0e1dc38c0a2e6e2727dc8957343ed36de8746530cfe",
+    "build-r2-normal-r2.log": "b56953790561945534ab06b2eea06bab346acb0fbaab84fec2d21a1074237b38",
+    "ctest-normal-r2.log": "7e66e21a36d1767aebb0c9e37be0989c41d01ca82e68f91ad809b5ad3051472d",
+    "configure-asan-r2.log": "dc0eab36fb6bae67e0d47eae67f6c903b014d85e2ee243db3984ad70d452a574",
+    "build-r2-asan-r2.log": "34dd9910a7137faf67c76964c8753aa018481054f556c590cc8c75b5258711b0",
+    "ctest-asan-r2.log": "217a0791c97c4f0d44994fcef4a7b0f62306c407304d14d63d0acd064252f4c9",
+    "build-r2-normal/CMakeCache.txt": "d2787470fe3233be3367f77b3bb844f04ae58440d2d51a7c696d5b5b30013fc6",
+    "build-r2-asan/CMakeCache.txt": "d60d1cbf6258c2b76e7daa23923be561c097b1268c00aa9a944dd936ae91cd4d",
+    "build-r2-normal/Testing/Temporary/LastTest.log": "dad5dfb9a1a4a2e640895a0ca5a54238410649a6fb196ff54542ca70f07edba3",
+    "build-r2-asan/Testing/Temporary/LastTest.log": "deae1c259ec1955f1b7718ab527622f3663e90597a0ca3a82d2b66da03563012",
+    "supervisor.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "supervisor-r2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification.json": "b0bf79d29e589941bfc72eeaaddc5e80bcecc6f0c0be386fc5b44095bc9aa24b"
+  },
+  "constraints": {
+    "GPU_used": false,
+    "model_inference": false,
+    "packages_installed": false,
+    "Mini_Harbor_modified": false,
+    "numerics_changed": false,
+    "MTP_credit_changed": false,
+    "original_R913_verdicts_preserved": true
+  },
+  "initial_configure_failure": {
+    "actual_exit_code": 1,
+    "reason": "Pinned pristine Gufo fixture sources absent from CPU source package; supplied exact1019MIT source files at f783fedb before clean build-r2",
+    "retained": true
+  },
+  "availability": {
+    "SSH_restored": true,
+    "new_boot_verified": true,
+    "model_persistent_identity_unchanged": true,
+    "current_GPU_client": "Autostart synapse-comfyui.service; no LIE GPU stage or admission",
+    "GPU_capture_prepared_only": true
+  },
+  "remaining": [
+    "TB-A01/A02 matched physical-input generation/MTP/cache diagnosis and demonstrated fix",
+    "TB-A03 original setup operation remediation",
+    "TB-A04 original generated-artifact correctness",
+    "TB-A05 bootstrap/network wait attribution",
+    "TB-A07 further framing/root-cause qualification",
+    "TB-A08 cross-turn waiting/loop classification"
+  ]
+}

@@ -1,3 +1,8 @@
+[Mini HTTP lifecycle qualification](docs/development/validation/mini-http-lifecycle-r918-2026-11-11.json):
+TB-A06 is closed: three HTTP CPU tests pass normally and with ASan/UBSan/LSan.
+The seven generation/environment anomalies remain open; no model-quality gain
+is claimed. `.157` is reachable after reboot; its ComfyUI GPU client is untouched.
+
 [Mini anomaly repair](docs/Q2-TERMINAL-BENCH-ANOMALIES.md#2026-11-11-reconciliation-and-repair-status):
 the complete medium R913 suite records17PASS, one native verifier failure and
 one agent-setup exception. The first repair makes historical repetition and

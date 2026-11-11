@@ -40,7 +40,7 @@ binds the new findings and focused CPU checks.
 | TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
 | TB-A04 | MTEB now passes both checks; configure-git-webserver fails its original `test_hello_html_exists` assertion, with reward0 and no native exception. | Investigate generated actions/artifact and any demonstrated LIE cause; preserve failed reward. |
 | TB-A05 | MTEB verifier phase470.965241s, pytest two checks0.03s; original logs contain dependency installation/download work. | Attribute remaining bootstrap/network waits; do not label this GPU slowdown or patch the benchmark. |
-| TB-A06 | **Implemented and CPU-verified:** explicit recorded-job retirement and live-suffix projection preserve historical warnings. | Complete server HTTP smoke when dependencies/host are available; no original-model qualification claimed. |
+| TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | Separate strict JSON, original parser, execution and native reward contracts remain required. | Offline original-parser reconciliation of R913 saved responses and any necessary LIE framing fix. |
 | TB-A08 | Historical cross-turn cycles remain distinct from token repetition; no new semantic-loop exclusion is claimed. | Reconcile original full trajectories and actual feedback/context recovery, then fix demonstrated owned defects. |
 
@@ -75,16 +75,37 @@ replay is not claimed. Headless's13identical roundtrips are empty30s terminal
 waits, a separate waiting-policy observation rather than proven GPU or semantic
 loop failure (TB-A08). All issue IDs remain open; no harness patch or new task.
 
-**Availability blocker, third goal-turn observation:** escalated SSH still
+**Historical availability blocker, third goal-turn observation before the owner reboot:** escalated SSH still
 exits255/No route to host. The host has a direct /24 route to `.157`, but its
 target ARP entry is unresolved; this does not establish power state or remote
 ownership. The remaining original-model/environment verification is blocked
 until reachability is restored or the address corrected. CPU fixes/audits are
 retained; no synthetic substitute closes the original-weight quality gates.
-The next-capture draft remains local, unfrozen and unadmitted. All eight issues
-and the full objective remain incomplete.
+At that earlier checkpoint the next-capture draft remained local, unfrozen
+and unadmitted, with all eight issues and the full objective incomplete.
 
-## Open checklist
+### R918: host restored; TB-A06 HTTP qualification complete
+
+The owner reboot restored SSH with a new verified boot. Persistent model
+identity and the exact saved R913 server hash match. The old availability
+observations above remain historical. A boot-started ComfyUI service holds KFD;
+it has not been stopped and no new LIE GPU workload is admitted or staged.
+
+R918 closes TB-A06's observation contract: coherent current C17 source builds
+pass `openai-generation-state-http`, `token-loop-stop-http` and
+`openai-generation-state-mtp-http`, then all three pass under ASan/UBSan with
+LeakSanitizer left enabled. These CPU fixtures exercise retired versus live
+loop projection, cumulative history, cancellation, subsequent requests, HTTP
+framing and request-witness completeness. No provider/model runs; no GPU
+libraries link into the fixtures. Peak CPU61.25C, all19collected hashes verify.
+The [validation](development/validation/mini-http-lifecycle-r918-2026-11-11.json)
+retains the initial missing-pristine-source configuration failure and subsequent
+clean runs. Generation-loop/answerless-stop causes remain open in TB-A01/A02.
+Seven items remain open; the overall goal is incomplete. A fresh original
+break-filter capture wrapper is only locally prepared and CPU-checked, not
+frozen/admitted. No original Mini/Harbor/parser/verifier modifications.
+
+## Stable checklist (one closed, seven open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
 without changing native rewards or hiding warnings. These are investigation
@@ -155,7 +176,7 @@ priorities, not confirmed product-defect severities.
   or an external limitation is documented with measured bounds. Keep aborted
   verifier setup distinct from an assessed model-quality failure.
 
-- [ ] **TB-A06 — P2: repetition telemetry can look live after retirement.**
+- [x] **TB-A06 — P2: repetition telemetry can look live after retirement.**
   The cumulative detector retains `last.active_suffix` for a historical request;
   it must not be interpreted as a loop in the currently active task. R913's
   live observation and retired counters need request-lifetime reconciliation.
@@ -164,7 +185,9 @@ priorities, not confirmed product-defect severities.
   **Close when:** the projection makes that distinction explicit and lifecycle
   tests cover completion, next request and cancellation, preserving cumulative
   warnings rather than erasing them. This entry does not yet assert that the
-  detector itself is incorrect.
+  detector itself is incorrect. **Closed by R914/R918:** core lifecycle and
+  wire regression controls plus all three full HTTP smoke tests pass normally
+  and with ASan/UBSan/default LSan. The generation detector remains unchanged.
 
 - [ ] **TB-A07 — P2: JSON/framing diagnostics and native parser outcomes differ.**
   Prior saved Mini audits distinguish incomplete/nonempty JSON, missing final
