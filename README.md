@@ -2,6 +2,9 @@
 the complete medium R913 suite records17PASS, one native verifier failure and
 one agent-setup exception. The first repair makes historical repetition and
 live-job state explicit; focused normal and sanitizer CPU checks pass.
+The [R915 original-parser audit](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-ANOMALY-AUDIT-R915.md)
+localizes four empty-final STOPs before parsing, distinguishes seven output-limit
+recoveries and avoids counting normalized accepted-turn prose as malformed JSON.
 Original model/benchmark behavior remains unchanged; further cause analysis
 and full HTTP qualification remain open.
 

@@ -1,3 +1,30 @@
+## 2026-11-11 — R915: original parser and natural-stop diagnosis
+
+Read-only R913 audit binds19receipts/configs,18primary trajectories and scalar
+snapshots. Official Harbor0.20.0 wheel is fetched without installation and its
+Terminus entrypoint matches R913's source pin; the companion parser's original
+host hash was not recorded and remains an explicit provenance limit.
+Five privacy/branch/asymmetric controls pass. Four raw native-rejected replies
+replay as empty final content with nonempty reasoning:break-filter twice,
+fix-git once,MTEB once.236accepted turns are normalized analysis/plan prose,
+not original raw JSON; they are not falsely re-parsed or declared malformed.
+
+The verified server log's251retirements (including4admission probes) identify
+four natural STOPs with known selected terminal IDs,no closing marker,no
+pending-close bytes and no stop-string match. This localizes TB-A02 before
+protocol parsing without proving a numerical/MTP/cache cause. Seven other
+responses reach16384tokens in reasoning. Original recursive length recovery
+and matching per-task deltas account for247completed calls versus240primary
+agent steps;complete truncated raw replies are not independently replayable.
+
+Headless PASS retains13identical roundtrips consisting of empty30s terminal
+waits,390s requested/496.304767s timestamp span. Useful waiting versus semantic
+loop remains unproven. TB-A01/A02/A07/A08 stay open. Existing private request/
+physical-ID witness capture is identified for a future original-task diagnostic;
+no inferred reconstruction of missing request history. SSH .157 again returns
+no route;no stage/restart/model call/Harbor patch/new GPU window. A local draft
+is unadmitted and must acquire fresh live host/registry/model/resource gates.
+
 ## 2026-11-11 — R914: first Mini anomaly repair and final R913 classification
 
 The full original medium/MTP/ROCm10 R913 has completed19receipts/790verified

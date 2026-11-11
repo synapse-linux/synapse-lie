@@ -1,0 +1,918 @@
+{
+  "schema": "lie.mini-anomaly-audit.v1",
+  "recorded_at": "2026-11-11T18:58:20.092619+00:00",
+  "original_run": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+  "original_plan_sha256": "3c3150f81870663f82da6390c0e361c07985447d22c943cb48da0e90925da511",
+  "strong_sha256": "bda893eeb6207612d716b414f3cf7469358457a1d7e23670f77f895d227d4164",
+  "quality_verdict_changed": false,
+  "goal_complete": false,
+  "source_provenance": {
+    "official_wheel_source": "https://pypi.org/pypi/harbor/0.20.0/json",
+    "wheel_sha256": "4b7e48223aea2384cdb8c9eff35eaebd482fc9b1ec09f8193a121c47356ff19a",
+    "entrypoint_pin_matches_original_run": true,
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "original_host_parser_hash_recorded": false,
+    "installed": false
+  },
+  "method_source_sha256": {
+    "mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "test-mini-parser-evidence.py": "9704674714bc0d8e958650621c1d9bd44fc0c024034ccfea12875649c1c2496e"
+  },
+  "private_evidence_sha256": {
+    "audit.py": "6f01b485369f6db96c93e0a9db1d424ff5a92f848f31ac8b5980c8b92210e503",
+    "analyze-boundaries.py": "d691152fb64ebaea8665cea86bb1ee2f66862b6318dacb613ea7d7782fac11e6",
+    "native-parser-audit.json": "7109c7ea30eee4863d930de7c193e11a9870e2eca869561d6bec38dea5ef5f99",
+    "completion-boundaries.json": "4493ec0bb6b8a5d19babdebfe755203ef2eeef0be834543f99c82fc4e83bc603",
+    "source-provenance.json": "d7041a982681a2788638a67e90919be77e4d43f5b460ca1fdaf27cf37cb8dc7d",
+    "reader-controls-final.log": "4a221bf1b85b389ca0d3befb77b577b592c0d04053d8d3ea86a70870edcd0654"
+  },
+  "source_bindings_checked": 95,
+  "parser_controls": {
+    "unit_tests": 5,
+    "actual_exit_code": 0,
+    "original_parser_controls": [
+      "valid JSON accepted",
+      "trailing Markdown fence accepted with warning",
+      "empty response rejected"
+    ]
+  },
+  "totals": {
+    "primary_trajectories": 18,
+    "agent_steps": 240,
+    "raw_rejected_responses_replayed": 4,
+    "normalized_accepted_turns_not_reparsed": 236,
+    "rejection_categories": {
+      "EMPTY_FINAL": 4
+    },
+    "exact_periodic_roundtrip_tasks": 1,
+    "counters": {
+      "scheduler": {
+        "completed": 247,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_tokens": 363952,
+        "reasoning_only_stops": 4,
+        "length_in_reasoning": 7,
+        "length_in_answer": 0
+      },
+      "token_loops": {
+        "episodes": 24,
+        "reasoning_episodes": 24,
+        "answer_episodes": 0
+      },
+      "completions": {
+        "empty_open": 4,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 21,
+      "completed_model_requests": 23,
+      "reasoning_LENGTHs": 2,
+      "native_parser_error_replays": 2,
+      "native_parser_categories": [
+        "EMPTY_FINAL",
+        "EMPTY_FINAL"
+      ],
+      "empty_final_shapes": [
+        {
+          "message_bytes": 0,
+          "reasoning_bytes": 43427,
+          "completion_tokens": 11758
+        },
+        {
+          "message_bytes": 0,
+          "reasoning_bytes": 7658,
+          "completion_tokens": 2246
+        }
+      ],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 23,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 92202,
+          "reasoning_only_stops": 2,
+          "length_in_reasoning": 2,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 24,
+          "reasoning_episodes": 24,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 2,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "reward": null,
+      "exception_type": "RuntimeError",
+      "primary_trajectory_available": false,
+      "agent_steps": null,
+      "completed_model_requests": 0,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 0,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 0,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "pypi-server",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 8,
+      "completed_model_requests": 8,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 8,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 887,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "nginx-request-logging",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 3,
+      "completed_model_requests": 3,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 3,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 979,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "git-leak-recovery",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 6,
+      "completed_model_requests": 6,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 6,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 670,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "fix-git",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 12,
+      "completed_model_requests": 12,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 1,
+      "native_parser_categories": [
+        "EMPTY_FINAL"
+      ],
+      "empty_final_shapes": [
+        {
+          "message_bytes": 0,
+          "reasoning_bytes": 778,
+          "completion_tokens": 259
+        }
+      ],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 12,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 1590,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "cobol-modernization",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 14,
+      "completed_model_requests": 14,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 14,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 10137,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "regex-log",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 4,
+      "completed_model_requests": 5,
+      "reasoning_LENGTHs": 1,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 5,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 31739,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 1,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "headless-terminal",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 36,
+      "completed_model_requests": 36,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": {
+        "period_turns": 1,
+        "start_agent_index": 10,
+        "end_agent_index_exclusive": 23,
+        "span_turns": 13,
+        "complete_cycles": 13,
+        "partial_final_cycle_turns": 0,
+        "pattern_sha256": "383ec0a2fbd43e665cb007ab80caa065937bcfc216bddcbedd3e6c92d9d13d83"
+      },
+      "counts": {
+        "scheduler": {
+          "completed": 36,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 12028,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "mailman",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 20,
+      "completed_model_requests": 22,
+      "reasoning_LENGTHs": 2,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 22,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 70423,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 2,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 12,
+      "completed_model_requests": 12,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 12,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 1831,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "sparql-university",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 14,
+      "completed_model_requests": 14,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 14,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 31305,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 14,
+      "completed_model_requests": 15,
+      "reasoning_LENGTHs": 1,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 15,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 48610,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 1,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "configure-git-webserver",
+      "reward": 0.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 11,
+      "completed_model_requests": 11,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 11,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 2281,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "build-cython-ext",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 27,
+      "completed_model_requests": 28,
+      "reasoning_LENGTHs": 1,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 28,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 23421,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 1,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "extract-elf",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 6,
+      "completed_model_requests": 6,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 6,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 9107,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 5,
+      "completed_model_requests": 5,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 5,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 1424,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "overfull-hbox",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 10,
+      "completed_model_requests": 10,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 0,
+      "native_parser_categories": [],
+      "empty_final_shapes": [],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 10,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 19414,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 0,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    },
+    {
+      "task": "mteb-retrieve",
+      "reward": 1.0,
+      "exception_type": null,
+      "primary_trajectory_available": true,
+      "agent_steps": 17,
+      "completed_model_requests": 17,
+      "reasoning_LENGTHs": 0,
+      "native_parser_error_replays": 1,
+      "native_parser_categories": [
+        "EMPTY_FINAL"
+      ],
+      "empty_final_shapes": [
+        {
+          "message_bytes": 0,
+          "reasoning_bytes": 1737,
+          "completion_tokens": 588
+        }
+      ],
+      "strongest_exact_roundtrip_period": null,
+      "counts": {
+        "scheduler": {
+          "completed": 17,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_tokens": 5904,
+          "reasoning_only_stops": 1,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "token_loops": {
+          "episodes": 0,
+          "reasoning_episodes": 0,
+          "answer_episodes": 0
+        },
+        "completions": {
+          "empty_open": 1,
+          "empty_closed": 0,
+          "empty_no_reasoning": 0
+        }
+      }
+    }
+  ],
+  "completion_boundaries": {
+    "schema": "lie.original-mini-completion-boundaries.v1",
+    "source_sha256": "d691152fb64ebaea8665cea86bb1ee2f66862b6318dacb613ea7d7782fac11e6",
+    "server_log_sha256": "7ddf6c6412b610cf22a3210c516df895ac563ee6971fcb33ce8e65d4c6953604",
+    "strong_sha256": "bda893eeb6207612d716b414f3cf7469358457a1d7e23670f77f895d227d4164",
+    "retired_metadata_count": 251,
+    "counter_scope": "Includes four unscored admission requests",
+    "answerless_STOP": {
+      "count": 4,
+      "all_selected_terminal_known": true,
+      "selected_terminals_also_observed_in_successful_STOPs": true,
+      "all_no_close_marker": true,
+      "all_no_pending_close_bytes": true,
+      "all_not_stop_string": true,
+      "shapes": [
+        {
+          "finish": "stop",
+          "output_tokens": 11758,
+          "reasoning_tokens": 11758,
+          "frame": "open",
+          "close": "not seen",
+          "pending_close_bytes": 0,
+          "answer": "empty",
+          "stop_string": "none"
+        },
+        {
+          "finish": "stop",
+          "output_tokens": 2246,
+          "reasoning_tokens": 2246,
+          "frame": "open",
+          "close": "not seen",
+          "pending_close_bytes": 0,
+          "answer": "empty",
+          "stop_string": "none"
+        },
+        {
+          "finish": "stop",
+          "output_tokens": 259,
+          "reasoning_tokens": 259,
+          "frame": "open",
+          "close": "not seen",
+          "pending_close_bytes": 0,
+          "answer": "empty",
+          "stop_string": "none"
+        },
+        {
+          "finish": "stop",
+          "output_tokens": 588,
+          "reasoning_tokens": 588,
+          "frame": "open",
+          "close": "not seen",
+          "pending_close_bytes": 0,
+          "answer": "empty",
+          "stop_string": "none"
+        }
+      ]
+    },
+    "LENGTH": {
+      "count": 7,
+      "output_lengths": [
+        16384,
+        16384,
+        16384,
+        16384,
+        16384,
+        16384,
+        16384
+      ],
+      "all_reasoning_open": true
+    },
+    "raw_token_or_job_ID_values_exported": false,
+    "new_GPU_work": false,
+    "numerical_cause_proven": false,
+    "primary_coverage": {
+      "completed_core_requests": 247,
+      "native_agent_steps": 240,
+      "recursively_recovered_length_requests": 7,
+      "per_task_gaps_match_LENGTH_counters": true,
+      "rows": [
+        {
+          "task": "break-filter-js-from-html",
+          "completed_core_requests": 23,
+          "native_agent_steps": 21,
+          "LENGTH_in_reasoning": 2
+        },
+        {
+          "task": "regex-log",
+          "completed_core_requests": 5,
+          "native_agent_steps": 4,
+          "LENGTH_in_reasoning": 1
+        },
+        {
+          "task": "mailman",
+          "completed_core_requests": 22,
+          "native_agent_steps": 20,
+          "LENGTH_in_reasoning": 2
+        },
+        {
+          "task": "llm-inference-batching-scheduler",
+          "completed_core_requests": 15,
+          "native_agent_steps": 14,
+          "LENGTH_in_reasoning": 1
+        },
+        {
+          "task": "build-cython-ext",
+          "completed_core_requests": 28,
+          "native_agent_steps": 27,
+          "LENGTH_in_reasoning": 1
+        }
+      ],
+      "source_handler": "Original _query_llm recursively retries after OutputLengthExceededError, before a primary step is appended; no complete truncated response replay claimed"
+    },
+    "headless_repeated_waits": {
+      "native_verdict": "PASS",
+      "consecutive_identical_normalized_roundtrips": 13,
+      "empty_terminal_keystrokes": true,
+      "wait_seconds_each": 30,
+      "requested_wait_seconds": 390,
+      "timestamp_span_seconds": 496.304767,
+      "physical_KV_boundary_proven": false,
+      "unproductive_loop_proven": false,
+      "trajectory_sha256": "5f62d29d89cd0dc51644450b16013b226cc4b967d2d9060685ab941407bb259a"
+    }
+  },
+  "scope": {
+    "primary_ATIF_contains_normalized_successful_turns": true,
+    "accepted_raw_HTTP_bodies_available": false,
+    "only_native_rejected_raw_messages_replayed": true,
+    "normalised_prose_not_misclassified_as_JSON": true,
+    "semantic_loop_exclusion": false,
+    "numerical_cause_proven": false,
+    "Harbor_changed": false,
+    "model_or_GPU_work": false
+  },
+  "next_required_evidence": "Fresh original failing-task window with existing private --debug-request-dir capture, then identical-physical-input MTP/AR or verifier-state diagnosis; retain full Mini quality as separate gate",
+  "availability": {
+    "SSH_157_latest": "No route to host",
+    "new_admission": false,
+    "restart": false
+  }
+}

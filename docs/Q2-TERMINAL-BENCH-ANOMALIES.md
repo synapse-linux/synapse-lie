@@ -53,6 +53,28 @@ dependency and `.157` currently refuses routing. No dependency installation,
 host restart, GPU job or automatic task retry is added. The original setup
 exception and verifier failure are not relabeled as fixed.
 
+### R915: generation boundary narrowed, not repaired by changing the parser
+
+The [complete read-only audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-ANOMALY-AUDIT-R915.md)
+binds all19native receipts/configs,18primary trajectories and original scalar
+snapshots. The same-version official parser rejects four recorded raw replies,
+all empty final content with nonempty reasoning (break-filter twice, fix-git
+once, MTEB once). The verified server log records known selected terminal
+tokens, no close marker, no pending close bytes and no stop-string match in
+all four. TB-A02 therefore concerns generation/accepted state before parsing,
+with numerical/MTP/cache causality still open.
+
+The236accepted primary turns contain normalized analysis/plan prose, not raw
+JSON. They must not be counted as JSON errors or replayed as exact HTTP bodies
+(TB-A07). The original entrypoint source pin matches the official wheel; its
+companion parser's original-host hash is an explicitly retained provenance gap.
+Seven additional reasoning LENGTHs each reach16384tokens. Original recursive
+recovery explains247completed core calls versus240recorded primary agent
+steps, with the per-task gaps matching LENGTH counts. Full truncated-response
+replay is not claimed. Headless's13identical roundtrips are empty30s terminal
+waits, a separate waiting-policy observation rather than proven GPU or semantic
+loop failure (TB-A08). All issue IDs remain open; no harness patch or new task.
+
 ## Open checklist
 
 P1 means investigate first after collection; P2 is a separate investigation,
