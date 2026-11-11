@@ -75,6 +75,15 @@ replay is not claimed. Headless's13identical roundtrips are empty30s terminal
 waits, a separate waiting-policy observation rather than proven GPU or semantic
 loop failure (TB-A08). All issue IDs remain open; no harness patch or new task.
 
+**Availability blocker, third goal-turn observation:** escalated SSH still
+exits255/No route to host. The host has a direct /24 route to `.157`, but its
+target ARP entry is unresolved; this does not establish power state or remote
+ownership. The remaining original-model/environment verification is blocked
+until reachability is restored or the address corrected. CPU fixes/audits are
+retained; no synthetic substitute closes the original-weight quality gates.
+The next-capture draft remains local, unfrozen and unadmitted. All eight issues
+and the full objective remain incomplete.
+
 ## Open checklist
 
 P1 means investigate first after collection; P2 is a separate investigation,

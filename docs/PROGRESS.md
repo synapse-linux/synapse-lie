@@ -1,3 +1,23 @@
+## 2026-11-11 — Anomaly completion blocked on actual .157 availability
+
+The same reachability condition has recurred across three consecutive goal
+turns. Latest escalated SSH to192.168.5.157 exits255 with No route to host.
+Read-only escalated network metadata confirms an existing direct /24 route
+and unresolved target neighbor (ARP flags0x0);the empty sandbox route table
+is not used as host evidence. Power state and current remote ownership are
+unknown. No restart,stage,model request or GPU replay is attempted.
+
+Earlier goal turns made concrete progress:tested C17 lifecycle repaira143798ec
+and source-bound original-parser diagnosis1224f404a. Remaining original-weight
+cause/fix qualification, original environment remediation and full HTTP smoke
+cannot be replaced by CPU fixtures or reconstructed missing HTTP histories.
+All eight issue states remain explicit;the objective is incomplete. The local
+next-capture draft is neither frozen nor admitted. Retained bounded audit:
+evidence/mini-anomaly-host-block-20261111-r916/blocked-audit.json.
+Resumption requires restored reachability or a corrected address,followed by
+fresh live boot/registry/model/resource/thermal checks under retained owner
+authorization. No new permission gate or narrower completion claim is added.
+
 ## 2026-11-11 — R915: original parser and natural-stop diagnosis
 
 Read-only R913 audit binds19receipts/configs,18primary trajectories and scalar
