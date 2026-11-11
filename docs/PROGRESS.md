@@ -1,3 +1,33 @@
+## 2026-11-11 — R917: authorized GPU release and original-task request capture
+
+The owner explicitly authorizes stopping only `synapse-comfyui.service` on
+`.157`; it is inactive and its automatic-start configuration is unchanged.
+Fresh boot/epoch predecessor/model metadata/ROCm/source/resource/KFD/thermal
+and bind probes pass. Intermittent read-only SSH timeouts are retained, not
+counted as failed model commands. The new epoch links the fully collected R913
+strong/release receipts without reusing prior-boot process identities.
+
+One original Mini `break-filter-js-from-html` diagnostic is admitted22:01:31UTC,
+plan080e5dee00f53819a168c501c225b12fa0ce94c54072cc0643a6c06df04f6d47.
+Same saved R913 server/medium/budget0/embeddedMTP/ROCm10/C1/context262144/
+chunk2048/autoRAMKV/liveON; original Mini/Harbor/parser/verifier/sampling remain
+unchanged. The original parser companion file also matches the official pin.
+Existing private request-witness capture is enabled: first read sees six raw
+request files and five complete retired physical-ID captures, all0700/0600.
+This is instrumentation, not a quality fix or canonical performance run.
+Doctor and actual-MTP/live-cache admission guards pass; native task is active,
+with no verdict yet. Agent10800s/whole18000s/remoteCPU100C; automatic owned
+collection/review/group/container retirement/release/external verification.
+Standing owner-waived leases=[]/ports=[]remain, no lock claim/future grant.
+
+A local CPU-only wrapper initially refuses its100C argument before spawning
+SSH (exit2), leaving the model scope unstaged. The recovery controller uses98C
+only on localhost, retaining the exact100C remote frozen plan and one model
+task attempt. The failed local controller and recovery are preserved separately.
+[Start binding](development/validation/qwen-mini-request-capture-r917-start-2026-11-11.json).
+TB-A01/A02 matched-input generation diagnosis remains open; no MTP-credit,
+numerical/default change, second task, original score overwrite or CUDA work.
+
 ## 2026-11-11 — R918: restored host and completed HTTP lifecycle qualification
 
 After the owner reboot, `.157` SSH is reachable and the new boot identity is

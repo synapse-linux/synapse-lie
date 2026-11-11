@@ -105,6 +105,21 @@ Seven items remain open; the overall goal is incomplete. A fresh original
 break-filter capture wrapper is only locally prepared and CPU-checked, not
 frozen/admitted. No original Mini/Harbor/parser/verifier modifications.
 
+### R917: one original-task capture admitted after explicit service handover
+
+The owner authorizes stopping only boot-started ComfyUI, without disabling it.
+Fresh idle checks pass and the diagnostic is admitted22:01:31UTC under
+[plan080e5dee](development/validation/qwen-mini-request-capture-r917-start-2026-11-11.json).
+One original break-filter task uses the exact saved R913 binary/generation
+settings and original Mini/Harbor/verifier. Existing private request capture
+now preserves actual HTTP input and physical prompt/output IDs. The first live
+check finds six requests and five completed, private, retired captures; the
+task remains active with no verdict. No invented reconstruction of R913's
+missing raw history, speed/quality promotion or benchmark patch is claimed.
+This capture precedes matched-input diagnosis for TB-A01/A02; seven items
+remain open. Automatic bounded collection/review/owned retirement/release
+remains in place, with remoteCPU100C and the owner's standing waived locks.
+
 ## Stable checklist (one closed, seven open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
