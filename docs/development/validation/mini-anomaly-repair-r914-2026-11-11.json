@@ -1,0 +1,713 @@
+{
+  "schema": "lie.mini-anomaly-repair.v1",
+  "recorded_at": "2026-11-11T18:38:04.563654+00:00",
+  "repair": "R914",
+  "goal_complete": false,
+  "original_R913": {
+    "complete": true,
+    "completed": 19,
+    "passed": 17,
+    "native_exceptions": 1,
+    "verified_artifact_hashes": 790,
+    "strong_sha256": "bda893eeb6207612d716b414f3cf7469358457a1d7e23670f77f895d227d4164",
+    "release_sha256": "ffaca5686f74fb93f58baffe0b8c5f13cf348537d234131279d5e6cd026066da",
+    "all_tasks_passed": false,
+    "tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 3031.914219,
+        "native_phase_seconds": {
+          "agent_execution": 2965.519114,
+          "verifier": 14.181691,
+          "environment_setup": 7.545857,
+          "agent_setup": 22.983228
+        },
+        "source_receipt_sha256": "fbf406f761062a0476df242f97451aae13c4036efe6dafd5837f2e099632e415",
+        "scheduler_counter_deltas": {
+          "completed": 23,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": false,
+        "reward": null,
+        "exception_type": "RuntimeError",
+        "wall_seconds": 156.152051,
+        "native_phase_seconds": {
+          "agent_execution": null,
+          "verifier": null,
+          "environment_setup": 7.538122,
+          "agent_setup": 127.033349
+        },
+        "source_receipt_sha256": "1aa1327252c665e5700da96d8b699dabc663f8867fe2b39f32d056fa748d7c9b",
+        "scheduler_counter_deltas": {
+          "completed": 0,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 239.874994,
+        "native_phase_seconds": {
+          "agent_execution": 171.804767,
+          "verifier": 13.146029,
+          "environment_setup": 7.567526,
+          "agent_setup": 25.73395
+        },
+        "source_receipt_sha256": "20c771b533038e6565698ea603401f5532a86aa8490027ecf1f4501a2a0ee999",
+        "scheduler_counter_deltas": {
+          "completed": 8,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 182.085301,
+        "native_phase_seconds": {
+          "agent_execution": 114.007669,
+          "verifier": 13.281538,
+          "environment_setup": 7.57637,
+          "agent_setup": 25.582207
+        },
+        "source_receipt_sha256": "5816556e891d9b44a71f5016892b9c87bc02917ec73a5b0dee3b375d3278a3b3",
+        "scheduler_counter_deltas": {
+          "completed": 3,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 174.189063,
+        "native_phase_seconds": {
+          "agent_execution": 97.889312,
+          "verifier": 20.251788,
+          "environment_setup": 7.625123,
+          "agent_setup": 26.70322
+        },
+        "source_receipt_sha256": "162ed3abf762babd8d33529293a1ff29fa8a0b5ce37435ae384843c92d142a4e",
+        "scheduler_counter_deltas": {
+          "completed": 6,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 282.59705,
+        "native_phase_seconds": {
+          "agent_execution": 216.416961,
+          "verifier": 10.825933,
+          "environment_setup": 7.61372,
+          "agent_setup": 26.262378
+        },
+        "source_receipt_sha256": "c5009fda50f8f72b75a5cd7cd2ebcfb8b5949702acd3a4b1a1d6c6fd5c501f81",
+        "scheduler_counter_deltas": {
+          "completed": 12,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "cobol-modernization",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 610.52431,
+        "native_phase_seconds": {
+          "agent_execution": 542.975587,
+          "verifier": 13.891332,
+          "environment_setup": 7.534009,
+          "agent_setup": 24.594048
+        },
+        "source_receipt_sha256": "998458a687f363a0adcb1fc79638bb27de0fed3c77bf96a72cfee01c1d1c591c",
+        "scheduler_counter_deltas": {
+          "completed": 14,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "regex-log",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 856.79875,
+        "native_phase_seconds": {
+          "agent_execution": 775.612687,
+          "verifier": 19.330594,
+          "environment_setup": 7.55022,
+          "agent_setup": 32.485083
+        },
+        "source_receipt_sha256": "ae23f2e2d06edf92a18a483d540ecf38ba773d559d989bf22c0c4fcfe15002a2",
+        "scheduler_counter_deltas": {
+          "completed": 5,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "headless-terminal",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 1669.922724,
+        "native_phase_seconds": {
+          "agent_execution": 1585.657761,
+          "verifier": 31.111346,
+          "environment_setup": 7.537862,
+          "agent_setup": 23.812176
+        },
+        "source_receipt_sha256": "551abeca157ce8d5f357fa9708c747a7a6d24dddf963c76b655ff8c99b6e8129",
+        "scheduler_counter_deltas": {
+          "completed": 36,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "mailman",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 2139.499531,
+        "native_phase_seconds": {
+          "agent_execution": 2043.626395,
+          "verifier": 37.940817,
+          "environment_setup": 7.6138,
+          "agent_setup": 28.240873
+        },
+        "source_receipt_sha256": "9e76f7ca7e915cac7614fe40106029fd03d459fe353fa97759862435c6015bf1",
+        "scheduler_counter_deltas": {
+          "completed": 22,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 565.648139,
+        "native_phase_seconds": {
+          "agent_execution": 433.111614,
+          "verifier": 18.036132,
+          "environment_setup": 7.611163,
+          "agent_setup": 84.668058
+        },
+        "source_receipt_sha256": "85aecf0de7170c874fc1fbadaa16ff099b2d3a302d8e1ed10fc1ddde5d0feed6",
+        "scheduler_counter_deltas": {
+          "completed": 12,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "sparql-university",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 1145.694034,
+        "native_phase_seconds": {
+          "agent_execution": 1030.82384,
+          "verifier": 22.131557,
+          "environment_setup": 7.595964,
+          "agent_setup": 63.194483
+        },
+        "source_receipt_sha256": "8f41a62acf0eba9ab5607c8c8b7bf4ef118c1c64b7be7514a22bc5a67b1ca50f",
+        "scheduler_counter_deltas": {
+          "completed": 14,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 1725.906563,
+        "native_phase_seconds": {
+          "agent_execution": 1655.156599,
+          "verifier": 13.931805,
+          "environment_setup": 7.551766,
+          "agent_setup": 27.677566
+        },
+        "source_receipt_sha256": "ea074b1209aba672841064f577347bb70ff51534a8e7a197a1fc296fbaab0c51",
+        "scheduler_counter_deltas": {
+          "completed": 15,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "configure-git-webserver",
+        "passed": false,
+        "reward": 0.0,
+        "exception_type": null,
+        "wall_seconds": 383.453137,
+        "native_phase_seconds": {
+          "agent_execution": 307.271211,
+          "verifier": 18.258474,
+          "environment_setup": 7.529294,
+          "agent_setup": 28.280546
+        },
+        "source_receipt_sha256": "cf1847661a80aafe9ae94350fbe617896439129c2cb60c6085dcd841485ccbe9",
+        "scheduler_counter_deltas": {
+          "completed": 11,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "build-cython-ext",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 2087.945494,
+        "native_phase_seconds": {
+          "agent_execution": 2021.838044,
+          "verifier": 11.497749,
+          "environment_setup": 7.587782,
+          "agent_setup": 25.102949
+        },
+        "source_receipt_sha256": "f85bd314780653509b326bfb44c47e740f86c6b92797b2d15d16274cb9cdb3ef",
+        "scheduler_counter_deltas": {
+          "completed": 28,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "extract-elf",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 508.651829,
+        "native_phase_seconds": {
+          "agent_execution": 327.661547,
+          "verifier": 21.100271,
+          "environment_setup": 7.585935,
+          "agent_setup": 130.631012
+        },
+        "source_receipt_sha256": "295bd7a85010504958e62bbc7d90730b794746173e2bd0082a36780960dbdfd4",
+        "scheduler_counter_deltas": {
+          "completed": 6,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "openssl-selfsigned-cert",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 220.32139,
+        "native_phase_seconds": {
+          "agent_execution": 152.172126,
+          "verifier": 12.902103,
+          "environment_setup": 7.607748,
+          "agent_setup": 26.134967
+        },
+        "source_receipt_sha256": "3aae9d85b31e5f3e0919407fad8cda43bbbc61696ffcd4d4bd3d6200c76bd720",
+        "scheduler_counter_deltas": {
+          "completed": 5,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "overfull-hbox",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 680.621266,
+        "native_phase_seconds": {
+          "agent_execution": 580.575769,
+          "verifier": 40.541075,
+          "environment_setup": 7.494965,
+          "agent_setup": 30.247956
+        },
+        "source_receipt_sha256": "6baea44514395145b4ad0adff520624920708f1338fbb1c4426504bb6f4959d7",
+        "scheduler_counter_deltas": {
+          "completed": 10,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      },
+      {
+        "task": "mteb-retrieve",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 1092.511897,
+        "native_phase_seconds": {
+          "agent_execution": 579.873806,
+          "verifier": 470.965241,
+          "environment_setup": 7.700854,
+          "agent_setup": 9.797609
+        },
+        "source_receipt_sha256": "e21a66b118ccdecd25b7c8558c446db54aad7891df556c285f455c6a0d69ea4b",
+        "scheduler_counter_deltas": {
+          "completed": 17,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        }
+      }
+    ],
+    "scored_interval_deltas": {
+      "scheduler": {
+        "completed": 247,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 4,
+        "length_in_reasoning": 7
+      },
+      "token_loops": {
+        "episodes": 24,
+        "detected_jobs": 2,
+        "reasoning_episodes": 24,
+        "answer_episodes": 0
+      },
+      "completions": {
+        "empty_open": 4,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0
+      }
+    }
+  },
+  "classifications": {
+    "TB_A03": {
+      "cause": "Original recording-tools installation during agent setup: command timed out after 120 seconds",
+      "model_requests": 0,
+      "agent_execution_started": false,
+      "verifier_started": false,
+      "LIE_forward_failure": false,
+      "environment_remediation_verified": false
+    },
+    "TB_A04": {
+      "current_failed_task": "configure-git-webserver",
+      "native_check": "test_outputs.py::test_hello_html_exists",
+      "native_exception": null,
+      "reward": 0,
+      "numerical_cause_established": false
+    },
+    "TB_A05": {
+      "task": "mteb-retrieve",
+      "native_verifier_seconds": 470.965241,
+      "pytest_checks": 2,
+      "pytest_seconds": 0.03,
+      "original_logs_include_dependency_install_download": true,
+      "entire_wait_cause_established": false
+    },
+    "TB_A06": {
+      "implementation": "Separate recorded-job retirement and historical suffix, same core gate; private shared JSON projection",
+      "policy_report_ABI": 1,
+      "core_total_snapshot_ABI": 2,
+      "focused_CPU_passed": true,
+      "full_server_HTTP_smoke": "NOT_RUN"
+    }
+  },
+  "checks": {
+    "normal-build": {
+      "command": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "--build",
+        "build/mini-anomaly-lifecycle-r914",
+        "--parallel",
+        "2",
+        "--target",
+        "test-token-loop",
+        "test-core-token-loop",
+        "test-completion",
+        "test-core-retirement",
+        "test-reasoning"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 3.25754391704686,
+      "guard": null,
+      "cpu_samples": 13,
+      "peak_cpu_mc": 71500,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "5e3642a73b6f567005692f705e0560c4e76b1352dbb0887310d8cfa1a85056ba",
+      "log_sha256": "e205394a3546b17508e505a5adbee3e67b07e670708bb6a4fb7a6adc5880ba9b"
+    },
+    "normal-ctest": {
+      "command": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/ctest",
+        "--test-dir",
+        "build/mini-anomaly-lifecycle-r914",
+        "--output-on-failure",
+        "-R",
+        "^(token-loop-exact-periods|core-token-loop-lifecycle|core-completion-observations|core-retained-owner-retirement|core-reasoning-channel-history)$"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 6.264751084963791,
+      "guard": null,
+      "cpu_samples": 25,
+      "peak_cpu_mc": 65000,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "4aa9e6c6fde4ee9d1f362c2083ca88f2389ec8d7ef70ff9aafea931776f0d08f",
+      "log_sha256": "81821f2e2153a5f1d7d9a1fa42bbd260d5b82f18997ec486e7dbfcaf4f897cac"
+    },
+    "normal-wire-build": {
+      "command": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fno-common",
+        "-Iinclude",
+        "-Isrc/http",
+        "tests/test_http_token_loop.c",
+        "src/http/token_loop_wire.c",
+        "src/token_loop.c",
+        "-ljson-c",
+        "-o",
+        "build/mini-anomaly-lifecycle-r914/test-http-token-loop-direct"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 0.25057866191491485,
+      "guard": null,
+      "cpu_samples": 1,
+      "peak_cpu_mc": 52625,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "551c2ea07ee33476dd546cb97d24e6210a1422684a6da24ab30359cedc439b3c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "normal-wire-test": {
+      "command": [
+        "build/mini-anomaly-lifecycle-r914/test-http-token-loop-direct"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 0.2506277000065893,
+      "guard": null,
+      "cpu_samples": 1,
+      "peak_cpu_mc": 51750,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "53c9308f4504db22e76b56b0e717f836f7bf9fdafe6470528e3488ac280fe779",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "asan-build": {
+      "command": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "--build",
+        "build/mini-anomaly-lifecycle-r914-asan",
+        "--parallel",
+        "2",
+        "--target",
+        "test-token-loop",
+        "test-core-token-loop",
+        "test-completion",
+        "test-core-retirement",
+        "test-reasoning"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 7.016092868056148,
+      "guard": null,
+      "cpu_samples": 28,
+      "peak_cpu_mc": 78250,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "8a1fa717d372c2bcbc4e2b004943daba56a53f3163f1fb7d7547d7b0bb9993c0",
+      "log_sha256": "7d3d6f2549aea3a1d6be15f590c8d3221f7d6753077a8ad04e3e3d5c9c815e74"
+    },
+    "asan-wire-build": {
+      "command": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fno-common",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-Iinclude",
+        "-Isrc/http",
+        "tests/test_http_token_loop.c",
+        "src/http/token_loop_wire.c",
+        "src/token_loop.c",
+        "-ljson-c",
+        "-o",
+        "build/mini-anomaly-lifecycle-r914-asan/test-http-token-loop-direct"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 0.25062383303884417,
+      "guard": null,
+      "cpu_samples": 1,
+      "peak_cpu_mc": 52250,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "d1f0a7a12d70d6fea500ea7a380e7546fe90692b8211110d11d234e484ce2376",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "asan-wire-test": {
+      "command": [
+        "build/mini-anomaly-lifecycle-r914-asan/test-http-token-loop-direct"
+      ],
+      "actual_exit_code": 1,
+      "elapsed_s": 0.25064567395020276,
+      "guard": null,
+      "cpu_samples": 1,
+      "peak_cpu_mc": 53625,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "2d48423b3a169923b2533d678a99ddada6a03dfd37c4f3b163d9b351a02d21cd",
+      "log_sha256": "3db13b90546ad7ec659d20b69f18e01f0391896dd4c4eaad3c528238373a507f"
+    },
+    "asan-wire-test-native": {
+      "command": [
+        "build/mini-anomaly-lifecycle-r914-asan/test-http-token-loop-direct"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 0.25061021908186376,
+      "guard": null,
+      "cpu_samples": 1,
+      "peak_cpu_mc": 52625,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "3e71af362159fbde4cd504cd0f084280aae2a8462d360bf47e3e18710952498b",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "asan-ctest-native": {
+      "command": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/ctest",
+        "--test-dir",
+        "build/mini-anomaly-lifecycle-r914-asan",
+        "--output-on-failure",
+        "-R",
+        "^(token-loop-exact-periods|core-token-loop-lifecycle|core-completion-observations|core-retained-owner-retirement|core-reasoning-channel-history)$"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 6.265424960060045,
+      "guard": null,
+      "cpu_samples": 25,
+      "peak_cpu_mc": 53125,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "59ade734e80b75de796b68666f988940fc3a89f168d8683c6d21dd3a102a69c2",
+      "log_sha256": "da209651305459056b5382485243d5e9612014fed63d3d0a5b07b2fcb5ef4bac"
+    },
+    "telemetry-compile": {
+      "command": [
+        "cc",
+        "-std=c17",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-fno-common",
+        "-D_GNU_SOURCE",
+        "-D_POSIX_C_SOURCE=200809L",
+        "-Iinclude",
+        "-Isrc",
+        "-Isrc/http",
+        "-c",
+        "src/http/telemetry_detail.c",
+        "-o",
+        "build/mini-anomaly-lifecycle-r914/telemetry-detail-check.o"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 0.2506177379982546,
+      "guard": null,
+      "cpu_samples": 1,
+      "peak_cpu_mc": 51375,
+      "GPU_used": false,
+      "model_inference": false,
+      "record_sha256": "14f00c2e5e7d7b611c02d430f6711c54aac45c30b02b6f25cb0c1b0e38a06c75",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "7214161d3d1c5d0854cb5042e4a56fb5c906138c8c2d2eab1ebdc1737d430df1",
+    "include/lie/token_loop.h": "5e161da1b3b2c9f66f2504ad27935b7b7c7a2feb24461456b41e64c91cf8ea81",
+    "src/token_loop.c": "28ecd9d70c4385b4381bd2508b327acdf9af0d0d3089e5fd8e216932f019c7ef",
+    "src/core_control.c": "1e467819f4404ae845cfc802fcc6b1b375bd85fe8e6a7f3c277852d918e4a5c7",
+    "src/core_decode_publish.c": "50a166a2af86013435bd958e9d8dfccd160837d7c0a82e88ab949a7431188234",
+    "src/core_retire.c": "5d6b25990b177727dd0cd39f1925e9374945d3fdfd84750d67c0639ef992b8d3",
+    "src/http/telemetry_detail.c": "edaab87eeb784c0ab63976a01605b13001ab8aa7b0d02e6cd87f3b2846340068",
+    "src/http/token_loop_wire.c": "9daccb3fa3cbefc88e3694cb4224a6894698d272685a4852fa1f80b601b3af93",
+    "src/http/token_loop_wire.h": "89b4218a714ae51b230c58f706237a6d1c19ce6366a6d59e45a7a408f3ed5a78",
+    "tests/test_core_token_loop.c": "93c5b109ee1b541b50a540469dd4f6ef2de77d47ade20ab5a037439e5d3a4e48",
+    "tests/test_http_token_loop.c": "62951f0c2c720fd3de03ca3a56c7f1029f392b094f63e46b2e91a54bfaef5130",
+    "tests/test_openai_http.c": "8f61185d8d9cc48dd94387c2333afada472822d958094c88e514435aab90d0fc"
+  },
+  "limits": {
+    "cpu_limit_mc": 100000,
+    "highest_sampled_cpu_mc": 78250
+  },
+  "constraints": {
+    "GPU_used": false,
+    "model_inference": false,
+    "numerics_changed": false,
+    "MTP_credit_changed": false,
+    "prompt_budget_changed": false,
+    "Mini_Harbor_patched": false,
+    "packages_installed": false,
+    "default_changed": false,
+    "original_failed_verdicts_preserved": true
+  },
+  "remaining": [
+    "TB-A01/A02 matched-prefix original-model diagnosis and fix qualification",
+    "TB-A03 environment remediation without changing original benchmark",
+    "TB-A04 current native artifact/action failure classification",
+    "TB-A05 remaining bootstrap wait attribution",
+    "TB-A06 full server HTTP smoke",
+    "TB-A07 original parser reconciliation",
+    "TB-A08 full cross-turn trajectory classification"
+  ],
+  "environment": {
+    "initial_system_cmake_missing": true,
+    "existing_cached_cmake_used": true,
+    "initial_core_only_JSON_target_generate_failure_fixed": true,
+    "full_HTTP_YAML_SDK_available": false,
+    "SSH_157_last_observation": "No route to host; exit255; no stage/restart/inference attempted"
+  }
+}

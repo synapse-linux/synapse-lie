@@ -63,6 +63,60 @@ static lie_job_info consume(lie_job *j) {
   assert(!"retire deadline");
   return info;
 }
+static lie_loop_info loops(lie_core *c) {
+  lie_loop_info i;
+  lie_loop_info_init(&i);
+  assert(lie_core_loop_snapshot(c, &i, NULL) == LIE_OK);
+  return i;
+}
+static lie_loop_info retired_loop(lie_core *c) {
+  for (unsigned k = 0; k < 5000; ++k) {
+    lie_loop_info i = loops(c);
+    if (i.last_job_retired) return i;
+    pause_short();
+  }
+  assert(!"loop retirement deadline");
+  return loops(c);
+}
+static void live_retirement(lie_core *c) {
+  lie_loop_options policy;
+  lie_loop_options_init(&policy);
+  assert(lie_core_set_loop_policy(c, &policy, NULL) == LIE_OK);
+  lie_loop_info prior = loops(c);
+  lie_job *j = submit(c, "TOKEN-LOOP");
+  size_t tokens = 0;
+  for (unsigned k = 0; k < 20000 && tokens < 128; ++k) {
+    lie_flow_event e;
+    lie_flow_status rc = lie_flow_next(lie_job_flow(j), &e);
+    if (rc == LIE_FLOW_WOULD_BLOCK) { pause_short(); continue; }
+    assert(rc == LIE_FLOW_OK && e.end == LIE_FLOW_ACTIVE);
+    tokens += e.tokens;
+    assert(lie_flow_release(lie_job_flow(j), e.ticket) == LIE_FLOW_OK);
+    if (tokens < 128) assert(lie_flow_request(lie_job_flow(j), e.tokens) == LIE_FLOW_OK);
+  }
+  assert(tokens >= 128);
+  lie_loop_info live = loops(c);
+  assert(live.episodes == prior.episodes + 1 && live.last.active &&
+         !live.last_job_retired && live.last_job_id != prior.last_job_id);
+  /* Retiring an unrelated job must not retire the last repeating job. */
+  lie_job *peer = submit(c, "normal");
+  assert(consume(peer).finish == LIE_FINISH_STOP);
+  lie_job_release(peer);
+  live = loops(c);
+  assert(live.last.active && !live.last_job_retired);
+  lie_job_cancel(j);
+  assert(consume(j).finish == LIE_FINISH_CANCEL);
+  lie_loop_info done = retired_loop(c);
+  assert(done.last_job_id == live.last_job_id && done.last.active &&
+         done.episodes == live.episodes && !done.last.stopped);
+  lie_job_release(j);
+  peer = submit(c, "normal");
+  assert(consume(peer).finish == LIE_FINISH_STOP);
+  lie_job_release(peer);
+  lie_loop_info later = loops(c);
+  assert(later.last_job_retired && later.last_job_id == done.last_job_id &&
+         !memcmp(&later.last, &done.last, sizeof(done.last)));
+}
 static void run(bool mtp) {
   lie_core_options o;
   lie_core_options_init(&o);
@@ -124,7 +178,7 @@ static void run(bool mtp) {
   assert(lie_core_loop_snapshot(c, &i, NULL) == LIE_OK);
   assert(i.detected_jobs == 2 && i.episodes == 2 && i.reasoning_episodes == 2 &&
          !i.answer_episodes && i.stopped_jobs == 1);
-  assert(i.last.period_tokens == 4 && i.last.stopped &&
+  assert(i.last.period_tokens == 4 && i.last.stopped && i.last_job_retired &&
          i.last_mode == LIE_LOOP_STOP && i.policy.mode == LIE_LOOP_OFF);
   lie_core_info core;
   lie_core_snapshot(c, &core);
@@ -133,6 +187,13 @@ static void run(bool mtp) {
   lie_loop_info bad = {0}, saved = bad;
   assert(lie_core_loop_snapshot(c, &bad, NULL) == LIE_INVALID &&
          !memcmp(&bad, &saved, sizeof(bad)));
+  lie_loop_info_init(&bad);
+  bad.abi_version = LIE_TOKEN_LOOP_ABI; /* Old core-total tag, same destination. */
+  saved = bad;
+  assert(lie_core_loop_snapshot(c, &bad, NULL) == LIE_INVALID &&
+         !memcmp(&bad, &saved, sizeof(bad)));
+  live_retirement(c);
+  live_retirement(c); /* A new hit resets a previous retirement. */
   lie_core_stop(c);
   wait_state(c, LIE_STOPPED);
   lie_core_destroy(c);

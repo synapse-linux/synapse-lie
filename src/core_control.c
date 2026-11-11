@@ -67,7 +67,7 @@ lie_status lie_core_set_loop_policy(lie_core *w,const lie_loop_options *o,lie_er
   pthread_mutex_unlock(&w->gate);return rc;
 }
 lie_status lie_core_loop_snapshot(lie_core *w,lie_loop_info *out,lie_error *e){
-  if(!w||!out||out->abi_version!=LIE_TOKEN_LOOP_ABI||out->struct_bytes!=sizeof(*out)){
+  if(!w||!out||out->abi_version!=LIE_TOKEN_LOOP_INFO_ABI||out->struct_bytes!=sizeof(*out)){
     if(e)snprintf(e->message,sizeof(e->message),"invalid token loop snapshot");
     return LIE_INVALID;
   }

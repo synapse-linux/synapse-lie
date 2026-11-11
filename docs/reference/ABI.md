@@ -1258,12 +1258,19 @@ Completion observations and [prefill diagnostics ABI 3](METRICS.md#optional-pipe
 have CPU fixture/sanitizer coverage. Original-weight observation and overhead
 still require qualification; they are not repairs for Q2 numerical drift.
 
-## Token-loop observation ABI 1
+## Token-loop policy/report ABI 1; core-total snapshot ABI 2
 
 `lie/token_loop.h` supplies a model-neutral C17 exact-period detector and tagged
-policy/report/core-total structures. Core access uses `lie_core_set_loop_policy`,
+policy/report/core-total structures. Policy and per-job report remain tagged
+`LIE_TOKEN_LOOP_ABI=1`; the extended core totals use
+`LIE_TOKEN_LOOP_INFO_ABI=2` and `lie_loop_info_init`. Core access uses `lie_core_set_loop_policy`,
 `lie_core_loop_snapshot` and `lie_job_loop_snapshot`. Existing request, options
-and info layouts are unchanged. Invalid tagged destinations remain unchanged.
+and per-job report layouts are unchanged. Old core-total tags/sizes are refused
+without writing the destination. `last_job_retired` belongs to `last_job_id`,
+not to the most recently completed unrelated job. Retirement preserves the
+last detected suffix and counters; a new recorded detection clears retirement.
+The existing worker gate publishes this state with no new thread or provider
+call. Invalid tagged destinations remain unchanged.
 Policies are copied during admission; changing one never mutates queued jobs.
 
 The device owner feeds accepted output IDs after a completed decode operation.

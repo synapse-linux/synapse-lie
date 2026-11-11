@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #define LIE_TOKEN_LOOP_ABI 1u
+#define LIE_TOKEN_LOOP_INFO_ABI 2u
 #define LIE_TOKEN_LOOP_MAX_PERIOD 512u
 typedef enum { LIE_LOOP_OFF, LIE_LOOP_REPORT, LIE_LOOP_STOP } lie_loop_mode;
 typedef struct {
@@ -31,6 +32,9 @@ typedef struct {
   uint64_t last_job_id;
   lie_loop_mode last_mode;
   lie_loop_report last;
+  /* Lifetime of last_job_id, independent of the historical suffix in last.
+   * False before the first hit. Retirement never erases repetition evidence. */
+  bool last_job_retired;
 } lie_loop_info;
 typedef struct lie_loop_detector lie_loop_detector;
 #ifdef __cplusplus

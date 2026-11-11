@@ -190,6 +190,8 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
       finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:
       finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK,j->position,0,0,true);
   w->jobs[index] = NULL;
+  if (w->loops.episodes && w->loops.last_job_id == j->trace_id)
+    w->loops.last_job_retired = true;
   ++w->completions.retired_jobs;
   w->completions.last=j->completion;
   w->prompt_budget = j->prompt_budget;

@@ -1,3 +1,10 @@
+[Mini anomaly repair](docs/Q2-TERMINAL-BENCH-ANOMALIES.md#2026-11-11-reconciliation-and-repair-status):
+the complete medium R913 suite records17PASS, one native verifier failure and
+one agent-setup exception. The first repair makes historical repetition and
+live-job state explicit; focused normal and sanitizer CPU checks pass.
+Original model/benchmark behavior remains unchanged; further cause analysis
+and full HTTP qualification remain open.
+
 [Open Mini anomalies](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) are tracked with
 stable IDs, evidence, next investigations and closure criteria. A task PASS
 does not erase reasoning repetitions, missing final answers or exceptions.

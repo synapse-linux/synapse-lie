@@ -3,6 +3,7 @@
 
 Owner request, 2026-11-10: retain anomalies for subsequent investigation and
 correction while the original medium/MTP/ROCm10 Core-19 R913 continues unchanged.
+That original run subsequently completed; see the final reconciliation below.
 This is the issue register linked from [task qualification](Q2-TERMINAL-BENCH.md),
 not a replacement implementation roadmap or a new GPU/test scope. Keep IDs
 stable; add evidence and closure results to the same item. A task PASS does not
@@ -22,6 +23,35 @@ official ROCm10 on `.157`. Neither MTP nor a kernel/runtime cause is established
 by these observations. Original Mini/Harbor, prompts, verifiers and attempt
 counts stay unchanged. Runtime/harness fixes are not applied during this scope.
 Raw model output, commands and logical request identifiers remain private.
+
+## 2026-11-11 reconciliation and repair status
+
+R913 is **complete: 17 PASS, one reward-zero native verifier failure and one
+setup exception**, with all19original receipts and790collection hashes
+verified. The [complete report](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-CORE19-ROCM10-R913.md)
+preserves per-task times and descriptive Gufo comparisons. The older checkpoint
+above remains historical. R914's [repair/classification record](development/validation/mini-anomaly-repair-r914-2026-11-11.json)
+binds the new findings and focused CPU checks.
+
+| Stable issue | Current status | Remaining work |
+| --- | --- | --- |
+| TB-A01 | R913 has24reasoning-repeat episodes in two requests; all episodes fall within break-filter's task interval. First-task PASS does not clear the issue. | Reproduce and isolate matched-prefix numerical/scheduling/termination cause; qualify any fix on original tasks. |
+| TB-A02 | Four reasoning-only STOP/empty-open increments and seven LENGTH-in-reasoning increments in scored-task intervals; no backend failures. | Join each original completion to parser/accepted output and qualify a fix without fabricated answers or benchmark edits. |
+| TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
+| TB-A04 | MTEB now passes both checks; configure-git-webserver fails its original `test_hello_html_exists` assertion, with reward0 and no native exception. | Investigate generated actions/artifact and any demonstrated LIE cause; preserve failed reward. |
+| TB-A05 | MTEB verifier phase470.965241s, pytest two checks0.03s; original logs contain dependency installation/download work. | Attribute remaining bootstrap/network waits; do not label this GPU slowdown or patch the benchmark. |
+| TB-A06 | **Implemented and CPU-verified:** explicit recorded-job retirement and live-suffix projection preserve historical warnings. | Complete server HTTP smoke when dependencies/host are available; no original-model qualification claimed. |
+| TB-A07 | Separate strict JSON, original parser, execution and native reward contracts remain required. | Offline original-parser reconciliation of R913 saved responses and any necessary LIE framing fix. |
+| TB-A08 | Historical cross-turn cycles remain distinct from token repetition; no new semantic-loop exclusion is claimed. | Reconcile original full trajectories and actual feedback/context recovery, then fix demonstrated owned defects. |
+
+R914 changes only loop-lifetime observation and its projection. It does not
+change generation, initial credits, MTP width, numerical kernels, prompt policy,
+reasoning budget or Mini/Harbor. Five focused CTests pass normally and under
+ASan/UBSan/LeakSanitizer; direct JSON-projection tests also pass in both modes.
+The full HTTP server smoke has not run: this host lacks its YAML development
+dependency and `.157` currently refuses routing. No dependency installation,
+host restart, GPU job or automatic task retry is added. The original setup
+exception and verifier failure are not relabeled as fixed.
 
 ## Open checklist
 

@@ -698,6 +698,8 @@ static void loop_http(const char *api,const char *management,bool stop){
   require(json_object_get_uint64(field(loops,"episodes"))==prior+2,"one loop episode per repeated run");
   require(json_object_get_int(field(last,"period_tokens"))==4&&json_object_get_int(field(last,"detected_at"))==128,"physical period and exact first detection frontier");
   require(lie_json_literal(field(last,"phase"),"reasoning")&&json_object_get_boolean(field(last,"stopped"))==stop,"core loop phase and stop action");
+  require(json_object_get_boolean(field(last,"job_retired"))&&
+    !json_object_get_boolean(field(last,"live_active_suffix")),"retired loop is explicitly historical");
   require(json_object_get_int(field(field(loops,"policy"),"max_period"))==256,"reported detector policy");
   char expected[128];snprintf(expected,sizeof(expected),"llm_loop_episodes_total %llu\n",(unsigned long long)(prior+2));
   char *prom=transfer(management,"/actuator/prometheus","GET",NULL,200);

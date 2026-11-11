@@ -24,7 +24,7 @@ void lie_loop_report_init(lie_loop_report *r) {
 void lie_loop_info_init(lie_loop_info *i) {
   if (!i)
     return;
-  *i = (lie_loop_info){.abi_version = LIE_TOKEN_LOOP_ABI,
+  *i = (lie_loop_info){.abi_version = LIE_TOKEN_LOOP_INFO_ABI,
                        .struct_bytes = sizeof(*i)};
   lie_loop_options_init(&i->policy);
   lie_loop_report_init(&i->last);

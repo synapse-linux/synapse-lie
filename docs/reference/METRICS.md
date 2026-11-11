@@ -116,6 +116,13 @@ the core job ID, captured mode, phase at detection, zero-based start and
 exclusive detection/end offsets. `active_suffix` describes the last generated
 suffix; it does not imply the job is still running. One continuing run counts
 once; after a mismatch the next run must independently meet the thresholds.
+`last.job_retired` explicitly marks retirement of that same recorded job,
+including cancellation and failure. `last.live_active_suffix` is true only
+when its last suffix matches and that job has not retired. A later unrelated
+completion cannot retire a still-live repeating job; a new detection resets
+the recorded lifetime. Historical `active_suffix`, offsets and cumulative
+counters remain intact after retirement. These fields come from one core
+snapshot, rather than joining independently sampled completion/job counters.
 Snapshots retain these observations after retirement while the job is pinned.
 `--debug-loops` prints the same core snapshot without logging prompt/output text.
 Requests explicitly stopped by this guard count as cancellations, not natural

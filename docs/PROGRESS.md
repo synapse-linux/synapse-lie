@@ -1,3 +1,33 @@
+## 2026-11-11 — R914: first Mini anomaly repair and final R913 classification
+
+The full original medium/MTP/ROCm10 R913 has completed19receipts/790verified
+hashes:17PASS, one reward-zero native git-webserver assertion and one OCaml
+setup RuntimeError. The latter is a120s timeout during original recording-tool
+installation; zero model requests and no agent-execution/verifier interval.
+It is not a failed model forward. MTEB passes both checks;470.965241s native
+verifier includes original installation/download work, with pytest0.03s for
+two checks. Actual failures remain preserved, not silently retried or fixed.
+
+R914 repairs TB-A06's lifecycle ambiguity in the C17 core. The extended core
+loop snapshot (ABI2;policy/report ABI1 unchanged) marks retirement of the
+recorded job under the existing gate. New hits reset lifetime; unrelated job
+retirement cannot mark a live repeating job retired. HTTP projection exposes
+job_retired/live_active_suffix while preserving active_suffix/history/counters.
+The serializer is extracted into one private C17 wire module used by telemetry
+and its direct test; no second detector or lifecycle is introduced.
+
+Five focused canonical CPU CTests pass normally and with ASan/UBSan/LSan;
+direct wire projection and telemetry compilation pass. A sandbox ptrace/LSan
+failure is retained; identical tests pass natively without disabling leaks.
+Peak sampled CPU78.25C<100C. A pre-existing core-only CMake generation failure
+is corrected by keeping protocol JSON tests out of CORE_ONLY. Existing cached
+CMake is reused; no package installation or old binary substitution.
+Full HTTP smoke is unrun (YAML SDK missing;SSH to .157 returns no route), so
+integration qualification remains open. No GPU/model work or numerical/credit/
+MTP/default change, benchmark patch, deployment, merge or future grant.
+All eight stable issues remain tracked with implementation/classification
+substates and explicit remaining work in Q2-TERMINAL-BENCH-ANOMALIES.md.
+
 ## 2026-11-10 — Original Mini anomalies retained for later correction
 
 Owner requests a persistent anomaly register. Q2-TERMINAL-BENCH-ANOMALIES.md

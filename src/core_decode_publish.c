@@ -90,6 +90,7 @@ bool lie_core_publish_decode_batch(lie_core *w, lie_inference_row *rows,
       w->loops.episodes+=loop_events;w->loops.reasoning_episodes+=loop_reasoning;
       w->loops.answer_episodes+=loop_events-loop_reasoning;
       w->loops.last_job_id=j->trace_id;w->loops.last_mode=j->loop_options.mode;
+      w->loops.last_job_retired=false;
     }
     if(loop_cancel)++w->loops.stopped_jobs;
     if(loop_report.episodes&&w->loops.last_job_id==j->trace_id)w->loops.last=loop_report;

@@ -4192,10 +4192,16 @@ if(BUILD_TESTING)
   target_link_libraries(test-prompt-budget PRIVATE lie_core)
   add_test(NAME core-prompt-budget-observation COMMAND test-prompt-budget)
   set_tests_properties(core-prompt-budget-observation PROPERTIES TIMEOUT 20)
-  add_executable(test-http-prompt-budget tests/test_http_prompt_budget.c src/http/prompt_budget_wire.c)
-  target_include_directories(test-http-prompt-budget PRIVATE include src/http)
-  target_link_libraries(test-http-prompt-budget PRIVATE PkgConfig::JSON)
-  add_test(NAME http-prompt-budget-numeric-projection COMMAND test-http-prompt-budget)
+  if(NOT LIE_CORE_ONLY)
+    add_executable(test-http-prompt-budget tests/test_http_prompt_budget.c src/http/prompt_budget_wire.c)
+    target_include_directories(test-http-prompt-budget PRIVATE include src/http)
+    target_link_libraries(test-http-prompt-budget PRIVATE PkgConfig::JSON)
+    add_test(NAME http-prompt-budget-numeric-projection COMMAND test-http-prompt-budget)
+    add_executable(test-http-token-loop tests/test_http_token_loop.c src/http/token_loop_wire.c src/token_loop.c)
+    target_include_directories(test-http-token-loop PRIVATE include src/http)
+    target_link_libraries(test-http-token-loop PRIVATE PkgConfig::JSON)
+    add_test(NAME http-token-loop-lifetime-projection COMMAND test-http-token-loop)
+  endif()
   add_executable(test-core-prefill tests/test_core_prefill.c tests/fake_executor.c)
   target_link_libraries(test-core-prefill PRIVATE lie_core)
   add_test(NAME core-prefill-runtime COMMAND test-core-prefill)
@@ -4341,6 +4347,7 @@ set(LIE_SERVER_HTTP_SOURCES
   src/http/actuator.c
   src/http/telemetry.c
   src/http/telemetry_detail.c
+  src/http/token_loop_wire.c
   src/http/prompt_budget_wire.c
   src/http/telemetry_registration.c
   src/http/telemetry_bridge.c
