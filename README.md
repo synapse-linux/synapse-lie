@@ -20,6 +20,9 @@ existing DRY anti-repetition sampler with explicit settings, unchanged model
 and original harness. Its [first task passes in14:32](docs/development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json),
 with no literal loop/empty final but nine original-parser rejections. The full
 19-task suite remains live; the candidate is not promoted.
+Canonical token decoding places all nine malformed replies before HTTP. An
+[existing-standard-breaker correction](docs/development/validation/mini-dry-standard-draft-r945-2026-11-12.json)
+is prepared/CPU-checked, with unchanged model and kernels; it is not admitted.
 [R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 

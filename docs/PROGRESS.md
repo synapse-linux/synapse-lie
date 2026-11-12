@@ -1,3 +1,45 @@
+## 2026-11-12 — R943 formatting boundary proven; standard-breaker correction prepared
+
+The retained C17 tokenizer, UTF-8 and reasoning decoder reconstruct all24retired
+first-task outputs using only the already-collected11025350-byte catalog.
+All nine malformed native replies, including reasoning, match their accepted
+physical-token bytes exactly. These cases precede HTTP serialization; no
+transport mutation or raw normalized-prose replay is inferred. CPU-only/exit0,
+peak87C, no tensor payload/model forward. Final campaign collection is pending.
+[Physical boundary evidence](development/validation/mini-physical-text-r943-2026-11-12.json).
+
+The existing standard DRY newline/colon/quote/asterisk breakers compile to1914
+records using the canonical C17 tokenizer and breaker compiler. On the same
+saved cold/primed logits, standard breakers retain the earlier result: cold
+unchanged; primed nucleus1->18/top probability1->.2472608, the same support
+change as explicit-none. In24actual saved output histories after a complete
+64-token ring, explicit-none penalizes110selected syntax-breaker tokens after
+the recorded reasoning counter, including37within rejected replies; standard
+breakers penalize zero of those tokens. This demonstrates unnecessary syntax
+penalties, not the counterfactual ranks or a proven generation/quality fix.
+Disabled controls preserve values. Initial metadata-helper link1 is retained;
+linking the unchanged file-mapping/geometry units resolves it. All subsequent
+export/screens exit0, CPU peak93.125C, no model forward or new GPU work.
+[Default-breaker and accepted-history screen](development/validation/mini-dry-standard-breakers-r942-2026-11-12.json).
+
+A fresh original full19draft R945 removes only explicit breaker disabling;
+same6ca74ad2server/model/numerics/medium/MTP/sampling/context/original harness.
+Twenty-four CPU scope/reader negative controls pass. It is **unfrozen, unadmitted
+and unstaged**; predecessor fields intentionally remain unbound until actual
+R943 collection/strong closure/release/external verification. The first local
+preparation schema error is preserved. No default promotion.
+[Reviewable draft](development/validation/mini-dry-standard-draft-r945-2026-11-12.json).
+
+R943 remains live: task1PASS; OCaml is still active, with22native parser
+rejections/one empty final at17:36:11UTC. At17:41:24UTC cumulative core telemetry
+has two reasoning-only STOPs and no reasoning LENGTHs; these observations have
+different snapshot times and are not combined into a final task audit. The
+original setup's recording-tool install succeeded in9.16s. The proposed owned
+keeper retirement after task2 was rejected by automatic approval review because
+benchmark authorization did not clearly authorize early interruption. No watcher
+was armed, no signal sent and no alternate termination attempted. The existing
+bounded original suite/keeper continues. Seven stable anomalies remain open.
+
 ## 2026-11-12 — R943 first original task PASS; JSON regressions remain visible
 
 The unchanged original `break-filter-js-from-html` task passes in872.158470s

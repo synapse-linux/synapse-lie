@@ -24,6 +24,21 @@ by these observations. Original Mini/Harbor, prompts, verifiers and attempt
 counts stay unchanged. Runtime/harness fixes are not applied during this scope.
 Raw model output, commands and logical request identifiers remain private.
 
+## 2026-11-12 — R943 correction narrowed without benchmark changes
+
+Canonical metadata-only C17 reconstruction proves all nine first-task malformed
+answers/reasoning already exist in accepted physical-token bytes. The HTTP
+boundary does not introduce them. Existing standard DRY syntax breakers preserve
+the saved-row anti-loop support change while avoiding110selected syntax-token
+penalties,37within rejected replies. No logits at those syntax failures were
+saved, so counterfactual selection and quality remain unproven. R945 is a local
+CPU-checked full19draft restoring those standard breakers, not a new default or
+admitted scope. R943 continues: second-task native audit17:36:11records22parser
+rejections/one empty final; later17:41:24core telemetry records two reasoning-only
+STOPs. No task2verdict or general loop/JSON fix is claimed. Automatic review
+rejected early keeper interruption; no signal/watch/workaround was executed.
+[Evidence and correction limits](development/validation/mini-dry-standard-breakers-r942-2026-11-12.json).
+
 ## 2026-11-12 — R943 partial observation, not issue closure
 
 The first original task passes in872.158470s; zero literal loop episodes,
