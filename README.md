@@ -42,6 +42,14 @@ Named thinking presets are selectable at server startup with
 `--reasoning-effort none|minimal|low|medium|high|xhigh`, using the same C17
 level parser as the API. This selects model prompt policy, not a token cap;
 `--reasoning-budget` remains separate. Existing defaults are unchanged.
+Server-side numeric defaults can be configured with `--temperature`, `--top-k`
+and `--top-p`. The shared C17 core resolves only omitted request controls at
+admission; explicit values, including `temperature: 0`, take precedence.
+Chat/Responses null temperature/top-p inherit the policy. Direct core and bench
+requests stay explicit by default. `/actuator/llm` reports `sampling_defaults`.
+For a controlled Qwen thinking configuration, `--temperature 1 --top-k 20 --top-p 0.95`
+matches the independently pinned source preset; this is not an
+automatic production default or a completed original-task quality qualification.
 The [R910 single-task `low`/MTP/ROCm10 diagnostic](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-LOW-THINKING-ROCM10-R910.md)
 is complete: mteb-retrieve still fails its content check, with no native
 exception, after14min15s and1,513reasoning tokens. All310collected hashes and

@@ -159,6 +159,42 @@ static void penalty_policy_snapshot(void) {
     assert(lie_core_submit(c,&r,&job)==3 && !job);
     stopped(c);
 }
+static void sampling_policy_snapshot(void) {
+    lie_core_options o={.model_path=":fixture:",.context=128,.chunk=16,.max_active=2};
+    lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
+    lie_generation_policy p;lie_generation_policy_init(&p);
+    assert(p.temperature==0 && p.top_p==1 && p.top_k==0);
+    p.temperature=1;p.top_k=20;p.top_p=.95;
+    assert(lie_core_set_generation_policy(c,&p,NULL)==LIE_OK);
+    lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;
+    int32_t prompt[]={0,10,10,10};r.tokens=prompt;r.token_count=4;r.max_tokens=8;
+    r.sampling_inherit=LIE_SAMPLING_INHERIT_ALL;
+    lie_job *j=NULL;fake_barrier_arm_phase(FAKE_PREFILL);
+    assert(!lie_core_submit(c,&r,&j));fake_barrier_wait();
+    lie_generation_options observed=fake_generation_snapshot();
+    assert(observed.temperature==1 && observed.top_k==20 && observed.top_p==.95);
+    p.temperature=.5;p.top_k=4;p.top_p=.8;
+    assert(lie_core_set_generation_policy(c,&p,NULL)==LIE_OK);
+    observed=fake_generation_snapshot();
+    assert(observed.temperature==1 && observed.top_k==20 && observed.top_p==.95);
+    fake_barrier_release();assert(consume(j)==8);lie_job_release(j);j=NULL;
+    for(unsigned mode=0;mode<3;++mode) {
+      if(mode==1)r.sampling_inherit=0; /* Direct bench/client values stay explicit. */
+      if(mode==2){r.sampling_inherit=LIE_SAMPLING_INHERIT_TOP_P;r.generation.temperature=.25;r.generation.top_k=7;}
+      fake_barrier_arm_phase(FAKE_PREFILL);assert(!lie_core_submit(c,&r,&j));fake_barrier_wait();
+      observed=fake_generation_snapshot();
+      if(mode==0)assert(observed.temperature==.5 && observed.top_k==4 && observed.top_p==.8);
+      if(mode==1)assert(observed.temperature==0 && observed.top_k==0 && observed.top_p==1);
+      if(mode==2)assert(observed.temperature==.25 && observed.top_k==7 && observed.top_p==.8);
+      fake_barrier_release();assert(consume(j)==8);lie_job_release(j);j=NULL;
+    }
+    r.sampling_inherit=LIE_SAMPLING_INHERIT_ALL+1;
+    assert(lie_core_submit(c,&r,&j)==3 && !j);
+    p.temperature=NAN;assert(lie_core_set_generation_policy(c,&p,NULL)==LIE_INVALID);
+    p.temperature=1;p.top_p=INFINITY;assert(lie_core_set_generation_policy(c,&p,NULL)==LIE_INVALID);
+    p.top_p=.95;p.top_k=-1;assert(lie_core_set_generation_policy(c,&p,NULL)==LIE_INVALID);
+    stopped(c);
+}
 static void invalid_model_capabilities(void) {
     const char *paths[]={":fixture-bad-info-abi:",":fixture-bad-info-context:",
                          ":fixture-bad-info-vocab:",":fixture-bad-info-width:",
@@ -277,6 +313,7 @@ static void kernel_plan_requires_identity(void) {
     fake_kernel_plan_fault(0);
 }
 int main(void) {
+    sampling_policy_snapshot();
     penalty_policy_snapshot();
     eos_sequence_contract();
     automatic_output_budget();

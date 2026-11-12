@@ -25,8 +25,10 @@ void lie_chat_core_request(const lie_chat_request *r, lie_core_request *input) {
   for (size_t i = 0; i < r->stop_count; ++i)
     input->stop[i] = r->stop[i];
   /* Preserve default generation for legacy programmatic HTTP fixtures. */
-  if (r->generation.abi_version)
+  if (r->generation.abi_version) {
     input->generation = r->generation;
+    input->sampling_inherit = r->sampling_inherit;
+  }
 }
 int lie_worker_submit(lie_worker *w, lie_chat_request *r, lie_job **out) {
   if (!r)

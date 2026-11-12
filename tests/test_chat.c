@@ -137,6 +137,27 @@ static void penalty_controls(void) {
     }
     free(r);
 }
+static void sampling_presence(void) {
+    const char *prefixes[]={"{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]",
+                            "{\"model\":\"m\",\"input\":\"x\""};
+    const char *fields[]={"",",\"temperature\":null,\"top_p\":null",
+                          ",\"temperature\":0",",\"top_k\":0,\"top_p\":0",
+                          ",\"temperature\":1,\"top_k\":20,\"top_p\":0.95"};
+    const uint32_t masks[]={LIE_SAMPLING_INHERIT_ALL,LIE_SAMPLING_INHERIT_ALL,
+                           LIE_SAMPLING_INHERIT_TOP_K|LIE_SAMPLING_INHERIT_TOP_P,
+                           LIE_SAMPLING_INHERIT_TEMPERATURE,0};
+    for(unsigned api=0;api<2;++api)for(unsigned i=0;i<5;++i) {
+      char body[512],error[256];lie_chat_request parsed;
+      snprintf(body,sizeof(body),"%s%s}",prefixes[api],fields[i]);
+      assert((api?lie_responses_parse:lie_chat_parse)(body,strlen(body),"m",&parsed,error));
+      assert(parsed.sampling_inherit==masks[i]);
+      lie_core_request input,owned;lie_chat_core_request(&parsed,&input);
+      assert(input.sampling_inherit==masks[i]);
+      void *storage=NULL;assert(lie_core_input_copy(&input,&owned,&storage));
+      assert(owned.sampling_inherit==masks[i]);
+      lie_chat_free(&parsed);free(storage);
+    }
+}
 static void sampling_filters(void) {
     const char *prefixes[] = {
         "{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}]}",
@@ -363,6 +384,7 @@ static void reasoning_requests(void) {
           "],\"chat_template_kwargs\":{\"enable_thinking\":1}}");
 }
 int main(void) {
+  sampling_presence();
   late_system_tools();
     rejected_parameter();
   reasoning_requests();

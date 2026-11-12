@@ -80,6 +80,13 @@ static int submit(lie_core *w, const lie_core_request *request,
     goto prepare_failed;
   if (checkpoint && !lie_core_checkpoint_admit(w, j, checkpoint))
     goto prepare_failed;
+  if (request->sampling_inherit & LIE_SAMPLING_INHERIT_TEMPERATURE)
+    j->request.generation.temperature = policy.temperature;
+  if (request->sampling_inherit & LIE_SAMPLING_INHERIT_TOP_K)
+    j->request.generation.top_k = policy.top_k;
+  if (request->sampling_inherit & LIE_SAMPLING_INHERIT_TOP_P)
+    j->request.generation.top_p = policy.top_p;
+  j->request.sampling_inherit = 0; /* This admitted request is fully resolved. */
   if (!lie_penalty_options_resolve(&policy.penalties, &request->generation.penalties,
                                    &j->request.generation.penalties)) goto prepare_failed;
   if (!(request->generation.penalties.set & LIE_PENALTY_FREQUENCY) &&

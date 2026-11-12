@@ -214,6 +214,7 @@ bool lie_core_input_copy_sized(const lie_core_request *r, lie_core_request *out,
   if (!r || !out || !storage || *storage ||
       r->abi_version != LIE_CORE_REQUEST_ABI || r->struct_bytes != sizeof(*r) ||
       r->max_tokens > LIE_CORE_MAX_OUTPUT ||
+      (r->sampling_inherit & ~LIE_SAMPLING_INHERIT_ALL) ||
       !generation_valid(&r->generation) || r->kind < LIE_INPUT_MESSAGES ||
       r->kind > LIE_INPUT_TEXT || r->tool_choice < LIE_TOOLS_AUTO ||
       r->tool_choice > LIE_TOOLS_NAMED || r->format < LIE_FORMAT_TEXT ||

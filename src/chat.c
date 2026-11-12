@@ -73,6 +73,7 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
     return false;
   memset(out, 0, sizeof(*out));
   out->choices = 1;
+  out->sampling_inherit = LIE_SAMPLING_INHERIT_ALL;
   out->generation =
       (lie_generation_options){.abi_version = LIE_GENERATION_ABI,
                                .struct_bytes = sizeof(lie_generation_options),
@@ -139,6 +140,8 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
       if (x < lo[i] || x > hi[i])
         goto fail;
       *values[i] = x;
+      if (i==0) out->sampling_inherit &= ~LIE_SAMPLING_INHERIT_TEMPERATURE;
+      if (i==1) out->sampling_inherit &= ~LIE_SAMPLING_INHERIT_TOP_P;
       if (i==2) out->generation.penalties.set|=LIE_PENALTY_FREQUENCY;
       if (i==3) out->generation.penalties.set|=LIE_PENALTY_PRESENCE;
       failure_parameter = NULL;
@@ -154,6 +157,7 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
         json_object_get_uint64(v) > INT32_MAX)
       goto fail;
     out->generation.top_k = (int32_t)json_object_get_int64(v);
+    out->sampling_inherit &= ~LIE_SAMPLING_INHERIT_TOP_K;
     failure_parameter = NULL;
   }
   if (json_object_object_get_ex(root, "seed", &v) && v) {

@@ -25,7 +25,11 @@
 #define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 13u
+#define LIE_CORE_REQUEST_ABI 14u
+#define LIE_SAMPLING_INHERIT_TEMPERATURE 1u
+#define LIE_SAMPLING_INHERIT_TOP_K 2u
+#define LIE_SAMPLING_INHERIT_TOP_P 4u
+#define LIE_SAMPLING_INHERIT_ALL 7u
 #define LIE_STOP_MAX 4u
 #define LIE_STOP_BYTES 256u
 #define LIE_PREFIX_CACHE_DEFAULT_BYTES LIE_CACHE_RAM_AUTO
@@ -71,6 +75,10 @@ typedef struct {
     lie_cache_metadata cache; /* Optional client-owned visible key / extension bytes. */
     lie_eos_policy eos_policy; /* Default STOP. IGNORE: raw text/tokens only,
                                * no stop strings or constrained output. */
+    /* Only these omitted controls inherit the core policy at admission.
+     * Zero preserves all explicit numeric values, including temperature zero.
+     * request_init/direct token clients keep zero; protocol parsers mark absence. */
+    uint32_t sampling_inherit;
 } lie_core_request;
 void lie_core_request_init(lie_core_request *);
 
@@ -144,12 +152,14 @@ typedef enum {
 lie_core_options_problem lie_core_options_check(const lie_core_options *,
                                                 const lie_prefill_options *,
                                                 bool model_optional);
-#define LIE_GENERATION_POLICY_ABI 3u
+#define LIE_GENERATION_POLICY_ABI 4u
 typedef struct {
   uint32_t abi_version, struct_bytes, max_output_tokens;
   lie_reasoning_options reasoning;
     lie_penalty_options penalties;
     double frequency_penalty, presence_penalty;
+    double temperature, top_p;
+    int32_t top_k;
 } lie_generation_policy;
 void lie_generation_policy_init(lie_generation_policy *);
 /* Captured for subsequently admitted jobs, including queued jobs. No provider

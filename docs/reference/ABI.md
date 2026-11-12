@@ -820,7 +820,7 @@ these controls disables the active sequence's attention KV. The options
 structure changed and all static callers/providers must rebuild together; no
 numerical state format changed.
 
-The current source uses executor ABI 6, core request ABI 13 and Qwen chat
+The current source uses executor ABI 6, core request ABI 14 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
 and string values; zero requests bounded legacy C-string input. Non-string
@@ -832,6 +832,17 @@ The legacy Gufo-backed vision renderer accepts only arguments safe in its
 native XML-like tool frame; it refuses embedded NUL and frame delimiters until
 that media path uses the common C17 renderer. Ordinary text rendering uses the
 common renderer and its JSON fallback for those spans.
+
+Core request ABI14 adds `sampling_inherit`: a closed three-bit mask for omitted
+temperature/top-k/top-p. `lie_core_request_init` leaves zero, preserving direct
+client and bench numeric values. Chat/Responses parsing marks absent controls;
+null temperature/top-p count as absent, while explicit zero remains explicit.
+Generation policy ABI4 adds the corresponding numeric defaults, initialized to
+the previous greedy0/top-k0/top-p1. Admission captures and resolves the policy
+once, clears the inherited mask on its private request, and preserves queued
+job settings across subsequent policy changes. Unknown bits and nonfinite or
+out-of-range policy values refuse. Executor/generation numerical ABI and KV/MTP
+formats are unchanged; all C17 core/protocol callers must rebuild coherently.
 This is a host contract change; it has no original-weight GPU qualification or
 performance claim. The focused source originated in this repository's MIT
 `feature/sampling-penalties` commit `5d6eb848`; unrelated sampling and prompt

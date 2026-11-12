@@ -178,6 +178,25 @@ fresh exact-input scope after verified retirement. It leaves the16K cap,
 medium/MTP/kernel paths and original benchmark unchanged. No preset/default
 promotion or original-task qualification is claimed; all seven items stay open.
 
+### R923/R924: missing numeric defaults isolated; original-task gate remains
+
+Both predeclared sampling seeds produce a natural final answer for the exact
+2100-token target:5829/10221tokens in148.062428/263.883045s. All four replies
+pass the original parser without warnings or canonical exact-repeat episodes;
+65hashes and external retirement pass. The saved server, kernels, MTP and16K cap
+are unchanged. This controls the numeric sampling difference for this request;
+it does not prove every model response or original task repaired.
+[All observations](development/validation/mini-preset-matched-r923-result-2026-11-12.json).
+
+R924 adds numeric server defaults resolved once by shared C17 core admission.
+Explicit values, including zero, win; direct core/bench clients stay explicit.
+Generic defaults remain greedy. Eight normal/eight ASan/UBSan/LSan core/parser/
+HTTP fixtures and19CLI boundary checks pass, without model/GPU execution.
+[Validation](development/validation/shared-sampling-defaults-r924-2026-11-12.json).
+The source correction still needs a coherent original-weight server relink and
+original Mini task qualification before a quality/default promotion. No original
+task/parser/verifier patch, fabricated answer or removal of old failures.
+
 ## Stable checklist (one closed, seven open)
 
 P1 means investigate first after collection; P2 is a separate investigation,

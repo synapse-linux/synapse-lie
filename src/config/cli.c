@@ -94,6 +94,9 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("cache_boundary_align_tokens", core->cache_policy.boundary_align_tokens);
     NUMBER("prefill_capacity_tokens", prefill->capacity_tokens);
     NUMBER("max_output_tokens", generation->max_output_tokens);
+    json_object_object_add(root, "temperature", json_object_new_double(generation->temperature));
+    NUMBER("top_k", generation->top_k);
+    json_object_object_add(root, "top_p", json_object_new_double(generation->top_p));
     NUMBER("thinking_mode", generation->reasoning.mode);
     NUMBER("reasoning_budget", generation->reasoning.budget_tokens);
     json_object_object_add(root, "cache_enabled",

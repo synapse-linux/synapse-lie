@@ -118,6 +118,15 @@ json_object *lie_http_backend_json_view(lie_http_telemetry_view *s) {
     json_object_object_add(b,"rope_scaling",json_object_new_string(lie_rope_profile_name(info.rope_profile)));
     json_object_object_add(b, "max_output_tokens",
                            json_object_new_int64(lie_http_worker_output_policy_limit(s->worker)));
+    lie_generation_policy sampling_policy;
+    lie_generation_policy_init(&sampling_policy);
+    if (lie_core_generation_policy_snapshot(s->worker, &sampling_policy, NULL) == LIE_OK) {
+      json_object *defaults = json_object_new_object();
+      json_object_object_add(defaults, "temperature", json_object_new_double(sampling_policy.temperature));
+      json_object_object_add(defaults, "top_k", json_object_new_int(sampling_policy.top_k));
+      json_object_object_add(defaults, "top_p", json_object_new_double(sampling_policy.top_p));
+      json_object_object_add(b, "sampling_defaults", defaults);
+    }
     json_object_object_add(b,"max_request_bytes",json_object_new_int64(LIE_CHAT_BODY_BYTES));
     json_object_object_add(b,"max_messages",json_object_new_int64(LIE_CHAT_MAX_MESSAGES));
     json_object_object_add(b,"vision",json_object_new_boolean(info.vision.max_images!=0));

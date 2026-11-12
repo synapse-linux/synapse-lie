@@ -1,3 +1,30 @@
+## 2026-11-12 — R923/R924: controlled sampling recovery and shared-core policy
+
+Both predeclared sampling seeds complete the exact2100-token target with a
+natural STOP/final answer:5829tokens/148.062428s and10221tokens/263.883045s.
+All four warmup/target replies pass the original parser without warnings;
+canonical repetition counters are zero. Same inputs/saved binary/MTP/16K cap;
+only temperature1/top-k20/top-p0.95 differs from the retained greedy control.
+65hashes, independent review and external retirement pass. This is a bounded
+generation-policy result, not a native task verdict or a kernel speedup.
+[All observations](development/validation/mini-preset-matched-r923-result-2026-11-12.json).
+
+R924 implements configurable numeric defaults in shared C17 admission instead
+of modifying Mini/Harbor. Missing Chat/Responses controls inherit the captured
+policy; explicit zero wins, direct core/bench requests stay explicit, and later
+policy changes do not rewrite admitted requests. Generic defaults stay greedy;
+server CLI now accepts temperature/top-k/top-p and exposes resolved defaults.
+Core requestABI14/policyABI4 require a coherent C17 rebuild; numerical executor,
+MTP, kernel and cache contracts remain unchanged. Eight focused core/parser/HTTP
+fixtures pass normally and all eight pass under ASan/UBSan/default LSan on.157,
+CPUpeak63.375C; no model/GPU execution.19CLI range/refusal checks pass.
+Local sandbox LSan/ptrace failures remain retained; the same three core checks
+pass outside ptrace with leak detection enabled. The first build's unavailable
+CORE_ONLY chat target is retained separately from subsequent actual checks.
+Original-weight candidate relink and original-task qualification remain open;
+seven issue IDs and the overall objective are incomplete.
+[CPU validation](development/validation/shared-sampling-defaults-r924-2026-11-12.json).
+
 ## 2026-11-12 — R922: physical output narrows the JSON/empty-final boundary
 
 The bounded canonical GGUF catalog reader copies only11,025,350metadata bytes;

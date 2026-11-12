@@ -1009,9 +1009,10 @@ static uint64_t response_sequences(const char *text, int64_t after) {
   return last;
 }
 int main(int argc, char **argv) {
-  require(argc == 2 || (argc == 3 && (!strcmp(argv[2], "mtp13")||!strcmp(argv[2],"loop-stop"))),
-          "server path and optional mtp13 or loop-stop");
+  require(argc == 2 || (argc == 3 && (!strcmp(argv[2], "mtp13")||!strcmp(argv[2],"loop-stop")||!strcmp(argv[2],"sampling-defaults"))),
+          "server path and optional mtp13, loop-stop or sampling-defaults");
   bool loop_stop=argc==3&&!strcmp(argv[2],"loop-stop");
+  bool sampling_defaults=argc==3&&!strcmp(argv[2],"sampling-defaults");
   atexit(cleanup);
   require(getcwd(witness_directory,sizeof(witness_directory)-32)!=NULL,"witness base directory");
   strcat(witness_directory,"/request-witness-XXXXXX");
@@ -1030,6 +1031,12 @@ int main(int argc, char **argv) {
   require(owned >= 0, "fork");
   if (!owned) {
     setenv("PATH", "/nonexistent-native-openai-test", 1);
+    if (sampling_defaults) {
+      execl(argv[1], argv[1], "--model", ":fixture:", "--model-id", "cpu-test-fixture",
+            "--host", "127.0.0.1", "--port", aps, "--management-port", mps,
+            "--context", "2048", "--temperature", "1", "--top-k", "20", "--top-p", "0.95", (char *)NULL);
+      _exit(127);
+    }
     if (argc == 3&&!loop_stop) {
       execl(argv[1], argv[1], "--model", ":embedded-mtp-fixture:", "--mtp",
             "--model-id", "cpu-test-fixture", "--host",
@@ -1059,6 +1066,23 @@ int main(int argc, char **argv) {
   require(ready, "readiness");
   char management[128];
   snprintf(management, sizeof(management), "http://127.0.0.1:%u", mp);
+  if (sampling_defaults) {
+    json_object *status=json_transfer(management,"/actuator/llm","GET",NULL,200);
+    json_object *defaults=field(field(status,"backend"),"sampling_defaults");
+    require(defaults && json_object_get_double(field(defaults,"temperature"))==1 &&
+            json_object_get_int(field(defaults,"top_k"))==20 &&
+            json_object_get_double(field(defaults,"top_p"))==.95,"resolved core sampling defaults");
+    json_object_put(status);
+    const char *extra[]={",\"max_tokens\":4",",\"max_tokens\":4,\"temperature\":null,\"top_p\":null",
+                         ",\"max_tokens\":4,\"temperature\":0,\"top_k\":0,\"top_p\":1"};
+    for(unsigned i=0;i<3;++i) {
+      json_object *body=chat(extra[i]);
+      json_object *reply=json_transfer(api,"/chat/completions","POST",json_object_to_json_string(body),200);
+      require(field(reply,"choices")!=NULL,"configured sampling HTTP completion");
+      json_object_put(reply);json_object_put(body);
+    }
+    cleanup();puts("PASS: configured core sampling defaults and explicit request controls (CPU fixture).");return 0;
+  }
   loop_http(api,management,loop_stop);
   if(loop_stop){cleanup();puts("PASS: explicit token loop cancellation and shared metrics (CPU fixture).");return 0;}
   completion_http(api,management);

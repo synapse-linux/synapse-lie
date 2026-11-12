@@ -11,7 +11,7 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         sizeof(*p),
         LIE_CORE_DEFAULT_OUTPUT,
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
-         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0};
+         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0, 0, 1, 0};
 }
 void lie_job_completion_info_init(lie_job_completion_info *i){
   if(i)*i=(lie_job_completion_info){.abi_version=LIE_COMPLETION_ABI,
@@ -85,6 +85,8 @@ lie_status lie_core_set_generation_policy(lie_core *w,
                                           lie_error *e) {
   if (!w || !p || p->abi_version != LIE_GENERATION_POLICY_ABI ||
       p->struct_bytes != sizeof(*p) || !p->max_output_tokens ||
+      !isfinite(p->temperature) || p->temperature < 0 || p->temperature > 2 ||
+      !isfinite(p->top_p) || p->top_p < 0 || p->top_p > 1 || p->top_k < 0 ||
       p->max_output_tokens > LIE_CORE_MAX_OUTPUT ||
       (p->reasoning.mode != LIE_THINKING_ON &&
        p->reasoning.mode != LIE_THINKING_OFF) ||

@@ -6,6 +6,10 @@
 #include "lie/penalties.h"
 #include "lie/reasoning.h"
 #include <locale.h>
+#include <ctype.h>
+#include <errno.h>
+#include <limits.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -17,6 +21,17 @@ static int number(const char *s, int maximum) {
     return lie_cli_uint(s, 1, (unsigned)maximum, &value) ? (int)value : -1;
 }
 static int port_number(const char *s) { return number(s,65535); }
+/* Startup parsing runs in the C locale. Invalid input preserves the policy. */
+static bool real_number(const char *text, double maximum, double *out) {
+  if (!text || !*text || isspace((unsigned char)*text)) return false;
+  errno = 0;
+  char *end;
+  double value = strtod(text, &end);
+  if (errno || *end || !isfinite(value) || value < 0 || value > maximum)
+    return false;
+  *out = value;
+  return true;
+}
 int lie_http_server_options_parse(int argc, char **argv,
                                   lie_http_server_options *result) {
   setlocale(LC_ALL, "C");
@@ -85,7 +100,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
-          "[--max-output-tokens N] [--thinking on|off] "
+          "[--max-output-tokens N] [--temperature 0..2] [--top-k N] [--top-p 0..1] [--thinking on|off] "
           "[--reasoning-effort none|minimal|low|medium|high|xhigh] "
           "[--reasoning-budget N] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
@@ -181,6 +196,14 @@ int lie_http_server_options_parse(int argc, char **argv,
       if (value < 1)
         return 2;
       generation_policy.max_output_tokens = (uint32_t)value;
+    } else if (!strcmp(key, "--temperature")) {
+      if (!real_number(argv[++i], 2, &generation_policy.temperature)) return 2;
+    } else if (!strcmp(key, "--top-p")) {
+      if (!real_number(argv[++i], 1, &generation_policy.top_p)) return 2;
+    } else if (!strcmp(key, "--top-k")) {
+      unsigned value;
+      if (!lie_cli_uint(argv[++i], 0, INT32_MAX, &value)) return 2;
+      generation_policy.top_k = (int32_t)value;
     } else if (!strcmp(key, "--reasoning-effort")) {
       if (lie_reasoning_effort_parse(argv[++i],
                                      &generation_policy.reasoning.effort) != LIE_OK)
