@@ -1,3 +1,36 @@
+## 2026-11-12 — R931 retired with full loop capture; R938 numerical diagnosis admitted
+
+R931 is intentionally incomplete: zero original task receipts, not a failed or
+passed full-suite score. After the target response naturally exhausts its actual
+context remainder, its complete private capture preserves5028prompt tokens and
+257116output/reasoning tokens. An independent saved-ID scan finds an exact
+four-token period from offset5466through the end,62912complete repetitions.
+The source-bound watcher signals only the exact owned keeper after capture.
+All342collected hashes and external retirement pass. Controller/summary exit1
+and the original failed operational review remain preserved; the separate target
+reader does not weaken the full-suite reviewer. Eleven witnesses are complete;
+one neighboring witness is partial and remains explicitly unqualified.
+[Retirement and target proof](development/validation/mini-context-r931-retirement-2026-11-12.json).
+
+R937-r2 compiles only the new C17 diagnostic and links the saved numerical
+provider:192retained dependency hashes unchanged,12collected hashes verified,
+CPU45.125C, no model/GPU execution or numerical rebuild. The first unresolved
+host-memory dependency link and reader/transport failures remain retained;
+resolve the same pinned C17 host archives after the provider group, without
+changing numerical code. Masked usage intentionally exits2.
+[Actual link validation](development/validation/mini-mtp-frontier-link-r937-2026-11-12.json).
+
+R938 is admitted16:13:04UTC, plan36bf0a57, with owner-waived empty FD/port lists
+and fresh boot/registry/KFD/model/resource/thermal checks. Two bounded numerical
+captures use the actual retired physical prompt/accepted prefix, without and
+with at-most32adaptive MTP warmup cycles. Same-prefix budget arms and repeats
+save full logits/state-observer metadata privately. Fresh seed42 and optional
+new warmup tokens are explicit; this is not exact HTTP/cache/RNG replay or a
+Mini/task-quality score. CPU100C,900s per command,4200s whole, automatic owned
+closure/release/external checks. No Mini/Harbor/parser/verifier patch, default
+change or future grant. Actual numerical results are pending; seven anomalies
+remain open and the overall objective is incomplete.
+
 ## 2026-11-12 — R936: matched-prefix numerical diagnostic prepared and CPU-checked
 
 The follow-up [warmup validation](development/validation/mini-mtp-frontier-warmup-r936-2026-11-12.json)

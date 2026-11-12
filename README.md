@@ -1,12 +1,16 @@
 [Current Mini investigation](docs/Q2-TERMINAL-BENCH-ANOMALIES.md): the sampling
 inheritance correction is implemented and R927 passes the original first task,
 but the later context-bound R931 run still develops a sustained reasoning loop.
-Its full physical capture and diagnostic retirement are pending; no complete
+Its [full physical capture and diagnostic retirement are verified](docs/development/validation/mini-context-r931-retirement-2026-11-12.json):
+257,116reasoning tokens reach the actual context remainder, with a four-token
+period extending from output5466to the end. No original task receipt or complete
 19-task quality qualification is claimed. The new owner-only
 `lie-mtp-frontier-capture` compares restored-prefix sampling rows at budgets1..8,
 records actual adaptive drafts, and repeats budgets1/7/8. Four CPU contracts
 pass normally and with ASan/UBSan/LSan; original-model numerical capture is still
-pending. [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
+pending at that CPU checkpoint. R938 now runs the bounded original-model
+cold/primed-prefix diagnostic, with unchanged numerical archives; no result yet.
+[Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 
 [Historical original-task capture](docs/development/validation/mini-capture-audit-r919-2026-11-12.json):
 Break-filter PASS68:45, with5answerless STOPs,9reasoning LENGTHs and1invalid JSON;
