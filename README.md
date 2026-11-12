@@ -17,7 +17,10 @@ finds all63observed verification rows bit-identical to their causal AR oracles;
 786hashes and external retirement pass. This does not exclude every HTTP/cache
 state or qualify width8. A fresh original19-task medium/MTP suite now tests the
 existing DRY anti-repetition sampler with explicit settings, unchanged model
-and original harness. [R943 start and pending qualification](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
+and original harness. Its [first task passes in14:32](docs/development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json),
+with no literal loop/empty final but nine original-parser rejections. The full
+19-task suite remains live; the candidate is not promoted.
+[R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 
 [Historical original-task capture](docs/development/validation/mini-capture-audit-r919-2026-11-12.json):
@@ -28,7 +31,7 @@ benchmark patch, generation-policy fix or new quality/speed claim.
 [Mini HTTP lifecycle qualification](docs/development/validation/mini-http-lifecycle-r918-2026-11-11.json):
 TB-A06 is closed: three HTTP CPU tests pass normally and with ASan/UBSan/LSan.
 The seven generation/environment anomalies remain open; no model-quality gain
-is claimed. `.157` is reachable after reboot; its ComfyUI GPU client is untouched.
+is claimed. `.157` is reachable after reboot; ComfyUI was subsequently stopped under explicit owner authorization.
 
 [Mini anomaly repair](docs/Q2-TERMINAL-BENCH-ANOMALIES.md#2026-11-11-reconciliation-and-repair-status):
 the complete medium R913 suite records17PASS, one native verifier failure and

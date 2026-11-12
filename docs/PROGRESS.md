@@ -1,3 +1,33 @@
+## 2026-11-12 — R943 first original task PASS; JSON regressions remain visible
+
+The unchanged original `break-filter-js-from-html` task passes in872.158470s
+(14:32):24core completions/24native agent steps, actual13961MTP drafts/9701
+accepted, PP1298.155/TG34.438tok/s measured over this task's variable work.
+No literal loop episodes, empty finals, reasoning LENGTHs or failed/cancelled
+core calls are observed for this task. This is1/19, not a complete suite or
+kernel benchmark; the owner-bound R943 keeper continues the remaining tasks.
+
+The native original-parser replay confirms **nine distinct NO_JSON_OBJECT
+rejections**. All nine replies are nonempty; the15accepted normalized turns
+are never reparsed as raw JSON. Two empty terminal waits and maximum identical
+action-list run5remain visible, while maximum full action/observation roundtrip
+run is1. A rejected empty action list is not proof of a semantic model loop.
+The candidate improves this observed duration but does not close formatting
+quality: no default promotion or general fix is claimed.
+
+Retained first-task times are3031.914219sR913,4125.030831sR917,
+2491.878716sR927, and872.158470sR943. The pinned public Gufo Q4 reference is
+1043.912s. Generated work/configurations differ, and Gufo also differs in
+quantization/context/topology; these are descriptive task timings only.
+
+The separate passive Docker-event observer records the original OCaml setup's
+recording-tool install completing in9.159682222s/exit0, followed by successful
+tool probes. It neither executes container commands nor changes the benchmark.
+OCaml's task verdict remains pending; this single successful installation does
+not explain the earlier120s timeout or close TB-A03. The full suite, collection
+and retirement remain live/unverified. Seven stable anomaly items stay open.
+[Partial counters, receipt hashes and observation limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
+
 ## 2026-11-12 — R941 all-row comparison complete; fresh original Core-19 R943 admitted
 
 Both R941 original-model cases, independent saved-array review and external

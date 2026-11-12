@@ -24,6 +24,18 @@ by these observations. Original Mini/Harbor, prompts, verifiers and attempt
 counts stay unchanged. Runtime/harness fixes are not applied during this scope.
 Raw model output, commands and logical request identifiers remain private.
 
+## 2026-11-12 — R943 partial observation, not issue closure
+
+The first original task passes in872.158470s; zero literal loop episodes,
+empty finals and reasoning LENGTHs are recorded. Native parser replay still
+finds nine distinct nonempty NO_JSON_OBJECT rejections. The candidate records more formatting rejections than R927 (nine versus one),
+despite this shorter task duration. Different sampled trajectories prevent
+attribution to DRY alone. No promotion is made.
+The original OCaml recording-tool installation succeeds in9.159682222s/exit0
+in the next task; its verdict and the earlier timeout's cause remain pending.
+[Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
+Seven issue IDs remain open; no historical failure is overwritten.
+
 ## 2026-11-11 reconciliation and repair status
 
 R913 is **complete: 17 PASS, one reward-zero native verifier failure and one

@@ -1,0 +1,119 @@
+{
+  "schema": "synapse-lie.original-mini-dry-r943-partial.v1",
+  "observed_at": "2026-11-12T17:19:46.310906+00:00",
+  "plan_sha256": "a2aa6dddb3419984ef7819ed8a9999a68a98a8ffcb2922bd8adfc6f93a0b6582",
+  "completed_tasks_at_snapshot": 1,
+  "planned_tasks": 19,
+  "full_suite_complete": false,
+  "first_task": {
+    "task": "break-filter-js-from-html",
+    "passed": true,
+    "reward_one": true,
+    "exception_type": null,
+    "original_wall_seconds": 872.15847,
+    "native_phase_seconds": {
+      "environment_setup": 7.414885,
+      "agent_setup": 23.488362,
+      "agent_execution": 805.685011,
+      "verifier": 14.085666
+    },
+    "phase_rates": {
+      "prefill": 1298.1546505156987,
+      "decode": 34.438460167019706
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 13961,
+      "mtp_accepted_tokens": 9701
+    },
+    "reasoning_tokens": 14530,
+    "scheduler_deltas": {
+      "completed": 24,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0
+    },
+    "literal_loop_episodes": 0,
+    "native": {
+      "agent_steps": 24,
+      "parser_rejections": 9,
+      "empty_rejected_finals": 0,
+      "empty_terminal_waits": 2,
+      "zero_usage_steps": 0,
+      "longest_action_run": 5,
+      "longest_observation_run": 5,
+      "longest_roundtrip_run": 1,
+      "trajectory_sha256": "f6092dfab3d1b16c4ae2ba63c024749bbb0cd2cbe938e5c9f48d375ea604b381"
+    },
+    "receipt_sha256": "1015f42b6537f6ed418393a5cda73cd1d34bb47723a483cb2182468833a855a7",
+    "before_sha256": "3069477712708e9ee9bf91d38dc2600e86b73031cb35536c7ec27e15c5cf32cd",
+    "after_sha256": "b77f7427b1f5324cfc2282c65c25e8f5c35bd8527e840292298f1f8aebf1565d"
+  },
+  "native_original_parser_replay": {
+    "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "rejected_categories": {
+      "NO_JSON_OBJECT": 9
+    },
+    "rejected_response_distinct_hashes": 9,
+    "accepted_normalized_prose_not_reparsed": 15
+  },
+  "original_ocaml_setup_observation": {
+    "at": "2026-11-12T17:23:27.528093+00:00",
+    "operations": [
+      {
+        "category": "recording_tool_probe",
+        "duration_seconds": 0.016279983,
+        "actual_exit_code": 127
+      },
+      {
+        "category": "recording_tool_probe",
+        "duration_seconds": 0.016985096,
+        "actual_exit_code": 127
+      },
+      {
+        "category": "recording_tool_install",
+        "duration_seconds": 9.159682222,
+        "actual_exit_code": 0
+      },
+      {
+        "category": "recording_tool_probe",
+        "duration_seconds": 0.017534622,
+        "actual_exit_code": 0
+      },
+      {
+        "category": "recording_tool_probe",
+        "duration_seconds": 0.056820553,
+        "actual_exit_code": 0
+      }
+    ],
+    "task_verdict_pending": true,
+    "passive_only": true,
+    "benchmark_modified": false
+  },
+  "descriptive_first_task_seconds": {
+    "r913_original_F32": 3031.914219,
+    "r917_capture": 4125.030831,
+    "r927_sampling_corrected": 2491.878716,
+    "r943_DRY_candidate": 872.15847,
+    "retained_public_gufo_Q4": 1043.912
+  },
+  "comparison_limitations": "Different generated work and serving configurations; Gufo also differs in quantization, context and endpoint topology. No matched kernel speedup or completed quality result.",
+  "final_collection_verified": false,
+  "original_benchmark_modified": false,
+  "Harbor_modified": false,
+  "new_GPU_work_for_observation": false,
+  "numerical_kernel_changed": false,
+  "default_promotion": false,
+  "seven_anomalies_remain_open": true,
+  "private_text_or_token_ids_exported": false,
+  "source_sha256": {
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/completed-live-20261112T171946316656Z.json": "52eeeab98d59e296a0a828d7952ca5530c9c06c4d022428fd6e81ffb4c495517",
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/first-task-native-20261112T172057870761Z/classification.json": "82413de203f728b3b689a388cca9130bc3529409c26675e8307f46be59f034dd",
+    "evidence/mini-native-setup-observer-20261112-r944/1794504206430943856.stdout": "53b32f5feb2068198b70fc61fbcc3564b97ea923f47b2ea7b6d0fc08c7592830",
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/completed-live-counts.py": "3d37baf9a5d67d3f771c3863c75995d888053446788a7c7a023864c26658243a",
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/first-task-native-classification.py": "bd5e233dbff7a064ea28b593db453ab6d1ef07dda39121e510115d974429a1a7",
+    "evidence/mini-native-setup-observer-20261112-r944/observe.py": "159ff9dd9d4755969ae4269a3cb930bd5d19773d0babd47d72828619de6de911"
+  }
+}
