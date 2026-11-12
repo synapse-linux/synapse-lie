@@ -1,0 +1,37 @@
+{
+  "schema": "lie.mini-configured-sampling-qualification-start.v1",
+  "date": "2026-11-12",
+  "label": "halo-q2-mini-sampling-qualified-20261112-r927",
+  "plan_sha256": "d604bb13ab0c43884b64449aa7126e7bab7350283058aac2f43371c365d086fc",
+  "admitted_at": "2026-11-12T13:25:35.258067+00:00",
+  "last_observed_at": "2026-11-12T13:26:35.802038+00:00",
+  "keeper_live": true,
+  "server_live": true,
+  "source_commit": "28426a25b",
+  "server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "original_tasks": [
+    "break-filter-js-from-html"
+  ],
+  "attempts": 1,
+  "concurrency": 1,
+  "context": 262144,
+  "chunk": 2048,
+  "output_limit": 16384,
+  "reasoning_effort": "medium",
+  "MTP": true,
+  "sampling_defaults": {
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "benchmark_or_Harbor_modified": false,
+  "numerical_archives_changed": false,
+  "private_capture": true,
+  "remote_CPU_limit_c": 100,
+  "local_observer_limit_c": 98,
+  "agent_timeout_seconds": 10800,
+  "whole_seconds": 18000,
+  "prior_R926_controller_only_failure_preserved": true,
+  "result_pending": true,
+  "future_grant": false
+}

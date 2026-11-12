@@ -1,3 +1,33 @@
+## 2026-11-12 — R925/R927: coherent original-provider server enters native qualification
+
+The Release server relink uses all37canonical production C17 HTTP units and
+43coherent core units with source28426a25b.192saved dependencies/numerical
+archives and13collected build artifacts verify; no numerical object is rebuilt,
+model payload accessed or GPU run during the build. The first failed legacy
+link omitted two current HTTP projection units; its actual exit1 is retained,
+and r2 links the complete canonical set. ServerSHA
+6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025.
+[Build evidence](development/validation/mini-sampling-server-relink-r925-2026-11-12.json).
+
+R927 is admitted13:25:35UTC after fresh boot/registry/KFD/model/runtime/resource
+checks, plan d604bb13ab0c43884b64449aa7126e7bab7350283058aac2f43371c365d086fc.
+One original break-filter task, medium/MTP/C1/context262144/chunk2048/16K output,
+automatic RAM/liveKV, numeric defaults1/top-k20/top-p0.95; original source,
+history/protocol/parser/verifier untouched. Initial live observation proves
+keeper/server/runner live; six completions including four unscored admission
+probes have zero backend failures, empty stops and repeat episodes. Two native
+agent steps/two tool-call steps have zero recorded parser rejects. These are
+partial observations, not a task verdict. Automatic collection/review/owned
+retirement/release remains in place; no further GPU window or future grant.
+[Frozen start](development/validation/mini-sampling-qualified-r927-start-2026-11-12.json).
+
+R926 never reached SSH/stage: its local observer incorrectly passed100C to a
+helper bounded at98C. Original controller1/helper2 exits are retained. R927
+changes only that local155observer guard to98C; remote157CPU limit remains100C.
+Transient read-only SSH timeouts are retained separately, without restarting
+any admitted process. Seven stable issues and full original-task gates remain
+open; no quality/default or throughput promotion is claimed.
+
 ## 2026-11-12 — R923/R924: controlled sampling recovery and shared-core policy
 
 Both predeclared sampling seeds complete the exact2100-token target with a

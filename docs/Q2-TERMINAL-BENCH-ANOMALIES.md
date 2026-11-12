@@ -197,6 +197,20 @@ The source correction still needs a coherent original-weight server relink and
 original Mini task qualification before a quality/default promotion. No original
 task/parser/verifier patch, fabricated answer or removal of old failures.
 
+### R927: original-task qualification active, no verdict yet
+
+The coherent Release server includes all37current C17 HTTP units and43core
+units, with192unchanged saved dependencies/numerical archives. No numerical
+object is rebuilt. One original break-filter task is admitted13:25:35UTC with
+the configured thinking sampling preset; medium/MTP/16K cap/cache geometry and
+Mini/Harbor/parser/verifier remain unchanged. Two live recorded native steps
+have no parser rejection; no backend failure/empty stop/repeat episode is
+observed at the initial checkpoint. These partial observations close no issue.
+[Frozen scope](development/validation/mini-sampling-qualified-r927-start-2026-11-12.json).
+Prior R926 stopped locally before SSH because of an observer CLI bound; no
+model/task ran under that plan. Its failure and the earlier relink failure
+remain retained. No new task score, production-default promotion or future grant.
+
 ## Stable checklist (one closed, seven open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
