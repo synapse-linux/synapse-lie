@@ -1,0 +1,144 @@
+{
+  "schema": "lie.original-ocaml-pre-model-setup-classification.v1",
+  "passed": true,
+  "original_task": "fix-ocaml-gc",
+  "original_verdict_preserved": true,
+  "exception_type": "RuntimeError",
+  "task_declares_internet_allowed": true,
+  "actual_network_health_established": false,
+  "package_manager_or_install_target_recorded": false,
+  "official_install_limits_seconds": {
+    "_TOOL_INSTALL_TIMEOUT_SEC": 120,
+    "_TOOL_INSTALL_BUDGET_SEC": 240
+  },
+  "exception_path": [
+    {
+      "file": "tasks.py",
+      "line": 520,
+      "function": "wait_for"
+    },
+    {
+      "file": "subprocess.py",
+      "line": 201,
+      "function": "communicate"
+    },
+    {
+      "file": "subprocess.py",
+      "line": 181,
+      "function": "_read_stream"
+    },
+    {
+      "file": "streams.py",
+      "line": 706,
+      "function": "read"
+    },
+    {
+      "file": "streams.py",
+      "line": 713,
+      "function": "read"
+    },
+    {
+      "file": "streams.py",
+      "line": 545,
+      "function": "_wait_for_data"
+    },
+    {
+      "file": "docker.py",
+      "line": 675,
+      "function": "_collect_buffered_output"
+    },
+    {
+      "file": "tasks.py",
+      "line": 519,
+      "function": "wait_for"
+    },
+    {
+      "file": "timeouts.py",
+      "line": 115,
+      "function": "__aexit__"
+    },
+    {
+      "file": "trial.py",
+      "line": 351,
+      "function": "run"
+    },
+    {
+      "file": "trial.py",
+      "line": 389,
+      "function": "_prepare"
+    },
+    {
+      "file": "trial.py",
+      "line": 1180,
+      "function": "_setup_agent"
+    },
+    {
+      "file": "tasks.py",
+      "line": 520,
+      "function": "wait_for"
+    },
+    {
+      "file": "terminus_2.py",
+      "line": 389,
+      "function": "setup"
+    },
+    {
+      "file": "tmux_session.py",
+      "line": 498,
+      "function": "start"
+    },
+    {
+      "file": "tmux_session.py",
+      "line": 110,
+      "function": "_attempt_tmux_installation"
+    },
+    {
+      "file": "tasks.py",
+      "line": 520,
+      "function": "wait_for"
+    },
+    {
+      "file": "tmux_session.py",
+      "line": 162,
+      "function": "_install_recording_tools"
+    },
+    {
+      "file": "docker.py",
+      "line": 1096,
+      "function": "exec"
+    },
+    {
+      "file": "docker.py",
+      "line": 1173,
+      "function": "_compose_exec"
+    },
+    {
+      "file": "docker.py",
+      "line": 649,
+      "function": "_run_docker_compose_command"
+    },
+    {
+      "file": "docker.py",
+      "line": 682,
+      "function": "_collect_buffered_output"
+    }
+  ],
+  "core_deltas": {
+    "completed": 0,
+    "failed": 0,
+    "cancelled": 0,
+    "reasoning_tokens": 0
+  },
+  "original_agent_execution_phase": null,
+  "original_verifier_phase": null,
+  "meaning": "The bounded original recording-tool installation raises before inference; task policy does not intentionally prohibit internet. Network, package repository, installer and container-runtime root cause remain unproven. No benchmark/Harbor patch is authorized or applied.",
+  "source_sha256": {
+    "original_task_receipt": "1aa1327252c665e5700da96d8b699dabc663f8867fe2b39f32d056fa748d7c9b",
+    "original_task_configuration": "423aab8ce6f44ce9349dcde647ca3cbd09afd5ac023910c25699ed687a3c71b2",
+    "official_tmux_source": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976",
+    "official_harbor_wheel": "4b7e48223aea2384cdb8c9eff35eaebd482fc9b1ec09f8193a121c47356ff19a",
+    "retired_collection_verification": "a268f7a1692d0d5f243340a6606bece0a28a3b421b1ae7c7126c642a38e8d062"
+  },
+  "new_GPU_work": false,
+  "raw_text_or_ID_exported": false
+}

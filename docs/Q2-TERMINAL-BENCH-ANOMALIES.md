@@ -35,7 +35,7 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R927 corrected sampling: original PASS41:32, zero exact-repeat episodes versus nine in R917; three16K reasoning truncations remain. | Full original R931 qualification with actual context-bound output; isolate any residual generation failure. |
+| TB-A01 | R927 sampling correction improves one task; later R931 has a sustained four-token reasoning loop despite corrected sampling/context output. | Preserve original full-suite outcomes/capture; isolate matched numerical/sampling/credit-width state before promoting a fix. |
 | TB-A02 | R927 reduces natural empty STOPs5->1 and reasoning LENGTHs9->3; the empty final follows three reasoning-losing recoveries. Chronology is not causality. | Qualify context-bound output in R931, then isolate any residual EOS without fabricated answers or harness edits. |
 | TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
 | TB-A04 | MTEB passes both checks. R930 binds the configure-git-webserver failure to a denied repository reflog write during the verifier's SSH push; reward0/no exception retained. | Qualify original task configuration under the corrected serving policy; owner/mode and a numerical cause remain unproven. |
@@ -223,36 +223,57 @@ priorities, not confirmed product-defect severities.
   across two requests, zero answer-repeat episodes and zero detector stops.
   Counts are cumulative and cannot all be assigned to the first task. Exact
   token repetition is a symptom, not proof of a semantic loop; wall time also
-  includes tools and verifier work. **Next:** reconcile complete request/turn
-  intervals, accepted output and phase timing; locate the first divergence and
-  compare matched histories before testing termination/template/KV/MTP causes.
+  includes tools and verifier work. **Completed investigation:** R923's
+  same-input numeric-preset comparison recovers natural final answers where
+  greedy fails; R924 implements omitted-control inheritance in shared C17.
+  R927 original PASS reduces exact-repeat episodes9->0 and reasoning tokens
+  178165->83066, but still hits three16Klimits. R931 now has a natural19941-token
+  completion beyond that old bound; its full original suite remains active.
+  **Later R931 evidence:** an active four-token period grows to64340tokens
+  (16085repetitions); corrected sampling/output bounds are therefore insufficient.
+  **Next:** reconcile the complete R931 request/turn/phase evidence and isolate
+  any residual repeated generation using the actual failing history. Neither
+  total reasoning nor a task PASS alone proves a semantic-loop repair.
   **Close when:** the trigger is classified, any applicable LIE fix has focused
   regression coverage, and a separately authorized original-task run records
   both task outcome and repeat/reasoning/time counters. Do not close on PASS
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
-  R913 cumulative counters record **two LENGTH-in-reasoning increments, three
-  reasoning-only STOPs and three empty-open completions**; forced reasoning
-  tokens, backend failures and output-validation errors remain zero. These
-  counters can describe overlapping events; do not add them as distinct failed
-  responses or infer a current loop from them. R908 also retained four
+  The historical partial R913 checkpoint records two LENGTH-in-reasoning
+  increments and three reasoning-only STOPs; complete R915 reconciliation is
+  **seven reasoning LENGTHs and four natural empty STOPs**. These are distinct
+  finish classes; completion counters can overlap and must not be added as new
+  responses. R908 also retained four
   empty-open increments and six LENGTH-in-reasoning increments despite 18 PASS.
-  **Next:** align each saved raw completion with finish reason, close marker,
-  response assembly, parser result, output/context limits and accepted MTP
-  stream. Distinguish an actual selected STOP from a length limit or client
-  cancellation. **Close when:** failing captures have an explained lifecycle
+  **Completed investigation:** R922 binds physical output/reasoning bytes to
+  original parser inputs before HTTP serialization. R927 retains one natural
+  empty STOP and three reasoning LENGTHs; each LENGTH recovery loses its prior
+  reasoning and adds an empty assistant plus user recovery. The remaining
+  empty STOP follows those recoveries, with a4096-token prefix hit; R917 also
+  has three cold-cache empty STOPs, so cache reuse is not a universal cause.
+  **Next:** finish original R931 context-bound qualification and, if an empty
+  final remains, compare that exact history/frontier with cache and MTP states
+  bound explicitly. Distinguish natural STOP, LENGTH and cancellation.
+  **Close when:** failing captures have an explained lifecycle
   and focused empty-final/STOP/LENGTH/MTP regression checks pass without
   fabricating an answer or suppressing the original failure.
 
-- [ ] **TB-A03 — P1: current OCaml task exception, cause unclassified.**
+- [ ] **TB-A03 — P1: OCaml recording-tool installation times out before inference.**
   R913 `fix-ocaml-gc` ends after **156.152051 s**, with native **RuntimeError**,
   no reward and zero recorded reasoning tokens. This is an exception, not an
-  evaluated reward-zero verifier result. The checkpoint retains an exception
-  record digest without exporting its traceback. **Next:** inspect the original
-  completed receipt, runner/environment logs and verifier-start boundary;
-  classify setup/tool/transport/backend/model origin before proposing a fix.
-  Zero reasoning does not by itself prove the agent or model never ran.
+  evaluated reward-zero verifier result. **Completed classification:** original
+  before/after snapshots prove zero model calls; no agent-execution or verifier
+  phase starts. The source-bound exception reaches the official Harbor
+  recording-tool install operation with a120s per-command limit inside its240s
+  whole-install budget. The task explicitly allows internet; actual connection,
+  package repository, installer and container-runtime causes remain unknown.
+  This is stronger than inferring no model work from zero reasoning alone.
+  [Classification](development/validation/mini-ocaml-setup-classification-r933-2026-11-12.json).
+  **Next:** observe the unchanged original OCaml environment operation in R931;
+  retain its native setup timing and exception or successful task outcome.
+  Do not patch Harbor, install host dependencies or infer a network failure
+  from a timeout alone.
   **Close when:** the actual failing operation is established and the owning
   component is corrected and verified. Preserve this failed attempt; a later
   diagnostic or rerun must have a new identity.
@@ -283,9 +304,14 @@ priorities, not confirmed product-defect severities.
   for low/medium/high, independently of their different agent times. Roughly
   eight minutes must not be reported as GPU inference or thinking overhead.
   Historical bootstrap failures also prevented some original checks from
-  starting. **Next:** attribute original verifier logs to environment setup,
-  dependency/network wait and actual checks; determine the slow operation
-  without modifying Harbor or its task. **Close when:** phase attribution is
+  starting. **Completed attribution:** R913's native verifier takes470.965241s
+  while two pytest checks take0.03s. Original bootstrap logs contain35reported
+  download-size rows totaling3255933337bytes, including two Torch and fourteen
+  NVIDIA rows;95packages install in1.49s. These are reported package sizes and
+  one installer interval, not a measured network transfer or an attribution of
+  the whole470s to network. **Next:** retain R931's original verifier phase and
+  bootstrap evidence; narrow any remaining environment wait without changing
+  the verifier or assigning it to GPU inference. **Close when:** phase attribution is
   reproducible and any owned environment/transport cause has a verified fix,
   or an external limitation is documented with measured bounds. Keep aborted
   verifier setup distinct from an assessed model-quality failure.
@@ -306,10 +332,16 @@ priorities, not confirmed product-defect severities.
 - [ ] **TB-A07 — P2: JSON/framing diagnostics and native parser outcomes differ.**
   Prior saved Mini audits distinguish incomplete/nonempty JSON, missing final
   content and failures of the original command parser. A strict diagnostic
-  rejection is not automatically an original Harbor rejection. **Next:** use
-  the exact pinned original parser offline on the same saved bytes, separately
-  record strict JSON, original parser, command execution and task verdict, and
-  trace any LIE-owned template/HTTP/finish-reason defect. **Close when:** the
+  rejection is not automatically an original Harbor rejection. **Completed
+  reconciliation:** R915/R929 distinguish accepted normalized ATIF prose from
+  raw rejected replies. R922 reconstructs all33R917physical outputs and binds
+  the malformed JSON plus five empty finals before HTTP. The original parser
+  and tmux/agent source match the official same-version wheel. R932 independently
+  reproduces all R917/R927 rejection categories, repetition counts and native
+  phase times without reparsing accepted prose or modifying the benchmark.
+  **Next:** apply this same reconciliation to complete R931 evidence and fix
+  any demonstrated LIE boundary defect; do not infer one from malformed model
+  content alone. **Close when:** the
   actual failure class has byte-bound regression coverage and the report
   preserves these separate outcomes. Do not patch Harbor to accept broken LIE
   output or call parsed commands successful before execution/verifier evidence.
@@ -319,7 +351,10 @@ priorities, not confirmed product-defect severities.
   records long exact periodic roundtrips in no-thinking break-filter, regex and
   mailman, including cases with zero within-response token-repeat episodes.
   Thinking later changes outcomes but does not prove every semantic/action
-  loop fixed. **Next:** compare complete action fingerprints and intervening
+  loop fixed. **Completed comparison:** R927 has longest identical-action run1
+  and zero empty terminal waits. The current full-suite observer records these
+  separately from token repetition; incomplete observations are not task
+  verdicts. **Next:** compare complete R931 action fingerprints and intervening
   feedback, command failures and context-recovery behavior; distinguish useful
   retries from invariant repeated actions. **Close when:** any identified
   LIE-owned context/transport/termination defect has targeted coverage and

@@ -1,3 +1,33 @@
+## 2026-11-12 — R931 loop recurrence retained; R933/R934 narrow the next investigations
+
+The earlier clean R931 observation is partial: a later reasoning request enters
+an exact four-token period. Same-job observations14:49:49->15:02:47UTC show the
+active suffix growing from22746to64340tokens,5686->16085repetitions. This is an
+ongoing confirmed exact repeat, not the historical-last-event telemetry bug.
+Sampling and context-bound output do not resolve every pathological response.
+The original19-task suite/settings/rewards remain unchanged under the same
+keeper; no loop-stop policy, answer injection or hidden retry is enabled.
+[Retained live evidence](development/validation/mini-context-bound-r931-loop-recurrence-2026-11-12.json).
+
+R934 validates the already-present, default-OFF two-burst credit experiment on
+local CPU only: three core/MTP/loan/cancellation fixtures pass normally and with
+ASan/UBSan/default LSan. No GPU libraries, model forward, source/default change
+or quality/speedup claim. This checks feasibility/lifetimes; credit-width
+causality on the actual loop still needs matched original-model evidence.
+Initial configuration/build-target failures and an ICU-name classification
+reader error are retained; corrected builds/readers/actual tests pass. Peak
+CPU95.625C, below100C.
+[CPU evidence](development/validation/mini-mtp-credit-lifecycle-r934-2026-11-12.json).
+
+R933 rebinds all790R913artifacts and the official Harbor wheel. OCaml's
+recording-tool install reaches its120s command ceiling inside240s whole-install
+budget, before any model call; internet is explicitly allowed by the task,
+not proven healthy. Installer target/manager and network cause are unrecorded.
+No Harbor patch or host dependency installation is made. The detailed checklist
+now separates completed classification from pending native qualification;
+stable IDs and one-closed/seven-open count remain.
+[Original setup classification](development/validation/mini-ocaml-setup-classification-r933-2026-11-12.json).
+
 ## 2026-11-12 — R932: per-task anomaly reconciliation prepared without changing the suite
 
 The CPU-only retired-suite reader joins each captured completion's unique
