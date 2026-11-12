@@ -1,3 +1,24 @@
+## 2026-11-12 — R921: live bounded output-policy/preset isolation
+
+The controlled six-request study is admitted01:39:05UTC after R920's verified
+release. Exact message values/875and2100physical input IDs, saved original-F32
+binary, kernel paths, medium/budget0 and RAM/live KV remain bound. The first
+arm raises only output cap to context262144; two predeclared42/43seed arms
+retain16K and apply the verified Gufo-source thinking-Qwen numeric preset.
+No model-output selection, expected answer, native task retry/score, benchmark
+or kernel patch, default promotion or new lease requirement. CPU100C,
+1800s/request,15000s whole; collector/reviewer/owned closure remains automatic.
+A fresh live keeper/server observation confirms the first target has exceeded
+16K in reasoning. This proves continuation beyond the old bound, not successful
+answer completion or a fix. [Frozen start record](development/validation/mini-generation-policy-r921-start-2026-11-12.json).
+
+Additional read-only R913 MTEB attribution finds35download-size rows totaling
+approximately3.256GB, including Torch and14NVIDIA distribution rows, in the
+original verifier log. Whole verifier470.965241s/pytest2checks0.03s remain
+separate; individual transfer times are unknown and not all470seconds are
+assigned to network. No task/verifier/host-dependency change or GPU attribution.
+Seven stable issues and the full requested objective remain open.
+
 ## 2026-11-12 — R920: bit-identical AR/MTP reproduction narrows the first failure
 
 The exact captured875/2100-token warmup/target replay completes in AR and MTP.
