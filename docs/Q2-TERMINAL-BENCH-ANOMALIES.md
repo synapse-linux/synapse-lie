@@ -35,13 +35,13 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R913 has24reasoning-repeat episodes in two requests; all episodes fall within break-filter's task interval. First-task PASS does not clear the issue. | Reproduce and isolate matched-prefix numerical/scheduling/termination cause; qualify any fix on original tasks. |
-| TB-A02 | Four reasoning-only STOP/empty-open increments and seven LENGTH-in-reasoning increments in scored-task intervals; no backend failures. | Join each original completion to parser/accepted output and qualify a fix without fabricated answers or benchmark edits. |
+| TB-A01 | R917 reproduces9exact-repeat episodes in8responses and178165reasoning tokens on original break-filter; PASS68:45 does not clear the issue. | Reproduce and isolate matched-prefix numerical/scheduling/termination cause; qualify any fix on original tasks. |
+| TB-A02 | R917 has5natural answerless STOPs and9reasoning LENGTHs at the configured16K cap, with complete physical captures; no backend failures. | Join each original completion to parser/accepted output and qualify a fix without fabricated answers or benchmark edits. |
 | TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
 | TB-A04 | MTEB now passes both checks; configure-git-webserver fails its original `test_hello_html_exists` assertion, with reward0 and no native exception. | Investigate generated actions/artifact and any demonstrated LIE cause; preserve failed reward. |
 | TB-A05 | MTEB verifier phase470.965241s, pytest two checks0.03s; original logs contain dependency installation/download work. | Attribute remaining bootstrap/network waits; do not label this GPU slowdown or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | Separate strict JSON, original parser, execution and native reward contracts remain required. | Offline original-parser reconciliation of R913 saved responses and any necessary LIE framing fix. |
+| TB-A07 | Original R917 parser confirms5empty finals plus1invalid JSON; accepted normalized prose is not reparsed. Companion source pin is now verified. | Offline original-parser reconciliation of R913 saved responses and any necessary LIE framing fix. |
 | TB-A08 | Historical cross-turn cycles remain distinct from token repetition; no new semantic-loop exclusion is claimed. | Reconcile original full trajectories and actual feedback/context recovery, then fix demonstrated owned defects. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
@@ -119,6 +119,42 @@ missing raw history, speed/quality promotion or benchmark patch is claimed.
 This capture precedes matched-input diagnosis for TB-A01/A02; seven items
 remain open. Automatic bounded collection/review/owned retirement/release
 remains in place, with remoteCPU100C and the owner's standing waived locks.
+
+### R919: completed R917 capture and source-default comparison
+
+R917 is released and locally collected: original break-filter PASS4125.030831s
+(68:45), no native exception,444verified hashes. Operational/independent review
+and external retirement pass. All33request captures are complete/private:
+4admission probes plus29scored requests. The original parser records6rejects,
+5empty finals and1nonempty invalid JSON. Nine LENGTH recoveries account for
+20primary steps versus29core completions. Replaying the canonical C17 exact
+period detector reproduces8responses/9episodes, preserving historical warnings.
+The [audit](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-CAPTURE-DIAGNOSIS-R919.md)
+retains source/receipt/capture hashes without raw text, token or logical IDs.
+
+The first anomalous captured input is2100tokens, with zero reported prefix
+reuse. The original HTTP requests omit numeric sampling/output controls. LIE's
+composition uses greedy and an explicit16K limit; verified pinned Gufo source
+instead defaults to EOS/context and Qwen thinking temperature1/top-k20/top-p0.95.
+Actual published Gufo-run sampling/cap are unknown. This establishes a real
+serving-default difference and the nine16K boundaries, not an MTP/kernel cause.
+R920 separately replays two captured inputs in AR and MTP, with all generation
+settings retained; no benchmark patch, new native score or default promotion.
+Seven items remain open and the goal is incomplete.
+
+### R920: first reasoning truncation reproduced identically in AR and MTP
+
+Four matched requests complete with63verified hashes and external retirement
+pass. Both modes receive the same875-token warmup and2100-token target, with
+identical physical prompt IDs and zero prefix reuse. Each target emits16384
+reasoning-only tokens and LENGTH; every accepted ID equals the other mode and
+the original R917 capture. The canonical detector finds no qualifying exact
+period in this target: long reasoning/cap truncation must not be conflated
+with the other repeated-output responses. This episode requires neither MTP
+nor a prefix-cache hit. Other EOS/JSON causes and the overall goal remain open.
+[Validation](development/validation/mini-ar-mtp-matched-r920-2026-11-12.json).
+R921 separately varies only the cap or only the source-pinned sampling preset;
+it does not alter native Mini/Harbor, numerical kernels or production defaults.
 
 ## Stable checklist (one closed, seven open)
 

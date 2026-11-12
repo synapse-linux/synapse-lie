@@ -1,3 +1,39 @@
+## 2026-11-12 — R920: bit-identical AR/MTP reproduction narrows the first failure
+
+The exact captured875/2100-token warmup/target replay completes in AR and MTP.
+Each target stops at16384reasoning-only tokens without final content. Every
+accepted target ID matches both the other mode and R917, with zero prefix hits.
+The canonical exact-period detector reports no qualifying loop in this target;
+this truncation differs from R917's8repeat responses/9episodes. No broad MTP or
+kernel correctness verdict is inferred. Four requests/review pass,63hashes and
+external strong/release pass;original score unchanged. [Result](development/validation/mini-ar-mtp-matched-r920-2026-11-12.json).
+
+A frozen R921 diagnostic(plan c1405dba0691dd9753e739695c634fec3e18646f59ffa1a7217b23a844521627)
+keeps the same messages,physical inputs and kernels. One MTP arm changes only
+output cap to context262144;two retain16K and vary only the independently pinned
+Gufo thinking-Qwen sampling preset,with predeclared seeds42/43. No new original
+score or default promotion;the goal and seven issue IDs stay open.
+
+## 2026-11-12 — R919: capture reproduces Mini anomalies with exact inputs
+
+R917 original break-filter completes PASS68:45/4125.030831s, no exception;
+444collected hashes and external release verify.33complete private physical
+captures cover4admission and29scored calls. Original parser has5empty-final
+and1nonempty invalid-JSON rejections;9reasoning LENGTH recoveries explain
+29core completions versus20primary agent steps. Canonical C17 loop replay
+matches8responses/9episodes. Saved original scores remain separate.
+
+The first failure is2100physical tokens with no prefix-cache hit. Captured
+HTTP requests omit sampling/output limits; LIE uses greedy/16K, while independently
+pinned Gufo source defaults to EOS/context and thinking-Qwen1.0/top-k20/top-p0.95.
+Published reference-run sampling/cap are absent, so no exact-run parity or
+causality is claimed. A separate R920 exact-input AR/MTP diagnostic is admitted
+01:16:56UTC,plan605391dc93c9cd1324de86945f30410d7919732f5aaacffd6200d4e68a68d1aa.
+Same saved binary/prompt bytes/physical IDs/default greedy/cap16K; no original
+benchmark execution or score changes. Independent review/strong closure/release
+remain automatic. Seven stable issues and the full objective remain open.
+[Audit](development/validation/mini-capture-audit-r919-2026-11-12.json).
+
 ## 2026-11-11 — R917: authorized GPU release and original-task request capture
 
 The owner explicitly authorizes stopping only `synapse-comfyui.service` on

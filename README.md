@@ -1,7 +1,7 @@
-[Original-task anomaly capture](docs/development/validation/qwen-mini-request-capture-r917-start-2026-11-11.json):
-One original break-filter diagnostic is running with the saved medium/MTP/ROCm10
-server and private request/physical-ID capture. No native result yet.
-ComfyUI was stopped with explicit owner approval; no benchmark patch or new default.
+[Completed original-task capture](docs/development/validation/mini-capture-audit-r919-2026-11-12.json):
+Break-filter PASS68:45, with5answerless STOPs,9reasoning LENGTHs and1invalid JSON;
+444hashes verify. A separate exact-input AR/MTP diagnostic is running. No
+benchmark patch, generation-policy fix or new quality/speed claim.
 
 [Mini HTTP lifecycle qualification](docs/development/validation/mini-http-lifecycle-r918-2026-11-11.json):
 TB-A06 is closed: three HTTP CPU tests pass normally and with ASan/UBSan/LSan.
