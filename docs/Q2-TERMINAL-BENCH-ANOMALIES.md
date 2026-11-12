@@ -352,8 +352,12 @@ priorities, not confirmed product-defect severities.
   finals. Its full-scope operational review remains failed. R945's first three
   completed tasks have no literal loop or empty final, but the first artifact
   check fails; existing DRY configuration is not promoted.
-  **Next:** complete the already active R945 original19-task quality/repetition
-  reconciliation. Preserve any new exact failing history. CPU-only R947 shows
+  R958 proves that R945 unnecessarily selected static YaRN2 at metadata-native
+  capacity262144; its7completed receipts remain preserved after owned retirement.
+  **Next:** complete the fresh native-RoPE R959 original19-task quality/repetition
+  reconciliation, keeping every other control unchanged. Preserve any new exact
+  failing history; the configuration discrepancy is not itself a quality fix.
+  CPU-only R947 shows
   less invasive existing thresholds on saved evidence, not a new admitted scope
   or a proven quality fix. Do not repeat the retired R931 capture or treat its
   absent task receipts as a pending full suite. Neither total reasoning nor a
@@ -406,8 +410,12 @@ priorities, not confirmed product-defect severities.
   to the benchmark; the35-token failing prefix is only prepared privately.
   Physical reconstruction places
   the known rejected/empty replies before HTTP, without blaming cache universally.
-  **Next:** reconcile natural STOP/LENGTH/cancellation in the complete active
-  R945 scope. If an empty final recurs, bind its actual history and state before
+  R957 additionally matches all37988physical input IDs with the original
+  tokenizer across these four cases; the input-byte match is not mistaken for
+  tokenizer equivalence without this independent check. R958's static-RoPE
+  discrepancy remains a candidate generation cause, not a proven explanation.
+  **Next:** reconcile natural STOP/LENGTH/cancellation in the fresh active
+  native-RoPE R959 scope. If an empty final recurs, bind its actual history and state before
   another causal comparison. Do not invent a recovered answer or repeat a
   historical output-cap increase already shown insufficient.
   **Close when:** failing captures have an explained lifecycle
