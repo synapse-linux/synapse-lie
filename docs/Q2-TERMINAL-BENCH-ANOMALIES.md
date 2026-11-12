@@ -382,6 +382,13 @@ priorities, not confirmed product-defect severities.
   after35/9074/359reasoning-only tokens, all without KV reuse, output-limit hit or
   forced reasoning close. This completes that partial-case reconstruction but
   does not explain the numerical/generation cause or close TB-A02.
+  [R956 original-template parity](development/validation/mini-original-template-parity-r956-2026-11-12.json)
+  compares the actual four completed empty-final requests against the admitted
+  GGUF's embedded Jinja template with the explicitly selected medium/thinking-on
+  defaults. All2525/7765/13058/14640-token physical prompts match exact reference
+  bytes. This rules out a template-byte divergence in those inputs, not every
+  frontend/history or numerical-state cause. No prompts are repaired or fed back
+  to the benchmark; the35-token failing prefix is only prepared privately.
   Physical reconstruction places
   the known rejected/empty replies before HTTP, without blaming cache universally.
   **Next:** reconcile natural STOP/LENGTH/cancellation in the complete active

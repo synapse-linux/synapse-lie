@@ -55,6 +55,11 @@ The [numerical diagnostic now accepts the same DRY controls](docs/development/va
 through the shared C17 parser;28normal/sanitized synthetic contracts pass.
 The exact accepted-token empty-final frontier is prepared privately, but the
 current diagnostic is not linked with the real provider or admitted on the GPU.
+[Original-template input parity](docs/development/validation/mini-original-template-parity-r956-2026-11-12.json)
+now finds exact bytes for all four completed empty-final prompts:2525/7765/13058/
+14640tokens. The original embedded Jinja template uses the scope's explicit
+medium/thinking-on settings. This excludes a template-byte mismatch in these
+cases; selected EOS and its numerical/generation cause remain unresolved.
 [R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 

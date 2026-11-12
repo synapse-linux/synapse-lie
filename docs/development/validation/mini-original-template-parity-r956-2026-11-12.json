@@ -1,0 +1,143 @@
+{
+  "schema": "synapse-lie.original-template-empty-input-parity.v1",
+  "date": "2026-11-12",
+  "passed": true,
+  "completed_empty_final_cases": 4,
+  "every_physical_reference_bytes_match": true,
+  "cases": [
+    {
+      "original_task": "fix-git",
+      "prompt_tokens": 2525,
+      "original_messages": 7,
+      "physical_prompt_bytes": 8381,
+      "reference_prompt_bytes": 8381,
+      "physical_prompt_sha256": "17d9882aaf6fc35775b6ffd4bb61a797e12b527a4f0f895140204f479f612a4d",
+      "reference_prompt_sha256": "17d9882aaf6fc35775b6ffd4bb61a797e12b527a4f0f895140204f479f612a4d",
+      "exact_match": true
+    },
+    {
+      "physical_capture_ordinal": 6,
+      "prompt_tokens": 7765,
+      "original_messages": 13,
+      "physical_prompt_bytes": 22930,
+      "reference_prompt_bytes": 22930,
+      "physical_prompt_sha256": "55c418cecebc4e3c32c5b8b34e09eca47b1ee92c3d917c173601c9aa52db47dc",
+      "reference_prompt_sha256": "55c418cecebc4e3c32c5b8b34e09eca47b1ee92c3d917c173601c9aa52db47dc",
+      "request_sha256": "0a9255f501da96b9856f363d5e5eef99bbf8357062cee49f1ddeac2db5e27165",
+      "prompt_ids_sha256": "4b1403561cda8c5a1af6af0fca6ecdd614786ee767d11fb4fd251fb9ee5fcb9a",
+      "witness_sha256": "cadde1ce90f7889834541a0486887a37e812dc4d83dffee31c9a5c65333a8ed6",
+      "original_task": "cobol-modernization",
+      "exact_match": true,
+      "private_diagnostic_input_sha256": "41ff4d0b90cc96bacfe02f41a6c61f06c16262b4498ab867850adc6b965fb717",
+      "diagnostic_teacher_forced_prefix_tokens": 35,
+      "diagnostic_is_not_original_RNG_or_cache_restore": true,
+      "diagnostic_GPU_run": false
+    },
+    {
+      "physical_capture_ordinal": 12,
+      "prompt_tokens": 13058,
+      "original_messages": 25,
+      "physical_prompt_bytes": 37231,
+      "reference_prompt_bytes": 37231,
+      "physical_prompt_sha256": "5423da102e465765157887c2882ee0b14321f01a892db4d1270913b57fef2143",
+      "reference_prompt_sha256": "5423da102e465765157887c2882ee0b14321f01a892db4d1270913b57fef2143",
+      "request_sha256": "514fcec5f56124293551ef93935b89c8fec541580e2d3bcd4b9a01f818b7c657",
+      "prompt_ids_sha256": "9fc21720743e657b9b4ea2f32ea23891de72beefed87c5786c07b301c93b03a3",
+      "witness_sha256": "3aba4a10cab8c0085a1d423b7d2d7e14ccefc1774a212aacfedf0859746b9865",
+      "original_task": "cobol-modernization",
+      "exact_match": true
+    },
+    {
+      "physical_capture_ordinal": 15,
+      "prompt_tokens": 14640,
+      "original_messages": 31,
+      "physical_prompt_bytes": 41448,
+      "reference_prompt_bytes": 41448,
+      "physical_prompt_sha256": "c5ded7773986932d7d53354897d2c4ff5479828d5c643c906303de5c7c1abcb1",
+      "reference_prompt_sha256": "c5ded7773986932d7d53354897d2c4ff5479828d5c643c906303de5c7c1abcb1",
+      "request_sha256": "dbf331964af59dd1209bb7b667d84e3ecf0323db3ed054d9420928b6a87a4828",
+      "prompt_ids_sha256": "88bea64aadd25e979caaf8404935b499ef68d4e3f03f26f5dfc05367ec0ae6fc",
+      "witness_sha256": "81b0b5dcb5a3293c66b22dd82c2919453b2948e02628a557e9337caa1a6d6559",
+      "original_task": "cobol-modernization",
+      "exact_match": true
+    }
+  ],
+  "original_plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+  "reference_controls": {
+    "add_generation_prompt": true,
+    "enable_thinking": true,
+    "reasoning_effort": "medium"
+  },
+  "preserve_thinking_uses_original_template_default": true,
+  "different_effort_negative_control_changes_reference": true,
+  "source_template": "Original admitted GGUF tokenizer.chat_template; metadata-only extraction from the retained catalog.",
+  "template_bytes": 8952,
+  "template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "canonical_decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "reference_compiler_distribution": "transformers",
+  "reference_compiler_distribution_version": "5.16.1",
+  "reference_compiler_module_sha256": "3125114cf05646e7bc526ec30a6838da15bc9aa4591e42527e1012eaca3d276d",
+  "reference_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+  "reference_compiler_function_body_unmodified": true,
+  "jinja2_version": "3.1.6",
+  "extraction_proof_sha256": "aa2e8f6e50a90d39ea6fde2f5beaa241ea7db808424a28153e6ef328ff2cffd2",
+  "first_comparison_sha256": "93c001a7c1a8e5141228612b09c1ae88ec1c26cab358396173fece612f79faf2",
+  "cobol_comparison_sha256": "58c9bd47fa0b6a5ae0dd0102993c178ecb367408264009763e370aeeaaeec488",
+  "checks": {
+    "build-extract": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 87.875,
+      "thermal_sha256": "c86b88bfa2d2a935ebb43e63ad45a5bf440e028d18d74199b280014cb646e269"
+    },
+    "read-request": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 94.875,
+      "thermal_sha256": "a8ae20c03df540cac582f2377eda065d292590d88a925c83b09822929b987404"
+    },
+    "compare": {
+      "actual_exit_code": 1,
+      "CPU_peak_c": 87.125,
+      "thermal_sha256": "53a846634dd480195b0366bb62cc6d9bb212e3256aa26d9e7b4b91a93a77bf51"
+    },
+    "compare-v2": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 87.0,
+      "thermal_sha256": "509b3057d67890291c77a6cfde98783255ab09ecf864f9337197ba0f083516df"
+    },
+    "cobol-compare": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 89.125,
+      "thermal_sha256": "acad200aaa101fbc345bdb479c584703be3462dea6d4219f6a8668ebc9951ff5"
+    }
+  },
+  "first_reader_failure_preserved": true,
+  "first_reader_failure_class": "NameError",
+  "first_reader_failure_scope": "The standalone loader omitted the installed compiler decorator from its namespace; the corrected reader loads that original decorator and future imports.",
+  "observer_source_sha256": {
+    "extract-template.c": "ad839541a54e2a6266e375a2273b4fb20efa5ce3be3e4f2587eb752d598bd561",
+    "build-and-extract.py": "2da38afe049e4361dc518404d7653ce80f7230b5f326d66d657985033f7e748e",
+    "read-request.py": "bd3a22a8de7b9e4ea5cd135b2049f633434c42d5cc1b0257fd09fe9b7e4cec90",
+    "compare-template-first-attempt.py": "226d423778f9a0c4d59f29eed55738a47f45bc123acbf6eddc553e8f9fe3a598",
+    "compare-template.py": "3935441fd951a215fc0d74c89a751c8b36752daad407eeee60e12b0f2f1f64d9",
+    "compare-cobol.py": "fdba6aa9f108d763cb7ded927b31cf73311cac8dc8dc71da7477c9d32e46b078"
+  },
+  "GPU_used": false,
+  "model_forward": false,
+  "tensor_payload_read": false,
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "active_R945_changed": false,
+  "new_GPU_scope_admitted": false,
+  "future_grant": false,
+  "raw_prompt_reply_or_token_ID_exported": false,
+  "generation_or_numerical_cause_proven": false,
+  "quality_qualified": false,
+  "limits": [
+    "Four actual completed HTTP request bodies are bound to their retired witness and physical prompt before comparison.",
+    "The exact embedded template is rendered with the installed original Transformers compiler function and the scope's explicit medium/thinking-on defaults.",
+    "No whitespace normalization, alternate template, expected answer or repaired benchmark input is substituted.",
+    "This excludes an input-template byte mismatch in these cases, not every template/input or numerical state defect.",
+    "The privately prepared 35-token-prefix case has fresh explicit deterministic RNG and needs a real-provider binary plus fresh post-release admission."
+  ]
+}

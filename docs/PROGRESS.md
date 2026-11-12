@@ -1,3 +1,28 @@
+## 2026-11-12 — original embedded template matches all four completed empty-final inputs
+
+R956 binds the actual completed fix-git/Cobol HTTP requests to their retired
+witnesses and physical prompt IDs. The canonical C17 metadata decoder reconstructs
+their exact input bytes. Extracted only the original GGUF `tokenizer.chat_template`
+from the already-retained catalog, using byte-identical qualified C17 archives;
+no tensor payload or model forward. The installed Transformers Jinja compiler
+function is executed unchanged, with actual medium/thinking-on serving defaults
+and the original template's history default. Its xhigh negative control changes
+the reference, so the model-template default is not mistaken for this scope's
+explicit medium setting. No normalized/repaired prompt is substituted.
+
+All four physical/reference prompts match byte for byte:2525/7765/13058/14640
+tokens,8381/22930/37231/41448bytes. This excludes that particular input-template
+divergence from these four observed empty finals; it does not validate numerical
+state or explain target EOS. The shortest35-reasoning-token case is also retained
+as a private teacher-forced diagnostic input with fresh explicit seed, not an
+original RNG/cache restore, model run or future admission.
+
+The first standalone reference loader omits the installed compiler's decorator
+and exits1(NameError); source/log/exit remain retained. Loading the original
+decorator and future imports corrects the reader; all corrected checks exit0,
+peak94.875C. No serving source/binary, sampling/EOS policy, benchmark/task or
+active R945 change. [Input/template proof and limits](development/validation/mini-original-template-parity-r956-2026-11-12.json).
+
 ## 2026-11-12 — Cobol PASS retains three physical empty finals; diagnostic sampling controls aligned
 
 R945 completes Cobol in4090.171047s(68:10), original PASS/no native exception.
