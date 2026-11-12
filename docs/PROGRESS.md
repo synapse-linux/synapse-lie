@@ -1,3 +1,31 @@
+## 2026-11-12 — R935: short-burst dispatch clipping reproduced in the actual C17 core
+
+A new deterministic CPU fixture emits one confirmed seed token, holds its
+consumer loan and observes the next actual executor limit. Baseline and the
+inactive candidate request7tokens; the enabled two-burst candidate requests8.
+Cancellation while that next dispatch is reserved preserves the sole confirmed
+token. This exercises actual core/flow scheduling, not only initial-demand
+arithmetic. The baseline check, three candidate fixtures and all three under
+ASan/UBSan/default LSan pass; no model or GPU is used and production code/defaults
+remain unchanged. The first compile error and subsequent old-binary CTest are
+retained explicitly as nonqualification; rebuilt binaries pass independently.
+[Source/binary/test evidence](development/validation/mini-mtp-short-burst-r935-2026-11-12.json).
+
+Clipping is legal: the numerical provider must remain correct for every allowed
+width. Increasing a finite credit window cannot by itself prove or guarantee
+that property. Next causal diagnosis must bind the actual captured loop history,
+frontier and width-dependent logits/state; no model fix or promotion is claimed.
+
+R931's persistent four-token loop now motivates diagnostic retirement, pending
+its complete physical capture. A separate count-only watcher checks the exact
+frozen plan/boot and target capture, validates its repeated span, then may signal
+only the exact owned keeper PID/start via pidfd. Existing owned cleanup/review/
+collection/strong closure/release remain responsible. The initial observation
+returns WAITING_COMPLETE_LOOP_CAPTURE with no signal. No original task, parser,
+verifier, settings or expected output is edited. When retired, this scope must
+remain incomplete, not a passed19-task qualification; a fresh complete suite is
+still required after the demonstrated generation defect is addressed.
+
 ## 2026-11-12 — R931 loop recurrence retained; R933/R934 narrow the next investigations
 
 The earlier clean R931 observation is partial: a later reasoning request enters

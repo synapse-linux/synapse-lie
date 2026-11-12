@@ -231,6 +231,11 @@ priorities, not confirmed product-defect severities.
   completion beyond that old bound; its full original suite remains active.
   **Later R931 evidence:** an active four-token period grows to64340tokens
   (16085repetitions); corrected sampling/output bounds are therefore insufficient.
+  **R935 scheduling proof:** the CPU core clips the next dispatch7vs8after a
+  short first burst. This is allowed by the flow contract; the GPU provider
+  still owes correctness for clipped widths. Two-burst credit is a diagnostic
+  candidate, not an established model repair. R931 retirement now waits for
+  the complete loop capture; the complete original19-task gate stays pending.
   **Next:** reconcile the complete R931 request/turn/phase evidence and isolate
   any residual repeated generation using the actual failing history. Neither
   total reasoning nor a task PASS alone proves a semantic-loop repair.

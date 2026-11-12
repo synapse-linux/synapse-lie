@@ -50,6 +50,15 @@ struct lie_sequence {
 };
 static pthread_mutex_t gate=PTHREAD_MUTEX_INITIALIZER;
 static pthread_cond_t condition=PTHREAD_COND_INITIALIZER;
+static atomic_bool mtp_short_first_burst;
+static atomic_uint mtp_second_burst_limit;
+void fake_mtp_short_first_burst(bool enabled) {
+    atomic_store(&mtp_short_first_burst,enabled);
+    atomic_store(&mtp_second_burst_limit,0);
+}
+unsigned fake_mtp_second_burst_limit(void) {
+    return atomic_load(&mtp_second_burst_limit);
+}
 static lie_generation_options last_generation;
 lie_generation_options fake_generation_snapshot(void) {
   pthread_mutex_lock(&gate);lie_generation_options o=last_generation;pthread_mutex_unlock(&gate);return o;
@@ -133,6 +142,7 @@ void fake_barrier_arm(void) { fake_barrier_arm_phase(FAKE_DECODE); }
 void fake_barrier_wait(void) { pthread_mutex_lock(&gate); while (!entered) pthread_cond_wait(&condition,&gate); pthread_mutex_unlock(&gate); }
 void fake_barrier_release(void) { pthread_mutex_lock(&gate); held=false; pthread_cond_broadcast(&condition); pthread_mutex_unlock(&gate); }
 void fake_calls_reset(void) {
+    fake_mtp_short_first_burst(false);
     fake_tokenizer_fault(false);
     fake_retained_sequence_close(0,false);fake_retained_model_close(0,false);
     fake_partial_sequence_create(false);fake_configure_fault(false);
@@ -835,7 +845,15 @@ lie_status lie_sequences_decode_mtp(lie_sequence *const *rows,const uint32_t *li
     for(size_t i=0;i<n;++i){
         out[i]=(lie_mtp_outcome){.status=LIE_OK};
         if(!limits[i]||limits[i]>LIE_MTP_MAX_OUTPUT)return LIE_INVALID;
-        for(uint32_t k=0;k<limits[i];++k){lie_decode_result d={0};lie_status rc=lie_sequence_decode(rows[i],&d,e);
+        uint32_t emission_limit=limits[i];
+        if(atomic_load(&mtp_short_first_burst)) {
+            if(rows[i]->step==0)emission_limit=1;
+            else if(rows[i]->step==1) {
+                atomic_store(&mtp_second_burst_limit,limits[i]);
+                barrier(FAKE_MTP_SECOND_BURST);
+            }
+        }
+        for(uint32_t k=0;k<emission_limit;++k){lie_decode_result d={0};lie_status rc=lie_sequence_decode(rows[i],&d,e);
             if(rc!=LIE_OK){out[i]=(lie_mtp_outcome){.status=rc};if(rc!=LIE_CANCELLED)return rc;break;}
             out[i].stop=d.stop;out[i].position=d.position;
             if(d.emitted){out[i].tokens[out[i].emitted++]=d.token;if(d.emitted>1)out[i].emitted=limits[i]+1;}

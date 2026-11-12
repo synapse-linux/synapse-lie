@@ -4,12 +4,16 @@
 #include <stdbool.h>
 #include "lie/executor.h"
 /* Test process only: deterministic dispatch barriers, never a model. */
-typedef enum { FAKE_PREFILL, FAKE_DECODE, FAKE_CAPTURE, FAKE_RESTORE, FAKE_CLOSE, FAKE_STEERING_OPEN, FAKE_STEERING_CHANGE, FAKE_MODEL_CLOSE } fake_phase;
+typedef enum { FAKE_PREFILL, FAKE_DECODE, FAKE_CAPTURE, FAKE_RESTORE, FAKE_CLOSE, FAKE_STEERING_OPEN, FAKE_STEERING_CHANGE, FAKE_MODEL_CLOSE, FAKE_MTP_SECOND_BURST } fake_phase;
 typedef struct { unsigned prefill, decode, text, create, close, batch, capture, restore, model_close; } fake_calls;
 void fake_barrier_arm(void); /* Existing decode barrier. */
 void fake_barrier_arm_phase(fake_phase);
 void fake_barrier_wait(void);
 void fake_barrier_release(void);
+/* Synthetic one-token first burst; inspect the next actual executor limit.
+ * Configure only with no fixture owner running. No numerical MTP is modeled. */
+void fake_mtp_short_first_burst(bool);
+unsigned fake_mtp_second_burst_limit(void);
 /* Reset only with no fixture worker running. */
 void fake_calls_reset(void);
 /* Set with no fixture owner running; disable artificial decode latency for
