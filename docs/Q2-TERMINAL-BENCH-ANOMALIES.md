@@ -38,7 +38,7 @@ binds the new findings and focused CPU checks.
 | TB-A01 | R917 reproduces9exact-repeat episodes in8responses and178165reasoning tokens on original break-filter; PASS68:45 does not clear the issue. | Reproduce and isolate matched-prefix numerical/scheduling/termination cause; qualify any fix on original tasks. |
 | TB-A02 | R917 has5natural answerless STOPs and9reasoning LENGTHs at the configured16K cap, with complete physical captures; no backend failures. | Join each original completion to parser/accepted output and qualify a fix without fabricated answers or benchmark edits. |
 | TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
-| TB-A04 | MTEB now passes both checks; configure-git-webserver fails its original `test_hello_html_exists` assertion, with reward0 and no native exception. | Investigate generated actions/artifact and any demonstrated LIE cause; preserve failed reward. |
+| TB-A04 | MTEB passes both checks. R930 binds the configure-git-webserver failure to a denied repository reflog write during the verifier's SSH push; reward0/no exception retained. | Qualify original task configuration under the corrected serving policy; owner/mode and a numerical cause remain unproven. |
 | TB-A05 | MTEB verifier phase470.965241s, pytest two checks0.03s; original logs contain dependency installation/download work. | Attribute remaining bootstrap/network waits; do not label this GPU slowdown or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | Original R917 parser confirms5empty finals plus1invalid JSON; accepted normalized prose is not reparsed. Companion source pin is now verified. | Offline original-parser reconciliation of R913 saved responses and any necessary LIE framing fix. |
@@ -265,6 +265,14 @@ priorities, not confirmed product-defect severities.
   a universal fix or a causal precision/thinking benefit. **Next:** classify
   incorrect artifacts using the original assertions and retained trajectories;
   separate content/reasoning from numerical and executor failures.
+  **R930 evidence:** the R913 configure-git-webserver verifier fails its SSH Git
+  push because the repository cannot append to its reflog (permission denied).
+  The enclosing `test_hello_html_exists` name is not proof that the file is
+  absent. All790source artifacts verify;11requests/11steps have zero observed
+  parser/backend/output-validation faults. Owner/user/mode values are unknown.
+  [Diagnosis](development/validation/mini-native-permission-diagnosis-r930-2026-11-12.json).
+  The native failed reward stays failed; no manual repository repair or new
+  task run is performed by this analysis. Corrected-policy qualification remains.
   **Close when:** a demonstrated LIE defect, if any, has focused coverage and
   independent original-task qualification; otherwise retain an explicit model
   quality limitation with evidence. Never edit the task or feed its expected
@@ -426,6 +434,25 @@ hashes retained. This is a bounded positive diagnostic, not proof of a general
 loop fix, causal numerical explanation, throughput benefit or full-task quality.
 TB-A01/A02 remain open pending independently bound evidence and fresh original
 Mini qualification; no default change or old-PASS reuse is justified by it.
+
+### R927: original task passes with corrected sampling; cap recovery still loses reasoning
+
+Original break-filter PASS41:32, zero native exceptions;416hashes, operational
+and independent review plus external retirement pass. The same CPU reader
+compares R917->R927: parser rejects6->1, natural empty STOPs5->1, reasoning
+LENGTHs9->3, exact-repeat episodes9->0. The wall reduction39.591% is descriptive
+(one attempt/configuration), not an isolated kernel speedup.
+
+Each of the three16Kreasoning-only LENGTHs is followed by the unchanged client's
+empty-assistant recovery; physical prompt increases79tokens and excludes the
+prior16384thought tokens. The one natural empty final follows these recoveries.
+This is direct recovery-boundary evidence, not proof it causes the later EOS.
+TB-A01/A02/A07/A08 therefore stay open. The next complete original19task suite
+will use existing context-bounded output instead of16K, keeping corrected
+sampling and original harness/tasks. No artificial answer, EOS masking, parser
+patch, or old-score reuse. The contemplated stop sent no signal; normal PASS
+and actual closure receipts take precedence over the earlier stop proposal.
+[Count-only collected validation](development/validation/mini-sampling-qualified-r927-result-2026-11-12.json).
 
 ## Evidence and closure discipline
 

@@ -1,0 +1,43 @@
+{
+  "schema": "lie.original-native-permission-diagnosis.v1",
+  "analysis_only": true,
+  "original_task": "configure-git-webserver",
+  "original_task_passed": false,
+  "original_native_exception": null,
+  "native_total_seconds": 383.453137,
+  "native_phase_seconds": {
+    "agent_execution": 307.271211,
+    "verifier": 18.258474,
+    "environment_setup": 7.529294,
+    "agent_setup": 28.280546
+  },
+  "original_failed_assertion": "test_outputs.py::test_hello_html_exists",
+  "actual_failed_operation": "SSH_GIT_PUSH",
+  "recorded_failure_class": "REPOSITORY_REFLOG_WRITE_PERMISSION",
+  "missing_expected_file_not_established_by_test_name": true,
+  "repository_user_owner_or_mode_not_recorded": true,
+  "original_test_or_environment_modified": false,
+  "new_task_or_GPU_work": false,
+  "original_model_requests": 11,
+  "native_primary_steps": 11,
+  "native_parser_rejections": 0,
+  "backend_counter_deltas": {
+    "completed": 11,
+    "cancelled": 0,
+    "failed": 0,
+    "output_validation_errors": 0
+  },
+  "source_plan_sha256": "3c3150f81870663f82da6390c0e361c07985447d22c943cb48da0e90925da511",
+  "original_strong_sha256": "bda893eeb6207612d716b414f3cf7469358457a1d7e23670f77f895d227d4164",
+  "original_release_sha256": "ffaca5686f74fb93f58baffe0b8c5f13cf348537d234131279d5e6cd026066da",
+  "source_artifacts_verified": 790,
+  "CTRF_sha256": "d94f9a64efd2bcc20bab2089e5056ec04ce32a866ec0df9dd717ee2f402e8dd0",
+  "native_trajectory_sha256": "584e57999c52122f3e2bfb8c3b5abaf0574c498ed3782bc22731bb22ed189ca1",
+  "source_sha256": "f48eb6d02cc9ed2e56130aff56725a8fc44fa939eb6157d4e7d9ff88cad6d884",
+  "raw_interactions_commands_or_logical_IDs_exported": false,
+  "implication": "The recorded native failure is a rejected repository write during the configured task. Zero observed backend/parser faults do not prove numerical/model correctness. Qualify the task under the corrected serving policy with its original verifier; do not change its repository permissions manually to obtain a pass.",
+  "date": "2026-11-12",
+  "private_diagnosis_sha256": "897374c4d539391dd6ec22cef72971455f2d43e85227ac476d5c3545bef684a3",
+  "initial_reader_field_error_preserved": true,
+  "original_task_requalification_pending": true
+}

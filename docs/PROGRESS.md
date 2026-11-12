@@ -1,3 +1,49 @@
+## 2026-11-12 — R927 original sampling qualification passes; output-cap recovery remains open
+
+Original break-filter passes in2491.878716s (41:32), versus4125.030831s
+(68:45) in the retained R917 capture. One attempt each: descriptive wall-time
+reduction39.591%, not an isolated kernel/performance claim. All416artifact hashes,
+independent review and external retirement pass. Strongc426e1de/release4eb04c89.
+The contemplated owned stop sent no signal because the original task had
+already reached its terminal result; normal PASS/exit0 remains authoritative.
+
+The same bound CPU reader reports scored calls29->22, native steps20->19,
+parser rejects6->1, natural empty STOPs5->1, reasoning LENGTHs9->3 and exact
+repeat episodes9->0. Three16Kreasoning truncations each trigger unchanged
+original recovery with an empty assistant plus user message: physical prompt
+adds79tokens, not the lost16384reasoning tokens. The remaining natural empty
+final follows those recoveries; chronology does not establish causality.
+
+Next full19qualification retains the corrected server/sampling, medium/MTP,
+original-F32 numerical archives, context262144/chunk2048 and automatic/live KV;
+the existing output-cap option will allow the actual remaining context instead
+of imposing16K. This is LIE serving configuration, not a Mini/Harbor/parser/
+verifier/history patch. No generic library default or benchmark result is
+rewritten. Seven stable issues remain open; no full-suite repair claim.
+[Collected result](development/validation/mini-sampling-qualified-r927-result-2026-11-12.json).
+
+## 2026-11-12 — R930: original Git task failure is a denied reflog write
+
+All790R913artifacts reverify. The sole failed configure-git-webserver assertion
+wraps a verifier script whose recorded failing operation is an SSH Git push:
+the remote repository cannot append to its reflog, permission denied. The
+`test_hello_html_exists` name alone does not establish a missing HTML file.
+Actual owner/user/mode values are not recorded and are not invented. Eleven
+original requests/eleven primary steps have zero recorded parser/backend/output
+validation failures. This narrows the task-configuration outcome without proving
+model/numerical correctness. Reward0/no exception stays unchanged; original
+task qualification under the corrected policy remains pending. No repository
+permission, verifier, task or model changes are made by the audit.
+[Source-bound diagnosis](development/validation/mini-native-permission-diagnosis-r930-2026-11-12.json).
+
+The private R929 retired-capture reader independently reproduces R917's29scored
+calls/20primary steps/6parser rejects/5empty STOPs/9reasoning LENGTHs and8repeat
+responses/9episodes. It reuses the canonical action/feedback projection and
+separates remote qualified0600capture modes from tar-extracted local modes under
+a private0700ancestor. Initial mode/exception-field reader failures are retained;
+no existing benchmark outcome is rescored. R927 subsequently completed normally and was independently retired; its final
+counts and original PASS are recorded in the newer entry above.
+
 ## 2026-11-12 — R925/R927: coherent original-provider server enters native qualification
 
 The Release server relink uses all37canonical production C17 HTTP units and
