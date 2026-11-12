@@ -1,3 +1,38 @@
+## 2026-11-12 — shared boundary audit; R945 three completed tasks
+
+Added `tools/qualification/mini_physical_boundary.py` to centralize the physical/
+native audit. It checks reasoning bytes, original rejected replies, accepted
+analysis/plan normalization, ordered commands/durations, original60s duration
+cap and completion markers. It never reparses accepted native prose as raw JSON,
+executes commands or changes the original parser. Caller obligations explicitly
+retain the canonical decoder/source bindings and exact physical/native turn join;
+recovery/concurrency joins are not guessed. Production runtime is unchanged.
+
+Thirteen focused Python test methods pass, covering command/duration/order/text/
+completion mutations, malformed input, empty finals, original normalization and
+private-text exclusion. The initial discovery invocation exits5 with zero tests
+because these retained test filenames contain hyphens; it is preserved. Explicit
+file invocation passes0, peak88C. Fresh canonical C17 decoding then reconciles
+137turns in five completed task cases across R943/R945:52original rejections,
+122accepted commands and10completion markers all match. CPU-only actual0,
+peak92.375C; no tensor payload/model forward. These cases are not combined into
+a quality score and do not prove numerical or artifact correctness.
+
+R945 is now3/19complete: break-filter FAIL628.337516s, OCaml PASS1670.966259s
+(27:51), PyPI PASS277.093178s (4:37), zero native exceptions. The three tasks have
+one original-parser rejection total, zero empty finals/LENGTHs/literal loops and
+longest identical native full roundtrip1. The first artifact failure stays failed;
+there is no general quality/default promotion. Variable-work phase rates remain
+descriptive. Original suite, order, attempts, harness and server stay unchanged.
+
+Passive original OCaml evidence records334unique Docker events/110operations.
+Recording-tool install succeeds in9.588241s. Its605.841622s verifier phase includes
+an actual601.703789s original operation/exit0. In-phase counter snapshots prove
+587.187329s without new LIE prefill/decode dispatch;18.654293s of boundary gaps
+remain outside that proof. The earlier120s install timeout's cause remains
+unresolved. No observer execs, permission repairs or benchmark changes.
+[Source-bound CPU/native/phase evidence](development/validation/mini-physical-boundary-r948-2026-11-12.json).
+
 ## 2026-11-12 — less invasive DRY thresholds screened on saved evidence only
 
 CPU R947 evaluates existing allowed-length values2/8/16/32, with unchanged

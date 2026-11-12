@@ -1,0 +1,329 @@
+{
+  "schema": "synapse-lie.mini-physical-boundary-and-phases.v1",
+  "date": "2026-11-12",
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "candidate_promoted": false,
+  "diagnostic_helper": {
+    "source": "tools/qualification/mini_physical_boundary.py",
+    "source_sha256": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "tests": "tools/qualification/test-mini-physical-boundary.py",
+    "tests_sha256": "76e68d0f45f5ece30b0a3cd05bc6615f3698403bc67b7142386c4543427ff9e4",
+    "synthetic_test_methods_passed": 13,
+    "synthetic_CPU_actual_exit_code": 0,
+    "synthetic_CPU_peak_c": 88.0,
+    "initial_discovery_exit_code": 5,
+    "initial_discovery_tests_executed": 0,
+    "initial_discovery_preserved": true,
+    "source_and_decoder_join_are_caller_obligations": true
+  },
+  "physical_native_boundary": {
+    "completed_task_cases": [
+      {
+        "run": "r943",
+        "task_index": 0,
+        "task": "break-filter-js-from-html",
+        "original_turns": 24,
+        "original_rejections": 9,
+        "accepted_commands": 19,
+        "completion_markers": 2,
+        "original_duration_caps": 0,
+        "every_turn_boundary_matches": true,
+        "plan_sha256": "a2aa6dddb3419984ef7819ed8a9999a68a98a8ffcb2922bd8adfc6f93a0b6582",
+        "trajectory_sha256": "f6092dfab3d1b16c4ae2ba63c024749bbb0cd2cbe938e5c9f48d375ea604b381"
+      },
+      {
+        "run": "r943",
+        "task_index": 1,
+        "task": "fix-ocaml-gc",
+        "original_turns": 73,
+        "original_rejections": 42,
+        "accepted_commands": 35,
+        "completion_markers": 2,
+        "original_duration_caps": 0,
+        "every_turn_boundary_matches": true,
+        "plan_sha256": "a2aa6dddb3419984ef7819ed8a9999a68a98a8ffcb2922bd8adfc6f93a0b6582",
+        "trajectory_sha256": "d74efe9b81b41ef894ed1ed2e7cc1a75b4564e43d9fb51a83c28157bb93fe208"
+      },
+      {
+        "run": "r945",
+        "task_index": 0,
+        "task": "break-filter-js-from-html",
+        "original_turns": 8,
+        "original_rejections": 0,
+        "accepted_commands": 13,
+        "completion_markers": 2,
+        "original_duration_caps": 0,
+        "every_turn_boundary_matches": true,
+        "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+        "trajectory_sha256": "95b6d98c6db3add07d93e0d387d6297ce13a2f39e089278729e3f13e82a00f79"
+      },
+      {
+        "run": "r945",
+        "task_index": 1,
+        "task": "fix-ocaml-gc",
+        "original_turns": 24,
+        "original_rejections": 1,
+        "accepted_commands": 41,
+        "completion_markers": 2,
+        "original_duration_caps": 0,
+        "every_turn_boundary_matches": true,
+        "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+        "trajectory_sha256": "e528ff1afd572b21828849c6f9b87c910fed01eaaf5b946324ee1a5be8279a14"
+      },
+      {
+        "run": "r945",
+        "task_index": 2,
+        "task": "pypi-server",
+        "original_turns": 8,
+        "original_rejections": 0,
+        "accepted_commands": 14,
+        "completion_markers": 2,
+        "original_duration_caps": 0,
+        "every_turn_boundary_matches": true,
+        "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+        "trajectory_sha256": "b8536e6241792df3e22d3c4d71c6d56ef1177b3c62c81aa6b89ffd8c3a063814"
+      }
+    ],
+    "original_turns": 137,
+    "original_parser_rejections": 52,
+    "accepted_commands": 122,
+    "completion_markers": 10,
+    "every_checked_boundary_matches": true,
+    "normalized_native_prose_reparsed": false,
+    "commands_executed_by_audit": false,
+    "GPU_used": false,
+    "model_forward": false,
+    "tensor_payload_read": false,
+    "task_quality_assessed": false,
+    "replay_actual_exit_codes": [
+      0,
+      0
+    ],
+    "replay_peak_c": 92.375,
+    "proof_sha256": {
+      "evidence/mini-physical-boundary-20261112-r948/replay-20261112T191737070008Z/result.json": "0a4858f6ba4eb2f34219ecd85d4ed0899ee1d4105b186bc05f76c71d45edf3cb",
+      "evidence/mini-physical-boundary-20261112-r948/replay-20261112T192056485689Z/result.json": "1f9006dad2a92395d0b37d9b2442f4b052fad9ab2c8c6b9e014543fbcd7d7eb6"
+    }
+  },
+  "current_R945": {
+    "plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+    "observed_at": "2026-11-12T19:20:06.129270+00:00",
+    "completed": 3,
+    "planned": 19,
+    "passed": 2,
+    "failed": 1,
+    "native_exceptions": 0,
+    "tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": false,
+        "reward_one": false,
+        "exception_type": null,
+        "original_wall_seconds": 628.337516,
+        "native_phase_seconds": {
+          "environment_setup": 7.497479,
+          "agent_setup": 22.950005,
+          "agent_execution": 557.056788,
+          "verifier": 19.229339
+        },
+        "phase_rates": {
+          "prefill": 1274.106467163732,
+          "decode": 36.99718880551596
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 13168,
+          "mtp_accepted_tokens": 9369
+        },
+        "reasoning_tokens": 14632,
+        "scheduler_deltas": {
+          "completed": 8,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "literal_loop_episodes": 0,
+        "native": {
+          "agent_steps": 8,
+          "parser_rejections": 0,
+          "empty_rejected_finals": 0,
+          "empty_terminal_waits": 0,
+          "zero_usage_steps": 0,
+          "longest_action_run": 2,
+          "longest_observation_run": 1,
+          "longest_roundtrip_run": 1,
+          "trajectory_sha256": "95b6d98c6db3add07d93e0d387d6297ce13a2f39e089278729e3f13e82a00f79"
+        },
+        "receipt_sha256": "c1bd8a7155b17012c8fa722451473b6eac3cad33e58ba96613a0e80a6ced2b4a",
+        "before_sha256": "fb42432275d93a3d6a83e68b2e6f0d97ac38efbc5807dad311e3118447c7e601",
+        "after_sha256": "c6d55998bbaa7d043afa6fa7c4de3928a60a7fb2bf9794f0a8446a3b403bd2c3"
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": true,
+        "reward_one": true,
+        "exception_type": null,
+        "original_wall_seconds": 1670.966259,
+        "native_phase_seconds": {
+          "environment_setup": 7.539999,
+          "agent_setup": 27.637871,
+          "agent_execution": 1008.048142,
+          "verifier": 605.841622
+        },
+        "phase_rates": {
+          "prefill": 1305.888665261416,
+          "decode": 40.31190658424995
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 9976,
+          "mtp_accepted_tokens": 7686
+        },
+        "reasoning_tokens": 7409,
+        "scheduler_deltas": {
+          "completed": 24,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "literal_loop_episodes": 0,
+        "native": {
+          "agent_steps": 24,
+          "parser_rejections": 1,
+          "empty_rejected_finals": 0,
+          "empty_terminal_waits": 4,
+          "zero_usage_steps": 0,
+          "longest_action_run": 3,
+          "longest_observation_run": 2,
+          "longest_roundtrip_run": 1,
+          "trajectory_sha256": "e528ff1afd572b21828849c6f9b87c910fed01eaaf5b946324ee1a5be8279a14"
+        },
+        "receipt_sha256": "89fe6c69aae00a78fdd8a02a848428b3ee5541a85035527cfc1b98296e5a2ede",
+        "before_sha256": "c6d55998bbaa7d043afa6fa7c4de3928a60a7fb2bf9794f0a8446a3b403bd2c3",
+        "after_sha256": "6012747543de281b5874357729fefc1e6290ad6ea82f2b8ab8fcd1bb6163195c"
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "reward_one": true,
+        "exception_type": null,
+        "original_wall_seconds": 277.093178,
+        "native_phase_seconds": {
+          "environment_setup": 7.704396,
+          "agent_setup": 26.821609,
+          "agent_execution": 206.809371,
+          "verifier": 14.307657
+        },
+        "phase_rates": {
+          "prefill": 1240.999018190813,
+          "decode": 42.811036805939544
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 2377,
+          "mtp_accepted_tokens": 1910
+        },
+        "reasoning_tokens": 962,
+        "scheduler_deltas": {
+          "completed": 8,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "literal_loop_episodes": 0,
+        "native": {
+          "agent_steps": 8,
+          "parser_rejections": 0,
+          "empty_rejected_finals": 0,
+          "empty_terminal_waits": 0,
+          "zero_usage_steps": 0,
+          "longest_action_run": 2,
+          "longest_observation_run": 1,
+          "longest_roundtrip_run": 1,
+          "trajectory_sha256": "b8536e6241792df3e22d3c4d71c6d56ef1177b3c62c81aa6b89ffd8c3a063814"
+        },
+        "receipt_sha256": "b679d0a0d2899283b16f52f57ba6b9d667a755eec81636c0cba8633dfb225a84",
+        "before_sha256": "6012747543de281b5874357729fefc1e6290ad6ea82f2b8ab8fcd1bb6163195c",
+        "after_sha256": "70bab79abaf1df425d7bccef6b5c71f3e8e997b48942b31ae9b61f52593d6040"
+      }
+    ],
+    "final_collection_verified": false
+  },
+  "original_OCaml_phase_attribution": {
+    "native_receipt_sha256": "89fe6c69aae00a78fdd8a02a848428b3ee5541a85035527cfc1b98296e5a2ede",
+    "native_phase_seconds": {
+      "environment_setup": 7.539998976,
+      "agent_setup": 27.637871104,
+      "agent_execution": 1008.04814208,
+      "verifier": 605.84162176
+    },
+    "unique_passive_Docker_events": 334,
+    "observed_exec_operations": 110,
+    "verifier_operations": [
+      {
+        "phase_at_exec_start": "verifier",
+        "category": "original_verifier_operation",
+        "start_ns": 1794510111740368658,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017951078,
+        "command_sha256": "b62d651c91e8e7052b12ddd13ac08e05cdb572f3295443edcac02797869bf09d"
+      },
+      {
+        "phase_at_exec_start": "verifier",
+        "category": "original_verifier_operation",
+        "start_ns": 1794510113138760992,
+        "actual_exit_code": 0,
+        "duration_seconds": 601.703789296,
+        "command_sha256": "08922af5d8755b368ffecc33dded60086e88e1a316a65d982ee6fe97f992b042"
+      }
+    ],
+    "verifier_interval_observed_without_LIE_forward_seconds": 587.187329024,
+    "verifier_boundary_gaps_not_resolved_seconds": 18.654292736000002,
+    "interior_core_snapshots": 20,
+    "core_dispatch_delta_on_observed_interval": {
+      "prefill_started": 0,
+      "prefill_returned": 0,
+      "decode_started": 0,
+      "decode_returned": 0
+    },
+    "new_GPU_work": false,
+    "original_benchmark_modified": false,
+    "container_exec_by_observer": false,
+    "raw_commands_or_IDs_exported": false,
+    "limits": [
+      "Operations may overlap; their durations cannot be added to infer CPU/GPU time.",
+      "Only the bounded interior verifier interval has counter-based no-forward evidence; both boundary gaps remain explicit.",
+      "The successful current recording-tool install does not establish the earlier120s timeout cause.",
+      "Full campaign collection remains pending. No task/harness/perms were modified."
+    ]
+  },
+  "evidence_sha256": {
+    "native_completed": "ac6796b23a719f4407dea24ad95a1f0088a00a7b1b08a2e0750ee848820e55ee",
+    "phase": "0ece75c2de5c1ab58bcef0ee9776762ba270dd61020b2d749ada6056a1b76cf4",
+    "CPU_tests": "beb548aed9afc4eb81b87ec512f5b1c1926beed941d75c121bec2ffbcb1462d2"
+  },
+  "open_anomalies": [
+    "TB-A01",
+    "TB-A02",
+    "TB-A03",
+    "TB-A04",
+    "TB-A05",
+    "TB-A07",
+    "TB-A08"
+  ],
+  "future_grant": false,
+  "limits": [
+    "Five completed task cases across R943/R945 are boundary evidence, never a combined quality score.",
+    "The one R945 reward-zero artifact failure remains failed; exact command projection is not task correctness.",
+    "No recovery/concurrency join is guessed; unmatched physical/native counts are refused.",
+    "No universal HTTP/cache/numerical or semantic-loop exclusion is established by these completed turns.",
+    "The live R945 suite remains unchanged and incomplete."
+  ]
+}

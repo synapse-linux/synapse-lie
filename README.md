@@ -27,7 +27,14 @@ assertion in10:28, despite zero parser rejections/empty finals/literal loops.
 All13accepted commands and two completion markers match the physical answers
 through the original parser and native agent rules. No command-transport
 mutation is found in this task; artifact/model quality remains unresolved.
-Neither configuration is promoted; seven anomaly items remain open.
+R945 now has three completed tasks: first FAIL, OCaml and PyPI PASS.
+The [shared physical/native audit](docs/development/validation/mini-physical-boundary-r948-2026-11-12.json)
+checks 137 completed turns across the separately retained runs, including all52
+original rejections,122commands and10completion markers. No checked projection
+mismatch is found; these runs are not combined into a quality score. OCaml's
+original verifier takes10:06, including587.19s with no new LIE forward dispatch
+and18.65s of unresolved boundary gaps. Neither configuration is promoted;
+seven anomaly items remain open.
 [R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 

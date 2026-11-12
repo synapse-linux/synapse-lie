@@ -24,6 +24,23 @@ by these observations. Original Mini/Harbor, prompts, verifiers and attempt
 counts stay unchanged. Runtime/harness fixes are not applied during this scope.
 Raw model output, commands and logical request identifiers remain private.
 
+## 2026-11-12 — R945 three tasks; physical/native boundary and original waits
+
+R945 now has three original receipts: first FAIL, OCaml/PyPI PASS, zero exceptions.
+The three tasks have one parser rejection, no empty finals/LENGTHs/literal loops,
+and longest identical full native roundtrip1. All prior failures stay retained.
+The shared audit checks137completed turns across five separately retained R943/
+R945 task cases: all52original rejected responses and122commands/10completion
+markers match fresh canonical C17 decoding and original native projection rules.
+Thirteen Python test methods pass, including mutation/privacy controls. No
+production runtime or benchmark change, task-quality or universal transport claim.
+
+The original OCaml verifier consumes605.84s, including one601.70s native exec/0.
+Counter snapshots inside its phase prove587.19s without new LIE forward work;
+18.65s of boundary gaps remain unqualified. The recording-tool install succeeds
+in9.59s; the historical120s timeout is not retroactively fixed. All seven issue
+IDs remain open. [Evidence](development/validation/mini-physical-boundary-r948-2026-11-12.json).
+
 ## 2026-11-12 — R943 retired; R945 first failure with exact accepted-command transport
 
 R943 is retired incomplete:3completed PASS results,56parser rejections and two
@@ -105,12 +122,12 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R943 first three tasks and R945 first task have no literal loop, but R945 first quality check fails. | Complete R945 quality/loop audit; do not infer universal numerical/cache/HTTP correctness or promote DRY from shorter runs. |
-| TB-A02 | R943 completed subset records two empty finals and zero LENGTHs. R945 first task records neither; its second task is still pending. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
-| TB-A03 | Original120s recording-install timeout is retained. R943's unchanged OCaml task passes with9.16s install; this does not establish the old cause. | Use passive R945 setup timing to investigate environment variance; do not relabel it as a proven LIE fix. |
+| TB-A02 | R943 completed subset records two empty finals and zero LENGTHs. R945's first three tasks have neither. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
+| TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
-| TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943 OCaml verifier632.91s includes an original628.74s command;619.45s are proven free of new LIE forward dispatch, with13.46s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
+| TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | All known R943 rejected replies match physical answer/reasoning bytes before HTTP. R945 first task's13commands and two completion markers match original native rules. Accepted normalized prose is not reparsed. | Reconcile the complete new suite; fix a demonstrated LIE boundary defect if found. No universal transport exclusion from one task. |
+| TB-A07 | Shared audit checks137completed turns across five R943/R945 task cases:52rejections,122commands and10completion markers all match physical decoding and original native rules. Accepted normalized prose is not reparsed. | Reconcile the complete new suite; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
 | TB-A08 | R943 completed tasks and R945 first task have longest identical full roundtrip1. Rejected empty action lists and terminal waits remain distinct from semantic loops. | Reconcile all new native trajectories and recovery behavior; no general semantic-loop exclusion yet. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
