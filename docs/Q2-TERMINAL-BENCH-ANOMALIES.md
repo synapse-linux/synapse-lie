@@ -313,18 +313,26 @@ priorities, not confirmed product-defect severities.
   same-input numeric-preset comparison recovers natural final answers where
   greedy fails; R924 implements omitted-control inheritance in shared C17.
   R927 original PASS reduces exact-repeat episodes9->0 and reasoning tokens
-  178165->83066, but still hits three16Klimits. R931 now has a natural19941-token
-  completion beyond that old bound; its full original suite remains active.
-  **Later R931 evidence:** an active four-token period grows to64340tokens
-  (16085repetitions); corrected sampling/output bounds are therefore insufficient.
+  178165->83066, but still hits three16Klimits. R931 is now retired incomplete:
+  its physical capture reaches257116reasoning tokens, with a four-token period
+  extending from output5466to the actual context remainder. Corrected sampling
+  and output bounds alone are therefore insufficient.
   **R935 scheduling proof:** the CPU core clips the next dispatch7vs8after a
   short first burst. This is allowed by the flow contract; the GPU provider
   still owes correctness for clipped widths. Two-burst credit is a diagnostic
-  candidate, not an established model repair. R931 retirement now waits for
-  the complete loop capture; the complete original19-task gate stays pending.
-  **Next:** reconcile the complete R931 request/turn/phase evidence and isolate
-  any residual repeated generation using the actual failing history. Neither
-  total reasoning nor a task PASS alone proves a semantic-loop repair.
+  candidate, not an established model repair. R941 subsequently compares all63
+  observed verification rows with their causal AR oracles through reached width7;
+  all match. This does not independently validate every earlier cache/commit state.
+  R943 is retired after three PASS results with56parser rejections/two empty
+  finals. Its full-scope operational review remains failed. R945's first three
+  completed tasks have no literal loop or empty final, but the first artifact
+  check fails; existing DRY configuration is not promoted.
+  **Next:** complete the already active R945 original19-task quality/repetition
+  reconciliation. Preserve any new exact failing history. CPU-only R947 shows
+  less invasive existing thresholds on saved evidence, not a new admitted scope
+  or a proven quality fix. Do not repeat the retired R931 capture or treat its
+  absent task receipts as a pending full suite. Neither total reasoning nor a
+  task PASS alone proves a semantic-loop repair.
   **Close when:** the trigger is classified, any applicable LIE fix has focused
   regression coverage, and a separately authorized original-task run records
   both task outcome and repeat/reasoning/time counters. Do not close on PASS
@@ -343,9 +351,14 @@ priorities, not confirmed product-defect severities.
   reasoning and adds an empty assistant plus user recovery. The remaining
   empty STOP follows those recoveries, with a4096-token prefix hit; R917 also
   has three cold-cache empty STOPs, so cache reuse is not a universal cause.
-  **Next:** finish original R931 context-bound qualification and, if an empty
-  final remains, compare that exact history/frontier with cache and MTP states
-  bound explicitly. Distinguish natural STOP, LENGTH and cancellation.
+  R931's larger bound still reaches its actual remainder and does not complete
+  an original task. R943's completed subset retains two natural empty finals;
+  R945's first three completed tasks have none. Physical reconstruction places
+  the known rejected/empty replies before HTTP, without blaming cache universally.
+  **Next:** reconcile natural STOP/LENGTH/cancellation in the complete active
+  R945 scope. If an empty final recurs, bind its actual history and state before
+  another causal comparison. Do not invent a recovered answer or repeat a
+  historical output-cap increase already shown insufficient.
   **Close when:** failing captures have an explained lifecycle
   and focused empty-final/STOP/LENGTH/MTP regression checks pass without
   fabricating an answer or suppressing the original failure.
@@ -361,8 +374,14 @@ priorities, not confirmed product-defect severities.
   package repository, installer and container-runtime causes remain unknown.
   This is stronger than inferring no model work from zero reasoning alone.
   [Classification](development/validation/mini-ocaml-setup-classification-r933-2026-11-12.json).
-  **Next:** observe the unchanged original OCaml environment operation in R931;
-  retain its native setup timing and exception or successful task outcome.
+  **Later original outcomes:** OCaml passes in R943/R945; passive original
+  recording installs exit0 in9.16s/9.59s. These observations establish successful
+  installs, not the cause of the original timeout.
+  **Next:** retain the original failing operation/logs and distinguish any
+  supported installer/container/network cause. Do not schedule another OCaml
+  attempt merely to demonstrate that a later install can succeed; that evidence
+  already exists. Historical missing network/process detail stays an explicit
+  limitation.
   Do not patch Harbor, install host dependencies or infer a network failure
   from a timeout alone.
   **Close when:** the actual failing operation is established and the owning
@@ -374,9 +393,7 @@ priorities, not confirmed product-defect severities.
   `test_result_exists`, with zero native exceptions/backend failures. R895
   nginx failed one of eight native checks. Later R908 nginx and R911/R912 MTEB
   pass; each is only one independent generated attempt and does not establish
-  a universal fix or a causal precision/thinking benefit. **Next:** classify
-  incorrect artifacts using the original assertions and retained trajectories;
-  separate content/reasoning from numerical and executor failures.
+  a universal fix or a causal precision/thinking benefit.
   **R930 evidence:** the R913 configure-git-webserver verifier fails its SSH Git
   push because the repository cannot append to its reflog (permission denied).
   The enclosing `test_hello_html_exists` name is not proof that the file is
@@ -384,7 +401,15 @@ priorities, not confirmed product-defect severities.
   parser/backend/output-validation faults. Owner/user/mode values are unknown.
   [Diagnosis](development/validation/mini-native-permission-diagnosis-r930-2026-11-12.json).
   The native failed reward stays failed; no manual repository repair or new
-  task run is performed by this analysis. Corrected-policy qualification remains.
+  task run is performed by this analysis. R945's first filter-bypass assertion
+  also fails, despite zero parser/backend faults. Fresh physical/native replay
+  matches its accepted analysis/plan,13commands and two completion markers;
+  this is not evidence that the artifact itself is correct.
+  **Next:** complete R945 quality outcomes and classify actual assertions. The
+  existing passive observer awaits the original configure-git-webserver task14
+  for bounded owner/mode evidence; do not confuse it with Git tasks5or6.
+  Separate generated artifact quality from numerical and executor failures,
+  without correcting the repository or supplying an expected task solution.
   **Close when:** a demonstrated LIE defect, if any, has focused coverage and
   independent original-task qualification; otherwise retain an explicit model
   quality limitation with evidence. Never edit the task or feed its expected
@@ -400,9 +425,14 @@ priorities, not confirmed product-defect severities.
   download-size rows totaling3255933337bytes, including two Torch and fourteen
   NVIDIA rows;95packages install in1.49s. These are reported package sizes and
   one installer interval, not a measured network transfer or an attribution of
-  the whole470s to network. **Next:** retain R931's original verifier phase and
-  bootstrap evidence; narrow any remaining environment wait without changing
-  the verifier or assigning it to GPU inference. **Close when:** phase attribution is
+  the whole470s to network. R943/R945 now provide original OCaml verifier phases
+  of632.91s/605.84s. Counter snapshots prove619.45s/587.19s without new LIE forward
+  dispatch, with13.46s/18.65s boundary gaps explicitly unqualified.
+  **Next:** use the existing passive observer at R945's original MTEB task19 to
+  attribute its actual bootstrap/exec intervals. Reconcile those with native
+  phase boundaries after completion. No R931 verifier remains to collect;
+  do not repeat already qualified OCaml timing or assign waits to GPU inference.
+  **Close when:** phase attribution is
   reproducible and any owned environment/transport cause has a verified fix,
   or an external limitation is documented with measured bounds. Keep aborted
   verifier setup distinct from an assessed model-quality failure.
@@ -410,15 +440,13 @@ priorities, not confirmed product-defect severities.
 - [x] **TB-A06 — P2: repetition telemetry can look live after retirement.**
   The cumulative detector retains `last.active_suffix` for a historical request;
   it must not be interpreted as a loop in the currently active task. R913's
-  live observation and retired counters need request-lifetime reconciliation.
-  **Next:** verify the API/observer contract for historical versus live state,
-  and map the last detector event to an independently observed retirement.
-  **Close when:** the projection makes that distinction explicit and lifecycle
-  tests cover completion, next request and cancellation, preserving cumulative
-  warnings rather than erasing them. This entry does not yet assert that the
-  detector itself is incorrect. **Closed by R914/R918:** core lifecycle and
+  historical live observation and retired counters required request-lifetime
+  reconciliation. **Closed by R914/R918:** core lifecycle and
   wire regression controls plus all three full HTTP smoke tests pass normally
   and with ASan/UBSan/default LSan. The generation detector remains unchanged.
+  Completion, next request and cancellation preserve cumulative warnings while
+  exposing the historical/live distinction. There is no outstanding repeat of
+  that qualification; later generation anomalies belong to their own issue IDs.
 
 - [ ] **TB-A07 — P2: JSON/framing diagnostics and native parser outcomes differ.**
   Prior saved Mini audits distinguish incomplete/nonempty JSON, missing final
@@ -430,9 +458,16 @@ priorities, not confirmed product-defect severities.
   and tmux/agent source match the official same-version wheel. R932 independently
   reproduces all R917/R927 rejection categories, repetition counts and native
   phase times without reparsing accepted prose or modifying the benchmark.
-  **Next:** apply this same reconciliation to complete R931 evidence and fix
-  any demonstrated LIE boundary defect; do not infer one from malformed model
-  content alone. **Close when:** the
+  R948's shared helper adds mutation-sensitive controls and fresh C17 physical
+  decoding:137turns across five completed R943/R945 task cases match, including
+  all52rejected responses,122commands and10completion markers. This checks native
+  projection, not actual shell execution or numerical correctness.
+  **Next:** apply that same source/decoder/join-bound reconciliation to the
+  remaining completed R945 tasks and final inventory. Refuse an unverified
+  hidden-recovery/concurrency join. Fix a demonstrated LIE boundary defect if
+  found; do not infer one from malformed model content alone or reparse accepted
+  prose. R931's interrupted capture is not a pending complete task suite.
+  **Close when:** the
   actual failure class has byte-bound regression coverage and the report
   preserves these separate outcomes. Do not patch Harbor to accept broken LIE
   output or call parsed commands successful before execution/verifier evidence.
@@ -445,8 +480,10 @@ priorities, not confirmed product-defect severities.
   loop fixed. **Completed comparison:** R927 has longest identical-action run1
   and zero empty terminal waits. The current full-suite observer records these
   separately from token repetition; incomplete observations are not task
-  verdicts. **Next:** compare complete R931 action fingerprints and intervening
-  feedback, command failures and context-recovery behavior; distinguish useful
+  verdicts. R945's first three completed tasks have longest identical complete
+  roundtrip1; the four OCaml empty terminal waits are retained separately.
+  **Next:** reconcile the remaining completed R945 native action/feedback
+  fingerprints, command failures and context-recovery behavior; distinguish useful
   retries from invariant repeated actions. **Close when:** any identified
   LIE-owned context/transport/termination defect has targeted coverage and
   subsequent original-task evidence, or the remaining behavior is explicitly

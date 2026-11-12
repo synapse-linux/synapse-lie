@@ -1,3 +1,16 @@
+## 2026-11-12 — detailed anomaly checklist reconciled with actual retired/live scopes
+
+The detailed stable checklist still contained obsolete next actions for retired
+R931, although its status table already described R945. Reconciled those same
+eight issue IDs with the source-bound evidence: R931 capture and R943 retirement
+are complete/incomplete as actually recorded; R941 numerical rows, R948 native
+boundary checks and both original OCaml timing proofs are retained. Remaining
+work names the active R945 suite, the existing original Git task14/MTEB task19
+observers, and explicitly missing historical cause evidence. TB-A06 stays closed
+with no outstanding repeat of its completed lifecycle qualification. Seven other
+items and their existing closure criteria stay open/unchanged. No new model
+scope, runtime behavior or benchmark modification is introduced.
+
 ## 2026-11-12 — shared boundary audit; R945 three completed tasks
 
 Added `tools/qualification/mini_physical_boundary.py` to centralize the physical/
@@ -18,7 +31,7 @@ file invocation passes0, peak88C. Fresh canonical C17 decoding then reconciles
 peak92.375C; no tensor payload/model forward. These cases are not combined into
 a quality score and do not prove numerical or artifact correctness.
 
-R945 is now3/19complete: break-filter FAIL628.337516s, OCaml PASS1670.966259s
+At19:20UTC R945 is3/19complete: break-filter FAIL628.337516s, OCaml PASS1670.966259s
 (27:51), PyPI PASS277.093178s (4:37), zero native exceptions. The three tasks have
 one original-parser rejection total, zero empty finals/LENGTHs/literal loops and
 longest identical native full roundtrip1. The first artifact failure stays failed;

@@ -27,7 +27,7 @@ assertion in10:28, despite zero parser rejections/empty finals/literal loops.
 All13accepted commands and two completion markers match the physical answers
 through the original parser and native agent rules. No command-transport
 mutation is found in this task; artifact/model quality remains unresolved.
-R945 now has three completed tasks: first FAIL, OCaml and PyPI PASS.
+At the19:20UTC R945 checkpoint, three tasks are complete: first FAIL, OCaml and PyPI PASS.
 The [shared physical/native audit](docs/development/validation/mini-physical-boundary-r948-2026-11-12.json)
 checks 137 completed turns across the separately retained runs, including all52
 original rejections,122commands and10completion markers. No checked projection
