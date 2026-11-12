@@ -1,5 +1,16 @@
 ## 2026-11-12 — R936: matched-prefix numerical diagnostic prepared and CPU-checked
 
+The follow-up [warmup validation](development/validation/mini-mtp-frontier-warmup-r936-2026-11-12.json)
+adds optional at-most32cycles/256new tokens through the unchanged adaptive MTP
+policy before the common snapshot. Every new token and actual drafted/accepted
+count is retained; a natural EOS terminates the diagnostic without masking.
+This can expose deeper verification paths without forging controller success
+counters or calling a requested budget an executed width. A warmup arm is
+explicitly a new frontier, not the exact original HTTP state. Thirteen capture/
+rejection cases pass normally and with ASan/UBSan/default LSan, including the
+private read-only0400case produced by the existing scope transfer. Production
+generation/numerical defaults remain unchanged; GPU capture is still pending.
+
 Added an owner-only C17 diagnostic over the existing executor/state/observer
 contracts. It SHA-binds a private physical-token case, prefills its actual prompt,
 teacher-forces its accepted prefix with real singleton forwards in the model

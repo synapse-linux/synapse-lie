@@ -505,6 +505,11 @@ proposal/RNG metadata and outputs stay private. Exact same-geometry repeated
 rows/output must agree; cross-geometry bit differences are diagnostic only.
 The destination sampler starts fresh at a recorded seed, so this is explicitly
 not exact replay of R931's entropy-seeded HTTP/cache state.
+An optional bounded adaptive warmup now records at most32cycles/256new tokens
+before the common snapshot. It can explore deeper chains without changing the
+policy or forcing acceptance; every new token and effective width stays in the
+private evidence. The no-warmup and primed frontiers remain distinct.
+[Thirteen CPU capture/rejection cases per normal/sanitized mode pass](development/validation/mini-mtp-frontier-warmup-r936-2026-11-12.json).
 
 Four focused CPU contracts pass normally and with ASan/UBSan/default LSan,
 including eleven capture/rejection cases per mode. The actual numerical probe

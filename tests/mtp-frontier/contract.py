@@ -50,6 +50,16 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert all(a['verification_rows'] == (a['requested_budget'] > 1) for a in capture['arms'])
 
     run('valid', expected=0)
+    case.chmod(0o400)
+    run('valid-read-only-case', expected=0)
+    case.chmod(0o600)
+    case.write_text(json.dumps(dict(value, warmup_cycles=2)))
+    warm_pin = hashlib.sha256(case.read_bytes()).hexdigest()
+    run('valid-bounded-warmup', expected=0, sha=warm_pin)
+    warmed=json.loads((root/'valid-bounded-warmup/capture.json').read_text())
+    assert len(warmed['warmup'])==1 and warmed['new_warmup_tokens']==8
+    assert warmed['common_frontier_tokens']==14
+    case.write_text(json.dumps(value))
     for fault in ('nan', 'missing', 'trace-nan', 'restore', 'repeat-output', 'repeat-row', 'position'):
         run('reject-' + fault, fault=fault)
     run('bad-sha', expected=2, sha='0' * 64)

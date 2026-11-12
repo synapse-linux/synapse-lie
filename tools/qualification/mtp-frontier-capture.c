@@ -73,7 +73,7 @@ static json_object *read_case(const char *path, const char *expected) {
     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW); struct stat st;
     if (fd < 0) return NULL;
     bool valid = !fstat(fd, &st) && S_ISREG(st.st_mode) && st.st_uid == geteuid() &&
-        (st.st_mode & 0777) == 0600 && st.st_size > 0 && st.st_size <= INPUT_LIMIT;
+        ((st.st_mode & 0777) == 0600 || (st.st_mode & 0777) == 0400) && st.st_size > 0 && st.st_size <= INPUT_LIMIT;
     size_t size = valid ? (size_t)st.st_size : 0, at = 0;
     char *raw = valid ? malloc(size + 1) : NULL;
     while (raw && at < size) {
@@ -147,6 +147,7 @@ static void observe(void *context, const lie_sampling_observation *row) {
         row->penalty_count>s->vocab || (row->penalty_count&&!row->penalties) ||
         (row->allowed_count && (!row->allowed || row->allowed_count!=s->vocab)) ||
         row->proposal_count>64 || (row->proposal_count&&(!row->proposal_ids||!row->proposal_probabilities)) ||
+        !isfinite(row->proposal_probability) ||
         !finite_row(row->logits, row->logit_count)) {
         s->failed = true; return;
     }
@@ -203,7 +204,7 @@ int main(int argc, char **argv) {
     umask(077); struct sigaction action = {.sa_handler=stop}; sigemptyset(&action.sa_mask);
     sigaction(SIGINT, &action, NULL); sigaction(SIGTERM, &action, NULL);
     json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
-    uint64_t context=0, chunk=0, seed=0; size_t prompt_count=0, prefix_count=0;
+    uint64_t context=0, chunk=0, seed=0, warmup_cycles=0; size_t prompt_count=0, prefix_count=0;
     int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
     int32_t *prefix=input?tokens(input,"prefix_ids",&prefix_count):NULL;
     json_object *rope=input?object_field(input,"rope",json_type_string):NULL; lie_rope_profile profile;
@@ -212,25 +213,30 @@ int main(int argc, char **argv) {
         scalar(input,"seed",0,INT64_MAX,&seed) && rope &&
         lie_rope_profile_parse(json_object_get_string(rope),&profile) &&
         prompt_count + prefix_count + 16 < context && chunk <= context;
+    json_object *warmup_value=NULL;
+    if(input&&json_object_object_get_ex(input,"warmup_cycles",&warmup_value))
+        valid=valid&&scalar(input,"warmup_cycles",0,32,&warmup_cycles);
+    valid=valid&&prompt_count+prefix_count+warmup_cycles*8+16<context;
     if (!valid) { json_object_put(input); free(prompt); free(prefix); fputs("Invalid or mismatched private case.\n",stderr); return 2; }
     if (mkdir(argv[4],0700)) { json_object_put(input); free(prompt); free(prefix); return 2; }
     int dir=open(argv[4],O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
     if (dir<0) { json_object_put(input); free(prompt); free(prefix); return 2; }
-    json_object *report=json_object_new_object(), *inventory=json_object_new_object(), *arms=json_object_new_array();
+    json_object *report=json_object_new_object(), *inventory=json_object_new_object(), *arms=json_object_new_array(), *warmup=json_object_new_array();
     text(report,"schema","synapse-lie.mtp-frontier-capture.v1"); text(report,"case_sha256",argv[3]);
     text(report,"binary_encoding","native little-endian F32/I32/U32; penalties are U32 triples");
     text(report,"classification",lie_backend_is_synthetic()?"NOT-INFERENCE":"ORIGINAL-WEIGHT-NUMERICAL-DIAGNOSTIC");
-    text(report,"state_semantics","Teacher-forced singleton GPU prefix; fresh deterministic RNG per restored arm; not an exact HTTP/cache resume.");
+    text(report,"state_semantics","Teacher-forced singleton GPU prefix, optional recorded adaptive MTP warmup, fresh deterministic RNG per restored arm; not an exact HTTP/cache resume.");
     boolean(report,"quality_qualified",false); boolean(report,"performance_qualified",false);
     number(report,"context",context); number(report,"chunk",chunk); number(report,"seed",seed);
     number(report,"prompt_count",prompt_count); number(report,"forced_prefix_count",prefix_count);
-    json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);
+    number(report,"warmup_cycles_limit",warmup_cycles);
+    json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);json_object_object_add(report,"warmup",warmup);
     lie_model *model=NULL; lie_sequence *sequence=NULL; lie_state *state=NULL; lie_error error={0};
     float *initial=NULL, *row=NULL, *first=NULL, *single_after=NULL;
     float *repeat_rows[3]={0}; lie_mtp_outcome repeat_outcomes[3]={{0}};
     json_object *repeat_events[3]={0};
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
-    bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0;
+    bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
     lie_model_options options={.abi_version=LIE_EXECUTOR_ABI,.struct_bytes=sizeof(options),
         .context_tokens=(uint32_t)context,.prefill_chunk_tokens=(uint32_t)chunk,.rope_profile=profile};
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
@@ -255,7 +261,26 @@ int main(int argc, char **argv) {
             lie_sequence_decode(sequence,&out,&error)!=LIE_OK || out.emitted!=1 || out.stop ||
             out.token!=prefix[i] || out.position!=prompt_count+i+1) goto done;
     }
-    if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"common-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
+    if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"forced-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
+    /* An optional bounded real MTP warmup lets the unchanged adaptive policy
+     * explore deeper chains. Save every new token; never call this the exact
+     * original frontier, force acceptance, or infer width from the reservation. */
+    for(unsigned i=0;i<warmup_cycles;++i) {
+        lie_sequence *rows[]={sequence};uint32_t limit=8;lie_mtp_outcome out={0};
+        if(interrupted||lie_sequences_decode_mtp(rows,&limit,1,&out,&error)!=LIE_OK||out.status!=LIE_OK||
+            out.stop>1||out.emitted>8||(!out.stop&&!out.emitted)||out.drafted>=8||out.accepted>out.drafted||
+            out.position!=common_count+out.emitted) goto done;
+        for(unsigned k=0;k<out.emitted;++k)if(out.tokens[k]<0||(size_t)out.tokens[k]>=vocab)goto done;
+        common_count+=out.emitted;char name[80];snprintf(name,sizeof(name),"warmup-%02u-output.i32",i);
+        if(!blob(dir,name,out.tokens,out.emitted*sizeof(int32_t),inventory))goto done;
+        json_object *item=json_object_new_object();number(item,"cycle",i);number(item,"emitted",out.emitted);
+        number(item,"drafted",out.drafted);number(item,"accepted",out.accepted);number(item,"stop",out.stop);text(item,"output",name);
+        json_object_array_add(warmup,item);
+        if(out.stop)goto done; /* Preserve a natural terminal; never mask EOS. */
+        if(out.drafted==7&&out.accepted==7)break;
+    }
+    number(report,"common_frontier_tokens",common_count);number(report,"new_warmup_tokens",common_count-prompt_count-prefix_count);
+    if(!frontier(sequence,initial,vocab,&error)||!blob(dir,"common-frontier.f32",initial,vocab*sizeof(float),inventory))goto done;
     lie_state_layout layout; uint64_t retained=0;
     if(lie_state_plan(sequence,&layout,&retained,&error)!=LIE_OK || retained>STATE_LIMIT ||
         lie_state_capture(sequence,&layout,STATE_LIMIT,&state,&error)!=LIE_OK ||
@@ -279,7 +304,7 @@ int main(int argc, char **argv) {
         number(entry,"verification_rows",observation.verification_rows);
         if(status!=LIE_OK||observation.failed||!observation.traces||out.status!=LIE_OK||out.stop>1||out.emitted>widths[arm]||
             (!out.stop&&!out.emitted)||out.drafted>=widths[arm]||out.accepted>out.drafted||
-            out.position!=prompt_count+prefix_count+out.emitted || !frontier(sequence,row,vocab,&error)) goto done;
+            out.position!=common_count+out.emitted || !frontier(sequence,row,vocab,&error)) goto done;
         for(unsigned i=0;i<out.emitted;++i) if(out.tokens[i]<0||(size_t)out.tokens[i]>=vocab) goto done;
         if(!arm) { first_seed=out.emitted?out.tokens[0]:-1; memcpy(single_after,row,vocab*sizeof(float)); }
         boolean(entry,"first_seed_matches_singleton",out.emitted&&first_seed==out.tokens[0]);
