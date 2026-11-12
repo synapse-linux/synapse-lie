@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MIT
+"""Diagnostic rejection/ownership contracts; synthetic executor, NOT-INFERENCE."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+binary = sys.argv[1]
+with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
+    root = Path(directory)
+    case = root / 'case.json'
+    value = dict(context=512, chunk=16, seed=42, rope='native',
+                 prompt_ids=[3, 10, 5], prefix_ids=[193, 194, 195])
+    case.write_text(json.dumps(value))
+    case.chmod(0o600)
+    pin = hashlib.sha256(case.read_bytes()).hexdigest()
+
+    def run(name, fault=None, expected=1, sha=pin):
+        output = root / name
+        env = dict(os.environ)
+        if fault:
+            env['LIE_FRONTIER_FIXTURE_FAULT'] = fault
+        child = subprocess.run([binary, ':embedded-mtp-fixture:', str(case), sha,
+                                str(output), ':embedded-mtp-fixture:'],
+                               env=env, capture_output=True, timeout=20)
+        assert child.returncode == expected, (name, child.returncode, child.stderr.decode())
+        for path in output.glob('*'):
+            assert path.stat().st_mode & 0o777 == 0o600
+        if expected == 2:
+            assert not output.exists()
+            return
+        public = json.loads(child.stdout)
+        assert set(public) == {'capture_valid', 'completed_arms', 'quality_qualified', 'performance_qualified'}
+        assert public['quality_qualified'] is False and public['performance_qualified'] is False
+        capture = json.loads((output / 'capture.json').read_text())
+        assert capture['classification'] == 'NOT-INFERENCE'
+        assert capture['capture_valid'] == (expected == 0)
+        for name, record in capture['artifacts'].items():
+            data = (output / name).read_bytes()
+            assert len(data) == record['bytes']
+            assert hashlib.sha256(data).hexdigest() == record['sha256']
+        if expected == 0:
+            assert capture['completed_arms'] == 11
+            assert capture['same_geometry_repeats_equal'] is True
+            assert [a['requested_budget'] for a in capture['arms']] == [1,2,3,4,5,6,7,8,7,1,8]
+            assert all(a['first_seed_matches_singleton'] for a in capture['arms'])
+            assert all(a['verification_rows'] == (a['requested_budget'] > 1) for a in capture['arms'])
+
+    run('valid', expected=0)
+    for fault in ('nan', 'missing', 'trace-nan', 'restore', 'repeat-output', 'repeat-row', 'position'):
+        run('reject-' + fault, fault=fault)
+    run('bad-sha', expected=2, sha='0' * 64)
+    case.write_text(json.dumps(dict(value, prefix_ids=[True])))
+    run('bad-id', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
+    case.write_text(json.dumps(value) + ' []')
+    run('trailing-data', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
+print('MTP frontier capture contracts passed; NOT-INFERENCE.')

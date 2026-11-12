@@ -454,6 +454,7 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
     if (s->forced) {
       s->forced = false;
       s->prompt[s->position++] = s->forced_token;
+      if (s->model->mtp) s->predictor_position = s->position - 1;
       *out = (lie_decode_result){s->forced_token, 1, 0, s->position};
       /* Synthetic model continuation after a real accepted close marker. */
       size_t close_bytes = strlen(s->model->reasoning_format.close_marker);

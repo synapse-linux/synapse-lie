@@ -1,0 +1,124 @@
+{
+  "schema": "synapse-lie.mini-mtp-frontier-capture-validation.v1",
+  "base_commit": "d58dece9e",
+  "classification": "CPU-CONTRACTS-NOT-INFERENCE",
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "2ec4de3a1eecce1e5a75ada1064f38b500d32a99fa506d119e4ac49afec7871f",
+    "tests/mtp-frontier/CMakeLists.txt": "d61db56d0ed05c587ecd89f699e7cb6f5d49c09e90b9db45f80eb82006c9d14e",
+    "tests/mtp-frontier/observer.c": "d6470974158a290183addafdea73c213abe65d44f13f48af79591be505a2db47",
+    "tests/mtp-frontier/contract.py": "e4ecae03eea30ca2e950b1925434996e7eacdaa5d6a42861ecbd7e77a805101d",
+    "tests/fake_executor.c": "320629dcb91e3b406e0449417ae70b705f78186b2aaa00a6480dd7431829221f",
+    "CMakeLists.txt": "8dac83d490a4918f5359b665b22d537b1aa70c70165fdde7dee02a75fa94b882"
+  },
+  "binaries": {
+    "build/mini-mtp-frontier-r936/frontier-fixture": "8721db6c0646f2fad99a4c753d7150de7cb656b056c38eb748d8b23012bb70de",
+    "build/mini-mtp-frontier-r936-asan/frontier-fixture": "768eaa7992d9949977973497f108a77b02507e0ab8b6da31b53afd8f31f4b55b"
+  },
+  "passed": true,
+  "normal_ctest": 4,
+  "sanitized_ctest": 4,
+  "contract_cases_per_mode": 11,
+  "ASan": true,
+  "UBSan": true,
+  "LSan": "enabled; native host run",
+  "GPU_used": false,
+  "model_forward": false,
+  "Mini_or_Harbor_modified": false,
+  "production_default_changed": false,
+  "peak_cpu_mc": 92750,
+  "preserved_failures": {
+    "first_contract_test_exit": 8,
+    "first_contract_reason": "Synthetic forced-token path failed to advance its predictor frontier; corrected only the fake executor.",
+    "first_sanitized_link_exit": 2,
+    "first_sanitized_link_reason": "Nested fixture target lacked sanitizer linker options; add explicit matching flags."
+  },
+  "actual_commands": {
+    "configure-normal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 2.0055420340504497,
+      "guard": null,
+      "peak_cpu_mc": 92750
+    },
+    "build-normal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.7546944060595706,
+      "guard": null,
+      "peak_cpu_mc": 90375
+    },
+    "test-normal": {
+      "actual_exit_code": 8,
+      "elapsed_s": 0.2507572830654681,
+      "guard": null,
+      "peak_cpu_mc": 87375
+    },
+    "build-normal-corrected": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.2537324270233512,
+      "guard": null,
+      "peak_cpu_mc": 88500
+    },
+    "test-normal-corrected": {
+      "actual_exit_code": 0,
+      "elapsed_s": 0.7554554659873247,
+      "guard": null,
+      "peak_cpu_mc": 85500
+    },
+    "test-state-reasoning": {
+      "actual_exit_code": 0,
+      "elapsed_s": 3.2591305589303374,
+      "guard": null,
+      "peak_cpu_mc": 89250
+    },
+    "configure-asan": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.5041777110891417,
+      "guard": null,
+      "peak_cpu_mc": 88125
+    },
+    "build-asan": {
+      "actual_exit_code": 2,
+      "elapsed_s": 4.266921551898122,
+      "guard": null,
+      "peak_cpu_mc": 87125
+    },
+    "build-asan-corrected": {
+      "actual_exit_code": 0,
+      "elapsed_s": 4.764969847979955,
+      "guard": null,
+      "peak_cpu_mc": 86250
+    },
+    "build-final-normal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 1.754755028989166,
+      "guard": null,
+      "peak_cpu_mc": 88875
+    },
+    "build-final-asan": {
+      "actual_exit_code": 0,
+      "elapsed_s": 0.5013751810183749,
+      "guard": null,
+      "peak_cpu_mc": 89250
+    },
+    "test-final-normal": {
+      "actual_exit_code": 0,
+      "elapsed_s": 0.5014711919939145,
+      "guard": null,
+      "peak_cpu_mc": 89750
+    },
+    "test-final-asan-native": {
+      "actual_exit_code": 0,
+      "elapsed_s": 4.011705708107911,
+      "guard": null,
+      "peak_cpu_mc": 87750
+    }
+  },
+  "limits": [
+    "No original numerical capture run yet.",
+    "Requested output budget is not proof of effective adaptive verification width.",
+    "Cross-geometry differences alone are not a quality failure.",
+    "Prefix restore deliberately uses fresh RNG; it is not an exact HTTP/cache resume.",
+    "R931 remains live and incomplete; this diagnostic is not its score."
+  ],
+  "private_evidence": "evidence/mini-mtp-frontier-capture-20261112-r936",
+  "future_grant": false
+}

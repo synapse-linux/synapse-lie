@@ -1,0 +1,327 @@
+/* SPDX-License-Identifier: MIT */
+/* Owner-only original-weight diagnostic. Never a task score or throughput test.
+ * Restore one typed prefix, then capture actual MTP sampling rows at budgets
+ * 1..8. The prefix is teacher-forced through real singleton GPU forwards; RNG
+ * starts fresh in each arm. This is not an exact HTTP/cache/RNG resume. */
+#define _POSIX_C_SOURCE 200809L
+#include "lie/executor.h"
+#include "lie/mtp.h"
+#include "lie/sampling_observer.h"
+#include "lie/state.h"
+#include <errno.h>
+#include <fcntl.h>
+#include <json-c/json.h>
+#include <math.h>
+#include <openssl/evp.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#define INPUT_LIMIT (8u * 1024u * 1024u)
+#define STATE_LIMIT (UINT64_C(4) * 1024u * 1024u * 1024u)
+#define ARMS 11u
+static volatile sig_atomic_t interrupted;
+static uint64_t written_bytes;
+static void stop(int sig) { (void)sig; interrupted = 1; }
+static json_object *object_field(json_object *j, const char *key, enum json_type type) {
+    json_object *v = NULL;
+    return json_object_object_get_ex(j, key, &v) && json_object_is_type(v, type) ? v : NULL;
+}
+static void number(json_object *j, const char *key, uint64_t value) {
+    json_object_object_add(j, key, json_object_new_uint64(value));
+}
+static void boolean(json_object *j, const char *key, bool value) {
+    json_object_object_add(j, key, json_object_new_boolean(value));
+}
+static void text(json_object *j, const char *key, const char *value) {
+    json_object_object_add(j, key, json_object_new_string(value));
+}
+static bool digest(const void *data, size_t bytes, char hash[65]) {
+    unsigned char out[EVP_MAX_MD_SIZE]; unsigned n = 0;
+    if (EVP_Digest(data, bytes, out, &n, EVP_sha256(), NULL) != 1 || n != 32) return false;
+    for (unsigned i = 0; i < n; ++i) snprintf(hash + 2*i, 3, "%02x", out[i]);
+    return true;
+}
+static bool write_all(int fd, const void *data, size_t size) {
+    const unsigned char *p = data;
+    for (size_t at = 0; at < size;) {
+        ssize_t n = write(fd, p + at, size - at);
+        if (n < 0 && errno == EINTR && !interrupted) continue;
+        if (n <= 0 || interrupted) return false;
+        at += (size_t)n;
+    }
+    return true;
+}
+static bool blob(int dir, const char *name, const void *data, size_t bytes, json_object *inventory) {
+    char hash[65];
+    if (bytes > UINT64_C(512)*1024*1024-written_bytes || !digest(data, bytes, hash)) return false;
+    int fd = openat(dir, name, O_CREAT | O_EXCL | O_WRONLY | O_CLOEXEC | O_NOFOLLOW, 0600);
+    if (fd < 0) return false;
+    bool ok = write_all(fd, data, bytes);
+    if (close(fd)) ok = false;
+    if (!ok) return false;
+    written_bytes += bytes;
+    json_object *entry = json_object_new_object(); number(entry, "bytes", bytes); text(entry, "sha256", hash);
+    json_object_object_add(inventory, name, entry); return true;
+}
+static json_object *read_case(const char *path, const char *expected) {
+    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW); struct stat st;
+    if (fd < 0) return NULL;
+    bool valid = !fstat(fd, &st) && S_ISREG(st.st_mode) && st.st_uid == geteuid() &&
+        (st.st_mode & 0777) == 0600 && st.st_size > 0 && st.st_size <= INPUT_LIMIT;
+    size_t size = valid ? (size_t)st.st_size : 0, at = 0;
+    char *raw = valid ? malloc(size + 1) : NULL;
+    while (raw && at < size) {
+        ssize_t n = read(fd, raw + at, size - at);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) break;
+        at += (size_t)n;
+    }
+    close(fd); char hash[65]; json_object *j = NULL;
+    if (raw && at == size && digest(raw, size, hash) && !strcmp(hash, expected)) {
+        raw[size] = 0; struct json_tokener *tok = json_tokener_new();
+        if (tok) {
+            json_tokener_set_flags(tok, JSON_TOKENER_STRICT);
+            j = json_tokener_parse_ex(tok, raw, (int)size);
+            size_t end = json_tokener_get_parse_end(tok);
+            while (end < size && (raw[end]==' ' || raw[end]=='\n' || raw[end]=='\r' || raw[end]=='\t')) ++end;
+            if (json_tokener_get_error(tok) != json_tokener_success || end != size ||
+                !j || !json_object_is_type(j, json_type_object)) { json_object_put(j); j = NULL; }
+            json_tokener_free(tok);
+        }
+    }
+    free(raw); return j;
+}
+static bool scalar(json_object *j, const char *key, uint64_t min, uint64_t max, uint64_t *out) {
+    json_object *v = object_field(j, key, json_type_int);
+    if (!v || json_object_get_int64(v) < 0) return false;
+    uint64_t n = json_object_get_uint64(v); if (n < min || n > max) return false;
+    *out = n; return true;
+}
+static int32_t *tokens(json_object *j, const char *key, size_t *count) {
+    json_object *a = object_field(j, key, json_type_array);
+    if (!a) return NULL;
+    *count = json_object_array_length(a);
+    if (*count > LIE_CONTEXT_LIMIT) return NULL;
+    int32_t *out = calloc(*count ? *count : 1, sizeof(*out)); if (!out) return NULL;
+    for (size_t i=0; i<*count; ++i) {
+        json_object *v = json_object_array_get_idx(a, i);
+        int64_t n = json_object_get_int64(v);
+        if (!json_object_is_type(v, json_type_int) || n < 0 || n > INT32_MAX) { free(out); return NULL; }
+        out[i] = (int32_t)n;
+    }
+    return out;
+}
+static bool finite_row(const float *p, size_t count) {
+    for (size_t i=0; i<count; ++i) if (!isfinite(p[i])) return false;
+    return count != 0;
+}
+typedef struct {
+    int dir; unsigned arm, traces, vocab, verification_rows;
+    bool failed; float *first_verification;
+    json_object *inventory, *events;
+} observer_state;
+static bool observation_blob(observer_state *s,json_object *event,const char *key,
+    const void *data,size_t bytes) {
+    if(!bytes) return true;
+    char name[96];snprintf(name,sizeof(name),"arm-%02u-trace-%02u-%s.bin",s->arm,s->traces,key);
+    if(!blob(s->dir,name,data,bytes,s->inventory))return false;
+    text(event,key,name);return true;
+}
+static void observe(void *context, const lie_sampling_observation *row) {
+    observer_state *s = context;
+    if (s->failed) return;
+    bool proposal = row && row->kind == LIE_SAMPLING_OBSERVE_PROPOSAL;
+    bool verification = row && row->kind == LIE_SAMPLING_OBSERVE_VERIFICATION;
+    if (!row || row->abi_version != LIE_SAMPLING_OBSERVER_ABI || row->struct_bytes != sizeof(*row) ||
+        (!proposal && !verification && row->kind != LIE_SAMPLING_OBSERVE_TARGET_DRAW) ||
+        row->token >= s->vocab || row->accepted > 1 || row->deferred > 1 || s->traces >= 24 ||
+        !row->logits || !row->logit_count ||
+        (proposal ? (!row->logit_ids || row->logit_count > 64) : (row->logit_ids || row->logit_count != s->vocab)) ||
+        row->history_count>LIE_CONTEXT_LIMIT || (row->history_count&&!row->history) ||
+        row->penalty_count>s->vocab || (row->penalty_count&&!row->penalties) ||
+        (row->allowed_count && (!row->allowed || row->allowed_count!=s->vocab)) ||
+        row->proposal_count>64 || (row->proposal_count&&(!row->proposal_ids||!row->proposal_probabilities)) ||
+        !finite_row(row->logits, row->logit_count)) {
+        s->failed = true; return;
+    }
+    char name[80]; snprintf(name, sizeof(name), "arm-%02u-trace-%02u.f32", s->arm, s->traces);
+    if (!blob(s->dir, name, row->logits, row->logit_count*sizeof(float), s->inventory)) { s->failed=true; return; }
+    if (verification) {
+        if (!s->verification_rows) memcpy(s->first_verification, row->logits, s->vocab*sizeof(float));
+        ++s->verification_rows;
+    }
+    json_object *e = json_object_new_object(); number(e, "kind", row->kind); text(e, "logits", name);
+    number(e, "token", row->token); number(e, "accepted", row->accepted); number(e, "deferred", row->deferred);
+    number(e, "rng_before", row->rng_before); number(e, "rng_after", row->rng_after);
+    number(e, "history_count", row->history_count); number(e, "proposal_count", row->proposal_count);
+    number(e, "logit_count", row->logit_count);number(e,"penalty_count",row->penalty_count);number(e,"allowed_count",row->allowed_count);
+    number(e,"proposal_token",row->proposal_token);
+    json_object_object_add(e,"proposal_probability",json_object_new_double(row->proposal_probability));
+    bool saved=observation_blob(s,e,"history",row->history,row->history_count*sizeof(uint32_t)) &&
+        observation_blob(s,e,"penalties",row->penalties,row->penalty_count*sizeof(lie_sampling_penalty)) &&
+        observation_blob(s,e,"allowed",row->allowed,row->allowed_count) &&
+        observation_blob(s,e,"logit_ids",row->logit_ids,proposal?row->logit_count*sizeof(uint32_t):0) &&
+        observation_blob(s,e,"proposal_ids",row->proposal_ids,row->proposal_count*sizeof(uint32_t)) &&
+        observation_blob(s,e,"proposal_probabilities",row->proposal_probabilities,row->proposal_count*sizeof(float));
+    json_object_array_add(s->events, e); ++s->traces; if(!saved)s->failed=true;
+}
+static bool frontier(lie_sequence *seq, float *row, size_t vocab, lie_error *error) {
+    size_t needed = 0;
+    return lie_sequence_logits(seq, row, vocab, &needed, error) == LIE_OK && needed == vocab && finite_row(row, vocab);
+}
+static bool same_events(json_object *a, json_object *b, json_object *inventory) {
+    if (json_object_array_length(a) != json_object_array_length(b)) return false;
+    const char *fields[]={"kind","token","accepted","deferred","rng_before","rng_after","history_count","proposal_count","logit_count","penalty_count","allowed_count","proposal_token"};
+    const char *blobs[]={"logits","history","penalties","allowed","logit_ids","proposal_ids","proposal_probabilities"};
+    for(size_t i=0;i<json_object_array_length(a);++i) {
+        json_object *x=json_object_array_get_idx(a,i), *y=json_object_array_get_idx(b,i);
+        for(unsigned k=0;k<sizeof(fields)/sizeof(fields[0]);++k) {
+            json_object *u=object_field(x,fields[k],json_type_int), *v=object_field(y,fields[k],json_type_int);
+            if(!u||!v||json_object_get_uint64(u)!=json_object_get_uint64(v)) return false;
+        }
+        json_object *xp=object_field(x,"proposal_probability",json_type_double), *yp=object_field(y,"proposal_probability",json_type_double);
+        if(!xp||!yp||json_object_get_double(xp)!=json_object_get_double(yp))return false;
+        for(unsigned k=0;k<sizeof(blobs)/sizeof(blobs[0]);++k) {
+            json_object *u=object_field(x,blobs[k],json_type_string), *v=object_field(y,blobs[k],json_type_string);
+            if(!u&&!v) continue;
+            if(!u||!v) return false;
+            json_object *p=object_field(inventory,json_object_get_string(u),json_type_object), *q=object_field(inventory,json_object_get_string(v),json_type_object);
+            json_object *ph=p?object_field(p,"sha256",json_type_string):NULL, *qh=q?object_field(q,"sha256",json_type_string):NULL;
+            if(!ph||!qh||strcmp(json_object_get_string(ph),json_object_get_string(qh))) return false;
+        }
+    }
+    return true;
+}
+int main(int argc, char **argv) {
+    if (argc != 6) { fputs("Usage: lie-mtp-frontier-capture MODEL CASE.json CASE-SHA256 NEW-DIRECTORY PREDICTOR\n", stderr); return 2; }
+    umask(077); struct sigaction action = {.sa_handler=stop}; sigemptyset(&action.sa_mask);
+    sigaction(SIGINT, &action, NULL); sigaction(SIGTERM, &action, NULL);
+    json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
+    uint64_t context=0, chunk=0, seed=0; size_t prompt_count=0, prefix_count=0;
+    int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
+    int32_t *prefix=input?tokens(input,"prefix_ids",&prefix_count):NULL;
+    json_object *rope=input?object_field(input,"rope",json_type_string):NULL; lie_rope_profile profile;
+    bool valid = input && prompt && prefix && prompt_count &&
+        scalar(input,"context",32,LIE_CONTEXT_LIMIT,&context) && scalar(input,"chunk",1,32768,&chunk) &&
+        scalar(input,"seed",0,INT64_MAX,&seed) && rope &&
+        lie_rope_profile_parse(json_object_get_string(rope),&profile) &&
+        prompt_count + prefix_count + 16 < context && chunk <= context;
+    if (!valid) { json_object_put(input); free(prompt); free(prefix); fputs("Invalid or mismatched private case.\n",stderr); return 2; }
+    if (mkdir(argv[4],0700)) { json_object_put(input); free(prompt); free(prefix); return 2; }
+    int dir=open(argv[4],O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
+    if (dir<0) { json_object_put(input); free(prompt); free(prefix); return 2; }
+    json_object *report=json_object_new_object(), *inventory=json_object_new_object(), *arms=json_object_new_array();
+    text(report,"schema","synapse-lie.mtp-frontier-capture.v1"); text(report,"case_sha256",argv[3]);
+    text(report,"binary_encoding","native little-endian F32/I32/U32; penalties are U32 triples");
+    text(report,"classification",lie_backend_is_synthetic()?"NOT-INFERENCE":"ORIGINAL-WEIGHT-NUMERICAL-DIAGNOSTIC");
+    text(report,"state_semantics","Teacher-forced singleton GPU prefix; fresh deterministic RNG per restored arm; not an exact HTTP/cache resume.");
+    boolean(report,"quality_qualified",false); boolean(report,"performance_qualified",false);
+    number(report,"context",context); number(report,"chunk",chunk); number(report,"seed",seed);
+    number(report,"prompt_count",prompt_count); number(report,"forced_prefix_count",prefix_count);
+    json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);
+    lie_model *model=NULL; lie_sequence *sequence=NULL; lie_state *state=NULL; lie_error error={0};
+    float *initial=NULL, *row=NULL, *first=NULL, *single_after=NULL;
+    float *repeat_rows[3]={0}; lie_mtp_outcome repeat_outcomes[3]={{0}};
+    json_object *repeat_events[3]={0};
+    unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
+    bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0;
+    lie_model_options options={.abi_version=LIE_EXECUTOR_ABI,.struct_bytes=sizeof(options),
+        .context_tokens=(uint32_t)context,.prefill_chunk_tokens=(uint32_t)chunk,.rope_profile=profile};
+    lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
+        .temperature=1,.top_k=20,.top_p=.95,.seed=(int64_t)seed};
+    if (lie_backend_open_mtp(argv[1],&options,1,argv[5],7,&model,&error)!=LIE_OK) goto done;
+    lie_model_info info={0};
+    if (lie_model_get_info(model,&info,&error)!=LIE_OK || info.vocab_tokens<2 || info.vocab_tokens>1048576) goto done;
+    vocab=info.vocab_tokens; number(report,"vocab",vocab);
+    for(size_t i=0;i<prompt_count;++i) if((uint32_t)prompt[i]>=vocab) goto done;
+    for(size_t i=0;i<prefix_count;++i) if((uint32_t)prefix[i]>=vocab) goto done;
+    initial=malloc(vocab*sizeof(float)); row=malloc(vocab*sizeof(float)); first=malloc(vocab*sizeof(float)); single_after=malloc(vocab*sizeof(float));
+    for(unsigned i=0;i<3;++i) repeat_rows[i]=malloc(vocab*sizeof(float));
+    if(!initial||!row||!first||!single_after||!repeat_rows[0]||!repeat_rows[1]||!repeat_rows[2]) goto done;
+    if(lie_sequence_create(model,&sequence,&error)!=LIE_OK || lie_sequence_configure(sequence,&generation,&error)!=LIE_OK) goto done;
+    for(size_t at=0;at<prompt_count;) {
+        at=prompt_count-at>chunk?at+(size_t)chunk:prompt_count;
+        if(interrupted||lie_sequence_prefill(sequence,prompt,at,&error)!=LIE_OK) goto done;
+    }
+    for(size_t i=0;i<prefix_count;++i) {
+        lie_decode_result out={0};
+        if(interrupted || lie_sequence_force_next_token(sequence,prefix[i],&error)!=LIE_OK ||
+            lie_sequence_decode(sequence,&out,&error)!=LIE_OK || out.emitted!=1 || out.stop ||
+            out.token!=prefix[i] || out.position!=prompt_count+i+1) goto done;
+    }
+    if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"common-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
+    lie_state_layout layout; uint64_t retained=0;
+    if(lie_state_plan(sequence,&layout,&retained,&error)!=LIE_OK || retained>STATE_LIMIT ||
+        lie_state_capture(sequence,&layout,STATE_LIMIT,&state,&error)!=LIE_OK ||
+        lie_sequence_close(&sequence,&error)!=LIE_OK) goto done;
+    number(report,"snapshot_retained_bytes",lie_state_bytes(state));
+    const unsigned widths[ARMS]={1,2,3,4,5,6,7,8,7,1,8};
+    int32_t first_seed=-1;
+    for(unsigned arm=0;arm<ARMS;++arm) {
+        if(interrupted || lie_sequence_create(model,&sequence,&error)!=LIE_OK ||
+            lie_sequence_configure(sequence,&generation,&error)!=LIE_OK ||
+            lie_state_restore(sequence,state,&error)!=LIE_OK || !frontier(sequence,row,vocab,&error) ||
+            memcmp(row,initial,vocab*sizeof(float))) goto done;
+        json_object *entry=json_object_new_object(), *events=json_object_new_array();
+        number(entry,"arm",arm); number(entry,"requested_budget",widths[arm]); json_object_object_add(entry,"events",events);
+        json_object_array_add(arms,entry);
+        observer_state observation={.dir=dir,.arm=arm,.vocab=(unsigned)vocab,.inventory=inventory,.events=events,.first_verification=first};
+        lie_sampling_observer observer={LIE_SAMPLING_OBSERVER_ABI,sizeof(observer),observe,&observation}; lie_mtp_outcome out={0};
+        lie_status status=lie_sequence_decode_mtp_observed(sequence,widths[arm],&observer,&out,&error);
+        number(entry,"actual_status",status); number(entry,"emitted",out.emitted); number(entry,"stop",out.stop);
+        number(entry,"actual_drafted",out.drafted); number(entry,"actual_accepted",out.accepted);
+        number(entry,"verification_rows",observation.verification_rows);
+        if(status!=LIE_OK||observation.failed||!observation.traces||out.status!=LIE_OK||out.stop>1||out.emitted>widths[arm]||
+            (!out.stop&&!out.emitted)||out.drafted>=widths[arm]||out.accepted>out.drafted||
+            out.position!=prompt_count+prefix_count+out.emitted || !frontier(sequence,row,vocab,&error)) goto done;
+        for(unsigned i=0;i<out.emitted;++i) if(out.tokens[i]<0||(size_t)out.tokens[i]>=vocab) goto done;
+        if(!arm) { first_seed=out.emitted?out.tokens[0]:-1; memcpy(single_after,row,vocab*sizeof(float)); }
+        boolean(entry,"first_seed_matches_singleton",out.emitted&&first_seed==out.tokens[0]);
+        if(observation.verification_rows && out.emitted && first_seed==out.tokens[0]) {
+            double maximum=0, squared=0; unsigned different=0;
+            for(size_t i=0;i<vocab;++i) { double diff=fabs((double)first[i]-single_after[i]);
+                if(memcmp(first+i,single_after+i,sizeof(float))) ++different;
+                if(diff>maximum) maximum=diff; squared+=diff*diff; }
+            number(entry,"singleton_cross_geometry_different_elements",different);
+            json_object_object_add(entry,"singleton_cross_geometry_max_abs",json_object_new_double(maximum));
+            json_object_object_add(entry,"singleton_cross_geometry_rms",json_object_new_double(sqrt(squared/vocab)));
+        }
+        char name[80]; snprintf(name,sizeof(name),"arm-%02u-output.i32",arm);
+        if(!blob(dir,name,out.tokens,out.emitted*sizeof(int32_t),inventory)) goto done;
+        snprintf(name,sizeof(name),"arm-%02u-frontier.f32",arm);
+        if(!blob(dir,name,row,vocab*sizeof(float),inventory)) goto done;
+        for(unsigned r=0;r<3;++r) if(widths[arm]==repeat_widths[r]) {
+            if(!repeat_saved[r]) { repeat_outcomes[r]=out; memcpy(repeat_rows[r],row,vocab*sizeof(float)); repeat_events[r]=events; repeat_saved[r]=true; }
+            else { lie_mtp_outcome *before=&repeat_outcomes[r];
+                bool equal=out.emitted==before->emitted && out.stop==before->stop && out.drafted==before->drafted &&
+                    out.accepted==before->accepted && out.position==before->position &&
+                    !memcmp(out.tokens,before->tokens,out.emitted*sizeof(int32_t)) && !memcmp(row,repeat_rows[r],vocab*sizeof(float)) &&
+                    same_events(repeat_events[r],events,inventory);
+                boolean(entry,"same_geometry_repeat_equal",equal); repeat_equal &= equal;
+            }
+        }
+        if(lie_sequence_close(&sequence,&error)!=LIE_OK) goto done;
+        ++completed;
+    }
+    ok=completed==ARMS&&repeat_equal;
+done:
+    if(sequence && lie_sequence_close(&sequence,&error)!=LIE_OK) ok=false;
+    lie_state_destroy(&state);
+    if(model && lie_model_close(&model,&error)!=LIE_OK) ok=false;
+    boolean(report,"capture_valid",ok); number(report,"completed_arms",completed); boolean(report,"same_geometry_repeats_equal",repeat_equal);
+    boolean(report,"interrupted",interrupted!=0); text(report,"provider_error",error.message);
+    const char *json=json_object_to_json_string_ext(report,JSON_C_TO_STRING_PRETTY);
+    int fd=openat(dir,"capture.json",O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC|O_NOFOLLOW,0600);
+    if(fd<0) ok=false; else { if(!write_all(fd,json,strlen(json))) ok=false; if(close(fd)) ok=false; }
+    close(dir); json_object_put(report); json_object_put(input); free(prompt); free(prefix);
+    free(initial); free(row); free(first); free(single_after); for(unsigned i=0;i<3;++i) free(repeat_rows[i]);
+    /* No physical tokens, prompts, model text, RNG or provider errors on stdout. */
+    printf("{\"capture_valid\":%s,\"completed_arms\":%u,\"quality_qualified\":false,\"performance_qualified\":false}\n",ok?"true":"false",completed);
+    return ok?0:1;
+}

@@ -1,3 +1,27 @@
+## 2026-11-12 — R936: matched-prefix numerical diagnostic prepared and CPU-checked
+
+Added an owner-only C17 diagnostic over the existing executor/state/observer
+contracts. It SHA-binds a private physical-token case, prefills its actual prompt,
+teacher-forces its accepted prefix with real singleton forwards in the model
+provider, and restores one typed prefix for budgets1..8 plus1/7/8 repeats.
+It saves full F32 target/proposal/verification rows, RNG/proposal metadata,
+confirmed tokens and final frontier; same-geometry repeats compare all captured
+rows/metadata as well as output. Requested budget and actual adaptive drafted/
+accepted counts stay separate. Cross-geometry row differences are diagnostics,
+not automatically numerical harm. Fresh deterministic RNG is explicit: this is
+not an exact resume of the original HTTP/cache/sampling state.
+
+Four focused CPU fixtures pass normally and with ASan/UBSan/default LSan;
+the capture contract exercises eleven positive/rejection cases per mode,
+including nonfinite/missing rows, changed repeated rows/output, altered restore,
+bad position, SHA mismatch and malformed input. Peak92.75C, no GPU libraries or
+model inference. The first fake-predictor frontier failure and sanitized-link
+failure remain preserved; only the fake forced-token frontier and fixture link
+are corrected. Production numerical code/defaults and Mini/Harbor are unchanged.
+Actual model capture awaits R931's complete-capture retirement and fresh gates;
+no anomaly is closed by these CPU checks.
+[Source/binary/check record](development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
+
 ## 2026-11-12 — R935: short-burst dispatch clipping reproduced in the actual C17 core
 
 A new deterministic CPU fixture emits one confirmed seed token, holds its

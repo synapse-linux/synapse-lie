@@ -494,6 +494,26 @@ patch, or old-score reuse. The contemplated stop sent no signal; normal PASS
 and actual closure receipts take precedence over the earlier stop proposal.
 [Count-only collected validation](development/validation/mini-sampling-qualified-r927-result-2026-11-12.json).
 
+### R936: numerical-width diagnostic ready; no model fix claimed
+
+The new C17 `lie-mtp-frontier-capture` SHA-binds one private physical prompt and
+accepted prefix, teacher-forces it through singleton forwards and restores the
+same typed numerical state for requested budgets1..8, repeating1/7/8. Actual
+drafted/accepted counts and observed verification rows are retained: the adaptive
+length controller can choose fewer rows than the requested budget. Full F32 rows,
+proposal/RNG metadata and outputs stay private. Exact same-geometry repeated
+rows/output must agree; cross-geometry bit differences are diagnostic only.
+The destination sampler starts fresh at a recorded seed, so this is explicitly
+not exact replay of R931's entropy-seeded HTTP/cache state.
+
+Four focused CPU contracts pass normally and with ASan/UBSan/default LSan,
+including eleven capture/rejection cases per mode. The actual numerical probe
+has not run. R931's persistent loop still awaits complete physical capture and
+owned diagnostic retirement; its original19-task qualification remains
+incomplete. No Mini/Harbor/parser change, output injection, numerical default
+change or new quality score is introduced. TB-A01/A02 stay open.
+[R936 source-bound validation](development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
+
 ## Evidence and closure discipline
 
 Current count-only evidence is in the linked checkpoint. Historical complete
