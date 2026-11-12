@@ -1,0 +1,51 @@
+{
+  "schema": "synapse-lie.mtp-all-row-r941-result.v1",
+  "plan_sha256": "395b62a99373bfcfdd4272163249abd1436deeb8a1794c2cb040a27e04df90a3",
+  "source_binary_sha256": "fd38448df2a0c53ee52237cf83775ceaf32450be12001f7de04d7959fcf1ea9e",
+  "passed": true,
+  "strong_sha256": "1277b0051e270ce559115d3fd4015bf894f5b0af04a95377eaf92bb0fcea666c",
+  "release_sha256": "3e741c4d2bb0f0d8be5b8ce1be494d95d2f84de0ac40d0a6a7ce4794c575ae93",
+  "artifact_hashes_verified": 786,
+  "rows": [
+    {
+      "case": "cold",
+      "oracle_rows": 24,
+      "nonidentical_oracle_rows": 0,
+      "max_abs": 0.0,
+      "max_rms": 0.0,
+      "reached_widths": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "case": "primed",
+      "oracle_rows": 39,
+      "nonidentical_oracle_rows": 0,
+      "max_abs": 0.0,
+      "max_rms": 0.0,
+      "reached_widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  ],
+  "total_oracle_rows": 63,
+  "nonidentical_oracle_rows": 0,
+  "external_retirement_passed": true,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "limits": [
+    "Observed causal-prefix verification rows only; actual widths1..7, not8.",
+    "Fresh RNG and reconstructed prefix are not exact old HTTP/cache/RNG state.",
+    "No numerical discrepancy is found here; this does not prove all MTP/context states correct or explain the original semantic loop."
+  ],
+  "future_grant": false
+}

@@ -11,8 +11,13 @@ pass normally and with ASan/UBSan/LSan; original-model numerical capture is stil
 pending at that CPU checkpoint. R938's original-model cold/primed-prefix
 diagnostic is now [collected and released](docs/development/validation/mini-mtp-frontier-r938-result-2026-11-12.json):
 723hashes verify; first verification rows match AR at reached widths up to7,
-but a period4loop recurs after warmup. R939 adds AR oracles for all observed
-verification rows; CPU checks pass, original-model qualification remains pending.
+but a period4loop recurs after warmup. The subsequent
+[R941 all-row comparison](docs/development/validation/mini-mtp-all-row-r941-result-2026-11-12.json)
+finds all63observed verification rows bit-identical to their causal AR oracles;
+786hashes and external retirement pass. This does not exclude every HTTP/cache
+state or qualify width8. A fresh original19-task medium/MTP suite now tests the
+existing DRY anti-repetition sampler with explicit settings, unchanged model
+and original harness. [R943 start and pending qualification](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 
 [Historical original-task capture](docs/development/validation/mini-capture-audit-r919-2026-11-12.json):

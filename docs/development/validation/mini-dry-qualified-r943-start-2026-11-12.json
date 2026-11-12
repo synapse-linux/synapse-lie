@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.original-mini-dry-r943-start.v1",
+  "plan_sha256": "a2aa6dddb3419984ef7819ed8a9999a68a98a8ffcb2922bd8adfc6f93a0b6582",
+  "admitted_at": "2026-11-12T17:00:17.105288+00:00",
+  "supervisor_pid": 41788,
+  "supervisor_start_ticks": 7255831,
+  "server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "original_tasks_planned": 19,
+  "attempts_per_task": 1,
+  "thinking_effort": "medium",
+  "MTP": "embedded; actual drafts confirmed",
+  "observed_actual_mtp_drafts": 6488,
+  "DRY": {
+    "allowed_length": 2,
+    "base": 1.75,
+    "multiplier": 1,
+    "penalty_last_n": 64,
+    "sequence_breakers": []
+  },
+  "sampling": {
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "context": 262144,
+  "chunk": 2048,
+  "whole_seconds": 218700,
+  "cpu_limit_mc": 100000,
+  "leases": [],
+  "ports": [],
+  "lease_policy": "owner-waived-five-fds",
+  "host_scope_negative_controls": 23,
+  "original_benchmark_modified": false,
+  "Harbor_modified": false,
+  "model_changed": false,
+  "numerical_kernel_changed": false,
+  "default_promotion": false,
+  "original_task_receipts_at_snapshot": 0,
+  "live_loop_episodes": 0,
+  "result": "Pending; candidate configuration, not a proved cause fix or completed suite.",
+  "future_grant": false
+}

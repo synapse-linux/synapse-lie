@@ -19371,3 +19371,33 @@ must bind the immediate tail, original R888 canonical ancestor and both windows'
 receipt/owned-process absence before existing live model/KFD/boot/SDK/resource/
 thermal gates. Standing owner-waived FD/ports remain explicit. This CPU check
 does not admit a later window or overlap the active original Mini.
+
+
+## 2026-11-12 — R941 retired; original medium/MTP DRY Core-19 R943
+
+R941 numerical diagnostic strongly closes1277b0051e270ce559115d3fd4015bf894f5b0af04a95377eaf92bb0fcea666c
+and releases3e741c4d2bb0f0d8be5b8ce1be494d95d2f84de0ac40d0a6a7ce4794c575ae93.
+All786collection hashes and external owned-process/KFD/model-metadata checks
+pass. Sixty-three observed causal-prefix AR oracle comparisons are bit-identical;
+this is bounded numerical evidence, not a full-task quality score or width8gate.
+
+Fresh originalCore-19 R943 is admitted2026-11-12T17:00:17.105288UTC under frozen
+plana2aa6dddb3419984ef7819ed8a9999a68a98a8ffcb2922bd8adfc6f93a0b6582,
+supervisor41788/start7255831. Standing owner-waived five-FD/port lease lists
+are accurately recorded as leases=[]/ports=[]; no locks or peer ACK are claimed.
+Fresh boot/registry/KFD/model/resources/thermal checks and actual masked binary
+checks pass. Saved original-F32 server6ca74ad2, portableROCm10, medium/embeddedMTP,
+C1/context262144/Yarn2/chunk2048/autoRAMKV/liveON/context-bound output and
+sampling1/k20/p.95 remain. Existing standard DRY sampler is explicitly enabled
+at multiplier1/base1.75/allowed2/window64/no breakers for this candidate run.
+No default promotion or root-cause fix is implied. Actual drafts and live-cache
+reuse pass the unscored guards; the original first task is running.
+
+All19original tasks retain one attempt, originalMini/Harbor/parser/verifiers,
+history and10800sagent timeout, in the retained order. CPU100C,218700swhole
+bound; keeper owns all workload/groups/containers, collection/review/strong
+closure/release and external checks. No build, model change/hash/conversion,
+installation or tuning of the host, foreign cleanup or future grant. Original
+task-container setup remains part of the unchanged authorized benchmark.
+A separate bounded passive CPU observer may read only owned OCaml-container
+inspect/events; no docker exec, mutation or new GPU request is introduced.

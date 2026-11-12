@@ -1,0 +1,129 @@
+{
+  "schema": "synapse-lie.saved-row-dry-screen.v1",
+  "passed": true,
+  "source_sha256": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e",
+  "library_sha256": "15fbb87a9d688ab93e5be2d98a09f5a9e094bcd55f381add8e9e7983914172a5",
+  "rows": [
+    {
+      "case": "cold",
+      "multiplier": 0.0,
+      "base": 1.75,
+      "allowed_length": 2,
+      "window": 64,
+      "breakers": "explicit-none; not default tokenized breakers",
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "cold",
+      "multiplier": 1.0,
+      "base": 1.75,
+      "allowed_length": 2,
+      "window": 64,
+      "breakers": "explicit-none; not default tokenized breakers",
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "primed",
+      "multiplier": 0.0,
+      "base": 1.75,
+      "allowed_length": 2,
+      "window": 64,
+      "breakers": "explicit-none; not default tokenized breakers",
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "primed",
+      "multiplier": 1.0,
+      "base": 1.75,
+      "allowed_length": 2,
+      "window": 64,
+      "breakers": "explicit-none; not default tokenized breakers",
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 18,
+        "largest_probability": 0.24726080404212075
+      },
+      "top_candidate_changed": true,
+      "changed_logits": 1
+    }
+  ],
+  "GPU_used": false,
+  "model_forward": false,
+  "original_task_score": false,
+  "quality_qualified": false,
+  "default_changed": false,
+  "limits": [
+    "Mathematical saved-row support change only; it does not prove the model escapes a loop or retains task quality.",
+    "Breakers explicitly disabled for this isolated hypothesis; normal default breakers are not represented.",
+    "Future actual original-model and unchanged original-task qualification remain required."
+  ],
+  "evidence_source_sha256": "1c8708e1cccf6ec473991074f206a54a5dfa47bbc0d14ab7957e6f7f7ace8d1d",
+  "screen_result_sha256": "aa048bb74398af25274d9c382a2b224c355fceb38509d31e42df9c1ac8d3ff99",
+  "cpu_commands": {
+    "build-c17-dry": {
+      "command": [
+        "/usr/bin/cc",
+        "-std=c17",
+        "-O2",
+        "-shared",
+        "-fPIC",
+        "-I",
+        "include",
+        "src/dry.c",
+        "-o",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/liblie-dry-screen.so",
+        "-lm"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 0.25074258097447455,
+      "guard": null,
+      "cpu_samples": 1,
+      "peak_cpu_mc": 85500,
+      "GPU_used": false,
+      "model_inference": false
+    },
+    "saved-row-screen": {
+      "command": [
+        "python3",
+        "evidence/mini-dry-saved-row-screen-20261112-r942/screen.py"
+      ],
+      "actual_exit_code": 0,
+      "elapsed_s": 1.00254365906585,
+      "guard": null,
+      "cpu_samples": 4,
+      "peak_cpu_mc": 88125,
+      "GPU_used": false,
+      "model_inference": false
+    }
+  }
+}

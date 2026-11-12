@@ -1,3 +1,42 @@
+## 2026-11-12 — R941 all-row comparison complete; fresh original Core-19 R943 admitted
+
+Both R941 original-model cases, independent saved-array review and external
+retirement pass;786hashes verify. All63observed verification rows—24cold and
+39primed—match singleton AR at their identical confirmed causal prefixes,
+bit-for-bit. Actual widths1..4cold/1..7primed; width8is unqualified. No rejected
+draft enters an oracle. This finds no numerical discrepancy at these controlled
+frontiers; it does not reconstruct the original entropy-seeded HTTP/cache state
+or prove every MTP/context correct. No kernel/source/default promotion follows.
+[Complete bounded numerical evidence](development/validation/mini-mtp-all-row-r941-result-2026-11-12.json).
+
+R942 applies the existing C17 DRY implementation only to saved logits/history,
+not model forward. Its disabled control preserves every value. At the primed
+periodic frontier, multiplier1with explicit no breakers changes one logit and
+opens top20/top-p.95support from1to18candidates; the earlier cold frontier stays
+unchanged. This is a concrete sampler hypothesis, not task-quality evidence or
+an established cause fix. [Actual CPU screen and limitations](development/validation/mini-dry-saved-row-r942-2026-11-12.json).
+
+Fresh R943 is admitted17:00:17UTC under plana2aa6ddd: original complete Core-19,
+medium/embedded MTP/C1, original-F32 server6ca74ad2/ROCm10, sampling1/k20/p.95,
+automatic RAM KV and context-bound output. Only the already-supported uniform
+DRY configuration is newly enabled: multiplier1,base1.75,allowed2,window64,
+explicit no breakers. Original Mini/Harbor/parser/verifiers/history/timeouts,
+all19tasks/order and one attempt stay unchanged. No model/precision change,
+EOS masking, MTP disable, expected-answer injection or global default promotion.
+Twenty-three CPU scope/reader negative controls pass; unscored startup/cache
+guards verify actual MTP drafts before the first original task. Zero receipts
+at this snapshot, with no live literal loop episodes; this is partial progress,
+not a completed quality result. CPU100C, bounded owned closure/release/collection
+and external checks; owner-waived FD/port lease lists remain explicitly empty.
+[Admission and exact configuration](development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
+
+The first successful native observation records3agent/tool-call steps, no parser
+rejection, empty terminal waits or repeated full action/observation roundtrips.
+Its original verdict remains pending. A separate passive observer awaits the
+owned OCaml task's Docker inspect/events to attribute the prior setup timeout;
+it performs no exec, install, container mutation, GPU work or benchmark patch.
+Seven stable anomaly items remain open and the overall goal is incomplete.
+
 ## 2026-11-12 — R938 captures complete; all-row AR oracle CPU checks pass
 
 Both original-model R938 cases complete, workload/review/owned closure and
