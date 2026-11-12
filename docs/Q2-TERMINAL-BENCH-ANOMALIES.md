@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R961 subsequently observes a retired EMPTY_FINAL in native-RoPE R959 too:
+963reasoning-only tokens, selected message-end, no prefix reuse or output-limit
+hit; physical answer and original parser agree. The4633input IDs/17677bytes
+match the original tokenizer/template. This disproves RoPE alone as a complete
+repair. R960's independent prefix/state diagnostic is now host-linked with
+the real qualified provider; masked loading and five pre-model refusal controls
+pass. No original-model oracle result or new GPU admission is claimed, and the
+unchanged original suite continues. [Native failing frontier](development/validation/mini-native-empty-frontier-r961-2026-11-12.json),
+[qualified host link](development/validation/mini-independent-prefix-host-link-r960-2026-11-12.json).
+
 Current checkpoint,22:07UTC2026-11-12: R945 is retired incomplete, preserving
 7completed receipts(6PASS/1FAIL), the failed full-scope review,1017verified
 hashes and clean external resource retirement. Native model metadata already
@@ -137,7 +147,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R945 is withdrawn incomplete after7receipts. R958 proves unnecessary static YaRN2; fresh native-RoPE R959 is admitted. | Reconcile R959 quality/loop results against preserved prior failures; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
-| TB-A02 | R945's completed fix-git and Cobol have four physical/native-matched empty finals: selected message-end, no KV-prefix hit or output-limit boundary. Exact original template bytes and37988original-tokenizer IDs match these inputs. | Qualify the native-RoPE correction and reconcile natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits; numerical cause remains unproven. |
+| TB-A02 | R945 has four input/physical/native-matched empty finals. R961 also binds a native-RoPE recurrence:963reasoning-only tokens, message-end, no prefix reuse/LENGTH;4633input IDs match the original. RoPE alone is insufficient. | Complete the unchanged original suite, then compare the bound frontier with the independently reconstructed-prefix/first-forward oracle. Tool host-link is ready; original-model result is pending. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
@@ -348,6 +358,11 @@ priorities, not confirmed product-defect severities.
   add shared C17 penalty parsing so later numerical comparisons can retain the
   actual opt-in DRY settings. All28normal/sanitized synthetic cases pass; a bound
   empty-final prefix is prepared privately, with no real-provider run/admission.
+  R960 subsequently host-links this exact current C17 diagnostic with the
+  qualified numerical/provider archives unchanged,55pinned loader dependencies
+  and five pre-model refusal controls. This closes the missing binary preparation,
+  not original-model prefix-state qualification; fresh post-suite admission and
+  the actual numerical comparison remain required.
   R943 is retired after three PASS results with56parser rejections/two empty
   finals. Its full-scope operational review remains failed. R945's first three
   completed tasks have no literal loop or empty final, but the first artifact
@@ -413,7 +428,12 @@ priorities, not confirmed product-defect severities.
   R957 additionally matches all37988physical input IDs with the original
   tokenizer across these four cases; the input-byte match is not mistaken for
   tokenizer equivalence without this independent check. R958's static-RoPE
-  discrepancy remains a candidate generation cause, not a proven explanation.
+  discrepancy is not a complete explanation: R961 binds a new native-profile
+  empty final after963reasoning-only tokens/4026bytes, with selected message-end,
+  zero prefix reuse and no output-limit/forced-close boundary. Its4633input
+  IDs and17677bytes also match the original tokenizer/template. Two private
+  causal-prefix inputs are prepared for the independent numerical oracle;
+  neither is executed in the benchmark or resumes the original entropy state.
   **Next:** reconcile natural STOP/LENGTH/cancellation in the fresh active
   native-RoPE R959 scope. If an empty final recurs, bind its actual history and state before
   another causal comparison. Do not invent a recovered answer or repeat a

@@ -1,3 +1,37 @@
+## 2026-11-12 — native-profile empty final reproduced; independent prefix tool host-linked
+
+R961 binds an already-retired first-task EMPTY_FINAL under R959's native RoPE:
+963accepted reasoning-only tokens/4026bytes, zero answer, selected message-end,
+no prefix reuse, output-limit hit or forced close. Canonical physical decoding
+and original-parser replay agree. Its4633input IDs/17677bytes independently
+match the original tokenizer and embedded template at medium. RoPE alone is
+therefore not a complete repair; the task/suite continue unchanged. Both a
+pre-terminal frontier and a32-token-earlier/four-cycle state frontier are
+prepared privately with actual accepted tokens, native profile and matching
+DRY controls. Fresh seed42is explicitly not original entropy/cache resume.
+No teacher-forced diagnostic input is sent to the benchmark.
+[Native recurrence and input binding](development/validation/mini-native-empty-frontier-r961-2026-11-12.json).
+
+R960 closes the missing host-link preparation for the current independent
+whole-prefix/actual-first-forward oracle. Only its C17 object is compiled;
+four qualified provider/numerical archives and the coherent C17 archives retain
+their exact hashes. Binary8acaf93d850e42586eb1c2f8379babe4d2de272ce02931b1973deb38521c8ace
+loads with55pinned target dependencies; masked usage exits2as expected, loader/
+ELF inspection0. Five invalid synthetic inputs refuse before model-open/output
+directory creation. No numerical kernel is rebuilt, model file opened or
+original suite changed. The actual original-model comparison is still pending,
+including ROCm10masked preflight and fresh post-suite admission.
+
+Actual preparation failures remain retained: relative link paths, missing
+loader closure/target glibc interface, one generated script indentation error
+and execute mode on the private copied loader. The failed full transitive
+transport keeps exit1; complete entries are independently hash-verified and
+only missing small entries fetched. A separate final build proof does not
+rewrite earlier failed logs/exits. These are toolchain-preparation attempts,
+not additional original task trials or quality results.
+[Host link, controls, provenance and limits](development/validation/mini-independent-prefix-host-link-r960-2026-11-12.json).
+Seven anomaly IDs stay open; no new GPU scope or future grant is claimed.
+
 ## 2026-11-12 — unnecessary static RoPE isolated; fresh native original Mini admitted
 
 R958 independently reads the original model's native262144context, rotary64

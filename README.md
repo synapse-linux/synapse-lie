@@ -10,7 +10,15 @@ not a proven quality/EOS fix. R945 is retired incomplete:7receipts,6PASS/1FAIL,
 and interrupted eighth task remain preserved. No cross-configuration score.
 [Original tokenizer parity](docs/development/validation/mini-original-tokenizer-parity-r957-2026-11-12.json)
 also matches all37988physical input IDs across the four completed empty-final
-cases. Numerical/generation causes remain open; seven anomaly IDs stay open.
+cases. Native RoPE does **not** eliminate the anomaly: a new
+[physically verified empty final](docs/development/validation/mini-native-empty-frontier-r961-2026-11-12.json)
+selects message-end after963reasoning-only tokens, without prefix reuse or an
+output-limit hit. Its4633input IDs and17677prompt bytes match the original
+tokenizer/template. The independent prefix/state diagnostic is now
+[linked to the real qualified provider](docs/development/validation/mini-independent-prefix-host-link-r960-2026-11-12.json);
+masked loading and five pre-model refusal controls pass, with no kernel rebuild
+or model forward. Its original-model comparison still needs fresh post-suite
+admission. Numerical/generation causes and seven anomaly IDs remain open.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,
@@ -68,8 +76,9 @@ native exceptions at that checkpoint; it was subsequently retired for the
 non-native profile correction described above.
 The [numerical diagnostic now accepts the same DRY controls](docs/development/validation/mini-frontier-penalty-controls-r954-2026-11-12.json)
 through the shared C17 parser;28normal/sanitized synthetic contracts pass.
-The exact accepted-token empty-final frontier is prepared privately, but the
-current diagnostic is not linked with the real provider or admitted on the GPU.
+The exact accepted-token empty-final frontier is prepared privately. The
+diagnostic is subsequently linked with the real provider in R960, but its
+original-model numerical comparison remains pending.
 [Original-template input parity](docs/development/validation/mini-original-template-parity-r956-2026-11-12.json)
 now finds exact bytes for all four completed empty-final prompts:2525/7765/13058/
 14640tokens. The original embedded Jinja template uses the scope's explicit
