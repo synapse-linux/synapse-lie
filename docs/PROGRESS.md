@@ -1,3 +1,22 @@
+## 2026-11-12 — R932: per-task anomaly reconciliation prepared without changing the suite
+
+The CPU-only retired-suite reader joins each captured completion's unique
+retirement frontier to original per-task before/after snapshots. It verifies
+all collected source hashes, exact native parser rejections, canonical token
+repetition counters, action/feedback projections and original phase intervals.
+Missing native trajectories are explicit, never silently counted as zero;
+accepted normalized ATIF prose is never parsed as a raw JSON response.
+
+Replay on actual retired R917 and R927 independently agrees with R929, including
+the positive old failures (five empty finals, one invalid JSON, nine exact-repeat
+episodes). It adds original environment/agent/verifier phase attribution while
+keeping interaction text and physical/logical IDs private. The three native
+Harbor source files are independently rebound to the retained official wheel,
+including tmux handling; no harness or model/runtime edit is introduced. This
+qualifies the reader on two actual single-task captures, not a completed19task
+result. R931 remains active under its existing immutable plan and keeper.
+[Source-bound validation](development/validation/mini-native-suite-reader-r932-2026-11-12.json).
+
 ## 2026-11-12 — R931 complete original Core-19 context-bound qualification admitted
 
 Plan5826a3ec5e4d3c022a65f9b2246c0177e1206c1d50f6ab267620e3103392797d
