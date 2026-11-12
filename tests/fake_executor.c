@@ -455,6 +455,9 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       s->forced = false;
       s->prompt[s->position++] = s->forced_token;
       if (s->model->mtp) s->predictor_position = s->position - 1;
+      /* Generic diagnostic IDs advance this synthetic continuation counter;
+       * byte-coded reasoning-close fixtures retain their existing semantics. */
+      if(s->forced_token<128||s->forced_token>=384)++s->step;
       *out = (lie_decode_result){s->forced_token, 1, 0, s->position};
       /* Synthetic model continuation after a real accepted close marker. */
       size_t close_bytes = strlen(s->model->reasoning_format.close_marker);
@@ -671,7 +674,7 @@ lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p,
 }
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t token, lie_error *e) {
   owner(s->model);
-  if (!s->position || s->forced || token < 128 || token >= 384)
+  if (!s->position || s->forced || token < 0 || token >= 2047)
     return error(e, LIE_INVALID, "invalid fixture forced token");
   s->forced = true; s->forced_token = token; return LIE_OK;
 }

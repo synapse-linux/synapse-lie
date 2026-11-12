@@ -35,7 +35,7 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R927 sampling correction improves one task; R931's complete capture proves a four-token period through the context remainder and is intentionally retired incomplete. | R938 matched-prefix numerical/sampling/width diagnosis is active; then demonstrate a fix and qualify a fresh original19-task run. |
+| TB-A01 | R931 is retired incomplete with full loop capture. R938 reproduces a period4suffix; first verification rows equal AR through reached width7, later rows still unqualified. | R939 all-row AR oracle CPU contracts pass; run the actual all-row diagnosis, demonstrate a fix, then qualify a fresh original19-task run. |
 | TB-A02 | R927 reduces natural empty STOPs5->1 and reasoning LENGTHs9->3; the empty final follows three reasoning-losing recoveries. Chronology is not causality. | Qualify context-bound output in R931, then isolate any residual EOS without fabricated answers or harness edits. |
 | TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
 | TB-A04 | MTEB passes both checks. R930 binds the configure-git-webserver failure to a denied repository reflog write during the verifier's SSH push; reward0/no exception retained. | Qualify original task configuration under the corrected serving policy; owner/mode and a numerical cause remain unproven. |

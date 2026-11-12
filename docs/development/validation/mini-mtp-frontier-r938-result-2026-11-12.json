@@ -1,0 +1,129 @@
+{
+  "schema": "synapse-lie.mtp-frontier-r938-result.v1",
+  "passed": true,
+  "plan_sha256": "36bf0a57fb5221e80072da9775e2bf53dce1bbfd48e7d69d68d0ee7e69552e15",
+  "strong_sha256": "24c3dd44e1316effae04d22b7e9c8557804047ae0be680bba63d95c6b849e0fe",
+  "release_sha256": "dfca66052661956decccdf51df7c3ca40865724c8d59e493f7678f91f22ad909",
+  "artifact_hashes_verified": 723,
+  "external_retirement_passed": true,
+  "actual_model_cases": 2,
+  "budget_arms": 22,
+  "rows": [
+    {
+      "case": "cold",
+      "common_frontier_tokens": 10494,
+      "warmup_cycles": 0,
+      "warmup_new_tokens": 0,
+      "first_verification_rows_equal_to_singleton": true,
+      "actual_widths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "sampled_rows": [
+        {
+          "row": "common-frontier.f32",
+          "top_k": 20,
+          "top_p": 0.95,
+          "nucleus_tokens": 11,
+          "largest_probability": 0.6154161471421236,
+          "entropy_nats": 1.3864084467923095,
+          "top_two_logit_gap": 1.4504547119140625,
+          "min_logit": -8.530909538269043,
+          "max_logit": 19.760971069335938
+        },
+        {
+          "row": "arm-00-frontier.f32",
+          "top_k": 20,
+          "top_p": 0.95,
+          "nucleus_tokens": 6,
+          "largest_probability": 0.9122507136603819,
+          "entropy_nats": 0.43481043034215827,
+          "top_two_logit_gap": 3.4872303009033203,
+          "min_logit": -8.87398624420166,
+          "max_logit": 21.653766632080078
+        }
+      ]
+    },
+    {
+      "case": "primed",
+      "common_frontier_tokens": 10617,
+      "warmup_cycles": 32,
+      "warmup_new_tokens": 123,
+      "first_verification_rows_equal_to_singleton": true,
+      "actual_widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sampled_rows": [
+        {
+          "row": "common-frontier.f32",
+          "top_k": 20,
+          "top_p": 0.95,
+          "nucleus_tokens": 1,
+          "largest_probability": 1.0,
+          "entropy_nats": -0.0,
+          "top_two_logit_gap": 9.767581939697266,
+          "min_logit": -8.161125183105469,
+          "max_logit": 22.381141662597656
+        },
+        {
+          "row": "arm-00-frontier.f32",
+          "top_k": 20,
+          "top_p": 0.95,
+          "nucleus_tokens": 1,
+          "largest_probability": 1.0,
+          "entropy_nats": -0.0,
+          "top_two_logit_gap": 8.595361709594727,
+          "min_logit": -9.954859733581543,
+          "max_logit": 24.955963134765625
+        }
+      ]
+    }
+  ],
+  "warmup_original_match": {
+    "warmup_tokens": 123,
+    "matching_original_prefix_tokens": 76,
+    "all_warmup_matches_original": false,
+    "suffix_periods": [
+      {
+        "period": 4,
+        "start": 78,
+        "repetitions": 11
+      },
+      {
+        "period": 8,
+        "start": 78,
+        "repetitions": 5
+      },
+      {
+        "period": 12,
+        "start": 78,
+        "repetitions": 3
+      }
+    ],
+    "quality_qualified": false
+  },
+  "source_artifact_sha256": {
+    "offline-row-distribution.json": "604405dfdd44e4e1c5d99ceaf3556248f7860b3f5e1bf1ea96ce4edbd2cf23b3",
+    "warmup-original-match.json": "ed239fef236dc7033bb978916604793e1fff52ec4edc30fef9629efa5b87885f",
+    "halo-q2-mini-mtp-frontier-20261112-r938/q2/cold-capture/capture.json": "132fa8c095ff241492ed4a95fbbb701b3be4c490590e2524ae577447055d530e",
+    "halo-q2-mini-mtp-frontier-20261112-r938/q2/primed-capture/capture.json": "f67e42258c53934a5434e5d07a0eca8d91b1f3a49e8e9d5e79c7e10e8f9be0a8"
+  },
+  "limits": [
+    "No task-quality or performance score.",
+    "Fresh seed/prefix restore is not exact replay of the entropy-seeded HTTP/cache state.",
+    "Actual widths1..4cold and1..7primed; width8was not reached.",
+    "Only the first verification row is compared with AR in this revision; later rows remain to be checked.",
+    "Top-k/top-p statistics are a mathematical CPU analysis of saved logits, not CPU model forward."
+  ],
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "future_grant": false
+}

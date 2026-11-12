@@ -1,3 +1,30 @@
+## 2026-11-12 — R938 captures complete; all-row AR oracle CPU checks pass
+
+Both original-model R938 cases complete, workload/review/owned closure and
+external retirement pass;723hashes verify. Actual reached widths are1..4cold
+and1..7primed, not8. All comparable first verification rows equal the singleton
+row bit-for-bit; same-geometry repeated full rows/output also agree. This does
+not qualify later verification rows or prove general MTP/state correctness.
+
+The primed case records32unchanged adaptive cycles/123new tokens. It matches76
+original subsequent tokens, then diverges; its suffix still develops period4
+from warmup offset78. Saved-logit top20/top-p.95 analysis retains one candidate
+at that later frontier and after its singleton step. This is a reproduced
+pathology and distribution observation, not established kernel/sampling
+causality or a Mini score. The original entropy-seeded/cache state is not
+reconstructed. [Collected result and limits](development/validation/mini-mtp-frontier-r938-result-2026-11-12.json).
+
+R939 extends only the diagnostic: every observed verification row now gets a
+singleton AR forward at its identical confirmed causal prefix. No rejected
+proposal enters that oracle. Full rows/differences are retained; differences
+remain diagnostic, not a task-quality veto. Four focused CPU fixtures pass
+normally and with ASan/UBSan/default LSan, with14capture/rejection/sensitivity
+cases per mode. A deliberately changed oracle row is detected while its
+structural capture stays valid. Synthetic generic-ID forcing is extended for
+this test; production numerical/generation defaults and Mini/Harbor unchanged.
+Actual all-row original-model qualification is pending.
+[CPU validation](development/validation/mini-mtp-all-row-oracle-r939-2026-11-12.json).
+
 ## 2026-11-12 — R931 retired with full loop capture; R938 numerical diagnosis admitted
 
 R931 is intentionally incomplete: zero original task receipts, not a failed or

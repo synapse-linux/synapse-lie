@@ -16,7 +16,7 @@ add_executable(frontier-fixture
 target_compile_features(frontier-fixture PRIVATE c_std_17)
 target_compile_options(frontier-fixture PRIVATE -Wall -Wextra -Werror -Wno-misleading-indentation)
 target_link_libraries(frontier-fixture PRIVATE lie_core PkgConfig::FRONTIER_JSON OpenSSL::Crypto m)
-target_link_options(frontier-fixture PRIVATE -Wl,--wrap=lie_sequence_logits -Wl,--wrap=lie_state_restore)
+target_link_options(frontier-fixture PRIVATE -Wl,--wrap=lie_sequence_logits -Wl,--wrap=lie_state_restore -Wl,--wrap=lie_sequence_force_next_token)
 if(LIE_SANITIZERS)
   target_compile_options(frontier-fixture PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
   target_link_options(frontier-fixture PRIVATE -fsanitize=address,undefined)

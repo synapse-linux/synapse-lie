@@ -8,8 +8,11 @@ period extending from output5466to the end. No original task receipt or complete
 `lie-mtp-frontier-capture` compares restored-prefix sampling rows at budgets1..8,
 records actual adaptive drafts, and repeats budgets1/7/8. Four CPU contracts
 pass normally and with ASan/UBSan/LSan; original-model numerical capture is still
-pending at that CPU checkpoint. R938 now runs the bounded original-model
-cold/primed-prefix diagnostic, with unchanged numerical archives; no result yet.
+pending at that CPU checkpoint. R938's original-model cold/primed-prefix
+diagnostic is now [collected and released](docs/development/validation/mini-mtp-frontier-r938-result-2026-11-12.json):
+723hashes verify; first verification rows match AR at reached widths up to7,
+but a period4loop recurs after warmup. R939 adds AR oracles for all observed
+verification rows; CPU checks pass, original-model qualification remains pending.
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 
 [Historical original-task capture](docs/development/validation/mini-capture-audit-r919-2026-11-12.json):

@@ -1,0 +1,55 @@
+{
+  "schema": "synapse-lie.mtp-all-verification-rows-oracle-cpu.v1",
+  "base_commit": "a3423d4ec",
+  "passed": true,
+  "classification": "CPU-CONTRACTS-NOT-INFERENCE",
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "50aa1be4efdba173c51eb39545305f7b38a2f56853e60b843d8389b710817345",
+    "tests/fake_executor.c": "7ddc4d8fb93195521fa8d5f8281dbfbe6990f0b0a19782d81f8da9fb69a3191e",
+    "tests/mtp-frontier/CMakeLists.txt": "e51e603860e172b6a1c8b4792d4a0a145f3633b265db6b8f657d055d7e910d6d",
+    "tests/mtp-frontier/observer.c": "3ea92682e9a35b25ce53cab7b73a3f841f1788850a854956da09c514e1e4ed94",
+    "tests/mtp-frontier/contract.py": "ee91ea22cd5fe79a43daddd75318daf042e2227aa21025fa2ac156d165159033"
+  },
+  "normal_ctest": 4,
+  "sanitized_ctest": 4,
+  "contract_cases_per_mode": 14,
+  "ASan": true,
+  "UBSan": true,
+  "LSan": "enabled; native host",
+  "peak_cpu_mc": 90375,
+  "new_contract": "Each observed verification row is compared with a singleton AR forward at the same confirmed causal prefix. Rejected proposals are never forced into that oracle. Full raw rows and difference metrics are retained. Cross-geometry differences do not veto task quality.",
+  "negative_control": "Alter only an AR oracle row: capture remains structurally valid, with nonzero recorded differences. Missing/nonfinite/corrupt repeated rows and invalid outcomes still fail their structural contracts.",
+  "GPU_used": false,
+  "model_forward": false,
+  "production_numerical_code_changed": false,
+  "default_changed": false,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "commands": {
+    "build-normal": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 89125,
+      "elapsed_s": 2.7577061969786882
+    },
+    "build-asan": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 90375,
+      "elapsed_s": 3.760387844988145
+    },
+    "test-normal": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 87250,
+      "elapsed_s": 4.260883065056987
+    },
+    "test-asan-native": {
+      "actual_exit_code": 0,
+      "guard": null,
+      "peak_cpu_mc": 85875,
+      "elapsed_s": 4.260836606961675
+    }
+  },
+  "future_grant": false
+}

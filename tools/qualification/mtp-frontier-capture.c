@@ -154,7 +154,8 @@ static void observe(void *context, const lie_sampling_observation *row) {
     char name[80]; snprintf(name, sizeof(name), "arm-%02u-trace-%02u.f32", s->arm, s->traces);
     if (!blob(s->dir, name, row->logits, row->logit_count*sizeof(float), s->inventory)) { s->failed=true; return; }
     if (verification) {
-        if (!s->verification_rows) memcpy(s->first_verification, row->logits, s->vocab*sizeof(float));
+        if(s->verification_rows>=8) { s->failed=true;return; }
+        memcpy(s->first_verification+(size_t)s->verification_rows*s->vocab,row->logits,s->vocab*sizeof(float));
         ++s->verification_rows;
     }
     json_object *e = json_object_new_object(); number(e, "kind", row->kind); text(e, "logits", name);
@@ -247,7 +248,7 @@ int main(int argc, char **argv) {
     vocab=info.vocab_tokens; number(report,"vocab",vocab);
     for(size_t i=0;i<prompt_count;++i) if((uint32_t)prompt[i]>=vocab) goto done;
     for(size_t i=0;i<prefix_count;++i) if((uint32_t)prefix[i]>=vocab) goto done;
-    initial=malloc(vocab*sizeof(float)); row=malloc(vocab*sizeof(float)); first=malloc(vocab*sizeof(float)); single_after=malloc(vocab*sizeof(float));
+    initial=malloc(vocab*sizeof(float)); row=malloc(vocab*sizeof(float)); first=malloc(8*vocab*sizeof(float)); single_after=malloc(vocab*sizeof(float));
     for(unsigned i=0;i<3;++i) repeat_rows[i]=malloc(vocab*sizeof(float));
     if(!initial||!row||!first||!single_after||!repeat_rows[0]||!repeat_rows[1]||!repeat_rows[2]) goto done;
     if(lie_sequence_create(model,&sequence,&error)!=LIE_OK || lie_sequence_configure(sequence,&generation,&error)!=LIE_OK) goto done;
@@ -332,6 +333,34 @@ int main(int argc, char **argv) {
             }
         }
         if(lie_sequence_close(&sequence,&error)!=LIE_OK) goto done;
+        /* Every observed target row has an AR oracle at its identical causal
+         * prefix. Only already-confirmed seed/accepted IDs are teacher-forced;
+         * a rejected proposal is never put into the oracle. Cross-geometry
+         * differences are recorded, not used as a task-quality veto. */
+        json_object *oracle=json_object_new_array();json_object_object_add(entry,"oracle",oracle);
+        if(observation.verification_rows) {
+            if(observation.verification_rows>out.emitted || lie_sequence_create(model,&sequence,&error)!=LIE_OK ||
+                lie_sequence_configure(sequence,&generation,&error)!=LIE_OK || lie_state_restore(sequence,state,&error)!=LIE_OK) goto done;
+            for(unsigned k=0;k<observation.verification_rows;++k) {
+                lie_decode_result serial={0};
+                if(interrupted||lie_sequence_force_next_token(sequence,out.tokens[k],&error)!=LIE_OK ||
+                    lie_sequence_decode(sequence,&serial,&error)!=LIE_OK||serial.stop||serial.emitted!=1||
+                    serial.token!=out.tokens[k]||serial.position!=common_count+k+1||!frontier(sequence,row,vocab,&error)) goto done;
+                const float *target=first+(size_t)k*vocab;double maximum=0,squared=0;unsigned different=0;
+                for(size_t i=0;i<vocab;++i) {
+                    const double diff=fabs((double)target[i]-row[i]);
+                    if(memcmp(target+i,row+i,sizeof(float)))++different;
+                    if(diff>maximum)maximum=diff;squared+=diff*diff;
+                }
+                snprintf(name,sizeof(name),"arm-%02u-oracle-%02u.f32",arm,k);
+                if(!blob(dir,name,row,vocab*sizeof(float),inventory))goto done;
+                json_object *check=json_object_new_object();number(check,"verification_index",k);number(check,"prefix_tokens",serial.position);
+                text(check,"row",name);number(check,"different_elements",different);
+                json_object_object_add(check,"max_abs",json_object_new_double(maximum));
+                json_object_object_add(check,"rms",json_object_new_double(sqrt(squared/vocab)));json_object_array_add(oracle,check);
+            }
+            if(lie_sequence_close(&sequence,&error)!=LIE_OK)goto done;
+        }
         ++completed;
     }
     ok=completed==ARMS&&repeat_equal;

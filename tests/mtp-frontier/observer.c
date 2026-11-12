@@ -10,21 +10,28 @@
 #include <string.h>
 extern lie_status lie_sequence_sampling_logits(lie_sequence *,float *,size_t,size_t *,lie_error *);
 extern lie_status __real_lie_state_restore(lie_sequence *,const lie_state *,lie_error *);
+extern lie_status __real_lie_sequence_force_next_token(lie_sequence *,int32_t,lie_error *);
 static unsigned calls;
-static bool corrupt_restore;
+static bool corrupt_restore, oracle_forcing;
 static bool fault(const char *name) { const char *v=getenv("LIE_FRONTIER_FIXTURE_FAULT"); return v&&!strcmp(v,name); }
 lie_status __wrap_lie_sequence_logits(lie_sequence *s,float *out,size_t n,size_t *used,lie_error *e) {
     lie_status rc=lie_sequence_sampling_logits(s,out,n,used,e);
     if(rc==LIE_OK) {
         if(fault("nan"))out[1]=NAN;
         if(corrupt_restore)out[0]+=1;
+        if(oracle_forcing&&fault("oracle-row"))out[1]+=.25f;
     }
     return rc;
 }
 lie_status __wrap_lie_state_restore(lie_sequence *s,const lie_state *state,lie_error *e) {
     lie_status rc=__real_lie_state_restore(s,state,e);
+    oracle_forcing=false;
     if(rc==LIE_OK&&fault("restore"))corrupt_restore=true;
     return rc;
+}
+lie_status __wrap_lie_sequence_force_next_token(lie_sequence *s,int32_t token,lie_error *e) {
+    oracle_forcing=token>=384;
+    return __real_lie_sequence_force_next_token(s,token,e);
 }
 lie_status lie_sequence_decode_mtp_observed(lie_sequence *s,uint32_t limit,
     const lie_sampling_observer *observer,lie_mtp_outcome *out,lie_error *e) {
@@ -37,16 +44,15 @@ lie_status lie_sequence_decode_mtp_observed(lie_sequence *s,uint32_t limit,
         .kind=LIE_SAMPLING_OBSERVE_TARGET_DRAW,.token=(uint32_t)seed.token,.rng_before=42,.rng_after=43,
         .logits=row,.logit_count=count};
     if(!fault("missing"))observer->observe(observer->context,&event);
-    if(limit>1&&!seed.stop) {
+    for(unsigned k=1;k<limit&&!out->stop;++k) {
         rc=lie_sequence_sampling_logits(s,row,2048,&count,e);if(rc!=LIE_OK)return rc;
         if(fault("trace-nan"))row[1]=NAN;
-        if(fault("repeat-row")&&calls==9)row[1]+=.125f;
-        event.kind=LIE_SAMPLING_OBSERVE_VERIFICATION;event.rng_before=43;event.rng_after=44;event.accepted=1;
+        if(fault("repeat-row")&&calls==9&&k==1)row[1]+=.125f;
+        event.kind=LIE_SAMPLING_OBSERVE_VERIFICATION;event.rng_before=42+k;event.rng_after=43+k;event.accepted=1;
         if(!fault("missing"))observer->observe(observer->context,&event);
-        lie_mtp_outcome tail={0};uint32_t remaining=limit-1;lie_sequence *seqs[]={s};
-        rc=lie_sequences_decode_mtp(seqs,&remaining,1,&tail,e);if(rc!=LIE_OK)return rc;
-        memcpy(out->tokens+out->emitted,tail.tokens,tail.emitted*sizeof(int32_t));
-        out->emitted+=tail.emitted;out->position=tail.position;out->stop=tail.stop;
+        lie_decode_result next={0};rc=lie_sequence_decode(s,&next,e);if(rc!=LIE_OK)return rc;
+        if(next.emitted)out->tokens[out->emitted++]=next.token;
+        out->position=next.position;out->stop=next.stop;
         out->drafted=out->accepted=out->emitted-1;
     }
     if(fault("repeat-output")&&calls==9)out->tokens[0]+=1;

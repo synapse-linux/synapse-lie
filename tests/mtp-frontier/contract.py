@@ -47,9 +47,13 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert capture['same_geometry_repeats_equal'] is True
             assert [a['requested_budget'] for a in capture['arms']] == [1,2,3,4,5,6,7,8,7,1,8]
             assert all(a['first_seed_matches_singleton'] for a in capture['arms'])
-            assert all(a['verification_rows'] == (a['requested_budget'] > 1) for a in capture['arms'])
+            assert all(a['verification_rows'] == a['requested_budget']-1 for a in capture['arms'])
+            assert all(len(a['oracle'])==a['verification_rows'] for a in capture['arms'])
+            different=[row['different_elements']for a in capture['arms']for row in a['oracle']]
+            assert any(different) if fault=='oracle-row' else not any(different)
 
     run('valid', expected=0)
+    run('detected-oracle-difference', fault='oracle-row', expected=0)
     case.chmod(0o400)
     run('valid-read-only-case', expected=0)
     case.chmod(0o600)
