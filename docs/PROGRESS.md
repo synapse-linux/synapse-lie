@@ -1,3 +1,29 @@
+## 2026-11-12 — R922: physical output narrows the JSON/empty-final boundary
+
+The bounded canonical GGUF catalog reader copies only11,025,350metadata bytes;
+no tensor payload, GPU execution or model hash. Offline C17 tokenizer, UTF-8
+and reasoning-channel reconstruction covers all33R917captures. The one nonempty
+native invalid JSON matches its reconstructed final bytes exactly. All five
+empty-final parser rejections also match the complete reconstructed reasoning
+and empty answer. A known R920 HTTP response independently matches both decoded
+channels. These captured faults precede HTTP serialization; this is not proof
+of a numerical, sampling or model-quality cause. Native parser/task unchanged.
+[Count/hash-only validation](development/validation/mini-physical-text-audit-r922-2026-11-12.json).
+
+R921 ends with its frozen1800s HTTP timeout, not success. Only warmup completes;
+the interrupted target observes95,495reasoning-only tokens, with an explicitly
+incomplete/nonretired capture. Four preset requests remain unattempted. Workload
+and reviewer failures remain preserved;46hashes and external retirement pass.
+[Terminal receipt](development/validation/mini-generation-policy-r921-terminal-2026-11-12.json).
+
+R923 separately admits only the two predeclared42/43seed preset comparisons,
+same875/2100physical inputs, saved binary, MTP, medium/budget0 and16K cap.
+Plan2be090c8037a462dc7f43d6a1f75cff6e435baedd1c3f05f3d7b17c2d8bd00c5,
+admission02:12:17UTC; CPU100C,900s/request,7200s whole. No original score,
+benchmark/parser/kernel/default change or future grant. The result and original
+task qualification remain pending; seven issue IDs and the objective stay open.
+[Frozen scope](development/validation/mini-preset-matched-r923-start-2026-11-12.json).
+
 ## 2026-11-12 — R921: live bounded output-policy/preset isolation
 
 The controlled six-request study is admitted01:39:05UTC after R920's verified

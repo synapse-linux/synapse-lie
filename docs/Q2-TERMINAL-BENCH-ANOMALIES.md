@@ -156,6 +156,28 @@ nor a prefix-cache hit. Other EOS/JSON causes and the overall goal remain open.
 R921 separately varies only the cap or only the source-pinned sampling preset;
 it does not alter native Mini/Harbor, numerical kernels or production defaults.
 
+### R921/R922: more output space does not repair the first request
+
+R921 retains its actual workload/reviewer failure after the frozen1800s HTTP
+timeout. The interrupted2100-token target observes95,495reasoning-only tokens;
+its physical capture is explicitly incomplete/nonretired. Only warmup completes;
+the four preset requests do not execute.46collected hashes and external owned
+retirement pass. Raising the output cap alone is not a demonstrated fix.
+[Terminal receipt](development/validation/mini-generation-policy-r921-terminal-2026-11-12.json).
+
+R922's CPU-only canonical vocabulary/UTF-8/reasoning reconstruction checks all
+33R917captures. The one nonempty malformed JSON is byte-identical to the native
+parser input; all five empty finals match both original reasoning and absent
+answer. A known R920 HTTP reply independently validates both decoded channels.
+This narrows TB-A02/A07 before HTTP serialization without proving their numerical
+or sampling cause. Only11,025,350catalog bytes are read, no tensor payload/GPU.
+[Validation](development/validation/mini-physical-text-audit-r922-2026-11-12.json).
+
+R923 separates the two still-unattempted, predeclared sampling seeds into a
+fresh exact-input scope after verified retirement. It leaves the16K cap,
+medium/MTP/kernel paths and original benchmark unchanged. No preset/default
+promotion or original-task qualification is claimed; all seven items stay open.
+
 ## Stable checklist (one closed, seven open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
