@@ -1,3 +1,24 @@
+## 2026-11-12 — R931 complete original Core-19 context-bound qualification admitted
+
+Plan5826a3ec5e4d3c022a65f9b2246c0177e1206c1d50f6ab267620e3103392797d
+is admitted after verified R927 release and fresh idle boot/registry/KFD/model/
+resources/temperature gates. Same server6ca74ad2/original numerical archives,
+configured sampling1/top-k20/top-p0.95 and medium/MTP/C1/context262144/chunk2048/
+automatic RAM/liveKV. Existing max-output-tokens option262144 replaces16K;
+the shared core clamps automatic output to actual remaining physical context.
+No generic library default, harness, parser, verifier, task, prompt or history
+changes. Nineteen original tasks, retained order, one attempt each, all outcomes
+retained,10800s native agent timeout and218700s whole bound. CPU100C;standing
+owner-waived leases=[]/ports=[];no acquired-lock claim or future grant.
+
+Local scope/negative/privacy controls pass and source hashes are frozen; the
+live keeper and server are verified and original runner-01 is active. No new
+task verdict yet. Automatic collection/hash/independent review, owned process/
+group/container retirement, strong closure, release and external check remain
+in place. The seven residual issues need this qualification and any necessary
+matched-cause diagnosis; starting a suite does not close them.
+[Admission record](development/validation/mini-context-qualified-r931-start-2026-11-12.json).
+
 ## 2026-11-12 — R927 original sampling qualification passes; output-cap recovery remains open
 
 Original break-filter passes in2491.878716s (41:32), versus4125.030831s

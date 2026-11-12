@@ -35,14 +35,14 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R917 reproduces9exact-repeat episodes in8responses and178165reasoning tokens on original break-filter; PASS68:45 does not clear the issue. | Reproduce and isolate matched-prefix numerical/scheduling/termination cause; qualify any fix on original tasks. |
-| TB-A02 | R917 has5natural answerless STOPs and9reasoning LENGTHs at the configured16K cap, with complete physical captures; no backend failures. | Join each original completion to parser/accepted output and qualify a fix without fabricated answers or benchmark edits. |
+| TB-A01 | R927 corrected sampling: original PASS41:32, zero exact-repeat episodes versus nine in R917; three16K reasoning truncations remain. | Full original R931 qualification with actual context-bound output; isolate any residual generation failure. |
+| TB-A02 | R927 reduces natural empty STOPs5->1 and reasoning LENGTHs9->3; the empty final follows three reasoning-losing recoveries. Chronology is not causality. | Qualify context-bound output in R931, then isolate any residual EOS without fabricated answers or harness edits. |
 | TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
 | TB-A04 | MTEB passes both checks. R930 binds the configure-git-webserver failure to a denied repository reflog write during the verifier's SSH push; reward0/no exception retained. | Qualify original task configuration under the corrected serving policy; owner/mode and a numerical cause remain unproven. |
 | TB-A05 | MTEB verifier phase470.965241s, pytest two checks0.03s; original logs contain dependency installation/download work. | Attribute remaining bootstrap/network waits; do not label this GPU slowdown or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | Original R917 parser confirms5empty finals plus1invalid JSON; accepted normalized prose is not reparsed. Companion source pin is now verified. | Offline original-parser reconciliation of R913 saved responses and any necessary LIE framing fix. |
-| TB-A08 | Historical cross-turn cycles remain distinct from token repetition; no new semantic-loop exclusion is claimed. | Reconcile original full trajectories and actual feedback/context recovery, then fix demonstrated owned defects. |
+| TB-A07 | Physical-text audit places R917 malformed/empty replies before HTTP; R927 records one empty final and no invalid JSON. Accepted normalized prose is not reparsed. | Complete original-parser reconciliation in the new full suite; fix any demonstrated LIE boundary defect. |
+| TB-A08 | R927 longest identical action run is one, with no empty terminal waits; historical cross-turn cycles remain separate from literal repetition. | Reconcile all new native trajectories and recovery behavior; no general semantic-loop exclusion yet. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
 change generation, initial credits, MTP width, numerical kernels, prompt policy,
