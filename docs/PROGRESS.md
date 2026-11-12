@@ -38,6 +38,15 @@ in place. The seven residual issues need this qualification and any necessary
 matched-cause diagnosis; starting a suite does not close them.
 [Admission record](development/validation/mini-context-qualified-r931-start-2026-11-12.json).
 
+At14:39:50UTC, a completed native request emits19941tokens,19682reasoning,
+and natural STOP with an effective258790-token bound. It crosses the previous
+16Klimit without LENGTH; six scored captures are retired so far, all natural
+STOPs. This verifies the actual automatic output bound on the live model path,
+not merely a parsed option or CPU fixture. The first task verdict, full suite,
+final collection and quality qualification remain pending.
+[Count-only live snapshot](development/validation/mini-context-bound-r931-live-2026-11-12.json).
+
+
 ## 2026-11-12 — R927 original sampling qualification passes; output-cap recovery remains open
 
 Original break-filter passes in2491.878716s (41:32), versus4125.030831s

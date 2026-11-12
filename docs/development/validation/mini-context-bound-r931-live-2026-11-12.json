@@ -1,0 +1,32 @@
+{
+  "schema": "lie.original-mini-context-bound-live-observation.v1",
+  "plan_sha256": "5826a3ec5e4d3c022a65f9b2246c0177e1206c1d50f6ab267620e3103392797d",
+  "observed_at": "2026-11-12T14:39:50.086148+00:00",
+  "original_task": "break-filter-js-from-html",
+  "complete_task_verdict_pending": true,
+  "scored_retired_captures": 6,
+  "above_previous_limit": [
+    {
+      "capture_ordinal": 8,
+      "scored": true,
+      "prompt_tokens": 3354,
+      "output_tokens": 19941,
+      "reasoning_tokens": 19682,
+      "output_bound": 258790,
+      "retired": true,
+      "physical_ids_complete": true,
+      "finish_enum": 1,
+      "numeric_controls": []
+    }
+  ],
+  "reasoning_LENGTHs": 0,
+  "live_observation_only": true,
+  "final_collection_or_quality_qualification_claimed": false,
+  "original_harness_modified": false,
+  "new_GPU_work": false,
+  "source_sha256": {
+    "evidence/halo-q2-mini-context-qualified-20261112-r931/effective-output-20261112T143950089553Z.json": "57029391db5f3b1c62c3425981bc754dada269c2a61b290e0f99b57139a7d2e0",
+    "evidence/halo-q2-mini-context-qualified-20261112-r931/observe-effective-output.py": "0b0a8c1425f22c627d70a820e9a8207d380284f9846bb0f5b712c18bc27c5a0e",
+    "evidence/halo-q2-mini-context-qualified-20261112-r931/window-plan.json": "5826a3ec5e4d3c022a65f9b2246c0177e1206c1d50f6ab267620e3103392797d"
+  }
+}
