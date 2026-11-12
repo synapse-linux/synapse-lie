@@ -1,3 +1,41 @@
+## 2026-11-12 — R943 retired incomplete; R945 live with first artifact failure
+
+R943 is retired after three original PASS results. The next task was interrupted
+and remains unqualified; the original operational review and automatic summary
+fail. All981collected hashes and external resource retirement verify, including
+149complete retired captures and one explicitly partial neighbor. A separate
+subset reader validates only the three completed receipts; it does not repair
+the original failed full-scope review. The early-stop action initially failed
+automatic approval review, then the same exact keeper action was accepted after
+revalidation with the owner's existing explicit stop/restart instructions.
+No foreign process or indirect termination workaround was used.
+
+R945 is admitted at18:33:08UTC, frozen plan252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e.
+It uses the same6ca74ad2server, original model, medium/MTP/ROCm10 and sampling
+controls. The sole configuration delta restores standard DRY syntax breakers.
+Original full19order, one attempt/task, verifiers, prompts and timeouts stay
+unchanged; stop-at-first-failure is false. The owner waived FD/port leases:
+`leases=[]`, `ports=[]`; fresh boot/registry/KFD/model/resource/thermal gates
+passed. No lease acquisition is claimed. No sampler default is promoted.
+
+The first original task fails reward0/no exception in628.337516s (10:28).
+Its original filter-bypass assertion fails, with no missing-file/permission/
+timeout/import/network marker. Eight core/native turns have zero parser errors,
+empty finals, LENGTHs or literal loops. Variable-task PP1274.106/TG36.997tok/s
+are descriptive, not a controlled performance comparison. Thirteen command
+strings/durations and two completion markers reconstructed from physical output
+match the original parser/native rules exactly; all eight reasoning channels
+also match. Fifteen command/completion mutations are detected locally. The first
+audit reader incorrectly assumed command-only calls and exited1; the corrected
+saved-output reader includes original completion markers and exits0, peak83.75C.
+No new GPU work, tensor payload, benchmark patch or model-quality proof is added.
+
+At18:59:32UTC OCaml remains pending with21recorded agent steps, one parser
+rejection, zero empty rejected finals and longest identical full roundtrip1.
+Its passive original setup observer is active; Git/MTEB observers await their
+tasks. The first failure remains failed while the original suite continues.
+Seven stable anomalies remain open. [Bound retirement, admission and quality evidence](development/validation/mini-dry-r943-retired-r945-live-2026-11-12.json).
+
 ## 2026-11-12 — R943 three original PASS; C17 DRY/MTP contracts and phase attribution
 
 R943 continues unchanged:3/19 original tasks PASS, no native exceptions.

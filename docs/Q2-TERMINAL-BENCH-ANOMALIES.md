@@ -24,7 +24,25 @@ by these observations. Original Mini/Harbor, prompts, verifiers and attempt
 counts stay unchanged. Runtime/harness fixes are not applied during this scope.
 Raw model output, commands and logical request identifiers remain private.
 
-## 2026-11-12 — R943 three-task checkpoint
+## 2026-11-12 — R943 retired; R945 first failure with exact accepted-command transport
+
+R943 is retired incomplete:3completed PASS results,56parser rejections and two
+empty finals. Original review/summary failure remains retained. Collection
+verifies981hashes; external resource retirement passes. The subsequent R945
+full19suite is live with the same model/server/numerics and unchanged benchmark;
+only existing standard DRY breakers replace explicit-none. No default promotion.
+
+R945's first task fails reward0/no exception in628.337516s. The original
+filter-bypass artifact assertion fails despite zero parser errors, empty finals
+or literal loops. All13commands and two completion markers match the physically
+decoded answers through the original parser/native rules; all eight reasoning
+channels match too. The audit's initial command-only assumption fails1 and is
+preserved; its corrected saved-output reader passes0, with15sensitive mutation
+controls. This narrows the first failure to task/artifact quality without proving
+a numerical cause or a general transport exclusion. The full suite continues;
+seven issue IDs stay open. [Evidence and limits](development/validation/mini-dry-r943-retired-r945-live-2026-11-12.json).
+
+## 2026-11-12 — R943 three-task checkpoint (historical)
 
 All three completed original tasks pass. OCaml's 42 native rejections comprise
 23 unrecognized JSON objects,14 command-schema errors,3 invalid JSON and2 empty
@@ -78,14 +96,14 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R931 is retired incomplete with full loop capture. R941 finds all63observed verification rows identical to causal AR oracles through reached width7; a period4suffix still recurs in replay. | Fresh original19-task R943 now qualifies an explicit existing DRY sampler configuration. Audit loops/quality; no general numerical exclusion or default promotion is claimed. |
-| TB-A02 | R927 reduces natural empty STOPs5->1 and reasoning LENGTHs9->3; the empty final follows three reasoning-losing recoveries. Chronology is not causality. | Qualify context-bound output in R931, then isolate any residual EOS without fabricated answers or harness edits. |
-| TB-A03 | **Classified:** original agent setup's recording-tool installation times out at120s; zero model requests or verifier/agent-execution phase for OCaml. | Resolve/verify the original environment operation; no LIE-forward fix or successful rerun is claimed. |
-| TB-A04 | MTEB passes both checks. R930 binds the configure-git-webserver failure to a denied repository reflog write during the verifier's SSH push; reward0/no exception retained. | Qualify original task configuration under the corrected serving policy; owner/mode and a numerical cause remain unproven. |
-| TB-A05 | MTEB verifier phase470.965241s, pytest two checks0.03s; original logs contain dependency installation/download work. | Attribute remaining bootstrap/network waits; do not label this GPU slowdown or patch the benchmark. |
+| TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R943 first three tasks and R945 first task have no literal loop, but R945 first quality check fails. | Complete R945 quality/loop audit; do not infer universal numerical/cache/HTTP correctness or promote DRY from shorter runs. |
+| TB-A02 | R943 completed subset records two empty finals and zero LENGTHs. R945 first task records neither; its second task is still pending. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
+| TB-A03 | Original120s recording-install timeout is retained. R943's unchanged OCaml task passes with9.16s install; this does not establish the old cause. | Use passive R945 setup timing to investigate environment variance; do not relabel it as a proven LIE fix. |
+| TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
+| TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943 OCaml verifier632.91s includes an original628.74s command;619.45s are proven free of new LIE forward dispatch, with13.46s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | Physical-text audit places R917 malformed/empty replies before HTTP; R927 records one empty final and no invalid JSON. Accepted normalized prose is not reparsed. | Complete original-parser reconciliation in the new full suite; fix any demonstrated LIE boundary defect. |
-| TB-A08 | R927 longest identical action run is one, with no empty terminal waits; historical cross-turn cycles remain separate from literal repetition. | Reconcile all new native trajectories and recovery behavior; no general semantic-loop exclusion yet. |
+| TB-A07 | All known R943 rejected replies match physical answer/reasoning bytes before HTTP. R945 first task's13commands and two completion markers match original native rules. Accepted normalized prose is not reparsed. | Reconcile the complete new suite; fix a demonstrated LIE boundary defect if found. No universal transport exclusion from one task. |
+| TB-A08 | R943 completed tasks and R945 first task have longest identical full roundtrip1. Rejected empty action lists and terminal waits remain distinct from semantic loops. | Reconcile all new native trajectories and recovery behavior; no general semantic-loop exclusion yet. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
 change generation, initial credits, MTP width, numerical kernels, prompt policy,

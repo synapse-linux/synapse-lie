@@ -15,16 +15,19 @@ but a period4loop recurs after warmup. The subsequent
 [R941 all-row comparison](docs/development/validation/mini-mtp-all-row-r941-result-2026-11-12.json)
 finds all63observed verification rows bit-identical to their causal AR oracles;
 786hashes and external retirement pass. This does not exclude every HTTP/cache
-state or qualify width8. A fresh original19-task medium/MTP suite now tests the
-existing DRY anti-repetition sampler with explicit settings, unchanged model
-and original harness. Its [first task passes in14:32](docs/development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json),
-with no literal loop/empty final but nine original-parser rejections. The full
-19-task suite remains live; the candidate is not promoted.
-The [current checkpoint](docs/development/validation/mini-native-progress-r943-2026-11-12.json)
-records three original PASS results and 56 parser rejections; the goal remains open.
-Canonical token decoding places all nine malformed replies before HTTP. An
-[existing-standard-breaker correction](docs/development/validation/mini-dry-standard-draft-r945-2026-11-12.json)
-is prepared/CPU-checked, with unchanged model and kernels; it is not admitted.
+state or qualify width8. R943's original19-task medium/MTP suite tested the
+existing DRY sampler. It is now retired incomplete: three completed original
+tasks PASS, with56parser rejections and two empty finals. Its original operational
+review and summary fail;981artifact hashes and external resource retirement
+verify. Canonical decoding places the rejected replies before HTTP.
+The subsequent [R945 full19suite is live](docs/development/validation/mini-dry-r943-retired-r945-live-2026-11-12.json),
+restoring existing standard DRY breakers with the same server/model/kernels
+and unchanged original harness. Its first task **FAILS** the original artifact
+assertion in10:28, despite zero parser rejections/empty finals/literal loops.
+All13accepted commands and two completion markers match the physical answers
+through the original parser and native agent rules. No command-transport
+mutation is found in this task; artifact/model quality remains unresolved.
+Neither configuration is promoted; seven anomaly items remain open.
 [R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 
