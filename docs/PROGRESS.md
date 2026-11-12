@@ -1,3 +1,25 @@
+## 2026-11-12 — less invasive DRY thresholds screened on saved evidence only
+
+CPU R947 evaluates existing allowed-length values2/8/16/32, with unchanged
+standard breakers and64-token window. All enabled profiles preserve the saved
+cold logits exactly. On the saved primed loop row, all four change one logit,
+expanding nucleus1->18with the same top probability. This is a saved-row support
+change, not a demonstrated live loop escape.
+
+Across32retained first-task responses from R943/R945, the allowed2profile
+penalizes386/735actually selected output tokens after a complete64-output-token
+history;86/60occur after the witness reasoning count. Allowed8/16/32penalize
+zero of those selected tokens. This does not prove that all other candidates,
+ranks, generated choices or task outcomes are unchanged: logits were not saved
+at those output positions. Disabled controls are exact, and protected syntax
+tokens remain unpenalized. Actual CPU exit0,3.15s, peak92.125C; no model forward.
+
+This narrows a potential over-broad penalty to existing configuration values;
+no algorithm, prompt, harness, sampler default or live R945 setting is changed.
+The current full original suite continues, including its first FAIL. A later
+configuration decision requires its quality evidence; no replacement GPU scope
+is admitted or promised. [CPU evidence and limits](development/validation/mini-dry-long-sequence-r947-2026-11-12.json).
+
 ## 2026-11-12 — R943 retired incomplete; R945 live with first artifact failure
 
 R943 is retired after three original PASS results. The next task was interrupted

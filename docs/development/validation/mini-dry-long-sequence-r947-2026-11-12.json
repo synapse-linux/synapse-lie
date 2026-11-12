@@ -1,0 +1,321 @@
+{
+  "schema": "synapse-lie.saved-row-long-sequence-dry-screen.v1",
+  "passed": true,
+  "profiles": [
+    {
+      "name": "disabled",
+      "multiplier": 0.0,
+      "allowed_length": 2,
+      "penalty_last_n": 64,
+      "breakers": "unchanged canonical standard defaults"
+    },
+    {
+      "name": "allowed-2",
+      "multiplier": 1.0,
+      "allowed_length": 2,
+      "penalty_last_n": 64,
+      "breakers": "unchanged canonical standard defaults"
+    },
+    {
+      "name": "allowed-8",
+      "multiplier": 1.0,
+      "allowed_length": 8,
+      "penalty_last_n": 64,
+      "breakers": "unchanged canonical standard defaults"
+    },
+    {
+      "name": "allowed-16",
+      "multiplier": 1.0,
+      "allowed_length": 16,
+      "penalty_last_n": 64,
+      "breakers": "unchanged canonical standard defaults"
+    },
+    {
+      "name": "allowed-32",
+      "multiplier": 1.0,
+      "allowed_length": 32,
+      "penalty_last_n": 64,
+      "breakers": "unchanged canonical standard defaults"
+    }
+  ],
+  "saved_logit_results": [
+    {
+      "case": "cold",
+      "profile": "disabled",
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "cold",
+      "profile": "allowed-2",
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "cold",
+      "profile": "allowed-8",
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "cold",
+      "profile": "allowed-16",
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "cold",
+      "profile": "allowed-32",
+      "before": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "after": {
+        "nucleus_tokens": 11,
+        "largest_probability": 0.6154161471421236
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "primed",
+      "profile": "disabled",
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "top_candidate_changed": false,
+      "changed_logits": 0
+    },
+    {
+      "case": "primed",
+      "profile": "allowed-2",
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 18,
+        "largest_probability": 0.24726080404212075
+      },
+      "top_candidate_changed": true,
+      "changed_logits": 1
+    },
+    {
+      "case": "primed",
+      "profile": "allowed-8",
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 18,
+        "largest_probability": 0.24726080404212075
+      },
+      "top_candidate_changed": true,
+      "changed_logits": 1
+    },
+    {
+      "case": "primed",
+      "profile": "allowed-16",
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 18,
+        "largest_probability": 0.24726080404212075
+      },
+      "top_candidate_changed": true,
+      "changed_logits": 1
+    },
+    {
+      "case": "primed",
+      "profile": "allowed-32",
+      "before": {
+        "nucleus_tokens": 1,
+        "largest_probability": 1.0
+      },
+      "after": {
+        "nucleus_tokens": 18,
+        "largest_probability": 0.24726080404212075
+      },
+      "top_candidate_changed": true,
+      "changed_logits": 1
+    }
+  ],
+  "accepted_history_results": [
+    {
+      "run": "r943",
+      "profile": "disabled",
+      "completed_task_physical_responses": 24,
+      "eligible_output_tokens": 17813,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 4462,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    },
+    {
+      "run": "r943",
+      "profile": "allowed-2",
+      "completed_task_physical_responses": 24,
+      "eligible_output_tokens": 17813,
+      "selected_token_penalized": 386,
+      "after_reasoning_tokens": 4462,
+      "after_reasoning_selected_token_penalized": 86,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 9.37890625
+    },
+    {
+      "run": "r943",
+      "profile": "allowed-8",
+      "completed_task_physical_responses": 24,
+      "eligible_output_tokens": 17813,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 4462,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    },
+    {
+      "run": "r943",
+      "profile": "allowed-16",
+      "completed_task_physical_responses": 24,
+      "eligible_output_tokens": 17813,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 4462,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    },
+    {
+      "run": "r943",
+      "profile": "allowed-32",
+      "completed_task_physical_responses": 24,
+      "eligible_output_tokens": 17813,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 4462,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    },
+    {
+      "run": "r945",
+      "profile": "disabled",
+      "completed_task_physical_responses": 8,
+      "eligible_output_tokens": 15549,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 1331,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    },
+    {
+      "run": "r945",
+      "profile": "allowed-2",
+      "completed_task_physical_responses": 8,
+      "eligible_output_tokens": 15549,
+      "selected_token_penalized": 735,
+      "after_reasoning_tokens": 1331,
+      "after_reasoning_selected_token_penalized": 60,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 9.37890625
+    },
+    {
+      "run": "r945",
+      "profile": "allowed-8",
+      "completed_task_physical_responses": 8,
+      "eligible_output_tokens": 15549,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 1331,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    },
+    {
+      "run": "r945",
+      "profile": "allowed-16",
+      "completed_task_physical_responses": 8,
+      "eligible_output_tokens": 15549,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 1331,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    },
+    {
+      "run": "r945",
+      "profile": "allowed-32",
+      "completed_task_physical_responses": 8,
+      "eligible_output_tokens": 15549,
+      "selected_token_penalized": 0,
+      "after_reasoning_tokens": 1331,
+      "after_reasoning_selected_token_penalized": 0,
+      "protected_token_penalized": 0,
+      "maximum_penalty": 0.0
+    }
+  ],
+  "disabled_control_exact": true,
+  "protected_tokens_never_penalized": true,
+  "actual_output_window_required": 64,
+  "prompt_history_fabricated": false,
+  "GPU_used": false,
+  "model_forward": false,
+  "active_R945_changed": false,
+  "default_changed": false,
+  "quality_qualified": false,
+  "cause_proven": false,
+  "limits": [
+    "Saved logits and accepted histories are CPU evidence only.",
+    "No logits exist at most recorded selected tokens; ranks, counterfactual choices and task quality are not proved.",
+    "Each response history qualifies only after64output tokens; prior prompt history is not invented.",
+    "This screens existing configuration values; no new algorithm, prompt, harness or live workload is changed."
+  ],
+  "CPU_qualification": {
+    "actual_exit_code": 0,
+    "elapsed_seconds": 3.148277412983589,
+    "peak_c": 92.125,
+    "temperature_guard_c": 98,
+    "source_sha256": "f78fe3ea671861c0629860f23de7401951e60aba361a7a3afca50574e4b803f1",
+    "result_sha256": "28659a0fdef15d62f903826f7858606dbc09cb7ae0108ff3baa7c437fb655d12",
+    "thermal_sha256": "108bb249a17396bdbc3db310b8476f1844a47faff6ee6f096576639a45a703ba"
+  },
+  "next_action": "Keep the current original R945 suite unchanged. Longer existing thresholds are offline candidates only; decide any later original-model scope from complete quality evidence."
+}

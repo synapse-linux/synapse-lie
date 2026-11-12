@@ -42,6 +42,14 @@ controls. This narrows the first failure to task/artifact quality without provin
 a numerical cause or a general transport exclusion. The full suite continues;
 seven issue IDs stay open. [Evidence and limits](development/validation/mini-dry-r943-retired-r945-live-2026-11-12.json).
 
+An offline C17 screen of existing allowed-length8/16/32retains the same saved
+primed-row support change as allowed2, while avoiding penalties on386/735selected
+tokens in32actual R943/R945 responses after a complete64-token output window.
+Other candidate logits and counterfactual choices at those positions are not
+available, so this is not a quality fix or proof that normal distributions stay
+unchanged. CPU exit0, no new forward; current R945/defaults stay unchanged.
+[Less invasive threshold evidence](development/validation/mini-dry-long-sequence-r947-2026-11-12.json).
+
 ## 2026-11-12 — R943 three-task checkpoint (historical)
 
 All three completed original tasks pass. OCaml's 42 native rejections comprise
