@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     case.chmod(0o600)
     pin = hashlib.sha256(case.read_bytes()).hexdigest()
 
-    def run(name, fault=None, expected=1, sha=pin):
+    def run(name, fault=None, expected=1, sha=pin, natural_stop=False):
         output = root / name
         env = dict(os.environ)
         if fault:
@@ -48,8 +48,12 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert capture['completed_arms'] == 11
             assert capture['same_geometry_repeats_equal'] is True
             assert [a['requested_budget'] for a in capture['arms']] == [1,2,3,4,5,6,7,8,7,1,8]
-            assert all(a['first_seed_matches_singleton'] for a in capture['arms'])
-            assert all(a['verification_rows'] == a['requested_budget']-1 for a in capture['arms'])
+            if natural_stop:
+                assert all(a['stop']==1 and a['emitted']==0 and a['verification_rows']==0 for a in capture['arms'])
+                assert not any(a['first_seed_matches_singleton'] for a in capture['arms'])
+            else:
+                assert all(a['first_seed_matches_singleton'] for a in capture['arms'])
+                assert all(a['verification_rows'] == a['requested_budget']-1 for a in capture['arms'])
             assert all(len(a['oracle'])==a['verification_rows'] for a in capture['arms'])
             different=[row['different_elements']for a in capture['arms']for row in a['oracle']]
             assert any(different) if fault=='oracle-row' else not any(different)
@@ -76,11 +80,19 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
         independent=json.loads((root/name/'capture.json').read_text())
         oracle=independent['independent_prefix_oracle']
         assert oracle['rebuilt_without_state_restore'] and oracle['comparison_complete']
+        assert oracle['restored_state_first_forward_checked']
         assert oracle['forced_generated_tokens']==(0 if 'cold' in name else 8)
-        for phase in ('before_warmup','after_warmup'):
+        for phase in ('before_warmup','after_warmup','after_confirmed_seed'):
             delta=oracle[phase]
             assert delta['different_elements']==(1 if name.startswith('detect-') else 0)
             assert delta['max_abs']==(.5 if name.startswith('detect-') else 0.)
+    case.write_text(json.dumps(dict(value, prompt_ids=[6,10,5], independent_prefix_oracle=True)))
+    run('valid-independent-natural-stop', expected=0, natural_stop=True,
+        sha=hashlib.sha256(case.read_bytes()).hexdigest())
+    terminal=json.loads((root/'valid-independent-natural-stop/capture.json').read_text())
+    assert terminal['independent_prefix_oracle']['comparison_complete']
+    assert not terminal['independent_prefix_oracle']['restored_state_first_forward_checked']
+    assert 'after_confirmed_seed' not in terminal['independent_prefix_oracle']
     case.write_text(json.dumps(dict(value, independent_prefix_oracle=1)))
     run('reject-nonboolean-independent-mode', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
     case.write_text(json.dumps(value))

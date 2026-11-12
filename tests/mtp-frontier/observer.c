@@ -21,16 +21,16 @@ lie_status __wrap_lie_sequence_logits(lie_sequence *s,float *out,size_t n,size_t
         if(fault("nan"))out[1]=NAN;
         if(corrupt_restore)out[0]+=1;
         if(oracle_forcing&&fault("oracle-row"))out[1]+=.25f;
-        /* This negative control exists only before the first restore, on the
-         * independently rebuilt second sequence. Restoring the common snapshot
+        /* This negative control exists only before a restore into the
+         * independently rebuilt third sequence. Restoring the common snapshot
          * into that oracle would hide the mutation and fail the contract. */
-        if(creates==2&&!seen_restore&&fault("independent-prefix"))out[0]+=.5f;
+        if(creates==3&&!seen_restore&&fault("independent-prefix"))out[0]+=.5f;
     }
     return rc;
 }
 lie_status __wrap_lie_sequence_create(lie_model *m,lie_sequence **s,lie_error *e) {
     lie_status rc=__real_lie_sequence_create(m,s,e);
-    if(rc==LIE_OK)++creates;
+    if(rc==LIE_OK){++creates;seen_restore=false;}
     return rc;
 }
 lie_status __wrap_lie_state_restore(lie_sequence *s,const lie_state *state,lie_error *e) {

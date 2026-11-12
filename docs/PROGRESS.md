@@ -1,3 +1,36 @@
+## 2026-11-12 — cold-cache selected EOS confirmed; restore oracle checks a real forward
+
+R945 `fix-git` passes in213.901468s but has one original EMPTY_FINAL rejection.
+All eight turns reconcile against fresh canonical C17 physical decoding and the
+original parser/agent rules. The empty reply contains240reasoning tokens/929bytes,
+zero answer bytes and no reasoning-close marker. The deployed source-bound
+terminal observer records an actually selected target EOS/STOP. Prompt2525,
+cached/live-cached0, output limit259619, forced reasoning tokens0: no prefix hit,
+LENGTH, request stop string or forced close explains this case. The exact typed
+input is retained privately; no token IDs/text are exported. The first reader
+used the wrong input-file suffix and failed1; actual deployed source names the
+prompt file, and the corrected reader exits0, peak90.625C. This is a current
+generation-end anomaly before HTTP/parser handling, not a proven numerical
+cause. A later20:03UTC partial Cobol snapshot has24steps/four parser rejections/
+three empty rejected finals and no identical full roundtrip longer than1; its
+task outcome remains pending. [Completed and partial evidence kept distinct](development/validation/mini-r945-fix-git-empty-r951-2026-11-12.json).
+
+The independent-prefix diagnostic now also compares a real first target forward
+after snapshot restore with a fresh AR reconstruction of the same full prefix
+and confirmed seed. Merely comparing a cached logits row would not cover all
+restored internal state. The independent sequence inherits no snapshot; existing
+causal-row arms remain separate. A natural terminal with no emitted seed is
+explicitly unqualified for this extra forward: no continuation is forced.
+Nineteen synthetic contracts pass normally and with ASan/UBSan/default LSan,
+including a deliberate row deviation and natural-stop control. Actual build/test
+exits0, peak88.375C, no model/GPU run. Qualified local archive mapping finds41of78
+known link inputs, including all four provider/adapter archives;37exact files
+remain unavailable locally and one target system-library pin is still needed.
+The real-provider diagnostic has not been linked. Defer target-host preparation
+and fresh original-weight admission until the current R945 scope releases.
+No serving binary, numerical kernel, sampling/EOS policy or benchmark changes.
+[CPU method and preparation limits](development/validation/mini-mtp-restore-forward-r952-2026-11-12.json).
+
 ## 2026-11-12 — R945 Cobol partial empty-final recurrence retained
 
 At19:42:27UTC the active original Cobol task has12recorded agent steps, one

@@ -15,8 +15,8 @@ but a period4loop recurs after warmup. The subsequent
 [R941 all-row comparison](docs/development/validation/mini-mtp-all-row-r941-result-2026-11-12.json)
 finds all63observed verification rows bit-identical to their causal AR oracles;
 786hashes and external retirement pass. This does not exclude every HTTP/cache
-state or qualify width8. An [independent whole-prefix oracle](docs/development/validation/mini-mtp-independent-prefix-r949-2026-11-12.json)
-is CPU-qualified with18normal/sanitized synthetic contracts; its original-weight
+state or qualify width8. An [independent whole-prefix/first-forward oracle](docs/development/validation/mini-mtp-restore-forward-r952-2026-11-12.json)
+is CPU-qualified with19normal/sanitized synthetic contracts; its original-weight
 comparison is pending and the active suite is unchanged.
 R943's original19-task medium/MTP suite tested the
 existing DRY sampler. It is now retired incomplete: three completed original
@@ -38,6 +38,10 @@ mismatch is found; these runs are not combined into a quality score. OCaml's
 original verifier takes10:06, including587.19s with no new LIE forward dispatch
 and18.65s of unresolved boundary gaps. Neither configuration is promoted;
 seven anomaly items remain open.
+Later completed `fix-git` passes but retains a [natural empty final](docs/development/validation/mini-r945-fix-git-empty-r951-2026-11-12.json):
+240reasoning-only tokens, no KV-prefix reuse or output-limit hit; physical/native
+bytes match. The current DRY setting therefore does not eliminate every empty
+final, and no cause or fix is inferred from the task PASS.
 [R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 

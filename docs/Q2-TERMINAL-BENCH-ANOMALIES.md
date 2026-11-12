@@ -122,7 +122,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R943 first three tasks and R945 first task have no literal loop, but R945 first quality check fails. | Complete R945 quality/loop audit; do not infer universal numerical/cache/HTTP correctness or promote DRY from shorter runs. |
-| TB-A02 | R943 completed subset records two empty finals and zero LENGTHs. R945's first three tasks have neither, but a later partial Cobol trajectory records one empty rejected final with its task verdict pending. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
+| TB-A02 | R945's completed fix-git has a physical/native-matched empty final: selected EOS after240reasoning tokens, no KV-prefix hit or output-limit boundary. Later partial Cobol records three empty finals; its outcome is pending. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
@@ -323,10 +323,12 @@ priorities, not confirmed product-defect severities.
   candidate, not an established model repair. R941 subsequently compares all63
   observed verification rows with their causal AR oracles through reached width7;
   all match. This does not independently validate every earlier cache/commit state.
-  The [optional R949 independent-prefix diagnostic](development/validation/mini-mtp-independent-prefix-r949-2026-11-12.json)
+  The [optional independent-prefix/first-forward diagnostic](development/validation/mini-mtp-restore-forward-r952-2026-11-12.json)
   now reconstructs the emitted warmup prefix on a fresh singleton sequence,
-  without restoring that common state. Its18synthetic contracts pass normally
-  and sanitized; no original-weight use or prefix-state defect is yet established.
+  without restoring that common state, and compares an actual forward after a
+  confirmed seed with the restored-state path. Its19synthetic contracts pass
+  normally and sanitized, including natural termination without forcing a seed;
+  no original-weight use or prefix-state defect is yet established.
   R943 is retired after three PASS results with56parser rejections/two empty
   finals. Its full-scope operational review remains failed. R945's first three
   completed tasks have no literal loop or empty final, but the first artifact
@@ -359,8 +361,13 @@ priorities, not confirmed product-defect severities.
   an original task. R943's completed subset retains two natural empty finals;
   R945's first three completed tasks have none. A later
   [19:42UTC partial Cobol observation](development/validation/mini-r945-cobol-empty-partial-2026-11-12.json)
-  records one empty rejected final while its task verdict remains pending;
-  physical reconstruction of that new case is not yet claimed. Physical reconstruction places
+  records one empty rejected final while its task verdict remains pending.
+  A [later completed fix-git reconstruction](development/validation/mini-r945-fix-git-empty-r951-2026-11-12.json)
+  proves selected target EOS after240reasoning-only tokens with no KV reuse,
+  output-limit boundary or forced close. Its PASS does not erase this anomaly.
+  The same record retains a20:03UTC Cobol partial snapshot with three empty
+  finals; physical reconstruction of those new partial cases is not yet claimed.
+  Physical reconstruction places
   the known rejected/empty replies before HTTP, without blaming cache universally.
   **Next:** reconcile natural STOP/LENGTH/cancellation in the complete active
   R945 scope. If an empty final recurs, bind its actual history and state before

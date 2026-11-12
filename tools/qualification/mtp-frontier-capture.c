@@ -320,31 +320,6 @@ int main(int argc, char **argv) {
         lie_state_capture(sequence,&layout,STATE_LIMIT,&state,&error)!=LIE_OK ||
         lie_sequence_close(&sequence,&error)!=LIE_OK) goto done;
     number(report,"snapshot_retained_bytes",lie_state_bytes(state));
-    if(independent_prefix_oracle) {
-        /* Rebuild the same complete prefix on a fresh sequence. Never restore
-         * the common MTP snapshot into this oracle. Only already emitted warmup
-         * IDs are forced, through ordinary singleton target forwards. */
-        json_object *oracle=json_object_new_object();
-        json_object_object_add(report,"independent_prefix_oracle",oracle);
-        boolean(oracle,"rebuilt_without_state_restore",true);
-        number(oracle,"forced_generated_tokens",warm_count);
-        if(warm_count!=common_count-prompt_count-prefix_count ||
-           lie_sequence_create(model,&sequence,&error)!=LIE_OK ||
-           lie_sequence_configure(sequence,&generation,&error)!=LIE_OK ||
-           !prime(sequence,prompt,prompt_count,prefix,prefix_count,(size_t)chunk,&error) ||
-           !frontier(sequence,row,vocab,&error) ||
-           !blob(dir,"independent-forced-frontier.f32",row,vocab*sizeof(float),inventory))goto done;
-        json_object_object_add(oracle,"before_warmup",row_difference(row,forced_frontier,vocab));
-        for(size_t i=0;i<warm_count;++i)
-            if(!force_token(sequence,warm_tokens[i],prompt_count+prefix_count+i+1,&error))goto done;
-        if(!frontier(sequence,row,vocab,&error) ||
-           !blob(dir,"independent-common-frontier.f32",row,vocab*sizeof(float),inventory))goto done;
-        json_object_object_add(oracle,"after_warmup",row_difference(row,initial,vocab));
-        boolean(oracle,"comparison_complete",true);
-        /* Differences are diagnostic evidence, not a task-quality veto or a
-         * writer failure. The original MTP state still seeds the existing arms. */
-        if(lie_sequence_close(&sequence,&error)!=LIE_OK)goto done;
-    }
     const unsigned widths[ARMS]={1,2,3,4,5,6,7,8,7,1,8};
     int32_t first_seed=-1;
     for(unsigned arm=0;arm<ARMS;++arm) {
@@ -391,6 +366,38 @@ int main(int argc, char **argv) {
             }
         }
         if(lie_sequence_close(&sequence,&error)!=LIE_OK) goto done;
+        if(independent_prefix_oracle && !arm) {
+            /* Rebuild the same complete prefix on a fresh sequence. Never restore
+             * the common MTP snapshot into this oracle. Only already emitted warmup
+             * IDs are forced, through ordinary singleton target forwards. */
+            json_object *oracle=json_object_new_object();
+            json_object_object_add(report,"independent_prefix_oracle",oracle);
+            boolean(oracle,"rebuilt_without_state_restore",true);
+            number(oracle,"forced_generated_tokens",warm_count);
+            if(warm_count!=common_count-prompt_count-prefix_count ||
+               lie_sequence_create(model,&sequence,&error)!=LIE_OK ||
+               lie_sequence_configure(sequence,&generation,&error)!=LIE_OK ||
+               !prime(sequence,prompt,prompt_count,prefix,prefix_count,(size_t)chunk,&error) ||
+               !frontier(sequence,row,vocab,&error) ||
+               !blob(dir,"independent-forced-frontier.f32",row,vocab*sizeof(float),inventory))goto done;
+            json_object_object_add(oracle,"before_warmup",row_difference(row,forced_frontier,vocab));
+            for(size_t i=0;i<warm_count;++i)
+                if(!force_token(sequence,warm_tokens[i],prompt_count+prefix_count+i+1,&error))goto done;
+            if(!frontier(sequence,row,vocab,&error) ||
+               !blob(dir,"independent-common-frontier.f32",row,vocab*sizeof(float),inventory))goto done;
+            json_object_object_add(oracle,"after_warmup",row_difference(row,initial,vocab));
+            boolean(oracle,"restored_state_first_forward_checked",first_seed>=0);
+            if(first_seed>=0) {
+                if(!force_token(sequence,first_seed,common_count+1,&error) ||
+                   !frontier(sequence,row,vocab,&error) ||
+                   !blob(dir,"independent-after-seed.f32",row,vocab*sizeof(float),inventory))goto done;
+                json_object_object_add(oracle,"after_confirmed_seed",row_difference(row,single_after,vocab));
+            }
+            boolean(oracle,"comparison_complete",true);
+            /* Differences are diagnostic evidence, not a task-quality veto or a
+             * writer failure. The original MTP state still seeds the existing arms. */
+            if(lie_sequence_close(&sequence,&error)!=LIE_OK)goto done;
+        }
         /* Every observed target row has an AR oracle at its identical causal
          * prefix. Only already-confirmed seed/accepted IDs are teacher-forced;
          * a rejected proposal is never put into the oracle. Cross-geometry
