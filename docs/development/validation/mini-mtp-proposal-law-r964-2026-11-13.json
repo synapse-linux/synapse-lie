@@ -1,0 +1,207 @@
+{
+  "passed": true,
+  "observed_proposals": 63,
+  "observed_verifications": 63,
+  "observed_accepted": 63,
+  "observed_rejected": 0,
+  "ordinary_target_draws": 22,
+  "FP64_distribution_rows_bit_identical": 126,
+  "synthetic_rejection_corrections_match": 189,
+  "invalid_mass_controls_refused": 63,
+  "max_combined_law_abs_error": 1.1102230246251565e-16,
+  "GPU_used": false,
+  "new_model_forward": false,
+  "schema": "synapse-lie.original-mtp-proposal-law-r964.v1",
+  "original_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "original_source_archive_sha256": "4b61a3f23e5ab51f7c95d6a7b6d2d82c8f7976e39f9566196f75323ab5eb2110",
+  "original_sources_unmodified": true,
+  "original_dependencies_sha256": {
+    "src/models/qwen38_flash_next/mtp_sampling.hpp": "b66164b9667ebd2132d75dd9c6f3e4f97917bb754a00f2ab3a0811c845719ea5",
+    "src/core/sampling.hpp": "61af1ccf511bb2772fdb9a83c281128b73875cb759f329e9a6222e33129e9027",
+    "src/core/json_constraint.hpp": "25ea44ca2011e3aabfe5966563c9f61e1f692ad1695d85e552f80a17b6f352f1",
+    "src/core/json.hpp": "abe26aa93f76be30d07aeef1a4aa5875ae6312689f499a5b53f8a6e7fae5368d",
+    "src/core/json_schema_lexeme.hpp": "c0d98f31ecdfe84886815c774fe09f326ccc77b100d5b692420fe540ac14357a",
+    "src/core/sampling.cpp": "16fd66465127d137240eb5b5ab984cbacab0788909000adc99926d40dae89248",
+    "src/core/json_constraint.cpp": "06b4df6bc771936a84a64299ceca0cd7102935f316cdf0d0f73a33b0e1c4209d",
+    "src/core/json_schema_lexeme.cpp": "466bf0fa9bf60a4a82211eabf871edb51f3910de73102da520296d4f13dbea18",
+    "src/core/json_schema_regex.hpp": "d9f617167495e705caf2f502f2f61ba55ee18815f20f818ccd8351e9043cda62",
+    "src/core/json_schema_regex.cpp": "9e029cbe29725123a1632ea46fdd1f0188799b7f1766c62cfa19bf99ad494013"
+  },
+  "C17_dependencies_sha256": {
+    "include/lie/sampling_distribution.h": "0112caee8b7852db73a5019d39124a5a3f8533bfbac33624f88dba4b580eeeca",
+    "include/lie/sampling.h": "76784dcea7de94a805ae2a88025a963d4df9144b6de14cffbbb7b405ba3aaa03",
+    "include/lie/dry.h": "03e3c3bc03a4e061b6179e8c7d656bfa6cf13ed2435df04af798443420996138",
+    "include/lie/executor.h": "cbe6290853d7068a8800d202dfa63551e61e26e7f716b60a690c826f966da1f9",
+    "include/lie/status.h": "c85934fc3e91f5b2d298291a07e29b9114c3d09cedd1e383cdf32047bf4d95b7",
+    "include/lie/penalties.h": "f55a4e456539f25b31c276b1545e4ea9627bd8e79e45ceaf96b8ba2c94a58bb4",
+    "include/lie/reasoning_format.h": "93d5dcdeb7a405d0043e0b319a344b99fc9be08acf73663076b94d99af8ce41d",
+    "include/lie/rope.h": "8ca6cb6297f587fafa4ae5ea7ef0ec6441f63297fac80a01b026dab36c4f1186",
+    "include/lie/dispatch.h": "750484c94d80de4ba94c9d9ed405b7cb7c152980936c7dc01cdac8913778a020",
+    "include/lie/kernel_plan.h": "1bac9e1b6c6348ae7b3937084c030ee08fa80a8e5fb43809060d8a152709643a",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e"
+  },
+  "captured_blobs_hash_verified": 754,
+  "capture_sha256": {
+    "cold": "0796baecde9af480566da1177d32869afe0b37fac74106cd8d9648cd53b09d83",
+    "primed": "abb47beed9c14d91503a82f7f5fcf08bf1b0be934f98fca95c96e552a8fcb51d"
+  },
+  "binary_sha256": "80530b1a81c922f17acc2b1395b9782b40fcf28f320a93b44fef6f3dcc3c881b",
+  "wrapper_sha256": "c3fbe9bd6f3d2f7b0133f2dcac745960002a0929352237786290105b90e1ebf5",
+  "reader_sha256": "8927f063def8fc2fcb3d29b657d3d3a720d48bd75804ca7f34bbf90ca1f57acf",
+  "commands": [
+    {
+      "name": "compile-0",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 1.6213963190093637
+    },
+    {
+      "name": "compile-1",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 2.8711183490231633
+    },
+    {
+      "name": "compile-2",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 5.827624251949601
+    },
+    {
+      "name": "compile-3",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 2.3189186060335487
+    },
+    {
+      "name": "compile-4",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 1.9677641169400886
+    },
+    {
+      "name": "compile-5",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.1640532580204308
+    },
+    {
+      "name": "compile-6",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.16407829499803483
+    },
+    {
+      "name": "compile-7",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.11409992096014321
+    },
+    {
+      "name": "link",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 0.11394489998929203
+    },
+    {
+      "name": "replay",
+      "actual_exit_code": 0,
+      "expected_exit_code": 0,
+      "elapsed_seconds": 2.318586345994845
+    }
+  ],
+  "NEEDED": [
+    "libjson-c.so.5",
+    "libicui18n.so.78",
+    "libicuuc.so.78",
+    "libicudata.so.78",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6"
+  ],
+  "original_model_runtime_instantiated": false,
+  "original_tensor_payload_read": false,
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "active_suite_changed": false,
+  "raw_prompt_reply_or_token_ID_exported": false,
+  "independent_prefix_state_qualified": false,
+  "quality_qualified": false,
+  "performance_qualified": false,
+  "future_grant": false,
+  "limits": [
+    "Saved R941 cold/primed numerical rows only, with temperature1/top_k20/top_p0.95 and no DRY/grammar/bias/penalties.",
+    "All63observed verifications accept;189separate synthetic absent-target point-mass proposals exercise rejection/residuals without changing captures or benchmarks.",
+    "Bitwise original/C17 proposal, distribution, token and RNG parity does not qualify whole-prefix model state, current DRY integration, adaptive control or model quality.",
+    "The combined probability-law algebra checks these supplied p/q rows; it is not a distributional model-quality or throughput benchmark."
+  ],
+  "date": "2026-11-13",
+  "date_timezone": "Europe/Rome",
+  "proof_sha256": "f6395161b7e03ecadf07b4c365c27dd01196c515271a1cfaf348cbe070b562d1",
+  "actual_replay_exit_code": 0,
+  "thermal_sha256": "7dd9ada823ef7ff14697fa8e1b9738dcce4b477653f18b5f6895b5e214817b4e",
+  "CPU_peak_c": 90.25,
+  "reader_mutation_controls": [
+    {
+      "control": "proposal-selected-probability",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "private_mutation_sha256": "5ffa790af9711d149fc87703487afdd0f976dbc8bb2c2d568a6f9ee1303a699b"
+    },
+    {
+      "control": "proposal-rng-after",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "private_mutation_sha256": "834de077d6bfa0789eda6a6b8a3b370093c32b0bb8d1c79b124ae88bda899b36"
+    },
+    {
+      "control": "verification-acceptance",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "private_mutation_sha256": "f9592ca73d667c252525ceed6f89adcc85114d0615fc6bf1eef3bfdd29c16abf"
+    },
+    {
+      "control": "verification-rng-after",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "private_mutation_sha256": "57cc6ddf33cefe398c92a1902927bdf51c1cd46ba13b44b3fad43c574a2024db"
+    },
+    {
+      "control": "ordinary-draw-rng",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "private_mutation_sha256": "e70136695bb29421be43bc57787695b489d35edb564071dbf994a632a08f6908"
+    },
+    {
+      "control": "unsupported-deferred",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "private_mutation_sha256": "cafa2383294268bac330f0cea9416b074742c7c7d853986a94bc14e45718c2ec"
+    },
+    {
+      "control": "unsupported-penalties",
+      "expected_exit_code": 1,
+      "actual_exit_code": 1,
+      "private_mutation_sha256": "c48d34c6df20fdab06b7337853c3cd9cfa901241036d5947b489709709625caa"
+    }
+  ],
+  "reader_mutation_thermal_sha256": "e021e8399ac36f37012e1ec97af6805ab492db9503505aa7dcf7638f6968fbc1",
+  "initial_failed_reader_preparations": [
+    {
+      "result_sha256": "bbbd29e433c4443cc5808fb68758a946532a4a3af99c38158babbbff52f053a2",
+      "actual_exit_code": 1,
+      "phase": "local reader preparation before compilation; no model/GPU"
+    },
+    {
+      "result_sha256": "a5f8f259d4b9b9be6627d49ee0c375d863081817df6490e80430d4df6914f923",
+      "actual_exit_code": 1,
+      "phase": "local reader preparation before compilation; no model/GPU"
+    }
+  ],
+  "failures_preserved": true,
+  "old_R941_scope_not_current_native_DRY_qualification": true,
+  "current_DRY_profile_qualified": false
+}

@@ -29,6 +29,13 @@ dataclasses are equal without editing either input. The strict byte comparison
 remains failed; the separate semantic comparison passes. This narrows these
 failures to generation rather than the inspected output-parser boundary; it
 does not qualify all HTTP behavior, numerical state or the incomplete suite.
+The [second original task also passes](docs/development/validation/mini-native-ocaml-phase-r959-2026-11-13.json)
+in30:23.546;507.968of its512.131verifier-phase seconds belong to the observed
+original verifier exec. Its one format rejection and three terminal waits stay
+explicit. A [saved-row original MTP proposal-law replay](docs/development/validation/mini-mtp-proposal-law-r964-2026-11-13.json)
+matches63proposals/verifications and126FP64distribution rows, plus189separate
+synthetic residual corrections. Those old no-DRY rows do not qualify current
+DRY integration or independently reconstructed model state.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,

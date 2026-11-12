@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+The second R959 task passes too:2/19completed, both PASS, without a full-suite
+score. OCaml takes30:23.546and retains one format rejection/three terminal waits,
+zero empty finals/literal-loop episodes, longest identical full roundtrip1.
+The original verifier-related exec takes507.968sof its512.131sphase, not an
+automatically inferred GPU delay;4.164sstays unassigned. The successful9.092s
+install does not repair/explain the historical timeout.
+[Passive task/phase proof](development/validation/mini-native-ocaml-phase-r959-2026-11-13.json).
+
+R964 checks the proposal probability law separately from target-logit parity:
+63old R941proposals/verifications,126FP64distribution rows and RNG match the
+unchanged original Gufo implementation; all actual verifications accept.
+189separate synthetic corrections and63invalid-mass controls exercise rejection
+and refusal. No discrepancy is found in these no-DRY saved rows. Current DRY
+integration, whole-prefix state and generation quality are still unqualified;
+this does not close any stable issue or change the active suite.
+[Saved probability-law proof](development/validation/mini-mtp-proposal-law-r964-2026-11-13.json).
+
 R959's first original task passes in55:49.251, while preserving two EMPTY_FINAL
 and one INVALID_JSON across34turns. All51commands and two original completion
 markers match physical/native replay. R962/R963 run the unchanged original
@@ -162,9 +179,9 @@ binds the new findings and focused CPU checks.
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R945 is withdrawn incomplete after7receipts. R958 proves unnecessary static YaRN2; fresh native-RoPE R959 is admitted. | Reconcile R959 quality/loop results against preserved prior failures; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
 | TB-A02 | R945 has four input/physical/native-matched empty finals. Native-RoPE R959's first task passes but retains two empty finals. R961 binds963reasoning-only tokens, message-end, no prefix reuse/LENGTH;4633input IDs match the original. R962 original Gufo also returns no answer from those same tokens. | Complete the unchanged original suite; inspect proposal probability laws and compare the bound frontier with the independent prefix/first-forward oracle. Host tool ready, original-model comparison pending. No fabricated answers, EOS masking or harness edits. |
-| TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
+| TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
-| TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
+| TB-A05 | Historical MTEB verifier470.97s includes bootstrap. R943/R945 OCaml verification takes632.91s/605.84s. R959's512.131sphase includes a507.968soriginal verifier exec, with4.164sunassigned. Passive Docker timing alone does not prove GPU idleness. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | Historical137turn audit stays retained. R963 additionally checks34R959first-task turns:3rejections,51commands and2completion markers match. Original Gufo output projection yields equal original Harbor ParseResult dataclasses34/34;32raw leading-LF differences remain explicitly recorded. | Reconcile the complete new suite; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
 | TB-A08 | R943 completed tasks and R945 first task have longest identical full roundtrip1. Rejected empty action lists and terminal waits remain distinct from semantic loops. | Reconcile all new native trajectories and recovery behavior; no general semantic-loop exclusion yet. |

@@ -1,3 +1,35 @@
+## 2026-11-13 — saved MTP proposal law matches original; second native task passes
+
+R964 independently compiles unchanged official Gufo sampling/MTP sources and
+the exact pinned C17 probability modules. All754captured R941blob hashes match.
+On both saved cold/primed cases,63proposals and63verifications match original
+F32masses, selected tokens, acceptance and RNG;126complete FP64distribution
+rows match bitwise, as do22ordinary target draws. Combined accept/residual-law
+error is at most1.11e-16for these supplied rows.
+
+All63observed proposals were accepted, so rejection coverage is stated
+separately:189synthetic absent-target point masses produce the same rejection,
+residual token and RNG as original Gufo. Another63invalid-mass controls refuse;
+seven private reader mutations fail as expected. CPU replay exits0, peak90.25C;
+two pre-compilation reader preparation failures are retained. No original file,
+runtime/default, benchmark, active suite or model tensor is changed. These old
+no-DRY observations do not qualify current DRY integration, whole-prefix state,
+adaptive controller, model quality or performance. No new cause/fix is inferred.
+[Probability-law evidence and exact limits](development/validation/mini-mtp-proposal-law-r964-2026-11-13.json).
+
+R959 now has2/19completed original receipts, both PASS. OCaml completes in
+1823.545724s(30:23.546), with1254.668202sagent and512.131106sverifier phases.
+It retains one MISSING_FIELDS rejection, three original terminal waits, no
+empty final/LENGTH/literal-loop episode, and longest identical full roundtrip1.
+Passive saved Docker events bind507.967519960sof the verifier-related exec,
+exit0;4.163586040sof its enclosing phase stays unassigned. Both short original
+helper execs remain explicit. The original install-related exec takes9.091830388s;
+that success does not explain the old120ssetup failure. Docker event timing does
+not by itself prove historical GPU idleness. No task/container is patched.
+The initial local reader's single-match assumption fails1and is preserved;
+the corrected metadata projection includes all related helper entries and passes.
+[Completed native task and passive timing proof](development/validation/mini-native-ocaml-phase-r959-2026-11-13.json).
+
 ## 2026-11-13 — first native-profile task passes; original HTTP reference preserves its rejections
 
 R959's unchanged first original task passes in3349.251443s(55:49.251), with
