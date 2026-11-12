@@ -1,0 +1,1651 @@
+{
+  "schema": "synapse-lie.original-mini-r943-progress.v1",
+  "observed_at": "2026-11-12T18:17:30.324720+00:00",
+  "plan_sha256": "a2aa6dddb3419984ef7819ed8a9999a68a98a8ffcb2922bd8adfc6f93a0b6582",
+  "completed": 3,
+  "planned": 19,
+  "passed": 3,
+  "full_suite_complete": false,
+  "final_collection_verified": false,
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "reward_one": true,
+      "exception_type": null,
+      "original_wall_seconds": 872.15847,
+      "native_phase_seconds": {
+        "environment_setup": 7.414885,
+        "agent_setup": 23.488362,
+        "agent_execution": 805.685011,
+        "verifier": 14.085666
+      },
+      "phase_rates": {
+        "prefill": 1298.1546505156987,
+        "decode": 34.438460167019706
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 13961,
+        "mtp_accepted_tokens": 9701
+      },
+      "reasoning_tokens": 14530,
+      "scheduler_deltas": {
+        "completed": 24,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "literal_loop_episodes": 0,
+      "native": {
+        "agent_steps": 24,
+        "parser_rejections": 9,
+        "empty_rejected_finals": 0,
+        "empty_terminal_waits": 2,
+        "zero_usage_steps": 0,
+        "longest_action_run": 5,
+        "longest_observation_run": 5,
+        "longest_roundtrip_run": 1,
+        "trajectory_sha256": "f6092dfab3d1b16c4ae2ba63c024749bbb0cd2cbe938e5c9f48d375ea604b381"
+      },
+      "receipt_sha256": "1015f42b6537f6ed418393a5cda73cd1d34bb47723a483cb2182468833a855a7",
+      "before_sha256": "3069477712708e9ee9bf91d38dc2600e86b73031cb35536c7ec27e15c5cf32cd",
+      "after_sha256": "b77f7427b1f5324cfc2282c65c25e8f5c35bd8527e840292298f1f8aebf1565d"
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "reward_one": true,
+      "exception_type": null,
+      "original_wall_seconds": 2942.242198,
+      "native_phase_seconds": {
+        "environment_setup": 7.544572,
+        "agent_setup": 27.163872,
+        "agent_execution": 2252.753677,
+        "verifier": 632.905769
+      },
+      "phase_rates": {
+        "prefill": 1291.542662072844,
+        "decode": 37.968689517885174
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 28117,
+        "mtp_accepted_tokens": 20664
+      },
+      "reasoning_tokens": 22147,
+      "scheduler_deltas": {
+        "completed": 73,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 2,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "literal_loop_episodes": 0,
+      "native": {
+        "agent_steps": 73,
+        "parser_rejections": 42,
+        "empty_rejected_finals": 2,
+        "empty_terminal_waits": 3,
+        "zero_usage_steps": 0,
+        "longest_action_run": 8,
+        "longest_observation_run": 8,
+        "longest_roundtrip_run": 1,
+        "trajectory_sha256": "d74efe9b81b41ef894ed1ed2e7cc1a75b4564e43d9fb51a83c28157bb93fe208"
+      },
+      "receipt_sha256": "bb44e6e573503cad727733d2e3ae1aabe953421d82e4395cd0008da86c5c0838",
+      "before_sha256": "b77f7427b1f5324cfc2282c65c25e8f5c35bd8527e840292298f1f8aebf1565d",
+      "after_sha256": "34e448180df4279659ddf2be8517ac972e1fd0dc6e8327798280ca3a074989d9"
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "reward_one": true,
+      "exception_type": null,
+      "original_wall_seconds": 401.221734,
+      "native_phase_seconds": {
+        "environment_setup": 7.652813,
+        "agent_setup": 25.914783,
+        "agent_execution": 334.440322,
+        "verifier": 11.774514
+      },
+      "phase_rates": {
+        "prefill": 1193.7492977348554,
+        "decode": 41.96420467846159
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 4838,
+        "mtp_accepted_tokens": 3804
+      },
+      "reasoning_tokens": 2128,
+      "scheduler_deltas": {
+        "completed": 21,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "literal_loop_episodes": 0,
+      "native": {
+        "agent_steps": 21,
+        "parser_rejections": 5,
+        "empty_rejected_finals": 0,
+        "empty_terminal_waits": 3,
+        "zero_usage_steps": 0,
+        "longest_action_run": 2,
+        "longest_observation_run": 1,
+        "longest_roundtrip_run": 1,
+        "trajectory_sha256": "2b35ffb06d9c528a2b712f18606beae9e60479bd36cef9793e80c35aa8c2f2b5"
+      },
+      "receipt_sha256": "100f3f3470206ae14043989e5ee3802bfd8836f9a87b8306ff79f3fc8c452710",
+      "before_sha256": "34e448180df4279659ddf2be8517ac972e1fd0dc6e8327798280ca3a074989d9",
+      "after_sha256": "f26f340a7e174afb2f285010ce891f902dac6e4b33fba8b6d6712977006d1b74"
+    }
+  ],
+  "original_OCaml_parser_categories": {
+    "NO_JSON_OBJECT": 23,
+    "COMMAND_SCHEMA": 14,
+    "INVALID_JSON": 3,
+    "EMPTY_FINAL": 2
+  },
+  "OCaml_physical_reconstruction": {
+    "physical_outputs": 73,
+    "native_rejections": 42,
+    "answer_and_reasoning_bytes_match": true,
+    "private_audit_sha256": "08e8cc3ce37328b10b29d89726724cea4a401fa9c9fbee65411a2c062b9f2fe0",
+    "reader_sha256": "f2b9bfa31ea01ef96698bef9137727b480e4cfad90345753ed322a018ee7c121",
+    "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "tensor_payload_read": false,
+    "GPU_used": false
+  },
+  "OCaml_phase_attribution": {
+    "schema": "synapse-lie.native-ocaml-phase-attribution.v1",
+    "passed": true,
+    "original_task": "fix-ocaml-gc",
+    "original_task_passed": true,
+    "native_receipt_sha256": "bb44e6e573503cad727733d2e3ae1aabe953421d82e4395cd0008da86c5c0838",
+    "native_phase_seconds": {
+      "environment_setup": 7.544571904,
+      "agent_setup": 27.163872,
+      "agent_execution": 2252.753677056,
+      "verifier": 632.90576896
+    },
+    "unique_passive_Docker_events": 492,
+    "observed_exec_operations": 162,
+    "operations": [
+      {
+        "phase_at_exec_start": "environment_setup",
+        "category": "other_original_exec",
+        "start_ns": 1794503740598136604,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.024377894,
+        "command_sha256": "31cedbc9ea3f57880252306c6bd6cb03fe4a92bfae7322ebd04299f6974c23a9"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "recording_tool_probe",
+        "start_ns": 1794503741983993038,
+        "actual_exit_code": 127,
+        "duration_seconds": 0.016279983,
+        "command_sha256": "a13e92340ee8f62973f8827d3a9c580c4b71ebca585308a752f80165c9d861b6"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "recording_tool_probe",
+        "start_ns": 1794503743382611901,
+        "actual_exit_code": 127,
+        "duration_seconds": 0.016985096,
+        "command_sha256": "49269f60c66f6030095732d6d65ae8dd35221443ef6c142832bd51c0bfdbe8f1"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "other_original_exec",
+        "start_ns": 1794503744773288519,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017813145,
+        "command_sha256": "3e07555c445b6eba61bb9941eb7c32cf683c5b8ffb694de5c9562a2cc3a18a96"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "other_original_exec",
+        "start_ns": 1794503746150554664,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017859614,
+        "command_sha256": "4f34171b8acb3c9a5cff256deaa3c416206ec56578699e475106ce513ec49ca3"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "other_original_exec",
+        "start_ns": 1794503747512024456,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017533752,
+        "command_sha256": "71ba0b6a5dc2df2ae361f54e8839b8effa818ac6f887290f520b00a36f347f6d"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "recording_tool_install",
+        "start_ns": 1794503748875936878,
+        "actual_exit_code": 0,
+        "duration_seconds": 9.159682222,
+        "command_sha256": "99ab38ae8277c7a8df9314be47b72706b00e1f1517286f7224979708fcc967b0"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "recording_tool_probe",
+        "start_ns": 1794503759428641605,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017534622,
+        "command_sha256": "a13e92340ee8f62973f8827d3a9c580c4b71ebca585308a752f80165c9d861b6"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "recording_tool_probe",
+        "start_ns": 1794503760829117838,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.056820553,
+        "command_sha256": "49269f60c66f6030095732d6d65ae8dd35221443ef6c142832bd51c0bfdbe8f1"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "other_original_exec",
+        "start_ns": 1794503762245081094,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.025186205,
+        "command_sha256": "ac452b2d2e72cf97d7ca86c62a3275a168fb1a068ff3d2e808ced55f9a4e6ed5"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "other_original_exec",
+        "start_ns": 1794503763627215786,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02292755,
+        "command_sha256": "30dbedd479f257229a1faa161ce4edcf5e4970a3f2107606db2325c84a6e063f"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "terminal_recording_process",
+        "start_ns": 1794503765014860942,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022709346,
+        "command_sha256": "e134ed86715ad7a5647c0740a7bf4a9793d85cd52b34eb1f54f795cd05e5b418"
+      },
+      {
+        "phase_at_exec_start": "agent_setup",
+        "category": "other_original_exec",
+        "start_ns": 1794503766407450190,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023230063,
+        "command_sha256": "c379ca72a5327158bc4766d72de511b659c518b1f37477054e136b6cb619dccd"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503769152089196,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023077127,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503770539489981,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.01843788,
+        "command_sha256": "41d28548854d1b892b8ec8ec293d7afb18c4247a697f60739405a70873d0e54a"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503771914872411,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02331707,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503782249737377,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.020611637,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503788894289244,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022481062,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503795569262699,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02127384,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503804919136550,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023297302,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503812411610199,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.020181608,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503819936434439,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022526271,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503827607063803,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017984932,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503835463244043,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018476079,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503842200570837,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023668392,
+        "command_sha256": "11002f5f6af5835ed98bcf738f83e1e6203a29f8817b6b5ba55e24543d86a3d6"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503843605810427,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02380184,
+        "command_sha256": "d9d6fe04f83b5e4ec0ea3811284bec8518179a635d77cb71681b0cd7c33c7f87"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503845004284213,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018607546,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503846389775085,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023819789,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503853997326816,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018714584,
+        "command_sha256": "7c543aa33b4df27b1d59279fda46e741b7e07058bad75e61f49130c32417a300"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503855403366640,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017112573,
+        "command_sha256": "d9d6fe04f83b5e4ec0ea3811284bec8518179a635d77cb71681b0cd7c33c7f87"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503856777250649,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022824143,
+        "command_sha256": "0c60021f43026e1a90ac91638baf1d5f67195f585d3685ce093b300c204b29db"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503858165940947,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017501313,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503859541077505,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018494049,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503875613268041,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023241183,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503886825812328,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017960202,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503896513692244,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022806374,
+        "command_sha256": "6af5c15c7488fe37a36c0703d7df6133fc426994f86f333d507629f7e89a5dd8"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503897915737896,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023522546,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503899314731552,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023425939,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503911807290744,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022934041,
+        "command_sha256": "ed1477f6d791b9a759dbdffcdda32bfb9155b7e3b0760eec760dff9f5deccad3"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503913195980755,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018571377,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503914587719222,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022351415,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503926388078380,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.01723582,
+        "command_sha256": "90f0e58cc54bab2ba496bb39b51ec86f7dbe8e1d1de004339e06edf343c4f206"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503927782228591,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023648484,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503929175870385,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022550811,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503942359545049,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018002611,
+        "command_sha256": "c96e03e1ebb227031d918a89bfa37969ba3279408a7df83196365721a5efb623"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503943759285447,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018135718,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503945166091754,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018074189,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503993777015234,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017969392,
+        "command_sha256": "39bbaa3a6380df8221d35396bfce00a2d41b8b5af25a97d3b7d929d344562a3b"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503995166557591,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019137124,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794503996548737868,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017870814,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504008116710839,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022761674,
+        "command_sha256": "8db6f149c08d93cd0194d93f12d482847c3374574708009e893647e6d2d1629b"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504009517053676,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017951984,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504010909868033,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018379502,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504032002412700,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023434297,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504053811891500,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02335215,
+        "command_sha256": "a04df3186b0c0011cfc7f91e4c26d557dc14a1f7c974709948b8eff731329fd9"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504055193672481,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023695451,
+        "command_sha256": "8586f45bd7eae07dc2d3a853633dc3743501f553f174a1b1e3b2dc04c5ab67a5"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504056596738055,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018766093,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504057984363704,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023664172,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504128051216705,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018787525,
+        "command_sha256": "733db20daaf7005c08403df2662b23243ffee3614d0ec37ab88a445c315248d8"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504129430767421,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018999199,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504130852325147,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018781004,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504202240615811,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017667103,
+        "command_sha256": "42fc9b087d92cb3bc18bf4105a3bc20bc43df0bdab2e5b9c51a643c0d2461479"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504203624997134,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018868973,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504205012081231,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017653464,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504234156907768,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019173656,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504254739600254,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023162138,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504428946316000,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018558234,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504446527579995,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023444934,
+        "command_sha256": "9cbfefb7fe793c4a8906012ec4ad7689fc6813abf0fb24f761ebec287e84fbbf"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504447916699380,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02317709,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504449324046048,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.020147774,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504495782031792,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023068804,
+        "command_sha256": "d95980f484fe942e8adbe31f2461030f97120570f44cbb7b32a568dfe6bc0ad2"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504497172175240,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018706481,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504498561376612,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023157472,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504517756743193,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.021860353,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504538365354015,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017781344,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504558666912799,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023352836,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504578144036515,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018237973,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504597857267258,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023923733,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504620937935502,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022925868,
+        "command_sha256": "ae8aacc6a382dc52acc6e2997cce8ac7082e92d00f847c7302c161da685bafdb"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504622338297600,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023814786,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504623736627839,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019073792,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504723748772901,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018490467,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504751645197420,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018651474,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504774071611153,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019208299,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504796821868825,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02285986,
+        "command_sha256": "4ee4c7b5cfdd1018869e29b4ca1b467648209a287891ceacf00d03e04afd16b0"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504798226871584,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023050285,
+        "command_sha256": "63bff00abd55d536f29a1d7a55326bca1f4e26dfe9cdfaa47e0675735cd071c7"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504799655986953,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.020320183,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504801046106427,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018058528,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504824218901192,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017603079,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504845335222204,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018321742,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504873945598191,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023562264,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504897383211683,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018960227,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794504957626895641,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.024341975,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505019615935919,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02416129,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505043340704782,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.020741653,
+        "command_sha256": "f438336616925f01fcc273e1c01aa2cf131014567a3f476f5281f66bfaeb642c"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505044758329473,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018074738,
+        "command_sha256": "4e2e9c4e5a3973b1ad77d287b569eea7fbc282a3459fd0c6f8daf4fbab20e1ff"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505046145486768,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023395129,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505047546378498,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02334884,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505068857209486,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018181046,
+        "command_sha256": "0e960a1fe1f5ceea38b2cc6b83dc88592ca113e5f030043b80d9edbddc957933"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505070249981948,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019379856,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505071644516248,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019363267,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505094777306995,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023239232,
+        "command_sha256": "c96ad3997c48292d841a3e3893e3fccf5cce5a5caf001cdca9472e15b0302394"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505124925131112,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018740152,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505126302248837,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023179724,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505148006525111,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.024711317,
+        "command_sha256": "4a4f12766efba7f2ecb04dee482a18c7820c5dd43de04a016b1578451114f6c6"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505208001430812,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.155378066,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505209592725220,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.160322195,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505233271591555,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.28051269,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505253763634018,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.791361321,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505275605501958,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.049502091,
+        "command_sha256": "bf1399753f74a9f987028a7c286c4639d8d9ec794e6fa7d52677ad2898c16171"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505277017867033,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018266854,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505278412438942,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023858978,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505300758844795,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023691842,
+        "command_sha256": "a5fa3419d5485594e06b0a2092dcd388723312057a73a3cfee265f3d85c74821"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505330709611812,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.145508459,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505332313499980,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.13974266,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505354078482608,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.477264003,
+        "command_sha256": "ab03b5d0a24020d2bc4b5e5536e77ff9d341a5079fbd75cf39a6294df9fb7dc6"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505384123771608,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.431466541,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505386002765709,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.751966761,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505408441771463,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018566467,
+        "command_sha256": "ab03b5d0a24020d2bc4b5e5536e77ff9d341a5079fbd75cf39a6294df9fb7dc6"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505438544424095,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.307695163,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505440260752021,
+        "actual_exit_code": 0,
+        "duration_seconds": 1.29352514,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505464280443963,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.373694153,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505488665308720,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019219922,
+        "command_sha256": "ab03b5d0a24020d2bc4b5e5536e77ff9d341a5079fbd75cf39a6294df9fb7dc6"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505518804712042,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023885547,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505520216069595,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018842311,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505542084289913,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018190616,
+        "command_sha256": "fbc4a84c7f2ac79cd7d2e3af36262bc07c07b549ce233ac062fcee135656ed43"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505543479934971,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017723598,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505544865514905,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017778336,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505567366691182,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.02254891,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505591636970197,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023248893,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505615207375348,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017923902,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505640129125858,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017111073,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505663325017141,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023109536,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505688729281295,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019156113,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505713637791831,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023981505,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505743452578740,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023057278,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505768846840242,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019966173,
+        "command_sha256": "5956dedb46128f36e6ddf61235be10834967af8195b4f20e34f5bf94f676de97"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505770254588628,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.024733987,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505771664248657,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018141298,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505797083959782,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017246459,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505823078137781,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023065397,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505849527633999,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023730401,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505875484008888,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017467734,
+        "command_sha256": "7939ca32fbe2e7dc6295cfe8089d0cb85db982c3296e297688893b77d7634307"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505905593019443,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023894877,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505906989427240,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.021421067,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505931597036397,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023552746,
+        "command_sha256": "9d1c8a8e08fa39a519a3cbd0017a8776f899b81f817f4a03d37fa42c8a80af77"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505933005509332,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023846369,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505934409362669,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017785117,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505962285828768,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.01930084,
+        "command_sha256": "c8f2beccb581d44b5c7f4a9c183aa8501c27e9a1226223752d070de53887ce89"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505963683816220,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023657693,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505965091511365,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019564873,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505992677765337,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018574177,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794505994076531520,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.017966722,
+        "command_sha256": "0d7a7979ac35e41ba80be15fbd1175cd7cbd4d7a8b52ec1639944d516f85e929"
+      },
+      {
+        "phase_at_exec_start": "agent_execution",
+        "category": "other_original_exec",
+        "start_ns": 1794506020511531812,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023988705,
+        "command_sha256": "5f28b05d373ef5d1e80f110da9043e083cc56d29d76f726931cb009740323383"
+      },
+      {
+        "phase_at_exec_start": "between_native_phases",
+        "category": "other_original_exec",
+        "start_ns": 1794506023277322584,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023559536,
+        "command_sha256": "fcf97f460d7202b8bafee5275e9f735d2e63ae9b455f121bb6558e6ea195dcb0"
+      },
+      {
+        "phase_at_exec_start": "between_native_phases",
+        "category": "other_original_exec",
+        "start_ns": 1794506024693517304,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.022296456,
+        "command_sha256": "584ecf438db070cd623cd28e9365e1af34561c2460cf2b2364242879a6ae0e02"
+      },
+      {
+        "phase_at_exec_start": "between_native_phases",
+        "category": "other_original_exec",
+        "start_ns": 1794506026089146154,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.023304022,
+        "command_sha256": "ae02db38fd28456daa02e57ee68175387a4850e4f89b40ee7234895b2958b1b9"
+      },
+      {
+        "phase_at_exec_start": "verifier",
+        "category": "original_verifier_operation",
+        "start_ns": 1794506028874122589,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019220221,
+        "command_sha256": "b62d651c91e8e7052b12ddd13ac08e05cdb572f3295443edcac02797869bf09d"
+      },
+      {
+        "phase_at_exec_start": "verifier",
+        "category": "original_verifier_operation",
+        "start_ns": 1794506030274927604,
+        "actual_exit_code": 0,
+        "duration_seconds": 628.743008313,
+        "command_sha256": "08922af5d8755b368ffecc33dded60086e88e1a316a65d982ee6fe97f992b042"
+      },
+      {
+        "phase_at_exec_start": "between_native_phases",
+        "category": "other_original_exec",
+        "start_ns": 1794506660459169521,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018362913,
+        "command_sha256": "fcf97f460d7202b8bafee5275e9f735d2e63ae9b455f121bb6558e6ea195dcb0"
+      },
+      {
+        "phase_at_exec_start": "between_native_phases",
+        "category": "other_original_exec",
+        "start_ns": 1794506661812918917,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.024227816,
+        "command_sha256": "584ecf438db070cd623cd28e9365e1af34561c2460cf2b2364242879a6ae0e02"
+      },
+      {
+        "phase_at_exec_start": "between_native_phases",
+        "category": "other_original_exec",
+        "start_ns": 1794506663197081982,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.018239476,
+        "command_sha256": "ae02db38fd28456daa02e57ee68175387a4850e4f89b40ee7234895b2958b1b9"
+      }
+    ],
+    "verifier_operations": [
+      {
+        "phase_at_exec_start": "verifier",
+        "category": "original_verifier_operation",
+        "start_ns": 1794506028874122589,
+        "actual_exit_code": 0,
+        "duration_seconds": 0.019220221,
+        "command_sha256": "b62d651c91e8e7052b12ddd13ac08e05cdb572f3295443edcac02797869bf09d"
+      },
+      {
+        "phase_at_exec_start": "verifier",
+        "category": "original_verifier_operation",
+        "start_ns": 1794506030274927604,
+        "actual_exit_code": 0,
+        "duration_seconds": 628.743008313,
+        "command_sha256": "08922af5d8755b368ffecc33dded60086e88e1a316a65d982ee6fe97f992b042"
+      }
+    ],
+    "verifier_interval_observed_without_LIE_forward_seconds": 619.447683072,
+    "verifier_boundary_gaps_not_resolved_seconds": 13.458085888000028,
+    "interior_core_snapshots": 21,
+    "core_dispatch_delta_on_observed_interval": {
+      "prefill_started": 0,
+      "prefill_returned": 0,
+      "decode_started": 0,
+      "decode_returned": 0
+    },
+    "source_snapshots_sha256": {
+      "evidence/mini-native-setup-observer-20261112-r944/1794503741715468495.stdout": "23f0ffd6189b64959e232c8d8d523f8025a4a55d68f076a6375e6589f317835a",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503771956384885.stdout": "ab68bf4306f95e9f8b14d920077f184d4f8304ad5b2e8f2046f69adf3459062d",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503802229978816.stdout": "ac3da359f71622478d7d4bbf0e92bb38ccbe9529ca7bd37ad8a87652104db8d4",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503833502082944.stdout": "f448ba97b8c00c096edfcb75d3fcf1fdb691487e110bb338e51e77a5cc5a0568",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503864203940986.stdout": "6b90ea96ea5fcd57161fb4cfacac849b05634fbd1cc61aaeb02d7f14ce3fcf9a",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503895910880922.stdout": "2f482c88a0af8a87014b8502042b772e9c780f097dcb5edfd06ed590de5a7010",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503927368548873.stdout": "0d73b82a660975b0a596b6c40138a3058e2ecd6e6d81e8750a757a6d884cff87",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503958897211140.stdout": "15082681f3c8d6db48d54088784e780c95d9cb1c33b5d165c383a09e642554c2",
+      "evidence/mini-native-setup-observer-20261112-r944/1794503989211111902.stdout": "b5048d51986562e055a7fb7f9207141ffe0a40fa5e5bdea1d025c581f24cb5b7",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504020447243868.stdout": "981af4cdbb7e345348443de42e48ef42752cf1372d481b42a1992c401101fa6e",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504050764798160.stdout": "577d74d86d3891b4f76b1691e557d595ed512467ad7f63c44664ea1444acdbbb",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504081066705091.stdout": "8ea1c3c6800d78313dd8412d4bf7abfcbbb4f8c717e05f0537cc098653687e8d",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504111527895200.stdout": "cf0acd63e2a1267c61cea5bf6461de48a2700a70255a904172e7e80015c3e86c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504142910645090.stdout": "45074b18e7f0cd65e24a183e79f7d7d1d15012be82c01b96e174b006421836d4",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504174537501979.stdout": "c0f1f7006450f62a48e8e88a4180d2d86f203d1a35070d2ac9b4cbabd73de38d",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504206430943856.stdout": "53b32f5feb2068198b70fc61fbcc3564b97ea923f47b2ea7b6d0fc08c7592830",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504237849469197.stdout": "38af247d07b57c58d5074827769fd3940348a71aa45ecbc73bd8d028f968e751",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504268291072414.stdout": "c5ce6e6494746b2aecec277227804989459dfef1b09a9ba743e79b042f9a6404",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504299931445019.stdout": "4fb176f992166f31773290ac6ac67f0e64f7a9c3872fa01cb0a4ed15cc4e01b7",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504330329358340.stdout": "afa4fc063058011b0fb691a5b5b87d95b912d47e99bcbbd1bd2710e6d440b616",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504361446551502.stdout": "a1e7763ab168c37c6793a8b853a6848a0c49a5cd4bc7bba6960c54ab23477c83",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504392837537122.stdout": "186f488257f1dcb34d7e3a4f33aa89187c7e3f53c3d5a2885a7ea85196445d95",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504423484579852.stdout": "db48c2c44a7430ccd61e7e81b87a4f2c37a395597885684ecedef0be8abfb9df",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504455056642380.stdout": "f29761fe7f7c7539ad5f876728b085f178b7d4bf8ce1b191090d85702b56cbf4",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504486977771841.stdout": "952f98f96b383d07fdb069454ed78b1103bd56db7d28089703e530c537a94054",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504518379375686.stdout": "b7bd35ede10ac35117696d05a6d785254cf0afad1b9778a540f0536c9da3209a",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504548888492198.stdout": "ef2e902d98c37ddcabbbe71ae1439da627a81cc1bf59894d70bb6c09be2f32fe",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504580571441529.stdout": "e71cbbc73c7452696d14d95801abf0a79214e1c1ff45e8e855aa209f0703981b",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504610894507571.stdout": "2f87ae608e4ff9fc3998b595126b8212ff09e3c8f18d10ce24da95b7efc47779",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504642542187894.stdout": "9dec4da1fd8cb02f42a526053ea131b549d338f664e1eac82614b992bf71b9f4",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504673304754300.stdout": "3cffcedbd877ecf47d5c4e5d87cdab303449e3a481aa919cdedc5d12340a1fbd",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504705055082532.stdout": "7e62d118de5c1380aa7b732555c8bd5cd48f5df76216e7ad2ba95dfa7c5683b9",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504735377392785.stdout": "88185cdafb4a51f5c09a088e71c99eef7bea9fcfa806b9b724afee5cfe26a77a",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504767110807920.stdout": "bd668d546913ab3167c2dc66d34e4840f2ddf576fb25da284feb06f2a09f47fe",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504797447424923.stdout": "0005278b7d2de18c38fb49409dd7e32a3de502a07de8a4f079db71a5ed622c8c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504829062597322.stdout": "a6143e02bb93f404602f3acddac224ab977d03cecd91c453f8cfd5725289bc6b",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504861034489528.stdout": "f7b56fbdc7209e9a3cb00df5740d8e63da77e7500b0cfbecb342fb4131e56c2e",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504891371109123.stdout": "d09a610da5222b36031f0e7f4e4637898847403bc5c7087e6a2fac7a407620da",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504923058501268.stdout": "304a2600f954a52b605bdba1a3df3a72026d5c42662e4894629dac769ba6a275",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504953383682848.stdout": "9b8d00c3b32b5f6a6f2b36a387a73b8e1b6bb2ff8e25d8f8953b7c4d35e7b25b",
+      "evidence/mini-native-setup-observer-20261112-r944/1794504984229130870.stdout": "ef9dec9ea456957f86c8489f44a3979bbd9cf9fbe7d150b7a730efc935f287f0",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505015989712079.stdout": "538b328c37e4e3c3613b1a5823909db5238cfac32010015e7013037512c52329",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505047854096519.stdout": "d6ec7469997341e23f8478b016666d1c27a269ceaeffede4eb33ca6b20f1b832",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505079287955834.stdout": "ba40735a115c460a9058925f5311b17356fdbaa407981b71c8cd0168a632169d",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505109824075824.stdout": "ca2d66e923bd48845675754ddd2ea4988bcf147a30b8fe68699c7c45a72f2f1c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505141536668271.stdout": "fed25ea2b0c4366ae11ef17b591b2e1059fd2f24a63924dc856ac6f430a7316b",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505171947068487.stdout": "1eb8bd2c39782d4b15a252abe5cf15be1f5cccdaa12c64bb0526e897e38ec6d3",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505203502702905.stdout": "ee267f4e5a372fe3a44ceb46f4145f097cd755b1449a22161e828fefcf44df8b",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505235175702967.stdout": "30c38e2da8f9954ec5aac5ad0a6340aa34fffcfaf27fcff304ac11ed29012080",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505265603188020.stdout": "d17d05ff9fda2acbe10700a1792c5aeaf4556357a28535042fc8593ffbee08bc",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505297018578571.stdout": "8aa49ce179fc291a90e95f661a9ff0d457980933d39033a893c851bc4b414748",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505328414620981.stdout": "09d337f6703b1d8d10627818608210bb56dc5b7ed042e728316d5ae316e03f30",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505358935501289.stdout": "29694eb676e4df36288ce9f086fe75c24585865473d000ab66d3e59a674d646d",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505390522025292.stdout": "05e5e6916317270fb151481ce258e71f267671fbde08c8b358ae917fb4e15864",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505421909773349.stdout": "fa21983402ded7ade15a3e0f045bb3c4e44a2366eb7f9e1c557a53f0d743b56c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505452553822055.stdout": "de20124ee500ac9aac562a8388a12910bce12f5b96c368ae6b475ad91551dc5c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505483439382330.stdout": "eb4ab947777ea2df1e62c34d2709678d7193f4c3649832cea68d0c79ce1d86b1",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505515096719917.stdout": "acced3b5c1b972959e9d6885bd592bde82d86df84479a2e8a4d11650da7b0641",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505547042256279.stdout": "131ce1c03d7723d9d8e257b34915391e38b2dacf88a38339a3bbcc425f56fb0c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505578759199898.stdout": "d961a2bf75a803f467247270020fca82e46388e77d327a72ff8baabc3963010b",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505609973867626.stdout": "d3ce2e60c7d33b1468126c4bd64f40c2ce1a272f33878bd2a904beb6de09f209",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505641360780315.stdout": "6c2fa3ee32ef4f81dd3d53abdab6c0fac2b52c548bc0718a3d1e31351e0524c7",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505672071188689.stdout": "410ef135dee7ec8204495919625c3709cfa0e451baa0a9112adc56a3f1a7c764",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505702519675055.stdout": "adb81f3457c5b23b0c02a117c4447d66cadb6fe10489d36c97d609f07496fe6c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505734198573897.stdout": "c81d2c515ecfb4e2641d72d86e9a030c93f47fe1bfc87de3b2df5de1d85303b7",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505764508750796.stdout": "7edf5fd1f49cddb80a8693cb69c5e6955d376b4ad599b5b812878af6e0f7b156",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505796200982847.stdout": "69ed233836983b1ac0fce21688b9bf20430601a6a7bbd4ef28273db7471bf6ef",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505827517521213.stdout": "cac43f53b457c95329eda84eef3a2e54d98b3197daf60e0a742488b1046e68db",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505858317921134.stdout": "27e3aaeca6832dc7c65bc05e704283ea9dc2403afecf7452123a315b6cca96d1",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505889931453011.stdout": "a7038e66b51bb18e1623ca0c47446fd16042f4786ec2d0e4b4258b0794bd9926",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505920813960187.stdout": "3f2dcdb16e9ff888f8128471fb91703478abaf5006ee0a14a517d0663b23f132",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505952333916898.stdout": "25c4fe343fb417cbc3962dde916473f3c6b185eb75a908a824cf2bd1b0beae91",
+      "evidence/mini-native-setup-observer-20261112-r944/1794505982902772419.stdout": "f5b9f61199e73375d8afb107809995abb44c01bffa6d26ee57c5528f02f71770",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506013295240118.stdout": "80faffb58e597fff9a9439012883991edd8085c674886c998ea9204fbcf25bd3",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506044897943890.stdout": "6b612f9f7645199be1c0b7ba980f2d3993c74faf62ea8384d823e885761bf9b6",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506076063932497.stdout": "2e21c774fee82dd1736b739ee82438351891b961bd6ad475d315a74543d4960a",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506107864069690.stdout": "3a538f90a5f9d2a6ccc2b069576d7cf55fa419b74b1cfbf08f436366446c1cdf",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506139857011117.stdout": "4c9ab911a11ab17ca13a8b10e8a77364aa4ced823459ca43dfbd5f4af543aed4",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506171038415144.stdout": "962dcbff61fedf16934bf427a72c7c2aa92d3630efb49483495ab573af36bf9a",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506202066376878.stdout": "79086fd85aacbf2a080673cd6d245bf7d4eaefec1a4877a3fa26da1de939965f",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506233299497710.stdout": "ddb8af8e0936c25c93c484d5630f4fad891a9eadceec15d599a2934fc2bb9e99",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506264608602764.stdout": "817d4e691a6ce55e36b6804ac0aaea13d5a4643eb1cd0dd03a0f5caef49aba5d",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506295289364961.stdout": "661ffdd3e1ff5eb778643a7bb5f0b57322876958f36df6140324fe0a33d3962c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506326944902788.stdout": "80633df969a206e1b0c79dc79d8f9a825728389b0cc705d3f2e0fe6780198a6c",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506358359386131.stdout": "d2207e2e60ab5ff588bb968ae1d1d9820cbfa5c9349b55717565da08fd588712",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506388666624675.stdout": "ebf25ea061fa4740fa82aaa3633d42f7993865269206017e35ff312310fee202",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506420457998313.stdout": "fed4728b16177abb3f075d1adfb1d94a7152e7cb9a9ae42c050e569bca69ac2d",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506450754847095.stdout": "9f74db358d964a105f5d6cc24d649c69cfc1930f20f45ed114b6f16a06ae798f",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506481660103742.stdout": "3474fe42f1efb32e29dccfdf9dbe64963705856264c24aab01f72f8bfca80e9a",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506512853411601.stdout": "33a0c85f17c78b7e81baad50dc0df7e5f1e87d0ad2d5b794ec9cba132f2c3388",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506543146915226.stdout": "5aa1dac2e266267ca9d8790fc6806d8d4f04b6503789df1d2d544194aa3653b1",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506573450211837.stdout": "32b1c9734d8dc678380bdf7c4715290db390c6f1c4c0738b61561de3c3d93804",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506604206425206.stdout": "471c0d88a4d0e32c61d92817229b50e8f585d3f1ac21edf9ec4ef2a965644966",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506635916717347.stdout": "9f9b020d4bbb7ab8373ca7e1cb6b5903a201e6615a1218fa8876e9a2891182fd",
+      "evidence/mini-native-setup-observer-20261112-r944/1794506667740935605.stdout": "2c4828ce02499551641ce32923801032d8a101b2b2060c8b264762842f242274"
+    },
+    "core_snapshots_sha256": {
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175346860371Z.json": "221b30de10e2acede7573cda401e6e7e87ad2397181afced0c06f2040d8b97f8",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175417927897Z.json": "b1b77bc00c9ee8c9b1bd44e1c7374863d6831af0e1ca38c964cfa260e293f7e4",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175448675432Z.json": "408f8a5b24e49edd7168c25f65f11fd7e6adab3b1a70cf71c4070b7c955df947",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175519920959Z.json": "6a842468f941772681a0a68b4c075b7d3969b87c8f3a26e5fe15e374a815664b",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175551548712Z.json": "d24df4bea68c7586ce823c0f4abf367a4e8e43c4c2bcd30fa82090edbec75fd9",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175622057108Z.json": "59eec02c79c6aba03bb1ce3df753aa66779b66b94b68a9d804a0c109f610f80a",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175653260139Z.json": "e6d5988f6b698fb4a3ffcc82a12462762ca115d8ca63a08df58bb3719b1c844c",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175723845938Z.json": "b1767944c7f4938f9f273532aedbafbfff282c4d0f86af86f191d7c61bca98ab",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175754948799Z.json": "79c1576392bfd4634f94d7a21acfac166daace64091dfc10d40fbd34a5943379",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175825635776Z.json": "7a41aa170dc6532d50bc9414b73cee9d551919bb01e5e5f2cb1df0893f4e2962",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175856835902Z.json": "f602ee4b326eff18a7f0836e0f3721c4fc403f57af2a56ad5fea3568f1f32347",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175927204764Z.json": "189e6b686689ef29cabfb026b6b32dc259ff57f780c3dade03b98f89336b2f65",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T175958424456Z.json": "fd9f1e1f08aa4389d8207e5333da03e0ab4a609b853b90fe18421f7a15cde932",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180029120723Z.json": "3238a828914d810815fd0b758e398b600da7d8dc477414ff9e3af56d78dd8daf",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180100102281Z.json": "8a72360f5c6a72a61eac4465f7eff2cc08d4d451392d5afd760fcc3f1cc0ddec",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180130525478Z.json": "b54855c1305c07100192966990b4e9c79dce2cd3e479f40b120907c0b7cd81cf",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180200797487Z.json": "780fd047ecb237a82e8cc44d96c39fcb6f35b588edf9859ba43efd15c95a7876",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180232635747Z.json": "3d8fc2f22e0392dd951dd9170be70cecfad4fd09067c09673520e6ed09ad9e03",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180303928759Z.json": "b855d55a85059f7f85c52824b6fcd0eba4610aa3d3288cd349ed3b0b77edc242",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180334584416Z.json": "78f59f7f6fc3225174ea6be5e33ddd7d0a58cf92d4137ea10cb153fd4d44e349",
+      "evidence/halo-q2-mini-dry-qualified-20261112-r943/status-20261112T180406306018Z.json": "86b54569f6ad5e5edd256caf85f036c2712ae58fa7328f4845c52c0f6817266c"
+    },
+    "reader_sha256": "63a11bd57ca48d3be300874916b4a88463989a927a96f78c8099109806d1f664",
+    "phase_timestamp_source_sha256": "2ed0406cfe4f5810a04977a7ce4eb843347779b9b09989b558448446fac50a53",
+    "new_GPU_work": false,
+    "original_benchmark_modified": false,
+    "container_exec_by_observer": false,
+    "raw_commands_or_IDs_exported": false,
+    "limits": [
+      "Operations may overlap; their durations cannot be added to infer CPU/GPU time.",
+      "Only the bounded interior verifier interval has counter-based no-forward evidence; both boundary gaps remain explicit.",
+      "The successful current recording-tool install does not establish the earlier120s timeout cause.",
+      "Full campaign collection remains pending. No task/harness/perms were modified."
+    ]
+  },
+  "original_benchmark_modified": false,
+  "Harbor_modified": false,
+  "early_retirement_signal_sent": false,
+  "early_retirement_auto_review_rejected": true,
+  "early_retirement_permission_pending": true,
+  "remaining_anomaly_items_open": 7,
+  "source_sha256": {
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/completed-live-20261112T181730332429Z.json": "860fcbbff82a333eca10b43191714a97ae26743b647c19c77c34ccd6f2d09dd3",
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/native-task-1-20261112T180643090955Z/classification.json": "8dcb08b890ca772b27dcaa1ff5dcb25bcf0722a1c195641e42633488592b4e79",
+    "evidence/halo-q2-mini-dry-qualified-20261112-r943/task-physical-1-20261112T180801381778Z/audit.json": "08e8cc3ce37328b10b29d89726724cea4a401fa9c9fbee65411a2c062b9f2fe0",
+    "evidence/mini-native-setup-observer-20261112-r944/ocaml-phase-attribution.json": "2410dc9b570c14fb5aef24db2382979020a7a28df9bd3e91c81722f22e2a69fb"
+  },
+  "default_promoted": false
+}

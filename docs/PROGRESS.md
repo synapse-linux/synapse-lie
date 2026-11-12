@@ -1,3 +1,46 @@
+## 2026-11-12 — R943 three original PASS; C17 DRY/MTP contracts and phase attribution
+
+R943 continues unchanged:3/19 original tasks PASS, no native exceptions.
+Break-filter872.158470 s, OCaml2942.242198 s, PyPI401.221734 s. OCaml's
+632.905769 s verifier includes one actual original command lasting628.743008 s.
+Passive events and 21 in-phase core snapshots prove no new LIE prefill/decode
+dispatch over619.447683 s;13.458086 s of boundary gaps remain explicitly outside
+that proof. Whole task time is not isolated inference time. The first reader's
+over-broad outside-phase brackets were refused and retained; the corrected
+reader uses only in-phase samples, not a widened zero-forward claim.
+
+OCaml has 73 core/native turns and 42 original-parser rejections:23 NO_JSON_OBJECT,
+14 COMMAND_SCHEMA,3 INVALID_JSON,2 EMPTY_FINAL. Canonical C17 metadata/UTF-8/
+reasoning reconstruction of 73 retired outputs matches every rejected response,
+including both empty finals, before HTTP. The first three tasks have 56 parser
+rejections, two empty finals and no literal loop episodes; PASS does not close
+those anomalies. Maximum identical full native roundtrip remains 1 per task.
+The original OCaml recording-tool install succeeds in 9.16 s; its historical 120 s
+failure is not retrospectively repaired. [Actual partial receipts and limits](development/validation/mini-native-progress-r943-2026-11-12.json).
+
+Added a synthetic C17 DRY/MTP probability-law regression: global-ID penalties
+with compact positions, independent speculative history, full-target support
+outside a proposal, quantized proposal/acceptance/residual law and a sensitive
+omitted-ID negative control. Two profiles / 512 new transitions pass. Four focused
+CTests pass normally, then the same four pass with ASan/UBSan/default LSan.
+Actual binary linkage is verified; peak 94.375 C. The six exercised production
+sampling/adapter sources still match the CPU-qualified serving manifest; no
+production algorithm, live binary, precision, kernel or sampler default changes.
+[CPU contracts and provenance](development/validation/mini-dry-mtp-laws-r946-2026-11-12.json).
+
+Four original Git verifier/environment sources are hash-verified. The base
+Dockerfile installs curl; the evaluated agent supplies the repository/setup,
+and the original verifier tests SSH clone/push after preparing credentials.
+A passive observer is waiting for that exact original Git task to record bounded
+Docker HEAD/GET metadata, with no exec, keys, writes or permission repair. Its
+positive controls on the current owned container verify regular-file UID/GID,
+directory refusal and nonexistent-file refusal. A separate passive original
+MTEB Docker-event observer awaits its later verifier. Neither adds a model
+request or changes a benchmark. No historical permission cause or MTEB timing
+fix is claimed before those observations. The R943 early-stop request remains
+rejected/unarmed; its original bounded keeper continues. R945 stays unfrozen,
+unadmitted and unstaged; seven anomaly items remain open.
+
 ## 2026-11-12 — R943 formatting boundary proven; standard-breaker correction prepared
 
 The retained C17 tokenizer, UTF-8 and reasoning decoder reconstruct all24retired

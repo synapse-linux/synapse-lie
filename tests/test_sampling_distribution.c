@@ -419,6 +419,118 @@ static void ranked(void) {
   done(&entries);
   done(&scratch);
 }
+/* DRY is keyed by model IDs even when proposal logits use compact positions.
+ * The target remains full-vocabulary: a token absent from the proposal must
+ * remain reachable through residual correction. These are synthetic laws,
+ * independent of model quality, GPU logits and accepted Mini trajectories. */
+static void dry_compact_target_law(void) {
+  const float logits[] = {-4, 0, -3, 2.5f, -5, -6, -7, 3.75f, 2.75f, 4};
+  const uint32_t mapping[] = {9, 7, 3, 1};
+  const float compact[] = {4, 3.75f, 2.5f, 0};
+  const uint32_t history[] = {2, 7, 9, 2, 7};
+  const lie_dry_breaker syntax = {.head = 9};
+  lie_sampling_options options;
+  lie_sampling_options_init(&options);
+  options.temperature = 1;
+  options.top_k = 4;
+  options.top_p = .95f;
+  for (unsigned protect = 0; protect < 2; ++protect) {
+    lie_dry_options dry_options;
+    lie_dry_options_init(&dry_options);
+    dry_options.multiplier = 1;
+    lie_dry_state *dry = NULL, *tentative = NULL;
+    assert(lie_dry_create(&dry_options, 10, protect ? &syntax : NULL,
+        protect, 65536, &dry) == LIE_DRY_OK);
+    assert(lie_dry_reset(dry, history, 5) == LIE_DRY_OK);
+    storage ar, target, scratch, draft, residual, proposal_row;
+    init(&ar); init(&target); init(&scratch); init(&draft);
+    init(&residual); init(&proposal_row);
+    lie_sampling_row dense = {.logits = logits, .count = 10, .dry = dry};
+    lie_sampling_ranked_row row;
+    lie_sampling_ranked_row_init(&row);
+    row.logits = logits; row.count = 10; row.dry = dry;
+    size_t ar_count = 0, target_count = 0, compact_count = 0;
+    assert(lie_sampling_build(&dense, &options, &ar.w, &ar_count) == LIE_SAMPLING_OK);
+    assert(lie_sampling_distribution_ranked(&row, &options, &target.w,
+        &scratch.w, &target_count) == LIE_SAMPLING_OK);
+    uint32_t best = UINT32_MAX;
+    assert(lie_sampling_distribution_best(target.w.entries, target_count,
+        &best) == LIE_SAMPLING_OK && best == (protect ? 9u : 7u));
+    assert(ar_count == target_count);
+    for (uint32_t token = 0; token < 10; ++token) {
+      double a = lie_sampling_distribution_probability(ar.w.entries, ar_count, token);
+      double b = lie_sampling_distribution_probability(target.w.entries, target_count, token);
+      assert(fabs(a - b) <= 16 * DBL_EPSILON);
+    }
+    /* A tentative speculative history cannot change the committed target. */
+    assert(lie_dry_clone(dry, &tentative) == LIE_DRY_OK && tentative != dry);
+    const uint32_t accepted = 9;
+    assert(lie_dry_accept(tentative, &accepted, 1) == LIE_DRY_OK);
+    lie_dry_prepare(tentative);
+    lie_dry_prepare(dry);
+    assert(lie_dry_adjust(dry, 9, 4) == (protect ? 4 : 3));
+    lie_dry_destroy(tentative);
+    row.logits = compact; row.count = 4;
+    row.token_ids = mapping; row.token_id_count = 4;
+    assert(lie_sampling_distribution_ranked(&row, &options, &proposal_row.w,
+        &scratch.w, &compact_count) == LIE_SAMPLING_OK);
+    assert(lie_sampling_distribution_best(proposal_row.w.entries, compact_count,
+        &best) == LIE_SAMPLING_OK && best == (protect ? 0u : 1u));
+    uint32_t ids[4];
+    float probabilities[4];
+    lie_sampling_proposal proposal;
+    lie_sampling_proposal_init(&proposal);
+    proposal.ids = ids; proposal.probabilities = probabilities; proposal.capacity = 4;
+    uint64_t rng = 42;
+    assert(lie_sampling_proposal_quantize(proposal_row.w.entries, compact_count,
+        mapping, 4, &rng, &proposal) == LIE_SAMPLING_OK);
+    lie_sampling_proposal_view view;
+    lie_sampling_proposal_view_init(&view);
+    view.ids = ids; view.probabilities = probabilities; view.count = proposal.count;
+    view.token = proposal.token; view.probability = proposal.probability;
+    assert(lie_sampling_proposal_validate(&view, 10) == LIE_SAMPLING_OK);
+    double q[10] = {0}, q_total = 0, rejection_mass = 0;
+    for (size_t i = 0; i < proposal.count; ++i) {
+      assert(ids[i] == mapping[proposal_row.w.entries[i].token]);
+      q[ids[i]] += probabilities[i]; q_total += probabilities[i];
+    }
+    assert(q_total == 1 && q[8] == 0);
+    for (uint32_t token = 0; token < 10; ++token) {
+      double p = lie_sampling_distribution_probability(target.w.entries, target_count, token);
+      rejection_mass += q[token] - fmin(p, q[token]);
+    }
+    lie_sampling_sparse_row sparse = {ids, proposal.count, probabilities, proposal.count};
+    size_t residual_count = 0;
+    assert(lie_sampling_distribution_residual(target.w.entries, target_count,
+        &sparse, &draft.w, &residual.w, &residual_count) == LIE_SAMPLING_OK);
+    assert(rejection_mass > 0 && lie_sampling_distribution_probability(
+        residual.w.entries, residual_count, 8) > 0);
+    for (uint32_t token = 0; token < 10; ++token) {
+      double p = lie_sampling_distribution_probability(target.w.entries, target_count, token);
+      double correction = lie_sampling_distribution_probability(
+          residual.w.entries, residual_count, token);
+      assert(fabs(fmin(p, q[token]) + rejection_mass * correction - p) <= 64 * DBL_EPSILON);
+    }
+    unsigned accepts = 0, rejects = 0, outside_proposal = 0;
+    for (unsigned seed = 0; seed < 256; ++seed) {
+      rng = seed; uint32_t token = UINT32_MAX; bool was_accepted = false;
+      assert(lie_sampling_proposal_verify(target.w.entries, target_count, 10,
+          &view, &draft.w, &residual.w, &rng, &token, &was_accepted) == LIE_SAMPLING_OK);
+      accepts += was_accepted; rejects += !was_accepted;
+      outside_proposal += !was_accepted && token == 8;
+    }
+    assert(accepts && rejects && outside_proposal);
+    /* Removing the global-ID loan must change this fixture's unprotected
+     * decision. Otherwise the test would not detect that binding regression. */
+    row.token_ids = NULL; row.token_id_count = 0;
+    assert(lie_sampling_distribution_ranked(&row, &options, &proposal_row.w,
+        &scratch.w, &compact_count) == LIE_SAMPLING_OK);
+    assert(lie_sampling_distribution_best(proposal_row.w.entries, compact_count,
+        &best) == LIE_SAMPLING_OK && best == 0);
+    done(&proposal_row); done(&residual); done(&draft); done(&scratch);
+    done(&target); done(&ar); lie_dry_destroy(dry);
+  }
+}
 static void refusals(void) {
   const lie_sampling_probability target[] = {{0, .75}, {1, .25}};
   const uint32_t ids[] = {0, 1};
@@ -497,6 +609,7 @@ static void refusals(void) {
 int main(void) {
   normalization();
   ranked();
+  dry_compact_target_law();
   refusals();
   unsigned r = residuals(), p = proposals(), point = point_mass_proposals();
   printf("Distribution/residual/proposal contracts PASS: %u residual draws, %u "
@@ -504,4 +617,6 @@ int main(void) {
          r, p);
   printf("Point-mass proposal accept/correct RNG contracts PASS: %u draws; "
          "NOT-INFERENCE\n", point);
+  puts("DRY compact-ID/full-target law and independent tentative history PASS; "
+       "NOT-INFERENCE");
 }

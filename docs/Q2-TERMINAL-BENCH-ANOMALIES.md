@@ -24,6 +24,22 @@ by these observations. Original Mini/Harbor, prompts, verifiers and attempt
 counts stay unchanged. Runtime/harness fixes are not applied during this scope.
 Raw model output, commands and logical request identifiers remain private.
 
+## 2026-11-12 — R943 three-task checkpoint
+
+All three completed original tasks pass. OCaml's 42 native rejections comprise
+23 unrecognized JSON objects,14 command-schema errors,3 invalid JSON and2 empty
+finals. All 42 match their accepted physical output/reasoning before HTTP; the
+full campaign still has no final inventory/retirement qualification. Four CPU
+sampling contracts pass normally and sanitized, including the new compact-ID/
+DRY/full-target probability-law fixtures. This does not establish model quality.
+
+OCaml setup succeeds this time, with the original recording-tool install 9.16 s.
+Its original verifier command takes 628.743008 s of the 632.905769 s phase; counter
+samples prove no new LIE forward dispatch over 619.447683 s, leaving 13.458086 s
+boundary gaps explicit. Passive Git owner/mode and MTEB exec-timing observers
+await those unchanged original tasks. No test, permission or runtime default
+is patched; seven items remain open. [Partial original evidence](development/validation/mini-native-progress-r943-2026-11-12.json).
+
 ## 2026-11-12 — R943 correction narrowed without benchmark changes
 
 Canonical metadata-only C17 reconstruction proves all nine first-task malformed
