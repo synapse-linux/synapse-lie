@@ -1,3 +1,16 @@
+## 2026-11-12 — empty-final selected terminal has the original message-end role
+
+R953 reads only the eight already-retired fix-git witnesses and decodes their
+selected terminals with the hash-bound original GGUF metadata and canonical
+C17 decoder. All eight are message-end, including the reasoning-only EMPTY_FINAL
+bound in R951. The terminal is neither the reasoning-close marker nor document
+end. This excludes that specific token-role confusion; it does not explain the
+selected probability, qualify earlier state or establish a generation fix.
+Actual reader/decoder exits0, peak87.625C. No tensor payload, model forward,
+sampler/EOS change, raw text/token-ID export or active R945 modification.
+TB-A02 and the other six unresolved items remain open.
+[Source-bound terminal-role evidence](development/validation/mini-r945-terminal-role-r953-2026-11-12.json).
+
 ## 2026-11-12 — cold-cache selected EOS confirmed; restore oracle checks a real forward
 
 R945 `fix-git` passes in213.901468s but has one original EMPTY_FINAL rejection.

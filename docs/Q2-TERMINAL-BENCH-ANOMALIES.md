@@ -365,6 +365,11 @@ priorities, not confirmed product-defect severities.
   A [later completed fix-git reconstruction](development/validation/mini-r945-fix-git-empty-r951-2026-11-12.json)
   proves selected target EOS after240reasoning-only tokens with no KV reuse,
   output-limit boundary or forced close. Its PASS does not erase this anomaly.
+  [Original-metadata terminal classification](development/validation/mini-r945-terminal-role-r953-2026-11-12.json)
+  identifies message-end in all eight completed fix-git calls, including that
+  empty final. It is not a reasoning-close token misclassified as EOS, or a
+  document-end token. Why the target selected message-end remains unresolved;
+  this observation does not validate its probability or prior numerical state.
   The same record retains a20:03UTC Cobol partial snapshot with three empty
   finals; physical reconstruction of those new partial cases is not yet claimed.
   Physical reconstruction places

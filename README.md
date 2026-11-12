@@ -42,6 +42,10 @@ Later completed `fix-git` passes but retains a [natural empty final](docs/develo
 240reasoning-only tokens, no KV-prefix reuse or output-limit hit; physical/native
 bytes match. The current DRY setting therefore does not eliminate every empty
 final, and no cause or fix is inferred from the task PASS.
+[Original-metadata classification](docs/development/validation/mini-r945-terminal-role-r953-2026-11-12.json)
+finds message-end in all eight fix-git terminations, including its empty final;
+this is not a reasoning-close/document-end confusion, and its generation cause
+remains open. No inference or active-suite change was made for this check.
 [R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 
