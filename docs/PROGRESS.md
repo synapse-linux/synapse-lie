@@ -1,3 +1,16 @@
+## 2026-11-12 — R945 Cobol partial empty-final recurrence retained
+
+At19:42:27UTC the active original Cobol task has12recorded agent steps, one
+parser rejection and one empty rejected final. Longest identical native action,
+observation and full-roundtrip runs are all1; no empty terminal waits are recorded.
+The task verdict is pending, so this is neither a task FAIL nor a completed-task
+counter. It does demonstrate that the current standard-breaker DRY configuration
+does not eliminate every empty final. Preserve the exact completed capture for
+physical/native reconciliation; no numerical cause, default promotion, task
+restart or live configuration change is inferred. Six preceding tasks are
+complete at this observation: five PASS, first task FAIL, zero native exceptions.
+[Partial observation and limits](development/validation/mini-r945-cobol-empty-partial-2026-11-12.json).
+
 ## 2026-11-12 — independent whole-prefix numerical diagnostic, CPU-qualified only
 
 R941's63causal AR comparisons begin from the same post-warmup snapshot as the

@@ -122,7 +122,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R943 first three tasks and R945 first task have no literal loop, but R945 first quality check fails. | Complete R945 quality/loop audit; do not infer universal numerical/cache/HTTP correctness or promote DRY from shorter runs. |
-| TB-A02 | R943 completed subset records two empty finals and zero LENGTHs. R945's first three tasks have neither. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
+| TB-A02 | R943 completed subset records two empty finals and zero LENGTHs. R945's first three tasks have neither, but a later partial Cobol trajectory records one empty rejected final with its task verdict pending. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
@@ -357,7 +357,10 @@ priorities, not confirmed product-defect severities.
   has three cold-cache empty STOPs, so cache reuse is not a universal cause.
   R931's larger bound still reaches its actual remainder and does not complete
   an original task. R943's completed subset retains two natural empty finals;
-  R945's first three completed tasks have none. Physical reconstruction places
+  R945's first three completed tasks have none. A later
+  [19:42UTC partial Cobol observation](development/validation/mini-r945-cobol-empty-partial-2026-11-12.json)
+  records one empty rejected final while its task verdict remains pending;
+  physical reconstruction of that new case is not yet claimed. Physical reconstruction places
   the known rejected/empty replies before HTTP, without blaming cache universally.
   **Next:** reconcile natural STOP/LENGTH/cancellation in the complete active
   R945 scope. If an empty final recurs, bind its actual history and state before
