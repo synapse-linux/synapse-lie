@@ -1,3 +1,41 @@
+## 2026-11-12 — unnecessary static RoPE isolated; fresh native original Mini admitted
+
+R958 independently reads the original model's native262144context, rotary64
+dimensions and theta10000000from retained GGUF metadata. The deployed C17 static
+RoPE implementation/source pins reproduce YaRN2's524288limit,17/32changed
+frequencies and1.06931472attention factor; native supports the requested262144
+with factor1. Actual R945 server argv confirms the non-native profile. This
+proves an unnecessary non-neutral configuration, not causal quality/EOS damage.
+No product algorithm or explicit-profile handling is changed.
+
+Under the standing stop/fix/restart instruction, only the exact boot/PID/start/
+UID/plan/registry-verified R945 keeper receives SIGTERM through its pidfd. Its
+owned closure and external checks pass;1017collection hashes verify. Seven
+completed original tasks retain6PASS/first-task FAIL,131complete captures and
+one incomplete neighbor. Original review and incomplete summary remain failed;
+the separate completed-subset review is not a full19score.
+
+Fresh R959 admission is22:06:44.990477UTC, plan
+`33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172`.
+The only numerical configuration delta is explicit `yarn2` to `native`, with
+context/output cap262144, medium, embedded MTP, DRY2/default breakers, automatic
+KV, sampling and saved original-F32 server unchanged. All19original tasks keep
+one attempt, original harness/parser/verifiers/history and10800sagent timeout.
+Twenty-seven scope mutation controls pass; masked preflights exit0. A first
+read-only freezer fails on SSH timeout before stage; failure is retained, the
+same boot/KFD-empty recheck and fresh freezer pass. A local preparation KeyError
+also remains preserved. Runtime source/binary and original benchmark stay intact.
+[Diagnosis, exact retirement and fresh admission](development/validation/mini-native-rope-r958-r959-2026-11-12.json).
+
+R957 additionally compares the four real empty-final prompt ID sequences with
+the independently pinned original Gufo tokenizer factory:37988/37988IDs match.
+Eight exported tokenizer metadata records independently match original raw
+GGUF bytes; no tensor payload or model forward. The initial ELF guard falsely
+matches ICU's library name and fails1before encoding; its source/log/exit remain.
+Corrected parity/raw-metadata checks exit0, with their negative controls.
+[Tokenizer evidence](development/validation/mini-original-tokenizer-parity-r957-2026-11-12.json).
+No new anomaly closure, default promotion or future admission is claimed.
+
 ## 2026-11-12 — original embedded template matches all four completed empty-final inputs
 
 R956 binds the actual completed fix-git/Cobol HTTP requests to their retired

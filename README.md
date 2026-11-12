@@ -1,4 +1,18 @@
-[Current Mini investigation](docs/Q2-TERMINAL-BENCH-ANOMALIES.md): the sampling
+[Current Mini investigation](docs/Q2-TERMINAL-BENCH-ANOMALIES.md):
+[native RoPE qualification R959 is admitted](docs/development/validation/mini-native-rope-r958-r959-2026-11-12.json).
+The original model metadata supports context262144. The previous explicit
+static YaRN2 setting unnecessarily changes17/32frequencies and attention
+scaling even below that capacity. Only the profile changes to `native`;
+context/output cap262144, medium/MTP, sampling/DRY/cache, saved server and
+original19tasks/harness remain unchanged. This is a configuration correction,
+not a proven quality/EOS fix. R945 is retired incomplete:7receipts,6PASS/1FAIL,
+1017verified hashes, clean external retirement; its failed full-scope review
+and interrupted eighth task remain preserved. No cross-configuration score.
+[Original tokenizer parity](docs/development/validation/mini-original-tokenizer-parity-r957-2026-11-12.json)
+also matches all37988physical input IDs across the four completed empty-final
+cases. Numerical/generation causes remain open; seven anomaly IDs stay open.
+
+Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,
 but the later context-bound R931 run still develops a sustained reasoning loop.
 Its [full physical capture and diagnostic retirement are verified](docs/development/validation/mini-context-r931-retirement-2026-11-12.json):
@@ -23,8 +37,8 @@ existing DRY sampler. It is now retired incomplete: three completed original
 tasks PASS, with56parser rejections and two empty finals. Its original operational
 review and summary fail;981artifact hashes and external resource retirement
 verify. Canonical decoding places the rejected replies before HTTP.
-The subsequent [R945 full19suite is live](docs/development/validation/mini-dry-r943-retired-r945-live-2026-11-12.json),
-restoring existing standard DRY breakers with the same server/model/kernels
+The subsequent [R945 initial full19suite checkpoint](docs/development/validation/mini-dry-r943-retired-r945-live-2026-11-12.json)
+restores existing standard DRY breakers with the same server/model/kernels
 and unchanged original harness. Its first task **FAILS** the original artifact
 assertion in10:28, despite zero parser rejections/empty finals/literal loops.
 All13accepted commands and two completion markers match the physical answers
@@ -50,7 +64,8 @@ remains open. No inference or active-suite change was made for this check.
 adds49matched physical/native turns: original PASS in68:10, with6parser rejections
 including3empty finals. All three empty replies select message-end with no KV
 reuse or output-limit hit. R945 is7/19complete,6PASS/first-task FAIL, with no
-native exceptions; the remaining original tasks continue unchanged.
+native exceptions at that checkpoint; it was subsequently retired for the
+non-native profile correction described above.
 The [numerical diagnostic now accepts the same DRY controls](docs/development/validation/mini-frontier-penalty-controls-r954-2026-11-12.json)
 through the shared C17 parser;28normal/sanitized synthetic contracts pass.
 The exact accepted-token empty-final frontier is prepared privately, but the

@@ -1,0 +1,149 @@
+{
+  "schema": "synapse-lie.real-empty-prompt-tokenizer-parity.v1",
+  "date": "2026-11-12",
+  "passed": true,
+  "classification": "CPU-METADATA-ONLY",
+  "cases": [
+    {
+      "original_task": "fix-git",
+      "physical_tokens": 2525,
+      "reference_tokens": 2525,
+      "identical_physical_ID_sequence": true,
+      "different_positions_or_length": 0,
+      "prompt_bytes": 8381,
+      "prompt_sha256": "17d9882aaf6fc35775b6ffd4bb61a797e12b527a4f0f895140204f479f612a4d",
+      "physical_ids_sha256": "d0d5d4ded997120ec5b66c8e84e496ae013a9e07fe5d113a0b80ea98d072f014",
+      "reference_ids_sha256": "d0d5d4ded997120ec5b66c8e84e496ae013a9e07fe5d113a0b80ea98d072f014"
+    },
+    {
+      "original_task": "cobol-modernization",
+      "physical_tokens": 7765,
+      "reference_tokens": 7765,
+      "identical_physical_ID_sequence": true,
+      "different_positions_or_length": 0,
+      "prompt_bytes": 22930,
+      "prompt_sha256": "55c418cecebc4e3c32c5b8b34e09eca47b1ee92c3d917c173601c9aa52db47dc",
+      "physical_ids_sha256": "4b1403561cda8c5a1af6af0fca6ecdd614786ee767d11fb4fd251fb9ee5fcb9a",
+      "reference_ids_sha256": "4b1403561cda8c5a1af6af0fca6ecdd614786ee767d11fb4fd251fb9ee5fcb9a"
+    },
+    {
+      "original_task": "cobol-modernization",
+      "physical_tokens": 13058,
+      "reference_tokens": 13058,
+      "identical_physical_ID_sequence": true,
+      "different_positions_or_length": 0,
+      "prompt_bytes": 37231,
+      "prompt_sha256": "5423da102e465765157887c2882ee0b14321f01a892db4d1270913b57fef2143",
+      "physical_ids_sha256": "9fc21720743e657b9b4ea2f32ea23891de72beefed87c5786c07b301c93b03a3",
+      "reference_ids_sha256": "9fc21720743e657b9b4ea2f32ea23891de72beefed87c5786c07b301c93b03a3"
+    },
+    {
+      "original_task": "cobol-modernization",
+      "physical_tokens": 14640,
+      "reference_tokens": 14640,
+      "identical_physical_ID_sequence": true,
+      "different_positions_or_length": 0,
+      "prompt_bytes": 41448,
+      "prompt_sha256": "c5ded7773986932d7d53354897d2c4ff5479828d5c643c906303de5c7c1abcb1",
+      "physical_ids_sha256": "88bea64aadd25e979caaf8404935b499ef68d4e3f03f26f5dfc05367ec0ae6fc",
+      "reference_ids_sha256": "88bea64aadd25e979caaf8404935b499ef68d4e3f03f26f5dfc05367ec0ae6fc"
+    }
+  ],
+  "checked_physical_tokens": 37988,
+  "every_physical_ID_sequence_matches": true,
+  "reference_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "reference_source_sha256": {
+    "src/core/gguf_reader.hpp": "7e86d8b011a27a5dd4dd517bf5d39f55f3498873dd7cb7e916f8483fceb86262",
+    "src/core/model_config.hpp": "b51f341f4239f35a3b011ee32efc4ce8a333abe711f591692b3cf6160b6bae96",
+    "src/models/qwen/tokenizer.hpp": "d3d67627e0f6b4c2fda60062d633453adfe6a4c0505c37d544796e195a0bc643",
+    "src/models/qwen/tokenizer.cpp": "af5493bae7c6f01bb15a42a779812ea28f61806149e7b916bc4cf9ac1dab4481",
+    "src/core/gguf_reader.cpp": "64247e6f4d8eb1f1608bc53631ddc9a2190d0499845d8d049918448a4ed21841",
+    "src/core/quant/ggml_dequant.hpp": "3ebf894a14f18408e98b2077c82bb9358bf7fc2f25e48ed80c750e459e853f2c",
+    "src/core/quant/ggml_dequant.cpp": "4e657ab6edb267bf3fe7e6759b40ef54026745888b1decb05bc1b31f941f27e1",
+    "LICENSE": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001"
+  },
+  "reference_pristine_tokenizer_pins_verified": true,
+  "reference_factory": "Original QwenTokenizer::CreateFromGguf; actual qwen35 metadata pre-tokenizer",
+  "parse_special_tokens": true,
+  "add_BOS": false,
+  "add_EOS": false,
+  "metadata_export": {
+    "metadata_fields": 8,
+    "fixture_bytes": 10933476,
+    "vocabulary_tokens": 248320,
+    "merge_records": 247587,
+    "metadata_values_identical": true,
+    "original_tensor_payload_read": false,
+    "synthetic_dummy_bytes": 4,
+    "GPU_used": false
+  },
+  "raw_metadata_byte_parity": {
+    "schema": "synapse-lie.raw-tokenizer-metadata-byte-parity.v1",
+    "passed": true,
+    "original_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "metadata_fixture_sha256": "0c986b4366fc12a179170f3d4ac64f93b13da884f6f6d968a4619b885404e50d",
+    "original_metadata_records": 62,
+    "exported_metadata_records": 8,
+    "every_exported_record_matches_original_raw_bytes": true,
+    "tokenizer_metadata_record_sha256": {
+      "tokenizer.ggml.model": "0f384efcbf1157be6c063ea506f81e0afa58f71c1ebde0c4f13952b45f2a37a3",
+      "tokenizer.ggml.pre": "031e77b9847190f73c1a2923c2991467f9427a3a04d3e8a1b6c6ca9b677fa44b",
+      "tokenizer.ggml.tokens": "6ec5119ca7c8702c28533db65cefad03bc55c382b3c236b5e2779bd7ce5ebefb",
+      "tokenizer.ggml.merges": "a724f2937fb1adcf8ad4d6c2461d6b10a94847182cc2d1ffedd8f5d8082512be",
+      "tokenizer.ggml.token_type": "0706e6f285ddfec41056cf955bb3c73e166a10158ee626761b8471aae8f6fe38",
+      "tokenizer.ggml.eos_token_id": "373e663094405f7d0138ad438f7ee0e8b2d405c7703d9c6b3dfd7323e80662dd",
+      "tokenizer.ggml.bos_token_id": "e57398149f9aa2d47f175b12c97b7b6cf44fe82920580462558a849d8688a181",
+      "tokenizer.ggml.padding_token_id": "5d5ce4cb756534bf23703cca65e48e9b45901f465c06ccdddb7a9bd72512d6e4"
+    },
+    "truncated_header_negative_control_refused": true,
+    "changed_scalar_negative_control_detected": true,
+    "reader_uses_no_C17_parser_or_reference_tokenizer": true,
+    "reader_sha256": "d296c2c8cc3976d4a6044ee36149d6682a81ad7abd88bec3797435a78227b241",
+    "GPU_used": false,
+    "model_forward": false,
+    "original_tensor_payload_read": false,
+    "raw_metadata_values_exported": false
+  },
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "proof_sha256": "5bdc4a55061c519c9934a9a658206300eee7f13bec14c54ba65feaa9d71d9175",
+  "metadata_proof_sha256": "c30009d84d955f9f46ddd2403307129dabbd7dc7181fe7389e77d0caaecaedb0",
+  "reference_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+  "source_sha256": {
+    "export-vocabulary.c": "6e32d04584936b9439438b908d6de368c5a933e62eb0f53849f69bf2b6270652",
+    "reference-encode.cpp": "06608bc4d2687f4b29777c932cfa6ec8cf11104ed457cab5cb223edb4e524961",
+    "qualify.py": "0a1d048f3c15b95d00d5167ef8510a43334c0d0823af880fb7bd1487bc6e2662",
+    "qualify-v2.py": "b63d21cafa5ab484fb6db705086f8a567a42e6e4cf64c2f6d84b98c44d1a3d33"
+  },
+  "checks": {
+    "original-guard": {
+      "actual_exit_code": 1,
+      "CPU_peak_c": 92.875,
+      "thermal_sha256": "daa64507badcb7da5fa29c915f712b8702444bd1a49c7da3991e83a60c031997"
+    },
+    "corrected-parity": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 82.375,
+      "thermal_sha256": "6ab01adfc74ee562a1f1aa7ef67d2ef69867d185e86599c67512893c6cfc7039"
+    },
+    "raw-metadata": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 88.375,
+      "thermal_sha256": "9b59d3881be3b55bd21a28bc5fd64ac70ad7b683102302c12aaacb3001c34d57"
+    }
+  },
+  "first_failure_preserved": true,
+  "first_failure_reason": "Overbroad GPU-library name guard matched libicudata after successful compilation/link, before reference prompt encoding. Corrected exact GPU SONAME-prefix guard; no source/model change.",
+  "GPU_used": false,
+  "model_forward": false,
+  "original_tensor_payload_read": false,
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "raw_prompt_reply_or_token_ID_exported": false,
+  "numerical_or_generation_cause_proven": false,
+  "limits": [
+    "The metadata fixture copies exact tokenizer values and contains only one unused four-byte synthetic sentinel tensor.",
+    "The original independent Qwen tokenizer factory selects its actual qwen35 pre-tokenizer from those metadata.",
+    "Only these four actual prompt ID sequences are checked; matching serialized input does not qualify numerical forward/state or generation quality.",
+    "No model/runtime executor is constructed and no original tensor payload is read."
+  ]
+}

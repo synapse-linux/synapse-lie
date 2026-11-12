@@ -19401,3 +19401,25 @@ installation or tuning of the host, foreign cleanup or future grant. Original
 task-container setup remains part of the unchanged authorized benchmark.
 A separate bounded passive CPU observer may read only owned OCaml-container
 inspect/events; no docker exec, mutation or new GPU request is introduced.
+
+## 2026-11-12 — R945 retired; native-RoPE original full19 R959 admitted
+
+R945's exact owned keeper is retired under standing owner stop/fix/restart
+authority after proving unnecessary static YaRN2 at metadata-native262144.
+All7completed original verdicts remain(6PASS/1FAIL); incomplete eighth task is
+unqualified, original full-scope review/summary fail. All1017hashes verify;
+strong`08d734cf637296eec99bb0aadbb92a496b17250c3b3bd71cf7fddfc68e262b72`,
+release`77237ec8aa260c6973f8789f73c1be93068e95b1aca5500d5d5fa4223c3ba515`.
+External owned-process/container/KFD/model-metadata retirement passes.
+
+Fresh R959 plan`33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172`
+is admitted22:06:44.990477UTC,keeper202823/start9094619,server202831/start9094690.
+The actual server argv confirms native RoPE,context/output cap262144,medium,
+MTP and chunk2048. All other saved-server/sampling/DRY/cache controls and
+original19tasks/harness/parser/verifiers/history remain unchanged. CPU100C,
+whole218700s,one attempt/task and10800sagent timeout; automatic collection,
+owned strong closure/release and external verification remain mandatory.
+Standing waived FD/port gates are accurately leases=[]/ports=[]; no peer ACK,
+lock acquisition, default promotion, quality fix or future grant is claimed.
+The first read-only freezer's SSH timeout and local reader preparation error
+are retained; no stage occurred under those failures and fresh live gates pass.

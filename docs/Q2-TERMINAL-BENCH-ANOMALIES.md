@@ -11,6 +11,21 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+Current checkpoint,22:07UTC2026-11-12: R945 is retired incomplete, preserving
+7completed receipts(6PASS/1FAIL), the failed full-scope review,1017verified
+hashes and clean external resource retirement. Native model metadata already
+supports the requested262144context; explicit static YaRN2 unnecessarily changes
+17/32frequencies and attention scaling. Fresh original19-task R959 is admitted
+with only `--rope-scaling native`, keeping context/output capacity262144,
+medium/MTP/DRY/cache/sampling and original harness unchanged. This is a proven
+configuration discrepancy, not a causal generation fix or quality promotion.
+[Exact diagnosis, retirement and new scope](development/validation/mini-native-rope-r958-r959-2026-11-12.json).
+All37988prompt IDs for the four completed empty-final inputs also match the
+independently pinned original tokenizer, excluding that input mismatch in those
+cases. [Metadata/tokenizer proof](development/validation/mini-original-tokenizer-parity-r957-2026-11-12.json).
+Seven issue IDs remain open; TB-A06 alone stays closed. Older checkpoints below
+are historical and are not combined into the new scope's results.
+
 The [sanitized checkpoint](development/validation/qwen-mini-anomalies-r913-checkpoint-2026-11-10.json)
 binds the private observation, frozen plan and historical sources by SHA256.
 At **2026-11-10 12:23:02 UTC**, six of nineteen new R913 tasks have completed:
@@ -121,8 +136,8 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R943 first three tasks and R945 first task have no literal loop, but R945 first quality check fails. | Complete R945 quality/loop audit; do not infer universal numerical/cache/HTTP correctness or promote DRY from shorter runs. |
-| TB-A02 | R945's completed fix-git and Cobol have four physical/native-matched empty finals: selected message-end, no KV-prefix hit or output-limit boundary. Both original tasks PASS; the generation anomaly remains. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
+| TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R945 is withdrawn incomplete after7receipts. R958 proves unnecessary static YaRN2; fresh native-RoPE R959 is admitted. | Reconcile R959 quality/loop results against preserved prior failures; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
+| TB-A02 | R945's completed fix-git and Cobol have four physical/native-matched empty finals: selected message-end, no KV-prefix hit or output-limit boundary. Exact original template bytes and37988original-tokenizer IDs match these inputs. | Qualify the native-RoPE correction and reconcile natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits; numerical cause remains unproven. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
