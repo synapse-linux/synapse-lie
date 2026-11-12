@@ -36,6 +36,11 @@ explicit. A [saved-row original MTP proposal-law replay](docs/development/valida
 matches63proposals/verifications and126FP64distribution rows, plus189separate
 synthetic residual corrections. Those old no-DRY rows do not qualify current
 DRY integration or independently reconstructed model state.
+The [original Gufo server renderer itself](docs/development/validation/mini-original-renderer-input-parity-r965-2026-11-13.json)
+also matches all127667input bytes/42621IDs across five actual empty-final
+inputs, including the native-profile recurrence. This is separate from the
+earlier Jinja comparison; full HTTP request parsing and model inference are
+not executed by this metadata-only reference.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,

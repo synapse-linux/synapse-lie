@@ -1,3 +1,25 @@
+## 2026-11-13 — actual original server renderer matches five empty-final inputs
+
+R965 closes a distinct input-reference gap: R956/R957 tested the embedded Jinja
+template and original tokenizer, while this CPU reference executes Gufo's
+unchanged QwenChatTemplate::Render/RenderAndTokenize and ResolveQwenChatOptions.
+The original ParseRole projects the actual plain user/assistant messages;
+every bound request contains only messages/model and every message only
+role/content. No tools, images or separate thought fields are invented. Full
+HTTP ParseRequest and model-runtime defaults discovery are not executed.
+
+At the actual thinking-on/medium controls and original preserve-history default,
+all127667bytes/42621input IDs match across the four historical empty-final
+inputs plus R961's native-profile recurrence. The xhigh negative control changes
+each reference prompt. Compilation/loading/replay exit0, CPU peak92.125C;
+separate historical replay exits0/88C. No model tensors/forward, GPU, benchmark
+or production runtime is changed. This narrows these cases further without
+proving numerical state, stochastic generation or model-quality equivalence.
+R959 remains active; its third original task, pypi-server, now passes in
+378.987416swith no native parser rejection, empty final or literal-loop episode.
+The completed checkpoint is3/19PASS, not a final suite score or issue closure.
+[Original renderer, exact input bindings and limits](development/validation/mini-original-renderer-input-parity-r965-2026-11-13.json).
+
 ## 2026-11-13 — saved MTP proposal law matches original; second native task passes
 
 R964 independently compiles unchanged official Gufo sampling/MTP sources and

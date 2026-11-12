@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R965 additionally executes the unchanged original Gufo server renderer, distinct
+from the earlier embedded-Jinja comparison. Five actual empty-final inputs
+match127667prompt bytes/42621IDs, at medium with original history preservation;
+all five xhigh negative controls differ. The bound plain-text message projection
+uses original ParseRole, not a fabricated prompt. Full HTTP ParseRequest/model
+execution is not claimed. The input-rendering mismatch hypothesis is unsupported
+in these five cases; numerical state/generation causes remain open.
+[Exact original renderer reference](development/validation/mini-original-renderer-input-parity-r965-2026-11-13.json).
+
 The second R959 task passes too:2/19completed, both PASS, without a full-suite
 score. OCaml takes30:23.546and retains one format rejection/three terminal waits,
 zero empty finals/literal-loop episodes, longest identical full roundtrip1.
