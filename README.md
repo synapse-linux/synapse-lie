@@ -19,6 +19,16 @@ tokenizer/template. The independent prefix/state diagnostic is now
 masked loading and five pre-model refusal controls pass, with no kernel rebuild
 or model forward. Its original-model comparison still needs fresh post-suite
 admission. Numerical/generation causes and seven anomaly IDs remain open.
+The first unchanged native-profile task now passes in55:49.251, preserving two
+EMPTY_FINAL and one INVALID_JSON rejections across34turns. All physical/native
+turns match. The [unchanged original Gufo HTTP reference](docs/development/validation/mini-original-http-empty-parity-r962-2026-11-13.json)
+also returns an empty answer for the same reasoning-only tokens. Across the
+[complete first-task outputs](docs/development/validation/mini-r959-first-boundary-r963-2026-11-13.json),
+32raw answers differ by two initial LF bytes, but all34original Harbor parser
+dataclasses are equal without editing either input. The strict byte comparison
+remains failed; the separate semantic comparison passes. This narrows these
+failures to generation rather than the inspected output-parser boundary; it
+does not qualify all HTTP behavior, numerical state or the incomplete suite.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,

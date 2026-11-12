@@ -1,3 +1,36 @@
+## 2026-11-13 — first native-profile task passes; original HTTP reference preserves its rejections
+
+R959's unchanged first original task passes in3349.251443s(55:49.251), with
+3279.462817sagent execution and16.526769sverification. Another21.680814s lies
+outside the named phase fields and is not attributed to LIE. The debug-scope
+core observations are1301.703PP/34.610TGtok/s, not fixed-input throughput or a
+paired Gufo speed comparison. The second original task is active; the full19
+suite is incomplete and older failures are neither rescored nor combined.
+
+R963 binds all34physical/native turns: two EMPTY_FINAL and one INVALID_JSON,
+51commands and two original completion markers agree exactly. No LENGTH,
+backend cancellation/failure, literal-loop episode or repeated full roundtrip
+is recorded in this completed task;79913reasoning tokens still warrant the
+open reasoning investigation. These observations do not close generation issues.
+
+R962 compiles the unchanged original Gufo HTTP generation parser/tokenizer from
+the independently pinned official archive. Its24compiled dependencies match
+that archive. On the bound native empty-final output, original decoding/UTF8
+bytes match and the original parser also returns zero answer bytes. Two synthetic
+controls pass. No model tensor/runtime or GPU is used by this CPU reference.
+
+R963 extends that exact reference to all34actual outputs. Decoded/UTF8 bytes
+match throughout;32raw answer comparisons differ by exactly two leading LF
+bytes removed by Gufo. The strict byte check exits1and stays retained. A separate
+replay sends both unmodified answers into the unchanged original Harbor parser:
+all34complete ParseResult dataclasses match, including commands/durations,
+completion, analysis, plan, errors and warnings. Thus this whitespace difference
+does not explain these three rejections. No response repair, benchmark change,
+production fix or general numerical/HTTP equivalence is claimed. Seven stable
+anomaly IDs remain open; the suite continues unchanged.
+[Original empty-answer reference](development/validation/mini-original-http-empty-parity-r962-2026-11-13.json),
+[complete first-task boundary and timing evidence](development/validation/mini-r959-first-boundary-r963-2026-11-13.json).
+
 ## 2026-11-12 — native-profile empty final reproduced; independent prefix tool host-linked
 
 R961 binds an already-retired first-task EMPTY_FINAL under R959's native RoPE:

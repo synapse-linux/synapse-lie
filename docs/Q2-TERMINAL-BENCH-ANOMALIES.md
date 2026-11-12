@@ -11,6 +11,20 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R959's first original task passes in55:49.251, while preserving two EMPTY_FINAL
+and one INVALID_JSON across34turns. All51commands and two original completion
+markers match physical/native replay. R962/R963 run the unchanged original
+Gufo HTTP output parser on the same accepted token sequences: all decoded/UTF8
+bytes match, and both unmodified answer versions yield identical complete
+original Harbor ParseResult dataclasses for34/34turns, including all three
+rejections. A strict raw-answer check remains failed because Gufo removes two
+leading LF bytes in32answers; the separate semantic check does not repair them.
+These failures are already present before the inspected HTTP output boundary.
+No generation/numerical cause or full-suite quality result is proven; seven
+stable issue IDs remain open. The second unchanged original task is active.
+[Reference and limits](development/validation/mini-original-http-empty-parity-r962-2026-11-13.json),
+[first-task timings and complete boundary](development/validation/mini-r959-first-boundary-r963-2026-11-13.json).
+
 R961 subsequently observes a retired EMPTY_FINAL in native-RoPE R959 too:
 963reasoning-only tokens, selected message-end, no prefix reuse or output-limit
 hit; physical answer and original parser agree. The4633input IDs/17677bytes
@@ -147,12 +161,12 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R945 is withdrawn incomplete after7receipts. R958 proves unnecessary static YaRN2; fresh native-RoPE R959 is admitted. | Reconcile R959 quality/loop results against preserved prior failures; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
-| TB-A02 | R945 has four input/physical/native-matched empty finals. R961 also binds a native-RoPE recurrence:963reasoning-only tokens, message-end, no prefix reuse/LENGTH;4633input IDs match the original. RoPE alone is insufficient. | Complete the unchanged original suite, then compare the bound frontier with the independently reconstructed-prefix/first-forward oracle. Tool host-link is ready; original-model result is pending. No fabricated answers, EOS masking or harness edits. |
+| TB-A02 | R945 has four input/physical/native-matched empty finals. Native-RoPE R959's first task passes but retains two empty finals. R961 binds963reasoning-only tokens, message-end, no prefix reuse/LENGTH;4633input IDs match the original. R962 original Gufo also returns no answer from those same tokens. | Complete the unchanged original suite; inspect proposal probability laws and compare the bound frontier with the independent prefix/first-forward oracle. Host tool ready, original-model comparison pending. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | Shared audit checks137completed turns across five R943/R945 task cases:52rejections,122commands and10completion markers all match physical decoding and original native rules. Accepted normalized prose is not reparsed. | Reconcile the complete new suite; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
+| TB-A07 | Historical137turn audit stays retained. R963 additionally checks34R959first-task turns:3rejections,51commands and2completion markers match. Original Gufo output projection yields equal original Harbor ParseResult dataclasses34/34;32raw leading-LF differences remain explicitly recorded. | Reconcile the complete new suite; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
 | TB-A08 | R943 completed tasks and R945 first task have longest identical full roundtrip1. Rejected empty action lists and terminal waits remain distinct from semantic loops. | Reconcile all new native trajectories and recovery behavior; no general semantic-loop exclusion yet. |
 
 R914 changes only loop-lifetime observation and its projection. It does not

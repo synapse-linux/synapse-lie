@@ -1,0 +1,129 @@
+{
+  "schema": "synapse-lie.original-http-empty-output-parity.v1",
+  "passed": true,
+  "original_source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "original_source_archive_sha256": "4b61a3f23e5ab51f7c95d6a7b6d2d82c8f7976e39f9566196f75323ab5eb2110",
+  "original_source_verified_against_independent_official_archive_manifest": true,
+  "compiled_original_HTTP_source_unmodified": true,
+  "original_source_sha256": {
+    "src/cli/serve/openai_chat.cpp": "90d5fcbfc1786d09c8710a864535e497f5426d59e15d1600d602b84a1dcab72f",
+    "src/cli/serve/inference_backend.cpp": "2206e97ffd9c4f1f17a4ebc198c774e44e3a338a223eaa27bc6ffe894146cbff",
+    "src/models/qwen/chat_template.cpp": "13939881240e9231611ce9d12e9047ec439b4202aab689ebf31fecac33e7a29b",
+    "src/models/qwen/tokenizer.cpp": "af5493bae7c6f01bb15a42a779812ea28f61806149e7b916bc4cf9ac1dab4481",
+    "src/core/gguf_reader.cpp": "64247e6f4d8eb1f1608bc53631ddc9a2190d0499845d8d049918448a4ed21841",
+    "src/core/quant/ggml_dequant.cpp": "4e657ab6edb267bf3fe7e6759b40ef54026745888b1decb05bc1b31f941f27e1",
+    "LICENSE": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001"
+  },
+  "original_compiled_dependencies_sha256": {
+    "src/cli/serve/openai_chat.cpp": "90d5fcbfc1786d09c8710a864535e497f5426d59e15d1600d602b84a1dcab72f",
+    "src/cli/serve/openai_chat.hpp": "7fdef70026cf024f3cd0f231cca60b06bd3c45ba1cc0d26a42ec479889e7db1f",
+    "src/cli/serve/http_server.hpp": "854e153c3c4dab650a03af7d6352ec47ded3bfd60b004a9ce2a9c1397a02318c",
+    "src/cli/serve/generation_metrics.hpp": "1a5c60f1705ed5541c1fd0ac9140d0a6c59e34305780bf040696ad37ccff9039",
+    "src/cli/serve/text_generation_backend.hpp": "69fa78b3415b58fa6144dbadfa8772001d635af433739e71c9d22102592136b7",
+    "src/core/reasoning.hpp": "fe0a760ec224a0395e586575c4fc99e8eea226f8e68049f7309e4db4e1c86e8e",
+    "src/core/sampling.hpp": "61af1ccf511bb2772fdb9a83c281128b73875cb759f329e9a6222e33129e9027",
+    "src/core/json_constraint.hpp": "25ea44ca2011e3aabfe5966563c9f61e1f692ad1695d85e552f80a17b6f352f1",
+    "src/core/json.hpp": "abe26aa93f76be30d07aeef1a4aa5875ae6312689f499a5b53f8a6e7fae5368d",
+    "src/core/json_schema_lexeme.hpp": "c0d98f31ecdfe84886815c774fe09f326ccc77b100d5b692420fe540ac14357a",
+    "src/core/text_sampling_defaults.hpp": "f900b8c6fba112234da5f35708b1868404f5ccccf708737f8535a58c29a50b29",
+    "src/core/model_config.hpp": "b51f341f4239f35a3b011ee32efc4ce8a333abe711f591692b3cf6160b6bae96",
+    "src/models/qwen/chat_template.hpp": "051fc21499d96eef752f31d07d959049d85fd3c5cb97a2bf6b5ae8f8d20eef0e",
+    "src/core/gguf_reader.hpp": "7e86d8b011a27a5dd4dd517bf5d39f55f3498873dd7cb7e916f8483fceb86262",
+    "src/models/qwen/tokenizer.hpp": "d3d67627e0f6b4c2fda60062d633453adfe6a4c0505c37d544796e195a0bc643",
+    "src/core/image.hpp": "d0a36b87a4465dd594f2f59228a5c556c79e42e0cae4247340a089cef7a6972c",
+    "src/cli/serve/response_format.hpp": "a842f2873ee0da6b215859654831265ce10c23caed08bbc43d67fb5215d51c50",
+    "src/cli/serve/sampling_request.hpp": "e8ffa29efc533f0e5c45d2565f81fec0ff80cbc1d3bd93fa1f719573d65b3e3d",
+    "src/cli/serve/stop_sequences.hpp": "e6fe26fb0ee9a101f6065f61c108388a7a6cae9f08f65787055a89ddd8623146",
+    "src/core/utf8.hpp": "171db963f3efb568add7be3c495259fa841998422b270d66303a65210a4c4959",
+    "src/models/qwen/tokenizer.cpp": "af5493bae7c6f01bb15a42a779812ea28f61806149e7b916bc4cf9ac1dab4481",
+    "src/core/gguf_reader.cpp": "64247e6f4d8eb1f1608bc53631ddc9a2190d0499845d8d049918448a4ed21841",
+    "src/core/quant/ggml_dequant.hpp": "3ebf894a14f18408e98b2077c82bb9358bf7fc2f25e48ed80c750e459e853f2c",
+    "src/core/quant/ggml_dequant.cpp": "4e657ab6edb267bf3fe7e6759b40ef54026745888b1decb05bc1b31f941f27e1"
+  },
+  "parent_native_empty_proof_sha256": "7cade742673c3b22735dd7bd3d82a9fecf69cf7a8d1352b29118facf49be5a4b",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "original_task": "break-filter-js-from-html",
+  "same_selected_physical_tokens": 963,
+  "initial_state": "REASONING",
+  "tools_declared": false,
+  "response_format_supplied": false,
+  "finish": "STOP",
+  "original_nonstreaming_parser_branch": "ParseGeneration; implicit initial reasoning, no declared tools/response constraint, enforce_required on stop",
+  "original_decoded_bytes_match": true,
+  "original_UTF8_final_bytes_match": true,
+  "answer_bytes_identical": true,
+  "original_trimmed_reasoning_bytes_identical": true,
+  "reference_answer_bytes": 0,
+  "reference_reasoning_bytes": 4026,
+  "original_parser_also_returns_empty_answer": true,
+  "selected_same_tokens_reference_does_not_recover_final_answer": true,
+  "synthetic_controls_passed": 2,
+  "reference_binary_sha256": "6329e467655adf37144970dfbf4187a5e0e81921be161b873698c08a2bec326f",
+  "wrapper_source_sha256": "a0ccb8de28dad16ff29875b37c872d3057a578d6cee553e26d4a0171005e1bca",
+  "reader_sha256": "7465b78d4cd8e23fdb066529fb7b7aaa6000c753945fc169f1eb2903baf407b9",
+  "reference_raw_output_sha256": "ba9afece0867b63f5ae595f2d01f3036314b5b0b142bc10c4054cbaec4f9778e",
+  "reference_answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "direct_NEEDED_libraries": [
+    "libicui18n.so.78",
+    "libicuuc.so.78",
+    "libicudata.so.78",
+    "libstdc++.so.6",
+    "libm.so.6",
+    "libgcc_s.so.1",
+    "libc.so.6"
+  ],
+  "commands": [
+    {
+      "name": "compile-Cxx20-0",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 7.182351241004653
+    },
+    {
+      "name": "compile-Cxx20-1",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 2.0707493339432403
+    },
+    {
+      "name": "compile-Cxx20-2",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 4.4245060050161555
+    },
+    {
+      "name": "compile-Cxx20-3",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 0.5146785019896924
+    },
+    {
+      "name": "link-CPU-reference",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 0.1640207750024274
+    },
+    {
+      "name": "compare-actual-output",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 0.21411842294037342
+    }
+  ],
+  "GPU_used": false,
+  "model_forward": false,
+  "original_tensor_payload_read": false,
+  "original_model_runtime_instantiated": false,
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "active_suite_changed": false,
+  "raw_prompt_reply_or_token_ID_exported": false,
+  "numerical_or_generation_cause_proven": false,
+  "future_grant": false,
+  "limits": [
+    "Calls the unmodified pinned original HTTP ParseGeneration function with actual saved token bytes and the same initial reasoning/no-tools/no-constraint/STOP state.",
+    "Original tokenizer and UTF8 decoder run only on copied tokenizer metadata plus accepted output IDs; no original tensor/model runtime is constructed.",
+    "A byte/channel match excludes a reference-parser answer recovery for this particular generated sequence, not a generation/numerical or universal frontend defect.",
+    "This is not an original Gufo model run, probability comparison, task score or speed claim."
+  ],
+  "date": "2026-11-13",
+  "date_timezone": "Europe/Rome",
+  "proof_sha256": "03f44b014fb081f475d81ef7a0e1c400f1cc87f423e40be2088b1e4db89f0370",
+  "thermal_sha256": "8c2bdde384550e937186980bb4247e55943359691175d42f155f0704c7a15ab5",
+  "CPU_peak_c": 90.0,
+  "actual_qualification_exit_code": 0
+}
