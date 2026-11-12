@@ -11,8 +11,9 @@
 extern lie_status lie_sequence_sampling_logits(lie_sequence *,float *,size_t,size_t *,lie_error *);
 extern lie_status __real_lie_state_restore(lie_sequence *,const lie_state *,lie_error *);
 extern lie_status __real_lie_sequence_force_next_token(lie_sequence *,int32_t,lie_error *);
-static unsigned calls;
-static bool corrupt_restore, oracle_forcing;
+extern lie_status __real_lie_sequence_create(lie_model *,lie_sequence **,lie_error *);
+static unsigned calls, creates;
+static bool corrupt_restore, oracle_forcing, seen_restore;
 static bool fault(const char *name) { const char *v=getenv("LIE_FRONTIER_FIXTURE_FAULT"); return v&&!strcmp(v,name); }
 lie_status __wrap_lie_sequence_logits(lie_sequence *s,float *out,size_t n,size_t *used,lie_error *e) {
     lie_status rc=lie_sequence_sampling_logits(s,out,n,used,e);
@@ -20,11 +21,21 @@ lie_status __wrap_lie_sequence_logits(lie_sequence *s,float *out,size_t n,size_t
         if(fault("nan"))out[1]=NAN;
         if(corrupt_restore)out[0]+=1;
         if(oracle_forcing&&fault("oracle-row"))out[1]+=.25f;
+        /* This negative control exists only before the first restore, on the
+         * independently rebuilt second sequence. Restoring the common snapshot
+         * into that oracle would hide the mutation and fail the contract. */
+        if(creates==2&&!seen_restore&&fault("independent-prefix"))out[0]+=.5f;
     }
+    return rc;
+}
+lie_status __wrap_lie_sequence_create(lie_model *m,lie_sequence **s,lie_error *e) {
+    lie_status rc=__real_lie_sequence_create(m,s,e);
+    if(rc==LIE_OK)++creates;
     return rc;
 }
 lie_status __wrap_lie_state_restore(lie_sequence *s,const lie_state *state,lie_error *e) {
     lie_status rc=__real_lie_state_restore(s,state,e);
+    seen_restore=true;
     oracle_forcing=false;
     if(rc==LIE_OK&&fault("restore"))corrupt_restore=true;
     return rc;

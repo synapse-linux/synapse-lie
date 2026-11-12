@@ -9,6 +9,7 @@ import sys
 import tempfile
 
 binary = sys.argv[1]
+executed = []
 with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     root = Path(directory)
     case = root / 'case.json'
@@ -27,6 +28,7 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
                                 str(output), ':embedded-mtp-fixture:'],
                                env=env, capture_output=True, timeout=20)
         assert child.returncode == expected, (name, child.returncode, child.stderr.decode())
+        executed.append(name)
         for path in output.glob('*'):
             assert path.stat().st_mode & 0o777 == 0o600
         if expected == 2:
@@ -63,6 +65,24 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     warmed=json.loads((root/'valid-bounded-warmup/capture.json').read_text())
     assert len(warmed['warmup'])==1 and warmed['new_warmup_tokens']==8
     assert warmed['common_frontier_tokens']==14
+    case.write_text(json.dumps(dict(value, independent_prefix_oracle=True)))
+    independent_pin = hashlib.sha256(case.read_bytes()).hexdigest()
+    run('valid-independent-cold-prefix', expected=0, sha=independent_pin)
+    case.write_text(json.dumps(dict(value, warmup_cycles=2, independent_prefix_oracle=True)))
+    independent_pin = hashlib.sha256(case.read_bytes()).hexdigest()
+    run('valid-independent-warm-prefix', expected=0, sha=independent_pin)
+    run('detect-independent-prefix-difference', fault='independent-prefix', expected=0, sha=independent_pin)
+    for name in ('valid-independent-cold-prefix', 'valid-independent-warm-prefix', 'detect-independent-prefix-difference'):
+        independent=json.loads((root/name/'capture.json').read_text())
+        oracle=independent['independent_prefix_oracle']
+        assert oracle['rebuilt_without_state_restore'] and oracle['comparison_complete']
+        assert oracle['forced_generated_tokens']==(0 if 'cold' in name else 8)
+        for phase in ('before_warmup','after_warmup'):
+            delta=oracle[phase]
+            assert delta['different_elements']==(1 if name.startswith('detect-') else 0)
+            assert delta['max_abs']==(.5 if name.startswith('detect-') else 0.)
+    case.write_text(json.dumps(dict(value, independent_prefix_oracle=1)))
+    run('reject-nonboolean-independent-mode', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
     case.write_text(json.dumps(value))
     for fault in ('nan', 'missing', 'trace-nan', 'restore', 'repeat-output', 'repeat-row', 'position'):
         run('reject-' + fault, fault=fault)
@@ -71,4 +91,4 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     run('bad-id', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
     case.write_text(json.dumps(value) + ' []')
     run('trailing-data', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
-print('MTP frontier capture contracts passed; NOT-INFERENCE.')
+print(f'MTP frontier capture contracts passed ({len(executed)} cases); NOT-INFERENCE.')

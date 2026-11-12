@@ -323,6 +323,10 @@ priorities, not confirmed product-defect severities.
   candidate, not an established model repair. R941 subsequently compares all63
   observed verification rows with their causal AR oracles through reached width7;
   all match. This does not independently validate every earlier cache/commit state.
+  The [optional R949 independent-prefix diagnostic](development/validation/mini-mtp-independent-prefix-r949-2026-11-12.json)
+  now reconstructs the emitted warmup prefix on a fresh singleton sequence,
+  without restoring that common state. Its18synthetic contracts pass normally
+  and sanitized; no original-weight use or prefix-state defect is yet established.
   R943 is retired after three PASS results with56parser rejections/two empty
   finals. Its full-scope operational review remains failed. R945's first three
   completed tasks have no literal loop or empty final, but the first artifact

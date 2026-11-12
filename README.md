@@ -15,7 +15,10 @@ but a period4loop recurs after warmup. The subsequent
 [R941 all-row comparison](docs/development/validation/mini-mtp-all-row-r941-result-2026-11-12.json)
 finds all63observed verification rows bit-identical to their causal AR oracles;
 786hashes and external retirement pass. This does not exclude every HTTP/cache
-state or qualify width8. R943's original19-task medium/MTP suite tested the
+state or qualify width8. An [independent whole-prefix oracle](docs/development/validation/mini-mtp-independent-prefix-r949-2026-11-12.json)
+is CPU-qualified with18normal/sanitized synthetic contracts; its original-weight
+comparison is pending and the active suite is unchanged.
+R943's original19-task medium/MTP suite tested the
 existing DRY sampler. It is now retired incomplete: three completed original
 tasks PASS, with56parser rejections and two empty finals. Its original operational
 review and summary fail;981artifact hashes and external resource retirement

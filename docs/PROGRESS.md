@@ -1,3 +1,31 @@
+## 2026-11-12 — independent whole-prefix numerical diagnostic, CPU-qualified only
+
+R941's63causal AR comparisons begin from the same post-warmup snapshot as the
+MTP arms. They validate reached target rows but do not independently rebuild
+that earlier committed state. R920's AR/MTP equality concerns a different input
+and greedy/capped policy. Neither comparison is evidence of a prefix-state bug;
+their actual numerical coverage is retained without a universal exclusion.
+
+Added optional `independent_prefix_oracle: true` to the owner-only C17 frontier
+diagnostic. Default false preserves existing cases. It captures the common MTP
+state, closes its sequence, then primes a fresh sequence from the same original
+prompt/forced prefix and only the warmup IDs actually emitted. Ordinary forced
+singleton target forwards reconstruct the whole prefix without restoring the
+common MTP snapshot. Full-vocabulary before/after rows and differences are saved;
+the existing restored-state arms remain separate. At most256new warmup tokens
+are retained; natural EOS is not masked. Differences are diagnostic evidence,
+not a writer failure, quality veto or original-task verdict.
+
+Eighteen synthetic contracts pass normally and with ASan/UBSan/default LSan.
+Cold/warm reconstructions, strict Boolean input, legacy cases, ownership/failure
+controls and a deliberate independent-sequence row mutation are covered. That
+mutation is available only before any state restore, making a hidden common-
+snapshot restore detectable by the expected-difference check. Actual build/test
+exits0, peak92.625C; fixture links no GPU libraries and runs no model forward.
+No serving/sampling/kernel/default/harness change or new GPU window is made.
+Original-weight comparison remains pending a fresh scope after R945 release.
+[CPU source and qualification bounds](development/validation/mini-mtp-independent-prefix-r949-2026-11-12.json).
+
 ## 2026-11-12 — detailed anomaly checklist reconciled with actual retired/live scopes
 
 The detailed stable checklist still contained obsolete next actions for retired

@@ -177,6 +177,35 @@ static bool frontier(lie_sequence *seq, float *row, size_t vocab, lie_error *err
     size_t needed = 0;
     return lie_sequence_logits(seq, row, vocab, &needed, error) == LIE_OK && needed == vocab && finite_row(row, vocab);
 }
+static bool force_token(lie_sequence *sequence, int32_t token, size_t position,
+                        lie_error *error) {
+    lie_decode_result out={0};
+    return !interrupted && lie_sequence_force_next_token(sequence,token,error)==LIE_OK &&
+        lie_sequence_decode(sequence,&out,error)==LIE_OK && out.emitted==1 && !out.stop &&
+        out.token==token && out.position==position;
+}
+static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_count,
+    const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
+    for(size_t at=0;at<prompt_count;) {
+        at=prompt_count-at>chunk?at+chunk:prompt_count;
+        if(interrupted || lie_sequence_prefill(sequence,prompt,at,error)!=LIE_OK) return false;
+    }
+    for(size_t i=0;i<prefix_count;++i)
+        if(!force_token(sequence,prefix[i],prompt_count+i+1,error)) return false;
+    return true;
+}
+static json_object *row_difference(const float *a, const float *b, size_t count) {
+    unsigned different=0; double maximum=0,squared=0;
+    for(size_t i=0;i<count;++i) {
+        double diff=fabs((double)a[i]-b[i]);
+        if(memcmp(a+i,b+i,sizeof(float))) ++different;
+        if(diff>maximum) maximum=diff; squared+=diff*diff;
+    }
+    json_object *out=json_object_new_object();number(out,"different_elements",different);
+    json_object_object_add(out,"max_abs",json_object_new_double(maximum));
+    json_object_object_add(out,"rms",json_object_new_double(sqrt(squared/count)));
+    return out;
+}
 static bool same_events(json_object *a, json_object *b, json_object *inventory) {
     if (json_object_array_length(a) != json_object_array_length(b)) return false;
     const char *fields[]={"kind","token","accepted","deferred","rng_before","rng_after","history_count","proposal_count","logit_count","penalty_count","allowed_count","proposal_token"};
@@ -206,6 +235,7 @@ int main(int argc, char **argv) {
     sigaction(SIGINT, &action, NULL); sigaction(SIGTERM, &action, NULL);
     json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
     uint64_t context=0, chunk=0, seed=0, warmup_cycles=0; size_t prompt_count=0, prefix_count=0;
+    bool independent_prefix_oracle=false;
     int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
     int32_t *prefix=input?tokens(input,"prefix_ids",&prefix_count):NULL;
     json_object *rope=input?object_field(input,"rope",json_type_string):NULL; lie_rope_profile profile;
@@ -217,6 +247,11 @@ int main(int argc, char **argv) {
     json_object *warmup_value=NULL;
     if(input&&json_object_object_get_ex(input,"warmup_cycles",&warmup_value))
         valid=valid&&scalar(input,"warmup_cycles",0,32,&warmup_cycles);
+    json_object *independent_value=NULL;
+    if(input&&json_object_object_get_ex(input,"independent_prefix_oracle",&independent_value)) {
+        valid=valid&&json_object_is_type(independent_value,json_type_boolean);
+        independent_prefix_oracle=json_object_get_boolean(independent_value);
+    }
     valid=valid&&prompt_count+prefix_count+warmup_cycles*8+16<context;
     if (!valid) { json_object_put(input); free(prompt); free(prefix); fputs("Invalid or mismatched private case.\n",stderr); return 2; }
     if (mkdir(argv[4],0700)) { json_object_put(input); free(prompt); free(prefix); return 2; }
@@ -231,9 +266,11 @@ int main(int argc, char **argv) {
     number(report,"context",context); number(report,"chunk",chunk); number(report,"seed",seed);
     number(report,"prompt_count",prompt_count); number(report,"forced_prefix_count",prefix_count);
     number(report,"warmup_cycles_limit",warmup_cycles);
+    boolean(report,"independent_prefix_oracle_requested",independent_prefix_oracle);
     json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);json_object_object_add(report,"warmup",warmup);
     lie_model *model=NULL; lie_sequence *sequence=NULL; lie_state *state=NULL; lie_error error={0};
-    float *initial=NULL, *row=NULL, *first=NULL, *single_after=NULL;
+    float *initial=NULL, *row=NULL, *first=NULL, *single_after=NULL, *forced_frontier=NULL;
+    int32_t warm_tokens[32u*8u]; size_t warm_count=0;
     float *repeat_rows[3]={0}; lie_mtp_outcome repeat_outcomes[3]={{0}};
     json_object *repeat_events[3]={0};
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
@@ -249,20 +286,14 @@ int main(int argc, char **argv) {
     for(size_t i=0;i<prompt_count;++i) if((uint32_t)prompt[i]>=vocab) goto done;
     for(size_t i=0;i<prefix_count;++i) if((uint32_t)prefix[i]>=vocab) goto done;
     initial=malloc(vocab*sizeof(float)); row=malloc(vocab*sizeof(float)); first=malloc(8*vocab*sizeof(float)); single_after=malloc(vocab*sizeof(float));
+    if(independent_prefix_oracle)forced_frontier=malloc(vocab*sizeof(float));
     for(unsigned i=0;i<3;++i) repeat_rows[i]=malloc(vocab*sizeof(float));
-    if(!initial||!row||!first||!single_after||!repeat_rows[0]||!repeat_rows[1]||!repeat_rows[2]) goto done;
+    if(!initial||!row||!first||!single_after||!repeat_rows[0]||!repeat_rows[1]||!repeat_rows[2]||
+       (independent_prefix_oracle&&!forced_frontier)) goto done;
     if(lie_sequence_create(model,&sequence,&error)!=LIE_OK || lie_sequence_configure(sequence,&generation,&error)!=LIE_OK) goto done;
-    for(size_t at=0;at<prompt_count;) {
-        at=prompt_count-at>chunk?at+(size_t)chunk:prompt_count;
-        if(interrupted||lie_sequence_prefill(sequence,prompt,at,&error)!=LIE_OK) goto done;
-    }
-    for(size_t i=0;i<prefix_count;++i) {
-        lie_decode_result out={0};
-        if(interrupted || lie_sequence_force_next_token(sequence,prefix[i],&error)!=LIE_OK ||
-            lie_sequence_decode(sequence,&out,&error)!=LIE_OK || out.emitted!=1 || out.stop ||
-            out.token!=prefix[i] || out.position!=prompt_count+i+1) goto done;
-    }
+    if(!prime(sequence,prompt,prompt_count,prefix,prefix_count,(size_t)chunk,&error)) goto done;
     if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"forced-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
+    if(independent_prefix_oracle)memcpy(forced_frontier,initial,vocab*sizeof(float));
     /* An optional bounded real MTP warmup lets the unchanged adaptive policy
      * explore deeper chains. Save every new token; never call this the exact
      * original frontier, force acceptance, or infer width from the reservation. */
@@ -272,6 +303,8 @@ int main(int argc, char **argv) {
             out.stop>1||out.emitted>8||(!out.stop&&!out.emitted)||out.drafted>=8||out.accepted>out.drafted||
             out.position!=common_count+out.emitted) goto done;
         for(unsigned k=0;k<out.emitted;++k)if(out.tokens[k]<0||(size_t)out.tokens[k]>=vocab)goto done;
+        if(warm_count>sizeof(warm_tokens)/sizeof(warm_tokens[0])-out.emitted)goto done;
+        memcpy(warm_tokens+warm_count,out.tokens,out.emitted*sizeof(int32_t));warm_count+=out.emitted;
         common_count+=out.emitted;char name[80];snprintf(name,sizeof(name),"warmup-%02u-output.i32",i);
         if(!blob(dir,name,out.tokens,out.emitted*sizeof(int32_t),inventory))goto done;
         json_object *item=json_object_new_object();number(item,"cycle",i);number(item,"emitted",out.emitted);
@@ -287,6 +320,31 @@ int main(int argc, char **argv) {
         lie_state_capture(sequence,&layout,STATE_LIMIT,&state,&error)!=LIE_OK ||
         lie_sequence_close(&sequence,&error)!=LIE_OK) goto done;
     number(report,"snapshot_retained_bytes",lie_state_bytes(state));
+    if(independent_prefix_oracle) {
+        /* Rebuild the same complete prefix on a fresh sequence. Never restore
+         * the common MTP snapshot into this oracle. Only already emitted warmup
+         * IDs are forced, through ordinary singleton target forwards. */
+        json_object *oracle=json_object_new_object();
+        json_object_object_add(report,"independent_prefix_oracle",oracle);
+        boolean(oracle,"rebuilt_without_state_restore",true);
+        number(oracle,"forced_generated_tokens",warm_count);
+        if(warm_count!=common_count-prompt_count-prefix_count ||
+           lie_sequence_create(model,&sequence,&error)!=LIE_OK ||
+           lie_sequence_configure(sequence,&generation,&error)!=LIE_OK ||
+           !prime(sequence,prompt,prompt_count,prefix,prefix_count,(size_t)chunk,&error) ||
+           !frontier(sequence,row,vocab,&error) ||
+           !blob(dir,"independent-forced-frontier.f32",row,vocab*sizeof(float),inventory))goto done;
+        json_object_object_add(oracle,"before_warmup",row_difference(row,forced_frontier,vocab));
+        for(size_t i=0;i<warm_count;++i)
+            if(!force_token(sequence,warm_tokens[i],prompt_count+prefix_count+i+1,&error))goto done;
+        if(!frontier(sequence,row,vocab,&error) ||
+           !blob(dir,"independent-common-frontier.f32",row,vocab*sizeof(float),inventory))goto done;
+        json_object_object_add(oracle,"after_warmup",row_difference(row,initial,vocab));
+        boolean(oracle,"comparison_complete",true);
+        /* Differences are diagnostic evidence, not a task-quality veto or a
+         * writer failure. The original MTP state still seeds the existing arms. */
+        if(lie_sequence_close(&sequence,&error)!=LIE_OK)goto done;
+    }
     const unsigned widths[ARMS]={1,2,3,4,5,6,7,8,7,1,8};
     int32_t first_seed=-1;
     for(unsigned arm=0;arm<ARMS;++arm) {
@@ -374,7 +432,8 @@ done:
     int fd=openat(dir,"capture.json",O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC|O_NOFOLLOW,0600);
     if(fd<0) ok=false; else { if(!write_all(fd,json,strlen(json))) ok=false; if(close(fd)) ok=false; }
     close(dir); json_object_put(report); json_object_put(input); free(prompt); free(prefix);
-    free(initial); free(row); free(first); free(single_after); for(unsigned i=0;i<3;++i) free(repeat_rows[i]);
+    free(initial); free(row); free(first); free(single_after); free(forced_frontier);
+    for(unsigned i=0;i<3;++i) free(repeat_rows[i]);
     /* No physical tokens, prompts, model text, RNG or provider errors on stdout. */
     printf("{\"capture_valid\":%s,\"completed_arms\":%u,\"quality_qualified\":false,\"performance_qualified\":false}\n",ok?"true":"false",completed);
     return ok?0:1;
