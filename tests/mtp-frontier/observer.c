@@ -12,9 +12,27 @@ extern lie_status lie_sequence_sampling_logits(lie_sequence *,float *,size_t,siz
 extern lie_status __real_lie_state_restore(lie_sequence *,const lie_state *,lie_error *);
 extern lie_status __real_lie_sequence_force_next_token(lie_sequence *,int32_t,lie_error *);
 extern lie_status __real_lie_sequence_create(lie_model *,lie_sequence **,lie_error *);
+extern lie_status __real_lie_sequence_configure(lie_sequence *,const lie_generation_options *,lie_error *);
 static unsigned calls, creates;
 static bool corrupt_restore, oracle_forcing, seen_restore;
 static bool fault(const char *name) { const char *v=getenv("LIE_FRONTIER_FIXTURE_FAULT"); return v&&!strcmp(v,name); }
+lie_status __wrap_lie_sequence_configure(lie_sequence *s,const lie_generation_options *o,lie_error *e) {
+    const char *expected=getenv("LIE_FRONTIER_EXPECT_PENALTIES");
+    if(expected) {
+        lie_penalty_options p;
+        if(!lie_penalty_options_resolve(NULL,&o->penalties,&p))return LIE_INVALID;
+        if(!strcmp(expected,"standard-dry")) {
+            if(p.dry.multiplier!=1 || p.dry.base!=1.75f || p.dry.allowed_length!=2 ||
+               p.dry.penalty_last_n!=64 || p.breaker_count!=4 || strcmp(p.breakers[0],"\n") ||
+               strcmp(p.breakers[1],":") || strcmp(p.breakers[2],"\"") || strcmp(p.breakers[3],"*"))return LIE_INVALID;
+        } else if(!strcmp(expected,"custom-penalties")) {
+            if(p.dry.multiplier!=1 || p.dry.base!=1.75f || p.dry.allowed_length!=8 ||
+               p.dry.penalty_last_n!=64 || p.breaker_count || p.repeat_penalty!=1.25f ||
+               p.repeat_last_n!=32 || o->frequency_penalty!=-.5 || o->presence_penalty!=.25)return LIE_INVALID;
+        } else return LIE_INVALID;
+    }
+    return __real_lie_sequence_configure(s,o,e);
+}
 lie_status __wrap_lie_sequence_logits(lie_sequence *s,float *out,size_t n,size_t *used,lie_error *e) {
     lie_status rc=lie_sequence_sampling_logits(s,out,n,used,e);
     if(rc==LIE_OK) {

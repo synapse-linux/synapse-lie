@@ -117,6 +117,45 @@ static int32_t *tokens(json_object *j, const char *key, size_t *count) {
     }
     return out;
 }
+/* Reuse the shared numerical-control parser. These strings are data, never
+ * shell arguments; unknown flags/types refuse before any model admission. */
+static bool penalties(json_object *input, lie_generation_options *generation) {
+    json_object *args=NULL;
+    if(!json_object_object_get_ex(input,"penalty_argv",&args))return true;
+    if(!json_object_is_type(args,json_type_array))return false;
+    size_t count=json_object_array_length(args);
+    if(count>64 || count%2)return false;
+    for(size_t i=0;i<count;i+=2) {
+        json_object *flag=json_object_array_get_idx(args,i), *value=json_object_array_get_idx(args,i+1);
+        if(!json_object_is_type(flag,json_type_string)||!json_object_is_type(value,json_type_string))return false;
+        const char *f=json_object_get_string(flag), *v=json_object_get_string(value);
+        size_t fn=(size_t)json_object_get_string_len(flag), vn=(size_t)json_object_get_string_len(value);
+        if(!fn||fn>64||!vn||vn>128||strlen(f)!=fn||strlen(v)!=vn||
+           lie_penalty_cli(&generation->penalties,&generation->frequency_penalty,
+                           &generation->presence_penalty,f,v)!=1)return false;
+    }
+    return true;
+}
+static json_object *generation_report(const lie_generation_options *generation) {
+    lie_penalty_options resolved;
+    if(!lie_penalty_options_resolve(NULL,&generation->penalties,&resolved))return NULL;
+    json_object *out=json_object_new_object(), *breakers=json_object_new_array();
+    json_object_object_add(out,"temperature",json_object_new_double(generation->temperature));
+    number(out,"top_k",(uint64_t)generation->top_k);
+    json_object_object_add(out,"top_p",json_object_new_double(generation->top_p));
+    json_object_object_add(out,"frequency_penalty",json_object_new_double(generation->frequency_penalty));
+    json_object_object_add(out,"presence_penalty",json_object_new_double(generation->presence_penalty));
+    json_object_object_add(out,"repeat_penalty",json_object_new_double(resolved.repeat_penalty));
+    number(out,"repeat_last_n",resolved.repeat_last_n);
+    json_object_object_add(out,"dry_multiplier",json_object_new_double(resolved.dry.multiplier));
+    json_object_object_add(out,"dry_base",json_object_new_double(resolved.dry.base));
+    number(out,"dry_allowed_length",resolved.dry.allowed_length);
+    number(out,"dry_penalty_last_n",resolved.dry.penalty_last_n);
+    for(uint32_t i=0;i<resolved.breaker_count;++i)
+        json_object_array_add(breakers,json_object_new_string(resolved.breakers[i]));
+    json_object_object_add(out,"dry_sequence_breakers",breakers);
+    return out;
+}
 static bool finite_row(const float *p, size_t count) {
     for (size_t i=0; i<count; ++i) if (!isfinite(p[i])) return false;
     return count != 0;
@@ -236,6 +275,8 @@ int main(int argc, char **argv) {
     json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
     uint64_t context=0, chunk=0, seed=0, warmup_cycles=0; size_t prompt_count=0, prefix_count=0;
     bool independent_prefix_oracle=false;
+    lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
+        .temperature=1,.top_k=20,.top_p=.95};
     int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
     int32_t *prefix=input?tokens(input,"prefix_ids",&prefix_count):NULL;
     json_object *rope=input?object_field(input,"rope",json_type_string):NULL; lie_rope_profile profile;
@@ -243,7 +284,7 @@ int main(int argc, char **argv) {
         scalar(input,"context",32,LIE_CONTEXT_LIMIT,&context) && scalar(input,"chunk",1,32768,&chunk) &&
         scalar(input,"seed",0,INT64_MAX,&seed) && rope &&
         lie_rope_profile_parse(json_object_get_string(rope),&profile) &&
-        prompt_count + prefix_count + 16 < context && chunk <= context;
+        prompt_count + prefix_count + 16 < context && chunk <= context && penalties(input,&generation);
     json_object *warmup_value=NULL;
     if(input&&json_object_object_get_ex(input,"warmup_cycles",&warmup_value))
         valid=valid&&scalar(input,"warmup_cycles",0,32,&warmup_cycles);
@@ -254,6 +295,7 @@ int main(int argc, char **argv) {
     }
     valid=valid&&prompt_count+prefix_count+warmup_cycles*8+16<context;
     if (!valid) { json_object_put(input); free(prompt); free(prefix); fputs("Invalid or mismatched private case.\n",stderr); return 2; }
+    generation.seed=(int64_t)seed;
     if (mkdir(argv[4],0700)) { json_object_put(input); free(prompt); free(prefix); return 2; }
     int dir=open(argv[4],O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
     if (dir<0) { json_object_put(input); free(prompt); free(prefix); return 2; }
@@ -267,6 +309,7 @@ int main(int argc, char **argv) {
     number(report,"prompt_count",prompt_count); number(report,"forced_prefix_count",prefix_count);
     number(report,"warmup_cycles_limit",warmup_cycles);
     boolean(report,"independent_prefix_oracle_requested",independent_prefix_oracle);
+    json_object_object_add(report,"generation_controls",generation_report(&generation));
     json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);json_object_object_add(report,"warmup",warmup);
     lie_model *model=NULL; lie_sequence *sequence=NULL; lie_state *state=NULL; lie_error error={0};
     float *initial=NULL, *row=NULL, *first=NULL, *single_after=NULL, *forced_frontier=NULL;
@@ -277,8 +320,6 @@ int main(int argc, char **argv) {
     bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
     lie_model_options options={.abi_version=LIE_EXECUTOR_ABI,.struct_bytes=sizeof(options),
         .context_tokens=(uint32_t)context,.prefill_chunk_tokens=(uint32_t)chunk,.rope_profile=profile};
-    lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
-        .temperature=1,.top_k=20,.top_p=.95,.seed=(int64_t)seed};
     if (lie_backend_open_mtp(argv[1],&options,1,argv[5],7,&model,&error)!=LIE_OK) goto done;
     lie_model_info info={0};
     if (lie_model_get_info(model,&info,&error)!=LIE_OK || info.vocab_tokens<2 || info.vocab_tokens>1048576) goto done;

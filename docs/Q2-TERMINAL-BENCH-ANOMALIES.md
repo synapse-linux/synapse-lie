@@ -122,7 +122,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R943 first three tasks and R945 first task have no literal loop, but R945 first quality check fails. | Complete R945 quality/loop audit; do not infer universal numerical/cache/HTTP correctness or promote DRY from shorter runs. |
-| TB-A02 | R945's completed fix-git has a physical/native-matched empty final: selected EOS after240reasoning tokens, no KV-prefix hit or output-limit boundary. Later partial Cobol records three empty finals; its outcome is pending. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
+| TB-A02 | R945's completed fix-git and Cobol have four physical/native-matched empty finals: selected message-end, no KV-prefix hit or output-limit boundary. Both original tasks PASS; the generation anomaly remains. | Reconcile complete natural EOS/LENGTH outcomes without fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 with9.16s/9.59s installs; this does not establish the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap work. R943/R945 OCaml verifiers take632.91s/605.84s. R945 has587.19s proven free of new LIE forward dispatch, with18.65s boundary gaps. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
@@ -329,6 +329,10 @@ priorities, not confirmed product-defect severities.
   confirmed seed with the restored-state path. Its19synthetic contracts pass
   normally and sanitized, including natural termination without forcing a seed;
   no original-weight use or prefix-state defect is yet established.
+  [R954 diagnostic-control contracts](development/validation/mini-frontier-penalty-controls-r954-2026-11-12.json)
+  add shared C17 penalty parsing so later numerical comparisons can retain the
+  actual opt-in DRY settings. All28normal/sanitized synthetic cases pass; a bound
+  empty-final prefix is prepared privately, with no real-provider run/admission.
   R943 is retired after three PASS results with56parser rejections/two empty
   finals. Its full-scope operational review remains failed. R945's first three
   completed tasks have no literal loop or empty final, but the first artifact
@@ -372,6 +376,12 @@ priorities, not confirmed product-defect severities.
   this observation does not validate its probability or prior numerical state.
   The same record retains a20:03UTC Cobol partial snapshot with three empty
   finals; physical reconstruction of those new partial cases is not yet claimed.
+  The subsequent [completed Cobol audit](development/validation/mini-r945-cobol-boundary-r955-2026-11-12.json)
+  now reconciles all49physical/native turns, including6rejections and all three
+  empty finals. Its original PASS takes68:10. The empty replies select message-end
+  after35/9074/359reasoning-only tokens, all without KV reuse, output-limit hit or
+  forced reasoning close. This completes that partial-case reconstruction but
+  does not explain the numerical/generation cause or close TB-A02.
   Physical reconstruction places
   the known rejected/empty replies before HTTP, without blaming cache universally.
   **Next:** reconcile natural STOP/LENGTH/cancellation in the complete active
@@ -501,6 +511,9 @@ priorities, not confirmed product-defect severities.
   separately from token repetition; incomplete observations are not task
   verdicts. R945's first three completed tasks have longest identical complete
   roundtrip1; the four OCaml empty terminal waits are retained separately.
+  Completed R945 Cobol likewise has longest identical action/observation/full
+  roundtrip1 across49turns, despite its six original parser rejections. These
+  counts do not qualify every command as productive or exclude semantic loops.
   **Next:** reconcile the remaining completed R945 native action/feedback
   fingerprints, command failures and context-recovery behavior; distinguish useful
   retries from invariant repeated actions. **Close when:** any identified

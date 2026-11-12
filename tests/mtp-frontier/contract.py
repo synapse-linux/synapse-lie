@@ -19,11 +19,13 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     case.chmod(0o600)
     pin = hashlib.sha256(case.read_bytes()).hexdigest()
 
-    def run(name, fault=None, expected=1, sha=pin, natural_stop=False):
+    def run(name, fault=None, expected=1, sha=pin, natural_stop=False, penalties=None):
         output = root / name
         env = dict(os.environ)
         if fault:
             env['LIE_FRONTIER_FIXTURE_FAULT'] = fault
+        if penalties:
+            env['LIE_FRONTIER_EXPECT_PENALTIES'] = penalties
         child = subprocess.run([binary, ':embedded-mtp-fixture:', str(case), sha,
                                 str(output), ':embedded-mtp-fixture:'],
                                env=env, capture_output=True, timeout=20)
@@ -57,6 +59,18 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert all(len(a['oracle'])==a['verification_rows'] for a in capture['arms'])
             different=[row['different_elements']for a in capture['arms']for row in a['oracle']]
             assert any(different) if fault=='oracle-row' else not any(different)
+            controls=capture['generation_controls']
+            assert controls['temperature']==1 and controls['top_k']==20 and controls['top_p']==.95
+            if penalties=='standard-dry':
+                assert controls['dry_multiplier']==1 and controls['dry_allowed_length']==2
+                assert controls['dry_sequence_breakers']==['\n', ':', '"', '*']
+            elif penalties=='custom-penalties':
+                assert controls['repeat_penalty']==1.25 and controls['repeat_last_n']==32
+                assert controls['frequency_penalty']==-.5 and controls['presence_penalty']==.25
+                assert controls['dry_allowed_length']==8 and controls['dry_sequence_breakers']==[]
+            else:
+                assert controls['dry_multiplier']==0 and controls['repeat_penalty']==1
+                assert controls['frequency_penalty']==0 and controls['presence_penalty']==0
 
     run('valid', expected=0)
     run('detected-oracle-difference', fault='oracle-row', expected=0)
@@ -95,6 +109,30 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     assert 'after_confirmed_seed' not in terminal['independent_prefix_oracle']
     case.write_text(json.dumps(dict(value, independent_prefix_oracle=1)))
     run('reject-nonboolean-independent-mode', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
+    standard_dry=['--dry-multiplier','1','--dry-base','1.75',
+                  '--dry-allowed-length','2','--dry-penalty-last-n','64']
+    case.write_text(json.dumps(dict(value, independent_prefix_oracle=True, penalty_argv=standard_dry)))
+    run('valid-standard-dry-all-oracles', expected=0, penalties='standard-dry',
+        sha=hashlib.sha256(case.read_bytes()).hexdigest())
+    custom=['--dry-multiplier','1','--dry-base','1.75','--dry-allowed-length','8',
+            '--dry-penalty-last-n','64','--dry-sequence-breaker','none',
+            '--repeat-penalty','1.25','--repeat-last-n','32',
+            '--frequency-penalty','-0.5','--presence-penalty','0.25']
+    case.write_text(json.dumps(dict(value, warmup_cycles=2, independent_prefix_oracle=True, penalty_argv=custom)))
+    run('valid-custom-penalties-all-oracles', expected=0, penalties='custom-penalties',
+        sha=hashlib.sha256(case.read_bytes()).hexdigest())
+    invalid_penalties={
+        'type': '--dry-multiplier 1',
+        'odd': ['--dry-multiplier'],
+        'unknown': ['--model','ignored'],
+        'typed-value': ['--dry-multiplier',True],
+        'embedded-nul': ['--dry-multiplier','1\x00ignored'],
+        'bad-numeric': ['--dry-multiplier','nan'],
+        'too-many': ['--dry-multiplier','1']*33,
+    }
+    for name,args in invalid_penalties.items():
+        case.write_text(json.dumps(dict(value, penalty_argv=args)))
+        run('reject-penalties-'+name, expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
     case.write_text(json.dumps(value))
     for fault in ('nan', 'missing', 'trace-nan', 'restore', 'repeat-output', 'repeat-row', 'position'):
         run('reject-' + fault, fault=fault)

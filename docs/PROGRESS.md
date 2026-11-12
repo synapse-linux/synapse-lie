@@ -1,3 +1,39 @@
+## 2026-11-12 — Cobol PASS retains three physical empty finals; diagnostic sampling controls aligned
+
+R945 completes Cobol in4090.171047s(68:10), original PASS/no native exception.
+All49turns reconcile through canonical C17 decoding and original parser/agent
+rules:166accepted commands, two completion markers,6parser rejections (3EMPTY_FINAL,
+2NO_JSON_OBJECT,1INVALID_JSON), all present before HTTP handling. All three empty
+replies select original message-end after35/9074/359reasoning-only tokens, with
+zero cached/live-cached tokens, no output-limit hit and no forced reasoning.
+Longest identical native action/observation/full-roundtrip runs are1; no semantic
+loop exclusion is inferred. Checks exit0, peak91.25C. Native task rates are
+PP1285.315/TG36.877tok/s; these trajectory rates are not a controlled gain.
+The original agent phase takes4023.673s (generation plus tools), while its
+verifier takes12.880s. Core deltas have zero failed/cancelled/output-validation
+jobs, zero reasoning/answer LENGTHs and zero literal-repeat episodes; these
+counters do not explain or erase the three natural empty STOPs.
+The suite is7/19complete,6PASS/first-task FAIL, zero native exceptions; regex-log
+is active. No original task, parser, verifier, source/runtime or EOS policy was
+changed. [Completed physical/native evidence](development/validation/mini-r945-cobol-boundary-r955-2026-11-12.json).
+
+The owner-only numerical diagnostic previously used fixed base sampling and
+could not request R945's opt-in DRY controls. Added optional bounded
+`penalty_argv` case data, parsed only with existing `lie_penalty_cli`; no shell
+execution or second penalty implementation. Absent controls preserve legacy
+neutral penalties. Effective controls are recorded privately and passed to
+every initial/restored/fresh oracle sequence. Twenty-eight synthetic contracts
+pass normally and with ASan/UBSan/default LSan, including actual provider-call
+configuration checks, explicit breaker clearing and invalid input refusal before
+model admission. Build/test exits0, peak89.25C; no GPU libraries/model forward.
+The exact2525prompt+240accepted reasoning tokens of the completed fix-git empty
+reply are hash-verified locally against the original source-defined witness
+encoding and prepared with the original DRY settings. Preparation exits0,
+peak89.75C. Fresh seed42 is explicit, not original RNG/cache restoration.
+The latest real-provider link and original-weight comparison remain pending
+after R945 release; no numerical/generation fix or new admission is claimed.
+[Diagnostic controls and preparation](development/validation/mini-frontier-penalty-controls-r954-2026-11-12.json).
+
 ## 2026-11-12 — empty-final selected terminal has the original message-end role
 
 R953 reads only the eight already-retired fix-git witnesses and decodes their

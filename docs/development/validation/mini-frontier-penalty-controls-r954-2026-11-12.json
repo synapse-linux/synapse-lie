@@ -1,0 +1,103 @@
+{
+  "schema": "synapse-lie.frontier-penalty-controls-cpu.v1",
+  "date": "2026-11-12",
+  "passed": true,
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "6db82c0a8f39b4b75f5ae761393e0d14a32a6d51792b21f876f3a924470cac04",
+    "tests/mtp-frontier/observer.c": "a6c5a0f70fb9aad780da91ab4934ca25a8fc997ab795aece4e37ec26eb06f706",
+    "tests/mtp-frontier/contract.py": "0d68f9de72bc45f3bcbdd53423377d8b085dd142958de1a7abb177f3b5d1b0ad",
+    "tests/mtp-frontier/CMakeLists.txt": "8bd86acdcd9aa92256d0d9954332d2c4d472cd230129142324afed6a1de10d21"
+  },
+  "checks": {
+    "build-normal": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 87.0,
+      "thermal_sha256": "760b80fed4b32211de9ad2f245556ac39ac46c09856e72ee1a864f8baa38fb5f"
+    },
+    "test-normal": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 88.25,
+      "thermal_sha256": "bcb9b57c0bc51575fa89a0dc53fa1d9624cb950ed11137711234648854f54cbb"
+    },
+    "build-sanitized": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 89.25,
+      "thermal_sha256": "9c3bab57f034a715401fdcb9c2f9aedc27ab08c69ea6bde582173814516aa1d5"
+    },
+    "test-sanitized-native": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 85.875,
+      "thermal_sha256": "bb5d4f07fe1eb4019115b2654e6dd06c94b1274b2524cce7dd4fca0684e878ec"
+    },
+    "prepare-case": {
+      "actual_exit_code": 0,
+      "CPU_peak_c": 89.75,
+      "thermal_sha256": "2400edb19dd958b1399780a70e972f8da86cfff2d1d3b185819035a860618f8a"
+    }
+  },
+  "synthetic_cases_per_mode": 28,
+  "normal_and_ASan_UBSan_pass": true,
+  "default_LSan_enabled": true,
+  "fixture_classification": "NOT-INFERENCE",
+  "uses_shared_C17_penalty_cli": true,
+  "legacy_cases_preserve_neutral_penalties": true,
+  "provider_configuration_checked_on_each_sequence": true,
+  "controls_covered": [
+    "Standard DRY with default sequence breakers on every restored and fresh oracle sequence.",
+    "Explicitly cleared breakers, nondefault DRY length, repetition, frequency and presence controls.",
+    "Wrong types, odd count, unknown flags, embedded NUL, invalid numeric input and oversized list refuse before model admission.",
+    "Existing row/state/ownership/repeat/natural-EOS negative controls remain covered."
+  ],
+  "failing_frontier_preparation": {
+    "schema": "synapse-lie.bound-failing-frontier-preparation.v1",
+    "passed": true,
+    "original_task": "fix-git",
+    "original_task_passed": true,
+    "prompt_tokens": 2525,
+    "forced_prefix_tokens": 240,
+    "context": 262144,
+    "chunk": 2048,
+    "rope": "yarn2",
+    "original_prompt_and_output_hashes_verified": true,
+    "penalty_argv_matches_original_scope": true,
+    "default_breakers_preserved": true,
+    "fresh_deterministic_seed": 42,
+    "exact_original_entropy_or_cache_resume": false,
+    "input_case_sha256": "19f18a77b10aeb71819389db20541ba3f2970462e55f853d39a61918123a8eba",
+    "parent_empty_final_proof_sha256": "7fa7a492e9d2cd9936b014afe1fc1f765156de707db449443f37f86c2a0a4dc8",
+    "physical_capture_sha256": "1f6b901990d4d412d065f40797b6c815db42c4ccc100b5ca02a544470114f6bb",
+    "original_plan_sha256": "252cbc7908d4f9ed086febe843a35d99b369a0bef38e3257cf904903d259db9e",
+    "diagnostic_source_sha256": "6db82c0a8f39b4b75f5ae761393e0d14a32a6d51792b21f876f3a924470cac04",
+    "reader_sha256": "a70678a0574774b91a46b14fde277d3ae6c6fa4ae344a85987b59e1b93f67240",
+    "GPU_used": false,
+    "remote_access": false,
+    "model_forward": false,
+    "original_benchmark_modified": false,
+    "active_R945_changed": false,
+    "new_GPU_scope_admitted": false,
+    "future_grant": false,
+    "quality_qualified": false,
+    "numerical_result_available": false,
+    "limits": [
+      "This is a private typed case only; no binary/model run or exact RNG/state replay is claimed.",
+      "The accepted prefix excludes the selected terminal; no EOS is masked or forced.",
+      "An actual target-provider binary and fresh post-release live admission remain required."
+    ]
+  },
+  "latest_method_linked_with_actual_GPU_provider": false,
+  "original_weight_numerical_run": false,
+  "GPU_used": false,
+  "model_forward": false,
+  "numerical_objects_recompiled": false,
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "active_R945_changed": false,
+  "new_GPU_scope_admitted": false,
+  "future_grant": false,
+  "quality_qualified": false,
+  "limits": [
+    "Synthetic tests validate diagnostic input/configuration/ownership, not model numerical correctness or task quality.",
+    "The prepared input reuses original typed physical tokens and controls; it does not restore the original RNG/cache state.",
+    "The old numerical provider archives remain selected for a later C17-only relink after active R945 release."
+  ]
+}

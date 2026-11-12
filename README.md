@@ -46,6 +46,15 @@ final, and no cause or fix is inferred from the task PASS.
 finds message-end in all eight fix-git terminations, including its empty final;
 this is not a reasoning-close/document-end confusion, and its generation cause
 remains open. No inference or active-suite change was made for this check.
+[Completed Cobol reconciliation](docs/development/validation/mini-r945-cobol-boundary-r955-2026-11-12.json)
+adds49matched physical/native turns: original PASS in68:10, with6parser rejections
+including3empty finals. All three empty replies select message-end with no KV
+reuse or output-limit hit. R945 is7/19complete,6PASS/first-task FAIL, with no
+native exceptions; the remaining original tasks continue unchanged.
+The [numerical diagnostic now accepts the same DRY controls](docs/development/validation/mini-frontier-penalty-controls-r954-2026-11-12.json)
+through the shared C17 parser;28normal/sanitized synthetic contracts pass.
+The exact accepted-token empty-final frontier is prepared privately, but the
+current diagnostic is not linked with the real provider or admitted on the GPU.
 [R943 exact configuration](docs/development/validation/mini-dry-qualified-r943-start-2026-11-12.json).
 [Validation and limits](docs/development/validation/mini-mtp-frontier-capture-r936-2026-11-12.json).
 
