@@ -49,8 +49,10 @@ terminal case with no MTP proposals. Eleven ordinary reference draws match; the
 other case matches37sampling rows/nine rejections. No accepted verification or
 DRY-adjusted model row is covered. This is not a generation quality fix or the
 long-context qualification. [Completed diagnostic and explicit exclusions](development/validation/mini-independent-prefix-completed-r1004-2026-11-13.json).
-The [stable anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) still has seven open
-items; the original benchmark and saved production runtime are unchanged.
+The [stable anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) has six open
+items after R1007 closes the source-bound diagnostic/framing discrepancy with
+all519original turns and ten focused regressions. Malformed generation remains
+open; the original benchmark and saved production runtime are unchanged.
 R1005 subsequently completes the actual58K/72K prefix diagnostics:41causal rows
 and the independent state/first-forward comparisons are bit equal;111original-law
 sampling rows match, including30DRY-adjusted rows,33acceptances and eight

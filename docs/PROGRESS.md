@@ -1,3 +1,17 @@
+## 2026-11-13 — parser/framing diagnostic item closed against the completed suite
+
+R1007 closes TB-A07's actual diagnostic scope: accepted ATIF prose is not raw
+JSON, and the audit preserves original parser normalization/rejection/warning
+separately from decoded commands and execution/verifier outcome. All519original
+physical/native boundaries and40rejections match; final inventory has2889verified
+hashes. Ten focused regressions pass by explicit file loading. The initial
+hyphenated-name discovery ran zero tests and is retained, not counted as a pass.
+No benchmark/runtime/algorithm changes or malformed-output acceptance follows.
+TB-A06/TB-A07 are closed; six generation/environment/investigation items remain
+open. The current status table now reflects completed full-suite/long-prefix
+evidence instead of pending work already done.
+[Closure requirements and actual checks](development/validation/mini-parser-diagnostic-closed-r1007-2026-11-13.json).
+
 ## 2026-11-13 — actual long-prefix state and original sampling checks agree
 
 R1005 extends the unchanged diagnostic to the two preserved original frontiers:

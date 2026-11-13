@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1007 closes **TB-A07 only**: all519original physical/native boundaries match,
+including all40native parser rejections, and ten focused diagnostic regressions
+pass. Accepted ATIF prose is not reparsed as raw JSON; native parser rejection,
+warning, decoded commands and actual execution/verifier outcome stay separate.
+The first discovery invocation ran zero tests because the file names contain
+hyphens; it is retained and not counted. Explicit loading runs all ten tests.
+This closes the diagnostic/framing discrepancy, not malformed generation or
+model arithmetic. TB-A06/TB-A07 are closed; six issue IDs remain open.
+[Closure scope and actual regression proof](development/validation/mini-parser-diagnostic-closed-r1007-2026-11-13.json).
+
 R1005 completes the preserved58K/72K input diagnostic with the unchanged numerical
 binary and original sampling controls. Both first-forward/state comparisons and
 all41causal verification rows are bit equal. The unchanged original-law reader
@@ -559,7 +569,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## 2026-11-11 reconciliation and repair status
+## Current reconciliation and repair status (2026-11-13)
 
 R913 is **complete: 17 PASS, one reward-zero native verifier failure and one
 setup exception**, with all19original receipts and790collection hashes
@@ -570,14 +580,14 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R959 has17completed tasks,15PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. Extract-elf consumes61968reasoning tokens without literal-token or exact command-cycle signals; OpenSSL fails with3802reasoning tokens and no such episode. Actual probabilities/state and semantic causes remain open. | Finish original-suite reconciliation and the prepared independent-prefix numerical comparison. Investigate the measured policy coverage limit separately; no policy promotion or quality fix from a scalar control. |
-| TB-A02 | The first17completed R959 tasks retain14empty finals. Extract-elf's two reasoning-only STOPs select declared original EOS before limits, without forced thinking. OpenSSL's FAIL has no empty final. Exact physical/native boundaries match; semantic, numerical and complete MTP-state causes remain open. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
+| TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; no production repair follows. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
+| TB-A02 | All19R959 tasks retain15empty finals, including an81reasoning-token cold-prefix EOS in MTEB. STOP precedes output limits without forced thinking. Full physical/native boundaries match; the short and actual long independent-prefix tests find no divergence in their tested states. | Bind the original live sampler state at the terminal, including deferred MTP decisions/history/RNG. The completed reconstructed-prefix tests do not recover that HTTP/cache/entropy state or qualify independent whole-model arithmetic. No fabricated answer, EOS mask or harness edit. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
-| TB-A04 | R1000 OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography, already visible to the agent before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions remain preserved; healthy serving is not artifact correctness. | Complete original-task reconciliation and numerical diagnosis. Preserve the dependency/application-exit cause without patching the task or installing packages to rescore it; model/numerical and historical permission causes remain unproven. |
+| TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap. R985 joins the same package/dependency error to earlier native agent feedback; the pinned test runner could not be invoked. | Establish the clean-baseline/package-mutation origin where evidence permits and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | R970/R976/R982/R984/R989/R990/R994/R999/R1000 reconcile all477physical/native turns in the first17completed R959 tasks, preserving39original rejections. R963's separate original Gufo output reference remains34/34equal Harbor dataclasses with32explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
-| TB-A08 | R991 recovers three historical nonempty command/feedback cycle cases, including mailman's period 22. Current14/331turns have no cycles of at least three repetitions with periods1..32; one nonconsecutive pypi pair remains distinct from a cycle. Old thinking-on repetitions are empty parser-rejected replies without commands. | Apply the same projection to the remaining original traces; exact bounded action checks do not exclude semantic loops or establish productive retries. |
+| TB-A07 | **Closed for diagnostic/native classification and inspected framing:** R1002 reconciles all519physical/native turns/all40original rejections and2889inventory hashes. R1007's ten focused regression tests pass. Original Gufo normalization and accepted ATIF prose are distinguished from raw rejected output. | Malformed generated content remains TB-A01/TB-A02. No universal numerical-correctness claim, benchmark patch or command-success inference follows from boundary equality. |
+| TB-A08 | R991 recovers historical nonempty command/feedback cycles, including mailman's period22. R1002 applies the same projection to all519current turns: no nonempty three-cycle at periods1..32; Cython's three identical native roundtrips are empty parser recoveries, not executed commands. | Preserve semantic/unproductive-retry uncertainty and investigate any demonstrated LIE-owned history/context/termination defect. Exact-cycle absence alone does not close this item. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
 change generation, initial credits, MTP width, numerical kernels, prompt policy,
@@ -746,7 +756,7 @@ Prior R926 stopped locally before SSH because of an observer CLI bound; no
 model/task ran under that plan. Its failure and the earlier relink failure
 remain retained. No new task score, production-default promotion or future grant.
 
-## Stable checklist (one closed, seven open)
+## Stable checklist (two closed, six open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
 without changing native rewards or hiding warnings. These are investigation
@@ -1068,7 +1078,7 @@ priorities, not confirmed product-defect severities.
   exposing the historical/live distinction. There is no outstanding repeat of
   that qualification; later generation anomalies belong to their own issue IDs.
 
-- [ ] **TB-A07 — P2: JSON/framing diagnostics and native parser outcomes differ.**
+- [x] **TB-A07 — P2: JSON/framing diagnostics and native parser outcomes differ.**
   Prior saved Mini audits distinguish incomplete/nonempty JSON, missing final
   content and failures of the original command parser. A strict diagnostic
   rejection is not automatically an original Harbor rejection. **Completed
@@ -1104,16 +1114,17 @@ priorities, not confirmed product-defect severities.
   38original rejections across16completed tasks, without a boundary mismatch.
   R1000 adds29OpenSSL turns/one NO_JSON_OBJECT, reaching477checked turns and
   39rejections across17completed tasks; all physical/native boundaries match.
-  **Next:** apply that same source/decoder/join-bound reconciliation to the
-  remaining original R959 tasks and final inventory. R945 is retired and its
-  preserved partial results are not an unfinished active suite. Refuse an unverified
-  hidden-recovery/concurrency join. Fix a demonstrated LIE boundary defect if
-  found; do not infer one from malformed model content alone or reparse accepted
-  prose. R931's interrupted capture is not a pending complete task suite.
-  **Close when:** the
-  actual failure class has byte-bound regression coverage and the report
-  preserves these separate outcomes. Do not patch Harbor to accept broken LIE
-  output or call parsed commands successful before execution/verifier evidence.
+  **Closed by R1002/R1007:** all519original turns and40native rejections match,
+  with the final2889hash inventory verified. Ten focused regressions explicitly
+  load and exercise normalized prose, rejected raw content, warnings/commands,
+  completion-only turns, duration caps, wrong joins, byte/order/channel mutations
+  and invalid UTF8. The initial zero-test discovery is retained and excluded.
+  The diagnostic report now preserves the source-bound original parser result
+  separately from strict JSON diagnostics and actual execution/verifier outcome.
+  No LIE framing defect is found at these inspected boundaries; this does not
+  declare malformed generated content correct, qualify universal transport or
+  whole-model arithmetic, change Harbor, rescore tasks or close TB-A01/TB-A02.
+  [Actual closure and regression scope](development/validation/mini-parser-diagnostic-closed-r1007-2026-11-13.json).
 
 - [ ] **TB-A08 — P2: cross-turn repeated actions are not covered by token counters.**
   The [complete R895 diagnostic](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-DIAGNOSTICS-R895.csv)
