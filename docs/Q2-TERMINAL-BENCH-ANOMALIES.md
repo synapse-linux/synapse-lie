@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R983 compares persistent sampling state with the unchanged original Gufo and
+DRY algorithms on synthetic rows: 48,393 checks per normal/sanitized mode pass,
+including clones, RNG/pending draws, resets and deferred residuals. Three
+deliberate C17 state defects are detected. Current C17/driver sanitizer coverage
+does not instrument the retained C++ reference library; actual HTTP lifetime,
+active grammar constraints and independent GPU/model state remain unqualified.
+Fixture/reference/ptrace failures are preserved, not labelled production bugs.
+Seven issue IDs remain open. The original suite reports 12/19 completed tasks,
+11 PASS/one FAIL, zero exceptions; its qualified post-suite handoff is unchanged.
+[Executed persistent-state comparison and exclusions](development/validation/mini-stateful-sampling-reference-r983-2026-11-13.json).
+
 R982 records10/19completed original R959 tasks:9reward1, mailman reward0,
 zero exceptions. Mailman finishes in1:37:58.957with119043reasoning tokens and
 56calls. All56physical/native turns match, including one NO_JSON_OBJECT;

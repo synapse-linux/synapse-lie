@@ -1,3 +1,23 @@
+## 2026-11-13 — persistent sampler state agrees with the original algorithms
+
+R983 executes 48,393 synthetic request-state comparisons per mode against the
+unchanged original Gufo sampler and official DRY algorithm. Normal and current
+C17/driver ASan/UBSan/default-LSan runs pass: clone independence, RNG/pending
+draws, history resets, deferred MTP residual consumption and reporting-state
+preservation agree. Three deliberate C17 state mutations are detected. The
+original C++ reference library is unmodified but not sanitizer-instrumented;
+active grammar constraints, HTTP sequence lifetime and GPU/model state are
+outside this fixture.
+
+Retained fixture failures include a path-normalization error, an incorrect
+reporting reference that differed only by signed zero, and default LSan refusing
+ptrace. Correcting the reference projection preserves bitwise comparison; the
+same sanitized binary passes on the host without disabling a sanitizer.
+No production fix or issue closure is inferred. The original suite now reports
+12/19 completed tasks, 11 PASS/one FAIL and zero exceptions; SQLite and SPARQL have
+passed since R982. Its qualified independent-state handoff remains pending and
+unchanged. [Actual state comparisons, source bindings and limits](development/validation/mini-stateful-sampling-reference-r983-2026-11-13.json).
+
 ## 2026-11-13 — mailman FAIL preserves a verifier-bootstrap failure
 
 R959 reaches10/19original receipts:9reward1, one reward0, zero exceptions.
