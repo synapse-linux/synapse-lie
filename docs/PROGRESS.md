@@ -1,3 +1,35 @@
+## 2026-11-14 — conditional sampler/controller verifier is ready for captured data
+
+R1047 adds an offline HOST checker for the existing private sampling trace.
+Its C17 binding reuses the selected dense, compact proposal, acceptance and
+residual helpers without modifying them. The Python controller check binds root
+and draft RNG chains, exported proposals, deferred corrections, independent DRY
+root/clone history, positions and covered emissions. A private hash-bound physical
+prompt manifest can verify the initial DRY suffix; without it, initial history
+is explicitly unverified. No raw text, token arrays or RNG words are printed.
+
+The source audit identifies the separate RNG advance used to seed MTP proposals.
+The first conditional-only fixtures had not modeled that controller step; they
+are retained as unqualified for the original controller. Final fixtures use the
+actual source-confirmed transition and also cover cached point-mass lookup
+copies. Missing nonpointmass proposals, altered decisions, masses, RNG chains,
+histories and emissions are refused. Capped/source-less deferred traces remain
+incomplete rather than becoming passed inference evidence.
+
+Two focused CTests pass per build mode, four combinations. ASan/UBSan/default
+LeakSanitizer cover the complete native replay/numerical/writer fixture. Python
+uses the explicitly unsanitized HOST DSO; no sanitizer preload or suppression
+is added. Five positive wire profiles, an initial-prompt binding, two incomplete
+profiles, 24 mutation/prompt/vocabulary cases and a missing-proposal fixture are
+checked per transport run. Target loading, real HTTP/MTP capture, original
+request-policy/initial RNG binding and model/task quality remain open.
+
+At 2026-11-13 23:48 UTC, R1035 still has 12 receipts, 11 PASS, one FAIL and no
+native exceptions; runner13, keeper and server are live. The original suite and
+saved binary remain unchanged. No new GPU work, sampler policy, EOS mask or
+quality promotion occurs. Three stable anomaly IDs remain closed/five open.
+[R1047 source-bound checker and qualification limits](development/validation/mini-sampling-law-replay-r1047-2026-11-14.json).
+
 ## 2026-11-13 — SPARQL passes after a long periodic reasoning response
 
 R1046 audits the completed original `sparql-university` task: PASS in

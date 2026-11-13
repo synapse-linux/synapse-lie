@@ -1990,6 +1990,69 @@ responsiveness on `.157`. Then extract request-owned sampler state and
 compact speculative distributions, followed by tokenizer, loading/binding and
 layer control. GPU-kernel replacement has its separate C++ removal gate.
 
+## Private conditional trace replay
+
+`tools/qualification/sampling_trace_replay.py` checks the existing version1
+private trace through the unchanged C17 dense, compact-proposal, verification
+and residual helpers. Its C binding is a standalone HOST diagnostic, outside
+the server/provider build. It does not run a model, change a sampler, execute
+an HTTP request or repair an answer. Observer ABI1, scope ABI2 and wire version1
+remain unchanged.
+
+The controller check targets the selected C17 Qwen cached-vector profile bound
+by [R1044](validation/mini-live-profile-match-r1044-2026-11-13.json).
+It models `Session::PrepareDecode`'s separate draft-seed draw: the target RNG
+advances once and its mixed xorshift64* word initializes the proposal RNG.
+It also checks subsequent root/draft RNG chains, exported proposal association,
+rejected corrections consumed as deferred tokens, DRY clone/root history and
+the observed emitted order. It preserves the selected path's distinct full
+and compact rules, including compact proposal bias behavior. Another provider
+or controller must not be diagnosed against this contract by assumption.
+Point-mass lookup copies are checked separately from missing sampled proposal
+events; an unobserved nonpointmass proposal is refused.
+
+Build and run the isolated checks:
+
+```sh
+cmake -S tests/sampling_trace_replay -B build/trace-replay
+cmake --build build/trace-replay -j2
+ctest --test-dir build/trace-replay --output-on-failure
+python3 -B tools/qualification/sampling_trace_replay.py PRIVATE_TRACE \
+  --library build/trace-replay/libsampling-trace-replay.so \
+  --vocab ACTUAL_VOCABULARY_SIZE --initial-prompts PRIVATE_PROMPT_MANIFEST
+```
+
+The optional initial-prompt manifest binds actual physical input arrays by
+SHA256. It has schema `synapse-lie.trace-initial-prompts.v1` and a `jobs` array;
+each entry contains `job_id`, a flat relative `file` name and its `sha256`.
+The referenced file contains the original integer prompt-token array. Files
+must be private, owned regular files without symlinks or hard links. Inputs,
+job counts and aggregate token storage are bounded. The caller must bind these
+hashes to the captured request witnesses and artifact inventory. The checker
+compares the first observed DRY suffix and position, then checks transitions.
+Without this manifest it explicitly bootstraps the first ring and reports that
+initial history was not checked; this cannot diagnose cache initialization.
+
+Exit0 means the captured conditional decisions and covered emission order
+agree; exit2 means coverage is incomplete, such as a capped trace or a deferred
+token without its source verification. Exit1 reports invalid input or mismatch.
+Ordinary penalty history and grammar masks are used as captured, not independently
+re-derived. Stop-token semantics, actual neural/KV values and final writer I/O
+receipts remain separate gates. `qualified_inference` is always false. Require
+matched source, controller and math-runtime evidence before attributing a replay
+mismatch to live generation. No raw text, token arrays or RNG words appear in
+the CLI projection.
+Initial RNG resolution and binding the captured controls to the original HTTP
+policy also remain caller checks; per-job continuity is not proof of either.
+
+`LIE_SANITIZERS=ON` sanitizes the complete native replay/numerical/writer fixture
+with ASan/UBSan and default LeakSanitizer. The Python transport uses an explicitly
+unsanitized HOST DSO, since loading an ASan DSO into ordinary Python is unsupported.
+The fixtures include multiple proposals, rejection/deferred correction, separate
+DRY history, source-confirmed seed transitions, private initial-input binding
+and correctly reframed corruptions. These are HOST controls, not original-weight
+inference or model-quality evidence.
+
 ## Provenance
 
 The C numerical algorithm is an attributed port of official Gufo

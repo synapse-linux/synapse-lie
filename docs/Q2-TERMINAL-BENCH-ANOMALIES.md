@@ -11,6 +11,21 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1047 prepares the missing conditional-decision/controller verifier for actual
+HTTP/MTP traces. It reuses the unchanged C17 numerical helpers and checks the
+source-confirmed MTP seed draw, root/draft RNG chains, observed proposal binding,
+deferred residuals, DRY history and covered emitted order. Initial DRY history
+can be bound to private physical prompt arrays; other initial RNG/request-policy,
+neural/KV and final I/O gates remain separate. Five positive wire profiles and
+refusal/incomplete controls pass normally; the full native fixture also passes
+ASan/UBSan/default LeakSanitizer. No actual model trace is replayed yet.
+
+The selected cached-vector controller is explicit, not assumed for other
+providers. Capped, unobserved deterministic/forced and source-less deferred cases
+remain incomplete. At 23:48 UTC the unchanged R1035 suite still has 11 PASS/one
+FAIL/no exceptions and runner13 live. No issue closes or generation policy changes.
+[R1047 implementation and remaining causal gates](development/validation/mini-sampling-law-replay-r1047-2026-11-14.json).
+
 R1046 finds a concrete TB-A01 configuration gap in the completed SPARQL packet.
 The task passes in 6704.876845 s, but a 245,788-token reasoning-only LENGTH
 response consumes 5116.746179 s of recorded decode. Its physical suffix has

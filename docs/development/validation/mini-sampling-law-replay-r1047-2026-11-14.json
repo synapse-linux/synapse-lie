@@ -1,0 +1,294 @@
+{
+  "schema": "synapse-lie.private-sampling-conditional-replay-HOST.v1",
+  "date": "2026-11-14",
+  "parent_commit": "0969e7c9f",
+  "implementation": {
+    "C17_numeric_helpers": [
+      "lie_sampling_build",
+      "lie_sampling_greedy",
+      "lie_sampling_draw",
+      "lie_sampling_distribution_ranked",
+      "lie_sampling_proposal_quantize",
+      "lie_sampling_proposal_verify"
+    ],
+    "existing_numerical_implementations_modified": false,
+    "production_or_provider_build_changed": false,
+    "C_binding": "Standalone synchronous HOST helper; borrowed inputs and owned temporary workspaces.",
+    "fields_checked": [
+      "target draw token/RNG",
+      "compact proposal masses/token/RNG",
+      "target verification acceptance/residual token/RNG",
+      "root RNG continuity",
+      "source-confirmed target-to-draft RNG seed transition",
+      "proposal RNG continuity",
+      "observed proposal-to-verification association",
+      "deferred residual association",
+      "DRY root/clone history transitions",
+      "immutable per-job control identity",
+      "covered emitted-token order and positions",
+      "optional physical initial-prompt/DRY binding"
+    ],
+    "source_controller": "Selected C17 Qwen cached-vector profile from R1044;not an assumed universal provider controller.",
+    "source_engine_sha256": "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a",
+    "source_seed_action": "Session::PrepareDecode/LIE_QWEN_PREPARE_INIT_PENDING advances target RNG and seeds draft RNG with its mixed word.",
+    "effective_DRY_history_independent_of_ordinary_penalty_history": true,
+    "compact_and_full_path_asymmetry_preserved": true,
+    "C_binding_checks_native_layout_before_borrowing": true,
+    "raw_F32_arrays_copied_bitwise_without_decimal_conversion": true,
+    "scope_ABI": 2,
+    "legacy_observer_ABI": 1,
+    "wire_version": 1,
+    "existing_ABIs_modified": false,
+    "CLI_returns": {
+      "complete_conditional_and_emission_replay": 0,
+      "invalid_or_mismatch": 1,
+      "incomplete_coverage": 2
+    },
+    "CLI_always_reports_qualified_inference_false": true,
+    "raw_text_IDs_or_RNG_words_printed": false
+  },
+  "private_prompt_binding": {
+    "optional": true,
+    "schema": "synapse-lie.trace-initial-prompts.v1",
+    "SHA256_of_original_physical_input_files_checked": true,
+    "flat_relative_paths_only": true,
+    "owned_private_regular_files_only": true,
+    "bounded_file_job_and_aggregate_ID_counts": true,
+    "first_position_and_DRY_suffix_checked": true,
+    "absent_manifest_explicitly_bootstraps_and_does_not_verify_initial_history": true,
+    "witness_manifest_truth_requires_independent_inventory_binding": true
+  },
+  "HOST_qualification": {
+    "focused_CTests_per_mode": 2,
+    "modes": [
+      "normal",
+      "ASan+UBSan+default-LSan native fixture"
+    ],
+    "focused_CTest_combinations": 4,
+    "Python_FFI_DSO_is_explicitly_unsanitized_in_both_builds": true,
+    "complete_native_replay_numerical_and_writer_fixture_sanitized": true,
+    "sanitizer_suppressions_or_preloads_added": false,
+    "full_positive_wire_profiles_per_transport_run": 5,
+    "profiles": [
+      "all accepted",
+      "multiple proposals",
+      "rejected correction consumed later",
+      "DRY root/clone timeline with disabled ordinary history",
+      "cached point-mass lookup copy"
+    ],
+    "additional_hash_bound_initial_prompt_positive": true,
+    "incomplete_profiles": [
+      "deferred token without source verification",
+      "capped trace"
+    ],
+    "negative_controller_fixture": "Missing sampled nonpointmass proposal is refused even with a well-framed complete footer.",
+    "validly_reframed_mutation_categories": [
+      "draw_token_mismatch",
+      "rng_mismatch",
+      "proposal_mismatch",
+      "acceptance_mismatch",
+      "emitted_tokens_mismatch",
+      "deferred_token_mismatch",
+      "root_rng_discontinuity",
+      "draft_rng_discontinuity",
+      "draft_seed_mismatch",
+      "dry_history_mismatch",
+      "sampler_configuration_changed"
+    ],
+    "prompt_refusal_categories_tested": [
+      "wrong SHA256",
+      "path escape",
+      "NUL filename",
+      "duplicate job ID",
+      "missing job ID",
+      "different expected DRY suffix",
+      "different initial token count",
+      "boolean ID",
+      "out-of-vocabulary ID",
+      "empty array",
+      "non-private manifest"
+    ],
+    "vocabulary_refusals": [
+      "zero",
+      "boolean"
+    ],
+    "distinct_mutation_prompt_vocabulary_cases_per_run": 24,
+    "CLI_success_initial_binding_incomplete_and_mismatch_exits_checked": true,
+    "native_controls": [
+      "greedy and stochastic",
+      "compact ID mapping",
+      "acceptance",
+      "singleton residual",
+      "deferred range/mask/RNG",
+      "independent and wrapped DRY spans",
+      "breaker exemption",
+      "bias/grammar mask",
+      "refusal preserves result",
+      "input history immutability",
+      "layout bounds"
+    ],
+    "checks": {
+      "configure-v4-normal": {
+        "actual_exit_code": 0,
+        "seconds": 1.0747895370004699,
+        "peak_C": 83.625,
+        "receipt_sha256": "32cafe75d5ac03978211966ba2993ad350bc9125d012372a4aba1b7ebbed77d3"
+      },
+      "build-v4-normal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1386717869900167,
+        "peak_C": 84.125,
+        "receipt_sha256": "594c6f6849ac4adbd8116a07109e64a5b1084bf3d0d9a479ae563db49b984a5e"
+      },
+      "configure-v4-sanitized": {
+        "actual_exit_code": 0,
+        "seconds": 1.1740290130255744,
+        "peak_C": 83.875,
+        "receipt_sha256": "c11e3e761fe866a6a58200edbf701854b7e74ed3f8fc3ddb3074f1ed817a1aca"
+      },
+      "build-v4-sanitized": {
+        "actual_exit_code": 0,
+        "seconds": 1.1038817159133032,
+        "peak_C": 83.625,
+        "receipt_sha256": "ea3153ebd057a2fa4abcb9d354b17c3cfa60e7aa9026922d411fd711389aaac2"
+      },
+      "tests-v6-normal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1780205860268325,
+        "peak_C": 88.125,
+        "receipt_sha256": "b4f0bfc194c976ab2d5fe7aeac8896eebe3aa2b8215f1a7ab51417160f86234b"
+      },
+      "tests-v6-sanitized": {
+        "actual_exit_code": 0,
+        "seconds": 1.1066892829257995,
+        "peak_C": 88.125,
+        "receipt_sha256": "7ea016be94d9fc872c2187e43a5193e23dbb01b29e7c881e3d1b879adb3c7599"
+      }
+    },
+    "CTest_logs": {
+      "normal": {
+        "path": "build/mini-sampling-law-r1047-normal/Testing/Temporary/LastTest.log",
+        "sha256": "a362031a449f69c5ec150ec52280de2f7ee9253b2cfab8522e89b6d1852ab195",
+        "focused_CTests": 2
+      },
+      "sanitized": {
+        "path": "build/mini-sampling-law-r1047-sanitized/Testing/Temporary/LastTest.log",
+        "sha256": "705d8516737b5a1e9e6c8d3bcb86329dab43026081e3f560f8fb3194bc8a8cfd",
+        "focused_CTests": 2
+      }
+    },
+    "binaries": {
+      "normal/trace-replay-contract": {
+        "sha256": "fe45b1670802019cb022561a20e41ad0494f8fb00df384008ed8231e7da6ba77",
+        "bytes": 152128,
+        "ASan_UBSan_linked": false,
+        "GPU_DSO_dependency": false
+      },
+      "normal/libsampling-trace-replay.so": {
+        "sha256": "6e579f3358279518231c7656c686c0ac71d81843d31f58cfdf8c6027a6fc2a77",
+        "bytes": 112040,
+        "ASan_UBSan_linked": false,
+        "GPU_DSO_dependency": false
+      },
+      "sanitized/trace-replay-contract": {
+        "sha256": "1509214b4d9dce11801ab6c053c90a352d3a1376962ddf0be310db5c2efad59d",
+        "bytes": 1020928,
+        "ASan_UBSan_linked": true,
+        "GPU_DSO_dependency": false
+      },
+      "sanitized/libsampling-trace-replay.so": {
+        "sha256": "82b97b9208af04a93b3952fe4d34458b9edf1e82f3e63a09014c2ffb7ccba543",
+        "bytes": 112040,
+        "ASan_UBSan_linked": false,
+        "GPU_DSO_dependency": false
+      }
+    }
+  },
+  "initial_scope_refinement": {
+    "original_model_or_target_used": false,
+    "first_conditional_fixture_successes_retained": true,
+    "initial_fixture_scope_was_not_actual_controller_qualification": true,
+    "source_audit_added_missing_MTP_seed_step_before_any_target_use": true,
+    "final_fixtures_include_real_selected_controller_seed_and_history_transitions": true
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-13T23:48:12.563563+00:00",
+    "completed": 12,
+    "passes": 11,
+    "failures": 1,
+    "exceptions": 0,
+    "active_command_names": [
+      "runner-13"
+    ],
+    "keeper_and_server_currently_live": true,
+    "original_suite_or_server_changed": false,
+    "full_suite_complete": false
+  },
+  "source_sha256": {
+    "tools/qualification/sampling_trace_replay.h": "4badf705dce479e3d81791728ec2bcfab9da5baa2697d635200eb23249677f2f",
+    "tools/qualification/sampling_trace_replay.c": "c0d3383ab8f8bcf35b507c0fc5dd3b89de3c0766e21bb61a7ac9a988179813a1",
+    "tools/qualification/sampling_trace_replay.py": "563e36d006a622a12bf2b1a9d6d3246ad23b76a3a6783c6372eeabc54799f913",
+    "tools/qualification/sampling_trace_reader.py": "9896816c2b2b734e5630e9a720641f138548a6462acaad0727fdb090adbd864d",
+    "tests/test_sampling_trace_replay.c": "ff2ac97f45e1767e80a9f28e869d60cbdf552dbc4b115675ae207df340d2a861",
+    "tests/test_sampling_trace_replay.py": "43c61f967fbd55b074ff4c19ff7676e986a94dcee6b706dca53cf0075a29ba02",
+    "tests/sampling_trace_replay/CMakeLists.txt": "1d7bfe5282382fd671bbe9cae1054a090e69c55297a7f2c4c3eb12835205ad2b",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "src/dry.c": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+    "src/sampling_trace.c": "b0ae9dc9a1c3db48ffe3bbc32db44b12a5362ebb481d2a45151f8302cf29e0e1",
+    "src/models/qwen_session_control.c": "41101b843c8fbbc854ce98a89769c85b161db12055927052e936146d55415e1a",
+    "include/lie/sampling_observer.h": "81c7d4e1ec36b9961e46d0765a7327a3d8276e593c50fc40f26409860292ad89",
+    "include/lie/sampling_distribution.h": "0112caee8b7852db73a5019d39124a5a3f8533bfbac33624f88dba4b580eeeca",
+    "include/lie/sampling.h": "76784dcea7de94a805ae2a88025a963d4df9144b6de14cffbbb7b405ba3aaa03",
+    "include/lie/dry.h": "a1ad45d33eff54ada4641b864935e56cc6386501637918d67c1ac46584385ad7",
+    "adapters/gufo_sampling_observer.hpp": "4a06f8c6e7dbbbe19d95924e19575ef36e3c2e381f3f28e9490bdd473eac0be2",
+    "adapters/gufo_selected_request_sampler.hpp": "fa8d44e0177ddba8ef9cd9a46dffea32cc70de442f47839d578e7b3f7ec0c146",
+    "adapters/gufo_distribution.hpp": "e4f43e531e289346dda664749c055383c91afa7fc4ad8efd36b1597364d249d5"
+  },
+  "receipt_sha256": {
+    "evidence/mini-sampling-law-replay-20261114-r1047/build-checks.json": "1578e32f250754678ea5de266b229d5f2bedf91276eaad7c20bf0ae23c91978f",
+    "evidence/mini-sampling-law-replay-20261114-r1047/test-checks.json": "d6f14ce5153738ee5a39a74c5df449f65cc53d49c5fd55223779b6e2670c66d1",
+    "evidence/mini-sampling-law-replay-20261114-r1047/build-v2-checks.json": "5f9905cabd70dcb4797a60a4b4b1672c582b75662a2df4354249812ffdcf9ba9",
+    "evidence/mini-sampling-law-replay-20261114-r1047/test-v2-checks.json": "13f35c58da3f0e102b1e7d3927babcdb0507d454f7a6b086ecc2a16a999d6dcb",
+    "evidence/mini-sampling-law-replay-20261114-r1047/build-v3-checks.json": "af7abcfd58596e613cddc52b17e256d98f92ed51424f3bff4f332f06da0811c1",
+    "evidence/mini-sampling-law-replay-20261114-r1047/test-v3-checks.json": "a87cc1ef8010151ae53ec2fd37997849ace531bb4f773dd95e56749a394e54b7",
+    "evidence/mini-sampling-law-replay-20261114-r1047/test-v4-checks.json": "da8598e3e41c173a88dc5d4bdec65b77b701a0f60b26dd33cb90b4b83b170161",
+    "evidence/mini-sampling-law-replay-20261114-r1047/test-v5-checks.json": "0f278f5610d5fd2ab86e5bfb81b280e786c6c7215766cb4399f1b2486192b793",
+    "evidence/mini-sampling-law-replay-20261114-r1047/build-v4-checks.json": "9d0022e07893b8aabc7d9da0f465d54da36c9a0368c51cac73005230c1b4dba2",
+    "evidence/mini-sampling-law-replay-20261114-r1047/test-v6-checks.json": "3f7b2dc94cd58001ca47adc57ae3a252bba06a5ec5b7260a9bbbf41a37a25af9",
+    "evidence/mini-sampling-law-replay-20261114-r1047/first-law-only-checks/scope-limits.json": "8d0b87fd5e70d59d9eedf647fe473a6cd282f74435149e8d1282650aed76b6a0",
+    "evidence/mini-sampling-law-replay-20261114-r1047/first-law-only-checks/binary-inventory.json": "d6217550907bc8357423d22606f8fb61a90a20fd9d6528c4feb0760d788a3da8",
+    "evidence/mini-sampling-law-replay-20261114-r1047/initial-suite-observation.json": "6d4bc5325210b29bf0e124daf17933d979d62943b19c58fce484d3a100e238d0",
+    "evidence/mini-sampling-law-replay-20261114-r1047/suite-observation.json": "5988dc78f928c38c2749ea908f5cbb966ef77ada6beeb2b3c997451e31eafd00",
+    "evidence/mini-sampling-law-replay-20261114-r1047/latest-suite-observation.json": "5acf9cd2678692847655cf2aa8b4ac8e9061306119ec85ca893647653cbb234b",
+    "evidence/mini-sampling-law-replay-20261114-r1047/final-suite-observation.json": "d8fb17906d20e5d03ec1782893270ef35ef7bc801fddf666f1bc879f77a970c2"
+  },
+  "method_sha256": {
+    "evidence/mini-sampling-law-replay-20261114-r1047/build-checks-v4.py": "d18d49955bb7a2a9fecb7c9a24b9b02a367bce28854efd70e8b9e1ffe5a6eb64",
+    "evidence/mini-sampling-law-replay-20261114-r1047/test-checks-v6.py": "8133d8ab0ccc8fb2ee49220e7fecd72aebb34d590acffd018992cd33f0f1cb05",
+    "evidence/mini-sampling-law-replay-20261114-r1047/record.py": "1f50e80a052fa501f586e7f46695c20534d2ff22629a8915abe7ea7302798a2b"
+  },
+  "new_GPU_work": false,
+  "new_neural_forward": false,
+  "actual_original_model_trace_replayed": false,
+  "original_Mini_Harbor_task_parser_verifier_modified": false,
+  "production_sampling_policy_changed": false,
+  "newline_breaker_candidate_promoted": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "All new executions use synthetic HOST rows. A passing checker is not actual model generation or a correction of TB-A01/A02.",
+    "The controller model is the source-bound C17 Qwen cached-vector path. Another provider, point-mass implementation or changed seeding contract needs independent matching.",
+    "Without the initial physical prompt manifest, only subsequent DRY transitions are checked. No KV or neural-state correctness follows even with that manifest.",
+    "Initial RNG resolution, original HTTP-policy binding, ordinary penalty history and grammar masks are not independently reconstructed.",
+    "Final successful writer I/O, complete artifact inventory, terminal-token semantics, target loader and matched math-runtime evidence remain external qualification gates.",
+    "Forced, capped, unobserved deterministic/greedy and source-less deferred cases remain incomplete; they are never converted into a passed inference claim.",
+    "The original Mini suite continues unchanged under its live keeper. No overlapping GPU scope, retry, task repair, EOS mask or policy promotion occurs."
+  ],
+  "next": "After verified original-suite strong closure/release, qualify the matched target loader and capture actual normal-HTTP/MTP decisions with physical witnesses. Apply this checker with initial prompts and matched source/runtime evidence, then test the isolated newline-breaker candidate for generation and task quality.",
+  "future_grant": false
+}

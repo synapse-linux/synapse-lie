@@ -269,6 +269,9 @@ The [R1046 SPARQL audit](docs/development/validation/mini-sparql-repetition-r104
 finds a 39-token reasoning cycle consuming 85 minutes of decode despite PASS.
 A saved-history ablation isolates newline as a DRY blind spot; the alternative
 breaker set still requires actual generation and original task qualification.
+The [R1047 conditional verifier](docs/development/validation/mini-sampling-law-replay-r1047-2026-11-14.json)
+checks captured C17 Qwen draws, MTP RNG/proposal/deferred transitions and DRY
+history. HOST fixtures pass; actual HTTP/MTP trace and task qualification remain open.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.
