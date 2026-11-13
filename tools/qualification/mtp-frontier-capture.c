@@ -8,6 +8,14 @@
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/state.h"
+#ifdef LIE_QUAL_LAYER0_TRACE
+#include "layer0_trace.h"
+#include <json-c/json.h>
+static lie_qual_layer0_trace *layer0_trace;
+#if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
+#error "Use one independently qualified diagnostic observation per client"
+#endif
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
 #include "lie/activation_observer.h"
 #include "activation_frontier_trace.h"
@@ -83,6 +91,13 @@ static bool blob(int dir, const char *name, const void *data, size_t bytes, json
     json_object *entry = json_object_new_object(); number(entry, "bytes", bytes); text(entry, "sha256", hash);
     json_object_object_add(inventory, name, entry); return true;
 }
+#ifdef LIE_QUAL_LAYER0_TRACE
+struct layer0_output {int dir;json_object *inventory;};
+static bool layer0_write(void *data,enum lie_qual_layer0_role role,const float *values,size_t count) {
+    struct layer0_output *out=data;const char *name=lie_qual_layer0_filename(role);
+    return name && blob(out->dir,name,values,count*sizeof(float),out->inventory);
+}
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
 struct activation_output { int dir; json_object *inventory; };
 static bool activation_write(void *data,uint32_t layer,enum lie_qual_activation_component role,
@@ -333,6 +348,17 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
     const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
     for(size_t at=0;at<prompt_count;) {
         at=prompt_count-at>chunk?at+chunk:prompt_count;
+#ifdef LIE_QUAL_LAYER0_TRACE
+        if(layer0_trace&&!layer0_trace->sealed&&at==chunk) {
+            if(chunk!=2048||!lie_qual_layer0_begin(layer0_trace))return false;
+            lie_qual_layer0_wrap_bind(layer0_trace);
+            bool good=!interrupted&&lie_sequence_prefill(sequence,prompt,at,error)==LIE_OK;
+            lie_qual_layer0_wrap_bind(NULL);
+            if(!lie_qual_layer0_wrap_retire(layer0_trace)||!good||
+                !lie_qual_layer0_finish(layer0_trace))return false;
+            continue;
+        }
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
         if(activation_trace && !activation_trace->sealed && at==chunk) {
             lie_activation_observer observer={.abi_version=LIE_ACTIVATION_OBSERVER_ABI,
@@ -446,6 +472,13 @@ int main(int argc, char **argv) {
     json_object *repeat_events[3]={0};
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
     bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
+#ifdef LIE_QUAL_LAYER0_TRACE
+    lie_qual_layer0_trace layer0_sink={0};
+    struct layer0_output layer0_output={dir,inventory};
+    if(chunk!=2048||prompt_count<2048||
+        !lie_qual_layer0_init(&layer0_sink,layer0_write,&layer0_output))goto done;
+    layer0_trace=&layer0_sink;
+#endif
 #ifdef LIE_QUAL_PREFIX_SUPPORT
     lie_qual_prefix_support support_sink={0};
     prefix_support_rows=json_object_new_array();
@@ -623,6 +656,10 @@ int main(int argc, char **argv) {
     }
     ok=completed==ARMS&&repeat_equal;
 done:
+#ifdef LIE_QUAL_LAYER0_TRACE
+    layer0_trace=NULL;lie_qual_layer0_wrap_bind(NULL);
+    if(!lie_qual_layer0_wrap_retire(&layer0_sink))ok=false;
+#endif
 #ifdef LIE_QUAL_PREFIX_SUPPORT
     prefix_support=NULL;
     boolean(report,"prefix_support_complete",support_sink.sealed&&!support_sink.failed&&
@@ -644,6 +681,16 @@ done:
     if(sequence && lie_sequence_close(&sequence,&error)!=LIE_OK) ok=false;
     lie_state_destroy(&state);
     if(model && lie_model_close(&model,&error)!=LIE_OK) ok=false;
+#ifdef LIE_QUAL_LAYER0_TRACE
+    json_object *layer0=json_object_new_object(),*sources=json_object_new_array();
+    number(layer0,"rows",layer0_sink.rows);number(layer0,"physical_position",2047);
+    boolean(layer0,"complete",layer0_sink.sealed&&!layer0_sink.failed&&layer0_sink.rows==4);
+    boolean(layer0,"pending_copy",layer0_sink.pending);
+    for(unsigned i=0;i<LIE_QUAL_L0_COUNT;++i)json_object_array_add(sources,json_object_new_int(layer0_sink.source[i]));
+    json_object_object_add(layer0,"source",sources);json_object_object_add(report,"layer0_trace",layer0);
+    if(!layer0_sink.sealed||layer0_sink.failed)ok=false;
+    if(!lie_qual_layer0_destroy(&layer0_sink))ok=false;
+#endif
     boolean(report,"capture_valid",ok); number(report,"completed_arms",completed); boolean(report,"same_geometry_repeats_equal",repeat_equal);
     boolean(report,"interrupted",interrupted!=0); text(report,"provider_error",error.message);
     const char *json=json_object_to_json_string_ext(report,JSON_C_TO_STRING_PRETTY);

@@ -33,6 +33,13 @@ replay the original HTTP/cache/MTP/entropy state or establish a quality fix.
 R1024 is externally retired,with77verified hashes;the stable checklist and
 original17/19result remain unchanged.
 
+The [first-HC operand comparison](docs/development/validation/mini-layer0-operands-r1025-r1026-2026-11-13.json)
+localizes the first measured difference further: embedding and grouped
+normalization match bit for bit,while the following activated low-rank endpoint
+differs0.281495%in relativeL2. Both final vectors remain unchanged by observation.
+The next accuracy check must separate HC-down matrix/input precision from
+scale/SiLU;this is not yet a proven quality cause or numerical correction.
+
 **Historical investigation checkpoints follow.** Their admission/pending states
 describe the dated checkpoint, not a currently running suite.
 [Native RoPE qualification R959 was admitted](docs/development/validation/mini-native-rope-r958-r959-2026-11-12.json).

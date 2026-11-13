@@ -1,3 +1,46 @@
+## 2026-11-13 — R1026 retired; first-HC discrepancy localized
+
+R1026 plan1f1182a30b770bdb36d64e7b9ff2f1e83df76443437faf777bea9dddfe4a836b:
+LIE/reference model commands0(92.468/66.029s),review/runner0,92collected hashes/
+external0. Strong3abebabf74fd5bd5bb3e23be49d653bc0cecd064ca233a7547cacc16d0d38bbb /
+release417e55dcf01040914dad88a6c60c1f5ab94cb039e487ac61bab6a7e1872d497a.
+Both final vectors remain bit invariant to their unobserved baselines. At the
+same physical2047row,embedding and grouped normalization match exactly;activated
+HC low-rank output differs by0.002814949relativeL2,mixed output0.001549720.
+The first differing measured interval includes HC-down GEMM,input representation,
+scale and SiLU;the exact producing operation and quality cause remain unproven.
+
+Two owned identity/group scans and KFD are empty;boot/model metadata/registry
+receipts match;CPUpeak72.875C. Owner-waived leases=[]/ports=[]remain,no lock or
+peer-ACK claim. No original task retry,production/numerical GPU change,quality/
+performance promotion,reservation or future grant. No active model/device scope.
+A later fixed-operand precision comparison needs fresh scope/admission;frozen
+headers below record historical checkpoints only.
+
+## 2026-11-13 — first-HC operand diagnostic R1026 frozen
+
+Plan `1f1182a30b770bdb36d64e7b9ff2f1e83df76443437faf777bea9dddfe4a836b` runs two sequential diagnostics on the same whole4633+963case,
+context262144/chunk2048/native RoPE/F16 KV. At physical2047,record first-HC
+embedding,residual normalization,activated low-rank and mixed output. LIE
+linker wrappers call the retained numerical entries exactly once and copy
+completed device rows;GGML selects source-matched endpoints and the actual
+SiLU(scale(matmul,1/4)) node. Both final logits must remain bit invariant to
+their unobserved baselines before interpretation. No numerical GPU unit changes.
+
+Two focused normal/ASan/UBSan/default-LSan CTests pass,including source slices,
+all selected wrapper routes,copy/drain/writer failures,reentry and retained
+scratch until completion.34input fixtures,two actual saved-input checks,two
+pre-model CPU refusals pass.135retained link inputs rehash;default LIE C tokens
+remain unchanged. HIP C-ABI signatures and sizes are independently checked
+with masked CPU syntax only.20scope refusals/18unchanged owned-lifecycle helpers
+pass. Fresh329runtime/header pins,release/boot/KFD/model/resources pass after
+a retained initial SSH timeout.
+
+Owner-waived leases=[]/ports=[]remain. CPU100C/LIE600s/reference900s/workload1500s/
+review300s/whole2100s;automatic owned closure/release/external check. No original
+Mini retry,CPU neural forward,model change,remote build/install,tuning,quality/
+performance promotion,reservation or future grant. Frozen is not admitted.
+
 ## 2026-11-13 — R1023/R1024 externally retired; no active device window
 
 R1023 plan00f563f2 fails before forward on its diagnostic single-stop assumption:

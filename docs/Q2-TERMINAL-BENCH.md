@@ -16,6 +16,12 @@ final logits are bit invariant to observation. This is a numerical/sampling
 diagnostic,not a task retry or proof of the original HTTP/cache/MTP/entropy
 trajectory. The score and five open anomaly IDs are unchanged.
 
+[R1026 first-HC observations](development/validation/mini-layer0-operands-r1025-r1026-2026-11-13.json)
+now show identical embedding/normalization and a differing activated low-rank
+output at the same physical row. Both final vectors stay bit invariant to
+observation. The precise producing operation,accuracy and task impact remain
+unqualified;this adds no original task attempt or new score.
+
 Task wall times below include environment, agent and verifier work. Gufo's
 [published results](https://kyuz0.github.io/terminal-bench-mini/) use Q4, MTP7 and
 context133760; its sampling/thinking controls are not recorded in the public

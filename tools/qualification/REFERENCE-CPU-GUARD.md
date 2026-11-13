@@ -246,3 +246,65 @@ unused diagnostic CLI sections; its only model API definitions are synthetic
 metadata callbacks. These tests qualify that boundary and probability/history
 handling, not original-weight inference or throughput. Actual GPU capture and
 unchanged-final-logit checks require their separate frozen scope.
+
+## First-HC operand boundary
+
+`LIE_QUAL_LAYER0_TRACE=1` is a separate diagnostic opt-in for the same two clients.
+It observes four first-HC rows at physical2047: embedding repeated over four HC
+streams, grouped normalized residual, activated low-rank output and mixed stream.
+The complete4633+963case still finishes. Other trace modes are compile-time
+incompatible; default LIE diagnostic C tokens remain unchanged.
+
+`layer0_wrap.c` is linked only into the private LIE client using `--wrap` for the
+existing embedding, RMS, SiLU-scale, HC-down and HC-mix entries. It calls the
+original numerical entry exactly once with unchanged arguments. When the first
+prompt observation is active, it reads the completed last row on that entry's
+own stream and records the reached source. Other calls and later layers retain
+normal execution without another copy. A copy failure still attempts a drain;
+a failed drain retains scratch and the stream loan for explicit retirement.
+Destroy refuses to free pending scratch or a live writer. Unbind occurs even
+when the prefill fails, before sequence/model retirement.
+
+The private C17 bridge is limited to the qualified Linux LP64 HIP ABI. The actual
+SDK declares `hipMemcpyDtoHAsync(void *,hipDeviceptr_t,size_t,hipStream_t)` and
+`hipStreamSynchronize(hipStream_t)`; device pointers are `void *`, streams are
+opaque pointers and status is four bytes. Only success0 is interpreted. These
+declarations and sizes are independently checked using masked CPU syntax; the
+actual readback and unchanged numerical results are qualified on GPU separately.
+This is not a universal SDK binding or a new product transfer API.
+
+`layer0_reference.c` selects canonical `hc_init`, `hc_norm-0`, `hc_mixed-0`, and
+the actual completed `SiLU(scale(matmul,1/4))` node of shape320x2048 between norm
+and mix. It does not read the low-rank buffer after its last consumer, when a
+backend allocator might already reuse it. Strict F32 shape/stride/producer and
+GPU-buffer checks remain. Later FFN/layer nodes do not become extra first-HC
+rows. The CPU neural-graph refusal guard stays unconditional.
+
+The shared C17 sink requires the four stages in order and finite exact-width
+rows. Writers borrow each row only for their synchronous call. Duplicate,
+incomplete, reordered, reentered or failed writes stay failed. The synthetic
+fixture uses only sentinel-producing callbacks and host copies. It tests all
+wrapped routes, writer/read/drain failures, pending lifetime retention and GGML
+source slices; it performs no model forward:
+
+```sh
+ref_source=evidence/mini-independent-reference-admission-20261113-r1009/full-source
+ref_library=evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin
+out=evidence/layer0-observer-recheck
+mkdir -m 700 "$out"
+cc -std=c17 -O2 -Wall -Wextra -Werror \
+  -I include -I tools/qualification -I "$ref_source/ggml/include" \
+  tools/qualification/layer0_trace.c tools/qualification/layer0_reference.c \
+  tools/qualification/test-layer0-trace.c \
+  "$ref_library/libggml-base.so" -lstdc++ -lm \
+  -Wl,-rpath,"$PWD/$ref_library" -o "$out/test"
+```
+
+Run under the thermal wrapper above; repeat with ASan/UBSan and default LSan.
+The test includes the wrapper source with synthetic HIP/numerical definitions;
+it must not also link the actual numerical wrappers or model library. R1026's
+positive device capture retains all numerical archives and each final-logit
+vector bit for bit. Embedding/normalization match exactly between engines,
+while the activated low-rank and mixed endpoints differ. This narrows the
+interval, not the accuracy verdict or the cause of original task failures.
+[Executed method and numerical limits](../../docs/development/validation/mini-layer0-operands-r1025-r1026-2026-11-13.json).

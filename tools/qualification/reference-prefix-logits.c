@@ -5,6 +5,13 @@
 #define _POSIX_C_SOURCE 200809L
 #include "reference_cpu_guard.h"
 #include "llama.h"
+#ifdef LIE_QUAL_LAYER0_TRACE
+#include "layer0_reference.h"
+static lie_qual_layer0_reference *layer0_reader;
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+#error "Use one independently qualified observation per reference client"
+#endif
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
 #include "reference_activation_trace.h"
 static lie_qual_reference_trace *activation_trace;
@@ -132,7 +139,13 @@ static bool decode(struct llama_context *ctx, struct llama_batch *batch,
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     if (activation_trace) activation_trace->active = position == 0 && count == CHUNK;
 #endif
+#ifdef LIE_QUAL_LAYER0_TRACE
+    if(layer0_reader)layer0_reader->active=position==0&&count==CHUNK;
+#endif
     bool ok = llama_decode(ctx, *batch) == 0 && no_cpu_graphs() && !interrupted;
+#ifdef LIE_QUAL_LAYER0_TRACE
+    if(layer0_reader){layer0_reader->active=false;if(layer0_reader->failed)ok=false;}
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     if (activation_trace) {
         activation_trace->active = false;
@@ -165,6 +178,17 @@ static bool write_values(int dir, const char *name, const float *row, size_t cou
 static bool write_row(int dir, const float *row, char hash[65]) {
     return write_values(dir,"target-logits.f32",row,VOCAB,hash);
 }
+#ifdef LIE_QUAL_LAYER0_TRACE
+struct layer0_output {int dir;json_object *artifacts;};
+static bool write_layer0(void *data,enum lie_qual_layer0_role role,const float *values,size_t count) {
+    struct layer0_output *out=data;const char *name=lie_qual_layer0_filename(role);char hash[65];
+    if(!name||!write_values(out->dir,name,values,count,hash))return false;
+    json_object *row=json_object_new_object();if(!row)return false;
+    json_object_object_add(row,"bytes",json_object_new_uint64(count*sizeof(float)));
+    json_object_object_add(row,"sha256",json_object_new_string(hash));
+    json_object_object_add(out->artifacts,name,row);return true;
+}
+#endif
 
 #ifdef LIE_QUAL_ACTIVATION_TRACE
 struct trace_output { int dir; json_object *artifacts; };
@@ -208,6 +232,11 @@ int main(int argc, char **argv) {
     bool backend_started = false, batch_created = false;
     char row_hash[65] = "";
     struct stat before = {0}, after = {0};
+#ifdef LIE_QUAL_LAYER0_TRACE
+    lie_qual_layer0_trace layer0_sink={0};
+    lie_qual_layer0_reference layer0={.sink=&layer0_sink};
+    struct layer0_output layer0_output={.dir=-1,.artifacts=NULL};
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     lie_qual_activation_trace trace_sink={0};
     lie_qual_reference_trace trace_reader={0};
@@ -266,6 +295,15 @@ int main(int argc, char **argv) {
     activation_trace=&trace_reader;
 #endif
     struct llama_context_params cp = llama_context_default_params();
+#ifdef LIE_QUAL_LAYER0_TRACE
+    layer0_output.dir=dir;layer0_output.artifacts=json_object_new_object();
+    if(n_prompt<CHUNK||llama_model_n_embd(model)!=2560||!layer0_output.artifacts||
+        !lie_qual_layer0_init(&layer0_sink,write_layer0,&layer0_output)||
+        !lie_qual_layer0_begin(&layer0_sink)) {
+        status="LAYER0_TRACE_UNAVAILABLE";goto done;
+    }
+    layer0_reader=&layer0;cp.cb_eval=lie_qual_layer0_reference_callback;cp.cb_eval_user_data=&layer0;
+#endif
     cp.n_ctx = CONTEXT; cp.n_batch = CHUNK; cp.n_ubatch = CHUNK; cp.n_seq_max = 1;
     cp.n_threads = 1; cp.n_threads_batch = 1;
     cp.n_outputs_max = 1; cp.n_outputs_max_per_seq = 1;
@@ -285,6 +323,11 @@ int main(int argc, char **argv) {
     for (size_t at = 0; at < n_prompt;) {
         size_t n = n_prompt - at < CHUNK ? n_prompt - at : CHUNK;
         if (!decode(ctx, &batch, prompt + at, n, at)) { status = "GPU_FORWARD_FAILED"; goto done; }
+#ifdef LIE_QUAL_LAYER0_TRACE
+        if(at==0&&!lie_qual_layer0_finish(&layer0_sink)) {
+            status="LAYER0_TRACE_INCOMPLETE";goto done;
+        }
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
         if (at == 0 && !lie_qual_activation_finish(&trace_sink)) {
             status="ACTIVATION_CAPTURE_INCOMPLETE";goto done;
@@ -331,6 +374,17 @@ done:
     json_object_object_add(report, "CPU_graphs_refused", json_object_new_uint64(counts.direct_graphs_refused + counts.planned_graphs_refused));
     json_object_object_add(report, "logits_sha256", json_object_new_string(row_hash));
     json_object_object_add(report, "sampler_or_MTP_predictor_used", json_object_new_boolean(false));
+#ifdef LIE_QUAL_LAYER0_TRACE
+    layer0_reader=NULL;
+    json_object *trace=json_object_new_object();
+    json_object_object_add(trace,"rows",json_object_new_uint64(layer0_sink.rows));
+    json_object_object_add(trace,"physical_position",json_object_new_uint64(2047));
+    json_object_object_add(trace,"complete",json_object_new_boolean(layer0_sink.sealed&&!layer0_sink.failed&&layer0_sink.rows==4));
+    json_object_object_add(trace,"failure",json_object_new_uint64(layer0.reason));
+    json_object_object_add(trace,"artifacts",layer0_output.artifacts?layer0_output.artifacts:json_object_new_object());
+    json_object_object_add(report,"layer0_trace",trace);
+    if(!lie_qual_layer0_destroy(&layer0_sink))code=1;
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     json_object *trace=json_object_new_object();
     json_object_object_add(trace,"rows",json_object_new_uint64(trace_sink.rows));

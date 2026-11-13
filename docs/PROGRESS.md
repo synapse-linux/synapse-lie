@@ -1,3 +1,34 @@
+## 2026-11-13 — first-HC operand comparison localizes the earliest observed difference
+
+On the same complete4633+963original case,at physical2047,the embedding and
+first grouped HC normalization are bit identical between LIE and the independent
+reference. The first measured differing endpoint is activated low-rank output,
+after HC-down GEMM/scale/SiLU: relativeL2 0.002814949,maxabs0.063623905. The
+subsequent mixed stream differs0.001549720relativeL2. The operation responsible
+inside that interval is not yet isolated,and cross-backend agreement alone
+cannot establish accuracy. Next compare fixed operands and explicit compute/
+output precision before changing numerical behavior.
+
+LIE wraps nine existing C numerical entries only for readback around the first
+complete2048-row prefill. Actual reached observation calls are embedding,RMS,
+standalone SiLU-scale and F16 HC mix. Each original entry retains its arguments,
+result and single-call behavior;no numerical GPU unit is rebuilt. The reference
+reads canonical first-HC endpoints and its actual completed low-rank SiLU node,
+without reading an expired input after its consumer. Both complete-case final
+logits remain bit identical to their own unobserved baselines.
+
+Two focused normal/ASan/UBSan/default-LSan CTests cover source slices,selected
+wrapper routes,writer/copy/drain failure,reentry and retained scratch while a
+copy remains pending.34reference input fixtures,two actual saved-input checks,
+two pre-model CPU refusals and135retained link inputs pass. HIP C-ABI signatures/
+sizes are checked independently with masked host syntax only. R1026 two model
+commands/review/runner0,92hashes/external0,CPUpeak72.875C;two owned scans/KFD
+empty,model/boot/registry match. Owner-waived leases=[]/ports=[]remain.
+
+Original Mini stays17PASS/twoFAIL;three checklist IDs closed/five open. No task
+retry,production change,quality/performance claim,reservation or future grant.
+[Executed source bindings,actual stages,metrics and limits](development/validation/mini-layer0-operands-r1025-r1026-2026-11-13.json).
+
 ## 2026-11-13 — complete accepted-prefix support observed; generation cause remains open
 
 One original short case retains all4633prompt tokens and963accepted tokens,

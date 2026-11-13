@@ -1,0 +1,176 @@
+{
+  "schema": "synapse-lie.mini-first-HC-operands.v1",
+  "date": "2026-11-13",
+  "source_sha256": {
+    "tools/qualification/mtp-frontier-capture.c": "fb6ce0e446d3ad4532ad57be537e860dfa3945dcebdc909107cf65afa79f4901",
+    "tools/qualification/reference-prefix-logits.c": "4fd347569af22ec43a75c381697321b439e4a922f5b4211b058258d1852970a4",
+    "tools/qualification/layer0_trace.c": "a05316ac1963e10d91b1855eac72d0846ce586cc2eebc628f405ef6927c8ce42",
+    "tools/qualification/layer0_trace.h": "23c428b9ededf7ab3d0f7c512717818d24b44bc10ba410965fc8e9d9204b18a9",
+    "tools/qualification/layer0_wrap.c": "7b68c83fe1bcb9de6a5dccbdacd3759aa504bfb3119143ddcd4673c5c712002d",
+    "tools/qualification/layer0_reference.c": "0a365c411a54339b4dbf517af46103bfa0fc098eb425d9e9dcf736439b1ada8e",
+    "tools/qualification/layer0_reference.h": "082de747991da13977e16157e8301540174ecfaedfa07ca80424e018188be65d",
+    "tools/qualification/test-layer0-trace.c": "af394cb5b22391aee666971a1cc437d8463501618a9ea0132df9fffb0c3b704c"
+  },
+  "CPU_qualification": {
+    "focused_normal_and_ASan_UBSan_CTests": 2,
+    "default_LeakSanitizer": true,
+    "synthetic_transfer_and_numerical_callbacks_only": true,
+    "saved_input_checks": 2,
+    "reference_input_fixtures": 34,
+    "pre_model_CPU_refusals": 2,
+    "qualified_LIE_link_inputs_verified": 135,
+    "default_LIE_preprocessed_tokens_unchanged": true,
+    "numerical_archives_recompiled": false,
+    "new_C_sources_sanitized": true,
+    "third_party_HIP_libraries_instrumented": false,
+    "method_checks_sha256": {
+      "result.json": "e418d368cffcafd8af4d7eb28c6e06c0165bec6378335869799ce5519d9a1c5c",
+      "reference-link-result.json": "1bf0f710c36a239a64836e5a23ce8bc794372ebb2de26a46d05bb55eec3a7268",
+      "clients-final.json": "a195f80314d90ae5b27f93d57b875b7965a34f92ffb004688497fe1690b31c8c",
+      "hip-abi-syntax.json": "92acdf9b586eeb625e668bd1d01acd9832bb270cc43fc00c9669b140cadf5677"
+    },
+    "hip_ABI_declarations_sha256": "a8b17c08a066360d088090e4fa772bc19f6800c2178f0cf7ef58e1d453b73849",
+    "default_reference_preprocessed_tokens_unchanged": true,
+    "default_reference_check_sha256": "7b9d4133307b5c1e7d4d3f1dfcaa8b4927e14011ded50d6845b2b0c517823ddb"
+  },
+  "geometry": {
+    "prompt_tokens": 4633,
+    "accepted_prefix_tokens": 963,
+    "context": 262144,
+    "chunk": 2048,
+    "RoPE": "native",
+    "KV": "F16",
+    "observed_physical_position": 2047,
+    "hidden": 2560,
+    "HC_streams": 4,
+    "low_rank": 320,
+    "case_sha256": "fdf9262cafa8d1a38f3e1f9571352219996633ee22b7efe9cfbd79d8d14731d1"
+  },
+  "plan_sha256": "1f1182a30b770bdb36d64e7b9ff2f1e83df76443437faf777bea9dddfe4a836b",
+  "model_commands": [
+    {
+      "engine": "lie",
+      "actual_exit_code": 0,
+      "wall_seconds": 92.46833156101638
+    },
+    {
+      "engine": "reference",
+      "actual_exit_code": 0,
+      "wall_seconds": 66.02892113901908
+    }
+  ],
+  "frozen_review_sha256": "bcec3594ce9e2af9e125aeaf4f7f8d6d2de7d6b7dc22b5b105945e815050bb09",
+  "actual_LIE_runtime_calls": {
+    "embedding": "lie_hip_qwen_embed",
+    "normalization": "lie_hip_qwen_rms",
+    "activated_low_rank": "lie_hip_qwen_silu_scale",
+    "mixed_output": "lie_hip_qwen_f16_hc_mix"
+  },
+  "source_roles": {
+    "embedding": "Qwen input BF16 embeddings repeated over four HC streams",
+    "normalized": "Grouped F32 RMSNorm with original F32 gamma",
+    "low_rank": "F16 HC-down weights: first observed differing endpoint after GEMM/scale/SiLU",
+    "mixed": "Existing F16 low-rank/up projection and F32 mixed-stream publication"
+  },
+  "reference_roles": {
+    "embedding": "hc_init",
+    "normalized": "hc_norm-0",
+    "low_rank": "Actual completed SiLU(scale(matmul,1/4)) node; never a dead input after its final consumer",
+    "mixed": "hc_mixed-0"
+  },
+  "measured_rows": [
+    {
+      "stage": "embedding",
+      "values": 10240,
+      "bit_identical": true,
+      "maximum_absolute_error": 0.0,
+      "RMS": 0.0,
+      "reference_RMS": 0.004516314765699324,
+      "relative_L2_error": 0.0,
+      "cosine": 1.0,
+      "lie_sha256": "ec45b5d9a9ea380b1bee6dfc958678b04d1d0e16c288c1fb8664b49d10b5ffee",
+      "reference_sha256": "ec45b5d9a9ea380b1bee6dfc958678b04d1d0e16c288c1fb8664b49d10b5ffee"
+    },
+    {
+      "stage": "normalized",
+      "values": 10240,
+      "bit_identical": true,
+      "maximum_absolute_error": 0.0,
+      "RMS": 0.0,
+      "reference_RMS": 1.0671098923606506,
+      "relative_L2_error": 0.0,
+      "cosine": 1.0,
+      "lie_sha256": "cccd4db3bcaf11a5241f7f26c5d1e01dedfc462dcafd24a46700af8be79314a0",
+      "reference_sha256": "cccd4db3bcaf11a5241f7f26c5d1e01dedfc462dcafd24a46700af8be79314a0"
+    },
+    {
+      "stage": "low-rank",
+      "values": 320,
+      "bit_identical": false,
+      "maximum_absolute_error": 0.06362390518188477,
+      "RMS": 0.004615511829936476,
+      "reference_RMS": 1.6396432515516133,
+      "relative_L2_error": 0.0028149488161944764,
+      "cosine": 0.9999967061724797,
+      "lie_sha256": "fb5eaeb6599e5c0626919d04a2e632d02005afc93ff308469ca18b3c17b82799",
+      "reference_sha256": "db6eb57d4735aed5ae9199aabebfcff20450f7d490469e2e8756b99463bfc5cf"
+    },
+    {
+      "stage": "mixed",
+      "values": 2560,
+      "bit_identical": false,
+      "maximum_absolute_error": 0.03215980529785156,
+      "RMS": 0.001207669060857008,
+      "reference_RMS": 0.7792823411838408,
+      "relative_L2_error": 0.0015497195265869706,
+      "cosine": 0.9999989824284373,
+      "lie_sha256": "2015a9a00e1408b41c26347dc8f512444794cb2bb1b0d03c193fc87a844aea1d",
+      "reference_sha256": "1110876df72cdbb410012c550fc02388b570aaf34b1c14161307f9bb4b729d4a"
+    }
+  ],
+  "both_final_logits_bit_invariant_to_observation": true,
+  "reference_CPU_neural_graphs_executed": 0,
+  "final_logits_sha256": {
+    "lie": "6e61669805d3f648a963c4f11fa173c1d39afa6a5ebe000d6112b05df87205c8",
+    "reference": "16dc24014bf1d9f8042387bdbc579eaf80dabe8028ce56b59379279ff862d188"
+  },
+  "retirement": {
+    "workload_and_review_actual_exit": 0,
+    "runner_actual_exit": 0,
+    "collected_hashes_verified": 92,
+    "external_verification_passed": true,
+    "strong_sha256": "3abebabf74fd5bd5bb3e23be49d653bc0cecd064ca233a7547cacc16d0d38bbb",
+    "release_sha256": "417e55dcf01040914dad88a6c60c1f5ab94cb039e487ac61bab6a7e1872d497a",
+    "owned_process_group_scans": 2,
+    "KFD_empty_in_both_scans": true,
+    "CPU_peak_C": 72.875,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "ports": [],
+    "future_grant": false
+  },
+  "scope_refusals": 20,
+  "original_Mini_result": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0
+  },
+  "stable_anomaly_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "production_runtime_changed": false,
+  "original_task_retried": false,
+  "conclusion": "For the same observed physical row, embedding and grouped normalization match bit for bit. The first measured difference lies between normalization and activated low-rank output: HC-down GEMM, its input representation,scale or SiLU. The mixed output also differs. This localizes the first measured discrepancy before recurrent attention and experts,without deciding which engine is more accurate or proving Mini quality causality.",
+  "next": "Compare fixed operands and separate HC-down matrix precision/input representation from scale/SiLU. A reference backend may itself choose a different compute/output precision; agreement alone is not an accuracy oracle. Preserve original live HTTP/cache/MTP/entropy gaps under TB-A01/A02.",
+  "limits": {
+    "all_tokens_or_all_contexts_qualified": false,
+    "operation_producing_first_difference_isolated": false,
+    "reference_default_compute_precision_witnessed": false,
+    "numerical_equivalence_claimed": false,
+    "quality_cause_or_fix_proven": false,
+    "performance_claimed": false,
+    "raw_model_interactions_or_token_IDs_exported": false,
+    "new_GPU_scope_active": false
+  }
+}
