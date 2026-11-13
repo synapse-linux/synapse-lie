@@ -47,6 +47,16 @@ binds the case and resolved controls, and refuses missing coverage. Thirteen
 CPU methods and four synthetic C17 writer cases pass normally and with the
 ASan/UBSan writer/default LSan. This is preparation for the real comparison,
 not an original-model result or a replacement for full retirement review.
+The [prepared numerical window kit](docs/development/validation/mini-independent-prefix-local-kit-r967-2026-11-13.json)
+now binds the actual native-profile frontier and current DRY controls to that
+reviewer. Eleven local scope controls pass; early execution returns 75 before
+SSH while the current original suite remains active. No next window is frozen
+or admitted. A [passive timing and repetition check](docs/development/validation/mini-reasoning-attribution-r968-2026-11-13.json)
+records 2,260.528 s of core decode within a 2,379.545 s active `regex-log`
+observation, approximately 95%. These are instrumented phase intervals, not
+GPU-kernel-only time or a throughput benchmark. A separate bounded byte-period
+scan finds no long exact repeat in the 34 completed first-task reasoning
+channels; semantic loops and numerical/generation causes remain open.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,

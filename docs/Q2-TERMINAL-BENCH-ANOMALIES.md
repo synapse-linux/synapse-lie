@@ -11,8 +11,19 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
-The live R959 watcher now reports6/19completed original tasks, all PASS/no
-exceptions; the full suite is unfinished. R966 qualifies the additional saved
+At the R968 checkpoint, the R959 watcher reports 7/19 completed original tasks,
+all PASS/no exceptions; `regex-log` is active and the full suite is unfinished.
+Its 2,260.528 s recorded decode occupies approximately 95% of the 2,379.545 s
+observed runner interval. The remainder is unassigned, not a proven HTTP/GPU
+wait. A bounded scan of the 34 completed first-task reasoning channels finds
+no long exact byte repeat; semantic loops remain unqualified.
+[Passive timing and precise repetition bounds](development/validation/mini-reasoning-attribution-r968-2026-11-13.json).
+
+The [R967 real-provider kit](development/validation/mini-independent-prefix-local-kit-r967-2026-11-13.json)
+is prepared with both actual frontier cases, current controls and full review.
+Eleven local scope controls pass; early execution returns 75 before SSH while
+the parent collection remains pending. No next GPU plan is frozen or admitted.
+R966 qualifies the additional saved
 independent-prefix reviewer:13CPU methods/four synthetic C17 writer cases per
 mode pass normally and with ASan/UBSan/default LSan. It recomputes the actual
 three independent row comparisons and refuses missing coverage; numerical
@@ -200,7 +211,7 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R931 loop is physically captured. R941's63causal AR rows match at reached widths through7. R945 is withdrawn incomplete after7receipts. R958 proves unnecessary static YaRN2; fresh native-RoPE R959 is admitted. | Reconcile R959 quality/loop results against preserved prior failures; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
+| TB-A01 | R931 loop is physically captured. Native R959 has seven completed PASS tasks; current regex observation spends about 95% in recorded core decode. R968 finds no bounded long exact byte repeats in 34 completed first-task reasoning channels, without excluding semantic loops. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
 | TB-A02 | R945 has four input/physical/native-matched empty finals. Native-RoPE R959's first task passes but retains two empty finals. R961 binds963reasoning-only tokens, message-end, no prefix reuse/LENGTH;4633input IDs match the original. R962 original Gufo also returns no answer from those same tokens. | Complete the unchanged original suite; inspect proposal probability laws and compare the bound frontier with the independent prefix/first-forward oracle. Host tool ready, original-model comparison pending. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
@@ -421,6 +432,16 @@ priorities, not confirmed product-defect severities.
   relying on the historical all-row reviewer for this newer method. Thirteen
   CPU methods and four synthetic writer cases per mode pass normally/sanitized;
   the real-provider window still needs fresh binding and actual execution.
+  R967 now prepares both actual native-profile cases and that full review hook,
+  reusing 19 qualified lifecycle functions. Eleven local scope checks pass;
+  actual early execution returns 75 before SSH while parent collection is
+  pending. No additional GPU scope is admitted. R968 separately rehashes all
+  34 completed first-task reasoning channels (312,361 bytes) and finds no exact
+  repeat with byte periods 1..4,096, span at least 4,096 bytes and four whole
+  repetitions. Six synthetic controls pass. Byte periods are not runtime token
+  periods; semantic loops and uninspected responses remain open. The active
+  regex observation attributes about 95% of its runner interval to core decode,
+  without claiming a GPU-kernel profile or a completed task duration.
   R943 is retired after three PASS results with56parser rejections/two empty
   finals. Its full-scope operational review remains failed. R945's first three
   completed tasks have no literal loop or empty final, but the first artifact
@@ -565,7 +586,11 @@ priorities, not confirmed product-defect severities.
   the whole470s to network. R943/R945 now provide original OCaml verifier phases
   of632.91s/605.84s. Counter snapshots prove619.45s/587.19s without new LIE forward
   dispatch, with13.46s/18.65s boundary gaps explicitly unqualified.
-  **Next:** use the existing passive observer at R945's original MTEB task19 to
+  R968's current regex observation separately records 2,260.528 s decode and
+  21.806 s prefill within 2,379.545 s runner wall. This is mostly model
+  generation in the instrumented core; the 97.211 s arithmetic remainder is
+  not automatically transport or GPU wait because intervals differ.
+  **Next:** use the existing passive observer at R959's original MTEB task19 to
   attribute its actual bootstrap/exec intervals. Reconcile those with native
   phase boundaries after completion. No R931 verifier remains to collect;
   do not repeat already qualified OCaml timing or assign waits to GPU inference.

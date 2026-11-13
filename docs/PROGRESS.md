@@ -1,3 +1,34 @@
+## 2026-11-13 — real-provider window kit prepared; active delay is mostly decode
+
+R967 prepares the two actual retained failure-frontier cases, using the already
+linked numerical diagnostic and current native-RoPE/DRY controls. Nineteen
+qualified lifecycle functions are unchanged; only the static scope validator
+and the masked preflight selection change. Eleven local scope tests pass,
+including wrong/stale receipts, incomplete group retirement and mutated
+artifacts. Actual early run-once/status commands return 75 before SSH because
+the current R959 collection is not complete. Preparation does not freeze,
+stage, admit, reserve or interrupt the original suite. The eventual one-shot
+controller still needs actual parent collection/retirement, fresh registry,
+boot/KFD/model/resource/thermal checks and the additional independent reviewer.
+[Bound kit, source pins and limits](development/validation/mini-independent-prefix-local-kit-r967-2026-11-13.json).
+
+At the 00:44:23 UTC R968 observation, R959 has seven completed original tasks,
+all PASS/no exceptions, while `regex-log` is active. Core counters attribute
+2,260.528 s to decode and 21.806 s to prefill within 2,379.545 s since its runner
+start. Approximately 95% is recorded decode, with 82,875 reasoning tokens and
+zero backend failure/cancellation/validation errors or literal-loop episodes.
+The 97.211 s arithmetic remainder stays unassigned because the clock intervals
+do not align exactly; none of these counters is a GPU-kernel-only profile.
+
+A separate CPU scan rehashes the 34 completed first-task reasoning channels
+(312,361 bytes). It finds no exact tandem repeat with byte periods 1..4,096,
+at least 4,096 bytes and four whole repetitions. Six synthetic boundary/negative
+controls pass. The initial missing-NumPy failure and local preparation failure
+remain retained; the separate dependency-free reader passes at 87.75 C.
+This does not exclude paraphrased semantic loops or qualify numerical state.
+No runtime, benchmark, active task or GPU setting changes; seven issue IDs stay
+open. [Passive observation, exact bounds and retained failures](development/validation/mini-reasoning-attribution-r968-2026-11-13.json).
+
 ## 2026-11-13 — independent-prefix numerical review now checks the actual new comparisons
 
 R966 adds tools/qualification/mtp_independent_review.py because the historical
