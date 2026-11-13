@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -36,7 +37,8 @@ def transfer(port_number, method, path, body=None):
         c.close()
 
 
-def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False):
+def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
+        limits=None, capped=False):
     api, management = port(), port()
     while management == api:
         management = port()
@@ -46,6 +48,9 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False):
         args += ['--mtp']
     if traced:
         args += ['--debug-sampling-dir', str(root)]
+    if limits is not None:
+        args += ['--debug-sampling-max-mb', str(limits[0]),
+                 '--debug-sampling-max-events', str(limits[1])]
     env = dict(os.environ)
     if unsupported:
         env['LIE_TEST_SAMPLING_SCOPE_UNSUPPORTED'] = '1'
@@ -72,9 +77,12 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False):
             payload = {'model': 'cpu-test-fixture',
                        'messages': [{'role': 'user', 'content': 'fixture'}],
                        'max_tokens': 4, 'temperature': 0}
-            status, _ = transfer(api, 'POST', '/v1/chat/completions',
-                dict(payload, debug_sampling_dir='/untrusted-client-field'))
-            assert status == 400
+            for key, value in [('debug_sampling_dir', '/untrusted-client-field'),
+                               ('debug_sampling_max_mb', 1),
+                               ('debug_sampling_max_events', 1)]:
+                status, _ = transfer(api, 'POST', '/v1/chat/completions',
+                                     dict(payload, **{key: value}))
+                assert status == 400
             for _ in range(2):
                 status, body = transfer(api, 'POST', '/v1/chat/completions', payload)
                 assert status == 200
@@ -88,12 +96,16 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False):
         except subprocess.TimeoutExpired:
             p.kill();p.communicate(timeout=5)
             raise AssertionError('owned synthetic server shutdown timeout')
-    assert p.returncode == (1 if unsupported or poll_fault else 0), stderr
+    assert p.returncode == (1 if unsupported or poll_fault or capped else 0), stderr
     if traced:
         assert 'Sampling trace:' in stderr
         result = reader.summary(root / 'sampling.trace')
-        assert result['footer_complete_claim'] == (not unsupported and not poll_fault)
-        assert result['decisions'] > 0 or unsupported or poll_fault
+        assert result['footer_complete_claim'] == (not unsupported and not poll_fault and not capped)
+        assert result['decisions'] > 0 or unsupported or poll_fault or capped
+        with (root / 'sampling.trace').open('rb') as f:
+            header = struct.unpack('<8sIIQQQII', f.read(48))
+        assert header[3:6] == ((int(limits[0]) * 1048576 if limits else 2 * 1024**3),
+                               int(limits[1]) if limits else 4096, 8 * 1024**2)
     else:
         assert not (root / 'sampling.trace').exists()
     return replies
@@ -110,6 +122,10 @@ def main():
         assert run(server, child('unsupported'), True, unsupported=True) == baseline
         assert run(server, child('mtp'), True, mtp=True) == baseline
         run(server, child('poll-fault'), True, poll_fault=True)
+        assert run(server, child('max-limits'), True, limits=(65536, 4194304)) == baseline
+        # Preserve the shared CLI integer spelling: strtoul accepts a leading
+        # space or plus; trailing text, negatives and overflow are rejected.
+        assert run(server, child('event-cap'), True, limits=(' 1', '+1'), capped=True) == baseline
         for args in [[], ['--model', ':fixture:', '--debug-sampling-dir', 'relative'],
                      ['--model', ':fixture:', '--debug-sampling-dir', str(root),
                       '--debug-sampling-dir', str(root)]]:
@@ -117,7 +133,20 @@ def main():
                 args = ['--debug-sampling-dir', str(root)]
             q = subprocess.run([server, *args], capture_output=True, timeout=10)
             assert q.returncode == 2
-    print('Sampling diagnostics: explicit startup, unchanged synthetic HTTP output, MTP, refusal and lifetime PASS (NOT-INFERENCE)')
+        for option, maximum in [('--debug-sampling-max-mb', 65536),
+                                ('--debug-sampling-max-events', 4194304)]:
+            prefix = [server, '--model', ':fixture:', '--debug-sampling-dir', str(root)]
+            for invalid in ['', '0', '-1', '1 ', '1x', '1.0',
+                            str(maximum + 1), '18446744073709551616']:
+                q = subprocess.run([*prefix, option, invalid], capture_output=True, timeout=10)
+                assert q.returncode == 2
+            for args in [[option], [option, '1', option, '1']]:
+                q = subprocess.run([*prefix, *args], capture_output=True, timeout=10)
+                assert q.returncode == 2
+            q = subprocess.run([server, '--model', ':fixture:', option, '1'],
+                               capture_output=True, timeout=10)
+            assert q.returncode == 2
+    print('Sampling diagnostics: explicit startup, bounded limits, unchanged synthetic HTTP output, MTP, refusal and lifetime PASS (NOT-INFERENCE)')
 
 
 if __name__ == '__main__':

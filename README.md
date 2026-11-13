@@ -52,6 +52,11 @@ now preserves all selected HIP objects and binds the current sampler owner.
 Target loading and actual original HTTP/MTP capture still remain; the local
 link does not qualify transitive SDK runtime dependencies. This infrastructure changes no numerical or
 generation policy and is not installed in the running original suite.
+The [subsequent live-profile match](docs/development/validation/mini-live-profile-match-r1044-2026-11-13.json)
+uses the retained engine and its actual HC/MTP defines, exposes bounded
+startup-only long-response capture limits and passes24normal/sanitized HOST
+checks. It supersedes the unexecuted R1043 candidate for future qualification;
+target execution and causal generation correction remain open.
 
 The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed
 items and five open items. Current short/long state and sampling checks narrow

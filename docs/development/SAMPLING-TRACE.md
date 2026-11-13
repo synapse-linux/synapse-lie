@@ -17,6 +17,14 @@ The library interface in `lie/sampling_trace.h` also serves other C core clients
 
 Defaults are 2 GiB total, 4096 events and an 8 MiB preallocated record buffer.
 Library options support at most 64 GiB total, 4194304 events and a 64 MiB record.
+Startup-only `--debug-sampling-max-mb 1..65536` and
+`--debug-sampling-max-events 1..4194304` select those existing byte/event bounds.
+Both require `--debug-sampling-dir`; duplicates, invalid values and oversize
+limits are refused. MB means binary MiB. Defaults and the 8 MiB record buffer
+are unchanged. The limits cap actual writes and callbacks; they do not reserve
+disk space, alter generation or make a capped file complete. Freeze explicit
+limits in a diagnostic plan: the default4096events cannot cover a14114-token
+sampled response. HTTP clients cannot enable or resize capture.
 BEGIN and END also consume events. Arrays are bounded to 1048576 entries and
 breaker records to 65536, with at most 20 tail IDs each. No callback allocation,
 model read, tokenizer call, extra draw or retry is performed by the writer.
@@ -148,3 +156,30 @@ its saved production binary.
 After its strong closure/release, target loading, actual HTTP/MTP capture,
 coverage and final-I/O receipts still need separate qualification.
 [HOST link and retained limits](validation/mini-live-provider-host-r1043-2026-11-13.json).
+
+R1044 completes the previously open profile comparison. R1043's unexecuted
+HOST candidate omitted the live HC panel define and selected a different MTP
+source variant; it remains unqualified and is not a replay candidate. R1044
+instead uses the independently pinned actual engine source unchanged, with its
+recorded defines, cached-vector MTP route and adapter numerical cache identity.
+The engine header is byte-identical. The current adapter differs from the live
+source only by the passive scope and its two nesting checks. Across all43C17
+sampler units, exact source normalization removes only the diagnostic tag and
+borrowed DRY-history getter; normal policy/math/RNG source matches. All104Qwen
+C17 model-owner units also match. Selected numerical archives remain preserved.
+
+Twenty-four normal/ASan/UBSan/default-LSan HOST checks pass after exposing the
+startup bounds. Actual HTTP fixtures verify maximum values in the wire header,
+unchanged outputs/counts after event-cap exhaustion, incomplete capture with
+nonzero diagnostic exit, and rejection of client-supplied diagnostic fields.
+The original integer parser's supported plus/leading-space spelling is retained.
+
+Target loading and actual HTTP/MTP observation are still open. The local link
+still permits unresolved transitive SDK DSOs. An optional current canonical
+native/cached source recipe fails its exact patch-count check; the retained
+qualified source is used without claiming that producer repaired. Two complete
+original request bodies and physical input/output witnesses are now privately
+bound for a later diagnostic. They contain no seed, so a fresh replay must not
+be called exact original RNG/trajectory reproduction. No new GPU run, task
+retry, EOS mask, reasoning cap, answer repair or quality fix is claimed.
+[Matched profile, bounded startup and remaining gates](validation/mini-live-profile-match-r1044-2026-11-13.json).

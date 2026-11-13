@@ -4,6 +4,7 @@
 
 #include "lie/model_config.h"
 #include "lie/records.h"
+#include "lie/sampling_trace.h"
 #include "lie/worker.h"
 #include <stdbool.h>
 
@@ -12,6 +13,7 @@ typedef struct {
   const char *host, *management_host, *model_id, *debug_request_dir, *debug_sampling_dir;
   bool debug_timings, diagnostics, debug_pipeline, debug_loops;
   bool debug_completions;
+  lie_sampling_trace_options sampling_trace;
   lie_loop_options loop_options;
   lie_worker_options options;
   lie_generation_policy generation_policy;

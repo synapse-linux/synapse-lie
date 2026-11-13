@@ -39,6 +39,9 @@ int lie_http_server_options_parse(int argc, char **argv,
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   const char *debug_request_dir = NULL;
   const char *debug_sampling_dir = NULL;
+  lie_sampling_trace_options sampling_trace;
+  lie_sampling_trace_options_init(&sampling_trace);
+  unsigned sampling_limits_seen=0;
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
   bool config_check=false, embedded_mtp=false;
@@ -106,6 +109,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "[--reasoning-budget N] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
           "[--debug-request-dir PRIVATE-DIRECTORY] [--debug-sampling-dir PRIVATE-DIRECTORY] "
+          "[--debug-sampling-max-mb 1..65536] [--debug-sampling-max-events 1..4194304] "
           "[--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
@@ -136,6 +140,10 @@ int lie_http_server_options_parse(int argc, char **argv,
           "and --cache-* aliases remain accepted.\nModel execution on shared "
           "hardware requires the coordination lease.\n--build-info reports "
           "the compiled provider without opening a model.\n"
+          "Sampling limits require --debug-sampling-dir and affect private "
+          "diagnostics only (defaults 2048 MiB and 4096 events). They do not "
+          "reserve disk space or change generation. Reaching a limit makes "
+          "capture incomplete while inference continues.\n"
           "--request-timeout-ms bounds HTTP receipt and then complete-request "
           "execution separately (default 600000). Receipt time does not consume "
           "the execution budget. Receipt expiry returns HTTP 408; timeout logs "
@@ -182,6 +190,23 @@ int lie_http_server_options_parse(int argc, char **argv,
     if (!strcmp(key, "--debug-sampling-dir")) {
       if(debug_sampling_dir || i+1==argc || argv[i+1][0]!='/')return 2;
       debug_sampling_dir=argv[++i];continue;
+    }
+    if (!strcmp(key, "--debug-sampling-max-mb")) {
+      unsigned value;
+      if((sampling_limits_seen&1u) || i+1==argc ||
+         !lie_cli_uint(argv[++i],1,
+             (unsigned)(LIE_SAMPLING_TRACE_MAX_BYTES/(1024u*1024u)),&value))
+        return 2;
+      sampling_trace.max_bytes=(uint64_t)value*1024u*1024u;
+      sampling_limits_seen|=1u;continue;
+    }
+    if (!strcmp(key, "--debug-sampling-max-events")) {
+      unsigned value;
+      if((sampling_limits_seen&2u) || i+1==argc ||
+         !lie_cli_uint(argv[++i],1,LIE_CORE_SAMPLING_MAX_EVENTS,&value))
+        return 2;
+      sampling_trace.max_events=value;
+      sampling_limits_seen|=2u;continue;
     }
     if (i + 1 == argc) {
       fputs("Missing option value\n", stderr);
@@ -356,6 +381,9 @@ int lie_http_server_options_parse(int argc, char **argv,
   if(debug_sampling_dir && !options.model_path) {
     fputs("Sampling diagnostics require --model\n",stderr);return 2;
   }
+  if(sampling_limits_seen && !debug_sampling_dir) {
+    fputs("Sampling limits require --debug-sampling-dir\n",stderr);return 2;
+  }
   if (config_check) {
     if (!model_config) {
       fputs("--config-check requires --config-dir\n", stderr);
@@ -373,6 +401,7 @@ int lie_http_server_options_parse(int argc, char **argv,
       .model_id = model_id,
       .debug_request_dir = debug_request_dir,
       .debug_sampling_dir = debug_sampling_dir,
+      .sampling_trace = sampling_trace,
       .debug_timings = debug_timings,
       .diagnostics = diagnostics,
       .debug_pipeline = debug_pipeline,

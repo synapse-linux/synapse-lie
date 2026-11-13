@@ -208,8 +208,8 @@ int main(int argc, char **argv) {
     lie_status sampling_status=LIE_OK;
     if(parsed.debug_sampling_dir) {
       int dir=open(parsed.debug_sampling_dir,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
-      lie_sampling_trace_options capture;lie_sampling_trace_options_init(&capture);
-      sampling_status=lie_sampling_trace_openat(dir,&capture,&sampling_trace,NULL);
+      sampling_status=lie_sampling_trace_openat(dir,&parsed.sampling_trace,
+                                               &sampling_trace,NULL);
       if(dir>=0 && close(dir))sampling_status=LIE_BACKEND_FAILED;
       if(sampling_status!=LIE_OK)fputs("Sampling trace startup failed\n",stderr);
     }

@@ -1,3 +1,48 @@
+## 2026-11-13 — matched live provider and bounded long-response diagnostics
+
+R1044 exposes the writer's existing byte/event limits as explicit startup-only
+options. Defaults remain2GiB/4096events; maxima remain64GiB/4194304events.
+Overrides require the private capture directory, reject invalid/duplicate
+values and cannot be enabled through HTTP. Reaching the event cap preserves
+ordinary responses/counts and produces incomplete capture with nonzero
+diagnostic exit. No generation limit or sampling policy is changed. Twelve
+focused CTests pass normally and with ASan/UBSan/defaultLSan,24combinations.
+Seven owned synthetic servers per mode cover maximum wire-header bounds,
+caps, MTP, startup faults and default-off behavior;25CLI refusals per mode pass.
+
+The open profile comparison found that the unexecuted R1043 HOST candidate had
+different MTP source and missing target defines, including HC panel activation.
+It remains unqualified. The new candidate uses the exact retained live engine
+source/header and recorded engine/adapter defines, including cached-vector MTP
+and numerical cache identity. Current adapter changes normalize exactly to the
+live source after removing the passive scope/nesting checks. All43sampler C17
+units normalize to the live source with only diagnostic tag/history additions;
+all104Qwen C17 model-owner units match unchanged. HIP objects stay byte-identical.
+An optional current native/cached source recipe still fails its exact patch
+count: retained qualified source use does not claim that producer repaired.
+
+Two completed original regex-log requests are privately bound for later HTTP
+diagnostics. Their999/5744-token prompts yield14114/426thinking-only tokens.
+Both report zero cached/live-cached tokens, no forced reasoning and unexhausted
+output budgets. This narrows those cases, without proving universal cache
+correctness or EOS causality. Neither original body contains a seed: future
+fresh replay is not exact original RNG/trajectory reproduction. No replay runs.
+
+At21:28UTC the original R1035 keeper/server are live:11receipts,10PASS/oneFAIL,
+no native exceptions;task12is active. The saved server and original harness
+remain unchanged. No new GPU scope, policy promotion or issue closure.
+
+- [x] Match retained engine source/header, target defines and cache identity.
+- [x] Prove passive sampler-source additions and preserve selected HIP objects.
+- [x] Expose bounded long-response capture controls; qualify HTTP/cap/lifetime.
+- [x] Bind two completed original request bodies and physical witnesses privately.
+- [ ] Qualify target loader and actual bounded HTTP/MTP sampling capture.
+- [ ] Reconcile actual probabilities/RNG and qualify a causal correction.
+
+Three stable anomaly IDs remain closed/five open. Initial fixture/helper
+mistakes and actual exit codes are preserved. No sanitizer suppression is used.
+[R1044 implementation, matching proof, controls and residual limits](development/validation/mini-live-profile-match-r1044-2026-11-13.json).
+
 ## 2026-11-13 — real-header HOST link and eleven completed packets reconciled
 
 R1043 builds the adapter and selected engine with genuine installed HIP headers,

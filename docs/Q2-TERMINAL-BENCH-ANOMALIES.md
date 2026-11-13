@@ -11,6 +11,24 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1044 matches the diagnostic candidate to the actual live engine source,
+defines, HC activation, cached-vector MTP and numerical cache identity.
+R1043's unexecuted HOST-only candidate had not closed that gate and is not used.
+The43C17sampler units differ only by passive tag/history additions;all104Qwen
+model-owner sources match. Twenty-four normal/sanitized HOST checks pass for
+startup capture budgets, actual HTTP/cap behavior and existing lifecycle/MTP
+regressions. Caps change diagnostics only. Actual target loading and HTTP/MTP
+capture remain open; no GPU scope or generation correction occurs.
+
+Two completed empty-final requests are now privately bound with their physical
+witnesses. Both report zero cached/live-cached tokens, no forced reasoning and
+unexhausted output limits;their thinking-only lengths are14114and426tokens.
+These counters narrow those cases, not universal cache correctness or EOS
+causality. Original bodies contain no seed, so future replay cannot claim exact
+original RNG reproduction. At21:28UTC the unchanged suite remains10PASS/oneFAIL,
+no native exceptions,task12active. Three IDs closed/five open;none closes here.
+[R1044 matching proof, private bindings and remaining gates](development/validation/mini-live-profile-match-r1044-2026-11-13.json).
+
 R1043 reconciles all11completed R1035packets:182physical/native turns match,
 with14genuine parser rejections and20warning turns retained. Regex-log PASS
 contains six empty finals, each matching a thinking-only stop, plus one invalid
