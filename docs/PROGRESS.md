@@ -1,3 +1,33 @@
+## 2026-11-13 — original full suite complete; state comparison does not close generation issues
+
+R1002 reconciles all19original tasks:17PASS/twoFAIL/no exceptions,519exact
+physical/native turns,40original parser rejections and15empty finals. The last
+mteb-retrieve task passes in1530.867096s:1014.767257s agent execution and
+475.266903s verification, with30model calls/7298reasoning tokens. Its one empty
+reply selects declared EOS after81reasoning tokens, without cached prefix or
+forced thinking; this identifies the terminal class, not a numerical cause.
+The original collection verifies2889hashes; strong owned closure, release and
+external retirement pass. No task/harness patch, retry or rescore occurs.
+[Final original result and boundaries](development/validation/mini-full-suite-r1002-2026-11-13.json).
+
+R1003 binds the public Gufo task times to official commit60739af2 and its Git
+blob. The complete task-time comparison is in Q2-TERMINAL-BENCH.md. Different
+Q4/Q2 weights, context, sampling and failure outcomes prevent an isolated engine
+speedup claim. [Published timing source and fields](development/validation/mini-published-gufo-times-r1003-2026-11-13.json).
+
+The qualified one-shot numerical capture runs only after the suite's verified
+release. R1004 records269collected hashes, clean external retirement and no
+bit difference in the compared short-prefix states, first forward and nine
+causal verification rows. The separate sampling reader retains exit1: its first
+case naturally terminates before MTP, so proposal/verification coverage is
+missing; all11ordinary draws checked before that refusal match. The second case
+matches37reference rows/17proposals/nine rejections, with no accepted verification
+and no DRY-adjusted model row. The refusal diagnosis preserves original sources,
+result and exit code. These are scope limits, not an engine repair or a passing
+full sampling result. Long58275/71802token failures and independent model
+arithmetic remain unqualified; seven issue IDs stay open.
+[Actual state checks, sampling failure and limits](development/validation/mini-independent-prefix-completed-r1004-2026-11-13.json).
+
 ## 2026-11-13 — eighteen original tasks reconciled; final retrieval task active
 
 R1001 records overfull-hbox's original PASS in830.481082s (13:50.481).

@@ -11,6 +11,25 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1002 closes the original full19 inventory:17PASS/twoFAIL/no exceptions,
+519physical/native turns checked,40original parser rejections and15empty finals.
+MTEB passes in25:30.867, including7:55.267of verifier work; one early cold-prefix
+empty reply selects declared EOS after81reasoning tokens without forced thinking.
+All2889collection hashes and external retirement pass. Original verdicts and
+harness are preserved. [Full-suite reconciliation](development/validation/mini-full-suite-r1002-2026-11-13.json).
+
+R1004's independent-prefix capture finds no bit difference in its short-prefix
+state/first-forward and nine causal verification comparisons. Its separate
+sampling review remains exit1: natural EOS prevents MTP coverage in the first
+case, while all11ordinary draws match. The other case matches37reference rows,
+17proposals and nine rejections, with no accepted verification or DRY-adjusted
+model row. This does not close A01/A02/A07/A08 or independently qualify model
+arithmetic, HTTP/cache/entropy state or the58K/72K failures. Seven issues stay
+open; no production fix follows from this passing bounded state comparison.
+[Completed diagnostic and retained refusal](development/validation/mini-independent-prefix-completed-r1004-2026-11-13.json).
+
+Earlier dated checkpoints below are historical.
+
 R1001 reconciles the eighteenth original task, overfull-hbox: PASS in13:50.481,
 with all12physical/native turns equal,27commands/two completion markers and no
 parser rejection, empty final or literal-token episode. The unchanged cycle

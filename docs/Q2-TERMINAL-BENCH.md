@@ -1,16 +1,57 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
-**2026-11-13:** the current original medium/MTP/ROCm10 Core-19 R959 has18of19
-completed tasks:16PASS/twoFAIL/no exceptions. The final mteb-retrieve task is
-active. The completed subset has489checked physical/native turns,39original
-parser rejections and14empty finals. Its [open anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) retains
-reasoning/repetition, empty-final, native task exception, content correctness,
-phase timing and observability findings for later investigation. Partial
-results do not replace a final score; PASS does not close an anomaly. The
-running original suite and harness remain unchanged. Earlier R913 and other
-dated checkpoints below are historical. See the checklist's
-timestamped sanitized checkpoint and `docs/PROGRESS.md` for scope/evidence.
+**2026-11-13 — original R959 complete:** medium thinking, embedded MTP,
+ROCm10/native RoPE, C1/chunk2048/context262144. The original19tasks finish
+**17PASS/twoFAIL/no exceptions**, one attempt each. All519physical/native turns
+match the original parser and agent, preserving40parser rejections and15empty
+finals. Final inventory:2889hashes verified, owned closure/release and external
+verification passed. A task PASS does not close generation anomalies.
+[Full reconciliation](development/validation/mini-full-suite-r1002-2026-11-13.json).
+
+Task wall times below include environment, agent and verifier work. Gufo's
+[published results](https://kyuz0.github.io/terminal-bench-mini/) use Q4, MTP7,
+context133760 and different sampling controls; this is a descriptive task-time
+comparison, not a paired engine or PP/TG benchmark. Gufo passes19/19; LIE's
+failed tasks remain failed. Published data is pinned to official commit60739af2,
+generated2026-10-27, rather than the stale search-engine snapshot.
+
+| Original task | LIE outcome | LIE wall h:mm:ss / m:ss | Gufo published wall h:mm:ss / m:ss |
+| --- | --- | ---: | ---: |
+| break-filter-js-from-html | PASS | 55:49 | 17:24 |
+| fix-ocaml-gc | PASS | 30:24 | 1:07:54 |
+| pypi-server | PASS | 6:19 | 16:32 |
+| nginx-request-logging | PASS | 3:44 | 6:16 |
+| git-leak-recovery | PASS | 3:49 | 5:47 |
+| fix-git | PASS | 4:56 | 5:04 |
+| cobol-modernization | PASS | 11:45 | 2:25:22 |
+| regex-log | PASS | 2:17:38 | 16:44 |
+| headless-terminal | PASS | 6:20 | 1:23:50 |
+| mailman | FAIL | 1:37:59 | 1:06:24 |
+| sqlite-with-gcov | PASS | 9:02 | 15:38 |
+| sparql-university | PASS | 35:48 | 20:56 |
+| llm-inference-batching-scheduler | PASS | 50:21 | 2:02:20 |
+| configure-git-webserver | PASS | 8:05 | 24:34 |
+| build-cython-ext | PASS | 1:28:07 | 1:34:07 |
+| extract-elf | PASS | 39:49 | 1:00:04 |
+| openssl-selfsigned-cert | FAIL | 10:08 | 10:44 |
+| overfull-hbox | PASS | 13:50 | 14:50 |
+| mteb-retrieve | PASS | 25:31 | 34:07 |
+
+Summed original task walls: LIE **10:39:24**,
+including its two failures; Gufo **13:48:35**,
+all passes. These totals do not establish a speedup with different weights,
+profiles and outcomes. [Pinned comparison fields](development/validation/mini-published-gufo-times-r1003-2026-11-13.json).
+
+The subsequent independent-prefix diagnostic has operational/numerical-state
+checks passed, but its separate sampling reviewer retains exit1 for a naturally
+terminal case with no MTP proposals. Eleven ordinary reference draws match; the
+other case matches37sampling rows/nine rejections. No accepted verification or
+DRY-adjusted model row is covered. This is not a generation quality fix or the
+long-context qualification. [Completed diagnostic and explicit exclusions](development/validation/mini-independent-prefix-completed-r1004-2026-11-13.json).
+The [stable anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) still has seven open
+items; the original benchmark and saved production runtime are unchanged.
+Earlier dated checkpoints below are historical.
 
 **Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF
 and embedded MTP ON is prepared as R787 using the selected normal R757 server,
