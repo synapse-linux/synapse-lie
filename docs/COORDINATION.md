@@ -1,3 +1,58 @@
+## 2026-11-13 — R1016/R1017 complete and externally retired
+
+R1016 plan9594d37b:seven masked commands/review0,3913hashes/external0,
+strong5a9e187ac0f8b1da13b97194597962cbfc6b40d5075e437cc0733b34a9786e6a /
+release8258c7e28808f75acb3e4808aaa624c6603d18ddeec06297cf1718fd18fc7d0f.
+No model/GPU forward occurred in this build scope.
+
+R1017 plan1311fd9b01b0d59fc2c7ce9cbe9dfb383917fc44d4334e09a5f623133162a5c8:
+three masked input checks,all three actual target-prefix cases/review0,45hashes/
+external0. Strong53c3b7c00c7d8db111096453c64b869564ec08c1ff752207374903aec56eef6f /
+release67f1779e1afc89948487b98250b3f7e725bcf3781691b663407349c68a0063a7.
+Two owned-group/KFD scans empty,boot/model metadata/registry receipts match,
+CPUpeak77.625C. No sampler/predictor,CPUneuralforward,original-task retry,
+production change,promotion,reservation or future grant. Owner-waived leases=[]/
+ports=[]remain;no acquired/reacquired lock or peer ACK is claimed. Preliminary
+read-only captures match the final retired inventory. All remaining scopes need
+fresh freeze/admission; historical frozen headers below are not active grants.
+
+## 2026-11-13 — same-case demand-scratch reference diagnostic R1017 frozen
+
+Plan `1311fd9b01b0d59fc2c7ce9cbe9dfb383917fc44d4334e09a5f623133162a5c8` binds the same three R1014 private inputs to the independently
+built R1016 HIP reference. Only scratch reservation policy changed; original
+context262144/chunk2048/native RoPE/F16 KV, graphs, kernels and CPU-graph refusal
+remain. Three masked input checks, three sequential target-prefix diagnostics,
+collection/CPU review and automatic owned retirement/release/external checks.
+No original Mini retry, generated answer, sampler or MTP predictor is requested.
+
+R1016 actually completes seven commands/review0,3913collected hashes/external0;
+strong5a9e187a/release8258c7e2. Fresh314runtime plus resolved-library/client pins,
+boot/registry/KFD/model/group/resource checks pass.18scope refusals and exact
+unchanged case/helper/controller functions pass; prior normal/sanitized parser
+checks are reused by hash. Owner-waived leases=[]/ports=[]remain. CPU100C,
+1500s/case/reference4500s/review600s/whole5400s. No model hash/conversion,build,
+installation,tuning,production dependency/promotion,reservation or future grant.
+Frozen is not admitted; keeper repeats all live gates before stage.
+
+## 2026-11-13 — allocation-only independent reference build R1016 frozen
+
+Plan `9594d37b7bbb6a9e84622f8fc23edbac631923ebab46c8dd62c2c71591413beb`
+is one GPU-masked reference build, no model/GPU forward. It applies only the
+qualified host scratch-reservation insertion after full KV setup/fusion probes;
+all numerical graph/kernel source, context/chunk/precision and C17 guard stay.
+Original3605-file intake, exact inverse transform,18scope/four transform refusals
+and host syntax checks pass. Native SDK7.2.4/gfx1151 with portable ROCm10 binding;
+seven build/link/refusal/input commands plus independent CPU source review.
+
+Predecessor R1014 remains failed but fully retired, strong1d58d67a/release8662a195,
+31hashes/external checks0. Fresh read-only SDK97pins/registry/KFD/model/groups
+pass; the keeper repeats live gates before stage. Owner-waived leases=[]/ports=[]
+remain, no lock/peer ACK claimed. CPU100C,build3600s/review600s/whole4500s,automatic
+owned closure/release/external check. No install,tuning,model hash/access,task
+retry,production change,promotion,reservation or future grant. Frozen is not
+admitted. The initial local read-only-fixture reset error is preserved; no
+remote operation came from that failed preparation.
+
 ## 2026-11-13 — R1013 completed; R1014 failed and fully retired
 
 R1013 planf8ff9c5e:seven build/link/refusal commands0,independent review0,

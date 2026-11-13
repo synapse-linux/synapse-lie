@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.mini-independent-demand-build-qualification.v1",
+  "date": "2026-11-13",
+  "scope": "Independent diagnostic reference build only; no production or original-task change.",
+  "plan_sha256": "9594d37b7bbb6a9e84622f8fc23edbac631923ebab46c8dd62c2c71591413beb",
+  "source_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "allocation_patch_sha256": "7451e3f731588aad57e4ab72bbb273e2bafcbfdf1f163943e0cceda7e0c08d60",
+  "build_commands": [
+    {
+      "name": "configure",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-library",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "link-client",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "link-guard-fixture",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "guard-fixture",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "rocm10-loader-list",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "rocm10-input-check",
+      "actual_exit_code": 0
+    }
+  ],
+  "independent_review_actual_exit_code": 0,
+  "original_source_files_verified": 3604,
+  "reference_variant_files_verified": 3605,
+  "allocation_only_patch_applied": true,
+  "inverse_recovers_pinned_source": true,
+  "numerical_graph_or_precision_changed": false,
+  "CPU_guard_fixture_passed": true,
+  "ROCm10_input_link_passed": true,
+  "native_SDK_version": "7.2.4",
+  "runtime_version": "10.0",
+  "client_sha256": "7216ba8a6c0ac37a486c67c0bc467a5ec8ab2b8e4bad076ee16531ad38d48d00",
+  "review_sha256": "a58d2ed1a2b1795054872934e0459572524d912bb70d4d58ecf9fa768f67efc0",
+  "artifact_hashes_verified": 3913,
+  "strong_sha256": "5a9e187ac0f8b1da13b97194597962cbfc6b40d5075e437cc0733b34a9786e6a",
+  "release_sha256": "8258c7e28808f75acb3e4808aaa624c6603d18ddeec06297cf1718fd18fc7d0f",
+  "independent_external_check_actual_exit_code": 0,
+  "target_CPU_peak_C": 92.125,
+  "model_opened": false,
+  "model_or_synthetic_GPU_forward": false,
+  "model_memory_fit_or_numerical_comparison_qualified": false,
+  "production_changed": false,
+  "original_Mini_retried": false,
+  "quality_fix_claimed": false,
+  "future_grant": false,
+  "preserved_initial_local_preparation_failure_sha256": "fcae397ebadcc91d96eaa07a8d9b80b36e0ee4b30feec42989b6cb7ae30e80b1",
+  "new_numerical_scope": "R1017 must qualify the same original case bytes under full context; build success is not numerical success."
+}

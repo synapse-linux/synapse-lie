@@ -93,8 +93,9 @@ Normal and ASan/UBSan builds pass17synthetic input checks, the actual saved
 4633+963case input check, and a CPU-only capability refusal before opening the
 model path. Two focused CTests pass with default LeakSanitizer. These are
 compiled parser/capability checks against CPU-only reference libraries, not an
-independent model or GPU result. HIP graph support, memory fit, actual runtime
-binding and target logits remain pending.
+independent model or GPU result. The later R1016/R1017 target execution below
+records HIP runtime binding and actual logits separately; these CPU checks alone
+do not establish them.
 [Executed client checks](../../docs/development/validation/mini-independent-reference-client-r1012-2026-11-13.json).
 
 ## Full-capacity compute reservation
@@ -112,7 +113,19 @@ it preserves full KV setup and fusion probes, then defers worst-case scratch
 reservation to the original actual-batch graph allocator. Context, chunk,
 numerical graph, weights and precision are retained. The default build does
 not enable the branch. Removing the insertion restores the original source
-exactly. This patch has only host syntax checks; it is not applied to the
-qualified target library or LIE production. Target build, runtime/lifetime and
-same-case numerical qualification remain required.
+exactly. R1015 qualifies host syntax only. R1016 then applies the patch to a
+separate diagnostic HIP library; all seven build/link/refusal/input commands,
+source review and 3,913 collected hashes pass. This is not LIE production.
+
+R1017 completes the three unchanged original-weight target-prefix cases with
+that library under ROCm10. All input checks, model processes, independent
+review, 45 collected hashes and external retirement pass; CPU neural graphs
+remain zero. Context262144, chunk2048, native RoPE and F16 KV are retained.
+The numerical comparison corroborates selected conditional EOS behavior but
+finds raw-logit differences; it does not establish complete arithmetic
+equivalence, the original HTTP/cache/entropy trajectory or a quality fix.
+Default-LSan/ASan/UBSan qualification remains scoped to the C17 parser/guard
+fixtures, not instrumentation of all third-party HIP libraries.
+[Executed build](../../docs/development/validation/mini-independent-demand-build-r1016-2026-11-13.json),
+[actual target comparisons and limits](../../docs/development/validation/mini-independent-prefix-logits-r1017-2026-11-13.json).
 [Preparation evidence and remaining gates](../../docs/development/validation/mini-reference-demand-compute-r1015-2026-11-13.json).

@@ -12,9 +12,14 @@ fetched HIP reference now loads the original weights under the verified ROCm10
 runtime, but full-context compute reservation fails before target decode.
 The [C17 guard and allocation-only preparation](tools/qualification/REFERENCE-CPU-GUARD.md)
 keep CPU neural execution refused and preserve context/chunk/precision. The
-prepared allocation patch has host syntax checks only; the target library is
-unchanged. No numerical comparison or quality fix is claimed. Both diagnostic
-scopes are externally retired; no test is reserved by this checkpoint.
+[allocation-only reference build](docs/development/validation/mini-independent-demand-build-r1016-2026-11-13.json)
+passes source review and3,913collected hashes. The subsequent
+[three same-case GPU comparisons](docs/development/validation/mini-independent-prefix-logits-r1017-2026-11-13.json)
+also pass, without CPU neural execution. At the short empty frontier both engines
+give EOS probability1after top-k/top-p; the long frontier gives EOS rank2in both.
+Raw logits differ, so numerical equivalence and generation causes remain open.
+No quality fix, original-task retry or production change is claimed. Both scopes
+are externally retired; no test or device window remains reserved.
 
 **Historical investigation checkpoints follow.** Their admission/pending states
 describe the dated checkpoint, not a currently running suite.

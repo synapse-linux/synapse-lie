@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1016/R1017 complete the independent same-weight GPU route without reducing
+context262144/chunk2048 or precision. All three actual target-prefix cases and
+independent review pass;45collected hashes and external retirement pass, with
+zero CPU neural graphs. The short frontier gives EOS probability1after top-k/
+top-p in both engines. The long empty frontier gives EOS rank2in both, with
+probabilities0.1324000842(LIE)/0.1561743869(reference). Before the repetition,
+the top candidate also matches; this does not reproduce the entire loop.
+
+Raw logits differ: maximum errors3.852947/2.047615/1.585858 and centered RMS
+0.708923/0.347836/0.249915. No numerical-equivalence or quality-fix claim follows.
+The result narrows conditional terminal selection at these three accepted
+histories, not the cause of reaching them or every live HTTP/cache/MTP state.
+Next locate the first significant intermediate difference on the fixed short
+case before changing production arithmetic or sampling. Three issue IDs remain
+closed and five open; original Mini remains17PASS/twoFAIL/no exceptions.
+[Actual comparisons and retained limitations](development/validation/mini-independent-prefix-logits-r1017-2026-11-13.json).
+
 R1015 prepares an allocation-only diagnostic patch for that reference failure.
 Default/enabled host syntax checks pass; full KV capacity, fusion probes and
 actual-batch graph allocation remain. No target build/retry or numerical
@@ -628,8 +645,8 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; no production repair follows. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
-| TB-A02 | All19R959tasks retain15empty finals. Saved reconstructed target rows match original sampling; short EOS probability1, long0.1324000842. The independent HIP reference builds and loads the original weights but R1014 fails an81933.35MiB full-context compute reservation before target decode. | Qualify allocation-on-demand for the independent reference without reducing context262144/chunk2048 or precision, then finish the three same-weight comparisons. Retain the live HTTP/cache/entropy-state gap. No EOS mask, answer repair, CPU fallback or harness edit. |
+| TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; R1017 independently agrees on the leading candidate before one repetition, without reproducing the complete suffix or proving a repair. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
+| TB-A02 | All19R959tasks retain15empty finals. R1017 completes all three independent same-weight GPU cases: short EOS probability1in both engines; long EOS rank2with probability0.1324/0.1562. Raw logits differ;45hashes/external closure pass,CPUgraphs0. | Locate the first significant intermediate numerical difference on the fixed short case; retain the live HTTP/cache/entropy and trajectory-cause gaps. No EOS mask, answer repair, CPU fallback or harness edit; no universal arithmetic/quality claim. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |

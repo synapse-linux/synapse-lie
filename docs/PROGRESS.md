@@ -1,3 +1,27 @@
+## 2026-11-13 — independent same-weight GPU comparisons complete; conditional EOS behavior corroborated
+
+R1016 completes seven masked build/link/refusal/input commands/review0, with
+3,913verified artifacts and external closure. Its exact allocation-only insertion
+is invertible; all numerical graphs/kernels/precision remain unchanged.
+[Build qualification](development/validation/mini-independent-demand-build-r1016-2026-11-13.json).
+
+R1017 then completes all three unchanged private inputs at full context262144,
+chunk2048/native RoPE/F16 KV. Actual case walls69.994/420.717/465.247seconds;
+these are diagnostic process times, not PP/TG benchmarks. All45hashes/review/
+external release checks pass,CPUneuralgraphs0,peak77.625C. The short frontier's
+truncated EOS probability is1in both engines; long EOS is rank2in both, with
+0.1324000842/0.1561743869probability. The top candidate before a repetition also
+matches, without reproducing its full loop. Max raw-logit differences remain
+3.852947/2.047615/1.585858; no equivalence or quality repair is claimed.
+[Measured comparisons, provenance and limits](development/validation/mini-independent-prefix-logits-r1017-2026-11-13.json).
+
+This narrows the selected conditional distributions, not why original generation
+reached those histories or every HTTP/cache/MTP/entropy transition. The next
+numerical step is a bounded first-intermediate-divergence diagnosis on the same
+short case. Production and original Mini remain unchanged17PASS/twoFAIL/no
+exceptions. Three stable anomaly IDs closed/five open. R1014's failure remains
+preserved; R1016/R1017 are both retired, no new window reserved.
+
 ## 2026-11-13 — allocation-only reference repair prepared without reducing the test
 
 R1015 prepares an explicit compile-time diagnostic patch after full-KV setup

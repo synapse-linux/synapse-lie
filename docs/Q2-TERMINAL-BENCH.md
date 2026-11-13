@@ -56,9 +56,10 @@ terminal case with no MTP proposals. Eleven ordinary reference draws match; the
 other case matches37sampling rows/nine rejections. No accepted verification or
 DRY-adjusted model row is covered. This is not a generation quality fix or the
 long-context qualification. [Completed diagnostic and explicit exclusions](development/validation/mini-independent-prefix-completed-r1004-2026-11-13.json).
-The [stable anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) has six open
-items after R1007 closes the source-bound diagnostic/framing discrepancy with
-all519original turns and ten focused regressions. Malformed generation remains
+The [stable anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) now has three closed
+and five open items. R1007 closes the source-bound diagnostic/framing discrepancy with
+all519original turns and ten focused regressions; R1011 closes timing attribution
+and measured external limits. Malformed generation remains
 open; the original benchmark and saved production runtime are unchanged.
 R1005 subsequently completes the actual58K/72K prefix diagnostics:41causal rows
 and the independent state/first-forward comparisons are bit equal;111original-law
@@ -83,6 +84,20 @@ compute reservation requests81933.35MiB. Zero reference logits are obtained;
 this does not qualify numerical equivalence or repair either failed task.
 The failed scope is collected and externally retired, with no retry.
 [Independent context refusal](development/validation/mini-independent-prefix-context-r1014-2026-11-13.json).
+
+R1016 applies only the demand-scratch diagnostic patch to a new independent HIP
+reference. R1017 completes all three unchanged same-weight cases at full context,
+with zero CPU neural graphs. Review, 45 artifact hashes and external retirement
+pass. At the short empty frontier, both engines give EOS probability 1 after
+top-k/top-p. At the long empty frontier, EOS ranks second in both, with
+probability 0.1324000842 in LIE and 0.1561743869 in the reference. The leading
+candidate before the repetition also matches. Raw logits differ; this is neither
+an arithmetic-equivalence claim nor a replay of the whole generated trajectory.
+Original Mini, sampler and production remain unchanged. The next numerical
+investigation is the first significant intermediate difference on the fixed
+short case, retaining the live cache/MTP/entropy cause gap.
+[Executed GPU comparisons and limits](development/validation/mini-independent-prefix-logits-r1017-2026-11-13.json).
+
 Earlier dated checkpoints below are historical.
 
 **Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF
