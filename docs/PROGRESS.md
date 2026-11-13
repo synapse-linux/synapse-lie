@@ -1,3 +1,35 @@
+## 2026-11-13 — exact long-context failure frontiers are retained
+
+R997 privately preserves two retired Cython inputs, bound to the completed R994
+physical/native audit. The first contains56904original prompt tokens plus1371
+accepted output tokens, ending immediately before the first literal repetition:
+58275tokens total. The second contains71661prompt tokens plus141reasoning tokens,
+ending before the first subsequent emptySTOP:71802tokens total. Original prompt,
+output and witness hashes bind both; private files remain0600. No answer, EOS or
+future token is appended. The read exits0 in1.177s, peak90.625C<98C.
+
+These are preserved inputs, not a frozen/admitted replay, the original RNG/cache
+state or a quality result. They do not replace or change the prepared short-prefix
+state comparison. Any later numerical method must bind the additional context,
+controls and resource checks explicitly; a passing short-prefix comparison cannot
+alone qualify these longer failures. [Exact source/input counts and exclusions](development/validation/mini-long-failure-inputs-r997-2026-11-13.json).
+
+## 2026-11-13 — current upstream GDN changes do not establish a numerical repair
+
+R996 inspects the current official commit's three named GDN bodies against R971's
+recorded reference. GdnLastUpdate and RestoreGdnStateKernel remain byte-identical.
+GdnKernel changes two shuffle transports and adds an optional checkpoint write;
+its arithmetic text otherwise matches exactly. Four-lane grouping is unchanged;
+64intended XOR index pairs agree. This is source/index analysis, not current DPP
+instruction, emitted ISA, checkpoint-lifetime or numerical device qualification.
+
+The dense MTP header retains the original target-distribution entry while
+factoring it and adding a candidate overload. Complete executor/snapshot/COW/wide
+speculation behavior is neither proved equivalent nor imported. The actual
+reader exits0 in1.142s, peak83.625C<98C. No direct numerical fix follows from these
+selected source blocks; runtime and the qualified independent-prefix comparison
+remain unchanged. [Pinned current sources, exact bodies and analysis limits](development/validation/mini-current-upstream-gdn-r996-2026-11-13.json).
+
 ## 2026-11-13 — current official Flash-Next loader still excludes this Q2 artifact
 
 R995 independently fetches official Gufo commit6858788b7cbd20519b5bb7ab16706f244f3fabbd

@@ -1,0 +1,100 @@
+{
+  "schema": "synapse-lie.current-upstream-GDN-source-comparison.v1",
+  "date": "2026-11-13",
+  "classification": "SOURCE-BODY-AND-INTENDED-INDEX-ANALYSIS-NOT-CURRENT-UPSTREAM-DEVICE-QUALIFICATION",
+  "official_commit": "6858788b7cbd20519b5bb7ab16706f244f3fabbd",
+  "official_commit_date": "2026-11-13T00:34:59Z",
+  "canonical_official_tree_sha1": "ed9d133b3b4bd40d81f7972ab9e9f9d394b7d361",
+  "official_files": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp",
+      "http_status": 200,
+      "bytes": 389799,
+      "sha256": "20d00363738f7e3aaca365db84462743c29ac48ee7d0a6cfdec720b49e9cc26a",
+      "git_blob_sha1": "35a553aa01ef932acb1c15256bb303984b66a49a",
+      "observed_at": "2026-11-13T07:36:22.580989+00:00"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "http_status": 200,
+      "bytes": 232155,
+      "sha256": "4f9f455a950dd61eacac5f808d862e64ee2d5be9f68c818c8bc5eb362198703e",
+      "git_blob_sha1": "517b38e085ec09ac7d97afebd6015007f335abcb",
+      "observed_at": "2026-11-13T07:36:23.109924+00:00"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/models/qwen38_flash_next/mtp_sampling.hpp",
+      "http_status": 200,
+      "bytes": 5661,
+      "sha256": "3e6b4d5268720b331b524114dd732d16c04222a2129d92b6210d57714668da9f",
+      "git_blob_sha1": "58f69ca3d4901a5b5503d0719cbe0c54134dd034",
+      "observed_at": "2026-11-13T07:36:23.352768+00:00"
+    }
+  ],
+  "official_MIT_notice_sha256": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001",
+  "old_reference_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "old_original_kernel_source_sha256": "45f73e260494ca2a7b801485e6a4c1df464998c57c048a519dfdbf49b4d80d25",
+  "prior_deployed_source_and_ISA_proof_sha256": "45ffbc9600ac585dd0787b577218241e969e92d7c1ada665efb8d1afb150663f",
+  "old_function_body_hashes_match_prior_proof": true,
+  "source_bodies": {
+    "GdnLastUpdate": {
+      "old_body_sha256": "63323db8c15fb7011574d553ea3ddfd25fe785c7f1c57b91ac37063f5fed9244",
+      "current_body_sha256": "63323db8c15fb7011574d553ea3ddfd25fe785c7f1c57b91ac37063f5fed9244",
+      "byte_identical": true,
+      "old_lines": 10,
+      "current_lines": 10
+    },
+    "GdnKernel": {
+      "old_body_sha256": "14d003ef0e9ee1c365ed0955ba439aaecc875bcc892249095b08e87c20f2be1f",
+      "current_body_sha256": "6385a70554b6c0561e05fa2514f0cb4e27d3fdc26c9ce177d6cce201e5ebf5d4",
+      "byte_identical": false,
+      "old_lines": 104,
+      "current_lines": 113
+    },
+    "RestoreGdnStateKernel": {
+      "old_body_sha256": "e7a4703a51768069e05d59ea02fff733786d2ad0639c5a42b8879c69e6369166",
+      "current_body_sha256": "e7a4703a51768069e05d59ea02fff733786d2ad0639c5a42b8879c69e6369166",
+      "byte_identical": true,
+      "old_lines": 22,
+      "current_lines": 22
+    }
+  },
+  "GdnKernel_changed_by_two_declared_shuffle_transports_and_optional_checkpoint_only": true,
+  "GDN_lanes_per_row_unchanged": 4,
+  "intended_lane_mapping_pairs_checked": 64,
+  "intended_lane_mappings_equal": true,
+  "DPP_instruction_encodings_or_current_GPU_behavior_executed": false,
+  "MTP_header_dense_entry_retains_Distribution_logits": true,
+  "MTP_header_adds_candidate_distribution_entry": true,
+  "complete_MTP_header_or_executor_equivalence_claimed": false,
+  "current_executor_source_changed": true,
+  "source_manifest_or_runtime_updated": false,
+  "numerical_or_quality_fix_identified": false,
+  "prepared_independent_prefix_comparison_still_required": true,
+  "reconciliation_source_sha256": "798ce976116693c50aebca0563448aa4c73179e3c0c405db5c3419c5f727c907",
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "model_payload_read": false,
+  "source_or_harness_changed": false,
+  "active_original_suite_changed": false,
+  "qualified_post_suite_kit_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "Only the three named GDN bodies and the declared dense MTP header entry are compared. Changes elsewhere in the executor, cache ownership, checkpoints and wide speculation are not excluded or qualified.",
+    "GdnLastUpdate and RestoreGdnStateKernel remain byte-identical. GdnKernel adds an optional checkpoint write and changes two shuffle transport calls; its arithmetic text matches after removing only those declared differences.",
+    "The64index-pair enumeration checks the intended mapping for four-lane groups at offsets1/2, not actual DPP instruction semantics, emitted ISA, launch activity or executed current-upstream numerical equality.",
+    "The changed MTP header factors the dense target-distribution entry and adds a candidate overload. This source inspection is not a new independent probability, RNG, end-to-end generation or quality comparison.",
+    "The larger current executor file is retained for source research only. Its snapshot/copy-on-write/wide-verification behavior is not imported, presented as a proven fix, or declared equivalent to the old provider.",
+    "The unchanged saved runtime and prepared post-suite independent-state capture remain authoritative. No GPU run, target build, dependency update, performance claim or benchmark mutation is introduced."
+  ],
+  "actual_local_reader_exit_code": 0,
+  "elapsed_local_reader_s": 1.1417956730583683,
+  "peak_local_reader_C": 83.625,
+  "CPU_limit_C": 98,
+  "local_thermal_result_sha256": "74dc8f2294d4012dd6e3e259bdc36ca3d0de09f9231f1971b0eb628b1e1866b4"
+}

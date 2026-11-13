@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R997 preserves two exact retired long-context Cython frontiers privately:
+58275tokens before the first repeated token,71802before the first subsequent
+emptySTOP. Prompt/output/witness hashes bind them to R994; no future token or
+answer is imposed. These are not a frozen replay plan, original RNG/cache state,
+new GPU request or quality result. The existing short-prefix comparison stays
+unchanged; later investigation must retain the larger-context scope explicitly.
+[Exact long-failure inputs and limits](development/validation/mini-long-failure-inputs-r997-2026-11-13.json).
+
+R996 compares current official GDN source with the recorded R971 reference:
+the last-update and state-restore bodies are identical; forward adds two lane
+transport changes and an optional checkpoint write, with other arithmetic text
+unchanged. Intended index mapping is not an executed DPP/ISA/numerical proof.
+The dense MTP header retains its target-distribution entry; complete changed
+executor behavior is not imported or declared equivalent. No direct numerical
+repair, runtime change or issue closure is established.
+[Current upstream state-source scope](development/validation/mini-current-upstream-gdn-r996-2026-11-13.json).
+
 R995 verifies the official upstream source as of commit6858788b (2026-11-13),
 not only the old dependency pin. Flash-Next's format and checked tensor-binding
 functions are byte-identical to the old reference; its three expert bindings
@@ -729,6 +746,10 @@ priorities, not confirmed product-defect severities.
   reconstructs all88physical/native boundaries, with39673reasoning tokens and
   15original rejections. The partial source hashes match the completed trace;
   the PASS does not repair the repetition or establish a numerical cause.
+  R997 preserves the exact58275-token pre-repetition frontier privately, bound
+  to the original prompt/output/witness and completed R994 audit. It is not a
+  replay/admission or the original RNG/cache state; the existing short-prefix
+  comparison is unchanged and cannot alone qualify this longer failure.
   **Next:** complete the fresh native-RoPE R959 original19-task quality/repetition
   reconciliation, keeping every other control unchanged. Preserve any new exact
   failing history; the configuration discrepancy is not itself a quality fix.
@@ -747,6 +768,11 @@ priorities, not confirmed product-defect severities.
   including the three reasoning-only empty STOPs below, match the unchanged
   original parser/agent. Original taskPASS does not close the generation issue.
   The first15completed tasks retain12empty finals in total.
+  R997 also preserves the exact71802-token frontier immediately before the first
+  Cython emptySTOP, including all141accepted reasoning tokens but no terminal ID.
+  A later numerical method must retain that actual long input and bind controls/
+  resources explicitly; no new window or quality replay is admitted by retaining
+  it. [Original long input preservation](development/validation/mini-long-failure-inputs-r997-2026-11-13.json).
   R993's partial Cython observation adds three consecutive empty native replies
   with141/235/98reasoning tokens. Each retired witness reports coreSTOP before
   the output limit and zero forced thinking. The three native empty/error
