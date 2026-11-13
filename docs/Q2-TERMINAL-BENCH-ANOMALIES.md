@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1034 now tests the quote-breaker candidate in real GPU generation. Both arms
+start from bit-identical saved-prefix logits and share their first14output
+tokens. Over the same first41emissions,fragment occurrences fall26->10and the
+longest identical-token run10->3. Each arm uses32MTP cycles,but total emissions
+differ122/41;this is no throughput comparison. Neither reaches EOS. One seed
+and prefix do not establish task quality,semantic progress or the original
+HTTP/cache/RNG cause. TB-A01 retains the candidate for task-quality qualification;
+TB-A02 is unaffected. No policy promotion or original task retry. Both commands/
+review/runner0,100hashes/external0;all owned scopes retired,CPUpeak81.875C.
+[Real continuation and matched-count analysis](development/validation/mini-dry-natural-continuation-r1034-2026-11-13.json).
+
 R1032 isolates the default quote-breaker exemption under TB-A01 using saved GPU
 logits and artificial identical-token history extensions. Removing only that
 breaker penalizes the repeated fragment;at eight added entries its probability
@@ -929,6 +940,11 @@ without changing native rewards or hiding warnings. These are investigation
 priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A01 — P1: excessive reasoning and within-response repetition.**
+  **R1034 natural continuation:** the no-quote candidate reduces fragment
+  occurrences26->10and longest identical run10->3at the same41-token count.
+  Initial logits match and the first14tokens agree.32cycles emit122/41tokens;
+  no throughput or task-quality inference. Qualify the retained candidate on
+  original tasks before promotion;keep the historical suite and failed tasks.
   **R1032 candidate:** removing only the quote sequence breaker makes DRY
   penalize the observed repeated fragment on fixed saved logits. The history
   extensions are artificial;natural generation and task quality are unqualified.

@@ -12,8 +12,12 @@ verification passed. A task PASS does not close generation anomalies.
 [R1032 saved-logit DRY comparison](development/validation/mini-dry-no-quote-r1032-2026-11-13.json)
 finds that removing the quote sequence breaker penalizes synthetic extensions
 of the observed repeated fragment. It leaves all46saved empty-final rows
-unchanged. This CPU-only candidate has not been promoted or tested for task
-quality;the original suite score and attempt counts remain unchanged.
+unchanged. The [R1034 natural GPU comparison](development/validation/mini-dry-natural-continuation-r1034-2026-11-13.json)
+now reduces the fragment26->10occurrences and the longest identical run10->3
+over the same first41emitted tokens. One prefix/seed is not a task-quality
+result;the candidate is not promoted. Both arms have32cycles but different
+total emissions122/41,so this is not a throughput comparison. Original suite
+score and task attempt counts remain unchanged. All100hashes/external checks pass.
 
 The [R1024 complete short-prefix diagnostic](development/validation/mini-prefix-support-r1022-r1024-2026-11-13.json)
 checks all963accepted-token transitions of one original case. All have positive

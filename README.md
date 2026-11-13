@@ -6,10 +6,12 @@ remain failed; a passing task does not establish correct generation.
 [Full reconciliation](docs/development/validation/mini-full-suite-r1002-2026-11-13.json).
 
 A [saved-logit DRY comparison](docs/development/validation/mini-dry-no-quote-r1032-2026-11-13.json)
-isolates the quote-breaker coverage limit behind one repeated fragment. Removing
-that breaker penalizes artificial repetitions with fixed logits. It does not
-change the46saved empty-final states. The candidate is not promoted; natural
-generation and task quality still need qualification. Production is unchanged.
+isolates the quote-breaker coverage limit behind one repeated fragment. The
+[bounded GPU continuation](docs/development/validation/mini-dry-natural-continuation-r1034-2026-11-13.json)
+now reduces its occurrences26->10and the longest identical run10->3over the
+same first41output tokens. This is one prefix/seed,not a task-quality result.
+The candidate is not promoted;production and the17/19suite result are unchanged.
+It does not change the46saved empty-final states.
 
 The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed
 items and five open items. Current short/long state and sampling checks narrow

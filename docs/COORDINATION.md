@@ -1,3 +1,42 @@
+## 2026-11-13 — R1034 fully retired; bounded DRY comparison complete
+
+Plan8a5d0a0f23910ffb77fdbb7d16c55039b82ab9ae944e7c9b2a20bb0b1aaaa3b1:
+control/candidate commands0(111.408/109.806s),review/runner0,100hashes/external0.
+At the same first41output tokens,repeated-fragment occurrences26->10and longest
+identical run10->3. Both initial logits match;first14output tokens agree.
+Different totals122/41over32cycles are not a throughput comparison. Neither
+reaches EOS. Candidate retained,not promoted;no original task retry or score.
+
+Strong0f181fe30a3e67e059ed3c0b5c7e67a9ce8d190befb466d7d1f681529d3061f9 /
+releaseb40f78377e5ea9f47fd9afabf2e53c801d13d6b5ad37860b740e6fd0a0fadc4b.
+Two empty owned identity/group scans,KFD empty,boot/model/registry receipts
+match,CPUpeak81.875C. Owner-waived leases=[]/ports=[]remain;no acquired-lock
+or peer-ACK claim. The own SSH master is closed. No active GPU/model scope,
+production or numerical kernel change,reservation or future grant. Any later
+scope requires fresh admission;the frozen section below is historical.
+
+## 2026-11-13 — matched DRY natural continuations R1034 frozen
+
+Plan `8a5d0a0f23910ffb77fdbb7d16c55039b82ab9ae944e7c9b2a20bb0b1aaaa3b1`:
+two reconstructed original pre-repetition prefixes,56904prompt+1371accepted
+IDs,context262144/chunk2048/nativeRoPE/F16KV/embeddedMTP/seed42. Only the quote
+sequence breaker changes. Each arm runs32natural MTP cycles/max256emissions;
+EOS is preserved. Initial logits must match the saved R1005 prefix exactly.
+Repetition aggregates are diagnostic;no original task retry,HTTP/cache/RNG
+replay,quality promotion,throughput claim or production/default change.
+
+Four focused normal/ASan/UBSan/defaultLSan CTests pass;135retained link inputs
+rehash. No numerical archive is rebuilt. Eleven synthetic review packets and
+22scope refusals pass;18owned lifecycle functions are unchanged. The first
+SSH preflight timed out before admission;the subsequent332pin/boot/registry/
+KFD/model/resource read-only checks pass against retired R1031. CPU-only setup
+failures are preserved. A prepared/frozen plan is not admission.
+
+Model900s/arm,workload1800s/review120s/whole2400s,CPU100C. Owner-waived
+leases=[]/ports=[]remain;no acquired-lock or peer-ACK claim. Automatic owned
+strong closure/release/external check. No remote build/install/tuning/foreign
+cleanup,reservation or future grant.
+
 ## 2026-11-13 — R1032 CPU-only saved-logit DRY comparison
 
 No GPU admission,model access,SSH connection or task retry. Exact saved GPU

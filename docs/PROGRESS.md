@@ -1,3 +1,26 @@
+## 2026-11-13 — real DRY continuation reduces the observed repetition
+
+R1034 completes both original-weight GPU continuations on the exact retained
+56904+1371prefix. Initial logits match the saved frontier bit for bit in both
+arms;the first14new output tokens agree. Removing only the quote breaker changes
+subsequent generation. Over the same first41output tokens,the observed fragment
+occurs26times with default DRY versus10without the quote breaker;the longest
+identical-token run falls10->3. This qualifies the bounded coverage hypothesis,
+not general task quality or the original HTTP/cache/RNG trajectory.
+
+Each arm has32MTP cycles,but different emission counts:122control/41candidate.
+Draft acceptance is90/116versus9/20. Different generated content and adaptive
+draft widths prevent a throughput inference from these counts. Neither arm
+reaches EOS. No claim of a final answer,semantic-loop absence or task PASS.
+
+Model commands0(111.408/109.806s),review/runner0,100collected hashes/external0,
+CPUpeak81.875C. Two owned retirement scans/KFD/boot/model/registry checks pass;
+owner-waived leases=[]/ports=[]remain. The own SSH master is retired. Original
+Mini remains17PASS/twoFAIL;three stable IDs closed/five open. The candidate is
+retained for task-quality qualification and is not promoted. No production or
+numerical-kernel change,original task retry,reservation or future grant.
+[Actual outputs,matched-emission analysis and limits](development/validation/mini-dry-natural-continuation-r1034-2026-11-13.json).
+
 ## 2026-11-13 — bounded natural-continuation diagnostic ready
 
 The existing private C17 frontier client now accepts an explicit continuation-
