@@ -1,3 +1,25 @@
+## 2026-11-13 — seven completed original tasks have exact physical/native boundaries
+
+R970 extends the unchanged qualified boundary audit from the first 34 turns to
+all 108 turns in the seven completed R959 tasks. Fresh canonical C17 decoding
+matches every physical/native answer and reasoning channel, all 214 accepted
+commands and 15 completion markers, including original duration caps and prose
+projection. All four original rejections remain explicit: two EMPTY_FINAL,
+one INVALID_JSON and one MISSING_FIELDS. They already exist before this
+inspected output/native boundary; none is repaired or rescored.
+Seven adjacent equal action-list pairs are classified separately: six contain
+only completion markers and one only an empty terminal poll. Their observations
+all change; there is no adjacent repeated nonempty command list in this sample.
+Longest identical full roundtrip stays one, without excluding semantic loops.
+
+Eleven bounded read-only collectors exit 0; the reused replay exits 0 at
+90.125 C. No new model request, model tensor access, runtime/benchmark edit or
+command execution occurs. This narrows transport suspicion in the completed
+subset without qualifying model/cache numerics, semantic loops, original Gufo
+inference or the remaining 12 tasks. The active original suite and one-shot
+post-suite numerical controller are unchanged; no stable issue closes here.
+[Exact task/turn bindings, preserved errors and scope limits](development/validation/mini-seven-task-boundaries-r970-2026-11-13.json).
+
 ## 2026-11-13 — real-provider window kit prepared; active delay is mostly decode
 
 R967 prepares the two actual retained failure-frontier cases, using the already

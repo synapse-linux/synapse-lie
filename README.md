@@ -57,6 +57,11 @@ observation, approximately 95%. These are instrumented phase intervals, not
 GPU-kernel-only time or a throughput benchmark. A separate bounded byte-period
 scan finds no long exact repeat in the 34 completed first-task reasoning
 channels; semantic loops and numerical/generation causes remain open.
+The [completed-subset boundary check](docs/development/validation/mini-seven-task-boundaries-r970-2026-11-13.json)
+now matches all 108 physical/native responses across the seven completed tasks,
+including 214 commands and 15 completion markers. Four original model-format
+errors remain before the inspected transport boundary; no answer is repaired
+and the remaining original tasks continue unchanged.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,

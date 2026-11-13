@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R970 now joins every physical/native output across the seven completed original
+tasks: 108 turns, 214 commands and 15 completion markers all match fresh
+canonical C17 decoding and the unchanged original parser/agent rules. Four
+rejections remain before the inspected transport boundary: two EMPTY_FINAL,
+one INVALID_JSON and one MISSING_FIELDS. This is a completed-subset check,
+not numerical/cache qualification or the final 19-task score. Seven issue IDs
+remain open; the active suite and post-suite numerical handoff are unchanged.
+[Extended completed-task proof](development/validation/mini-seven-task-boundaries-r970-2026-11-13.json).
+
 At the R968 checkpoint, the R959 watcher reports 7/19 completed original tasks,
 all PASS/no exceptions; `regex-log` is active and the full suite is unfinished.
 Its 2,260.528 s recorded decode occupies approximately 95% of the 2,379.545 s
@@ -221,8 +230,8 @@ binds the new findings and focused CPU checks.
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap. R943/R945 OCaml verification takes632.91s/605.84s. R959's512.131sphase includes a507.968soriginal verifier exec, with4.164sunassigned. Passive Docker timing alone does not prove GPU idleness. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | Historical137turn audit stays retained. R963 additionally checks34R959first-task turns:3rejections,51commands and2completion markers match. Original Gufo output projection yields equal original Harbor ParseResult dataclasses34/34;32raw leading-LF differences remain explicitly recorded. | Reconcile the complete new suite; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
-| TB-A08 | R943 completed tasks and R945 first task have longest identical full roundtrip1. Rejected empty action lists and terminal waits remain distinct from semantic loops. | Reconcile all new native trajectories and recovery behavior; no general semantic-loop exclusion yet. |
+| TB-A07 | R970 matches all 108 physical/native turns across seven completed R959 tasks, with four original rejections, 214 commands and 15 completion markers. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
+| TB-A08 | R970 finds seven adjacent equal action-list pairs: six completion-marker-only and one empty terminal poll, no repeated nonempty command lists. Observations change in all seven; longest identical full roundtrip is one. | Reconcile the remaining original trajectories; exact bounded action checks do not exclude semantic loops. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
 change generation, initial credits, MTP width, numerical kernels, prompt policy,
@@ -628,8 +637,14 @@ priorities, not confirmed product-defect severities.
   decoding:137turns across five completed R943/R945 task cases match, including
   all52rejected responses,122commands and10completion markers. This checks native
   projection, not actual shell execution or numerical correctness.
+  R970 now applies the same unchanged qualified replay to all 108 turns across
+  seven completed R959 tasks: all four rejections, 214 commands and 15
+  completion markers match. These four rejected replies are already malformed
+  before the inspected transport boundary. No native command is executed by
+  the audit; task outcomes remain the original receipts.
   **Next:** apply that same source/decoder/join-bound reconciliation to the
-  remaining completed R945 tasks and final inventory. Refuse an unverified
+  remaining original R959 tasks and final inventory. R945 is retired and its
+  preserved partial results are not an unfinished active suite. Refuse an unverified
   hidden-recovery/concurrency join. Fix a demonstrated LIE boundary defect if
   found; do not infer one from malformed model content alone or reparse accepted
   prose. R931's interrupted capture is not a pending complete task suite.
