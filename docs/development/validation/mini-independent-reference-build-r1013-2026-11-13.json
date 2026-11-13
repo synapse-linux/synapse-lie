@@ -1,0 +1,64 @@
+{
+  "schema": "synapse-lie.independent-reference-masked-build-completed.v1",
+  "date": "2026-11-13",
+  "plan_sha256": "f8ff9c5e86a6bfe54bace21ae022a32bc822f815c64a6f5be09c005fee45b170",
+  "classification": "EXECUTED-HIP-BUILD-AND-MASKED-ROCM10-BINDING-NOT-MODEL-QUALIFICATION",
+  "reference_repository": "https://github.com/holden093/llama.cpp-qwen3.8-flash-next",
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "native_SDK_version": "7.2.4",
+  "verified_loader_runtime": "10.0",
+  "GPU_target": "gfx1151",
+  "reference_source_files_verified": 3605,
+  "CPU_guard_fixture_passed": true,
+  "ROCm10_input_link_passed": true,
+  "artifact_hashes_verified": 3911,
+  "strong_sha256": "1baac32c7874072cbbef8e05e87710b0312f57796cddcd894c69400493ba614c",
+  "release_sha256": "f6af4b5c071ab3068881f792a61de9d294935a852498ef5a3be9173253d15346",
+  "external_check_sha256": "25e858a7f621111d42808f66679eb5e5091e5d7769b21f8b27e833a27b426c74",
+  "external_passed": true,
+  "actual_commands": [
+    {
+      "name": "configure",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "compile-library",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "link-client",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "link-guard-fixture",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "guard-fixture",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "rocm10-loader-list",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "rocm10-input-check",
+      "actual_exit_code": 0
+    }
+  ],
+  "peak_target_CPU_C": 91.125,
+  "model_metadata_unchanged": true,
+  "independent_review_sha256": "8b081b6cc7fd043b9137121cf7e1304fb128daefaf28b32ecc799b78df27bb13",
+  "collection_verification_sha256": "dd4089779e430504d4347a606e2d0bf50a5a6b9a85d188dd10714356712aa06d",
+  "model_opened": false,
+  "model_or_synthetic_GPU_forward": false,
+  "source_arithmetic_modified": false,
+  "new_production_dependency": false,
+  "original_Mini_retried": false,
+  "future_grant": false,
+  "limits": [
+    "The HIP library and C17 prefix client are actually built. Seven build/link/refusal/input commands succeed and the portable ROCm10 loader resolves the HIP/BLAS components; no original weights, model context or GPU neural forward is used.",
+    "The native SDK is 7.2.4; it is not relabeled as a ROCm10 compiler. Actual future inference must use the separately verified ROCm10 loader and retain strict CPU-graph refusal.",
+    "All3911collected artifact hashes and independent post-release boot/model/KFD/process-group/registry checks pass. No performance, numerical equivalence, MTP quality or task repair is claimed."
+  ]
+}

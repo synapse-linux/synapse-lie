@@ -1,3 +1,55 @@
+## 2026-11-13 — R1013 completed; R1014 failed and fully retired
+
+R1013 planf8ff9c5e:seven build/link/refusal commands0,independent review0,
+3911hashes,external0. Strong1baac32c/releasef6af4b5c;no model inference.
+R1014 plana685152c:three masked input preflights0,first reference process2 at
+context creation;remaining two not started. Workload stays failed. Strong
+1d58d67af54faace6580cdbad385b28489e988e611926253b4c8c0fa54903705 / release
+8662a195baddd672da37e63b2cd4fbddc580a1e987846fb92df2a8bacf3ce926;31collected hashes/external0. Original
+model metadata unchanged;KFD empty and owned groups retired. No target logits,
+original task retry,production change or future grant. Owner-waived locks remain
+waived;no acquired/reacquired-lock claim. Later allocation repair/comparison
+requires a fresh frozen scope and live admission, not reuse of either plan.
+
+## 2026-11-13 — independent same-weight prefix comparison R1014 frozen
+
+Plan `a685152c0ca2762e84125d5080b086bab592659745188b40ed0b4b8e478ad77b`
+binds three existing physical-input diagnostics: 4633+963, 71661+141 and
+56904+1371tokens. Prompt chunk2048; accepted history uses singleton target
+forwards. Original Q2 weights, native RoPE/context262144/F16 KV and the actual
+R1013 independent HIP client under its verified portable ROCm10 loader. No new
+generation, sampler or MTP predictor; CPU neural graph execution must fail.
+This is a numerical diagnostic, not an original-task retry or a task score.
+
+R1013 is collected/retired:3911hashes;strong1baac32c/releasef6af4b5c;external
+checks pass. Six normal/sanitized actual-case input checks and18scope refusals
+pass. Fresh runtime/product/registry/KFD/model/group/resource checks pass before
+freeze and are repeated before admission/stage. Owner-waived leases=[]/ports=[]
+remain;no lock/peer-ACK claim. CPU100C,1500s/case,4500s reference,600s review,
+whole5400s;stop first failure,owned closure/release/external checks. No model
+hash/conversion,build,installation,tuning,server,deployment,production change,
+answer repair,promotion,reservation or future grant. Frozen is not admitted.
+
+## 2026-11-13 — independent reference masked build R1013 frozen
+
+Plan `f8ff9c5e86a6bfe54bace21ae022a32bc822f815c64a6f5be09c005fee45b170`
+prepares one bounded independent HIP reference build and host-only refusal/input
+checks. No model or synthetic GPU forward. Exact independently fetched source
+3691444d: 3,605 unmodified code/license files, omitting 19 unused upstream GGUF
+vocabulary fixtures; C17 client/guard are qualified at a9bb0a877. Native SDK7.2.4
+builds gfx1151; the separate portable ROCm10 loader binding must pass before any
+later inference scope. Source intake replay and 18 scope refusals pass.
+
+Owner-authorized .157 work and waived leases=[]/ports=[] remain; no lock or peer
+ACK is claimed. Fresh read-only checks bind closed R1005 release, empty KFD,
+retired groups, unchanged original model metadata and 97 SDK/runtime file pins.
+The keeper repeats all live gates before stage/admission, limits CPU to100C,
+build3600s/review600s/whole4500s, and retains owned retirement/strong closure,
+release and independent external verification. No model payload hash/access,
+installation, tuning, deployment, production dependency, task retry, promotion
+or future grant. Frozen scope is not admission. Other original Mini results and
+LIE production settings remain unchanged.
+
 ## 2026-11-13 — R975 bounded local synthetic GPU check retired
 
 The owner-authorized small `.155` check executes only the saved recurrent

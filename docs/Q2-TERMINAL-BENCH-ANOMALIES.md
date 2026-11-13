@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1015 prepares an allocation-only diagnostic patch for that reference failure.
+Default/enabled host syntax checks pass; full KV capacity, fusion probes and
+actual-batch graph allocation remain. No target build/retry or numerical
+qualification follows yet; five issue IDs stay open.
+[Prepared patch and limits](development/validation/mini-reference-demand-compute-r1015-2026-11-13.json).
+
+R1013's independent HIP build and ROCm10 loader binding pass, with3911verified
+artifacts. R1014 opens/binds the original weights but cannot initialize its
+full-context compute buffers: an81933.35MiB PP allocation fails. Zero target
+logits are obtained; only the first of three cases starts. The failure and clean
+external retirement are both preserved. This is a reference memory-planning
+gap, not evidence that LIE arithmetic is correct or wrong. Keep context262144,
+chunk2048, precision and numerical operations while qualifying demand scratch
+allocation. No original task or benchmark is modified/retried; five IDs stay open.
+[Build and runtime binding](development/validation/mini-independent-reference-build-r1013-2026-11-13.json),
+[failed context and measured allocation](development/validation/mini-independent-prefix-context-r1014-2026-11-13.json).
+
 R1011 closes **TB-A05's timing attribution and measured external-limitation
 scope**. The final passive inventory pairs all 120 observed original container
 execs; its 471.069112-second verifier-script execution lies entirely inside the
@@ -612,7 +629,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; no production repair follows. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
-| TB-A02 | All19R959 tasks retain15empty finals. Tested short/long reconstructed states match; the short frontier gives EOS probability 1 after top-k/top-p, the long frontier 0.1324000842. R1009's independent qwen4exp loader now admits the original metadata catalog, without tensor data or forward. | Qualify an independent same-weight GPU target comparison before attributing the point-mass terminal to RNG. Metadata admission is not numerical or memory-fit qualification; reject CPU neural forward/fallback. Retain the original live HTTP/cache/entropy-state gap. No fabricated answer, EOS mask or harness edit. |
+| TB-A02 | All19R959tasks retain15empty finals. Saved reconstructed target rows match original sampling; short EOS probability1, long0.1324000842. The independent HIP reference builds and loads the original weights but R1014 fails an81933.35MiB full-context compute reservation before target decode. | Qualify allocation-on-demand for the independent reference without reducing context262144/chunk2048 or precision, then finish the three same-weight comparisons. Retain the live HTTP/cache/entropy-state gap. No EOS mask, answer repair, CPU fallback or harness edit. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |

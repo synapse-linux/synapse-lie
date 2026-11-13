@@ -77,6 +77,12 @@ passes; an invalid routed-down dimension is rejected. This opens a same-artifact
 reference route but is not a weight load, GPU result, memory-fit or quality
 qualification and adds no production dependency.
 [Executed independent metadata admission](development/validation/mini-independent-metadata-admitted-r1009-2026-11-13.json).
+The independent HIP build subsequently passes its source/link checks, but its
+first actual same-weight diagnostic fails before target decode: full-context
+compute reservation requests81933.35MiB. Zero reference logits are obtained;
+this does not qualify numerical equivalence or repair either failed task.
+The failed scope is collected and externally retired, with no retry.
+[Independent context refusal](development/validation/mini-independent-prefix-context-r1014-2026-11-13.json).
 Earlier dated checkpoints below are historical.
 
 **Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF

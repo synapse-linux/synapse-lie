@@ -8,11 +8,13 @@ remain failed; a passing task does not establish correct generation.
 The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed
 items and five open items. Current short/long state and sampling checks narrow
 the investigation without proving independent model arithmetic. A separately
-fetched reference admits the original metadata catalog; its new C17
-[CPU-graph refusal guard](tools/qualification/REFERENCE-CPU-GUARD.md) passes
-normal and ASan/UBSan/default-LSan synthetic tests. No independent reference
-GPU forward or quality fix is claimed. No test is currently reserved by this
-checkpoint.
+fetched HIP reference now loads the original weights under the verified ROCm10
+runtime, but full-context compute reservation fails before target decode.
+The [C17 guard and allocation-only preparation](tools/qualification/REFERENCE-CPU-GUARD.md)
+keep CPU neural execution refused and preserve context/chunk/precision. The
+prepared allocation patch has host syntax checks only; the target library is
+unchanged. No numerical comparison or quality fix is claimed. Both diagnostic
+scopes are externally retired; no test is reserved by this checkpoint.
 
 **Historical investigation checkpoints follow.** Their admission/pending states
 describe the dated checkpoint, not a currently running suite.

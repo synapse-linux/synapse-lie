@@ -1,0 +1,38 @@
+{
+  "schema": "synapse-lie.independent-reference-demand-compute-preparation.v1",
+  "date": "2026-11-13",
+  "classification": "ALLOCATION-ONLY-PATCH-HOST-SYNTAX-CHECKED-NOT-APPLIED-OR-GPU-QUALIFIED",
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "original_context_cpp_sha256": "1e3b676cf76b3d4e5ba71ec0fcfa7b5413c4723f75cf2df676cf96815c709290",
+  "patched_context_cpp_sha256": "1ca2bdb248ad0b0a65f576348318d8cad9f1ba04753a07095d66e6618187c88e",
+  "patch_sha256": "7451e3f731588aad57e4ab72bbb273e2bafcbfdf1f163943e0cceda7e0c08d60",
+  "inverse_insertion_recovers_original_source_exactly": true,
+  "default_compile_behavior_unchanged": true,
+  "compute_allocation_for_actual_batches_retained": true,
+  "fusion_probes_and_full_KV_initialization_retained": true,
+  "compile_time_opt_in": "LIE_REFERENCE_DEMAND_COMPUTE_RESERVATION=1",
+  "actual_host_checks": [
+    {
+      "mode": "default",
+      "actual_compile_exit": 0
+    },
+    {
+      "mode": "demand",
+      "actual_compile_exit": 0
+    }
+  ],
+  "thermal_result_sha256": "3534f0a6af588bd8958ea41e15c0d1bcc50d28df85aae527982ee7c4c319dc02",
+  "peak_local_CPU_C": 94.75,
+  "no_context_chunk_precision_or_weights_change": true,
+  "CPU_neural_guard_relaxed": false,
+  "production_dependency_or_runtime_changed": false,
+  "target_library_modified": false,
+  "GPU_or_model_forward": false,
+  "future_grant": false,
+  "limits": [
+    "Only worst-case compute scratch preallocation is deferred. Full KV capacity and fusion resolution precede the new branch; actual process_ubatch still builds and allocates its original graph.",
+    "Removing the single insertion restores the exact pinned context source. All numerical graph builders and kernels remain unchanged; default builds do not enable the branch.",
+    "Both default and enabled host translation units compile with syntax checks. This is not a link, lifetime/GPU result, memory-fit result or numerical equivalence proof. The qualified target library is untouched.",
+    "A new masked reference build and newly admitted same-weight comparisons are still required. Keep context262144, chunk2048, original precision/input and unconditional CPU-graph refusal."
+  ]
+}

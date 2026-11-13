@@ -1,3 +1,43 @@
+## 2026-11-13 — allocation-only reference repair prepared without reducing the test
+
+R1015 prepares an explicit compile-time diagnostic patch after full-KV setup
+and unchanged fusion probes. It defers worst-case compute scratch reservation;
+the original process_ubatch graph construction/allocation remains intact. The
+inverse insertion restores the exact pinned source. Context262144,chunk2048,
+weights, KV/numerical precision and unconditional CPU-graph refusal stay intact.
+Default and enabled host translation units compile, peak94.75C<98C. No target
+library/model is changed or rerun, and syntax checks do not qualify lifetime,
+GPU memory fit or numerical equivalence. New masked build and actual same-case
+qualification remain required; five anomaly IDs stay open.
+[Patch preparation and explicit limits](development/validation/mini-reference-demand-compute-r1015-2026-11-13.json).
+
+## 2026-11-13 — independent HIP reference built; full-context scratch reservation blocks comparison
+
+R1013 actually builds the independent HIP library/client for gfx1151. All seven
+commands succeed, including CPU-graph refusal and portable ROCm10 loader binding.
+Native SDK7.2.4 is recorded separately. All3911collected hashes and external
+retirement checks pass; target CPU peaks at91.125C<100C. No production dependency
+or original Mini setting changes.
+[Executed build, source bindings and limits](development/validation/mini-independent-reference-build-r1013-2026-11-13.json).
+
+R1014 then admits the three fixed same-weight prefix diagnostics. All three
+masked input preflights pass. The first process loads/binds the original model,
+but its context constructor fails while reserving an81933.35MiB compute PP buffer.
+It exits2after12.217s; no target decode/logits occur and the other two cases never
+start. CPU graph refusals remain0; no CPU neural fallback or task retry occurs.
+All31artifacts and external boot/model/KFD/owned-group/registry checks pass;
+strong1d58d67a/release8662a195remain a failed workload with successful retirement.
+The initial missing-local-extractor collection failure is preserved; recovery
+uses the already completed archive transfer without rerunning the model.
+[Actual negative result and memory/source evidence](development/validation/mini-independent-prefix-context-r1014-2026-11-13.json).
+
+The reference source reserves a worst-case full-capacity graph before actual
+batches. The next action is to qualify demand allocation of its compute scratch,
+keeping context262144/chunk2048, native RoPE, KV precision, numerical graph and
+strict CPU-graph refusal. Lowering the tested context or precision would not
+qualify the intended comparison. No such allocation change or retry is claimed
+here. Original Mini remains17PASS/twoFAIL; five stable issue IDs remain open.
+
 ## 2026-11-13 — same-case independent reference client is compiled and input-qualified
 
 R1012 adds a standalone C17 target-logit client using the existing private-case

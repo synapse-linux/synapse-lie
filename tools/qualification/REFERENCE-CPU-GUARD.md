@@ -96,3 +96,23 @@ compiled parser/capability checks against CPU-only reference libraries, not an
 independent model or GPU result. HIP graph support, memory fit, actual runtime
 binding and target logits remain pending.
 [Executed client checks](../../docs/development/validation/mini-independent-reference-client-r1012-2026-11-13.json).
+
+## Full-capacity compute reservation
+
+The first actual independent model attempt loads the original weights but fails
+to create its context: worst-case compute PP reservation requests81933.35MiB.
+No target logits are produced. The native SDK7.2.4 build, portable ROCm10 loader
+binding and clean retirement are qualified separately; this does not make the
+numerical comparison pass.
+[Actual failed attempt](../../docs/development/validation/mini-independent-prefix-context-r1014-2026-11-13.json).
+
+`reference-demand-compute.patch` is a prepared, explicit diagnostic-only change
+for that pinned reference. With `LIE_REFERENCE_DEMAND_COMPUTE_RESERVATION=1`,
+it preserves full KV setup and fusion probes, then defers worst-case scratch
+reservation to the original actual-batch graph allocator. Context, chunk,
+numerical graph, weights and precision are retained. The default build does
+not enable the branch. Removing the insertion restores the original source
+exactly. This patch has only host syntax checks; it is not applied to the
+qualified target library or LIE production. Target build, runtime/lifetime and
+same-case numerical qualification remain required.
+[Preparation evidence and remaining gates](../../docs/development/validation/mini-reference-demand-compute-r1015-2026-11-13.json).
