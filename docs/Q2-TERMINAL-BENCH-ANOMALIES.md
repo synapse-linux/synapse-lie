@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1035 is the current original-task qualification of the no-quote DRY candidate.
+The first of19original tasks is live;one attempt each,same saved server and
+medium/MTP/nativeRoPE/runtime/cache/harness. Actual receipts verify232original
+source files,six Harbor pins and actual MTP/thinking/cache admission. No new
+score or quality fix exists yet. The completed17/19baseline and all its anomalies
+remain preserved. This advances the TB-A01 policy hypothesis to task testing;
+it does not close TB-A02 or turn a passing task into a generation repair.
+[Current frozen scope and admission](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
+
 R1034 now tests the quote-breaker candidate in real GPU generation. Both arms
 start from bit-identical saved-prefix logits and share their first14output
 tokens. Over the same first41emissions,fragment occurrences fall26->10and the
@@ -1029,13 +1038,13 @@ priorities, not confirmed product-defect severities.
   template and original tokenizer: every byte/physical prompt ID matches across
   125/139messages. This bounds input serialization for these actual cases; it
   does not explain the repeated token's probability or cached/numerical state.
-  **Next:** R959's full19-task reconciliation is already complete. R1021's
-  paired observation now isolates the first captured discrepancy before experts,
-  while the original terminal distributions remain conditional checks. Compare
-  matched embedding/HC/GDN operands and the original accepted-token target support;
-  keep the live HTTP/cache/MTP/entropy gap explicit. The largest measured residual
-  rise is layer8, but PLE metadata lists only layer1. No new task retry or policy
-  promotion follows from that correlation.
+  **Next:** R959's full19-task reconciliation and R1024/R1026/R1029/R1031
+  support/operand/precision comparisons are complete. They do not justify
+  replacing LIE HC-down to match a lower-precision reference. R1034 qualifies
+  the bounded no-quote DRY coverage hypothesis;R1035 now tests that candidate
+  on all19original tasks. Compare repeated fragments,reasoning,task outcomes
+  and wall times before promotion. Keep original HTTP/cache/MTP/entropy gaps
+  explicit;do not repeat completed observations as a pending implementation.
   CPU-only R947 shows
   less invasive existing thresholds on saved evidence, not a new admitted scope
   or a proven quality fix. Do not repeat the retired R931 capture or treat its
@@ -1137,9 +1146,12 @@ priorities, not confirmed product-defect severities.
   forced reasoning close or output-limit boundary. One is cold-cache. Their
   original PASS results do not close this issue; the independent model-state
   comparison remains pending.
-  **Next:** reconcile natural STOP/LENGTH/cancellation in the fresh active
-  native-RoPE R959 scope. If an empty final recurs, bind its actual history and state before
-  another causal comparison. Do not invent a recovered answer or repeat a
+  **Next:** the completed native-RoPE R959 retains15empty finals;the sampling,
+  tokenizer/template,accepted-prefix and conditional independent-frontier checks
+  are already complete within their recorded scopes. Observe STOP/LENGTH/
+  cancellation in current R1035. If an empty final recurs,bind its actual new
+  history/state before any further causal comparison. The no-quote candidate
+  leaves all46previously saved empty-frontier rows unchanged. Do not invent a recovered answer or repeat a
   historical output-cap increase already shown insufficient.
   **Close when:** failing captures have an explained lifecycle
   and focused empty-final/STOP/LENGTH/MTP regression checks pass without
@@ -1202,9 +1214,10 @@ priorities, not confirmed product-defect severities.
   three-cycle. No artifact/dependency repair or rescore is performed, and no
   numerical/model-policy cause is proven. This is distinct from mailman's
   aborted verifier bootstrap. [Source-bound application failure](development/validation/mini-openssl-failure-r1000-2026-11-13.json).
-  **Next:** reconcile the remaining original R959 quality outcomes and actual
-  assertions. R945 is retired, not a pending task suite. Retain its filter-bypass
-  failure and R930's unknown historical owner/mode facts explicitly.
+  **Next:** R959's19outcomes are fully reconciled,including the distinct mailman
+  bootstrap and OpenSSL application failures. Compare actual native outcomes
+  and assertions from current R1035 as they arrive. R945 is retired,not pending.
+  Retain its filter-bypass failure and R930's unknown historical owner/mode facts.
   Separate generated artifact quality from numerical and executor failures,
   without correcting the repository or supplying an expected task solution.
   **Close when:** a demonstrated LIE defect, if any, has focused coverage and

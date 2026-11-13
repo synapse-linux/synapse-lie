@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+**Current candidate,2026-11-13:** R1035 has admitted the complete original19task
+Mini with the no-quote DRY candidate,one attempt/task. The first task is active;
+no new full-suite score exists yet. Same server,weights,ROCm10,nativeRoPE,medium,
+MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
+task walls,PP/TG and anomaly counts separate;no harness patch or default promotion.
+[Frozen scope and live bindings](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
+
 **2026-11-13 — original R959 complete:** medium thinking, embedded MTP,
 ROCm10/native RoPE, C1/chunk2048/context262144. The original19tasks finish
 **17PASS/twoFAIL/no exceptions**, one attempt each. All519physical/native turns

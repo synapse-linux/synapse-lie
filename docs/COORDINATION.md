@@ -1,3 +1,42 @@
+## 2026-11-13 — original Mini R1035 admitted;first task active
+
+Plan88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119
+admitted16:49:45UTC,keeper494073/start15832634. Saved server494078/start15832710
+is live;unscored MTP/thinking/prefix-cache guard and original doctor0pass.
+Live receipts confirm232original Mini source files,six Harbor pins,five mapped
+runtime library pins,and the exact frozen invocation with no-quote DRY.
+Original first task is in progress;no completed-task or quality verdict yet.
+
+Read-only local monitoring adopts that exact keeper and collects only after
+release. The first observer remains live in the host process namespace;an
+attempt to add a second observer refused before starting. No suite restart.
+The owner-waived lease policy and all automatic owned closure/release/keeper
+checks remain as frozen below. No overlapping GPU work,production/default
+promotion,hidden task retry,reservation beyond this scope or future grant.
+
+## 2026-11-13 — original Mini no-quote DRY candidate R1035 frozen
+
+Plan `88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119`:
+one fresh complete original19task suite,same retained server6ca74ad2f5f1e504,
+original Q2 weights,ROCm10,nativeRoPE,context262144/chunk2048,C1,embeddedMTP,
+medium thinking without a numeric cap,sampling/cache/output limits unchanged.
+The only numerical configuration delta removes quote from DRY sequence breakers;
+newline/colon/asterisk remain. One attempt/task in the original order,all
+rewards/errors retained,no conditional retry or aggregation with the17/19baseline.
+No Harbor,task,parser,verifier,history or production-default patch.
+
+Thirty CPU scope/capture refusals pass,20keeper functions and original session/
+review methods are unchanged. The first read-only SSH timeout255 is preserved;
+the next fresh boot/registry/R1034strong+release/KFD/model/runtime/resource/thermal
+checks pass before stage. Original232source files and six Harbor pins are
+rechecked by the runner before workload. Frozen is not admitted.
+
+Agent10800s/task,whole218700s,CPU100C. Owner-waived leases=[]/ports=[]remain;
+no acquired-lock or peer-ACK claim. Temporary owned server,original task
+containers and command groups retire automatically,followed by strong closure,
+release and external verification. No host install,remote build,tuning,foreign
+cleanup,policy promotion,reservation or future grant.
+
 ## 2026-11-13 — R1034 fully retired; bounded DRY comparison complete
 
 Plan8a5d0a0f23910ffb77fdbb7d16c55039b82ab9ae944e7c9b2a20bb0b1aaaa3b1:

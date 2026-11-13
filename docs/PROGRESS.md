@@ -1,3 +1,29 @@
+## 2026-11-13 — original19task no-quote DRY quality suite admitted
+
+R1035 is admitted at16:49:45UTC,keeper494073/start15832634. The original first
+task is live;no completed-task verdict is available at this checkpoint. Saved
+server6ca74ad2f5f1e504,original Q2 weights,ROCm10,nativeRoPE,context262144/
+chunk2048,C1,embeddedMTP,medium thinking and cache/output bounds remain unchanged.
+Only quote is removed from DRY sequence breakers. The original19tasks run once
+in their original order;all rewards/errors are retained without conditional
+retries. The17PASS/twoFAIL baseline is preserved separately.
+
+Thirty CPU scope/capture refusals pass;20keeper functions and original session/
+review methods are unchanged. Live receipts confirm232original Mini source
+files,six Harbor pins,five mapped ROCm library pins,actual MTP drafts/thinking
+and21948cached tokens in the unscored admission guard. The saved server's
+effective invocation contains only newline/colon/asterisk breakers. Original
+Mini/Harbor/parser/verifiers/history are not patched. The initial read-only
+SSH timeout is preserved;fresh live gates pass before stage.
+
+A separate read-only monitor adopts the confirmed keeper identity and collects
+after terminal release;it has no task/server launch or retry path. A second
+observer attempt was correctly refused because the first remains live in the
+host process namespace. That local observation issue did not restart the suite.
+No production/default promotion,quality fix,complete new score or future grant
+is claimed. Stable checklist stays three closed/five open.
+[Frozen scope and live admission bindings](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
+
 ## 2026-11-13 — real DRY continuation reduces the observed repetition
 
 R1034 completes both original-weight GPU continuations on the exact retained
