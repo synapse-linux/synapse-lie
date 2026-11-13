@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R998 checks the actual long requests behind the preserved Cython failures:
+125/139messages and56904/71661physical prompt tokens. All template bytes and
+independently encoded original Gufo token IDs match exactly. The original
+metadata template's8952bytes are also confirmed by the unchanged independent
+record reader; the explicit medium/thinking-on controls and original default
+thinking preservation are retained. These two cases show no input serialization
+or tokenization discrepancy, without qualifying cached/numerical state, DRY,
+probabilities, selected EOS or quality. No runtime, original suite or qualified
+post-suite capture changes; all seven unresolved issue IDs remain open.
+[Actual long-input template/tokenizer comparison](development/validation/mini-long-template-tokenizer-r998-2026-11-13.json).
+
 R997 preserves two exact retired long-context Cython frontiers privately:
 58275tokens before the first repeated token,71802before the first subsequent
 emptySTOP. Prompt/output/witness hashes bind them to R994; no future token or
@@ -750,6 +761,10 @@ priorities, not confirmed product-defect severities.
   to the original prompt/output/witness and completed R994 audit. It is not a
   replay/admission or the original RNG/cache state; the existing short-prefix
   comparison is unchanged and cannot alone qualify this longer failure.
+  R998 now checks both underlying long requests against the original embedded
+  template and original tokenizer: every byte/physical prompt ID matches across
+  125/139messages. This bounds input serialization for these actual cases; it
+  does not explain the repeated token's probability or cached/numerical state.
   **Next:** complete the fresh native-RoPE R959 original19-task quality/repetition
   reconciliation, keeping every other control unchanged. Preserve any new exact
   failing history; the configuration discrepancy is not itself a quality fix.
@@ -773,6 +788,12 @@ priorities, not confirmed product-defect severities.
   A later numerical method must retain that actual long input and bind controls/
   resources explicitly; no new window or quality replay is admitted by retaining
   it. [Original long input preservation](development/validation/mini-long-failure-inputs-r997-2026-11-13.json).
+  R998 confirms that its71661-token prepared prompt, and the56904-token prompt
+  preceding the first repetition, match original template bytes and independently
+  encoded tokenizer IDs exactly. The unchanged independent metadata reader also
+  verifies the embedded template bytes. This extends input coverage beyond the
+  four earlier<=14640-token cases, without excluding an actual numerical/cache/
+  sampling cause. [Long original-input parity](development/validation/mini-long-template-tokenizer-r998-2026-11-13.json).
   R993's partial Cython observation adds three consecutive empty native replies
   with141/235/98reasoning tokens. Each retired witness reports coreSTOP before
   the output limit and zero forced thinking. The three native empty/error

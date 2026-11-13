@@ -1,3 +1,22 @@
+## 2026-11-13 — actual long failure prompts match original template and tokenizer
+
+R998 compares the two preserved Cython requests using their original125/139
+messages. Their56904/71661physical prompt tokens match the independently pinned
+original Gufo tokenizer exactly; every decoded prompt byte also matches the
+model-embedded Jinja template rendered by the unchanged Transformers compiler
+function with the explicit medium/thinking-on controls. Original default thinking
+preservation is retained. The xhigh control changes the reference as expected;
+it is not substituted for the run's medium setting.
+
+The unchanged independent GGUF record reader additionally confirms all8952
+template bytes directly from the original metadata record, without the C17
+parser. The actual comparison exits0 in2.298s, peak91.375C; metadata authenticity
+exits0 in1.054s, peak89.875C, both below98C. No model/GPU package or executor is
+loaded. This bounds serialization/tokenization for these two real long failures;
+it does not qualify numerical forward, cached state, DRY history, probabilities,
+EOS selection or quality. Runtime, native suite and qualified post-suite capture
+remain unchanged; seven issue IDs stay open. [Original requests, exact bytes/IDs and scope](development/validation/mini-long-template-tokenizer-r998-2026-11-13.json).
+
 ## 2026-11-13 — exact long-context failure frontiers are retained
 
 R997 privately preserves two retired Cython inputs, bound to the completed R994
