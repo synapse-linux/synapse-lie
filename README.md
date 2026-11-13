@@ -1,5 +1,22 @@
-[Current Mini investigation](docs/Q2-TERMINAL-BENCH-ANOMALIES.md):
-[native RoPE qualification R959 is admitted](docs/development/validation/mini-native-rope-r958-r959-2026-11-12.json).
+[Current original Mini result](docs/Q2-TERMINAL-BENCH.md): **17 PASS / 2 FAIL /
+0 exceptions**, all 19 original tasks completed. All 519 physical/native turns
+are reconciled, including 40 original parser rejections and 15 empty finals.
+All 2,889 collected artifacts and external retirement checks pass. Failed tasks
+remain failed; a passing task does not establish correct generation.
+[Full reconciliation](docs/development/validation/mini-full-suite-r1002-2026-11-13.json).
+
+The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has two closed
+items and six open items. Current short/long state and sampling checks narrow
+the investigation without proving independent model arithmetic. A separately
+fetched reference admits the original metadata catalog; its new C17
+[CPU-graph refusal guard](tools/qualification/REFERENCE-CPU-GUARD.md) passes
+normal and ASan/UBSan/default-LSan synthetic tests. No independent reference
+GPU forward or quality fix is claimed. No test is currently reserved by this
+checkpoint.
+
+**Historical investigation checkpoints follow.** Their admission/pending states
+describe the dated checkpoint, not a currently running suite.
+[Native RoPE qualification R959 was admitted](docs/development/validation/mini-native-rope-r958-r959-2026-11-12.json).
 The original model metadata supports context262144. The previous explicit
 static YaRN2 setting unnecessarily changes17/32frequencies and attention
 scaling even below that capacity. Only the profile changes to `native`;

@@ -11,6 +11,14 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1010 adds the standalone C17 CPU-graph refusal guard for the pinned independent
+reference. Normal and ASan/UBSan/default-LSan synthetic tests pass: both CPU
+factory routes, direct/planned/scheduler execution, unchanged output sentinels
+and retained host transfers. No original CPU compute callback is invoked.
+The initial sandbox LSan/ptrace failure stays preserved. The new helper is not
+wired into production and does not qualify model or GPU execution. Six issue
+IDs remain open. [Scope and executed checks](development/validation/mini-reference-cpu-guard-r1010-2026-11-13.json).
+
 R1008 examines the saved target distributions using the unchanged original-law
 reader: the short reconstructed empty frontier gives EOS rank 1 / probability 1
 after top-k/top-p; the long empty frontier gives rank 2 / probability 0.1324000842.

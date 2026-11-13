@@ -1,0 +1,69 @@
+{
+  "schema": "synapse-lie.independent-reference-cpu-graph-refusal.v1",
+  "date": "2026-11-13",
+  "classification": "EXECUTED-SYNTHETIC-REFUSAL-NOT-MODEL-OR-GPU-QUALIFICATION",
+  "reference_repository": "https://github.com/holden093/llama.cpp-qwen3.8-flash-next",
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "GGML_backend_API": 2,
+  "source_sha256": {
+    "tools/qualification/reference_cpu_guard.c": "3b21003c6012c168eade2666dd6fc250ad8ce1fd743d6b9350fb93656cde0a69",
+    "tools/qualification/reference_cpu_guard.h": "b9bdc23abf2e0b41e6b8a871ecb78d31177c37a6823eb25523f273a0258437c4",
+    "tools/qualification/test-reference-cpu-guard.c": "5b0b7e0a30afad4bf5b42da35de17d0ee70fc3df5ee648bdc52f2ff79361f687"
+  },
+  "runner_sha256": "670a72140e2def587701963231a7dd1a55dfe96451902694384b2d67cab48919",
+  "actual_checks": [
+    {
+      "mode": "normal",
+      "build_exit": 0,
+      "actual_test_exit": 0,
+      "checked": {
+        "passed": true,
+        "CPU_backends_guarded": 2,
+        "direct_refusals": 6,
+        "planned_refusals": 2,
+        "sentinels_unchanged": true,
+        "model_forward": false,
+        "GPU_work": false
+      }
+    },
+    {
+      "mode": "sanitized",
+      "build_exit": 0,
+      "actual_test_exit": 0,
+      "checked": {
+        "passed": true,
+        "CPU_backends_guarded": 2,
+        "direct_refusals": 6,
+        "planned_refusals": 2,
+        "sentinels_unchanged": true,
+        "model_forward": false,
+        "GPU_work": false
+      }
+    }
+  ],
+  "peak_CPU_C": 83.625,
+  "thermal_result_sha256": "5b5a57df090f32e47a4ecaed8145b1b127169c414369c1f84aa0a7f14ef008fa",
+  "initial_sandbox_failure": {
+    "actual_exit": 1,
+    "classification": "DEFAULT-LEAKSANITIZER-REFUSES-PTRACE",
+    "preserved_hashes_sha256": "456cdde69991864bae9fe4de3e9fcfe06cf3bd19ce9d69442543aa27192b19f9"
+  },
+  "LeakSanitizer_disabled": false,
+  "third_party_reference_libraries_instrumented": false,
+  "guard_and_fixture_instrumented_in_sanitized_run": true,
+  "host_allocation_and_tensor_transfer_still_work": true,
+  "CPU_graph_returns_failed_before_computation": true,
+  "graph_plan_and_scheduler_paths_exercised": true,
+  "upstream_arithmetic_modified": false,
+  "production_dependency_or_runtime_changed": false,
+  "model_forward": false,
+  "GPU_work": false,
+  "new_GPU_scope_frozen": false,
+  "future_grant": false,
+  "limits": [
+    "Install after backend registration and before creating any model/backend. The one-shot driver must use the pinned factory routes and forbid late registration/direct CPU compute APIs.",
+    "The guard replaces CPU stream compute callbacks, never the arithmetic of the independent reference. Every CPU graph fails, including planned and scheduler execution; the original callbacks are never invoked.",
+    "Positive synthetic output buffers retain their sentinels across all refused calls. This qualifies refusal, not HIP graph support, weight loading, memory fit, model numerics or task quality.",
+    "ASan/UBSan instrument the new C17 guard and fixture. Existing separately source-verified third-party shared libraries are not sanitizer-instrumented. Default LeakSanitizer succeeds outside the sandbox ptrace."
+  ]
+}

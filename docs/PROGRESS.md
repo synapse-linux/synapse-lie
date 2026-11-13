@@ -45213,3 +45213,21 @@ about14seconds old,so this is continuing activity,not only a live PID.
 Native result absent;OFF16/18/9PASS,ON waits. Observer0,local CPU51.375C<98C,
 no model request added,no harness/runtime/input/budget changes or restart.
 [Dated recurrence evidence and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#overfull-hbox-remains-active1219utc).
+## 2026-11-13 — independent reference refuses CPU graph fallback
+
+R1010 implements a standalone C17 reference guard, without editing upstream
+arithmetic or LIE production paths. Both registered CPU factory routes install
+callbacks that return failure before direct or planned graph execution; the
+reference scheduler propagates failure. Host allocation/transfers remain valid.
+Normal and ASan/UBSan/default-LSan synthetic tests pass with eight refused
+graphs and unchanged sentinels per run, peak CPU 83.625 C under the 98 C guard.
+The initial sandbox LSan/ptrace failure remains retained; leak checks are not
+disabled. Third-party libraries are source-verified but not sanitizer-built.
+[Actual checks, source pins and limits](development/validation/mini-reference-cpu-guard-r1010-2026-11-13.json).
+
+Read-only SSH reaches .157 again with the retained boot identity. Its current
+KFD client list is empty, installed ROCm is 7.2.4, and no new model/GPU scope is
+admitted. The completed original suite used the separate portable ROCm10 runtime;
+the independent reference still needs its build/runtime binding and actual GPU
+qualification. The README now distinguishes the complete 17/19 suite from the
+historical admission/pending entries. Six anomaly IDs remain open.
