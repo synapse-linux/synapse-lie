@@ -1,3 +1,28 @@
+## 2026-11-13 — command/feedback projection separates old cycles from empty replies
+
+R991 reviews 52 retained task cases/3603 native turns without starting another
+model task. The unchanged full-roundtrip projection reproduces all four known
+historical positive cases. A separate projection omits model prose and only the
+bash duration argument, preserving command bytes/order, other arguments and full
+feedback. Empty polls, rejected replies and completion-only turns remain unique
+position barriers. It detects nonempty command/feedback cycles in three old
+no-thinking cases: break-filter (293 repeats), regex (three), and mailman
+(four cycles of period 22). The old thinking-on signal consists instead of
+three empty replies with parser errors and no tool calls.
+
+The first 14 completed current tasks/331 turns have no such cycle with at least
+three repetitions and periods up to 32 turns. One nonconsecutive two-occurrence
+command/feedback group in pypi is retained separately; it is not a three-cycle
+loop or evidence that every retry is productive. Nine projection tests pass;
+the retained-data analysis exits 0 in 2.220 s, peak 94.75 C < 98 C. These are
+exact-pattern findings, not semantic-loop exclusion or a matched causal
+comparison of thinking, DRY, RoPE, kernels or refactoring.
+
+Original scores, runtime, active suite and qualified post-suite comparison remain
+unchanged. The active Cython task and remaining five cases are outside this
+completed-task snapshot. Seven issue IDs remain open; extend the same projection
+when those original traces are collected. [Source-bound cycle analysis and limits](development/validation/mini-command-feedback-cycles-r991-2026-11-13.json).
+
 ## 2026-11-13 — original Git task passes with passive ownership evidence
 
 R959 reaches 14/19 completed original tasks: 13 PASS, mailman FAIL and zero

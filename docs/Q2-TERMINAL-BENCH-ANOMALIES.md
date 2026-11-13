@@ -11,6 +11,22 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R991 separates actual nonempty command/feedback cycles from repeated empty
+parser-rejected replies. It reviews 52 retained cases/3603 native turns, with no
+new model task. All four old full-roundtrip positive cases reproduce. The new
+projection preserves exact commands and full feedback while omitting model prose
+and only bash duration; polls/rejections/completion-only turns remain unique
+barriers. It detects three historical no-thinking command-cycle cases, including
+mailman's period-22/four-cycle sequence. The old thinking-on signal is three
+empty rejected replies without tool calls. In the first 14 current completed
+tasks/331 turns, no nonempty command/feedback cycle reaches three repetitions
+within periods 1..32; one nonconsecutive pypi pair is retained separately.
+Nine projection tests and the retained-data analysis exit 0. Exact-cycle absence
+does not exclude semantic loops, establish useful retries or identify a causal
+runtime fix. The active Cython task and remaining cases still need this review.
+Seven issue IDs stay open; suite and numerical handoff are unchanged.
+[Completed-subset cycle evidence and scope](development/validation/mini-command-feedback-cycles-r991-2026-11-13.json).
+
 R990 confirms 14/19 completed original tasks: 13 PASS, mailman FAIL, no exceptions.
 Git passes in 8:04.502; all 18 physical/native turns match, including one EMPTY_FINAL
 before the inspected transport boundary. The completed subset has 331 checked
@@ -410,7 +426,7 @@ binds the new findings and focused CPU checks.
 | TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap. R985 joins the same package/dependency error to earlier native agent feedback; the pinned test runner could not be invoked. | Establish the clean-baseline/package-mutation origin where evidence permits and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | R970/R976/R982/R984/R989/R990 reconcile all 331 physical/native turns in the first 14 completed R959 tasks, preserving 18 original rejections. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
-| TB-A08 | Mailman has 56 distinct full action/observation/roundtrip projections. SPARQL repeats five native empty/error projections nonconsecutively; this is not proof of repeated physical reasoning or a nonempty command loop. | Reconcile the remaining original trajectories; exact bounded action checks do not exclude semantic loops. |
+| TB-A08 | R991 recovers three historical nonempty command/feedback cycle cases, including mailman's period 22. Current14/331turns have no cycles of at least three repetitions with periods1..32; one nonconsecutive pypi pair remains distinct from a cycle. Old thinking-on repetitions are empty parser-rejected replies without commands. | Apply the same projection to the remaining original traces; exact bounded action checks do not exclude semantic loops or establish productive retries. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
 change generation, initial credits, MTP width, numerical kernels, prompt policy,
@@ -886,6 +902,20 @@ priorities, not confirmed product-defect severities.
   R984 records five equal nonconsecutive native empty/error projections in
   SPARQL, with longest consecutive complete roundtrip 1. That equality does not
   establish repeated physical reasoning or an unproductive command loop.
+  R991 reviews 52 retained task cases/3603 turns and reproduces all four known
+  old full-roundtrip positives. Its separate nonempty bash/full-feedback
+  projection removes model prose and only the duration argument; command bytes,
+  order, other arguments and complete feedback remain exact. Ineligible turns
+  remain unique position barriers, preventing false cycles across empty polls,
+  rejected replies or completion markers. It detects historical no-thinking
+  break-filter/regex/mailman cycles, including mailman's four period-22 cycles.
+  The old thinking-on signal contains three empty rejected replies and no tool
+  calls. Current14completed/331turns have zero three-cycle cases at periods1..32,
+  with one nonconsecutive two-occurrence pypi action/feedback group recorded
+  separately. Nine projection tests and recorded-data analysis pass; active and
+  remaining tasks are outside the snapshot. This does not exclude semantic
+  loops, establish retry usefulness or attribute a causal fix to profile changes.
+  [Exact projections, source hashes and limits](development/validation/mini-command-feedback-cycles-r991-2026-11-13.json).
   **Next:** reconcile the remaining original R959 native action/feedback
   fingerprints, command failures and context-recovery behavior; distinguish useful
   retries from invariant repeated actions. **Close when:** any identified
