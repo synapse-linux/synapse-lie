@@ -11,6 +11,18 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R978 narrows the sampler-math hypothesis with independently executed unchanged
+DRY and original Gufo MTP algorithms. All 600 synthetic cases and 148 saved rows
+per condition match the current C17 F32 transform/FP64 distributions; the recorded
+no-DRY condition also reproduces 63 proposals/verifications and 22 ordinary draws,
+including RNG. Three intended input defects are detected. Two pointwise DRY
+controls pass the same mathematical comparison, but are not current generation
+replays or measured production rejection rates. Supplied breaker tokenization,
+whole-session state and the failing generation remain outside this result.
+Fixture-route and recorder failures are retained; no production fix or issue
+closure is claimed. The original Mini and qualified post-suite handoff continue
+unchanged. [Reference bindings, actual exits and exclusions](development/validation/mini-dry-mtp-law-reference-r978-2026-11-13.json).
+
 R977 narrows the C17 control-refactor hypothesis:10,625scripted-leaf comparisons
 match the unchanged original MTP finish method, normally and with sanitizers;
 three intended kept-prefix/residual/defer mutations refuse. Actual native-profile

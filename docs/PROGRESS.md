@@ -1,3 +1,32 @@
+## 2026-11-13 — independent DRY and original MTP sampling math agree
+
+R978 executes the unchanged DRY algorithm from the recorded official llama.cpp
+pin and the unchanged original Gufo distribution/proposal/verification methods.
+The current C17 sources match the retained R924 capsule. All 600 synthetic DRY
+cases and three deliberate history/mapping/double-application controls pass.
+On 148 saved numerical rows, adjusted F32 logits and ordered FP64 distributions
+agree exactly in the recorded no-DRY mode and both pointwise DRY controls.
+The recorded mode also reproduces all 63 proposals/verifications and 22 ordinary
+draws, including proposal masses, decisions and RNG. All 611 referenced saved
+blobs are hash-verified. Proposal/verification pairs have identical saved
+proposal distributions and 64-token histories; analytical acceptance plus
+residual-law error is at most 1.1102230246251565e-16.
+
+The DRY controls reuse historical logits/prefixes. Their rejection counts are
+not a measured current acceptance rate or a new generation replay. The 1,914
+supplied default breaker records are not independently tokenized here. Initial
+fixture failures remain: a dense target was wrongly sent through the compact
+normalization route; using the actual separate routes restores exact equality
+without relaxing comparisons. A recorder-only dependency-name false positive
+also remains; the final library links only the enumerated CPU dependencies.
+
+The final replay exits 0 in 3.273s, peak 89.125C below the local 98C bound.
+This is CPU numerical-reference evidence, without model forward, new GPU work,
+runtime/harness changes or a generation fix. Actual whole-prefix state and
+current failing-generation DRY behavior still need qualification. Seven stable
+issues remain open; the active original Mini and prepared post-suite comparison
+are unchanged. [Executed source pins, results, preserved failures and limits](development/validation/mini-dry-mtp-law-reference-r978-2026-11-13.json).
+
 ## 2026-11-13 — original MTP finish control agrees with the C17 boundary
 
 R977 executes the unchanged original Gufo `FinishDecode` method and the retained
