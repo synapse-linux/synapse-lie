@@ -11,6 +11,22 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R982 records10/19completed original R959 tasks:9reward1, mailman reward0,
+zero exceptions. Mailman finishes in1:37:58.957with119043reasoning tokens and
+56calls. All56physical/native turns match, including one NO_JSON_OBJECT;
+178commands/two completion markers are preserved. Every full action/observation
+list and complete roundtrip is distinct; semantic loops remain open.
+The original FAIL is not rescored: missing curl/uv errors match the pinned
+verifier's installer-fetch and uv run pytest source lines, so the test runner
+could not be invoked. No failed artifact assertion is established. Verifier
+markers identify unmet dependencies/fix-broken advice; one native agent turn
+already has curl missing. The dependency inconsistency's origin is unknown;
+no image/setup/agent cause or test patch/install/rerun follows.
+A raw-copy rejection is retained; only safe remote counts/categories/hashes are
+exported instead. The ten completed cases have219checked turns/six rejections;
+the full suite and numerical handoff continue unchanged.
+[Original result, exact boundary and bootstrap proof](development/validation/mini-mailman-boundary-bootstrap-r982-2026-11-13.json).
+
 R981 adds a separate offline sampling-law review for the forthcoming DRY capture,
 without editing the qualified R967 kit. It reuses the unchanged original DRY/MTP
 references and independently reconstructs recorded history from physical case,
@@ -695,6 +711,15 @@ priorities, not confirmed product-defect severities.
   21.806 s prefill within 2,379.545 s runner wall. This is mostly model
   generation in the instrumented core; the 97.211 s arithmetic remainder is
   not automatically transport or GPU wait because intervals differ.
+  **R982 current mailman:** original reward0/no exception after5878.956584s;
+  verifier6.494534s. Missing curl/uv errors are joined by line number to the
+  pinned original install/fetch and uv run pytest operations. The test runner
+  could not be invoked; no artifact assertion verdict is established. Preserve
+  the native FAIL and distinguish it from the older10800sagent timeout. Why
+  the package state became inconsistent remains unknown. The verifier reports
+  unmet dependencies and fix-broken advice; one native agent observation already
+  has curl missing. This does not establish image/setup/agent responsibility.
+  No benchmark patch or dependency installation is made.
   **Next:** use the existing passive observer at R959's original MTEB task19 to
   attribute its actual bootstrap/exec intervals. Reconcile those with native
   phase boundaries after completion. No R931 verifier remains to collect;

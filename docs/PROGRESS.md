@@ -1,3 +1,35 @@
+## 2026-11-13 — mailman FAIL preserves a verifier-bootstrap failure
+
+R959 reaches10/19original receipts:9reward1, one reward0, zero exceptions.
+Mailman finishes in5878.956584s(1:37:58.957), not the historical three-hour agent
+timeout. Its agent phase takes5817.548806s, verifier6.494534s, with119043reasoning
+tokens across56completed model calls; backend failed/cancelled/output-validation
+and literal-token-loop deltas are zero.
+
+R982 binds all56physical/native turns with the unchanged original parser/agent:
+178commands, two completion markers and one NO_JSON_OBJECT already present before
+the inspected transport boundary. All56full action lists, observation lists and
+complete roundtrips are distinct; semantic loops remain unqualified. The ten
+completed tasks retain219checked turns and six original parser rejections.
+
+The native reward0 is preserved. A remote count/hash projection finds one missing
+curl command and three missing uv commands in verifier output. Error line numbers
+match the pinned original test.sh's uv-installer fetch and its uv run pytest
+invocation. The test runner could not be invoked; this is a bootstrap failure,
+not evidence of a failed artifact assertion. The original source contains curl
+installation; verifier output also reports unmet dependencies and fix-broken
+advice (two markers each). One native agent observation already has curl missing.
+Why the package state became inconsistent, or whether image/setup/agent changes
+contributed, remains unresolved. Literal Dockerfile/source features do not prove
+image binary presence, a network cause or agent damage.
+
+Automatic review rejects raw verifier copying before child launch. The successful
+replacement exports only closed numeric categories/hashes; no raw verifier text
+is copied. No task/verifier patch, dependency install, task retry or solution
+injection. The boundary replay exits0,5.341s,91.625C<98C; original SQLite task11
+continues. Seven issue IDs remain open; the full suite and post-suite handoff
+remain active. [Original result, source-bound bootstrap and precise limits](development/validation/mini-mailman-boundary-bootstrap-r982-2026-11-13.json).
+
 ## 2026-11-13 — separate current-DRY sampling replay is qualified offline
 
 R981 prepares the missing sampling-law review for the later numerical capture.
