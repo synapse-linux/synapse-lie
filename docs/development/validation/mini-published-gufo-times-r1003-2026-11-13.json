@@ -11,6 +11,8 @@
   "reference_profile": "mtp-7",
   "reference_backend": "rocm",
   "reference_backend_version": "10.0",
+  "reference_sampling_or_thinking_controls_recorded": false,
+  "reference_run_metadata_sha256": "82279d1fa478042a147da991469266fd7ed734b9978e0d2f6d77efadd0958a0c",
   "LIE_quant": "original-antirez-Q2",
   "LIE_context": 262144,
   "LIE_controls": "medium thinking; embedded MTP; ROCm10; native RoPE; one original attempt per task",
@@ -154,7 +156,7 @@
     }
   ],
   "private_LIE_counts_sha256": "68e70cd83943b45b7f5b4b9b95658205bb192d7211ee1e728670bf4e2f3ec7fa",
-  "comparison_source_sha256": "da1e5b4ae241caef1dd3ddc3067a25701289b65b690372b199daae28a2963672",
+  "comparison_source_sha256": "ce6bf8d07041ca4d6df2b18b454ef6fd370861249abbb84080e9dcde8ee5f3d8",
   "paired_same_weights_or_controls": false,
   "causal_engine_speedup_claim": false,
   "GPU_kernel_throughput_benchmark": false,
@@ -162,7 +164,7 @@
   "raw_interaction_or_logical_identifiers_exported": false,
   "limits": [
     "Published task durations and original LIE trial wall times include agent/environment work; these are not PP/TG kernel measurements.",
-    "The reference has different weights, quantization, context and sampling controls. Task timing differences are descriptive, not an isolated engine comparison.",
+    "Reference weights/quantization and context differ. Its sampling and thinking controls are not recorded in the public run metadata, so task timing differences are descriptive rather than an isolated engine comparison.",
     "Only actually completed LIE tasks are included. Failed tasks remain failed and no incomplete full-suite score is inferred."
   ]
 }

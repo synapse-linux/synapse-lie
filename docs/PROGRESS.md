@@ -1,3 +1,34 @@
+## 2026-11-13 — terminal probabilities redirect the independent-reference investigation
+
+R1008 computes original-law target distributions on already collected rows:
+the reconstructed short empty frontier assigns EOS rank 1 / probability 1 after
+top-k/top-p; the long empty frontier assigns rank 2 / probability 0.1324000842.
+The pre-repetition frontier has no EOS in truncated support. Recorded draws
+agree with the reference. This is not the old HTTP entropy/cache state or proof
+of correct model arithmetic; an independent target forward is the missing
+discriminator, rather than a speculative sampler alteration.
+[Saved-row analysis and source bindings](development/validation/mini-terminal-probability-r1008-2026-11-13.json).
+
+R1009 independently fetches the MIT llama.cpp compatibility fork at 3691444d,
+verifies all 3,624 Git blobs, and builds only CPU metadata libraries with an
+already cached CMake, without installations. A C17 no_alloc client admits the
+exact original 1,256-descriptor qwen4exp catalog (248,320 vocabulary entries; 48 main layers);
+a block-valid but wrong routed-down width 512 rejects at actual tensor-shape
+binding. No context/graph/forward/tensor data is used. Both sparse metadata
+fixtures are removed after qualification; source, manifests/logs and actual
+failed API/link/preparation exits remain retained. This is a metadata gate,
+not GPU/memory-fit/numerical/MTP qualification or a new LIE dependency. The
+current source shows HIP kernels for the graph's main families, but actual
+placement/support still needs qualification and CPU neural fallback must refuse.
+[Executed independent admission and limitations](development/validation/mini-independent-metadata-admitted-r1009-2026-11-13.json).
+
+R1006 confirms public Gufo run metadata lacks named sampling/thinking controls
+at every JSON nesting level. The timing comparison now says unrecorded rather
+than asserting different controls. All original timings/scores stay unchanged.
+The initial read-only tool queries found .155 SSH refusing and .157 SSH timing
+out; the next read-only retry reaches .157 with its retained boot identity.
+No GPU admission occurs. Six issue IDs remain open.
+
 ## 2026-11-13 — parser/framing diagnostic item closed against the completed suite
 
 R1007 closes TB-A07's actual diagnostic scope: accepted ATIF prose is not raw

@@ -11,6 +11,19 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1008 examines the saved target distributions using the unchanged original-law
+reader: the short reconstructed empty frontier gives EOS rank 1 / probability 1
+after top-k/top-p; the long empty frontier gives rank 2 / probability 0.1324000842.
+The pre-repetition frontier excludes EOS from its truncated support. All saved
+draws match the reference; this is not a replay of original HTTP/cache/entropy
+state or proof of correct model arithmetic. R1009 opens a concrete independent
+reference route: the original qwen4exp catalog passes a no-allocation metadata
+load, while a block-valid but wrong routed-down width is rejected. No tensor
+payload, model context, forward or GPU is used. Its numerical/GPU qualification
+is still pending; six issue IDs remain open.
+[Saved terminal distributions](development/validation/mini-terminal-probability-r1008-2026-11-13.json),
+[independent metadata admission](development/validation/mini-independent-metadata-admitted-r1009-2026-11-13.json).
+
 R1007 closes **TB-A07 only**: all519original physical/native boundaries match,
 including all40native parser rejections, and ten focused diagnostic regressions
 pass. Accepted ATIF prose is not reparsed as raw JSON; native parser rejection,
@@ -581,7 +594,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; no production repair follows. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
-| TB-A02 | All19R959 tasks retain15empty finals, including an81reasoning-token cold-prefix EOS in MTEB. STOP precedes output limits without forced thinking. Full physical/native boundaries match; the short and actual long independent-prefix tests find no divergence in their tested states. | Bind the original live sampler state at the terminal, including deferred MTP decisions/history/RNG. The completed reconstructed-prefix tests do not recover that HTTP/cache/entropy state or qualify independent whole-model arithmetic. No fabricated answer, EOS mask or harness edit. |
+| TB-A02 | All19R959 tasks retain15empty finals. Tested short/long reconstructed states match; the short frontier gives EOS probability 1 after top-k/top-p, the long frontier 0.1324000842. R1009's independent qwen4exp loader now admits the original metadata catalog, without tensor data or forward. | Qualify an independent same-weight GPU target comparison before attributing the point-mass terminal to RNG. Metadata admission is not numerical or memory-fit qualification; reject CPU neural forward/fallback. Retain the original live HTTP/cache/entropy-state gap. No fabricated answer, EOS mask or harness edit. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap. R985 joins the same package/dependency error to earlier native agent feedback; the pinned test runner could not be invoked. | Establish the clean-baseline/package-mutation origin where evidence permits and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |

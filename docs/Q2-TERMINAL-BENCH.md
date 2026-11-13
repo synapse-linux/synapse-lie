@@ -10,8 +10,9 @@ verification passed. A task PASS does not close generation anomalies.
 [Full reconciliation](development/validation/mini-full-suite-r1002-2026-11-13.json).
 
 Task wall times below include environment, agent and verifier work. Gufo's
-[published results](https://kyuz0.github.io/terminal-bench-mini/) use Q4, MTP7,
-context133760 and different sampling controls; this is a descriptive task-time
+[published results](https://kyuz0.github.io/terminal-bench-mini/) use Q4, MTP7 and
+context133760; its sampling/thinking controls are not recorded in the public
+run metadata, including nested fields. This is a descriptive task-time
 comparison, not a paired engine or PP/TG benchmark. Gufo passes19/19; LIE's
 failed tasks remain failed. Published data is pinned to official commit60739af2,
 generated2026-10-27, rather than the stale search-engine snapshot.
@@ -41,7 +42,7 @@ generated2026-10-27, rather than the stale search-engine snapshot.
 Summed original task walls: LIE **10:39:24**,
 including its two failures; Gufo **13:48:35**,
 all passes. These totals do not establish a speedup with different weights,
-profiles and outcomes. [Pinned comparison fields](development/validation/mini-published-gufo-times-r1003-2026-11-13.json).
+profiles/outcomes and unrecorded reference sampling. [Pinned comparison fields](development/validation/mini-published-gufo-times-r1003-2026-11-13.json).
 
 The subsequent independent-prefix diagnostic has operational/numerical-state
 checks passed, but its separate sampling reviewer retains exit1 for a naturally
@@ -60,6 +61,16 @@ rejections. This broader bounded result still does not reconstruct the original
 HTTP/cache/entropy session or prove independent model arithmetic/general quality.
 The GPU is released; no further scope is reserved.
 [Long-input numerical and sampling evidence](development/validation/mini-long-prefix-completed-r1005-2026-11-13.json).
+R1008 additionally finds declared EOS probability 1 after top-k/top-p at the
+reconstructed short empty frontier; the long empty frontier has probability
+0.1324000842. These saved-row probabilities are not the original HTTP entropy/
+cache trace. [Terminal distribution analysis](development/validation/mini-terminal-probability-r1008-2026-11-13.json).
+R1009 builds a separate independent reference solely to admit the original
+qwen4exp metadata catalog with no allocations/tensor data. The positive case
+passes; an invalid routed-down dimension is rejected. This opens a same-artifact
+reference route but is not a weight load, GPU result, memory-fit or quality
+qualification and adds no production dependency.
+[Executed independent metadata admission](development/validation/mini-independent-metadata-admitted-r1009-2026-11-13.json).
 Earlier dated checkpoints below are historical.
 
 **Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF
