@@ -1,3 +1,32 @@
+## 2026-11-13 — no-quote candidate preserves a real Git task failure
+
+At the six-task checkpoint, R1035 has five PASS, one FAIL and no exceptions.
+The original cobol-modernization task is active. Git-leak-recovery fails in
+483.037335 s after its independent baseline passed in 229.147641 s; fix-git
+passes in 254.666078 s. The earlier mistaken user-facing Git-leak PASS statement
+was explicitly corrected. No full-suite result or promotion is claimed.
+
+R1038 audits pypi-server, nginx-request-logging and git-leak-recovery. All 24
+physical/native boundaries match, bringing inspected coverage to 54 turns
+across five completed tasks. One response is invalid JSON before and after
+original extraction; the original parser rejects it and executes no tool.
+There are no parser warnings, duration caps, empty finals, literal-token
+episodes or exact nonempty command-feedback three-cycles in these packets.
+Semantic usefulness remains outside that finding.
+
+A closed metadata-only verifier projection records four passed checks, one
+failed assertion and one warning. No native exception or recognized bootstrap
+marker is observed. Raw verifier logs, source and expected content stay on
+the target. No generated artifact, dependency, harness, parser or reward is
+repaired. Zero core output-validation failures does not erase original parser
+rejections. The outcome regression does not establish DRY causality.
+
+Read, replay and classification checks exit 0, with peak CPU 94.125 C. No new
+GPU scope, model forward, task retry, default change or issue closure occurs.
+The admitted original suite and its automatic keeper remain unchanged. The
+stable checklist retains three closed and five open IDs.
+[Completed batch, failure counts and source bindings](development/validation/mini-dry-completed-batch-r1038-2026-11-13.json).
+
 ## 2026-11-13 — no-quote suite reaches four PASS;OCaml wait attributed
 
 Current R1035 has completed the first four original tasks with PASS/no

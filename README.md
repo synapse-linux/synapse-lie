@@ -1,6 +1,6 @@
 The [no-quote DRY candidate suite](docs/development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json)
-is now running the original19Mini tasks,one attempt each. Four tasks have
-completed with PASS;the full result is pending. Same saved server,
+is running the original 19 Mini tasks, one attempt each. At the six-task
+checkpoint: five PASS, one FAIL, no exceptions; the full result is pending. Same saved server,
 weights,medium/MTP and harness;only the quote breaker changes. Its
 [first completed task](docs/development/validation/mini-dry-first-task-r1036-2026-11-13.json)
 passes in7:41with9turns,one genuine missing-`plan` rejection and no empty finals.
@@ -8,6 +8,11 @@ No complete new suite score or default promotion is available yet.
 The [OCaml audit](docs/development/validation/mini-dry-ocaml-r1037-2026-11-13.json)
 matches all21physical/native turns with no parser rejection or empty final.
 Its529.056sverifier phase is separate from model generation.
+The [next completed-task audit](docs/development/validation/mini-dry-completed-batch-r1038-2026-11-13.json)
+preserves git-leak-recovery FAIL: four verifier checks pass and one fails.
+All 24 new physical/native boundaries match, including one malformed JSON
+response. Zero core transport errors do not erase this parser rejection.
+The candidate remains unpromoted; no task is repaired or retried.
 
 [Completed baseline Mini result](docs/Q2-TERMINAL-BENCH.md): **17 PASS / 2 FAIL /
 0 exceptions**, all 19 original tasks completed. All 519 physical/native turns

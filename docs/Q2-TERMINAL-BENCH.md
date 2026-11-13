@@ -2,8 +2,9 @@
 # Q2 arithmetic: real task qualification
 
 **Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate,one attempt/task. The first four tasks
-pass;git-leak-recovery is active and no new full-suite score exists yet.
+Mini with the no-quote DRY candidate, one attempt per task. At 17:50 UTC, six
+tasks are complete: five PASS, one FAIL, no exceptions; cobol-modernization
+is active. Git-leak-recovery fails and no new full-suite score exists yet.
 Same server,weights,ROCm10,nativeRoPE,medium,
 MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
 task walls,PP/TG and anomaly counts separate;no harness patch or default promotion.
@@ -31,8 +32,22 @@ Current completed candidate task walls,retaining original fractional seconds:
 | --- | --- | ---: | --- |
 | break-filter-js-from-html | PASS | 461.516596 | All9turns match;one missing-`plan` rejection,no empty finals |
 | fix-ocaml-gc | PASS | 1417.940597 | All21turns match;no parser rejection or empty final |
-| pypi-server | PASS | 311.796583 | Task receipt/metrics available;physical/native audit pending |
-| nginx-request-logging | PASS | 184.717078 | Task receipt/metrics available;physical/native audit pending |
+| pypi-server | PASS | 311.796583 | All7turns match;no parser rejection or empty final |
+| nginx-request-logging | PASS | 184.717078 | All3turns match;no parser rejection or empty final |
+| git-leak-recovery | FAIL | 483.037335 | All14turns match;one malformed JSON rejection;four verifier checks pass,one fails |
+| fix-git | PASS | 254.666078 | Task receipt/metrics available;physical/native audit pending |
+
+[R1038 completed-task evidence](development/validation/mini-dry-completed-batch-r1038-2026-11-13.json)
+adds 24 canonical physical/native turns, bringing inspected coverage to 54
+turns across the first five tasks. Git-leak-recovery fails a source-bound
+pytest assertion, with no native exception or recognized bootstrap marker.
+Its independent baseline passed in 229.147641 s; the candidate fails in
+483.037335 s. This is an observed outcome regression, not proof of DRY causality.
+One response is invalid JSON in both the whole answer and the original parser's
+extraction; zero tool calls execute on that rejected turn. No transport or
+thinking/answer boundary mismatch is found. No exact nonempty three-cycle is
+found in the inspected projections; semantic usefulness remains unqualified.
+The full suite continues unchanged and the candidate is not promoted.
 
 The [OCaml phase audit](development/validation/mini-dry-ocaml-r1037-2026-11-13.json)
 separates its529.056335soriginal verifier interval from model work. Seventeen

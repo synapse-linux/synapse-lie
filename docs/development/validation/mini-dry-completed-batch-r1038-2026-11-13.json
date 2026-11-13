@@ -1,0 +1,454 @@
+{
+  "schema": "synapse-lie.original-Mini-no-quote-batch-audit.v1",
+  "date": "2026-11-13",
+  "parent_commit": "80dee8d1582bdceb1c13e31391a1703e6d801e12",
+  "original_plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+  "completed_batch": [
+    {
+      "task": "pypi-server",
+      "original_outcome": {
+        "task": "pypi-server",
+        "passed": true,
+        "reward_one": true,
+        "exception_type": null,
+        "original_wall_seconds": 311.796583,
+        "native_phase_seconds": {
+          "environment_setup": 7.667496,
+          "agent_setup": 27.597276,
+          "agent_execution": 240.958712,
+          "verifier": 14.060406
+        },
+        "phase_rates": {
+          "prefill": 1215.8156090819666,
+          "decode": 42.53428345969027
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 2641,
+          "mtp_accepted_tokens": 2130
+        },
+        "reasoning_tokens": 1230,
+        "scheduler_deltas": {
+          "completed": 7,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "literal_loop_episodes": 0,
+        "native": {
+          "agent_steps": 7,
+          "parser_rejections": 0,
+          "empty_rejected_finals": 0,
+          "empty_terminal_waits": 0,
+          "zero_usage_steps": 0,
+          "longest_action_run": 2,
+          "longest_observation_run": 1,
+          "longest_roundtrip_run": 1,
+          "trajectory_sha256": "2123db375545dba95f164c77b98605e568391984fdefcfb8bc8158b20fad38a3"
+        },
+        "receipt_sha256": "d8ae883e11de52c86a2b8e0511634a87d419809309f01460e67e47a238a6e821",
+        "before_sha256": "caf3ca8241e30e253112477b1e78f30ecc8b470cc49074ed3c0fa7d5173fbaca",
+        "after_sha256": "545db81f3e9825d13e9052706a0f1c2a10e27affff5da1abc6475afada1517ab"
+      },
+      "historical_baseline": {
+        "passed": true,
+        "original_wall_s": 378.987416,
+        "native_phase_s": {
+          "environment_setup": 7.741548,
+          "agent_setup": 28.508712,
+          "agent_execution": 308.451635,
+          "verifier": 12.756833
+        },
+        "reasoning_tokens": 1400,
+        "turns": 12,
+        "parser_rejections": 0,
+        "empty_finals": 0,
+        "literal_token_episodes": 0
+      },
+      "physical_native": {
+        "turns": 7,
+        "all_boundaries_match": true,
+        "original_parser_rejections": 0,
+        "parser_warning_turns": 0,
+        "original_duration_caps": 0,
+        "rejected_details": [],
+        "identical_action_runs": [
+          {
+            "first_native_turn_ordinal": 5,
+            "turns": 2,
+            "function_names": [
+              "mark_task_complete"
+            ],
+            "nonempty_bash_calls_per_turn": 0
+          }
+        ],
+        "exact_nonempty_three_cycle_found": false,
+        "exact_cycle_projection_sha256": "b1bb8a257a189e7c002e5ec0f92273b812b6adb7a7859ee42a61ba24b477b8c2"
+      }
+    },
+    {
+      "task": "nginx-request-logging",
+      "original_outcome": {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "reward_one": true,
+        "exception_type": null,
+        "original_wall_seconds": 184.717078,
+        "native_phase_seconds": {
+          "environment_setup": 7.513432,
+          "agent_setup": 25.85637,
+          "agent_execution": 116.149465,
+          "verifier": 13.607903
+        },
+        "phase_rates": {
+          "prefill": 1233.0396781241873,
+          "decode": 45.70210820552196
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 1937,
+          "mtp_accepted_tokens": 1666
+        },
+        "reasoning_tokens": 843,
+        "scheduler_deltas": {
+          "completed": 3,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "literal_loop_episodes": 0,
+        "native": {
+          "agent_steps": 3,
+          "parser_rejections": 0,
+          "empty_rejected_finals": 0,
+          "empty_terminal_waits": 0,
+          "zero_usage_steps": 0,
+          "longest_action_run": 1,
+          "longest_observation_run": 1,
+          "longest_roundtrip_run": 1,
+          "trajectory_sha256": "12dbbda2d4713b4ee7cccc03ca1ab9388fd18fd4b9bb2e81bcf7abb875bbd9b7"
+        },
+        "receipt_sha256": "f9e164a27eb41e10132965738699f9c10e02344e7bee0254e592605cd7bd3122",
+        "before_sha256": "545db81f3e9825d13e9052706a0f1c2a10e27affff5da1abc6475afada1517ab",
+        "after_sha256": "5d21d29eb987221eec47aa3e64282c827e84c53dd296e6eb13a135e5c8cd9493"
+      },
+      "historical_baseline": {
+        "passed": true,
+        "original_wall_s": 224.152452,
+        "native_phase_s": {
+          "environment_setup": 7.511999,
+          "agent_setup": 27.446364,
+          "agent_execution": 153.161983,
+          "verifier": 14.344229
+        },
+        "reasoning_tokens": 1041,
+        "turns": 5,
+        "parser_rejections": 0,
+        "empty_finals": 0,
+        "literal_token_episodes": 0
+      },
+      "physical_native": {
+        "turns": 3,
+        "all_boundaries_match": true,
+        "original_parser_rejections": 0,
+        "parser_warning_turns": 0,
+        "original_duration_caps": 0,
+        "rejected_details": [],
+        "identical_action_runs": [],
+        "exact_nonempty_three_cycle_found": false,
+        "exact_cycle_projection_sha256": "25021335759ba7c5a5450695f8215463fc17262f74d2edfaa349e8adc87ba1bb"
+      }
+    },
+    {
+      "task": "git-leak-recovery",
+      "original_outcome": {
+        "task": "git-leak-recovery",
+        "passed": false,
+        "reward_one": false,
+        "exception_type": null,
+        "original_wall_seconds": 483.037335,
+        "native_phase_seconds": {
+          "environment_setup": 7.560436,
+          "agent_setup": 28.389584,
+          "agent_execution": 405.9384,
+          "verifier": 19.632216
+        },
+        "phase_rates": {
+          "prefill": 1279.5400350126022,
+          "decode": 38.58755438064105
+        },
+        "MTP": {
+          "mtp_drafted_tokens": 8806,
+          "mtp_accepted_tokens": 6391
+        },
+        "reasoning_tokens": 7154,
+        "scheduler_deltas": {
+          "completed": 14,
+          "failed": 0,
+          "cancelled": 0,
+          "output_validation_errors": 0,
+          "reasoning_only_stops": 0,
+          "length_in_reasoning": 0,
+          "length_in_answer": 0
+        },
+        "literal_loop_episodes": 0,
+        "native": {
+          "agent_steps": 14,
+          "parser_rejections": 1,
+          "empty_rejected_finals": 0,
+          "empty_terminal_waits": 0,
+          "zero_usage_steps": 0,
+          "longest_action_run": 1,
+          "longest_observation_run": 1,
+          "longest_roundtrip_run": 1,
+          "trajectory_sha256": "b5d400674d33e88c55627dca8a9fa607c7db2c364e5ba6443c36abf168a2fe62"
+        },
+        "receipt_sha256": "6fcc1dddca41109f4a12485618195d5e38435e08841c295111411d472e02c475",
+        "before_sha256": "5d21d29eb987221eec47aa3e64282c827e84c53dd296e6eb13a135e5c8cd9493",
+        "after_sha256": "eba94de99ad335a83387b94c9bd4a2152ab63b7a4a96d23273c0ec5ccce3361d"
+      },
+      "historical_baseline": {
+        "passed": true,
+        "original_wall_s": 229.147641,
+        "native_phase_s": {
+          "environment_setup": 7.616821,
+          "agent_setup": 27.867366,
+          "agent_execution": 151.348893,
+          "verifier": 20.664312
+        },
+        "reasoning_tokens": 1097,
+        "turns": 9,
+        "parser_rejections": 0,
+        "empty_finals": 0,
+        "literal_token_episodes": 0
+      },
+      "physical_native": {
+        "turns": 14,
+        "all_boundaries_match": true,
+        "original_parser_rejections": 1,
+        "parser_warning_turns": 0,
+        "original_duration_caps": 0,
+        "rejected_details": [
+          {
+            "native_turn_ordinal": 7,
+            "original_category": "INVALID_JSON",
+            "raw_answer_sha256": "f64b108fb7f9ab1b902dac0a90ee5c868963b04c5b429a6405a93abc466e1cdb",
+            "syntax": {
+              "whole_answer": {
+                "JSON_valid": false,
+                "error_class": "Expecting property name enclosed in double quotes",
+                "error_message_sha256": "46b8f9b162022179183474d112a17a9941c06589cf9004886ba1b12eec3e3b5d",
+                "offset": 476,
+                "line": 6,
+                "column": 3,
+                "at_character_class": "JSON_PUNCTUATION",
+                "preceding_character_class": "Zs",
+                "content_characters": 778
+              },
+              "original_extracted_content": {
+                "JSON_valid": false,
+                "error_class": "Expecting property name enclosed in double quotes",
+                "error_message_sha256": "46b8f9b162022179183474d112a17a9941c06589cf9004886ba1b12eec3e3b5d",
+                "offset": 474,
+                "line": 4,
+                "column": 3,
+                "at_character_class": "JSON_PUNCTUATION",
+                "preceding_character_class": "Zs",
+                "content_characters": 776
+              }
+            },
+            "tool_calls_on_rejected_turn": 0
+          }
+        ],
+        "identical_action_runs": [],
+        "exact_nonempty_three_cycle_found": false,
+        "exact_cycle_projection_sha256": "8e39f86450439076d2adb6533c8ba20f1cb7e83fe61c6a752b7427ba3bec7298"
+      }
+    }
+  ],
+  "physical_native": {
+    "new_turns": 24,
+    "all_boundaries_match": true,
+    "new_original_rejections": 1,
+    "previously_checked_turns": 30,
+    "total_checked_turns": 54,
+    "completed_tasks_checked": 5,
+    "total_original_rejections_in_checked_tasks": 2,
+    "empty_finals_in_checked_tasks": 0,
+    "literal_token_episodes_in_checked_tasks": 0,
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "original_agent_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "canonical_decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "original_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "proof_sha256": "109b0374ab4665c305da0e99b621df03d39b402992f936565d59938a1e673072",
+    "classification_sha256": "047ab14d50dc40a8bb4a0e9dec5e4a50b17c75a6a6adb3d7246ef7b927b35e0d"
+  },
+  "failed_task_verifier": {
+    "task": "git-leak-recovery",
+    "original_reward": 0,
+    "exception_type": null,
+    "counts": {
+      "passed": 4,
+      "failed": 1,
+      "warning": 1
+    },
+    "one_source_bound_assertion": {
+      "original_test_source_line": 16,
+      "assertion_category": "OTHER_SOURCE_ASSERTION",
+      "returncode_referenced": false,
+      "stdout_referenced": false,
+      "stderr_referenced": false
+    },
+    "bootstrap_marker_occurrences": {},
+    "count_markers_are_not_distinct_failures": true,
+    "quiet_output_unnamed_passes_not_zero_passed_checks": true,
+    "raw_verifier_or_expected_source_exported": false,
+    "counts_sha256": "84345b86003e5004acb63eb48bc2ed06fcf484f052d37f7e057ee4bea97b6299",
+    "assertion_projection_sha256": "9b527ef5e88ef00c6e408c4bddf129c0c61c6cb0fe37fe7288497bd1947be6f6",
+    "counts_authority_sha256": "39ed530dd7c004ef1f8a22b47c72bd392c5963d210fcf1d9778b3882d939a864",
+    "assertion_authority_sha256": "259b57ce41126015c78d8bc0e2857779c7e6a236d23f68846b9b6a227e9ba222",
+    "syntax_boundary": {
+      "passed": true,
+      "task": "git-leak-recovery",
+      "native_turn_ordinal": 7,
+      "raw_answer_sha256": "f64b108fb7f9ab1b902dac0a90ee5c868963b04c5b429a6405a93abc466e1cdb",
+      "syntax_category": "OTHER_JSON_SYNTAX",
+      "original_rejection_preserved": true,
+      "raw_generated_text_exported": false,
+      "new_GPU_work": false,
+      "source_parser_or_model_modified": false
+    }
+  },
+  "reported_suite_checkpoint": {
+    "observed_at": "2026-11-13T17:56:39.728951+00:00",
+    "planned": 19,
+    "completed": 6,
+    "passes": 5,
+    "failures": 1,
+    "exceptions": 0,
+    "active_task": "cobol-modernization",
+    "all_original_rewards": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 461.516596
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 1417.940597
+      },
+      {
+        "task": "pypi-server",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 311.796583
+      },
+      {
+        "task": "nginx-request-logging",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 184.717078
+      },
+      {
+        "task": "git-leak-recovery",
+        "passed": false,
+        "reward": 0.0,
+        "exception_type": null,
+        "wall_seconds": 483.037335
+      },
+      {
+        "task": "fix-git",
+        "passed": true,
+        "reward": 1.0,
+        "exception_type": null,
+        "wall_seconds": 254.666078
+      }
+    ],
+    "observation_sha256": "d8d1882e0429330734a26ee59a8d161c0dafe06973829caf9438373a2ec6204b",
+    "full_suite_complete": false,
+    "final_inventory_and_retirement_verified": false
+  },
+  "historical_full_baseline": {
+    "passes": 17,
+    "failures": 2,
+    "exceptions": 0,
+    "proof_sha256": "916500621cf18b9a060b615514f283f23c646487227bad8deb2f6a2c8e42bdae"
+  },
+  "actual_checks": {
+    "read-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 5.545378678012639,
+      "peak_C": 90.75,
+      "proof_sha256": "0f1bde427253fe5c7b2f46d6f5984f929bfab8a8b290e59a9f509ea365ae6ca9"
+    },
+    "replay-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 2.3313179429387674,
+      "peak_C": 93.75,
+      "proof_sha256": "d0c7a1b5abbe2f78acf223c5953daae1890077c0dad1abce911ec84e7ccc6092"
+    },
+    "classification-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1050265139201656,
+      "peak_C": 94.125,
+      "proof_sha256": "1176213884e4925a25ef32702b14ef432dd369a7327089fa37bc4ab8b5f6bca9"
+    },
+    "assertion-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 2.230069795041345,
+      "peak_C": 82.75,
+      "proof_sha256": "aec92e5a9dbfea345385da4a25899704abac5fa7cf27db544b9e406fc15ed433"
+    },
+    "json-boundary-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1417202489683405,
+      "peak_C": 85.75,
+      "proof_sha256": "6bc18d9508ea4c9f839b7191b40ac05f0acaf52e0377721ab0d796f80bec05d3"
+    }
+  },
+  "closed_verifier_reader_exit_code": 0,
+  "read_commands_sha256": "f06f9db486989b954754f8a693ebcb7bc97b0b38086f96e1ecc48406ac1f6627",
+  "method_sha256": {
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/read.py": "697cb0112f11e796794acb1d38a258fe7811171e4fefa2d38c086f3847625b25",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/replay.py": "4fad3e094cde01a8e6bc436dcabdf6904861da20939a2e13a0de6fb65103ea48",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/replay-batch.py": "0d0bc4c7db13b55c3c4dced5151ffad57fb3a79ae07c24a24de7a3c43869e7de",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/classify.py": "666c260e036fd9e2e03004e44bc5d1a7f0fbf2af03074f59c795764e090c3c96",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/classify-json-boundary.py": "e301aeffd96df0a72a3ab106c0398d31fc3600cf86216eaa1b7b788995541dfc",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/closed-verifier-projection.py": "34b911a1843fa8196ca6c824b6aa2fbea90159ea680e33c87ae2f022fef82d90",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/read-verifier-counts.py": "871e43c2658f7fa3654061617230014a8eea2095f682c8dd8bb0e90c764c95e4",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/closed-assertion-source.py": "2b76633b0e2f7db72a6bb9a7665c63816bf21128e16c38bdcf671b4ecd8b6423",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/read-assertion-category.py": "724fe200ab1f11b60885ef6ea4c6caa0c909f85e4457db6f7d8508bc7110e157",
+    "evidence/mini-dry-completed-batch-audit-20261113-r1038/record.py": "b5ad7dd3fed0ec7c85f5d145ff07b39e75fa10c49c0f7eb0456ec05de8730a03"
+  },
+  "production_runtime_or_policy_changed": false,
+  "policy_promoted": false,
+  "original_tasks_retried_repaired_or_rescored": false,
+  "original_harness_parser_or_verifier_modified": false,
+  "new_GPU_work": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "future_grant": false,
+  "limits": [
+    "The6task checkpoint is partial;only the first5completed task physical/native boundaries have been audited.",
+    "Baseline and candidate are independent generated attempts,not matched RNG or an isolated kernel benchmark.",
+    "git-leak-recovery is an observed outcome regression;the data does not prove DRY is its cause.",
+    "The source-bound pytest assertion fails;recognized bootstrap markers are absent.The classifier does not identify a direct returncode==0 assertion.No task solution or expected content is exported.",
+    "No exact command-feedback three-cycle at inspected periods1..32does not rule out semantic or unproductive retries.",
+    "Zero core output-validation errors does not mean zero original Harbor parser rejections.",
+    "The current candidate is not promoted;all original failures,generated syntax errors and earlier baseline outcomes remain preserved."
+  ]
+}

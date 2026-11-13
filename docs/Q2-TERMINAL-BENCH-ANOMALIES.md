@@ -12,7 +12,8 @@ close an anomaly. No item below is fixed by this documentation change.
 ## Checkpoint and scope
 
 R1035 is the current original-task qualification of the no-quote DRY candidate.
-The first four original tasks pass and task5is live;one attempt each,same saved server and
+At 17:50 UTC, six original tasks are complete: five PASS, one FAIL, no exceptions;
+cobol-modernization is live. One attempt each, same saved server and
 medium/MTP/nativeRoPE/runtime/cache/harness. Actual receipts verify232original
 source files,six Harbor pins and actual MTP/thinking/cache admission. No new
 score or quality fix exists yet. The completed17/19baseline and all its anomalies
@@ -38,6 +39,19 @@ intervals remain explicit. No all-GPU,network/installer or semantic-loop cause
 is inferred. Historical recording-install failure remains unexplained,and the
 missing-`plan` failure from task1remains preserved. Three IDs closed/five open.
 [OCaml timing and residual limits](development/validation/mini-dry-ocaml-r1037-2026-11-13.json).
+
+R1038 audits pypi-server, nginx-request-logging and git-leak-recovery. All 24 new
+physical/native boundaries match; inspected coverage totals 54 turns/five tasks.
+git-leak-recovery is FAIL/reward 0, despite an earlier mistaken PASS update that
+was explicitly corrected. The native verifier has four passed checks, one failed
+assertion and one warning, no exception or recognized bootstrap marker. One
+malformed-JSON rejection remains; no tool executes on that rejected turn.
+No parser warning, duration cap, empty final, literal-token episode or exact
+nonempty three-cycle occurs in these three completed packets. This does not
+prove semantic progress or explain the artifact failure. The independent
+baseline passed git-leak-recovery; the candidate is not promoted and the suite
+continues unchanged. Three IDs closed/five open.
+[Actual failure and boundary evidence](development/validation/mini-dry-completed-batch-r1038-2026-11-13.json).
 
 R1034 now tests the quote-breaker candidate in real GPU generation. Both arms
 start from bit-identical saved-prefix logits and share their first14output
@@ -788,7 +802,7 @@ binds the new findings and focused CPU checks.
 | TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; R1017 independently agrees on the leading candidate before one repetition, without reproducing the complete suffix or proving a repair. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
 | TB-A02 | All19R959tasks retain15empty finals. Independent frontiers corroborate conditional EOS;R1024 finds positive support for all963reconstructed accepted tokens. R1029 native HC-down is close to explicit F32 controls. R1031 witnesses F16 BLAS inputs/output and at least16-bit compute in the reference;its raw discrepancy precedes SiLU. All observed final logits stay bit invariant. | Continue original live HTTP/cache/MTP/entropy and long-case trajectory causality. The lower-precision reference contract does not justify replacing a LIE kernel to match it;neither is an FP64 accuracy oracle. No EOS mask,answer repair,CPU forward,harness edit or proven quality fix. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
-| TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
+| TB-A04 | Full original baseline is reconciled. Current R1035git-leak-recovery is FAIL:four passed/one failed verifier check,one genuine malformed-JSON rejection,all14physical/native turns matching.The baseline passed this task;DRY causality is unproven.OpenSSL's historical application-exit assertion and mailman's bootstrap failure remain distinct.Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests.Do not promote the current candidate from faster passing tasks.Do not repair the task/dependencies or rescore it;original state/probability and historical permission causes remain unproven. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | **Closed for diagnostic/native classification and inspected framing:** R1002 reconciles all519physical/native turns/all40original rejections and2889inventory hashes. R1007's ten focused regression tests pass. Original Gufo normalization and accepted ATIF prose are distinguished from raw rejected output. | Malformed generated content remains TB-A01/TB-A02. No universal numerical-correctness claim, benchmark patch or command-success inference follows from boundary equality. |
@@ -1215,6 +1229,12 @@ priorities, not confirmed product-defect severities.
   diagnostic or rerun must have a new identity.
 
 - [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
+  R1038 preserves current git-leak-recovery FAIL/reward 0: four verifier checks
+  pass and one source-bound assertion fails, with no native exception or
+  recognized bootstrap marker. All 14 physical/native boundaries match, including
+  one malformed-JSON rejection with no executed tool calls. The independent
+  baseline passed; this outcome regression blocks promotion but does not prove
+  DRY caused it. No artifact repair, retry or rescore occurs.
   R1036preserves one source-bound `MISSING_FIELDS` rejection from the candidate's
   first original task. The generated JSON is valid but omits required `plan`;
   all nine physical/native boundaries match,no tool is executed for the rejected
