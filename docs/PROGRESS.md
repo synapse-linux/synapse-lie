@@ -27,6 +27,18 @@ unchanged R959 suite closes. Its live watcher currently reports6/19completed,
 all PASS/no exceptions; this is still an interim scope, not anomaly closure.
 [CPU contracts, exact source pins, retained failure and limits](development/validation/mini-independent-review-r966-2026-11-13.json).
 
+The prepared next-window hook now joins the additional reader with the unchanged
+historical full all-row review, retaining its result separately. An offline
+projection of already-closed R941 data passes that base review0but correctly
+refuses the stronger combined scope1for both missing independent cases. This
+proves a successful old review cannot bypass the new check; it is not another
+model trial. The first local projection's symlinked cases refuse before the
+scope check; exact private byte copies qualify the separate second projection,
+with the initial failure/source retained. No original R941 file is edited and
+no new GPU plan is frozen, staged or admitted. The prepared hook still needs
+fresh real-window pins after R959closure.
+[Offline hook connection and limits](development/validation/mini-independent-review-hook-r966-2026-11-13.json).
+
 ## 2026-11-13 — actual original server renderer matches five empty-final inputs
 
 R965 closes a distinct input-reference gap: R956/R957 tested the embedded Jinja

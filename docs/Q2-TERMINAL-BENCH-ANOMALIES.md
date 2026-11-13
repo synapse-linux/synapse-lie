@@ -19,6 +19,10 @@ three independent row comparisons and refuses missing coverage; numerical
 differences stay diagnostic. The historical all-row reviewer remains required
 alongside it. No original-model independent-state result is available yet.
 [Review qualification and scope limits](development/validation/mini-independent-review-r966-2026-11-13.json).
+Its [prepared full-review hook](development/validation/mini-independent-review-hook-r966-2026-11-13.json)
+passes the original R941all-row review0and correctly refuses the stronger
+independent scope1on those old captures. This closes the offline hook check,
+not the missing original-model numerical comparison or fresh GPU admission.
 
 R965 additionally executes the unchanged original Gufo server renderer, distinct
 from the earlier embedded-Jinja comparison. Five actual empty-final inputs
