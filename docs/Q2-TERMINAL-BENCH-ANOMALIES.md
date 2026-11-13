@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R980 independently checks the input that R978 supplied precompiled: all248,320
+vocabulary pieces agree with the original Gufo tokenizer, and the unchanged
+upstream overlap algorithm produces the same1,914unique default DRY records as
+current C17 and the saved configuration. Empty/mixed/long-tail controls agree,
+including actual39-to20-token tail truncation; six intended record defects are
+detected. Duplicate identical reference records are not missing separators.
+This excludes that bounded construction mismatch, not actual history transport,
+whole-prefix GPU state or a generation cause. No production change or issue
+closure. [Executed metadata-only reference and exclusions](development/validation/mini-dry-breaker-reference-r980-2026-11-13.json).
+
 R979 observes the active original `mailman` runner advancing39to41model calls
 between03:37:53and03:39:35UTC, with no failed/cancelled/output-validation or
 literal-token-loop delta. At the first snapshot3316.653of4141.571runner seconds

@@ -1,3 +1,29 @@
+## 2026-11-13 — complete vocabulary and DRY breaker construction match references
+
+R980 closes the separate breaker-construction coverage gap left by R978, using
+metadata only. Every one of248,320decoded vocabulary pieces/1,846,157bytes is
+identical between the current C17 tokenizer and the independently pinned original
+Gufo tokenizer factory. The unchanged official upstream overlap function then
+produces exactly the same1,914unique default records as current C17 and the saved
+configuration. Its2,002raw records include88identical duplicates, not88missing
+separators; the algorithm selects the longest matching tail, so duplicate copies
+do not alter that selection. Default single-character separators need no tail
+tokenization.
+
+Empty, eight-string mixed and long-tail cases also agree:14,390unique mixed
+records/12,337tail encodings and1,041long-tail records. Both tokenizers reach
+39tokens before the same20-token clamp; special interpretation and BOS/EOS are
+disabled. Six deliberately missing/altered-record controls are detected. The
+three reused original tokenizer objects relink to the previously qualified
+binary's exact hash; current sources/recursive headers match the R924 capsule.
+
+The actual metadata-only command exits0in4.344s, peak88.5C<98C, with no GPU
+library link, model executor or original tensor payload read. This uses the
+original Gufo tokenizer plus the independent upstream overlap algorithm; it does
+not execute the complete llama.cpp tokenizer. No runtime/original Mini change,
+history-transport proof, whole-session numerical result or generation fix follows.
+Seven stable issues remain open. [Source bindings, exact record counts and limits](development/validation/mini-dry-breaker-reference-r980-2026-11-13.json).
+
 ## 2026-11-13 — active mailman delay is predominantly accounted decode
 
 R979 reuses the qualified read-only phase observer. At03:37:53UTC the live
