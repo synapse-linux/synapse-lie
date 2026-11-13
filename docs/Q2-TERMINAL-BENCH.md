@@ -9,6 +9,12 @@ finals. Final inventory:2889hashes verified, owned closure/release and external
 verification passed. A task PASS does not close generation anomalies.
 [Full reconciliation](development/validation/mini-full-suite-r1002-2026-11-13.json).
 
+[R1032 saved-logit DRY comparison](development/validation/mini-dry-no-quote-r1032-2026-11-13.json)
+finds that removing the quote sequence breaker penalizes synthetic extensions
+of the observed repeated fragment. It leaves all46saved empty-final rows
+unchanged. This CPU-only candidate has not been promoted or tested for task
+quality;the original suite score and attempt counts remain unchanged.
+
 The [R1024 complete short-prefix diagnostic](development/validation/mini-prefix-support-r1022-r1024-2026-11-13.json)
 checks all963accepted-token transitions of one original case. All have positive
 reconstructed target-law support;EOS enters only at the final frontier,and

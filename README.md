@@ -5,6 +5,12 @@ All 2,889 collected artifacts and external retirement checks pass. Failed tasks
 remain failed; a passing task does not establish correct generation.
 [Full reconciliation](docs/development/validation/mini-full-suite-r1002-2026-11-13.json).
 
+A [saved-logit DRY comparison](docs/development/validation/mini-dry-no-quote-r1032-2026-11-13.json)
+isolates the quote-breaker coverage limit behind one repeated fragment. Removing
+that breaker penalizes artificial repetitions with fixed logits. It does not
+change the46saved empty-final states. The candidate is not promoted; natural
+generation and task quality still need qualification. Production is unchanged.
+
 The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed
 items and five open items. Current short/long state and sampling checks narrow
 the investigation without proving independent model arithmetic. A separately

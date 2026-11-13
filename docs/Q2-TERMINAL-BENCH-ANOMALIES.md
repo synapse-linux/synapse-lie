@@ -11,6 +11,18 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1032 isolates the default quote-breaker exemption under TB-A01 using saved GPU
+logits and artificial identical-token history extensions. Removing only that
+breaker penalizes the repeated fragment;at eight added entries its probability
+leaves top-k/top-p support. This is not a natural continuation or a quality fix.
+Across74actual saved dense states,one unique distribution changes without any
+initial maximum changing;all46empty-final states remain unchanged. The candidate
+needs real-generation qualification before promotion. Two focused CTests,
+ASan/UBSan/defaultLSan and12input/output refusals pass. No GPU/model forward,
+production policy change or original task retry. Three IDs closed/five open;
+original Mini17PASS/twoFAIL is unchanged.
+[Counterfactual proof and scope](development/validation/mini-dry-no-quote-r1032-2026-11-13.json).
+
 R1031 observes the actual reference first-HC BLAS call and raw/scale endpoints.
 It requests F16 inputs/output and at least16-bit compute; this does **not** prove
 exclusive F16 accumulation. All320raw values are exactly representable in F16.
@@ -917,6 +929,10 @@ without changing native rewards or hiding warnings. These are investigation
 priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A01 — P1: excessive reasoning and within-response repetition.**
+  **R1032 candidate:** removing only the quote sequence breaker makes DRY
+  penalize the observed repeated fragment on fixed saved logits. The history
+  extensions are artificial;natural generation and task quality are unqualified.
+  No default change or promotion follows. See the R1032 checkpoint above.
   R913 `break-filter-js-from-html` passes in **3031.914219 s (50:32)** with
   **92,202 reasoning tokens**. The checkpoint has 24 reasoning-repeat episodes
   across two requests, zero answer-repeat episodes and zero detector stops.

@@ -1,3 +1,14 @@
+## 2026-11-13 — R1032 CPU-only saved-logit DRY comparison
+
+No GPU admission,model access,SSH connection or task retry. Exact saved GPU
+logits/original tokenizer metadata/retained C17 sampler compare default breakers
+with only quote removed. The identical-token history extensions are synthetic;
+no production/default promotion or task-quality claim. Two focused CTests,
+ASan/UBSan/defaultLSan and12negative input/output checks pass. CPUpeak91C.
+R1031 remains the latest retired GPU scope and predecessor below. No active
+device scope,lease,reservation or future grant;natural-generation qualification
+requires a separately frozen scope and fresh live checks.
+
 ## 2026-11-13 — R1031 fully retired; reference BLAS contract observed
 
 Plan1db529a780019245fb16890ebe923761132e487893be8d7b742618418ae3cb58:

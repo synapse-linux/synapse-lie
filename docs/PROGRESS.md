@@ -1,3 +1,26 @@
+## 2026-11-13 — DRY quote-breaker candidate isolated on saved GPU logits
+
+R1032 reuses the exact retained C17 sampler and original tokenizer metadata,
+without a model forward. On the saved pre-repetition row, the default breakers
+leave the dominant quote-containing fragment exempt: its probability remains
+0.967556 as identical history entries are added artificially. Removing only
+the quote breaker lowers it to0.879764 after two added entries and excludes it
+from top-k/top-p support after eight. These are fixed-logit counterfactuals,
+not eight newly generated tokens or a demonstrated loop repair.
+
+Across74saved dense rows/8unique logit-history pairs, the candidate changes one
+unique distribution, representing8rows, without changing any initial maximum.
+All46rows from the two empty-final cases are unchanged. TB-A01 gains a concrete
+configuration candidate;TB-A02 and the other open items remain unresolved.
+
+Two focused normal/ASan/UBSan/default-LSan CTests pass;12malformed-input/output
+refusals and the miswired-profile negative control pass. New driver code is
+sanitized;retained sampler/tokenizer objects are not. Compilation and sandbox
+LSan failures remain recorded;the outside-sandbox rerun passes without disabling
+LSan. CPU-only,peak91C,no task retry or GPU use. Production/default policy stays
+unchanged;original17PASS/twoFAIL and three closed/five open IDs are preserved.
+[Inputs,method,results and limits](development/validation/mini-dry-no-quote-r1032-2026-11-13.json).
+
 ## 2026-11-13 — reference raw HC-down and actual BLAS precision observed
 
 R1031 runs only the independent reference on the unchanged complete original
