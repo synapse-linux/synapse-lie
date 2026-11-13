@@ -25,3 +25,8 @@ enable_testing()
 add_test(NAME mtp-frontier-capture-contract
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/contract.py" $<TARGET_FILE:frontier-fixture>)
 set_tests_properties(mtp-frontier-capture-contract PROPERTIES TIMEOUT 60)
+add_test(NAME mtp-independent-prefix-review
+  COMMAND "${Python3_EXECUTABLE}" -B
+    "${LIE_ROOT}/tests/test_mtp_independent_review.py"
+    --fixture $<TARGET_FILE:frontier-fixture>)
+set_tests_properties(mtp-independent-prefix-review PROPERTIES TIMEOUT 60)

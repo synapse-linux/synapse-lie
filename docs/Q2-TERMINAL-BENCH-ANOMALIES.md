@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+The live R959 watcher now reports6/19completed original tasks, all PASS/no
+exceptions; the full suite is unfinished. R966 qualifies the additional saved
+independent-prefix reviewer:13CPU methods/four synthetic C17 writer cases per
+mode pass normally and with ASan/UBSan/default LSan. It recomputes the actual
+three independent row comparisons and refuses missing coverage; numerical
+differences stay diagnostic. The historical all-row reviewer remains required
+alongside it. No original-model independent-state result is available yet.
+[Review qualification and scope limits](development/validation/mini-independent-review-r966-2026-11-13.json).
+
 R965 additionally executes the unchanged original Gufo server renderer, distinct
 from the earlier embedded-Jinja comparison. Five actual empty-final inputs
 match127667prompt bytes/42621IDs, at medium with original history preservation;
@@ -47,7 +56,8 @@ rejections. A strict raw-answer check remains failed because Gufo removes two
 leading LF bytes in32answers; the separate semantic check does not repair them.
 These failures are already present before the inspected HTTP output boundary.
 No generation/numerical cause or full-suite quality result is proven; seven
-stable issue IDs remain open. The second unchanged original task is active.
+stable issue IDs remain open. The second unchanged original task was active
+at that earlier recorded checkpoint.
 [Reference and limits](development/validation/mini-original-http-empty-parity-r962-2026-11-13.json),
 [first-task timings and complete boundary](development/validation/mini-r959-first-boundary-r963-2026-11-13.json).
 
@@ -61,7 +71,7 @@ pass. No original-model oracle result or new GPU admission is claimed, and the
 unchanged original suite continues. [Native failing frontier](development/validation/mini-native-empty-frontier-r961-2026-11-12.json),
 [qualified host link](development/validation/mini-independent-prefix-host-link-r960-2026-11-12.json).
 
-Current checkpoint,22:07UTC2026-11-12: R945 is retired incomplete, preserving
+Admission checkpoint,22:07UTC2026-11-12: R945 is retired incomplete, preserving
 7completed receipts(6PASS/1FAIL), the failed full-scope review,1017verified
 hashes and clean external resource retirement. Native model metadata already
 supports the requested262144context; explicit static YaRN2 unnecessarily changes
@@ -403,6 +413,10 @@ priorities, not confirmed product-defect severities.
   and five pre-model refusal controls. This closes the missing binary preparation,
   not original-model prefix-state qualification; fresh post-suite admission and
   the actual numerical comparison remain required.
+  R966's additional reader now recomputes the independent comparisons instead of
+  relying on the historical all-row reviewer for this newer method. Thirteen
+  CPU methods and four synthetic writer cases per mode pass normally/sanitized;
+  the real-provider window still needs fresh binding and actual execution.
   R943 is retired after three PASS results with56parser rejections/two empty
   finals. Its full-scope operational review remains failed. R945's first three
   completed tasks have no literal loop or empty final, but the first artifact

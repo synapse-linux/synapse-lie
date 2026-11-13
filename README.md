@@ -41,6 +41,12 @@ also matches all127667input bytes/42621IDs across five actual empty-final
 inputs, including the native-profile recurrence. This is separate from the
 earlier Jinja comparison; full HTTP request parsing and model inference are
 not executed by this metadata-only reference.
+The [additional independent-state reviewer](docs/development/validation/mini-independent-review-r966-2026-11-13.json)
+now recomputes before/after-warmup and actual-first-forward row differences,
+binds the case and resolved controls, and refuses missing coverage. Thirteen
+CPU methods and four synthetic C17 writer cases pass normally and with the
+ASan/UBSan writer/default LSan. This is preparation for the real comparison,
+not an original-model result or a replacement for full retirement review.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,

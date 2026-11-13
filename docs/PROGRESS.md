@@ -1,3 +1,32 @@
+## 2026-11-13 — independent-prefix numerical review now checks the actual new comparisons
+
+R966 adds tools/qualification/mtp_independent_review.py because the historical
+R941 window reviewer predates the independent-prefix/actual-first-forward
+method. The additional reader binds the exact case and externally resolved
+generation controls, rehashes the compared artifacts, and recomputes all three
+before-warmup/after-warmup/after-confirmed-seed differences. Missing or inaccurate
+annotations, a silently omitted requested warmup, wrong first-forward coverage,
+nonfinite/truncated/symlink rows, substituted controls and duplicate JSON keys
+refuse. A natural terminal explicitly skips the unexecuted first forward;
+actual row differences are reported without a task-quality veto.
+
+The dedicated CTest connects13Python methods to four actual synthetic C17
+writer cases: cold prefix, DRY warmup, natural terminal and deliberately changed
+independent rows. Both it and the existing capture contract pass normally and
+with ASan/UBSan/default LSan. The first sandbox sanitizer attempt fails8because
+LSan refuses ptrace; that failure stays retained. Separate native execution
+passes without disabling leak detection. CLI refusal exports no private data
+and cannot replace an existing result. Real historical R941 captures correctly
+refuse the new independent scope instead of being reused as stronger evidence.
+
+The C17 diagnostic/provider/kernel/runtime and active original suite are unchanged.
+This narrow reader explicitly does not replace the full artifact/causal-row/
+resource-retirement checks. Its integration into the next frozen real-provider
+window and the original-weight numerical result remain pending until the
+unchanged R959 suite closes. Its live watcher currently reports6/19completed,
+all PASS/no exceptions; this is still an interim scope, not anomaly closure.
+[CPU contracts, exact source pins, retained failure and limits](development/validation/mini-independent-review-r966-2026-11-13.json).
+
 ## 2026-11-13 — actual original server renderer matches five empty-final inputs
 
 R965 closes a distinct input-reference gap: R956/R957 tested the embedded Jinja
