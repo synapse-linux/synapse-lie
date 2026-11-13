@@ -35,8 +35,27 @@ Current completed candidate task walls,retaining original fractional seconds:
 | pypi-server | PASS | 311.796583 | All7turns match;no parser rejection or empty final |
 | nginx-request-logging | PASS | 184.717078 | All3turns match;no parser rejection or empty final |
 | git-leak-recovery | FAIL | 483.037335 | All14turns match;one malformed JSON rejection;four verifier checks pass,one fails |
-| fix-git | PASS | 254.666078 | Task receipt/metrics available;physical/native audit pending |
-| cobol-modernization | PASS | 1078.157558 | Native counts:three parser rejections,no empty finals;physical/native audit pending |
+| fix-git | PASS | 254.666078 | All8turns match;one accepted missing-newline warning,no rejection or empty final |
+| cobol-modernization | PASS | 1078.157558 | All22turns match;three malformed-answer rejections,eight warning turns,no empty final |
+
+[R1040 completed-packet audit](development/validation/mini-dry-next-completed-r1040-2026-11-13.json)
+brings coverage to all 84 physical/native turns of the seven completed tasks.
+Five original rejections and nine warning turns remain: six accepted warning
+turns and three rejected warning turns. Fix-git's warning identifies a nonfinal
+command missing a newline; it is not a core transport failure. Cobol has five
+accepted answers with text before and after JSON. Its three rejected answers
+are nonempty and contain opening objects, but JSON decoding from those objects
+still fails. The original parser's NO_JSON_OBJECT category does not mean the
+HTTP answer was absent. No rejected turn executes a tool.
+
+At each malformed position, reconstructed chosen-token and generic quote-probe
+DRY deductions are zero under both profiles. This does not establish the cause
+or rule out earlier history effects. No exact nonempty command-feedback
+three-cycle is found in these two packets. Historical Cobol passed in
+704.592687 s with no original rejection, versus 1078.157558 s and three
+rejections here; this is an independent-attempt regression, not isolated
+performance or policy causality. The active regex-log replies still require
+their own completed-packet audit. No policy promotion or task retry occurs.
 
 [R1038 completed-task evidence](development/validation/mini-dry-completed-batch-r1038-2026-11-13.json)
 adds 24 canonical physical/native turns, bringing inspected coverage to 54

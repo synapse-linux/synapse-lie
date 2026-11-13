@@ -21,6 +21,11 @@ proof of a selection cause. Two new global thinking-only stops are observed
 while regex-log is active; their physical/native audit is pending. The
 diagnostic passes normal and ASan/UBSan/default-LSan CTests with 18 refusal
 controls per mode. No production sampler or numerical kernel changes.
+The [next completed-packet audit](docs/development/validation/mini-dry-next-completed-r1040-2026-11-13.json)
+extends boundary coverage to all 84 turns of the seven completed tasks. Five
+original rejections and nine warning turns remain. Cobol's three malformed
+answers contain objects but still fail JSON syntax; missing content in transit
+does not explain them. The active regex-log packet remains outside this audit.
 
 [Completed baseline Mini result](docs/Q2-TERMINAL-BENCH.md): **17 PASS / 2 FAIL /
 0 exceptions**, all 19 original tasks completed. All 519 physical/native turns

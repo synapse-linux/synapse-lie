@@ -1,3 +1,32 @@
+## 2026-11-13 — all seven completed packets reconciled; format warnings preserved
+
+R1040 adds 30 fix-git/Cobol physical/native turns. All match, bringing coverage
+to 84 turns across the seven completed original tasks. Five parser rejections
+and nine warning turns remain; the latter comprise six accepted and three
+rejected turns. Fix-git has an accepted nonfinal command without a newline.
+Cobol has five accepted answers with text around JSON, plus three rejected
+nonempty answers that remain malformed when decoding starts at their first
+object. The original NO_JSON_OBJECT category is not a missing-HTTP-body finding.
+No rejected turn executes a tool. No exact nonempty three-cycle is found in
+these packets; semantic/unproductive retries remain unqualified.
+
+The unchanged qualified C17 diagnostic reconstructs zero chosen-token and
+quote-probe deductions at each malformed position under both DRY profiles.
+This does not recover alternative logits, original entropy or selection cause.
+Cobol still passes, but takes 1078.157558 s and three rejections versus the
+independent baseline's 704.592687 s and no rejection. That regression remains
+visible; no isolated kernel/policy claim or quality promotion follows.
+
+All completed-task reads, canonical replay and closed metadata projectors exit
+0, peak CPU 90.375 C. A private projection filename initially shadowed Python's
+standard warnings module; the local-only failure is retained and the renamed
+projection passes. No GPU request, task, parser, verifier, sampler or production
+runtime was changed. Regex-log and its three global thinking-only stops are
+still pending physical/native reconciliation. The next causal gap is ordinary
+HTTP/MTP/RNG observation through the existing explicit sampler observer; no
+new window is admitted or reserved. Three stable IDs closed/five open.
+[Source-bound completed-packet evidence](development/validation/mini-dry-next-completed-r1040-2026-11-13.json).
+
 ## 2026-11-13 — DRY scope measured in both thinking and final answers
 
 R1039 adds a C17 metadata/history diagnostic without changing production. It

@@ -67,6 +67,21 @@ seven completed-task deltas are zero, and the active task's physical/native
 packet is pending. TB-A01/A02/A04 remain open; no policy is promoted.
 [Saved-history scope and live counter limits](development/validation/mini-dry-answer-history-r1039-2026-11-13.json).
 
+R1040 adds all 30 fix-git/Cobol turns, bringing completed-task coverage to 84
+matching physical/native boundaries. Five genuine rejections and nine warning
+turns remain across the seven packets. Fix-git has one accepted warning for a
+nonfinal command missing its newline. Cobol has five accepted answers with
+extra surrounding text and three rejected, nonempty malformed answers. Objects
+are present in the latter, but decoding from their first object still fails;
+NO_JSON_OBJECT is the original parser category, not evidence of a missing HTTP
+body. No rejected reply executes a tool. No exact nonempty three-cycle is found.
+Both DRY profiles have zero reconstructed deductions at the three detected
+malformed positions, without proving the earlier selection cause. The baseline
+Cobol attempt was faster and had no rejection; the difference is preserved.
+The active regex-log packet and three global thinking-only stops remain pending.
+CPU reads/replay/projectors pass, peak 90.375 C; no original task or code changes.
+[Completed boundaries, warnings and residual limits](development/validation/mini-dry-next-completed-r1040-2026-11-13.json).
+
 R1034 now tests the quote-breaker candidate in real GPU generation. Both arms
 start from bit-identical saved-prefix logits and share their first14output
 tokens. Over the same first41emissions,fragment occurrences fall26->10and the
@@ -1251,6 +1266,10 @@ priorities, not confirmed product-defect severities.
   diagnostic or rerun must have a new identity.
 
 - [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
+  R1040 preserves three nonempty malformed Cobol answers and a missing-newline
+  warning in accepted fix-git output, despite both task rewards being 1. All 30
+  physical/native boundaries match. No task repair or parser substitution is
+  performed, and the warnings are not relabeled as successful generation.
   R1038 preserves current git-leak-recovery FAIL/reward 0: four verifier checks
   pass and one source-bound assertion fails, with no native exception or
   recognized bootstrap marker. All 14 physical/native boundaries match, including
