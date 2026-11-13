@@ -1,3 +1,24 @@
+## 2026-11-13 — original Git task passes with passive ownership evidence
+
+R959 reaches 14/19 completed original tasks: 13 PASS, mailman FAIL and zero
+exceptions. Git passes in 484.502419 s (8:04.502). R990 reconciles all 18 physical/
+native turns and preserves one original EMPTY_FINAL before the inspected
+transport boundary. The fourteen-task subset now has 331 checked turns and
+18 original parser rejections. This PASS does not repair the empty-reply cause.
+
+The existing passive permission observer finishes with actual exit 0. Its 46
+observing/finished snapshots include 13 regular HEAD-reflog samples: all match the
+expected original SSH account and have the owner-write bit; no wrong owner is
+observed in those samples. The original verifier source matches the retained
+historical permission case. Other branch reflogs, supplementary groups, ACLs and
+every instant are not covered. No container exec or explicit task-file write is
+performed by the observer; read access-time side effects are not excluded.
+
+The older permission FAIL remains preserved, without a causal LIE fix inferred
+from this successful run. Boundary replay exits 0 in 2.155 s, 89.75 C < 98 C. Full suite,
+runtime and both qualified post-suite review controllers remain unchanged; seven
+issue IDs stay open. [Original outcome, exact boundary and sampled permissions](development/validation/mini-git-boundary-permissions-r990-2026-11-13.json).
+
 ## 2026-11-13 — original scheduler task passes; all 50 boundaries reconcile
 
 R959 reaches 13/19 completed original tasks: 12 PASS, mailman FAIL and zero

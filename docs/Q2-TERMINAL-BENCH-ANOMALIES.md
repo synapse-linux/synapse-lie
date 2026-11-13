@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R990 confirms 14/19 completed original tasks: 13 PASS, mailman FAIL, no exceptions.
+Git passes in 8:04.502; all 18 physical/native turns match, including one EMPTY_FINAL
+before the inspected transport boundary. The completed subset has 331 checked
+turns/18 original rejections. The passive Git observer finishes 0: 46 observing/
+finished snapshots include 13 regular HEAD-reflog samples, all owned by the expected
+original SSH account and owner-writable. The source verifier matches the retained
+historical case. No continuous/all-branch/ACL coverage or causal historical repair
+is claimed. This original PASS does not close the empty-final or other issues.
+The full suite and qualified post-suite review controllers continue unchanged.
+[Completed Git task, exact output boundary and passive permission limits](development/validation/mini-git-boundary-permissions-r990-2026-11-13.json).
+
 R989 confirms 13/19 completed original tasks: 12 PASS, mailman FAIL, zero exceptions.
 The scheduler task passes in 50:21.403 with 34121 reasoning tokens. All 50 physical/
 native turns, 111 commands and two completion markers match, including one
@@ -392,13 +403,13 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R959 has 13 completed tasks, 12 PASS/one FAIL; regex consumes 260,942 reasoning tokens, mailman 119,043 and the scheduler task 34,121. Original sampler/DRY math and persistent synthetic state agree with the references. Semantic loops and the generation cause remain open. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
+| TB-A01 | R959 has 14 completed tasks, 13 PASS/one FAIL; regex consumes 260,942 reasoning tokens, mailman 119,043 and the scheduler task 34,121. Original sampler/DRY math and persistent synthetic state agree with the references. Semantic loops and the generation cause remain open. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
 | TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data. R941's63measured verifications all accept; its warmup contains seven partial rejections, without an independent post-warmup state oracle. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
-| TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. R959 mailman reward0 follows verifier bootstrap failure, without artifact assertions being evaluated. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
+| TB-A04 | R930 binds Git failure to denied reflog write. R990's current original Git task passes with 13 expected-owner/owner-writable HEAD samples; this is not a causal historical repair. R945 first task fails an actual filter-bypass assertion. R959 mailman reward0 follows verifier bootstrap failure, without artifact assertions being evaluated. | Complete original-task reconciliation and retain the measured limits of passive ownership evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap. R985 joins the same package/dependency error to earlier native agent feedback; the pinned test runner could not be invoked. | Establish the clean-baseline/package-mutation origin where evidence permits and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | R970/R976/R982/R984/R989 reconcile all 313 physical/native turns in the first 13 completed R959 tasks, preserving 17 original rejections. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
+| TB-A07 | R970/R976/R982/R984/R989/R990 reconcile all 331 physical/native turns in the first 14 completed R959 tasks, preserving 18 original rejections. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
 | TB-A08 | Mailman has 56 distinct full action/observation/roundtrip projections. SPARQL repeats five native empty/error projections nonconsecutively; this is not proof of repeated physical reasoning or a nonempty command loop. | Reconcile the remaining original trajectories; exact bounded action checks do not exclude semantic loops. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
@@ -754,9 +765,13 @@ priorities, not confirmed product-defect severities.
   also fails, despite zero parser/backend faults. Fresh physical/native replay
   matches its accepted analysis/plan,13commands and two completion markers;
   this is not evidence that the artifact itself is correct.
-  **Next:** complete R945 quality outcomes and classify actual assertions. The
-  existing passive observer awaits the original configure-git-webserver task14
-  for bounded owner/mode evidence; do not confuse it with Git tasks5or6.
+  R990 completes the existing passive observation of original R959 task14:
+  original PASS in 8:04.502; 13 regular HEAD-reflog samples match the expected SSH
+  owner/write bit, with the same verifier source as R930. Other branch reflogs,
+  ACLs and every instant remain unqualified; this is not a causal historical fix.
+  **Next:** reconcile the remaining original R959 quality outcomes and actual
+  assertions. R945 is retired, not a pending task suite. Retain its filter-bypass
+  failure and R930's unknown historical owner/mode facts explicitly.
   Separate generated artifact quality from numerical and executor failures,
   without correcting the repository or supplying an expected task solution.
   **Close when:** a demonstrated LIE defect, if any, has focused coverage and
@@ -841,6 +856,9 @@ priorities, not confirmed product-defect severities.
   R989 adds all 50 completed scheduler-task turns with four nonempty original
   rejections, 111 commands and two completion markers. The thirteen-task total
   is 313 checked turns/17 rejections; the physical/native boundaries still match.
+  R990 adds all 18 original Git-task turns and one EMPTY_FINAL, reaching 331
+  checked turns/18 rejections across fourteen completed tasks. No new boundary
+  mismatch is observed; the original task PASS does not close generation issues.
   **Next:** apply that same source/decoder/join-bound reconciliation to the
   remaining original R959 tasks and final inventory. R945 is retired and its
   preserved partial results are not an unfinished active suite. Refuse an unverified
