@@ -1,3 +1,32 @@
+## 2026-11-13 — no-quote suite reaches four PASS;OCaml wait attributed
+
+Current R1035 has completed the first four original tasks with PASS/no
+exceptions;git-leak-recovery is active at this checkpoint. No full19task
+result or policy promotion. OCaml finishes in1417.940597s(23:38),versus the
+independent baseline1823.545724s(30:24),with5317reasoning tokens and21native
+turns. Actual core rates1293.838PP/38.437TG t/s are descriptive task rates,
+not an isolated kernel comparison.
+
+R1037canonically replays all21physical/native boundaries:all match,zero parser
+rejections/warnings,empty finals or literal-token episodes. Three consecutive
+identical actions are empty terminal polls requesting60seach,not missing model
+answers or nonempty command loops. The exact native/nonempty command-feedback
+projections find no three-cycle;semantic usefulness is not inferred.
+
+Original phase timestamps attribute529.056335s to the verifier,after the agent.
+Seventeen in-phase snapshots prove no new counted PP/TG between their first
+and last samples,spanning506.796952s. The14.171913s/8.087470sedges remain
+explicit. This is not all-GPU/network/installer attribution. Agent time is
+831.548693s;counted PP+TG395.814056s leaves435.734637sunassigned,not automatically
+tool/cache/transport delay. A separate container probe recognized no exact
+entry and is excluded from the attribution;its pre-SSH syntax failure is retained.
+
+All audit/read/replay checks exit0,CPUpeak93.75C. Same active suite/server,
+no extra GPU scope,task retry,harness/answer repair or promotion. Historical
+recording-install cause and model-quality gaps remain open;stable IDs stay
+three closed/five open.
+[OCaml outcome,phase bounds and source-bound evidence](development/validation/mini-dry-ocaml-r1037-2026-11-13.json).
+
 ## 2026-11-13 — first no-quote candidate task PASS;one real rejection remains
 
 R1035's first original task,break-filter-js-from-html,passes in461.516596s

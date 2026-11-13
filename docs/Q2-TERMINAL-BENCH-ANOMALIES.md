@@ -12,7 +12,7 @@ close an anomaly. No item below is fixed by this documentation change.
 ## Checkpoint and scope
 
 R1035 is the current original-task qualification of the no-quote DRY candidate.
-The first original task passes and task2is live;one attempt each,same saved server and
+The first four original tasks pass and task5is live;one attempt each,same saved server and
 medium/MTP/nativeRoPE/runtime/cache/harness. Actual receipts verify232original
 source files,six Harbor pins and actual MTP/thinking/cache admission. No new
 score or quality fix exists yet. The completed17/19baseline and all its anomalies
@@ -28,6 +28,16 @@ only completion markers and no shell calls;no exact three-cycle is found.
 These observations do not repair the omission,prove policy causality or close
 the five open IDs. R1035 remains active;the audit adds no GPU scope or retry.
 [Completed first-task evidence](development/validation/mini-dry-first-task-r1036-2026-11-13.json).
+
+R1037adds completed OCaml PASS1417.940597s,with all21physical/native boundaries
+matching,zero parser rejections/warnings and zero empty finals/literal episodes.
+Its three identical actions are empty60s-requested terminal polls;no exact
+nonempty command-feedback three-cycle is found. The529.056335snative verifier
+phase contains17snapshots with no new counted PP/TG across506.796952s;edge
+intervals remain explicit. No all-GPU,network/installer or semantic-loop cause
+is inferred. Historical recording-install failure remains unexplained,and the
+missing-`plan` failure from task1remains preserved. Three IDs closed/five open.
+[OCaml timing and residual limits](development/validation/mini-dry-ocaml-r1037-2026-11-13.json).
 
 R1034 now tests the quote-breaker candidate in real GPU generation. Both arms
 start from bit-identical saved-prefix logits and share their first14output
@@ -1068,6 +1078,9 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  R1037adds21completed OCaml physical/native turns with no empty final.
+  This keeps the candidate's first30audited turns empty-free,but does not
+  resolve the15historical empty finals or complete the19task qualification.
   R1036finds no empty final among all nine physical/native turns of R1035's
   first task,versus two in its completed baseline. EOS,thinking and output
   bounds are unchanged. One independent attempt does not explain the15prior
@@ -1174,6 +1187,9 @@ priorities, not confirmed product-defect severities.
   fabricating an answer or suppressing the original failure.
 
 - [ ] **TB-A03 — P1: OCaml recording-tool installation times out before inference.**
+  The current candidate's OCaml task passes in1417.940597s with27.926042sagent
+  setup and no exception. This later success is not evidence of the original
+  timeout's cause;R1037does not close this historical external-state gap.
   R913 `fix-ocaml-gc` ends after **156.152051 s**, with native **RuntimeError**,
   no reward and zero recorded reasoning tokens. This is an exception, not an
   evaluated reward-zero verifier result. **Completed classification:** original
@@ -1247,6 +1263,10 @@ priorities, not confirmed product-defect severities.
   answer to the model to close this item.
 
 - [x] **TB-A05 — P2: long verifier/setup time and bootstrap uncertainty.**
+  R1037reapplies phase attribution to current OCaml:529.056335soriginal verifier
+  phase,with no new counted PP/TG across506.796952sbetween17in-phase samples.
+  The14.171913s/8.087470sedges remain unassigned. No inference-delay,all-GPU-
+  idleness,installer/network cause or task repair follows from this observation.
   Original MTEB verifier intervals are **483.277182 / 475.414674 / 476.100047 s**
   for low/medium/high, independently of their different agent times. Roughly
   eight minutes must not be reported as GPU inference or thinking overhead.
@@ -1357,6 +1377,10 @@ priorities, not confirmed product-defect severities.
   [Actual closure and regression scope](development/validation/mini-parser-diagnostic-closed-r1007-2026-11-13.json).
 
 - [ ] **TB-A08 — P2: cross-turn repeated actions are not covered by token counters.**
+  R1037classifies OCaml's three identical actions as empty terminal polling,
+  each requesting60s,with no nonempty command in that run. The21-turn native/
+  nonempty command-feedback projections have no exact three-cycle. Requested
+  wait lengths do not establish actual wait cost or semantic usefulness.
   R1036finds a longest identical-action run2in the candidate's first task.
   Both calls are mark_task_complete with zero shell commands. Exact native/
   nonempty command-feedback projections find no three-cycle over those nine

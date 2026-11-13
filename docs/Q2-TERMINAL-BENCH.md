@@ -2,8 +2,9 @@
 # Q2 arithmetic: real task qualification
 
 **Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate,one attempt/task. The first task passes;
-task2is active and no new full-suite score exists yet. Same server,weights,ROCm10,nativeRoPE,medium,
+Mini with the no-quote DRY candidate,one attempt/task. The first four tasks
+pass;git-leak-recovery is active and no new full-suite score exists yet.
+Same server,weights,ROCm10,nativeRoPE,medium,
 MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
 task walls,PP/TG and anomaly counts separate;no harness patch or default promotion.
 [Frozen scope and live bindings](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
@@ -23,6 +24,23 @@ attempts with different generated content,not a paired kernel benchmark.
 | Original parser rejections | 3 | 1(missing `plan`) |
 | Empty finals | 2 | 0 |
 | Shared-core PP/TG t/s | 1301.703/34.610 | 1265.881/36.699 |
+
+Current completed candidate task walls,retaining original fractional seconds:
+
+| Original task | Outcome | Task wall seconds | Boundary audit |
+| --- | --- | ---: | --- |
+| break-filter-js-from-html | PASS | 461.516596 | All9turns match;one missing-`plan` rejection,no empty finals |
+| fix-ocaml-gc | PASS | 1417.940597 | All21turns match;no parser rejection or empty final |
+| pypi-server | PASS | 311.796583 | Task receipt/metrics available;physical/native audit pending |
+| nginx-request-logging | PASS | 184.717078 | Task receipt/metrics available;physical/native audit pending |
+
+The [OCaml phase audit](development/validation/mini-dry-ocaml-r1037-2026-11-13.json)
+separates its529.056335soriginal verifier interval from model work. Seventeen
+in-phase snapshots have unchanged counted PP/TG across506.796952s. Its three
+empty terminal polls request60seach;these are not empty LLM responses or
+independently measured poll durations. No exact nonempty command-feedback
+three-cycle is found. This does not explain historical recording failures or
+qualify general semantic correctness. The suite continues unchanged.
 
 **2026-11-13 — original R959 complete:** medium thinking, embedded MTP,
 ROCm10/native RoPE, C1/chunk2048/context262144. The original19tasks finish

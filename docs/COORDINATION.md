@@ -5,9 +5,11 @@ admitted16:49:45UTC,keeper494073/start15832634. Saved server494078/start15832710
 is live;unscored MTP/thinking/prefix-cache guard and original doctor0pass.
 Live receipts confirm232original Mini source files,six Harbor pins,five mapped
 runtime library pins,and the exact frozen invocation with no-quote DRY.
-The original first task now passes in461.517s;task2is active. R1036's passive
+The first four original tasks now pass;task5is active. R1036's passive
 CPU audit matches all nine physical/native turns,retaining one missing-`plan`
-rejection and zero empty finals. It adds no GPU scope or original task attempt.
+rejection and zero empty finals. R1037adds21matching OCaml turns with no parser
+rejection or empty final and attributes529.056s to its original verifier phase.
+Both audits add no GPU scope or original task attempt.
 No complete suite result or quality promotion is claimed.
 
 Read-only local monitoring adopts that exact keeper and collects only after
