@@ -1,3 +1,17 @@
+## 2026-11-13 — bounded natural-continuation diagnostic ready
+
+The existing private C17 frontier client now accepts an explicit continuation-
+only mode:1..32real MTP cycles,at most256emitted tokens,natural EOS preserved.
+It does not stop early merely because all seven drafts are accepted. Existing
+frontier/oracle behavior remains when the option is absent. This mode creates
+no snapshot or extra restored arms and changes no production path or kernel.
+Four focused CTests pass normally and under ASan/UBSan/defaultLSan,including
+full acceptance,natural termination,budget/type refusals and real no-quote
+option binding. The host link verifies135unchanged provider inputs;no numerical
+archive is rebuilt. Fresh `.157` SSH preflight timed out before admission;
+the paired original-prefix comparison is prepared but has not run.
+[R1033 method qualification](development/validation/mini-dry-natural-continuation-r1033-2026-11-13.json).
+
 ## 2026-11-13 — DRY quote-breaker candidate isolated on saved GPU logits
 
 R1032 reuses the exact retained C17 sampler and original tokenizer metadata,

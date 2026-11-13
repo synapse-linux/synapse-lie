@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     case.chmod(0o600)
     pin = hashlib.sha256(case.read_bytes()).hexdigest()
 
-    def run(name, fault=None, expected=1, sha=pin, natural_stop=False, penalties=None):
+    def run(name, fault=None, expected=1, sha=pin, natural_stop=False, penalties=None, continuation=False):
         output = root / name
         env = dict(os.environ)
         if fault:
@@ -47,6 +47,16 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert len(data) == record['bytes']
             assert hashlib.sha256(data).hexdigest() == record['sha256']
         if expected == 0:
+            if continuation:
+                assert capture['continuation_only'] is True
+                assert capture['continuation_complete'] is True
+                assert capture['continuation_natural_stop'] == natural_stop
+                assert capture['completed_arms']==0 and capture['arms']==[]
+                assert 'common-frontier.f32' not in capture['artifacts']
+                assert 'snapshot_retained_bytes' not in capture
+                assert sum(x['emitted'] for x in capture['warmup'])==capture['new_warmup_tokens']
+                assert capture['common_frontier_tokens']==capture['prompt_count']+capture['forced_prefix_count']+capture['new_warmup_tokens']
+                return
             assert capture['completed_arms'] == 11
             assert capture['same_geometry_repeats_equal'] is True
             assert [a['requested_budget'] for a in capture['arms']] == [1,2,3,4,5,6,7,8,7,1,8]
@@ -83,6 +93,27 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     warmed=json.loads((root/'valid-bounded-warmup/capture.json').read_text())
     assert len(warmed['warmup'])==1 and warmed['new_warmup_tokens']==8
     assert warmed['common_frontier_tokens']==14
+    for cycles in (2,32):
+        case.write_text(json.dumps(dict(value,warmup_cycles=cycles,continuation_only=True)))
+        name='natural-continuation-'+str(cycles)
+        run(name,expected=0,sha=hashlib.sha256(case.read_bytes()).hexdigest(),continuation=True)
+        capture=json.loads((root/name/'capture.json').read_text())
+        assert capture['continuation_cycles']==cycles and capture['new_warmup_tokens']==cycles*8
+        assert len(capture['warmup'])==cycles
+    case.write_text(json.dumps(dict(value,prompt_ids=[6,10,5],warmup_cycles=32,continuation_only=True)))
+    run('natural-continuation-stop',expected=0,natural_stop=True,continuation=True,
+        sha=hashlib.sha256(case.read_bytes()).hexdigest())
+    capture=json.loads((root/'natural-continuation-stop/capture.json').read_text())
+    assert capture['continuation_cycles']==1 and capture['new_warmup_tokens']==0
+    for name,change in {
+        'nonboolean':dict(warmup_cycles=2,continuation_only=1),
+        'no-budget':dict(continuation_only=True),
+        'zero-budget':dict(warmup_cycles=0,continuation_only=True),
+        'over-budget':dict(warmup_cycles=33,continuation_only=True),
+        'oracle-conflict':dict(warmup_cycles=2,continuation_only=True,independent_prefix_oracle=True),
+    }.items():
+        case.write_text(json.dumps(dict(value,**change)))
+        run('reject-continuation-'+name,expected=2,sha=hashlib.sha256(case.read_bytes()).hexdigest())
     case.write_text(json.dumps(dict(value, independent_prefix_oracle=True)))
     independent_pin = hashlib.sha256(case.read_bytes()).hexdigest()
     run('valid-independent-cold-prefix', expected=0, sha=independent_pin)
@@ -111,6 +142,13 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     run('reject-nonboolean-independent-mode', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
     standard_dry=['--dry-multiplier','1','--dry-base','1.75',
                   '--dry-allowed-length','2','--dry-penalty-last-n','64']
+    no_quote=standard_dry+['--dry-sequence-breaker','\n','--dry-sequence-breaker',':',
+                          '--dry-sequence-breaker','*']
+    case.write_text(json.dumps(dict(value,warmup_cycles=2,continuation_only=True,penalty_argv=no_quote)))
+    run('natural-continuation-no-quote',expected=0,continuation=True,penalties='no-quote-dry',
+        sha=hashlib.sha256(case.read_bytes()).hexdigest())
+    capture=json.loads((root/'natural-continuation-no-quote/capture.json').read_text())
+    assert capture['generation_controls']['dry_sequence_breakers']==['\n',':','*']
     case.write_text(json.dumps(dict(value, independent_prefix_oracle=True, penalty_argv=standard_dry)))
     run('valid-standard-dry-all-oracles', expected=0, penalties='standard-dry',
         sha=hashlib.sha256(case.read_bytes()).hexdigest())

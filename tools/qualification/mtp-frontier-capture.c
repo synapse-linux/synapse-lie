@@ -445,7 +445,7 @@ int main(int argc, char **argv) {
     sigaction(SIGINT, &action, NULL); sigaction(SIGTERM, &action, NULL);
     json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
     uint64_t context=0, chunk=0, seed=0, warmup_cycles=0; size_t prompt_count=0, prefix_count=0;
-    bool independent_prefix_oracle=false;
+    bool independent_prefix_oracle=false, continuation_only=false;
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
         .temperature=1,.top_k=20,.top_p=.95};
     int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
@@ -464,6 +464,12 @@ int main(int argc, char **argv) {
         valid=valid&&json_object_is_type(independent_value,json_type_boolean);
         independent_prefix_oracle=json_object_get_boolean(independent_value);
     }
+    json_object *continuation_value=NULL;
+    if(input&&json_object_object_get_ex(input,"continuation_only",&continuation_value)) {
+        valid=valid&&json_object_is_type(continuation_value,json_type_boolean);
+        continuation_only=json_object_get_boolean(continuation_value);
+    }
+    valid=valid&&(!continuation_only||(warmup_cycles>0&&!independent_prefix_oracle));
     valid=valid&&prompt_count+prefix_count+warmup_cycles*8+16<context;
     if (!valid) { json_object_put(input); free(prompt); free(prefix); fputs("Invalid or mismatched private case.\n",stderr); return 2; }
     generation.seed=(int64_t)seed;
@@ -479,6 +485,7 @@ int main(int argc, char **argv) {
     number(report,"context",context); number(report,"chunk",chunk); number(report,"seed",seed);
     number(report,"prompt_count",prompt_count); number(report,"forced_prefix_count",prefix_count);
     number(report,"warmup_cycles_limit",warmup_cycles);
+    boolean(report,"continuation_only",continuation_only);
     boolean(report,"independent_prefix_oracle_requested",independent_prefix_oracle);
     json_object_object_add(report,"generation_controls",generation_report(&generation));
     json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);json_object_object_add(report,"warmup",warmup);
@@ -488,7 +495,8 @@ int main(int argc, char **argv) {
     float *repeat_rows[3]={0}; lie_mtp_outcome repeat_outcomes[3]={{0}};
     json_object *repeat_events[3]={0};
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
-    bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
+    bool ok=false, repeat_equal=true, continuation_stop=false;
+    unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
 #ifdef LIE_QUAL_LAYER0_TRACE
     lie_qual_layer0_trace layer0_sink={0};
     struct layer0_output layer0_output={dir,inventory};
@@ -557,10 +565,22 @@ int main(int argc, char **argv) {
         json_object *item=json_object_new_object();number(item,"cycle",i);number(item,"emitted",out.emitted);
         number(item,"drafted",out.drafted);number(item,"accepted",out.accepted);number(item,"stop",out.stop);text(item,"output",name);
         json_object_array_add(warmup,item);
-        if(out.stop)goto done; /* Preserve a natural terminal; never mask EOS. */
-        if(out.drafted==7&&out.accepted==7)break;
+        if(out.stop) {
+            /* The bounded continuation ends successfully at a natural terminal.
+             * Existing frontier/oracle mode still refuses this warmup state. */
+            if(!continuation_only)goto done;
+            continuation_stop=true;break;
+        }
+        if(!continuation_only&&out.drafted==7&&out.accepted==7)break;
     }
     number(report,"common_frontier_tokens",common_count);number(report,"new_warmup_tokens",common_count-prompt_count-prefix_count);
+    if(continuation_only) {
+        boolean(report,"continuation_natural_stop",continuation_stop);
+        number(report,"continuation_cycles",json_object_array_length(warmup));
+        boolean(report,"continuation_complete",continuation_stop||json_object_array_length(warmup)==warmup_cycles);
+        ok=continuation_stop||json_object_array_length(warmup)==warmup_cycles;
+        goto done;
+    }
     if(!frontier(sequence,initial,vocab,&error)||!blob(dir,"common-frontier.f32",initial,vocab*sizeof(float),inventory))goto done;
     lie_state_layout layout; uint64_t retained=0;
     if(lie_state_plan(sequence,&layout,&retained,&error)!=LIE_OK || retained>STATE_LIMIT ||

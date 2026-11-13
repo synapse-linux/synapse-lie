@@ -25,6 +25,10 @@ lie_status __wrap_lie_sequence_configure(lie_sequence *s,const lie_generation_op
             if(p.dry.multiplier!=1 || p.dry.base!=1.75f || p.dry.allowed_length!=2 ||
                p.dry.penalty_last_n!=64 || p.breaker_count!=4 || strcmp(p.breakers[0],"\n") ||
                strcmp(p.breakers[1],":") || strcmp(p.breakers[2],"\"") || strcmp(p.breakers[3],"*"))return LIE_INVALID;
+        } else if(!strcmp(expected,"no-quote-dry")) {
+            if(p.dry.multiplier!=1 || p.dry.base!=1.75f || p.dry.allowed_length!=2 ||
+               p.dry.penalty_last_n!=64 || p.breaker_count!=3 || strcmp(p.breakers[0],"\n") ||
+               strcmp(p.breakers[1],":") || strcmp(p.breakers[2],"*"))return LIE_INVALID;
         } else if(!strcmp(expected,"custom-penalties")) {
             if(p.dry.multiplier!=1 || p.dry.base!=1.75f || p.dry.allowed_length!=8 ||
                p.dry.penalty_last_n!=64 || p.breaker_count || p.repeat_penalty!=1.25f ||
