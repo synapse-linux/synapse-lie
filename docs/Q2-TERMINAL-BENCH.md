@@ -1,12 +1,15 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
-**2026-11-10:** the fresh full original medium/MTP/ROCm10 Core-19 R913 is in
-progress. Its [open anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) retains
+**2026-11-13:** the current original medium/MTP/ROCm10 Core-19 R959 has18of19
+completed tasks:16PASS/twoFAIL/no exceptions. The final mteb-retrieve task is
+active. The completed subset has489checked physical/native turns,39original
+parser rejections and14empty finals. Its [open anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) retains
 reasoning/repetition, empty-final, native task exception, content correctness,
 phase timing and observability findings for later investigation. Partial
 results do not replace a final score; PASS does not close an anomaly. The
-running original suite and harness remain unchanged. See the checklist's
+running original suite and harness remain unchanged. Earlier R913 and other
+dated checkpoints below are historical. See the checklist's
 timestamped sanitized checkpoint and `docs/PROGRESS.md` for scope/evidence.
 
 **Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF

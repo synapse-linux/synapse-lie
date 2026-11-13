@@ -1,3 +1,18 @@
+## 2026-11-13 — eighteen original tasks reconciled; final retrieval task active
+
+R1001 records overfull-hbox's original PASS in830.481082s (13:50.481).
+All12physical/native turns match the unchanged original parser and agent,
+including27commands/two completion markers. No parser rejection, empty final,
+literal-token episode or exact command/feedback three-cycle occurs in this task.
+These bounded observations do not exclude semantic loops or prove numerical
+correctness. The first18tasks now have16PASS/twoFAIL/no exceptions,489checked
+turns,39original parser rejections and14empty finals.
+
+The final original mteb-retrieve task remains active. Original runtime, sampling
+policy and suite remain unchanged. Final collection and the already prepared
+independent numerical comparison are still pending; no anomaly closes on PASS.
+[Original result and exact completed boundaries](development/validation/mini-hbox-completed-boundary-r1001-2026-11-13.json).
+
 ## 2026-11-13 — OpenSSL FAIL is an application-exit assertion, not aborted bootstrap
 
 R1000 records the original OpenSSL reward0/no-exception result in608.085206s

@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1001 reconciles the eighteenth original task, overfull-hbox: PASS in13:50.481,
+with all12physical/native turns equal,27commands/two completion markers and no
+parser rejection, empty final or literal-token episode. The unchanged cycle
+projection finds no exact three-cycle here; semantic loops remain unqualified.
+The completed subset has16PASS/twoFAIL/no exceptions,489checked turns,
+39original parser rejections and14empty finals. The last original mteb-retrieve
+task, final inventory and independent numerical comparison remain pending.
+Runtime, suite and qualified post-suite handoffs are unchanged; seven issue IDs
+remain open. [Completed original boundary and scope](development/validation/mini-hbox-completed-boundary-r1001-2026-11-13.json).
+
 R1000 completes OpenSSL: original reward0/no exception in10:08.085, with29calls/
 3802reasoning tokens. All physical/native boundaries match, preserving one
 NO_JSON_OBJECT; no empty final or literal-token episode is recorded. The original
