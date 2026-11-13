@@ -23,6 +23,10 @@ The [R967 real-provider kit](development/validation/mini-independent-prefix-loca
 is prepared with both actual frontier cases, current controls and full review.
 Eleven local scope controls pass; early execution returns 75 before SSH while
 the parent collection remains pending. No next GPU plan is frozen or admitted.
+A [local one-shot controller](development/validation/mini-after-suite-controller-r969-2026-11-13.json)
+now waits for that actual collection before invoking the qualified fresh
+freeze/live-gate path once; it holds no device waiter/reservation and cannot
+automatically retry GPU work. The original suite is not interrupted.
 R966 qualifies the additional saved
 independent-prefix reviewer:13CPU methods/four synthetic C17 writer cases per
 mode pass normally and with ASan/UBSan/default LSan. It recomputes the actual

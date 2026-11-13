@@ -11,6 +11,12 @@ stage, admit, reserve or interrupt the original suite. The eventual one-shot
 controller still needs actual parent collection/retirement, fresh registry,
 boot/KFD/model/resource/thermal checks and the additional independent reviewer.
 [Bound kit, source pins and limits](development/validation/mini-independent-prefix-local-kit-r967-2026-11-13.json).
+The [R969 one-shot waiting controller](development/validation/mini-after-suite-controller-r969-2026-11-13.json)
+is now live locally, with zero child invocations/remote access and no new frozen
+scope. It waits for the actual parent collection before invoking that qualified
+freeze/admission path once. It cannot retry GPU work after a failure and holds
+no device waiter/reservation. This is an execution handoff, not a numerical
+result or permission to interrupt the current original suite.
 
 At the 00:44:23 UTC R968 observation, R959 has seven completed original tasks,
 all PASS/no exceptions, while `regex-log` is active. Core counters attribute
