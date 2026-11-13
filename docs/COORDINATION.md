@@ -1,3 +1,82 @@
+## 2026-11-13 — activation scopes retired; no active model or device window
+
+R1019 plan6a803283: LIE completes its original diagnostic arms and96activation
+rows with bit-invariant final logits; reference exits2. Overall scope remains
+failed,176hashes/external0,strong4b13c39e/release7e55c8d0. R1020 plan22a10d64:
+reference exits2with closed GDN shape/name metadata,26hashes/external0,strong
+86f2e10c/release2946c7a4. Neither failure is relabeled as a passed comparison.
+
+R1021 plan2d970513d6271860c967582e9cb7f389f524ed6729efa96665b1b01683f53931
+executes only the corrected reference on the full same case. Forward/review0,
+128collected hashes/external0. Strong3a1dec097294934dc6743d4cc057adc085caa21d215390122cc9b33805bfe521 /
+release686dcc74f1df4d98591c4ea3afedc3b783e35ac2bb9832fb33e3e66c207d56f8.
+LIE's prior valid capture is reused,not reexecuted. Both final vectors are bit
+invariant to observation. Owned identities/groups absent in two scans,KFD empty,
+boot/model metadata/registry receipts match;CPUpeak60.25C. Owner-waived leases=[]/
+ports=[]remain,no lock or peer-ACK claim. No original task retry,production change,
+quality/performance promotion,reservation or future grant. Later work needs fresh
+scope/admission; frozen checkpoints below are historical,not active ownership.
+
+## 2026-11-13 — source-matched reference endpoint R1021 frozen
+
+Plan `2d970513d6271860c967582e9cb7f389f524ed6729efa96665b1b01683f53931` reexecutes only the same full reference case,retaining R1019's
+96bit-invariant LIE rows. R1020 is failed and externally retired:26hashes,
+strong86f2e10c/release2946c7a4. Its closed refusal metadata identifies a canonical
+F32 attn_output tensor[128,48,2048,1],not the projected hidden-width endpoint.
+Pinned delta-net-base.cpp and qwen4exp.cpp use that tag for different stages.
+The observer now excludes only the exact source-proven internal GDN shape;
+projected attention/FFN row shapes and final-logit invariance remain mandatory.
+
+Two focused normal/sanitized CTests,34input checks,two actual saved-case checks,
+two pre-model CPU refusals and20scope refusals pass. Fresh boot/registry/KFD/
+model/resource/runtime gates pass and repeat before stage. Owner-waived
+leases=[]/ports=[]remain;CPU100C/model600s/reference900s/review300s/whole1500s.
+Automatic owned closure/release/external check. No new LIE forward,original
+task retry,numerical graph/kernel/precision/context change,remote build,
+installation,tuning,promotion,quality/performance claim or future grant.
+Frozen is not admitted.
+
+## 2026-11-13 — reference-only activation refinement R1020 frozen
+
+Plan `22a10d647f0e9f5a0a3867efbe10d0334267118c60d325a5be6fdd5255143064` reruns only the independent reference on the same full short
+case. R1019's LIE process completed all11diagnostic arms,96activation rows and
+bit-identical final logits; its data are retained and not reexecuted. The R1019
+reference refused during forward, so that overall scope remains failed. All176
+hashes/external retirement pass,strong4b13c39e/release7e55c8d0.
+
+The new C17 observer excludes only exact source-generated GGML reshape/view
+aliases and retains strict endpoint shape/device/completeness gates. It also
+exports closed error enums,dimensions/strides if refusal recurs. Two focused
+normal/sanitized CTests and34input checks/two actual saved-input checks/two
+pre-model CPU refusals pass;20scope refusals pass. Fresh live read-only gates
+pass;keeper repeats before stage. Owner-waived leases=[]/ports=[]remain.
+CPU100C/model600s/reference900s/review300s/whole1500s;automatic owned closure,
+release and external verification. No new LIE forward,original Mini task retry,
+model/kernel/precision/context change,remote build/install,tuning,promotion,
+quality/performance claim,reservation or future grant. Frozen is not admitted.
+
+## 2026-11-13 — paired activation-frontier diagnostic R1019 frozen
+
+Plan `6a8032838ed86473adcf683415514b9c22a44efade827ac3d3bf22a73c77020a` uses the same complete4633+963private input,context262144/
+chunk2048/native RoPE/F16 KV. Two host-linked C17 clients reuse the qualified
+numerical archives; four LIE kernel/model archives match the actual Mini server
+by hash. First-batch last-token attention/FFN endpoints are copied through the
+existing provider observer and pinned GGML callback. No numerical kernel is
+recompiled or changed. Final logits must be bit invariant to observation in
+each engine before paired rows qualify. LIE retains its existing post-frontier
+MTP diagnostic arms; the independent reference has no sampler/predictor.
+
+CPU kit:two focused normal/sanitized CTests and68input fixtures/four saved-input
+checks/four pre-model CPU refusals pass. LIE default preprocessing tokens stay
+unchanged. Initial host warning and preparation syntax failures remain retained.
+Fresh read-only release/boot/KFD/model/runtime/dependency checks pass;18scope
+refusals/three staging checks pass. R1017 predecessor strong53c3b7c0/release
+67f1779eis collected and externally retired. Owner-waived leases=[]/ports=[]
+remain;CPU100C/600s per model command/reference1200s/review300s/whole1800s,
+automatic owned closure/release/external check. No original task retry,remote
+build/install,tuning,model conversion/hash,production change,promotion,throughput
+or quality claim,future grant. Frozen is not admitted;live gates repeat.
+
 ## 2026-11-13 — R1016/R1017 complete and externally retired
 
 R1016 plan9594d37b:seven masked commands/review0,3913hashes/external0,

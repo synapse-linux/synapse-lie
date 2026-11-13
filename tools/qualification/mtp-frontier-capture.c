@@ -8,6 +8,11 @@
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/state.h"
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+#include "lie/activation_observer.h"
+#include "activation_frontier_trace.h"
+static lie_qual_activation_trace *activation_trace;
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <json-c/json.h>
@@ -69,6 +74,25 @@ static bool blob(int dir, const char *name, const void *data, size_t bytes, json
     json_object *entry = json_object_new_object(); number(entry, "bytes", bytes); text(entry, "sha256", hash);
     json_object_object_add(inventory, name, entry); return true;
 }
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+struct activation_output { int dir; json_object *inventory; };
+static bool activation_write(void *data,uint32_t layer,enum lie_qual_activation_component role,
+    const float *values,size_t count) {
+    struct activation_output *out=data;char name[64];
+    return lie_qual_activation_filename(name,sizeof(name),layer,role) &&
+        blob(out->dir,name,values,count*sizeof(float),out->inventory);
+}
+static void activation_observe(void *data,const lie_activation_observation *row) {
+    lie_qual_activation_trace *trace=data;
+    if (!row || row->abi_version!=LIE_ACTIVATION_OBSERVER_ABI || row->struct_bytes!=sizeof(*row) ||
+        row->layers!=trace->geometry.layers || row->width!=trace->geometry.width ||
+        row->branches!=(row->component==LIE_ACTIVATION_FFN?trace->geometry.ffn_branches:1u)) {
+        trace->failed=true;return;
+    }
+    (void)lie_qual_activation_add(trace,row->layer,(enum lie_qual_activation_component)row->component,
+                                row->token_position,row->values,row->value_count);
+}
+#endif
 static json_object *read_case(const char *path, const char *expected) {
     int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW); struct stat st;
     if (fd < 0) return NULL;
@@ -227,6 +251,17 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
     const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
     for(size_t at=0;at<prompt_count;) {
         at=prompt_count-at>chunk?at+chunk:prompt_count;
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+        if(activation_trace && !activation_trace->sealed && at==chunk) {
+            lie_activation_observer observer={.abi_version=LIE_ACTIVATION_OBSERVER_ABI,
+                .struct_bytes=sizeof(observer),.components=LIE_ACTIVATION_ATTENTION|LIE_ACTIVATION_FFN,
+                .max_row_bytes=(uint64_t)activation_trace->geometry.width*activation_trace->geometry.ffn_branches*sizeof(float),
+                .observe=activation_observe,.context=activation_trace};
+            if(interrupted || lie_sequence_prefill_observed(sequence,prompt,at,&observer,error)!=LIE_OK ||
+                !lie_qual_activation_finish(activation_trace))return false;
+            continue;
+        }
+#endif
         if(interrupted || lie_sequence_prefill(sequence,prompt,at,error)!=LIE_OK) return false;
     }
     for(size_t i=0;i<prefix_count;++i)
@@ -238,7 +273,8 @@ static json_object *row_difference(const float *a, const float *b, size_t count)
     for(size_t i=0;i<count;++i) {
         double diff=fabs((double)a[i]-b[i]);
         if(memcmp(a+i,b+i,sizeof(float))) ++different;
-        if(diff>maximum) maximum=diff; squared+=diff*diff;
+        if(diff>maximum) maximum=diff;
+        squared+=diff*diff;
     }
     json_object *out=json_object_new_object();number(out,"different_elements",different);
     json_object_object_add(out,"max_abs",json_object_new_double(maximum));
@@ -318,12 +354,23 @@ int main(int argc, char **argv) {
     json_object *repeat_events[3]={0};
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
     bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    lie_qual_activation_trace trace_sink={0};
+    struct activation_output trace_output={.dir=dir,.inventory=inventory};
+#endif
     lie_model_options options={.abi_version=LIE_EXECUTOR_ABI,.struct_bytes=sizeof(options),
         .context_tokens=(uint32_t)context,.prefill_chunk_tokens=(uint32_t)chunk,.rope_profile=profile};
     if (lie_backend_open_mtp(argv[1],&options,1,argv[5],7,&model,&error)!=LIE_OK) goto done;
     lie_model_info info={0};
     if (lie_model_get_info(model,&info,&error)!=LIE_OK || info.vocab_tokens<2 || info.vocab_tokens>1048576) goto done;
     vocab=info.vocab_tokens; number(report,"vocab",vocab);
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    lie_activation_geometry geometry={.abi_version=LIE_ACTIVATION_OBSERVER_ABI,.struct_bytes=sizeof(geometry)};
+    if(chunk!=2048 || prompt_count<chunk || lie_model_activation_geometry(model,&geometry,&error)!=LIE_OK)goto done;
+    lie_qual_activation_geometry trace_geometry={geometry.layers,geometry.width,geometry.ffn_branches,chunk-1,8u*1024u*1024u};
+    if(!lie_qual_activation_init(&trace_sink,&trace_geometry,activation_write,&trace_output))goto done;
+    activation_trace=&trace_sink;
+#endif
     for(size_t i=0;i<prompt_count;++i) if((uint32_t)prompt[i]>=vocab) goto done;
     for(size_t i=0;i<prefix_count;++i) if((uint32_t)prefix[i]>=vocab) goto done;
     initial=malloc(vocab*sizeof(float)); row=malloc(vocab*sizeof(float)); first=malloc(8*vocab*sizeof(float)); single_after=malloc(vocab*sizeof(float));
@@ -387,7 +434,8 @@ int main(int argc, char **argv) {
             double maximum=0, squared=0; unsigned different=0;
             for(size_t i=0;i<vocab;++i) { double diff=fabs((double)first[i]-single_after[i]);
                 if(memcmp(first+i,single_after+i,sizeof(float))) ++different;
-                if(diff>maximum) maximum=diff; squared+=diff*diff; }
+                if(diff>maximum) maximum=diff;
+                squared+=diff*diff; }
             number(entry,"singleton_cross_geometry_different_elements",different);
             json_object_object_add(entry,"singleton_cross_geometry_max_abs",json_object_new_double(maximum));
             json_object_object_add(entry,"singleton_cross_geometry_rms",json_object_new_double(sqrt(squared/vocab)));
@@ -456,7 +504,8 @@ int main(int argc, char **argv) {
                 for(size_t i=0;i<vocab;++i) {
                     const double diff=fabs((double)target[i]-row[i]);
                     if(memcmp(target+i,row+i,sizeof(float)))++different;
-                    if(diff>maximum)maximum=diff;squared+=diff*diff;
+                    if(diff>maximum)maximum=diff;
+                    squared+=diff*diff;
                 }
                 snprintf(name,sizeof(name),"arm-%02u-oracle-%02u.f32",arm,k);
                 if(!blob(dir,name,row,vocab*sizeof(float),inventory))goto done;
@@ -471,6 +520,14 @@ int main(int argc, char **argv) {
     }
     ok=completed==ARMS&&repeat_equal;
 done:
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    activation_trace=NULL;
+    json_object *trace=json_object_new_object();
+    number(trace,"rows",trace_sink.rows);number(trace,"position",trace_sink.geometry.position);
+    number(trace,"width",trace_sink.geometry.width);number(trace,"ffn_branches",trace_sink.geometry.ffn_branches);
+    boolean(trace,"complete",trace_sink.sealed&&!trace_sink.failed&&trace_sink.rows==96);
+    json_object_object_add(report,"activation_trace",trace);
+#endif
     if(sequence && lie_sequence_close(&sequence,&error)!=LIE_OK) ok=false;
     lie_state_destroy(&state);
     if(model && lie_model_close(&model,&error)!=LIE_OK) ok=false;

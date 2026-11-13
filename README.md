@@ -18,8 +18,12 @@ passes source review and3,913collected hashes. The subsequent
 also pass, without CPU neural execution. At the short empty frontier both engines
 give EOS probability1after top-k/top-p; the long frontier gives EOS rank2in both.
 Raw logits differ, so numerical equivalence and generation causes remain open.
-No quality fix, original-task retry or production change is claimed. Both scopes
-are externally retired; no test or device window remains reserved.
+No quality fix, original-task retry or production change is claimed.
+The [paired activation observer](docs/development/validation/mini-activation-frontier-r1018-r1021-2026-11-13.json)
+now compares 96 matched internal rows while preserving each engine's complete-case
+final logits bit for bit. The first captured attention output already differs
+before the first expert block. The producing operation and quality impact remain
+unproven. All diagnostic scopes are retired; no test or device window is reserved.
 
 **Historical investigation checkpoints follow.** Their admission/pending states
 describe the dated checkpoint, not a currently running suite.

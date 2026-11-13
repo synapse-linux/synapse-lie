@@ -5,6 +5,10 @@
 #define _POSIX_C_SOURCE 200809L
 #include "reference_cpu_guard.h"
 #include "llama.h"
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+#include "reference_activation_trace.h"
+static lie_qual_reference_trace *activation_trace;
+#endif
 
 #include <errno.h>
 #include <fcntl.h>
@@ -125,14 +129,25 @@ static bool decode(struct llama_context *ctx, struct llama_batch *batch,
         batch->seq_id[i][0] = 0;
         batch->logits[i] = i + 1 == count;
     }
-    return llama_decode(ctx, *batch) == 0 && no_cpu_graphs() && !interrupted;
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    if (activation_trace) activation_trace->active = position == 0 && count == CHUNK;
+#endif
+    bool ok = llama_decode(ctx, *batch) == 0 && no_cpu_graphs() && !interrupted;
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    if (activation_trace) {
+        activation_trace->active = false;
+        if (activation_trace->failed) ok = false;
+    }
+#endif
+    return ok;
 }
 
-static bool write_row(int dir, const float *row, char hash[65]) {
-    size_t bytes = (size_t)VOCAB * sizeof(float), at = 0;
-    for (size_t i = 0; i < VOCAB; ++i) if (!isfinite(row[i])) return false;
+static bool write_values(int dir, const char *name, const float *row, size_t count, char hash[65]) {
+    if (!name || !row || !count || count > VOCAB) return false;
+    size_t bytes = count * sizeof(float), at = 0;
+    for (size_t i = 0; i < count; ++i) if (!isfinite(row[i])) return false;
     if (!digest(row, bytes, hash)) return false;
-    int fd = openat(dir, "target-logits.f32", O_WRONLY | O_CREAT | O_EXCL |
+    int fd = openat(dir, name, O_WRONLY | O_CREAT | O_EXCL |
                     O_CLOEXEC | O_NOFOLLOW, 0600);
     if (fd < 0) return false;
     const unsigned char *p = (const unsigned char *)row;
@@ -146,6 +161,26 @@ static bool write_row(int dir, const float *row, char hash[65]) {
     if (close(fd)) ok = false;
     return ok;
 }
+
+static bool write_row(int dir, const float *row, char hash[65]) {
+    return write_values(dir,"target-logits.f32",row,VOCAB,hash);
+}
+
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+struct trace_output { int dir; json_object *artifacts; };
+static bool write_activation(void *data, uint32_t layer,
+    enum lie_qual_activation_component role, const float *values, size_t count) {
+    struct trace_output *out=data; char name[64], hash[65];
+    if (!lie_qual_activation_filename(name,sizeof(name),layer,role) ||
+        !write_values(out->dir,name,values,count,hash)) return false;
+    json_object *row=json_object_new_object();
+    if (!row) return false;
+    json_object_object_add(row,"bytes",json_object_new_uint64(count*sizeof(float)));
+    json_object_object_add(row,"sha256",json_object_new_string(hash));
+    json_object_object_add(out->artifacts,name,row);
+    return true;
+}
+#endif
 
 int main(int argc, char **argv) {
     bool check_only = argc == 4 && !strcmp(argv[1], "--check-input");
@@ -173,6 +208,12 @@ int main(int argc, char **argv) {
     bool backend_started = false, batch_created = false;
     char row_hash[65] = "";
     struct stat before = {0}, after = {0};
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    lie_qual_activation_trace trace_sink={0};
+    lie_qual_reference_trace trace_reader={0};
+    lie_qual_reference_trace_failure trace_failure={0};
+    struct trace_output trace_output={.dir=-1,.artifacts=NULL};
+#endif
     if (!valid) goto done;
     if (check_only) { status = "INPUT_VALIDATED_ONLY"; code = 0; goto done; }
 
@@ -214,6 +255,16 @@ int main(int argc, char **argv) {
         llama_vocab_n_tokens(llama_model_get_vocab(model)) != VOCAB) {
         status = "MODEL_BINDING_FAILED"; goto done;
     }
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    trace_output.dir=dir; trace_output.artifacts=json_object_new_object();
+    lie_qual_activation_geometry geometry={48,(uint32_t)llama_model_n_embd(model),4,CHUNK-1,8u*1024u*1024u};
+    if (n_prompt < CHUNK || !trace_output.artifacts ||
+        !lie_qual_activation_init(&trace_sink,&geometry,write_activation,&trace_output) ||
+        !lie_qual_reference_trace_init(&trace_reader,&trace_sink)) {
+        status="ACTIVATION_CAPTURE_UNAVAILABLE";goto done;
+    }
+    activation_trace=&trace_reader;
+#endif
     struct llama_context_params cp = llama_context_default_params();
     cp.n_ctx = CONTEXT; cp.n_batch = CHUNK; cp.n_ubatch = CHUNK; cp.n_seq_max = 1;
     cp.n_threads = 1; cp.n_threads_batch = 1;
@@ -222,6 +273,9 @@ int main(int argc, char **argv) {
     cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_DISABLED;
     cp.type_k = GGML_TYPE_F16; cp.type_v = GGML_TYPE_F16;
     cp.offload_kqv = true; cp.op_offload = true; cp.no_perf = true;
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    cp.cb_eval=lie_qual_reference_trace_callback;cp.cb_eval_user_data=&trace_reader;
+#endif
     ctx = llama_init_from_model(model, cp);
     if (!ctx || !no_cpu_graphs()) { status = "GPU_CONTEXT_FAILED"; goto done; }
     batch = llama_batch_init(CHUNK, 0, 1); batch_created = true;
@@ -231,6 +285,11 @@ int main(int argc, char **argv) {
     for (size_t at = 0; at < n_prompt;) {
         size_t n = n_prompt - at < CHUNK ? n_prompt - at : CHUNK;
         if (!decode(ctx, &batch, prompt + at, n, at)) { status = "GPU_FORWARD_FAILED"; goto done; }
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+        if (at == 0 && !lie_qual_activation_finish(&trace_sink)) {
+            status="ACTIVATION_CAPTURE_INCOMPLETE";goto done;
+        }
+#endif
         at += n;
     }
     /* Match the existing LIE diagnostic: accepted history is teacher-forced
@@ -259,6 +318,10 @@ done:
         status = "CPU_GRAPH_REFUSED"; code = 1;
     }
     if (backend_started) llama_backend_free();
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    activation_trace=NULL;trace_failure=trace_reader.failure;
+    lie_qual_reference_trace_destroy(&trace_reader);
+#endif
     json_object *report = json_object_new_object();
     json_object_object_add(report, "status", json_object_new_string(status));
     json_object_object_add(report, "actual_exit_code", json_object_new_int(code));
@@ -268,6 +331,27 @@ done:
     json_object_object_add(report, "CPU_graphs_refused", json_object_new_uint64(counts.direct_graphs_refused + counts.planned_graphs_refused));
     json_object_object_add(report, "logits_sha256", json_object_new_string(row_hash));
     json_object_object_add(report, "sampler_or_MTP_predictor_used", json_object_new_boolean(false));
+#ifdef LIE_QUAL_ACTIVATION_TRACE
+    json_object *trace=json_object_new_object();
+    json_object_object_add(trace,"rows",json_object_new_uint64(trace_sink.rows));
+    json_object_object_add(trace,"position",json_object_new_uint64(trace_sink.geometry.position));
+    json_object_object_add(trace,"width",json_object_new_uint64(trace_sink.geometry.width));
+    json_object_object_add(trace,"ffn_branches",json_object_new_uint64(trace_sink.geometry.ffn_branches));
+    json_object_object_add(trace,"complete",json_object_new_boolean(trace_sink.sealed&&!trace_sink.failed&&trace_sink.rows==96));
+    json_object *failure=json_object_new_object(),*shape=json_object_new_array(),*strides=json_object_new_array();
+    json_object_object_add(failure,"reason",json_object_new_uint64(trace_failure.reason));
+    json_object_object_add(failure,"endpoint",json_object_new_uint64(trace_failure.endpoint));
+    json_object_object_add(failure,"dtype",json_object_new_uint64(trace_failure.dtype));
+    json_object_object_add(failure,"canonical_name",json_object_new_boolean(trace_failure.canonical_name));
+    for (unsigned i=0;i<4;++i) {
+        json_object_array_add(shape,json_object_new_int64(trace_failure.shape[i]));
+        json_object_array_add(strides,json_object_new_uint64(trace_failure.strides[i]));
+    }
+    json_object_object_add(failure,"shape",shape);json_object_object_add(failure,"strides",strides);
+    json_object_object_add(trace,"failure",failure);
+    json_object_object_add(trace,"artifacts",trace_output.artifacts?trace_output.artifacts:json_object_new_object());
+    json_object_object_add(report,"activation_trace",trace);
+#endif
     const char *text = json_object_to_json_string_ext(report, JSON_C_TO_STRING_PLAIN);
     if (dir >= 0) {
         int fd = openat(dir, "result.json", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);

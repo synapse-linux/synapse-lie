@@ -98,6 +98,16 @@ investigation is the first significant intermediate difference on the fixed
 short case, retaining the live cache/MTP/entropy cause gap.
 [Executed GPU comparisons and limits](development/validation/mini-independent-prefix-logits-r1017-2026-11-13.json).
 
+R1021 subsequently compares96matched internal attention/HC-FFN rows at physical
+position2047 while completing the same whole short input. Each engine's final
+logits remain bit identical to its unobserved baseline. The first captured
+attention output differs before the first routed expert block; later numerical
+variation grows. This localizes further investigation without proving arithmetic
+equivalence, a sampling defect or a quality repair. The original Mini task score,
+inputs, harness and production runtime remain unchanged; five anomaly IDs stay
+open. [Paired activation proof and retained failed attempts](development/validation/mini-activation-frontier-r1018-r1021-2026-11-13.json).
+
+
 Earlier dated checkpoints below are historical.
 
 **Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF

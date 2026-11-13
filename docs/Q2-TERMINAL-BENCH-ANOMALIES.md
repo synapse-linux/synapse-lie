@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1021 qualifies a paired activation observation at the first batch's last token
+of the same complete original short case. All96matched attention/HC-FFN rows are
+finite; both complete-case final logits stay bit identical to their unobserved
+baseline. This validates the observation method, not equality between engines.
+The first captured attention output already differs before the first expert
+block: RMS0.001075727,relative L2 0.0092230. Layer7->8 has the largest measured
+relative-error rise in FFN residuals (2.5575x). Original PLE metadata lists only
+layer1, ruling out a PLE injection at layer8; the producing operation is not yet
+isolated. Keep original trajectory/HTTP/cache/MTP/entropy and quality gaps open.
+
+R1019's reference refusal and R1020's closed GDN-name/shape refusal are preserved.
+The diagnostic now separates source-proven internal GDN/view nodes from projected
+endpoints. It reuses LIE's valid96rows without rerunning that side. R1021 forward/
+review0,128hashes/external0;all scopes retired. Original Mini stays17PASS/twoFAIL;
+three stable IDs closed/five open.
+[Actual localization and qualification limits](development/validation/mini-activation-frontier-r1018-r1021-2026-11-13.json).
+
 R1016/R1017 complete the independent same-weight GPU route without reducing
 context262144/chunk2048 or precision. All three actual target-prefix cases and
 independent review pass;45collected hashes and external retirement pass, with
@@ -646,7 +663,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; R1017 independently agrees on the leading candidate before one repetition, without reproducing the complete suffix or proving a repair. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
-| TB-A02 | All19R959tasks retain15empty finals. R1017 completes all three independent same-weight GPU cases: short EOS probability1in both engines; long EOS rank2with probability0.1324/0.1562. Raw logits differ;45hashes/external closure pass,CPUgraphs0. | Locate the first significant intermediate numerical difference on the fixed short case; retain the live HTTP/cache/entropy and trajectory-cause gaps. No EOS mask, answer repair, CPU fallback or harness edit; no universal arithmetic/quality claim. |
+| TB-A02 | All19R959tasks retain15empty finals. Three independent target frontiers corroborate conditional EOS behavior. R1021 adds96matched internal rows, with final-logit observation invariance in both engines. The first captured attention output already differs before the first expert block (RMS0.001075727). | Isolate matched embedding/HC/GDN operands and original accepted-token support. Retain live HTTP/cache/entropy and trajectory-cause gaps. No EOS mask, answer repair, CPU fallback or harness edit; no universal arithmetic/quality claim. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |
@@ -908,9 +925,13 @@ priorities, not confirmed product-defect severities.
   template and original tokenizer: every byte/physical prompt ID matches across
   125/139messages. This bounds input serialization for these actual cases; it
   does not explain the repeated token's probability or cached/numerical state.
-  **Next:** complete the fresh native-RoPE R959 original19-task quality/repetition
-  reconciliation, keeping every other control unchanged. Preserve any new exact
-  failing history; the configuration discrepancy is not itself a quality fix.
+  **Next:** R959's full19-task reconciliation is already complete. R1021's
+  paired observation now isolates the first captured discrepancy before experts,
+  while the original terminal distributions remain conditional checks. Compare
+  matched embedding/HC/GDN operands and the original accepted-token target support;
+  keep the live HTTP/cache/MTP/entropy gap explicit. The largest measured residual
+  rise is layer8, but PLE metadata lists only layer1. No new task retry or policy
+  promotion follows from that correlation.
   CPU-only R947 shows
   less invasive existing thresholds on saved evidence, not a new admitted scope
   or a proven quality fix. Do not repeat the retired R931 capture or treat its

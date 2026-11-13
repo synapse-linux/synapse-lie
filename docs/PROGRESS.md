@@ -1,3 +1,32 @@
+## 2026-11-13 — paired GPU activation capture qualified without changing numerical kernels
+
+The opt-in C17 diagnostic uses LIE's existing activation observer and a pinned
+GGML callback. It records projected attention and completed HC FFN residuals at
+physical position 2047 of the same full 4633+963-token case. No numerical GPU
+unit is rebuilt; four model/kernel archives match the actual Mini server by hash.
+Both complete-case final logits remain bit identical to their own unobserved
+baseline. All 96 paired rows are finite and hash-bound.
+
+R1019 completes LIE's 11 diagnostic arms and 96 rows, then its reference process
+fails. R1020 preserves the precise refusal: the recurrent GDN core and projected
+attention use the same GGML name for different tensors. The observer now ignores
+only source-proven internal GDN/view nodes and retains strict projected-row
+geometry. R1021 reuses the valid LIE capture and completes only the reference:
+forward/review0,128hashes/external closure0. Failed scopes remain failed and
+collected. Focused normal/ASan/UBSan CTests and parser/capability regressions pass
+with default LeakSanitizer; full third-party libraries are not instrumented.
+
+First captured attention RMS difference is 0.001075727 (relative L2 0.0092230),
+before the first routed expert block. The largest measured relative-error rise
+in FFN residuals is layer7->8,2.5575x. Original metadata places PLE only at layer1,
+so that rise is not a layer8 PLE injection. These are localization measurements,
+not numerical-equivalence tolerances or proof of a Mini failure's cause.
+Next isolate matched embedding/HC/GDN operands and original accepted-token
+support. The live HTTP/cache/MTP/entropy gaps remain explicit. No new original
+Mini task,production change,quality promotion,performance result or future grant.
+Three stable anomaly IDs closed/five open; original score stays17PASS/twoFAIL.
+[Sources, executed checks, retained failures and all paired metrics](development/validation/mini-activation-frontier-r1018-r1021-2026-11-13.json).
+
 ## 2026-11-13 — independent same-weight GPU comparisons complete; conditional EOS behavior corroborated
 
 R1016 completes seven masked build/link/refusal/input commands/review0, with

@@ -129,3 +129,64 @@ fixtures, not instrumentation of all third-party HIP libraries.
 [Executed build](../../docs/development/validation/mini-independent-demand-build-r1016-2026-11-13.json),
 [actual target comparisons and limits](../../docs/development/validation/mini-independent-prefix-logits-r1017-2026-11-13.json).
 [Preparation evidence and remaining gates](../../docs/development/validation/mini-reference-demand-compute-r1015-2026-11-13.json).
+
+## Matched activation-frontier observation
+
+`LIE_QUAL_ACTIVATION_TRACE=1` is a compile-time diagnostic opt-in for the two
+existing qualification clients. It adds no production CLI, backend dependency
+or numerical kernel variant. The LIE client uses the existing borrowed-row
+activation observer; the independent client uses the pinned GGML evaluation
+callback. Both use `activation_frontier_trace.c` to validate row geometry,
+position, finite values, uniqueness, byte budget and completion. The writer
+consumes each borrowed row synchronously. Writer refusal or reentry leaves the
+capture failed; partial rows cannot become a complete capture.
+
+The observed position is 2047, the last token of the first 2048-token prompt
+batch. The entire original case still completes: 4633 prompt tokens followed
+by 963 teacher-forced tokens at context262144/native RoPE/F16 KV. Each of the
+48 layers contributes one projected attention row and four completed HC FFN
+residual branches. These are raw private F32 rows, not branch averages, output
+text or a performance measurement. Subsequent LIE diagnostic MTP arms retain
+their original behavior; they do not contribute activation rows.
+
+The GGML selector is specific to the recorded source and original model. Its
+`attn_output` name also appears on the internal GDN result `[128,48,T,1]` in
+`delta-net-base.cpp`. That is not the projected `[hidden,T]` endpoint in
+`qwen4exp.cpp`. Exact source-generated view aliases and that internal GDN node
+are not selected for observation; their computations still execute normally.
+The selector never flattens an internal tensor into a purported projected row.
+Unexpected endpoint types/shapes and incomplete or duplicate layer rows fail.
+Closed failure metadata records only endpoint enums, dtype, shape and strides.
+
+R1019/R1020 preserve the initial selector refusals and actual exit codes. The
+valid LIE capture is retained, without rerunning it. R1021 completes the corrected
+reference and all 96 paired observations. Both complete-case final logits remain
+bit identical to their own unobserved baseline. This qualifies the observation
+method for this case, not numerical equivalence between engines, the entire
+original HTTP/cache/entropy trajectory, MTP quality or a repaired Mini task.
+[Executed method, source bindings, failures and paired metrics](../../docs/development/validation/mini-activation-frontier-r1018-r1021-2026-11-13.json).
+
+The standalone synthetic test requires only the pinned GGML metadata library;
+it never opens a model, registers a GPU or executes a neural graph:
+
+```sh
+ref_source=evidence/mini-independent-reference-admission-20261113-r1009/full-source
+ref_library=evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin
+out=evidence/activation-frontier-recheck
+mkdir -m 700 "$out"
+cc -std=c17 -O2 -Wall -Wextra -Werror \
+  -I tools/qualification -I "$ref_source/ggml/include" \
+  tools/qualification/activation_frontier_trace.c \
+  tools/qualification/reference_activation_trace.c \
+  tools/qualification/test-activation-frontier-trace.c \
+  "$ref_library/libggml-base.so" -lstdc++ -lm \
+  -Wl,-rpath,"$PWD/$ref_library" -o "$out/test"
+python3 tools/thermal-run.py --output "$out/thermal" --timeout 120 \
+  --limit-c 98 -- "$PWD/$out/test"
+```
+
+Use a fresh output directory and the sanitizer flags documented above for the
+ASan/UBSan run, retaining default LeakSanitizer. Both focused CTests pass; the
+third-party GGML library itself is not sanitizer-instrumented. The positive
+device read is qualified separately by the actual GPU capture and its final
+logit-invariance checks, rather than inferred from these synthetic tests.
