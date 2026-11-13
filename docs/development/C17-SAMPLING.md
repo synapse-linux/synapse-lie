@@ -3,6 +3,22 @@
 
 ## DRY and repetition controls
 
+R1041 adds opt-in passive observation to the common C17 decode boundary.
+Integer correlation survives selected sampler clones; no upstream pointer or
+new RNG owner enters the core. The provider lends actual decisions and controls
+around the unchanged caller operation. Diagnostic failure/caps remain separate
+from numerical status and cannot trigger a second inference. The normal path
+does no capture allocation. This is diagnostic infrastructure, not a numerical
+or generation-policy correction, and enabled capture timings include overhead.
+
+Four sampler and five core HOST tests pass in normal and unsuppressed sanitizer
+builds, including two-thread isolation, root restoration, expired clones,
+callback faults, unsupported providers, output caps and single/batch/MTP credit
+dispatch. Fake HIP declaration-only compilation checks the actual adapter body;
+it does not qualify a real SDK build, model, GPU fault, performance or quality.
+The bounded writer/startup attachment and actual HTTP/MTP trace remain pending.
+[R1041 contract and evidence](validation/mini-live-sampling-scope-r1041-2026-11-13.json).
+
 `lie/penalties.h` resolves the shared-core default policy and request overrides;
 `lie/dry.h` and `src/dry.c` own per-sequence DRY history and penalties in C17.
 The CLI uses the same long names as llama.cpp. Semantics and reference vectors
@@ -25,7 +41,8 @@ DRY state is cloned for speculative proposals, reset on prompt history, and
 updated once for committed tokens. Compact proposal positions are mapped to
 physical vocabulary IDs. Reporting uses the same adjustment as selection.
 `dry-sampling-edits.json` records exact provider integration, and native build
-receipts hash that recipe plus the 129-file owned sampling inventory. C17 OFF
+receipts hash that recipe plus the owned sampling inventory (136 pinned entries
+in the current build/verifier lists). C17 OFF
 refuses enabled DRY. This changes private provider layouts as well as the
 [public generation/sampler contracts](../reference/ABI.md#repetition-and-dry-controls),
 so rebuild consumers and providers together.
@@ -48,7 +65,7 @@ The adapter projects borrowed data through `lie/sampling_observer.h`; upstream
 types remain private. Five exact edits wrap the three existing engine call
 sites and expose a read-only mask accessor, without changing private layouts
 or sampling algorithms. The provider receipt binds the new recipe and both
-owned projection files, with an exact 122-file sampling inventory. Older
+owned projection files, with the frozen sampling inventory for that receipt. Older
 provider receipts cannot silently qualify this path. ON/OFF Release and
 unsuppressed sanitizer HOST fixtures pass. The native MTP writer and independent
 original/C17/OFF replay also pass [HOST controls](validation/mtp-capture-host-2026-10-07.json)

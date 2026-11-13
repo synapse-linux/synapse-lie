@@ -84,6 +84,10 @@ public:
   void ResetHistory(std::span<const TokenId> ids) { state_.reset(ids); }
   void Accept(TokenId id) { Accept(std::span<const TokenId>(&id, 1)); }
   void Accept(std::span<const TokenId> ids) { state_.accept(ids); }
+  std::uint64_t DiagnosticTag() const noexcept { return state_.diagnosticTag(); }
+  bool SetDiagnosticTag(std::uint64_t tag) noexcept {
+    return state_.setDiagnosticTag(tag);
+  }
   void DeferSample(TokenId id) {
     if (!lie_sampling_draw_defer(state_.draw(), id))
       throw std::logic_error("a sampled token is already pending");

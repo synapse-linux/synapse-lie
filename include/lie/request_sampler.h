@@ -66,6 +66,11 @@ const lie_sampling_history *lie_request_sampler_history(const lie_request_sample
 const lie_grammar_state *lie_request_sampler_grammar(const lie_request_sampler *);
 lie_dry_state *lie_request_sampler_dry(const lie_request_sampler *);
 lie_sampling_draw_state *lie_request_sampler_draw(lie_request_sampler *);
+/* Owner-only diagnostic correlation, never sampling policy or an address.
+ * Clones inherit the value; reset/accept preserve it. A scope restores the
+ * root's previous value on exit. Expired integer tags carry no borrowed data. */
+uint64_t lie_request_sampler_diagnostic_tag(const lie_request_sampler *);
+bool lie_request_sampler_set_diagnostic_tag(lie_request_sampler *, uint64_t);
 /* Reporting keeps the provider's mask lookup before adjustment. Call prepare
  * before that lookup to preserve DRY preparation/error order, then transform
  * the caller-owned masked row in place. Bias is an immutable borrowed loan. */

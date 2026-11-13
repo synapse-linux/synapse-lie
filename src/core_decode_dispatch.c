@@ -2,6 +2,7 @@
 #include "core_decode_internal.h"
 #include "diagnostics.h"
 #include "throughput.h"
+#include "core_sampling_observer.h"
 #include <stdio.h>
 
 /* Called only by the worker owner; no scheduler, thread or job-slot owner here. */
@@ -83,7 +84,10 @@ lie_status lie_core_dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
   pthread_mutex_unlock(&w->gate);
   uint64_t started = 0, ended = 0;
   bool a = lie_worker_clock_ns(&started);
-  rc = lie_inference_run(batch, error);
+  rc = w->sampling_observer.observe
+           ? lie_core_run_sampling_observed(w, rows, indices, n, batch,
+                                             forced_rows, error)
+           : lie_inference_run(batch, error);
   bool b = lie_worker_clock_ns(&ended);
   /* A shared call's duration is attributed to every participating row.
    * These per-request durations overlap; never sum them as GPU elapsed. */

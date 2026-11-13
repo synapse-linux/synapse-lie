@@ -42,6 +42,13 @@ same first41output tokens. This is one prefix/seed,not a task-quality result.
 The candidate is not promoted;production and the17/19suite result are unchanged.
 It does not change the46saved empty-final states.
 
+The [passive shared-core sampler scope](docs/development/validation/mini-live-sampling-scope-r1041-2026-11-13.json)
+now passes focused HOST and sanitizer checks for clone correlation, capture
+faults and exactly-once dispatch. A bounded private writer, server attachment,
+real-provider build/link and actual HTTP/MTP trace still remain. This is
+diagnostic infrastructure; it changes no numerical or generation policy and
+is not installed in the running original suite.
+
 The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed
 items and five open items. Current short/long state and sampling checks narrow
 the investigation without proving independent model arithmetic. A separately

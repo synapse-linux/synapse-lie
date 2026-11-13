@@ -43,6 +43,9 @@ lie_status lie_sequence_prefill_observed(lie_sequence *s UNUSED,const int32_t *p
     size_t n UNUSED,const lie_activation_observer *o UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_sequence_decode_mtp_observed(lie_sequence *s UNUSED,uint32_t n UNUSED,
     const lie_sampling_observer *v UNUSED,lie_mtp_outcome *o UNUSED,lie_error *e){return unavailable(e);}
+lie_status lie_sequences_sampling_observed(lie_sequence *const *s UNUSED,size_t n UNUSED,
+    const lie_sampling_scope_observer *v UNUSED,lie_sampling_observed_operation f UNUSED,
+    void *c UNUSED,lie_sampling_scope_info *o UNUSED,lie_error *e){return unavailable(e);}
 lie_status lie_backend_open_steered(const char *p UNUSED,const lie_model_options *o UNUSED,
     uint32_t w UNUSED,const char *d UNUSED,uint32_t n UNUSED,const char *v UNUSED,
     const lie_steering_model_options *s UNUSED,lie_model **m,lie_error *e){

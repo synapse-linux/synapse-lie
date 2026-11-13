@@ -11,6 +11,20 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1041 implements passive observation around ordinary shared-core dispatch;
+it is disabled by default and has no bounded writer/server attachment yet.
+C17 integer tags associate cloned MTP samplers with their root job, actual
+controls accompany decisions, and capture faults/caps cannot retry or change
+inference. Four sampler/five core HOST controls pass normally and with default
+ASan/UBSan/LSan. Adapter compilation uses fake HIP declarations, not an actual
+SDK/provider build. Coherent real linkage, fresh bounded HTTP/MTP capture and
+causal reconciliation remain under TB-A01/A02. No issue closes or policy is
+promoted. The unchanged R1035 checkpoint at19:24UTC has eight completed tasks,
+seven PASS/one FAIL/no native exceptions, and six global thinking-only stops
+pending packet reconciliation; regex-log passes in3966.511378s. The dated
+seven-packet audits below retain their narrower reconciled coverage.
+[R1041 implementation, controls and pending gates](development/validation/mini-live-sampling-scope-r1041-2026-11-13.json).
+
 R1035 is the current original-task qualification of the no-quote DRY candidate.
 At 18:15 UTC, seven original tasks are complete: six PASS, one FAIL, no exceptions;
 regex-log is live. One attempt each, same saved server and

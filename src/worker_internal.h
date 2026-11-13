@@ -8,6 +8,7 @@
 #include "generation.h"
 #include "lie/core.h"
 #include "lie/core_checkpoint.h"
+#include "lie/core_sampling_observer.h"
 #include "lie/preparation.h"
 #include "lie/reasoning.h"
 #include "prefix_cache.h"
@@ -147,6 +148,8 @@ struct lie_core {
   lie_scheduler scheduler; /* State/trace protected by the core gate. */
   lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
+  lie_core_sampling_observer sampling_observer; /* Immutable while jobs exist. */
+  lie_core_sampling_info sampling_observation; /* Counters under core gate. */
   uint64_t diagnostics_revision;
   lie_preparation_api preparation; /* Owner-only immutable capability. */
   lie_preparation_info preparation_info; /* Owner-published under core gate. */

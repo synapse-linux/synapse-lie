@@ -1,3 +1,38 @@
+## 2026-11-13 — passive shared-core sampler observation passes HOST controls
+
+R1041 implements a diagnostic operation scope over the ordinary C17 inference
+dispatch. Integer tags follow selected request-sampler clones without borrowing
+their lifetime; target/proposal/verification events include actual controls and
+RNG metadata. Root tags restore on exit; stale clones and capture faults mark
+the trace incomplete. The core owns immutable job/row correlation, bounded
+event delivery and separate diagnostic counters. Unsupported admission executes
+ordinary inference once; a completed/failed operation is never retried. No
+sampling policy, numerical kernel, reactive credit or publication rule changes.
+
+Four sampler and five core CTests pass normally and with ASan/UBSan/default
+LSan, including thread isolation, clone expiry, callback faults, cap exhaustion,
+cancellation and single/batch/MTP dispatch. The actual selected adapter body
+also compiles with fake HIP declarations. A real SDK is unavailable locally;
+that failed compile attempt and initial host fixture/configuration failures
+remain retained. This is no real HIP build or original-model qualification.
+
+Remaining work in the same TB-A01/A02 investigation:
+
+- [x] Passive provider scope and clone correlation, with actual controls.
+- [x] Shared C17 dispatch attachment and exactly-once fault/cap accounting.
+- [x] Focused normal/sanitized HOST contracts.
+- [ ] Bounded private trace writer and server startup attachment.
+- [ ] Coherent real-provider build/link and a separately admitted HTTP/MTP trace.
+- [ ] Reconcile that actual trajectory and qualify any resulting correction.
+
+R1035 keeps its original saved server and original tasks. The 19:24 UTC
+checkpoint has eight receipts: seven PASS, one FAIL, no native exceptions;
+the ninth task is active. Regex-log passes in 3966.511378 s. Six global
+thinking-only stops still need completed-packet reconciliation. No active
+suite restart, task patch, new GPU scope, policy promotion or issue closure.
+Three stable IDs closed/five open.
+[R1041 source-bound checks and remaining gates](development/validation/mini-live-sampling-scope-r1041-2026-11-13.json).
+
 ## 2026-11-13 — all seven completed packets reconciled; format warnings preserved
 
 R1040 adds 30 fix-git/Cobol physical/native turns. All match, bringing coverage

@@ -1626,6 +1626,44 @@ six natural-EOS calls. Proposals intentionally borrow no grammar mask; target
 verification enforces it. Wider tool/quality/fault/resource/cost acceptance
 remains open; greedy is host-head only.
 
+Sampling-scope ABI 1, additive in the same header, lends passive observation
+around a caller-owned operation through `lie_sequences_sampling_observed`.
+It preserves ordinary AR, MTP and batch dispatch. Complete owner/row/ABI
+validation precedes the one operation invocation. Admission refusal preserves
+the info structure and executes no operation. Actual policy, DRY breaker
+records and bias accompany each borrowed decision. Capture/allocation/callback
+failure marks the separate scope info incomplete; it cannot replace a sampled
+token, consume another RNG draw, retry work or change the operation's status.
+An opaque C17 integer tag correlates root samplers and their MTP clones without
+retaining a scope pointer. Roots restore their previous tags on exit; stale
+clones cannot acquire a later scope's identity. Classic samplers and other
+providers explicitly report unsupported observation.
+
+Core-sampling-observer ABI 1 (`lie/core_sampling_observer.h`) adds owner-only
+configure/snapshot entry points without changing public core/request options.
+The copied callback configuration can be installed or removed only with no
+admitted, preparing or executing jobs. A new configuration resets counters and
+increments its revision; removal preserves counters. Borrowed BEGIN, DECISION,
+MISSED and END records correlate immutable job/output identities, initial
+position/reasoning state, forced status and actual reservation width. END is
+an executor-cycle outcome, not request retirement or successful HTTP delivery.
+The observer is disabled by default; both bench and server share the same C17
+dispatch boundary. No HTTP request can enable it.
+
+Event-cap drops, absent provider observation and capture failure invalidate
+the diagnostic scope while ordinary inference proceeds exactly once. The
+core never retries an operation that has been invoked, including failure.
+`missed_events` includes unavailable provider decisions and undelivered trace
+records; it is not a count of missing output tokens. Writer I/O errors must
+also be recorded by the eventual capture client. Callback pointers/data remain
+borrowed and callbacks cannot submit, cancel, close or reenter executor work.
+The focused HOST controls pass normally and with ASan/UBSan/default LSan.
+The adapter object compiles against declaration-only fake HIP headers; an
+actual SDK build/link, bounded writer/server attachment and original HTTP/MTP
+capture are still pending. No throughput or original-model qualification is
+claimed by these checks.
+[R1041 source-bound validation](../development/validation/mini-live-sampling-scope-r1041-2026-11-13.json).
+
 Prefill ABI 1 (`lie/prefill.h`) adds tagged `lie_prefill_options` and
 `lie_prefill_info` without changing executor ABI 3, request ABI 8 or existing
 core/job-info layouts. Initialize both structures before use. The additive

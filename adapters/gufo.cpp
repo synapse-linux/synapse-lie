@@ -1548,7 +1548,7 @@ extern "C" lie_status lie_sequence_prefill_observed(lie_sequence *s,const int32_
        (observer->components&~(LIE_ACTIVATION_ATTENTION|LIE_ACTIVATION_FFN)))
         return error(e,LIE_INVALID,"invalid activation observer");
     if(lie_gufo::activation_observer||lie_gufo::activation_observer_callback||
-       lie_gufo::sampling_observer||lie_gufo::sampling_observer_callback)
+       lie_gufo::sampling_observation_active()||lie_gufo::sampling_observer_callback)
         return error(e,LIE_INVALID,"nested diagnostic observation");
     auto status=owner(s->runtime,e);if(status!=LIE_OK)return status;
     if(n<=s->session->Tokens().size()||n>s->session->ContextSize())
@@ -1744,7 +1744,7 @@ extern "C" lie_status lie_sequence_decode_mtp_observed(lie_sequence *s,uint32_t 
     if(!s||!out||!observer||observer->abi_version!=LIE_SAMPLING_OBSERVER_ABI||
        observer->struct_bytes!=sizeof(*observer)||!observer->observe)
         return error(e,LIE_INVALID,"invalid sampling observer");
-    if(lie_gufo::sampling_observer||lie_gufo::sampling_observer_callback||
+    if(lie_gufo::sampling_observation_active()||lie_gufo::sampling_observer_callback||
        lie_gufo::activation_observer||lie_gufo::activation_observer_callback)
         return error(e,LIE_INVALID,"nested diagnostic observation");
     auto status=owner(s->runtime,e);if(status!=LIE_OK)return status;
@@ -1753,6 +1753,43 @@ extern "C" lie_status lie_sequence_decode_mtp_observed(lie_sequence *s,uint32_t 
 #else
     (void)s;(void)limit;(void)observer;(void)out;
     return error(e,LIE_UNSUPPORTED,"sampling observation requires the verified provider");
+#endif
+}
+extern "C" lie_status lie_sequences_sampling_observed(lie_sequence *const *rows,size_t n,
+    const lie_sampling_scope_observer *observer,lie_sampling_observed_operation operation,
+    void *operation_context,lie_sampling_scope_info *out,lie_error *e) {
+#ifdef LIE_GUFO_STATE_ACCESS
+    if(!rows||!n||n>LIE_DECODE_MAX_ROWS||!observer||!operation||!out||
+       observer->abi_version!=LIE_SAMPLING_SCOPE_ABI||observer->struct_bytes!=sizeof(*observer)||
+       !observer->observe||!observer->missed||out->abi_version!=LIE_SAMPLING_SCOPE_ABI||
+       out->struct_bytes!=sizeof(*out))
+        return error(e,LIE_INVALID,"invalid sampling observation scope");
+    if(lie_gufo::sampling_observation_active()||lie_gufo::sampling_observer_callback||
+       lie_gufo::activation_observer||lie_gufo::activation_observer_callback)
+        return error(e,LIE_INVALID,"nested diagnostic observation");
+    if(!rows[0])return error(e,LIE_INVALID,"missing sampling scope sequence");
+    auto runtime=rows[0]->runtime;
+    auto status=owner(runtime,e);if(status!=LIE_OK)return status;
+    std::array<qfn::RequestSampler *,LIE_DECODE_MAX_ROWS> roots{};
+    for(size_t i=0;i<n;++i) {
+        if(!rows[i]||rows[i]->runtime!=runtime)
+            return error(e,LIE_INVALID,"sampling scope requires one model owner");
+        for(size_t j=0;j<i;++j)if(rows[j]==rows[i])
+            return error(e,LIE_INVALID,"duplicate sampling scope sequence");
+        roots[i]=&rows[i]->sampler;
+    }
+    lie_gufo::ScopedSamplingObservation scope(*observer,
+        std::span<qfn::RequestSampler *>(roots.data(),n));
+    if(scope.status()!=LIE_OK)
+        return error(e,scope.status(),"sampling scope requires C17 request samplers");
+    /* The C17 caller retains normal dispatch and output/error publication.
+     * This adapter lends only the passive correlation scope, once. */
+    status=guarded(runtime,e,[&]{return operation(operation_context,e);});
+    *out=scope.info();
+    return status;
+#else
+    (void)rows;(void)n;(void)observer;(void)operation;(void)operation_context;(void)out;
+    return error(e,LIE_UNSUPPORTED,"sampling scope requires the verified provider");
 #endif
 }
 extern "C" lie_status lie_sequence_logits(lie_sequence *s, float *out, size_t capacity, size_t *required, lie_error *e) {

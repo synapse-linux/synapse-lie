@@ -11,6 +11,33 @@ typedef struct {
   bool fail, pending;
   uint32_t token;
 } sample_mask_fixture;
+static void diagnostic_correlation(void) {
+  lie_sampling_policy policy;
+  lie_sampling_policy_init(&policy);
+  lie_request_sampler *root = NULL, *copy = NULL;
+  const uint32_t prefix[] = {1, 2, 1};
+  assert(!lie_request_sampler_diagnostic_tag(NULL));
+  assert(!lie_request_sampler_set_diagnostic_tag(NULL, 42));
+  assert(lie_request_sampler_create(&policy, NULL, 0, NULL, 0, NULL, NULL,
+      prefix, 3, 123, &root).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(!lie_request_sampler_diagnostic_tag(root));
+  const lie_sampling_draw_state before = *lie_request_sampler_draw(root);
+  assert(lie_request_sampler_set_diagnostic_tag(root, UINT64_MAX));
+  assert(lie_request_sampler_clone(root, &copy).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(lie_request_sampler_diagnostic_tag(copy) == UINT64_MAX);
+  assert(lie_request_sampler_reset(root, prefix, 3).domain == LIE_REQUEST_SAMPLER_OK);
+  assert(lie_request_sampler_accept(root, prefix, 3).domain == LIE_REQUEST_SAMPLER_OK);
+  lie_request_sampler_clear_constraint(root);
+  assert(lie_request_sampler_diagnostic_tag(root) == UINT64_MAX);
+  assert(lie_request_sampler_draw(root)->rng == before.rng &&
+         lie_request_sampler_draw(root)->has_pending == before.has_pending);
+  assert(lie_request_sampler_set_diagnostic_tag(root, 0));
+  assert(!lie_request_sampler_diagnostic_tag(root));
+  assert(lie_request_sampler_diagnostic_tag(copy) == UINT64_MAX);
+  lie_request_sampler_destroy(root);
+  assert(lie_request_sampler_diagnostic_tag(copy) == UINT64_MAX);
+  lie_request_sampler_destroy(copy);
+}
 static bool sample_mask(void *context, bool pending, uint32_t token,
                         const uint8_t **mask, size_t *count) {
   sample_mask_fixture *f = context;
@@ -336,6 +363,7 @@ static void grammar_fixture(lie_grammar_program **program,
   assert(lie_vocabulary_create(&vocab, vocabulary) == LIE_GRAMMAR_OK);
 }
 int main(void) {
+  diagnostic_correlation();
   sample_cycle_cases();
   distribution_cycle_cases();
   draft_cycle_cases();

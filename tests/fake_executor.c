@@ -13,6 +13,7 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include "lie/state.h"
 #include "lie/store.h"
 #include "lie/steering_state.h"
+#include "lie/sampling_observer.h"
 #include "fake_executor.h"
 #include <assert.h>
 #include <math.h>
@@ -23,6 +24,12 @@ lie_status lie_model_preparation(lie_model *m, lie_preparation_api *out, lie_err
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+lie_status lie_sequences_sampling_observed(lie_sequence *const *rows,size_t n,
+    const lie_sampling_scope_observer *observer,lie_sampling_observed_operation operation,
+    void *context,lie_sampling_scope_info *info,lie_error *e) {
+    (void)rows;(void)n;(void)observer;(void)operation;(void)context;(void)info;(void)e;
+    return LIE_UNSUPPORTED;
+}
 struct lie_model { pthread_t owner; unsigned context, chunk, sequences, width; bool failed, mtp, close_fault; uint64_t domain; uint32_t drafts, predictor; bool mtp_state; unsigned vision; bool vision_state;
   bool retained_close_fault;
   unsigned info_fault, kernel_plan_fault, kernel_plan_reads;
