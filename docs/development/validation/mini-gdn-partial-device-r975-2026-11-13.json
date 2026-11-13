@@ -1,0 +1,119 @@
+{
+  "schema": "synapse-lie.mini-gdn-partial-device.v1",
+  "date": "2026-11-13",
+  "date_timezone": "UTC",
+  "classification": "SYNTHETIC-DEVICE-PRIMITIVE-NOT-MODEL",
+  "passed": true,
+  "saved_original_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "saved_recurrent_code_object_sha256": "0998ffcb681be31ca5cdac6f5c20c4013390c5652559b445a7891e7d20c52ddf",
+  "device": "local-.155-gfx1151",
+  "numerical_scope": {
+    "key_heads": 16,
+    "value_heads": 48,
+    "state_dimension": 128,
+    "token_prefixes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "partial_keep_lengths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "deterministic_operand_cases": 3,
+    "forward_launches": 24,
+    "restore_launches": 21,
+    "full_bitwise_comparisons": 21,
+    "compared_float_elements": 16515072,
+    "bit_mismatches": 0,
+    "nonfinite_outputs": 0,
+    "one_bit_mutations_refused": 3,
+    "wrong_prefix_mutations_refused": 21
+  },
+  "actual_exit_code": 0,
+  "elapsed_s": 3.3421398360515013,
+  "peak_observed_temperature_C": 93.375,
+  "temperature_guard_C": 100,
+  "actual_source_sha256": "90c6777089d401a9f4780c0a93d6652f6b233a71e77755b756adb2fcbddac857",
+  "qualification_sha256": "1aa9775ecf9ef6a2d9312805fc3b29f8cd668c73f398a543eff67569fe244107",
+  "private_full_arrays_retained": 45,
+  "original_reference_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "source_route_findings": {
+    "retained_composed_source": "R886; original-F32 numerical archive reused by R897",
+    "legacy_exact_serial_width_guard": [
+      2,
+      3
+    ],
+    "legacy_partial_keep_max": 2,
+    "full_second_row_restore_guard_coherent": true,
+    "selected_native_verifier_is_vector": true,
+    "all_accepted_with_null_logits_skips_GDN_restore": true,
+    "historical_R941_verified_proposals": 63,
+    "historical_R941_actual_rejections": 0
+  },
+  "source_route_evidence_sha256": "3e8accbeff67bfa8b0741f64277a3cd8dcb1a6c113535ca6239d946202ad0df4",
+  "retained_tooling_failures": [
+    {
+      "exit_code": 125,
+      "stage": "CMake source materialization",
+      "cause": "cmake executable absent; retained actual composed source inspected instead",
+      "GPU_kernel_launches": 0
+    },
+    {
+      "exit_code": 2,
+      "stage": "CPU-only thermal wrapper",
+      "cause": "100C/GPU invocation refused before child",
+      "GPU_kernel_launches": 0
+    },
+    {
+      "exit_code": 1,
+      "stage": "logging dependency loading",
+      "cause": "retained dependency not loaded into process",
+      "GPU_kernel_launches": 0
+    },
+    {
+      "exit_code": 1,
+      "stage": "HIP initialization",
+      "cause": "retained COMGR absent from loader search; explicitly loaded without installation",
+      "GPU_kernel_launches": 0
+    }
+  ],
+  "no_device_status_was_not_a_hardware_or_kernel_failure": true,
+  "source_or_kernel_changed": false,
+  "kernel_recompiled": false,
+  "model_accessed": false,
+  "model_forward": false,
+  "benchmark_or_harness_changed": false,
+  "production_runtime_changed": false,
+  "active_R959_changed": false,
+  "end_to_end_partial_MTP_state_qualified": false,
+  "selected_session_snapshot_pointers_qualified": false,
+  "current_ROCm10_model_path_qualified_by_this_ROCm72_primitive_test": false,
+  "quality_fix_proven": false,
+  "performance_claim": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "Synthetic operands exercise the saved GDN forward/restore primitive only.",
+    "No convolution, PLE/ngram, predictor, KV, graph-lifetime or host commit/rollback state is qualified.",
+    "ROCm7.2 local primitive execution is separate from the active ROCm10 original-model suite.",
+    "R941 all-acceptance rows cannot close real partial-rollback coverage."
+  ],
+  "local_retirement": {
+    "KFD_empty": true,
+    "module_unloaded": true,
+    "own_buffers_freed": true,
+    "receipt_sha256": "4ac2209ca3c59e8c0d68db6f84a3e79f92e979d8ed7b833d458bbdacc1d1febe"
+  },
+  "retained_runtime": "7.2-retained-LIE-inputs-not-R959-ROCm10"
+}

@@ -11,6 +11,24 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+At02:22:16UTC, R973 joins44retired `regex-log` replies to44native turns:
+260,942reasoning tokens, task verdict still pending. The largest reply already
+uses39,728reasoning tokens on its first998-token cold prompt, with no RAM/live
+prefix reuse or forced reasoning close. Prefix reuse is therefore not necessary
+for this instance of excessive reasoning; neither cache correctness nor a
+generation cause is established. [Count-only saved metadata and limits](development/validation/mini-r959-reasoning-frontier-r973-2026-11-13.json).
+
+R975 now tests the existing saved GDN forward/restore code on local `.155`
+synthetic operands:21partial restores/16,515,072elements are bit-exact to their
+respective forward prefixes;24negative controls refuse. Exit0, peak93.375C,
+no model or benchmark work, and KFD empty after retirement. This uses retained
+ROCm7.2, separately from R959's ROCm10 model scope. It does not qualify host
+snapshot selection or complete rejected-prefix MTP state. The legacy serial
+width2/3 guard is coherent; the native path is vectorized. All63old R941 proposals
+accepted, so their pass cannot close actual partial-rollback coverage. No
+generation fix or stable-issue closure is claimed; the current suite/handoff
+continue unchanged. [Actual primitive result and precise limits](development/validation/mini-gdn-partial-device-r975-2026-11-13.json).
+
 R971 checks another bounded hypothesis: three recurrent forward/restore source
 bodies equal the original reference, and the saved server's code preserves the
 expected FP32 rounding dependencies. Static mutation controls and both ISA
@@ -235,7 +253,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. Native R959 has seven completed PASS tasks; current regex observation spends about 95% in recorded core decode. R968 finds no bounded long exact byte repeats in 34 completed first-task reasoning channels, without excluding semantic loops. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
-| TB-A02 | Native R959 retains two empty finals despite first-task PASS. Their physical/native boundary matches; R971 confirms the prepared frontier excludes the separately selected stop and preserves source/compiled GDN rounding. R964's old no-DRY proposal law matches original. | Complete the unchanged suite and current-DRY independent prefix/first-forward comparison. Snapshot/layout, actual current proposal law and generation cause remain unqualified. No fabricated answers, EOS masking or harness edits. |
+| TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data; the old63real verifications all accepted. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap. R943/R945 OCaml verification takes632.91s/605.84s. R959's512.131sphase includes a507.968soriginal verifier exec, with4.164sunassigned. Passive Docker timing alone does not prove GPU idleness. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |

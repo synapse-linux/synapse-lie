@@ -1,3 +1,28 @@
+## 2026-11-13 — saved GDN partial restores pass a bounded local GPU check
+
+R975 executes the saved server's existing recurrent code object on the authorized
+local `.155` GPU, with synthetic operands only. Three deterministic cases use the
+actual 16-key-head/48-value-head/128-dimension geometry. All 21 partial restores
+(keep1–7) equal the separately executed respective prefixes bit for bit:
+16,515,072 finite F32 elements, 24 forward/21 restore launches. Three one-bit
+and 21 wrong-prefix controls refuse. Actual exit0, 3.342s, peak93.375C under
+the100C guard; buffers/module retire and KFD is empty afterward.
+
+The retained ROCm7.2 loader initially lacks an explicitly loaded dependency and
+COMGR; original failures remain. Process-local loading of already retained,
+hash-verified libraries resolves initialization without installing or changing
+the host. This primitive result is separate from the active ROCm10 model run.
+
+R974 also narrows the rollback hypothesis against actual retained composed
+source: the legacy exact-serial path is bounded to width2/3, so its full second
+snapshot-row special case is coherent. The selected native path uses vector
+verification. Importantly, all63 historical R941 proposals accepted: that test
+bypasses actual partial GDN restoration and does not qualify rejected-prefix
+session state. No production fix follows from this successful primitive test.
+Convolution/PLE/predictor/KV state, host snapshot selection and end-to-end partial
+MTP remain open. R959 and the qualified R967 one-shot handoff are unchanged;
+seven issue IDs remain open. [Exact device result, controls and limits](development/validation/mini-gdn-partial-device-r975-2026-11-13.json).
+
 ## 2026-11-13 — static GDN rounding checked; exact failure frontier stays unchanged
 
 R971 checks the existing recurrent forward/restore path rather than inventing

@@ -1,3 +1,13 @@
+## 2026-11-13 — R975 bounded local synthetic GPU check retired
+
+The owner-authorized small `.155` check executes only the saved recurrent
+forward/restore code on synthetic operands; no model or `.157` access. All21
+partial-prefix comparisons pass, exit0/peak93.375C under the100C guard. Explicit
+buffers are freed, the module unload succeeds and local KFD is empty afterward.
+Owner-waived locks remain waived; no lease/reservation/future grant is created.
+R959 remains the existing sole original-model scope on `.157`; its automatic
+R967 post-suite handoff is unchanged. [Exact scope, failures and result](development/validation/mini-gdn-partial-device-r975-2026-11-13.json).
+
 ## 2026-11-08 — R891 boundary observation remains read-only
 
 The qualified observer is reused with an additional count-only projection.
