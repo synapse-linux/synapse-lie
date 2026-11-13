@@ -67,9 +67,15 @@ references and independently reconstructs recorded history from physical case,
 warmup, seed and accepted/proposed tokens. Four synthetic DRY/no-DRY accept/reject
 cases pass; eleven deliberate defects refuse. Both actual historical no-DRY
 captures replay148rows/63verifications/22draws. Current-DRY model data, independent
-GPU state and generation quality remain unqualified. Apply this reader after the
-later capture's existing full operational review; declared capture classification
-alone is not model-execution provenance. No runtime fix or issue closure.
+GPU state and generation quality remain unqualified. R986 arms a separate local
+one-shot observer to apply this reader after the existing R967 collection and
+full inventory/retirement rehash. Eight changed-scope controls refuse, and actual
+early execution exits 75 before target access or any child. It adds no GPU window
+and does not modify R967/R969; the eventual CPU replay preserves the original
+operational-review outcome separately. Actual current capture sampling is still
+pending; declared classification alone is not model-execution provenance.
+No runtime fix or issue closure.
+[Local handoff qualification and limits](development/validation/mini-post-capture-sampling-handoff-r986-2026-11-13.json).
 [Qualified separate review and exclusions](development/validation/mini-current-dry-sampling-review-r981-2026-11-13.json).
 
 R980 independently checks the input that R978 supplied precompiled: all248,320

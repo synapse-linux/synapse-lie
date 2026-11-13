@@ -109,10 +109,16 @@ refusals are checked. Both actual pinned historical no-DRY captures replay all
 Actual exit0,3.237s,93.75C<98C. A capture's declared classification is not treated
 as independent model-execution provenance; full operational review stays needed.
 
-No actual current-DRY model capture has yet been replayed. The active original
-Mini, qualified R967 kit/controller, runtime and benchmark remain unchanged.
-Apply this separate reader to the later complete captures after their original
-operational review; it does not prove GPU-state correctness or a generation fix.
+No actual current-DRY model capture has yet been replayed. R986 now arms a separate
+finite local observer for the existing R967 collection. Eight changed-scope
+controls refuse; the actual early worker exits 75 without target access or a
+child invocation. After collection, the unchanged qualified receipt reader
+rehashes the full inventory before the unchanged R981 sampling reader runs once
+under a 98 C/600-second GPU-masked CPU guard. Original operational-review outcomes
+remain separate. The active original Mini, R967 kit, R969 GPU controller, runtime
+and benchmark are unchanged. This readiness result proves neither current
+GPU-state correctness nor a generation fix.
+[Executed local handoff qualification and precise scope](development/validation/mini-post-capture-sampling-handoff-r986-2026-11-13.json).
 Seven issue IDs remain open. [Executed qualification, defects and exact scope](development/validation/mini-current-dry-sampling-review-r981-2026-11-13.json).
 
 ## 2026-11-13 — complete vocabulary and DRY breaker construction match references
@@ -2377,7 +2383,7 @@ native failures and the original OFF timeout remain. No all-task-PASS or quality
 promotion is substituted for operational collection/retirement.
 
 Six CPU methods pass once,exit0,peak51.375C<98C. Its actual call against live
-R895 exits75before verifier loading/SSH because final collection/comparison/
+R895 exits 75before verifier loading/SSH because final collection/comparison/
 retirement files are missing. Separate actual imports verify the five unchanged
 source pins,real frozen plan fields and original scored-setup relation,exit0.
 Evidence:R896/mini-retirement-reader-delivery.json,mini-retirement-import-binding.json
@@ -3534,7 +3540,7 @@ Three new bridge cases/11ancestor refusals and48transport refusals pass;
 308R891/109R888/7662normal-build hashes replay. Five unchanged artifact-reader
 tests are reused by exact source/record hashes. All18lifecycle bodies remain
 exact and the original source capsule is reused without duplication. Actual
-freezer exits75 before SSH while Mini remains incomplete. No build/admission,
+freezer exits 75 before SSH while Mini remains incomplete. No build/admission,
 new GPU request, precision/default change or speedup is claimed;local peak60C.
 [Integrated kit and remaining numerical/timing gates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/SSM-WEIGHT-STREAM-BUILD-KIT-R883.md).
 
@@ -44367,7 +44373,7 @@ and fresh live gates; no future grant. Checklist:Q8-WEIGHT-HINT-NORMAL-BUILD-PRE
 R874 local predecessor/follow-up checks: actual completed R867 receipts replay,
 24 re-bound semantic refusals and five typed external-exit refusals pass. R867
 is a method reference only; the real freezer requires exact R871 collection,
-then fresh target checks. Missing collection exits75 with no remote operation
+then fresh target checks. Missing collection exits 75 with no remote operation
 or plan. Twenty local follow-up ordering/refusal controls pass;34 source/two
 package pins retained in after-mini-inputs8912907f. No follow-up admission,
 remote build, CMake/CTest, model request, promotion or new performance claim.
@@ -44751,7 +44757,7 @@ The offline thinking comparison now retains raw verdict changes and separately
 qualifies comparable pairs. Four bootstrap failures cannot become attributed
 thinking gains if later downloads recover. Five classifier/six comparison CPU
 methods pass,as do real retired R891 replay and current five-task native-log
-replay;peak local CPU55.875C<98C. Actual incomplete comparison exits75 and
+replay;peak local CPU55.875C<98C. Actual incomplete comparison exits 75 and
 publishes neither final file. Live OFF/ON controller and retirement source
 pins remain unchanged. Host-only HEAD later returns200;container GET/install
 was not tested or repaired. A coarse `503` newline `failed` match is explicitly
