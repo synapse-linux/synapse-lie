@@ -2,13 +2,21 @@
 # Q2 arithmetic: real task qualification
 
 **Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate, one attempt per task. At20:49UTC, eleven
+Mini with the no-quote DRY candidate, one attempt per task. At22:16UTC, eleven
 tasks are complete: ten PASS, one FAIL, no native exceptions; task12is active.
 Git-leak-recovery fails and no new full-suite score exists yet.
 Same server,weights,ROCm10,nativeRoPE,medium,
 MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
 task walls,PP/TG and anomaly counts separate;no harness patch or default promotion.
 [Frozen scope and live bindings](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
+
+The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
+reconstructs identical physical prompts for all182completed requests and
+identical upstream template bytes in normal/sanitized controls. No model forward
+runs,so neural/KV/MTP/RNG continuation remains open. The active request adds
+230,888reasoning tokens over80minutes without completing; one repetition
+detector episode is already present,not a newly increased counter. This is
+separate from literal-token leakage and does not classify the active task.
 
 The [completed first-task audit](development/validation/mini-dry-first-task-r1036-2026-11-13.json)
 preserves its remaining original rejection:valid JSON missing `plan`. All nine

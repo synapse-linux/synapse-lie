@@ -11,6 +11,24 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1045 finds identical physical input tokens for all182retired requests from
+the11completed R1035tasks through actual HTTP parsing/shared-core preparation.
+Rendered bytes match the pinned upstream template in all364normal/sanitized
+comparisons. The fixture stops before model forward; this is input-boundary
+evidence, not KV/MTP/RNG or generation qualification. The two empty-final
+requests also pass AR/profile controls; changed-ID/unknown-field refusals work.
+
+At22:16UTC the suite still has10PASS/oneFAIL/no exceptions,task12active. Over
+80minutes,230,888new confirmed tokens are all reasoning,with no response
+completion. Sampled consumer-blocked counters are zero. One reasoning repetition
+episode was already present at the first snapshot and stays unchanged; literal
+control-token leakage and semantic cross-turn loops remain separate questions.
+The latest core snapshot has eight additional completions and one reasoning
+length finish;the corresponding completed task packet is still pending.
+The active packet is not read. No issue closes or policy changes; target loading
+and actual bounded HTTP/MTP sampling capture remain open after strong release.
+[R1045 input replay and active-generation evidence](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json).
+
 R1044 matches the diagnostic candidate to the actual live engine source,
 defines, HC activation, cached-vector MTP and numerical cache identity.
 R1043's unexecuted HOST-only candidate had not closed that gate and is not used.

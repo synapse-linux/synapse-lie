@@ -1,3 +1,36 @@
+## 2026-11-13 — original HTTP inputs match through shared-core preparation
+
+R1045 replays all182retired requests from the11completed R1035tasks through
+the actual frozen CLI parser, HTTP body parser, shared-core inheritance and
+canonical C17 chat/tokenizer preparation. Each resulting physical prompt is
+identical to its original witness. The rendered bytes also match the independently
+pinned upstream template. Normal and ASan/UBSan/defaultLSan runs pass364input
+comparisons, covering4,120,552token IDs. No neural forward or HTTP listener runs:
+the owned fixture refuses at the prefill entry. This narrows the input-boundary
+hypothesis for these requests; KV/MTP/RNG continuation remains unqualified.
+
+Eight additional AR/profile controls pass for the two empty-final inputs.
+Four negative controls detect a changed expected ID or reject an unknown HTTP
+field before preparation. Actual exits and the initial helper compile failure
+are retained. Peak CPU95.625C<98C; no sanitizer suppression or production change.
+
+At22:16UTC the unchanged suite remains10PASS/oneFAIL/no exceptions,task12active.
+Four snapshots over4807.373529s show230,888additional confirmed tokens,all
+reasoning,without another completed/retired response. Sampled output-blocked
+counters are zero. One reasoning repetition episode was already present in the
+first snapshot; it does not increase and is distinct from literal-token leakage
+or proved semantic retries. The active physical packet is not read.
+The final snapshot has eight further completed requests,one global reasoning
+length finish and zero active core jobs;the original task outcome is still
+pending. These newer counters require their completed packet before attribution.
+
+The matched diagnostic executable adds no direct DSO names or ELF ABI-version
+requirements relative to the live server. Static inspection does not qualify
+target loading. Actual HTTP/MTP sampling capture still waits for verified
+original-suite strong closure/release. Three stable anomaly IDs closed/five open;
+no quality repair, policy promotion or task retry is claimed.
+[R1045 exact comparisons, controls and remaining gates](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json).
+
 ## 2026-11-13 — matched live provider and bounded long-response diagnostics
 
 R1044 exposes the writer's existing byte/event limits as explicit startup-only

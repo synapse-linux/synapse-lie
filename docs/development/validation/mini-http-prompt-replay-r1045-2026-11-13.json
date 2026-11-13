@@ -1,0 +1,251 @@
+{
+  "schema": "synapse-lie.original-Mini-http-core-input-replay.v1",
+  "date": "2026-11-13",
+  "parent_commit": "6ed956b70",
+  "scope": {
+    "original_run": "halo-q2-mini-dry-no-quote-20261113-r1035",
+    "plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+    "completed_tasks": 11,
+    "completed_requests": 182,
+    "requests_per_completed_task": [
+      9,
+      21,
+      7,
+      3,
+      14,
+      8,
+      22,
+      20,
+      24,
+      36,
+      18
+    ],
+    "exact_retired_witness_hashes_and_counter_windows_checked": true,
+    "active_unretired_prompt_or_output_read": false,
+    "original_task_or_verifier_files_read": false
+  },
+  "metadata_preparation": {
+    "actual_paths": [
+      "frozen server CLI parsing",
+      "original HTTP body parsing",
+      "shared-core generation-policy inheritance and deep copy",
+      "shared-core prompt preparation",
+      "canonical C17 Qwen chat rendering and tokenization"
+    ],
+    "catalogue_is_bounded_original_GGUF_metadata": true,
+    "model_tensor_payload_read": false,
+    "profile_options": "Original medium/thinking-on/embedded-MTP/cache profile; only backend model path uses the lifecycle fixture.",
+    "body_fields": [
+      "messages",
+      "model"
+    ],
+    "request_native_tool_count": 0,
+    "original_request_bodies_changed": false,
+    "prompt_tokens_total": 2060276,
+    "shortest_prompt_tokens": 793,
+    "longest_prompt_tokens": 35164,
+    "normal_comparisons": 182,
+    "ASan_UBSan_default_LSan_comparisons": 182,
+    "compared_physical_token_ids": 4120552,
+    "all_physical_token_vectors_identical": true,
+    "all_resolved_output_and_reasoning_limits_match_retired_witness": true,
+    "pristine_template_byte_comparisons": 364,
+    "pristine_template_byte_differences": 0,
+    "pristine_source_pin": "gufo-org/gufo@f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "pristine_template_cpp_sha256": "13939881240e9231611ce9d12e9047ec439b4202aab689ebf31fecac33e7a29b",
+    "pristine_template_hpp_sha256": "051fc21499d96eef752f31d07d959049d85fd3c5cb97a2bf6b5ae8f8d20eef0e",
+    "binaries": {
+      "normal": {
+        "path": "build/mini-http-prompt-r1045-normal/prompt-replay",
+        "sha256": "3730a89ed386f50ae7fb95d0459bc358d26c151eda316ec15398e77de69beee7"
+      },
+      "sanitized": {
+        "path": "build/mini-http-prompt-r1045-sanitized/prompt-replay",
+        "sha256": "063736e8ae98a4801906a242fc22f7b0afee1864bdc7cf7c9d44d0ad283a5686"
+      }
+    },
+    "prefill_entry_returns_UNSUPPORTED_before_any_forward": true,
+    "neural_prefill_calls": 0,
+    "neural_decode_calls": 0,
+    "generated_output_tokens": 0,
+    "helper_owns_only_its_core_thread": true,
+    "sanitizer_suppressions_added": false
+  },
+  "additional_controls": {
+    "original_empty_final_requests": 2,
+    "physical_prompt_lengths": [
+      999,
+      5744
+    ],
+    "normal_and_sanitized_AR_and_profile_combinations": 8,
+    "all_positive_controls_pass": true,
+    "expected_first_ID_mutations": {
+      "cases": 2,
+      "actual_exit_codes": [
+        1,
+        1
+      ],
+      "mismatch_index": 0
+    },
+    "unknown_HTTP_diagnostic_field": {
+      "cases": 2,
+      "actual_exit_codes": [
+        2,
+        2
+      ],
+      "refused_before_prompt_preparation": true
+    },
+    "actual_exit_codes_preserved": true
+  },
+  "checks": {
+    "configure-v3-normal-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1082812960958108,
+      "peak_C": 89.125,
+      "receipt_sha256": "2580b6cd2940f2a62e43bf0ecb64b82d01b00be14458062430f9b3ddce92405f"
+    },
+    "build-v3-normal-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 2.2963287900201976,
+      "peak_C": 89.75,
+      "receipt_sha256": "ab6c53a6152f618cdf8d58c58182745fe413414afa6e81ef5f7851ebf868cbc6"
+    },
+    "configure-v3-sanitized-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.141359846922569,
+      "peak_C": 87.5,
+      "receipt_sha256": "1f6f79517968c2b2ad48c6e056ab8ab12a67f8a6b1cbb8c49bf9bd6dfef2c944"
+    },
+    "build-v3-sanitized-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 2.2576192170381546,
+      "peak_C": 87.125,
+      "receipt_sha256": "922a11d44a20c59af2dbbf52c99ae4fe056de85e1caed85f3f942a497971788c"
+    },
+    "replay-v3-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 2.1921127809910104,
+      "peak_C": 92.25,
+      "receipt_sha256": "7b66bbe23074dd7068f9db794eb621a72b59269251970cdaf77f503a3bf8407a"
+    },
+    "completed-replay-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 69.58619616890792,
+      "peak_C": 95.625,
+      "receipt_sha256": "e5c67a872472f05ecc3ef441bfb34f9fec6deb1576887adcebaea90eea59db6a"
+    }
+  },
+  "initial_helper_failure": {
+    "actual_exit_code": 2,
+    "reason": "The new private helper initially lacked renamed fixture prototypes and referenced a nonexistent model-config cleanup function. Only that helper was corrected; the supported process-lifetime cleanup remains unchanged.",
+    "production_code_changed": false,
+    "failed_build_and_source_retained": true
+  },
+  "static_runtime_comparison": {
+    "original_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+    "matched_diagnostic_server_sha256": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+    "additional_DT_NEEDED_names": [],
+    "additional_ELF_ABI_version_requirements": [],
+    "target_loader_executed": false,
+    "transitive_runtime_qualified": false
+  },
+  "active_generation_interval": {
+    "first_observation": "2026-11-13T20:49:20.675870+00:00",
+    "last_observation": "2026-11-13T22:09:28.049399+00:00",
+    "elapsed_seconds": 4807.373529,
+    "additional_confirmed_tokens": 230888,
+    "additional_reasoning_tokens": 230888,
+    "completed_request_delta": 0,
+    "retired_request_delta": 0,
+    "sampled_active": 1,
+    "sampled_queued": 0,
+    "sampled_output_blocked": 0,
+    "reasoning_loop_episodes_present": 1,
+    "new_reasoning_loop_episodes": 0,
+    "literal_control_token_leakage_not_inferred_from_repetition_counter": true,
+    "attribution": "Confirmed reasoning generation accumulates without a completed response. Sampled counters do not establish absence of all transient waits, a semantic loop, or its numerical cause."
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-13T22:16:07.302520+00:00",
+    "completed": 11,
+    "passes": 10,
+    "failures": 1,
+    "exceptions": 0,
+    "active_command_names": [
+      "runner-12"
+    ],
+    "keeper_and_server_live": true,
+    "core_active_at_snapshot": 0,
+    "core_completed": 207,
+    "global_thinking_only_stops": 8,
+    "global_reasoning_length_finishes": 1,
+    "later_completed_packet_required_for_task_attribution": true,
+    "full_suite_complete": false,
+    "original_suite_or_binary_changed": false
+  },
+  "source_sha256": {
+    "src/chat.c": "7727abd0f6344db9cabca61f18efc8b173540e66ec7efa15a0a73f28204f978a",
+    "src/core_submit.c": "72ae93e6c469ae15a8aad63c5158b4af42418b1014ab58be012beb0d5e183f39",
+    "src/core_prompt.c": "822957f7245457110103fc45722475cb9ed2dcfedbc4627d5558b1c2ceb33bea",
+    "src/core_admission.c": "e2a3e144506831322c6cae5285e480f6ee5b2c1a0209b8f443fadec1d6517c18",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "src/models/qwen_tokenizer.c": "12efe03566d30f0ad349ebc08460c63531a2e719c237734424af6c72416541e8",
+    "src/reasoning.c": "e06f31edc98119b33029c985750a7784b436e6f5bd3c145ebf26e8f49daa89c3",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d",
+    "src/http/server_options.h": "c6e7bac23a0934786f89a12903d3ee8e6db4b415251c41a066c6dcd2551b2f9b",
+    "src/http/server_options.c": "9d717b1c478e67260b30e57b9b13b49c87ddaf067d0c644ae0aa360a702b5874",
+    "src/http/openai_admission.c": "187187fd0734cf1e8877f97ecb13f1865c20d5f814cd21c95cede5cac3a192f4",
+    "src/http/openai_steering_parse.c": "75fbf0509de590573e88a237fbc065376743e5e43652418c96bc1daaac9d499a",
+    "adapters/gufo_chat.hpp": "bf99c6bc3e76cf8317833357b709ef210f113627d8376f48eba29cd4ea96cd2a",
+    "tests/fake_executor.c": "91b9dd8c6fd41a0c1a5f954733a64d3f450dd1243fe19829dd3bdb4e4330da59"
+  },
+  "receipt_sha256": {
+    "evidence/mini-http-prompt-replay-20261113-r1045/completed-inputs-summary.json": "a5baf6e8ad0f3e6dd19ffbd81f5b521e2f9ead40b056085b494fc5d6244bd861",
+    "evidence/mini-http-prompt-replay-20261113-r1045/collect-completed-inputs.exit.json": "67305a9d694144844fadb15cbcd163cdcebb75c60cfa73800dcadd46c648a057",
+    "evidence/mini-http-prompt-replay-20261113-r1045/completed-replay-summary.json": "e3d422db03c1fe77e0eeaa995122b453e38c5191d87ec00bdd4fff01c14e7365",
+    "evidence/mini-http-prompt-replay-20261113-r1045/completed-replay-results.json": "e44dc9b4fcb4af1e6befd262bbafb3acc464a6c78284d9d935047eb0b4f5aaaa",
+    "evidence/mini-http-prompt-replay-20261113-r1045/replay-v3-results.json": "ce1f1732d8be9aec9027ae3c4424d71bf7545addfdaf633325a00b311af0149c",
+    "evidence/mini-http-prompt-replay-20261113-r1045/build-v3-checks.json": "aeb6d689eca52fac8b95babb7bb8f2e765838ebe2d7d1391d21181eb06375af5",
+    "evidence/mini-http-prompt-replay-20261113-r1045/active-interval.json": "af351168dd8bb51ea9aec87e8c2dbb3673ff741246393795e96529eb60ebc8e7",
+    "evidence/mini-http-prompt-replay-20261113-r1045/suite-observation.json": "c1e1c6f353e300624fbb73e80be53e6893a67c9124d46905a65b8eb4900ba78c",
+    "evidence/mini-http-prompt-replay-20261113-r1045/latest-suite-observation.json": "b5746cce4bc87a0b20efbb506e80e7f61dbea35509d9df99c6bbc2b994a2305e",
+    "evidence/mini-http-prompt-replay-20261113-r1045/static-runtime-comparison.json": "bfeccec93a454ad91bb66bb6510c79b4f1cef386f664924d7da36e2c798f23b5",
+    "evidence/mini-http-prompt-replay-20261113-r1045/build-normal-thermal/result.json": "20215d3c9b9d6744d9bf55410cea4ce0a25188341287ca52dd59d1043d36a4e7"
+  },
+  "method_sha256": {
+    "evidence/mini-http-prompt-replay-20261113-r1045/prompt-replay.c": "6f2f8f9833c401dbc8406f5ca48e3088051b30b79ffcec42793abae5a8ac4e66",
+    "evidence/mini-http-prompt-replay-20261113-r1045/pristine-render.cpp": "003f514da90f14c08dfed22613342dd96ec2e1e1b09e73c6223101b5ac551504",
+    "evidence/mini-http-prompt-replay-20261113-r1045/CMakeLists.txt": "6dcaaaa30dd917813bad455cf5264d718e88c0791a7fe275e6afb56e3b95e930",
+    "evidence/mini-http-prompt-replay-20261113-r1045/build-v3.py": "ac7108dde1c4f72651e4fde8eb98a03c1112bc346ba8bab6cf73693e81889eab",
+    "evidence/mini-http-prompt-replay-20261113-r1045/replay-v3.py": "9eb4cd80483e812af925e845609d2e02bfbe13e406a5bd4f7bd3437dba959204",
+    "evidence/mini-http-prompt-replay-20261113-r1045/collect-completed-inputs.py": "589ab76f01e905200c718f00c0637f1484a38fbcace21bf3b81e5c48f9528975",
+    "evidence/mini-http-prompt-replay-20261113-r1045/collect-completed-inputs-remote.py": "b3123ed86b6a0935deb9d9115b9cad8387816144435e86ebaa24c85c78d025de",
+    "evidence/mini-http-prompt-replay-20261113-r1045/replay-completed-inputs.py": "cbb1883873be418a0a7e14bef1118fbb2c7172452596a82fbe41518c04359b65",
+    "evidence/mini-http-prompt-replay-20261113-r1045/record.py": "75903a6b37fc5dc704bbf5d496d99353f1881fe00490eeb2ce6a921ac64f40a9"
+  },
+  "new_GPU_work": false,
+  "new_neural_forward": false,
+  "qualified_inference": false,
+  "production_runtime_deployed": false,
+  "production_code_or_policy_changed": false,
+  "original_Mini_Harbor_parser_verifier_modified": false,
+  "original_task_retried_or_rescored": false,
+  "raw_request_text_reasoning_commands_or_token_arrays_published": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "This metadata/core preparation replay does not execute model forward, inference, a real HTTP listener, KV restoration, MTP verification or RNG draws.",
+    "Input and formatter equality narrows a proposed input-boundary cause for these 182 requests; it does not establish correct neural/sampler/cache/MTP continuation or eliminate every template issue.",
+    "All inputs are text-only original requests with no native tool definitions; vision and native-tool template modes are outside this comparison.",
+    "Original requests have no explicit seed. A future fresh captured run cannot reproduce the original RNG/trajectory exactly.",
+    "One global repetition detector episode was already present at the first snapshot. It is distinct from literal control-token leakage and from proved semantic cross-turn loops.",
+    "Static DSO/version comparison does not execute the candidate target loader; that gate and actual HTTP/MTP sampling capture remain open.",
+    "The current original suite remains unchanged and incomplete. A passing CPU control closes no generation or quality anomaly."
+  ],
+  "next": "After verified original-suite strong closure/release, qualify the matched target loader and a separately frozen bounded normal-HTTP/MTP capture. Reconcile actual conditional distributions, effective histories, proposals and RNG before choosing a generation correction.",
+  "future_grant": false
+}
