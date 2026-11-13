@@ -1,3 +1,25 @@
+## 2026-11-13 — extract-elf passes; two empty replies select declared EOS
+
+R999 completes extract-elf's original PASS/reward1/no-exception result in
+2388.722917s (39:48.723), with61968reasoning tokens/29model calls. Every physical/
+native boundary matches the unchanged original parser/agent, including55commands,
+three completion markers and five rejections (one NO_JSON_OBJECT, two
+INVALID_JSON, two EMPTY_FINAL). The first16completed tasks now have448checked
+turns/38original rejections/14empty replies,15PASS/oneFAIL/no exceptions.
+
+The two empty replies contain6996/771reasoning tokens, coreSTOP, zero forced
+thinking and ample output allowance. Their selected terminal equals the EOS
+declared in the original metadata, read independently; this does not explain its
+probability or establish semantic completion. Both restore cached prefixes
+(4096/8192tokens), without proving a cache cause. No literal-token episode or
+exact native/command-feedback three-cycle occurs in the completed task; semantic
+loops and excessive reasoning remain open.
+
+Boundary replay exits0 in3.197s, peak90.375C<98C; the closed retired-metadata read
+also exits0. Three original tasks/final inventory and independent numerical state
+remain pending. Original runtime, suite, profile and qualified post-suite handoffs
+are unchanged; seven issue IDs remain open. [Completed outcome, exact boundaries and EOS scope](development/validation/mini-extract-completed-boundary-r999-2026-11-13.json).
+
 ## 2026-11-13 — actual long failure prompts match original template and tokenizer
 
 R998 compares the two preserved Cython requests using their original125/139
