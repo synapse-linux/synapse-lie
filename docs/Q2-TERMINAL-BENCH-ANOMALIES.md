@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R985 binds the current mailman package inconsistency to feedback that predates
+verification: native turns 46/47 report dpkg configuration/dependency errors for
+the same package/dependency identified by hashes in the later original APT
+verifier diagnostics. Verifier files still match R982 byte for byte. A clean
+starting image and the originating package mutation remain unproven; no
+image/setup/agent causal attribution, benchmark patch, package install or task
+retry is inferred. Original reward0 is preserved, and no artifact assertion or
+LIE generation fix is claimed. Seven issue IDs remain open.
+[Completed native/verifier error join](development/validation/mini-mailman-native-package-join-r985-2026-11-13.json).
+
 R984 reconciles SQLite and SPARQL, both original PASS, in 542.498319/2148.372173 s.
 Their 44 physical/native turns, 57 commands and four completion markers match.
 SQLite has one COMMAND_SCHEMA and one EMPTY_FINAL; SPARQL has five EMPTY_FINALs.
@@ -360,7 +370,7 @@ binds the new findings and focused CPU checks.
 | TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data. R941's63measured verifications all accept; its warmup contains seven partial rejections, without an independent post-warmup state oracle. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. R959 mailman reward0 follows verifier bootstrap failure, without artifact assertions being evaluated. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
-| TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap; the pinned test runner could not be invoked. | Establish package-state origin from original evidence and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
+| TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap. R985 joins the same package/dependency error to earlier native agent feedback; the pinned test runner could not be invoked. | Establish the clean-baseline/package-mutation origin where evidence permits and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | R970/R976/R982/R984 reconcile all 263 physical/native turns in the first 12 completed R959 tasks, preserving 13 original rejections. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
 | TB-A08 | Mailman has 56 distinct full action/observation/roundtrip projections. SPARQL repeats five native empty/error projections nonconsecutively; this is not proof of repeated physical reasoning or a nonempty command loop. | Reconcile the remaining original trajectories; exact bounded action checks do not exclude semantic loops. |
@@ -748,6 +758,11 @@ priorities, not confirmed product-defect severities.
   the package state became inconsistent remains unknown. The verifier reports
   unmet dependencies and fix-broken advice; one native agent observation already
   has curl missing. This does not establish image/setup/agent responsibility.
+  **R985 follow-up:** the same failed package and dependency are identified by
+  hashes in native feedback at turns 46/47 and the later original verifier.
+  The dependency error was already reported before verification; a clean
+  baseline and originating mutation remain unproven. No artifact assertion or
+  numerical LIE cause is inferred from that join.
   No benchmark patch or dependency installation is made.
   **Next:** use the existing passive observer at R959's original MTEB task19 to
   attribute its actual bootstrap/exec intervals. Reconcile those with native

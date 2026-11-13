@@ -1,3 +1,22 @@
+## 2026-11-13 — mailman dependency error is already reported before verification
+
+R985 joins the completed original agent feedback to the unchanged verifier
+diagnostics without exporting raw text. Native turns 46/47 report a dpkg
+configuration failure for one package and one dependency; normalized identity
+hashes match a package/dependency in the later original APT verifier output.
+The verifier file inventory remains byte-identical to R982. Its failed
+bootstrap therefore follows an already reported dependency error, rather than
+an inconsistency first reported by verification.
+
+This does not prove a clean starting image, which package mutation caused the
+problem, or whether image/setup/agent behavior originated it. No package is
+installed, no command is executed by the observer, and no task/verifier is
+changed or retried. The native reward0 and absence of artifact-assertion results
+remain preserved. The actual read-only projection exits 0; no LIE runtime or
+generation fix follows, and seven issue IDs remain open. The original full
+suite and qualified independent-state handoff continue unchanged.
+[Source-bound native/verifier package-error join and limits](development/validation/mini-mailman-native-package-join-r985-2026-11-13.json).
+
 ## 2026-11-13 — SQLite/SPARQL pass while six empty replies remain
 
 R984 audits the next two completed original tasks: SQLite passes in 542.498319 s,
@@ -2784,7 +2803,7 @@ All successful snapshots retain the exact plan/keeper/server identities.
 Observation command697has SSH exit255and is retained separately;subsequent
 successful snapshots verify the same server/keeper without restart. The first
 offline analyzer's missing-plan KeyError/exit1is preserved;the corrected local
-projection exits0and does not issue remote/model requests. Native task10and
+projection exits 0and does not issue remote/model requests. Native task10and
 the suite continue unchanged;primary numerical/model/template cause remains
 unproved. Evidence:mailman-partial-2100.json and its initial-error record.
 
