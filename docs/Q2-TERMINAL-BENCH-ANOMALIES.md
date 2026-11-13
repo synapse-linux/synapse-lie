@@ -1118,7 +1118,7 @@ priorities, not confirmed product-defect severities.
   R999's29completed extract-elf turns contain no exact native/command-feedback
   three-cycle at periods1..32, despite61968reasoning tokens. This does not exclude
   semantic loops or explain that task's delay.
-  R1000's completed OpenSSL task retains ten empty terminal polls with distinct
+  R1000's completed OpenSSL task retains ten empty terminal polls with recorded
   feedback and no nonempty command/feedback three-cycle. They occur before the
   later module error/installation attempt; neither their count nor requested
   duration proves semantic-loop cause or measured terminal wait time.
