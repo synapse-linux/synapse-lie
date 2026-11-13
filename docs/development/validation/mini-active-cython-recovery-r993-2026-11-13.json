@@ -1,0 +1,345 @@
+{
+  "schema": "synapse-lie.active-mini-parser-recovery-separation.v1",
+  "date": "2026-11-13",
+  "classification": "ACTIVE-ORIGINAL-TASK-COUNTS-NOT-FINAL-TASK-OR-QUALITY-RESULT",
+  "original_task": "build-cython-ext",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "observed_at": "2026-11-13T07:06:31.556047+00:00",
+  "retired_join_observed_at": "2026-11-13T07:09:17.603353+00:00",
+  "completed_original_tasks": 14,
+  "task_verdict_pending": true,
+  "runner_identity_verified_live_at_observation": true,
+  "recorded_agent_turns": 77,
+  "original_parser_rejections": 14,
+  "rejected_categories": {
+    "INVALID_JSON": 2,
+    "NO_JSON_OBJECT": 9,
+    "EMPTY_FINAL": 3
+  },
+  "exact_native_full_roundtrip_period": {
+    "period_turns": 1,
+    "start_agent_index": 69,
+    "end_agent_index_exclusive": 72,
+    "span_turns": 3,
+    "complete_cycles": 3,
+    "partial_final_cycle_turns": 0,
+    "pattern_sha256": "d9b97fc8b82adf9fae86939a3e89978bcd4b2ec09d15a5a0469c67d4cdf4ee05"
+  },
+  "strongest_full_repeat_categories": {
+    "turns": 3,
+    "empty_native_messages": 3,
+    "native_rejected_turns": 3,
+    "tool_call_steps": 0,
+    "nonempty_bash_calls": 0
+  },
+  "nonempty_command_feedback_three_cycle": null,
+  "maximum_period_native_turns": 32,
+  "minimum_complete_cycles": 3,
+  "selected_retired_rejections": 9,
+  "retired_rejection_rows": [
+    {
+      "native_turn_ordinal": 62,
+      "original_parser_category": "NO_JSON_OBJECT",
+      "native_message_bytes": 16949,
+      "native_message_sha256": "1615f2c7de1babcd2e3766d1b5d7e9cc7207f6e93956aab4652fec80831728d5",
+      "native_tool_calls": 0,
+      "witness_sha256": "1eb6d7278b65ec2d1090f7faa625914b396d604594a557908b116a5b2be66ba3",
+      "output_sha256": "02055dc119ad4e7318054eefef162a83e52c209f370949db80120b2e45b49547",
+      "retired_counts": {
+        "output_tokens": 9509,
+        "reasoning_tokens": 1139,
+        "prompt_tokens": 56904,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 205240,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": [
+        {
+          "start_offset": 1371,
+          "end_offset": 9509,
+          "repeated_tokens": 8138,
+          "within_answer_by_reasoning_count": true,
+          "piece_categories": {
+            "piece_sha256": "1ad070bb285bc0fd762522584ce502efa24749d6734857332a928804c2907aab",
+            "decoded_bytes": 2,
+            "all_whitespace": false,
+            "unicode_categories": [
+              "Po"
+            ],
+            "contains_quote_breaker": true,
+            "single_token_default_breaker": true
+          }
+        }
+      ]
+    },
+    {
+      "native_turn_ordinal": 66,
+      "original_parser_category": "NO_JSON_OBJECT",
+      "native_message_bytes": 4030,
+      "native_message_sha256": "1a84e5a50390ba90e0dfff40898d8da978dc5e69e876052c405dbb2d79de7016",
+      "native_tool_calls": 0,
+      "witness_sha256": "a4e22114fb784b43602d62addbfe34a4e901f06cb785ec9a5711d367f914a3c3",
+      "output_sha256": "47c5255a3e2f05f392d68ed64b36869a0d5e2f626aa991af284e969500f58130",
+      "retired_counts": {
+        "output_tokens": 2113,
+        "reasoning_tokens": 203,
+        "prompt_tokens": 66751,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 195393,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": [
+        {
+          "start_offset": 435,
+          "end_offset": 2113,
+          "repeated_tokens": 1678,
+          "within_answer_by_reasoning_count": true,
+          "piece_categories": {
+            "piece_sha256": "1ad070bb285bc0fd762522584ce502efa24749d6734857332a928804c2907aab",
+            "decoded_bytes": 2,
+            "all_whitespace": false,
+            "unicode_categories": [
+              "Po"
+            ],
+            "contains_quote_breaker": true,
+            "single_token_default_breaker": true
+          }
+        }
+      ]
+    },
+    {
+      "native_turn_ordinal": 67,
+      "original_parser_category": "NO_JSON_OBJECT",
+      "native_message_bytes": 1095,
+      "native_message_sha256": "a4c3defc24eb803770be517add370f4c385779599b1b4510c733b455bf0bced8",
+      "native_tool_calls": 0,
+      "witness_sha256": "a85070482fc4d2358250071e1e4752d3a6552d0d474cb10ceadc475e52590cf3",
+      "output_sha256": "a3bd806e7efffcf69ab092816c3ce251309eae645bd9fa52c3e1f13a2b4a6314",
+      "retired_counts": {
+        "output_tokens": 655,
+        "reasoning_tokens": 329,
+        "prompt_tokens": 68711,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 193433,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": []
+    },
+    {
+      "native_turn_ordinal": 68,
+      "original_parser_category": "NO_JSON_OBJECT",
+      "native_message_bytes": 5341,
+      "native_message_sha256": "3dcc645f4876773029d5f7ca8b48c59899415ce0fa81780f3f5cb6e9786081cf",
+      "native_tool_calls": 0,
+      "witness_sha256": "b77bb40d548e710ff419b6f8e3dbaf890d9e6b3a06c3ce85c46747cb0d9fc5d1",
+      "output_sha256": "9e70287e0e1b683c9a9e8326735d0a16a27b6672f17008528e7c03c027ccada5",
+      "retired_counts": {
+        "output_tokens": 2758,
+        "reasoning_tokens": 234,
+        "prompt_tokens": 69087,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 193057,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": [
+        {
+          "start_offset": 462,
+          "end_offset": 2758,
+          "repeated_tokens": 2296,
+          "within_answer_by_reasoning_count": true,
+          "piece_categories": {
+            "piece_sha256": "1ad070bb285bc0fd762522584ce502efa24749d6734857332a928804c2907aab",
+            "decoded_bytes": 2,
+            "all_whitespace": false,
+            "unicode_categories": [
+              "Po"
+            ],
+            "contains_quote_breaker": true,
+            "single_token_default_breaker": true
+          }
+        }
+      ]
+    },
+    {
+      "native_turn_ordinal": 69,
+      "original_parser_category": "EMPTY_FINAL",
+      "native_message_bytes": 0,
+      "native_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_tool_calls": 0,
+      "witness_sha256": "2072bb31651179402f5c74add81283cf58a898e9af0ab70ef106edd9acb86623",
+      "output_sha256": "61545baeee85e8b3195a6cf8ac845f7b43d23687cf76ba2315360dc64c4bdd25",
+      "retired_counts": {
+        "output_tokens": 141,
+        "reasoning_tokens": 141,
+        "prompt_tokens": 71661,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 190483,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": []
+    },
+    {
+      "native_turn_ordinal": 70,
+      "original_parser_category": "EMPTY_FINAL",
+      "native_message_bytes": 0,
+      "native_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_tool_calls": 0,
+      "witness_sha256": "4e024e5419b7034a815a3ca0680ee781cbb512ec9d842fb4f05788f86e620b87",
+      "output_sha256": "61b5a4bb9d182acd55906fb461f212de5f3f2b121b7117e1f1e8aec6d84dffed",
+      "retired_counts": {
+        "output_tokens": 235,
+        "reasoning_tokens": 235,
+        "prompt_tokens": 71712,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 190432,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": []
+    },
+    {
+      "native_turn_ordinal": 71,
+      "original_parser_category": "EMPTY_FINAL",
+      "native_message_bytes": 0,
+      "native_message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_tool_calls": 0,
+      "witness_sha256": "5f4fa2d96208e7866b424c62e410709ead3d5055b28feedca8776fed41e469df",
+      "output_sha256": "7aed4e0e448f99a773b8e0857d986e26f6bb6cc7f61f9a0b02a4ecc58d160ce3",
+      "retired_counts": {
+        "output_tokens": 98,
+        "reasoning_tokens": 98,
+        "prompt_tokens": 71763,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 190381,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": []
+    },
+    {
+      "native_turn_ordinal": 73,
+      "original_parser_category": "NO_JSON_OBJECT",
+      "native_message_bytes": 769,
+      "native_message_sha256": "6d436f8b8226f01c4131e21d686c4d60347cdf34500393c3550294af8786a2d7",
+      "native_tool_calls": 0,
+      "witness_sha256": "096c18ec967a4a51563542533c09e3cdabe01165bf4da964e4d77d39da6ac1be",
+      "output_sha256": "fdd6f6c4e605fd9e0b23fc55d948c683e292ea2638a06ddf1a2b8664fc050d0d",
+      "retired_counts": {
+        "output_tokens": 330,
+        "reasoning_tokens": 57,
+        "prompt_tokens": 72310,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 189834,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": []
+    },
+    {
+      "native_turn_ordinal": 74,
+      "original_parser_category": "NO_JSON_OBJECT",
+      "native_message_bytes": 831,
+      "native_message_sha256": "055fb09e1485d169b026c6cde078da6798cbaf99d0eaecc039b2dfa884909a59",
+      "native_tool_calls": 0,
+      "witness_sha256": "f6abb8e0a110e51847199ae9abb6f6a97ff286a21c07a408e920dc6ebacab2eb",
+      "output_sha256": "ad53cd9cb0c3706f377cc1b295540ea0bdfa9a34126150ee6adc9471b7889096",
+      "retired_counts": {
+        "output_tokens": 426,
+        "reasoning_tokens": 123,
+        "prompt_tokens": 72633,
+        "cached_tokens": 16384,
+        "live_cached_tokens": 0,
+        "output_token_limit": 189511,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "finish": 1
+      },
+      "terminal_token_present": true,
+      "unigram_runs_at_least128_tokens": []
+    }
+  ],
+  "same_quote_containing_single_token_default_breaker_in_three_responses": true,
+  "repeated_suffix_token_counts": [
+    8138,
+    1678,
+    2296
+  ],
+  "three_empty_replies_reasoning_tokens": [
+    141,
+    235,
+    98
+  ],
+  "three_empty_replies_finish_STOP_before_output_limit": true,
+  "three_empty_replies_forced_thinking_tokens": 0,
+  "declared_projection_sources_reused_unchanged": {
+    "counter": "1fa3b349748f303b3ddaefe88e22b2d0743c5dabf73fb855166566a5d41f51c5",
+    "parser": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "parser_helper": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "project": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+    "actions": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "periods": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6"
+  },
+  "observer_source_sha256": {
+    "evidence/mini-active-cycle-parser-20261113-r993/read-dynamic-counts.py": "0ce909172ef4875d98485bf0c3f6289f77ac19aab40f2cc01e7df3d3d4431969",
+    "evidence/mini-active-cycle-parser-20261113-r993/join-retired-counts.py": "c38a0e712d0e0c8d56340e2fc27f2afbc107ab39c3a848ad7f5c5d74e2a1a887"
+  },
+  "observation_actual_exit_code": 0,
+  "retired_join_actual_exit_code": 0,
+  "retired_join_thermal": {
+    "elapsed_s": 1.1409579310566187,
+    "peak_C": 88.625,
+    "CPU_limit_C": 98
+  },
+  "private_count_result_sha256": "f59e6a8e631c749d5b5686dcc931a22e6b06279ff5f71c4b9514e381b1eb9c28",
+  "closed_retired_join_sha256": "973db99f079937d117187e69dbee4c1c15132da3a66cceb21211feee7f3fd270",
+  "retired_join_thermal_result_sha256": "4e0afe22c220076ac7c4f189576d0cfffad6cf35e9c2dd4c798915a430406d0c",
+  "original_harness_process_or_files_modified": false,
+  "original_task_rerun_or_rescored": false,
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "production_source_or_active_policy_changed": false,
+  "qualified_post_suite_kit_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "All counts refer to one immutable read of the still-active Cython task, not its eventual native result or the final19case collection.",
+    "The three identical complete native roundtrips are empty assistant replies plus original parser error feedback, without tool calls. They are not three executed-command cycles.",
+    "The three long literal suffixes contain the same token exempted by default DRY records. This joins observed physical output/counters to the known policy limitation, not the cause of its target/draft probabilities.",
+    "The nine selected native-message hashes are joined through retired call ordinals and witness/output hashes. Only the first long reply has full independent physical-to-native byte reconstruction in R992; complete-task decoding remains required.",
+    "The three empty replies contain141/235/98reasoning tokens and coreSTOP before the output limit. Their differing physical output hashes are not identical reasoning; the generation cause remains open.",
+    "Sequence order of quoted-token repetition and empty recovery does not establish that the first caused the latter. Exact bounded fingerprints do not exclude semantic loops.",
+    "The suite and prepared independent-state/sampling handoffs remain unchanged. No task result, quality fix, policy promotion or issue closure is inferred."
+  ],
+  "raw_text_command_token_ID_or_logical_identifier_printed": false,
+  "selected_repeated_token_IDs_retained_privately_for_canonical_decode": true
+}

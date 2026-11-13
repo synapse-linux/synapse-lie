@@ -1,3 +1,26 @@
+## 2026-11-13 — active Cython repetition and parser recoveries are separate
+
+R993 reuses the unchanged qualified parser/cycle projections on 77 recorded
+turns of the still-active Cython task. Fourteen original rejections comprise
+two INVALID_JSON, nine NO_JSON_OBJECT and three EMPTY_FINAL. The identical
+three-turn full-roundtrip sequence is three empty replies with parser feedback
+and no tool calls; no nonempty command/feedback cycle reaches three repetitions
+at periods1..32. This does not exclude semantic loops or assess the task result.
+
+Nine recent rejected replies join to retired witness/output hashes and native
+message hashes. Three responses have repeated suffixes of8138/1678/2296copies
+of the same quote-containing, default-DRY-exempt token. The three later empty
+replies contain141/235/98reasoning tokens with coreSTOP, zero forced thinking
+and ample output allowance. Their different physical output hashes do not
+indicate identical reasoning. Sequence order is not causal evidence. Only the
+first long reply has R992's full independent byte reconstruction so far; the
+completed-task boundary replay remains required.
+
+The count read and retired join exit0; the latter takes1.141s, peak88.625C<98C.
+This is an actual partial observation, not another model trial or a policy fix.
+Full-suite/native results, runtime and qualified post-suite work are unchanged;
+seven issue IDs stay open. [Recorded categories, retired counts and precise scope](development/validation/mini-active-cython-recovery-r993-2026-11-13.json).
+
 ## 2026-11-13 — active Cython task exposes a DRY breaker coverage limit
 
 R992 observes one literal-token episode in a retired response of the still-active

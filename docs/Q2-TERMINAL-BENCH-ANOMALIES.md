@@ -11,6 +11,18 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R993's later Cython snapshot has77recorded turns/14original rejections:
+two INVALID_JSON, nine NO_JSON_OBJECT and three EMPTY_FINAL. The identical
+three-turn native roundtrip is empty parser recovery with no tool calls, not
+executed commands. No nonempty command/feedback cycle reaches three repetitions
+at periods1..32. Nine recent rejections join to retired witness/output counters.
+Three long suffixes repeat the same DRY-exempt token8138/1678/2296times; three
+later empty replies have141/235/98reasoning tokens and coreSTOP before limits,
+without forced thinking. Their sequence does not establish causality or a fix.
+Complete-task decoding/results and numerical state remain pending. The active
+original suite and qualified post-suite handoffs continue unchanged.
+[Partial native/repetition/recovery evidence](development/validation/mini-active-cython-recovery-r993-2026-11-13.json).
+
 R992 finds one within-response literal repetition in the active Cython task:
 8138 copies of one punctuation token in a retired answer, before the original
 parser rejects it. Canonical decoding matches the native input exactly. Core
@@ -680,6 +692,9 @@ priorities, not confirmed product-defect severities.
   coverage limit, not an executed alternative generation or different DRY math.
   Actual logits/RNG/runtime history and the task result remain unqualified.
   [Retired repetition and exact limits](development/validation/mini-observed-repetition-breaker-r992-2026-11-13.json).
+  R993 subsequently joins three such rejected responses:8138/1678/2296copies
+  of the same exempt token. This is repeated exposure of the policy limitation,
+  not a different DRY algorithm or an executed repair.
   **Next:** complete the fresh native-RoPE R959 original19-task quality/repetition
   reconciliation, keeping every other control unchanged. Preserve any new exact
   failing history; the configuration discrepancy is not itself a quality fix.
@@ -694,6 +709,13 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  R993's partial Cython observation adds three consecutive empty native replies
+  with141/235/98reasoning tokens. Each retired witness reports coreSTOP before
+  the output limit and zero forced thinking. The three native empty/error
+  projections are identical but physical output hashes differ; no identical
+  reasoning or causal link to the preceding quoted-token repetition is proven.
+  Full completed-task physical decoding and the independent-state comparison
+  remain required. [Partial retired/native counts](development/validation/mini-active-cython-recovery-r993-2026-11-13.json).
   The historical partial R913 checkpoint records two LENGTH-in-reasoning
   increments and three reasoning-only STOPs; complete R915 reconciliation is
   **seven reasoning LENGTHs and four natural empty STOPs**. These are distinct
@@ -940,6 +962,12 @@ priorities, not confirmed product-defect severities.
   remaining tasks are outside the snapshot. This does not exclude semantic
   loops, establish retry usefulness or attribute a causal fix to profile changes.
   [Exact projections, source hashes and limits](development/validation/mini-command-feedback-cycles-r991-2026-11-13.json).
+  R993 applies that same projection to77active Cython turns. Its three identical
+  complete roundtrips contain only empty replies/parser errors and zero tool
+  calls; no nonempty command/feedback three-cycle is observed at periods1..32.
+  The separate three within-response token repetitions remain real observations
+  under TB-A01, not evidence of executed-command cycles. Partial snapshots do not
+  close this item. [Current partial classification](development/validation/mini-active-cython-recovery-r993-2026-11-13.json).
   **Next:** reconcile the remaining original R959 native action/feedback
   fingerprints, command failures and context-recovery behavior; distinguish useful
   retries from invariant repeated actions. **Close when:** any identified
