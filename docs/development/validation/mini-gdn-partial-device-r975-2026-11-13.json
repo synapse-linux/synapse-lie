@@ -59,9 +59,31 @@
     "selected_native_verifier_is_vector": true,
     "all_accepted_with_null_logits_skips_GDN_restore": true,
     "historical_R941_verified_proposals": 63,
-    "historical_R941_actual_rejections": 0
+    "historical_R941_observed_verification_rejections": 0,
+    "historical_R941_warmup": [
+      {
+        "case": "cold-capture",
+        "capture_sha256": "0796baecde9af480566da1177d32869afe0b37fac74106cd8d9648cd53b09d83",
+        "warmup_cycles": 0,
+        "warmup_partial_rejection_cycles": 0,
+        "partial_keep_histogram": {}
+      },
+      {
+        "case": "primed-capture",
+        "capture_sha256": "abb47beed9c14d91503a82f7f5fcf08bf1b0be934f98fca95c96e552a8fcb51d",
+        "warmup_cycles": 32,
+        "warmup_partial_rejection_cycles": 7,
+        "partial_keep_histogram": {
+          "1": 2,
+          "2": 2,
+          "3": 1,
+          "4": 2
+        }
+      }
+    ],
+    "initial_analysis_omitted_warmup_rejections": true
   },
-  "source_route_evidence_sha256": "3e8accbeff67bfa8b0741f64277a3cd8dcb1a6c113535ca6239d946202ad0df4",
+  "source_route_evidence_sha256": "7146091776756e27ad4668cd7dc7003e31c82cb4ed33c0ad2430397fdec9869a",
   "retained_tooling_failures": [
     {
       "exit_code": 125,
@@ -90,7 +112,6 @@
   ],
   "no_device_status_was_not_a_hardware_or_kernel_failure": true,
   "source_or_kernel_changed": false,
-  "kernel_recompiled": false,
   "model_accessed": false,
   "model_forward": false,
   "benchmark_or_harness_changed": false,
@@ -107,7 +128,7 @@
     "Synthetic operands exercise the saved GDN forward/restore primitive only.",
     "No convolution, PLE/ngram, predictor, KV, graph-lifetime or host commit/rollback state is qualified.",
     "ROCm7.2 local primitive execution is separate from the active ROCm10 original-model suite.",
-    "R941 all-acceptance rows cannot close real partial-rollback coverage."
+    "R941 measured verification arms all accept; its32warmup cycles include7partial rejections. Both compared later paths share that post-warmup state, so they do not independently qualify it."
   ],
   "local_retirement": {
     "KFD_empty": true,
@@ -115,5 +136,7 @@
     "own_buffers_freed": true,
     "receipt_sha256": "4ac2209ca3c59e8c0d68db6f84a3e79f92e979d8ed7b833d458bbdacc1d1febe"
   },
-  "retained_runtime": "7.2-retained-LIE-inputs-not-R959-ROCm10"
+  "retained_runtime": "7.2-retained-LIE-inputs-not-R959-ROCm10",
+  "tested_GDN_code_object_recompiled": false,
+  "runtime_internal_JIT_audited": false
 }

@@ -1,3 +1,24 @@
+## 2026-11-13 — original Mini reaches nine PASS; long reasoning remains an anomaly
+
+R959 now has9/19completed original tasks, all PASS/no exceptions. `regex-log`
+finishes in8257.636095s (2:17:37.636), with260942reasoning tokens; `headless-terminal`
+finishes in379.890242s (6:19.890), with3022reasoning tokens and one recovered
+original INVALID_JSON. Neither PASS erases the retained anomalies.
+
+R976 reuses the R970 replay unchanged: all55new physical/native turns match fresh
+canonical C17 decoding and original parser/agent rules, including226commands,
+four completion markers and that rejection. The nine completed tasks now have
+163checked turns/440commands/five original rejections. Both new tasks have no
+identical repeated full action list or complete roundtrip; semantic loops stay
+unqualified. Native traceback/syntax feedback markers are retained as marker
+occurrences, not miscounted as task exceptions or proven backend errors.
+
+Four completed-only read-only collectors and the offline replay exit0, maximum
+92.375C. No model request, GPU work, task-command execution, benchmark edit or
+generation repair. Ten original tasks and the final full inventory/retirement
+remain outstanding; stable issue statuses and the post-suite handoff are
+unchanged. [Original times, preserved error and complete new boundary](development/validation/mini-r959-regex-headless-boundaries-r976-2026-11-13.json).
+
 ## 2026-11-13 — saved GDN partial restores pass a bounded local GPU check
 
 R975 executes the saved server's existing recurrent code object on the authorized
@@ -16,9 +37,12 @@ the host. This primitive result is separate from the active ROCm10 model run.
 R974 also narrows the rollback hypothesis against actual retained composed
 source: the legacy exact-serial path is bounded to width2/3, so its full second
 snapshot-row special case is coherent. The selected native path uses vector
-verification. Importantly, all63 historical R941 proposals accepted: that test
-bypasses actual partial GDN restoration and does not qualify rejected-prefix
-session state. No production fix follows from this successful primitive test.
+verification. All63 measured R941 verification proposals accepted, but a further
+check corrects an overbroad initial interpretation: its32warmup cycles include
+seven partial rejections (keep1–4). Later compared paths share that post-warmup
+state; they do not independently qualify it. The missing check is therefore an
+independent post-rollback state comparison, already prepared in R967. No
+production fix follows from this successful primitive test.
 Convolution/PLE/predictor/KV state, host snapshot selection and end-to-end partial
 MTP remain open. R959 and the qualified R967 one-shot handoff are unchanged;
 seven issue IDs remain open. [Exact device result, controls and limits](development/validation/mini-gdn-partial-device-r975-2026-11-13.json).

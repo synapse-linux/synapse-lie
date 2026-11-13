@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R976 confirms9/19completed original R959 tasks, all PASS/no exceptions.
+`regex-log` takes2:17:37.636with260942reasoning tokens; `headless-terminal` takes
+6:19.890and preserves one recovered INVALID_JSON. All55new turns/226commands
+match fresh physical/native replay with the unchanged original parser/agent;
+all nine completed tasks now retain five parser rejections. Neither new task
+repeats an identical full action list or complete roundtrip. Semantic loops,
+the excessive reasoning cause and complete model/KV/MTP numerics remain open.
+No harness/runtime change or full-suite score. [Completed-task proof and times](development/validation/mini-r959-regex-headless-boundaries-r976-2026-11-13.json).
+
 At02:22:16UTC, R973 joins44retired `regex-log` replies to44native turns:
 260,942reasoning tokens, task verdict still pending. The largest reply already
 uses39,728reasoning tokens on its first998-token cold prompt, with no RAM/live
@@ -24,8 +33,11 @@ respective forward prefixes;24negative controls refuse. Exit0, peak93.375C,
 no model or benchmark work, and KFD empty after retirement. This uses retained
 ROCm7.2, separately from R959's ROCm10 model scope. It does not qualify host
 snapshot selection or complete rejected-prefix MTP state. The legacy serial
-width2/3 guard is coherent; the native path is vectorized. All63old R941 proposals
-accepted, so their pass cannot close actual partial-rollback coverage. No
+width2/3 guard is coherent; the native path is vectorized. All63measured R941
+verification proposals accepted, while32warmup cycles include seven partial
+rejections. The initial source analysis omitted that warmup coverage; later
+compared paths share the post-warmup state, so independent state qualification
+still remains pending. No
 generation fix or stable-issue closure is claimed; the current suite/handoff
 continue unchanged. [Actual primitive result and precise limits](development/validation/mini-gdn-partial-device-r975-2026-11-13.json).
 
@@ -253,7 +265,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. Native R959 has seven completed PASS tasks; current regex observation spends about 95% in recorded core decode. R968 finds no bounded long exact byte repeats in 34 completed first-task reasoning channels, without excluding semantic loops. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
-| TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data; the old63real verifications all accepted. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
+| TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data. R941's63measured verifications all accept; its warmup contains seven partial rejections, without an independent post-warmup state oracle. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap. R943/R945 OCaml verification takes632.91s/605.84s. R959's512.131sphase includes a507.968soriginal verifier exec, with4.164sunassigned. Passive Docker timing alone does not prove GPU idleness. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
