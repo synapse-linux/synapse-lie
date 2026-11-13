@@ -1,0 +1,135 @@
+{
+  "schema": "synapse-lie.pristine-reference-format-compatibility.v1",
+  "date": "2026-11-13",
+  "passed": true,
+  "classification": "EXECUTED-CATALOG-INVENTORY-AND-STATIC-ORIGINAL-LOADER-PREDICATE-NOT-INFERENCE",
+  "original_reference_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "original_reference_archive_sha256": "4b61a3f23e5ab51f7c95d6a7b6d2d82c8f7976e39f9566196f75323ab5eb2110",
+  "recorded_source_manifest_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+  "reference_sources_match_recorded_pristine_manifest": true,
+  "reference_source_sha256": {
+    "src/models/qwen38_flash_next/weights.cpp": "0e3bfdb36cdc09e5f7515f96d8efed315d54235e69523e963c5fc8b1c63f3d72",
+    "src/core/gguf_reader.hpp": "7e86d8b011a27a5dd4dd517bf5d39f55f3498873dd7cb7e916f8483fceb86262",
+    "src/models/qwen38_flash_next/kernels/rocm/kernels.hpp": "6c72f07d5d3b134b3daf9a60033e5fc66f0e52542829b8eb1fb4fe440cbdbee3"
+  },
+  "canonical_C17_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "catalog_bytes": 11025350,
+  "tensor_count": 1256,
+  "all_metadata_tensor_type_counts": {
+    "0": 472,
+    "1": 298,
+    "8": 337,
+    "10": 48,
+    "12": 2,
+    "16": 96,
+    "30": 2,
+    "39": 1
+  },
+  "type_names": {
+    "0": "F32",
+    "1": "F16",
+    "8": "Q8_0",
+    "10": "Q2_K",
+    "12": "Q4_K",
+    "16": "IQ2_XXS",
+    "30": "BF16",
+    "39": "MXFP4"
+  },
+  "pristine_expert_allowed_type_codes": [
+    7,
+    8,
+    12,
+    13,
+    14
+  ],
+  "pristine_expert_allowed_types": [
+    "Q4_K",
+    "Q5_K",
+    "Q6_K",
+    "Q5_1",
+    "Q8_0"
+  ],
+  "routed_families": [
+    {
+      "family": "routed_gate",
+      "tensor_types": {
+        "12": 1,
+        "16": 48
+      },
+      "unsupported_tensor_types": {
+        "16": 48
+      },
+      "unsupported_tensors": 48
+    },
+    {
+      "family": "routed_up",
+      "tensor_types": {
+        "12": 1,
+        "16": 48
+      },
+      "unsupported_tensor_types": {
+        "16": 48
+      },
+      "unsupported_tensors": 48
+    },
+    {
+      "family": "routed_down",
+      "tensor_types": {
+        "10": 48,
+        "39": 1
+      },
+      "unsupported_tensor_types": {
+        "10": 48,
+        "39": 1
+      },
+      "unsupported_tensors": 49
+    }
+  ],
+  "routed_tensors": 147,
+  "routed_tensors_outside_pristine_expert_allowlist": 145,
+  "metadata_type_codes_not_declared_in_pristine_enum": [
+    39
+  ],
+  "all_three_expert_bindings_use_the_checked_allowlist": true,
+  "pristine_Get_checks_type_allowlist_and_nonzero_format_block": true,
+  "unmodified_pristine_Q2_full_model_reference_admission_compatible": false,
+  "unmodified_reference_load_executed": false,
+  "reference_requires_an_explicit_format_adaptation_before_same_weight_comparison": true,
+  "canonical_metadata_sources_sha256": {
+    "src/gguf.c": "3d5d6443146672586f3622ba29218277cc83c07c751a120ffc28003c1756b7f3",
+    "src/file_mapping.c": "97e6b79fbe3bdc7485650749f43489435b267d65a6fa8b0a0c65ec271dbe41e4",
+    "src/gguf_geometry.c": "f4904c73475735b0a1e345d14b45e2e4e2ebcd4b5cfbfa349b7cfaef1f64beeb",
+    "include/lie/gguf.h": "c1dbe3b5bf6a325fa74f4dbdf0e05eb2708272dccb92a0b8cf110685cc00c530"
+  },
+  "counter_source_sha256": "b017b74a2f4354324a340b919e28ea74aa966a5968999e79373c6d8520cec4ee",
+  "counter_binary_sha256": "5fd4714e520f0544364d406088616bc630c64f0fd480e5e85456f14ebfa4b839",
+  "driver_source_sha256": "c8f6ec1045c1b34c96119e254957204227be9fb63dd9f1cd758ba7b52b3cc49d",
+  "private_command_record_sha256": "133ed8f71d7cb3feb8620f1da1766bd373b36067d35fddadf9701bc6480ac10a",
+  "actual_catalog_counter_exit_code": 0,
+  "elapsed_s": 1.142099344986491,
+  "peak_C": 89.25,
+  "CPU_limit_C": 98,
+  "initial_build_exit_code": 1,
+  "initial_build_failure": "Private metadata counter link omitted the canonical lie_gguf_type_geometry implementation; source/library binding corrected without changing a production source.",
+  "initial_build_command_record_sha256": "0bb671502e6c0a79b5032ea589a67783d8d786cb8e6a540139c2e18a787cabc6",
+  "initial_failure_preserved": true,
+  "GPU_used": false,
+  "original_tensor_payload_read": false,
+  "model_forward": false,
+  "model_converted_or_requantized": false,
+  "production_runtime_changed": false,
+  "original_benchmark_modified": false,
+  "active_suite_changed": false,
+  "qualified_post_suite_kit_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "This inventories the retained original GGUF catalog and evaluates the exact source-derived original expert allowlist. It is not an executed pristine full-model load, numerical reference or quality result.",
+    "The enum naming a tensor type does not mean the model loader or GPU kernels support it. Here145of147expert tensor descriptors fall outside the original loader allowlist.",
+    "A Q4/UD model or a LIE-adapted provider is not an independent pristine same-weight Q2 reference. No new reference GPU run is prepared or admitted by this check.",
+    "Tensor descriptor counts are not executed stage counts, bandwidth, active-parameter shares or throughput.",
+    "Preexisting F16/BF16 descriptors in the original artifact are not evidence of a new lossy runtime conversion. No payload was read or transformed.",
+    "The existing R967 current-provider independent-prefix test remains needed and unchanged; it qualifies another question than pristine-reference whole-model parity."
+  ]
+}

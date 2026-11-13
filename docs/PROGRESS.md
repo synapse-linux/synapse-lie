@@ -1,3 +1,40 @@
+## 2026-11-13 — original scheduler task passes; all 50 boundaries reconcile
+
+R959 reaches 13/19 completed original tasks: 12 PASS, mailman FAIL and zero
+exceptions. The scheduler task passes in 3021.402977 s (50:21.403), with 34121
+reasoning tokens. R989 reconciles every one of its 50 physical/native turns,
+111 commands and two completion markers with the unchanged original parser/agent.
+One INVALID_JSON and three NO_JSON_OBJECT replies already exist before the
+inspected transport boundary; no empty final is recorded. The earlier R987
+count-only observation's four rejections match the completed records exactly.
+All thirteen completed tasks now retain 313 checked turns/17 original rejections.
+Longest identical complete roundtrip is one; semantic loops remain unqualified.
+The replay exits 0 in 4.430 s, peak 93.375 C < 98 C.
+
+The original Git task is now active. Its existing passive observer has an early
+HEAD-reflog sample owned by the expected SSH account and writable by that owner;
+this is not a task verdict or proof that the historical permission failure is
+fixed. Full suite, runtime and qualified post-suite handoffs remain unchanged;
+seven issue IDs remain open. [Original task result, timing and boundary proof](development/validation/mini-scheduler-boundary-r989-2026-11-13.json).
+
+## 2026-11-13 — pristine reference cannot admit this Q2 artifact unchanged
+
+R988 inventories the already retained 11 MB catalog without reading tensor payload:
+1256 tensor descriptors include 147 routed expert tensors. Of those, 145 use
+IQ2_XXS, Q2_K or MXFP4 outside the pristine Gufo expert loader's accepted format
+list. All three original expert bindings use that checked list; their exact
+sources match the recorded upstream manifest. Generic GGUF enum support is not
+model loader/kernel support. A Q4/UD artifact or LIE-adapted provider therefore
+cannot be presented as an independent pristine same-weight Q2 control.
+
+This executes the canonical C17 metadata counter and inspects the original source
+predicate; it does not execute a pristine model load or prove a LIE numerical
+defect. The first private link omitted the geometry implementation and exits 1;
+the corrected metadata-only link/run exits 0, 1.142 s, 89.25 C < 98 C. Failures are
+kept, no model is converted and no new GPU scope is created. The separate R967
+current-provider independent-prefix comparison remains necessary and unchanged.
+[Metadata counts, original source bindings and comparison limits](development/validation/mini-pristine-format-compatibility-r988-2026-11-13.json).
+
 ## 2026-11-13 — mailman dependency error is already reported before verification
 
 R985 joins the completed original agent feedback to the unchanged verifier
