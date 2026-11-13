@@ -308,3 +308,26 @@ vector bit for bit. Embedding/normalization match exactly between engines,
 while the activated low-rank and mixed endpoints differ. This narrows the
 interval, not the accuracy verdict or the cause of original task failures.
 [Executed method and numerical limits](../../docs/development/validation/mini-layer0-operands-r1025-r1026-2026-11-13.json).
+
+## Private first-HC precision probe
+
+`hc_precision_probe.{h,c}` is opt-in with `LIE_QUAL_HC_PRECISION` and
+`LIE_QUAL_LAYER0_TRACE`. It reuses the existing GPU F16 widening, C17 F32 matrix
+runtime and GPU SiLU entry; no CPU neural arithmetic or new GPU numerical unit.
+Link the three extra wrappers for `lie_hip_qwen_unquantized_f16`,
+`lie_hip_qwen_hc_down_bk256_f16` and `lie_matrix_runtime_execute`. The probe owns
+separate buffers via the unchanged C17 GPU resource/transfer owners and binds
+only during the first full prefill. It drains the still-live model stream before
+releasing transfers, matrix handles or device allocations. Failed retirement
+retains unresolved owners; sticky failure never becomes a passing capture.
+
+Before interpretation, require the asymmetric3x5 full-output GPU fixture,
+corrupted-output rejection, all-bit native activation replay and unchanged
+complete-case final logits. `test-hc-precision-probe.c` uses literal synthetic
+callbacks, not real model arithmetic. Run it normally and with ASan/UBSan/default
+LSan, linking `hc_precision_probe.c`, `src/gpu_resources.c`,
+`src/gpu_transfers.c` and `src/models/qwen_blas.c`. Its stubs must not be linked
+into the real GPU client. R1029 qualifies the actual GPU positive path and
+captures native BK256 source31. The reference row is retained from R1026,
+without a new reference execution; it is not a mathematical accuracy oracle.
+[Executed method and limits](../../docs/development/validation/mini-hc-precision-r1027-r1029-2026-11-13.json).

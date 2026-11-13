@@ -1,0 +1,195 @@
+{
+  "schema": "synapse-lie.mini-first-HC-precision.v1",
+  "date": "2026-11-13",
+  "production_changed": false,
+  "production_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "parent_commit": "ce723ade7",
+  "source_sha256": {
+    "tools/qualification/hc_precision_probe.h": "777af1b20b20c092d4f43ef8374d4db6cbe0e9d5406810fa3d4f53b75cd82c5e",
+    "tools/qualification/hc_precision_probe.c": "8a4639ab972007abea87a3443fe9940c776bdcad3c6159c6a86fd6745ea82ad6",
+    "tools/qualification/test-hc-precision-probe.c": "126478f56d88f429781b369f6688234dfd3139cced7e1e1e0d7c578f22e86a40",
+    "tools/qualification/layer0_wrap.c": "398c6fd8cf330abd7c04da985972251400267136099c6fd09ff45a5c3e0b1796",
+    "tools/qualification/layer0_trace.h": "23c428b9ededf7ab3d0f7c512717818d24b44bc10ba410965fc8e9d9204b18a9",
+    "tools/qualification/layer0_trace.c": "a05316ac1963e10d91b1855eac72d0846ce586cc2eebc628f405ef6927c8ce42",
+    "tools/qualification/mtp-frontier-capture.c": "c47ebc27d4ff27e3e3c2ddcb9418b8dded55a7a17c502e19878a830502fe1fb4"
+  },
+  "CPU_qualification": {
+    "focused_normal_and_ASan_UBSan_CTests": 2,
+    "default_LeakSanitizer": true,
+    "synthetic_callbacks_only": true,
+    "GPU_numerical_units_recompiled": false,
+    "retained_link_inputs_verified": 135,
+    "default_client_preprocessed_tokens_unchanged": true,
+    "actual_saved_input_masked_preflight_exit": 0,
+    "SDK_C_API_declarations_sha256": "6869ccfcec979d5697e60a194d6427ca676decfe061e10e63758749e73c49c4e",
+    "check_sha256": "b4e7ba95f21e80e7aab736a32d8030bf74e51fd0b8fdba0a50ce06f9914964bf",
+    "link_sha256": "f18f7655d9983262e8473304e76afb687d124f6549b26facc447544e0ebc78d6"
+  },
+  "geometry": {
+    "prompt_tokens": 4633,
+    "accepted_prefix_tokens": 963,
+    "context": 262144,
+    "chunk": 2048,
+    "RoPE": "native",
+    "KV": "F16",
+    "observed_physical_position": 2047,
+    "matrix_rows": 2048,
+    "matrix_m": 320,
+    "matrix_k": 10240,
+    "weight_storage": "original F16",
+    "control_matrix_rows": 1,
+    "control_storage_compute": "F32 SGEMM through existing C17 matrix runtime",
+    "case_sha256": "fdf9262cafa8d1a38f3e1f9571352219996633ee22b7efe9cfbd79d8d14731d1"
+  },
+  "probe": {
+    "native_entry": "lie_hip_qwen_hc_down_bk256_f16",
+    "actual_entry_source": 31,
+    "native_numerical_entry_replaced": false,
+    "lossless_GPU_F16_to_F32_widening": true,
+    "original_normalized_F32_and_actual_rounded_input_compared": true,
+    "all_outputs_compared": true,
+    "same_native_GPU_scale_SiLU_for_three_arms": true,
+    "native_SiLU_replay_all_bits_equal": true,
+    "asymmetric_3x5_GPU_fixture_passed": true,
+    "corrupted_output_rejected": true,
+    "CPU_model_arithmetic": false,
+    "same_complete_case_final_logits_bit_invariant": true,
+    "all_four_R1026_first_HC_rows_bit_invariant": true,
+    "reference_reexecuted": false,
+    "retained_reference": {
+      "bytes": 1280,
+      "file": "reference-low.f32",
+      "parent_plan": "1f1182a30b770bdb36d64e7b9ff2f1e83df76443437faf777bea9dddfe4a836b",
+      "parent_release": "417e55dcf01040914dad88a6c60c1f5ab94cb039e487ac61bab6a7e1872d497a",
+      "parent_strong": "3abebabf74fd5bd5bb3e23be49d653bc0cecd064ca233a7547cacc16d0d38bbb",
+      "sha256": "db6eb57d4735aed5ae9199aabebfcff20450f7d490469e2e8756b99463bfc5cf"
+    }
+  },
+  "plan_sha256": "0b8b76d3d0768d9400bd9868b1fa363ab885971c88e26cb384cd4a50fdf94d6f",
+  "model_commands": [
+    {
+      "engine": "lie",
+      "actual_exit_code": 0,
+      "wall_seconds": 92.77253084699623
+    }
+  ],
+  "comparisons": {
+    "actual_input_rounding": {
+      "values": 10240,
+      "bit_equal": false,
+      "maximum_absolute": 0.0037097930908203125,
+      "RMS": 0.00022135495646877332,
+      "reference_RMS": 1.0671098923606506,
+      "relative_L2": 0.00020743407783344032
+    },
+    "native_raw_vs_FP32_rounded": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.0025177001953125,
+      "RMS": 0.00036899142017422527,
+      "reference_RMS": 27.04618079221396,
+      "relative_L2": 1.3643013888321353e-05
+    },
+    "FP32_rounded_vs_full_input_raw": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.0061798095703125,
+      "RMS": 0.0009379612231864506,
+      "reference_RMS": 27.04599282468483,
+      "relative_L2": 3.468022894431796e-05
+    },
+    "native_activated_vs_FP32_rounded": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.000415802001953125,
+      "RMS": 2.458029028724403e-05,
+      "reference_RMS": 1.6377666290620296,
+      "relative_L2": 1.500842052284426e-05
+    },
+    "FP32_rounded_vs_full_input_activated": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.00035858154296875,
+      "RMS": 3.407725129048629e-05,
+      "reference_RMS": 1.637742884815825,
+      "relative_L2": 2.0807448840981223e-05
+    },
+    "native_activated_vs_retained_reference": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.06362390518188477,
+      "RMS": 0.004615511829936476,
+      "reference_RMS": 1.6396432515516133,
+      "relative_L2": 0.0028149488161944764
+    },
+    "full_activated_vs_retained_reference": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.06369543075561523,
+      "RMS": 0.0046280404664818375,
+      "reference_RMS": 1.6396432515516133,
+      "relative_L2": 0.0028225898908816106
+    },
+    "rounded_activated_vs_retained_reference": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.06352949142456055,
+      "RMS": 0.004606509454383493,
+      "reference_RMS": 1.6396432515516133,
+      "relative_L2": 0.002809458368473935
+    }
+  },
+  "qualification": {
+    "runner_exit": 0,
+    "workload_exit": 0,
+    "frozen_review_exit": 0,
+    "frozen_review_sha256": "bc09ca3b49b30f8d456056c68b37821b9669a676ea4ca3ff04def4483e25fd08",
+    "artifact_hashes_verified": 89,
+    "strong_sha256": "d05a8c7c9aa1ea08525340efd0d8b1242414b7132a42b357a92430c8c13c903f",
+    "release_sha256": "4efe3eddd9aa394c1ebc11f004616a2062429c24d38c30c40fe0dad93fb08c53",
+    "external_check_passed": true,
+    "two_owned_group_scans_empty": true,
+    "KFD_empty": true,
+    "boot_and_model_metadata_match": true,
+    "peak_CPU_C": 73.5,
+    "leases": [],
+    "ports": [],
+    "lease_policy": "owner-waived-five-fds",
+    "active_GPU_scope": false,
+    "future_grant": false
+  },
+  "retained_failure": {
+    "scope": "R1028",
+    "reason": "Diagnostic masked preflight referenced a removed reference executable;failed before model forward.",
+    "actual_exit_code": 1,
+    "original_task_retry": false,
+    "artifact_hashes_verified": 15,
+    "strong_sha256": "80e182017140c6c0fc2fed2b41bc5f2313281977fa806352c7e90c863aec255a",
+    "release_sha256": "3d1d5e35c25abf5b1f752431c695825bbf39414090317aa72c895021e62a24cc",
+    "external_passed": true
+  },
+  "limits": [
+    "One first-batch physical row;not all layers or long-context arithmetic.",
+    "The reference activated row is a backend comparison,not a mathematical accuracy oracle.",
+    "Explicit F32 matrix controls do not constitute an FP64 mathematical oracle.",
+    "Input rounding and native matrix reduction differ slightly from explicit F32 controls;they do not remove the larger reference discrepancy.",
+    "Same SiLU replay proves native observer consistency,not cross-library SiLU equivalence.",
+    "No original HTTP/cache/MTP/entropy-state replay or quality fix.",
+    "No throughput/performance qualification,original task retry or new score."
+  ],
+  "original_mini": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0,
+    "original_attempts_per_task": 1
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "items_updated": [
+      "TB-A01",
+      "TB-A02"
+    ]
+  },
+  "next": "Observe the independent reference raw HC-down result and actual compute/output precision before attributing its larger discrepancy. Continue original live generation-state gaps under the same open issues;do not replace LIE HC-down to chase backend agreement."
+}

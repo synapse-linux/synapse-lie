@@ -1,3 +1,66 @@
+## 2026-11-13 — R1028/R1029 fully retired; precision diagnostic complete
+
+R1028 plan422d12064f74b8d70027a27278e43e3c503dbbe0a6da159065f14c575bdf3dd7
+failed before forward on the stale reference preflight key:15hashes/external0,
+strong80e182017140c6c0fc2fed2b41bc5f2313281977fa806352c7e90c863aec255a /
+release3d1d5e35c25abf5b1f752431c695825bbf39414090317aa72c895021e62a24cc.
+Failure stays failed. The corrected single-client preflight also passes locally
+on the exact saved input with GPU masked;initial SSH/freeze failures are retained.
+
+R1029 plan0b8b76d3d0768d9400bd9868b1fa363ab885971c88e26cb384cd4a50fdf94d6f:
+model0(92.773s),review/runner0,89hashes/external0. Strong
+d05a8c7c9aa1ea08525340efd0d8b1242414b7132a42b357a92430c8c13c903f /
+release4efe3eddd9aa394c1ebc11f004616a2062429c24d38c30c40fe0dad93fb08c53.
+Asymmetric GPU fixture/corrupted-output gate pass;native SiLU replay,all four
+HC rows and final logits stay bit invariant. Native activated HC versus explicit
+F32/rounded-input control differs0.001501%relativeL2;the retained reference still
+differs0.281495%. No numerical kernel replacement or quality fix follows.
+
+Two owned identity/group scans and KFD empty;boot/model/registry receipts match,
+CPUpeak73.5C. Owner-waived leases=[]/ports=[]remain,no acquired/reacquired lock
+or peer-ACK claim. No active model/GPU window,production change,original task
+retry,performance promotion,reservation or future grant. Frozen sections below
+are historical checkpoints;later GPU work needs fresh scope/live admission.
+
+## 2026-11-13 — corrected single-client preflight R1029 frozen
+
+Plan `0b8b76d3d0768d9400bd9868b1fa363ab885971c88e26cb384cd4a50fdf94d6f` repeats only the R1028 diagnostic scope with a corrected masked
+preflight:one LIE usage check,no absent reference executable. The exact saved
+input and masked local client pass that preflight. R1028 failed before model
+forward on the stale reference-plan key;15hashes/external0,strong
+80e182017140c6c0fc2fed2b41bc5f2313281977fa806352c7e90c863aec255a /
+release3d1d5e35c25abf5b1f752431c695825bbf39414090317aa72c895021e62a24cc.
+Failure is retained. Same numerical diagnostic binary,operands,limits and
+retained R1026 reference row. Fresh329runtime/header pins and live gates pass
+after a retained SSH timeout;20scope refusals/18unchanged owned-lifecycle
+helpers pass. Owner-waived leases=[]/ports=[]remain;no production or numerical
+GPU unit changes,no original task retry,quality/performance promotion or future
+grant. The earlier local freeze attempted without preflight data failed before
+admission and is preserved separately. Frozen is not admitted.
+
+## 2026-11-13 — first-HC fixed-operand precision diagnostic R1028 frozen
+
+Plan `422d12064f74b8d70027a27278e43e3c503dbbe0a6da159065f14c575bdf3dd7` runs one complete retained4633+963case through the unchanged LIE
+numerical archives,context262144/chunk2048/native RoPE/F16 KV. At the first
+HC-down,copy operands to separate owned device buffers. Existing GPU F32 SGEMM
+compares the exact normalized F32 input with the actual F16 input widened
+losslessly;the original native raw row and both controls use the same GPU SiLU.
+First run a complete asymmetric synthetic GPU fixture and require deliberate
+corruption rejection. Native activation replay and final logits must remain bit
+identical. Reuse the qualified R1026 reference row;no second reference command.
+
+Two C17 normal/ASan/UBSan/default-LSan tests pass after preserving the sandbox
+LSan refusal and a corrected synthetic cleanup failure. All135 retained link
+inputs rehash;default client C tokens are unchanged. No numerical GPU unit is
+rebuilt,no CPU neural arithmetic or production change.20 scope-refusal checks
+and18unchanged owned-lifecycle helpers pass. Fresh329installed/runtime/header
+pins,boot/model/registry/KFD/resource checks pass. Frozen is not admitted.
+
+CPU100C,model600s/review300s/whole1200s. Owner-waived leases=[]/ports=[]remain,
+no acquired-lock or peer-ACK claim. Automatic owned closure/release/external
+verification. No original Mini retry,quality fix,performance promotion,remote
+build/install/tuning,reservation or future grant.
+
 ## 2026-11-13 — R1026 retired; first-HC discrepancy localized
 
 R1026 plan1f1182a30b770bdb36d64e7b9ff2f1e83df76443437faf777bea9dddfe4a836b:

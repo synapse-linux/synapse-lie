@@ -1,3 +1,33 @@
+## 2026-11-13 — fixed-operand GPU controls do not support replacing HC-down
+
+R1029 preserves the complete original case and observes the native BK256 F16
+HC-down entry. Separate device buffers run existing F32 SGEMM with either the
+exact normalized F32 input or the actual rounded F16 input widened losslessly.
+All three raw outputs use the same existing GPU scale/SiLU. The native activation
+replay matches every bit, and all four first-HC rows and the complete-case final
+logits remain bit identical to their retained baselines.
+
+After activation, native versus F32 with the same rounded input differs by
+0.0000150084 relative L2 (0.001501%). Input rounding contributes a separate
+0.0000208074 relative difference (0.002081%). The retained independent-reference
+row still differs by 0.002814949 (0.281495%); using full F32 input does not remove
+that discrepancy. Neither backend is a mathematical accuracy oracle. This is
+not evidence that replacing LIE HC-down fixes empty finals or repetitions.
+Next observe the reference's raw result and actual compute/output precision,
+while keeping the original live-generation-state gaps open under TB-A01/A02.
+
+The asymmetric 3x5 GPU fixture and corrupted-output rejection pass. Two focused
+normal/ASan/UBSan/default-LSan CTests pass; 135 retained link inputs rehash and
+default client C tokens are unchanged. R1028's stale-reference preflight failure
+is preserved before forward (15 hashes/external0). R1029 model0 (92.773s),
+review/runner0, 89 hashes/external0, CPU peak73.5C; two owned scans and KFD empty,
+boot/model/registry consistent. Owner-waived leases=[]/ports=[] remain.
+
+No numerical GPU unit or production server changes, original task retry,
+quality/performance promotion, reservation or future grant. Original Mini stays
+17PASS/twoFAIL; three stable IDs closed/five open.
+[Precision controls, failures, receipts and limitations](development/validation/mini-hc-precision-r1027-r1029-2026-11-13.json).
+
 ## 2026-11-13 — first-HC operand comparison localizes the earliest observed difference
 
 On the same complete4633+963original case,at physical2047,the embedding and

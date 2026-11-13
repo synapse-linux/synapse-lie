@@ -11,6 +11,27 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1029 qualifies fixed-operand GPU precision controls for that first HC-down.
+Native BK256 F16 output is copied without replacing its numerical call. Existing
+F32 SGEMM compares the same weights with exact normalized F32 input and actual
+F16 input widened losslessly; the same native GPU SiLU runs on all three arms.
+The native activation replay, all four prior HC rows and final logits match
+bit for bit. A small asymmetric GPU fixture and corrupted-output refusal pass.
+
+Native versus F32 with rounded input differs by **0.001501%** relative L2 after
+activation. The separate input-rounding effect is **0.002081%**. The independent
+reference discrepancy remains **0.281495%** and is not removed by exact F32
+input. This does not establish an inaccurate LIE kernel or a quality fix. The
+reference is not an accuracy oracle; its raw HC-down result and actual compute/
+output precision need observation before attributing the larger difference.
+Original live HTTP/cache/MTP/entropy-state causes remain open.
+
+R1028 failed before forward on its stale reference preflight key and is retained
+with 15 hashes/external0. R1029 model/review/runner0, 89 hashes/external0, CPU
+peak73.5C. Original Mini remains17PASS/twoFAIL; three stable IDs closed/five open.
+No production change, original task retry or throughput claim.
+[Executed controls and limits](development/validation/mini-hc-precision-r1027-r1029-2026-11-13.json).
+
 R1026 narrows the first measured discrepancy to the first HC-down interval,
 before recurrent attention and experts. For the same physical2047row in the
 whole4633+963case,embedding and grouped normalization match **bit for bit**.
@@ -699,7 +720,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; R1017 independently agrees on the leading candidate before one repetition, without reproducing the complete suffix or proving a repair. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
-| TB-A02 | All19R959tasks retain15empty finals. Three independent target frontiers corroborate conditional EOS behavior. R1021 adds96matched internal rows. R1026 now gives identical first-HC embedding/normalization,but a differing activated low-rank endpoint(relativeL2 0.002814949). Both complete-case final vectors stay invariant to observation. | Separate HC-down GEMM/input precision from scale/SiLU on fixed GPU operands. R1024 completes the short963-token reconstructed support check with zero exclusions;original live HTTP/cache/MTP/entropy and long-case trajectory gaps remain. No EOS mask, answer repair, CPU fallback or harness edit; no universal arithmetic/quality claim. |
+| TB-A02 | All19R959tasks retain15empty finals. Independent frontiers corroborate conditional EOS. R1024 finds positive reconstructed target support for all963accepted tokens. R1029 native HC-down versus explicit F32 control differs0.001501%relativeL2 after activation;native SiLU replay and full final logits match bit for bit. The independent-reference difference remains0.281495%. | Observe reference raw HC-down and actual compute/output precision;do not equate backend disagreement with a faulty LIE kernel. Original live HTTP/cache/MTP/entropy and long-case trajectory gaps remain. No EOS mask, answer repair, CPU forward or harness edit;no quality fix is established. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |

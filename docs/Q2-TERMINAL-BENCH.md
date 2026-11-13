@@ -22,6 +22,13 @@ output at the same physical row. Both final vectors stay bit invariant to
 observation. The precise producing operation,accuracy and task impact remain
 unqualified;this adds no original task attempt or new score.
 
+[R1029 fixed-operand GPU controls](development/validation/mini-hc-precision-r1027-r1029-2026-11-13.json)
+now show only0.001501%relative L2 between native HC-down and F32 with the same
+rounded input after activation. Using exact normalized F32 input does not
+remove the larger0.281495%reference discrepancy. Native SiLU replay and final
+logits remain bit identical. This does not qualify a numerical/quality fix,
+change the production binary or add an original task attempt. All scopes retired.
+
 Task wall times below include environment, agent and verifier work. Gufo's
 [published results](https://kyuz0.github.io/terminal-bench-mini/) use Q4, MTP7 and
 context133760; its sampling/thinking controls are not recorded in the public

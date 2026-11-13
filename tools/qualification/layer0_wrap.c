@@ -12,6 +12,11 @@
 #include "lie/hip_qwen_matrix.h"
 #include "lie/hip_qwen_hc.h"
 #include "lie/hip_qwen_f16_projection.h"
+#ifdef LIE_QUAL_HC_PRECISION
+#include "hc_precision_probe.h"
+static _Thread_local lie_qual_hcp *precision;
+void lie_qual_hcp_bind(lie_qual_hcp *p){precision=p;}
+#endif
 
 _Static_assert(sizeof(void *)==8 && sizeof(size_t)==8 && sizeof(uint32_t)==4,
                "The qualified diagnostic HIP ABI is Linux LP64");
@@ -41,6 +46,15 @@ static bool capture(enum lie_qual_layer0_role role,const float *base,size_t stri
      * scratch/stream loan for explicit retirement,never a success/free claim. */
     bool drained=lie_qual_layer0_wrap_retire(sink);
     if(copied||!drained) {sink->failed=true;return false;}
+#ifdef LIE_QUAL_HC_PRECISION
+    if(role==LIE_QUAL_L0_LOW&&!lie_qual_hcp_verify(precision,sink->scratch,count)) {
+        sink->failed=true;return false;
+    }
+    if(role==LIE_QUAL_L0_NORM&&precision&&
+       !lie_qual_hcp_normalized(precision,base+2047*stride,stream)) {
+        sink->failed=true;return false;
+    }
+#endif
     return lie_qual_layer0_add(sink,role,sink->scratch,count,source);
 }
 
@@ -96,3 +110,24 @@ bool __wrap_lie_hip_qwen_hc_mix_parallel(const lie_qwen_hmp_binding *b,void *que
     bool ok=__real_lie_hip_qwen_hc_mix_parallel(b,queue);
     return ok && (!(b&&b->rows==2048)||capture(LIE_QUAL_L0_MIX,b->span[LIE_QWEN_HMP_MIX].data,2560,queue,9));
 }
+#ifdef LIE_QUAL_HC_PRECISION
+extern bool __real_lie_hip_qwen_unquantized_f16(const void *,const void *,float *,size_t,size_t,size_t,void *);
+bool __wrap_lie_hip_qwen_unquantized_f16(const void *w,const void *x,float *y,size_t n,size_t m,size_t k,void *s){
+    bool ok=__real_lie_hip_qwen_unquantized_f16(w,x,y,n,m,k,s);
+    return ok&&lie_qual_hcp_matrix(precision,w,x,y,n,m,k,s,30);
+}
+extern bool __real_lie_hip_qwen_hc_down_bk256_f16(const void *,const void *,float *,size_t,size_t,size_t,void *);
+bool __wrap_lie_hip_qwen_hc_down_bk256_f16(const void *w,const void *x,float *y,size_t n,size_t m,size_t k,void *s){
+    bool ok=__real_lie_hip_qwen_hc_down_bk256_f16(w,x,y,n,m,k,s);
+    return ok&&lie_qual_hcp_matrix(precision,w,x,y,n,m,k,s,31);
+}
+extern lie_status __real_lie_matrix_runtime_execute(lie_matrix_runtime *,const lie_matrix_plan *,const void *,const void *,float *,lie_error *);
+lie_status __wrap_lie_matrix_runtime_execute(lie_matrix_runtime *r,const lie_matrix_plan *plan,
+    const void *w,const void *x,float *y,lie_error *e){
+    lie_status rc=__real_lie_matrix_runtime_execute(r,plan,w,x,y,e);
+    if(!rc&&precision&&plan&&plan->storage==1&&plan->m==320&&plan->n==2048&&plan->k==10240&&
+       !lie_qual_hcp_matrix(precision,w,x,y,plan->n,plan->m,plan->k,precision->stream,32))
+        rc=LIE_BACKEND_FAILED;
+    return rc;
+}
+#endif

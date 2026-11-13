@@ -37,8 +37,13 @@ The [first-HC operand comparison](docs/development/validation/mini-layer0-operan
 localizes the first measured difference further: embedding and grouped
 normalization match bit for bit,while the following activated low-rank endpoint
 differs0.281495%in relativeL2. Both final vectors remain unchanged by observation.
-The next accuracy check must separate HC-down matrix/input precision from
-scale/SiLU;this is not yet a proven quality cause or numerical correction.
+[Fixed-operand GPU controls](docs/development/validation/mini-hc-precision-r1027-r1029-2026-11-13.json)
+now put native HC-down within0.001501%relative L2 of explicit F32 with the same
+rounded input after activation. Exact F32 input does not remove the larger
+reference discrepancy. Native SiLU replay and final logits are bit invariant;
+no production numerical change or quality fix is justified by this comparison.
+The reference raw result/compute precision and original live-generation-state
+gaps remain open. All diagnostic scopes are retired.
 
 **Historical investigation checkpoints follow.** Their admission/pending states
 describe the dated checkpoint, not a currently running suite.

@@ -12,6 +12,10 @@
 #include "layer0_trace.h"
 #include <json-c/json.h>
 static lie_qual_layer0_trace *layer0_trace;
+#ifdef LIE_QUAL_HC_PRECISION
+#include "hc_precision_probe.h"
+static lie_qual_hcp *hc_precision;
+#endif
 #if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
 #error "Use one independently qualified diagnostic observation per client"
 #endif
@@ -97,6 +101,12 @@ static bool layer0_write(void *data,enum lie_qual_layer0_role role,const float *
     struct layer0_output *out=data;const char *name=lie_qual_layer0_filename(role);
     return name && blob(out->dir,name,values,count*sizeof(float),out->inventory);
 }
+#ifdef LIE_QUAL_HC_PRECISION
+static bool precision_write(void *data,enum lie_qual_hcp_row role,const float *values,size_t count){
+    struct layer0_output *out=data;const char *name=lie_qual_hcp_filename(role);
+    return name&&blob(out->dir,name,values,count*sizeof(float),out->inventory);
+}
+#endif
 #endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
 struct activation_output { int dir; json_object *inventory; };
@@ -352,8 +362,15 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
         if(layer0_trace&&!layer0_trace->sealed&&at==chunk) {
             if(chunk!=2048||!lie_qual_layer0_begin(layer0_trace))return false;
             lie_qual_layer0_wrap_bind(layer0_trace);
+#ifdef LIE_QUAL_HC_PRECISION
+            lie_qual_hcp_bind(hc_precision);
+#endif
             bool good=!interrupted&&lie_sequence_prefill(sequence,prompt,at,error)==LIE_OK;
             lie_qual_layer0_wrap_bind(NULL);
+#ifdef LIE_QUAL_HC_PRECISION
+            lie_qual_hcp_bind(NULL);
+            if(!lie_qual_hcp_retire(hc_precision))return false;
+#endif
             if(!lie_qual_layer0_wrap_retire(layer0_trace)||!good||
                 !lie_qual_layer0_finish(layer0_trace))return false;
             continue;
@@ -475,6 +492,12 @@ int main(int argc, char **argv) {
 #ifdef LIE_QUAL_LAYER0_TRACE
     lie_qual_layer0_trace layer0_sink={0};
     struct layer0_output layer0_output={dir,inventory};
+#ifdef LIE_QUAL_HC_PRECISION
+    lie_qual_hcp precision_sink={0};
+    bool precision_retired=false;
+    if(!lie_qual_hcp_init(&precision_sink,precision_write,&layer0_output))goto done;
+    hc_precision=&precision_sink;
+#endif
     if(chunk!=2048||prompt_count<2048||
         !lie_qual_layer0_init(&layer0_sink,layer0_write,&layer0_output))goto done;
     layer0_trace=&layer0_sink;
@@ -656,6 +679,21 @@ int main(int argc, char **argv) {
     }
     ok=completed==ARMS&&repeat_equal;
 done:
+#ifdef LIE_QUAL_HC_PRECISION
+    hc_precision=NULL;lie_qual_hcp_bind(NULL);
+    precision_retired=lie_qual_hcp_retire(&precision_sink);
+    if(!precision_retired)ok=false;
+    json_object *precision_report=json_object_new_object();
+    boolean(precision_report,"fixture",precision_sink.fixture);
+    boolean(precision_report,"negative_control",precision_sink.negative);
+    boolean(precision_report,"complete",precision_sink.complete);
+    boolean(precision_report,"native_activation_bits_equal",precision_sink.verified);
+    boolean(precision_report,"retired",precision_retired);
+    boolean(precision_report,"failed",precision_sink.failed);
+    number(precision_report,"source",precision_sink.source);
+    json_object_object_add(report,"hc_precision",precision_report);
+    if(precision_sink.failed||!precision_sink.complete||!precision_sink.verified)ok=false;
+#endif
 #ifdef LIE_QUAL_LAYER0_TRACE
     layer0_trace=NULL;lie_qual_layer0_wrap_bind(NULL);
     if(!lie_qual_layer0_wrap_retire(&layer0_sink))ok=false;
@@ -678,9 +716,17 @@ done:
     boolean(trace,"complete",trace_sink.sealed&&!trace_sink.failed&&trace_sink.rows==96);
     json_object_object_add(report,"activation_trace",trace);
 #endif
+#ifdef LIE_QUAL_HC_PRECISION
+    /* A failed drain retains the live stream and every borrower until process
+     * retirement. Never destroy the model beneath unresolved diagnostic work. */
+    if(precision_retired) {
+#endif
     if(sequence && lie_sequence_close(&sequence,&error)!=LIE_OK) ok=false;
     lie_state_destroy(&state);
     if(model && lie_model_close(&model,&error)!=LIE_OK) ok=false;
+#ifdef LIE_QUAL_HC_PRECISION
+    }
+#endif
 #ifdef LIE_QUAL_LAYER0_TRACE
     json_object *layer0=json_object_new_object(),*sources=json_object_new_array();
     number(layer0,"rows",layer0_sink.rows);number(layer0,"physical_position",2047);
