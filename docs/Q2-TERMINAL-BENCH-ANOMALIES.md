@@ -11,6 +11,19 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R994 completes Cython: original PASS/reward1/no exception in1:28:07.122, with
+39673reasoning tokens/88calls. All88physical/native boundaries match, including
+158commands/two completion markers and15original rejections (two INVALID_JSON,
+ten NO_JSON_OBJECT, three EMPTY_FINAL). The three quoted-token suffixes and three
+reasoning-only STOPs remain; the earlier partial hashes match the completed
+trace. The identical three-turn roundtrip is empty parser recovery, with no tool
+calls; the unchanged projection finds no nonempty command/feedback three-cycle
+at periods1..32. The fifteen completed cases have419checked turns/33rejections,
+14PASS/oneFAIL/no exceptions. The original extract-elf task is active; four tasks,
+full collection and independent numerical comparison remain pending. Original
+runtime, suite and qualified handoffs are unchanged; no issue closes on PASS.
+[Completed original task, exact boundary and limits](development/validation/mini-cython-completed-boundary-r994-2026-11-13.json).
+
 R993's later Cython snapshot has77recorded turns/14original rejections:
 two INVALID_JSON, nine NO_JSON_OBJECT and three EMPTY_FINAL. The identical
 three-turn native roundtrip is empty parser recovery with no tool calls, not
@@ -444,13 +457,13 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R959 has14completed tasks,13PASS/oneFAIL. R992 observes an8138-token repeated suffix in the active Cython task: it is a default DRY breaker, left unpenalized by both original and C17 algorithms in the recorded-history/scalar-logit check. Actual logits/state and the generation cause remain open. | Finish original-suite reconciliation and the prepared independent-prefix numerical comparison. Investigate the measured policy coverage limit separately; no policy promotion or quality fix from a scalar control. |
-| TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data. R941's63measured verifications all accept; its warmup contains seven partial rejections, without an independent post-warmup state oracle. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
+| TB-A01 | R959 has15completed tasks,14PASS/oneFAIL. Completed Cython retains three quoted-token suffixes of8138/1678/2296copies of one default DRY breaker. Original and C17 algorithms agree in the recorded-history/scalar-logit check. Actual logits/state and the selection cause remain open. | Finish original-suite reconciliation and the prepared independent-prefix numerical comparison. Investigate the measured policy coverage limit separately; no policy promotion or quality fix from a scalar control. |
+| TB-A02 | The first15completed R959 tasks retain12empty finals, including three reasoning-only STOPs in the Cython PASS. Exact physical/native boundaries match; generation causes and independent complete MTP state remain unqualified. Saved GDN partial restores pass only their local synthetic scope. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R990's current original Git task passes with 13 expected-owner/owner-writable HEAD samples; this is not a causal historical repair. R945 first task fails an actual filter-bypass assertion. R959 mailman reward0 follows verifier bootstrap failure, without artifact assertions being evaluated. | Complete original-task reconciliation and retain the measured limits of passive ownership evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap. R985 joins the same package/dependency error to earlier native agent feedback; the pinned test runner could not be invoked. | Establish the clean-baseline/package-mutation origin where evidence permits and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | R970/R976/R982/R984/R989/R990 reconcile all 331 physical/native turns in the first 14 completed R959 tasks, preserving 18 original rejections. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
+| TB-A07 | R970/R976/R982/R984/R989/R990/R994 reconcile all419physical/native turns in the first15completed R959 tasks, preserving33original rejections. R963's separate original Gufo output reference remains34/34equal Harbor dataclasses with32explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
 | TB-A08 | R991 recovers three historical nonempty command/feedback cycle cases, including mailman's period 22. Current14/331turns have no cycles of at least three repetitions with periods1..32; one nonconsecutive pypi pair remains distinct from a cycle. Old thinking-on repetitions are empty parser-rejected replies without commands. | Apply the same projection to the remaining original traces; exact bounded action checks do not exclude semantic loops or establish productive retries. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
@@ -695,6 +708,10 @@ priorities, not confirmed product-defect severities.
   R993 subsequently joins three such rejected responses:8138/1678/2296copies
   of the same exempt token. This is repeated exposure of the policy limitation,
   not a different DRY algorithm or an executed repair.
+  R994's completed Cython PASS preserves all three runs and independently
+  reconstructs all88physical/native boundaries, with39673reasoning tokens and
+  15original rejections. The partial source hashes match the completed trace;
+  the PASS does not repair the repetition or establish a numerical cause.
   **Next:** complete the fresh native-RoPE R959 original19-task quality/repetition
   reconciliation, keeping every other control unchanged. Preserve any new exact
   failing history; the configuration discrepancy is not itself a quality fix.
@@ -709,6 +726,10 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  R994 now completes the Cython boundary replay: all88physical/native turns,
+  including the three reasoning-only empty STOPs below, match the unchanged
+  original parser/agent. Original taskPASS does not close the generation issue.
+  The first15completed tasks retain12empty finals in total.
   R993's partial Cython observation adds three consecutive empty native replies
   with141/235/98reasoning tokens. Each retired witness reports coreSTOP before
   the output limit and zero forced thinking. The three native empty/error
@@ -921,6 +942,9 @@ priorities, not confirmed product-defect severities.
   R990 adds all 18 original Git-task turns and one EMPTY_FINAL, reaching 331
   checked turns/18 rejections across fourteen completed tasks. No new boundary
   mismatch is observed; the original task PASS does not close generation issues.
+  R994 adds all88completed Cython turns/15rejections, bringing the total to
+  419checked turns/33rejections across15completed tasks. All physical/native
+  boundaries match; the three empty STOPs and long token repetitions remain.
   **Next:** apply that same source/decoder/join-bound reconciliation to the
   remaining original R959 tasks and final inventory. R945 is retired and its
   preserved partial results are not an unfinished active suite. Refuse an unverified
@@ -968,6 +992,10 @@ priorities, not confirmed product-defect severities.
   The separate three within-response token repetitions remain real observations
   under TB-A01, not evidence of executed-command cycles. Partial snapshots do not
   close this item. [Current partial classification](development/validation/mini-active-cython-recovery-r993-2026-11-13.json).
+  R994 now confirms those same classifications on all88completed Cython turns.
+  The partial hashes match; no nonempty command/feedback three-cycle is added,
+  and the three literal within-response repetitions remain separate findings.
+  [Completed classification](development/validation/mini-cython-completed-boundary-r994-2026-11-13.json).
   **Next:** reconcile the remaining original R959 native action/feedback
   fingerprints, command failures and context-recovery behavior; distinguish useful
   retries from invariant repeated actions. **Close when:** any identified

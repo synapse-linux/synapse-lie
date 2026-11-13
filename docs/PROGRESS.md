@@ -1,3 +1,26 @@
+## 2026-11-13 — Cython passes while all observed generation defects remain
+
+R994 completes the original Cython reconciliation: PASS/reward1/no exception in
+5287.122362s (1:28:07.122), with39673reasoning tokens across88model calls. Every
+physical/native turn matches the unchanged parser/agent, including158commands,
+two completion markers and15original rejections: two INVALID_JSON, ten
+NO_JSON_OBJECT and three EMPTY_FINAL. The first15completed cases now have
+419checked turns/33original rejections,14PASS/oneFAIL/no exceptions.
+
+All three quoted-token suffixes (8138/1678/2296copies) and three reasoning-only
+STOPs remain in this successful original trace. The R993 partial message and
+selected output hashes match the final data. Its three identical native
+roundtrips are empty parser recovery without tool calls; the unchanged R991
+projection finds no nonempty command/feedback three-cycle at periods1..32 across
+all88turns. Neither a final PASS nor exact transport agreement proves a
+generation, semantic-loop or numerical fix.
+
+Boundary replay exits0 in6.639s, peak91C<98C; retired physical decoding and final
+reconciliation also exit0. The original suite now runs extract-elf. Runtime,
+native task results and qualified post-suite state/sampling handoffs are
+unchanged; four task receipts and the full collection remain pending. Seven issue
+IDs stay open. [Completed Cython outcome, times and full boundary evidence](development/validation/mini-cython-completed-boundary-r994-2026-11-13.json).
+
 ## 2026-11-13 — active Cython repetition and parser recoveries are separate
 
 R993 reuses the unchanged qualified parser/cycle projections on 77 recorded
