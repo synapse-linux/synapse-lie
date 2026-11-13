@@ -1,3 +1,30 @@
+## 2026-11-13 — complete accepted-prefix support observed; generation cause remains open
+
+One original short case retains all4633prompt tokens and963accepted tokens,
+context262144/chunk2048/native RoPE/F16 KV. The opt-in C17 diagnostic evaluates
+the original dense target law before every forced token,without an RNG draw or
+CPU neural forward. All963have positive support;none is excluded.301supports
+are singletons,715accepted choices rank first;DRY modifies79rows. The declared
+EOS has zero support throughout those preceding transitions and appears at the
+final frontier. Final logits match the unobserved baseline bit for bit.
+This narrows the impossible-acceptance hypothesis on this reconstruction;it
+does not prove the original HTTP/cache/MTP/entropy state or exclude selection bias.
+
+R1023's failed single-stop assumption is preserved before forward. Original
+metadata binds the im_end marker to declared EOS;endoftext is an additional
+recognized stop. Four focused normal/ASan/UBSan/default-LSan CTests cover history,
+probabilities,metadata callbacks and refusals.74saved target distributions,
+including15DRY-adjusted rows,match the original full FP64 law. All135retained
+link inputs verify;no numerical GPU archive or production server is changed.
+R1024 workload/review/runner0,77hashes/external0,CPUpeak76.25C;two owned process/
+group scans and KFD are empty,model/boot/registry match. Owner-waived leases=[]/
+ports=[]remain. No original task retry,reservation or future grant.
+
+Original Mini stays17PASS/twoFAIL;three checklist IDs closed/five open.
+Next investigate matched layer0 embedding/HC/GDN operands and the live trajectory
+gap within the same TB-A01/A02 items. No quality fix or throughput claim.
+[Source bindings,executed attempts and limitations](development/validation/mini-prefix-support-r1022-r1024-2026-11-13.json).
+
 ## 2026-11-13 — paired GPU activation capture qualified without changing numerical kernels
 
 The opt-in C17 diagnostic uses LIE's existing activation observer and a pinned

@@ -190,3 +190,59 @@ ASan/UBSan run, retaining default LeakSanitizer. Both focused CTests pass; the
 third-party GGML library itself is not sanitizer-instrumented. The positive
 device read is qualified separately by the actual GPU capture and its final
 logit-invariance checks, rather than inferred from these synthetic tests.
+
+## Accepted-prefix target support
+
+`LIE_QUAL_PREFIX_SUPPORT=1` is an independent compile-time diagnostic opt-in for
+`mtp-frontier-capture.c`. Before each teacher-forced accepted token, it reads the
+existing target logits and evaluates the **dense full-vocabulary** sampling law:
+T1/top-k20/top-p.95, neutral repeat/frequency/presence penalties, and
+DRY1/base1.75/allowed2/window64 with the original default sequence breakers.
+`prefix_support_trace.c` owns only CPU sampling/history bookkeeping. It never
+runs a CPU neural graph, draws RNG, changes logits, masks EOS or selects a new
+answer. The supplied token updates its private DRY history after evaluation.
+
+Each private record contains the raw row SHA256, raw/DRY-adjusted rank, support
+size, accepted-token probability and the declared EOS probability. It omits
+physical token IDs and full per-transition vocabulary rows. The existing final
+logits and post-frontier MTP diagnostic artifacts remain retained separately;
+they are not removed by this trace. Support membership is necessary for a draw
+from that reconstructed target distribution, but does not reproduce the original
+HTTP/cache/MTP/entropy state or prove a quality repair.
+
+The original Qwen tokenizer recognizes both the declared `im_end` EOS and
+`endoftext` as stops. The diagnostic must not infer the declared EOS from the
+number or ordering of stop tokens. A source-bound metadata check establishes
+that the original GGUF's declared EOS encodes `im_end`; the client checks that
+encoding and stop classification through the model API. Reported EOS mass is
+for that declared EOS, not the sum of all stop-token probabilities. The initial
+single-stop assumption is retained as a failed diagnostic, not a model failure.
+
+The synthetic support test covers causal DRY updates, excluded tokens, EOS mass,
+ties, breaker exemptions, incomplete/duplicate transitions, nonfinite rows and
+sticky refusal with unchanged output. The separate client fixture invokes the
+actual initialization code with synthetic metadata callbacks, including two
+stop tokens, invalid encodings, callback failure and unsupported controls. No
+model file or GPU is opened. Compile each normally and with ASan/UBSan, retaining
+default LeakSanitizer:
+
+```sh
+out=evidence/prefix-support-recheck
+mkdir -m 700 "$out"
+cc -std=c17 -O2 -Wall -Wextra -Werror -I include -I tools/qualification \
+  tools/qualification/prefix_support_trace.c \
+  tools/qualification/test-prefix-support-trace.c \
+  src/dry.c src/sampling.c src/sampling_distribution.c -lm -o "$out/test"
+cc -std=c17 -O2 -Wall -Wextra -Werror -ffunction-sections -fdata-sections \
+  -I include -I tools/qualification \
+  tools/qualification/prefix_support_trace.c \
+  tools/qualification/test-prefix-support-client.c \
+  src/dry.c src/sampling.c src/sampling_distribution.c src/penalties.c \
+  -Wl,--gc-sections -ljson-c -lcrypto -lm -o "$out/test-client"
+```
+
+Run under the thermal wrapper documented above. The client fixture discards the
+unused diagnostic CLI sections; its only model API definitions are synthetic
+metadata callbacks. These tests qualify that boundary and probability/history
+handling, not original-weight inference or throughput. Actual GPU capture and
+unchanged-final-logit checks require their separate frozen scope.

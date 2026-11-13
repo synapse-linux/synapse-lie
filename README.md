@@ -25,6 +25,14 @@ final logits bit for bit. The first captured attention output already differs
 before the first expert block. The producing operation and quality impact remain
 unproven. All diagnostic scopes are retired; no test or device window is reserved.
 
+The [complete short accepted-prefix check](docs/development/validation/mini-prefix-support-r1022-r1024-2026-11-13.json)
+now finds positive reconstructed target-law support for all963original accepted
+tokens,with zero exclusions. EOS is absent from their preceding supports and
+appears only at the final frontier;final logits are unchanged. This does not
+replay the original HTTP/cache/MTP/entropy state or establish a quality fix.
+R1024 is externally retired,with77verified hashes;the stable checklist and
+original17/19result remain unchanged.
+
 **Historical investigation checkpoints follow.** Their admission/pending states
 describe the dated checkpoint, not a currently running suite.
 [Native RoPE qualification R959 was admitted](docs/development/validation/mini-native-rope-r958-r959-2026-11-12.json).

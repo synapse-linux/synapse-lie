@@ -11,6 +11,26 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1024 observes all963accepted-token transitions in the complete original short
+case. Every accepted token has positive reconstructed dense target-law support:
+zero exclusions,301singleton supports,715rank-one choices,maximum rank12.
+DRY changes79rows. The declared EOS is absent from every preceding support and
+enters at the already verified final frontier. The final logits remain bit
+identical to the unobserved baseline. This finds no impossible acceptance in
+that reconstruction; it does not reproduce original HTTP/cache/entropy/MTP
+selection or rule out selection bias. Matched layer0 operands and those live
+trajectory gaps remain open under TB-A01/A02.
+
+The initial diagnostic failed before forward because it assumed one stop token.
+The tokenizer recognizes endoftext as well as the GGUF-declared im_end EOS;
+source-bound metadata and synthetic callbacks now select that declared EOS
+explicitly. R1023 stays failed/externally retired; R1024 workload/review0,
+77hashes/external0,CPUpeak76.25C. Four focused normal/ASan/UBSan/default-LSan
+CTests pass and74saved dense target distributions,including15DRY-adjusted rows,
+match the original FP64 law. Original Mini stays17PASS/twoFAIL;three stable IDs
+closed/five open. No production change,task retry or quality/performance claim.
+[Executed prefix support and retained limits](development/validation/mini-prefix-support-r1022-r1024-2026-11-13.json).
+
 R1021 qualifies a paired activation observation at the first batch's last token
 of the same complete original short case. All96matched attention/HC-FFN rows are
 finite; both complete-case final logits stay bit identical to their unobserved
@@ -663,7 +683,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; R1017 independently agrees on the leading candidate before one repetition, without reproducing the complete suffix or proving a repair. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
-| TB-A02 | All19R959tasks retain15empty finals. Three independent target frontiers corroborate conditional EOS behavior. R1021 adds96matched internal rows, with final-logit observation invariance in both engines. The first captured attention output already differs before the first expert block (RMS0.001075727). | Isolate matched embedding/HC/GDN operands and original accepted-token support. Retain live HTTP/cache/entropy and trajectory-cause gaps. No EOS mask, answer repair, CPU fallback or harness edit; no universal arithmetic/quality claim. |
+| TB-A02 | All19R959tasks retain15empty finals. Three independent target frontiers corroborate conditional EOS behavior. R1021 adds96matched internal rows, with final-logit observation invariance in both engines. The first captured attention output already differs before the first expert block (RMS0.001075727). | Isolate matched embedding/HC/GDN operands. R1024 completes the short963-token reconstructed support check with zero exclusions; original live HTTP/cache/MTP/entropy and long-case trajectory gaps remain. No EOS mask, answer repair, CPU fallback or harness edit; no universal arithmetic/quality claim. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |

@@ -1,3 +1,68 @@
+## 2026-11-13 — R1023/R1024 externally retired; no active device window
+
+R1023 plan00f563f2 fails before forward on its diagnostic single-stop assumption:
+zero support rows/arms,24hashes/external0,strongffe290d2cd51291a5cd2eaeee5e3ba54429ead3edb4f752c10f842aad9f2dda9 /
+releasec10427391dbaaaf860b786447c44111da93986832bc868e4436929884eac9b39.
+Failure remains failure;the retained local launcher/preflight failures caused
+no GPU/model stage. R1024 planc1da9f3cfb0a07f013bda8c58d685564f9db6bf82ff73814d91e5f039c6b5e44
+corrects only the EOS metadata binding in the C17 observer. Same complete input,
+qualified numerical archives and original11post-frontier diagnostic arms.
+
+R1024 workload/review/runner0,77hashes/external0,strongab76fb83830e1ba18ac39115749f87cd51ab5008fc45eca23f219bdf4a80809d /
+releasecbc8aa256f3c756e6534bbd2690594264cf113f27b6933c352902b6bae057928.
+All963accepted-token transitions have positive reconstructed target support;
+final logits remain bit invariant. Two owned identity/group scans and KFD are
+empty;boot/model metadata/registry match;CPUpeak76.25C. Owner-waived leases=[]/
+ports=[]remain;no acquired/reacquired lock or peer-ACK claim. No original Mini
+retry,production change,quality/performance promotion,reservation or future
+grant. Later work requires fresh scope/admission;frozen sections below are
+historical checkpoints,not current ownership.
+
+## 2026-11-13 — accepted-prefix EOS binding R1024 frozen
+
+Plan `c1da9f3cfb0a07f013bda8c58d685564f9db6bf82ff73814d91e5f039c6b5e44` uses the unchanged full4633+963case and numerical archives.
+R1023 failed before forward because its diagnostic assumed a single stop token;
+zero support rows/arms,24hashes/external0,strongffe290d2/releasec1042739. The
+source-matched tokenizer recognizes endoftext as well as the declared EOS.
+The original metadata independently binds im_end to the declared EOS;no IDs are
+exported. The client observes that declared EOS,without inferring it from stop
+cardinality. Four focused normal/sanitized/default-LSan CTests cover support law,
+causal history,metadata callbacks,two stop tokens and refusals.74saved dense target
+distributions (15DRY-adjusted)match the original full FP64 law.
+
+Fresh327runtime pins/release/boot/KFD/model/resources pass;20scope refusals and
+unchanged18owned-lifecycle helpers pass. Owner-waived leases=[]/ports=[]remain.
+CPU100C/model600s/workload750s/review300s/whole1200s;automatic strong owned closure,
+release/external check. No original task retry,production or numerical change,
+quality/performance claim,remote build/install,tuning or future grant. Frozen
+is not admitted.
+
+## 2026-11-13 — whole accepted-prefix support diagnostic R1023 frozen
+
+Plan `00f563f24515032512050fbbbb85149a70f40103390057e26613094c5d09abdc`
+uses the same complete4633+963private case,context262144/chunk2048/native RoPE/
+F16 KV. One host-linked C17 client retains all135qualified numerical link inputs
+and the existing11post-frontier diagnostic arms. Before each of963singleton
+accepted-token forwards it records dense target-law support,rank/probability
+and row SHA256,without retaining full logits or exporting interaction IDs.
+Default unobserved preprocessing tokens are unchanged; final logits must equal
+the prior unobserved baseline before interpretation. No RNG/live HTTP/cache
+replay or quality/performance claim.
+
+Two normal/sanitized/default-LSan CTests and74saved target distributions
+(including15DRY-adjusted rows)match the original complete FP64 law. The initial
+ranked-proposal observation mismatch,host include-path/preprocessing failures
+and sandbox LSan refusal are retained; all were corrected before GPU admission.
+A local launch first refused missing qualification-summary fields before SSH;
+its plan is retained and the metadata corrected before admission. A subsequent
+local argv-size refusal also occurred before SSH; large pin maps now use their
+canonical SHA256 in the controller,while the full maps remain frozen in plan. Fresh327runtime/dependency pins,release/boot/KFD/model/resources pass after a
+retained initial SSH timeout.20scope refusals pass;18lifecycle helper functions
+are unchanged. Owner-waived leases=[]/ports=[]remain. CPU100C/model600s/
+workload750s/review300s/whole1200s;automatic owned closure/release/external check.
+No original Mini retry,production change,remote build/install,tuning,model hash/
+conversion,promotion,reservation or future grant. Frozen is not admitted.
+
 ## 2026-11-13 — activation scopes retired; no active model or device window
 
 R1019 plan6a803283: LIE completes its original diagnostic arms and96activation

@@ -9,6 +9,13 @@ finals. Final inventory:2889hashes verified, owned closure/release and external
 verification passed. A task PASS does not close generation anomalies.
 [Full reconciliation](development/validation/mini-full-suite-r1002-2026-11-13.json).
 
+The [R1024 complete short-prefix diagnostic](development/validation/mini-prefix-support-r1022-r1024-2026-11-13.json)
+checks all963accepted-token transitions of one original case. All have positive
+reconstructed target-law support;EOS enters only at the final frontier,and
+final logits are bit invariant to observation. This is a numerical/sampling
+diagnostic,not a task retry or proof of the original HTTP/cache/MTP/entropy
+trajectory. The score and five open anomaly IDs are unchanged.
+
 Task wall times below include environment, agent and verifier work. Gufo's
 [published results](https://kyuz0.github.io/terminal-bench-mini/) use Q4, MTP7 and
 context133760; its sampling/thinking controls are not recorded in the public

@@ -13,6 +13,15 @@
 #include "activation_frontier_trace.h"
 static lie_qual_activation_trace *activation_trace;
 #endif
+#ifdef LIE_QUAL_PREFIX_SUPPORT
+#include "prefix_support_trace.h"
+#include <json-c/json.h>
+static lie_qual_prefix_support *prefix_support;
+static json_object *prefix_support_rows;
+static float *prefix_support_logits;
+static size_t prefix_support_breaker_count;
+static size_t prefix_support_stop_count;
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <json-c/json.h>
@@ -240,6 +249,79 @@ static bool frontier(lie_sequence *seq, float *row, size_t vocab, lie_error *err
     size_t needed = 0;
     return lie_sequence_logits(seq, row, vocab, &needed, error) == LIE_OK && needed == vocab && finite_row(row, vocab);
 }
+#ifdef LIE_QUAL_PREFIX_SUPPORT
+struct support_tokenizer { lie_model *model; char *text; size_t capacity; };
+static int support_piece(void *data, uint32_t token, const char **text_out, size_t *bytes) {
+    struct support_tokenizer *t=data; lie_error error={0};
+    lie_status rc=lie_model_token_text(t->model,(int32_t)token,t->text,t->capacity,bytes,&error);
+    if(rc!=LIE_OK)return -1;
+    *text_out=t->text;return 0;
+}
+static int support_tail(void *data,const char *text_in,size_t bytes,uint32_t *out,
+    size_t capacity,size_t *count) {
+    struct support_tokenizer *t=data; lie_error error={0};
+    int32_t tokens_out[LIE_DRY_BREAKER_BYTES*4u];size_t needed=0;
+    if(lie_model_tokenize_literal(t->model,text_in,bytes,tokens_out,
+        sizeof(tokens_out)/sizeof(tokens_out[0]),&needed,&error)!=LIE_OK)return -1;
+    *count=needed<capacity?needed:capacity;
+    for(size_t i=0;i<*count;++i) {
+        if(tokens_out[i]<0)return -1;
+        out[i]=(uint32_t)tokens_out[i];
+    }
+    return 0;
+}
+static bool support_init(lie_qual_prefix_support *s,lie_model *model,size_t vocab,
+    const lie_generation_options *generation,const int32_t *prompt,size_t prompt_count,
+    size_t prefix_count) {
+    lie_penalty_options p;lie_error error={0};size_t stops=0;
+    if(!lie_penalty_options_resolve(NULL,&generation->penalties,&p) ||
+        generation->temperature!=1 || generation->top_k!=20 || (float)generation->top_p!=.95f ||
+        generation->frequency_penalty!=0 || generation->presence_penalty!=0 ||
+        p.repeat_penalty!=1 || p.repeat_last_n!=64 || p.dry.multiplier!=1 ||
+        p.dry.base!=1.75f || p.dry.allowed_length!=2 || p.dry.penalty_last_n!=64 ||
+        p.breaker_count!=4 || strcmp(p.breakers[0],"\n") || strcmp(p.breakers[1],":") ||
+        strcmp(p.breakers[2],"\"") || strcmp(p.breakers[3],"*"))return false;
+    for(size_t i=0;i<vocab;++i) {
+        uint32_t yes=0;
+        if(lie_model_token_is_stop(model,(int32_t)i,&yes,&error)!=LIE_OK || yes>1)return false;
+        if(yes)++stops;
+    }
+    /* This qualified Qwen GGUF declares im_end as EOS; its tokenizer also
+     * recognizes endoftext. Do not infer the declared EOS from cardinality.
+     * The source-matched metadata test binds this marker to the original EOS.
+     * The trace reports that EOS's mass, not the sum of all stop-token mass. */
+    const char marker[]="<|im_end|>";int32_t stop_token=-1;size_t needed=0;uint32_t yes=0;
+    if(stops<1 || stops>2 || lie_model_tokenize(model,marker,sizeof(marker)-1,
+        &stop_token,1,&needed,&error)!=LIE_OK || needed!=1 || stop_token<0 ||
+        lie_model_token_is_stop(model,stop_token,&yes,&error)!=LIE_OK || yes!=1)return false;
+    prefix_support_stop_count=stops;
+    struct support_tokenizer tokenizer={model,NULL,1024u*1024u};
+    tokenizer.text=malloc(tokenizer.capacity);
+    if(!tokenizer.text)return false;
+    const char *strings[4]={p.breakers[0],p.breakers[1],p.breakers[2],p.breakers[3]};
+    lie_dry_breaker *breakers=NULL;size_t count=0;
+    bool good=lie_dry_compile_breakers((uint32_t)vocab,strings,4,support_piece,support_tail,
+        &tokenizer,32u*1024u*1024u,&breakers,&count)==LIE_DRY_OK && count &&
+        lie_qual_prefix_support_init(s,vocab,(uint32_t)stop_token,breakers,count,(const uint32_t *)prompt,
+                                    prompt_count,prefix_count);
+    if(good)prefix_support_breaker_count=count;
+    lie_dry_breakers_free(breakers);free(tokenizer.text);return good;
+}
+static bool support_record(lie_sequence *sequence,size_t ordinal,uint32_t accepted,lie_error *error) {
+    lie_qual_prefix_support_row row;char hash[65];
+    if(!frontier(sequence,prefix_support_logits,prefix_support->vocabulary,error) ||
+        !digest(prefix_support_logits,prefix_support->vocabulary*sizeof(float),hash) ||
+        !lie_qual_prefix_support_add(prefix_support,ordinal,prefix_support_logits,
+            prefix_support->vocabulary,accepted,&row))return false;
+    json_object *entry=json_object_new_object();number(entry,"ordinal",ordinal);
+    number(entry,"support_count",row.support_count);number(entry,"raw_rank",row.raw_rank);
+    number(entry,"adjusted_rank",row.adjusted_rank);text(entry,"logits_sha256",hash);
+    json_object_object_add(entry,"accepted_probability",json_object_new_double(row.accepted_probability));
+    json_object_object_add(entry,"stop_probability",json_object_new_double(row.stop_probability));
+    boolean(entry,"accepted_is_stop",row.accepted_is_stop);boolean(entry,"DRY_changed",row.dry_changed);
+    json_object_array_add(prefix_support_rows,entry);return true;
+}
+#endif
 static bool force_token(lie_sequence *sequence, int32_t token, size_t position,
                         lie_error *error) {
     lie_decode_result out={0};
@@ -264,8 +346,18 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
 #endif
         if(interrupted || lie_sequence_prefill(sequence,prompt,at,error)!=LIE_OK) return false;
     }
+#ifdef LIE_QUAL_PREFIX_SUPPORT
+    for(size_t i=0;i<prefix_count;++i) {
+        if(prefix_support && !prefix_support->sealed &&
+            !support_record(sequence,i,(uint32_t)prefix[i],error))return false;
+        if(!force_token(sequence,prefix[i],prompt_count+i+1,error)) return false;
+    }
+    if(prefix_support && !prefix_support->sealed &&
+        !lie_qual_prefix_support_finish(prefix_support))return false;
+#else
     for(size_t i=0;i<prefix_count;++i)
         if(!force_token(sequence,prefix[i],prompt_count+i+1,error)) return false;
+#endif
     return true;
 }
 static json_object *row_difference(const float *a, const float *b, size_t count) {
@@ -354,6 +446,11 @@ int main(int argc, char **argv) {
     json_object *repeat_events[3]={0};
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
     bool ok=false, repeat_equal=true; unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
+#ifdef LIE_QUAL_PREFIX_SUPPORT
+    lie_qual_prefix_support support_sink={0};
+    prefix_support_rows=json_object_new_array();
+    json_object_object_add(report,"prefix_support_rows",prefix_support_rows);
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     lie_qual_activation_trace trace_sink={0};
     struct activation_output trace_output={.dir=dir,.inventory=inventory};
@@ -364,6 +461,12 @@ int main(int argc, char **argv) {
     lie_model_info info={0};
     if (lie_model_get_info(model,&info,&error)!=LIE_OK || info.vocab_tokens<2 || info.vocab_tokens>1048576) goto done;
     vocab=info.vocab_tokens; number(report,"vocab",vocab);
+#ifdef LIE_QUAL_PREFIX_SUPPORT
+    if(!support_init(&support_sink,model,vocab,&generation,prompt,prompt_count,prefix_count))goto done;
+    prefix_support_logits=malloc(vocab*sizeof(float));
+    if(!prefix_support_logits)goto done;
+    prefix_support=&support_sink;
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     lie_activation_geometry geometry={.abi_version=LIE_ACTIVATION_OBSERVER_ABI,.struct_bytes=sizeof(geometry)};
     if(chunk!=2048 || prompt_count<chunk || lie_model_activation_geometry(model,&geometry,&error)!=LIE_OK)goto done;
@@ -520,6 +623,16 @@ int main(int argc, char **argv) {
     }
     ok=completed==ARMS&&repeat_equal;
 done:
+#ifdef LIE_QUAL_PREFIX_SUPPORT
+    prefix_support=NULL;
+    boolean(report,"prefix_support_complete",support_sink.sealed&&!support_sink.failed&&
+        support_sink.completed==prefix_count&&json_object_array_length(prefix_support_rows)==prefix_count);
+    number(report,"prefix_support_breaker_count",prefix_support_breaker_count);
+    number(report,"prefix_support_stop_count",prefix_support_stop_count);
+    if(!support_sink.sealed||support_sink.failed)ok=false;
+    free(prefix_support_logits);prefix_support_logits=NULL;
+    lie_qual_prefix_support_destroy(&support_sink);
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     activation_trace=NULL;
     json_object *trace=json_object_new_object();
