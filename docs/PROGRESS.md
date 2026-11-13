@@ -1,3 +1,31 @@
+## 2026-11-13 — OpenSSL FAIL is an application-exit assertion, not aborted bootstrap
+
+R1000 records the original OpenSSL reward0/no-exception result in608.085206s
+(10:08.085), with3802reasoning tokens/29model calls. Every physical/native
+boundary matches, including the one NO_JSON_OBJECT rejection. No empty final,
+literal-token episode or nonempty command/feedback three-cycle is observed.
+The first17completed tasks have477checked turns/39rejections/14empty replies,
+15PASS/twoFAIL/no exceptions.
+
+The original verifier reports five passed/one failed test. Its failed assertion,
+joined by source line146 to the pinned test AST, requires an application
+subprocess to exit0. The failure section contains ModuleNotFoundError for
+cryptography in an application Python path; it is not a top-level verifier
+import. The same module identity is already visible in native feedback at turn16.
+A later command at turn17 contains a pip installation attempt, without proving
+successful installation or which Python environment the verifier used. No
+successful-install marker is found; that absence alone is not proof of failure.
+
+All ten empty terminal polls precede the module error/install attempt. Their
+requested17seconds are not measured elapsed time and do not account for the
+whole ten-minute task. No raw verifier/native/source text is exported. A first
+automatic review rejects the closed read before process creation; local
+authorization/dataflow checks then permit the same direct count-only method.
+No raw-log-copy workaround, package installation, task repair or rescore occurs.
+The original suite and qualified numerical handoffs remain unchanged; model/
+numerical causes and all seven unresolved issue IDs remain open.
+[Original failure, exact boundaries and source-bound dependency diagnosis](development/validation/mini-openssl-failure-r1000-2026-11-13.json).
+
 ## 2026-11-13 — extract-elf passes; two empty replies select declared EOS
 
 R999 completes extract-elf's original PASS/reward1/no-exception result in
