@@ -1,3 +1,35 @@
+## 2026-11-13 — DRY scope measured in both thinking and final answers
+
+R1039 adds a C17 metadata/history diagnostic without changing production. It
+reuses the exact tokenizer, channel decoder and DRY sources on all 54 captured
+outputs from the first five completed R1035 tasks. Every answer and thought
+byte matches the canonical decoder. The first 64 positions of each output are
+excluded because prompt history is unknown; later windows use saved accepted IDs.
+
+Removing the quote breaker changes chosen-token deductions at 71 thinking
+positions and 246 answer positions on these same histories. The largest added
+answer deduction is 9.37890625 logit units. The intervention is therefore not
+limited to thinking or the observed quoted-token repetition. Neural logits,
+alternative probabilities, original RNG and counterfactual selection are absent.
+At the malformed JSON boundary, an object begins where a property name is
+expected; both profiles give zero deduction to that chosen token and to a
+canonical quote probe. This does not explain the failure or rule out earlier
+policy effects. Production policy remains unpromoted.
+
+Normal and ASan/UBSan/default-LSan CTests pass, including 18 refusal controls
+per mode and identical annotations. All C17 diagnostic dependencies are built
+with sanitizers in that mode; no GPU library or numerical kernel is involved.
+The initial missing-PATH tool failures, missing host-link dependencies and a
+local analysis-key error remain recorded with their actual exit codes.
+
+Current original suite checkpoint: seven completed, six PASS, one FAIL and no
+exceptions. Cobol passes in 1078.157558 s, with three native parser rejections
+and no empty final. Two global thinking-only stops appear while regex-log is
+active, after all seven completed-task deltas remained zero. The active packet
+still needs physical/native reconciliation. Same suite/server and automatic
+keeper; no task retry, harness change, new GPU scope or issue closure.
+[Source-bound phase penalties and qualification](development/validation/mini-dry-answer-history-r1039-2026-11-13.json).
+
 ## 2026-11-13 — no-quote candidate preserves a real Git task failure
 
 At the six-task checkpoint, R1035 has five PASS, one FAIL and no exceptions.

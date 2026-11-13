@@ -1,0 +1,347 @@
+{
+  "schema": "synapse-lie.saved-output-DRY-phase-penalties.v1",
+  "date": "2026-11-13",
+  "parent_commit": "4af7007d9",
+  "classification": "CPU_METADATA_AND_DRY_NOT_MODEL_FORWARD",
+  "original_plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+  "source_only_diagnostic": true,
+  "configuration": {
+    "multiplier": 1,
+    "base": 1.75,
+    "allowed_length": 2,
+    "history": 64,
+    "control_breakers": [
+      "\n",
+      ":",
+      "\"",
+      "*"
+    ],
+    "candidate_breakers": [
+      "\n",
+      ":",
+      "*"
+    ],
+    "RNG_draws": 0
+  },
+  "fixed_original_output_history": {
+    "turns": 54,
+    "completed_tasks": 5,
+    "all_answer_and_thought_bytes_canonically_identical": true,
+    "unknown_first64positions_per_output_excluded": true,
+    "phase_totals": {
+      "thought": {
+        "known_positions": 19463,
+        "changed_chosen_token_penalties": 71,
+        "changed_chosen_tokens_containing_quote": 17,
+        "quote_probe_penalized_positions": 6,
+        "max_added_chosen_logit_penalty": 5.359375
+      },
+      "answer": {
+        "known_positions": 10179,
+        "changed_chosen_token_penalties": 246,
+        "changed_chosen_tokens_containing_quote": 9,
+        "quote_probe_penalized_positions": 0,
+        "max_added_chosen_logit_penalty": 9.37890625
+      }
+    },
+    "tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "task_index": 0,
+        "physical_outputs": 9,
+        "phases": {
+          "thought": {
+            "known_positions": 7235,
+            "changed_chosen_token_penalties": 30,
+            "changed_chosen_tokens_containing_quote": 14,
+            "quote_probe_penalized_positions": 5,
+            "max_added_chosen_logit_penalty": 5.359375
+          },
+          "answer": {
+            "known_positions": 1128,
+            "changed_chosen_token_penalties": 29,
+            "changed_chosen_tokens_containing_quote": 3,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 5.359375
+          }
+        },
+        "syntax_boundaries": []
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "task_index": 1,
+        "physical_outputs": 21,
+        "phases": {
+          "thought": {
+            "known_positions": 4390,
+            "changed_chosen_token_penalties": 0,
+            "changed_chosen_tokens_containing_quote": 0,
+            "quote_probe_penalized_positions": 1,
+            "max_added_chosen_logit_penalty": 0
+          },
+          "answer": {
+            "known_positions": 2731,
+            "changed_chosen_token_penalties": 35,
+            "changed_chosen_tokens_containing_quote": 2,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 5.359375
+          }
+        },
+        "syntax_boundaries": []
+      },
+      {
+        "task": "pypi-server",
+        "task_index": 2,
+        "physical_outputs": 7,
+        "phases": {
+          "thought": {
+            "known_positions": 791,
+            "changed_chosen_token_penalties": 0,
+            "changed_chosen_tokens_containing_quote": 0,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 0
+          },
+          "answer": {
+            "known_positions": 1882,
+            "changed_chosen_token_penalties": 40,
+            "changed_chosen_tokens_containing_quote": 0,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 2.0625
+          }
+        },
+        "syntax_boundaries": []
+      },
+      {
+        "task": "nginx-request-logging",
+        "task_index": 3,
+        "physical_outputs": 3,
+        "phases": {
+          "thought": {
+            "known_positions": 648,
+            "changed_chosen_token_penalties": 2,
+            "changed_chosen_tokens_containing_quote": 2,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 1
+          },
+          "answer": {
+            "known_positions": 1479,
+            "changed_chosen_token_penalties": 39,
+            "changed_chosen_tokens_containing_quote": 1,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 2.0625
+          }
+        },
+        "syntax_boundaries": []
+      },
+      {
+        "task": "git-leak-recovery",
+        "task_index": 4,
+        "physical_outputs": 14,
+        "phases": {
+          "thought": {
+            "known_positions": 6399,
+            "changed_chosen_token_penalties": 39,
+            "changed_chosen_tokens_containing_quote": 1,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 4.359375
+          },
+          "answer": {
+            "known_positions": 2959,
+            "changed_chosen_token_penalties": 103,
+            "changed_chosen_tokens_containing_quote": 3,
+            "quote_probe_penalized_positions": 0,
+            "max_added_chosen_logit_penalty": 9.37890625
+          }
+        },
+        "syntax_boundaries": [
+          {
+            "original_syntax_category": "OBJECT_BEGIN_WHERE_PROPERTY_NAME_EXPECTED",
+            "answer_byte_offset": 476,
+            "physical_token_ordinal": 1700,
+            "last64_known": true,
+            "control_chosen_penalty": 0,
+            "candidate_chosen_penalty": 0,
+            "control_quote_probe_penalty": 0,
+            "candidate_quote_probe_penalty": 0,
+            "direct_chosen_penalty_delta": 0,
+            "alternative_logits_or_selection_cause_known": false
+          }
+        ]
+      }
+    ],
+    "logits_or_alternative_token_probabilities_available": false,
+    "selection_cause_proven": false,
+    "analysis_sha256": "fdf7067cd021a46d1ded967e4af514e61dcc1e3c4ff6ee4bd8dce0f230030540",
+    "input_inventory_sha256": "ee1fdade61b12db7e63d1da680cf5a961e12658d5943c7c619ed86ff5a433764",
+    "actual_commands": 54,
+    "all_actual_commands_exit0": true
+  },
+  "qualification": {
+    "normal_and_ASan_UBSan_default_LeakSanitizer_CTests": 2,
+    "complete_C17_dependency_sources_sanitized": true,
+    "negative_controls_per_mode": 18,
+    "all_expected_exit_codes_preserved": true,
+    "normal_sanitized_annotation_bytes_identical": true,
+    "canonical_answer_and_thought_bytes_identical": true,
+    "no_explicit_sanitizer_environment_override": true,
+    "normal_proof_sha256": "54c0f1db0bab2e28b9e727a9488b06843ea2b0904a02c8f078612956787df2ad",
+    "sanitized_proof_sha256": "cbeca0bd66a151608198ca2339450a1d55596f10076e44377d894d0951f30da8",
+    "direct_dynamic_dependencies": {
+      "normal": {
+        "binary_sha256": "6f3a67841075f9af1f213d243849dc7a5c1f679abae34c02989d67526f6c77c6",
+        "direct_dynamic_libraries": [
+          "libicuuc.so.78",
+          "libm.so.6",
+          "libjson-c.so.5",
+          "libc.so.6"
+        ],
+        "readelf_actual_exit_code": 0
+      },
+      "sanitized": {
+        "binary_sha256": "b50ff8db120bc91da494a77e8d9214c84a3766c50c7399eab1ec8c81c9723c9a",
+        "direct_dynamic_libraries": [
+          "libasan.so.8",
+          "libicuuc.so.78",
+          "libm.so.6",
+          "libjson-c.so.5",
+          "libubsan.so.1",
+          "libc.so.6"
+        ],
+        "readelf_actual_exit_code": 0
+      }
+    }
+  },
+  "reported_suite_checkpoint": {
+    "observed_at": "2026-11-13T18:18:13.840008+00:00",
+    "completed": 7,
+    "passes": 6,
+    "failures": 1,
+    "exceptions": 0,
+    "active_task": "regex-log",
+    "cobol_modernization": {
+      "passed": true,
+      "wall_seconds": 1078.157558,
+      "original_parser_rejections": 3,
+      "original_empty_finals": 0
+    },
+    "global_reasoning_only_stop_count": 2,
+    "completed_task_reasoning_only_stop_delta_sum": 0,
+    "current_task_physical_native_replay_pending": true,
+    "observation_sha256": "460b06d2691bb90b53d2469261c09ab3e5bc4e4897622b762213b5df08b95cdd",
+    "completed_count_projection_sha256": "f24bcc5dc44ee2b12cf1f1ed97e7d11e73f120024e2a292edd2380c5bc3e4be4",
+    "full_suite_complete": false,
+    "candidate_promoted": false
+  },
+  "actual_checks": {
+    "configure-normal-v2-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.2486610299674794,
+      "peak_C": 88.125,
+      "proof_sha256": "b5e7bc7a22ab8663b36a02710390b43e1abac61878537d26e4ef7e55e01472c2"
+    },
+    "build-normal-v5-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1542800570605323,
+      "peak_C": 88.0,
+      "proof_sha256": "d1ea405957d8fc1a2d30c70d20bfb54eeb50c4b37f12ad547596540fcb8257c1"
+    },
+    "test-normal-v4-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.2488539349287748,
+      "peak_C": 90.25,
+      "proof_sha256": "37e707d4d3c6d2c3af98cd0f1af105ad0dcaeb32de9570c2c77e62e2d1887c88"
+    },
+    "configure-sanitized-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.2166311490582302,
+      "peak_C": 92.625,
+      "proof_sha256": "8a2dd8dc896d54141b6784706eb81083ecfd3cdfcbae7c4a82570488a649beb9"
+    },
+    "build-sanitized-v2-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1111175790429115,
+      "peak_C": 88.0,
+      "proof_sha256": "60c2054511a9291ebba870676a4e2f688fff9cf09361b618243c2c6d30d70f31"
+    },
+    "test-sanitized-v3-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 4.311995810014196,
+      "peak_C": 91.25,
+      "proof_sha256": "504a7224ea76672d413f8639dcfbd61c5e3e8faf1bfd31202a1ddffc006b3a16"
+    },
+    "analysis-v3-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 9.84334618493449,
+      "peak_C": 89.0,
+      "proof_sha256": "4c8fe3478695728e4f3913c60c52dcf1327908d83017699d2ce752012547fd12"
+    }
+  },
+  "retained_local_failures": {
+    "configure-normal-thermal": {
+      "actual_exit_code": 125,
+      "child_exit_code": null,
+      "reason": "spawn_error",
+      "proof_sha256": "051d61497c5d2e3b82ed90b7e981989c21b26283e026676bad68d718ea759705"
+    },
+    "build-normal-thermal": {
+      "actual_exit_code": 125,
+      "child_exit_code": null,
+      "reason": "spawn_error",
+      "proof_sha256": "41c5d72fc7844627a160bc83967550abd4dea780bb2795a523c86cb1ee7799d5"
+    },
+    "build-normal-v2-thermal": {
+      "actual_exit_code": 2,
+      "child_exit_code": 2,
+      "reason": null,
+      "proof_sha256": "1ace609dffaf430db9b4684c63e97b59288889272bf2453820fd45d1750725c3"
+    },
+    "analysis-thermal": {
+      "actual_exit_code": 1,
+      "child_exit_code": 1,
+      "reason": null,
+      "proof_sha256": "94a3430cfe6bc70f55db2e4b8f753da9673e3de91a708c450b61a71c866a67fc"
+    }
+  },
+  "peak_C_all_local_wrapped_commands": 93.25,
+  "source_sha256": {
+    "tools/qualification/dry-history.c": "6432fa7b1c5f0b3c42c6f4a43deffa59dcfc8903a039ef824cc44eaa7357df63",
+    "tools/qualification/dry_history/CMakeLists.txt": "a1c87403b718e0d185eabc36a8cfa8c37c02e809b118566e98fde4f15a2ac287",
+    "tools/qualification/dry_history/README.md": "30571e3bd2df199f027c8bfd959625313f0121214febbeefaab495544827113f",
+    "src/dry.c": "2d176f97e4e901e71f91241eca3d2ef3acd1c3952ecdc75d635e332504d7099e",
+    "src/gguf.c": "3d5d6443146672586f3622ba29218277cc83c07c751a120ffc28003c1756b7f3",
+    "src/gguf_metadata.c": "6ce06509d099e845fd8a5aad1cae5046b1a348187b088526adf86ad1063f2d31",
+    "src/gguf_geometry.c": "f4904c73475735b0a1e345d14b45e2e4e2ebcd4b5cfbfa349b7cfaef1f64beeb",
+    "src/file_mapping.c": "97e6b79fbe3bdc7485650749f43489435b267d65a6fa8b0a0c65ec271dbe41e4",
+    "src/models/qwen_tokenizer.c": "12efe03566d30f0ad349ebc08460c63531a2e719c237734424af6c72416541e8",
+    "src/models/byte_bpe.c": "81616dc2252cdceb154357e155ec9fea7afd4c8534f8f94039833506512495cf",
+    "src/models/qwen35_split.c": "6b584bbc8ce95a4a8f58b47beacf56ef0349af8028f765a962be6756d94fe146",
+    "src/prompt.c": "fd0f97e8b58f988bc8e203b7c7bb74485e244b5043cc8c45b7ff751434bdad9f",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d",
+    "src/reasoning.c": "e06f31edc98119b33029c985750a7784b436e6f5bd3c145ebf26e8f49daa89c3",
+    "src/reasoning_format.c": "66e789c5ae910effea91b8c839eed6ae3302560ab9f084c2c5841d93e89399e1"
+  },
+  "method_sha256": {
+    "evidence/mini-dry-answer-history-20261113-r1039/qualify.py": "16e2f151819354c16e1d98b3eb60d2d58495a920bef9313abf80202978917972",
+    "evidence/mini-dry-answer-history-20261113-r1039/analyze.py": "952e597a4276e08910632287406a4b052dcc6fa4c787e0f3a7c972bef1c9438a",
+    "evidence/mini-dry-answer-history-20261113-r1039/record.py": "ec7f003e1faa80041fa5b5737e6c1f1334194ac46de076d042846efd68537206"
+  },
+  "new_GPU_work": false,
+  "new_neural_forward": false,
+  "production_runtime_sampler_or_harness_changed": false,
+  "original_task_retried_repaired_or_rescored": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "Only a fixed original accepted output history is replayed;no candidate trajectory or original RNG state is reconstructed.",
+    "Initial prompt history is unknown and the first64positions are excluded;later known windows presume the source-defined unfiltered accepted-ID history.",
+    "Logit penalties are measured,not neural logits,normalized probabilities,alternative ranks or causal changes in selection.",
+    "A token completing pending UTF8/closing-marker bytes is charged the decoder emission interval;this is not a semantic-token alignment oracle.",
+    "The observed zero penalty delta at the malformed token does not exclude an earlier policy effect or explain the generated artifact failure."
+  ],
+  "next": "Keep the candidate unpromoted and finish the unchanged original suite;canonically audit the new thinking-only stops when their original task packet completes.No next GPU scope is frozen.",
+  "future_grant": false
+}

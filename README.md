@@ -1,6 +1,6 @@
 The [no-quote DRY candidate suite](docs/development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json)
-is running the original 19 Mini tasks, one attempt each. At the six-task
-checkpoint: five PASS, one FAIL, no exceptions; the full result is pending. Same saved server,
+is running the original 19 Mini tasks, one attempt each. At the seven-task
+checkpoint: six PASS, one FAIL, no exceptions; the full result is pending. Same saved server,
 weights,medium/MTP and harness;only the quote breaker changes. Its
 [first completed task](docs/development/validation/mini-dry-first-task-r1036-2026-11-13.json)
 passes in7:41with9turns,one genuine missing-`plan` rejection and no empty finals.
@@ -13,6 +13,14 @@ preserves git-leak-recovery FAIL: four verifier checks pass and one fails.
 All 24 new physical/native boundaries match, including one malformed JSON
 response. Zero core transport errors do not erase this parser rejection.
 The candidate remains unpromoted; no task is repaired or retried.
+The [saved-history DRY projection](docs/development/validation/mini-dry-answer-history-r1039-2026-11-13.json)
+now checks all 54 captured outputs with the owned C17 metadata/DRY code. Removing
+the quote breaker changes penalties at 71 thinking positions and 246 answer
+positions on the same histories. This is not a thinking-only intervention or
+proof of a selection cause. Two new global thinking-only stops are observed
+while regex-log is active; their physical/native audit is pending. The
+diagnostic passes normal and ASan/UBSan/default-LSan CTests with 18 refusal
+controls per mode. No production sampler or numerical kernel changes.
 
 [Completed baseline Mini result](docs/Q2-TERMINAL-BENCH.md): **17 PASS / 2 FAIL /
 0 exceptions**, all 19 original tasks completed. All 519 physical/native turns

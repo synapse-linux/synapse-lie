@@ -12,8 +12,8 @@ close an anomaly. No item below is fixed by this documentation change.
 ## Checkpoint and scope
 
 R1035 is the current original-task qualification of the no-quote DRY candidate.
-At 17:50 UTC, six original tasks are complete: five PASS, one FAIL, no exceptions;
-cobol-modernization is live. One attempt each, same saved server and
+At 18:15 UTC, seven original tasks are complete: six PASS, one FAIL, no exceptions;
+regex-log is live. One attempt each, same saved server and
 medium/MTP/nativeRoPE/runtime/cache/harness. Actual receipts verify232original
 source files,six Harbor pins and actual MTP/thinking/cache admission. No new
 score or quality fix exists yet. The completed17/19baseline and all its anomalies
@@ -52,6 +52,20 @@ prove semantic progress or explain the artifact failure. The independent
 baseline passed git-leak-recovery; the candidate is not promoted and the suite
 continues unchanged. Three IDs closed/five open.
 [Actual failure and boundary evidence](development/validation/mini-dry-completed-batch-r1038-2026-11-13.json).
+
+R1039 narrows the DRY policy's scope using all 54 saved outputs, with no model
+forward. The same C17 history reconstruction changes penalties at 71 thinking
+positions and 246 answer positions when quote is removed. First-64 positions
+per output are excluded. The actual malformed token and a generic quote probe
+have zero penalty under both configurations at the syntax boundary; earlier
+effects and alternative neural scores remain unknown. This does not establish
+DRY causality or a repair. Normal/sanitized annotations and canonical channels
+match; two CTests and 18 refusal controls per mode pass, peak CPU 93.25 C.
+Cobol is PASS with three original parser rejections and no empty finals. Two
+new global thinking-only stops are observed while regex-log is active; all
+seven completed-task deltas are zero, and the active task's physical/native
+packet is pending. TB-A01/A02/A04 remain open; no policy is promoted.
+[Saved-history scope and live counter limits](development/validation/mini-dry-answer-history-r1039-2026-11-13.json).
 
 R1034 now tests the quote-breaker candidate in real GPU generation. Both arms
 start from bit-identical saved-prefix logits and share their first14output
@@ -982,6 +996,10 @@ without changing native rewards or hiding warnings. These are investigation
 priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A01 — P1: excessive reasoning and within-response repetition.**
+  R1039 reconstructs both DRY profiles on 54 saved outputs: 71 thinking and
+  246 answer positions have different chosen-token deductions. This rules out
+  describing the no-quote candidate as thinking-only; neural logits, alternative
+  choices and selection causality are absent. The candidate stays unpromoted.
   **R1036 first original task:** no literal-token episode in9turns/7644reasoning
   tokens;taskPASSin7:41. This is the first partial quality observation of R1035,
   not a full-suite or causal repair. The missing-`plan` rejection is retained.
@@ -1092,6 +1110,10 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  R1039 observes two new global thinking-only stops while regex-log is active;
+  all seven completed-task deltas are zero. The active task's physical/native
+  packet must complete before classifying these replies. The first 54 audited
+  turns remain empty-free; this partial coverage does not close TB-A02.
   R1037adds21completed OCaml physical/native turns with no empty final.
   This keeps the candidate's first30audited turns empty-free,but does not
   resolve the15historical empty finals or complete the19task qualification.

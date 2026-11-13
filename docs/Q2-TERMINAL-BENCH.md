@@ -2,9 +2,9 @@
 # Q2 arithmetic: real task qualification
 
 **Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate, one attempt per task. At 17:50 UTC, six
-tasks are complete: five PASS, one FAIL, no exceptions; cobol-modernization
-is active. Git-leak-recovery fails and no new full-suite score exists yet.
+Mini with the no-quote DRY candidate, one attempt per task. At 18:15 UTC, seven
+tasks are complete: six PASS, one FAIL, no exceptions; regex-log is active.
+Git-leak-recovery fails and no new full-suite score exists yet.
 Same server,weights,ROCm10,nativeRoPE,medium,
 MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
 task walls,PP/TG and anomaly counts separate;no harness patch or default promotion.
@@ -36,6 +36,7 @@ Current completed candidate task walls,retaining original fractional seconds:
 | nginx-request-logging | PASS | 184.717078 | All3turns match;no parser rejection or empty final |
 | git-leak-recovery | FAIL | 483.037335 | All14turns match;one malformed JSON rejection;four verifier checks pass,one fails |
 | fix-git | PASS | 254.666078 | Task receipt/metrics available;physical/native audit pending |
+| cobol-modernization | PASS | 1078.157558 | Native counts:three parser rejections,no empty finals;physical/native audit pending |
 
 [R1038 completed-task evidence](development/validation/mini-dry-completed-batch-r1038-2026-11-13.json)
 adds 24 canonical physical/native turns, bringing inspected coverage to 54
@@ -48,6 +49,26 @@ extraction; zero tool calls execute on that rejected turn. No transport or
 thinking/answer boundary mismatch is found. No exact nonempty three-cycle is
 found in the inspected projections; semantic usefulness remains unqualified.
 The full suite continues unchanged and the candidate is not promoted.
+
+[R1039 saved-history analysis](development/validation/mini-dry-answer-history-r1039-2026-11-13.json)
+uses the exact C17 DRY implementation and canonical metadata decoder on those
+54 saved outputs. On the same accepted histories, removing quote changes the
+chosen-token penalty at 71 thinking positions and 246 answer positions, with
+an added answer penalty up to 9.37890625 logit units. These are reconstructed
+deductions, not measured neural logits or alternative selection probabilities.
+The first 64 positions of each output are excluded because prompt history is
+unknown. The malformed JSON starts an object where a property name is expected;
+both the chosen-token and generic quote-probe penalties are zero at that point
+under both configurations. Earlier policy effects remain possible. This does
+not prove the cause of the syntax or artifact failure.
+
+Both normal and ASan/UBSan/default-LSan CTests pass, including 18 input/output
+refusals per mode; their annotations and all 54 canonical channel reconstructions
+match. No production policy, kernel or harness changes. Two global thinking-only
+stops are observed during the active regex-log task, while all seven completed
+task deltas are zero. Their original physical/native packet remains pending;
+do not count them as a confirmed parser diagnosis yet. The candidate remains
+unpromoted and TB-A02 remains open.
 
 The [OCaml phase audit](development/validation/mini-dry-ocaml-r1037-2026-11-13.json)
 separates its529.056335soriginal verifier interval from model work. Seventeen
