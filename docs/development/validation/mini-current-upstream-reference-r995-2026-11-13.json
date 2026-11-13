@@ -1,0 +1,167 @@
+{
+  "schema": "synapse-lie.current-official-reference-compatibility.v1",
+  "date": "2026-11-13",
+  "classification": "PINNED-OFFICIAL-SOURCE-AND-RETAINED-METADATA-ANALYSIS-NOT-PRISTINE-MODEL-EXECUTION",
+  "official_repo": "https://github.com/gufo-org/gufo",
+  "official_commit": "6858788b7cbd20519b5bb7ab16706f244f3fabbd",
+  "official_commit_date": "2026-11-13T00:34:59Z",
+  "official_tree_sha1": "ed9d133b3b4bd40d81f7972ab9e9f9d394b7d361",
+  "fetched_source_blobs_verified_against_commit_tree": true,
+  "official_MIT_notice_sha256": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001",
+  "retained_official_source_files": [
+    {
+      "path": "LICENSE",
+      "source_url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/LICENSE",
+      "sha256": "dc53ee4f56ce33a1587e64df04b0d9ace8abd3e875e2b00f6f9f292405bf1001",
+      "git_blob_sha1": "a39b172b11fc6a6f34cd57d02f5f622491c0b4eb",
+      "bytes": 1074
+    },
+    {
+      "path": "src/models/qwen/weights.cpp",
+      "source_url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/models/qwen/weights.cpp",
+      "sha256": "2ae2db1248d569a774fcf05af82dae67e19fa346fbfeddb8de95d0657a25140d",
+      "git_blob_sha1": "53e6bc15c78b35ef220b74caec0be35e1a77998d",
+      "bytes": 14778
+    },
+    {
+      "path": "src/core/gguf_reader.hpp",
+      "source_url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/core/gguf_reader.hpp",
+      "sha256": "9d23810479256a54109cccd24b0464afd7c10b231660e210072a9b7d8ea3c975",
+      "git_blob_sha1": "0736f422159255bcb2c826ed1bdfd7de65c6d68e",
+      "bytes": 9451
+    },
+    {
+      "path": "src/core/model_config.hpp",
+      "source_url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/core/model_config.hpp",
+      "sha256": "b51f341f4239f35a3b011ee32efc4ce8a333abe711f591692b3cf6160b6bae96",
+      "git_blob_sha1": "0e01fef22207d58f8c3c73c2209a1273d76aa458",
+      "bytes": 3091
+    },
+    {
+      "path": "src/models/qwen/modules/sample.cpp",
+      "source_url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/models/qwen/modules/sample.cpp",
+      "sha256": "d3209a65a3a1487b629602fb6564c309d7f62de2662c4a55a74e95f1381f56f0",
+      "git_blob_sha1": "46f0f3cb33055b81bf8542975bbb00f4dffe9fde",
+      "bytes": 477
+    },
+    {
+      "path": "src/models/qwen/hip/model_loader.cpp",
+      "source_url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/models/qwen/hip/model_loader.cpp",
+      "sha256": "ec2eab13a22d15b3cf6f62426e1ddbee3e9c3faeaeb3c3cfa8f7c39bc8d6b7ab",
+      "git_blob_sha1": "e0ace8b6b4cfbe9375311bcc96adcce7788893a4",
+      "bytes": 16122
+    },
+    {
+      "path": "src/models/qwen38_flash_next/weights.cpp",
+      "source_url": "https://raw.githubusercontent.com/gufo-org/gufo/6858788b7cbd20519b5bb7ab16706f244f3fabbd/src/models/qwen38_flash_next/weights.cpp",
+      "sha256": "79661eca4f9d6aacef2772422f9db628a82021a189e33129d001d4c16975e442",
+      "git_blob_sha1": "25e98bdd7837995516e1f7db8e679aa09ad6fa4d",
+      "bytes": 12396
+    }
+  ],
+  "recorded_dependency_commit": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "recorded_dependency_manifest_unchanged_sha256": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+  "exact_current_FlashNext_regions": {
+    "FormatOf": {
+      "byte_identical_to_recorded_pin": true,
+      "sha256": "9240f351f161cba40e81736a79ad9189f9cae066d41353141a9e2006db27efff"
+    },
+    "Binder_Get": {
+      "byte_identical_to_recorded_pin": true,
+      "sha256": "c644ea37737a9f34f12d681aeb72e4508b94ebe99803cdefeca502809d4f7950"
+    }
+  },
+  "expert_allowed_types": [
+    "kQ4_K",
+    "kQ5_K",
+    "kQ6_K",
+    "kQ5_1",
+    "kQ8_0"
+  ],
+  "expert_allowed_type_codes": [
+    7,
+    8,
+    12,
+    13,
+    14
+  ],
+  "all_three_FlashNext_expert_bindings_use_checked_list": true,
+  "retained_original_metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "prior_executed_metadata_inventory_sha256": "c172b5c5100a7d42781077282906d8dd3fbc1bded805039b4683f502f2f8f66f",
+  "prior_metadata_counter_actual_exit_code": 0,
+  "routed_tensors": 147,
+  "routed_tensors_outside_current_FlashNext_expert_allowlist": 145,
+  "routed_families": [
+    {
+      "family": "routed_gate",
+      "tensor_types": {
+        "12": 1,
+        "16": 48
+      },
+      "unsupported_tensor_types": {
+        "16": 48
+      },
+      "unsupported_tensors": 48
+    },
+    {
+      "family": "routed_up",
+      "tensor_types": {
+        "12": 1,
+        "16": 48
+      },
+      "unsupported_tensor_types": {
+        "16": 48
+      },
+      "unsupported_tensors": 48
+    },
+    {
+      "family": "routed_down",
+      "tensor_types": {
+        "10": 48,
+        "39": 1
+      },
+      "unsupported_tensor_types": {
+        "10": 48,
+        "39": 1
+      },
+      "unsupported_tensors": 49
+    }
+  ],
+  "unmodified_current_FlashNext_binder_same_Q2_artifact_compatible": false,
+  "pristine_model_load_or_numerical_run_executed": false,
+  "new_same_weight_independent_reference_qualified": false,
+  "initial_lookup_notes_sha256": "3b085ec6caa20dc547ba5ef05c46c624e15143eb90e8cf129f3e7aec4eff3b1b",
+  "source_fetch_record_sha256": "2f166c1a20c81042f26edee68d57ba0255293f2fd7ba2a4077b7ffc2e14e248e",
+  "official_commit_response_sha256": "02b85571ff07105f8936c8dda799b946d8a610672512467c434e9801a4483f2c",
+  "official_tree_response_sha256": "67ed0bfd28048ec62417e1f739fe2291f08c5436fb786db4381ef88e45bb7da9",
+  "reconciliation_source_sha256": "98f2e6c1d61b2e98c480748caa00cbe908d7333bc7627e4c12b3dcde0c18c43f",
+  "new_GPU_work": false,
+  "new_model_forward": false,
+  "tensor_payload_read": false,
+  "remote_build_or_install": false,
+  "dependency_manifest_changed": false,
+  "production_source_changed": false,
+  "active_original_suite_changed": false,
+  "qualified_post_suite_kit_changed": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "The official main commit was fetched independently and its selected blobs verified against the pinned Git tree. No source or artifact was imported from the sibling workspace.",
+    "The actual Flash-Next binder is inspected, distinct from the generic dense Qwen loader. Its format geometry, checked binding function and expert allowed list match the recorded old reference.",
+    "The prior canonical metadata inventory is reused without rereading tensor payload. This establishes a static loader rejection predicate, not an executed pristine load or quality comparison.",
+    "Generic GGUF enum entries for Q2/IQ2 do not establish Flash-Next loader/kernel support. Alternative models, extensions, forks or modified loaders are not qualified by this narrow source check.",
+    "No full new upstream archive, dependency upgrade, target build, GPU admission, numerical comparison or task rerun follows. Existing post-suite independent-prefix capture remains required and unchanged.",
+    "This source check does not establish that every current upstream numerical kernel is unchanged or that adapting the missing formats would be a trivial or independent reference."
+  ],
+  "static_source_reconciliation_passed": true,
+  "actual_reconciliation_exit_code": 0,
+  "elapsed_reconciliation_s": 1.0735712809255347,
+  "peak_reconciliation_C": 88.0,
+  "CPU_limit_C": 98,
+  "initial_metadata_reconciliation_actual_exit_code": 1,
+  "initial_failure_preserved": true,
+  "initial_metadata_failure_result_sha256": "bf5f44bb2e8439b87edde81094029850b25ee0f6593d8a9f470d34e171dd9cdc",
+  "canonical_tree_fetch_sha256": "a29ae90258fbaec2ba2634e972b3afc958161317a25d155ae8566accea6ae201",
+  "actual_reconciliation_thermal_sha256": "3245c7dd0806ecaebfec2f3c9d874ae329a0843e5b9b2d161bad0ac29cfd9093"
+}

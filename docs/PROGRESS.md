@@ -1,3 +1,22 @@
+## 2026-11-13 — current official Flash-Next loader still excludes this Q2 artifact
+
+R995 independently fetches official Gufo commit6858788b7cbd20519b5bb7ab16706f244f3fabbd
+(2026-11-13), binding seven selected source blobs to its canonical Git tree and
+retaining MIT. The actual Flash-Next FormatOf and Binder::Get bodies are
+byte-identical to the recorded old reference. All three expert bindings still
+use the same checked format list. Applied to R988's already executed canonical
+metadata inventory,145of147routed tensors remain outside that list. Generic
+enum entries and the separate dense Qwen loader are not Flash-Next admission.
+
+This checks source predicates, not a pristine model load, numerical result or
+every possible extension. A first metadata assertion incorrectly expected a
+commit-addressed tree response to report the root-tree ID; its exit1 is retained.
+Explicitly fetching the commit's canonical root tree reproduces the inventory;
+all selected Git blob hashes then verify. Reconciliation exits0 in1.074s,
+peak88C<98C. The old dependency pin, runtime, suite and qualified post-suite
+state comparison remain unchanged; no new same-weight pristine reference is
+qualified by updating the upstream lookup. [Official source bindings and scope](development/validation/mini-current-upstream-reference-r995-2026-11-13.json).
+
 ## 2026-11-13 — Cython passes while all observed generation defects remain
 
 R994 completes the original Cython reconciliation: PASS/reward1/no exception in

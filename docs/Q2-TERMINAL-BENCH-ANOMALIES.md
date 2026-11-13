@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R995 verifies the official upstream source as of commit6858788b (2026-11-13),
+not only the old dependency pin. Flash-Next's format and checked tensor-binding
+functions are byte-identical to the old reference; its three expert bindings
+retain the same format list. R988's retained canonical inventory therefore still
+has145of147routed tensors outside that list. Seven downloaded source blobs match
+the explicitly bound canonical Git tree; MIT and an initial metadata-identity
+failure are preserved. No new pristine same-artifact model reference, numerical
+result, runtime upgrade or GPU scope follows. The existing independent-prefix
+comparison remains necessary and unchanged. [Current source evidence and limits](development/validation/mini-current-upstream-reference-r995-2026-11-13.json).
+
 R994 completes Cython: original PASS/reward1/no exception in1:28:07.122, with
 39673reasoning tokens/88calls. All88physical/native boundaries match, including
 158commands/two completion markers and15original rejections (two INVALID_JSON,
@@ -95,6 +105,13 @@ numerical defect or inference result. A different Q4/UD artifact is not the same
 weight reference; the adapted LIE provider is not pristine independent arithmetic.
 The existing R967 state comparison remains separate, necessary and unchanged.
 [Format compatibility and exclusions](development/validation/mini-pristine-format-compatibility-r988-2026-11-13.json).
+R995 independently checks the official2026-11-13commit6858788b: the Flash-Next
+FormatOf/Binder::Get bodies and expert allowed list still match the recorded pin,
+so145of147routed tensors remain outside its static admission. Generic dense
+Qwen support is not substituted for this model. Selected blobs are Git-tree-bound;
+no pristine model load or numerical comparison is executed. The dependency pin
+and qualified post-suite scope remain unchanged.
+[Current official-source check](development/validation/mini-current-upstream-reference-r995-2026-11-13.json).
 
 R985 binds the current mailman package inconsistency to feedback that predates
 verification: native turns 46/47 report dpkg configuration/dependency errors for
