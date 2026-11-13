@@ -1,0 +1,271 @@
+{
+  "schema": "synapse-lie.completed-mini-sqlite-sparql-boundaries.v1",
+  "date": "2026-11-13",
+  "observed_at": "2026-11-13T04:59:41.504991+00:00",
+  "classification": "COMPLETED-ORIGINAL-TASK-BOUNDARY-AND-COUNTERS-NOT-NUMERICAL-QUALIFICATION",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "completed_original_tasks": 12,
+  "original_reward_one_tasks": 11,
+  "original_exception_tasks": 0,
+  "cases": [
+    {
+      "original_task": "sqlite-with-gcov",
+      "original_reward": 1,
+      "original_exception_type": null,
+      "original_wall_s": 542.498319,
+      "native_phase_s": {
+        "environment_setup": 7.499553,
+        "agent_setup": 34.943673,
+        "agent_execution": 456.878697,
+        "verifier": 21.332205
+      },
+      "reasoning_tokens": 2463,
+      "scheduler_deltas": {
+        "completed": 16,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 1,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "literal_token_loop_episodes": 0,
+      "native_turns": 16,
+      "parser_rejections": 2,
+      "rejected_categories": {
+        "COMMAND_SCHEMA": 1,
+        "EMPTY_FINAL": 1
+      },
+      "accepted_commands": 26,
+      "completion_markers": 2,
+      "physical_native_turns_match": true,
+      "rejected_reply_counters": [
+        {
+          "category": "COMMAND_SCHEMA",
+          "native_turn_ordinal": 11,
+          "prompt_tokens": 14005,
+          "cached_tokens": 8192,
+          "live_cached_tokens": 0,
+          "prefill_tokens": 5813,
+          "prefill_calls": 3,
+          "output_tokens": 431,
+          "reasoning_tokens": 146,
+          "output_token_limit": 248139,
+          "forced_reasoning_tokens": 0,
+          "finish": 1
+        },
+        {
+          "category": "EMPTY_FINAL",
+          "native_turn_ordinal": 13,
+          "prompt_tokens": 14841,
+          "cached_tokens": 8192,
+          "live_cached_tokens": 0,
+          "prefill_tokens": 6649,
+          "prefill_calls": 4,
+          "output_tokens": 255,
+          "reasoning_tokens": 255,
+          "output_token_limit": 247303,
+          "forced_reasoning_tokens": 0,
+          "finish": 1
+        }
+      ],
+      "exact_recurrence": {
+        "exact_turn_action_lists": {
+          "total": 16,
+          "distinct": 14,
+          "maximum_count": 2,
+          "longest_consecutive": 2
+        },
+        "exact_observation_content_lists": {
+          "total": 16,
+          "distinct": 16,
+          "maximum_count": 1,
+          "longest_consecutive": 1
+        },
+        "exact_message_action_observation_roundtrips": {
+          "total": 16,
+          "distinct": 16,
+          "maximum_count": 1,
+          "longest_consecutive": 1
+        }
+      },
+      "semantic_loops_excluded": false,
+      "original_receipt_sha256": "4a7473bbed9f5c18fa23a8bb5417c30a42f8a93dceba8e239ff27772dd6950c4",
+      "original_trajectory_sha256": "33f52d5d8e438194609b0ed8ea01bb5cdaedffe1990ac89ecfb95d75446b5c84",
+      "private_metadata_sha256": "f72ff3700885148381bc782a6c7e807b10db04dbeaa5e9eec0483f3473fe438e",
+      "metadata_reader_sha256": "2362397699e2b973f51511795746fc759abf271c211b8bf984631d81af258ac1",
+      "private_physical_sha256": "d46f719fe637eeed6ade43bc48e869ac1480e3e98fc497f6abc0fa5bd9608cd1"
+    },
+    {
+      "original_task": "sparql-university",
+      "original_reward": 1,
+      "original_exception_type": null,
+      "original_wall_s": 2148.372173,
+      "native_phase_s": {
+        "environment_setup": 7.562368,
+        "agent_setup": 31.391829,
+        "agent_execution": 2068.510803,
+        "verifier": 19.216748
+      },
+      "reasoning_tokens": 64221,
+      "scheduler_deltas": {
+        "completed": 28,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 4,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "literal_token_loop_episodes": 0,
+      "native_turns": 28,
+      "parser_rejections": 5,
+      "rejected_categories": {
+        "EMPTY_FINAL": 5
+      },
+      "accepted_commands": 31,
+      "completion_markers": 2,
+      "physical_native_turns_match": true,
+      "rejected_reply_counters": [
+        {
+          "category": "EMPTY_FINAL",
+          "native_turn_ordinal": 3,
+          "prompt_tokens": 5560,
+          "cached_tokens": 0,
+          "live_cached_tokens": 0,
+          "prefill_tokens": 5560,
+          "prefill_calls": 3,
+          "output_tokens": 606,
+          "reasoning_tokens": 606,
+          "output_token_limit": 256584,
+          "forced_reasoning_tokens": 0,
+          "finish": 1
+        },
+        {
+          "category": "EMPTY_FINAL",
+          "native_turn_ordinal": 8,
+          "prompt_tokens": 9575,
+          "cached_tokens": 4096,
+          "live_cached_tokens": 0,
+          "prefill_tokens": 5479,
+          "prefill_calls": 3,
+          "output_tokens": 9123,
+          "reasoning_tokens": 9123,
+          "output_token_limit": 252569,
+          "forced_reasoning_tokens": 0,
+          "finish": 1
+        },
+        {
+          "category": "EMPTY_FINAL",
+          "native_turn_ordinal": 15,
+          "prompt_tokens": 12881,
+          "cached_tokens": 4096,
+          "live_cached_tokens": 0,
+          "prefill_tokens": 8785,
+          "prefill_calls": 5,
+          "output_tokens": 0,
+          "reasoning_tokens": 0,
+          "output_token_limit": 249263,
+          "forced_reasoning_tokens": 0,
+          "finish": 1
+        },
+        {
+          "category": "EMPTY_FINAL",
+          "native_turn_ordinal": 18,
+          "prompt_tokens": 15984,
+          "cached_tokens": 4096,
+          "live_cached_tokens": 0,
+          "prefill_tokens": 11888,
+          "prefill_calls": 6,
+          "output_tokens": 1193,
+          "reasoning_tokens": 1193,
+          "output_token_limit": 246160,
+          "forced_reasoning_tokens": 0,
+          "finish": 1
+        },
+        {
+          "category": "EMPTY_FINAL",
+          "native_turn_ordinal": 25,
+          "prompt_tokens": 20179,
+          "cached_tokens": 16384,
+          "live_cached_tokens": 0,
+          "prefill_tokens": 3795,
+          "prefill_calls": 2,
+          "output_tokens": 258,
+          "reasoning_tokens": 258,
+          "output_token_limit": 241965,
+          "forced_reasoning_tokens": 0,
+          "finish": 1
+        }
+      ],
+      "exact_recurrence": {
+        "exact_turn_action_lists": {
+          "total": 28,
+          "distinct": 23,
+          "maximum_count": 5,
+          "longest_consecutive": 2
+        },
+        "exact_observation_content_lists": {
+          "total": 28,
+          "distinct": 24,
+          "maximum_count": 5,
+          "longest_consecutive": 1
+        },
+        "exact_message_action_observation_roundtrips": {
+          "total": 28,
+          "distinct": 24,
+          "maximum_count": 5,
+          "longest_consecutive": 1
+        }
+      },
+      "semantic_loops_excluded": false,
+      "original_receipt_sha256": "10cbe266a1d40fb5b99a2c0ac6be681d5cd7d71320334cdb8e404b32f09f7f21",
+      "original_trajectory_sha256": "33b0c0bcd69f92380019aa3db20a2d8e9e111f2dacbc795e3486db0b98e442ac",
+      "private_metadata_sha256": "02fc4edc6069a952f65dc5860b5b07b7ad9c3aa2ec5dd46c211439f3bb083472",
+      "metadata_reader_sha256": "1081b9133fa7fd5c5a7752144c65ee64bb5f47f048fdcba320a89daa58d616ef",
+      "private_physical_sha256": "41ce97932711d3e72c351a6161d597844e511ea0deff9a87f96c5a6a5f2c242e"
+    }
+  ],
+  "new_native_turns": 44,
+  "new_original_rejections": 7,
+  "new_accepted_commands": 57,
+  "new_completion_markers": 4,
+  "completed_native_turns": 263,
+  "completed_native_parser_rejections": 13,
+  "previous_completed_subset_sha256": "309636854098ecc1763680601d40f3635857884d98f718536ed5d2bafdc7c4e9",
+  "private_boundary_replay_sha256": "1abf868362c1fb15a6bea14445d4d5ee9b2c46da4bf9730600f428c01770ed5e",
+  "private_completed_counts_sha256": "f742d8ff6d4974cc229511fef55d655da4f2888e30110c5c8bf1b9f87b43fca5",
+  "actual_boundary_replay_exit_code": 0,
+  "elapsed_replay_s": 3.1969905490987003,
+  "peak_replay_C": 92.875,
+  "CPU_limit_C": 98,
+  "empty_final_replies": 6,
+  "empty_final_with_positive_reasoning": 5,
+  "empty_final_with_zero_output": 1,
+  "empty_final_without_cached_prefix": 1,
+  "empty_final_forced_reasoning_counter_zero": true,
+  "finish_STOP_numeric": 1,
+  "finish_enum_source_sha256": "68f8a3be741e4ef4ff8ea5ff9f92c033e471c30b68b8bc0af0b7c4abe1e0f378",
+  "numerical_GPU_or_MTP_cause_proven": false,
+  "KV_reuse_necessary_for_observed_empty_reply": false,
+  "all_cache_paths_qualified": false,
+  "production_code_changed": false,
+  "original_benchmark_modified": false,
+  "new_GPU_work": false,
+  "new_model_request": false,
+  "task_retried": false,
+  "active_suite_changed": false,
+  "post_suite_kit_changed": false,
+  "final_full_suite_inventory_verified": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "limits": [
+    "Original task PASS does not close parser, generation, state or quality anomalies.",
+    "Six empty finals already exist before the inspected physical/native boundary; one contains zero generated output, five contain only reasoning. No cap or forced reasoning close is observed in these six counters.",
+    "One empty reply has no cached prefix. This excludes prefix reuse as a necessary condition for that instance; it does not establish cache correctness or another cause.",
+    "SPARQL has five equal nonconsecutive native empty/error projections. These are not a repeated nonempty command loop or proof of repeated physical reasoning; semantic loops remain unqualified.",
+    "Finish STOP is the recorded core category, not an independent semantic EOS or model-state correctness proof.",
+    "The unchanged original full suite and its qualified independent-state handoff continue."
+  ]
+}

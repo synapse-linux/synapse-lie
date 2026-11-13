@@ -1,3 +1,24 @@
+## 2026-11-13 — SQLite/SPARQL pass while six empty replies remain
+
+R984 audits the next two completed original tasks: SQLite passes in 542.498319 s,
+SPARQL in 2148.372173 s. All 44 physical/native turns, 57 commands and four completion
+markers match the unchanged original parser/agent. The completed 12-task subset
+now has263 checked turns and 13 original parser rejections. SQLite retains one
+COMMAND_SCHEMA rejection and one EMPTY_FINAL; SPARQL retains five EMPTY_FINALs.
+
+Five of those six empty replies contain only reasoning; the sixth generates
+zero output tokens. All record core STOP and zero forced-reasoning tokens with
+ample output allowance. One SPARQL empty reply has no cached prefix, so prefix
+reuse is not necessary for that instance. This does not establish the numerical
+cause, semantic EOS correctness or universal cache correctness. Five equal
+nonconsecutive native empty/error projections do not prove repeated physical
+reasoning or a nonempty command loop. Semantic loops remain unqualified.
+
+The unchanged boundary replay exits 0 in 3.197 s, peak 92.875 C < 98 C. Original receipts
+remain 11 PASS/one FAIL/no exceptions; no task is retried or rescored. The suite,
+runtime and qualified independent-state handoff remain unchanged; seven issue
+IDs remain open. [Completed-task boundaries, stop/cache counters and exclusions](development/validation/mini-sqlite-sparql-boundaries-r984-2026-11-13.json).
+
 ## 2026-11-13 — persistent sampler state agrees with the original algorithms
 
 R983 executes 48,393 synthetic request-state comparisons per mode against the

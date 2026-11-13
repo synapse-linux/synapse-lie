@@ -11,6 +11,19 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R984 reconciles SQLite and SPARQL, both original PASS, in 542.498319/2148.372173 s.
+Their 44 physical/native turns, 57 commands and four completion markers match.
+SQLite has one COMMAND_SCHEMA and one EMPTY_FINAL; SPARQL has five EMPTY_FINALs.
+Five empty replies contain reasoning only; one generates zero output tokens.
+All six record core STOP, zero forced-reasoning tokens and ample output allowance.
+One SPARQL empty has no cached prefix: prefix reuse is not necessary for that
+instance, without qualifying numerical state or cache correctness. Repeated
+nonconsecutive native empty/error projections are not a nonempty command loop;
+semantic loops remain open. The 12 completed tasks have 263 checked turns and 13
+original rejections, 11 PASS/one FAIL/no exceptions. No runtime/harness change,
+task retry, issue closure or change to the qualified post-suite handoff.
+[Completed-task proof and exact scope](development/validation/mini-sqlite-sparql-boundaries-r984-2026-11-13.json).
+
 R983 compares persistent sampling state with the unchanged original Gufo and
 DRY algorithms on synthetic rows: 48,393 checks per normal/sanitized mode pass,
 including clones, RNG/pending draws, resets and deferred residuals. Three
@@ -343,14 +356,14 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R931 loop is physically captured. Native R959 has seven completed PASS tasks; current regex observation spends about 95% in recorded core decode. R968 finds no bounded long exact byte repeats in 34 completed first-task reasoning channels, without excluding semantic loops. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
+| TB-A01 | R959 has 12 completed tasks, 11 PASS/one FAIL; regex consumes 260,942 reasoning tokens, mailman 119,043. Original sampler/DRY math and persistent synthetic state agree with the references. Semantic loops and the generation cause remain open. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
 | TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data. R941's63measured verifications all accept; its warmup contains seven partial rejections, without an independent post-warmup state oracle. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
-| TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
-| TB-A05 | Historical MTEB verifier470.97s includes bootstrap. R943/R945 OCaml verification takes632.91s/605.84s. R959's512.131sphase includes a507.968soriginal verifier exec, with4.164sunassigned. Passive Docker timing alone does not prove GPU idleness. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |
+| TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. R959 mailman reward0 follows verifier bootstrap failure, without artifact assertions being evaluated. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
+| TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap; the pinned test runner could not be invoked. | Establish package-state origin from original evidence and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
-| TB-A07 | R970 matches all 108 physical/native turns across seven completed R959 tasks, with four original rejections, 214 commands and 15 completion markers. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
-| TB-A08 | R970 finds seven adjacent equal action-list pairs: six completion-marker-only and one empty terminal poll, no repeated nonempty command lists. Observations change in all seven; longest identical full roundtrip is one. | Reconcile the remaining original trajectories; exact bounded action checks do not exclude semantic loops. |
+| TB-A07 | R970/R976/R982/R984 reconcile all 263 physical/native turns in the first 12 completed R959 tasks, preserving 13 original rejections. R963's separate original Gufo output reference remains 34/34 equal Harbor dataclasses with 32 explicit leading-LF differences. | Reconcile the remaining R959 tasks and final inventory; fix a demonstrated LIE boundary defect if found. No universal transport/numerical exclusion from these cases. |
+| TB-A08 | Mailman has 56 distinct full action/observation/roundtrip projections. SPARQL repeats five native empty/error projections nonconsecutively; this is not proof of repeated physical reasoning or a nonempty command loop. | Reconcile the remaining original trajectories; exact bounded action checks do not exclude semantic loops. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
 change generation, initial credits, MTP width, numerical kernels, prompt policy,
@@ -645,6 +658,11 @@ priorities, not confirmed product-defect severities.
   IDs and17677bytes also match the original tokenizer/template. Two private
   causal-prefix inputs are prepared for the independent numerical oracle;
   neither is executed in the benchmark or resumes the original entropy state.
+  R984 adds six physical/native empty finals from completed SQLite/SPARQL:
+  five reasoning-only and one zero-output reply, all recorded STOP with no
+  forced reasoning close or output-limit boundary. One is cold-cache. Their
+  original PASS results do not close this issue; the independent model-state
+  comparison remains pending.
   **Next:** reconcile natural STOP/LENGTH/cancellation in the fresh active
   native-RoPE R959 scope. If an empty final recurs, bind its actual history and state before
   another causal comparison. Do not invent a recovered answer or repeat a
@@ -770,6 +788,10 @@ priorities, not confirmed product-defect severities.
   completion markers match. These four rejected replies are already malformed
   before the inspected transport boundary. No native command is executed by
   the audit; task outcomes remain the original receipts.
+  R976/R982/R984 extend this reconciliation to all 263 turns across the first 12
+  completed R959 tasks, preserving 13 original parser rejections. The latest 44
+  turns add one COMMAND_SCHEMA and six EMPTY_FINALs already present before the
+  inspected transport boundary. Final full-suite inventory remains pending.
   **Next:** apply that same source/decoder/join-bound reconciliation to the
   remaining original R959 tasks and final inventory. R945 is retired and its
   preserved partial results are not an unfinished active suite. Refuse an unverified
@@ -794,7 +816,10 @@ priorities, not confirmed product-defect severities.
   Completed R945 Cobol likewise has longest identical action/observation/full
   roundtrip1 across49turns, despite its six original parser rejections. These
   counts do not qualify every command as productive or exclude semantic loops.
-  **Next:** reconcile the remaining completed R945 native action/feedback
+  R984 records five equal nonconsecutive native empty/error projections in
+  SPARQL, with longest consecutive complete roundtrip 1. That equality does not
+  establish repeated physical reasoning or an unproductive command loop.
+  **Next:** reconcile the remaining original R959 native action/feedback
   fingerprints, command failures and context-recovery behavior; distinguish useful
   retries from invariant repeated actions. **Close when:** any identified
   LIE-owned context/transport/termination defect has targeted coverage and
