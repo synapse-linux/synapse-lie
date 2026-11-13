@@ -1,3 +1,22 @@
+## 2026-11-13 — original MTP finish control agrees with the C17 boundary
+
+R977 executes the unchanged original Gufo `FinishDecode` method and the retained
+actual selected adapter method with recording numerical leaves and the current
+real C17 controller/storage. All10,625comparisons pass normally and with
+ASan/UBSan/default LSan, covering widths1–8, every proposal rejection/stop
+position, sampled/greedy/deterministic paths, error returns and exceptions.
+Three deliberate C17 mutations (wrong kept prefix, wrong residual, omitted
+residual defer) each trigger the intended differential failure.
+
+All263bound recipe/controller sources agree across retained R886, admitted R924
+and current source. A boot/PID/start-bound read finds none of the five relevant
+legacy/prompt-copy/trace overrides on the active server. The native control
+profile is covered; optional extensions, real probability/RNG/DRY arithmetic,
+device contents and independent estimator math are not. No original-model
+failure is repaired by this host-only result. Tooling compile/link failures
+are retained, no production source or R967 kit changes, and all seven open
+issue IDs stay open. [Executed control oracle, mutations and limits](development/validation/mini-mtp-finish-host-oracle-r977-2026-11-13.json).
+
 ## 2026-11-13 — original Mini reaches nine PASS; long reasoning remains an anomaly
 
 R959 now has9/19completed original tasks, all PASS/no exceptions. `regex-log`

@@ -11,6 +11,14 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R977 narrows the C17 control-refactor hypothesis:10,625scripted-leaf comparisons
+match the unchanged original MTP finish method, normally and with sanitizers;
+three intended kept-prefix/residual/defer mutations refuse. Actual native-profile
+source/override bindings pass. This does not execute numerical leaves or qualify
+whole-prefix GPU state, DRY or generation quality. The real independent state
+comparison remains pending; seven issue IDs remain open.
+[Host-control result and precise exclusions](development/validation/mini-mtp-finish-host-oracle-r977-2026-11-13.json).
+
 R976 confirms9/19completed original R959 tasks, all PASS/no exceptions.
 `regex-log` takes2:17:37.636with260942reasoning tokens; `headless-terminal` takes
 6:19.890and preserves one recovered INVALID_JSON. All55new turns/226commands
