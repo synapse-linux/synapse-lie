@@ -11,6 +11,19 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R992 finds one within-response literal repetition in the active Cython task:
+8138 copies of one punctuation token in a retired answer, before the original
+parser rejects it. Canonical decoding matches the native input exactly. Core
+STOP precedes the output limit; no forced thinking cap or command execution is
+recorded for that reply. The configured report-mode detector does not truncate.
+The repeated token is a default quote-containing DRY breaker: original DRY and
+C17 both apply zero penalty to a scalar score with its actual recorded history.
+A no-breaker scalar control penalizes it, without replaying model generation or
+establishing a quality fix. Actual logits/runtime sampler state remain unmeasured.
+This active-task episode is outside R991's completed14snapshot. Original suite,
+policy, runtime and qualified post-suite capture remain unchanged; seven issue
+IDs are open. [Observed repetition, exact boundary and reference-policy scope](development/validation/mini-observed-repetition-breaker-r992-2026-11-13.json).
+
 R991 separates actual nonempty command/feedback cycles from repeated empty
 parser-rejected replies. It reviews 52 retained cases/3603 native turns, with no
 new model task. All four old full-roundtrip positive cases reproduce. The new
@@ -419,7 +432,7 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R959 has 14 completed tasks, 13 PASS/one FAIL; regex consumes 260,942 reasoning tokens, mailman 119,043 and the scheduler task 34,121. Original sampler/DRY math and persistent synthetic state agree with the references. Semantic loops and the generation cause remain open. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
+| TB-A01 | R959 has14completed tasks,13PASS/oneFAIL. R992 observes an8138-token repeated suffix in the active Cython task: it is a default DRY breaker, left unpenalized by both original and C17 algorithms in the recorded-history/scalar-logit check. Actual logits/state and the generation cause remain open. | Finish original-suite reconciliation and the prepared independent-prefix numerical comparison. Investigate the measured policy coverage limit separately; no policy promotion or quality fix from a scalar control. |
 | TB-A02 | Native R959 retains two empty finals despite first-task PASS. Physical/native boundaries and input rendering match. R975 executes saved GDN partial restores successfully on local synthetic data. R941's63measured verifications all accept; its warmup contains seven partial rejections, without an independent post-warmup state oracle. | Complete current-DRY independent prefix/first-forward comparison and record actual rejected-prefix coverage. A correct device primitive does not qualify host snapshot selection, complete MTP state or the generation cause. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R990's current original Git task passes with 13 expected-owner/owner-writable HEAD samples; this is not a causal historical repair. R945 first task fails an actual filter-bypass assertion. R959 mailman reward0 follows verifier bootstrap failure, without artifact assertions being evaluated. | Complete original-task reconciliation and retain the measured limits of passive ownership evidence; model/numerical and historical permission causes remain unproven. |
@@ -656,6 +669,17 @@ priorities, not confirmed product-defect severities.
   check fails; existing DRY configuration is not promoted.
   R958 proves that R945 unnecessarily selected static YaRN2 at metadata-native
   capacity262144; its7completed receipts remain preserved after owned retirement.
+  R992 records a new exact failure in the active R959 Cython task: one retired
+  response has an8138-token repeated punctuation suffix in the answer channel.
+  Canonical decoding matches the native rejected reply; core STOP occurs before
+  output exhaustion, with no forced thinking tokens. The report-only detector
+  records the episode without truncation. The token is a quote-containing
+  default DRY breaker. Original and C17 algorithms both leave its scalar score
+  unpenalized at four actual recorded-history positions; removing breakers in
+  that offline scalar control changes both identically. This identifies a policy
+  coverage limit, not an executed alternative generation or different DRY math.
+  Actual logits/RNG/runtime history and the task result remain unqualified.
+  [Retired repetition and exact limits](development/validation/mini-observed-repetition-breaker-r992-2026-11-13.json).
   **Next:** complete the fresh native-RoPE R959 original19-task quality/repetition
   reconciliation, keeping every other control unchanged. Preserve any new exact
   failing history; the configuration discrepancy is not itself a quality fix.

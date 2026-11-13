@@ -1,3 +1,30 @@
+## 2026-11-13 — active Cython task exposes a DRY breaker coverage limit
+
+R992 observes one literal-token episode in a retired response of the still-active
+fifteenth original task. It contains 8138 consecutive copies of one punctuation
+token in the final-answer channel, with 9509 output/1139 reasoning tokens overall.
+Core reports STOP, not output exhaustion (limit205240), with zero forced-reasoning
+tokens. Report-mode detection does not truncate generation; the historical suffix
+is marked retired, not live. Canonical C17 decoding is byte-identical to the
+nonempty reply rejected by the original native parser; no command executes for
+that turn. This is not an HTTP mutation or a task verdict.
+
+The repeated token contains a default quote separator and is a single-token DRY
+breaker. On the actual recorded token/history at four prefix positions, the
+unchanged original algorithm and current C17 both apply zero penalty to a
+synthetic scalar logit. A no-breaker control penalizes it in both implementations.
+This identifies a coverage limit of the configured protection, not different DRY
+arithmetic. Actual model logits, runtime history and RNG were not captured for
+this reply, so its selection/numerical cause remains open. The control is not a
+generation replay, promoted policy or demonstrated quality fix.
+
+Private retired-output decoding exits 0 in 2.301 s, peak91.375 C; the reference
+history check exits 0 in 1.226 s, peak92 C, both below98 C. The suite, original
+receipts, runtime and qualified post-suite state comparison remain unchanged.
+R991's zero command/feedback cycles concern the first14completed tasks only and
+do not exclude this within-response repetition in task15. Seven issue IDs remain
+open. [Retired response, exact boundary and breaker-reference limits](development/validation/mini-observed-repetition-breaker-r992-2026-11-13.json).
+
 ## 2026-11-13 — command/feedback projection separates old cycles from empty replies
 
 R991 reviews 52 retained task cases/3603 native turns without starting another
