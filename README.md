@@ -42,8 +42,10 @@ now put native HC-down within0.001501%relative L2 of explicit F32 with the same
 rounded input after activation. Exact F32 input does not remove the larger
 reference discrepancy. Native SiLU replay and final logits are bit invariant;
 no production numerical change or quality fix is justified by this comparison.
-The reference raw result/compute precision and original live-generation-state
-gaps remain open. All diagnostic scopes are retired.
+The [reference call observation](docs/development/validation/mini-reference-hc-precision-r1030-r1031-2026-11-13.json)
+now witnesses F16 BLAS inputs/output with an at-least16-bit compute request and
+a raw difference before SiLU. It is not a full-precision accuracy oracle.
+Original live-generation-state causes remain open;all diagnostic scopes are retired.
 
 **Historical investigation checkpoints follow.** Their admission/pending states
 describe the dated checkpoint, not a currently running suite.

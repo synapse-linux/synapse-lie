@@ -29,6 +29,12 @@ remove the larger0.281495%reference discrepancy. Native SiLU replay and final
 logits remain bit identical. This does not qualify a numerical/quality fix,
 change the production binary or add an original task attempt. All scopes retired.
 
+[R1031 reference call observation](development/validation/mini-reference-hc-precision-r1030-r1031-2026-11-13.json)
+records F16 BLAS inputs/output and an at-least16-bit compute request. The raw
+reference difference precedes SiLU;all prior reference endpoints/final logits
+remain bit invariant. This comparison does not justify replacing a LIE kernel,
+prove original generation correctness or change17PASS/twoFAIL. No task retry.
+
 Task wall times below include environment, agent and verifier work. Gufo's
 [published results](https://kyuz0.github.io/terminal-bench-mini/) use Q4, MTP7 and
 context133760; its sampling/thinking controls are not recorded in the public

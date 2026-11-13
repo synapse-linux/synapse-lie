@@ -1,3 +1,47 @@
+## 2026-11-13 — R1031 fully retired; reference BLAS contract observed
+
+Plan1db529a780019245fb16890ebe923761132e487893be8d7b742618418ae3cb58:
+reference model0(66.045s),review/runner0,42collected hashes/external0. Strong
+131ec98143421c0a0d99676cc190fd0bcaa0b6abd0d1b4b501ff816dfd443204 /
+release1e97d5789c62fffc6d7319608981479656df6d09122e5cf2c52b147ab620b032.
+The actual first-HC hipblasGemmEx call has F16 input/output and at-least16-bit
+compute request;all320raw values are exactly F16 representable. Raw discrepancy
+precedes SiLU. All four retained HC endpoints and final logits remain bit equal.
+No exclusive internal-accumulation precision,quality fix or speed gain is claimed.
+
+Two owned identity/group scans and KFD empty;boot/model/registry receipts match,
+CPUpeak62.875C. Owner-waived leases=[]/ports=[]remain,no acquired/reacquired lock
+or peer-ACK claim. No active GPU/model scope,original task retry,production or
+numerical GPU unit change,reservation or future grant. Later GPU work requires
+fresh scope/live admission;frozen sections below are historical checkpoints.
+
+## 2026-11-13 — reference first-HC raw/API observation R1031 frozen
+
+Plan `1db529a780019245fb16890ebe923761132e487893be8d7b742618418ae3cb58` runs one complete4633+963original case in the same independent
+GPU reference only. Observe first-HC raw MUL_MAT and SCALE outputs before reuse,
+plus the actual BLAS storage/compute/shape/status contract. C17 executable symbol
+interposition forwards every original argument/call/status unchanged. Compare
+retained R1029 LIE rows without rerunning LIE;require all four R1026 reference
+HC endpoints and final logits bit invariant. CPU graph refusal stays mandatory.
+No numerical GPU unit,model configuration or production change.
+
+Two normal/ASan/UBSan/default-LSan tests pass:real CPU ELF consumer/provider
+interposition,all arguments,status faults,wrong-shape/reentry/order/writer/finite
+checks.34input fixtures,two saved-input checks and two CPU refusals pass;default
+and prior layer0 client C tokens are unchanged. SDK signatures/enum sizes and
+the two imported BLAS symbols are independently checked. Exact preflight passes
+with private input and rejects bad permissions;the earlier local input-mode
+failure is retained.20scope refusals/18unchanged owned-lifecycle functions pass.
+Fresh332runtime/header pins,boot/model/registry/KFD/resources pass.
+
+Model900s/review300s/whole1500s,CPU100C. Owner-waived leases=[]/ports=[]remain,
+no peer-ACK or acquired-lock claim. Automatic owned closure/release/external
+check. No original task retry,CPU neural arithmetic,remote GPU build/install,
+tuning,performance or quality promotion,reservation or future grant. Frozen is
+not admitted. A request for at least16-bit BLAS compute does not establish
+exclusively F16 internal accumulation;record contract and actual raw output
+representation separately.
+
 ## 2026-11-13 — R1028/R1029 fully retired; precision diagnostic complete
 
 R1028 plan422d12064f74b8d70027a27278e43e3c503dbbe0a6da159065f14c575bdf3dd7

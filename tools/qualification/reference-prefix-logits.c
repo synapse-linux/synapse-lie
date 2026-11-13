@@ -8,6 +8,9 @@
 #ifdef LIE_QUAL_LAYER0_TRACE
 #include "layer0_reference.h"
 static lie_qual_layer0_reference *layer0_reader;
+#ifdef LIE_QUAL_REFERENCE_HC_PRECISION
+#include "reference_hc_precision.h"
+#endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
 #error "Use one independently qualified observation per reference client"
 #endif
@@ -188,6 +191,16 @@ static bool write_layer0(void *data,enum lie_qual_layer0_role role,const float *
     json_object_object_add(row,"sha256",json_object_new_string(hash));
     json_object_object_add(out->artifacts,name,row);return true;
 }
+#ifdef LIE_QUAL_REFERENCE_HC_PRECISION
+static bool write_hc_precision(void *data,enum lie_qual_reference_hc_role role,const float *values,size_t count){
+    struct layer0_output *out=data;const char *name=lie_qual_reference_hc_filename(role);char hash[65];
+    if(!name||!write_values(out->dir,name,values,count,hash))return false;
+    json_object *row=json_object_new_object();if(!row)return false;
+    json_object_object_add(row,"bytes",json_object_new_uint64(count*sizeof(float)));
+    json_object_object_add(row,"sha256",json_object_new_string(hash));
+    json_object_object_add(out->artifacts,name,row);return true;
+}
+#endif
 #endif
 
 #ifdef LIE_QUAL_ACTIVATION_TRACE
@@ -236,6 +249,9 @@ int main(int argc, char **argv) {
     lie_qual_layer0_trace layer0_sink={0};
     lie_qual_layer0_reference layer0={.sink=&layer0_sink};
     struct layer0_output layer0_output={.dir=-1,.artifacts=NULL};
+#ifdef LIE_QUAL_REFERENCE_HC_PRECISION
+    lie_qual_reference_hc hc_precision={.base=&layer0,.write=write_hc_precision,.context=&layer0_output};
+#endif
 #endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     lie_qual_activation_trace trace_sink={0};
@@ -303,6 +319,9 @@ int main(int argc, char **argv) {
         status="LAYER0_TRACE_UNAVAILABLE";goto done;
     }
     layer0_reader=&layer0;cp.cb_eval=lie_qual_layer0_reference_callback;cp.cb_eval_user_data=&layer0;
+#ifdef LIE_QUAL_REFERENCE_HC_PRECISION
+    cp.cb_eval=lie_qual_reference_hc_callback;cp.cb_eval_user_data=&hc_precision;
+#endif
 #endif
     cp.n_ctx = CONTEXT; cp.n_batch = CHUNK; cp.n_ubatch = CHUNK; cp.n_seq_max = 1;
     cp.n_threads = 1; cp.n_threads_batch = 1;
@@ -327,6 +346,11 @@ int main(int argc, char **argv) {
         if(at==0&&!lie_qual_layer0_finish(&layer0_sink)) {
             status="LAYER0_TRACE_INCOMPLETE";goto done;
         }
+#ifdef LIE_QUAL_REFERENCE_HC_PRECISION
+        if(at==0&&(hc_precision.failed||hc_precision.rows!=2||hc_precision.armed)) {
+            status="HC_PRECISION_TRACE_INCOMPLETE";goto done;
+        }
+#endif
 #endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
         if (at == 0 && !lie_qual_activation_finish(&trace_sink)) {
@@ -353,6 +377,9 @@ int main(int argc, char **argv) {
     }
     status = "COMPLETED"; code = 0;
 done:
+#ifdef LIE_QUAL_REFERENCE_HC_PRECISION
+    lie_qual_hc_blas_cancel();
+#endif
     if (batch_created) llama_batch_free(batch);
     if (ctx) llama_free(ctx);
     if (model) llama_model_free(model);
@@ -376,6 +403,21 @@ done:
     json_object_object_add(report, "sampler_or_MTP_predictor_used", json_object_new_boolean(false));
 #ifdef LIE_QUAL_LAYER0_TRACE
     layer0_reader=NULL;
+#ifdef LIE_QUAL_REFERENCE_HC_PRECISION
+    json_object *hc=json_object_new_object(),*api=json_object_new_object();
+    json_object_object_add(hc,"complete",json_object_new_boolean(!hc_precision.failed&&hc_precision.rows==2&&!hc_precision.armed));
+    json_object_object_add(hc,"rows",json_object_new_uint64(hc_precision.rows));
+    json_object_object_add(hc,"graph_precision",json_object_new_int(hc_precision.requested_precision));
+    json_object_object_add(hc,"graph_weight_storage",json_object_new_int(hc_precision.weight_storage));
+    json_object_object_add(hc,"graph_input_storage",json_object_new_int(hc_precision.input_storage));
+    json_object_object_add(hc,"graph_output_storage",json_object_new_int(hc_precision.output_storage));
+#define HC_FIELD(name) json_object_object_add(api,#name,json_object_new_int(hc_precision.blas.name))
+    HC_FIELD(source);HC_FIELD(status);HC_FIELD(trans_a);HC_FIELD(trans_b);
+    HC_FIELD(m);HC_FIELD(n);HC_FIELD(k);HC_FIELD(a_type);HC_FIELD(b_type);HC_FIELD(c_type);
+    HC_FIELD(lda);HC_FIELD(ldb);HC_FIELD(ldc);HC_FIELD(compute_type);HC_FIELD(algorithm);
+#undef HC_FIELD
+    json_object_object_add(hc,"actual_BLAS_call",api);json_object_object_add(report,"hc_precision",hc);
+#endif
     json_object *trace=json_object_new_object();
     json_object_object_add(trace,"rows",json_object_new_uint64(layer0_sink.rows));
     json_object_object_add(trace,"physical_position",json_object_new_uint64(2047));

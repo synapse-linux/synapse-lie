@@ -1,0 +1,225 @@
+{
+  "schema": "synapse-lie.mini-reference-HC-precision.v1",
+  "date": "2026-11-13",
+  "parent_commit": "8edc72f7f",
+  "production_changed": false,
+  "production_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "source_sha256": {
+    "tools/qualification/hc_blas_note.c": "9bbdcbbf4e52fab3d07822b1598dcc89edbec1f101827a53b80f2abb1726ced6",
+    "tools/qualification/hc_blas_note.h": "c79d1d2c4544a9e2bd558c5bb591f81868c4566e5067ab310c4cdd3b4608a495",
+    "tools/qualification/reference_hc_precision.c": "82d734cf2f30a5f77160a76fd3f8f14866d29795cae795571062fcbfc741c7d1",
+    "tools/qualification/reference_hc_precision.h": "d682a63730e0cb88378deb4769651c2296ae7e23f0abe9dec3a01434dedf89b2",
+    "tools/qualification/test-reference-hc-precision.c": "f99d7ac9f56fd7df6f9a3e282a0718811f1a876f53903855734ee8e3a1a5d769",
+    "tools/qualification/reference-prefix-logits.c": "778f1fde7d6ff51e48b6a0a119a48273196c53ecfbbfa357b851b02629e8396a"
+  },
+  "CPU_qualification": {
+    "focused_normal_and_ASan_UBSan_default_LSan_CTests": 2,
+    "actual_CPU_ELF_consumer_provider_interposition_fixture": true,
+    "all_call_arguments_and_status_forwarded_exactly_once": true,
+    "wrong_shape_reentry_finite_writer_order_refusals": true,
+    "input_fixtures": 34,
+    "actual_saved_input_checks": 2,
+    "CPU_reference_refusals_before_model_open": 2,
+    "actual_input_preflight_passed": true,
+    "bad_input_permissions_rejected": true,
+    "default_and_prior_layer0_reference_C_tokens_unchanged": true,
+    "third_party_GGML_libraries_sanitized": false,
+    "numerical_GPU_units_recompiled": false,
+    "method_pins": {
+      "result.json": "3bece31d5ee9d382378b2933471a6aa8493ce90f3cecbaa2817474f0f1cba0f9",
+      "reference-link-result.json": "013c4cbeb84f3960140de35463789390722ab18e4c3089430530c7301bb2cf53",
+      "default-reference-source-check.json": "634a7750e7192811653b7323a967bfea7461185533056b45fc5a223841702456",
+      "blas-api.json": "e62dfc0e37f64c66f0efdbef97c3f736c43a422c43b7e1f5a36de8cb026fe297",
+      "blas-types.json": "b6144519fe5a1981124044fea9423aa14d37d7188f3e3253ee293cdcdf94fb5e",
+      "blas-abi-syntax.json": "d018f49a987b3cc1e7c63f123e938d7496a465f1ca0a0cb55b68c5b905164775"
+    }
+  },
+  "reference": {
+    "source_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+    "allocation_only_build": "R1016",
+    "binary_sha256": "5ba9a9a0d5ed2f335955dc08341769c4a9865e5e3f07c66c9b23ad323cd42b95",
+    "HC_source": "src/models/qwen4exp.cpp::llama_model_qwen4exp::graph::build_hc_mix",
+    "BLAS_source": "ggml/src/ggml-cuda/ggml-cuda.cu::ggml_cuda_mul_mat_cublas_impl",
+    "HIP_binding_source": "ggml/src/ggml-cuda/vendors/hip.h",
+    "CPU_graph_refusal_unconditional": true,
+    "CPU_graphs_refused": 0
+  },
+  "geometry": {
+    "prompt_tokens": 4633,
+    "accepted_prefix_tokens": 963,
+    "context": 262144,
+    "chunk": 2048,
+    "RoPE": "native",
+    "KV": "F16",
+    "physical_position": 2047,
+    "HC_k": 10240,
+    "HC_m": 320,
+    "HC_n": 2048,
+    "case_sha256": "fdf9262cafa8d1a38f3e1f9571352219996633ee22b7efe9cfbd79d8d14731d1"
+  },
+  "actual_BLAS_call": {
+    "source": 1,
+    "status": 0,
+    "trans_a": 112,
+    "trans_b": 111,
+    "m": 320,
+    "n": 2048,
+    "k": 10240,
+    "a_type": 2,
+    "b_type": 2,
+    "c_type": 2,
+    "lda": 10240,
+    "ldb": 10240,
+    "ldc": 320,
+    "compute_type": 0,
+    "algorithm": 160
+  },
+  "graph_metadata": {
+    "graph_precision": 0,
+    "graph_weight_storage": 1,
+    "graph_input_storage": 0,
+    "graph_output_storage": 0
+  },
+  "ABI_interpretation": {
+    "HIP_R_16F": 2,
+    "HIP_R_32F": 0,
+    "HIPBLAS_COMPUTE_16F": 0,
+    "HIPBLAS_COMPUTE_16F_contract": "compute will be at least 16-bit precision",
+    "actual_input_dtype": "F16",
+    "actual_output_dtype": "F16",
+    "graph_endpoint_dtype": "F32 after source-bound widening",
+    "internal_exclusive_F16_accumulation_proven": false,
+    "compute_override": null
+  },
+  "raw_F16_roundtrip_exact_values": 320,
+  "values_compared_per_row": 320,
+  "comparisons": {
+    "reference_raw_vs_LIE_native": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 1.2078704833984375,
+      "RMS": 0.20094912610161586,
+      "relative_L2": 0.007429952220199406
+    },
+    "reference_activated_vs_LIE_native": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.06362390518188477,
+      "RMS": 0.004615511829936476,
+      "relative_L2": 0.0028182159036501562
+    },
+    "reference_raw_vs_LIE_full": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 1.2086715698242188,
+      "RMS": 0.20099965454711488,
+      "relative_L2": 0.007431772087274343
+    },
+    "reference_activated_vs_LIE_full": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.06369543075561523,
+      "RMS": 0.0046280404664818375,
+      "relative_L2": 0.002825865103362846
+    },
+    "reference_raw_vs_LIE_rounded": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 1.2086029052734375,
+      "RMS": 0.20099038991848128,
+      "relative_L2": 0.00743137788890113
+    },
+    "reference_activated_vs_LIE_rounded": {
+      "values": 320,
+      "bit_equal": false,
+      "maximum_absolute": 0.06352949142456055,
+      "RMS": 0.004606509454383493,
+      "relative_L2": 0.002812677565070245
+    }
+  },
+  "all_four_R1026_HC_rows_bit_invariant": true,
+  "complete_case_final_logits_bit_invariant": true,
+  "LIE_model_rerun": false,
+  "retained_LIE_controls": [
+    {
+      "bytes": 1280,
+      "file": "lie-hc-native-raw.f32",
+      "sha256": "a726cb05043dd68f7056af31b43020b26b91691acaa549c9450155623a83d8fb"
+    },
+    {
+      "bytes": 1280,
+      "file": "lie-hc-native-act.f32",
+      "sha256": "fb5eaeb6599e5c0626919d04a2e632d02005afc93ff308469ca18b3c17b82799"
+    },
+    {
+      "bytes": 1280,
+      "file": "lie-hc-full-raw.f32",
+      "sha256": "e9a95cfe9dd87cb19b9452364b5c6d191b9458644dc3c9804e31ca1d0d2d50d9"
+    },
+    {
+      "bytes": 1280,
+      "file": "lie-hc-full-act.f32",
+      "sha256": "a1dbbca289b57ad100de807f856f74b57635efb4099d96c5e98bb4d848a7f3f7"
+    },
+    {
+      "bytes": 1280,
+      "file": "lie-hc-rounded-raw.f32",
+      "sha256": "f666d4ad62df613893c84a1df4a0113195ed6fdd01e5bd4791cc5322015c567c"
+    },
+    {
+      "bytes": 1280,
+      "file": "lie-hc-rounded-act.f32",
+      "sha256": "a33a8a46e2550350f158650824c6ed4f306397801536fe7054be53b8a367bf78"
+    }
+  ],
+  "model_commands": [
+    {
+      "engine": "reference",
+      "actual_exit_code": 0,
+      "wall_seconds": 66.04488849599147
+    }
+  ],
+  "qualification": {
+    "plan_sha256": "1db529a780019245fb16890ebe923761132e487893be8d7b742618418ae3cb58",
+    "runner_actual_exit": 0,
+    "workload_actual_exit": 0,
+    "review_actual_exit": 0,
+    "frozen_review_sha256": "41920c9132f5324b352f3cf830e57e7ecddf31ed3b1b06033f24adbc72ed3e2a",
+    "artifact_hashes_verified": 42,
+    "strong_sha256": "131ec98143421c0a0d99676cc190fd0bcaa0b6abd0d1b4b501ff816dfd443204",
+    "release_sha256": "1e97d5789c62fffc6d7319608981479656df6d09122e5cf2c52b147ab620b032",
+    "external_check_passed": true,
+    "two_owned_group_scans_empty": true,
+    "KFD_empty": true,
+    "boot_model_metadata_consistent": true,
+    "peak_CPU_C": 62.875,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "ports": [],
+    "future_grant": false,
+    "active_GPU_scope": false
+  },
+  "limits": [
+    "One first-HC row of one complete original case;not whole-model numerical equivalence.",
+    "The actual API requests at least16-bit compute and F16 output;this does not reveal exact internal accumulator instructions.",
+    "No full cross-backend weight/input tensor comparison or FP64 accuracy oracle.",
+    "The raw discrepancy is present before scale/SiLU;its full internal numerical cause is not established.",
+    "No original HTTP/cache/MTP/entropy replay,no task retry or quality fix.",
+    "No timing/throughput qualification or production numerical change."
+  ],
+  "original_mini": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0,
+    "original_attempts_per_task": 1
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "items_updated": [
+      "TB-A01",
+      "TB-A02"
+    ]
+  },
+  "next": "Retain the reference as an independent behavioral comparison,not a full-precision accuracy oracle. Return to original live-generation/MTP/cache/entropy causality under TB-A01/A02;do not replace native HC-down just to reproduce a lower-precision reference contract."
+}

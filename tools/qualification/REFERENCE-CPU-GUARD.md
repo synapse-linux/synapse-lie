@@ -331,3 +331,33 @@ into the real GPU client. R1029 qualifies the actual GPU positive path and
 captures native BK256 source31. The reference row is retained from R1026,
 without a new reference execution; it is not a mathematical accuracy oracle.
 [Executed method and limits](../../docs/development/validation/mini-hc-precision-r1027-r1029-2026-11-13.json).
+
+## Observe the reference HC-down BLAS contract
+
+With `LIE_QUAL_LAYER0_TRACE` and `LIE_QUAL_REFERENCE_HC_PRECISION`,
+`reference_hc_precision.{c,h}` selects the exact first-HC MUL_MAT/SCALE producer
+chain and reads each completed row before storage reuse. Both copies require
+GPU storage and finite320-element rows. The original four endpoints and full
+final logits must stay bit invariant. The graph/source geometry is fixed to
+F16[10240,320] weights and normalized F32[10240,2048] input; no generic selector
+or numerical modification is implied.
+
+Link `hc_blas_note.c` into the private reference executable and export only
+`hipblasGemmEx` and `hipblasSgemm` using `--export-dynamic-symbol`. The scoped C17
+observer resolves the real function with `RTLD_NEXT`,forwards every argument
+once,retains the exact status,and records types/dimensions without reading or
+exporting operand addresses. The Linux LP64 enum/signature binding is qualified
+against pinned SDK headers and the actual imported symbols. Other calls pass
+through. Wrong-shape calls cannot satisfy the armed HC observation.
+
+`test-reference-hc-precision.c` builds a fake provider with
+`LIE_HC_FAKE_PROVIDER`,a shared consumer with `LIE_HC_FAKE_CONSUMER`,and a driver
+without either macro. It tests real ELF executable/DSO interposition plus
+synthetic GGML metadata/writer contracts. Every numerical callback is synthetic;
+run normal and ASan/UBSan/default-LSan modes. These tests are not inference.
+R1031 qualifies the real GPU binding with unchanged outputs. Its actual API
+request is F16 inputs/output and at least16-bit compute;this does not establish
+exclusively F16 accumulation. The raw F32 graph row is widened from the F16
+output and every value is F16-representable. Treat it as a behavioral comparison,
+not a mathematical accuracy oracle.
+[Actual binding,results and limits](../../docs/development/validation/mini-reference-hc-precision-r1030-r1031-2026-11-13.json).

@@ -1,3 +1,31 @@
+## 2026-11-13 — reference raw HC-down and actual BLAS precision observed
+
+R1031 runs only the independent reference on the unchanged complete original
+case, reusing R1029 LIE controls. The actual first-HC call is `hipblasGemmEx`:
+F16 weights/input/output, default graph precision, and a request for at least
+16-bit compute. The F32 graph endpoint is widened from that output; all320raw
+values round-trip through F16 exactly. This does not prove exclusively F16
+internal accumulation or establish either backend as an accuracy oracle.
+
+The raw reference row already differs from native LIE by0.742995%relativeL2
+(denominator: native LIE), before scale/SiLU. All four R1026 reference endpoints
+and the complete-case final logits remain bit identical. This confirms a
+precision-contract difference in the comparison; replacing LIE HC-down merely
+to match this backend is unsupported. No original task is retried or rescored.
+
+Two focused normal/ASan/UBSan/default-LSan CPU tests qualify actual ELF shared-
+library interposition, unchanged call arguments/status and metadata refusals.
+34input fixtures, two saved-input checks and two pre-model CPU refusals pass;
+default and previous layer0 client C tokens are unchanged. No GPU numerical unit
+is rebuilt. The actual exported-symbol binding is witnessed during the GPU run.
+Model0(66.045s), review/runner0,42hashes/external0,CPUpeak62.875C;two empty owned
+scans/KFD,consistent boot/model/registry,owner-waived leases=[]/ports=[].
+
+Original Mini remains17PASS/twoFAIL,three stable IDs closed/five open. Continue
+original live-generation/MTP/cache/entropy causes under TB-A01/A02;no quality
+fix,production change,throughput promotion,reservation or future grant.
+[Actual API contract,raw comparisons and limits](development/validation/mini-reference-hc-precision-r1030-r1031-2026-11-13.json).
+
 ## 2026-11-13 — fixed-operand GPU controls do not support replacing HC-down
 
 R1029 preserves the complete original case and observes the native BK256 F16

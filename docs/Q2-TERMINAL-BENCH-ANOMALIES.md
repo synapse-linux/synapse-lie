@@ -11,6 +11,21 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1031 observes the actual reference first-HC BLAS call and raw/scale endpoints.
+It requests F16 inputs/output and at least16-bit compute; this does **not** prove
+exclusive F16 accumulation. All320raw values are exactly representable in F16.
+The raw reference row already differs from native LIE by0.742995%relativeL2
+(denominator:native LIE),before SiLU. All four prior reference endpoints and the
+complete-case final logits are unchanged by observation. This documents the
+comparison's precision mismatch;it is not a demonstrated inaccurate LIE kernel
+or the cause of empty finals. No full cross-backend operand/FP64 oracle is claimed.
+
+One reference command/review/runner0,42hashes/external0,CPUpeak62.875C;all owned
+scopes retired. Original Mini stays17PASS/twoFAIL;three IDs closed/five open.
+Continue the original live-generation/MTP/cache/entropy gaps under TB-A01/A02,
+without changing LIE merely to match a lower-precision reference contract.
+[Executed call observation and limitations](development/validation/mini-reference-hc-precision-r1030-r1031-2026-11-13.json).
+
 R1029 qualifies fixed-operand GPU precision controls for that first HC-down.
 Native BK256 F16 output is copied without replacing its numerical call. Existing
 F32 SGEMM compares the same weights with exact normalized F32 input and actual
@@ -720,7 +735,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | Original R959 is complete:17PASS/twoFAIL. Cython retains three quoted-token suffixes of8138/1678/2296copies of one DRY-exempt token. R1005's actual58K/72K diagnostics match41causal numerical rows and111sampling rows, including30DRY-adjusted rows; R1017 independently agrees on the leading candidate before one repetition, without reproducing the complete suffix or proving a repair. | Observe the actual failing HTTP sampling/cache/entropy state rather than treating fresh deterministic reconstruction as its replay. Keep the demonstrated default-breaker coverage limit separate from unproven numerical causes; no policy promotion from a scalar control. |
-| TB-A02 | All19R959tasks retain15empty finals. Independent frontiers corroborate conditional EOS. R1024 finds positive reconstructed target support for all963accepted tokens. R1029 native HC-down versus explicit F32 control differs0.001501%relativeL2 after activation;native SiLU replay and full final logits match bit for bit. The independent-reference difference remains0.281495%. | Observe reference raw HC-down and actual compute/output precision;do not equate backend disagreement with a faulty LIE kernel. Original live HTTP/cache/MTP/entropy and long-case trajectory gaps remain. No EOS mask, answer repair, CPU forward or harness edit;no quality fix is established. |
+| TB-A02 | All19R959tasks retain15empty finals. Independent frontiers corroborate conditional EOS;R1024 finds positive support for all963reconstructed accepted tokens. R1029 native HC-down is close to explicit F32 controls. R1031 witnesses F16 BLAS inputs/output and at least16-bit compute in the reference;its raw discrepancy precedes SiLU. All observed final logits stay bit invariant. | Continue original live HTTP/cache/MTP/entropy and long-case trajectory causality. The lower-precision reference contract does not justify replacing a LIE kernel to match it;neither is an FP64 accuracy oracle. No EOS mask,answer repair,CPU forward,harness edit or proven quality fix. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |
