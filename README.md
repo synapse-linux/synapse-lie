@@ -1,7 +1,9 @@
 The [no-quote DRY candidate suite](docs/development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json)
 is now running the original19Mini tasks,one attempt each. Same saved server,
-weights,medium/MTP and harness;only the quote breaker changes. No new suite
-score or default promotion is available yet.
+weights,medium/MTP and harness;only the quote breaker changes. Its
+[first completed task](docs/development/validation/mini-dry-first-task-r1036-2026-11-13.json)
+passes in7:41with9turns,one genuine missing-`plan` rejection and no empty finals.
+No complete new suite score or default promotion is available yet.
 
 [Completed baseline Mini result](docs/Q2-TERMINAL-BENCH.md): **17 PASS / 2 FAIL /
 0 exceptions**, all 19 original tasks completed. All 519 physical/native turns

@@ -1,3 +1,28 @@
+## 2026-11-13 — first no-quote candidate task PASS;one real rejection remains
+
+R1035's first original task,break-filter-js-from-html,passes in461.516596s
+(7:41),versus3349.251443s(55:49)in the independent R959baseline. Reasoning
+tokens79913->7644and native turns34->9explain much of the observed duration
+change;this is not an isolated kernel/entropy-matched performance comparison.
+Actual shared-core rates are1265.881PP/36.699TG t/s. The full suite remains
+active on task2,not qualified or promoted from this first outcome.
+
+R1036's CPU-only audit canonically decodes all nine physical outputs and replays
+the exact original parser/agent projection. All nine boundaries match. There
+is one original rejection:valid JSON missing the required `plan` field,with no
+tool execution on that rejected turn. No parser warnings,duration caps,empty
+finals,length-in-reasoning,backend failures or literal-token episodes occur in
+this completed task. Its longest identical-action run2consists only of two
+mark_task_complete calls,not repeated shell commands. No exact three-cycle is
+found in the inspected native/nonempty command-feedback projections;semantic
+usefulness and later tasks remain outside that claim.
+
+The actual control/native readers are reused unchanged;C17 metadata decoding
+and source-bound replay/classification pass,CPUpeak93.875C. No new GPU scope,
+model forward,verifier export,harness/runtime patch,task retry,answer repair or
+promotion. Original17/19baseline and stable three closed/five open IDs remain.
+[Completed first-task timing,boundaries and residual omission](development/validation/mini-dry-first-task-r1036-2026-11-13.json).
+
 ## 2026-11-13 — original19task no-quote DRY quality suite admitted
 
 R1035 is admitted at16:49:45UTC,keeper494073/start15832634. The original first

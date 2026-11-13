@@ -2,11 +2,27 @@
 # Q2 arithmetic: real task qualification
 
 **Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate,one attempt/task. The first task is active;
-no new full-suite score exists yet. Same server,weights,ROCm10,nativeRoPE,medium,
+Mini with the no-quote DRY candidate,one attempt/task. The first task passes;
+task2is active and no new full-suite score exists yet. Same server,weights,ROCm10,nativeRoPE,medium,
 MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
 task walls,PP/TG and anomaly counts separate;no harness patch or default promotion.
 [Frozen scope and live bindings](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
+
+The [completed first-task audit](development/validation/mini-dry-first-task-r1036-2026-11-13.json)
+preserves its remaining original rejection:valid JSON missing `plan`. All nine
+physical/native boundaries match;no empty final or literal-token episode is
+observed. No task or parser is repaired by the audit. These are independent
+attempts with different generated content,not a paired kernel benchmark.
+
+| First original task:break-filter-js-from-html | Completed R959baseline | Current R1035candidate |
+| --- | ---: | ---: |
+| Outcome | PASS | PASS |
+| Original task wall | 55:49 | 7:41 |
+| Reasoning tokens | 79913 | 7644 |
+| Native turns | 34 | 9 |
+| Original parser rejections | 3 | 1(missing `plan`) |
+| Empty finals | 2 | 0 |
+| Shared-core PP/TG t/s | 1301.703/34.610 | 1265.881/36.699 |
 
 **2026-11-13 — original R959 complete:** medium thinking, embedded MTP,
 ROCm10/native RoPE, C1/chunk2048/context262144. The original19tasks finish

@@ -12,13 +12,22 @@ close an anomaly. No item below is fixed by this documentation change.
 ## Checkpoint and scope
 
 R1035 is the current original-task qualification of the no-quote DRY candidate.
-The first of19original tasks is live;one attempt each,same saved server and
+The first original task passes and task2is live;one attempt each,same saved server and
 medium/MTP/nativeRoPE/runtime/cache/harness. Actual receipts verify232original
 source files,six Harbor pins and actual MTP/thinking/cache admission. No new
 score or quality fix exists yet. The completed17/19baseline and all its anomalies
 remain preserved. This advances the TB-A01 policy hypothesis to task testing;
 it does not close TB-A02 or turn a passing task into a generation repair.
 [Current frozen scope and admission](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
+
+R1036audits that first completed task:PASS7:41versus55:49baseline,reasoning
+79913->7644and turns34->9. All nine physical/native boundaries match. One real
+rejection remains:valid JSON missing `plan`. There are no empty finals,parser
+warnings or literal-token episodes. A two-turn identical-action run contains
+only completion markers and no shell calls;no exact three-cycle is found.
+These observations do not repair the omission,prove policy causality or close
+the five open IDs. R1035 remains active;the audit adds no GPU scope or retry.
+[Completed first-task evidence](development/validation/mini-dry-first-task-r1036-2026-11-13.json).
 
 R1034 now tests the quote-breaker candidate in real GPU generation. Both arms
 start from bit-identical saved-prefix logits and share their first14output
@@ -949,6 +958,9 @@ without changing native rewards or hiding warnings. These are investigation
 priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A01 — P1: excessive reasoning and within-response repetition.**
+  **R1036 first original task:** no literal-token episode in9turns/7644reasoning
+  tokens;taskPASSin7:41. This is the first partial quality observation of R1035,
+  not a full-suite or causal repair. The missing-`plan` rejection is retained.
   **R1034 natural continuation:** the no-quote candidate reduces fragment
   occurrences26->10and longest identical run10->3at the same41-token count.
   Initial logits match and the first14tokens agree.32cycles emit122/41tokens;
@@ -1056,6 +1068,10 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  R1036finds no empty final among all nine physical/native turns of R1035's
+  first task,versus two in its completed baseline. EOS,thinking and output
+  bounds are unchanged. One independent attempt does not explain the15prior
+  empty finals or qualify a universal fix;continue the same suite unchanged.
   R999 adds two completed extract-elf cases:6996/771reasoning tokens with coreSTOP,
   zero forced thinking and output counts below253378/250761limits. Both terminals
   equal the declared original GGUF EOS, using an independent raw metadata read.
@@ -1183,6 +1199,11 @@ priorities, not confirmed product-defect severities.
   diagnostic or rerun must have a new identity.
 
 - [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
+  R1036preserves one source-bound `MISSING_FIELDS` rejection from the candidate's
+  first original task. The generated JSON is valid but omits required `plan`;
+  all nine physical/native boundaries match,no tool is executed for the rejected
+  reply,and the task ultimately passes. No filler field,answer repair,harness
+  patch or software-quality repair is inferred from that PASS.
   R908 `mteb-retrieve` and R910 low fail `test_data_matches` while passing
   `test_result_exists`, with zero native exceptions/backend failures. R895
   nginx failed one of eight native checks. Later R908 nginx and R911/R912 MTEB
@@ -1336,6 +1357,10 @@ priorities, not confirmed product-defect severities.
   [Actual closure and regression scope](development/validation/mini-parser-diagnostic-closed-r1007-2026-11-13.json).
 
 - [ ] **TB-A08 — P2: cross-turn repeated actions are not covered by token counters.**
+  R1036finds a longest identical-action run2in the candidate's first task.
+  Both calls are mark_task_complete with zero shell commands. Exact native/
+  nonempty command-feedback projections find no three-cycle over those nine
+  turns;this does not exclude semantic retries or later-suite cycles.
   The [complete R895 diagnostic](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-THINKING-DIAGNOSTICS-R895.csv)
   records long exact periodic roundtrips in no-thinking break-filter, regex and
   mailman, including cases with zero within-response token-repeat episodes.
