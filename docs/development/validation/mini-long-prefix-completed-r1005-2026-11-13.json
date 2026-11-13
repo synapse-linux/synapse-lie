@@ -1,0 +1,156 @@
+{
+  "schema": "synapse-lie.original-long-prefix-numerical-and-sampling.v1",
+  "date": "2026-11-13",
+  "classification": "SAVED-ORIGINAL-WEIGHT-DIAGNOSTIC-NOT-ORIGINAL-ENTROPY-REPLAY-OR-QUALITY-REPAIR",
+  "plan_sha256": "eac2343d4ea85f444051bcd778f8791d6deaf1f8f1a559afdb9e52a4d94bd6fd",
+  "parent_comparison": {
+    "artifact_hashes_verified": 269,
+    "collection_sha256": "241b64de881674d762fd7d759321d5f39dd118242dd6bfb941cc74497e307868",
+    "original_operational_passed": true,
+    "plan_sha256": "42f9bdd25309101319fd41bb62cef4fbe2b51ec01a130bf5766eccb8d0cbc294",
+    "release_sha256": "2c87880aad7a4439f499da24d6ec4e0070479790a73a80123dcdedaa9d33d76e",
+    "strong_sha256": "f0811acf54e21957281fe004512985d2be393ff57c303daef927a37e62d13357"
+  },
+  "diagnostic_binary_sha256": "8acaf93d850e42586eb1c2f8379babe4d2de272ce02931b1973deb38521c8ace",
+  "original_server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "original_long_input_proof_sha256": "a0ff28be1ed73656dc386725a04fef95457b2a183749bab949be6100097ab823",
+  "actual_long_template_tokenizer_proof_sha256": "8f2f9c0e5febaea4d53fc7b79dd806989876012623e7b7473589f4d49c6e9459",
+  "operational_review_passed": true,
+  "independent_prefix_review_passed": true,
+  "sampling_review_passed": true,
+  "cases": [
+    {
+      "case": "selected-terminal-frontier",
+      "prompt_tokens": 71661,
+      "forced_accepted_prefix_tokens": 141,
+      "total_frontier_tokens": 71802,
+      "context": 262144,
+      "chunk": 2048,
+      "case_sha256": "78c839eb949f345cafb3f28e1abf4d867ca1101bab55d8cfdc29546cb13f761b",
+      "capture_sha256": "b5c73ae63b925bd752e49c17256ae6cf3e8aab71626aa4cc611dce52ea6face9",
+      "completed_arms": 11,
+      "warmup_cycles": 0,
+      "independent_prefix_comparisons": {
+        "before_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "after_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "after_confirmed_seed": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        }
+      },
+      "actual_first_forward_checked": true,
+      "causal_verification_rows": 24,
+      "different_causal_rows": 0,
+      "sampling_counts": {
+        "rows": 59,
+        "DRY_adjusted_rows": 30,
+        "FP64_rows_equal": 59,
+        "proposals": 24,
+        "verifications": 24,
+        "accepted": 24,
+        "rejected": 0,
+        "ordinary_draws": 11
+      },
+      "sampling_result_sha256": "1e42f6c81dc7a83c3d90b0142fe529fb6e8fbaf4e65da3d45adc16aab9e64b8e"
+    },
+    {
+      "case": "preceding-MTP-state",
+      "prompt_tokens": 56904,
+      "forced_accepted_prefix_tokens": 1371,
+      "total_frontier_tokens": 58275,
+      "context": 262144,
+      "chunk": 2048,
+      "case_sha256": "a2ba4246cb935eedb324b539357a1fea10a538c517d77144b0d392b1904fa32d",
+      "capture_sha256": "370612fd4a3b9e2f246d11522c3494bdfd9ea2976b9c740d1226d984527d5aac",
+      "completed_arms": 11,
+      "warmup_cycles": 0,
+      "independent_prefix_comparisons": {
+        "before_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "after_warmup": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "after_confirmed_seed": {
+          "different_elements": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        }
+      },
+      "actual_first_forward_checked": true,
+      "causal_verification_rows": 17,
+      "different_causal_rows": 0,
+      "sampling_counts": {
+        "rows": 52,
+        "DRY_adjusted_rows": 0,
+        "FP64_rows_equal": 52,
+        "proposals": 24,
+        "verifications": 17,
+        "accepted": 9,
+        "rejected": 8,
+        "ordinary_draws": 11
+      },
+      "sampling_result_sha256": "95e8dc909e24adcaab4839795cc5ac7b22048d0164439cf8624ed37248b42d08"
+    }
+  ],
+  "sampling_totals": {
+    "rows": 111,
+    "DRY_adjusted_rows": 30,
+    "FP64_rows_equal": 111,
+    "proposals": 48,
+    "verifications": 41,
+    "accepted": 33,
+    "rejected": 8,
+    "ordinary_draws": 22
+  },
+  "all41causal_verification_rows_bit_equal": true,
+  "inventory_hashes_verified": 581,
+  "collection_sha256": "6dc02cbe1a3e868f15612104d5bf56e48fde37c99c76b2af09a6dfe450576c24",
+  "strong_sha256": "1393c1df582b2b9359c506a378783dbae722878d4a91693d15da53baa7d84e8e",
+  "release_sha256": "a030e3258263a7b2b15128bf19f1e3a48aae94b4b2f2d2d004ee4cf1eba3be69",
+  "external_retirement_passed": true,
+  "sampler_reference_source_sha256": "b6e7f2c3d494d1876eaafd40515af6b4279001cccdfd265205f3cd40a11b87a9",
+  "sampling_review_sha256": "b40a343253513df6062291d61b44d3188887d77bdf310fc171a1b8fe2300445c",
+  "CPU_sampling_review": {
+    "actual_exit_code": 0,
+    "elapsed_s": 9.498371939989738,
+    "peak_C": 95.0,
+    "limit_C": 98
+  },
+  "initial_local_freeze_failure_preserved": true,
+  "initial_failure_before_plan_stage_or_GPU": true,
+  "local_missing_observer_reader_corrected_without_plan_or_target_change": true,
+  "scope_validator_only_changed_constants": true,
+  "negative_scope_checks_refused": 9,
+  "lifecycle_functions_unchanged": 20,
+  "numerical_binary_or_production_source_changed": false,
+  "original_task_harness_verifier_or_sampling_policy_changed": false,
+  "original_task_retried_or_rescored": false,
+  "original_entropy_or_HTTP_cache_state_resumed": false,
+  "independent_model_arithmetic_qualified": false,
+  "original_failure_reproduced": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "source_sha256": "adbf7e8ac7f1bf6257f979a334e5b6180f9bf77501cc38a4c7298b9b7cbd5700",
+  "limits": [
+    "Both exact retired long physical prompts and accepted past output prefixes are preserved, using native RoPE/context262144/chunk2048 and unchanged DRY controls, warmup0 and a fresh deterministic seed42. No future token or EOS is imposed.",
+    "Fresh complete-prefix reconstruction and legal first-forward rows agree bit for bit with restored state. All41causal verification rows agree with sequential target evaluation; both capture cases complete11arms.",
+    "The unchanged original-law reader agrees on111rows, including30DRY-adjusted rows,33accepted and eight rejected verifications. These are actual captured model rows, not synthetic input distributions.",
+    "No divergence is found within this bounded method. It does not recover the old HTTP/cache/entropy state, reproduce the original failure, establish independent complete model arithmetic or prove general quality.",
+    "The original full19outcomes remain17PASS/twoFAIL. No production numerical/sampling/default change, EOS mask, benchmark patch, retry or quality fix follows; seven issue IDs remain open."
+  ]
+}

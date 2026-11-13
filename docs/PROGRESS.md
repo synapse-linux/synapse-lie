@@ -1,3 +1,23 @@
+## 2026-11-13 — actual long-prefix state and original sampling checks agree
+
+R1005 extends the unchanged diagnostic to the two preserved original frontiers:
+71802tokens before the observed empty final and58275before the first literal
+repetition. Both11-arm captures complete with actual first-forward comparisons.
+Independent prefix/state rows and all41causal verification rows are bit equal.
+The unchanged original-law CPU reader passes111captured model rows, including
+30DRY-adjusted rows,33accepted and eight rejected verifications. This is actual
+long-input model data, not the earlier synthetic or short-prefix coverage.
+
+All581collection hashes and external retirement pass. CPU review exits0 in9.498s,
+peak95C<98C. An initial local scope-validator failure occurs before plan/stage/GPU;
+only four scope constants change and nine negative scopes reject. A missing local
+read-only observer is added without changing the frozen plan or remote keeper.
+No numerical binary, production policy or original task changes. Fresh seed42
+and complete input reconstruction do not recover the old HTTP/cache/entropy
+state or provide independent model arithmetic; no original quality failure is
+claimed reproduced or fixed. Seven issue IDs remain open; no further GPU scope
+is admitted or reserved. [Actual long-state and original-law result](development/validation/mini-long-prefix-completed-r1005-2026-11-13.json).
+
 ## 2026-11-13 — original full suite complete; state comparison does not close generation issues
 
 R1002 reconciles all19original tasks:17PASS/twoFAIL/no exceptions,519exact

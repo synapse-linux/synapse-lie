@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1005 completes the preserved58K/72K input diagnostic with the unchanged numerical
+binary and original sampling controls. Both first-forward/state comparisons and
+all41causal verification rows are bit equal. The unchanged original-law reader
+matches111captured model rows, including30DRY-adjusted rows,33acceptances and eight
+rejections. All581collection hashes and external retirement pass. This bounds
+the tested state/sampling paths; fresh deterministic reconstruction does not
+recover the old HTTP/cache/entropy state or independently qualify complete model
+arithmetic. No original quality failure is reproduced/fixed and no original task
+is retried. All seven open IDs remain open; no next GPU scope is reserved.
+[Actual long-input coverage and remaining limits](development/validation/mini-long-prefix-completed-r1005-2026-11-13.json).
+
 R1002 closes the original full19 inventory:17PASS/twoFAIL/no exceptions,
 519physical/native turns checked,40original parser rejections and15empty finals.
 MTEB passes in25:30.867, including7:55.267of verifier work; one early cold-prefix

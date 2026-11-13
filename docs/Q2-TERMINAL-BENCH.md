@@ -51,6 +51,13 @@ DRY-adjusted model row is covered. This is not a generation quality fix or the
 long-context qualification. [Completed diagnostic and explicit exclusions](development/validation/mini-independent-prefix-completed-r1004-2026-11-13.json).
 The [stable anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md) still has seven open
 items; the original benchmark and saved production runtime are unchanged.
+R1005 subsequently completes the actual58K/72K prefix diagnostics:41causal rows
+and the independent state/first-forward comparisons are bit equal;111original-law
+sampling rows match, including30DRY-adjusted rows,33acceptances and eight
+rejections. This broader bounded result still does not reconstruct the original
+HTTP/cache/entropy session or prove independent model arithmetic/general quality.
+The GPU is released; no further scope is reserved.
+[Long-input numerical and sampling evidence](development/validation/mini-long-prefix-completed-r1005-2026-11-13.json).
 Earlier dated checkpoints below are historical.
 
 **Historical owner request, 2026-11-06:** original Mini Core-19 with thinking OFF
