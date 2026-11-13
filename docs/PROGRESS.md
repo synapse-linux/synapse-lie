@@ -1,3 +1,40 @@
+## 2026-11-13 — original verifier timing attribution closed with measured external bounds
+
+R1011 reconciles all 743 saved passive MTEB snapshots and the strong-bound
+original receipt. All 120 observed execs have paired start/end events and exit0.
+The verifier-script execution takes 471.069112 s inside the 475.266903 s native
+verifier phase, after the agent phase; measured boundary gaps are 4.194191 s /
+0.003600 s. These intervals are not LIE generation or a network-transfer
+measurement. No benchmark, dependency, answer or original score changes.
+
+TB-A05 closes its phase-attribution/external-limitation scope. Historical setup
+uncertainty and mailman's package-mutation origin remain explicit limitations;
+TB-A03, generation and task-quality investigations stay open. The stable
+checklist is now three closed / five open, with the same eight issue IDs.
+Two local metadata analyses pass below 98 C. The initial relative/absolute-path
+assertion failure and an unused SSH timeout remain preserved; the successful
+join uses already collected, hash-bound metadata, not a target retry.
+[Exact original intervals and source bindings](development/validation/mini-mteb-phase-attribution-r1011-2026-11-13.json).
+
+## 2026-11-13 — independent reference refuses CPU graph fallback
+
+R1010 implements a standalone C17 reference guard, without editing upstream
+arithmetic or LIE production paths. Both registered CPU factory routes install
+callbacks that return failure before direct or planned graph execution; the
+reference scheduler propagates failure. Host allocation/transfers remain valid.
+Normal and ASan/UBSan/default-LSan synthetic tests pass with eight refused
+graphs and unchanged sentinels per run, peak CPU 83.625 C under the 98 C guard.
+The initial sandbox LSan/ptrace failure remains retained; leak checks are not
+disabled. Third-party libraries are source-verified but not sanitizer-built.
+[Actual checks, source pins and limits](development/validation/mini-reference-cpu-guard-r1010-2026-11-13.json).
+
+Read-only SSH reaches .157 again with the retained boot identity. Its current
+KFD client list is empty, installed ROCm is 7.2.4, and no new model/GPU scope is
+admitted. The completed original suite used the separate portable ROCm10 runtime;
+the independent reference still needs its build/runtime binding and actual GPU
+qualification. The README now distinguishes the complete 17/19 suite from the
+historical admission/pending entries. Six anomaly IDs remain open.
+
 ## 2026-11-13 — terminal probabilities redirect the independent-reference investigation
 
 R1008 computes original-law target distributions on already collected rows:
@@ -45213,21 +45250,3 @@ about14seconds old,so this is continuing activity,not only a live PID.
 Native result absent;OFF16/18/9PASS,ON waits. Observer0,local CPU51.375C<98C,
 no model request added,no harness/runtime/input/budget changes or restart.
 [Dated recurrence evidence and limits](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-NOTHINK-MTP-R891.md#overfull-hbox-remains-active1219utc).
-## 2026-11-13 — independent reference refuses CPU graph fallback
-
-R1010 implements a standalone C17 reference guard, without editing upstream
-arithmetic or LIE production paths. Both registered CPU factory routes install
-callbacks that return failure before direct or planned graph execution; the
-reference scheduler propagates failure. Host allocation/transfers remain valid.
-Normal and ASan/UBSan/default-LSan synthetic tests pass with eight refused
-graphs and unchanged sentinels per run, peak CPU 83.625 C under the 98 C guard.
-The initial sandbox LSan/ptrace failure remains retained; leak checks are not
-disabled. Third-party libraries are source-verified but not sanitizer-built.
-[Actual checks, source pins and limits](development/validation/mini-reference-cpu-guard-r1010-2026-11-13.json).
-
-Read-only SSH reaches .157 again with the retained boot identity. Its current
-KFD client list is empty, installed ROCm is 7.2.4, and no new model/GPU scope is
-admitted. The completed original suite used the separate portable ROCm10 runtime;
-the independent reference still needs its build/runtime binding and actual GPU
-qualification. The README now distinguishes the complete 17/19 suite from the
-historical admission/pending entries. Six anomaly IDs remain open.

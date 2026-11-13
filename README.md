@@ -5,8 +5,8 @@ All 2,889 collected artifacts and external retirement checks pass. Failed tasks
 remain failed; a passing task does not establish correct generation.
 [Full reconciliation](docs/development/validation/mini-full-suite-r1002-2026-11-13.json).
 
-The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has two closed
-items and six open items. Current short/long state and sampling checks narrow
+The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed
+items and five open items. Current short/long state and sampling checks narrow
 the investigation without proving independent model arithmetic. A separately
 fetched reference admits the original metadata catalog; its new C17
 [CPU-graph refusal guard](tools/qualification/REFERENCE-CPU-GUARD.md) passes

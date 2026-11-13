@@ -44,6 +44,12 @@ including its two failures; Gufo **13:48:35**,
 all passes. These totals do not establish a speedup with different weights,
 profiles/outcomes and unrecorded reference sampling. [Pinned comparison fields](development/validation/mini-published-gufo-times-r1003-2026-11-13.json).
 
+For MTEB, the original verifier-script exec accounts for 471.069112 s of its
+475.266903 s native verifier phase, after agent execution. These measured
+intervals explain verifier time separately from LIE generation; they do not
+attribute every second to downloads.
+[Phase/event attribution](development/validation/mini-mteb-phase-attribution-r1011-2026-11-13.json).
+
 The subsequent independent-prefix diagnostic has operational/numerical-state
 checks passed, but its separate sampling reviewer retains exit1 for a naturally
 terminal case with no MTP proposals. Eleven ordinary reference draws match; the

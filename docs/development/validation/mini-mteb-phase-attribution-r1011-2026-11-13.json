@@ -1,0 +1,74 @@
+{
+  "schema": "synapse-lie.original-mteb-verifier-attribution.v1",
+  "date": "2026-11-13",
+  "task": "mteb-retrieve",
+  "classification": "MEASURED-ORIGINAL-VERIFIER-EXEC-NOT-LIE-GENERATION-TIME",
+  "original_reward": 1,
+  "original_exception": null,
+  "original_receipt_sha256": "aa00b5ff6483d1b0b1885e30efca1ae758e6cb99e15c5efa4a065ddb289db852",
+  "original_plan_sha256": "33caa435c3229578f6011062135033c7bf05723489e2ebf27856a75a1f65b172",
+  "original_strong_sha256": "4f19ec46fcca84b8077d569f7656a099a03f8946c188d3796f4cfaed7cdf5790",
+  "original_phase_seconds": {
+    "environment_setup": 7.527854,
+    "agent_setup": 9.860653,
+    "agent_execution": 1014.767257,
+    "verifier": 475.266903
+  },
+  "paired_original_verifier_exec_seconds": 471.069111698,
+  "verifier_exec_fraction_percent": 99.11675076141373,
+  "verifier_before_exec_seconds": 4.194191,
+  "verifier_after_exec_seconds": 0.0036,
+  "original_verifier_exec_starts_after_agent_phase": true,
+  "exec_inside_native_verifier_phase": true,
+  "original_test_script_invocation": true,
+  "paired_original_exec_count": 120,
+  "paired_nonzero_exits": 0,
+  "unpaired_exec_count": 0,
+  "passive_snapshot_count": 743,
+  "snapshot_inventory_sha256": "dc2dfbeb5b91d0f32b29587647aaa1de7027e497191dbfb8360ca8e6c9e8fd76",
+  "passive_reader_sha256": "5354d30541d743b400644728d1e51e1d9a1b9a8b4173dc59e22d98a280a7d905",
+  "reconciliation_reader_sha256": "1a2424ccf459f79515920cd2d3cbbc28914c52fb2b7cab0067010ea49155e24b",
+  "test_source_pin_from_original_plan": "404ce42339d0b4df9912282a16f7c875ebc2453d40a9312b671f356208238215",
+  "raw_commands_logs_or_logical_identifiers_exported": false,
+  "original_benchmark_modified": false,
+  "task_retried": false,
+  "new_GPU_or_model_work": false,
+  "future_grant": false,
+  "mailman_external_bootstrap_limit": {
+    "verifier_seconds": 6.494534,
+    "original_reward": 0,
+    "test_runner_could_not_start": true,
+    "package_mutation_origin_known": false,
+    "source_bound_classification": "docs/development/validation/mini-mailman-boundary-bootstrap-r982-2026-11-13.json",
+    "source_sha256": "309636854098ecc1763680601d40f3635857884d98f718536ed5d2bafdc7c4e9"
+  },
+  "limits": [
+    "471.069 seconds is the observed original verifier-script exec, including bootstrap and tests. It is not measured GPU time or a measured network-transfer interval.",
+    "The original native verifier phase is 475.267 seconds. Its observed start/end gaps remain explicit; no unobserved remainder is assigned to transport or inference.",
+    "Historical setup failures and the unknown origin of mailman package state remain retained external limitations. No task repair, dependency installation, rescore or universal quality fix follows.",
+    "This closes TB-A05 phase-attribution scope through reproducible measured external bounds. Historical recording-install cause (TB-A03), generation and task-quality issues remain separately open."
+  ],
+  "local_checks": {
+    "passive-thermal": {
+      "actual_exit": 0,
+      "peak_C": 90.25,
+      "result_sha256": "c7bb69197effd7850de5188c76ac73e5ef0350e5f921c8c8ce5ba8814c452aae"
+    },
+    "reconcile-resolved-thermal": {
+      "actual_exit": 0,
+      "peak_C": 87.875,
+      "result_sha256": "8c2de80b38c2ed41a80f85c87eb3a021f42b05b488964a468e6d385e138c83c5"
+    }
+  },
+  "initial_local_reconciliation_failure": {
+    "actual_exit": 1,
+    "classification": "LOCAL-RELATIVE-ABSOLUTE-PATH-CHECK",
+    "record_sha256": "9dda6bea180d58d9984565e781ca19be050d0d04ba9b8b6456990f01d68a4a56"
+  },
+  "unused_remote_metadata_query": {
+    "actual_exit": 255,
+    "classification": "SSH-CONNECTION-TIMEOUT",
+    "not_used_as_data": true,
+    "task_or_GPU_restarted": false
+  }
+}

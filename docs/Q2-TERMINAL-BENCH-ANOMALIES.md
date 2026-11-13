@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1011 closes **TB-A05's timing attribution and measured external-limitation
+scope**. The final passive inventory pairs all 120 observed original container
+execs; its 471.069112-second verifier-script execution lies entirely inside the
+475.266903-second native verifier phase, after agent execution. The 4.194191 /
+0.003600-second boundary gaps stay explicit. No unmeasured remainder is assigned
+to downloads, GPU work or transport. Historical install uncertainty and mailman's
+unknown package-mutation origin remain recorded external limitations; no benchmark
+repair or quality fix is claimed. Three issue IDs are closed; five remain open.
+[Original phase/event join and retained limits](development/validation/mini-mteb-phase-attribution-r1011-2026-11-13.json).
+
 R1010 adds the standalone C17 CPU-graph refusal guard for the pinned independent
 reference. Normal and ASan/UBSan/default-LSan synthetic tests pass: both CPU
 factory routes, direct/planned/scheduler execution, unchanged output sentinels
@@ -605,7 +615,7 @@ binds the new findings and focused CPU checks.
 | TB-A02 | All19R959 tasks retain15empty finals. Tested short/long reconstructed states match; the short frontier gives EOS probability 1 after top-k/top-p, the long frontier 0.1324000842. R1009's independent qwen4exp loader now admits the original metadata catalog, without tensor data or forward. | Qualify an independent same-weight GPU target comparison before attributing the point-mass terminal to RNG. Metadata admission is not numerical or memory-fit qualification; reject CPU neural forward/fallback. Retain the original live HTTP/cache/entropy-state gap. No fabricated answer, EOS mask or harness edit. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | Full original suite is reconciled. OpenSSL reports five passed/one failed check: an application-exit assertion fails with missing cryptography already visible before verification. This differs from mailman bootstrap failure. Historical Git permission and R945 filter assertions stay preserved. | Preserve generated-artifact failures independently of healthy serving and the passing bounded state/sampling tests. Do not repair the task/dependencies or rescore it; original state/probability and historical permission causes remain unproven. |
-| TB-A05 | Historical MTEB/OCaml verifier delays remain attributed only in part. R982 identifies missing curl/uv and unmet APT dependencies in current mailman verifier bootstrap. R985 joins the same package/dependency error to earlier native agent feedback; the pinned test runner could not be invoked. | Establish the clean-baseline/package-mutation origin where evidence permits and finish passive MTEB attribution. Preserve reward0; do not patch/install/retry the benchmark or call task wall GPU latency. |
+| TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | **Closed for diagnostic/native classification and inspected framing:** R1002 reconciles all519physical/native turns/all40original rejections and2889inventory hashes. R1007's ten focused regression tests pass. Original Gufo normalization and accepted ATIF prose are distinguished from raw rejected output. | Malformed generated content remains TB-A01/TB-A02. No universal numerical-correctness claim, benchmark patch or command-success inference follows from boundary equality. |
 | TB-A08 | R991 recovers historical nonempty command/feedback cycles, including mailman's period22. R1002 applies the same projection to all519current turns: no nonempty three-cycle at periods1..32; Cython's three identical native roundtrips are empty parser recoveries, not executed commands. | Preserve semantic/unproductive-retry uncertainty and investigate any demonstrated LIE-owned history/context/termination defect. Exact-cycle absence alone does not close this item. |
@@ -777,7 +787,7 @@ Prior R926 stopped locally before SSH because of an observer CLI bound; no
 model/task ran under that plan. Its failure and the earlier relink failure
 remain retained. No new task score, production-default promotion or future grant.
 
-## Stable checklist (two closed, six open)
+## Stable checklist (three closed, five open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
 without changing native rewards or hiding warnings. These are investigation
@@ -1043,7 +1053,7 @@ priorities, not confirmed product-defect severities.
   quality limitation with evidence. Never edit the task or feed its expected
   answer to the model to close this item.
 
-- [ ] **TB-A05 — P2: long verifier/setup time and bootstrap uncertainty.**
+- [x] **TB-A05 — P2: long verifier/setup time and bootstrap uncertainty.**
   Original MTEB verifier intervals are **483.277182 / 475.414674 / 476.100047 s**
   for low/medium/high, independently of their different agent times. Roughly
   eight minutes must not be reported as GPU inference or thinking overhead.
@@ -1079,10 +1089,16 @@ priorities, not confirmed product-defect severities.
   top-level import. Ten native empty terminal polls precede that error/install
   attempt; they request17seconds total, not ten measured minutes. Do not label
   them missing model answers, a pip-install delay or a whole-task GPU stall.
-  **Next:** use the existing passive observer at R959's original MTEB task19 to
-  attribute its actual bootstrap/exec intervals. Reconcile those with native
-  phase boundaries after completion. No R931 verifier remains to collect;
-  do not repeat already qualified OCaml timing or assign waits to GPU inference.
+  **Closed attribution, R1011:** all 743 retained passive snapshots are
+  reconciled. All 120 observed exec start/end pairs complete with exit0. The
+  original verifier-script exec takes471.069112s entirely inside the native
+  475.266903s verifier phase, after agent execution; boundary gaps are4.194191s
+  before and0.003600s after. This is script execution including bootstrap/tests,
+  not a network-transfer measurement or LIE generation time. Remaining package
+  origin and historical installation uncertainty stay documented external
+  limitations, not repaired dependencies or assessed artifact assertions.
+  No LIE-owned environment/transport defect is established by these intervals.
+  [Reproducible phase/event join](development/validation/mini-mteb-phase-attribution-r1011-2026-11-13.json).
   **Close when:** phase attribution is
   reproducible and any owned environment/transport cause has a verified fix,
   or an external limitation is documented with measured bounds. Keep aborted
