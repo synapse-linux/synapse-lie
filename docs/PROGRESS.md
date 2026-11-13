@@ -1,3 +1,28 @@
+## 2026-11-13 — separate current-DRY sampling replay is qualified offline
+
+R981 prepares the missing sampling-law review for the later numerical capture.
+The existing R967 operational/independent-state reviewers remain unchanged;
+they do not themselves reconstruct DRY-adjusted sampling decisions. The new
+separate CPU reader reuses the unchanged R978 original-algorithm definitions and
+bound library. It compares dense/compact F32 DRY transforms, ordered FP64
+distributions, proposal masses, chosen/residual tokens, accept/reject and RNG.
+It also reconstructs each recorded64-token history from the hash-bound physical
+case, warmup outputs, seed and preceding proposals or accepted/residual tokens.
+
+Four explicitly synthetic no-DRY/DRY accept/reject scenarios pass. Eleven
+deliberate option, decision/RNG, proposal, history, blob, completeness and
+classification defects refuse; JSON float equivalence and four integral-type
+refusals are checked. Both actual pinned historical no-DRY captures replay all
+148rows/63verifications/22draws, now with physical history reconstruction.
+Actual exit0,3.237s,93.75C<98C. A capture's declared classification is not treated
+as independent model-execution provenance; full operational review stays needed.
+
+No actual current-DRY model capture has yet been replayed. The active original
+Mini, qualified R967 kit/controller, runtime and benchmark remain unchanged.
+Apply this separate reader to the later complete captures after their original
+operational review; it does not prove GPU-state correctness or a generation fix.
+Seven issue IDs remain open. [Executed qualification, defects and exact scope](development/validation/mini-current-dry-sampling-review-r981-2026-11-13.json).
+
 ## 2026-11-13 — complete vocabulary and DRY breaker construction match references
 
 R980 closes the separate breaker-construction coverage gap left by R978, using

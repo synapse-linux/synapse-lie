@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R981 adds a separate offline sampling-law review for the forthcoming DRY capture,
+without editing the qualified R967 kit. It reuses the unchanged original DRY/MTP
+references and independently reconstructs recorded history from physical case,
+warmup, seed and accepted/proposed tokens. Four synthetic DRY/no-DRY accept/reject
+cases pass; eleven deliberate defects refuse. Both actual historical no-DRY
+captures replay148rows/63verifications/22draws. Current-DRY model data, independent
+GPU state and generation quality remain unqualified. Apply this reader after the
+later capture's existing full operational review; declared capture classification
+alone is not model-execution provenance. No runtime fix or issue closure.
+[Qualified separate review and exclusions](development/validation/mini-current-dry-sampling-review-r981-2026-11-13.json).
+
 R980 independently checks the input that R978 supplied precompiled: all248,320
 vocabulary pieces agree with the original Gufo tokenizer, and the unchanged
 upstream overlap algorithm produces the same1,914unique default DRY records as
