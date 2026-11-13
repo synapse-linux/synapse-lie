@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R971 checks another bounded hypothesis: three recurrent forward/restore source
+bodies equal the original reference, and the saved server's code preserves the
+expected FP32 rounding dependencies. Static mutation controls and both ISA
+extraction gates pass. This is not executed GPU-state/snapshot qualification;
+the live mapping observation retains an unresolved VMA/file device difference
+and denied direct map-file inspection. The prepared accepted-token frontier
+also excludes the separately selected terminal. No kernel change is justified
+by these checks, and the actual independent model comparison is still needed.
+[Static source/ISA result and limits](development/validation/mini-gdn-state-static-r971-2026-11-13.json).
+
 R970 now joins every physical/native output across the seven completed original
 tasks: 108 turns, 214 commands and 15 completion markers all match fresh
 canonical C17 decoding and the unchanged original parser/agent rules. Four
@@ -225,7 +235,7 @@ binds the new findings and focused CPU checks.
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
 | TB-A01 | R931 loop is physically captured. Native R959 has seven completed PASS tasks; current regex observation spends about 95% in recorded core decode. R968 finds no bounded long exact byte repeats in 34 completed first-task reasoning channels, without excluding semantic loops. | Complete original-suite reconciliation and the prepared independent-prefix numerical comparison; no universal numerical/cache/HTTP correctness or DRY promotion inferred. |
-| TB-A02 | R945 has four input/physical/native-matched empty finals. Native-RoPE R959's first task passes but retains two empty finals. R961 binds963reasoning-only tokens, message-end, no prefix reuse/LENGTH;4633input IDs match the original. R962 original Gufo also returns no answer from those same tokens. | Complete the unchanged original suite; inspect proposal probability laws and compare the bound frontier with the independent prefix/first-forward oracle. Host tool ready, original-model comparison pending. No fabricated answers, EOS masking or harness edits. |
+| TB-A02 | Native R959 retains two empty finals despite first-task PASS. Their physical/native boundary matches; R971 confirms the prepared frontier excludes the separately selected stop and preserves source/compiled GDN rounding. R964's old no-DRY proposal law matches original. | Complete the unchanged suite and current-DRY independent prefix/first-forward comparison. Snapshot/layout, actual current proposal law and generation cause remain unqualified. No fabricated answers, EOS masking or harness edits. |
 | TB-A03 | Original120s recording-install timeout is retained. Original OCaml passes in R943/R945 and now native R959; R959's observed install-related exec exits0in9.092s. None establishes the old cause. | Investigate environment variance from actual setup evidence; do not relabel successful attempts as a proven LIE fix. |
 | TB-A04 | R930 binds Git failure to denied reflog write. R945 first task fails an actual filter-bypass assertion, with exact accepted-command transport. | Audit actual artifact quality and passive Git owner/mode evidence; model/numerical and historical permission causes remain unproven. |
 | TB-A05 | Historical MTEB verifier470.97s includes bootstrap. R943/R945 OCaml verification takes632.91s/605.84s. R959's512.131sphase includes a507.968soriginal verifier exec, with4.164sunassigned. Passive Docker timing alone does not prove GPU idleness. | Attribute original waits with passive MTEB/phase evidence; do not turn task wall into GPU latency or patch the benchmark. |

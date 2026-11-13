@@ -62,6 +62,11 @@ now matches all 108 physical/native responses across the seven completed tasks,
 including 214 commands and 15 completion markers. Four original model-format
 errors remain before the inspected transport boundary; no answer is repaired
 and the remaining original tasks continue unchanged.
+The [static recurrent-state audit](docs/development/validation/mini-gdn-state-static-r971-2026-11-13.json)
+also finds three source bodies equal to the original reference and the expected
+FP32 rounding dependencies in the retained forward/restore code. This does not
+qualify snapshot layout, executed GPU state or model quality; the independent
+original-weight comparison remains pending.
 
 Earlier investigation checkpoints: the sampling
 inheritance correction is implemented and R927 passes the original first task,

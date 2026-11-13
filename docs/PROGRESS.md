@@ -1,3 +1,27 @@
+## 2026-11-13 — static GDN rounding checked; exact failure frontier stays unchanged
+
+R971 checks the existing recurrent forward/restore path rather than inventing
+a replacement. The current last-element update, forward and restore source
+bodies are byte-identical to the independently fetched original reference.
+The saved server's extracted code preserves the rounded FP32 dependencies in
+the restore entry and both forward templates. Three deliberately broken static
+dependency controls refuse; the unmodified skill ISA reader passes requested
+family and aggregate invariants. No kernel is rebuilt, changed or promoted.
+
+Initial tooling failures remain explicit: missing optional YAML/overlapping
+family keys and unnormalized instruction encodings. Separate corrected readers
+pass using a cached dependency, without installation. The live process is still
+bound by its PID/start and matching executable file/path/inode, but the reported
+VMA/file devices differ and direct map-file stat is denied. No fully qualified
+loaded GPU-module or executed-kernel claim is made from this static inspection.
+
+The prepared 963-token output prefix excludes the separately witnessed stop;
+both private numerical cases still match their original pins. There is no
+off-by-one forced terminal in that preparation. This narrows two hypotheses,
+without proving a snapshot/layout or current DRY/sampling cause. The unchanged
+original suite and post-suite numerical handoff continue; seven issue IDs stay
+open. [Source/ISA bindings, retained failures and precise limits](development/validation/mini-gdn-state-static-r971-2026-11-13.json).
+
 ## 2026-11-13 — seven completed original tasks have exact physical/native boundaries
 
 R970 extends the unchanged qualified boundary audit from the first 34 turns to
