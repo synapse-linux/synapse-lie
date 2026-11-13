@@ -1,3 +1,50 @@
+## 2026-11-13 — bounded private writer and server attachment qualified on HOST
+
+R1042 completes the C17 bounded writer, independent streaming wire reader and
+explicit `--debug-sampling-dir` startup attachment. Mode0600 files are exclusive
+and owner-only. Raw F32 bits, controls, history, penalties, masks, proposals and
+RNG are copied while loans are valid; the writer preallocates its own scratch
+and performs no callback allocation, extra model operation, draw or retry.
+Provider projection overhead remains separate. Caps and I/O errors invalidate diagnostics while
+inference continues. Writer lifetime extends through the joined core owner;
+retained owner failures never receive a false terminal trace.
+
+Scope ABI2 now exposes the actual DRY ring through two borrowed spans, separate
+from ordinary repeat/frequency history. The latter may be empty with
+repeat_last_n=0 or use a different window. Tests prove wrapped/reset/cloned
+views, unchanged penalties and nine selected-sampler decisions with identical
+tokens/RNG. This is a diagnostic completeness fix, not a proven task-failure
+cause. Legacy observation ABI1 and core observation ABI1 remain unchanged.
+
+Sixteen HOST CTests pass in each normal and ASan/UBSan/default-LSan composition.
+They include 16 wire/I/O scenarios, independent raw-bit and corruption/privacy
+checks, actual C17 HTTP/core lifecycle, AR/MTP output/count invariance, unsupported
+capture fallback and existing generation/loop/retirement regressions. The
+initial new fixture incorrectly requested an unsupported legacy route and
+expected an unknown diagnostic field to be accepted; both test-input mistakes
+are preserved and corrected without changing the product parser.
+
+Local HTTP configure initially lacked libyaml. About196KB of the already
+installed target SDK was read-only reused in an isolated local prefix, with
+the original files, hashes and ABI metadata retained privately. No package was
+installed, remote source/file changed, new stage or GPU work performed. Actual
+HIP/provider linkage and original-model capture remain pending.
+
+Remaining TB-A01/A02 work:
+
+- [x] Passive scope, clone identity, actual controls and separate DRY window.
+- [x] Bounded private writer, framing reader and explicit server startup.
+- [x] HOST wire/fault/lifetime and shared HTTP AR/MTP checks with sanitizers.
+- [ ] Coherent real-provider build/link and a fresh admitted HTTP/MTP trace.
+- [ ] Canonical native/physical and actual probability/RNG reconciliation.
+- [ ] Qualify any resulting correction on unchanged original tasks.
+
+The original saved R1035 server/suite remains unchanged. At20:21UTC it has
+10receipts,9PASS/oneFAIL/no native exceptions;runner11is active and six global
+thinking-only stops still need completed-packet reconciliation. No task retry,
+policy promotion or issue closure. Three stable IDs remain closed/five open.
+[R1042 source-bound checks and actual exits](development/validation/mini-sampling-trace-writer-r1042-2026-11-13.json).
+
 ## 2026-11-13 — passive shared-core sampler observation passes HOST controls
 
 R1041 implements a diagnostic operation scope over the ordinary C17 inference

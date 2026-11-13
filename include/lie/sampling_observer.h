@@ -53,7 +53,7 @@ typedef struct {
 lie_status lie_sequence_decode_mtp_observed(lie_sequence *, uint32_t,
     const lie_sampling_observer *, lie_mtp_outcome *, lie_error *);
 
-#define LIE_SAMPLING_SCOPE_ABI 1u
+#define LIE_SAMPLING_SCOPE_ABI 2u
 /* Actual sampler controls; immutable pointers remain valid only in observe.
  * No request text, upstream object or mutable policy loan is exposed. */
 typedef struct {
@@ -64,6 +64,8 @@ typedef struct {
   size_t breaker_count;
   const float *logit_bias;
   size_t logit_bias_count;
+  /* Independent of repeat/frequency history: the actual effective DRY ring. */
+  lie_dry_history_view dry_history;
 } lie_sampling_scope_controls;
 /* Passive observation around an existing owner operation. Rows identify the
  * input sequence order, including proposal samplers cloned from those roots.

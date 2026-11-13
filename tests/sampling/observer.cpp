@@ -313,9 +313,46 @@ static void scoped_thread_isolation(void) {
   assert(tags[0] && tags[1] && tags[0] != tags[1]);
   assert(!lie_gufo::sampling_observation_active());
 }
+static void scoped_dry_window(void) {
+#if LIE_C17_SAMPLING
+  SamplingConfig config;config.temperature=1;config.seed=91;config.repeat_last_n=0;
+  auto dry=std::make_shared<lie_gufo::DryConfig>();
+  lie_dry_options_init(&dry->options);dry->options.multiplier=1;
+  dry->options.penalty_last_n=4;dry->vocabulary=8;
+  dry->breakers=std::make_shared<const std::vector<lie_dry_breaker>>();config.dry=dry;
+  const uint32_t prefix[]={1,2,3,4,5};
+  ObserverSampler sampler(config,prefix),original(sampler);
+  if(!lie_gufo::set_sampling_diagnostic_tag(sampler,0))return;
+  struct Context {std::vector<uint32_t> window;unsigned calls=0;} saved;
+  lie_sampling_scope_observer observer{LIE_SAMPLING_SCOPE_ABI,sizeof(observer),
+    +[](void *context,size_t row,const lie_sampling_observation *event,
+         const lie_sampling_scope_controls *controls){
+      auto &s=*static_cast<Context *>(context);assert(row==0&&controls->dry);
+      assert(event->history_count==0); // Repeat history is not the DRY window.
+      s.window.clear();
+      for(unsigned part=0;part<2;++part)if(controls->dry_history.counts[part])
+        s.window.insert(s.window.end(),controls->dry_history.spans[part],
+          controls->dry_history.spans[part]+controls->dry_history.counts[part]);
+      ++s.calls;
+    },+[](void *,size_t,lie_status){assert(false);},&saved};
+  std::array<ObserverSampler *,1> roots{&sampler};
+  const float logits[]={0,0,0,0,0,0,0,0};
+  std::vector<uint32_t> history(prefix,prefix+5);
+  lie_gufo::ScopedSamplingObservation scope(observer,std::span(roots));
+  assert(scope.status()==LIE_OK);
+  for(unsigned i=0;i<9;++i){
+    auto token=lie_gufo::observed_target_draw(sampler,logits);
+    assert(token==original.Sample(logits)&&sampler.rng_state()==original.rng_state());
+    assert(saved.window==std::vector<uint32_t>(history.end()-4,history.end()));
+    sampler.Accept(token);original.Accept(token);history.push_back(token);
+  }
+  assert(saved.calls==9&&!scope.info().capture_failed);
+#endif
+}
 int main() {
   target(); proposal(); grammar_and_deferred(); exception_cleanup(); copied_configuration();
   scoped_clones_and_failures();
   scoped_thread_isolation();
+  scoped_dry_window();
   std::puts("SAMPLING_OBSERVER_LIFETIME_RNG_MASK_PROPOSAL_RESIDUAL_PASS_HOST_NOT_INFERENCE");
 }

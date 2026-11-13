@@ -11,6 +11,18 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1042 adds the bounded private writer, wire reader and explicit server startup
+attachment. Scope ABI2 borrows the actual DRY window independently of ordinary
+repeat/frequency history; no numerical algorithm or generation policy changes.
+All32focused normal/sanitizer HOST checks pass, including raw-bit preservation,
+caps/I/O failures, actual C17 HTTP/core lifetime and unchanged synthetic AR/MTP
+output/counts. These are not original-weight inference or a generation fix.
+Real provider linkage, fresh actual HTTP/MTP observation and causal trajectory
+replay remain under TB-A01/A02. The unchanged R1035 checkpoint at20:21UTC has
+10completed tasks,9PASS/oneFAIL/no exceptions and six global thinking-only stops
+pending reconciliation. No issue closes; no policy is promoted.
+[R1042 source-bound implementation and remaining gates](development/validation/mini-sampling-trace-writer-r1042-2026-11-13.json).
+
 R1041 implements passive observation around ordinary shared-core dispatch;
 it is disabled by default and has no bounded writer/server attachment yet.
 C17 integer tags associate cloned MTP samplers with their root job, actual

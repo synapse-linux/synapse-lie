@@ -59,6 +59,7 @@ inline void sampling_observe(lie_sampling_observation &event,
   }
   controls.logit_bias = config.logit_bias.data();
   controls.logit_bias_count = config.logit_bias.size();
+  controls.dry_history = sampling_diagnostic_dry_history(sampler);
 #endif
   sampling_observer_callback = true;
   try {

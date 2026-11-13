@@ -17,6 +17,12 @@ inline thread_local ScopedSamplingObservation *scoped_sampling_observer = nullpt
 inline bool sampling_observation_active() noexcept {
   return sampling_observer || scoped_sampling_observer;
 }
+template<class Sampler> lie_dry_history_view sampling_diagnostic_dry_history(
+    const Sampler &s) noexcept {
+  if constexpr (requires { s.SamplingObservationDryHistory(); })
+    return s.SamplingObservationDryHistory();
+  return {};
+}
 template<class Sampler> std::uint64_t sampling_diagnostic_tag(const Sampler &s) noexcept {
   if constexpr (requires { s.DiagnosticTag(); }) return s.DiagnosticTag();
   return 0;

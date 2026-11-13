@@ -5,6 +5,7 @@
 #include "lie/records.h"
 #include "lie/responses.h"
 #include "lie/state.h"
+#include "lie/sampling_trace.h"
 #include "lie/tools.h"
 #include "lie/wire.h"
 #include "lie/worker.h"
@@ -97,6 +98,31 @@ static void shutdown_server(uv_signal_t *signal, int number) {
   lie_http_stored_shutdown(s);
   uv_walk(&s->loop, close_handle, s);
 }
+/* Capture context outlives every callback. Retained owner failures keep both
+ * owner and writer alive until process exit; no false terminal trace is made. */
+static int retire_worker(server *s,lie_sampling_trace **trace) {
+  int failed=0;
+  lie_core_sampling_info sampling={.abi_version=LIE_CORE_SAMPLING_OBSERVER_ABI,
+                                 .struct_bytes=sizeof(sampling)};
+  if(s->worker) {
+    lie_worker_info info;lie_worker_snapshot(s->worker,&info);
+    if(info.error[0]){fprintf(stderr,"Worker failed: %s\n",info.error);failed=1;}
+    if(info.state!=LIE_STOPPED)return 1;
+    if(*trace && lie_core_sampling_observer_snapshot(s->worker,&sampling,NULL)!=LIE_OK) {
+      sampling.capture_failed=1;failed=1;
+    }
+    lie_worker_destroy(s->worker);s->worker=NULL;
+  }
+  if(*trace) {
+    lie_sampling_trace_info out;lie_sampling_trace_info_init(&out);
+    lie_status rc=lie_sampling_trace_close(trace,&sampling,&out,NULL);
+    fprintf(stderr,"Sampling trace: events=%llu decisions=%llu complete=%s final_io=%s\n",
+        (unsigned long long)out.events_written,(unsigned long long)out.decisions_written,
+        out.complete?"yes":"no",rc==LIE_OK?"ok":"failed");
+    if(rc!=LIE_OK || !out.complete)failed=1;
+  }
+  return failed;
+}
 int main(int argc, char **argv) {
   lie_http_server_options parsed;
   int cli_result = lie_http_server_options_parse(argc, argv, &parsed);
@@ -118,6 +144,7 @@ int main(int argc, char **argv) {
   lie_steering_model_options steering = parsed.steering;
   lie_records_options record_options = parsed.record_options;
   server s = {0};
+  lie_sampling_trace *sampling_trace=NULL;
   s.debug_request_fd = -1;
   s.records = lie_records_create(&record_options);
   if (!s.records)
@@ -178,8 +205,24 @@ int main(int argc, char **argv) {
   s.terminate.data = &s;
   uv_signal_start(&s.terminate, shutdown_server, SIGTERM);
   if (options.model_path) {
+    lie_status sampling_status=LIE_OK;
+    if(parsed.debug_sampling_dir) {
+      int dir=open(parsed.debug_sampling_dir,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+      lie_sampling_trace_options capture;lie_sampling_trace_options_init(&capture);
+      sampling_status=lie_sampling_trace_openat(dir,&capture,&sampling_trace,NULL);
+      if(dir>=0 && close(dir))sampling_status=LIE_BACKEND_FAILED;
+      if(sampling_status!=LIE_OK)fputs("Sampling trace startup failed\n",stderr);
+    }
     s.steering_enabled=steering.file!=NULL;
-    s.worker = lie_core_create_prefill(&options,&prefill,steering.file?&steering:NULL);
+    if(sampling_status==LIE_OK)
+      s.worker = lie_core_create_prefill(&options,&prefill,steering.file?&steering:NULL);
+    if(s.worker && sampling_trace) {
+      lie_core_sampling_observer capture;
+      sampling_status=lie_sampling_trace_observer(sampling_trace,&capture,NULL);
+      if(sampling_status==LIE_OK)
+        sampling_status=lie_core_sampling_observer_configure(s.worker,&capture,NULL);
+      if(sampling_status!=LIE_OK)lie_worker_stop(s.worker);
+    }
     if(s.worker&&lie_core_set_loop_policy(s.worker,&loop_options,NULL)!=LIE_OK)lie_worker_stop(s.worker);
     if(s.worker&&diagnostics&&lie_core_diagnostics_enable(s.worker,true,NULL)!=LIE_OK)
       lie_worker_stop(s.worker);
@@ -187,7 +230,7 @@ int main(int argc, char **argv) {
                                                    NULL) != LIE_OK) {
       lie_worker_stop(s.worker);
     }
-    rc = s.worker
+    rc = sampling_status!=LIE_OK ? UV_EINVAL : s.worker
              ? uv_poll_init(&s.loop, &s.worker_poll, lie_worker_fd(s.worker))
              : UV_ENOMEM;
     if (!rc) {
@@ -212,11 +255,10 @@ int main(int argc, char **argv) {
           (void)poll(&fd, 1, -1);
           lie_worker_drain(s.worker);
         }
-        lie_worker_info info;lie_worker_snapshot(s.worker,&info);
-        if(info.error[0])fprintf(stderr,"Worker failed: %s\n",info.error);
-        if(info.state==LIE_STOPPED)lie_worker_destroy(s.worker);
       }
+      (void)retire_worker(&s,&sampling_trace);
       uv_loop_close(&s.loop);
+      lie_records_destroy(s.records);
       lie_metrics_destroy(s.metrics);
       if (s.debug_request_fd >= 0)
         close(s.debug_request_fd);
@@ -230,16 +272,7 @@ int main(int argc, char **argv) {
   uv_run(&s.loop, UV_RUN_DEFAULT);
   rc = uv_loop_close(&s.loop);
   lie_records_destroy(s.records);
-  if (s.worker) {
-    lie_worker_info info;
-    lie_worker_snapshot(s.worker, &info);
-    if (info.error[0]) {
-      fprintf(stderr, "Worker failed: %s\n", info.error);
-      rc = -1;
-    }
-    if(info.state==LIE_STOPPED)lie_worker_destroy(s.worker);
-    else rc=-1; /* Retained release failure: process exits nonzero; no false destroy. */
-  }
+  if(retire_worker(&s,&sampling_trace))rc=-1;
   lie_metrics_destroy(s.metrics);
   if(s.debug_request_fd>=0)close(s.debug_request_fd);
   return rc ? 1 : 0;

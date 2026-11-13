@@ -1,0 +1,132 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Private shared-core sampling trace
+
+This owner diagnostic observes ordinary C17 inference dispatch. It changes no
+sampler policy, model operation, accepted token, RNG transition, credit or HTTP
+publication rule. Enabled capture adds CPU/memory/I/O overhead, so its timings
+cannot qualify throughput. The actual provider build/link and an independently
+admitted original-model trace remain separate gates. HOST fixtures are not
+model inference or a Terminal Bench quality result.
+
+`--debug-sampling-dir /absolute/private-directory` installs the writer before
+the first server job. The existing directory must belong to the server user
+and grant no group/other access. The server creates `sampling.trace` exclusively
+with mode 0600, including under a restrictive umask. Existing files and symlinks
+are refused. HTTP fields cannot enable it; there is no trace-download route.
+The library interface in `lie/sampling_trace.h` also serves other C core clients.
+
+Defaults are 2 GiB total, 4096 events and an 8 MiB preallocated record buffer.
+Library options support at most 64 GiB total, 4194304 events and a 64 MiB record.
+BEGIN and END also consume events. Arrays are bounded to 1048576 entries and
+breaker records to 65536, with at most 20 tail IDs each. No callback allocation,
+model read, tokenizer call, extra draw or retry is performed by the writer.
+It serializes borrowed data synchronously before those loans expire.
+These memory bounds cover the writer, not the numerical provider's existing
+row/mask/penalty projection workspace or other core resources.
+
+Caps, invalid metadata and write faults make capture incomplete while ordinary
+inference continues. The server retains the writer until the stopped core
+owner is joined. It then finalizes the trace and reports counts/completeness
+and final I/O status. Explicit diagnostics exit nonzero for incomplete capture.
+A retained owner-release failure retains both contexts until process exit and
+does not create a false terminal trace. No raw IDs, rows or request content are
+printed by the count-only reader or added to management endpoints.
+
+## Effective state and API versions
+
+Scope ABI 2 extends the unqualified R1041 scope ABI 1 with a separate borrowed
+DRY-history view. Legacy single-row observation ABI 1 and core observation ABI 1
+remain unchanged. Rebuild source-pinned provider/consumers together; old scope
+layouts refuse admission rather than silently losing fields.
+
+`lie_dry_history` returns the actual chronological effective window as two spans
+at the ring boundary. It does not prepare penalties, allocate, change dirty
+state, policy or RNG. The selected sampler supplies it separately from ordinary
+repeat/frequency history. Those windows can differ or the latter can be empty
+when `repeat_last_n=0`. This closes a diagnostic completeness gap for such
+configurations; it is not evidence that it caused a running task failure.
+HOST checks cover wrapped/reset/cloned rings and unchanged penalty values,
+plus nine observed selected-sampler decisions with unchanged tokens and RNG.
+
+## Wire version 1
+
+All integer fields are little endian, without native structure padding.
+Float32 fields store their IEEE binary32 bits, including NaN payloads, infinity
+and negative zero. Signed seed/token fields retain their two's-complement bits.
+No text normalization, rounding, clipping or lossy representation is used.
+
+The 48-byte file header is:
+
+| Offset | Type | Value |
+| --- | --- | --- |
+| 0 | 8 bytes | `LIESMP1` followed by NUL |
+| 8 | u32 | Wire version 1 |
+| 12 | u32 | Header bytes, 48 |
+| 16 | u64 | Maximum total bytes |
+| 24 | u64 | Maximum event count |
+| 32 | u64 | Maximum record payload bytes |
+| 40 | u32 | Scope ABI 2 |
+| 44 | u32 | Legacy observation ABI 1 |
+
+Each frame has an 8-byte `LSREC1`/two-NUL marker, u64 payload length and u64
+one-based ordinal, followed by the payload and a u64 FNV-1a checksum over that
+24-byte prefix plus payload. The offset basis is 14695981039346656037 and the
+multiplier is 1099511628211, modulo 2^64. This detects framing/truncation errors;
+it is not authentication. Bind collected files to the normal cryptographic
+source/runtime/artifact inventory before treating them as evidence.
+
+Every ordinary payload begins with kind/flags u32, job identity u64,
+position/reserved/status/identity-length u32, then fewer than 64 private identity
+bytes. Flags bit 0 records initial reasoning state and bit 1 forced generation.
+Kinds 1/2/3/4 mean BEGIN/DECISION/MISSED/END. END is a numerical executor cycle,
+not request retirement, successful UTF-8 publication or a task-quality outcome.
+
+A DECISION appends:
+
+1. Decision kind/token/accepted/deferred u32; RNG before/after u64; proposal token
+   u32 and proposal-probability bits u32.
+2. Nine u64 counts: logits, optional logit-ID mapping, mask bytes, ordinary
+   history, penalty records, proposal entries, bias entries, breakers, DRY IDs.
+3. Policy fields in order: temperature/top-k/top-p/min-p u32 bits, min-keep/seed
+   u64, repeat-penalty u32 bits, repeat-window u64, frequency/presence u32 bits.
+4. Dry-present u32; when present, multiplier/base bits and allowed-length/window
+   u32. Then raw logits, mapping, mask bytes, ordinary history, three-u32 penalty
+   records, proposal IDs/probability bits, bias bits and chronological DRY IDs.
+   Each breaker ends the payload with head/tail-count u32 and its tail IDs.
+
+An END appends status/emitted/stop/position u32, drafted/accepted u64 and the
+emitted token bits. BEGIN and MISSED have no further fields. An unmapped MISSED
+may have zero job identity and empty output identity; missing data cannot
+qualify those predictions.
+
+The terminal payload kind 255 contains its complete claim u32; bytes before
+footer, seen/written/decision/dropped counts u64; failed/limit/system-error u32;
+core revision/delivered/missed/scope/incomplete counts u64; and core enabled,
+capture-failed, last-scope/last-operation status u32. It has the same framing.
+No trailing bytes are permitted.
+
+A complete claim requires decisions, matching callback counts and no lost,
+capped, failed or incomplete scope. Healthy empty files remain unqualified.
+This is completeness of observer delivery. GPU-only greedy predictions may
+still lack host rows; independently reconcile reached numerical paths,
+proposal/verification coverage and committed outputs before numerical claims.
+The footer can already exist before a later fsync/close error, so **also require
+the successful final writer/server exit and its retained receipt**. Footer
+framing alone cannot prove final I/O, inference or quality. Failed/incomplete
+files and actual exits are retained; no prefix is relabeled a full capture.
+
+`tools/qualification/sampling_trace_reader.py` streams frames under the same
+bounds. Its CLI emits closed numeric counts only. Programmatic borrowed views
+remain private for later probability/RNG replay. It rejects truncated,
+reordered, corrupt, overlong, trailing, symlinked, hard-linked or non-private
+inputs, and explicitly reports that final I/O and inference are not qualified.
+
+## Qualification
+
+R1042 adds private wire/fault controls and a synthetic actual-core/HTTP lifetime
+fixture; existing generation, MTP, loop, completion and retirement tests remain
+separate. The original Mini/Harbor/task/parser/verifier and saved live server
+are unchanged. Real HIP/provider linkage, original HTTP/MTP capture, canonical
+trajectory reconstruction and any resulting generation correction remain open
+under the existing TB-A01/TB-A02 register.
+[Source-bound HOST checks](validation/mini-sampling-trace-writer-r1042-2026-11-13.json).

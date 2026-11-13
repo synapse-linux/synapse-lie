@@ -121,8 +121,32 @@ static void boundaries_and_real_periods(void) {
     lie_dry_destroy(s);
   }
 }
+static void diagnostic_history_view(void) {
+  lie_dry_history_view empty=lie_dry_history(NULL);
+  assert(!empty.spans[0]&&!empty.spans[1]&&!empty.counts[0]&&!empty.counts[1]);
+  lie_dry_options o;lie_dry_options_init(&o);o.multiplier=1;o.penalty_last_n=4;
+  lie_dry_state *s=NULL,*copy=NULL;
+  assert(lie_dry_create(&o,8,NULL,0,65536,&s)==LIE_DRY_OK);
+  uint32_t first[]={1,2},more[]={3,4,5},expected[]={2,3,4,5};
+  assert(lie_dry_reset(s,first,2)==LIE_DRY_OK);
+  lie_dry_history_view view=lie_dry_history(s);
+  assert(view.counts[0]==2&&!view.counts[1]&&!memcmp(view.spans[0],first,sizeof(first)));
+  assert(lie_dry_accept(s,more,3)==LIE_DRY_OK);lie_dry_prepare(s);
+  float before[8];for(unsigned i=0;i<8;++i)before[i]=lie_dry_adjust(s,i,1);
+  view=lie_dry_history(s);assert(view.counts[0]==3&&view.counts[1]==1);
+  assert(!memcmp(view.spans[0],expected,3*sizeof(uint32_t))&&view.spans[1][0]==5);
+  for(unsigned i=0;i<8;++i)assert(before[i]==lie_dry_adjust(s,i,1));
+  assert(lie_dry_clone(s,&copy)==LIE_DRY_OK);
+  lie_dry_history_view clone=lie_dry_history(copy);
+  assert(clone.spans[0]!=view.spans[0]&&clone.spans[1]!=view.spans[1]);
+  assert(!memcmp(clone.spans[0],view.spans[0],3*sizeof(uint32_t))&&clone.spans[1][0]==5);
+  assert(lie_dry_reset(s,NULL,0)==LIE_DRY_OK);view=lie_dry_history(s);
+  assert(!view.counts[0]&&!view.counts[1]&&!view.spans[0]&&!view.spans[1]);
+  lie_dry_destroy(copy);lie_dry_destroy(s);
+}
 int main(void) {
   upstream_cases();oracle_and_lifecycle();boundaries_and_real_periods();
+  diagnostic_history_view();
   puts("C17 DRY: upstream cases, suffix oracle, windows and ownership; HOST-NOT-INFERENCE");
   return 0;
 }

@@ -1626,7 +1626,7 @@ six natural-EOS calls. Proposals intentionally borrow no grammar mask; target
 verification enforces it. Wider tool/quality/fault/resource/cost acceptance
 remains open; greedy is host-head only.
 
-Sampling-scope ABI 1, additive in the same header, lends passive observation
+Sampling-scope ABI 2, additive in the same header, lends passive observation
 around a caller-owned operation through `lie_sequences_sampling_observed`.
 It preserves ordinary AR, MTP and batch dispatch. Complete owner/row/ABI
 validation precedes the one operation invocation. Admission refusal preserves
@@ -1634,6 +1634,10 @@ the info structure and executes no operation. Actual policy, DRY breaker
 records and bias accompany each borrowed decision. Capture/allocation/callback
 failure marks the separate scope info incomplete; it cannot replace a sampled
 token, consume another RNG draw, retry work or change the operation's status.
+Its separate two-span DRY view borrows the actual effective window, which can
+differ from ordinary repeat/frequency history. The additive `lie_dry_history`
+getter performs no allocation, preparation or numerical-state change. ABI 2
+supersedes R1041's unqualified scope ABI 1; legacy observation ABI 1 is unchanged.
 An opaque C17 integer tag correlates root samplers and their MTP clones without
 retaining a scope pointer. Roots restore their previous tags on exit; stale
 clones cannot acquire a later scope's identity. Classic samplers and other
@@ -1658,11 +1662,17 @@ records; it is not a count of missing output tokens. Writer I/O errors must
 also be recorded by the eventual capture client. Callback pointers/data remain
 borrowed and callbacks cannot submit, cancel, close or reenter executor work.
 The focused HOST controls pass normally and with ASan/UBSan/default LSan.
-The adapter object compiles against declaration-only fake HIP headers; an
-actual SDK build/link, bounded writer/server attachment and original HTTP/MTP
-capture are still pending. No throughput or original-model qualification is
-claimed by these checks.
+The R1042 bounded C17 writer and explicit server startup attachment serialize
+the borrowed data to private, exclusive files; output caps and I/O failures
+cannot veto numerical work. The context outlives the joined core owner, and
+final diagnostic status includes capture completeness and final I/O. The
+[wire/lifetime contract](../development/SAMPLING-TRACE.md) distinguishes a footer
+from successful fsync/close and requires the independent final receipt.
+Actual HIP/provider linkage and original HTTP/MTP capture remain pending.
+No throughput or original-model qualification is claimed by HOST checks.
 [R1041 source-bound validation](../development/validation/mini-live-sampling-scope-r1041-2026-11-13.json).
+[R1042 scope-ABI2/writer/HTTP HOST qualification](../development/validation/mini-sampling-trace-writer-r1042-2026-11-13.json)
+supersedes that unqualified scope layout without changing legacy observation.
 
 Prefill ABI 1 (`lie/prefill.h`) adds tagged `lie_prefill_options` and
 `lie_prefill_info` without changing executor ABI 3, request ABI 8 or existing

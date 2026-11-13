@@ -1392,7 +1392,18 @@ target_compile_definitions(lie_core PUBLIC LIE_DS4_CACHE_POLICY=$<BOOL:${LIE_DS4
 target_compile_definitions(lie_core PRIVATE LIE_MTP_CREDIT_WINDOW_CANDIDATE=$<BOOL:${LIE_MTP_CREDIT_WINDOW_CANDIDATE}>)
 target_link_libraries(lie_core PUBLIC lie_text lie_tool_arguments lie_chat_history lie_dispatch lie_rope lie_sampling lie_steering_state lie_weight_decode lie_vision lie_store lie_state lie_inference lie_flow lie_scheduler lie_row_reader lie_reasoning Threads::Threads m)
 target_link_libraries(lie_core PUBLIC lie_memory_live lie_memory_live_linux lie_prompt_policy)
+add_library(lie_sampling_trace STATIC src/sampling_trace.c)
+target_include_directories(lie_sampling_trace PUBLIC include)
+target_link_libraries(lie_sampling_trace PUBLIC Threads::Threads)
 if(BUILD_TESTING)
+  add_executable(test-sampling-trace tests/test_sampling_trace.c)
+  target_link_libraries(test-sampling-trace PRIVATE lie_sampling_trace)
+  target_compile_options(test-sampling-trace PRIVATE -UNDEBUG)
+  target_link_options(test-sampling-trace PRIVATE -Wl,--wrap=write,--wrap=fsync,--wrap=close)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME sampling-trace-private-wire-contract COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sampling_trace.py" $<TARGET_FILE:test-sampling-trace>)
+  set_tests_properties(sampling-trace-private-wire-contract PROPERTIES TIMEOUT 60)
   add_executable(test-core-sampling-observer tests/test_core_sampling_observer.c)
   target_include_directories(test-core-sampling-observer PRIVATE src)
   target_link_libraries(test-core-sampling-observer PRIVATE lie_core)
@@ -4302,7 +4313,7 @@ if(BUILD_TESTING)
 endif()
 add_library(lie_runtime STATIC src/responses.c src/chat.c src/chat_tools.c src/tools.c src/worker_http.c src/wire.c src/wire_options.c src/wire_history.c)
 target_include_directories(lie_runtime PUBLIC include)
-target_link_libraries(lie_runtime PUBLIC lie_core PkgConfig::JSON Threads::Threads m)
+target_link_libraries(lie_runtime PUBLIC lie_core lie_sampling_trace PkgConfig::JSON Threads::Threads m)
 find_package(PNG REQUIRED)
 add_library(lie_bench_native STATIC tools/native/common.c tools/native/http_transport.c
   tools/native/gufo_workload.c tools/native/prompt_catalog.c tools/native/http_curve.c
@@ -4727,6 +4738,15 @@ if(BUILD_TESTING)
   add_executable(test-synthetic-server ${LIE_SERVER_HTTP_SOURCES} tests/fake_executor.c tests/server_poll_fault.c)
   target_link_options(test-synthetic-server PRIVATE -Wl,--wrap=uv_poll_start)
   target_link_libraries(test-synthetic-server PRIVATE lie_metrics lie_runtime lie_uv lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
+  add_executable(test-sampling-trace-http-server ${LIE_SERVER_HTTP_SOURCES}
+    tests/sampling_trace_executor.c tests/server_poll_fault.c)
+  target_link_options(test-sampling-trace-http-server PRIVATE -Wl,--wrap=uv_poll_start)
+  target_link_libraries(test-sampling-trace-http-server PRIVATE lie_metrics lie_runtime lie_uv
+    lie_model_config lie_kernel_plan_json PkgConfig::HTTP)
+  add_test(NAME sampling-trace-core-http-lifetime COMMAND "${Python3_EXECUTABLE}" -B
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_sampling_trace_http.py"
+    $<TARGET_FILE:test-sampling-trace-http-server>)
+  set_tests_properties(sampling-trace-core-http-lifetime PROPERTIES TIMEOUT 60)
   add_executable(test-http-write-lifetime tests/test_http_write_lifetime.c
     tests/fake_executor.c src/http/connection_transport.c
     src/http/request_lifecycle.c src/http/event_delivery.c src/http/response.c)

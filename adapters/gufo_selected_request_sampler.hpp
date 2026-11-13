@@ -52,6 +52,9 @@ public:
     return copy;
   }
   std::span<const TokenId> history() const noexcept { return state_.tokens(); }
+  lie_dry_history_view SamplingObservationDryHistory() const noexcept {
+    return lie_dry_history(state_.dry());
+  }
   std::span<const gufo::sampling::TokenPenalty> penalties() const noexcept {
     return state_.penalties();
   }

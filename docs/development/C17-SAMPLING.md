@@ -3,7 +3,15 @@
 
 ## DRY and repetition controls
 
-R1041 adds opt-in passive observation to the common C17 decode boundary.
+R1042 completes the [bounded private trace](SAMPLING-TRACE.md) and explicit
+server startup attachment. Thirty-two focused HOST checks pass in normal and
+unsuppressed sanitizer compositions. Scope ABI2 adds an independent two-span
+view of the actual DRY ring; repeat/frequency history can use a different or
+empty window. The getter changes no numerical state or policy. Legacy sampling
+observation ABI1 remains unchanged. Real HIP/provider linkage and original
+HTTP/MTP trajectory qualification still remain; no generation fix is claimed.
+
+R1041 added opt-in passive observation to the common C17 decode boundary.
 Integer correlation survives selected sampler clones; no upstream pointer or
 new RNG owner enters the core. The provider lends actual decisions and controls
 around the unchanged caller operation. Diagnostic failure/caps remain separate
@@ -16,7 +24,8 @@ builds, including two-thread isolation, root restoration, expired clones,
 callback faults, unsupported providers, output caps and single/batch/MTP credit
 dispatch. Fake HIP declaration-only compilation checks the actual adapter body;
 it does not qualify a real SDK build, model, GPU fault, performance or quality.
-The bounded writer/startup attachment and actual HTTP/MTP trace remain pending.
+That checkpoint left the writer/startup attachment and actual HTTP/MTP trace
+pending; R1042 closes the HOST writer/attachment portion above.
 [R1041 contract and evidence](validation/mini-live-sampling-scope-r1041-2026-11-13.json).
 
 `lie/penalties.h` resolves the shared-core default policy and request overrides;
