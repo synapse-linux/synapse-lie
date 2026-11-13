@@ -11,6 +11,25 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1046 finds a concrete TB-A01 configuration gap in the completed SPARQL packet.
+The task passes in 6704.876845 s, but a 245,788-token reasoning-only LENGTH
+response consumes 5116.746179 s of recorded decode. Its physical suffix has
+a 39-token period repeated 6,252 times. Both original and no-quote DRY profiles
+reconstruct zero deduction throughout that cycle. Removing only newline restores
+deductions at 243,835 of 243,842 positions; removing colon or asterisk does not.
+Normal/sanitized projections and 44 refusal controls pass. This identifies
+a fixed-history policy blind spot, not actual live sampler/RNG causality or
+a qualified correction. The newline candidate still needs model/task testing.
+
+All 21 physical outputs are retained: 20 exact native turn matches and one
+independently proved original output-length recovery, which has no primary
+trajectory step. Two empty-final STOPs and three malformed-answer rejections
+remain despite PASS. Cumulative completed-packet coverage is 203 physical
+outputs/202 native turns, 19 rejections and 23 warning turns. At 22:41 UTC,
+the unchanged suite has 11 PASS/one FAIL/no exceptions and task 13 active.
+No issue closes; actual HTTP/MTP capture waits for verified strong release.
+[R1046 repetition, recovery join and candidate limits](development/validation/mini-sparql-repetition-r1046-2026-11-13.json).
+
 R1045 finds identical physical input tokens for all182retired requests from
 the11completed R1035tasks through actual HTTP parsing/shared-core preparation.
 Rendered bytes match the pinned upstream template in all364normal/sanitized

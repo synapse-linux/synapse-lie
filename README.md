@@ -265,6 +265,10 @@ The [R1045 input replay](docs/development/validation/mini-http-prompt-replay-r10
 finds identical physical prompts and upstream template bytes for182completed
 requests,including normal/sanitized controls. This metadata-only check stops
 before model forward; actual HTTP/MTP sampling causality remains unresolved.
+The [R1046 SPARQL audit](docs/development/validation/mini-sparql-repetition-r1046-2026-11-13.json)
+finds a 39-token reasoning cycle consuming 85 minutes of decode despite PASS.
+A saved-history ablation isolates newline as a DRY blind spot; the alternative
+breaker set still requires actual generation and original task qualification.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.

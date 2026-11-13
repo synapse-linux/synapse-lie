@@ -2,8 +2,8 @@
 # Q2 arithmetic: real task qualification
 
 **Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate, one attempt per task. At22:16UTC, eleven
-tasks are complete: ten PASS, one FAIL, no native exceptions; task12is active.
+Mini with the no-quote DRY candidate, one attempt per task. At22:41UTC, twelve
+tasks are complete: eleven PASS, one FAIL, no native exceptions; task13is active.
 Git-leak-recovery fails and no new full-suite score exists yet.
 Same server,weights,ROCm10,nativeRoPE,medium,
 MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
@@ -49,6 +49,17 @@ Current completed candidate task walls,retaining original fractional seconds:
 | headless-terminal | PASS | 1342.869761 | All24turns match;four accepted warning turns,no rejection or empty final |
 | mailman | PASS | 2824.931488 | All36turns match;two malformed/non-JSON rejections,no empty final |
 | sqlite-with-gcov | PASS | 488.790599 | All18turns match;no parser rejection,warning or empty final |
+| sparql-university | PASS | 6704.876845 | All20native turns match;one additional physical LENGTH recovery,2empty-final STOPs,3malformed-answer rejections |
+
+[R1046 SPARQL audit](development/validation/mini-sparql-repetition-r1046-2026-11-13.json)
+accounts for all 21 physical outputs, including the length recovery omitted
+from primary trajectory steps by the original client. One reasoning response
+alone takes 5116.746179 s of recorded decode and repeats a 39-token period
+6,252 times. Offline DRY deductions are zero throughout that cycle. Removing
+only newline restores deductions at 243,835 positions, but actual generation
+and task quality have not been tested for that candidate. No policy is promoted.
+The passing task still contributes two empty-final and three malformed-answer
+rejections. The complete suite remains active; no task is retried or rescored.
 
 [R1043 completed-packet and HOST-provider audit](development/validation/mini-live-provider-host-r1043-2026-11-13.json)
 extends coverage to182turns/11tasks. The six regex-log empty finals match six

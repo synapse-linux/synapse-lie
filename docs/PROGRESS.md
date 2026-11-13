@@ -1,3 +1,39 @@
+## 2026-11-13 — SPARQL passes after a long periodic reasoning response
+
+R1046 audits the completed original `sparql-university` task: PASS in
+6704.876845 s, without exception. One response consumes 5116.746179 s of the
+recorded decode phase, 76.31% of the task wall. Its 245,788 tokens are entirely
+reasoning and fill the remaining context. The physical IDs prove a 39-token
+period repeated 6,252 times from offset 1,946 through the output limit. This
+is a real token cycle, separate from semantic command retries or literal
+control-token leakage. The task PASS does not resolve it.
+
+The generic one-to-one audit correctly refuses 21 physical outputs versus
+20 native primary steps. A separate recovery-aware join verifies the original
+agent's length-exception branch, the exact following history and recovery
+message, and all 20 remaining native boundaries. The long output remains
+explicitly accounted for. Two empty-final STOPs, three malformed-answer
+rejections and three rejected warning turns are retained. No rejected response
+executes a tool; no exact nonempty command-feedback three-cycle is found.
+
+On the saved accepted history, both original and no-quote DRY configurations
+deduct zero at all 243,842 periodic positions. Independent single-breaker
+ablations isolate newline: removing it restores positive deductions at
+243,835 positions; removing colon or asterisk restores none. Normal and
+ASan/UBSan/default-LSan projections agree; 22 input refusals per mode pass.
+Peak CPU is 93.25 C. These are measured policy deductions, not original live
+sampler state, neural logits, probabilities or an alternative generation.
+
+The concrete next candidate removes only newline from R1035's already no-quote
+breaker set. It is neither run on the model nor promoted: valid formatting and
+original task quality must be checked. Actual HTTP/MTP capture and that isolated
+candidate wait for verified original-suite strong closure/release. No harness,
+runtime, task, generation policy or live server is changed. At 22:41 UTC the
+unchanged suite has 12 receipts, 11 PASS, one FAIL, no exceptions; task 13 is live.
+Coverage now accounts for 203 physical outputs: 202 exact native turn matches
+and one explicit length recovery. Three stable IDs remain closed/five open.
+[R1046 completed packet, timing and newline ablation](development/validation/mini-sparql-repetition-r1046-2026-11-13.json).
+
 ## 2026-11-13 — original HTTP inputs match through shared-core preparation
 
 R1045 replays all182retired requests from the11completed R1035tasks through
