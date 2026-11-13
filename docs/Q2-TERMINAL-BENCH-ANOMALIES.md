@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R979 observes the active original `mailman` runner advancing39to41model calls
+between03:37:53and03:39:35UTC, with no failed/cancelled/output-validation or
+literal-token-loop delta. At the first snapshot3316.653of4141.571runner seconds
+are accounted decode and352.798prefill; unaligned clocks prevent an exact wall
+partition or transport-wait claim. Forty fully retired/native replies contain
+99,057reasoning tokens, maximum9267. The fresh40-step native snapshot has zero
+parser rejections or empty finals and no exact consecutive action/roundtrip
+repeat; semantic loops and the final task verdict remain open. This is passive
+attribution, not a runtime fix, task result or benchmark.
+[Count-only observations and exclusions](development/validation/mini-mailman-passive-attribution-r979-2026-11-13.json).
+
 R978 narrows the sampler-math hypothesis with independently executed unchanged
 DRY and original Gufo MTP algorithms. All 600 synthetic cases and 148 saved rows
 per condition match the current C17 F32 transform/FP64 distributions; the recorded

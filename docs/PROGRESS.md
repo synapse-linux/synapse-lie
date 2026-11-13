@@ -1,3 +1,21 @@
+## 2026-11-13 — active mailman delay is predominantly accounted decode
+
+R979 reuses the qualified read-only phase observer. At03:37:53UTC the live
+original runner has4141.571s elapsed,352.798s accounted prefill and3316.653s
+decode. At03:39:35UTC it has completed41model calls versus39before; failed,
+cancelled, output-validation and literal-token-loop deltas remain zero. One
+idle-model snapshot does not mean the live original task stopped. These clocks
+are not exactly aligned; remaining wall time is not assigned to HTTP/GPU wait.
+
+A separate retired-only join binds40native replies to their physical metadata:
+99,057reasoning tokens, median1330, maximum9267;38RAM-cache hits and zero live
+cache hits. The fresh40-step native snapshot has zero parser rejections/empty
+finals/zero-usage steps/empty waits and no exact consecutive action or complete
+roundtrip repetition. Semantic and nonconsecutive loops remain unqualified.
+This changes no runtime, original task, timeout or verdict; mailman is unfinished.
+The result supports investigating generated reasoning rather than claiming a
+new transport-stall fix. [Dated observations, source hashes and limits](development/validation/mini-mailman-passive-attribution-r979-2026-11-13.json).
+
 ## 2026-11-13 — independent DRY and original MTP sampling math agree
 
 R978 executes the unchanged DRY algorithm from the recorded official llama.cpp
