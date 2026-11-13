@@ -1,3 +1,19 @@
+## 2026-11-13 — same-case independent reference client is compiled and input-qualified
+
+R1012 adds a standalone C17 target-logit client using the existing private-case
+contract. It fixes context262144/native RoPE/chunk2048/F16 KV, uses chunked prompt
+prefill followed by singleton teacher-forced accepted history, and never samples
+new tokens or invokes an MTP predictor. Input embeddings explicitly select a GPU
+buffer; all CPU graph execution refuses through R1010. No production path changes.
+
+Both normal and ASan/UBSan builds pass17synthetic input checks, the unchanged
+4633+963saved-case input check, and a missing-GPU refusal before model open.
+Two focused CTests pass with default LeakSanitizer; peak CPU86.125C<98C. Existing
+third-party metadata libraries are not sanitizer-instrumented. No original model,
+GPU context or target arithmetic is executed. Independent HIP build, ROCm10
+runtime binding and actual model comparison are the next unclosed gates.
+[Source bindings and actual checks](development/validation/mini-independent-reference-client-r1012-2026-11-13.json).
+
 ## 2026-11-13 — original verifier timing attribution closed with measured external bounds
 
 R1011 reconciles all 743 saved passive MTEB snapshots and the strong-bound

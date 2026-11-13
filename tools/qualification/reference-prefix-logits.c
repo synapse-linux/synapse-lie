@@ -1,0 +1,281 @@
+/* SPDX-License-Identifier: MIT */
+/* One-shot, same-artifact independent target-forward diagnostic. No sampler,
+ * generated answer, task score, MTP predictor or CPU neural fallback. The
+ * private case uses the existing mtp-frontier-capture input contract. */
+#define _POSIX_C_SOURCE 200809L
+#include "reference_cpu_guard.h"
+#include "llama.h"
+
+#include <errno.h>
+#include <fcntl.h>
+#include <float.h>
+#include <json-c/json.h>
+#include <math.h>
+#include <openssl/evp.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+_Static_assert(sizeof(float) == 4 && FLT_RADIX == 2 && FLT_MANT_DIG == 24,
+               "The diagnostic exports IEEE F32 rows");
+_Static_assert(sizeof(llama_token) == sizeof(int32_t), "Token ABI changed");
+#if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
+#error "The qualified private F32 format is little endian"
+#endif
+
+enum { VOCAB = 248320, CONTEXT = 262144, CHUNK = 2048,
+       INPUT_LIMIT = 8 * 1024 * 1024 };
+static volatile sig_atomic_t interrupted;
+static void stop(int signum) { (void)signum; interrupted = 1; }
+static bool loading(float progress, void *data) {
+    (void)progress; (void)data; return !interrupted;
+}
+
+static bool digest(const void *data, size_t bytes, char hash[65]) {
+    unsigned char out[EVP_MAX_MD_SIZE]; unsigned n = 0;
+    if (EVP_Digest(data, bytes, out, &n, EVP_sha256(), NULL) != 1 || n != 32)
+        return false;
+    for (unsigned i = 0; i < n; ++i)
+        snprintf(hash + 2 * i, 3, "%02x", out[i]);
+    return true;
+}
+
+static json_object *read_case(const char *path, const char *expected) {
+    if (strlen(expected) != 64 || strspn(expected, "0123456789abcdef") != 64)
+        return NULL;
+    int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+    struct stat st;
+    if (fd < 0) return NULL;
+    bool valid = !fstat(fd, &st) && S_ISREG(st.st_mode) && st.st_uid == geteuid() &&
+        ((st.st_mode & 0777) == 0600 || (st.st_mode & 0777) == 0400) &&
+        st.st_size > 0 && st.st_size <= INPUT_LIMIT;
+    size_t size = valid ? (size_t)st.st_size : 0, at = 0;
+    char *raw = valid ? malloc(size + 1) : NULL;
+    while (raw && at < size) {
+        ssize_t n = read(fd, raw + at, size - at);
+        if (n < 0 && errno == EINTR && !interrupted) continue;
+        if (n <= 0 || interrupted) break;
+        at += (size_t)n;
+    }
+    close(fd);
+    char hash[65]; json_object *j = NULL;
+    if (raw && at == size && digest(raw, size, hash) && !strcmp(hash, expected)) {
+        raw[size] = 0;
+        struct json_tokener *tok = json_tokener_new();
+        if (tok) {
+            json_tokener_set_flags(tok, JSON_TOKENER_STRICT);
+            j = json_tokener_parse_ex(tok, raw, (int)size);
+            size_t end = json_tokener_get_parse_end(tok);
+            while (end < size && (raw[end] == ' ' || raw[end] == '\n' ||
+                                 raw[end] == '\r' || raw[end] == '\t')) ++end;
+            if (json_tokener_get_error(tok) != json_tokener_success || end != size ||
+                !j || !json_object_is_type(j, json_type_object)) {
+                json_object_put(j); j = NULL;
+            }
+            json_tokener_free(tok);
+        }
+    }
+    free(raw); return j;
+}
+
+static bool equal_integer(json_object *j, const char *key, int64_t expected) {
+    json_object *v = NULL;
+    return json_object_object_get_ex(j, key, &v) &&
+        json_object_is_type(v, json_type_int) && json_object_get_int64(v) == expected;
+}
+
+static llama_token *tokens(json_object *j, const char *key, size_t *count) {
+    json_object *a = NULL;
+    if (!json_object_object_get_ex(j, key, &a) ||
+        !json_object_is_type(a, json_type_array)) return NULL;
+    *count = json_object_array_length(a);
+    if (!*count || *count > CONTEXT) return NULL;
+    llama_token *out = calloc(*count, sizeof(*out));
+    if (!out) return NULL;
+    for (size_t i = 0; i < *count; ++i) {
+        json_object *v = json_object_array_get_idx(a, i);
+        if (!json_object_is_type(v, json_type_int) ||
+            json_object_get_int64(v) < 0 || json_object_get_int64(v) >= VOCAB) {
+            free(out); return NULL;
+        }
+        out[i] = (llama_token)json_object_get_int64(v);
+    }
+    return out;
+}
+
+static bool no_cpu_graphs(void) {
+    struct lie_reference_cpu_guard_counts c = lie_reference_cpu_guard_counts();
+    return lie_reference_cpu_guard_intact() && !c.direct_graphs_refused &&
+           !c.planned_graphs_refused;
+}
+
+static bool decode(struct llama_context *ctx, struct llama_batch *batch,
+                   const llama_token *input, size_t count, size_t position) {
+    if (interrupted || !no_cpu_graphs() || !count || count > CHUNK) return false;
+    batch->n_tokens = (int32_t)count;
+    for (size_t i = 0; i < count; ++i) {
+        batch->token[i] = input[i];
+        batch->pos[i] = (llama_pos)(position + i);
+        batch->n_seq_id[i] = 1;
+        batch->seq_id[i][0] = 0;
+        batch->logits[i] = i + 1 == count;
+    }
+    return llama_decode(ctx, *batch) == 0 && no_cpu_graphs() && !interrupted;
+}
+
+static bool write_row(int dir, const float *row, char hash[65]) {
+    size_t bytes = (size_t)VOCAB * sizeof(float), at = 0;
+    for (size_t i = 0; i < VOCAB; ++i) if (!isfinite(row[i])) return false;
+    if (!digest(row, bytes, hash)) return false;
+    int fd = openat(dir, "target-logits.f32", O_WRONLY | O_CREAT | O_EXCL |
+                    O_CLOEXEC | O_NOFOLLOW, 0600);
+    if (fd < 0) return false;
+    const unsigned char *p = (const unsigned char *)row;
+    while (at < bytes) {
+        ssize_t n = write(fd, p + at, bytes - at);
+        if (n < 0 && errno == EINTR && !interrupted) continue;
+        if (n <= 0 || interrupted) break;
+        at += (size_t)n;
+    }
+    bool ok = at == bytes && !fsync(fd);
+    if (close(fd)) ok = false;
+    return ok;
+}
+
+int main(int argc, char **argv) {
+    bool check_only = argc == 4 && !strcmp(argv[1], "--check-input");
+    if (!check_only && argc != 5) {
+        fputs("Usage: reference-prefix-logits MODEL CASE SHA256 OUTPUT_DIRECTORY\n"
+              "       reference-prefix-logits --check-input CASE SHA256\n", stderr);
+        return 2;
+    }
+    umask(0077); signal(SIGINT, stop); signal(SIGTERM, stop);
+    json_object *input = read_case(argv[2], argv[3]), *rope = NULL;
+    size_t n_prompt = 0, n_prefix = 0;
+    llama_token *prompt = input ? tokens(input, "prompt_ids", &n_prompt) : NULL;
+    llama_token *prefix = input ? tokens(input, "prefix_ids", &n_prefix) : NULL;
+    bool valid = input && prompt && prefix && n_prompt + n_prefix + 16 < CONTEXT &&
+        equal_integer(input, "context", CONTEXT) && equal_integer(input, "chunk", CHUNK) &&
+        equal_integer(input, "warmup_cycles", 0) &&
+        json_object_object_get_ex(input, "rope", &rope) &&
+        json_object_is_type(rope, json_type_string) &&
+        json_object_get_string_len(rope) == 6 && !strcmp(json_object_get_string(rope), "native");
+    int code = 2, dir = -1;
+    const char *status = "INPUT_INVALID";
+    struct llama_model *model = NULL;
+    struct llama_context *ctx = NULL;
+    struct llama_batch batch = {0};
+    bool backend_started = false, batch_created = false;
+    char row_hash[65] = "";
+    struct stat before = {0}, after = {0};
+    if (!valid) goto done;
+    if (check_only) { status = "INPUT_VALIDATED_ONLY"; code = 0; goto done; }
+
+    llama_backend_init(); backend_started = true;
+    if (!lie_reference_cpu_guard_install()) { status = "CPU_GUARD_UNAVAILABLE"; goto done; }
+    ggml_backend_dev_t gpu = NULL;
+    for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
+        ggml_backend_dev_t dev = ggml_backend_dev_get(i);
+        enum ggml_backend_dev_type type = ggml_backend_dev_type(dev);
+        if (type == GGML_BACKEND_DEVICE_TYPE_GPU || type == GGML_BACKEND_DEVICE_TYPE_IGPU) {
+            if (gpu) { status = "MULTIPLE_GPU_DEVICES"; goto done; }
+            gpu = dev;
+        } else if (type != GGML_BACKEND_DEVICE_TYPE_CPU) {
+            status = "UNQUALIFIED_ACCELERATOR"; goto done;
+        }
+    }
+    if (!gpu) { status = "GPU_REQUIRED_NO_CPU_FALLBACK"; code = 69; goto done; }
+    if (lstat(argv[1], &before) || !S_ISREG(before.st_mode) ||
+        before.st_size != INT64_C(147207127040) || before.st_blocks * 512LL < (1LL << 30)) {
+        status = "ORIGINAL_MODEL_METADATA_REQUIRED"; goto done;
+    }
+    if (mkdir(argv[4], 0700) ||
+        (dir = open(argv[4], O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)) < 0) {
+        status = "PRIVATE_OUTPUT_DIRECTORY_REQUIRED"; goto done;
+    }
+
+    ggml_backend_dev_t devices[] = {gpu, NULL};
+    struct llama_model_tensor_buft_override placements[] = {
+        {"^token_embd\\.weight$", ggml_backend_dev_buffer_type(gpu)}, {NULL, NULL}
+    };
+    struct llama_model_params mp = llama_model_default_params();
+    mp.devices = devices; mp.tensor_buft_overrides = placements;
+    mp.n_gpu_layers = -1; mp.split_mode = LLAMA_SPLIT_MODE_NONE;
+    mp.load_mode = LLAMA_LOAD_MODE_MMAP; mp.lazy_mode = LLAMA_LAZY_MODE_ON;
+    mp.check_tensors = false; mp.no_alloc = false; mp.load_mtp = false;
+    mp.progress_callback = loading; mp.progress_callback_user_data = NULL;
+    model = llama_model_load_from_file(argv[1], mp);
+    if (!model || !no_cpu_graphs() || llama_model_n_layer(model) != 48 ||
+        llama_vocab_n_tokens(llama_model_get_vocab(model)) != VOCAB) {
+        status = "MODEL_BINDING_FAILED"; goto done;
+    }
+    struct llama_context_params cp = llama_context_default_params();
+    cp.n_ctx = CONTEXT; cp.n_batch = CHUNK; cp.n_ubatch = CHUNK; cp.n_seq_max = 1;
+    cp.n_threads = 1; cp.n_threads_batch = 1;
+    cp.n_outputs_max = 1; cp.n_outputs_max_per_seq = 1;
+    cp.rope_scaling_type = LLAMA_ROPE_SCALING_TYPE_NONE; cp.rope_freq_scale = 1;
+    cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_DISABLED;
+    cp.type_k = GGML_TYPE_F16; cp.type_v = GGML_TYPE_F16;
+    cp.offload_kqv = true; cp.op_offload = true; cp.no_perf = true;
+    ctx = llama_init_from_model(model, cp);
+    if (!ctx || !no_cpu_graphs()) { status = "GPU_CONTEXT_FAILED"; goto done; }
+    batch = llama_batch_init(CHUNK, 0, 1); batch_created = true;
+    if (!batch.token || !batch.pos || !batch.n_seq_id || !batch.seq_id || !batch.logits) {
+        status = "BATCH_ALLOCATION_FAILED"; goto done;
+    }
+    for (size_t at = 0; at < n_prompt;) {
+        size_t n = n_prompt - at < CHUNK ? n_prompt - at : CHUNK;
+        if (!decode(ctx, &batch, prompt + at, n, at)) { status = "GPU_FORWARD_FAILED"; goto done; }
+        at += n;
+    }
+    /* Match the existing LIE diagnostic: accepted history is teacher-forced
+     * through singleton target forwards, not prefetched as a new bulk prompt. */
+    for (size_t i = 0; i < n_prefix; ++i)
+        if (!decode(ctx, &batch, prefix + i, 1, n_prompt + i)) {
+            status = "GPU_FORWARD_FAILED"; goto done;
+        }
+    float *row = llama_get_logits_ith(ctx, -1);
+    if (!row || !no_cpu_graphs() || !write_row(dir, row, row_hash)) {
+        status = "LOGIT_EXPORT_FAILED"; goto done;
+    }
+    if (lstat(argv[1], &after) || before.st_dev != after.st_dev || before.st_ino != after.st_ino ||
+        before.st_size != after.st_size || before.st_mtim.tv_sec != after.st_mtim.tv_sec ||
+        before.st_mtim.tv_nsec != after.st_mtim.tv_nsec || before.st_ctim.tv_sec != after.st_ctim.tv_sec ||
+        before.st_ctim.tv_nsec != after.st_ctim.tv_nsec) {
+        status = "MODEL_METADATA_CHANGED"; goto done;
+    }
+    status = "COMPLETED"; code = 0;
+done:
+    if (batch_created) llama_batch_free(batch);
+    if (ctx) llama_free(ctx);
+    if (model) llama_model_free(model);
+    struct lie_reference_cpu_guard_counts counts = lie_reference_cpu_guard_counts();
+    if (counts.direct_graphs_refused || counts.planned_graphs_refused) {
+        status = "CPU_GRAPH_REFUSED"; code = 1;
+    }
+    if (backend_started) llama_backend_free();
+    json_object *report = json_object_new_object();
+    json_object_object_add(report, "status", json_object_new_string(status));
+    json_object_object_add(report, "actual_exit_code", json_object_new_int(code));
+    json_object_object_add(report, "prompt_count", json_object_new_uint64(n_prompt));
+    json_object_object_add(report, "forced_prefix_count", json_object_new_uint64(n_prefix));
+    json_object_object_add(report, "CPU_backends_guarded", json_object_new_uint64(counts.backends_created));
+    json_object_object_add(report, "CPU_graphs_refused", json_object_new_uint64(counts.direct_graphs_refused + counts.planned_graphs_refused));
+    json_object_object_add(report, "logits_sha256", json_object_new_string(row_hash));
+    json_object_object_add(report, "sampler_or_MTP_predictor_used", json_object_new_boolean(false));
+    const char *text = json_object_to_json_string_ext(report, JSON_C_TO_STRING_PLAIN);
+    if (dir >= 0) {
+        int fd = openat(dir, "result.json", O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600);
+        if (fd < 0 || dprintf(fd, "%s\n", text) < 0 || fsync(fd)) code = 1;
+        if (fd >= 0 && close(fd)) code = 1;
+        close(dir);
+    }
+    puts(text); json_object_put(report);
+    json_object_put(input); free(prefix); free(prompt);
+    return code;
+}

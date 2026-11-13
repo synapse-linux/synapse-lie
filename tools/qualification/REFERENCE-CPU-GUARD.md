@@ -67,3 +67,32 @@ memory fit, numerical equivalence, MTP or task quality. An independent GPU
 comparison must bind the unchanged original weights/input and fail on any CPU
 graph refusal; it must not fall back to CPU or treat metadata admission as
 inference. No such GPU admission is created by these checks.
+
+## Same-case target-logit client
+
+`reference-prefix-logits.c` consumes the existing private frontier-case JSON and
+its exact SHA256. Its input-only mode is `--check-input CASE SHA256`; the normal
+form is `MODEL CASE SHA256 OUTPUT_DIRECTORY`. CLI output contains status,
+counts and hashes, never prompt text, token IDs or generated text.
+
+The intended GPU execution fixes native RoPE, context262144, chunk2048 and F16
+K/V. It processes the prompt in chunks, then teacher-forces each accepted prefix
+token with one target forward, matching the existing LIE capture's state
+construction. It does not sample, call an MTP predictor, restore an HTTP cache
+or claim to replay the old request's entropy. The independent loader uses the
+unchanged original GGUF via read-only mmap and lazy PLE row reads; it does not
+convert or replace the model. The input embedding's buffer placement is
+explicitly GPU. All CPU graph execution still refuses.
+
+The private output directory is newly created with mode0700. A successful run
+writes only the final finite `target-logits.f32` row and status metadata, not a
+generated answer. Partial/error artifacts remain failures; consumers must check
+the actual process exit and final metadata before reading a row as evidence.
+
+Normal and ASan/UBSan builds pass17synthetic input checks, the actual saved
+4633+963case input check, and a CPU-only capability refusal before opening the
+model path. Two focused CTests pass with default LeakSanitizer. These are
+compiled parser/capability checks against CPU-only reference libraries, not an
+independent model or GPU result. HIP graph support, memory fit, actual runtime
+binding and target logits remain pending.
+[Executed client checks](../../docs/development/validation/mini-independent-reference-client-r1012-2026-11-13.json).
