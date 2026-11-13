@@ -1,3 +1,47 @@
+## 2026-11-13 — real-header HOST link and eleven completed packets reconciled
+
+R1043 builds the adapter and selected engine with genuine installed HIP headers,
+then cross-links the current C17 HTTP/core, private writer and sampler owner.
+The selected model archive changes only its host `engine.cpp.o`; all56other
+members, including every HIP object, remain byte-identical. The selected core,
+MMQ and matrix archives are retained unchanged. The link explicitly selects the
+current sampler before embedded older members: none of those older sampling
+objects enters the executable. Seven required C17 entry points resolve once,
+and adapter/engine share the same GNU-unique TLS observer symbols.
+
+This is a HOST binding gate, not target execution. Genuine direct SDK DSOs are
+read-only reused in a private local prefix; missing transitive SDK runtime
+dependencies require `--allow-shlib-undefined`. No server is executed, installed
+or staged. Actual target loading and original HTTP/MTP capture remain open.
+Target feature/dispatch and numerical cache-identity matching also remain open;
+unchanged kernel bytes alone do not qualify those bindings.
+The initial Release/O3 GCC16 tokenizer warning is preserved, not suppressed or
+declared fixed; the matched RelWithDebInfo/O2 build succeeds. Source and the
+previous normal/sanitized lifetime qualification are unchanged. Peak CPU93.25C.
+
+Four newly completed original packets add98matching physical/native turns:
+regex-log, headless-terminal, mailman and sqlite-with-gcov all PASS. Regex-log
+still has six genuinely empty finals and one malformed JSON rejection; mailman
+has two malformed/non-JSON rejections. Headless has four accepted warning turns.
+All11completed packets now cover182matching turns,14original rejections and
+20warning turns. No rejected turn executes a tool; no exact nonempty
+command-feedback three-cycle is found. Semantic/unproductive loops remain open.
+
+The unchanged R1035 suite checkpoint at20:49UTC is11completed,10PASS/oneFAIL,
+no native exceptions. Six thinking-only stops reconcile to regex-log; one
+additional global stop has not joined a completed packet. The six are not a
+transport-loss claim: physical finals are empty too. No policy is promoted.
+
+- [x] Real-header adapter/engine compilation and coherent C17 HOST cross-link.
+- [x] Preserved numerical-member hashes, current sampler binding and shared TLS.
+- [x] Completed-packet reconciliation through task11; original defects retained.
+- [ ] Target loader and a separately admitted original HTTP/MTP trace.
+- [ ] Actual probability/RNG trajectory reconciliation and causal correction.
+- [ ] Qualification of that correction on unchanged original tasks.
+
+Three stable anomaly IDs remain closed/five open. No new GPU scope or retry.
+[R1043 bindings, task comparisons, retained failures and remaining gates](development/validation/mini-live-provider-host-r1043-2026-11-13.json).
+
 ## 2026-11-13 — bounded private writer and server attachment qualified on HOST
 
 R1042 completes the C17 bounded writer, independent streaming wire reader and

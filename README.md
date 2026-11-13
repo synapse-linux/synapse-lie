@@ -47,8 +47,10 @@ passes focused HOST and sanitizer checks for clone correlation, capture faults
 and exactly-once dispatch. R1042 adds the
 [bounded private writer and explicit server attachment](docs/development/SAMPLING-TRACE.md),
 including the independent effective DRY window. Thirty-two focused normal and
-sanitized checks pass. A real-provider build/link and actual original HTTP/MTP
-trace still remain. This diagnostic infrastructure changes no numerical or
+sanitized checks pass. A [real-header HOST cross-link](docs/development/validation/mini-live-provider-host-r1043-2026-11-13.json)
+now preserves all selected HIP objects and binds the current sampler owner.
+Target loading and actual original HTTP/MTP capture still remain; the local
+link does not qualify transitive SDK runtime dependencies. This infrastructure changes no numerical or
 generation policy and is not installed in the running original suite.
 
 The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed

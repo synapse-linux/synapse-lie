@@ -2,8 +2,8 @@
 # Q2 arithmetic: real task qualification
 
 **Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate, one attempt per task. At 18:15 UTC, seven
-tasks are complete: six PASS, one FAIL, no exceptions; regex-log is active.
+Mini with the no-quote DRY candidate, one attempt per task. At20:49UTC, eleven
+tasks are complete: ten PASS, one FAIL, no native exceptions; task12is active.
 Git-leak-recovery fails and no new full-suite score exists yet.
 Same server,weights,ROCm10,nativeRoPE,medium,
 MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
@@ -37,6 +37,21 @@ Current completed candidate task walls,retaining original fractional seconds:
 | git-leak-recovery | FAIL | 483.037335 | All14turns match;one malformed JSON rejection;four verifier checks pass,one fails |
 | fix-git | PASS | 254.666078 | All8turns match;one accepted missing-newline warning,no rejection or empty final |
 | cobol-modernization | PASS | 1078.157558 | All22turns match;three malformed-answer rejections,eight warning turns,no empty final |
+| regex-log | PASS | 3966.511378 | All20turns match;six empty finals and one malformed JSON rejection |
+| headless-terminal | PASS | 1342.869761 | All24turns match;four accepted warning turns,no rejection or empty final |
+| mailman | PASS | 2824.931488 | All36turns match;two malformed/non-JSON rejections,no empty final |
+| sqlite-with-gcov | PASS | 488.790599 | All18turns match;no parser rejection,warning or empty final |
+
+[R1043 completed-packet and HOST-provider audit](development/validation/mini-live-provider-host-r1043-2026-11-13.json)
+extends coverage to182turns/11tasks. The six regex-log empty finals match six
+completed-task thinking-only stops. One further global stop is not attributed
+without its completed packet. No rejected answer executes a tool, and no exact
+nonempty command-feedback three-cycle is found; this does not exclude semantic
+retries. Regex-log improves from8257.636095s to3966.511378s but introduces those
+empty finals. Headless regresses from379.890242s to1342.869761s despite PASS;
+mailman changes from FAIL5878.956584s to PASS2824.931488s. These independent
+generated attempts do not isolate a kernel or policy effect. The candidate is
+not promoted, and the live original suite remains unchanged.
 
 [R1040 completed-packet audit](development/validation/mini-dry-next-completed-r1040-2026-11-13.json)
 brings coverage to all 84 physical/native turns of the seven completed tasks.

@@ -4,7 +4,7 @@
 This owner diagnostic observes ordinary C17 inference dispatch. It changes no
 sampler policy, model operation, accepted token, RNG transition, credit or HTTP
 publication rule. Enabled capture adds CPU/memory/I/O overhead, so its timings
-cannot qualify throughput. The actual provider build/link and an independently
+cannot qualify throughput. Real-header HOST cross-linking and an independently
 admitted original-model trace remain separate gates. HOST fixtures are not
 model inference or a Terminal Bench quality result.
 
@@ -130,3 +130,21 @@ are unchanged. Real HIP/provider linkage, original HTTP/MTP capture, canonical
 trajectory reconstruction and any resulting generation correction remain open
 under the existing TB-A01/TB-A02 register.
 [Source-bound HOST checks](validation/mini-sampling-trace-writer-r1042-2026-11-13.json).
+
+R1043 compiles the actual selected adapter/engine with genuine installed HIP
+headers and cross-links the current C17 server/core/writer/sampler owner with
+the retained numerical archives. All56non-engine model members and every HIP
+object remain byte-identical. The link selects no older embedded sampler
+members, resolves the seven required C17 entry points exactly once and shares
+the GNU-unique TLS observer between adapter and engine. No fake SDK is used.
+
+This local cross-link uses real direct SDK DSOs but permits their unresolved
+transitive SDK dependencies with `--allow-shlib-undefined`. It is not target
+loader qualification; no server is executed or installed and no actual trace
+is claimed. Feature macros, reached dispatch and numerical cache identity also
+need comparison with the selected target recipe before a GPU plan; unchanged
+kernel bytes alone do not close that gate. The existing original suite keeps
+its saved production binary.
+After its strong closure/release, target loading, actual HTTP/MTP capture,
+coverage and final-I/O receipts still need separate qualification.
+[HOST link and retained limits](validation/mini-live-provider-host-r1043-2026-11-13.json).

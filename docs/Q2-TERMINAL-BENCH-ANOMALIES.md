@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1043 reconciles all11completed R1035packets:182physical/native turns match,
+with14genuine parser rejections and20warning turns retained. Regex-log PASS
+contains six empty finals, each matching a thinking-only stop, plus one invalid
+JSON answer. Mailman PASS has two real malformed/non-JSON answers. Headless
+PASS has four accepted warning turns. No rejected turn executes a tool and no
+exact nonempty command-feedback three-cycle is found; semantic loops are not
+ruled out. At20:49UTC the unchanged suite is10PASS/oneFAIL/no exceptions; one
+additional global thinking-only stop has not joined a completed packet.
+
+The actual adapter/engine now compile with real HIP headers and cross-link with
+the current C17 core/writer/sampler and retained numerical archives. All56
+non-engine model members and every HIP object are unchanged. No old embedded
+sampler member is selected. The local cross-link permits unresolved transitive
+SDK DSO symbols, so target loading and actual HTTP/MTP capture remain open.
+No binary is run or installed, no policy changes, and no stable ID closes.
+[R1043 source-bound evidence and limits](development/validation/mini-live-provider-host-r1043-2026-11-13.json).
+
 R1042 adds the bounded private writer, wire reader and explicit server startup
 attachment. Scope ABI2 borrows the actual DRY window independently of ordinary
 repeat/frequency history; no numerical algorithm or generation policy changes.
