@@ -1,3 +1,17 @@
+## 2026-11-14 — original OCaml installer operation recovered from retained log
+
+R1095 reads only the retired R913 OCaml setup evidence while R1094 continues.
+The original job log explicitly records noninteractive`apt-get update`and
+`apt-get install -y tmux asciinema`. Its SHA matches the native strong inventory
+and the exact unchanged official Harbor command generator reproduces it.
+This corrects R933's statement that the package manager/tools were unrecorded;
+the old classification bytes and original failed verdict remain preserved.
+The120s timeout still does not identify update versus installation, network,
+package repository/lock or container-runtime cause. No installer, task attempt,
+dependency change, harness patch or GPU action is performed. TB-A03 remains
+open; stable checklist is3closed/5open.
+[Recovered original operation and source bindings](development/validation/mini-ocaml-install-operation-r1095-2026-11-14.json).
+
 ## 2026-11-14 — complete original Core19 length8 qualification admitted
 
 R1094 admits at18:55:29 UTC on .157, plan`2de8987f`, keeper825937/start25227001.

@@ -1854,6 +1854,17 @@ priorities, not confirmed product-defect severities.
   package repository, installer and container-runtime causes remain unknown.
   This is stronger than inferring no model work from zero reasoning alone.
   [Classification](development/validation/mini-ocaml-setup-classification-r933-2026-11-12.json).
+  **R1095 correction from the retained original job log:** the exact operation
+  is recorded as noninteractive`apt-get update`followed by
+  `apt-get install -y tmux asciinema`. Its log digest matches the retired
+  strong inventory; the unchanged official command generator produces the
+  same string. The task image declares`ubuntu:24.04`, without proving its
+  runtime image digest. R933's old statement that the package manager/tools
+  were unrecorded is therefore superseded; its original report stays intact.
+  Which part of the combined command timed out, package-manager output,
+  network/repository state and container/process cause remain unknown.
+  No installer is executed or benchmark changed; TB-A03 remains open.
+  [Recovered operation and exact source hashes](development/validation/mini-ocaml-install-operation-r1095-2026-11-14.json).
   **Later original outcomes:** OCaml passes in R943/R945; passive original
   recording installs exit0 in9.16s/9.59s. These observations establish successful
   installs, not the cause of the original timeout.
