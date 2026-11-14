@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At22:55:29 UTC, **twelve of19 tasks are finished: ten PASS, two FAIL**.
-`llm-inference-batching-scheduler` is running. This is finished-task metadata from the same live scope;
+At23:29:02 UTC on November14, **thirteen of19 tasks are finished: eleven PASS, two FAIL**.
+`configure-git-webserver` is running. This is finished-task metadata from the same live scope;
 whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -56,6 +56,16 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | mailman | 4142.358s (1h09m02s) | 3983.871s (1h06m24s) | LIE FAIL; Gufo PASS |
 | sqlite-with-gcov | 396.088s (6m36s) | 938.278s (15m38s) | Both PASS |
 | sparql-university | 534.765s (8m55s) | 1255.815s (20m56s) | Both PASS |
+| llm-inference-batching-scheduler | 2420.017s (40m20s) | 7339.840s (2h02m20s) | Both PASS |
+
+The completed scheduler has27native replies, no parser rejection/empty final,
+three empty terminal waits and zero backend failures/token-repeat episodes.
+All six original verifier tests pass. Agent execution2349.429076s and42,885
+reasoning tokens account for a long task, not an isolated GPU slowdown or a
+proven avoidable thinking cost. No exact bounded nonempty three-cycle is found;
+semantic-loop freedom remains unproved. No original task is retried or repaired.
+Its receipt/trajectory/state/verifier hashes await final full-scope collection.
+[Completed scheduler native audit](development/validation/mini-scheduler-closed-native-r1104-2026-11-15.json).
 
 Mailman fails without exception. Its27native replies have zero parser rejections
 or empty finals; this is distinct from headless formatting. The original

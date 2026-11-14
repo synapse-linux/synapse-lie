@@ -1,3 +1,28 @@
+## 2026-11-15 — current original scheduler passes; no native format rejection
+
+R1094's thirteenth task, llm-inference-batching-scheduler, passes in
+2420.016974s (40m20s), reward1/no exception. At23:29:02UTC on November14,
+13/19original tasks are complete:11PASS/twoFAIL; configure-git-webserver is
+active under the same keeper. No restart or extra attempt is introduced.
+
+R1104reads only completed native evidence:27model replies, zero parser
+rejections/empty finals/backend failures/token-repeat episodes, three empty
+terminal waits. All six original verifier tests pass. Native agent execution
+is2349.429076s, verifier12.236858s;42,885reasoning tokens remain a long-generation
+observation, not a proven avoidable cost. No exact nonempty three-cycle is
+observed in the bounded periods1..32projection;27turns do not cover three
+cycles of every period or establish semantic-loop freedom.
+
+Two HOST read-only checks exit0, peak87.5C. The existing completed-task reader
+is byte-identical to its qualified source; the original Harbor parser, suite,
+server and numerical profile are unchanged. Native receipt/trajectory/state/
+verifier hashes must still reconcile with the final full inventory. The
+prepared reconciliation now covers these13completed tasks, without executing
+against the active scope. No current-logit result, quality fix or promotion;
+stable anomaly register remains3closed/5open.
+[Closed scheduler audit](development/validation/mini-scheduler-closed-native-r1104-2026-11-15.json) ·
+[Current original task-wall checkpoint](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
 ## 2026-11-15 — fresh-prefix data reviewer qualified on retired evidence
 
 R1103prepares the data-review portion of the pending numerical comparison.
@@ -237,7 +262,7 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at22:55:29 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at23:29:02 UTC: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
@@ -247,8 +272,9 @@ in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
 (13m23s), without exception. `headless-terminal` FAIL/reward0/no exception in
 3912.159976s (65m12s);`mailman` FAIL/reward0/no exception in4142.358063s (69m02s).
 `sqlite-with-gcov` PASS in396.088149s (6m36s) and`sparql-university` PASS in
-534.764642s (8m55s), no exceptions. The original scheduler runs under the same
-keeper. Twelve of19tasks complete,10PASS/2FAIL, no retry.
+534.764642s (8m55s), no exceptions. The original scheduler also passes in
+2420.016974s (40m20s), no exception; configure-git-webserver is active under
+the same keeper. Thirteen of19tasks complete,11PASS/2FAIL, no retry.
 The metadata-only projection pairs these with retained published Gufo
 1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
 reference times; Gufo headless PASS takes5029.657s, which is not a paired speed

@@ -1,3 +1,20 @@
+## 2026-11-15 — R1094 continues; completed scheduler audit only
+
+At23:32:34UTC on November14, the same original R1094keeper825937/start25227001
+and server825957/start25227106 remain live. Task14configure-git-webserver is
+runner983711/start26863567 in owned group825956;13original tasks finished,
+11PASS/twoFAIL/no exception. Local observer9846still follows this scope only.
+No new GPU admission, task retry, stage or producer/observer change is made.
+
+R1104's two HOST checks read completed native evidence only, with GPU visibility
+masked, exit0 and peak87.5C. Scheduler PASS,27replies/zero parser rejection,
+all six original verifier tests passed. No active task packet is read; native
+hashes still await final full collection. The prepared post-release reader now
+binds13early completed cases plus the scheduler verifier. It has not run against
+the active scope. Owner-waived leases=[], peer_ACK_claimed=false and
+future_grant=false remain; no new ownership or future window is inferred.
+[Completed scheduler evidence and remaining limits](development/validation/mini-scheduler-closed-native-r1104-2026-11-15.json).
+
 ## 2026-11-14 — full original Core19 R1094 admitted
 
 `halo-q2-mini-length8-full-20261114-r1094`, plan SHA256
