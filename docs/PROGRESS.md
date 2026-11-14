@@ -42,7 +42,7 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at20:20:14 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at20:25:58 UTC: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
@@ -64,6 +64,13 @@ that grows by more than16,000 reasoning tokens before completion. This is
 long-generation evidence under TB-A01, without a token-loop or backend alert;
 native formatting and semantic/action-cycle review remains post-retirement.
 No numeric thinking cap, harness edit, task retry or issue closure is applied.
+
+Live A02 signal first observed20:24:57 UTC in RUNNER-09/headless: one
+reasoning-only stop and one empty-open completion, with zero backend failures
+or token-loop episodes. The native task verdict is still pending. Exact
+original-turn/terminal association remains post-retirement; no EOS probability
+or numerical cause follows from these counters. DRY8 does not close the
+empty-final anomaly, no policy is promoted, and the same full suite continues.
 
 OCaml's completed native receipt now localizes the observed late Docker wait:
 original verifier511.398516s (8m31s), agent execution906.789503s, agent

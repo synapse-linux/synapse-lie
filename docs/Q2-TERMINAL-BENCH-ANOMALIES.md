@@ -22,13 +22,20 @@ No original harness or numerical change, full-suite score or issue closure is cl
 The stable count remains three closed/five open until broader evidence exists.
 [Full original admission and limits](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At20:20:14 UTC, eight original tasks are finished, all PASS/no exception;
+At20:25:58 UTC, eight original tasks are finished, all PASS/no exception;
 `headless-terminal` is running. Regex finishes in803.254708s (13m23s), with
 24,552 reasoning tokens. Live counters establish one response growing by more
-than16,000 reasoning tokens, with no token-loop/backend/empty-final alert.
+than16,000 reasoning tokens during the captured regex interval, with no
+token-loop/backend/empty-final alert in that interval.
 This retains a concrete long-thinking observation under TB-A01; native JSON
 warnings and semantic/action cycles are still unreviewed until full retirement.
 No anomaly ID closes and the candidate remains unpromoted.
+At20:24:57 UTC the subsequent headless task exposes a live A02 signal:
+`reasoning_only_stops=1`and`empty_open=1`, while backend failures and token-loop
+episodes are zero. Headless remains in progress. Retain this independently of
+the eight finished PASSes; exact native turn/terminal association waits for
+retirement, and the counters establish no EOS probability or numerical cause.
+The length8 candidate does not close empty-final generation.
 [Finished-task checkpoint, pinned timing reference and numeric evidence](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 R1092's original scheduler qualification is now closed: PASS in1558.099747 s,

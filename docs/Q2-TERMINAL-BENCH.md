@@ -38,7 +38,7 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At20:20:14 UTC, **eight of19 tasks are finished: eight PASS, zero FAIL**.
+At20:25:58 UTC, **eight of19 tasks are finished: eight PASS, zero FAIL**.
 `headless-terminal` is running. This is finished-task metadata from the same live
 scope; collection, native format review and whole-window retirement are pending.
 
@@ -59,6 +59,14 @@ finishes, without a token-loop alert or backend failure. The long thinking
 remains evidence for the open generation-cost investigation; PASS alone does
 not qualify formatting or exclude semantic/action cycles. Those native packet
 checks await complete retirement and collection.
+
+**Live A02 signal:** first observed20:24:57 UTC during`headless-terminal`,
+the core counters reach one`reasoning_only_stops`and one`empty_open`;
+backend failures and token-loop episodes remain zero. The task is still in
+progress. These counters are not a native parser or task verdict, and do not
+establish an EOS probability or numerical cause. Exact original-turn binding
+awaits retirement/collection. The length8 profile therefore does not close the
+empty-final anomaly and remains unpromoted; the full frozen suite continues.
 
 The finished OCaml receipt attributes511.398516s (8m31s) to the original
 verifier,906.789503s to agent execution,27.278990s to agent setup and7.653279s
