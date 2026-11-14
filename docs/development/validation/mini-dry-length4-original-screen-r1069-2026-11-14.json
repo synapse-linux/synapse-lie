@@ -48,32 +48,32 @@
   "unchanged_ownership_functions": 20,
   "HOST_refusals_passed": 32,
   "partial_observation": {
-    "observed_at": "2026-11-14T10:27:49.006258+00:00",
+    "observed_at": "2026-11-14T10:50:40.217278+00:00",
     "state": "ADMITTED",
-    "session_state": "RUNNER-01",
+    "session_state": "RUNNER-02",
     "scheduler_numeric": {
       "queued": 0,
       "active": 1,
       "output_blocked": 0,
       "max_active": 1,
       "admission_capacity": 8,
-      "generated_tokens": 52298,
-      "reasoning_tokens": 48071,
-      "completed": 18,
+      "generated_tokens": 95253,
+      "reasoning_tokens": 85636,
+      "completed": 37,
       "cancelled": 0,
       "failed": 0,
       "output_validation_errors": 0,
-      "reasoning_only_stops": 1,
+      "reasoning_only_stops": 2,
       "length_in_reasoning": 0,
       "length_in_answer": 0,
       "forced_reasoning_tokens": 0
     },
     "completions_numeric": {
-      "retired_jobs": 18,
-      "empty_open": 1,
+      "retired_jobs": 37,
+      "empty_open": 2,
       "empty_closed": 0,
       "empty_no_reasoning": 0,
-      "stop_token_known": 18,
+      "stop_token_known": 37,
       "stop_token_unknown": 0,
       "whitespace_only": 0
     }
@@ -103,6 +103,34 @@
     "evidence/halo-q2-mini-dry-length4-20261114-r1069/fresh-predecessor.json": "693659280ecf2c45619784b73b2dafd039d032717909bbb0380cb2ffcda5397a",
     "evidence/halo-q2-mini-dry-length4-20261114-r1069/fresh-predecessor-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
     "evidence/halo-q2-mini-dry-length4-20261114-r1069/public-projection-observation.json": "8023e056ffad6f9ca7c4aed65aabd878f6e47273c3dc4ed103e1807b3e1605f8",
-    "evidence/halo-q2-mini-dry-length4-20261114-r1069/monitor-local-launch.json": "d826a25e369175d4b5421aad71a8c9cac2b28e0b1fd96af29d2e8818a6ee9c39"
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/monitor-local-launch.json": "d826a25e369175d4b5421aad71a8c9cac2b28e0b1fd96af29d2e8818a6ee9c39",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/completed-first-task-projection-20261114T105040.json": "bcbad4fc9571757c3c6ad49045c7f690c4cfb764e8fae8d6ab33e64958b7e88e"
+  },
+  "completed_original_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1929.203424,
+      "phase_rates": {
+        "prefill": 1297.0237542880377,
+        "decode": 35.99434610040116
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 43604,
+        "mtp_accepted_tokens": 30745
+      },
+      "reasoning_tokens": 51015,
+      "exception_type": null
+    }
+  ],
+  "first_task_comparison_to_R1060": {
+    "original_wall_seconds": 1596.657525,
+    "new_wall_seconds": 1929.203424,
+    "delta_seconds": 332.54589899999996,
+    "delta_percent": 20.827628579898505,
+    "interpretation": "One attempt per configuration; the candidate is slower on this first task. This is not a statistical effect estimate."
   }
 }

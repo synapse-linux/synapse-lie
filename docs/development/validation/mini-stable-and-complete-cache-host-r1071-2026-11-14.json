@@ -1,0 +1,100 @@
+{
+  "schema": "synapse-lie.stable-and-complete-input-cache-HOST.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "C17 core cache policy and synthetic executor; NOT-INFERENCE",
+  "qualified_source_commit": "dffce7dbdfc38a6a42493129c5775508e96d16a1",
+  "baseline": {
+    "actual_ctest_exit_code": 8,
+    "failure": "Stable-only checkpoint reused 4 instead of 8 tokens on an exact repeat despite ample storage."
+  },
+  "correction": {
+    "stable_prefix": "Retain the earlier exact trimmed/aligned serving prefix.",
+    "complete_prompt": "Also capture the complete prompt, best effort, when it can coexist with the protected stable prefix.",
+    "tight_budget": "Keep the stable prefix rather than evicting it for the full prompt or generated checkpoint.",
+    "ample_budget": "Exact repeats can reuse the full prompt; changed tails can still reuse the stable prefix.",
+    "scope": "Ordinary text/chat cache; existing physical-token, explicit-key, images, cache-off and checkpoint contracts preserved.",
+    "lifetime": "Protection is local to each capture, not a permanent multi-record pin."
+  },
+  "checks": [
+    {
+      "phase": "normal",
+      "total": 7,
+      "passed": 7,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 87.625,
+      "ASan_UBSan_default_LSan": false
+    },
+    {
+      "phase": "sanitized",
+      "total": 7,
+      "passed": 7,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 89.125,
+      "ASan_UBSan_default_LSan": true
+    }
+  ],
+  "regression_matrix": {
+    "formats": [
+      "native",
+      "KVC"
+    ],
+    "tiers": [
+      "RAM",
+      "SSD with independent core restart"
+    ],
+    "budgets": [
+      "tight",
+      "ample"
+    ],
+    "request_kinds": [
+      "text",
+      "framed messages",
+      "short unaligned fallback",
+      "explicit visible key",
+      "cache off"
+    ],
+    "per_case_requests": 3,
+    "compared": [
+      "cached token counts",
+      "physical input count",
+      "exact synthetic output"
+    ]
+  },
+  "source_sha256": {
+    "src/worker_internal.h": "2bc7f949a1650e6854304c08464724c491e9feef54ca91f7d7fee51ee0cc371e",
+    "src/core_cache.c": "d2fdfea4ca96b3b330858e149c196e3bfc687c98b4d7331137571c3588ba0d75",
+    "src/core_preparation.c": "98bd8079f0c24f158ed7334947a47bb80e3a3ad09f09eda68520b5edd300449d",
+    "src/core_prefill_execute.c": "e5acca1e2b0ea87d3e11f848cac27fa58b7455996dfb2e9e85183723938d38fa",
+    "tests/test_prompt_retention.c": "0eff3cdfb7f0cc857a79a096a04c0f2187bbad2916406198dc6a9ef5e99c6b5a",
+    "tests/test_cache_policy.c": "c77c692119cc27df3517e858308d1c89a9af34afd2a3ac81b87e9a074691f694",
+    "tests/bench_executor.c": "c108dc464c4bed232f2279c97a6cd71d5b3b91e479ea26487a93ccd4a01c922b"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/record.py": "c608c79a16242f365695e50e7db858011f0e8c9b1be841766d05969c97789125",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/normal-commands.json": "5a807b5f7bf67a0680e4cdb6b7552cd66e52db375414ad53407baec995beeb43",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/normal-thermal/result.json": "2edd44171497e4c9df71eec6983ca3d173a40a2ce7a0559118f946a5cacdf422",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/normal-thermal/plan.json": "191a494c592eab469d322360297b48a708891503bf7dd6a099440bc2ea461557",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/normal-thermal/command.log": "09459560c9e62d13d66f0c4782b094a9430b0d63b5464081626de38e9870afe2",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/sanitized-commands.json": "e9dcf20a07fecd249677cc0be15aadbc86922a09f81cb3b5766fc1ef48e45ca1",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/sanitized-native-thermal/result.json": "d9964053c15b438764c06c4c684d862952c095c5a3d3b5723aa84085691a54ec",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/sanitized-native-thermal/plan.json": "50e5680400f85252520793ba1059b14485db5d93d4ff55f0aefc619407b0de90",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/sanitized-native-thermal/command.log": "bbfa01413570d274ddd8b094226087c207e78222c502ea4daf959f383a526886",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/baseline-commands.json": "5d469b621f861187b0b3b89bdab7de5e680050456bbd304fb969b2f86bd942a2",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/baseline-thermal/result.json": "b326cddef0f4c3179cdbb37bf2e9d19d266356387695ecbef19df880dd9780c7",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/baseline-thermal/command.log": "79938e4b46462976763ca0f007e97543d5a4ac393da0d58c097788976ae1ee22",
+    "evidence/mini-stable-and-complete-prefix-20261114-r1071/run-checks.py": "c24505286fd69ba92f2b9faafba677928b7be4ebb47ce13ebd507ec567ee6068"
+  },
+  "original_weights_or_GPU_qualified": false,
+  "performance_improvement_measured": false,
+  "active_Mini_server_changed": false,
+  "original_harness_changed": false,
+  "numerical_kernel_or_weight_change": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false
+}

@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.completed-cache-paired-C17-HOST-link.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "Coherent C17 pair, HOST masked no-model loader; NOT-INFERENCE",
+  "source_commit": "dffce7dbdfc38a6a42493129c5775508e96d16a1",
+  "binaries": {
+    "control": {
+      "sha256": "0c3a28fb66dfda37467c8c18e5f37af63a0d329a79d77dd7f791f7baee0c0944",
+      "bytes": 56937040
+    },
+    "candidate": {
+      "sha256": "06082c09e41c36d8504e6811c903504a24de9dd86334fca896b303a465a264a6",
+      "bytes": 56941336
+    }
+  },
+  "parent_pair": "mini-stable-cache-paired-host-build-r1070-2026-11-14.json",
+  "refresh": {
+    "only_new_archive_member": [
+      "core_prefill_execute.c.o"
+    ],
+    "control_binary_unchanged": true,
+    "control_private_layout_compatible": true,
+    "total_cache_delta_members": [
+      "core_cache.c.o",
+      "core_preparation.c.o",
+      "core_prefill_execute.c.o"
+    ],
+    "model_and_provider_archives_identical": true,
+    "HIP_CXX_numerical_objects_recompiled": false,
+    "old_embedded_sampling_members_loaded": false
+  },
+  "masked_HOST_checks": [
+    "loader dependency resolution",
+    "build-info",
+    "help"
+  ],
+  "actual_exit_code": 0,
+  "peak_HOST_C": 89.875,
+  "target_runtime_or_original_weights_qualified": false,
+  "model_accessed": false,
+  "GPU_used": false,
+  "target_contact": false,
+  "active_Mini_unchanged": true,
+  "future_grant": false,
+  "source_and_receipt_sha256": {
+    "evidence/mini-stable-cache-pair-refresh-20261114-r1072/build.py": "b4771ee14dc6b5e9708bd9e867aa3a7e0e7867f3d603e2a621a78a0d68508aef",
+    "evidence/mini-stable-cache-pair-refresh-20261114-r1072/commands.json": "7f07dd22c18b5d375723801b6218f4e20df41cacc2eda0a384a0b0174e99a7e5",
+    "evidence/mini-stable-cache-pair-refresh-20261114-r1072/result.json": "1ff5b29fe9a5b4b2e85798ae861334260ad29a583fe5f59b678e24e5165b2b0f",
+    "evidence/mini-stable-cache-pair-refresh-20261114-r1072/thermal/result.json": "62921381d5a5868d7f4ab12c740da97f3c6eab1079dc3646d82217eb0d09178d",
+    "evidence/mini-stable-cache-pair-refresh-20261114-r1072/candidate-link.map": "795fa450447c797761f46fbb76ac4c70c39e748148c4d7de502abd66f6680534",
+    "docs/development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json": "a27a07e71ab35a7274c0a1efea22432daf814e160c6279afeab20c591c12b98f"
+  },
+  "limits": [
+    "This final candidate supersedes the interim R1070 stable-only candidate for future qualification.",
+    "No target deployment, original-weight state equality, Mini quality repair or speedup is claimed."
+  ]
+}

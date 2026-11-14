@@ -1,3 +1,35 @@
+## 2026-11-14 — complete cache policy passes HOST checks; first threshold-4 task PASS
+
+R1071 closes an implementation gap in the prepared cache patch before any
+deployment: with ample storage, the stable-only version reused 4 instead of 8
+tokens on an exact repeated synthetic prompt. That baseline failure remains
+recorded with CTest exit 8. The core now also captures the full prompt, best
+effort, if it can coexist with the protected earlier prefix. Under pressure the
+stable prefix still has priority. No prompt replay or numerical change is
+introduced, and the protection does not permanently pin two records.
+
+Seven focused CTests pass normally and seven pass under native
+ASan/UBSan/default LeakSanitizer, covering both native/KVC synthetic state,
+tight/ample RAM and independent SSD restarts, changed tails, exact repeats,
+explicit keys and cache-off accounting. HOST peaks are 87.625/89.125 C.
+Source commit dffce7dbdfc38a6a42493129c5775508e96d16a1 binds these checks.
+R1072 refreshes only the candidate's C17 prefill member from the coherent R1070
+pair; control, provider and HIP/C++ numerical archives remain unchanged.
+Masked HOST loader/build-info/help pass, peak 89.875 C. No target staging,
+model access, original-weight cache qualification or measured speedup follows.
+The interim R1070 candidate is preserved, not silently overwritten.
+
+At the 10:50 UTC saved observation, R1069's original break-filter task is
+PASS in 1929.203424 s (32m09s), versus R1060's 1596.657525 s (26m37s): 20.83%
+slower on this single attempt. Canonical phase rates are 1297.024 PP / 35.994 TG,
+not whole-task throughput. The scheduler remains active under its original
+bound; two reasoning-only STOPs have appeared in aggregate counters. No active
+native trajectory is read and the numerical/cache server is unchanged.
+Threshold 4 is not promoted. Stable anomaly checklist remains 3 closed/5 open.
+[Cache completion and actual failures](development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json) ·
+[Final C17 pair and limits](development/validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json) ·
+[Original task partial result](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json).
+
 ## 2026-11-14 — threshold-4 original screen admitted; cache pair built locally
 
 R1068 applies allowed lengths 2/4/8 to both retired actual EOS rows with the

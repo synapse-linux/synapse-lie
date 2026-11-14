@@ -359,10 +359,17 @@ The [R1068 threshold controls](docs/development/validation/mini-dry-threshold-co
 remove EOS from that short saved row's support at allowed length 4 while
 retaining penalties at all 78 inspected long-cycle phases. The
 [R1069 original two-task screen](docs/development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json)
-is admitted with only that configured-threshold change; an aggregate empty
-STOP already remains, so no quality fix is claimed. Separately, the
+is admitted with only that configured-threshold change. Its first task passes
+in 32m09s versus R1060's 26m37s; the scheduler remains active and aggregate empty
+STOPs remain, so no quality fix is claimed. Separately, the
 [R1070 paired C17 binaries](docs/development/validation/mini-stable-cache-paired-host-build-r1070-2026-11-14.json)
 pass masked HOST startup checks, with original-weight cache qualification pending.
+The [R1071 cache completion](docs/development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json)
+also retains the full prompt when it fits beside the stable prefix, avoiding an
+exact-repeat regression under ample storage. Seven normal and seven native
+sanitizer checks pass. The [final R1072 pair](docs/development/validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json)
+includes that completion and replaces the interim candidate for future model
+qualification. No model speedup or change to the active Mini is claimed.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

@@ -55,13 +55,17 @@ to retain a prefix before the potentially retokenized tail. If alignment would
 fall below the minimum, a valid trimmed unaligned prefix is retained instead.
 This applies independently of the cold-prompt length limit. Later captures
 protect the longest exact checkpoint up to that frontier, in RAM and SSD.
+The complete prompt is also retained, best effort, when both records fit. Exact
+repeats can then reuse it fully; under pressure the earlier stable prefix takes
+priority. This is capture-local protection, not a permanent two-record pin.
 Physical-token requests, explicit visible keys and images keep their complete
 prompt frontier; explicit temporary checkpoints retain their separate schedule.
 `--cache-capture-finish off` disables generation-end captures; it does not disable
 this input checkpoint. Restore selects the longest compatible physical token
 prefix, never an approximate text match. The
 [R1067 HOST qualification](../development/validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json)
-does not establish original-weight numerical or performance results.
+and its [R1071 exact-repeat completion](../development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json)
+do not establish original-weight numerical or performance results.
 The historical
 [SSD text-restart cases](../benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
 qualified the former reconstruction of saved tokenization longer than fresh BPE.

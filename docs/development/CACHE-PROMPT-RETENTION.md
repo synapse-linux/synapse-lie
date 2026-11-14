@@ -12,12 +12,16 @@ when alignment would put it below the minimum. Capture occurs at that live
 frontier; preparation lookahead stops there. Later input and generated captures
 protect the longest compatible checkpoint up to it in both RAM and SSD. Tokens
 are neither retokenized for reuse nor evaluated again to construct a snapshot.
+The completed prompt is also captured, best effort, if it can coexist with that
+stable prefix. This preserves full reuse on exact repeats when storage permits.
+If both cannot fit, the earlier prefix has priority; an exact repeat may then
+execute its uncached tail. Protection remains local to each capture, not a
+permanent pin on both records.
 
 Physical-token requests, explicit visible keys and images keep the complete
 prompt policy. Temporary checkpoints, legacy policy, disabled cache, numerical
-kernels and wire formats are unchanged. Exact repeated text may still execute
-its uncached tail; the earlier reusable prefix is intentional. Restoration must
-still validate physical tokens, scope and visibility kind.
+kernels and wire formats are unchanged. Restoration must still validate physical
+tokens, scope and visibility kind.
 
 The [retired attribution](validation/mini-retired-prefix-reuse-r1066-2026-11-14.json)
 is measured; its potential saved tokens are not a quota/eviction replay or a
@@ -26,6 +30,17 @@ cover both synthetic native/KVC formats, tight RAM/SSD budgets, disk restart,
 changed-tail token identity and unchanged explicit/cache-off/checkpoint paths.
 Original-weight numerical and performance qualification remains pending. The
 active Mini server was not changed.
+
+The [R1071 completion](validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json)
+first reproduces the stable-only regression: an exact repeat reused 4 rather
+than 8 synthetic tokens despite ample space. The corrected policy passes all
+seven focused tests normally and under native ASan/UBSan/default LeakSanitizer,
+covering both tight and ample RAM/SSD budgets. The
+[final R1072 pair](validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json)
+retains the same control and numerical archives, with the completed C17 cache
+policy in the candidate. Masked HOST startup passes; this is not original-weight
+qualification or a measured speedup. The interim R1070 candidate remains
+historical evidence and will not be used to qualify the completed policy.
 
 ## Historical complete-prompt correction
 

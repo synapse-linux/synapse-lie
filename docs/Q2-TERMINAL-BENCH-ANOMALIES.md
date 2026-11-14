@@ -23,15 +23,29 @@ HOST controls do not replay a changed generation.
 R1069 repeats the two original tasks under only the allowed-length-4 change,
 same numerical server/cache, one attempt each. It was admitted 09:58:25 UTC
 after 32 HOST refusals and fresh ownership gates. The original session and
-outcome policy are unchanged. A reasoning-only STOP already appears in aggregate
-telemetry while the first task is active, so the candidate is unpromoted and
-does not close TB-A01/TB-A02. Active trajectories are not read.
+outcome policy are unchanged. The first task is PASS in 1929.203424 s, compared
+with 1596.657525 s under R1060: 332.546 s slower on this single attempt. The
+scheduler remains active. Two reasoning-only STOPs appear in aggregate counters
+at the saved 10:50 UTC observation, so the candidate is unpromoted and does not
+close TB-A01/TB-A02.
+Active trajectories are not read.
 [Frozen original scope and partial observation](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json).
 
 The separately prepared R1070 cache pair shares current C17 layout/provider
 archives, differing only in the three cache-policy core members. Masked HOST
 startup passes; the pair is not model/GPU-qualified and does not alter R1069.
 [Pair construction and pending state/performance gates](development/validation/mini-stable-cache-paired-host-build-r1070-2026-11-14.json).
+
+R1071 completes that policy before model qualification: retain the complete
+prompt too when it fits alongside the protected stable prefix. It first
+reproduces a stable-only exact-repeat regression under ample space, then passes
+seven focused normal and seven native ASan/UBSan/default LSan tests. Under
+pressure the stable prefix retains priority. R1072 refreshes the paired C17
+candidate and passes masked HOST startup with unchanged numerical archives;
+it supersedes the interim candidate, without changing the running Mini.
+Neither HOST result closes a generation anomaly or measures a model speedup.
+[Cache completion](development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json) ·
+[Final paired build](development/validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json).
 
 R1060 is now complete and externally retired: one original break-filter PASS
 and one scheduler AgentTimeoutError at the 10800-second agent limit. Whole-task
