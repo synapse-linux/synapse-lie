@@ -14,13 +14,22 @@ close an anomaly. No item below is fixed by this documentation change.
 R1094 is now the admitted full original Core19 qualification of the unchanged
 length8 generation profile:19 tasks in retained order, one attempt each, no
 retry or stop at first reward failure. Admission18:55:29 UTC, plan`2de8987f`;
-doctor0 and the first original task is active. Physical request witnesses stay
+doctor0 and original tasks execute sequentially. Physical request witnesses stay
 enabled; the qualified noninterfering EOS diagnostic is off for the full suite.
 R1093's shell-quoting failure is verified pre-stage with zero task attempts and
 is preserved, then corrected with actual sh/fish/native byte-roundtrip checks.
-No original harness or numerical change, score or issue closure is claimed.
+No original harness or numerical change, full-suite score or issue closure is claimed.
 The stable count remains three closed/five open until broader evidence exists.
 [Full original admission and limits](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
+
+At20:20:14 UTC, eight original tasks are finished, all PASS/no exception;
+`headless-terminal` is running. Regex finishes in803.254708s (13m23s), with
+24,552 reasoning tokens. Live counters establish one response growing by more
+than16,000 reasoning tokens, with no token-loop/backend/empty-final alert.
+This retains a concrete long-thinking observation under TB-A01; native JSON
+warnings and semantic/action cycles are still unreviewed until full retirement.
+No anomaly ID closes and the candidate remains unpromoted.
+[Finished-task checkpoint, pinned timing reference and numeric evidence](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 R1092's original scheduler qualification is now closed: PASS in1558.099747 s,
 18physical/native replies, zero parser rejections/warnings/empty finals. All18

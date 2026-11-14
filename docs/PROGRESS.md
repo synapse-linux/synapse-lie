@@ -42,21 +42,28 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at20:06:05 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at20:20:14 UTC: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
 `git-leak-recovery` PASS in180.752847s (3m01s) and `fix-git` PASS
 in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
-436.133134s (7m16s), without exception. `regex-log` is running under the same
-keeper. Seven of19 tasks are complete, with no conditional retry.
+436.133134s (7m16s), without exception. `regex-log` PASS in803.254708s
+(13m23s), without exception. `headless-terminal` is running under the same
+keeper. Eight of19 tasks are complete, with no conditional retry.
 The metadata-only projection pairs these with retained published Gufo
-1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s reference
-times; all12 unfinished LIE times remain pending. The reference differs in weights/context/profile
+1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
+reference times; all11 unfinished LIE times remain pending. The reference differs in weights/context/profile
 and has no recorded thinking/sampling controls, so no causal speedup follows.
 No active trajectory is inspected. Numeric backend/loop counters remain
 separate from the pending post-retirement native parser and quality review.
 [Preliminary timing projection](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
+Regex retains24,552 native reasoning tokens, including a live-observed response
+that grows by more than16,000 reasoning tokens before completion. This is
+long-generation evidence under TB-A01, without a token-loop or backend alert;
+native formatting and semantic/action-cycle review remains post-retirement.
+No numeric thinking cap, harness edit, task retry or issue closure is applied.
 
 OCaml's completed native receipt now localizes the observed late Docker wait:
 original verifier511.398516s (8m31s), agent execution906.789503s, agent

@@ -2,15 +2,15 @@
   "schema": "synapse-lie.original-task-published-timing-progress.v1",
   "run_label": "halo-q2-mini-length8-full-20261114-r1094",
   "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-  "observed_at": "2026-11-14T20:06:05.579056+00:00",
+  "observed_at": "2026-11-14T20:22:51.476103+00:00",
   "state": "ADMITTED",
   "preliminary_metadata_only": true,
   "full_collection_and_review_pending": true,
-  "completed_LIE_tasks": 7,
+  "completed_LIE_tasks": 8,
   "requested_tasks": 19,
-  "LIE_passed_tasks": 7,
+  "LIE_passed_tasks": 8,
   "LIE_failed_tasks": 0,
-  "LIE_completed_wall_sum_s": 4050.579296,
+  "LIE_completed_wall_sum_s": 4853.834004,
   "rows": [
     {
       "task": "break-filter-js-from-html",
@@ -20,6 +20,7 @@
       "LIE_passed": true,
       "LIE_wall_s": 1034.756615,
       "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 19633,
       "LIE_application_phase_rates": {
         "prefill": 1136.6010437600553,
         "decode": 34.95215765486592
@@ -33,6 +34,7 @@
       "LIE_passed": true,
       "LIE_wall_s": 1475.389489,
       "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 10323,
       "LIE_application_phase_rates": {
         "prefill": 1179.7620579580887,
         "decode": 36.407054644337826
@@ -72,6 +74,7 @@
       "LIE_passed": true,
       "LIE_wall_s": 354.876304,
       "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 1674,
       "LIE_application_phase_rates": {
         "prefill": 1145.8680273245575,
         "decode": 41.95270659830281
@@ -85,6 +88,7 @@
       "LIE_passed": true,
       "LIE_wall_s": 323.957702,
       "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 1623,
       "LIE_application_phase_rates": {
         "prefill": 1176.2575459149673,
         "decode": 42.22279965756348
@@ -98,6 +102,7 @@
       "LIE_passed": true,
       "LIE_wall_s": 180.752847,
       "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 653,
       "LIE_application_phase_rates": {
         "prefill": 1168.887555911716,
         "decode": 39.47887858070373
@@ -111,6 +116,7 @@
       "LIE_passed": true,
       "LIE_wall_s": 244.713205,
       "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 1732,
       "LIE_application_phase_rates": {
         "prefill": 1176.6089277017938,
         "decode": 40.566187650136925
@@ -124,6 +130,7 @@
       "LIE_passed": true,
       "LIE_wall_s": 436.133134,
       "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 5577,
       "LIE_application_phase_rates": {
         "prefill": 1169.1899745890746,
         "decode": 38.745997384441736
@@ -131,9 +138,27 @@
     },
     {
       "task": "regex-log",
-      "LIE_state": "pending",
+      "LIE_state": "finished",
       "Gufo_passed": true,
-      "Gufo_published_wall_s": 1003.946
+      "Gufo_published_wall_s": 1003.946,
+      "LIE_passed": true,
+      "LIE_wall_s": 803.254708,
+      "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 24552,
+      "LIE_application_phase_rates": {
+        "prefill": 1198.9039710230177,
+        "decode": 40.95983657621883
+      },
+      "LIE_live_reasoning_growth_observation": {
+        "from": "2026-11-14T20:05:33.860685+00:00",
+        "until": "2026-11-14T20:12:23.522049+00:00",
+        "reasoning_token_growth_lower_bound": 16413,
+        "same_server_and_runner_identity": true,
+        "C1_one_active_request_completed_count_unchanged": true,
+        "backend_failure_or_cancellation_between_samples": false,
+        "raw_active_task_packets_read": false,
+        "semantic_loop_or_formatting_verdict": "pending"
+      }
     },
     {
       "task": "headless-terminal",
@@ -229,10 +254,12 @@
   ],
   "source_sha256": {
     "plan": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-    "observation_snapshot": "95588ad3510e97852f202be37ac4e5e7e1b21ff36388b79ed7b25ae382fc5cdc",
+    "observation_snapshot": "fbf5773526e17cb12ac77b0d83f51a77906941594d75bfb48898d786417c0223",
     "reference_report": "8715a3c33b549963e7982e892c3191e0432f1df1c717b933f8844b2d41a771f0",
-    "projection": "d8d56bbdd4292d8146315152029b489aad3f03821b06774b733d9ad36d276f2e",
-    "finished_OCaml_phase_observation": "338cece852b73ca4695bae0ac2bc0493945ee525debfbac77c24d123cd88e8e1"
+    "projection": "ee2dc625af3d51d1ce68412d5fc13f4ff759db33c532582dc1a9a5ab1b14e5bb",
+    "finished_OCaml_phase_observation": "338cece852b73ca4695bae0ac2bc0493945ee525debfbac77c24d123cd88e8e1",
+    "status-20261114T200533886709Z.json": "c68bd08b0ca0f9a3b21f19faba72a2263a05190d93b423c24cc55ebeb0e1b19f",
+    "status-20261114T201223541178Z.json": "f92c64d072f5e4fc7a7568a47a5a299291b36392bf6e3bcde522021779ce2d17"
   },
-  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-95588ad3510e97852f202be37ac4e5e7e1b21ff36388b79ed7b25ae382fc5cdc.json"
+  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-fbf5773526e17cb12ac77b0d83f51a77906941594d75bfb48898d786417c0223.json"
 }

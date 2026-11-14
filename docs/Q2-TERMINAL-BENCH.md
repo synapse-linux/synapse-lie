@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At20:06:05 UTC, **seven of19 tasks are finished: seven PASS, zero FAIL**.
-`regex-log` is running. This is finished-task metadata from the same live
+At20:20:14 UTC, **eight of19 tasks are finished: eight PASS, zero FAIL**.
+`headless-terminal` is running. This is finished-task metadata from the same live
 scope; collection, native format review and whole-window retirement are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -51,6 +51,14 @@ scope; collection, native format review and whole-window retirement are pending.
 | git-leak-recovery | 180.753s (3m01s) | 347.466s (5m47s) | Both PASS |
 | fix-git | 244.713s (4m05s) | 303.541s (5m04s) | Both PASS |
 | cobol-modernization | 436.133s (7m16s) | 8722.055s (2h25m22s) | Both PASS |
+| regex-log | 803.255s (13m23s) | 1003.946s (16m44s) | Both PASS |
+
+The finished regex task uses24,552 reasoning tokens. Live numeric observations
+show one response accumulating more than16,000 reasoning tokens before it
+finishes, without a token-loop alert or backend failure. The long thinking
+remains evidence for the open generation-cost investigation; PASS alone does
+not qualify formatting or exclude semantic/action cycles. Those native packet
+checks await complete retirement and collection.
 
 The finished OCaml receipt attributes511.398516s (8m31s) to the original
 verifier,906.789503s to agent execution,27.278990s to agent setup and7.653279s
@@ -67,7 +75,7 @@ The Gufo reference is the previously retained official snapshot generated
 sampling/thinking controls are not recorded. R1094 uses original Q2/medium/
 embedded MTP/context262144. These task-wall times include environment, tools
 and verifier work; they are descriptive, not paired engine-speed measurements.
-All12 unfinished LIE rows remain pending; no old LIE durations are substituted.
+All11 unfinished LIE rows remain pending; no old LIE durations are substituted.
 [Current finished-task timing projection and pinned source hashes](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 ## Earlier selected R1088 diagnostic
