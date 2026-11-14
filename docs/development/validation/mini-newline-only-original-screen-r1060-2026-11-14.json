@@ -62,7 +62,13 @@
     "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/method-invariance.json": "ef0621aa0fd65c28d61af791f2093c41c2cbbfcad00a164047661fe336645310",
     "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/fresh-predecessor.json": "7b6c41dbb0a562ba050a3cc2a81effd131d4bb8bf9805826ddf32f80b2220c1b",
     "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/monitor-local-launch.json": "69f29722b14f45c97cf0b0d3cf63aea68f21b952eb8a4ecd175835e234ad5c20",
-    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/checkpoint-20261114T063428Z.json": "e9087029891c601505a09e819763d95f1824c4d7fd509d23e824b54000aa2d28"
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/checkpoint-20261114T063428Z.json": "e9087029891c601505a09e819763d95f1824c4d7fd509d23e824b54000aa2d28",
+    "evidence/mini-newline-first-task-audit-20261114-r1061/read-classify.py": "eebe52229bb2e76467430889ab36f6711e2634c1a2eac4fce535b8bd717ff72c",
+    "evidence/mini-newline-first-task-audit-20261114-r1061/closed-first-exit.json": "351173496648b3992bcbf44cb8e2a3f2655b8d707bc772d55a6417f50b336e34",
+    "evidence/mini-newline-first-task-audit-20261114-r1061/classification.json": "207ca39d12a207ef18e1a7f43e1d4629ceeca2b305b9f418515764589766ae43",
+    "evidence/mini-newline-first-task-audit-20261114-r1061/read-thermal/result.json": "3973bb0362ab13830434982b25a878e31243828baa9e78ed7ffbeec802117e11",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a"
   },
   "lease_policy": "owner-waived-five-fds",
   "leases": [],
@@ -103,5 +109,35 @@
     "episodes": 0,
     "semantic_loop_freedom_claimed": false
   },
-  "entire_window_released": false
+  "entire_window_released": false,
+  "first_task_closed_native_audit": {
+    "passed": true,
+    "completed_task_only": true,
+    "native_turns": 17,
+    "original_parser_rejections": 1,
+    "original_rejected_categories": {
+      "EMPTY_FINAL": 1
+    },
+    "rejected_reply_reasoning_bytes": 5732,
+    "rejected_reply_answer_bytes": 0,
+    "zero_usage_native_steps": 0,
+    "nonempty_feedback_three_cycle": null,
+    "semantic_loop_freedom_claimed": false,
+    "physical_output_boundary_replayed": false,
+    "task_wall_seconds": 1596.657525,
+    "prefill_seconds": 97.541087949,
+    "decode_seconds": 1049.088912427,
+    "wall_seconds_not_attributed_to_core_PP_TG": 450.0275246240001,
+    "unattributed_time_not_assigned_to_framework_overhead": true,
+    "CPU_actual_exit": 0,
+    "CPU_peak_C": 82.125,
+    "native_receipt_sha256": "e978f167e6359eef5ed010dc64cdefb9e7429f1632899f8cab16e04f5a42b851",
+    "trajectory_sha256": "a72abc35e10fbe03039cf6615e98638eeea24a6104d3c69002bf9883d9d423d5",
+    "active_task_packets_read": false,
+    "new_GPU_work": false,
+    "original_harness_parser_or_verifier_modified": false,
+    "quality_fix_proven": false,
+    "rejected_reply_reported_completion_tokens": 1504,
+    "physical_reasoning_token_count_independently_reconstructed": false
+  }
 }

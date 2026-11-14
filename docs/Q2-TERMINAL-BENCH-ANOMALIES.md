@@ -49,6 +49,14 @@ original scheduler task is active. Aggregate telemetry nevertheless retains
 one reasoning-only STOP. No forced answer or retry is introduced, and no issue
 is closed by the task PASS. The whole window remains owned and unpromoted.
 
+R1061's closed first-task native audit corroborates17received replies and one
+EMPTY_FINAL parser rejection:1504reported completion tokens,5732reasoning
+bytes, zero answer bytes. The final receipt, runner exit and after-snapshot gate
+the read; no active trajectory is inspected. No exact nonempty command-feedback
+three-cycle is found, without proving semantic/reasoning-loop freedom. Source
+physical-token replay waits for the full window to retire. The audit exits0;
+no original parser, task or quality verdict changes.
+
 The two retired R1057EOS frames also match the requested scalar options,
 neutral ordinary penalties and1064no-quote breaker records, rather than1914
 default records. The CLI replaces defaults on its first custom breaker, in

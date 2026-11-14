@@ -1,3 +1,20 @@
+## 2026-11-14 — closed first-task audit confirms one empty reply
+
+R1061 checks R1060's completed first task only. The original final receipt,
+completed runner and after-snapshot are verified before opening its native
+trajectory; the active scheduler packet is not read. Original-parser replay
+finds17received replies and one EMPTY_FINAL rejection with1504reported completion
+tokens,5732reasoning bytes and zero answer bytes. No exact nonempty command/
+feedback three-cycle is found; semantic or reasoning-loop freedom is not proved.
+
+Core phase counters attribute97.541087949s to prefill and1049.088912427s to
+decode within1596.657525s task wall. The remaining450.027524624s includes time
+not attributed by these counters and is not assigned solely to LIE overhead.
+Read/classification exits0 at HOST peak82.125C. Physical token reconstruction
+is pending whole-window retirement. No task retry, model forward, harness change,
+quality promotion or new issue closure follows.
+[Closed native audit and exact evidence](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json).
+
 ## 2026-11-14 — first selected task passes; empty-final symptom remains
 
 At06:34UTC R1060's original break-filter task passes with reward1 and no

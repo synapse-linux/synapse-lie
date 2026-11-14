@@ -26,6 +26,10 @@ now runs two original tasks once,without Mini/Harbor/parser changes. At06:34UTC
 break-filter passes in1596.657525s and the scheduler is active. One reasoning-only
 STOP is already recorded; no complete-screen quality promotion follows. These
 results do not replace the original16/19experiment or17/19baseline.
+Its closed first-task native audit finds17received replies and exactly one
+EMPTY_FINAL rejection with1504reported completion tokens and nonempty reasoning.
+No exact nonempty tool/feedback three-cycle is found; physical-output replay
+remains pending whole-window retirement. The task PASS does not close TB-A02.
 
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and
