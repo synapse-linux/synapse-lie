@@ -1,3 +1,30 @@
+## 2026-11-14 — full original suite still contains generation errors despite16PASS
+
+R1058 reconciles all19original completed tasks:491native primary replies
+match their physical outputs and independent whole-buffer channel splits.
+A separately proved original SPARQL LENGTH recovery accounts for one additional
+physical response; the cancelled output remains unavailable and its early
+zero-ID metadata stays unbound. No missing packet is invented.
+
+There are87original parser rejections across nine tasks,89warning turns and
+26empty finals, all recorded STOPs. Categories:50NO_JSON_OBJECT,26EMPTY_FINAL,
+eight INVALID_JSON, two COMMAND_SCHEMA and one MISSING_FIELDS. The retained
+baseline has40rejections/15empty finals over519native turns, versus491here;
+these independently generated runs are not a causal policy comparison.28of
+the87rejections occur in tasks that ultimately pass. No exact nonempty
+command-feedback three-cycle is detected across19tasks, while the separately
+proved SPARQL reasoning cycle remains. Thus task PASS does not mean loop-free
+or valid JSON, and absence of exact tool cycles is not semantic progress.
+
+The experiment stays unpromoted. Malformed/empty replies already exist at the
+physical generation boundary; changing the original parser would hide them.
+Causal sampler/EOS capture R1057 is still active and has not been inspected.
+No original test/harness/runtime or quality verdict changes;3issues closed,
+5open. The first equal-count join correctly refuses SPARQL's21physical/20native
+packet; the revised audit binds its retained source-proved recovery explicitly.
+CPU metadata decoding/review exits0, peak94.625C, no model forward or GPU work.
+[Full per-task counts and bound methods](development/validation/mini-final-anomalies-r1058-2026-11-14.json).
+
 ## 2026-11-14 — original no-quote suite finishes; failed capture review stays failed
 
 R1035 completes all19original single attempts:16PASS, threeFAIL, one overlapping

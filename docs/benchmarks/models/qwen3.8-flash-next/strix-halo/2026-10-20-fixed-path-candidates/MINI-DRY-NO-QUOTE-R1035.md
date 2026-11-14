@@ -55,3 +55,36 @@ qualifies native receipts and external release readiness only.
 
 [Final results and receipt hashes](../../../../../development/validation/mini-no-quote-suite-final-r1056-2026-11-14.json).
 [Stable anomaly register](../../../../../Q2-TERMINAL-BENCH-ANOMALIES.md):3closed/5open.
+
+## Anomalies retained in the original attempts
+
+491native primary replies match physical generation exactly. The original
+SPARQL output-length recovery accounts for one additional physical response;
+the cancelled final response has no retained complete vector. The original
+parser rejects87responses, including26empty finals, and emits89warning turns.
+28rejections occur in passing tasks. These are generated-content findings,
+not UTF8/channel corruption or permission to alter the original harness.
+
+| Task | Received native turns | Parser rejects | Warning turns | Empty STOP finals |
+| --- | ---: | ---: | ---: | ---: |
+| break-filter-js-from-html | 9 | 1 | 0 | 0 |
+| fix-ocaml-gc | 21 | 0 | 0 | 0 |
+| pypi-server | 7 | 0 | 0 | 0 |
+| nginx-request-logging | 3 | 0 | 0 | 0 |
+| git-leak-recovery | 14 | 1 | 0 | 0 |
+| fix-git | 8 | 0 | 1 | 0 |
+| cobol-modernization | 22 | 3 | 8 | 0 |
+| regex-log | 20 | 7 | 6 | 6 |
+| headless-terminal | 24 | 0 | 4 | 0 |
+| mailman | 36 | 2 | 1 | 0 |
+| sqlite-with-gcov | 18 | 0 | 0 | 0 |
+| sparql-university | 20 | 5 | 3 | 2 |
+| llm-inference-batching-scheduler | 115 | 58 | 59 | 13 |
+| configure-git-webserver | 11 | 0 | 0 | 0 |
+| build-cython-ext | 68 | 5 | 2 | 1 |
+| extract-elf | 22 | 5 | 5 | 4 |
+| openssl-selfsigned-cert | 25 | 0 | 0 | 0 |
+| overfull-hbox | 23 | 0 | 0 | 0 |
+| mteb-retrieve | 25 | 0 | 0 | 0 |
+
+[Count-only reconciliation](../../../../../development/validation/mini-final-anomalies-r1058-2026-11-14.json). No exact nonempty command-feedback three-cycle is detected; semantic loops are not excluded and the SPARQL reasoning cycle remains retained.

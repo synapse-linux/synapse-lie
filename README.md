@@ -7,6 +7,11 @@ are complete and one cancelled-window metadata record is incomplete and unbound.
 Its missing physical IDs are not invented. A separate native-result/release
 review does not turn that capture failure or any zero reward into PASS.
 [Final counts, task times and evidence](docs/development/validation/mini-no-quote-suite-final-r1056-2026-11-14.json).
+[Full anomaly reconciliation](docs/development/validation/mini-final-anomalies-r1058-2026-11-14.json):
+87original parser rejections,89warning turns and26empty STOP finals. All491native
+reply boundaries match physical generation; one original LENGTH recovery is
+accounted separately and the cancelled output remains unavailable. Passing tasks
+still contain28of these rejections; no parser patch or quality promotion follows.
 The [OCaml audit](docs/development/validation/mini-dry-ocaml-r1037-2026-11-13.json)
 matches all21physical/native turns with no parser rejection or empty final.
 Its529.056sverifier phase is separate from model generation.

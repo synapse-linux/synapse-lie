@@ -10,6 +10,13 @@ native-receipt/release review keeps that failure and the missing IDs explicit.
 [All task times and phase rates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md),
 [final validation](development/validation/mini-no-quote-suite-final-r1056-2026-11-14.json).
 
+[Complete anomaly reconciliation](development/validation/mini-final-anomalies-r1058-2026-11-14.json)
+finds87original rejections/89warning turns/26empty STOP finals.491native replies
+match their physical boundaries; one additional original LENGTH recovery is
+separately bound.28rejections occur in passing tasks. No exact nonempty tool
+feedback three-cycle is found, but the known SPARQL reasoning cycle remains.
+The remaining causal diagnosis is generation/sampling, not a parser rewrite.
+
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and
 identical upstream template bytes in normal/sanitized controls. No model forward
