@@ -1,3 +1,22 @@
+## 2026-11-14 — selected diagnostic is now in bounded original-weight qualification
+
+R1087 admits at14:31:37 UTC on .157, keeper800852/start23643846, plan b2aadae8.
+It executes exactly16 derived fixed-seed requests across eight sequential C1
+servers: the prior R1081 binary with full capture, and R1086 candidate with
+diagnostics off/full/selected, in AR and MTP. The identical32707-token original
+physical input is used cold and as a complete exact-repeat RAM restore. Same
+context262144/chunk2048/max8 output, medium/DRY4, ROCm10, CPU100 C; whole3600 s.
+This is observer nonintrusion/state qualification, not a Mini attempt or speed
+comparison. Selected completeness never claims full-inference coverage.
+
+The fresh live gates, 54 coherent HOST controls, positive predecessor checks and
+collection controls pass; 28 keeper bodies remain byte-identical to their
+qualified source. No original harness/parser/task, model or numerical archive
+changes. One monitor watches actual PID/start and collects after external
+release only. R1081 is fully closed. The final equivalence/retirement result is
+pending; the same three-closed/five-open anomaly register stays intact.
+[Source-bound admitted scope](development/validation/mini-selected-sampling-original-start-r1087-2026-11-14.json).
+
 ## 2026-11-14 — selected-decision real-provider candidate linked, target check pending
 
 R1086 completes coherent HOST linkage for R1084's selected diagnostic: 58 C17

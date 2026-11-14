@@ -1,3 +1,20 @@
+## 2026-11-14 — R1087 current selected-diagnostic equivalence scope
+
+`halo-q2-selected-sampling-equivalence-20261114-r1087`, frozen plan SHA256
+`b2aadae8f6529fcd3c3afd6270d9399d03cddccc3306e0fed0e603f6ca1e2fea`, is admitted
+at 14:31:37 UTC, keeper800852/start23643846. Exactly eight sequential C1 server
+cases, 16 derived requests (32707 physical tokens, max8 output), AR/MTP and
+cold/exact-repeat RAM cache. Prior server/full capture versus candidate off,
+full and selected capture; no original Mini task or performance score. Context
+262144/chunk2048, ROCm10, medium, seed42, CPU100 C, whole3600 s.
+
+Live boot/registry/KFD/model/memory/CPU/port gates pass before stage/admission;
+54 HOST controls pass. Owner-waived leases=[] and peer_ACK_claimed=false remain.
+One observer adopts this exact keeper; collection is only after real release and
+external retirement. No overlapping model job, retry or future grant. Final
+raw-state/output equivalence and closure remain pending.
+[Actual bounded scope](development/validation/mini-selected-sampling-original-start-r1087-2026-11-14.json).
+
 ## 2026-11-14 — R1081 fully released, collected and audited
 
 Run `halo-q2-mini-dry-length4-cache-20261114-r1081` releases at 13:58:46 UTC;
