@@ -11,6 +11,18 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1055 separates current TB-A04 quality failure from TB-A01/A02/A07 generation
+symptoms. Configure's11replies/52commands are faithfully delivered with no
+parser rejection or warning, but one original verifier check fails. Cython
+passes with68replies/131commands despite five rejections and one empty-final
+STOP. All79physical/native and independent channel boundaries match.
+Cython's3684.269516s agent phase includes1021.123461s PP and1783.504718s TG;
+unattributed time is not declared framework overhead. No exact nonempty command
+feedback three-cycle is found, which does not prove semantic progress.
+At02:50UTC runner16 remains live with15receipts/12PASS/threeFAIL/one exception.
+No test, harness, model, reward or policy is changed, and no issue closes.
+[R1055 completed-task distinctions and evidence](development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json).
+
 R1054 refreshes and HOST-qualifies the actual capture recipe with the current
 selected-EOS reviewer; its stage hashes now match. Bounded read-only collection
 checks the closed receipts, rehashes every inventoried remote file and transfers

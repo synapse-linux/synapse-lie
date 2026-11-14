@@ -296,6 +296,9 @@ the cause of premature STOP remain unqualified.
 The [R1054 capture kit](docs/development/validation/mini-real-sampling-ready-r1054-2026-11-14.json)
 binds the current reviewer and bounded collection methods. HOST controls pass;
 the original suite is still active, so no new diagnostic is frozen or admitted.
+The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
+separates a verifier failure without parser errors from a long PASS containing
+five parser rejections; neither outcome closes the generation anomalies.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.
