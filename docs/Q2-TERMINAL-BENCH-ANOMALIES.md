@@ -11,14 +11,26 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
-R1081 now applies the numerically qualified cache core to the same two original
-Mini tasks, medium/MTP/ROCm10/DRY4, one attempt each. Initial guards pass and the
-first original task is active. The preceding R1080 admission-only HTTP400 has
-zero original task attempts and a complete265-hash failure/retirement record;
-it is not mixed into task scores. No task-quality result or checklist closure
-follows from admission. The original warning/empty/repetition investigations
-remain open while the single observer records aggregate progress.
-[Current qualified-cache Mini scope](development/validation/mini-qualified-cache-original-start-r1081-2026-11-14.json).
+R1081 is fully retired and collected: both original tasks PASS once, without
+exceptions. R1085 reconciles all 43 physical/native response boundaries but
+retains 16 parser rejections in scheduler, including three real reasoning-only
+end-of-turn stops after RAM prefix hits. Task success does not close those
+generation anomalies. R1089 now checks those same 43 retired HTTP inputs in
+normal and native ASan/UBSan/default LSan builds: all physical prompts and
+resolved limits match, with zero pristine Gufo template byte differences.
+No model forward, new task attempt or active task packet is used by that check.
+[Collected original outcomes](development/validation/mini-qualified-cache-original-result-r1081-2026-11-14.json) ·
+[Closed response audit](development/validation/mini-qualified-cache-completed-native-audit-r1085-2026-11-14.json) ·
+[Pristine input/template audit](development/validation/mini-qualified-cache-pristine-prompt-r1089-2026-11-14.json).
+
+R1088 is the current admitted scope: one original scheduler task, unchanged
+medium/MTP/ROCm10/DRY4 policy, with the qualified bounded selected end-of-turn
+diagnostic. The single observer reads only aggregate counters and owned
+identities until complete retirement. The actual history/conditional-law
+association must be checked after collection; a proposal or deferred token
+alone is not proof of the committed terminal decision. Stable count remains
+three closed/five open; no quality repair is claimed.
+[Current original terminal-capture scope](development/validation/mini-selected-terminal-original-start-r1088-2026-11-14.json).
 
 R1079 qualifies the corrected C17 RAM cache on 32 derived original-weight calls,
 not original task attempts: all 24 initial target rows are bit-identical and all

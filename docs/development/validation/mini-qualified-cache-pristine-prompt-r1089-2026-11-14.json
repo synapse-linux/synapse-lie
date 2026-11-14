@@ -1,0 +1,104 @@
+{
+  "schema": "synapse-lie.retired-qualified-cache-pristine-prompt-replay.v1",
+  "passed": true,
+  "original_scope": "halo-q2-mini-dry-length4-cache-20261114-r1081",
+  "original_requests": 43,
+  "comparisons": 86,
+  "all_physical_ids_equal": true,
+  "pristine_template_differences": 0,
+  "physical_ids_compared": 1545268,
+  "pristine_pin": "gufo-org/gufo@f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "normal_and_ASan_UBSan_default_LSan": true,
+  "neural_forward_calls": 0,
+  "GPU_used": false,
+  "active_task_packets_read": false,
+  "original_task_retried": false,
+  "original_harness_modified": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "source_binding_sha256": "efb9123a204e75faf4ab5d59011f3087010dc7eed5c31fd9e02d5517f29abbad",
+  "results_sha256": "4383419e8fb113dc138270bfcffd3a9df597fec556cf2a70c77fa06f5bb9b8e3",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "method_sha256": "b932f7695053d18316fed11ca3711a4ab95c5ca4f921963d7d12166f811e06bf",
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "requests": 11
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "requests": 32
+    }
+  ],
+  "parent_commit": "73003363cf432c78dac7c8c34209dae12b0e6e95",
+  "binaries": {
+    "normal": {
+      "path": "build/mini-http-prompt-r1089-normal/prompt-replay",
+      "sha256": "5ee4d546a5c6576fde86b9d30e0488897779bbb101b1e2074dea4b037eefb27c"
+    },
+    "sanitized": {
+      "path": "build/mini-http-prompt-r1089-sanitized/prompt-replay",
+      "sha256": "d8d3417c09bdd043fbe32c87eaa118414831d3fba7d801e137cdb8158111bed6"
+    }
+  },
+  "checks": {
+    "configure-normal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1140105129452422,
+      "peak_C": 86.5,
+      "receipt_sha256": "9f5775748ed4d9ecc14afb55538ab047131001fa0d5eca5a01f6ea20c6a910f8"
+    },
+    "build-normal": {
+      "actual_exit_code": 0,
+      "seconds": 5.312427527969703,
+      "peak_C": 87.875,
+      "receipt_sha256": "f7d90b6483d2ba74a4fa5e7b680a6c19fb7cdef289da396fd5688f7e0ce2ba5b"
+    },
+    "configure-sanitized": {
+      "actual_exit_code": 0,
+      "seconds": 1.209016302949749,
+      "peak_C": 87.5,
+      "receipt_sha256": "63f0609da206111993a38825a0e1e8dbb14767dd7ec94b4a85a18080397ace02"
+    },
+    "build-sanitized": {
+      "actual_exit_code": 0,
+      "seconds": 8.556973997037858,
+      "peak_C": 90.25,
+      "receipt_sha256": "e1a7804ab6943cfd6a72c9b519cd28e754ae34ed02a427ed6ad73adc85331f45"
+    },
+    "replay-native": {
+      "actual_exit_code": 0,
+      "seconds": 14.62503920297604,
+      "peak_C": 94.125,
+      "receipt_sha256": "0c44615dceb1bf004e17a770dd17157c7142ca027dd7f1f876be78deca0660da"
+    }
+  },
+  "receipts_sha256": {
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/source-binding.json": "efb9123a204e75faf4ab5d59011f3087010dc7eed5c31fd9e02d5517f29abbad",
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/result.json": "32e010349667ef2ed5c4e498709257e758e3665fe3788f4307ee1b417fc5a433",
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/replay-results.json": "4383419e8fb113dc138270bfcffd3a9df597fec556cf2a70c77fa06f5bb9b8e3",
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/input-hashes-private.json": "947b78331c8cd3a100c55f2a9f2c2bdd6eb9cacf3d5b05c4d4e480cf7dc27ed0",
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/build-checks.json": "0ac76f44bf69a40ea623ffef64cf7c68552587481a649f65264ca73782b388a3",
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/replay.py": "b932f7695053d18316fed11ca3711a4ab95c5ca4f921963d7d12166f811e06bf",
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/build.py": "e02846eebe96c6038d52dfe6adf13337e8b984773df0f0201969e51ba5e89983",
+    "evidence/mini-qualified-cache-pristine-prompt-replay-20261114-r1089/record.py": "5ce6b8d342663d8f46d009f87cd1bc9a581e3bca091fadcaaa7644d64b324fe0"
+  },
+  "original_reasoning_and_output_limits_equal": true,
+  "source_helpers_copied_unchanged_from": "mini-http-prompt-replay-20261113-r1045",
+  "newly_built_against_current_C17_sources": true,
+  "model_tensor_payload_read": false,
+  "sanitizer_suppressions_added": false,
+  "production_source_or_generation_policy_changed": false,
+  "numerical_state_or_sampler_law_assessed": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "Only the 43 fully retired R1081 text-only original requests are covered; no active R1088 packets are read.",
+    "HTTP parsing, inherited policy, core preparation and canonical tokenization execute; forward entry refuses before model computation.",
+    "Pristine template byte equality and actual physical prompt equality do not establish neural/KV state, RNG, MTP or correct model generation.",
+    "No original task is retried, rescored or modified, and no anomaly is closed by this metadata result."
+  ]
+}

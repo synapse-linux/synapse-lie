@@ -1,3 +1,22 @@
+## 2026-11-14 — retired cache-task prompts match the pristine template
+
+R1089 checks all 43 fully retired R1081 original HTTP requests against the
+current HTTP/core preparation and canonical tokenizer, with the unchanged
+qualified metadata-only helper and independently pinned pristine Gufo template.
+All 86 normal/native ASan/UBSan/default LSan comparisons pass: 1,545,268 physical
+IDs compared, no rendered-template byte difference, identical resolved output
+and reasoning limits. Both helper variants are rebuilt against current C17
+sources; no sanitizer suppression, model tensor read or neural forward.
+HOST replay peak94.125 C. The preserved original requests and harness are unchanged.
+
+This excludes an input/template mismatch for those inspected requests, not a
+neural/cache/sampler cause or every template mode. It does not read active
+R1088 packets, rerun a task, repair generated JSON or close an anomaly. R1088
+continues with the same sole observer; actual terminal-state audit waits for
+release. Stable issue register remains three closed/five open, now with the
+R1081 completed state corrected at its current checkpoint.
+[Source-bound closed metadata result](development/validation/mini-qualified-cache-pristine-prompt-r1089-2026-11-14.json).
+
 ## 2026-11-14 — original scheduler now runs with actual terminal-state capture
 
 R1088 admits at15:12:24 UTC, plan217e6612, keeper801617/start23888485. Exactly one
