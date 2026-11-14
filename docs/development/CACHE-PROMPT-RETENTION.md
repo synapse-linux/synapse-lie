@@ -41,6 +41,10 @@ retains the same control and numerical archives, with the completed C17 cache
 policy in the candidate. Masked HOST startup passes; this is not original-weight
 qualification or a measured speedup. The interim R1070 candidate remains
 historical evidence and will not be used to qualify the completed policy.
+The [R1074 static ABI audit](validation/mini-cache-pair-static-ABI-r1074-2026-11-14.json)
+also finds identical imported interfaces, dependency/version sets and RUNPATH
+against an actually retired target-qualified server. No new binary is executed
+by that audit; target loading and original-weight checks remain pending.
 
 ## Historical complete-prompt correction
 

@@ -1,3 +1,17 @@
+## 2026-11-14 — cache-pair runtime interfaces match the retired target baseline
+
+R1074 checks ELF metadata without executing either new binary or contacting
+`.157`. Its baseline is the actual R1057 server: the collected native masked
+preflights and workload exited 0, external retirement passed, and the mapped
+libc/libm pins match the target ROCm10 runtime. Both R1072 binaries have exactly
+the same 21 required shared libraries, 475 undefined name/version/type/binding/
+visibility entries, 41 required version names and RUNPATH as that baseline.
+No newer runtime interface is introduced by the cache pair. The audit exits 0,
+HOST peak 85.75 C. This does not replace actual target loading or model-state
+qualification: R1073 remains prepared, not frozen/staged/admitted, while the
+original R1069 scheduler continues.
+[Static interface equality and precise limits](development/validation/mini-cache-pair-static-ABI-r1074-2026-11-14.json).
+
 ## 2026-11-14 — cache model qualification prepared; original scheduler continues
 
 R1073 prepares the final R1072 pair for one bounded original-weight cache/state
