@@ -35,6 +35,12 @@ probability in six of them. Length8 removes that increase on all eight saved
 rows, but no changed generation is qualified yet. This is separate from the
 two truly empty stops and the invalid-JSON case. No quality fix is claimed;
 the stable checklist remains3closed/5open.
+
+Exact retired request sums associate18m29s of decode with the11 rejected
+replies (48.388% of decode), including9m02s for the six DRY-sensitive incomplete
+JSON responses and6m25s for the two empty responses. These are observed costs,
+not a claimed candidate speedup or complete task-wall decomposition. R1092's
+single original length8 qualification remains active; its outcome is pending.
 [Original result/configuration/retirement](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
 [Actual terminal evidence and retained local-reader failure](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
 [Fresh LIE/independent numerical comparison](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).

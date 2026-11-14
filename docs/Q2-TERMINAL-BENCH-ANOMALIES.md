@@ -77,6 +77,14 @@ burden remain pending. No original harness change, automatic retry or promotion;
 three stable IDs remain closed/five open.
 [Actual candidate scope](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
 
+R1090's closed request-cost join exactly matches all39 native task phase
+counters: the11 rejected replies take1109.440 s of decode,48.388% of the task's
+decode phase, plus17.857 s of prefill. The six DRY-sensitive JSON stops account
+for542.058 s of decode and the two empty stops385.117 s. This makes generation
+error cost material even though serving stays healthy. It is an attribution,
+not an avoidable-time estimate: changed policy changes subsequent history and
+generated work too. No current R1092 response, task or harness is modified.
+
 R1079 qualifies the corrected C17 RAM cache on 32 derived original-weight calls,
 not original task attempts: all 24 initial target rows are bit-identical and all
 24output streams agree, eight reuse checks and complete local replay pass.

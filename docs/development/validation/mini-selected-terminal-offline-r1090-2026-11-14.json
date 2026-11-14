@@ -222,6 +222,13 @@
       "seconds": 8.728609534911811,
       "peak_C": 94.75,
       "receipt_sha256": "d8334d44209eaa95f10e025b207c2739e02e83c496c2e47b5c1d2a2e86c442dd"
+    },
+    "request-cost-attribution": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.1119674029760063,
+      "peak_C": 86.875,
+      "receipt_sha256": "9253325b2a9c5224afaa0d1159c3ab7b87832813ac96c7cd5120764a998fb85b"
     }
   },
   "retained_failures": {
@@ -279,7 +286,11 @@
     "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-state.json": "1dc25483bd337a4950f57b6ff5bb6bb237e08a7649d3a0f85c04cb1414d6224c",
     "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-thresholds.py": "b3c6f330014fa7d576f0c0a59912b697193974b4078972ddddbfe50a49b26d2e",
     "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-thresholds/result.json": "a641d53a95ceb332b0fea8eb09dac6e46bd788b419352254336638ca1a353410",
-    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f"
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/cost-attribution.py": "5ede997b8fe6a668453aac6a46a3b986d27281b5f1e8658b33fcc5c8d31559ae",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/request-costs.json": "38abdebdcd4e8ac2cf0a08c028cbf7b35ab0c4ae763b8b233a1d77271704543e",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/request-costs-input-hashes-private.json": "58601ef321ec59e313271cc1e0838414bed459e4bc6306dca1b271cc4e2245df",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/request-costs-thermal/result.json": "9253325b2a9c5224afaa0d1159c3ab7b87832813ac96c7cd5120764a998fb85b"
   },
   "limits": [
     "Each current empty EOT has raw rank1, unchanged DRY-adjusted bits and truncated probability1 with and without DRY; that does not prove why the model reached that history.",
@@ -326,5 +337,97 @@
     "explicit_reasoning_fields": 0,
     "original_harness_interleaved_thinking": false,
     "input_fields_discarded_by_LIE_proven": false
+  },
+  "retired_response_phase_costs": {
+    "original_turns": 39,
+    "original_task_wall_seconds": 2820.250405,
+    "per_outcome": {
+      "ACCEPTED": {
+        "responses": 28,
+        "output_tokens": 45693,
+        "reasoning_tokens": 31544,
+        "prefill_tokens": 55710,
+        "prefill_calls": 42,
+        "prefill_seconds": 48.050456367,
+        "decode_seconds": 1183.369024726,
+        "cache_restore_seconds": 0.299811522,
+        "cache_capture_seconds": 3.880966056
+      },
+      "EMPTY_FINAL": {
+        "responses": 2,
+        "output_tokens": 14588,
+        "reasoning_tokens": 14588,
+        "prefill_tokens": 6570,
+        "prefill_calls": 4,
+        "prefill_seconds": 5.427742281,
+        "decode_seconds": 385.116764576,
+        "cache_restore_seconds": 0.020817737,
+        "cache_capture_seconds": 0.375019098
+      },
+      "NO_JSON_OBJECT": {
+        "responses": 8,
+        "output_tokens": 24814,
+        "reasoning_tokens": 22423,
+        "prefill_tokens": 12266,
+        "prefill_calls": 10,
+        "prefill_seconds": 10.961050239,
+        "decode_seconds": 650.968590046,
+        "cache_restore_seconds": 0.080837565,
+        "cache_capture_seconds": 1.155076186
+      },
+      "INVALID_JSON": {
+        "responses": 1,
+        "output_tokens": 2980,
+        "reasoning_tokens": 1318,
+        "prefill_tokens": 1735,
+        "prefill_calls": 1,
+        "prefill_seconds": 1.468141305,
+        "decode_seconds": 73.35419214,
+        "cache_restore_seconds": 0.009680676,
+        "cache_capture_seconds": 0.098031691
+      }
+    },
+    "all_turns": {
+      "responses": 39,
+      "output_tokens": 88075,
+      "reasoning_tokens": 69873,
+      "prefill_tokens": 76281,
+      "prefill_calls": 57,
+      "prefill_seconds": 65.907390192,
+      "decode_seconds": 2292.808571488,
+      "cache_restore_seconds": 0.4111475,
+      "cache_capture_seconds": 5.509093031
+    },
+    "rejected_turns": {
+      "responses": 11,
+      "output_tokens": 42382,
+      "reasoning_tokens": 38329,
+      "prefill_tokens": 20571,
+      "prefill_calls": 15,
+      "prefill_seconds": 17.856933825,
+      "decode_seconds": 1109.439546762,
+      "cache_restore_seconds": 0.111335978,
+      "cache_capture_seconds": 1.628126975
+    },
+    "same_row_DRY_sensitive_NO_JSON_turns": {
+      "responses": 6,
+      "output_tokens": 20900,
+      "reasoning_tokens": 19735,
+      "prefill_tokens": 9435,
+      "prefill_calls": 8,
+      "prefill_seconds": 8.522286758,
+      "decode_seconds": 542.058494353,
+      "cache_restore_seconds": 0.059198558,
+      "cache_capture_seconds": 0.882739157
+    },
+    "rejected_share_of_decode_phase_percent": 48.387796546049614,
+    "exact_integer_request_sums_match_native_task_phase_deltas": true,
+    "avoidable_time_or_candidate_speedup_claimed": false,
+    "limits": [
+      "This is observed model phase cost associated with rejected responses, not a counterfactual saving.",
+      "A changed policy can alter the entire later trajectory and generated work.",
+      "Prefill/decode are provider phase clocks; cache clocks are reported separately and not summed into task wall time.",
+      "The native task wall includes original setup, tools, waiting and verification; this is not a per-request complete-wall decomposition."
+    ]
   }
 }

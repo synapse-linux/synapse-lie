@@ -130,7 +130,9 @@
     "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/monitor-start.json": "d918e4eeda14620f0eeded15f629dfe05b74aaac0d94d0b057f300e3b08751b3",
     "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/prepare.py": "0828b92ce3e894277affa4b58467eaad15c4f60c4a60be72a7c5f95ed0bf77be",
     "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/window-runner.py": "44acf26c9d83fab4d04ffb003e75ac542de22c9459c4d73583f055ccb43f544f",
-    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/started-status.json": "b7d055ba98ece8e3aa1011c8275907a9cc9b9bd7dd1f38ba804a9fc877f9553c"
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/started-status.json": "b7d055ba98ece8e3aa1011c8275907a9cc9b9bd7dd1f38ba804a9fc877f9553c",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retained.json": "5467546e5dba71eb6dfb3d466a389ed550cdad08ee64b65c1aca98a85a499269",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retention.json": "a690e541dd2233958f3c3874dc328d6b05c08536a60c33f5cae9a3f103316097"
   },
   "remaining": "Finish this single admitted attempt, collect only after release, compare parser/empty/repetition burden and native task time, then qualify more broadly before any policy promotion. This does not redefine the full anomaly-resolution objective.",
   "doctor": {
@@ -144,5 +146,13 @@
   },
   "readiness_observed_at": "2026-11-14T17:34:44.111990+00:00",
   "server_ready": true,
-  "embedded_MTP_observed": true
+  "embedded_MTP_observed": true,
+  "frozen_candidate_evidence_retained": {
+    "frozen_public_record_sha256": "5467546e5dba71eb6dfb3d466a389ed550cdad08ee64b65c1aca98a85a499269",
+    "original_git_revision": "c6630f85e87cad4098df5ced7156d3fef285e4bf",
+    "original_git_path": "docs/development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json",
+    "retained_path": "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retained.json",
+    "retained_bytes_identical_to_actual_frozen_binding": true,
+    "frozen_plan_or_runtime_source_changed": false
+  }
 }

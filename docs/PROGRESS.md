@@ -19,6 +19,17 @@ Original outcome, parser/empty/repetition burden and task time remain pending;
 stable anomaly count is three closed/five open.
 [Frozen scope, source bindings and actual admission](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
 
+The closed R1088 cost attribution exactly reconciles all39 request phase sums
+with native task counters. Its11 rejected replies account for1109.440 s of
+decode (48.388% of total decode),17.857 s of prefill and38,329 reasoning tokens.
+The six DRY-sensitive incomplete-JSON replies account for542.058 s of that
+decode; the two independently supported empty stops account for385.117 s.
+These are observed costs associated with rejected replies, not predicted savings
+or proof the changed candidate will avoid that work. Native task wall also
+contains original setup/tools/waits/verifier phases; cache clocks are separate.
+HOST attribution exits0, peak86.875 C; no active R1092 response is inspected.
+[Exact per-outcome costs, joins and timing limits](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
+
 ## 2026-11-14 — actual empty stops agree with fresh LIE and independent EOS support
 
 R1091 completes all six original-weight numerical processes, review and release
