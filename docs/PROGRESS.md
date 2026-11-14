@@ -1,3 +1,24 @@
+## 2026-11-14 — length8 DRY candidate enters one original Mini task
+
+R1092 admits at 17:32:22 UTC on .157, plan `b04ea0a7`, keeper
+817232/start24728336. One original scheduler task, one attempt. The sole
+generation change from R1088 is DRY allowed length4 to8; medium/T1/K20/P.95,
+other DRY settings, automatic RAM/live retention, MTP, ROCm10, native RoPE,
+context262144/chunk2048/F16 KV and the saved numerical server remain unchanged.
+The candidate follows the independently checked 39-row format screen; it is
+not promoted, and the separately reproduced empty states are not declared fixed.
+
+All42HOST scope refusals pass, peak82.5 C; fresh registry/boot/KFD/model/resource/
+port gates pass. Execution/session/review/reader/checker bodies remain qualified
+and unchanged. Only the scope validator and previously qualified positive
+predecessor reader differ in the runner. Both actual service ports are now
+listed for the existing external release checker, rather than an empty list.
+No original Mini/Harbor/parser/task or numerical kernel change. One observer
+owns monitoring and post-release collection; no parallel scope or retry.
+Original outcome, parser/empty/repetition burden and task time remain pending;
+stable anomaly count is three closed/five open.
+[Frozen scope, source bindings and actual admission](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
+
 ## 2026-11-14 — actual empty stops agree with fresh LIE and independent EOS support
 
 R1091 completes all six original-weight numerical processes, review and release

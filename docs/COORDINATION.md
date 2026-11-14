@@ -1,3 +1,22 @@
+## 2026-11-14 — R1092 original length8 candidate admitted
+
+`halo-q2-mini-selected-terminal-length8-20261114-r1092`, plan SHA256
+`b04ea0a7c19b8ee9a111cf3284dc0499a2ec3bbd3b8a131e1488e294cad1a9e0`, admitted
+17:32:22 UTC; keeper817232/start24728336, server817237/start24728411. Exactly
+one original scheduler task, one attempt, medium/MTP/ROCm10; only DRY allowed
+length4 to8 changes generation. Same saved server and qualified EOS-only
+capture. Original task/harness/parser unchanged. Agent10800 s, whole14400 s,
+CPU100 C; bounded owned workload/group/container closure, collection/hash,
+independent review, release and external check. No future grant or promotion.
+
+R1091 strong`dcfa533c`/release`da489de3` and positive external retirement are
+verified; fresh live gates pass. All42HOST controls pass. The existing external
+checker receives the actual port list8000/19880, fixing an empty scope list
+without changing its code. Owner-waived leases=[], peer_ACK_claimed=false.
+One observer (unified exec11517) adopts only this keeper and will collect after
+release; no duplicate job or retry. Original outcomes are not yet known.
+[Exact admission and source/receipt hashes](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
+
 ## 2026-11-14 — R1091 fully released and collected
 
 `halo-q2-mini-actual-terminal-reference-20261114-r1091`, plan SHA256

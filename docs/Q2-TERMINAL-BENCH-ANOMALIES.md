@@ -69,6 +69,14 @@ Six commands, native/local review and all216collected hashes pass; external
 retirement completes. No task retry or generation repair; stable count stays3/5.
 [Paired original-weight result](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).
 
+R1092 now qualifies the length8 candidate in one original scheduler attempt,
+same server, medium/MTP/ROCm10 and qualified EOS capture. Only the allowed
+length changes generation. Admission is17:32:22 UTC, plan`b04ea0a7`; all42HOST
+scope controls and fresh live gates pass. Original outcome and generation-error
+burden remain pending. No original harness change, automatic retry or promotion;
+three stable IDs remain closed/five open.
+[Actual candidate scope](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
+
 R1079 qualifies the corrected C17 RAM cache on 32 derived original-weight calls,
 not original task attempts: all 24 initial target rows are bit-identical and all
 24output streams agree, eight reuse checks and complete local replay pass.
