@@ -2,13 +2,13 @@
   "schema": "synapse-lie.original-task-published-timing-progress.v1",
   "run_label": "halo-q2-mini-length8-full-20261114-r1094",
   "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-  "observed_at": "2026-11-14T21:54:53.939573+00:00",
+  "observed_at": "2026-11-14T22:41:28.886491+00:00",
   "state": "ADMITTED",
   "preliminary_metadata_only": true,
   "full_collection_and_review_pending": true,
-  "completed_LIE_tasks": 9,
+  "completed_LIE_tasks": 11,
   "requested_tasks": 19,
-  "current_session_state": "RUNNER-10",
+  "current_session_state": "RUNNER-12",
   "live_generation_counters": {
     "backend_failed": 0,
     "reasoning_only_stops": 1,
@@ -21,9 +21,9 @@
     "token_loop_stopped_jobs": 0
   },
   "live_counters_are_not_native_parser_or_task_verdicts": true,
-  "LIE_passed_tasks": 8,
-  "LIE_failed_tasks": 1,
-  "LIE_completed_wall_sum_s": 8765.99398,
+  "LIE_passed_tasks": 9,
+  "LIE_failed_tasks": 2,
+  "LIE_completed_wall_sum_s": 13304.440192,
   "rows": [
     {
       "task": "break-filter-js-from-html",
@@ -189,15 +189,31 @@
     },
     {
       "task": "mailman",
-      "LIE_state": "pending",
+      "LIE_state": "finished",
       "Gufo_passed": true,
-      "Gufo_published_wall_s": 3983.871
+      "Gufo_published_wall_s": 3983.871,
+      "LIE_passed": false,
+      "LIE_wall_s": 4142.358063,
+      "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 128318,
+      "LIE_application_phase_rates": {
+        "prefill": 1162.2539906444786,
+        "decode": 38.47643759430047
+      }
     },
     {
       "task": "sqlite-with-gcov",
-      "LIE_state": "pending",
+      "LIE_state": "finished",
       "Gufo_passed": true,
-      "Gufo_published_wall_s": 938.278
+      "Gufo_published_wall_s": 938.278,
+      "LIE_passed": true,
+      "LIE_wall_s": 396.088149,
+      "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 877,
+      "LIE_application_phase_rates": {
+        "prefill": 1202.823490358111,
+        "decode": 39.93234903753396
+      }
     },
     {
       "task": "sparql-university",
@@ -275,12 +291,12 @@
   ],
   "source_sha256": {
     "plan": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-    "observation_snapshot": "ad0fa2b780d368feb68f119373d57f073c72e3658a2024662ed3c2e67be79eb6",
+    "observation_snapshot": "3d040491d6505700b5c1501180047e49a7e66acb0a7bcee5bceddcb829a30109",
     "reference_report": "8715a3c33b549963e7982e892c3191e0432f1df1c717b933f8844b2d41a771f0",
     "projection": "3ba80af74234841e78411cb823af0d91785afbfe255f333716e507f9ba09a455",
     "finished_OCaml_phase_observation": "338cece852b73ca4695bae0ac2bc0493945ee525debfbac77c24d123cd88e8e1",
     "status-20261114T200533886709Z.json": "c68bd08b0ca0f9a3b21f19faba72a2263a05190d93b423c24cc55ebeb0e1b19f",
     "status-20261114T201223541178Z.json": "f92c64d072f5e4fc7a7568a47a5a299291b36392bf6e3bcde522021779ce2d17"
   },
-  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-ad0fa2b780d368feb68f119373d57f073c72e3658a2024662ed3c2e67be79eb6.json"
+  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-3d040491d6505700b5c1501180047e49a7e66acb0a7bcee5bceddcb829a30109.json"
 }

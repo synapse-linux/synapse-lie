@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At21:54:53 UTC, **nine of19 tasks are finished: eight PASS, one FAIL**.
-`mailman` is running. This is finished-task metadata from the same live scope;
+At22:41:28 UTC, **eleven of19 tasks are finished: nine PASS, two FAIL**.
+`sparql-university` is running. This is finished-task metadata from the same live scope;
 whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -53,6 +53,20 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | cobol-modernization | 436.133s (7m16s) | 8722.055s (2h25m22s) | Both PASS |
 | regex-log | 803.255s (13m23s) | 1003.946s (16m44s) | Both PASS |
 | headless-terminal | 3912.160s (1h05m12s) | 5029.657s (1h23m50s) | LIE FAIL; Gufo PASS |
+| mailman | 4142.358s (1h09m02s) | 3983.871s (1h06m24s) | LIE FAIL; Gufo PASS |
+| sqlite-with-gcov | 396.088s (6m36s) | 938.278s (15m38s) | Both PASS |
+
+Mailman fails without exception. Its27native replies have zero parser rejections
+or empty finals; this is distinct from headless formatting. The original
+verifier passes local delivery/list existence and fails the join/announce/leave
+flow:0announcement messages where1is expected. Failed flow test84.110589s,
+whole verifier109.869061s. No generated solution or original test is repaired.
+The task spends3588.923732s in decode for138,089output tokens,128,318of them
+reasoning;55.361393s is model prefill. Three replies account for29m39s decode.
+This is observed application cost, not a kernel-regression or avoidable-time
+claim. No bounded exact nonempty three-cycle is observed in27turns; semantic
+loop freedom is not proved. Final native hash reconciliation remains pending.
+[Original mailman assertion and cost attribution](development/validation/mini-mailman-closed-native-r1101-2026-11-14.json).
 
 Headless has no exception: its original verifier passes six of seven tests and
 fails`test_cancel_command`, because the asserted output path exists after the
@@ -164,7 +178,7 @@ The Gufo reference is the previously retained official snapshot generated
 sampling/thinking controls are not recorded. R1094 uses original Q2/medium/
 embedded MTP/context262144. These task-wall times include environment, tools
 and verifier work; they are descriptive, not paired engine-speed measurements.
-All10 unfinished LIE rows remain pending; no old LIE durations are substituted.
+All8 unfinished LIE rows remain pending; no old LIE durations are substituted.
 [Current finished-task timing projection and pinned source hashes](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 ## Earlier selected R1088 diagnostic

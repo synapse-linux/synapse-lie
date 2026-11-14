@@ -1,3 +1,33 @@
+## 2026-11-14 — original mailman announcement failure; SQLite passes next
+
+R1094mailman finishes FAIL/reward0/no exception in4142.358063s (69m02s).
+R1101reads only that completed native trial:27replies, zero parser rejections,
+zero empty finals/waits/token episodes or backend failures. No bounded exact
+nonempty three-cycle is observed;27turns cannot establish semantic-loop freedom
+or cover three cycles of every period. This failure is distinct from headless
+formatting and the historical mailman bootstrap failure.
+
+Original verifier2PASS/1FAIL: local delivery and list existence pass;
+test_join_announce_leave_flow expects one announcement message but observes0,
+at the line193assertion. The failed flow test takes84.110589s; whole verifier
+109.869061s. The generated application/environment cause is not established,
+and no solution, task, dependency or score is repaired.
+
+The27calls contain128,318reasoning/138,089total output tokens. Per-job metadata
+sums exactly to canonical55.361393s prefill and3588.923732s decode; application
+PP/TG1162.254/38.476token/s is not a fixed-input kernel benchmark. The three
+largest reasoning replies contain27,183/22,824/17,203tokens and consume
+1779.261058s (29m39s) decode. Long generation, not verifier time, dominates this
+task wall; avoidable time, kernel regression and a reasoning-cap fix are unproved.
+
+Four HOST checks exit0, peak90.25C, without active SQLite packets or new model
+calls. Receipt/trajectory/27witness/verifier hashes remain preliminary until
+full collection. At22:41:28UTC SQLite also passes in396.088149s (6m36s), without
+exception:11/19finished,9PASS/2FAIL; sparql-university is active under the same
+keeper. All original outcomes remain, no retry or issue closure;3closed/5open.
+[Original mailman failure and measured long-generation attribution](development/validation/mini-mailman-closed-native-r1101-2026-11-14.json) ·
+[Latest native task-wall checkpoint](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
 ## 2026-11-14 — terminal DRY eligibility narrows the next numerical check
 
 R1100 reuses the independent original/C17 DRY reference on synthetic flat
@@ -158,7 +188,7 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at21:54:53 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at22:41:28 UTC: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
@@ -166,12 +196,14 @@ without exception. `pypi-server` PASS in354.876304s (5m55s) and
 in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
 436.133134s (7m16s), without exception. `regex-log` PASS in803.254708s
 (13m23s), without exception. `headless-terminal` FAIL/reward0/no exception in
-3912.159976s (65m12s);`mailman` is running under the same keeper. Nine of19 tasks
-are complete, eight PASS/one FAIL, with no conditional retry.
+3912.159976s (65m12s);`mailman` FAIL/reward0/no exception in4142.358063s (69m02s).
+`sqlite-with-gcov` PASS in396.088149s (6m36s), no exception; sparql-university
+runs under the same keeper. Eleven of19tasks complete,9PASS/2FAIL, no retry.
 The metadata-only projection pairs these with retained published Gufo
 1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
 reference times; Gufo headless PASS takes5029.657s, which is not a paired speed
-comparison with LIE FAIL. All10 unfinished LIE times remain pending. The reference differs in weights/context/profile
+comparison with LIE FAIL. Gufo mailman PASS takes3983.871s, SQLite PASS938.278s.
+All8unfinished LIE times remain pending. The reference differs in weights/context/profile
 and has no recorded thinking/sampling controls, so no causal speedup follows.
 No active trajectory is inspected. Numeric backend/loop counters remain
 separate from the preliminary completed native review and pending final inventory.

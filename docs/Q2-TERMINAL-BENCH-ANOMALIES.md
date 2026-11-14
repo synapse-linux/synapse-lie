@@ -22,8 +22,8 @@ No original harness or numerical change, full-suite score or issue closure is cl
 The stable count remains three closed/five open until broader evidence exists.
 [Full original admission and limits](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At21:54:53 UTC, nine original tasks are finished: eight PASS, one FAIL, no
-exceptions;`mailman` is running. Headless fails its original cancellation test
+At22:41:28 UTC, eleven original tasks are finished: nine PASS, two FAIL, no
+exceptions;`sparql-university` is running. Headless fails its original cancellation test
 in3912.159976s (65m12s), with six verifier tests passed and one failed. This
 is an agent-produced solution failure under A04, not evidence of broken LIE
 request cancellation. Its verifier consumes403.417409s, separately from
@@ -73,6 +73,18 @@ frontiers after the full suite retires. No blind penalty change, EOS mask,
 harness edit, retry or quality fix is introduced. Final inventory reconciliation
 remains required; stable count3closed/5open.
 [Exact eligibility scope and completed control bindings](development/validation/mini-closed-terminal-dry-eligibility-r1100-2026-11-14.json).
+
+R1101then inspects the completed mailman FAIL in4142.358063s (69m02s):27native
+replies, no parser rejection, empty final, token episode, backend failure or
+bounded exact nonempty three-cycle. This does not establish semantic-loop
+freedom. Original verifier2PASS/1FAIL: local delivery/list existence pass,
+announcement flow observes0messages where1is expected at line193. The failure
+is distinct from headless formatting and the historical bootstrap fault.
+Reasoning128,318of138,089output tokens dominates3588.923732s model decode;
+whole verifier is109.869061s. No numeric cap, harness/task repair or causal
+quality fix follows. SQLite subsequently passes in396.088149s. Final hashes
+remain pending; preserve both genuine failures and the stable3closed/5open.
+[Closed mailman assertion and long-generation attribution](development/validation/mini-mailman-closed-native-r1101-2026-11-14.json).
 
 Regex finishes in803.254708s (13m23s), with
 24,552 reasoning tokens. Live counters establish one response growing by more
@@ -1479,14 +1491,14 @@ binds the new findings and focused CPU checks.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | R1094 is active,9/19finished:8PASS/oneFAIL. Headless has46,907reasoning tokens,29native rejections and19accepted warning turns; its one physical33-token repeat belongs to an accepted Ctrl-C/newline command answer. R1099/R1100 separate26incomplete EOF cases from earlier syntax errors. Historical Cython DRY-exempt suffixes and qualified R1005/R1017 rows remain retained. | After full retirement, reconcile early hashes and inspect the distinct current EOF frontiers. Do not infer a semantic loop or terminal cause from token repetition, synthetic eligibility or a fresh deterministic reconstruction. Keep older default-breaker limitations separate from current policy. |
+| TB-A01 | R1094active,11/19finished:9PASS/twoFAIL. Headless has46,907reasoning tokens,29rejections/19accepted warnings and one accepted Ctrl-C/newline repeat. R1100separates26incomplete EOF cases from earlier syntax faults. Mailman has128,318reasoning tokens with no native parser rejection; three replies consume29m39s decode. Historical Cython/default-breaker evidence remains retained. | After full retirement, reconcile early hashes and inspect distinct EOF frontiers. Keep long-generation cost separate from a proven semantic loop, kernel regression or terminal cause; no blind cap or penalty promotion. |
 | TB-A02 | Current headless reply10has31reasoning tokens and zero answer bytes. Its complete reconstructed64-token terminal history has no DRY-eligible penalty; actual producer state/logits were not captured. All146inspected nginx/headless physical/native boundaries match. Historical R959/R1090/R1091 conditional EOS corroboration remains bounded to those earlier states. | After full-suite release, prioritize headless10/23no-penalty and14whitespace-penalty frontiers for numerical/sampling attribution. Do not claim synthetic histories reproduce actual decisions or repair generation. No EOS mask,answer repair,CPU forward or harness edit. |
 | TB-A03 | Original120s recording-install timeout is retained. R1095 recovers the exact original combined apt-get update/install of tmux/asciinema, with native inventory/source hashes. Which subcommand or network/repository/lock condition caused the old timeout remains unknown. Later OCaml passes, including R1094, are separate outcomes. | Preserve the recovered operation and investigate environment variance from actual setup evidence; do not relabel a successful later attempt as the historical cause or a proven LIE fix. |
-| TB-A04 | R1094headless FAIL/reward0/no exception: six verifier tests PASS and test_cancel_command FAIL because the asserted output path exists. Original wall3912.159976s,verifier403.417409s. This tests the agent-produced solution, not LIE request cancellation. Historical R1035Git/OpenSSL/mailman/bootstrap/permission/filter failures remain preserved. | Preserve the genuine failure independently of healthy serving. Do not repair the generated solution, original tests or dependencies and rescore. Distinguish generated-artifact correctness from JSON-format and conditional terminal causes; no current quality promotion. |
+| TB-A04 | R1094headless FAIL:6PASS/1failed cancel assertion,wall3912.159976s; this is not LIE request cancellation. Current mailman also FAIL/no exception: local delivery/list existence PASS,announcement-flow count0instead of1,wall4142.358063s. Mailman has zero parser rejection; it is distinct from the historical bootstrap fault. All earlier failures remain. | Preserve both genuine functional failures independently of healthy serving and format checks. Do not repair the solution, original tests/dependencies or rescore. Application/environment root causes and generation-quality causes remain separate and unproved; no promotion. |
 | TB-A05 | **Closed for phase attribution and measured external limits:** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within the475.266903s native verifier phase. Historical setup/bootstrap failures and unknown package origin remain explicit. | No LIE environment/transport fix or dependency repair is claimed. Preserve mailman reward0 and the historical installer cause gap (TB-A03); do not count verifier time as generation latency. |
 | TB-A06 | **Closed for telemetry/lifecycle:** focused core tests plus all three full HTTP fixtures pass normally and with ASan/UBSan/default LSan in R918. | Historical warnings remain visible. This does not qualify or fix model-generation loops. |
 | TB-A07 | **Closed for diagnostic/native classification and inspected framing:** R1002reconciles519turns/40rejections/2889inventory hashes; R1007's ten regression tests pass. R1099also matches146current completed turns/all30rejections, with final inventory reconciliation pending. Original Gufo normalization and accepted ATIF prose remain distinct from raw rejected output. | Malformed generated content remains TB-A01/TB-A02. Reconcile the current early copies after full retirement; no universal numerical-correctness claim, benchmark patch or command-success inference follows from boundary equality. |
-| TB-A08 | R991recovers historical nonempty command/feedback cycles, including mailman's period22. R1002's519-turn projection finds no nonempty three-cycle at periods1..32. R1098applies the same bounded projection to135completed headless turns: no such cycle; its63empty waits and one within-answer Ctrl-C/newline repeat do not establish semantic-loop freedom or unproductiveness. | Preserve semantic/unproductive-retry uncertainty and investigate any demonstrated LIE-owned history/context/termination defect. Exact-cycle absence alone does not close this item; current mailman interaction data remains unreviewed while active. |
+| TB-A08 | R991retains historical mailman period22. R1002finds no bounded nonempty three-cycle in519turns; R1098does the same for135headless turns. R1101finds none in27mailman turns, which cannot cover three cycles of every period. Headless empty waits/within-answer Ctrl-C repetition remain distinct. | Preserve semantic/unproductive-retry uncertainty and investigate demonstrated LIE-owned history/context/termination defects. Exact-cycle absence alone does not close this item; active sparql interaction data is unreviewed. |
 
 R914 changes only loop-lifetime observation and its projection. It does not
 change generation, initial credits, MTP width, numerical kernels, prompt policy,
