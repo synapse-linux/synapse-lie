@@ -276,6 +276,9 @@ The [R1048 physical-output binding](docs/development/validation/mini-physical-tr
 joins those scope outputs to retired HTTP token witnesses and the successful
 server/final-I/O receipt. Normal/sanitized synthetic HTTP checks pass; this
 boundary check does not evaluate model quality or prove a generation correction.
+The [R1049 HTTP session preparation](docs/development/validation/mini-real-sampling-session-r1049-2026-11-14.json)
+binds the two original empty-final inputs and preserves real failure exits.
+HOST session controls pass; actual target capture and causal correction remain open.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.

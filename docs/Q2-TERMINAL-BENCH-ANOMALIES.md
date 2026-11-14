@@ -11,6 +11,21 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1049 prepares the ordinary HTTP session needed for actual diagnostic capture.
+Both original bodies and physical inputs are hash-bound; empty answers remain
+observations, and actual child/trace failure exits are preserved without retry.
+Four new synthetic responses bind through the C17 HTTP pipeline normally and
+with sanitizers; 42 scope refusals pass. The canonical tokenizer confirms the
+saved catalog's248320-ID vocabulary and two stop IDs without tensor access.
+
+The review source checks original physical inputs and matching server/replay
+libc/libm. Full target capture, outer keeper/freezer and selected-terminal
+semantics remain unqualified. At00:30UTC R1035 still has11PASS/oneFAIL/no
+exceptions with runner13 live; global thinking-only stops are16, pending the
+completed packet. No active output is read, numerical policy changes or issue
+closure occurs.
+[R1049 session controls and explicit remaining work](development/validation/mini-real-sampling-session-r1049-2026-11-14.json).
+
 R1048 closes a diagnostic boundary gap: scope emissions are checked against the
 retired HTTP physical output, not only the internal sampler replay. A private
 hash-bound manifest binds prompt/output/request witnesses, trace bytes, actual

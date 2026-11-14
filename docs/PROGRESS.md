@@ -1,3 +1,28 @@
+## 2026-11-14 — ordinary HTTP capture session prepared against original requests
+
+R1049 prepares the next real-capture session using the two unchanged retired
+request bodies and original physical prompts from R1044. The selected diagnostic
+server and numerical profile remain bound. The session preserves actual child
+exit and post-close reports, accepts empty/malformed model answers as evidence,
+and never repairs or retries them. The review source binds the actual input
+vectors and requires identical server/replay libc/libm before a causal numerical
+comparison. It is not yet an executed real capture or a frozen target window.
+
+Normal/sanitized HOST controls pass: four newly captured synthetic responses
+bind through the actual C17 HTTP exporters, 42 scope mutations refuse, and a
+bad first hash sends no requests while preserving the real empty-trace exit1.
+The canonical C17 tokenizer reads only the saved catalog: vocabulary248320,
+two stop IDs, identical normal/sanitized metadata. Peak CPU93.125C<98C; no
+suppression or model forward. Stop-ID membership alone does not prove the
+selected final decision has correct terminal semantics.
+
+At00:30UTC the original R1035 keeper/server/runner13 remain live, with11PASS,
+oneFAIL and no native exceptions in12completed tasks. Global thinking-only
+stops reach16; the active task packet remains unread. No policy or issue is
+promoted/closed. Outer keeper/freezer preparation, verified suite release,
+target loading, actual capture and causal/task qualification remain open.
+[R1049 prepared source, limits and remaining gates](development/validation/mini-real-sampling-session-r1049-2026-11-14.json).
+
 ## 2026-11-14 — sampler scope outputs bind to retired physical HTTP witnesses
 
 R1048 adds the independent boundary check needed for the pending real HTTP/MTP

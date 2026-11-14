@@ -1,0 +1,201 @@
+{
+  "schema": "synapse-lie.real-sampling-HTTP-session-preparation-HOST.v1",
+  "date": "2026-11-14",
+  "parent_commit": "c36c1271b",
+  "previous_goal_turn_classification": "progress: committed R1048 physical witness binding and qualified it against synthetic C17 HTTP exporters",
+  "prepared_components": {
+    "ordinary_HTTP_session_source": "evidence/mini-real-sampling-capture-kit-20261114-r1049/capture_session.py",
+    "same_selected_provider_binary": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+    "source_and_numerical_profile_reference": "mini-live-profile-match-r1044-2026-11-13.json",
+    "original_private_requests": 2,
+    "request_bodies_and_physical_inputs_SHA256_bound": true,
+    "generation_configuration_changed": false,
+    "loopback_listener_only": true,
+    "no_nonempty_answer_requirement_or_retry": true,
+    "actually_waited_server_exit_preserved": true,
+    "post_close_log_and_trace_SHA256_preserved": true,
+    "independent_review_source_prepared": true,
+    "full_review_executed_on_model": false,
+    "same_libc_libm_required_before_causal_numeric_claim": true,
+    "no_seed_in_original_requests": true,
+    "exact_original_RNG_or_trajectory_reproduction_claimed": false
+  },
+  "metadata_policy": {
+    "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "canonical_C17_tokenizer_used": true,
+    "vocabulary": 248320,
+    "stop_token_count": 2,
+    "normal_and_sanitized_metadata_identical": true,
+    "tensor_payload_read": false,
+    "neural_forward": false,
+    "raw_stop_IDs_exported": false,
+    "helper_binaries": {
+      "catalog-policy": {
+        "sha256": "360dbb356b96761ccfd1e18c3b6f1d61c655bf8273dbf19e460bd74e06a53664",
+        "ASan_UBSan_linked": false,
+        "GPU_DSO_dependency": false
+      },
+      "catalog-policy-sanitized": {
+        "sha256": "2d572be273dfe1ba8fe7a3036ff8e3a1e0bde7710087c5cc8737a9543537ba5e",
+        "ASan_UBSan_linked": true,
+        "GPU_DSO_dependency": false
+      }
+    }
+  },
+  "HOST_session_qualification": {
+    "modes": [
+      "normal",
+      "ASan+UBSan+default-LSan child server and C17 catalog fixture"
+    ],
+    "scope_refusals_per_mode": 21,
+    "owned_synthetic_servers_per_mode": 3,
+    "reference_synthetic_responses_per_mode": 2,
+    "new_session_captured_synthetic_responses_per_mode": 2,
+    "new_session_captured_synthetic_responses_total": 4,
+    "captured_requests_prompts_outputs_and_final_IO_bound": true,
+    "bad_first_input_hash_suppresses_all_model_requests": true,
+    "actual_empty_trace_failure_exit_one_preserved": true,
+    "ports": "owned private ephemeral loopback only",
+    "GPU_visibility_masked": true,
+    "sanitizer_suppressions_added": false,
+    "checks": {
+      "catalog-build-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1777963009662926,
+        "peak_C": 92.0,
+        "receipt_sha256": "00571d7abcdec4aa4dba8c140bfea4d9f479009fc7f7a4955aa86f8b3d99e691",
+        "command_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog-build-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.214396130060777,
+        "peak_C": 85.375,
+        "receipt_sha256": "ac003a5ffbcac4badfa5312951ccc5a7c30e1ebd2ca163334e724f4b483f0851",
+        "command_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "catalog-run-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1752127739600837,
+        "peak_C": 93.125,
+        "receipt_sha256": "ed8f77b0af4b18556a153ad3ec0ed247902167f0d7ec1377ef0582aebd6a4dd2",
+        "command_log_sha256": "34298cb34baf69b80767de644fd92e5f4380e9a3eae2a015abee118227cc5207"
+      },
+      "catalog-run-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1758785779820755,
+        "peak_C": 85.25,
+        "receipt_sha256": "d7d1630a1ccc9522600f462f7b953198d498d8b5cf8c8f031fa75dcc788046ac",
+        "command_log_sha256": "34298cb34baf69b80767de644fd92e5f4380e9a3eae2a015abee118227cc5207"
+      },
+      "session-normal-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.2187994059640914,
+        "peak_C": 85.5,
+        "receipt_sha256": "af134d9fff5af5cc6c27c8e0d388525cdddf909ff956dea61ff8a4a0f8e602b2",
+        "command_log_sha256": "6bb7f99a85f19d338203fa1f4fe74ca294c322079acd9eef54a318b60ac4bcc7"
+      },
+      "session-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1445984480669722,
+        "peak_C": 85.625,
+        "receipt_sha256": "919a2470e132ffb7f9ac3c582dedeab7f463b4e1e0bbaf419bb7bce6f71cce28",
+        "command_log_sha256": "49dd3d5d8969f2a6d15a6d5de5a6010cd6af218862ee9532f37c9b38e48a5dea"
+      }
+    }
+  },
+  "prepared_scope_limits_not_admission": {
+    "state": "NOT_FROZEN_WAITING_R1035_RELEASE",
+    "admitted": false,
+    "per_request_seconds": 1800,
+    "server_ready_seconds": 600,
+    "server_retirement_seconds": 120,
+    "workload_seconds": 4500,
+    "review_seconds": 7200,
+    "whole_seconds": 14400,
+    "trace_max_bytes": 68719476736,
+    "trace_max_events": 4194304,
+    "cpu_limit_mc": 100000,
+    "required_initial_disk_bytes": 85899345920,
+    "remote_disk_floor_bytes": 12884901888
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-14T00:30:58.644390+00:00",
+    "state": "ADMITTED",
+    "keeper_and_server_live": true,
+    "active_commands": [
+      "runner-13"
+    ],
+    "completed": 12,
+    "passes": 11,
+    "failures": 1,
+    "exceptions": 0,
+    "global_thinking_only_stops": 16,
+    "new_active_packet_inspected": false,
+    "original_suite_or_saved_server_changed": false
+  },
+  "source_sha256": {
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/capture_session.py": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/review_capture.py": "431a30825884e12387d1ddefdbacd6e7f734d1665f812134e14f07c60c8aa654",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/test-kit.py": "53593426128425fcab513ed3a3a5cb2b648254b75d81b7f979013073902293f9",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/catalog_policy.c": "c36f9d684204062674c690c021f12aacd7b8c003b3ed2984af9d8df9974a78ab"
+  },
+  "private_input_pins": [
+    {
+      "name": "case-0",
+      "request_sha256": "98840f570506b4e4ae41df561a4526353213ae419e88ad9ccb2fa8d4aa693902",
+      "prompt_sha256": "9eb0c31bed884e1a67e7599c160fb703a78693c2080e866aec99841a87f31118",
+      "original_prompt_tokens": 999,
+      "original_output_tokens": 14114,
+      "original_reasoning_tokens": 14114,
+      "original_witness_sha256": "c4fdbad121332ac02019ddec266502d691db21126b271d662c4adbf41d825bf5"
+    },
+    {
+      "name": "case-3",
+      "request_sha256": "f12930a45bfebd728a094a257e2609393c80310cab487d626cbd6c31335aeee0",
+      "prompt_sha256": "bc78879af89bf3bf9738760b927521cbded19cdc81ffdd7d47375e2e3dc5e56d",
+      "original_prompt_tokens": 5744,
+      "original_output_tokens": 426,
+      "original_reasoning_tokens": 426,
+      "original_witness_sha256": "76e94af26a24bbb6a5afd78d14c5a367279511dc5bcc1dec6440266b34f82443"
+    }
+  ],
+  "receipt_sha256": {
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/capture-design.json": "6efd080dba2a0b7cfd672b8e4a88342107e4d4d1c6cb7663c2ce8e18ec4dabea",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/tokenizer-policy.json": "7fc07daf1485523221f3f1be696ec12a8114981c6400c25a9ce8a763a9745753",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/catalog-build.json": "c384e0368e1f406613478386a9c8df1148bf3f1194556072ef9d2ca21c341979",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/catalog-build-sanitized.json": "fef9e669e6431446c34199037e91f494bd143709c6a0d101000c9e95ebc68014",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/catalog-run-sanitized.json": "d78df253be6e46229408cdf99b4ecfab1d0e9d931b54db2a25a505f69b4cc2b3",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/session-tests.json": "6f2670d3d37d5c859c04788bb31991412a1177fc7ca04d66403d7622723b8108",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/suite-observation.stdout": "89d264b52630b1d773d3ca33619787d988e30e3e84740c77f144fefe52437898",
+    "evidence/mini-real-sampling-capture-kit-20261114-r1049/suite-observation.exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+  },
+  "open_execution_gates": [
+    "Materialize and qualify the complete bounded outer keeper, stage inventory and read-only freezer against the eventual real R1035 strong/release/external receipts.",
+    "Verify R1035 full closure/release and fresh live target ownership/resource/runtime gates; no new stage while its keeper is live.",
+    "Qualify actual target loader, ctypes binding and matching server/replay math runtime.",
+    "Capture and reconcile the two original requests with independent physical inputs and the existing conditional/witness checkers.",
+    "Relate actual selected stop decisions to final physical/terminal evidence; metadata stop membership alone is not full stop semantics.",
+    "Qualify an actual causal correction and the isolated newline-breaker candidate against original task quality; retain all failures."
+  ],
+  "new_GPU_work": false,
+  "new_original_model_forward": false,
+  "new_original_task_attempts": 0,
+  "original_Mini_Harbor_task_parser_verifier_modified": false,
+  "generation_policy_changed": false,
+  "policy_promoted": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "future_grant": false,
+  "limits": [
+    "The prepared session and selected binding helpers have HOST synthetic controls. No new original-model request or target loader execution occurred.",
+    "The complete outer keeper/freezer/stage inventory is still pending. This design is not frozen, admitted, queued or a future reservation.",
+    "Original body bytes and physical input IDs are available. Original HTTP headers, resolved initial RNG and live cohort/KV state were not captured; a fresh body replay is not exact original trajectory reproduction.",
+    "Independent review source is prepared, but its full real conditional-law/math-runtime/terminal reconciliation has not executed. Metadata stop membership alone is not selected-stop semantics.",
+    "A 64 GiB trace limit and explicit time/disk bounds do not guarantee reaching a long response terminal event. Capture caps or timeouts remain failures; no repair or retry occurs.",
+    "The original Mini/Harbor/tasks/parser/verifier and live server remain unchanged. Five anomaly IDs still require actual cause/correction/task evidence."
+  ]
+}
