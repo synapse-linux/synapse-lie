@@ -1,5 +1,33 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Complete prompt retention under cache pressure
+# Prompt retention under cache pressure
+
+## November 14 correction: stable text/chat input frontier
+
+The retired Mini token witnesses show that each following conversation changes
+the previous prompt's last token. Preserving only the complete prompt therefore
+leaves useful earlier input uncached. The shared C17 core now selects an exact
+trimmed/aligned input checkpoint for text/chat requests without images or an
+explicit protocol-owned cache text key. A short trimmed prefix remains valid
+when alignment would put it below the minimum. Capture occurs at that live
+frontier; preparation lookahead stops there. Later input and generated captures
+protect the longest compatible checkpoint up to it in both RAM and SSD. Tokens
+are neither retokenized for reuse nor evaluated again to construct a snapshot.
+
+Physical-token requests, explicit visible keys and images keep the complete
+prompt policy. Temporary checkpoints, legacy policy, disabled cache, numerical
+kernels and wire formats are unchanged. Exact repeated text may still execute
+its uncached tail; the earlier reusable prefix is intentional. Restoration must
+still validate physical tokens, scope and visibility kind.
+
+The [retired attribution](validation/mini-retired-prefix-reuse-r1066-2026-11-14.json)
+is measured; its potential saved tokens are not a quota/eviction replay or a
+speed result. [Seven focused normal and native sanitizer tests](validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json)
+cover both synthetic native/KVC formats, tight RAM/SSD budgets, disk restart,
+changed-tail token identity and unchanged explicit/cache-off/checkpoint paths.
+Original-weight numerical and performance qualification remains pending. The
+active Mini server was not changed.
+
+## Historical complete-prompt correction
 
 The DS4 progressive schedule previously left an uncached prompt tail and allowed
 a generated checkpoint to evict the last prefix usable by the same input. At

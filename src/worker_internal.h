@@ -79,6 +79,7 @@ struct lie_job {
   size_t replay_until;
   lie_core_checkpoint *resume_checkpoint, *prompt_checkpoint;
   size_t checkpoint, next_continued, last_capture;
+  size_t prompt_cache_frontier; /* Stable input state protected from later captures. */
   char *rendered;
   size_t rendered_bytes, rendered_capacity;
   size_t *text_offsets;

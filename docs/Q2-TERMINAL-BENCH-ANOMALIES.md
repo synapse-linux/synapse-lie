@@ -11,6 +11,25 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1066's separate timing investigation rehashes 1027 retired R1035 inputs and
+finds exactly one changed final token in all 473 consecutive prompt pairs.
+None can reuse the previous complete prompt as an exact prefix. This is an
+actual token comparison, not a decoded explanation of that token or an eviction
+replay. The 492 completed requests executed 9.411 million prefill tokens;
+capture/restore sums are only 178.862/3.451 seconds. Potential earlier-prefix
+savings remain hypothetical.
+[Retired counts and timing attribution](development/validation/mini-retired-prefix-reuse-r1066-2026-11-14.json).
+
+R1067 implements an earlier exact serving-cache checkpoint in the shared C17
+core. A changed-tail HOST regression fails before the patch; all seven focused
+tests then pass normally and with native ASan/UBSan/default LSan. RAM pressure,
+SSD restart, canonical prompt/output identity, cache-off, temporary checkpoints
+and reactive preparation are covered by synthetic providers only. The patch is
+not deployed into the active Mini, changes no numerical kernel or original task,
+and still requires original-weight state/performance qualification. It is not
+an empty-final/repetition fix; stable issue count remains three closed/five open.
+[Implementation and preserved failures](development/validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json).
+
 R1057 completes the two exact original-body diagnostics:workload0, independent
 review0, successful strong closure/release and external verification. All75
 remote inventory hashes verify;74small artifacts are collected. The raw trace

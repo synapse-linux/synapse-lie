@@ -43,13 +43,9 @@ static lie_core_info stop(lie_core *c){
     assert(!i.failed_requests&&!i.ssd.errors&&!i.ssd.pending&&!i.ssd.staging_bytes);
     assert(!i.cache.entries&&!i.cache.retained_bytes);lie_core_destroy(c);return i;
 }
-static lie_job_info run_ex(lie_core *c,const int32_t *tokens,size_t n,uint32_t flags,bool fresh_output,bool disk_metadata){
-    lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;
-    r.tokens=tokens;r.token_count=n;r.max_tokens=8;r.cache.flags=flags;
-    if(flags){r.cache.text="visible prompt";r.cache.text_bytes=strlen(r.cache.text);}
-    static const unsigned char trailer[32768]={1,2,3};
-    if(disk_metadata){r.cache.trailer=trailer;r.cache.trailer_bytes=sizeof(trailer);}
-    lie_job *j=NULL;assert(!lie_core_submit(c,&r,&j));bool ended=false;
+static lie_job_info run_request(lie_core *c,const lie_core_request *r,
+                               const int32_t *tokens,size_t n,bool fresh_output){
+    lie_job *j=NULL;assert(!lie_core_submit(c,r,&j));bool ended=false;
     for(unsigned k=0;k<8000;++k){lie_flow_event event;
         lie_flow_status rc=lie_flow_next(lie_job_flow(j),&event);
         if(rc==LIE_FLOW_WOULD_BLOCK){struct pollfd fd={lie_flow_fd(lie_job_flow(j),LIE_FLOW_OUTPUT_READY),POLLIN,0};
@@ -60,14 +56,29 @@ static lie_job_info run_ex(lie_core *c,const int32_t *tokens,size_t n,uint32_t f
         (void)lie_flow_request(lie_job_flow(j),event.tokens);
     }
     assert(ended);lie_job_info i;lie_job_snapshot(j,&i);
+    if(!i.timing_valid||i.prompt_tokens!=n||i.cached_tokens+i.prefill_tokens!=n)
+        fprintf(stderr,"request kind=%u n=%zu prompt=%u cached=%u pp=%u timing=%u finish=%u\n",
+                (unsigned)r->kind,n,i.prompt_tokens,i.cached_tokens,i.prefill_tokens,
+                (unsigned)i.timing_valid,(unsigned)i.finish);
     assert(i.timing_valid&&i.prompt_tokens==n&&i.cached_tokens+i.prefill_tokens==n);
+    int32_t physical[128];size_t count=0;
+    assert(n<=128&&lie_job_prompt_tokens(j,physical,128,&count)==LIE_OK);
+    assert(count==n&&!memcmp(physical,tokens,n*sizeof(*tokens)));
     if(fresh_output)assert(i.output_tokens==8);
     else assert(!i.output_tokens&&i.finish==LIE_FINISH_STOP); /* Fixture's saved EOS. */
     if(fresh_output){int32_t output[8];size_t count=0;
         assert(lie_job_output_tokens(j,output,8,&count)==LIE_OK&&count==8);
-        for(unsigned k=0;k<8;++k)assert(output[k]==(int32_t)k);
+        for(unsigned k=0;k<8;++k)assert(output[k]==(tokens[0]?(int32_t)1000:(int32_t)k));
     }
     lie_job_release(j);return i;
+}
+static lie_job_info run_ex(lie_core *c,const int32_t *tokens,size_t n,uint32_t flags,bool fresh_output,bool disk_metadata){
+    lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TOKENS;
+    r.tokens=tokens;r.token_count=n;r.max_tokens=8;r.cache.flags=flags;
+    if(flags){r.cache.text="visible prompt";r.cache.text_bytes=strlen(r.cache.text);}
+    static const unsigned char trailer[32768]={1,2,3};
+    if(disk_metadata){r.cache.trailer=trailer;r.cache.trailer_bytes=sizeof(trailer);}
+    return run_request(c,&r,tokens,n,fresh_output);
 }
 static lie_job_info run(lie_core *c,const int32_t *tokens,size_t n,uint32_t flags,bool fresh_output){
     return run_ex(c,tokens,n,flags,fresh_output,false);
@@ -80,6 +91,55 @@ static void clean(const char *path){
     DIR *d=opendir(path);assert(d);struct dirent *e;
     while((e=readdir(d)))if(strcmp(e->d_name,".")&&strcmp(e->d_name,".."))assert(!unlinkat(dirfd(d),e->d_name,0));
     closedir(d);assert(!rmdir(path));
+}
+static void changing_tail(const char *path){
+    /* The old final LF merges with the next LF. Keep an earlier exact state,
+     * including when finish captures cannot coexist with it in the budget.
+     * Neither byte-prefix acceptance nor retokenization may change the input. */
+    static const int32_t before[]={248,249,250,245,246,247,138};
+    static const int32_t after[]={248,249,250,245,246,247,501,241};
+    static const unsigned char trailer[32768]={1,2,3};
+    fake_tokenizer_merge(true);
+    for(unsigned disk=0;disk<2;++disk)for(unsigned mode=0;mode<5;++mode){
+        fake_tokenizer_controls(mode==2);
+        lie_core_options o;lie_core_options_init(&o);
+        o.model_path=":fixture:";o.context=128;o.chunk=4;
+        o.live_session_cache=false;
+        o.prefix_cache_bytes=disk||mode==4?0:state_bytes(32);
+        if(disk&&mode!=4)o.ssd=(lie_store_options){path,65536,1024u*1024u};
+        o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,
+            .capture_finish=true,.min_tokens=4,.boundary_trim_tokens=1,
+            .boundary_align_tokens=mode==1?16:4};
+        lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
+        for(unsigned step=0;step<3;++step){
+            lie_core_request r;lie_core_request_init(&r);r.max_tokens=8;
+            r.kind=mode==2?LIE_INPUT_MESSAGES:LIE_INPUT_TEXT;
+            const char *text=step?"xyzuvw\n\nq":"xyzuvw\n";
+            lie_chat_message messages[]={{LIE_CHAT_SYSTEM,"FIXTURE-CONTROL-FRAME",21},
+                                        {LIE_CHAT_USER,text,strlen(text)}};
+            if(mode==2){r.chat.messages=messages;r.chat.count=2;}
+            else{r.text=text;r.text_bytes=strlen(text);}
+            /* An explicit protocol-owned visible key keeps its complete
+             * prompt contract. A changed physical tail must still miss. */
+            if(mode==3)r.cache=(lie_cache_metadata){.text=text,.text_bytes=strlen(text),
+                .flags=LIE_CACHE_RESPONSES_VISIBLE};
+            if(disk){r.cache.trailer=trailer;r.cache.trailer_bytes=sizeof(trailer);}
+            lie_job_info i=run_request(c,&r,step?after:before,step?8:7,true);
+            unsigned expected=!step||mode==4?0:mode==3?(step==2?8:0):
+                mode==1?(step==1?6:7):4;
+            if(i.cached_tokens!=expected)
+                fprintf(stderr,"changing tail disk=%u mode=%u step=%u cached=%u expected=%u\n",
+                        disk,mode,step,i.cached_tokens,expected);
+            assert(i.cached_tokens==expected&&i.ssd_cached_tokens==(disk?expected:0));
+            if(mode==4)assert(i.prefill_calls==2);
+            if(disk){stop(c);c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);}
+        }
+        lie_core_info ci=stop(c);
+        if(mode==4)assert(!ci.cache.captures&&!ci.ssd.writes);
+        if(disk&&mode!=4)clean(path);
+    }
+    fake_tokenizer_controls(false);fake_tokenizer_merge(false);
+    puts("Changing-tail physical prefix, bounded retention, explicit keys and cache-off: PASS (NOT-INFERENCE)");
 }
 int main(int argc,char **argv){
     if(!LIE_DS4_CACHE_POLICY){puts("Progressive policy compiled out (NOT-INFERENCE)");return 0;}
@@ -130,7 +190,7 @@ int main(int argc,char **argv){
         assert(i.ssd_cached_tokens==(process?13u:0u));ci=stop(c);
         assert(ci.ssd.entries==1&&ci.ssd.skipped>=2);
     }
-    clean(path);assert(!rmdir(base));
+    clean(path);changing_tail(path);assert(!rmdir(base));
     puts("Prompt retention under RAM/SSD pressure, restart and key isolation: PASS (NOT-INFERENCE)");
     return 0;
 }

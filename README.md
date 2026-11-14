@@ -341,6 +341,12 @@ The [R1065 original-sampler check](docs/development/validation/mini-actual-EOS-r
 also reproduces both captured EOS decisions. In the short case, DRY changes
 the same-row target EOS mass from zero to 24.2%; this is not a corrected
 generation replay or a proven MTP bias.
+The [R1066 retired-prefix audit](docs/development/validation/mini-retired-prefix-reuse-r1066-2026-11-14.json)
+finds a one-token tail divergence in all 473 consecutive prompt pairs.
+The [R1067 core cache correction](docs/development/validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json)
+captures and protects an earlier exact serving prefix; seven focused tests pass
+normally and under native sanitizers. Original-weight state/performance
+qualification is pending, and the active Mini server is unchanged.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

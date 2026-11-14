@@ -19,7 +19,7 @@ GPU reports qualify their recorded builds, not this new policy automatically.
 | Capability | Current implementation |
 |---|---|
 | Persistent utility | Creation/use timestamps and hit counts survive SSD restart; six-hour half-life; purpose and superseded-prefix weighting |
-| Progressive checkpoints | Cold prefix, stable chat anchor, periodic prefill/decode frontier, complete prompt, normal retirement and graceful shutdown |
+| Progressive checkpoints | Cold prefix, stable chat anchor, periodic prefill/decode frontier, stable serving-input prefix or complete explicit/physical prompt, normal retirement and graceful shutdown |
 | Prompt preservation | Generated captures keep the longest prompt-reusable prefix under RAM/SSD pressure; extra records remain possible with sufficient budget |
 | Prefix reuse | Longest compatible canonical token prefix in RAM, SSD and resident sessions; text metadata never rewrites the prepared prompt |
 | Extension metadata | Bounded owned text/trailer bytes and key-kind flags in RAM and SSD; client supplies protocol serialization |
@@ -48,10 +48,21 @@ skips a new capture. A graceful core stop captures a valid completed frontier
 before retiring an active sequence.
 
 With the progressive policy enabled and at least the minimum admitted token
-count, the core also captures the complete input prompt before decode, even if
-an earlier cold checkpoint was captured. `--cache-capture-finish off` disables
-generation-end captures; it does not disable this prompt checkpoint. Restore
-selects the longest compatible physical token prefix. The historical
+count, the core also captures an input frontier before decode, even if an
+earlier cold checkpoint was captured. For text/chat input without images or an
+explicit protocol-owned cache text key, it uses the configured trim/alignment
+to retain a prefix before the potentially retokenized tail. If alignment would
+fall below the minimum, a valid trimmed unaligned prefix is retained instead.
+This applies independently of the cold-prompt length limit. Later captures
+protect the longest exact checkpoint up to that frontier, in RAM and SSD.
+Physical-token requests, explicit visible keys and images keep their complete
+prompt frontier; explicit temporary checkpoints retain their separate schedule.
+`--cache-capture-finish off` disables generation-end captures; it does not disable
+this input checkpoint. Restore selects the longest compatible physical token
+prefix, never an approximate text match. The
+[R1067 HOST qualification](../development/validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json)
+does not establish original-weight numerical or performance results.
+The historical
 [SSD text-restart cases](../benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
 qualified the former reconstruction of saved tokenization longer than fresh BPE.
 That behavior is superseded by the October 20 canonical-token invariant; those

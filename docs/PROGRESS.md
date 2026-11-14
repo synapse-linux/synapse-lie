@@ -1,3 +1,32 @@
+## 2026-11-14 — stable serving-cache frontier; native HOST checks pass
+
+R1066 rehashes 1027 inputs from the completely retired R1035 suite. All 473
+consecutive prompt pairs diverge at exactly the old prompt's last token.
+The 492 complete physical requests executed 9410843 prefill tokens and reused
+5347328; 141 requests reused none. Measured capture/restore sums are
+178.862/3.451 seconds, versus 7663.545 seconds of prefill. Pointwise prefix
+opportunities are not an eviction replay or a measured speedup; the actual
+changed token is not decoded by this audit.
+
+R1067 reproduces zero reuse under a synthetic changed-tail tokenizer, then
+changes the shared C17 core to capture/protect an earlier exact input frontier.
+It uses the existing trim/alignment policy, preserves short trimmed fallbacks,
+and holds prepared lookahead at the capture boundary. Physical-token benchmark
+requests, explicit protocol cache keys, images, temporary checkpoints, legacy
+policy and disabled cache keep their contracts. No rewind or duplicate prompt
+evaluation is introduced. The accounting-only bench fixture also now explicitly
+refuses the optional sampling observer; the original benchmark is untouched.
+
+Seven focused CTests pass normally and with native ASan/UBSan/default LSan.
+All failed preparation/test attempts remain recorded, including the expected
+baseline failure and sandbox LSan refusal. Peak HOST temperatures are
+89/88.75 C for the passing checks. No GPU/model run or active Mini deployment
+occurred. Original-weight cache/state and performance qualification remain
+pending; this is not a generation-quality repair. Stable checklist: 3 closed,
+5 open. The already admitted R1060 scheduler task continues unchanged.
+[Retired exact-prefix evidence](development/validation/mini-retired-prefix-reuse-r1066-2026-11-14.json) ·
+[C17 patch, actual commands and limits](development/validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json).
+
 ## 2026-11-14 — independent original sampler reproduces actual EOS decisions
 
 R1065 executes the unchanged pinned original DRY/Gufo sampler against both

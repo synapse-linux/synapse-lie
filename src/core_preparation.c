@@ -120,6 +120,8 @@ static size_t prefill_add(const lie_core *w, const lie_job *j, size_t fed) {
       add = j->checkpoint - fed;
     if (j->next_continued > fed && j->next_continued - fed < add)
       add = j->next_continued - fed;
+    if (j->prompt_cache_frontier > fed && j->prompt_cache_frontier - fed < add)
+      add = j->prompt_cache_frontier - fed;
   }
   return add;
 }
@@ -128,7 +130,8 @@ static size_t prefill_lookahead(lie_core *w, const lie_job *j, size_t next) {
   size_t add = prefill_add(w, j, next);
   if (!add || (j->replay_until && next == j->replay_until) ||
       (w->options.cache_policy.enabled &&
-               (next == j->checkpoint || next == j->next_continued)))
+               (next == j->checkpoint || next == j->next_continued ||
+                next == j->prompt_cache_frontier)))
     return 0;
   pthread_mutex_lock(&w->gate);
   for (size_t i = 0; i < LIE_CORE_JOBS; ++i) {
