@@ -2,18 +2,107 @@
 # SPDX-License-Identifier: MIT
 """Independent wire/bits and fail-closed private trace controls, HOST only."""
 import importlib.util
+import json
 import os
 from pathlib import Path
 import struct
 import subprocess
 import sys
 import tempfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('sampling_trace_reader',
     ROOT / 'tools/qualification/sampling_trace_reader.py')
 reader = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reader)
+sys.path.insert(0, str(ROOT / 'tools/qualification'))
+import sampling_selection_reader as selection
+
+
+def selected_controls(root, full):
+    path = root / 'selected/sampling.trace'
+    policy = path.with_name('sampling-selection.json')
+    chosen = list(selection.frames(path, policy))
+    assert chosen[:4] == full[1:5]
+    footer = chosen[-1]
+    assert not footer['complete_claim'] and footer['events_seen'] == 6
+    assert footer['events_written'] == footer['decisions_written'] == 4
+    result = selection.summary(path, policy)
+    assert result['source_coverage_valid'] and not result['selection_complete']
+    assert not result['final_io_receipt_checked'] and not result['full_inference_coverage']
+    assert not result['qualified_inference'] and not result['terminal_semantics_checked']
+    # Validate and hash the SAME immutable policy read, not two opens which
+    # could observe different selections before close-receipt verification.
+    original_read = selection.private_bytes
+    policy_reads = 0
+    def read_once(p, limit):
+        nonlocal policy_reads
+        if p == policy:
+            policy_reads += 1
+            assert policy_reads == 1
+        return original_read(p, limit)
+    with patch.object(selection, 'private_bytes', read_once):
+        assert selection.summary(path, policy)['source_coverage_valid']
+    for folder in ('selected-short-writes', 'selected-restrictive-umask'):
+        assert path.read_bytes() == (root / folder / 'sampling.trace').read_bytes()
+        assert policy.read_bytes() == (root / folder / policy.name).read_bytes()
+    empty = selection.summary(root / 'selected-empty/sampling.trace',
+                              root / 'selected-empty/sampling-selection.json')
+    assert empty['source_coverage_valid'] and empty['selected_decisions'] == 0
+    assert not empty['selection_complete'] and not empty['qualified_inference']
+    jobs = list(selection.frames(root / 'selected-jobs/sampling.trace',
+                               root / 'selected-jobs/sampling-selection.json'))
+    assert [e['job_id'] for e in jobs[:-1]] == [57] + [59]*4 + [57]*3
+    assert jobs[-1]['events_seen'] == 18
+    for folder in ('selected-event-cap', 'selected-byte-cap', 'selected-record-cap',
+                   'selected-missed', 'selected-invalid', 'selected-count-mismatch',
+                   'selected-source-cap', 'selected-invalid-unmatched'):
+        result = selection.summary(root / folder / 'sampling.trace',
+                                   root / folder / policy.name)
+        assert not result['source_coverage_valid'] and not result['selection_complete']
+    for folder in ('selected-sync-fault', 'selected-close-fault'):
+        # Framing precedes fsync/close, which failed in the real C fixture.
+        result = selection.summary(root / folder / 'sampling.trace',
+                                   root / folder / policy.name)
+        assert result['source_coverage_valid'] and not result['selection_complete']
+    for folder in ('selected-policy-write-fault', 'selected-policy-sync-fault',
+                   'selected-policy-close-fault'):
+        assert not (root / folder / 'sampling.trace').exists()
+
+    def refuse(trace, p, category=None):
+        try:
+            list(selection.frames(trace, p))
+        except (reader.InvalidTrace, selection.wire.InvalidTrace, OSError) as error:
+            if category:
+                assert str(error) == category
+        else:
+            raise AssertionError('invalid selection accepted')
+
+    refuse(root/'selected-row-write-fault/sampling.trace',
+           root/'selected-row-write-fault/sampling-selection.json')
+
+    refused = root/'bad-selection.json'
+    p = json.loads(policy.read_bytes())
+    mutations = [dict(p, tokens=[]), dict(p, tokens=[3, 3]), dict(p, tokens=[True]),
+                 dict(p, tokens=[-1]), dict(p, tokens=[2**32]), dict(p, tokens=list(range(17))),
+                 dict(p, max_events=True), dict(p, source_max_events=1),
+                 dict(p, full_inference_coverage=True), dict(p, tokens=[9]),
+                 dict(p, max_events=5), dict(p, mode='full'), dict(p, extra=1)]
+    for bad in mutations:
+        refused.write_text(json.dumps(bad));refused.chmod(0o600)
+        refuse(path, refused)
+    refused.write_text(policy.read_text().replace('"tokens":[', '"tokens":[],"tokens":['))
+    refuse(path, refused, 'duplicate_json_key')
+    refused.write_bytes(b'x'*4097);refuse(path, refused, 'sidecar_byte_limit')
+    refused.write_bytes(b'['*1500+b']'*1500);refuse(path, refused, 'invalid_json')
+    refused.write_bytes(policy.read_bytes());refused.chmod(0o644)
+    refuse(path, refused, 'private_file_required')
+    refused.unlink();refused.symlink_to(policy);refuse(path, refused)
+    refused.unlink();os.link(policy, refused);refuse(path, refused, 'private_file_required')
+    refused.unlink();os.mkfifo(refused, 0o600);refuse(path, refused, 'private_file_required')
+    refuse(root/'roundtrip/sampling.trace', policy)  # full BEGIN/END not selected
+    refuse(path, root/'no-selection.json')
 
 
 def words(value):
@@ -68,6 +157,7 @@ def main():
         assert words(outcome['tokens']) == [3, 1, 2] and outcome['position'] == 22
         assert outcome['drafted'] == outcome['accepted'] == 2 and outcome['emitted'] == 3
         assert frames[6]['complete_claim'] == 1 and frames[6]['events_written'] == 6
+        selected_controls(root, frames)
         assert original.read_bytes() == (root / 'short-writes/sampling.trace').read_bytes()
         assert original.read_bytes() == (root / 'restrictive-umask/sampling.trace').read_bytes()
         for name in ('event-cap', 'byte-cap', 'record-cap', 'core-incomplete',

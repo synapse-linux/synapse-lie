@@ -14,6 +14,8 @@ typedef struct {
   bool debug_timings, diagnostics, debug_pipeline, debug_loops;
   bool debug_completions;
   lie_sampling_trace_options sampling_trace;
+  uint32_t sampling_tokens[LIE_SAMPLING_SELECTION_MAX_TOKENS];
+  size_t sampling_token_count;
   lie_loop_options loop_options;
   lie_worker_options options;
   lie_generation_policy generation_policy;

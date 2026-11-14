@@ -7,6 +7,8 @@ extern "C" {
 #endif
 #define LIE_SAMPLING_TRACE_ABI 1u
 #define LIE_SAMPLING_TRACE_FILE "sampling.trace"
+#define LIE_SAMPLING_SELECTION_FILE "sampling-selection.json"
+#define LIE_SAMPLING_SELECTION_MAX_TOKENS 16u
 #define LIE_SAMPLING_TRACE_MAX_BYTES (UINT64_C(64) * 1024 * 1024 * 1024)
 #define LIE_SAMPLING_TRACE_MAX_RECORD (64u * 1024u * 1024u)
 typedef struct lie_sampling_trace lie_sampling_trace;
@@ -33,6 +35,15 @@ void lie_sampling_trace_info_init(lie_sampling_trace_info *);
  * artifacts with the qualification inventory's cryptographic hash as usual. */
 lie_status lie_sampling_trace_openat(int directory_fd,
     const lie_sampling_trace_options *, lie_sampling_trace **, lie_error *);
+/* Opt-in partial capture. An immutable 1..16 unique token-ID policy is copied
+ * before observer installation. Only matching DECISION events are serialized;
+ * all source callbacks are counted, up to LIE_CORE_SAMPLING_MAX_EVENTS. The
+ * options bound selected records/bytes. A separate exclusive private policy
+ * sidecar declares partial coverage. No EOS constants or sampler changes.
+ * Use close_selected: the full-trace complete flag is ALWAYS false. */
+lie_status lie_sampling_trace_open_selectedat(int directory_fd,
+    const lie_sampling_trace_options *, const uint32_t *tokens, size_t count,
+    lie_sampling_trace **, lie_error *);
 /* Copy this configuration into an idle core before admitting work. The trace
  * must outlive every callback. A live snapshot is synchronized; no raw sampler
  * rows or request text are returned through this API. */
@@ -50,6 +61,14 @@ lie_status lie_sampling_trace_snapshot(lie_sampling_trace *,
  * Capture timings include overhead and never qualify throughput. */
 lie_status lie_sampling_trace_close(lie_sampling_trace **,
     const lie_core_sampling_info *, lie_sampling_trace_info *, lie_error *);
+/* Selection completeness is distinct from full-inference coverage and may
+ * include zero matching decisions (which proves no inference). Both artifacts
+ * plus successful final I/O and the physical witness need independent binding.
+ * Source gaps/caps/count mismatches are failures. Calling the wrong close API
+ * refuses without consuming the handle or modifying output. */
+lie_status lie_sampling_trace_close_selected(lie_sampling_trace **,
+    const lie_core_sampling_info *, lie_sampling_trace_info *,
+    bool *selection_complete, lie_error *);
 #ifdef __cplusplus
 }
 #endif

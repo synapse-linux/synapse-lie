@@ -40,31 +40,59 @@ A retained owner-release failure retains both contexts until process exit and
 does not create a false terminal trace. No raw IDs, rows or request content are
 printed by the count-only reader or added to management endpoints.
 
-## Pending selected-decision capture block
+## Selected-decision capture (HOST qualified, not model qualified)
 
-This is a preparation contract, **not an implemented CLI or GPU qualification**.
+R1084 implements an explicit startup-only selected-token diagnostic.
 [R1082](validation/mini-length4-empty-stops-r1082-2026-11-14.json) proves three
 retired empty replies are genuine model STOPs, without cache reuse or exhausted
 limits; their actual terminal target rows/RNG were not recorded. Capturing an
 entire long original conversation exceeds practical full-trace byte bounds.
 
-The next coherent C17 block will add explicit immutable selected-token capture,
-serializing only matching decision events with their raw rows/history/RNG.
-Default full capture, existing public structures, callback ABI and wire bytes
-remain unchanged. A distinct owner-only selection-policy sidecar must declare
-partial coverage and the separate source-event/selected-record limits. Selected
-capture must always leave the full-inference completeness claim false and use
-an explicit typed selection-completeness close path. Genuine cap/missed/invalid/
-write/fsync/close failures remain failures; no owner-release error is suppressed.
+Repeat `--debug-sampling-token ID` for 1..16 unique uint32 IDs, alongside
+`--debug-sampling-dir`. Zero and UINT32_MAX are valid numeric IDs; actual model
+metadata determines their meaning. There is no hardcoded model EOS or automatic
+selection. Invalid, duplicate, overflow and excess values refuse startup; HTTP
+clients cannot select or enable capture. Omitting this option preserves full mode.
 
-Startup-only selection must reject invalid/duplicate/oversize policies and HTTP
-configuration. Dedicated reader/normal/native sanitizer fixtures must verify
-selected rows against full fixtures, borrowed lifetimes, interleaved jobs,
-proposal/deferred distinctions, original generation identity, fault/limit exits
-and rejection of false full-coverage claims. No EOS masking, generation policy,
-model operation, additional draw or original Mini/Harbor/parser change belongs
-in this diagnostic. Actual terminal association still requires a retired witness.
-This preparation creates no new GPU scope while R1081 is active.
+`lie_sampling_trace_open_selectedat` copies the immutable policy and exclusively
+creates private `sampling-selection.json` plus the existing framed trace. The
+versioned sidecar declares `mode=selected-decisions`, selected IDs,
+`full_inference_coverage=false` and all limits. The source callback cap remains
+4194304; `max_events` and `max_bytes` instead bound stored selected records.
+The writer counts and validates all delivered callbacks, but stores only matching
+DECISION records, including unchanged proposal/verification/deferred flags,
+raw Float32 rows, masks, penalties, DRY history/breakers and causal RNG. Intentional
+filtering is not a dropped record. No per-callback allocation or inference occurs.
+
+Use `lie_sampling_trace_close_selected`, not full close. The wrong close API
+refuses without consuming its handle. Global `info.complete` ALWAYS stays false;
+the separate boolean reports selection completeness from actual core counts and
+final writer I/O. Source gaps, caps, invalid/missed events, selected limits and
+write/fsync/close failures remain failures with a nonzero server exit. Zero
+selected records may be a complete selection but establish no inference. A failed
+owner retirement still retains both contexts and never creates a false closure.
+
+The separate `tools/qualification/sampling_selection_reader.py` requires the
+sidecar, checks selected kinds/IDs, matching header limits and real counters.
+Its count-only output keeps full coverage and qualified inference false. A
+selection-complete claim additionally needs `--server-log` and `--server-exit`:
+the actual exit receipt schema `synapse-lie.sampling-selection-server-exit.v1`
+binds successful exit, server hash and the trace/selection/log SHA256 values.
+The exact server lines must report `complete=no final_io=ok` for the full trace
+and `Sampling selection: complete=yes full_inference_coverage=no`. Bind these
+artifacts and their source with the qualification inventory; a footer alone
+cannot prove successful fsync/close. The original full reader stays strict.
+
+Four focused normal and four native ASan/UBSan/default LSan CTests pass, including
+actual synthetic HTTP/core off/full/selected output identity and strict failure
+exits. All 16 retained full-mode files remain byte-identical; selected rows/RNG
+match their full counterparts after borrowed data poisoning and across interleaved
+jobs. Privacy, source/record/byte caps, faulty I/O, startup refusal and false close
+bindings are tested. HOST peak is 89.375 C. No model or original-task quality claim
+follows. Actual terminal association still requires a retired physical witness.
+Real-provider linkage and a fresh bounded model equivalence/capture remain pending;
+R1081's active server is unchanged and no overlapping GPU scope is created.
+[Source-bound HOST qualification](validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
 
 ## Effective state and API versions
 

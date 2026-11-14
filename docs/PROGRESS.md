@@ -1,3 +1,29 @@
+## 2026-11-14 — bounded selected-decision diagnostic implemented and HOST-qualified
+
+R1084 completes one opt-in C17 writer/server/reader block under TB-A02. Immutable
+startup selection stores only matching decisions, with their raw rows, masks,
+RNG, penalties and DRY history. A private versioned sidecar declares partial
+coverage and separate source/record limits. Typed close reports selection
+completeness while full-inference coverage stays false. The old full-mode
+completion rule, actual owner/I/O failures and ordinary generation stay intact;
+no original Mini/Harbor/parser or numerical source changes.
+
+Four normal and four native ASan/UBSan/default LSan CTests pass at HOST peak
+89.375 C. All 16 old full-mode files are byte-identical; selected/full raw rows
+and RNG match after loan poisoning and across interleaved jobs. Synthetic
+HTTP/core output/counts agree with diagnostics off/full/selected, including MTP
+fixtures, source/capture limits and strict failure exits. Dedicated reader
+checks partial policy and hash-bound actual final I/O; zero selected records
+never prove inference. A portable help-literal compile error and a sandbox
+loopback refusal are preserved separately from successful final native checks.
+
+This is diagnostic infrastructure, not a quality fix or a new model run. The
+current R1081 Mini server is unchanged; first task PASS, second still active.
+The same three-closed/five-open anomaly checklist remains. Next: coherent
+real-provider C17 linkage and a fresh bounded model equivalence/capture after
+R1081 fully retires, followed by actual terminal physical-witness association.
+[Source-bound HOST evidence](development/validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
+
 ## 2026-11-14 — first qualified-cache task PASS; three old empty STOPs classified
 
 R1081's first original task now passes in 977.679944 s (16m18s), no exception,

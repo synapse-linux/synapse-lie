@@ -1611,7 +1611,13 @@ priorities, not confirmed product-defect severities.
   the original entropy or KV state. **Next bounded block:** opt-in selected-token
   diagnostic capture preserving raw rows/history/RNG and explicit partial-stream
   coverage; default generation, full-trace strictness and original harness stay
-  unchanged. No implementation or new GPU scope is claimed by that preparation.
+  unchanged. **R1084 implements and HOST-qualifies that diagnostic**: four normal
+  and four native sanitizer CTests, 16 unchanged full-wire files, selected/full
+  rows/RNG equality, explicit partial completion and real failure exits. It is
+  opt-in and creates no overlapping GPU scope. Coherent real-provider linkage,
+  bounded model equivalence/capture and actual terminal-witness binding remain;
+  this instrumentation does not close TB-A02 or repair generation.
+  [Selected capture HOST evidence](development/validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
   [Exact retired classification](development/validation/mini-length4-empty-stops-r1082-2026-11-14.json).
   R1039 observes two new global thinking-only stops while regex-log is active;
   all seven completed-task deltas are zero. The active task's physical/native

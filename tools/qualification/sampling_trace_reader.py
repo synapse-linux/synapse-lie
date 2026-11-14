@@ -135,7 +135,7 @@ def decode(body):
     return result
 
 
-def frames(path, *, digest=None, dir_fd=None):
+def frames(path, *, digest=None, dir_fd=None, header_callback=None):
     """Yield framed private records; no GPU, tokenizer, model or mutation."""
     fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK,
                  dir_fd=dir_fd)
@@ -156,6 +156,8 @@ def frames(path, *, digest=None, dir_fd=None):
                 'invalid_header')
         require(1024 <= max_bytes <= MAX_BYTES and 0 < max_events <= MAX_EVENTS
                 and 512 <= max_record <= MAX_RECORD and info.st_size <= max_bytes, 'file_limit')
+        if header_callback is not None:
+            header_callback(max_bytes, max_events, max_record)
         ordinal, position, decisions = 0, 48, 0
         while True:
             raw = read(24)

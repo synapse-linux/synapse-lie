@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools/qualification'))
 import sampling_trace_reader as reader
 import sampling_trace_witness as witness_binding
+import sampling_selection_reader as selection
 
 
 def bind_actual_witnesses(root, server, actual_exit_code, stderr):
@@ -71,7 +72,7 @@ def transfer(port_number, method, path, body=None):
 
 
 def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
-        limits=None, capped=False):
+        limits=None, capped=False, tokens=None):
     api, management = port(), port()
     while management == api:
         management = port()
@@ -84,6 +85,9 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
     if limits is not None:
         args += ['--debug-sampling-max-mb', str(limits[0]),
                  '--debug-sampling-max-events', str(limits[1])]
+    if tokens is not None:
+        for token in tokens:
+            args += ['--debug-sampling-token', str(token)]
     env = dict(os.environ)
     if unsupported:
         env['LIE_TEST_SAMPLING_SCOPE_UNSUPPORTED'] = '1'
@@ -112,7 +116,9 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
                        'max_tokens': 4, 'temperature': 0}
             for key, value in [('debug_sampling_dir', '/untrusted-client-field'),
                                ('debug_sampling_max_mb', 1),
-                               ('debug_sampling_max_events', 1)]:
+                               ('debug_sampling_max_events', 1),
+                               ('debug_sampling_token', 1),
+                               ('debug_sampling_tokens', [1])]:
                 status, _ = transfer(api, 'POST', '/v1/chat/completions',
                                      dict(payload, **{key: value}))
                 assert status == 400
@@ -133,13 +139,49 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
     if traced:
         assert 'Sampling trace:' in stderr
         result = reader.summary(root / 'sampling.trace')
-        assert result['footer_complete_claim'] == (not unsupported and not poll_fault and not capped)
-        assert result['decisions'] > 0 or unsupported or poll_fault or capped
+        assert result['footer_complete_claim'] == (
+            tokens is None and not unsupported and not poll_fault and not capped)
+        assert result['decisions'] > 0 or unsupported or poll_fault or capped or tokens is not None
         with (root / 'sampling.trace').open('rb') as f:
             header = struct.unpack('<8sIIQQQII', f.read(48))
         assert header[3:6] == ((int(limits[0]) * 1048576 if limits else 2 * 1024**3),
                                int(limits[1]) if limits else 4096, 8 * 1024**2)
-        if not unsupported and not poll_fault and not capped:
+        if tokens is not None:
+            def sha(p):
+                return hashlib.sha256(p.read_bytes()).hexdigest()
+            def save(name, data):
+                fd = os.open(root/name, os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW, 0o600)
+                with os.fdopen(fd, 'wb') as f:
+                    f.write(data)
+            policy = root/'sampling-selection.json'
+            assert json.loads(policy.read_bytes())['tokens'] == [int(t) for t in tokens]
+            r = selection.summary(root/'sampling.trace', policy)
+            assert not r['full_inference_coverage'] and not r['selection_complete']
+            assert r['source_coverage_valid'] == (not unsupported and not poll_fault and not capped)
+            success = not unsupported and not poll_fault and not capped
+            assert ('Sampling selection: complete=yes full_inference_coverage=no' in stderr) == success
+            if success:
+                save('server.log', stderr.encode())
+                receipt = {'schema': 'synapse-lie.sampling-selection-server-exit.v1',
+                           'actual_exit_code': p.returncode, 'server_sha256': sha(Path(server)),
+                           'trace_sha256': sha(root/'sampling.trace'),
+                           'selection_sha256': sha(policy), 'server_log_sha256': sha(root/'server.log')}
+                save('server-exit.json', json.dumps(receipt).encode())
+                result = selection.summary(root/'sampling.trace', policy,
+                    server_log=root/'server.log', server_exit=root/'server-exit.json')
+                assert result['selection_complete'] and result['final_io_receipt_checked']
+                assert not result['qualified_inference'] and not result['terminal_semantics_checked']
+                for key, invalid in [('actual_exit_code', 1), ('trace_sha256', '0'*64),
+                                     ('selection_sha256', '0'*64), ('server_log_sha256', '0'*64)]:
+                    save('bad-'+key+'.json', json.dumps(dict(receipt, **{key: invalid})).encode())
+                    try:
+                        selection.summary(root/'sampling.trace', policy,
+                            server_log=root/'server.log', server_exit=root/('bad-'+key+'.json'))
+                    except reader.InvalidTrace:
+                        pass
+                    else:
+                        raise AssertionError('invalid selected close accepted')
+        elif not unsupported and not poll_fault and not capped:
             bind_actual_witnesses(root, server, p.returncode, stderr)
     else:
         assert not (root / 'sampling.trace').exists()
@@ -161,6 +203,17 @@ def main():
         # Preserve the shared CLI integer spelling: strtoul accepts a leading
         # space or plus; trailing text, negatives and overflow are rejected.
         assert run(server, child('event-cap'), True, limits=(' 1', '+1'), capped=True) == baseline
+        assert run(server, child('selected'), True, tokens=[1]) == baseline
+        assert run(server, child('selected-empty'), True, tokens=[2**32-1]) == baseline
+        assert run(server, child('selected-mtp'), True, tokens=['+1'], mtp=True) == baseline
+        assert run(server, child('selected-maximum'), True, tokens=list(range(16))) == baseline
+        assert run(server, child('selected-unsupported'), True, tokens=[1], unsupported=True) == baseline
+        assert run(server, child('selected-cap'), True, tokens=[1], limits=(1, 1), capped=True) == baseline
+        run(server, child('selected-poll-fault'), True, tokens=[1], poll_fault=True)
+        full = [e['decision'] for e in reader.frames(root/'enabled/sampling.trace') if e['kind'] == 2]
+        part = [e['decision'] for e in selection.frames(root/'selected/sampling.trace',
+                root/'selected/sampling-selection.json') if e['kind'] == 2]
+        assert part == full
         for args in [[], ['--model', ':fixture:', '--debug-sampling-dir', 'relative'],
                      ['--model', ':fixture:', '--debug-sampling-dir', str(root),
                       '--debug-sampling-dir', str(root)]]:
@@ -168,6 +221,18 @@ def main():
                 args = ['--debug-sampling-dir', str(root)]
             q = subprocess.run([server, *args], capture_output=True, timeout=10)
             assert q.returncode == 2
+        prefix = [server, '--model', ':fixture:', '--debug-sampling-dir', str(root)]
+        for invalid in ['', '-1', '1 ', '1x', '1.0', str(2**32), '18446744073709551616']:
+            q = subprocess.run([*prefix, '--debug-sampling-token', invalid], capture_output=True, timeout=10)
+            assert q.returncode == 2
+        for args in [['--debug-sampling-token'],
+                     ['--debug-sampling-token', '1', '--debug-sampling-token', '1'],
+                     sum((['--debug-sampling-token', str(i)] for i in range(17)), [])]:
+            q = subprocess.run([*prefix, *args], capture_output=True, timeout=10)
+            assert q.returncode == 2
+        q = subprocess.run([server, '--model', ':fixture:', '--debug-sampling-token', '1'],
+                           capture_output=True, timeout=10)
+        assert q.returncode == 2
         for option, maximum in [('--debug-sampling-max-mb', 65536),
                                 ('--debug-sampling-max-events', 4194304)]:
             prefix = [server, '--model', ':fixture:', '--debug-sampling-dir', str(root)]

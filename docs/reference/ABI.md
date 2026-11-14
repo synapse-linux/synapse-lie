@@ -1688,6 +1688,24 @@ No throughput or original-model qualification is claimed by HOST checks.
 [R1042 scope-ABI2/writer/HTTP HOST qualification](../development/validation/mini-sampling-trace-writer-r1042-2026-11-13.json)
 supersedes that unqualified scope layout without changing legacy observation.
 
+R1084 adds `lie_sampling_trace_open_selectedat` and
+`lie_sampling_trace_close_selected` without changing public structures, callback
+ABIs or legacy wire bytes. An immutable 1..16-token selection is copied before
+observer installation; a distinct exclusive owner-only policy sidecar declares
+partial coverage and separate source/selected-record bounds. Only selected
+DECISION records are serialized with their original raw data. The full
+`info.complete` flag always stays false in this mode. Typed close supplies a
+separate selection-completeness boolean; the wrong close API refuses without
+consuming its handle or modifying output. Source gaps/caps, writer faults and
+failed owner retirement are never hidden. Full-mode strict completion remains
+unchanged. The separate reader requires the sidecar and hash-bound actual
+server close log/exit before accepting selection completeness. Zero matching
+decisions establish no inference; a selected proposal is not an actual terminal
+token. Four normal and four native sanitizer HOST tests plus 16 byte-identical
+legacy files qualify this diagnostic block only. Real-provider capture and
+physical terminal binding require fresh independent qualification.
+[R1084 HOST contract](../development/validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
+
 Prefill ABI 1 (`lie/prefill.h`) adds tagged `lie_prefill_options` and
 `lie_prefill_info` without changing executor ABI 3, request ABI 8 or existing
 core/job-info layouts. Initialize both structures before use. The additive

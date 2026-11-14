@@ -397,6 +397,10 @@ its complete failed receipt is retained separately. The
 [three retired empty replies](docs/development/validation/mini-length4-empty-stops-r1082-2026-11-14.json)
 are real end-of-turn STOPs with no cache hit or exhausted context. Their original
 terminal logits/RNG remain missing; the generation anomaly is still open.
+The opt-in [selected-decision diagnostic](docs/development/SAMPLING-TRACE.md)
+is now HOST-qualified to retain those rows with explicit partial coverage.
+Full capture remains strict and byte-identical; real-provider qualification
+and a terminal witness are still required before a model-level conclusion.
 
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing

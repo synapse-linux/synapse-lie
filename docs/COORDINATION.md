@@ -3,10 +3,12 @@
 Plan SHA256 `41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8`,
 run `halo-q2-mini-dry-length4-cache-20261114-r1081`, admitted13:07:54UTC,
 keeper785220/start23141539, server785225/start23141612. Initial application guards
-pass and original runner-01 is active. Exactly two original tasks, one attempt
+pass; runner-01 completes PASS in 977.679944 s and runner-02 is active. Exactly two original tasks, one attempt
 each, C1/context262144/chunk2048/automatic cache/medium/embeddedMTP/ROCm10,
 unchanged DRY4 settings, agent10800s and whole25200s, CPU100C. No model file,
-numerical archive or original harness/task/parser changes. No quality score yet.
+numerical archive or original harness/task/parser changes. No final two-task or
+whole-suite score yet. HOST-only R1084 diagnostic work does not alter this scope
+or authorize an overlapping GPU job.
 
 The preceding R1080 fails only its stale-model admission probe before any task;
 all265hashes and native external retirement pass. Its failed strong/release

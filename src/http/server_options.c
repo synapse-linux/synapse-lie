@@ -42,6 +42,8 @@ int lie_http_server_options_parse(int argc, char **argv,
   lie_sampling_trace_options sampling_trace;
   lie_sampling_trace_options_init(&sampling_trace);
   unsigned sampling_limits_seen=0;
+  uint32_t sampling_tokens[LIE_SAMPLING_SELECTION_MAX_TOKENS]={0};
+  size_t sampling_token_count=0;
   bool debug_timings=false;
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
   bool config_check=false, embedded_mtp=false;
@@ -163,6 +165,10 @@ int lie_http_server_options_parse(int argc, char **argv,
           "--debug-loops or --debug-pipeline prints the shared core observations. "
           "Explicit stop cancels the affected job after a completed decode burst; "
           "it never fabricates an answer or EOS. Repetitions can be legitimate.");
+      puts("Repeatable --debug-sampling-token ID selects only matching decisions "
+           "(1..16 unique uint32 IDs; requires --debug-sampling-dir). The private "
+           "selection sidecar declares partial coverage; full-inference coverage "
+           "is always false. No tokens are masked or forced.");
       puts(lie_penalty_cli_help());
       return 0;
     }
@@ -190,6 +196,14 @@ int lie_http_server_options_parse(int argc, char **argv,
     if (!strcmp(key, "--debug-sampling-dir")) {
       if(debug_sampling_dir || i+1==argc || argv[i+1][0]!='/')return 2;
       debug_sampling_dir=argv[++i];continue;
+    }
+    if (!strcmp(key, "--debug-sampling-token")) {
+      unsigned value;
+      if(sampling_token_count==LIE_SAMPLING_SELECTION_MAX_TOKENS||i+1==argc||
+         !lie_cli_uint(argv[++i],0,UINT32_MAX,&value))return 2;
+      for(size_t j=0;j<sampling_token_count;++j)
+        if(sampling_tokens[j]==value)return 2;
+      sampling_tokens[sampling_token_count++]=value;continue;
     }
     if (!strcmp(key, "--debug-sampling-max-mb")) {
       unsigned value;
@@ -381,7 +395,7 @@ int lie_http_server_options_parse(int argc, char **argv,
   if(debug_sampling_dir && !options.model_path) {
     fputs("Sampling diagnostics require --model\n",stderr);return 2;
   }
-  if(sampling_limits_seen && !debug_sampling_dir) {
+  if((sampling_limits_seen||sampling_token_count) && !debug_sampling_dir) {
     fputs("Sampling limits require --debug-sampling-dir\n",stderr);return 2;
   }
   if (config_check) {
@@ -402,6 +416,7 @@ int lie_http_server_options_parse(int argc, char **argv,
       .debug_request_dir = debug_request_dir,
       .debug_sampling_dir = debug_sampling_dir,
       .sampling_trace = sampling_trace,
+      .sampling_token_count = sampling_token_count,
       .debug_timings = debug_timings,
       .diagnostics = diagnostics,
       .debug_pipeline = debug_pipeline,
@@ -415,5 +430,6 @@ int lie_http_server_options_parse(int argc, char **argv,
       .steering = steering,
       .record_options = record_options,
   };
+  memcpy(result->sampling_tokens,sampling_tokens,sizeof(sampling_tokens));
   return -1;
 }
