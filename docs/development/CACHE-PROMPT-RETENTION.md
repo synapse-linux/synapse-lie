@@ -48,6 +48,16 @@ automatic budgeting and steering scope. These synthetic checks are not numerical
 model or performance evidence. A new original-weight qualification is required;
 the failed R1073 candidate and DRY policy are not promoted.
 
+The [R1078 coherent pair](validation/mini-cache-native-partition-paired-build-r1078-2026-11-14.json)
+then passes the [actual R1079 RAM-cache qualification](validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json):
+all 32 derived original-weight AR/MTP calls complete, all 24 initial target rows
+match their fresh references bit for bit, all 24 output streams agree and all
+eight cache checks pass. Both complete repeats execute no prefill. All 288 hashes
+and six traces are collected; independent HOST replay is identical. The native
+external port-check failure remains separate from the later positive retirement
+reconciliation. This qualifies the current cache contract for those cases,
+not a Mini generation-quality fix or GPU SSD qualification.
+
 The earlier [R1067](validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json),
 [R1071](validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json),
 [R1072](validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json)

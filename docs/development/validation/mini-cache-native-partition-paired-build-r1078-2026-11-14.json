@@ -1,0 +1,69 @@
+{
+  "schema": "synapse-lie.cache-native-partition-pair-HOST.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "source_commit": "da5e994d0637efe31de5d818877433552f1c9abd",
+  "C17_core_coherent": true,
+  "binaries": {
+    "control": {
+      "sha256": "0c3a28fb66dfda37467c8c18e5f37af63a0d329a79d77dd7f791f7baee0c0944",
+      "bytes": 56937040
+    },
+    "candidate": {
+      "sha256": "563096bf189f271c186dcd71896711b2849275c0994f68c6c2407579aaee66b6",
+      "bytes": 56947632
+    }
+  },
+  "retained_numerical_archives": 6,
+  "current_C17_archives": 58,
+  "numerical_archives_identical": true,
+  "numerical_objects_recompiled": false,
+  "HOST_masked_startup": true,
+  "ELF_interfaces": [
+    {
+      "role": "control",
+      "binary_sha256": "0c3a28fb66dfda37467c8c18e5f37af63a0d329a79d77dd7f791f7baee0c0944",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    },
+    {
+      "role": "candidate",
+      "binary_sha256": "563096bf189f271c186dcd71896711b2849275c0994f68c6c2407579aaee66b6",
+      "needed_shared_libraries": 21,
+      "undefined_name_version_type_binding_visibility_entries": 475,
+      "required_version_names": 41,
+      "needed_libraries_equal": true,
+      "imported_interfaces_equal": true,
+      "required_versions_equal": true,
+      "added_libraries": [],
+      "added_version_names": [],
+      "added_import_count": 0,
+      "removed_import_count": 0,
+      "binary_runpath_equal": true
+    }
+  ],
+  "GPU_used": false,
+  "model_accessed": false,
+  "original_weight_cache_qualified": false,
+  "source_and_receipt_sha256": {
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/build.py": "4b72b48b70b95ee03469b6c0d23c6ef69308a6c5192ffc7088b4654baf9caed8",
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/result.json": "dd491cd3442101df91cb7109eb57fcac20c30262e0f366dd01638e03a81f7aab",
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/commands.json": "acefbc91273d6244894ddbdbb5815b7f31a873a980fd2c0585ffcdfff2855f62",
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/thermal/result.json": "e6d967c2b51d9dde77356c046b3837b38b73adbb969ca8809b42b70e89e38b87",
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/elf-audit.py": "b0255d49d47a870e1de7eb533516ad43831d974ecb25336526ebbfd64143b60b",
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/ELF-interfaces.json": "e5c578a5e73bdd78f1dd3356be796fa40dffc14bd4bfdaf772442ffb8df5b937",
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/ELF-commands.json": "b683bcd3a66fb6290cec5788af63b39b8087dbac4702b66ff339ad3556598e7f",
+    "evidence/mini-cache-numerical-partition-pair-20261114-r1078/ELF-thermal/result.json": "f6a4a451241fe1a22fe48486c44d82ae119132cd25a2fc757f89bc4259030cfc"
+  },
+  "quality_fix_proven": false,
+  "future_grant": false
+}

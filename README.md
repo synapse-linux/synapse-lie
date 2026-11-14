@@ -380,8 +380,13 @@ The [R1076 reconciliation](docs/development/validation/mini-cache-failed-diagnos
 collects all 286 artifacts and six traces without rewriting native failures.
 The [R1077 C17 correction](docs/development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
 preserves numerical prefill partitions and both input anchors under pressure;
-13 normal and 13 native sanitizer checks pass. Fresh model qualification is
-still required. This is not a Mini score or a promoted quality fix.
+13 normal and 13 native sanitizer checks pass. Fresh model qualification
+now completes as [R1079](docs/development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json):
+32derived AR/MTP calls,24bit-identical full initial rows,24equal output streams,
+eight reuse checks and identical local replay pass. All 288 hashes/six traces are
+collected; complete repeats execute zero prefill. Native external port failure
+and later positive reconciliation remain separate. This qualifies the cache
+contract for these cases, not Mini quality or canonical kernel throughput.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.
@@ -1212,7 +1217,7 @@ The [latest experiment/test index](docs/benchmarks/models/qwen3.8-flash-next/str
 links the full tests,all128context/order rows and every warmup/measured sample.
 R639's component gains and regressions remain retained in their original scope.
 
-[R636 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review0,147hashes,
+[R636 full256K comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-CODE-GLOBAL32-MODEL256K-R636.md) is complete: eight commands/review 0,147hashes,
 exact CPUreplay,two external scans and all128published cells/768samples pass.
 Global32 PP1389.756590to1388.141454tok/s(-0.116217%);orders-0.391283/+0.160000%.
 11/128context means improve,none in both orders. Candidate remains private OFF;
@@ -2679,7 +2684,7 @@ tail descriptors have only1..16useful rows, unlike the earlier synthetic load.
 Actual mixed-operator reproduction remains open; no new throughput is claimed.
 
 The [real-map mixed component](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-REAL-MIXED-COMPONENT.md)
-now completes both GPU component commands and frozen remote review0, with
+now completes both GPU component commands and frozen remote review 0, with
 unchanged numerical objects, all60local artifact hashes, exact complete CPU
 replay and verified external retirement. Complete48operator latency rises
 227.511to234.814ms(+3.210%),all six measured pairs slower; normal R334 and
@@ -2915,7 +2920,7 @@ The [partial256Kmodel window](docs/development/validation/qwen-row-phase-admissi
 validates both warmups and control-a before an observer-channel BrokenPipe;
 384saved jobs/55hashes and external retirement verify separately. A fresh
 [journaled continuation](docs/development/validation/qwen-row-phase-admission-model256k-continuation-checkpoint-2026-10-23.json)
-now has all three new walks complete/model0/case-review0. The
+now has all three new walks complete/model0/case-review 0. The
 [closed comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-PHASE-ADMISSION-MODEL256K.md)
 verifies67new/55prior hashes,exact CPU replay and external retirement. The
 observer gap remains explicit. Whole-curve PP-1.403%/AR-0.279%does not support

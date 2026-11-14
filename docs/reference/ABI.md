@@ -8,6 +8,9 @@ version, model/provider ownership or metrics layout changes. The core uses this
 same policy for HTTP and bench; generated captures can be skipped under quota.
 [R1077 native HOST qualification](../development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
 is not original-weight numerical or performance qualification.
+The subsequent [R1079 actual-weight RAM comparison](../development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json)
+passes the current cache numerical/reuse contract with the same ABI and unchanged
+numerical archives; this is not a task-quality or canonical performance result.
 
 ## 2026-11-10 — shared named reasoning effort parser
 

@@ -1,3 +1,40 @@
+## 2026-11-14 — repaired cache passes actual AR/MTP numerical and reuse checks
+
+R1078 rebuilds 58 coherent C17 archives and retains all six numerical archives
+byte for byte. The control binary is unchanged; candidate source is `da5e994d0`.
+HOST masked startup and ELF-interface checks pass. No HIP/C++ numerical object,
+model weight, KV precision, sampler or original task/harness is changed.
+
+R1079 admits one new diagnostic at 12:40:19 UTC, plan
+`a80b2c2a0428e51aeb22b7699cc8c9b80326bf3a07c300b7308816508def59e4`.
+All 32 derived AR/MTP calls and four masked checks complete, review 0; all 24 initial
+full target rows are bit-identical and all 24 output streams agree with their
+cold references. Eight reuse checks pass, including complete4650/34600-token
+repeats without any executed prefill. The short changed-tail case correctly
+misses rather than inventing an unaligned numerical cut.
+
+For the34600-token changed-tail case, cached input4096->30720, executed input
+30504->3880 and prefill calls15->2. Single captured wall times are23.606->3.780s
+AR and24.928->3.794s MTP. These include private diagnostic capture and are not a
+canonical PP/TG benchmark, statistical speedup or task-quality result.
+
+Strong closure/release pass at 12:46:44 UTC. The native external checker again
+returns 1 for transient port bind unavailability; the observer preserves that
+failure. Separate unchanged-checker reconciliation passes, and all 288 artifacts/
+six raw traces are collected. HOST replay is identical to the remote review,
+peak 95.375 C. One read-only SSH timeout255 and the stale-label collector guard
+remain recorded; the separate corrected HOST collector adds no GPU run or plan
+change. The native failed receipt is never overwritten.
+
+The current original-weight RAM cache contract is qualified for these cases;
+Mini quality is not fixed by this result. Three closed/five open anomaly items
+remain. No production/default promotion, task retry, future GPU reservation or
+new original Mini score. Next generation investigation uses the corrected cache
+without mixing this derived diagnostic into task scores.
+[Paired C17 build](development/validation/mini-cache-native-partition-paired-build-r1078-2026-11-14.json) ·
+[Collected original-weight result](development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json) ·
+[Diagnostic timing table](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CACHE-NATIVE-PARTITION-R1079.md).
+
 ## 2026-11-14 — cache regressions reproduced and corrected in the shared C17 core
 
 R1076 completes explicit read-only reconciliation/collection of the failed R1073
@@ -393,7 +430,7 @@ neural/KV state. No active task packet is read and no GPU work is added.
 ## 2026-11-14 — actual EOS replay passes; narrow DRY quality screen begins
 
 R1057 completes the two exact original-body diagnostics:workload0, independent
-review0, successful strong closure/release and external verification. All75
+review 0, successful strong closure/release and external verification. All75
 remote inventory hashes verify;74small artifacts are collected. The raw trace
 stays remote and is not claimed locally replayed. The actual C17 replay checks
 54506observations,10469scopes and27494emitted IDs, including selected EOS,
@@ -1285,7 +1322,7 @@ fails. R1020 preserves the precise refusal: the recurrent GDN core and projected
 attention use the same GGML name for different tensors. The observer now ignores
 only source-proven internal GDN/view nodes and retains strict projected-row
 geometry. R1021 reuses the valid LIE capture and completes only the reference:
-forward/review0,128hashes/external closure0. Failed scopes remain failed and
+forward/review 0,128hashes/external closure0. Failed scopes remain failed and
 collected. Focused normal/ASan/UBSan CTests and parser/capability regressions pass
 with default LeakSanitizer; full third-party libraries are not instrumented.
 
@@ -1302,7 +1339,7 @@ Three stable anomaly IDs closed/five open; original score stays17PASS/twoFAIL.
 
 ## 2026-11-13 — independent same-weight GPU comparisons complete; conditional EOS behavior corroborated
 
-R1016 completes seven masked build/link/refusal/input commands/review0, with
+R1016 completes seven masked build/link/refusal/input commands/review 0, with
 3,913verified artifacts and external closure. Its exact allocation-only insertion
 is invertible; all numerical graphs/kernels/precision remain unchanged.
 [Build qualification](development/validation/mini-independent-demand-build-r1016-2026-11-13.json).
@@ -2181,7 +2218,7 @@ all PASS/no exceptions; this is still an interim scope, not anomaly closure.
 
 The prepared next-window hook now joins the additional reader with the unchanged
 historical full all-row review, retaining its result separately. An offline
-projection of already-closed R941 data passes that base review0but correctly
+projection of already-closed R941 data passes that base review 0but correctly
 refuses the stronger combined scope1for both missing independent cases. This
 proves a successful old review cannot bypass the new check; it is not another
 model trial. The first local projection's symlinked cases refuse before the
@@ -3830,7 +3867,7 @@ hipBLAS rows2048dispatches are traced separately;no throughput inference.
 R898's original failure stays failed. R899 reuses its authenticated6236160F32
 bytes,no new GGUF read,and changes only mandatory options in the qualification
 client. Neither private model arm nor any model numerical kernel changes.
-R899 workload0/review0/driver0/collection0/external0;434artifact hashes verify.
+R899 workload0/review 0/driver0/collection0/external0;434artifact hashes verify.
 Strong336b4a25b2b7c87978c15d3958edd3363f7ca0081fd70033c19dea79e89b139d;
 releasea93490d5e488742fba2f49dda1926beb0103fc3ae8df8362527f9a12dee8f667.
 Collector checks keeper termination;two external owned PID/group/KFD scans,
@@ -3907,7 +3944,7 @@ read-live-exit.json}and CPU thermal records;review source is
 
 The frozen masked scope37170b59 executes both C++20 host-loader translations,
 one C17 numerical-client translation,six model links and one fixture link.
-Build0,independent review0,driver0(no timeout),collection0and external0.
+Build0,independent review 0,driver0(no timeout),collection0and external0.
 All1546strong-bound artifact hashes verify. Exactly one host archive member
 changes per arm;all six model clients retain the same39numerical GPU images,
 and the standalone numerical client retains its six pinned images. Generated
@@ -4003,7 +4040,7 @@ traceback text markers516OFF/23ON are not distinct exceptions. OFF failed-job
 counter1616/ON0is retained without claiming hardware fault attribution. PASS
 does not erase these anomalies or qualify the shared HIP F32-to-F16 preparation.
 
-Independent review0,795hashes verified. Strong7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa;
+Independent review 0,795hashes verified. Strong7c12854171a63a25e35cd2c1a25f599608c68126c7439301f8edda08883fe3fa;
 release230c781cdb5eac7b658d6f0a3bb595c79017c498742390c465231f8dc4cb2931
 at05:15:08UTC. Original external scans and additional two-scan keeper/server-
 child check pass:5owned identities/4groups absent,KFD empty,models/registry
@@ -5540,7 +5577,7 @@ No new model/GPU work or performance measurement. [Current experiment index](ben
 ## 2026-11-08 — R888 first pair complete; full numeric export prepared
 
 At02:10:13.073479UTC keeper1704085/start150123079 is live. Candidate-a joins
-control-a with model/case-review0 through all128frontiers;256of512reviewed
+control-a with model/case-review 0 through all128frontiers;256of512reviewed
 measured frontiers are complete. Candidate-a whole-process elapsed862.392955s
 is not an isolated phase rate. Candidate-b/control-b and final closure remain.
 No complete result,promotion or new model scope is claimed.
@@ -6058,7 +6095,7 @@ Both256K diagnostic profiles/model/case reviews exit0. Closed-review audit
 checks actual1524target calls per arm,new normal372early/1152late functions,
 whole loaded images,all128chunks and unchanged unrelated geometry/decode.
 Instrumented target+0.959906s/other kernels+4.720733s are preserved;not PP/TG.
-Control full warmup closes model/review0,863.562s;candidate warmup active.
+Control full warmup closes model/review 0,863.562s;candidate warmup active.
 Full unprofiled ABBA and normal artifact admission remain pending.
 
 CPU publication preparation passes:historical128context/768sample arithmetic,
@@ -6169,7 +6206,7 @@ retired keeper;driver actual0 and independent terminal receipts prove closure.
 ## 2026-11-06 — R778–R780: integration tested and original-model test started
 
 At02:37:31UTC,candidate-b also completes all128frontiers with model and
-independent review0. Seven of eight admitted commands pass;the same keeper
+independent review 0. Seven of eight admitted commands pass;the same keeper
 is in the last control-b. Final ABBA/replay/publication/release remain pending.
 
 Separate read-only analysis of both closed diagnostic decode steps classifies
@@ -6181,7 +6218,7 @@ CSV size-cap refusal is preserved,corrected CPU-only reader passes,peak54.25C.
 No new kernel axis or GPU window while the R780 model gate remains active.
 [Current decode costs](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/CURRENT-DECODE-COSTS-R780.md).
 
-The first measured A-pair now passes model and independent case review0 in
+The first measured A-pair now passes model and independent case review 0 in
 both arms. Read-only inspection verifies256full128-ID streams against the
 fixed reference,OFF/ON commands,loaded images and storage metadata. One SSH
 connect timeout255/wrapper1 is preserved;fresh observation finds the same
@@ -7180,7 +7217,7 @@ normal R654 and MTP pause remain unchanged.
 ## 2026-11-01 — R702 first pair passes; normal source-boundary audit completed
 
 The original GPU campaign now completes control-a and candidate-a through all
-128frontiers with command/per-case review0. Candidate-b/control-b, combined
+128frontiers with command/per-case review 0. Candidate-b/control-b, combined
 review, collected replay and retirement remain. No complete ABBA rates yet.
 
 Read-only source audit confirms group8 is private-only, while shared normal
@@ -7196,7 +7233,7 @@ Normal R654 and the MTP pause remain; complete R702's frozen rule first.
 ## 2026-11-01 — R702 first measured walk passes; CPU completion order corrected
 
 The original GPU launcher remains live. Both profiles, both full256K warmups
-and control-a now pass command/per-case review0; three measured partners,
+and control-a now pass command/per-case review 0; three measured partners,
 combined review/replay and final retirement remain. No full-curve rates yet.
 
 Review of the actual completion programs found a CPU dependency inversion:
@@ -7236,7 +7273,7 @@ admission decision first. Normal R654 and paused MTP optimization remain.
 
 R701 remains the latest completed model throughput test; R702 is still active.
 Both control/candidate warmups through all128 frontiers now complete with
-command/review0; the four measured ABBA walks remain open at observation.
+command/review 0; the four measured ABBA walks remain open at observation.
 The actual original launcher and CPU-only completion worker both pass exact
 PID/start/owner/working-directory checks. No second GPU workload is launched.
 
@@ -8062,14 +8099,14 @@ Strong`e918eeeef498d2f0da9bfa8995f7596a38da2056460ae03914e3f9954f8b42c3`;release
 ## 2026-10-31 — R647 first measured full256K AB pair passes
 
 Control-a and candidate-a both finish all128frontiers with actual model/case
-review0. Six of eight model commands now pass;candidate-b then control-b,
+review 0. Six of eight model commands now pass;candidate-b then control-b,
 finalreview/retirement/collection/replay remain under the same live driver.
 No single-order throughput/default decision. Post-exit CPUcollection65139
 is armed;no manual duplicate or new GPUscope. NormalR627selected,MTPpaused.
 
 ## 2026-10-31 — R647 first measured control passes;post-exit CPU collection armed
 
-Control-a completed all128frontiers and case-review0;candidate-a is active.
+Control-a completed all128frontiers and case-review 0;candidate-a is active.
 Same GPU driver60756 and owned keeper,with no restart or new GPU scope.
 CPU-only completion process65139 waits for the exact driver PID/start and
 terminal receipt,then collects/hash-checks/externally-verifies,replays the
@@ -9538,7 +9575,7 @@ negative 8K cell and adverse profiles remain; MTP paused, broader goal open.
 
 ## 2026-10-30 — R589 IQ2 actual-model small benefit retained
 
-All8original-model commands/review0,148hashes,exact unchanged CPUreplay and two
+All8original-model commands/review 0,148hashes,exact unchanged CPUreplay and two
 external scans pass. Same R588binary OFF/ON,canonical2048/TG128,C1AR/noMTP,
 2/4/6/8K,ABBA withtwo warmups. WholePP1605.482966to1606.740967,+0.078357%;
 both full-curve order pairs+0.099756/+0.056969%,both ONsamples above both OFF.
@@ -9909,7 +9946,7 @@ native consumer. Both choices remain fixed after environment changes. Actual
 phase fallbacks,accepted failure handling,partial preparation and close retry.
 Five C++ class users and C17 bindings compile coherently;207dependencies and
 15static call edges verify. Bench/server/captured share exact37saved GPUimages;
-no shader/numerical rebuild. CPUpeak95.375C/98,nice10,GPUmasked.
+no shader/numerical rebuild. CPUpeak 95.375 C/98,nice10,GPUmasked.
 No original-model/GPU work or new performance result in this block;prepared-
 native actual launch/memory/canonical model comparison remains pending. Public
 CLI/HTTP/session/KV/reactive contracts and normal R509/R520 remain;MTPpaused.
@@ -10807,7 +10844,7 @@ checked gather1but failed to forward it through the shared reader,defaulting
 route checks to0. A second latent direct-glob assumption missed ROCm's hostname
 subdirectory. Separately pinned CPU-only readers pass the typed mode and
 require exactly one recursive trace;no GPU rerun or weaker numerical assertion.
-Corrected review0and identical second replay validate870full array/reference
+Corrected review 0and identical second replay validate870full array/reference
 pairs,3264FP64 witnesses,384graph nodes/4608args/382edges,six changed-input
 replays,42actual refusals and12complete loaded role-image checks. All145hashes
 agree before/between/after;143metadata artifacts are local,two5.715GB total
@@ -11748,7 +11785,7 @@ The matched smaller-tile BK4 saves19.879%versus BK2,all6pairs favorable;retain
 this staging result without claiming native/model improvement. Normal R482
 unchanged,MTP paused,no smaller-tile model run or unchanged retry.
 All80hashes(77local files/3complete remote raw archives),exact post-release
-full-array CPU replay,two external scans and keeper/driver/review0. Strong
+full-array CPU replay,two external scans and keeper/driver/review 0. Strong
 adff7e5a,release721590c9 at22:26:59UTC;CPU/GPU79.750/66C. Waived locks unoperated,
 ports not configured/checked,no owned job or future grant. Next source audit:
 keep native output reuse while fitting a larger K stage in the compiler LDS
@@ -11808,7 +11845,7 @@ qualification before any shared model-caller integration.
 
 ## 2026-10-27 — R483 normal attention delivery selected as R482
 
-Actual normal R467/R482 comparison0,8case gates/review0;148hashes,exact saved
+Actual normal R467/R482 comparison0,8case gates/review 0;148hashes,exact saved
 CPU review and two external retirement scans pass.26frontiers/24full128-ID
 vectors,complete loaded attention images/12calls perchunk,other geometry pass.
 Normal R482 selected;R467/R420/R406 retained. Automatic C17 exact2048-row
@@ -11939,7 +11976,7 @@ refusals pass;actual GPU qualification/timing is pending. R467 selected/MTP paus
 
 ## 2026-10-27 — R475 actual GPU isolates the native WMMA discrepancy
 
-Single synthetic probe,masked preflight,remote review0; all24hashes,exact
+Single synthetic probe,masked preflight,remote review 0; all24hashes,exact
 frozen-reader CPU replay and external two-scan retirement pass.40960original
 Q8 reconstructed values and256scalar GPU F32-FMA outputs match the literal
 reference exactly. WMMA differs at5768/40960K16checkpoint values,first atK16;
@@ -14142,7 +14179,7 @@ R396is still failed; its frozen checker is unchanged.
 
 R397same binary/scope freezes only the new run/predecessor/checker. All
 141CPUrefusals, valid315/invalid316and real saved256Ktrace checks,
-archive roundtrip/21owner invariants pass, CPUpeak95.375C. No new kernel,
+archive roundtrip/21owner invariants pass, CPUpeak 95.375 C. No new kernel,
 precision, default or performance claim. Actual fullcurve/eligibility remains
 open. [Failure](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R396-FAILURE.md);
 [new frozen plan](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/IQ2-FEATURE-CONTEXT256K-R397-PLAN.md).
@@ -14172,7 +14209,7 @@ batch/vision/steering predicates remain. No new precision reduction.
 All15CTests pass0:10C tests,5ASan/UBSan/LSan runs,5source contracts and5720scope
 cases per normal/sanitized context test. Only host executor/C17 policy compile;
 all1241GPUfunctions/34whole images and other archive members remain exact to
-R393. Bench/server/captured products agree. CPUpeak95.375C under98C, GPUmasked.
+R393. Bench/server/captured products agree. CPUpeak 95.375 C under98C, GPUmasked.
 Upstream full-tree format checks remain exit1for both retained normal/private
 adapted trees; the new helper is donor-format exact. Existing HC metadata
 size_t-to-uint32 warning is unchanged. These are retained baseline debts, not
@@ -15074,7 +15111,7 @@ No new kernel/precision/product default, performance or quality claim.
 
 ## 2026-10-25 — R347 real mixed IQ2 envelope captured and independently replayed
 
-One original Qwen Q2 C1 PP2048/TG1 request completes0, case/review0. All48
+One original Qwen Q2 C1 PP2048/TG1 request completes0, case/review 0. All48
 already-synchronized host maps verify,35artifact hashes and byte-identical
 frozen-review replay pass; the original C17 encoder reproduces all48maps too.
 Native first output and whole loaded images pass. Every wide/tail descriptor
@@ -15284,7 +15321,7 @@ remain pending; original-five-FD/GLM-off standing waivers do not waive them.
 
 R322 uses the same corrected saved R320 product with only BN128 enabled;
 BN64 stays OFF. Two actual-launch traces, two process warmups and four ABBA
-2K..8K walks close:26 jobs, frozen review0,148 hashes, exact CPU replay and
+2K..8K walks close:26 jobs, frozen review 0,148 hashes, exact CPU replay and
 external retirement pass. All native physical/output128-ID witnesses agree;
 48newwide launches replace48native, all other prefill/AR calls and grids stay
 exact and HSA images match. No new build/default or task-quality claim.
@@ -15311,7 +15348,7 @@ weights. No hardware bandwidth/occupancy ceiling or new throughput is inferred.
 ## 2026-10-24 — Current-original BN64 model screen closes negative
 
 R321 completes both actual-launch traces, two full-process warmups and four
-ABBA2K..8K walks:26 jobs, frozen review0,148 hashes, exact independent CPU replay
+ABBA2K..8K walks:26 jobs, frozen review 0,148 hashes, exact independent CPU replay
 and external retirement pass. Forty-eight native narrow calls become48new;
 other prefill/decode counts and target geometries stay exact, native output128IDs
 agree and actual loaded HSA bytes match. No default changes.
@@ -15371,7 +15408,7 @@ compression together; no model encoding, GPU kernel or numerical algorithm
 changes. Runtime source access remains read-only.
 
 R315 runs the same normal R310 product directly against the prepared original,
-all128 PP2048/TG128 C1AR frontiers through256K. Model/frozen review0,37 hashes,
+all128 PP2048/TG128 C1AR frontiers through256K. Model/frozen review 0,37 hashes,
 exact independent CPU replay and external closure pass; every physical prefix,
 native output vector and loaded numerical image matches R306. Cold storage
 selected=0/bytes=0/copy=0/verify=0/scratch=0 and unchanged cache inventory prove
@@ -15393,7 +15430,7 @@ is active or admitted by cleanup.
 The shared C17 normal bench/server row-storage owner now has complete model
 creation/reuse proof through256K. R312 creation model0 passes independent saved
 128-frontier CPU review; its frozen metadata-checker1 remains preserved. R313
-reuse model and frozen review0, exact independent CPU replay and external
+reuse model and frozen review 0, exact independent CPU replay and external
 retirement pass. All256 output vectors match R306, all physical prefixes and
 loaded numerical images verify, and original GGUF metadata is unchanged.
 Normal PP aggregates1209.155/1322.014t/s; ordinary AR
@@ -16722,7 +16759,7 @@ NormalR223unchanged,MTPpaused,no .157job or futuregrant from this CPUblock.
 
 ## 2026-10-23 — R270 complete256K comparison; retain scoped positives
 
-All three continuation walks complete128frontiers/model0/wrapper0/case-review0.
+All three continuation walks complete128frontiers/model0/wrapper0/case-review 0.
 Together with immutable R269warmups/control-a,this closes768actual points,
 512measured ABBA/256declared warmup points,PP2048/chunk2048/TG128,C1AR,
 exact physical/native output vectors and unchanged cache/snapshot protocol.
@@ -19571,7 +19608,7 @@ for a phase/context-aware follow-up. Do not promote a shared capacity across
 unqualified envelopes or discard beneficial prefill merely for losing decode.
 HC remains prefill-only; native decode is preserved. No target completion.
 
-Remote review0, identical local replay,99hashes and external two-scan closure
+Remote review 0, identical local replay,99hashes and external two-scan closure
 pass. Release`304e09eb5a75d32437a6e5e698dda30ea81bff529fbb69fa3a5135a1c845aba1`;
 no owned GPU work remains. See
 `evidence/q2-ar-prefill-recovery-20261019/r74-ple-cache-capacity/REPORT.md`.
@@ -19612,7 +19649,7 @@ run or promotion occurred. The failure and pause checkpoint are retained in
 Current work returns to original Qwen Q2 prefill and ordinary AR, with MTP
 disabled, retained R245b executable and the same physical normal corpus,
 core corpus-walk, PP2048/TG128 and incremental2/4/6/8K. Two new AR traces now
-complete eight original-model jobs, frozen review0,31 hashes and external
+complete eight original-model jobs, frozen review 0,31 hashes and external
 closure. All128 retained AR output IDs match and no MTP predictor runs.
 At2K, routed experts account for31.49% of prefill kernel time, F16 matrix
 projection26.59% and HC24.00%; ordinary AR is Q8 projection51.18% and HC20.10%.
@@ -19887,7 +19924,7 @@ object:84 cases/seven graph cases/91 output pairs pass. Both initial local
 binding failures remain retained. R237 separately verifies selected router
 launches:6144→816 calls,90.317→28.939ms (-67.96%). All-family kernel savings
 62.870ms plus gap savings12.671ms reconcile the75.541ms device-span change.
-Frozen review0,49 hashes, byte-identical CPU replay and external closure pass.
+Frozen review 0,49 hashes, byte-identical CPU replay and external closure pass.
 The first local report aggregation included other F16 shapes and failed;
 the corrected shape/target-block aggregation and original exit1 are retained.
 No task-quality, sampled/C2/cancellation or global-default claim.
@@ -19951,7 +19988,7 @@ See `evidence/refactor-e09-v-mtp-corpus-20261018/r231-hc-wide-attribution/REPORT
 
 ## R226 attribution closed; R227 HC verifier extension pending — October 19
 
-Two repetitive traces collected, 29 hashes and external closure pass. Frozen reviewer1 is preserved; corrected offline review0 and negative controls pass. Target HC scalar up/down cost295.767 ms of1365.478 ms decode kernels, because shared-HC admission covers2/3 but observed verifier rows are4..8. R227 extends only existing template instantiations/admission; CPU normal+ASan/UBSan3/3 pass, GPU/model qualification pending. No performance or default promotion.
+Two repetitive traces collected, 29 hashes and external closure pass. Frozen reviewer1 is preserved; corrected offline review 0 and negative controls pass. Target HC scalar up/down cost295.767 ms of1365.478 ms decode kernels, because shared-HC admission covers2/3 but observed verifier rows are4..8. R227 extends only existing template instantiations/admission; CPU normal+ASan/UBSan3/3 pass, GPU/model qualification pending. No performance or default promotion.
 
 R226 strong `f360a36ee360319eba5eed40a0acae51c1b57ef396372706dce6691476fe70f9`; release `ab8c1e15004061f5b7e8d3f844ed1261d65645e9b2c735ee0e3b3b0fafd73da5`. No owned workload or future grant. Full record: `evidence/refactor-e09-v-mtp-corpus-20261018/r226-mtp-repetitive-attribution/REPORT.md`.
 
@@ -20218,7 +20255,7 @@ The R202 width admission repair passes both original-Q2 core corpus walks:
 eight jobs, PP2048/TG128 at2K/4K/6K/8K, all128 output IDs exactly equal to the
 retained AR witness. Prefix restore, predictor catch-up and cached token counts
 pass. Observed widths are2/3/4/5/7; widths6/8 are not exercised by this corpus.
-Twenty-five hashes verify; the independent CPU replay matches remote review0.
+Twenty-five hashes verify; the independent CPU replay matches remote review 0.
 Strong f688e68cd9865b8818fa3211ca105c52e976effde83aa74426bdf8cceddd67f2;
 release0541a9fbf54e958a76622709b05f1d2b5db1acce6a3ae0ec1b9d7604ab1f771f;
 external closure passes. R199 failure remains retained. Cycle traces invalidate
@@ -20238,7 +20275,7 @@ HC scalar/down and grouped-IQ2/single-row-Q2 target routes still restricted
 cause of this observed difference; width-dependent target arithmetic is the
 next isolated repair, not yet a proven complete diagnosis.
 
-R201 diagnostic review0 and local replay match;32 hashes and external closure
+R201 diagnostic review 0 and local replay match;32 hashes and external closure
 pass. Strong bebac36dfd0ee5282d500b0e8eda248ab5008942fc1e6129552829254c5d11bd;
 release0384e086bb13799f3f468fd9d55c605032f110cb129847798802e23cf1854818.
 R202 extends only the existing exact target branches to2..8; the specialized
@@ -20290,7 +20327,7 @@ R197's measured prefill deficit and OFF decision remain in force.
 ## MTP full-cache candidate measured, not promoted — R197, October 19
 
 The continuation repair passes the full matched core benchmark: eight walks,
-32 jobs, all output IDs identical, review0 and identical local CPU replay,
+32 jobs, all output IDs identical, review 0 and identical local CPU replay,
 69 verified hashes and clean strong closure/release/external check.
 PP2048/TG128 incremental2K/4K/6K/8K, two samples per arm. MTP TG changes
 31.010→31.360 /32.000→32.860 /29.250→32.015 /29.206→29.884 tok/s.
@@ -20434,7 +20471,7 @@ without changing phase timers. Native corpus and64 direct Python checks pass
 normal/ASan; initial configuration/socket and fixture failures are retained.
 R181 Q8 row-wave grouping passes128 numeric cases twice but gives no useful
 dominant-shape gain; it stays unlinked. Frozen reviewer1(CSV ordering) remains;
-independent corrected offline review0 is separate, not an overwritten pass.
+independent corrected offline review 0 is separate, not an overwritten pass.
 
 
 ## HC pair normal-corpus throughput measured — October19,2026
@@ -20581,7 +20618,7 @@ comparator detector pass.15 hashes and independent external closure pass.
 This closes the shared arithmetic/launch extraction gate, not original-model
 quality, sampled resume/C2/cancellation or speed admission.
 
-R156 has completed eight original-Q2 AR/MTP128-token jobs and remote review0,
+R156 has completed eight original-Q2 AR/MTP128-token jobs and remote review 0,
 including neutral and combined repeat/frequency/presence penalties at exact2K
 and literal Chat. Full128 output IDs agree with AR and traces select the FP64
 pair.74 collected hashes and independent external closure pass. Traced timings
@@ -20663,7 +20700,7 @@ has14 inter-cycle single-row frontier gaps; the candidate has0. No output
 record/payload allocation or loan/ack/cancel ownership rule changes.
 
 R120 unprofiled symmetric AR/legacy/window/window/legacy/AR completes36 jobs,
-review0,73 verified hashes and independent external closure. Chunk2048/TG128,
+review 0,73 verified hashes and independent external closure. Chunk2048/TG128,
 cold physical2/4/6/8K plus literal Chat2388, cacheOFF solelyRAM0. Repetitive
 MTP66.040→84.272tok/s (+27.606%); current AR27.980. Ordinary credit effects
 remain within-0.019%..+0.049%; ordinary window MTP29.903/30.869/28.205/28.088
@@ -42799,7 +42836,7 @@ remains paused. [Detailed I/O comparison](benchmarks/models/qwen3.8-flash-next/s
 ## 2026-10-21 — automatic C17 table I/O qualified and promoted
 
 R135 completes32original-Qwen C1 PP2048/chunk2048/TG128 corpus-walk jobs with
-identical input/output IDs, frozen review0, identical CPU replay,77verified
+identical input/output IDs, frozen review 0, identical CPU replay,77verified
 hashes and external retirement. Historical and default-AUTO RAM protocols stay
 separate; every one of16paired PP comparisons improves.8K gains are+1.265%
 (historical) and+1.541%(AUTO), retaining R134's earlier buffered tail unchanged.
@@ -42815,7 +42852,7 @@ Twelve focused normal+ASan/UBSan checks and15negative reviewer controls pass.
 An initial Make rules-regeneration/target-discovery failure remains preserved;
 explicit configure plus build/tests passes both complete six-test selections.
 
-Seven bounded commands/24jobs, frozen review0, identical offline replay and
+Seven bounded commands/24jobs, frozen review 0, identical offline replay and
 71hashes pass. AUTO RAM ABBA PP changes+1.798/+1.682/+2.994/+2.619% at2/4/6/8K;
 6/8K aggregate deltas include slow controls and all samples remain. AR~28.06t/s
 has unchanged numerical dispatch, guard-0.030..+0.012%. Both MTP arms pass
@@ -42853,7 +42890,7 @@ R140's eight matched same-binary original-Qwen corpus walks/32jobs preserve
 PP2048/chunk2048/TG128, physical2/4/6/8K, RAM0/liveOFF/SSD0 checkpoint protocol
 and R136 buffered I/O in both arms. PP changes-0.118/+0.040/-0.101/+0.037%;
 no reproducible model gain. Native SSM remains selected; all samples and the
-component-positive diagnostic are retained. Frozen review0, identical separate
+component-positive diagnostic are retained. Frozen review 0, identical separate
 CPU replay and77collection hashes pass. Actual C17 call counters confirm
 selection with zero failures; this is not a model rocprof launch trace. No new
 MTP, long-context, concurrency or task-quality result is claimed.
@@ -43160,7 +43197,7 @@ the larger dense/expert work or2300PP/37ordinaryAR goals.
 Owner reports the R315 early PP loss. R316 actual model0/reviewer1 is
 preserved: wrong warmup metadata, fixed by sharing the actual command-record
 constructor with its fixture. R317 all six fresh processes/model/wrapper/case
-reviews0, frozen review0 and exact CPU replay0; 112 hashes/external closure pass.
+reviews0, frozen review 0 and exact CPU replay0; 112 hashes/external closure pass.
 Same original source, binary and numerical image, no extra payload copy.
 Measured aggregate PP2/4/6/8K is 1656.420, 1558.782, 1534.367, 1516.513 t/s (four repetitions after two declared warmups).
 The prior10–13% loss does not repeat. Historical R313/R315 are singles, not a
@@ -43369,7 +43406,7 @@ model/precision/benchmark change or reused performance observations.
 
 Plan42519ec4's initial00:15:02Z checkpoint verified both warmups and four
 measured frontiers. The completed run now verifies all768frontiers, every
-command/frozen review0,114hashes, exact independent CPU replay and external
+command/frozen review 0,114hashes, exact independent CPU replay and external
 two-scan retirement. Full-curve PP1356.167to1358.255(+0.154%),AR guard26.5853to
 26.5971(+0.045%).117positive/11negative context means remain. The first pair
 improves127depths and the second regresses122; depth cells are not independent
@@ -44647,7 +44684,7 @@ no timing reuse.206CPU refusals/full synthetic protocol and21fresh controls0;
 Plan319ca6cfafa9b739b260fa01de06e23aa8831cf5e7de231917247786e1ca1fd0.
 Fresh R600closure/148hash/exact replay and live boot/registry/KFD/modelstat/
 storage/profiler/resources pass. Admission05:36:39.524954UTC,supervisor
-167399/start73972627,both masked preflights0. Control256Kprofile/case review0;
+167399/start73972627,both masked preflights0. Control256Kprofile/case review 0;
 candidate profile running at record. Driver19566,launcher3498930/start36003341.
 Each profile900s/walk1500s/review300s,whole12000s,CPU100C;leases=[]ownerwaiver,
 ports=[],stop first failure,owned retirement/strong/release/external/exact saved
@@ -44765,7 +44802,7 @@ original rewards/exceptions and separate shared-core PP/TG/MTP counts retained.
 The CPU-only observer is actually running on tool85561,PID2276321/start16556785.
 It waits for R785 complete verified closure/collection/replay/publication,
 then freezes one fresh plan against the current exact release and attempts
-new live admission. R785 first measured control-a closes review0; candidate-a
+new live admission. R785 first measured control-a closes review 0; candidate-a
 is active at160K at the retained observation. No overlapping GPU test, early
 normal promotion or future grant. Further GPU optimization deferred behind
 this requested Mini window. Evidence `evidence/halo-q2-mini-nothink-mtp-20261106-r787/`.
@@ -45496,7 +45533,7 @@ retry, harness/verifier/sampling/server change or score rewrite occurs.
 Reasoning0;MTP252257drafts/233668accepts. Native task wall sum22019.019447s;
 application PP/TG remain separate from canonical corpus-walk throughput.
 
-Independent evidence review0,19original result receipts and790artifact hashes
+Independent evidence review 0,19original result receipts and790artifact hashes
 verify. Strong b9f7d5c733484a87ddd3fc9eb87e9ef419914795a1f335294e9fb1effd7cef44;
 release4fd98024a5fbe4849fdaa42741559afbc024c6bf4b55f61033a78776cdeaa2f1
 at09:02:42UTC. Two external owned PID/group/KFD scans empty, owned containers
@@ -45784,7 +45821,7 @@ then all417native errors reproduce:416no recognizable JSON object,1invalid
 JSONsyntax,0missing-field/type rejection.18distinct failed response hashes;
 one repeats355times overall,distinct from318consecutive identical turns.
 No command/response/prompt/feedback payload is transferred or executed. Actual
-review0,zero model/GPU calls,original benchmark/harness/server/source untouched.
+review 0,zero model/GPU calls,original benchmark/harness/server/source untouched.
 Output-contract failure is now classified;engine/MTP/cache/sampling cause and
 message-limit live causality remain open. Q8hint remains unselected in Mini.
 

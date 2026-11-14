@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1079 qualifies the corrected C17 RAM cache on 32 derived original-weight calls,
+not original task attempts: all 24 initial target rows are bit-identical and all
+24output streams agree, eight reuse checks and complete local replay pass.
+All 288 artifacts/six traces are collected; the native failed port check and
+separate successful unchanged-checker reconciliation remain intact. This closes
+the two newly introduced cache regressions for the inspected AR/MTP cases,
+without closing the older TB-A01/A02/A08 generation anomalies or increasing the
+three-closed/five-open issue count.
+[Original-weight cache result and limits](development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json).
+
 R1068 compares DRY allowed lengths 2/4/8 on the two retired EOS rows. The short
 case loses EOS support at 4; the complete long case retains its correct EOS.
 Original/C17 adjusted logits and distributions agree bit for bit. All 78
@@ -107,7 +117,7 @@ an empty-final/repetition fix; stable issue count remains three closed/five open
 [Implementation and preserved failures](development/validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json).
 
 R1057 completes the two exact original-body diagnostics:workload0, independent
-review0, successful strong closure/release and external verification. All75
+review 0, successful strong closure/release and external verification. All75
 remote inventory hashes verify;74small artifacts are collected. The raw trace
 stays remote and is not claimed locally replayed. The actual C17 replay checks
 54506observations,10469scopes and27494emitted IDs, including selected EOS,
@@ -628,7 +638,7 @@ trajectory gaps remain open under TB-A01/A02.
 The initial diagnostic failed before forward because it assumed one stop token.
 The tokenizer recognizes endoftext as well as the GGUF-declared im_end EOS;
 source-bound metadata and synthetic callbacks now select that declared EOS
-explicitly. R1023 stays failed/externally retired; R1024 workload/review0,
+explicitly. R1023 stays failed/externally retired; R1024 workload/review 0,
 77hashes/external0,CPUpeak76.25C. Four focused normal/ASan/UBSan/default-LSan
 CTests pass and74saved dense target distributions,including15DRY-adjusted rows,
 match the original FP64 law. Original Mini stays17PASS/twoFAIL;three stable IDs
@@ -648,7 +658,7 @@ isolated. Keep original trajectory/HTTP/cache/MTP/entropy and quality gaps open.
 R1019's reference refusal and R1020's closed GDN-name/shape refusal are preserved.
 The diagnostic now separates source-proven internal GDN/view nodes from projected
 endpoints. It reuses LIE's valid96rows without rerunning that side. R1021 forward/
-review0,128hashes/external0;all scopes retired. Original Mini stays17PASS/twoFAIL;
+review 0,128hashes/external0;all scopes retired. Original Mini stays17PASS/twoFAIL;
 three stable IDs closed/five open.
 [Actual localization and qualification limits](development/validation/mini-activation-frontier-r1018-r1021-2026-11-13.json).
 
@@ -1106,7 +1116,7 @@ differences stay diagnostic. The historical all-row reviewer remains required
 alongside it. No original-model independent-state result is available yet.
 [Review qualification and scope limits](development/validation/mini-independent-review-r966-2026-11-13.json).
 Its [prepared full-review hook](development/validation/mini-independent-review-hook-r966-2026-11-13.json)
-passes the original R941all-row review0and correctly refuses the stronger
+passes the original R941all-row review 0and correctly refuses the stronger
 independent scope1on those old captures. This closes the offline hook check,
 not the missing original-model numerical comparison or fresh GPU admission.
 

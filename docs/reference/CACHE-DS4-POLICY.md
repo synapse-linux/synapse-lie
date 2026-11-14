@@ -72,6 +72,11 @@ The subsequent R1073 diagnostic failed numerical and exact-repeat checks; its
 [complete reconciliation](../development/validation/mini-cache-failed-diagnostic-reconciliation-r1076-2026-11-14.json)
 and [R1077 HOST correction](../development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
 remain separate from the required fresh original-weight qualification.
+That [fresh R1079 RAM qualification](../development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json)
+now passes 32 derived calls,24bit-identical initial rows/24equal output streams,
+and eight reuse checks across AR/MTP. Complete repeated prompts execute zero
+prefill; the independent HOST replay and288collected hashes pass. This does
+not qualify original Mini task quality, new SSD model state or canonical PP/TG.
 The historical
 [SSD text-restart cases](../benchmarks/models/qwen3.8-flash-next/strix-point/README.md#ssd-text-reconstruction-across-processes)
 qualified the former reconstruction of saved tokenization longer than fresh BPE.

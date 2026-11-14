@@ -1,3 +1,23 @@
+## 2026-11-14 — R1079 released; positive review, native port failure reconciled
+
+Run `halo-q2-cache-native-partition-20261114-r1079`, plan SHA256
+`a80b2c2a0428e51aeb22b7699cc8c9b80326bf3a07c300b7308816508def59e4`,
+admitted12:40:19 UTC, keeper784415/start22976049. All 32 derived calls/four masked
+checks and independent review exit0. Strong closure SHA256
+`362f426fc6ed81d07f7f7a65d9c9e274d9d696f509f6c96cba8f3dcbf2d4d9f1`;
+release SHA256 `40a068ea7464c82e7d6aa16cf422f449a6b9aa8c5f8ba1b7531b050fd84ed3b0`,
+released12:46:44 UTC, future_grant=false. Keeper and all six owned servers retire.
+
+The original external-check exit1/false is retained: both ports were not freely
+bindable. The unchanged later checker returns0 with two empty owned identity/
+group/KFD scans, both ports free and boot/model/registry receipts matching.
+Explicit reconciliation collects all 288 artifacts and six traces; the complete
+local review replay is identical and passes. This does not rewrite the native
+false receipt or authorize a later window. Any fresh admission must bind both
+receipts and recheck current live state. Owner-waived leases=[] remain; no
+acquired-five-FD or peer-read-ACK claim.
+[Final bounded scope and receipts](development/validation/mini-cache-native-partition-original-result-r1079-2026-11-14.json).
+
 ## 2026-11-14 — R1069 and R1073 retired; preserve failed cache review/check
 
 R1069 is fully collected: both selected original tasks PASS, review/strong/
@@ -378,7 +398,7 @@ reference exits2with closed GDN shape/name metadata,26hashes/external0,strong
 86f2e10c/release2946c7a4. Neither failure is relabeled as a passed comparison.
 
 R1021 plan2d970513d6271860c967582e9cb7f389f524ed6729efa96665b1b01683f53931
-executes only the corrected reference on the full same case. Forward/review0,
+executes only the corrected reference on the full same case. Forward/review 0,
 128collected hashes/external0. Strong3a1dec097294934dc6743d4cc057adc085caa21d215390122cc9b33805bfe521 /
 release686dcc74f1df4d98591c4ea3afedc3b783e35ac2bb9832fb33e3e66c207d56f8.
 LIE's prior valid capture is reused,not reexecuted. Both final vectors are bit
@@ -450,13 +470,13 @@ or quality claim,future grant. Frozen is not admitted;live gates repeat.
 
 ## 2026-11-13 — R1016/R1017 complete and externally retired
 
-R1016 plan9594d37b:seven masked commands/review0,3913hashes/external0,
+R1016 plan9594d37b:seven masked commands/review 0,3913hashes/external0,
 strong5a9e187ac0f8b1da13b97194597962cbfc6b40d5075e437cc0733b34a9786e6a /
 release8258c7e28808f75acb3e4808aaa624c6603d18ddeec06297cf1718fd18fc7d0f.
 No model/GPU forward occurred in this build scope.
 
 R1017 plan1311fd9b01b0d59fc2c7ce9cbe9dfb383917fc44d4334e09a5f623133162a5c8:
-three masked input checks,all three actual target-prefix cases/review0,45hashes/
+three masked input checks,all three actual target-prefix cases/review 0,45hashes/
 external0. Strong53c3b7c00c7d8db111096453c64b869564ec08c1ff752207374903aec56eef6f /
 release67f1779e1afc89948487b98250b3f7e725bcf3781691b663407349c68a0063a7.
 Two owned-group/KFD scans empty,boot/model metadata/registry receipts match,
@@ -475,7 +495,7 @@ remain. Three masked input checks, three sequential target-prefix diagnostics,
 collection/CPU review and automatic owned retirement/release/external checks.
 No original Mini retry, generated answer, sampler or MTP predictor is requested.
 
-R1016 actually completes seven commands/review0,3913collected hashes/external0;
+R1016 actually completes seven commands/review 0,3913collected hashes/external0;
 strong5a9e187a/release8258c7e2. Fresh314runtime plus resolved-library/client pins,
 boot/registry/KFD/model/group/resource checks pass.18scope refusals and exact
 unchanged case/helper/controller functions pass; prior normal/sanitized parser
@@ -505,7 +525,7 @@ remote operation came from that failed preparation.
 
 ## 2026-11-13 — R1013 completed; R1014 failed and fully retired
 
-R1013 planf8ff9c5e:seven build/link/refusal commands0,independent review0,
+R1013 planf8ff9c5e:seven build/link/refusal commands0,independent review 0,
 3911hashes,external0. Strong1baac32c/releasef6af4b5c;no model inference.
 R1014 plana685152c:three masked input preflights0,first reference process2 at
 context creation;remaining two not started. Workload stays failed. Strong
@@ -1117,7 +1137,7 @@ NormalR718 selected, MTP optimization paused.
 
 ## 2026-11-05 — R742/R743/R744 terminal and independently released
 
-R742masked CU compile/eight CTests/review0;702hashes. Strong
+R742masked CU compile/eight CTests/review 0;702hashes. Strong
 `83cddf4055bde9838e4c5dd965d3a3e4335e7982a61d1a53d81501eed38a7a51`,
 release `092094ad45bc36bede7035f1150756297a5e55e694784dc33d5ad202727bb21e`.
 
@@ -1127,7 +1147,7 @@ strong `f07b8c97ce42e16b1e04a76f6752ce08bef4c44bdf1c53f8490c90647a96405f`,
 release `890d8aa3bb760ecf336be0f5463a2007a3d649c511f81e15282fbff5d3b738c9`.
 No model inference orpayload access in this synthetic scope.
 
-R744masked shared C17model link/13CTests/review0;861hashes. Plan
+R744masked shared C17model link/13CTests/review 0;861hashes. Plan
 `fb3cb7b3a7c2e2e29cc71b111d0d3f76636bd29d76c4d8968486e899a9bc0cff`,
 strong `1d4c8a35b70252ed0f699b6d5ac1e74063643c0220b9baf11f8b662e3bdd386b`,
 release `e8dcc829c1fb0dd255cfe3ce7b4124b65203bf269fd0528699c11e27ab2efe91`.
@@ -1167,7 +1187,7 @@ two external scans pass. Failed review is not relabeled a passed window.
 
 R738 `lie-q8-subwave-pairs-qualifier-build-20261105-r738`,plan
 `7837f093fea5e0a707714fa9d3badfd6733abae7e1a0c6f0a409c7f78a8a01b4`:
-masked build/five CTests/review0,615hashes,two external scans pass. Exact
+masked build/five CTests/review 0,615hashes,two external scans pass. Exact
 native/private objects imported without numerical recompilation. Strong
 `e6bb320457573980019afc6cf65a3c6c93207900009e42df940418519bd25819`;
 release `759959d746b3911cf76e5668eb197e7ad07a8aad6da3d714d2ef6415f6b6a6ca`.
@@ -2392,7 +2412,7 @@ admitted05:36:39.524954UTC,supervisor167399/start73972627,both masked
 preflights0. Same qualified binary/path OFF/ON,original physical corpus,
 PP2048/TG128,C1AR/noMTP,all128frontiers2K..256K. Exactly two full profiles,
 two warmups and four complete ABBA walks;profile900s/walk1500s/review300s,
-whole12000s,CPU100C. Control profile/case review0;candidate profile running
+whole12000s,CPU100C. Control profile/case review 0;candidate profile running
 at record. Local driver19566/launcher3498930/start36003341. No second window.
 
 Fresh R600strong0bd9f4ee/release0be89472,148hash/exact CPUreplay and live
@@ -3950,7 +3970,7 @@ new GPU scope requires its own frozen plan and fresh live gates.
 R403 is independently closed: strong
 `8673d4ae94235c6f16150a94e5464ffce893cc5ff0dd1be46d941f4e21ec9521`,
 release `8efb9059712186e7cef56390135be2f49891035590268f90be58b72f63b841ad`
-at11:50:46.940573UTC. All12 commands/review0,210 hashes, exact frozen CPU
+at11:50:46.940573UTC. All12 commands/review 0,210 hashes, exact frozen CPU
 replay and two external retirement/KFD/registry/model checks pass.
 
 Run `lie-q2-hc-down-tokens-20261026-r405`, plan
@@ -4086,7 +4106,7 @@ CTests/sanitizers/source contracts and exact1241-function GPU image audits pass;
 GPU visibility is masked. No numerical object is recompiled, no model is read
 and no remote stage/admission/GPU job is created. Whole upstream formatting
 checks remain nonzero on both adapted baselines; helper-local format passes.
-CPUpeak95.375C under98C; normal product/default unchanged, no future grant.
+CPUpeak 95.375 C under98C; normal product/default unchanged, no future grant.
 
 Latest independently verified release remains R394 below, not a present-device
 availability assertion. The planned full curve needs its own immutable plan,
@@ -4718,7 +4738,7 @@ plan record, not an assertion of GPU admission or any following window.
 
 Run `lie-q2-iq2-real-route-capture-20261025-r347`, plan
 `5f218b7144b6c9c44ea7ccf7df6e31bfca5df510d86d7419cfe5fb3256638663`,
-completes one original PP2048/TG1 request, frozen review0,35hashes, byte-identical
+completes one original PP2048/TG1 request, frozen review 0,35hashes, byte-identical
 independent CPU replay and48original C17 map replays. No throughput/quality or
 normal-default change. All48wide/tail grids/order match saved normal scope.
 Strong `8c86a862fa618501c89fdfdbf9ef0d28c234a1a269876e76d82f77c2b30c4087`;
@@ -4748,7 +4768,7 @@ record is not evidence of admission; actual keeper receipts remain authoritative
 
 Run `lie-q2-iq2-paired-wave-model8k-20261025-r345`, frozen plan
 `d29abfba9dc93eb5f17d0cfea88dd89962377fbcabe941ce9db19d78bc1aec59`,
-finishes all24model processes and frozen review0,87frontiers/390hashes and
+finishes all24model processes and frozen review 0,87frontiers/390hashes and
 byte-identical independent CPU replay. BN64 regresses all24same-private PP
 pairs and staysOFF. No model rerun or following admission is implied.
 
@@ -4835,7 +4855,7 @@ remain explicit; owned strong closure, collection/review/release and independent
 external verification are mandatory. No original-model write in this window,
 remote build/install, numerical change, MTP, foreign cleanup or future grant.
 
-Completed: all128 model frontiers and frozen review0,37 local hashes, exact CPU
+Completed: all128 model frontiers and frozen review 0,37 local hashes, exact CPU
 replay and external retirement pass. Strong closure SHA256
 `2736b4510840c2b5101c7031cb4c0aa4066d995104f3c4eda65892347757089d`,
 release SHA256
@@ -5501,7 +5521,7 @@ optimization goal open.
 R277 plan415ec89f665f0562ec82736b0780fd89a834b9202624dbc93c0bbc59d8d6b7d7
 passed live gates and admitted20:27:45.451600UTC,supervisor42563/start18841702.
 Both masked preflights0. Control completes all128frontiers through256K with
-model/per-case review0; candidate is active under the same bounded keeper.
+model/per-case review 0; candidate is active under the same bounded keeper.
 No closure/release is claimed yet. Standing owner waivers remain leases=[],
 owner-waived-five-fds;no locks claimed. No second .157job or future grant.
 Separate R278sharedHTTP source/tests are localGPU-masked CPUqualification;
@@ -6580,7 +6600,7 @@ No foreign process, model asset, service or driver setting was modified.
 
 `lie-q2-core-checkpoint-256k-20261020-r1`, plan
 `d49c5db5e7ec983f091f03214312f2aa8aaedeeb1e57ec443919ae3ee34b651e`,
-completed all6 commands, both masked preflights and independent review0.
+completed all6 commands, both masked preflights and independent review 0.
 Main curves contain128 exact PP2048/TG128 C1 points per mode through262144;
 YaRN2/context262273, serving RAM cache0, explicit forced temporary snapshots,
 no replay. Four preceding8K controls match saved/new same-mode output IDs;
@@ -6784,7 +6804,7 @@ GPU-masked decode-only integration is not admission for another GPU scope.
 
 ## R26/R27 Q2 stage study fully released — October19
 
-R26 planf237aa04 completes16 original-model jobs/review0,41 hashes and exact
+R26 planf237aa04 completes16 original-model jobs/review 0,41 hashes and exact
 local replay. R27 planbdc8a2a6 completes both model commands0 but frozen review1
 on an incorrect ELF/profiler LDS comparison; failure remains preserved. All31
 profile hashes verify; separate corrected offline review passes. Both external
@@ -6872,7 +6892,7 @@ R5 strong426bd2013f0ea2dbb794c890ac17ed87c88fe9dcee15b9441645cdd7b1d3ffe2;
 release45a335ac67e784e2050f23fdc6d8aaaa2326a0d9daa4c3d78fc30ac55a24adc3.
 
 R6 `lie-q2-ssm-tile-normal-20261019-r6` completes16 original-Qwen Q2 AR jobs,
-frozen review0, byte-identical local review and41 locally verified hashes.
+frozen review 0, byte-identical local review and41 locally verified hashes.
 Plan66fc99310f441d4ea85ca11faeef32f9be390d72e511b21ae346a8765dddc13b;
 strongd457b4b94596903918c10a7dfff7eb6018deba7a00117bbc6078c4f026866e82;
 release816ce13d9f1e35a3a5125f0a5d1cac5f656f7806d9cad18d1cef88b79ff24b01.
@@ -6960,7 +6980,7 @@ review,69/41 artifact hashes, byte-identical local replay and external closure.
 R230 strong6b087e6673ee6abba1ce73453cd536892f93cf77d6cfaf84f976ecd1ce51adab,
 releaseae9df4cdd1176d8b3d014eb6f7ee69491ab04d0b111b4f6c286b8a4ea48a6377.
 R231 plan566b8bc6d477c4a6afdedec43ea58028ffb210800dfdeeb0cc60043ca266b96f
-then completes four separate2K/TG128 profiles, frozen review0,49 hashes and
+then completes four separate2K/TG128 profiles, frozen review 0,49 hashes and
 identical local replay. Strong642192bf7a961d3f544d116435d54be3b0965607d07baf4bba2ab15253a94ba3;
 release4ad7ee5e682cc5d6c975cc9fbc53a7bfaddc95997f1d0fe07ab7fb2cf3b05258.
 Two external scans verify owned identities/groups absent, KFD empty, model
@@ -6975,12 +6995,12 @@ R228b linked-object fixture passes420cases/1120 full-array pairs/14 graph compar
 
 ## R228 standalone fixture released; R228b linked fixture completed — October19
 
-R228 strong224c6e50463349f444cde5b92fcdc3b8fef205cb8f484dda45a96765f3f79577, releasee809103cd7efd76d1f8d9e1b6a5709817f8f05f8946e0e930221a702360f807c;17 hashes and external closure pass. R228b plan8393ec3ce302733085711f2e8997d3273701504f1e3484503cb36efb3d2ad3af repeats the numeric gate using exact provider objects, workload/review0; collection/external verification pending. No model inference or future grant.
+R228 strong224c6e50463349f444cde5b92fcdc3b8fef205cb8f484dda45a96765f3f79577, releasee809103cd7efd76d1f8d9e1b6a5709817f8f05f8946e0e930221a702360f807c;17 hashes and external closure pass. R228b plan8393ec3ce302733085711f2e8997d3273701504f1e3484503cb36efb3d2ad3af repeats the numeric gate using exact provider objects, workload/review 0; collection/external verification pending. No model inference or future grant.
 
 
 ## R226 attribution closed; R227 HC verifier extension pending — October 19
 
-Two repetitive traces collected, 29 hashes and external closure pass. Frozen reviewer1 is preserved; corrected offline review0 and negative controls pass. Target HC scalar up/down cost295.767 ms of1365.478 ms decode kernels, because shared-HC admission covers2/3 but observed verifier rows are4..8. R227 extends only existing template instantiations/admission; CPU normal+ASan/UBSan3/3 pass, GPU/model qualification pending. No performance or default promotion.
+Two repetitive traces collected, 29 hashes and external closure pass. Frozen reviewer1 is preserved; corrected offline review 0 and negative controls pass. Target HC scalar up/down cost295.767 ms of1365.478 ms decode kernels, because shared-HC admission covers2/3 but observed verifier rows are4..8. R227 extends only existing template instantiations/admission; CPU normal+ASan/UBSan3/3 pass, GPU/model qualification pending. No performance or default promotion.
 
 R226 strong `f360a36ee360319eba5eed40a0acae51c1b57ef396372706dce6691476fe70f9`; release `ab8c1e15004061f5b7e8d3f844ed1261d65645e9b2c735ee0e3b3b0fafd73da5`. No owned workload or future grant. Full record: `evidence/refactor-e09-v-mtp-corpus-20261018/r226-mtp-repetitive-attribution/REPORT.md`.
 
@@ -6988,7 +7008,7 @@ R226 strong `f360a36ee360319eba5eed40a0acae51c1b57ef396372706dce6691476fe70f9`; 
 ## R225 fully released; R226 repetitive attribution frozen — October 19
 
 R225 plan8252c009aa10daca38637b71788f50384872bda191ded8b94f665547b238d7c4
-passes16 original-Q2 jobs/review0,39 hashes, identical local replay and external
+passes16 original-Q2 jobs/review 0,39 hashes, identical local replay and external
 owned-process/group/KFD/model/registry checks.
 Strongaa0b90c30edbebcefb3973fae47785a069b52b8e596e2e36cfd19ebd0e1cb1ce;
 releasefecdf537cf8361b1b522fd5ad55f9843e8156aec5de07feb9278b93bcbd5da8f.
@@ -7003,7 +7023,7 @@ retained locally. Neither started a workload. No future grant.
 
 ## R224 fully released; R225 repetitive guard frozen — October 19
 
-R224 planf871380f732e5fe8036d7fd9ba3d0fad11b84f3a2bee02639410fe65376aa9ca passes32 jobs/review0,
+R224 planf871380f732e5fe8036d7fd9ba3d0fad11b84f3a2bee02639410fe65376aa9ca passes32 jobs/review 0,
 69 hashes, identical local replay and external owned-process/KFD/model/registry
 checks. Strongf73229f20a30a3e921bc1b0a3efc57de06b14545eb240c73baa9cf088f8fb594;
 release1e83fc8238ddbbe9f96c1aa8fac26d0b44f7bf7e416942aea61207d3c8971356.
@@ -7034,7 +7054,7 @@ follows. No default promotion, task-quality claim or future grant.
 ## R222 fully released — October 19
 
 Plan 8ce1e6dcec4af02eb79863daeebda86d561f5e05a1557bb3decf4487d9143ffb
-passes four original-Q2 profile requests and review0;49 hashes and identical
+passes four original-Q2 profile requests and review 0;49 hashes and identical
 CPU replay pass. Strong b761c586a5500da8638999b4455ba15294fd47815f9225af194a72bc616a9a19;
 release feeb6ee8cbd74fae420300b1ab79980c1485adb5705fdc2d7ead3fcc5d718056.
 External owned-process/group/KFD/model/registry checks pass; a fresh read-only
@@ -7046,7 +7066,7 @@ Any next run requires a fresh bounded plan/live checks under standing waivers.
 ## R221 fully released; R222 bounded attribution prepared — October19
 
 R221 plan67c1642b2203aa0422836ef9fc99282c0b4323a526d6e617a194c8ec7fe32c2a
-passes40 jobs/review0,85 hashes and byte-identical CPU review. External
+passes40 jobs/review 0,85 hashes and byte-identical CPU review. External
 owned-process/KFD/registry/model checks pass.
 Strong90d8bca206a504b720ad13a01e0f19db7b1c56a62df0baaeb78e6e2f54f319c3;
 release24e0ecea5b40630ad02b4b296b9a68a28a0a84ca95aac4e29185dd3facce5da9.
@@ -7083,13 +7103,13 @@ R219 provider/product builds remain local GPU-masked work only.
 
 ## R218 fully released; R220 bounded numerical fixture — October19
 
-R218 plan465260c66ab1bbc1ee2b9e84957c59a14e97b7fe2007c436d88a0768133be25e passes40 original-Q2 jobs/review0,85 hashes, CPU replay and external checks. Strong3a382385ac8623579a6742426334331f97b270c7a03643d5f6809578c39a7c81; releaseacf6e33b8eeb153ff787b92ffaae04b9e9fa65acf700f0849b357bd9b178b012. R217 predecessor numeric fixture also fully collected/released,16 hashes. R220 plan20c457d3608ef4ab7c304488498fb01edcf4d312d3a72fc79d87085490e2ad27 is a separate single synthetic F16 HC cache fixture,108 cases/124 reports, no inference,650s command/1200s whole/CPU98C. Standing FD/GLM-off waivers and fresh live gates apply; keeper owns retirement/strong/release even on failure. No future grant.
+R218 plan465260c66ab1bbc1ee2b9e84957c59a14e97b7fe2007c436d88a0768133be25e passes40 original-Q2 jobs/review 0,85 hashes, CPU replay and external checks. Strong3a382385ac8623579a6742426334331f97b270c7a03643d5f6809578c39a7c81; releaseacf6e33b8eeb153ff787b92ffaae04b9e9fa65acf700f0849b357bd9b178b012. R217 predecessor numeric fixture also fully collected/released,16 hashes. R220 plan20c457d3608ef4ab7c304488498fb01edcf4d312d3a72fc79d87085490e2ad27 is a separate single synthetic F16 HC cache fixture,108 cases/124 reports, no inference,650s command/1200s whole/CPU98C. Standing FD/GLM-off waivers and fresh live gates apply; keeper owns retirement/strong/release even on failure. No future grant.
 
 
 ## R215 attribution fully released — October19
 
 Plan e0417f3bdbb458fc94080c5c8a58119b0cad73a22dd6863b2d1614c82238b4ae
-completed six profiled requests and review0. Collection67 hashes and independent
+completed six profiled requests and review 0. Collection67 hashes and independent
 CPU replay pass; external process/KFD/model/registry verification passes.
 Strong d259d083de8553dc64b01ddf5e4a79935a69bc831b8c4ada39f6bea3d39467f6;
 release e53ae88ce575f33ca38d833e37cff2ae8a766bdf13db1bfad24677c2d2fa663b.
@@ -7140,7 +7160,7 @@ comparison requires fresh frozen plan/live checks under standing waivers.
 ## R208 released; R209 matched milestone — October19
 
 R208 plan c98e4d752f3655d0e4fe9f0ba04e818f6ab628c3c8e3a94bced4c10cce8b7a75
-passes workload/review0 and13 collected hashes. Strong
+passes workload/review 0 and13 collected hashes. Strong
 0662cb7dc88900febb4628d1aaf0c7f97cb18878c72ccf15c289dfe76e700f02;
 release2278fc9887e47c79020d198e3da0e788550ce1321d00cc2e2e91e5f636749b42.
 External retirement/KFD/model-metadata/registry verification passes.
@@ -7176,7 +7196,7 @@ as on success. R206 preparation is local GPU-masked only.
 
 ## R203 closed; bounded sampled capture R204 — October 19
 
-R203 passes workload/review0 and identical local CPU replay,25 verified artifacts.
+R203 passes workload/review 0 and identical local CPU replay,25 verified artifacts.
 Strong f688e68cd9865b8818fa3211ca105c52e976effde83aa74426bdf8cceddd67f2;
 release0541a9fbf54e958a76622709b05f1d2b5db1acce6a3ae0ec1b9d7604ab1f771f.
 External owned-process/KFD/registry/model-metadata verification passes.
@@ -7200,7 +7220,7 @@ release and external verification on success or failure; no future grant.
 ## Native cycle diagnostic fully released — R201, October 19
 
 Pland85132fbeaec9f15ad4a638ade8edee1ae8e94358601ec56896daabb951e2f3d
-completes all three original-Q2 diagnostic commands and review0;32 hashes
+completes all three original-Q2 diagnostic commands and review 0;32 hashes
 verify and local replay is identical. This is diagnostic delivery, not
 numerical or throughput qualification. Strong
 bebac36dfd0ee5282d500b0e8eda248ab5008942fc1e6129552829254c5d11bd;
@@ -7228,7 +7248,7 @@ closure/release/external checks remain mandatory. No future grant.
 ## Latest matched cache window fully released — R197, October 19
 
 Plan29963d8c1b26385f3087350325ea01c985c7602eea71d50624371e69e0aefb88
-completes eight original-Q2 core walks/32 jobs, remote review0 and matching
+completes eight original-Q2 core walks/32 jobs, remote review 0 and matching
 local CPU replay;69 hashes verified. Strong closure
 4727382089ba25e9929a16de89e2c67e2f5104d0febaa349ef6bac441757d6b9;
 release d6af67f8b78716fb802eda6b557222e54a908c9278321eee2c34c1472c85e98c.
@@ -7283,7 +7303,7 @@ a new full-chunk qualification must freeze against this actual release.
 
 R189 plan3cdb1fd538b70256a832971ed772705121e4ffc77f3dec4d0e59ddc94408a456
 passes10 original-weight exact cache comparisons and19 state refusals;
-workload/review0,13 hashes, external closure passed. Strong
+workload/review 0,13 hashes, external closure passed. Strong
 b2aeb62bd4b28f4326e52592490dcac1da58833df6db27423b8d096080754e6f;
 release daff5d93a645fab9ddb2e80bd0d568038b6d2360490ffe85d5c8b725c29f1df2.
 No owned .157 job, waiter or reservation remains. Matched local control build
@@ -7291,7 +7311,7 @@ precedes a separately frozen throughput window under standing owner waivers.
 
 ## Predictor stage diagnostic released — October19,2026
 
-R187 diagnostic completes28 stage comparisons; workload/review0 means the
+R187 diagnostic completes28 stage comparisons; workload/review 0 means the
 trace is complete, not numerical qualification.13 artifact hashes and external
 closure pass. Plan a8842b09f47ea3c244822b8ea802add519d99ace526d39f7f482113692f127d7;
 strong4f43523fe2735279030451a442d9b6570add33e9dddcc1f3659d423ada5124e3;
@@ -7334,7 +7354,7 @@ waivers, pinned to the latest actually verified registry predecessor.
 ## HC pair normal-corpus throughput released — October19,2026
 
 R175 plan1a43963790944014e8560fc8029e46322ee27f4196b7e590d6dc1230ff631f53
-completes12 original-Q2 unprofiled commands/48 jobs, workload/review0,
+completes12 original-Q2 unprofiled commands/48 jobs, workload/review 0,
 77 verified artifacts and identical local CPU replay. Independent external
 scans confirm owned identities/groups absent, KFD empty, model metadata
 unchanged and exact release registry tail. Strong
@@ -7410,7 +7430,7 @@ lease/waiter/reservation or future grant exists. Later scopes need fresh gates.
 
 R157 plan29f5294d11cbbf628ab8772f8c8f92b77bed79245440e21870d4926987979a7b
 completes six unprofiled AR/previous/current/current/previous/AR arms,36 greedy
-jobs retaining128 IDs each, workload/review0.81 hashes and independent external
+jobs retaining128 IDs each, workload/review 0.81 hashes and independent external
 checks pass. Strong941c35c3ea2f7c41de22198f45b8a01b99f96d7135e188221f99236f43c98a07;
 release207ff901dfb638aad89e15d09e1ac0c73430565528fd2331a8d34353e1500ca4.
 No owned GPU job/FD/lease/waiter/reservation or future grant remains. Local
@@ -7433,7 +7453,7 @@ under standing waivers and all fresh gates. No future grant or overlapping work.
 
 R155 plan4a9e4d4da13726447741a98beddf7b67208932e1202f2c205996c7b70c5eb52e
 completes996 reference/owned cases and exact expected launches for all14 shared
-families, workload/review0.15 artifact hashes and independent external closure
+families, workload/review 0.15 artifact hashes and independent external closure
 pass. Strong13caac0aed09163226cec9aa2757391d2319a0812391f8ce6a0ae87310aa215f;
 release5b5d52aacf740f210b45500575fa55305afb2705d59a6397241a31b903c6d0f7.
 No model inference or performance claim. No owned GPU job/FD/lease/waiter/
@@ -7443,7 +7463,7 @@ remain mandatory for later bounded scopes.
 ## HC-down8 original-model comparison released — October18,2026
 
 R132 plan1309a2f3e61d67d456ace31199bd08c353ccbed74e6c70aa783d77db253d20d1
-completes all six unprofiled arms plus the launch-only trace, workload/review0.
+completes all six unprofiled arms plus the launch-only trace, workload/review 0.
 All37 original-model jobs retain128 matching IDs and zero cache reuse;
 1386 packed HC8 launches are verified.89 hashes and external retirement pass.
 Strongc7c6448158d3632ad4c8ce65db80eb1710e5a56cbdc77fd9f608322fdcca6601;
@@ -7464,7 +7484,7 @@ No future grant; standing waivers and fresh live admission gates still apply.
 
 ## Current-credit trace and HC numerical diagnostic released — October18,2026
 
-R121 current-source diagnostic profile completes four commands, review0,
+R121 current-source diagnostic profile completes four commands, review 0,
 81 hashes and independent external closure. Strong
 ccc5a27c4b5394f819f53844d93ab55800881f0125205ee181a37b32406fee2d;
 release2eef4431d6b270aa9de831246b98b345c4fab8037fa9a49f5b81a7fb5413b015.
@@ -7481,7 +7501,7 @@ the standing owner lock/GLM-off waivers.
 ## Matched credit throughput comparison released — October18,2026
 
 R120 plan76bb476acab19f14f92b8f246e331406c12e5e6b3aa2997c28fa27ac97c4d788
-completes all six AR/legacy/window/window/legacy/AR arms and independent review0;
+completes all six AR/legacy/window/window/legacy/AR arms and independent review 0;
 73 hashes and independent external scans pass. Same original Q2, C1,
 chunk2048/TG128/cache0, all36 jobs retain128 matching IDs and no cache work.
 Strongf4e9bf6eee13c7227752401a372d3e9992be2d7ccfbdc02178d27f1ef152e040;
@@ -7494,7 +7514,7 @@ The standing owner lock/GLM-off waivers remain in effect until further notice.
 ## Credit correctness and subsequent throughput scope history — October18,2026
 
 R119 original-Q2 credit correctness passes18 complete128-ID AR-equivalent
-jobs, greedy eight-row copies and two rejected eight-row chains; review0,
+jobs, greedy eight-row copies and two rejected eight-row chains; review 0,
 58 hashes and independent external closure pass. Strong
  db5ecb400274c0f3f8d5afc520fa1233cbca6f14f50ab1e9adfc351a7d6faf14;
 release0764ced4925a421d64c7f534079ccd839739629c315e7fb9f0604a4db4ff1c8e.
@@ -14703,7 +14723,7 @@ Neither failed scope produced a performance result.
 
 R54 ordered-fixture plan
 `93b7d2f05a51da0b41977472716ac9d9b6a21d835b6a2d3795e8548487729ae3`
-completes synthetic numerical/component timing exit0, independent review0,
+completes synthetic numerical/component timing exit0, independent review 0,
 17hashes and identical full local replay. Strong
 `306c0b6d697dfedf410b888c395ab57c950bbcfa72dea1f4174bd5f31adc590b`;
 release `0ddf5b95b3551ebebaa121f5de405f500abee04e4867ff7cfc9b1395f3e98cf0`.
@@ -14825,7 +14845,7 @@ remote build, installation, tuning, model mutation or foreign cleanup.
 ### 2026-10-20 — R73 diagnostic fully released
 
 Plan `abf95065c3d0ead4dfa31550d0e52712b09d133ef8d654e8369ebdf1e3f5b3c2`
-completes six original-Qwen Q2 diagnostic walks /24jobs, frozen review0,
+completes six original-Qwen Q2 diagnostic walks /24jobs, frozen review 0,
 identical local replay and59verified collection hashes. It uses unchanged
 selected GPU modules plus host probes and read-only bounded observations;
 no production kernel, host setting or model file was changed.
@@ -14853,7 +14873,7 @@ window requires its own frozen plan and fresh live admission.
 ### 2026-10-21 — R133/R134 independently retired
 
 R133 plan3b73d1510e4f9eb792912b61affb1d9d39ae9151a0898b27d1884b92b0ed6e98
-completes16 diagnostic model jobs, frozen review0, identical saved-data
+completes16 diagnostic model jobs, frozen review 0, identical saved-data
 replay and45verified hashes. Strong
 `c7814870a8ee9cb5bacafae24f1f65ead6d8666980cdd11f699cfd4d8d72126a`;
 release `8a7ccc8871c8d17fb627f80fc054f2dd6f72db00a07cf94b34b178b596abe15e`.
@@ -14900,7 +14920,7 @@ A frozen plan alone is not admission.
 
 ### 2026-10-21 — R135 retired; R136 integrated I/O qualification frozen
 
-R135 plan035e87ac completes32original-model jobs and frozen review0;77hashes
+R135 plan035e87ac completes32original-model jobs and frozen review 0;77hashes
 verify. Strong187d20520b44a8385f6512bfc59bf912769c36f9eab96a0a1e7b7ac5db3cff7c;
 release7996d2456867904797fdd49559f169fb60dd5c944906175c846ef31103bc9373.
 External two owned PID/group scans, KFD, modelstat and registry tail pass.
@@ -14967,7 +14987,7 @@ The frozen plan is not admission and no new model/default variant is enabled.
 
 ### 2026-10-21 — R138 retired; R140 SSM current-model comparison frozen
 
-R138 frozen review0/full-array replay passes;21hashes verify(20local, full
+R138 frozen review 0/full-array replay passes;21hashes verify(20local, full
 array gzip retained/reverified remotely). Strong1fa27f12695cc74693641b96df06b41ec2e6596142ed5973edc9476e7eb0f184;
 release68317b1b87ff328b4bc0c4f810b7f08c95d9272a8947428b900bdf0cb50430d8.
 External two-scan retirement passes. Numerical component is exact, but its
@@ -16905,7 +16925,7 @@ global cache flush, foreign cleanup, MTP optimization or future grant.
 
 ### R321 actual completion/release
 
-All26 original-model jobs/frozen review0;148 artifact hashes, exact independent
+All26 original-model jobs/frozen review 0;148 artifact hashes, exact independent
 CPU replay and external retirement pass. Native128-ID vectors/physical prefixes,
 48newBN64 actual launches, unchanged other prefill/AR dispatch/geometry and HSA
 images match. Control/candidate PP1658.232/1648.445at2K and1517.414/1506.773at8K;
@@ -17334,7 +17354,7 @@ Frozen scope is not admission; actual admission.json establishes START.
 ### R335 verified START and FINE — October25
 
 Actual admission2026-10-25T02:03:17.016021+00:00, supervisor70915/start29495745,
-both masked preflights0. All eight frozen commands/final independent review0;
+both masked preflights0. All eight frozen commands/final independent review 0;
 26original-model frontiers and native output/HSA checks,148hashes and exact
 masked CPU replay pass. Strong SHA256
 `a891bde63c326b860e417d2c641f5297fcc0cf872a896634d7f5635c374c8823`;
@@ -17683,7 +17703,7 @@ or performance scopes require fresh frozen plan/live checks.
 
 Run `lie-ple-wait-profile8k-20261028-r507`, plan SHA256 `0ff93ffaa0056dd16bbdc540e5dbf5351f409ad553b3ba14d45cccf3acab06db`. Two actual C1 AR/noMTP corpus walks, physical2K/4K/6K/8K,PP2048/chunk2048/TG128,capacity262273/YaRN2,RAM0/liveOFF/SSD0. Same R506 private C17 observer binary and HCoverrideOFF in both. Kernel/HIP/HSA/async-copy/marker CSV plus ancestry JSON retained. No throughput or causal attribution claim; eight full output vectors, complete loaded HC images and storage policy required. CPU100C,900s/case,2400s/window. Fresh predecessorR505 strong1bb7bb77/releaseceba65dd,boot/registry/KFD/modelstat/RAM/storage/library identities pass. Standing original-FD/peer waivers:leases=[],owner-waived-five-fds,no lock operation or ownership claim. Bounded owned groups,collection/hash,independent CPU review,strong closure,release and two external scans mandatory. No remote build/install/tuning/model hash/mutation/cleanup/future grant.
 
-R507 FINE: workload/review0;69hashes/exact CPUreplay/8full vectors/4whole HCimages pass. Strong `14aafc2282f14374834968b1128f5df90951a4394a28f369d0af4c4f15196617`, release `a46f62afac57b224338579538dc093ac9dd0241f0d57944f07a69486f1524867`. Two external owned-PID/group/KFD scans clean,boot/modelstat/registry match; CPU/GPU88.375/70.0C. leases=[];no waived-lock operation/ownership claim,ports unassigned/unchecked,no future grant. Correlation25controls passes;no unprofiled performance or historical-cause claim.
+R507 FINE: workload/review 0;69hashes/exact CPUreplay/8full vectors/4whole HCimages pass. Strong `14aafc2282f14374834968b1128f5df90951a4394a28f369d0af4c4f15196617`, release `a46f62afac57b224338579538dc093ac9dd0241f0d57944f07a69486f1524867`. Two external owned-PID/group/KFD scans clean,boot/modelstat/registry match; CPU/GPU88.375/70.0C. leases=[];no waived-lock operation/ownership claim,ports unassigned/unchecked,no future grant. Correlation25controls passes;no unprofiled performance or historical-cause claim.
 
 ## 2026-10-28 — R508 matched HC full256K frozen
 
@@ -18707,7 +18727,7 @@ Run `lie-q8-cu-normal-model256k-20261105-r758`,plan `bc04640a16b5dfe2f459dcd6041
 
 ## 2026-11-05 — R758 START and first actual profile verified
 
-Plan `bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2`;admitted `2026-11-05T21:08:11.773472+00:00`,supervisor267075/start131405154,both masked preflights0. At20261105T211145802220Z the same supervisor is live,control256Kprofile/case-review0 with128prefillchunks/native48/CU0 and36/12shape calls,candidate profile active,KFD267171. No release. Frozen8command scope unchanged;no restart,new GPU window,normal selection or future grant.
+Plan `bc04640a16b5dfe2f459dcd6041f6a5cbcf7b470197e78be0870f6e977e1acd2`;admitted `2026-11-05T21:08:11.773472+00:00`,supervisor267075/start131405154,both masked preflights0. At20261105T211145802220Z the same supervisor is live,control256Kprofile/case-review 0 with128prefillchunks/native48/CU0 and36/12shape calls,candidate profile active,KFD267171. No release. Frozen8command scope unchanged;no restart,new GPU window,normal selection or future grant.
 
 
 R758 read-only update at20261105T211645542205Z:same supervisor267075/start131405154 live,both256Kprofiles/case reviews0,native48/CU0 versus native0/CU48,all128prefill chunks and36/12shape calls perprofile. KFD267256 observed while the bounded keeper and current warmup remain active. Separate frozen pair-reader comparison passes allothergeometry and zero prefill/decode interval residuals. No release,unprofiled PP/TG result,promotion,new window or future grant.
@@ -18850,7 +18870,7 @@ kernel,promotes no artifact and grants no future window. The original keeper
 still owns bounded GPU retirement,strong closure and release.
 
 
-R780 first measured A-pair completes with model/case review0 in both arms;
+R780 first measured A-pair completes with model/case review 0 in both arms;
 candidate-a elapsed865.272s. At02:22:50UTC the same supervisor owns candidate-b
 client275009/start133290313;fresh observation at02:25:46UTC confirms the same
 identities at64K. Read-only first-pair inspection initially returns SSH255/
@@ -18989,12 +19009,12 @@ read-only SSH banner timeout255/empty stdout is preserved;unchanged retry
 confirms live identities. No workload restart,new admission,model throughput
 publication,normal selection or release is inferred from these checkpoints.
 
-R785 both diagnostic profiles model/case review0. Read-only closed-review
+R785 both diagnostic profiles model/case review 0. Read-only closed-review
 inspection verifies actual normal uniform372early/1152late launches,exact
 loaded target images,all128chunks,unchanged other geometry/decode counts and
 matching profile outputID. Instrumented target+959905505ns and other kernels
 +4720733462ns are retained,not throughput or a hardware-cause verdict.
-Control full warmup model/review0 in863.562s;candidate warmup live on the same
+Control full warmup model/review 0 in863.562s;candidate warmup live on the same
 supervisor278480/start133965570,client278955/start134095683. Bounded64KiB
 tail observes12K completion;not a completed warmup or final performance.
 
@@ -19511,7 +19531,7 @@ Mini retirement,strong closure,release and external verification.
 ## 2026-11-07 — R848 complete original Mini retirement and local collection
 
 The original admitted R848 scope completes19/19 tasks,12PASS,5native reward0,
-2context exceptions. Evidence review0 is separate from quality. Strong closure
+2context exceptions. Evidence review 0 is separate from quality. Strong closure
 b9f7d5c733484a87ddd3fc9eb87e9ef419914795a1f335294e9fb1effd7cef44 and release
 4fd98024a5fbe4849fdaa42741559afbc024c6bf4b55f61033a78776cdeaa2f1
 at09:02:42UTC bind plan2be1c22b3cf4aa6026db8016c3f3cb78c56b9fd681f9e97aa7aa0edc855298d5.
@@ -19530,7 +19550,7 @@ A later HC/Q8 scope needs its own fresh plan and live admission checks.
 
 After verified Mini R848 retirement, actual masked numerical build R854 admits
 09:14:43UTC,plan d1c166bef67bbbb4b3ea20f2f86b4577f6da373abe78d727cc244883ebce7505.
-Build/review0;663hashes and external retirement verify. R855 configure failure
+Build/review 0;663hashes and external retirement verify. R855 configure failure
 and R856 post-build checker failure retain original nonzero statuses; their
 575/644hashes and independent failure-release checks pass. R856 actual compile,
 link and CTest0 are reconciled locally without changing its frozen evidence.
@@ -19552,13 +19572,13 @@ own fresh frozen scope and live gates, with no implicit grant from this receipt.
 
 R858 numerical build failure and R859 checker failure preserve their original
 nonzero receipts and complete collections/external verification. R860masked
-reused-object link/test/review0 verifies774hashes and releases5bcb96d42b77819a20430189fdfffbe14f316bdd4e844b29146e10e31e6f63cf.
+reused-object link/test/review 0 verifies774hashes and releases5bcb96d42b77819a20430189fdfffbe14f316bdd4e844b29146e10e31e6f63cf.
 No kernel numerical recompilation is used to erase either failure.
 
 R861plan076ce3f3a9dac534520087a5544f32120ae315e36c3fac774fa1658d5cf14278
 admits10:23:12UTC,keeper1100950/start144816245 after fresh boot/registry/KFD/
 model/SDK/thermal/resource checks and actual masked preflight0. One bounded
-synthetic Q8 operator runs,then CPU review0 and owned retirement. Strong closure
+synthetic Q8 operator runs,then CPU review 0 and owned retirement. Strong closure
 0120cfe4b7a82432c15b075e37609aff725a0b0aae77ab6bb1a648c0881d5c00;
 releaseec79d24943a54a3c50e71b287b618db38a84bb927b4b74af607cd294909eae43
 at10:23:21UTC. Two external PID/start/group/KFD scans empty,model metadata
@@ -19709,7 +19729,7 @@ cases pass; this record is not a model-route or throughput qualification.
 
 R869admits16:09:04UTC,keeper1327787/start146889872,after fresh live gates and
 two actual masked preflights0. Both original-Q2 8K/TG4 profiles and independent
-review0;strong20fa9360ba1accdc8df5735da52259ad71ec463f531ed3f188db3d416ed8cc5b;
+review 0;strong20fa9360ba1accdc8df5735da52259ad71ec463f531ed3f188db3d416ed8cc5b;
 release3f5fb411a6a14a65340cf088276471abae808d337b5706630501d86653af5868
 at16:09:45UTC.55hashes/exact saved trace replay/two external owned-group/KFD
 scans pass;model metadata unchanged and registrytail matches. Owner-waived
