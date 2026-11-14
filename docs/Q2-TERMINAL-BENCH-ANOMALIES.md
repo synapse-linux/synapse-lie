@@ -11,6 +11,27 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1060 is now complete and externally retired: one original break-filter PASS
+and one scheduler AgentTimeoutError at the 10800-second agent limit. Whole-task
+times are 1596.657525/10868.793766 s. Fifteen aggregate reasoning-only STOPs
+were observed before release. The frozen independent review fails with
+UnclassifiedExecutorOutcome; false strong/release result flags remain intact.
+Retirement and all 932 inventory hashes pass. The no-newline policy is not
+promoted and the two selected tasks are not a full Core-19 score.
+[Final task outcomes, timing and failed review](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json).
+
+The subsequently admitted R1063 numerical capsule reproduces the actual short
+EOS row on the exact 5744-token prompt plus 49 accepted tokens: all 248320 raw
+F32 logits are bit-identical. The three independent reconstructed prefix controls
+also agree; eleven native arms complete. Preflight/workload/review/launcher
+exit 0; all 326 artifacts and strong/release/external retirement pass. No
+row-altering prefix/state discrepancy occurs at this observed frontier.
+R1065 already reproduced its original sampler law and positive EOS mass.
+This is not a replay of the whole entropy trajectory, a universal MTP proof
+or a quality fix. The client predates the R1067 cache patch, so that patch
+still needs original-weight qualification. Three stable IDs closed/five open.
+[Actual row equality and explicit limits](development/validation/mini-actual-eos-prefix-result-r1063-2026-11-14.json).
+
 R1066's separate timing investigation rehashes 1027 retired R1035 inputs and
 finds exactly one changed final token in all 473 consecutive prompt pairs.
 None can reuse the previous complete prompt as an exact prefix. This is an

@@ -1,3 +1,37 @@
+## 2026-11-14 — Mini policy fails scheduler; actual EOS logits reproduced exactly
+
+R1060 is fully retired and collected: 932 inventory hashes verify. One attempt
+per selected original task gives break-filter PASS in 1596.657525 s and
+scheduler reward 0 / AgentTimeoutError at its 10800-second agent limit
+(10868.793766 s whole-task wall). Their canonical phase rates are respectively
+1299.760 PP / 34.137 TG and 1233.415 PP / 37.195 TG. The second task executes
+6404913 prefill tokens, with 5192.829 s PP and 5061.310 s TG; those are not
+whole-task latency. Fifteen aggregate reasoning-only STOPs were observed.
+The frozen review reports UnclassifiedExecutorOutcome; its exit/failure and
+false strong/release result flags remain preserved. Independent external
+retirement passes with keeper/server absent. The no-newline policy is not
+promoted and this two-task screen is not a full Core-19 score.
+
+After fresh predecessor checks, R1063 runs the already qualified actual-EOS
+capsule. The initial port bind refused during post-release socket turnover;
+a later read finds no sockets/KFD clients and the unchanged gate passes. No
+competing scope is bypassed. Preflight, one 30.054-second numerical command,
+review and launcher all exit 0. All 326 inventory artifacts are rehashed
+remotely and locally; strong/release/external retirement pass.
+
+For the exact 5744-token prompt plus 49 accepted tokens, all 248320 raw logits
+equal the actual short-EOS row bit for bit. Three independent reconstructed
+prefix controls also agree. Eleven native arms complete; a full independent
+operational review of all arms is not claimed. This excludes a row-altering
+prefix/state discrepancy at this observed frontier. R1065 had already matched
+the original sampler's EOS probability/law there; whole entropy, changed
+generation and universal neural correctness remain unproved. No EOS mask,
+forced answer, task/harness patch or quality promotion follows. The numerical
+client predates R1067 and does not qualify the new cache patch. Three issues
+closed/five open; no GPU scope remains active.
+[Original task outcomes and failed review](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json) ·
+[Actual neural-row equality and precise limits](development/validation/mini-actual-eos-prefix-result-r1063-2026-11-14.json).
+
 ## 2026-11-14 — stable serving-cache frontier; native HOST checks pass
 
 R1066 rehashes 1027 inputs from the completely retired R1035 suite. All 473

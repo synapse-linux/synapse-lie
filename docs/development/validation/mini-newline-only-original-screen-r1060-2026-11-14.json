@@ -70,33 +70,24 @@
     "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
     "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
     "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/observe-20261114T074142582168Z.stdout": "6ac875c1803726f4c803f394a6cbd83ace95da9c4d6fe840f5ccb0c879a97d28",
-    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/observe-20261114T075140674969Z.stdout": "e12409012a8cb495e4671153a7404b713c3344ee81163754056e10cd955fe46e"
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/observe-20261114T075140674969Z.stdout": "e12409012a8cb495e4671153a7404b713c3344ee81163754056e10cd955fe46e",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/collection-verification.json": "e828cca3f8e4bbba2b2551fd4886e96cba50fdaab48fca7277b58bc8fb70079a",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/monitor-result.json": "7ab8d640a5c7043261960067c70602427aa119fb3770717b247982c6a1ade059",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/task-summary.json": "c54bc37c07c634e8638e02b3d754534a6d2593f07e63e624ff67d0f7adecf5c0",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/latest-observation.json": "7c12f9535edcb0b1250fbb60b70a393afc9efb24b49337f7c7e53cb717c278e5",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/final-outcome-projection.py": "6f688f57b1cc536f7401697adb3957f6ed95c398d0a2feea1ca366776bfe343d",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/halo-q2-mini-dry-quote-no-newline-20261114-r1060/strong-closure.json": "5464edf6a08314abb7c6e7b4766a520887add9627500c6314d0e5b8677fcaf81",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/halo-q2-mini-dry-quote-no-newline-20261114-r1060/release.json": "a6c16014da5f883073ee68810fd36611ce45bef2fa69daa2660fed07a464deb1",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/halo-q2-mini-dry-quote-no-newline-20261114-r1060/external-check.json": "e9cf24417d9a5303de2ea6c90555becfe200bff3e5da76cea47409cba4924c24",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/halo-q2-mini-dry-quote-no-newline-20261114-r1060/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/halo-q2-mini-dry-quote-no-newline-20261114-r1060/independent-review.json": "d17d8da0770b8c3cf7350e1060c4a402713c2757b11daa2f0925431824173632"
   },
   "lease_policy": "owner-waived-five-fds",
   "leases": [],
   "peer_ACK_claimed": false,
   "future_grant": false,
-  "completed_original_tasks": [
-    {
-      "task": "break-filter-js-from-html",
-      "passed": true,
-      "rewards": {
-        "reward": 1.0
-      },
-      "original_wall_seconds": 1596.657525,
-      "phase_rates": {
-        "prefill": 1299.7599541465825,
-        "decode": 34.13724001443207
-      },
-      "MTP": {
-        "mtp_drafted_tokens": 26321,
-        "mtp_accepted_tokens": 17916
-      },
-      "reasoning_tokens": 30194,
-      "exception_type": null
-    }
-  ],
-  "active_original_task": "llm-inference-batching-scheduler",
+  "completed_original_tasks": 2,
+  "active_original_task": null,
   "aggregate_generation_findings": {
     "completed": 23,
     "generated_tokens": 39390,
@@ -111,7 +102,7 @@
     "episodes": 0,
     "semantic_loop_freedom_claimed": false
   },
-  "entire_window_released": false,
+  "entire_window_released": true,
   "first_task_closed_native_audit": {
     "passed": true,
     "completed_task_only": true,
@@ -155,5 +146,111 @@
     "active_task_packets_read": false,
     "native_parser_classification_for_active_task_available": false,
     "original_task_restarted": false
+  },
+  "final_outcome": {
+    "completed": 2,
+    "reward_one": 1,
+    "exceptions": 1,
+    "full_Core19_score": false,
+    "attempts_per_task": 1,
+    "tasks": [
+      {
+        "task": "break-filter-js-from-html",
+        "passed": true,
+        "rewards": {
+          "reward": 1.0
+        },
+        "task_wall_seconds": 1596.657525,
+        "command_wall_seconds": 1602.0018135540013,
+        "actual_runner_exit_code": 0,
+        "PP_tps": 1299.7599541465825,
+        "TG_tps": 34.13724001443207,
+        "MTP": {
+          "mtp_drafted_tokens": 26321,
+          "mtp_accepted_tokens": 17916
+        },
+        "reasoning_tokens": 30194,
+        "phase_deltas": {
+          "prefill": {
+            "calls": 71,
+            "tokens": 126780,
+            "duration_ns": 97541087949,
+            "failed_calls": 0,
+            "tokens_per_second": 1299.7599541465825
+          },
+          "decode": {
+            "calls": 17901,
+            "tokens": 35813,
+            "duration_ns": 1049088912427,
+            "failed_calls": 0,
+            "tokens_per_second": 34.13724001443207
+          }
+        },
+        "original_receipt_sha256": "e978f167e6359eef5ed010dc64cdefb9e7429f1632899f8cab16e04f5a42b851",
+        "scheduler_counter_deltas": {
+          "completed": 17,
+          "cancelled": 0,
+          "failed": 0,
+          "output_validation_errors": 0
+        },
+        "exception_type": null,
+        "exception_message": null
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "passed": false,
+        "rewards": {
+          "reward": 0.0
+        },
+        "task_wall_seconds": 10868.793766,
+        "command_wall_seconds": 10873.677649410005,
+        "actual_runner_exit_code": 0,
+        "PP_tps": 1233.414963771507,
+        "TG_tps": 37.19491501366727,
+        "MTP": {
+          "mtp_drafted_tokens": 153525,
+          "mtp_accepted_tokens": 111957
+        },
+        "reasoning_tokens": 140861,
+        "phase_deltas": {
+          "prefill": {
+            "calls": 3191,
+            "tokens": 6404913,
+            "duration_ns": 5192829005751,
+            "failed_calls": 1,
+            "tokens_per_second": 1233.414963771507
+          },
+          "decode": {
+            "calls": 76327,
+            "tokens": 188255,
+            "duration_ns": 5061310126151,
+            "failed_calls": 0,
+            "tokens_per_second": 37.19491501366727
+          }
+        },
+        "original_receipt_sha256": "c4b11c114dfde790132a4bf7e70c2c9ba3df6daa84f1571dbe84da1c5eb2b0eb",
+        "scheduler_counter_deltas": {
+          "completed": 127,
+          "cancelled": 1,
+          "failed": 0,
+          "output_validation_errors": 0
+        },
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 10800.0 seconds"
+      }
+    ],
+    "original_review_passed": false,
+    "original_review_error": "UnclassifiedExecutorOutcome('unclassified_phase_failure')",
+    "strong_passed": false,
+    "release_passed": false,
+    "external_retirement_passed": true,
+    "artifact_hashes_verified": 932,
+    "original_keeper_and_server_absent": true,
+    "final_observation_at": "2026-11-14T09:35:37.411156+00:00",
+    "timeout_and_failed_review_preserved": true,
+    "original_harness_changed": false,
+    "new_task_attempt": false,
+    "new_GPU_work": false,
+    "future_grant": false
   }
 }

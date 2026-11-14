@@ -347,6 +347,14 @@ The [R1067 core cache correction](docs/development/validation/mini-stable-prompt
 captures and protects an earlier exact serving prefix; seven focused tests pass
 normally and under native sanitizers. Original-weight state/performance
 qualification is pending, and the active Mini server is unchanged.
+That [R1060 two-task screen has since closed](docs/development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json):
+break-filter PASS, scheduler AgentTimeoutError; the failed review is retained
+and the policy remains unpromoted. The
+[R1063 original-weight comparison](docs/development/validation/mini-actual-eos-prefix-result-r1063-2026-11-14.json)
+reproduces all 248320 raw logits at the actual short-EOS frontier bit for bit.
+All 326 collected hashes and external retirement pass. This narrows the
+inspected cause without establishing a generation-quality fix or qualifying
+the newer serving-cache patch.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.
