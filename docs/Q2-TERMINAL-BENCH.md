@@ -38,9 +38,9 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At20:44:21 UTC, **eight of19 tasks are finished: eight PASS, zero FAIL**.
-`headless-terminal` is running. This is finished-task metadata from the same live
-scope; collection, native format review and whole-window retirement are pending.
+At21:54:53 UTC, **nine of19 tasks are finished: eight PASS, one FAIL**.
+`mailman` is running. This is finished-task metadata from the same live scope;
+whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
 | --- | ---: | ---: | --- |
@@ -52,20 +52,41 @@ scope; collection, native format review and whole-window retirement are pending.
 | fix-git | 244.713s (4m05s) | 303.541s (5m04s) | Both PASS |
 | cobol-modernization | 436.133s (7m16s) | 8722.055s (2h25m22s) | Both PASS |
 | regex-log | 803.255s (13m23s) | 1003.946s (16m44s) | Both PASS |
+| headless-terminal | 3912.160s (1h05m12s) | 5029.657s (1h23m50s) | LIE FAIL; Gufo PASS |
+
+Headless has no exception: its original verifier passes six of seven tests and
+fails`test_cancel_command`, because the asserted output path exists after the
+keystroke/cancellation sequence. This tests the agent-produced HeadlessTerminal
+solution; it does not establish a failure in LIE request cancellation. Native
+agent execution is3454.789364s (57m35s), verifier403.417409s (6m43s); the failed
+test itself takes60.202070s. Its shorter wall than a successful reference is
+not a speed win. No generated solution, original test or score is repaired.
+
+The completed-task CPU audit finds one native parser rejection among the first
+eight tasks (nginx, an object ending inside a string), followed by29 in headless:
+27NO_JSON_OBJECT, oneINVALID_JSON, oneEMPTY_FINAL. All original parser replays
+agree with native rejection feedback. Headless has135 model replies,63 empty
+terminal waits and46,907 reasoning tokens; no bounded exact nonempty three-cycle
+at periods1..32 is observed. This does not prove semantic-loop freedom.
+Physical HTTP boundary attribution and final native hash reconciliation remain
+pending. These are preliminary diagnostics of completed tasks, not active
+mailman packets or a full-suite qualification.
+[First-eight native counters](development/validation/mini-completed-native-counts-r1097-2026-11-14.json) ·
+[Original headless failure, parser counts and verifier timing](development/validation/mini-headless-closed-native-r1098-2026-11-14.json).
 
 The finished regex task uses24,552 reasoning tokens. Live numeric observations
 show one response accumulating more than16,000 reasoning tokens before it
 finishes, without a token-loop alert or backend failure. The long thinking
 remains evidence for the open generation-cost investigation; PASS alone does
-not qualify formatting or exclude semantic/action cycles. Those native packet
-checks await complete retirement and collection.
+not qualify formatting or exclude semantic/action cycles. Completed native
+counts above are preliminary until final collection reconciles their hashes.
 
 **Live A02 signal:** first observed20:24:57 UTC during`headless-terminal`,
 the core counters reach one`reasoning_only_stops`and one`empty_open`;
-backend failures and token-loop episodes are zero at that observation. The task is still in
-progress. These counters are not a native parser or task verdict, and do not
-establish an EOS probability or numerical cause. Exact original-turn binding
-awaits retirement/collection. The length8 profile therefore does not close the
+backend failures and token-loop episodes are zero at that observation. The closed
+headless native audit now confirms one empty rejected final. These counters
+do not establish an EOS probability or numerical cause; physical terminal binding
+and final collection remain pending. The length8 profile therefore does not close the
 empty-final anomaly and remains unpromoted; the full frozen suite continues.
 
 **Live token-repeat signal:** first observed20:42:13 UTC in the same headless
@@ -73,7 +94,7 @@ task, the core records one answer-channel episode, zero reasoning-channel
 episodes and zero detector-stopped jobs. Backend failures remain zero.
 Exact token pattern, native parser effect and whether repetition is required
 task content or unproductive generation remain unreviewed. This is a signal
-under A01, not a proven semantic/action cycle or a task FAIL.
+under A01, not proof that repetition caused the subsequently observed task FAIL.
 
 R1096 checks the reasoning/history HTTP hypothesis from pinned sources. Gufo
 and LIE use the same separate reasoning/final field names; original Harbor
@@ -101,7 +122,7 @@ The Gufo reference is the previously retained official snapshot generated
 sampling/thinking controls are not recorded. R1094 uses original Q2/medium/
 embedded MTP/context262144. These task-wall times include environment, tools
 and verifier work; they are descriptive, not paired engine-speed measurements.
-All11 unfinished LIE rows remain pending; no old LIE durations are substituted.
+All10 unfinished LIE rows remain pending; no old LIE durations are substituted.
 [Current finished-task timing projection and pinned source hashes](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 ## Earlier selected R1088 diagnostic

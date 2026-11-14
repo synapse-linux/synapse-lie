@@ -22,26 +22,43 @@ No original harness or numerical change, full-suite score or issue closure is cl
 The stable count remains three closed/five open until broader evidence exists.
 [Full original admission and limits](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At20:44:21 UTC, eight original tasks are finished, all PASS/no exception;
-`headless-terminal` is running. Regex finishes in803.254708s (13m23s), with
+At21:54:53 UTC, nine original tasks are finished: eight PASS, one FAIL, no
+exceptions;`mailman` is running. Headless fails its original cancellation test
+in3912.159976s (65m12s), with six verifier tests passed and one failed. This
+is an agent-produced solution failure under A04, not evidence of broken LIE
+request cancellation. Its verifier consumes403.417409s, separately from
+3454.789364s agent execution. The original reward0 remains unchanged.
+
+The CPU audit of completed tasks retains one native nginx format rejection in
+the first89 replies, then29 in135 headless replies:27NO_JSON_OBJECT,
+oneINVALID_JSON, oneEMPTY_FINAL. Original parser replay agrees in all rejected
+cases. Headless also has63 empty terminal waits, but no exact nonempty
+three-cycle at periods1..32 is observed; this is not semantic-loop freedom.
+Physical response attribution and final inventory reconciliation remain pending.
+No active mailman packet is read, test rerun or original harness modification
+is performed. The stable register remains3closed/5open.
+[First-eight native counts](development/validation/mini-completed-native-counts-r1097-2026-11-14.json) ·
+[Original headless failure and bounded analysis](development/validation/mini-headless-closed-native-r1098-2026-11-14.json).
+
+Regex finishes in803.254708s (13m23s), with
 24,552 reasoning tokens. Live counters establish one response growing by more
 than16,000 reasoning tokens during the captured regex interval, with no
 token-loop/backend/empty-final alert in that interval.
 This retains a concrete long-thinking observation under TB-A01; native JSON
-warnings and semantic/action cycles are still unreviewed until full retirement.
+warnings on accepted turns and semantic/action cycles remain unqualified.
 No anomaly ID closes and the candidate remains unpromoted.
 At20:24:57 UTC the subsequent headless task exposes a live A02 signal:
 `reasoning_only_stops=1`and`empty_open=1`, while backend failures and token-loop
-episodes are zero. Headless remains in progress. Retain this independently of
-the eight finished PASSes; exact native turn/terminal association waits for
-retirement, and the counters establish no EOS probability or numerical cause.
+episodes are zero. The closed headless native audit confirms one empty rejected
+final. Exact physical terminal association and final collection remain pending;
+the counters establish no EOS probability or numerical cause.
 The length8 candidate does not close empty-final generation.
 First observed20:42:13 UTC, the headless task also records one answer-channel
 token-repeat episode, zero reasoning-channel episodes and no detector-stopped
 job. Backend failures remain zero. The actual token pattern/context may be
 required task output; validity, native parser outcome and unproductive-loop
 classification await retirement. Retain this A01 signal without claiming an
-A08 semantic/action cycle or a native task FAIL.
+A08 semantic/action cycle or that repetition caused the native task FAIL.
 [Finished-task checkpoint, pinned timing reference and numeric evidence](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 R1096 narrows a separate A02 history hypothesis without changing the active

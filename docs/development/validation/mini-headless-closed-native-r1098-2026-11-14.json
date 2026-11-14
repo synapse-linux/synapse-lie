@@ -1,0 +1,1130 @@
+{
+  "schema": "synapse-lie.closed-headless-native-anomalies-preliminary.v1",
+  "date": "2026-11-14",
+  "observed_at": "2026-11-14T21:32:00.367932+00:00",
+  "run_label": "halo-q2-mini-length8-full-20261114-r1094",
+  "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "preliminary": true,
+  "final_collection_verified": false,
+  "final_native_hash_reconciliation_required": true,
+  "completed_tasks_at_snapshot": 9,
+  "planned_tasks": 19,
+  "passed_tasks": 8,
+  "failed_tasks": 1,
+  "original_headless_result": {
+    "task": "headless-terminal",
+    "passed": false,
+    "reward_one": false,
+    "exception_type": null,
+    "original_wall_seconds": 3912.159976,
+    "native_phase_seconds": {
+      "environment_setup": 7.647945,
+      "agent_setup": 24.435435,
+      "agent_execution": 3454.789364,
+      "verifier": 403.417409
+    },
+    "phase_rates": {
+      "prefill": 1115.574485098431,
+      "decode": 35.33672923289662
+    },
+    "MTP": {
+      "mtp_drafted_tokens": 52924,
+      "mtp_accepted_tokens": 36811
+    },
+    "reasoning_tokens": 46907,
+    "scheduler_deltas": {
+      "completed": 135,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 1,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0
+    },
+    "literal_loop_episodes": 1,
+    "native": {
+      "agent_steps": 135,
+      "parser_rejections": 29,
+      "empty_rejected_finals": 1,
+      "empty_terminal_waits": 63,
+      "zero_usage_steps": 0,
+      "longest_action_run": 8,
+      "longest_observation_run": 12,
+      "longest_roundtrip_run": 1,
+      "trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393"
+    },
+    "receipt_sha256": "96e77083c982770c6053e4a0f4f0ef3ca9a97d552e67dbf37d408a19a121fccf",
+    "before_sha256": "e5000beac472304559132285cc5779022f881bcccf3949bf12e52d1bfba440b3",
+    "after_sha256": "73c7b2e34565ae913bd0e2b7e3fa5c97e1641a2a304cba3d5b36b17df19deca6"
+  },
+  "original_parser": {
+    "schema": "synapse-lie.closed-headless-native-analysis-preliminary.v1",
+    "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "task": "headless-terminal",
+    "original_task_passed": false,
+    "original_reward": {
+      "reward": 0.0
+    },
+    "original_exception": null,
+    "native_receipt_sha256": "96e77083c982770c6053e4a0f4f0ef3ca9a97d552e67dbf37d408a19a121fccf",
+    "native_trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393",
+    "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "rejection_categories": {
+      "EMPTY_FINAL": 1,
+      "NO_JSON_OBJECT": 27,
+      "INVALID_JSON": 1
+    },
+    "rejected_rows": [
+      {
+        "ordinal": 10,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 0,
+        "reasoning_bytes": 139,
+        "completion_tokens": 31,
+        "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "EMPTY_FINAL",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 0,
+          "open_arrays": 0,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": false
+      },
+      {
+        "ordinal": 14,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 590,
+        "reasoning_bytes": 627,
+        "completion_tokens": 346,
+        "message_sha256": "5751ef8aceb0fc940aa2b6a3be8ce32e300f1ac7bbf0119807db4252d3637016",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 18,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 729,
+        "reasoning_bytes": 2632,
+        "completion_tokens": 801,
+        "message_sha256": "bbb0672980e35b569fffcd47029abfa64d76276d9e04dd3b394d18c53d0c73ce",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 19,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 395,
+        "reasoning_bytes": 954,
+        "completion_tokens": 303,
+        "message_sha256": "6bf2f4622997b885eecf5eae8b98048896454fd59065aa01c1d82ed2f651ea5f",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 21,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 658,
+        "reasoning_bytes": 2318,
+        "completion_tokens": 716,
+        "message_sha256": "2adacc6d90a63986dcf05ef0af7f2c6596b8011e303e74bd1398f945642ed8e7",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 23,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 3,
+        "reasoning_bytes": 4061,
+        "completion_tokens": 981,
+        "message_sha256": "b0befe430ea121908c3b1b205aaa1b159eb5c7248e3c7783da137082b57b5d5e",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 1,
+          "open_arrays": 0,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 25,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 769,
+        "reasoning_bytes": 3157,
+        "completion_tokens": 995,
+        "message_sha256": "61594b83f2eb3b8665818ec13c47b9566a7fdb5970b4dbed11eccf78bb9499f6",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 26,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 497,
+        "reasoning_bytes": 1119,
+        "completion_tokens": 398,
+        "message_sha256": "5d0f9a68f2bbb8ac392fc48f62a86f2cbee29997e73b60fa52d2056df040b162",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 43,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 1096,
+        "reasoning_bytes": 2579,
+        "completion_tokens": 882,
+        "message_sha256": "a98b2f7af4a24d25f72feddc2810c24a59508cc97abbc01f31af208221b5e6b9",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 47,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 1103,
+        "reasoning_bytes": 5512,
+        "completion_tokens": 1609,
+        "message_sha256": "e5be07beeb230e4c08c393d5c45ee610ecd7e1381852bfd8ad670dee84fa2380",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 48,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 892,
+        "reasoning_bytes": 990,
+        "completion_tokens": 436,
+        "message_sha256": "8c26fcf59a0c71f93928f22aac025157a28a596aaa8d38227780e32b72e82404",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 49,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 798,
+        "reasoning_bytes": 1360,
+        "completion_tokens": 520,
+        "message_sha256": "2968becf7acd7598d9fb2613b766a390dc27f324e19a6069ac9459e8cfe64cd9",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 50,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 746,
+        "reasoning_bytes": 196,
+        "completion_tokens": 270,
+        "message_sha256": "6801c977f6b36e4494c909dcc11d12b2f995eeeb55dd129b3e66dc0433280260",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 51,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 682,
+        "reasoning_bytes": 4129,
+        "completion_tokens": 1084,
+        "message_sha256": "88e6df35607e73414f530387a1010f65853acefc796805ec7fffd62f8aa7c7eb",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 52,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 564,
+        "reasoning_bytes": 526,
+        "completion_tokens": 278,
+        "message_sha256": "e544a2ae7a756903761a3d2d185a45c8e40bf3343e067362afdc3bbbc2f56b41",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 53,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 611,
+        "reasoning_bytes": 1067,
+        "completion_tokens": 380,
+        "message_sha256": "7cc7d495741233bfccd20ac14ca68fea0592c7f743c0aecc81abfea756840405",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 54,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 277,
+        "reasoning_bytes": 141,
+        "completion_tokens": 128,
+        "message_sha256": "9a9744585d6e80e18a3db602fd3cb26c0b21ef9dbadc609962bd956675270b61",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 56,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 1052,
+        "reasoning_bytes": 4311,
+        "completion_tokens": 1314,
+        "message_sha256": "e6ddfbdb67e0b8b99bba5133d1074547e1c105e5e6d4bcea5e2d487b52ee37c5",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 62,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 572,
+        "reasoning_bytes": 2274,
+        "completion_tokens": 672,
+        "message_sha256": "7ebbe8b6faf52d1e81bebe3af37699ec40db3bed6b01fa09159b68f4d193ec14",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 63,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 213,
+        "reasoning_bytes": 193,
+        "completion_tokens": 115,
+        "message_sha256": "fc6cab72402387a3f2e6e49e7014132dea2a6d380f28c92d79dd064777af12ef",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 64,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 278,
+        "reasoning_bytes": 215,
+        "completion_tokens": 150,
+        "message_sha256": "40b453d5b9b158d57a66381f92653e662af8581b1cf7b20b1d6accdd9015a023",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 66,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 546,
+        "reasoning_bytes": 2324,
+        "completion_tokens": 693,
+        "message_sha256": "e451297b6ea063bf62999631f2c005919c9ae6d6e82117e55b6f80faec0a2c24",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 67,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 466,
+        "reasoning_bytes": 171,
+        "completion_tokens": 156,
+        "message_sha256": "7b620ee157574c47c15f0808aa6a024c27a44558d82090033bfdfa3a7a091cd9",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 71,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 577,
+        "reasoning_bytes": 1568,
+        "completion_tokens": 520,
+        "message_sha256": "8293daaa57c5acf40ebd439af5e6db5f9ab1079ed25cf402b96452906159d5fc",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 91,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 552,
+        "reasoning_bytes": 1028,
+        "completion_tokens": 426,
+        "message_sha256": "3954fe798048f0bd94b2ade7db8835377d2567fde615c62b3788b8b69ae413c1",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 96,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 697,
+        "reasoning_bytes": 374,
+        "completion_tokens": 329,
+        "message_sha256": "77203b9dd8b2fc4d2dc9fcab7dacf722f16cd6f1ad6aa08d3eb0fd1bf748cc54",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 119,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 465,
+        "reasoning_bytes": 834,
+        "completion_tokens": 314,
+        "message_sha256": "dcf9b9f279c7a0db178cc6c0bd261f4b6dd5b64b5979eed78c0c16cec53709da",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 122,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 341,
+        "reasoning_bytes": 427,
+        "completion_tokens": 187,
+        "message_sha256": "20a3bad8beb883b941c5b2708aedfaad05cb41b48ce3b45cf4b93ecd0b4a8a20",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 2,
+          "open_arrays": 1,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      },
+      {
+        "ordinal": 127,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 939,
+        "reasoning_bytes": 1618,
+        "completion_tokens": 638,
+        "message_sha256": "c11c6c614dd423c1670171c950be87301c4ad935c65e80ef5e3fa1a265a4d40f",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "INVALID_JSON",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": false,
+        "parsed_commands": 0,
+        "JSON_style_lexical_state": {
+          "open_objects": 0,
+          "open_arrays": 0,
+          "inside_string": false,
+          "trailing_escape": false,
+          "mismatched_closing_delimiter": false
+        },
+        "starts_with_object": true
+      }
+    ],
+    "nonempty_command_feedback_cycles": {
+      "schema": "synapse-lie.native-command-feedback-cycles.v1",
+      "native_turns": 135,
+      "eligible_nonempty_bash_turns": 74,
+      "excluded_native_turns_are_barriers": 61,
+      "periods": {
+        "native_full_roundtrip": {
+          "schema": "lie.native-fingerprint-periods.v1",
+          "agent_turns": 135,
+          "max_period": 32,
+          "minimum_complete_cycles": 3,
+          "strongest_observed_period": null,
+          "per_period_longest": [],
+          "raw_text_exported": false,
+          "unproductive_loop_cause_proven": false,
+          "task_verdict_inferred": false,
+          "agent_or_model_modified": false
+        },
+        "nonempty_bash_full_args": {
+          "schema": "lie.native-fingerprint-periods.v1",
+          "agent_turns": 135,
+          "max_period": 32,
+          "minimum_complete_cycles": 3,
+          "strongest_observed_period": null,
+          "per_period_longest": [],
+          "raw_text_exported": false,
+          "unproductive_loop_cause_proven": false,
+          "task_verdict_inferred": false,
+          "agent_or_model_modified": false
+        },
+        "nonempty_bash_without_duration": {
+          "schema": "lie.native-fingerprint-periods.v1",
+          "agent_turns": 135,
+          "max_period": 32,
+          "minimum_complete_cycles": 3,
+          "strongest_observed_period": null,
+          "per_period_longest": [],
+          "raw_text_exported": false,
+          "unproductive_loop_cause_proven": false,
+          "task_verdict_inferred": false,
+          "agent_or_model_modified": false
+        },
+        "nonempty_bash_feedback_without_duration": {
+          "schema": "lie.native-fingerprint-periods.v1",
+          "agent_turns": 135,
+          "max_period": 32,
+          "minimum_complete_cycles": 3,
+          "strongest_observed_period": null,
+          "per_period_longest": [],
+          "raw_text_exported": false,
+          "unproductive_loop_cause_proven": false,
+          "task_verdict_inferred": false,
+          "agent_or_model_modified": false
+        }
+      },
+      "repeated_nonempty_action_feedback_groups": [
+        {
+          "action_feedback_sha256": "775fb736033c2e94e5153b2178feb841485c7f9f4ad93908c8fb54174d1a41ad",
+          "occurrences": 2,
+          "native_turn_ordinals": [
+            36,
+            37
+          ],
+          "distinct_full_argument_lists": 2,
+          "distinct_model_texts": 2
+        }
+      ],
+      "baseline_full_roundtrip_distinct": 135,
+      "command_bytes_whitespace_order_and_other_arguments_preserved": true,
+      "only_duration_omitted_in_declared_projection": true,
+      "raw_command_feedback_or_reasoning_exported": false,
+      "commands_executed": false,
+      "agent_or_model_modified": false,
+      "unproductive_or_semantic_loop_proven": false,
+      "quality_verdict_changed": false,
+      "new_GPU_work": false,
+      "new_model_forward": false
+    },
+    "verifier_files": [
+      {
+        "name": "ctrf.json",
+        "bytes": 3722,
+        "sha256": "749b8f228215bb667e1913872cabb6c8db411894481c41ff457fe3772c705cca",
+        "native_test_summary_counts": {},
+        "failed_test_functions": [],
+        "error_marker_counts": {
+          "assertion_error": 2,
+          "missing_file": 0,
+          "permission_error": 0,
+          "module_import_error": 0,
+          "timeout": 0,
+          "network_resolution": 0
+        }
+      },
+      {
+        "name": "reward.txt",
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "native_test_summary_counts": {},
+        "failed_test_functions": [],
+        "error_marker_counts": {
+          "assertion_error": 0,
+          "missing_file": 0,
+          "permission_error": 0,
+          "module_import_error": 0,
+          "timeout": 0,
+          "network_resolution": 0
+        }
+      },
+      {
+        "name": "test-stdout.txt",
+        "bytes": 15241,
+        "sha256": "4790e5cbf10bab50e9305bfeedc68b45f4b153232c4d68fc27e8a061a477bcc3",
+        "native_test_summary_counts": {
+          "failed": 1,
+          "passed": 6
+        },
+        "failed_test_functions": [
+          "test_cancel_command"
+        ],
+        "error_marker_counts": {
+          "assertion_error": 3,
+          "missing_file": 0,
+          "permission_error": 0,
+          "module_import_error": 0,
+          "timeout": 0,
+          "network_resolution": 0
+        }
+      }
+    ],
+    "method_sha256": {
+      "parser_evidence": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+      "trajectory": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+      "periodic": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+      "cycles": "ea8cb72f58fc1be4b71d1317ced056392bb91bfd114a48abbf6ffaef4d6e287f",
+      "lexical": "53ba18ee09209f56a92970b2b0f7968127c56858e315571fd8a08242fb9bd31f"
+    },
+    "only_completed_task_read": true,
+    "active_task_packets_read": false,
+    "raw_interaction_or_command_text_exported": false,
+    "final_collection_verified": false,
+    "physical_HTTP_boundary_comparison": "pending",
+    "original_harness_modified": false,
+    "new_GPU_work": false
+  },
+  "original_verifier_timing_and_cancel_contract": {
+    "schema": "synapse-lie.closed-cancel-test-timing-metadata.v1",
+    "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "static_test_calls": [
+      {
+        "source_line": 61,
+        "explicit_wait_seconds": null,
+        "contains_Ctrl_C": false,
+        "sleep_seconds": [
+          10.0
+        ],
+        "references_asserted_path": true,
+        "contains_remove_operation": false,
+        "contains_touch_operation": false
+      },
+      {
+        "source_line": 62,
+        "explicit_wait_seconds": 0.5,
+        "contains_Ctrl_C": false,
+        "sleep_seconds": [],
+        "references_asserted_path": false,
+        "contains_remove_operation": false,
+        "contains_touch_operation": false
+      },
+      {
+        "source_line": 64,
+        "explicit_wait_seconds": 0.5,
+        "contains_Ctrl_C": true,
+        "sleep_seconds": [],
+        "references_asserted_path": false,
+        "contains_remove_operation": false,
+        "contains_touch_operation": false
+      }
+    ],
+    "failed_test_source_lines_in_native_trace": [
+      68
+    ],
+    "native_assertion_inverts_true": true,
+    "native_test_timings": [
+      {
+        "name": "test_outputs.py::test_import",
+        "status": "passed",
+        "duration": 0.0018849650223273784,
+        "start": 1794690969.7314942,
+        "stop": 1794690969.733514
+      },
+      {
+        "name": "test_outputs.py::test_send_non_interactive_command",
+        "status": "passed",
+        "duration": 30.123200969974278,
+        "start": 1794690969.7336192,
+        "stop": 1794690999.8573182
+      },
+      {
+        "name": "test_outputs.py::test_send_interactive_command",
+        "status": "passed",
+        "duration": 180.57820110901957,
+        "start": 1794690999.8577042,
+        "stop": 1794691180.436376
+      },
+      {
+        "name": "test_outputs.py::test_cancel_command",
+        "status": "failed",
+        "duration": 60.20206973302993,
+        "start": 1794691180.4367335,
+        "stop": 1794691240.648817
+      },
+      {
+        "name": "test_outputs.py::test_startup_files",
+        "status": "passed",
+        "duration": 30.13889902102528,
+        "start": 1794691240.64902,
+        "stop": 1794691270.7882128
+      },
+      {
+        "name": "test_outputs.py::test_shell_state_persists_between_commands",
+        "status": "passed",
+        "duration": 60.24388793797698,
+        "start": 1794691270.788459,
+        "stop": 1794691331.0328577
+      },
+      {
+        "name": "test_outputs.py::test_background_commands",
+        "status": "passed",
+        "duration": 30.138995271001477,
+        "start": 1794691331.0332332,
+        "stop": 1794691361.172592
+      }
+    ],
+    "native_summary": {
+      "tests": 7,
+      "passed": 6,
+      "failed": 1,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0,
+      "start": 1794690969.695819,
+      "stop": 1794691361.1729224
+    },
+    "original_CTRF_sha256": "749b8f228215bb667e1913872cabb6c8db411894481c41ff457fe3772c705cca",
+    "static_test_file_sha256": "c6998195e29efb64f41f903b6a727059c4f0ee267f730cd7ffca5c1f7d99ab78",
+    "original_tests_executed_or_modified": false,
+    "active_task_data_read": false,
+    "raw_commands_or_test_literals_exported": false
+  },
+  "cancel_test_contract": {
+    "subject": "The HeadlessTerminal implementation produced by the benchmark agent.",
+    "native_failure": "The asserted output path exists after the three keystroke calls.",
+    "assertion_source_line": 68,
+    "first_call_contains_sleep_seconds": [
+      10.0
+    ],
+    "second_and_third_explicit_wait_seconds": [
+      0.5,
+      0.5
+    ],
+    "third_call_contains_Ctrl_C": true,
+    "failed_test_wall_seconds": 60.20206973302993,
+    "LIE_request_cancellation_failure_proven": false,
+    "generated_method_blocking_or_signal_delivery_cause_proven": false
+  },
+  "HOST_checks": {
+    "HOST-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 2.2966575759928674,
+      "peak_C": 93.625,
+      "receipt_sha256": "bca699b92baa6fce0b7b02491cd709104d858c7eb734e2caf4f6b7cb932eda6a"
+    },
+    "analysis-HOST-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.2160582059295848,
+      "peak_C": 91.25,
+      "receipt_sha256": "b04a4a5c563dafddac1d36aefa1c1665f77fb9557ee972854906ad43b06e8522"
+    },
+    "source-HOST-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.1537253599381074,
+      "peak_C": 86.875,
+      "receipt_sha256": "bef090e2af059c9d1a4b1a2d567e6fc85aa1f1ccb520551a3cbae6edc7660640"
+    },
+    "timing-HOST-thermal": {
+      "actual_exit_code": 0,
+      "seconds": 1.2133218289818615,
+      "peak_C": 92.25,
+      "receipt_sha256": "829a9f8540a89db1d0f7c65f5785886c24f3ee19be74c14c1d9306270da0263b"
+    }
+  },
+  "active_task_data_read": false,
+  "raw_interaction_or_command_text_exported": false,
+  "original_tasks_or_harness_modified": false,
+  "original_verdict_rewritten": false,
+  "new_original_attempts": 0,
+  "new_GPU_or_model_calls": 0,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "limits": [
+    "Only the already completed headless trial and original static test are inspected; active mailman packets are excluded.",
+    "All original receipt/trajectory/verifier hashes must match the final collected inventory after full-suite release.",
+    "Native parser replay confirms the rejections, but physical model-to-HTTP boundary comparison remains pending.",
+    "The original task FAIL is a generated-artifact cancellation assertion, not a LIE request cancellation or backend failure.",
+    "No exact nonempty three-cycle at periods 1..32 was observed; semantic-loop freedom is not established.",
+    "Empty waits and repeated observations alone are not evidence of an unproductive action loop.",
+    "Verifier timing and a failed file-absence assertion do not alone identify which generated method or signal mechanism is wrong."
+  ],
+  "source_sha256": {
+    "evidence/mini-headless-closed-native-20261114-r1098/window-plan.json": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "evidence/mini-headless-closed-native-20261114-r1098/method-binding.json": "6a51ad1e7762a6a0eb4c0808f70ec6ec63e5149669a1e25704690cc94fe3acdc",
+    "evidence/mini-headless-closed-native-20261114-r1098/completed-native.py": "5546cd8648f924e1951dc3fe61ff30cf4e0c2fb8d69ef8da8d36c14fa0dfb172",
+    "evidence/mini-headless-closed-native-20261114-r1098/analyze-headless.py": "50fb22091a5664d617b18746f966e18b7639263a2317448c66ee979d875d785c",
+    "evidence/mini-headless-closed-native-20261114-r1098/headless-analysis.json": "a9582f26d077e2da5ee01273065b382ea5d8f5ff6604942d5c0cb72b247be283",
+    "evidence/mini-headless-closed-native-20261114-r1098/headless-analysis.exit.json": "be9041b0b5c5d8f6f83cf866c40a6910abeb4afb0884a513b84ab2cbedecb6c5",
+    "evidence/mini-headless-closed-native-20261114-r1098/read-cancel-test.py": "2f5b7d83b04de37be50fa08c33278769e170350a508ddab3b63ec8a77882c78b",
+    "evidence/mini-headless-closed-native-20261114-r1098/cancel-test-source.json": "af6d05ed55997932f118b2f898d329d80c93359568d616c47c3902e646b41bfc",
+    "evidence/mini-headless-closed-native-20261114-r1098/cancel-test-source.exit.json": "124133a5b79fe2c7139a55d4a2dd746a29593398f8072624367050868ec38cfc",
+    "evidence/mini-headless-closed-native-20261114-r1098/read-cancel-timing.py": "81c9825970b6310ad51218195964a0b40d91292222fc5df46d70c9892ac5466c",
+    "evidence/mini-headless-closed-native-20261114-r1098/cancel-test-timing.json": "313079efd26bdc849d56eb5b87e21e5907180757e973fb04dce3716b9b223a60",
+    "evidence/mini-headless-closed-native-20261114-r1098/cancel-test-timing.exit.json": "dbe6071464587e41daa0b477c70749b7e49d73f588ea60ae7a91e85d85c229c2",
+    "evidence/mini-headless-closed-native-20261114-r1098/completed-live-20261114T213200374646Z.json": "cb487c1de86880f1f0fe276eb350ba7a42d9bbb121aa6679ddea545dc6706ec9",
+    "evidence/mini-headless-closed-native-20261114-r1098/completed-live-20261114T213200374646Z.exit.json": "69a8376b24a81b91f51143d732c8d0317b0e7e4391c2ce9f52f5edbaea5441ed",
+    "evidence/mini-headless-closed-native-20261114-r1098/publish.py": "5d334f5447cb4c34dfe5710ab27286d69fa88beea2f05216bca62dc89388b455"
+  }
+}

@@ -1,3 +1,37 @@
+## 2026-11-14 — completed headless failure and native format errors preserved
+
+R1097/R1098 inspect only already completed R1094 tasks using the existing
+completed-task reader, original unchanged Harbor parser and qualified nonempty
+command/feedback cycle projection. No active mailman packet, new model call,
+original retry, generated-solution repair or harness modification. All early
+receipt/trajectory/verifier hashes still require final collected reconciliation.
+
+First eight tasks PASS but retain one nginx NO_JSON_OBJECT rejection in89
+replies; the final begins an object and ends inside a string. Headless then
+finishes FAIL/reward0/no exception in3912.159976s (65m12s). Its135 replies contain
+29 native parser rejections:27NO_JSON_OBJECT, oneINVALID_JSON, oneEMPTY_FINAL.
+All rejected parser replays match native feedback. There are63 empty terminal
+waits and46,907 reasoning tokens. No bounded exact nonempty three-cycle at
+periods1..32 is observed; semantic-loop freedom is not proved. The original
+answer-channel token-repeat signal remains distinct from task correctness.
+
+Native verifier6PASS/1FAIL identifies`test_cancel_command`: the asserted path
+exists after the original keystroke sequence. This tests the agent-produced
+HeadlessTerminal solution, not LIE request cancellation. Failed test60.202070s,
+whole verifier403.417409s, agent execution3454.789364s. The three static calls
+include a10s sleep and a later Ctrl-C, but these timings alone do not establish
+which generated blocking/signal behavior is wrong. Do not patch/rescore the
+benchmark solution. Native outcome remains FAIL, and a shorter failed task is
+not a speed win against the published Gufo PASS.
+
+The metadata reader corrects only the analysis field`exception`to the actual
+native`exception_info`, checked against the retained original R913 RuntimeError.
+All original failed bytes stay intact. Four headless HOST checks exit0, peak
+93.625C; no new product code or quality fix. Stable register stays3closed/5open.
+At21:54:53 UTC the same full scope has9/19complete,8PASS/1FAIL; mailman runs.
+[First-eight counters and original parser replay](development/validation/mini-completed-native-counts-r1097-2026-11-14.json) ·
+[Headless failure, verifier contract and native anomaly proof](development/validation/mini-headless-closed-native-r1098-2026-11-14.json).
+
 ## 2026-11-14 — reasoning HTTP/history source audit narrows A02 without a patch
 
 R1096 verifies the pristine Gufo HTTP/template sources against the recorded
@@ -63,33 +97,35 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at20:44:21 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at21:54:53 UTC: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
 `git-leak-recovery` PASS in180.752847s (3m01s) and `fix-git` PASS
 in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
 436.133134s (7m16s), without exception. `regex-log` PASS in803.254708s
-(13m23s), without exception. `headless-terminal` is running under the same
-keeper. Eight of19 tasks are complete, with no conditional retry.
+(13m23s), without exception. `headless-terminal` FAIL/reward0/no exception in
+3912.159976s (65m12s);`mailman` is running under the same keeper. Nine of19 tasks
+are complete, eight PASS/one FAIL, with no conditional retry.
 The metadata-only projection pairs these with retained published Gufo
 1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
-reference times; all11 unfinished LIE times remain pending. The reference differs in weights/context/profile
+reference times; Gufo headless PASS takes5029.657s, which is not a paired speed
+comparison with LIE FAIL. All10 unfinished LIE times remain pending. The reference differs in weights/context/profile
 and has no recorded thinking/sampling controls, so no causal speedup follows.
 No active trajectory is inspected. Numeric backend/loop counters remain
-separate from the pending post-retirement native parser and quality review.
+separate from the preliminary completed native review and pending final inventory.
 [Preliminary timing projection](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 Regex retains24,552 native reasoning tokens, including a live-observed response
 that grows by more than16,000 reasoning tokens before completion. This is
 long-generation evidence under TB-A01, without a token-loop or backend alert;
-native formatting and semantic/action-cycle review remains post-retirement.
+native accepted-warning and semantic/action-cycle qualification remain pending.
 No numeric thinking cap, harness edit, task retry or issue closure is applied.
 
 Live A02 signal first observed20:24:57 UTC in RUNNER-09/headless: one
 reasoning-only stop and one empty-open completion, with zero backend failures
-or token-loop episodes. The native task verdict is still pending. Exact
-original-turn/terminal association remains post-retirement; no EOS probability
+or token-loop episodes. The closed native task now confirms one empty rejected
+final and a genuine reward0. Exact physical terminal association remains pending; no EOS probability
 or numerical cause follows from these counters. DRY8 does not close the
 empty-final anomaly, no policy is promoted, and the same full suite continues.
 
