@@ -103,6 +103,14 @@ repairing native empty finals. No new model/GPU work or R1094numerical result;
 actual argv/PID-start/KFD/runtime/final-source bindings remain outer-scope gates.
 No anomaly closes. [CPU reviewer qualification](development/validation/mini-fresh-prefix-review-host-r1103-2026-11-15.json).
 
+R1105qualifies the execution binding on six retired GPU records, including exact
+reference input argv and KFD start/group identity, with29refusals and unchanged
+pair math. The CLI preserves existing output and failed-plan receipts. This
+does not execute a current frontier or close A01/A02; source reconciliation,
+new producer qualification and fresh admission remain required. Unrecorded
+reference mappings are not inferred.
+[Execution binding qualification](development/validation/mini-fresh-scope-review-host-r1105-2026-11-15.json).
+
 R1104inspects the now-completed original scheduler PASS in2420.016974s:
 27native replies, no parser rejection/empty final/backend failure/token-repeat
 episode, three empty terminal waits. All six verifier tests pass. Reasoning

@@ -1,3 +1,20 @@
+## 2026-11-15 — fresh numerical execution reader qualified, without admission
+
+R1105binds the prepared R1103data reviewer to six actual retired command argv,
+physical case hashes, complete KFD PID/start/group identities and the captured
+ROCm/scalar-math runtime maps. All three retired pair results remain unchanged;
+216original inventory files rehash unchanged. Twenty-nine corruptions are
+refused, including PID reuse, foreign group, changed reference input and library
+hash. The actual CLI replay passes; an existing output exits75 unchanged and a
+wrong plan exits1 with its failed receipt. Both HOST checks exit0, peak90.5C.
+
+This is reader preparation, not current headless numerical evidence or a fix.
+Unrecorded reference library/executable maps are not inferred. Actual source
+inventory/retirement and the new producer's admission still require separate
+checks. R1094continues unchanged; no new model call or task retry. Stable
+register3closed/5open; the three current frontiers still await its full release.
+[Bound execution controls and remaining gates](development/validation/mini-fresh-scope-review-host-r1105-2026-11-15.json).
+
 ## 2026-11-15 — current original scheduler passes; no native format rejection
 
 R1094's thirteenth task, llm-inference-batching-scheduler, passes in

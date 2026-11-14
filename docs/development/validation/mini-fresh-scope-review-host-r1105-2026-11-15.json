@@ -1,0 +1,223 @@
+{
+  "schema": "synapse-lie.fresh-prefix-frozen-execution-HOST-qualification.v1",
+  "report_date": "2026-11-15",
+  "report_timezone": "Europe/Rome",
+  "HOST_only": true,
+  "execution_reader_qualified_on_retired_records": true,
+  "actual_retired_plan_sha256": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494",
+  "actual_retired_strong_sha256": "dcfa533c75838b20e6edd6e0d91f02facae4a411b69d01668a8ef4a6c97fd78e",
+  "actual_retired_release_sha256": "da489de38c691c28f5fb0e814c036f0d9fece2c70295af9760532a3516dfe241",
+  "actual_retired_inventory_files_rehashed": 216,
+  "actual_retired_inventory_unchanged": true,
+  "actual_retired_numerical_commands": 6,
+  "actual_retired_pairs": 3,
+  "exact_input_paths_case_hashes_and_full_argv_bound": 6,
+  "actual_KFD_PID_start_and_owned_group_identities_bound": 6,
+  "observed_ROCm_and_scalar_math_runtime_proofs_bound": 6,
+  "R1103_helpers_byte_identical": true,
+  "prior_R1103_fresh_pair_math_results_unchanged": true,
+  "refusal_controls": [
+    {
+      "name": "wrong_session_plan",
+      "refused": true,
+      "reason": "session_incomplete_or_wrong_scope"
+    },
+    {
+      "name": "session_not_completed",
+      "refused": true,
+      "reason": "session_incomplete_or_wrong_scope"
+    },
+    {
+      "name": "missing_sixth_command",
+      "refused": true,
+      "reason": "six_ordered_commands_required"
+    },
+    {
+      "name": "wrong_command_order",
+      "refused": true,
+      "reason": "six_ordered_commands_required"
+    },
+    {
+      "name": "failed_command",
+      "refused": true,
+      "reason": "process_exit_or_runtime_invalid"
+    },
+    {
+      "name": "boolean_exit_zero",
+      "refused": true,
+      "reason": "process_exit_or_runtime_invalid"
+    },
+    {
+      "name": "unobserved_runtime",
+      "refused": true,
+      "reason": "process_exit_or_runtime_invalid"
+    },
+    {
+      "name": "nonfinite_wall",
+      "refused": true,
+      "reason": "process_elapsed_invalid"
+    },
+    {
+      "name": "missing_start_identity",
+      "refused": true,
+      "reason": "process_identity_invalid"
+    },
+    {
+      "name": "duplicate_process",
+      "refused": true,
+      "reason": "six_distinct_processes_required"
+    },
+    {
+      "name": "different_owned_group",
+      "refused": true,
+      "reason": "owned_process_group_differs"
+    },
+    {
+      "name": "reused_PID_wrong_start",
+      "refused": true,
+      "reason": "exact_GPU_identity_unwitnessed"
+    },
+    {
+      "name": "KFD_wrong_group",
+      "refused": true,
+      "reason": "exact_GPU_identity_unwitnessed"
+    },
+    {
+      "name": "KFD_foreign_ownership",
+      "refused": true,
+      "reason": "exact_GPU_identity_unwitnessed"
+    },
+    {
+      "name": "missing_KFD_observations",
+      "refused": true,
+      "reason": "GPU_observations_invalid"
+    },
+    {
+      "name": "missing_runtime_proof",
+      "refused": true,
+      "reason": "six_runtime_proofs_required"
+    },
+    {
+      "name": "reference_different_case_path",
+      "refused": true,
+      "reason": "actual_input_argv_differs"
+    },
+    {
+      "name": "reference_different_case_hash",
+      "refused": true,
+      "reason": "actual_input_argv_differs"
+    },
+    {
+      "name": "LIE_extra_argument",
+      "refused": true,
+      "reason": "actual_input_argv_differs"
+    },
+    {
+      "name": "runtime_image_changed",
+      "refused": true,
+      "reason": "runtime_image_differs"
+    },
+    {
+      "name": "mapped_library_hash_changed",
+      "refused": true,
+      "reason": "mapped_ROCm_runtime_differs"
+    },
+    {
+      "name": "mapped_library_unpinned",
+      "refused": true,
+      "reason": "mapped_ROCm_runtime_differs"
+    },
+    {
+      "name": "missing_HIP_mapping",
+      "refused": true,
+      "reason": "mapped_HIP_or_BLAS_missing"
+    },
+    {
+      "name": "missing_BLAS_mapping",
+      "refused": true,
+      "reason": "mapped_HIP_or_BLAS_missing"
+    },
+    {
+      "name": "missing_scalar_math",
+      "refused": true,
+      "reason": "mapped_scalar_math_differs"
+    },
+    {
+      "name": "changed_scalar_math",
+      "refused": true,
+      "reason": "mapped_scalar_math_differs"
+    },
+    {
+      "name": "physical_prefix_length_changed",
+      "refused": true,
+      "reason": "case_physical_counts_or_IDs_invalid"
+    },
+    {
+      "name": "physical_token_out_of_vocabulary",
+      "refused": true,
+      "reason": "case_physical_counts_or_IDs_invalid"
+    },
+    {
+      "name": "unexpected_warmup",
+      "refused": true,
+      "reason": "case_frontier_geometry_invalid"
+    }
+  ],
+  "actual_HOST_exit_code": 0,
+  "HOST_peak_CPU_C": 90.5,
+  "HOST_elapsed_seconds": 3.3402030419092625,
+  "actual_CLI_checks": [
+    {
+      "name": "positive",
+      "actual_exit_code": 0,
+      "result_sha256": "b7dfd0992f0d929c81a13cde4f40a3a71fd944add10c1ce09d42148208504ef4"
+    },
+    {
+      "name": "existing_output_unchanged",
+      "actual_exit_code": 75,
+      "result_sha256": "b7dfd0992f0d929c81a13cde4f40a3a71fd944add10c1ce09d42148208504ef4"
+    },
+    {
+      "name": "wrong-plan",
+      "actual_exit_code": 1,
+      "result_sha256": "53d4200fb83754b3755d953d6918e9471d457738b441708a30a57de136468501"
+    }
+  ],
+  "original_native_review_unchanged": true,
+  "new_GPU_or_model_calls": 0,
+  "current_R1094_frontiers_executed": 0,
+  "original_task_retries": 0,
+  "actual_original_R1094_logits_available": false,
+  "new_frozen_GPU_plan_or_admission": false,
+  "original_HTTP_cache_or_RNG_state_resumed": false,
+  "original_harness_or_tasks_modified": false,
+  "numerical_equivalence_or_quality_fix_claimed": false,
+  "future_grant": false,
+  "stable_anomaly_register": {
+    "closed": 3,
+    "open": 5
+  },
+  "remaining_gates": [
+    "R1094 must complete and retire; reconcile prepared current frontier files against its final source inventory.",
+    "Freeze the new scope against the actual immediate predecessor and qualify its actual producer, limits and admission gates.",
+    "Run the three current prefix pairs on the GPU, preserve differences, and reconcile the final capsule/source/retirement inventory.",
+    "This helper verifies captured ROCm/scalar-math mappings; it does not invent missing mappings for independent reference libraries or executable image hashes during execution.",
+    "The bound reader proves neither final retirement nor original-prefix provenance by itself. Its input sources and source pins need the outer complete collection check.",
+    "No actual original R1094 terminal logits exist for an original/fresh bit comparison; cold reconstruction does not resume its cache or entropy state.",
+    "Passing a reader qualification is not an anomaly fix, numerical-equivalence verdict, model quality result or promotion."
+  ],
+  "source_sha256": {
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/fresh_scope_review.py": "27851e2275b18b1f8be2e761efa843226a50ca39405c94ce2dcac8ddcb711e05",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/controls.py": "8e71109a2864e4dea1d8e9b888501b64a299ef67e666d25534aba016e0cd3053",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/controls.json": "383d2900f1d8e02391209b4d8a422aab6bad458841c506e3de43944e709f7530",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/publish.py": "628baa5e030362eac6a7d5328a1f889637cca90c9c530ac4d76f4bff9087891e",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/fresh_pair_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/fresh_pair_review.py": "c2efbd8b76727927138b8daa2f0d491d01a86d2082fd448991dd91e677241bb4",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/source-bindings.json": "1b5f52a6af3fc98fa912b407ad38bbc52eda53e5a818e3ca90b0b3092a1e480e",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/HOST-controls/result.json": "1f5d5b0e29f13d690cd4092a65098492ec7ddcae87257123d43e408865406139",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/review_capture.py": "48536265fed301912fcae7f8bad73e93d0ca6b3dd40139bfbb7a75a0d1b3b681",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/controls-cli.py": "c309b0879649bee04a9262b31b6082f46d120e81205db11f29eb595ce1b9d924",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/CLI-controls.json": "f0348d1e4a74f4a85aa15d400428ad131838c087aa9a5dab1c6c6842744094e8",
+    "evidence/mini-fresh-scope-review-host-20261115-r1105/HOST-CLI/result.json": "64deb4cb3f38f017e33e50d50d894fb3e606d789359beb9af9e449733398efbd"
+  }
+}

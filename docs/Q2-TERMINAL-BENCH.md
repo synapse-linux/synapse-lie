@@ -161,6 +161,13 @@ a current headless result. The outer frozen scope must still verify actual
 argv/case hashes, process start identities, KFD/runtime and source retirement.
 [Data-review controls and explicit limits](development/validation/mini-fresh-prefix-review-host-r1103-2026-11-15.json).
 
+R1105also qualifies the execution binding on retired records: six exact input
+argv, KFD PID/start/group identities and captured ROCm/scalar-math mappings;
+29corruptions are refused and the real review CLI preserves expected failures.
+No current frontier is run. Final source/retirement verification and fresh
+admission remain separate; absent mappings and original R1094logits are not
+invented. [Execution reader controls](development/validation/mini-fresh-scope-review-host-r1105-2026-11-15.json).
+
 The finished regex task uses24,552 reasoning tokens. Live numeric observations
 show one response accumulating more than16,000 reasoning tokens before it
 finishes, without a token-loop alert or backend failure. The long thinking

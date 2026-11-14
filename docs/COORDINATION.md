@@ -1,3 +1,13 @@
+## 2026-11-15 — numerical reader preparation leaves R1094 ownership unchanged
+
+R1105runs only local CPU replay on the fully retired R1091collection. Six exact
+input argv/KFD PID-start-group/runtime bindings and29refusal controls pass;
+CLI exits0/75/1 preserve original files and expected failures. HOST peak90.5C.
+No remote operation, current frontier execution, new plan/stage/admission,
+reservation or future grant. R1094remains the sole original suite being observed
+by9846; its actual full closure/source reconciliation precedes a later numerical
+window. [Qualified reader and explicit limits](development/validation/mini-fresh-scope-review-host-r1105-2026-11-15.json).
+
 ## 2026-11-15 — R1094 continues; completed scheduler audit only
 
 At23:32:34UTC on November14, the same original R1094keeper825937/start25227001
