@@ -36,6 +36,11 @@ retains the actual short-case terminal logits and physical prefix. That case had
 no RAM/live-prefix hit. A client linked to the same producer archives is ready
 for a numerical comparison after the active Mini window releases; no additional
 GPU scope, numerical result or quality repair is claimed yet.
+[The R1063 numerical capsule](development/validation/mini-actual-eos-prefix-window-host-r1063-2026-11-14.json)
+now passes HOST guards and preserves original retirement failures. Its freeze
+gate confirms R1060still owns the device, so no new numerical scope is admitted.
+At 07:51 UTC the active Mini counters retain 7 reasoning-only STOPs and 1 whitespace
+completion. The current candidate remains unpromoted and TB-A02stays open.
 
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and

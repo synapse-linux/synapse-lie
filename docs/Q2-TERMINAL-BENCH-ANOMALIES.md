@@ -77,6 +77,24 @@ entrypoint is compiled. This is preparation, not a new model run, GPU admission,
 numerical-equivalence result or quality fix. R1060continues unchanged.
 [Actual-EOS input binding and current-producer client](development/validation/mini-actual-eos-frontier-inputs-r1062-2026-11-14.json).
 
+R1063now has HOST-qualified scope, row, stage and original-Mini retirement
+controls, with28unchanged keeper functions and actual exec identity/exit checks.
+The read-only freeze gate observes the exact R1060keeper live and returns75;
+no new scope is frozen/admitted or GPU run started. This prepares the actual-row
+comparison and is not an executed neural equivalence or quality correction.
+The actual closed EOS row's 64-token history matches the exact saved prefix,
+including all 49 accepted tokens; the tested position shifts are distinct.
+The row therefore binds to frontier 5793, while its original scope begins at
+5791. This input-boundary check does not establish neural-state equivalence.
+[HOST capsule and strict retirement-schema interpretation](development/validation/mini-actual-eos-prefix-window-host-r1063-2026-11-14.json).
+
+At 07:51 UTC R1060's aggregate reasoning-only STOP counter reaches 7 and its
+whitespace-only completion counter is 1. The original scheduler task is still
+active; its native rejections cannot yet be classified. Core failure/validation
+counters remain0. No literal detector event is observed, without proving absence
+of semantic loops. The candidate does not eliminate empty responses;no promotion
+or issue closure follows.
+
 
 R1058 reconciles all19original completed tasks:491native primary replies
 match their physical outputs and independent whole-buffer channel splits.

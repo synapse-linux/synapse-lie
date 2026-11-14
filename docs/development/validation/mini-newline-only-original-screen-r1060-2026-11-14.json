@@ -68,7 +68,9 @@
     "evidence/mini-newline-first-task-audit-20261114-r1061/classification.json": "207ca39d12a207ef18e1a7f43e1d4629ceeca2b305b9f418515764589766ae43",
     "evidence/mini-newline-first-task-audit-20261114-r1061/read-thermal/result.json": "3973bb0362ab13830434982b25a878e31243828baa9e78ed7ffbeec802117e11",
     "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
-    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a"
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/observe-20261114T074142582168Z.stdout": "6ac875c1803726f4c803f394a6cbd83ace95da9c4d6fe840f5ccb0c879a97d28",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/observe-20261114T075140674969Z.stdout": "e12409012a8cb495e4671153a7404b713c3344ee81163754056e10cd955fe46e"
   },
   "lease_policy": "owner-waived-five-fds",
   "leases": [],
@@ -139,5 +141,19 @@
     "quality_fix_proven": false,
     "rejected_reply_reported_completion_tokens": 1504,
     "physical_reasoning_token_count_independently_reconstructed": false
+  },
+  "later_aggregate_observation": {
+    "observed_at": "2026-11-14T07:51:41.539764+00:00",
+    "original_task": "llm-inference-batching-scheduler",
+    "active_runner_pid": 740234,
+    "reasoning_only_stops": 7,
+    "whitespace_only_completions": 1,
+    "core_failed_jobs": 0,
+    "output_validation_errors": 0,
+    "literal_detector_episodes": 0,
+    "semantic_loop_freedom_claimed": false,
+    "active_task_packets_read": false,
+    "native_parser_classification_for_active_task_available": false,
+    "original_task_restarted": false
   }
 }

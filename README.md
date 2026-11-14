@@ -328,6 +328,12 @@ show the49-token case had zero reused RAM/live prefix tokens and one cache miss.
 Its actual terminal logits and exact physical prefix are retained privately.
 A HOST-only C17 client links the same64producer archives; numerical/HIP objects
 are unchanged. The numerical comparison is prepared, not run or admitted.
+The [R1063 HOST capsule](docs/development/validation/mini-actual-eos-prefix-window-host-r1063-2026-11-14.json)
+passes scope/row/stage/retirement controls and real owned exec identity checks.
+Its live predecessor check waits on the exact still-running R1060keeper;
+no numerical window is frozen or admitted. At 07:51 UTC R1060 still runs its
+second task, with seven aggregate reasoning-only STOPs and one whitespace-only
+completion. The candidate remains unpromoted.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

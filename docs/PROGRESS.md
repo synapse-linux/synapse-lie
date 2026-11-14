@@ -1,3 +1,43 @@
+## 2026-11-14 — actual-EOS numerical capsule qualified locally; Mini still owns GPU
+
+R1063 prepares one bounded actual-prefix numerical comparison using the exact
+R1062row/prefix and current producer client. Twenty-eight keeper function bodies
+are unchanged; stage execution permissions change only the pinned executable
+basename.31scope,9saved-row and5stage refusals pass. Two actual HOST execs retain
+their PID/start/group and exit0/23as expected. No numerical/HIP object is rebuilt.
+
+The original Mini retirement schema lacks newer boot_matches/receipts_match
+fields. Its adapter checks the actual native hashes, failure flag, containers,
+scans and saved registry tail without manufacturing those fields; current boot,
+keeper, KFD, model and ports still require fresh checks. One actual retired failed
+Mini receipt and18HOST refusal controls pass.21unchanged closed-collection cases
+also pass. The initial local draft-state correction is preserved before freezing.
+
+At07:38UTC a read-only check returns75with R1060keeper727862/start20615398
+actually live. No R1063window plan is frozen, staged or admitted. The existing
+Mini run is not interrupted or restarted. Prepared bounds:one900s model command,
+1800s whole,CPU100C. This is HOST qualification, not a numerical or quality result.
+[Capsule, actual exits, scope and limits](development/validation/mini-actual-eos-prefix-window-host-r1063-2026-11-14.json).
+
+The masked HOST preflight also passes on the actual saved 5744-token prompt,
+49-token accepted prefix and captured row. The native client's no-argument
+usage exits 2 as expected, before model access. Only the HOST loader is
+substituted; the target runtime and neural comparison remain unqualified.
+
+The already retired EOS row's 64-token DRY history matches the exact saved
+prompt plus 49 accepted tokens. The final scope starts at position 5791 and
+the EOS decision follows two confirmed tokens, at physical frontier 5793.
+Two prefix truncations and two terminal-append controls differ as expected.
+This excludes the tested input-boundary mismatches; it does not reconstruct
+the original neural state. Read-only check exit 0, HOST peak 92.875 C.
+
+At 07:51 UTC R1060's second original task remains active. Aggregate reasoning-only
+STOPs rise to 7 and whitespace-only completions remain 1; core failures/validation
+errors stay 0. No active packet is read and no semantic-loop freedom is inferred
+from the zero literal-detector count. This policy does not eliminate empty
+responses and remains unpromoted;3stable issues closed/5open.
+[Bound aggregate checkpoint](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json).
+
 ## 2026-11-14 — actual short EOS excludes direct RAM prefix restoration
 
 R1062 binds the completely retired R1057short case to its exact terminal row.
