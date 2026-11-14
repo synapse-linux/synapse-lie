@@ -1,3 +1,37 @@
+## 2026-11-14 — terminal DRY eligibility narrows the next numerical check
+
+R1100 reuses the independent original/C17 DRY reference on synthetic flat
+logits and all30 rejected-response terminal tails. The short empty reply uses
+the sealed33-token prompt tail plus31accepted output tokens; no history is
+invented. All30 reconstructed histories have64tokens. Fifteen are DRY no-ops;
+the other15 penalize only a newline or five-space token. EOS and JSON closing
+delimiters are not penalized in this reconstruction. Actual producer DRY state
+and EOS logits were not captured, so no runtime decision or causal probability
+is reproduced. Earlier generation-path effects remain possible.
+
+The27headless NO_JSON_OBJECT answers end at`{`, with at most one trailing
+whitespace byte. A separate diagnostic JSON parser finds the first error at
+EOF in26; the other has an earlier invalid escape. Another original INVALID_JSON
+case also has an invalid escape, while nginx contains an earlier control-character
+error. All original parser categories remain unchanged. Terminal EOS checks
+alone cannot explain the earlier syntax errors; no trailing-whitespace runaway
+is observed.
+All146sealed nginx/headless requests contain only messages/model and ordinary
+role/content history, inheriting medium/DRY8. No request-level stop, output-limit,
+thinking/sampler override or response constraint explains the finishes.
+
+Six HOST checks exit0, peak93.875C. Only completed evidence is read, without
+new model calls, active mailman packets, sampler/harness changes or retries.
+Distinct no-penalty and whitespace-penalty frontiers are selected for numerical
+attribution after the full suite retires; this is no admission or reservation.
+Native hashes, including the short prompt and146request files, must reconcile
+with the final collection. No quality fix or issue closure;3closed/5open.
+A publication assertion initially fails because an analysis label assumes the
+last object immediately follows the commands field. Actual exit1/source/prior
+report remain retained; the corrected label states only proven lexical structure.
+No benchmark outcome changes.
+[Reconstructed eligibility, exact source bindings and limits](development/validation/mini-closed-terminal-dry-eligibility-r1100-2026-11-14.json).
+
 ## 2026-11-14 — closed nginx/headless physical responses match native evidence
 
 R1099 copies only the two completed trials privately, joining contiguous retired

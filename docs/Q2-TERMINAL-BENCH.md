@@ -93,6 +93,28 @@ Detailed EOS logits were off in this full run, so no actual conditional terminal
 probability or DRY/neural cause is claimed. Final collection must reconcile the
 300 copied input hashes. [Boundary equality, repeat classification and cost](development/validation/mini-closed-physical-boundaries-r1099-2026-11-14.json).
 
+R1100 checks terminal DRY eligibility on synthetic flat logits with the reused
+independent original/C17 implementation. Of all30 rejected replies,15complete
+reconstructed64-token histories have no eligible penalty. The other15 affect
+only newline/five-space tokens, with no EOS or JSON-closer penalty. The empty
+reply uses its sealed33-token prompt tail plus31output tokens. Actual producer
+state and terminal probabilities are not captured or replayed, and earlier
+generation-path effects remain possible; this is no demonstrated correction.
+The27headless NO_JSON_OBJECT finals end at`{`, with at most one trailing
+whitespace byte. A separate diagnostic JSON parser finds the first error at
+EOF in26; the other has an earlier invalid escape. The original INVALID_JSON
+case is a second invalid escape, and nginx has an earlier control-character
+error. Original parser categories remain unchanged; those earlier syntax faults
+need separate attribution from incomplete EOF cases. No trailing-whitespace
+runaway is observed.
+
+All146original request bodies contain only messages/model, with ordinary
+role/content history. They inherit the frozen medium/DRY8 server defaults;
+no request stop/output limit, tools or response constraint is supplied. After
+full retirement, the selected empty/no-penalty/whitespace-penalty frontiers need
+numerical attribution; another policy or original-task trial is not started.
+[Narrow terminal eligibility and completed-request controls](development/validation/mini-closed-terminal-dry-eligibility-r1100-2026-11-14.json).
+
 The finished regex task uses24,552 reasoning tokens. Live numeric observations
 show one response accumulating more than16,000 reasoning tokens before it
 finishes, without a token-loop alert or backend failure. The long thinking
