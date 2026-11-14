@@ -90,9 +90,14 @@ match their full counterparts after borrowed data poisoning and across interleav
 jobs. Privacy, source/record/byte caps, faulty I/O, startup refusal and false close
 bindings are tested. HOST peak is 89.375 C. No model or original-task quality claim
 follows. Actual terminal association still requires a retired physical witness.
-Real-provider linkage and a fresh bounded model equivalence/capture remain pending;
-R1081's active server is unchanged and no overlapping GPU scope is created.
+R1086 now rebuilds 58 coherent C17 archives and links the real-provider candidate
+with all six numerical archives unchanged. Masked HOST no-model startup passes;
+its 21 dynamic libraries, 475 imported interfaces and 41 version names match the
+retired target-qualified baseline. This is HOST/static readiness. Actual target
+loading and fresh bounded model equivalence/capture remain pending. R1081 has
+fully retired and collected; this preparation creates no GPU admission.
 [Source-bound HOST qualification](validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
+[Coherent provider link](validation/mini-selected-sampling-provider-link-host-r1086-2026-11-14.json).
 
 ## Effective state and API versions
 

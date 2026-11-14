@@ -1,3 +1,19 @@
+## 2026-11-14 — selected-decision real-provider candidate linked, target check pending
+
+R1086 completes coherent HOST linkage for R1084's selected diagnostic: 58 C17
+archives rebuilt, all six retained numerical archives unchanged. The actual
+R1081 server is retained as the control (SHA563096bf); candidate SHA49e8053b.
+No C++/HIP numerical recompile, model access or target GPU work. Masked HOST
+no-model startup passes. Static ELF libraries/imported interfaces/version names
+remain identical to the actually retired target-qualified baseline (21/475/41),
+with unchanged runpath. HOST peaks88.625 C for build and92.125 C for ELF audit.
+
+R1081 is fully released/collected. Next is one fresh bounded model equivalence/
+capture scope with target-masked preflights and live ownership/resource checks;
+HOST linkage does not substitute for it. No new window, reservation or future
+grant is created. The three-closed/five-open anomaly checklist is unchanged.
+[Coherent source/binary/receipt binding](development/validation/mini-selected-sampling-provider-link-host-r1086-2026-11-14.json).
+
 ## 2026-11-14 — original qualified-cache Mini closes 2/2 PASS; errors remain
 
 R1081 completes the same two original tasks, once each: break-filter PASS in

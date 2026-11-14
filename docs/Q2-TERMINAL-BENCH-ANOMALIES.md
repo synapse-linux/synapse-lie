@@ -1623,8 +1623,9 @@ priorities, not confirmed product-defect severities.
   unchanged. **R1084 implements and HOST-qualifies that diagnostic**: four normal
   and four native sanitizer CTests, 16 unchanged full-wire files, selected/full
   rows/RNG equality, explicit partial completion and real failure exits. It is
-  opt-in and creates no overlapping GPU scope. Coherent real-provider linkage,
-  bounded model equivalence/capture and actual terminal-witness binding remain;
+  opt-in and creates no overlapping GPU scope. R1086 completes coherent HOST
+  real-provider linkage with unchanged numerical archives and matching ELF
+  interfaces. Target-side preflight, bounded model equivalence/capture and actual terminal-witness binding remain;
   this instrumentation does not close TB-A02 or repair generation.
   [Selected capture HOST evidence](development/validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
   [Exact retired classification](development/validation/mini-length4-empty-stops-r1082-2026-11-14.json).
