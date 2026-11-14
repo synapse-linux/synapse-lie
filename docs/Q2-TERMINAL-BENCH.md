@@ -68,6 +68,17 @@ establish an EOS probability or numerical cause. Exact original-turn binding
 awaits retirement/collection. The length8 profile therefore does not close the
 empty-final anomaly and remains unpromoted; the full frozen suite continues.
 
+R1096 checks the reasoning/history HTTP hypothesis from pinned sources. Gufo
+and LIE use the same separate reasoning/final field names; original Harbor
+does not preserve separate reasoning with its default interleaved mode off.
+Although Harbor preserves raw final text, both Qwen templates strip the two
+leading LF bytes behind R963's retained raw-answer mismatch before rendering
+ordinary assistant content. That byte failure is not rewritten, and this
+specific separator difference supplies no justification for a history patch.
+This source audit reuses the existing parser/template qualifications; it is
+not a new whole-trajectory test or a cause for current A02.
+[Source audit and explicit limits](development/validation/mini-reasoning-http-history-source-r1096-2026-11-14.json).
+
 The finished OCaml receipt attributes511.398516s (8m31s) to the original
 verifier,906.789503s to agent execution,27.278990s to agent setup and7.653279s
 to environment setup. The read-only19:35:41 UTC process observation, with an

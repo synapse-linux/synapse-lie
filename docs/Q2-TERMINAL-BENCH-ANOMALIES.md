@@ -38,6 +38,17 @@ retirement, and the counters establish no EOS probability or numerical cause.
 The length8 candidate does not close empty-final generation.
 [Finished-task checkpoint, pinned timing reference and numeric evidence](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
+R1096 narrows a separate A02 history hypothesis without changing the active
+run. Pinned Gufo and LIE return separate reasoning/final fields; original
+Harbor stores final text verbatim while interleaved reasoning defaults off.
+Both Qwen renderers strip leading CR/LF from ordinary assistant content, so
+R963's known two-leading-LF response difference is normalized before prompt
+tokenization. The original strict byte failure remains preserved. This is a
+bounded source audit with existing R962/R963/R1089 qualification reused, not
+new HTTP/trajectory equivalence, a current empty-final cause or a quality fix.
+No A02 closure, benchmark patch or new GPU work.
+[Pinned reasoning/history source audit](development/validation/mini-reasoning-http-history-source-r1096-2026-11-14.json).
+
 R1092's original scheduler qualification is now closed: PASS in1558.099747 s,
 18physical/native replies, zero parser rejections/warnings/empty finals. All18
 actual terminal decisions and history tails match independent conditional

@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.reasoning-http-history-source-audit.v1",
+  "date": "2026-11-14",
+  "evidence_type": "source inspection with reused retired qualification; no new execution-parity test",
+  "official_gufo_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "official_archive_sha256": "4b61a3f23e5ab51f7c95d6a7b6d2d82c8f7976e39f9566196f75323ab5eb2110",
+  "official_sources_match_archive_manifest": true,
+  "original_Harbor_sources_match_frozen_plan": true,
+  "HTTP_reasoning_and_answer_fields": {
+    "Gufo": [
+      "reasoning_content",
+      "content"
+    ],
+    "LIE": [
+      "reasoning_content",
+      "content"
+    ]
+  },
+  "Harbor_default_interleaved_thinking": false,
+  "Harbor_content_stored_without_stripping": true,
+  "Harbor_separate_reasoning_only_stored_when_interleaved_enabled": true,
+  "retained_raw_answer_byte_mismatch": {
+    "sequences": 32,
+    "difference": "Two leading LF bytes removed by Gufo after the thinking close marker.",
+    "original_strict_byte_check_still_failed": true,
+    "original_bytes_repaired": false
+  },
+  "source_derived_prompt_conclusion": "Both Qwen renderers trim leading CR/LF in ordinary assistant content before appending it to the prompt; this specific two-LF response difference is normalized before tokenization.",
+  "prompt_conclusion_scope": "Text-only ordinary assistant messages and this leading-CR/LF difference; not whole HTTP or trajectory equivalence.",
+  "C17_Qwen_renderer_matches_reused_R1089_source_binding": true,
+  "reused_existing_qualifications_not_rerun": [
+    "docs/development/validation/mini-r959-first-boundary-r963-2026-11-13.json",
+    "docs/development/validation/mini-original-http-empty-parity-r962-2026-11-13.json",
+    "docs/development/validation/mini-qualified-cache-pristine-prompt-r1089-2026-11-14.json"
+  ],
+  "new_HTTP_or_history_fix_justified_by_this_difference": false,
+  "current_headless_empty_final_cause_proven": false,
+  "TB_A02_closed": false,
+  "production_source_or_generation_policy_changed": false,
+  "original_Harbor_or_tasks_changed": false,
+  "new_model_forward": false,
+  "new_GPU_work": false,
+  "active_task_packets_read": false,
+  "source_sha256": {
+    "official_gufo/src/cli/serve/openai_chat.cpp": "90d5fcbfc1786d09c8710a864535e497f5426d59e15d1600d602b84a1dcab72f",
+    "official_gufo/src/models/qwen/chat_template.cpp": "13939881240e9231611ce9d12e9047ec439b4202aab689ebf31fecac33e7a29b",
+    "original_harbor/llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+    "original_harbor/llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8",
+    "current_LIE/src/http/openai_wire.c": "ad328261195cce557ce3b76327e2962867bcd99f7246f102fa699584a65cf137",
+    "current_LIE/src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "official_manifest": "8891dc1d32fdebbeba4a0fe13e3a13c5a9d7cdb95483c6b0edec7897a074db51",
+    "frozen_current_plan": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "original_source_copy_receipt": "9c7e549e93b68da96cf6f92db2616c81215ab95c5020df10f9b9cf39bcfbd862",
+    "R1089_source_binding": "efb9123a204e75faf4ab5d59011f3087010dc7eed5c31fd9e02d5517f29abbad",
+    "retained_R963_byte_and_semantic_result": "07ea531c32f176c8416de9b8d7e305dcf1b999c116e65cda6c8eab87cd438ed6",
+    "audit": "2249241f01bbe6a89016b0944e9f9df6079ef29b0cc00097f9f4f7eb16479c9c"
+  }
+}

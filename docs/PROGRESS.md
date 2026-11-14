@@ -1,3 +1,24 @@
+## 2026-11-14 — reasoning HTTP/history source audit narrows A02 without a patch
+
+R1096 verifies the pristine Gufo HTTP/template sources against the recorded
+official archive and copies only original Harbor Chat/LiteLLM source files
+read-only, matching the active frozen plan's hashes. Both HTTP contracts use
+separate`reasoning_content`and`content`fields. Harbor stores final content
+unchanged and includes separate reasoning only when interleaved thinking is
+enabled; this original scope defaults it off.
+
+The retained R963 strict byte failure stays failed:32answers differ by two
+leading LF bytes removed by Gufo. Both Qwen prompt renderers strip those bytes
+from ordinary assistant content before appending it, so this specific response
+difference does not survive into the rendered prompt. Current C17 renderer
+source matches the already qualified R1089 binding; its tests and R962/R963
+parser qualifications are reused, not rerun. This is source-level reasoning,
+not new whole-trajectory, neural, HTTP-execution or task-quality qualification.
+No protocol/history/harness/generation change is justified by this hypothesis.
+The current headless empty-final signal remains open; the same R1094 suite
+continues, with no active task packets inspected or new GPU work.
+[Source bindings, retained byte failure and scope](development/validation/mini-reasoning-http-history-source-r1096-2026-11-14.json).
+
 ## 2026-11-14 — original OCaml installer operation recovered from retained log
 
 R1095 reads only the retired R913 OCaml setup evidence while R1094 continues.
