@@ -1,3 +1,19 @@
+## 2026-11-14 — actual EOS breaker tables match the independent reference
+
+R1064 extends the already completed default-table check to the two actual
+retired R1057 EOS decisions. The unchanged pinned upstream overlap algorithm,
+with the qualified original tokenizer, produces exactly the captured 1064
+no-quote records. Current C17 construction agrees record for record. The
+default 1914-record control and planned no-newline 1714-record configuration
+also agree; the latter is not a capture of the active R1060 sampler.
+
+Six intended record defects are detected. All 14 actual compile/link/check
+commands exit 0, with GPU visibility masked and HOST peak 87.375 C. No model
+executor or original tensor payload is used. This excludes this compiled-table
+mismatch for the two observed decisions; neural/KV/entropy and generated-content
+causes remain open. No quality correction is promoted; 3 issues closed/5 open.
+[Exact tables, actual exits, provenance and limits](development/validation/mini-actual-dry-table-reference-r1064-2026-11-14.json).
+
 ## 2026-11-14 — actual-EOS numerical capsule qualified locally; Mini still owns GPU
 
 R1063 prepares one bounded actual-prefix numerical comparison using the exact

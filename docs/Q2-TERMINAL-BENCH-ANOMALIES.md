@@ -32,6 +32,16 @@ original failure. Repeated-token fingerprint counts are not semantic-loop proof.
 No EOS masking, forced answer, parser repair or quality promotion is introduced.
 [Actual conditional/EOS result and CPU projections](development/validation/mini-real-sampling-result-r1057-r1059-2026-11-14.json).
 
+R1064 checks the previously unqualified full breaker tables at both retired
+EOS decisions. All 1064 captured records equal the independently executed
+pinned overlap reference and current C17 construction. The default 1914-record
+control also agrees. The planned R1060 no-newline configuration compiles to
+1714 matching records, but its active sampler packets are not read. Six intended
+record defects are detected; metadata-only build/check exits 0, HOST peak
+87.375 C. This removes the compiled-table mismatch hypothesis for those two
+decisions; it does not reconstruct neural state or fix empty/malformed answers.
+[Actual EOS table/reference binding](development/validation/mini-actual-dry-table-reference-r1064-2026-11-14.json).
+
 R1060 now tests the previously prepared narrower policy:retain quote and remove
 only newline from the original four DRY breakers. Same saved original server,
 weights,ROCm10,native RoPE,medium/MTP,cache,context and sampling settings.

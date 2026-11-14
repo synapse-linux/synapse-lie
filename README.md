@@ -334,6 +334,9 @@ Its live predecessor check waits on the exact still-running R1060keeper;
 no numerical window is frozen or admitted. At 07:51 UTC R1060 still runs its
 second task, with seven aggregate reasoning-only STOPs and one whitespace-only
 completion. The candidate remains unpromoted.
+The [R1064 metadata comparison](docs/development/validation/mini-actual-dry-table-reference-r1064-2026-11-14.json)
+also matches all 1064 breaker records captured in both retired EOS decisions
+to the independent pinned reference. It establishes no generation repair.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

@@ -160,5 +160,13 @@
     "R1060_active_packets_read": false,
     "new_GPU_work": false,
     "quality_fix_proven": false
+  },
+  "subsequent_independent_breaker_table_check": {
+    "validation": "mini-actual-dry-table-reference-r1064-2026-11-14.json",
+    "passed": true,
+    "two_actual_EOS_tables_match_reference_records": true,
+    "records_per_actual_table": 1064,
+    "seed_ordinary_history_and_neural_state_still_not_independently_reconstructed": true,
+    "quality_fix_proven": false
   }
 }
