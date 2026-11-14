@@ -1,3 +1,33 @@
+## 2026-11-14 — complete original Core19 length8 qualification admitted
+
+R1094 admits at18:55:29 UTC on .157, plan`2de8987f`, keeper825937/start25227001.
+All19 original tasks retain their order, one attempt each, C1, no conditional
+retry or stop at first reward failure. Same saved Q2 server/medium/MTP/ROCm10/
+DRY8/context262144/chunk2048/F16 KV/native RoPE/automatic RAM/live retention as
+the zero-format-error R1092 candidate. No numerical build or original Mini,
+Harbor, parser, prompt, task or verifier change. Request-token witnesses remain
+on; the previously noninterfering EOS-only diagnostic observer is off for this
+full qualification. No complete neural/entropy trace is claimed.
+
+Doctor exits0 and original runner01 starts at18:56:07 UTC. The sole observer
+adopts this exact keeper, publishes only numeric/finished-task status and
+collects after full retirement. All41HOST scope refusals pass. Collection can
+use either the unchanged native-positive path or the strict explicit port-only
+reconciliation, preserving the first native failure. Eight status-routing
+refusals pass; the earlier22-control reconciliation proof is reused unchanged.
+An observation timeout re-polls the same scope, without a model/task restart.
+
+R1093 is withdrawn before stage: SSH launch127 exposes fish/POSIX source-quoting
+incompatibility; read-only checks prove no remote root/admission, unchanged
+registry, empty KFD and zero original task attempts. Its prior SSH255 timeout
+and all failed receipts remain. R1094 transports byte-bound source through a
+simple base64 bootstrap. Four real HOST sh/fish checks and a compile-only native
+check preserve exact source, argv and binary STDIN, with no stage/GPU action.
+CPU ceiling100 C; original agent10800 s, CLI12600 s, whole252000 s hard bound
+covering all19 worst-case commands, not an ETA or future reservation. Outcomes
+and full-suite qualification remain pending; stable checklist stays3closed/5open.
+[Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
+
 ## 2026-11-14 — length8 original scheduler PASS, no format rejections or empty finals
 
 R1092 completes its one original scheduler attempt: reward1, no exception,

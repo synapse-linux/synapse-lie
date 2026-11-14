@@ -30,6 +30,14 @@ default promotion or full-suite score. Three issue IDs closed/five open;
 the next gate is the complete original suite with this unchanged candidate.
 [Final result, configuration, exact comparison and receipts](development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json).
 
+The complete original19-task confirmation is now **R1094, active**, admitted
+18:55:29 UTC with the same DRY8/medium/MTP generation profile. One attempt/task,
+retained order, all outcomes kept. Doctor0 and the first task is running.
+Physical witnesses remain; the qualified noninterfering detailed EOS observer
+is disabled. No full-suite result or promotion yet. The earlier R1093 transport
+failure occurs before any stage/model/task attempt and remains preserved.
+[Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
+
 ## Earlier selected R1088 diagnostic
 
 R1088 runs the original scheduler once, medium/MTP/ROCm10/DRY4, with bounded

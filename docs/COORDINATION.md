@@ -1,3 +1,28 @@
+## 2026-11-14 — full original Core19 R1094 admitted
+
+`halo-q2-mini-length8-full-20261114-r1094`, plan SHA256
+`2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3`, admitted
+18:55:29 UTC. Keeper825937/start25227001, server825957/start25227106. Doctor0;
+first original runner826088/start25230934 begins18:56:07 UTC. Exactly19 original
+tasks in retained order, one attempt each, medium/MTP/ROCm10/DRY8 and same saved
+server/physical-witness contract. No original harness or numerical change.
+Detailed EOS observer is off; no full entropy coverage is claimed.
+
+R1092 native port failure and later positive unchanged-checker reconciliation
+are both pinned. Fresh registry/boot/KFD/model/resource/port gates pass. All41
+HOST scope controls and actual sh/fish/native compile-only transport checks pass.
+R1093's launch127 never stages or admits: no remote root, unchanged release
+tail, empty KFD, zero task attempts. It is withdrawn with its failure intact.
+The corrected R1094 source/argv/STDIN transport is byte-verified before launch.
+
+One observer (unified exec9846) follows this keeper only; no duplicate job or
+task retry. Original agent10800 s/CLI12600 s/whole252000 s hard bounds, CPU100 C.
+All quality outcomes and missing receipts stay original; an operational fault
+still stops unsafe execution. Collection preserves any native failed port
+receipt and validates the unchanged later check explicitly. Owner-waived
+leases=[], peer_ACK_claimed=false, future_grant=false. No later window granted.
+[Frozen complete scope, actual PID identities and source/receipt hashes](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
+
 ## 2026-11-14 — R1092 released; native port failure and later success retained
 
 `halo-q2-mini-selected-terminal-length8-20261114-r1092`, plan SHA256
