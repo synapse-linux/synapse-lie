@@ -68,11 +68,30 @@ eight tasks (nginx, an object ending inside a string), followed by29 in headless
 agree with native rejection feedback. Headless has135 model replies,63 empty
 terminal waits and46,907 reasoning tokens; no bounded exact nonempty three-cycle
 at periods1..32 is observed. This does not prove semantic-loop freedom.
-Physical HTTP boundary attribution and final native hash reconciliation remain
-pending. These are preliminary diagnostics of completed tasks, not active
+The later R1099 check below verifies these two physical HTTP boundaries; final
+native hash reconciliation remains pending. These are diagnostics of completed tasks, not active
 mailman packets or a full-suite qualification.
 [First-eight native counters](development/validation/mini-completed-native-counts-r1097-2026-11-14.json) ·
 [Original headless failure, parser counts and verifier timing](development/validation/mini-headless-closed-native-r1098-2026-11-14.json).
+
+R1099 reuses the qualified C17 metadata decoder and unchanged original parser
+on private copies of these two completed trials: **all146 physical/native
+responses match**, including all30 rejections. The malformed text already
+exists in generated output; no HTTP/channel truncation or parser-projection
+disagreement is found for these replies. Headless also has19 accepted replies
+with parser warnings. Its rejected replies account for450.434344s (7m30s),
+22.769% of observed decode time; this is associated cost, not measured avoidable
+time. The empty final contains31 reasoning tokens and zero answer bytes.
+
+The answer-repeat signal binds to headless reply44: one accepted14-command
+answer includes six Ctrl-C calls and six newline-only calls. The recorded
+33-token period and six complete repeats match the physical output IDs exactly.
+This identifies the signal's content class without proving usefulness, a
+cross-turn semantic cycle or the cause of the failed cancellation test.
+No active mailman packet, numerical forward or original task retry is used.
+Detailed EOS logits were off in this full run, so no actual conditional terminal
+probability or DRY/neural cause is claimed. Final collection must reconcile the
+300 copied input hashes. [Boundary equality, repeat classification and cost](development/validation/mini-closed-physical-boundaries-r1099-2026-11-14.json).
 
 The finished regex task uses24,552 reasoning tokens. Live numeric observations
 show one response accumulating more than16,000 reasoning tokens before it
@@ -85,15 +104,16 @@ counts above are preliminary until final collection reconciles their hashes.
 the core counters reach one`reasoning_only_stops`and one`empty_open`;
 backend failures and token-loop episodes are zero at that observation. The closed
 headless native audit now confirms one empty rejected final. These counters
-do not establish an EOS probability or numerical cause; physical terminal binding
-and final collection remain pending. The length8 profile therefore does not close the
+do not establish an EOS probability or numerical cause; physical output agreement
+is now checked, while actual conditional logits and final collection remain pending.
+The length8 profile therefore does not close the
 empty-final anomaly and remains unpromoted; the full frozen suite continues.
 
 **Live token-repeat signal:** first observed20:42:13 UTC in the same headless
 task, the core records one answer-channel episode, zero reasoning-channel
 episodes and zero detector-stopped jobs. Backend failures remain zero.
-Exact token pattern, native parser effect and whether repetition is required
-task content or unproductive generation remain unreviewed. This is a signal
+R1099 now binds the repeated pattern to Ctrl-C/newline calls in an accepted
+reply; their usefulness and the reason for generating them remain unproved. This is a signal
 under A01, not proof that repetition caused the subsequently observed task FAIL.
 
 R1096 checks the reasoning/history HTTP hypothesis from pinned sources. Gufo

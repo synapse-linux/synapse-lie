@@ -34,11 +34,24 @@ the first89 replies, then29 in135 headless replies:27NO_JSON_OBJECT,
 oneINVALID_JSON, oneEMPTY_FINAL. Original parser replay agrees in all rejected
 cases. Headless also has63 empty terminal waits, but no exact nonempty
 three-cycle at periods1..32 is observed; this is not semantic-loop freedom.
-Physical response attribution and final inventory reconciliation remain pending.
+R1099 subsequently verifies all146 physical/native turns for these two cases,
+including every rejection: the malformed output is already generated, without
+channel/HTTP/native projection truncation. Final inventory reconciliation remains pending.
 No active mailman packet is read, test rerun or original harness modification
 is performed. The stable register remains3closed/5open.
 [First-eight native counts](development/validation/mini-completed-native-counts-r1097-2026-11-14.json) ·
 [Original headless failure and bounded analysis](development/validation/mini-headless-closed-native-r1098-2026-11-14.json).
+
+The same R1099 audit retains19 accepted headless warning turns and binds the
+empty final to31 physical reasoning tokens/zero answer bytes. Rejected headless
+replies consume450.434344s (22.769% of observed decode), without establishing
+an avoidable-time counterfactual. Answer repetition belongs to native reply44:
+one accepted14-command answer contains six Ctrl-C and six newline-only calls;
+the physical33-token period/six repeats match the detector. Utility and any
+causal link to the failed test remain unproved; this is not an established
+cross-turn semantic loop. Detailed EOS logits were not captured in this scope.
+No original test, task score, producer or active mailman packet is changed/read.
+[Closed physical boundaries, repeat association and associated cost](development/validation/mini-closed-physical-boundaries-r1099-2026-11-14.json).
 
 Regex finishes in803.254708s (13m23s), with
 24,552 reasoning tokens. Live counters establish one response growing by more
@@ -50,14 +63,14 @@ No anomaly ID closes and the candidate remains unpromoted.
 At20:24:57 UTC the subsequent headless task exposes a live A02 signal:
 `reasoning_only_stops=1`and`empty_open=1`, while backend failures and token-loop
 episodes are zero. The closed headless native audit confirms one empty rejected
-final. Exact physical terminal association and final collection remain pending;
+final. Physical output/native equality is checked; conditional terminal logits and final collection remain pending;
 the counters establish no EOS probability or numerical cause.
 The length8 candidate does not close empty-final generation.
 First observed20:42:13 UTC, the headless task also records one answer-channel
 token-repeat episode, zero reasoning-channel episodes and no detector-stopped
-job. Backend failures remain zero. The actual token pattern/context may be
-required task output; validity, native parser outcome and unproductive-loop
-classification await retirement. Retain this A01 signal without claiming an
+job. Backend failures remain zero. R1099 identifies repeated Ctrl-C/newline
+calls in an accepted answer; utility and unproductive-loop cause remain
+unproved. Retain this A01 signal without claiming an
 A08 semantic/action cycle or that repetition caused the native task FAIL.
 [Finished-task checkpoint, pinned timing reference and numeric evidence](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 

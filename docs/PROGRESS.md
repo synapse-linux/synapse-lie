@@ -1,3 +1,30 @@
+## 2026-11-14 — closed nginx/headless physical responses match native evidence
+
+R1099 copies only the two completed trials privately, joining contiguous retired
+job IDs with exact native usage/counts and before/after snapshots. The existing
+C17 metadata decoder and original unchanged Harbor parser verify all146
+responses, including all30 rejections. Malformed text is already present in
+physical generation; no output-channel, HTTP or native projection truncation
+is found for these replies. These observations do not establish an earlier
+neural/model/policy cause. Detailed EOS rows were not captured in this full run.
+
+Headless has19 accepted warning turns besides its29 rejected replies. The
+rejected replies consume450.434344s of1978.253266s observed decode (22.769%);
+this is associated generation cost, not measured time saved by a fix. Its
+empty final contains31 physical reasoning tokens and no answer bytes.
+The one answer-repeat signal binds to native reply44: a33-token physical
+period repeats six complete times in one accepted14-command answer containing
+six Ctrl-C calls and six newline-only calls. This identifies the signal;
+usefulness, cross-turn semantic cycling and task-failure cause remain unproved.
+
+All300 copied native/witness/output hashes verify locally but must be checked
+against final collected inventory after full retirement. HOST read/decode/repeat
+checks exit0, peak91.75C; the initial sandbox SSH socket255 and actual native
+read-only retry0 are retained. No active task packet, new GPU/model call,
+original command execution, harness patch, task retry or quality fix. The same
+R1094 suite continues; stable checklist remains3closed/5open.
+[Exact completed boundaries, associated cost and repeat projection](development/validation/mini-closed-physical-boundaries-r1099-2026-11-14.json).
+
 ## 2026-11-14 — completed headless failure and native format errors preserved
 
 R1097/R1098 inspect only already completed R1094 tasks using the existing
