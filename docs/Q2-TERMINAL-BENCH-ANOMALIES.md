@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1081 now applies the numerically qualified cache core to the same two original
+Mini tasks, medium/MTP/ROCm10/DRY4, one attempt each. Initial guards pass and the
+first original task is active. The preceding R1080 admission-only HTTP400 has
+zero original task attempts and a complete265-hash failure/retirement record;
+it is not mixed into task scores. No task-quality result or checklist closure
+follows from admission. The original warning/empty/repetition investigations
+remain open while the single observer records aggregate progress.
+[Current qualified-cache Mini scope](development/validation/mini-qualified-cache-original-start-r1081-2026-11-14.json).
+
 R1079 qualifies the corrected C17 RAM cache on 32 derived original-weight calls,
 not original task attempts: all 24 initial target rows are bit-identical and all
 24output streams agree, eight reuse checks and complete local replay pass.

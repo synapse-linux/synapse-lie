@@ -387,6 +387,12 @@ eight reuse checks and identical local replay pass. All 288 hashes/six traces ar
 collected; complete repeats execute zero prefill. Native external port failure
 and later positive reconciliation remain separate. This qualifies the cache
 contract for these cases, not Mini quality or canonical kernel throughput.
+The fresh [R1081 original Mini check](docs/development/validation/mini-qualified-cache-original-start-r1081-2026-11-14.json)
+now uses that qualified cache build with the same two tasks, medium/MTP/ROCm10
+and one attempt each. Initial application guards pass and the first task is
+active. Its task times/quality remain pending; the preceding stale-model probe
+failed before any task and its complete failed receipt is retained separately.
+
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

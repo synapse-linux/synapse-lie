@@ -1,3 +1,30 @@
+## 2026-11-14 — original Mini timing/error check now uses the qualified cache
+
+The first prepared application probe R1080 used a stale model ID. It received
+HTTP400 before any original task/runner, then retired automatically with native
+failure retained. All265artifact hashes and external retirement pass. This is a
+coordination/probe binding error, not an original task failure or a model-quality
+result. The fresh R1081 validator now rejects this mismatch before stage.
+
+R1081 is admitted13:07:54UTC, plan SHA256
+`41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8`,
+keeper785220/start23141539, selected server785225/start23141612. The initial
+application guards complete and original runner-01 is active. The same two
+original tasks, medium/MTP/ROCm10 and DRY4 policy are retained; the updated serving build uses the qualified coherent C17 cache
+core with unchanged numerical archives. This is an application-level comparison,
+not proof that free-generation task-time differences are caused by cache alone. Cache RAM is automatic and the existing
+resident-session cache stays on. One attempt per task; no conditional retry or
+Harbor/parser/task mutation, score or quality/default promotion.
+
+The single local observer adopts that exact keeper, reads only own identities/
+aggregate metrics, and collects after owned closure/release. No active request,
+response, trajectory or token IDs are inspected. It grants no additional GPU
+window. Do not launch another scope or restart this one while it is active.
+Strong/release and task-quality results remain pending. Stable checklist3closed/
+5open is unchanged; the completed cache diagnostic is not a Mini score.
+[Retained pre-task failure](development/validation/mini-admission-model-binding-failure-r1080-2026-11-14.json) ·
+[New original scope and immutable starting observation](development/validation/mini-qualified-cache-original-start-r1081-2026-11-14.json).
+
 ## 2026-11-14 — repaired cache passes actual AR/MTP numerical and reuse checks
 
 R1078 rebuilds 58 coherent C17 archives and retains all six numerical archives

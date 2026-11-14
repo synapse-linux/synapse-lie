@@ -1,3 +1,24 @@
+## 2026-11-14 — R1081 current admitted original Mini scope
+
+Plan SHA256 `41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8`,
+run `halo-q2-mini-dry-length4-cache-20261114-r1081`, admitted13:07:54UTC,
+keeper785220/start23141539, server785225/start23141612. Initial application guards
+pass and original runner-01 is active. Exactly two original tasks, one attempt
+each, C1/context262144/chunk2048/automatic cache/medium/embeddedMTP/ROCm10,
+unchanged DRY4 settings, agent10800s and whole25200s, CPU100C. No model file,
+numerical archive or original harness/task/parser changes. No quality score yet.
+
+The preceding R1080 fails only its stale-model admission probe before any task;
+all265hashes and native external retirement pass. Its failed strong/release
+remain intact. R1081 has a fresh plan and checks model identity before stage.
+No earlier failed receipt is silently promoted or reused as a successful score.
+
+One owned local observer watches the exact current keeper and collects only
+after release. No overlapping model scope, task restart, foreign termination or
+future grant. Owner-waived leases=[] remain; do not claim five acquired FDs or
+peer read ACKs. Fresh live registry/KFD/model/CPU/port gates remain mandatory.
+[Current immutable scope binding](development/validation/mini-qualified-cache-original-start-r1081-2026-11-14.json).
+
 ## 2026-11-14 — R1079 released; positive review, native port failure reconciled
 
 Run `halo-q2-cache-native-partition-20261114-r1079`, plan SHA256
