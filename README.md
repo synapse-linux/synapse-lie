@@ -289,6 +289,10 @@ is live. Actual target capture remains pending its verified release.
 The [R1052 saved-history control](docs/development/validation/mini-dry-quote-newline-r1052-2026-11-14.json)
 retains quote protection while removing newline; it intercepts the same saved
 reasoning cycle. Live generation and JSON-quality qualification remain open.
+The [R1053 EOS check](docs/development/validation/mini-selected-eos-r1053-2026-11-14.json)
+also requires the selected final token to match the supplied stop predicate
+and retired terminal metadata. HOST controls pass; actual model capture and
+the cause of premature STOP remain unqualified.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.

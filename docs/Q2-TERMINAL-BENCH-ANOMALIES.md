@@ -11,6 +11,21 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1053 implements the missing selected-EOS check for pending TB-A02 capture.
+An optional private tokenizer/terminal policy requires the omitted selected
+head/verified/residual EOS to match the retired physical witness; arbitrary
+last-token omission is insufficient. The standalone tool still does not
+authenticate tokenizer/witness provenance or qualify inference. Six focused
+CTest combinations and14composite HOST positive/refusal cases pass, including
+native sanitizers without suppressions. Real capture remains unexecuted.
+
+The prepared reviewer requires this new gate. R1050's retained unfrozen draft
+has a stale staged replay hash and must be refreshed/qualified before stage;
+no old declaration or inventory is silently reused. At02:12UTC the original
+runner15 remains live,14receipts/11PASS/threeFAIL/one exception. No issue closes,
+sampler policy changes or overlapping GPU window occurs.
+[R1053 source and qualification limits](development/validation/mini-selected-eos-r1053-2026-11-14.json).
+
 R1052 narrows the pending TB-A01 candidate: retain the original double-quote
 breaker and remove only newline. On the same saved SPARQL cycle it produces
 243835positive deductions/243842positions, identical to removing both quote

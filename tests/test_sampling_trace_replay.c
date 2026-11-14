@@ -192,6 +192,44 @@ static void fixture(int root,const char *name,unsigned mode) {
   assert(lie_sampling_trace_close(&trace,&core,&info,&error)==(mode==3?LIE_BACKEND_FAILED:LIE_OK));
   assert(!trace&&info.finished&&info.complete==(mode!=3));assert(!close(dir));
 }
+static void terminal_fixture(int root,const char *name,unsigned mode) {
+  assert(mode<3&&!mkdirat(root,name,0700));
+  int dir=openat(root,name,O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);assert(dir>=0);
+  lie_sampling_trace_options options;lie_sampling_trace_options_init(&options);
+  options.max_bytes=65536;options.max_events=32;options.max_record_bytes=8192;
+  lie_sampling_trace *trace=NULL;lie_error error={{0}};
+  assert(lie_sampling_trace_openat(dir,&options,&trace,&error)==LIE_OK);
+  lie_core_sampling_observer observer;assert(lie_sampling_trace_observer(trace,&observer,&error)==LIE_OK);
+  lie_core_sampling_event e={.abi_version=LIE_CORE_SAMPLING_OBSERVER_ABI,.struct_bytes=sizeof(e),
+    .kind=LIE_CORE_SAMPLING_BEGIN,.job_id=41,.output_identity="fixture-terminal",
+    .position_before=19,.reserved_tokens=2,.reasoning_before=true,.status=LIE_OK};
+  lie_sampling_scope_controls c=controls();
+  float head[]={0,0,0,0,-INFINITY,-INFINITY,-INFINITY,-INFINITY};
+  lie_sampling_observation d=observation(head,8);delivered=0;send(&observer,&e);
+  e.kind=LIE_CORE_SAMPLING_DECISION;e.decision=&d;e.controls=&c;send(&observer,&e);
+  if(mode) {
+    uint32_t proposal=3;float logit=0,mass=1;
+    d=observation(&logit,1);d.kind=LIE_SAMPLING_OBSERVE_PROPOSAL;
+    d.logit_ids=d.proposal_ids=&proposal;d.proposal_probabilities=&mass;d.proposal_count=1;
+    d.token=d.proposal_token=3;d.proposal_probability=1;
+    d.rng_before=UINT64_C(12380297144915551517);d.rng_after=UINT64_C(1067622037958815864);
+    send(&observer,&e);
+    float target[8];
+    for(size_t i=0;i<8;++i)target[i]=i==(mode==1?3u:5u)?0:-INFINITY;
+    d.kind=LIE_SAMPLING_OBSERVE_VERIFICATION;d.logits=target;d.logit_count=8;d.logit_ids=NULL;
+    d.token=mode==1?3:5;d.accepted=mode==1;
+    d.rng_before=1126174793148417;d.rng_after=3659449627584515;
+    send(&observer,&e);
+  }
+  lie_mtp_outcome out={.status=LIE_OK,.tokens={1},.emitted=mode?1u:0u,
+    .position=mode?20u:19u,.drafted=mode?1u:0u,.accepted=0,.stop=1};
+  e.kind=LIE_CORE_SAMPLING_END;e.decision=NULL;e.controls=NULL;e.outcome=&out;send(&observer,&e);
+  lie_core_sampling_info core={.abi_version=LIE_CORE_SAMPLING_OBSERVER_ABI,
+    .struct_bytes=sizeof(core),.revision=1,.delivered_events=delivered,.scopes=1,.enabled=1};
+  lie_sampling_trace_info info;lie_sampling_trace_info_init(&info);
+  assert(lie_sampling_trace_close(&trace,&core,&info,&error)==LIE_OK);
+  assert(!trace&&info.finished&&info.complete);assert(!close(dir));
+}
 int main(int argc,char **argv) {
   unit();
   if(argc==2) {
@@ -199,7 +237,9 @@ int main(int argc,char **argv) {
     fixture(root,"accepted",0);fixture(root,"rejected-deferred",1);
     fixture(root,"detached-deferred",2);fixture(root,"capped",3);
     fixture(root,"multiple-proposals",4);fixture(root,"dry-timeline",5);
-    fixture(root,"cached-pointmass",6);fixture(root,"missing-draft",7);assert(!close(root));
+    fixture(root,"cached-pointmass",6);fixture(root,"missing-draft",7);
+    terminal_fixture(root,"terminal-head",0);terminal_fixture(root,"terminal-accepted",1);
+    terminal_fixture(root,"terminal-residual",2);assert(!close(root));
   } else assert(argc==1);
   puts("Conditional trace replay controls: PASS (HOST-NOT-INFERENCE)");
 }

@@ -190,7 +190,69 @@ def main():
                 assert str(error) == 'vocabulary_limit'
             else:
                 raise AssertionError('invalid vocabulary accepted')
-    print('Trace conditional laws, RNG chains, deferred binding and mutations: PASS (HOST-NOT-INFERENCE)')
+        terminal_policy = root/'terminal-policy.json'
+        def save_terminal(stop_ids, jobs):
+            write_private(terminal_policy, json.dumps({
+                'schema': 'synapse-lie.trace-terminal-policy.v1', 'vocabulary': 8,
+                'stop_ids': stop_ids, 'jobs': jobs}).encode())
+        def job(terminal):
+            return {'job_id': 41, 'terminal_token': terminal}
+        for name, token in [('terminal-head', 1), ('terminal-accepted', 3), ('terminal-residual', 5)]:
+            path = root/name/'sampling.trace'
+            # Without separately supplied stop metadata, matching omission
+            # alone still does not claim EOS semantics.
+            assert replay.replay(path, library, 8)['conditional_and_emission_coverage_complete']
+            assert not replay.replay(path, library, 8)['stop_token_semantics_checked']
+            save_terminal([token], [job(token)])
+            result = replay.replay(path, library, 8, terminal_policy=terminal_policy)
+            assert result['conditional_and_emission_coverage_complete'] and result['stop_token_semantics_checked']
+            assert not result['stop_predicate_provenance_verified'] and not result['qualified_inference']
+        save_terminal([7], [job(None)])
+        result = replay.replay(ordinary, library, 8, terminal_policy=terminal_policy)
+        assert result['stop_token_semantics_checked']
+        def terminal_refused(path, category):
+            try:
+                replay.replay(path, library, 8, terminal_policy=terminal_policy)
+            except wire.InvalidTrace as error:
+                assert str(error) == category, (str(error), category)
+            else:
+                raise AssertionError('invalid terminal binding accepted')
+        for ids, jobs in [([], [job(None)]), ([True], [job(None)]), ([8], [job(None)]),
+                          ([7, 7], [job(None)]), ([7], []), ([7], [job(1)]),
+                          ([7], [dict(job(None), job_id=True)]), ([7], [job(None), job(None)]),
+                          ([1], [job(True)]), ([7], [dict(job(None), extra=0)])]:
+            save_terminal(ids, jobs)
+            terminal_refused(ordinary, 'invalid_terminal_policy')
+        save_terminal([7], [{'job_id': 42, 'terminal_token': None}])
+        terminal_refused(ordinary, 'terminal_job_mismatch')
+        save_terminal([7], [job(None)])
+        raw = terminal_policy.read_bytes()
+        write_private(terminal_policy, raw.replace(b'"vocabulary": 8', b'"vocabulary": 8, "vocabulary": 8'))
+        terminal_refused(ordinary, 'invalid_terminal_policy')
+        save_terminal([7], [job(None)])
+        terminal_policy.chmod(0o644)
+        terminal_refused(ordinary, 'private_prompt_file_required')
+        terminal_policy.chmod(0o600)
+        save_terminal([7], [job(7)])
+        # This ordinary conditional replay used to permit removing any last
+        # selected token on STOP. The supplied EOS predicate now rejects it.
+        terminal_refused(root/'terminal-head/sampling.trace', 'selected_terminal_mismatch')
+        save_terminal([3, 5], [job(3)])
+        terminal_refused(root/'terminal-residual/sampling.trace', 'selected_terminal_mismatch')
+        save_terminal([1], [job(None)])
+        terminal_refused(ordinary, 'selected_stop_not_reported')
+        save_terminal([7], [job(7)])
+        result = replay.replay(ordinary, library, 8, terminal_policy=terminal_policy)
+        assert result['conditional_and_emission_coverage_complete'] and not result['stop_token_semantics_checked']
+        command = [sys.executable, '-B', str(ROOT/'tools/qualification/sampling_trace_replay.py'),
+                   str(ordinary), '--library', str(library), '--vocab', '8',
+                   '--terminal-policy', str(terminal_policy)]
+        q = subprocess.run(command, capture_output=True)
+        assert q.returncode == 2 and not json.loads(q.stdout)['stop_token_semantics_checked']
+        save_terminal([7], [job(None)])
+        q = subprocess.run(command, capture_output=True)
+        assert q.returncode == 0 and json.loads(q.stdout)['stop_token_semantics_checked']
+    print('Trace conditional laws, RNG chains, deferred binding, terminal predicates and mutations: PASS (HOST-NOT-INFERENCE)')
 
 
 if __name__ == '__main__':

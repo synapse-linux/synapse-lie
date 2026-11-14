@@ -246,10 +246,72 @@ def initial_prompts(path, vocabulary):
         raise wire.InvalidTrace('invalid_prompt_manifest') from None
 
 
-def replay(path, library, vocabulary, prompt_manifest=None):
+class TerminalPolicy:
+    """Check selected EOS omission against a separately bound private policy.
+
+    The caller must establish tokenizer/HTTP-witness provenance. This class
+    checks the supplied predicate and metadata, not their model origin.
+    """
+    def __init__(self, path, vocabulary):
+        def unique(pairs):
+            result = {}
+            for key, value in pairs:
+                wire.require(key not in result, 'invalid_terminal_policy')
+                result[key] = value
+            return result
+        try:
+            raw = json.loads(private_bytes(path, 4 * 1024**2), object_pairs_hook=unique)
+            wire.require(isinstance(raw, dict) and set(raw) == {'schema', 'vocabulary', 'stop_ids', 'jobs'} and
+                         raw['schema'] == 'synapse-lie.trace-terminal-policy.v1' and
+                         type(raw['vocabulary']) is int and raw['vocabulary'] == vocabulary,
+                         'invalid_terminal_policy')
+            ids, jobs = raw['stop_ids'], raw['jobs']
+            wire.require(isinstance(ids, list) and 0 < len(ids) <= 64 and
+                         all(type(token) is int and 0 <= token < vocabulary for token in ids) and
+                         len(set(ids)) == len(ids) and isinstance(jobs, list) and 0 < len(jobs) <= 65536,
+                         'invalid_terminal_policy')
+            self.stop_ids = set(ids)
+            self.expected = {}
+            self.seen, self.stopped = set(), {}
+            for job in jobs:
+                wire.require(isinstance(job, dict) and set(job) == {'job_id', 'terminal_token'},
+                             'invalid_terminal_policy')
+                key, terminal = job['job_id'], job['terminal_token']
+                wire.require(type(key) is int and 0 < key < 2**64 and key not in self.expected and
+                             (terminal is None or (type(terminal) is int and terminal in self.stop_ids)),
+                             'invalid_terminal_policy')
+                self.expected[key] = terminal
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            raise wire.InvalidTrace('invalid_terminal_policy') from None
+
+    def begin(self, job):
+        wire.require(job in self.expected and job not in self.stopped, 'terminal_job_mismatch')
+
+    def outcome(self, job, candidates, tokens, stopped):
+        self.seen.add(job)
+        if stopped:
+            terminal = self.expected[job]
+            # The selected Qwen controller checks target/verification EOS
+            # before publication, including an EOS residual on rejection.
+            matches = [row for row in candidates if row and row[:-1] == tokens and
+                       row[-1] == terminal and row[-1] in self.stop_ids and
+                       not any(token in self.stop_ids for token in row[:-1])]
+            wire.require(bool(matches), 'selected_terminal_mismatch')
+            self.stopped[job] = terminal
+        else:
+            wire.require(not any(token in self.stop_ids for row in candidates for token in row),
+                         'selected_stop_not_reported')
+
+    def complete(self):
+        return (self.seen == set(self.expected) and
+                self.stopped == {job: token for job, token in self.expected.items() if token is not None})
+
+
+def replay(path, library, vocabulary, prompt_manifest=None, *, terminal_policy=None):
     wire.require(type(vocabulary) is int and 0 < vocabulary <= wire.MAX_ARRAY, 'vocabulary_limit')
     bridge = Bridge(library)
     prompts = initial_prompts(prompt_manifest, vocabulary) if prompt_manifest is not None else None
+    terminal = TerminalPolicy(terminal_policy, vocabulary) if terminal_policy is not None else None
     used_prompts = set()
     opened, root_rng, pending, dry_states = {}, {}, {}, {}
     history_ids = 0
@@ -273,6 +335,8 @@ def replay(path, library, vocabulary, prompt_manifest=None):
                          'invalid_scope_begin')
             wire.require(0 < event['reserved_tokens'] <= 32, 'scope_reservation_limit')
             wire.require(key in root_rng or len(root_rng) < 65536, 'job_limit')
+            if terminal is not None:
+                terminal.begin(key[0])
             opened[key] = {'before': event['position_before'], 'reserved': event['reserved_tokens'],
                            'flags': event['flags'], 'confirmed': [], 'correction': None,
                            'draft_rng': None, 'stochastic': True, 'proposals': [],
@@ -394,6 +458,8 @@ def replay(path, library, vocabulary, prompt_manifest=None):
                 expected = [scope['confirmed']]
                 if scope['correction'] is not None:
                     expected.append(scope['confirmed'] + [scope['correction']])
+                if terminal is not None:
+                    terminal.outcome(key[0], expected, tokens, bool(outcome['stop']))
                 if outcome['stop']:
                     expected += [row[:-1] for row in expected if row]
                     pending.pop(key, None)
@@ -421,7 +487,8 @@ def replay(path, library, vocabulary, prompt_manifest=None):
             'footer_complete_claim': bool(footer['complete_claim']), 'counts': count,
             'unclosed_scopes': len(opened), 'initial_prompt_history_checked': initial_checked,
             'ordinary_penalty_history_reconstructed': False, 'grammar_mask_reconstructed': False,
-            'stop_token_semantics_checked': False,
+            'stop_token_semantics_checked': bool(complete and terminal is not None and terminal.complete()),
+            'stop_predicate_provenance_verified': False,
             'final_io_receipt_checked': False,
             'qualified_inference': False, 'new_model_forward': False, 'GPU_used': False}
 
@@ -433,9 +500,12 @@ def main():
     parser.add_argument('--vocab', required=True, type=int)
     parser.add_argument('--initial-prompts', type=Path,
                         help='Private hash-bound physical prompt manifest; required to verify initial DRY history')
+    parser.add_argument('--terminal-policy', type=Path,
+                        help='Private tokenizer stop IDs and retired terminal metadata; caller must verify provenance')
     args = parser.parse_args()
     try:
-        result = replay(args.trace, args.library, args.vocab, args.initial_prompts)
+        result = replay(args.trace, args.library, args.vocab, args.initial_prompts,
+                        terminal_policy=args.terminal_policy)
     except (wire.InvalidTrace, OSError, MemoryError, AttributeError) as error:
         category = str(error) if isinstance(error, wire.InvalidTrace) else (
             'resource_limit' if isinstance(error, MemoryError) else 'binding_or_io_error')
@@ -443,7 +513,8 @@ def main():
                           'qualified_inference': False}))
         return 1
     print(json.dumps(result))
-    return 0 if result['conditional_and_emission_coverage_complete'] else 2
+    return 0 if (result['conditional_and_emission_coverage_complete'] and
+                 (args.terminal_policy is None or result['stop_token_semantics_checked'])) else 2
 
 
 if __name__ == '__main__':

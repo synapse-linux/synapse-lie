@@ -2033,12 +2033,27 @@ compares the first observed DRY suffix and position, then checks transitions.
 Without this manifest it explicitly bootstraps the first ring and reports that
 initial history was not checked; this cannot diagnose cache initialization.
 
+The optional `--terminal-policy PRIVATE_POLICY` adds the selected Qwen EOS
+check. The private `synapse-lie.trace-terminal-policy.v1` object contains
+`vocabulary`, a bounded distinct `stop_ids` array and `jobs`; each job has
+`job_id` and `terminal_token` (an EOS ID or null). The caller must bind these
+values to the original tokenizer metadata and already verified retired HTTP
+witnesses. Duplicate keys/jobs, noninteger IDs and nonprivate files are refused.
+For an executor STOP, the last selected target/verified/residual token must be
+that exact terminal EOS, omitted from the emitted prefix. Earlier EOS tokens,
+unreported selected EOS and a new scope after STOP are invalid. Merely dropping
+an arbitrary selected token no longer satisfies this optional check. A supplied
+terminal that never occurs leaves terminal coverage incomplete. The predicate's
+model provenance remains explicitly unverified by this standalone tool.
+
 Exit0 means the captured conditional decisions and covered emission order
-agree; exit2 means coverage is incomplete, such as a capped trace or a deferred
-token without its source verification. Exit1 reports invalid input or mismatch.
+agree, including terminal coverage when requested; exit2 means coverage is
+incomplete, such as a capped trace, a deferred token without its source
+verification or missing expected terminal. Exit1 reports invalid input or mismatch.
 Ordinary penalty history and grammar masks are used as captured, not independently
-re-derived. Stop-token semantics, actual neural/KV values and final writer I/O
-receipts remain separate gates. `qualified_inference` is always false. Require
+re-derived. Without the optional policy, stop-token semantics remain unchecked;
+actual tokenizer/HTTP provenance, neural/KV values and final writer I/O receipts
+remain separate gates. `qualified_inference` is always false. Require
 matched source, controller and math-runtime evidence before attributing a replay
 mismatch to live generation. No raw text, token arrays or RNG words appear in
 the CLI projection.
@@ -2049,8 +2064,9 @@ policy also remain caller checks; per-job continuity is not proof of either.
 with ASan/UBSan and default LeakSanitizer. The Python transport uses an explicitly
 unsanitized HOST DSO, since loading an ASan DSO into ordinary Python is unsupported.
 The fixtures include multiple proposals, rejection/deferred correction, separate
-DRY history, source-confirmed seed transitions, private initial-input binding
-and correctly reframed corruptions. These are HOST controls, not original-weight
+DRY history, source-confirmed seed transitions, private initial-input binding,
+head/accepted-verification/residual EOS and correctly reframed corruptions.
+These are HOST controls, not original-weight
 inference or model-quality evidence.
 
 `tools/qualification/sampling_trace_witness.py` independently binds the emitted

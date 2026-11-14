@@ -1,3 +1,26 @@
+## 2026-11-14 — selected EOS must match the physical terminal
+
+R1053 adds optional private terminal-policy verification to the offline C17
+sampling replay. A stopped scope must omit exactly the selected EOS identified
+by the supplied tokenizer predicate and retired witness. Dropping an arbitrary
+last token, accepting an earlier/unreported EOS or continuing after STOP is
+refused. Missing expected terminals remain incomplete. Standalone provenance,
+initial HTTP policy, neural/KV state and task quality are not inferred.
+
+Six focused CTest combinations pass, including ASan/UBSan/default LSan native
+fixtures. Eight composite HOST reviewer cases and six substituted-terminal
+refusals pass. These packets and runtime provenance are manufactured controls,
+not actual HTTP/model captures. Earlier fixture RNG/request/policy/path failures
+remain saved; no production sampler algorithm is changed or suppressed.
+
+The prepared reviewer now requires selected-EOS agreement. The prior R1050
+draft is retained unfrozen, but its staged replay source no longer matches the
+current source: a fresh inventory/qualification is mandatory before admission.
+At02:12UTC original R1035 runner15 is live, with14receipts/11PASS/threeFAIL/one
+exception. No original server, model, harness, policy or GPU scope changes.
+Real capture, causal correction and original-task qualification remain open.
+[R1053 implementation, controls and remaining gates](development/validation/mini-selected-eos-r1053-2026-11-14.json).
+
 ## 2026-11-14 — newline-only DRY candidate retains the original quote protection
 
 R1052 adds the missing original-quote-on/newline-off saved-history control.
