@@ -100,13 +100,13 @@ static void changing_tail(const char *path){
     static const int32_t after[]={248,249,250,245,246,247,501,241};
     static const unsigned char trailer[32768]={1,2,3};
     fake_tokenizer_merge(true);
-    for(unsigned disk=0;disk<2;++disk)for(unsigned mode=0;mode<5;++mode){
+    for(unsigned pressure=0;pressure<2;++pressure)for(unsigned disk=0;disk<2;++disk)for(unsigned mode=0;mode<5;++mode){
         fake_tokenizer_controls(mode==2);
         lie_core_options o;lie_core_options_init(&o);
         o.model_path=":fixture:";o.context=128;o.chunk=4;
         o.live_session_cache=false;
-        o.prefix_cache_bytes=disk||mode==4?0:state_bytes(32);
-        if(disk&&mode!=4)o.ssd=(lie_store_options){path,65536,1024u*1024u};
+        o.prefix_cache_bytes=disk||mode==4?0:state_bytes(32)*(pressure?16:1);
+        if(disk&&mode!=4)o.ssd=(lie_store_options){path,pressure?512u*1024u:65536u,1024u*1024u};
         o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,
             .capture_finish=true,.min_tokens=4,.boundary_trim_tokens=1,
             .boundary_align_tokens=mode==1?16:4};
@@ -126,10 +126,10 @@ static void changing_tail(const char *path){
             if(disk){r.cache.trailer=trailer;r.cache.trailer_bytes=sizeof(trailer);}
             lie_job_info i=run_request(c,&r,step?after:before,step?8:7,true);
             unsigned expected=!step||mode==4?0:mode==3?(step==2?8:0):
-                mode==1?(step==1?6:7):4;
+                pressure&&step==2?8:mode==1?(step==1?6:7):4;
             if(i.cached_tokens!=expected)
-                fprintf(stderr,"changing tail disk=%u mode=%u step=%u cached=%u expected=%u\n",
-                        disk,mode,step,i.cached_tokens,expected);
+                fprintf(stderr,"changing tail ample=%u disk=%u mode=%u step=%u cached=%u expected=%u\n",
+                        pressure,disk,mode,step,i.cached_tokens,expected);
             assert(i.cached_tokens==expected&&i.ssd_cached_tokens==(disk?expected:0));
             if(mode==4)assert(i.prefill_calls==2);
             if(disk){stop(c);c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);}

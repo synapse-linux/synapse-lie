@@ -110,7 +110,7 @@ static void newline_boundary_controls(void){
             if(step){
                 assert_prompt(job,canonical,5);
                 lie_job_info info;lie_job_snapshot(job,&info);
-                unsigned reused=step==1?3:4; /* Trimmed exact prompt frontier. */
+                unsigned reused=step==1?3:5; /* Stable prefix, then full repeat. */
                 if(info.cached_tokens!=reused||info.prefill_tokens!=5-reused)
                     fprintf(stderr,"newline disk=%u step=%u cached=%u pp=%u expected=%u\n",
                             disk,step,info.cached_tokens,info.prefill_tokens,reused);
