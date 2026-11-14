@@ -1,0 +1,244 @@
+{
+  "schema": "synapse-lie.actual-terminal-paired-original-weight-result.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "state": "RELEASED_AND_COLLECTED",
+  "run_label": "halo-q2-mini-actual-terminal-reference-20261114-r1091",
+  "plan_sha256": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494",
+  "admitted_at": "2026-11-14T16:36:32.136237+00:00",
+  "released_at": "2026-11-14T17:22:03.182958+00:00",
+  "context": 262144,
+  "chunk": 2048,
+  "KV": "F16",
+  "rope": "native",
+  "original_weights_unchanged": true,
+  "new_binary_or_kernel": false,
+  "LIE_binary_sha256": "0485a9471a66d07ce85892b1f0f25a63c16676a7a088edd0de8e36c7884504ad",
+  "independent_binary_sha256": "7216ba8a6c0ac37a486c67c0bc467a5ec8ab2b8e4bad076ee16531ad38d48d00",
+  "independent_source_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "numerical_processes": 6,
+  "all_six_GPU_processes_observed": true,
+  "all_actual_exit_codes_zero": true,
+  "cases": [
+    {
+      "category": "empty-early",
+      "prompt_count": 9150,
+      "accepted_prefix_count": 6189,
+      "case_sha256": "63e6b9c8c25f5d23b3b85d729b80ea3da6ced6d55d5371a1c09a68c4189d83ca",
+      "actual_row_sha256": "61a1cacb708c747c88ad58cfd9ea270fc6725aac529958d531dca570a2a3af0d",
+      "fresh_LIE_row_sha256": "61a1cacb708c747c88ad58cfd9ea270fc6725aac529958d531dca570a2a3af0d",
+      "independent_row_sha256": "ef7bdecd05171a728b065696f6f0d31c98bfc2c6ea32b9eb4c7b97a60095f147",
+      "fresh_LIE_repeat_bit_equal": true,
+      "actual_vs_fresh_LIE_bit_equal": true,
+      "actual_vs_fresh_LIE": {
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "RMS": 0.0,
+        "mean_offset": 0.0,
+        "centered_RMS": 0.0
+      },
+      "fresh_LIE_vs_independent": {
+        "different_F32_elements": 248320,
+        "max_abs": 3.6168837547302246,
+        "RMS": 0.7093426823461766,
+        "mean_offset": 0.04700847089419036,
+        "centered_RMS": 0.707783331721127
+      },
+      "actual": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 10.582206726074219,
+        "raw_full_softmax_terminal_probability": 0.9999552686152782
+      },
+      "fresh_LIE": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 10.582206726074219,
+        "raw_full_softmax_terminal_probability": 0.9999552686152782
+      },
+      "independent": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 10.817607879638672,
+        "raw_full_softmax_terminal_probability": 0.9999528676848897
+      },
+      "CPU_neural_graphs_executed": 0
+    },
+    {
+      "category": "empty-later",
+      "prompt_count": 32236,
+      "accepted_prefix_count": 8399,
+      "case_sha256": "e55a498cb4862caf64840a41cf8d11f2730a0345920f2b94acc6bc32526b3a74",
+      "actual_row_sha256": "67a10dc7b52d64da56e4e4ef360048e180c0d855e7ff481f848455349b4ad967",
+      "fresh_LIE_row_sha256": "67a10dc7b52d64da56e4e4ef360048e180c0d855e7ff481f848455349b4ad967",
+      "independent_row_sha256": "c55ed875191fd5f2f06c688d5291a53ba09d6d61cd19be88b189c1e8c89d2e67",
+      "fresh_LIE_repeat_bit_equal": true,
+      "actual_vs_fresh_LIE_bit_equal": true,
+      "actual_vs_fresh_LIE": {
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "RMS": 0.0,
+        "mean_offset": 0.0,
+        "centered_RMS": 0.0
+      },
+      "fresh_LIE_vs_independent": {
+        "different_F32_elements": 248320,
+        "max_abs": 5.54772686958313,
+        "RMS": 0.9993361641560989,
+        "mean_offset": -0.2603582354593565,
+        "centered_RMS": 0.9648245219824773
+      },
+      "actual": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 15.32777214050293,
+        "raw_full_softmax_terminal_probability": 0.9999994165753541
+      },
+      "fresh_LIE": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 15.32777214050293,
+        "raw_full_softmax_terminal_probability": 0.9999994165753541
+      },
+      "independent": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 12.77653694152832,
+        "raw_full_softmax_terminal_probability": 0.9999945936493414
+      },
+      "CPU_neural_graphs_executed": 0
+    },
+    {
+      "category": "nonempty-prior-control",
+      "prompt_count": 8155,
+      "accepted_prefix_count": 446,
+      "case_sha256": "8fec8429bc756da7eedc61032f33e10512dd460d4d6caffc3db9e17dd24b1776",
+      "actual_row_sha256": "e9c49b28882818c693ef9d08bed6aee571b00ec34540d7181c597bc5c39a5c53",
+      "fresh_LIE_row_sha256": "e9c49b28882818c693ef9d08bed6aee571b00ec34540d7181c597bc5c39a5c53",
+      "independent_row_sha256": "782be7a56d794e51ffc76474ccc03019c680d92991df7c255891b4a98e51080c",
+      "fresh_LIE_repeat_bit_equal": true,
+      "actual_vs_fresh_LIE_bit_equal": true,
+      "actual_vs_fresh_LIE": {
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "RMS": 0.0,
+        "mean_offset": 0.0,
+        "centered_RMS": 0.0
+      },
+      "fresh_LIE_vs_independent": {
+        "different_F32_elements": 248320,
+        "max_abs": 4.1319979429244995,
+        "RMS": 0.7711186185367666,
+        "mean_offset": 0.1966665793818448,
+        "centered_RMS": 0.7456179855718985
+      },
+      "actual": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 14.297889709472656,
+        "raw_full_softmax_terminal_probability": 0.9999993708479135
+      },
+      "fresh_LIE": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 14.297889709472656,
+        "raw_full_softmax_terminal_probability": 0.9999993708479135
+      },
+      "independent": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 15.069684982299805,
+        "raw_full_softmax_terminal_probability": 0.9999997016541886
+      },
+      "CPU_neural_graphs_executed": 0
+    }
+  ],
+  "actual_and_fresh_AR_and_independent_fresh_repeat_LIE_bit_equal_cases": 3,
+  "independent_engine_raw_rows_equal": false,
+  "independent_engine_EOS_rank1_all_three": true,
+  "independent_empty_case_full_softmax_EOS_probability": [
+    0.9999528676848897,
+    0.9999945936493414
+  ],
+  "whole_original_generation_or_entropy_replayed": false,
+  "original_HTTP_cache_state_resumed": false,
+  "new_original_Mini_attempts": 0,
+  "changed_sampling_or_grammar": false,
+  "EOS_masked_or_answer_forced": false,
+  "original_Harbor_or_task_patched": false,
+  "numerical_equivalence_or_quality_fix_claimed": false,
+  "canonical_throughput_claimed": false,
+  "command_wall_seconds": [
+    {
+      "name": "lie-empty-early",
+      "actual_exit_code": 0,
+      "seconds": 487.20798084599664
+    },
+    {
+      "name": "independent-empty-early",
+      "actual_exit_code": 0,
+      "seconds": 423.4402642810019
+    },
+    {
+      "name": "lie-empty-later",
+      "actual_exit_code": 0,
+      "seconds": 696.1430261560017
+    },
+    {
+      "name": "independent-empty-later",
+      "actual_exit_code": 0,
+      "seconds": 1010.9408989089716
+    },
+    {
+      "name": "lie-nonempty-prior-control",
+      "actual_exit_code": 0,
+      "seconds": 59.659265476017026
+    },
+    {
+      "name": "independent-nonempty-prior-control",
+      "actual_exit_code": 0,
+      "seconds": 50.444305221986724
+    }
+  ],
+  "timing_limit": "Diagnostic work differs: LIE performs eleven retained arms plus a fresh prefix repeat; independent client performs one prefix and no sampler/predictor. These wall times are not a throughput comparison.",
+  "collection": {
+    "files": 216,
+    "bytes": 143454538,
+    "all_local_hashes_verified": true,
+    "local_frozen_review_matches_native_exactly": true
+  },
+  "retirement": {
+    "strong_passed": true,
+    "strong_sha256": "dcfa533c75838b20e6edd6e0d91f02facae4a411b69d01668a8ef4a6c97fd78e",
+    "release_passed": true,
+    "release_sha256": "da489de38c691c28f5fb0e814c036f0d9fece2c70295af9760532a3516dfe241",
+    "external_actual_exit_code": 0,
+    "two_owned_process_and_group_scans_empty": true,
+    "KFD_empty": true,
+    "model_metadata_unchanged": true,
+    "ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "lease_policy": "owner-waived-five-fds",
+    "leases": []
+  },
+  "local_review": {
+    "actual_exit_code": 0,
+    "wrapper_exit_code": 0,
+    "peak_C": 93.75
+  },
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false,
+  "source_and_receipt_sha256": {
+    "evidence/mini-actual-terminal-reference-20261114-r1091/window-plan.json": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/closed-verification.json": "152bf577041607dd2426e829b3a90b9ff36c5711424fdf2a9d269ad55ad4661e",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/verify-closed.py": "83aba38b1cd68d2cc97e3e0402505d361cb755d71d3806735f4bd4fbe8eb49d9",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/local-replayed-review.json": "361638cfc5e0eceb143bf670c97a5ff74a7f7bffbf7d6fe8bddb394004fcfc1d",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/monitor-result.json": "0a12a4eb14f41fc67077b0bc089f91af354400811ac85bdc8c7a000994125cc2",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/monitor-start.json": "3d95b039d5616f1bf3cd47b965c69863dcc2f7a80ded53aaf2749798cbce6994",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/closed-verification-thermal/result.json": "49c10b5b2d69dde158392e4f998b11656ee9e5cf9dcc5fde88aa87181a4ceeb2",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/collected-20261114T172210412965Z/independent-review.json": "361638cfc5e0eceb143bf670c97a5ff74a7f7bffbf7d6fe8bddb394004fcfc1d",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/collected-20261114T172210412965Z/strong-closure.json": "dcfa533c75838b20e6edd6e0d91f02facae4a411b69d01668a8ef4a6c97fd78e",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/collected-20261114T172210412965Z/release.json": "da489de38c691c28f5fb0e814c036f0d9fece2c70295af9760532a3516dfe241",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/collected-20261114T172210412965Z/external-check.json": "5272e508452a0f25d773d89f5ae03c7863d4b4475983ecacbdc3ce5ec8b01583",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/collected-20261114T172210412965Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828"
+  },
+  "conclusion": "At these exact supplied physical histories, both actual empty terminal rows equal fresh LIE causal AR and both independent original-weight rows strongly prefer EOS. This excludes a row-changing cache/MTP-state discrepancy at the inspected frontiers, not earlier trajectory divergence or model/policy causes. Separate malformed-JSON rows remain DRY-sensitive.",
+  "next": "Qualify the justified length8 DRY candidate in changed generation without modifying the original harness or treating it as a solution for the two independent-supported empty states. Retain earlier-trajectory investigation and all open anomaly IDs."
+}

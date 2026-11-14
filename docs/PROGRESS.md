@@ -1,4 +1,40 @@
-## 2026-11-14 — actual terminal frontiers enter paired independent neural check
+## 2026-11-14 — actual empty stops agree with fresh LIE and independent EOS support
+
+R1091 completes all six original-weight numerical processes, review and release
+at 17:22:03 UTC. All 216 collected files / 143,454,538 bytes hash-verify locally;
+the frozen local review exactly matches the native result. Each of the three
+actual R1088 rows is bit-identical to fresh causal LIE AR and its independently
+rebuilt LIE prefix repeat. All eleven retained numerical arms complete per case.
+The independent engine also ranks EOS first: its full-softmax EOS probabilities
+at the two empty frontiers are 99.99529% and 99.99946%. Raw engine rows differ;
+this is agreement about these stops, not numerical engine equivalence.
+
+The inspected empty stops therefore do not require a row-changing cache/MTP
+state discrepancy at those exact histories. Earlier trajectory divergence and
+model/policy causes remain open. No sampler, kernel, precision, EOS mask, harness
+or task is changed, and no Mini task is retried. The separate malformed-JSON
+DRY interaction below provides a candidate for generation qualification, not
+a repair of these two empty states. Stable register remains three closed/five open.
+Native strong closure, release and external verification pass: two owned scans
+empty, KFD empty, model unchanged, both ports explicitly reacquirable. The sole
+observer has ended; no owned workload remains. HOST replay exits 0, peak 93.75 C.
+[Exact rows, independent limits, collection and receipts](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).
+
+## 2026-11-14 — historical R1091 admission and retired format follow-up
+
+While the admitted R1091 scope continues unchanged, the closed R1090 follow-up
+finds a concrete format/policy interaction: all eight NO_JSON_OBJECT replies
+have an unclosed object, seven an unclosed array and one an unclosed string.
+On the same saved rows DRY increases EOS probability in six; length8 restores
+the zero-DRY EOS mass on all eight. Independent/C17 F32 adjustments and retained
+FP64 distributions agree for39 rows at length4/length8/DRY0. No new generation,
+changed policy or quality fix follows. The two truly empty stops and separate
+invalid-JSON stop retain support in all controls, so this does not solve them.
+The initial HOST shape-script syntax error/exit1 and source are retained;
+corrected shape/state/threshold checks exit0, peak94.75 C. Message-field audit
+also confirms1521 role/content-only messages; original Harbor uses interleaved
+thinking off. No explicit supplied reasoning field is lost in these inputs.
+[Closed follow-up and exact bindings](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
 
 R1091 admits at16:36:32 UTC on .157, plan2ed13e6c, keeper814367/start24393351.
 Exactly three closed physical prefixes: early empty9150+6189, later empty

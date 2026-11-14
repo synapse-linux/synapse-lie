@@ -1,4 +1,19 @@
-## 2026-11-14 — R1091 paired exact-frontier numerical scope admitted
+## 2026-11-14 — R1091 fully released and collected
+
+`halo-q2-mini-actual-terminal-reference-20261114-r1091`, plan SHA256
+`2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494`, completes
+all six numerical processes and native/local review, exit 0. Released at
+17:22:03 UTC; all 216 collected files hash-verify. Strong closure SHA256
+`dcfa533c75838b20e6edd6e0d91f02facae4a411b69d01668a8ef4a6c97fd78e`, release
+SHA256 `da489de38c691c28f5fb0e814c036f0d9fece2c70295af9760532a3516dfe241`.
+External check exits 0: two empty owned PID/group scans, KFD empty, model/boot
+unchanged and ports 8000/19880 explicitly free. The sole native local observer
+has exited 0 after collection. No original Mini task was started or retried.
+No owned job, waiter, reservation or future grant remains; owner-waived leases=[]
+and peer_ACK_claimed=false stay explicit. A later window needs fresh live checks.
+[Closed scope, exact comparisons and receipt hashes](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).
+
+## 2026-11-14 — historical R1091 paired exact-frontier numerical admission
 
 `halo-q2-mini-actual-terminal-reference-20261114-r1091`, plan SHA256
 `2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494`, admitted
@@ -16,7 +31,7 @@ All54HOST controls pass and29qualified keeper bodies are byte-identical.
 Owner-waived leases=[], peer_ACK_claimed=false, future_grant=false remain.
 One native local observer adopts only this existing keeper and will collect
 after complete release/external verification; no duplicate model scope or retry.
-Final numerical comparisons and retirement remain pending.
+The scope subsequently completes; see the final result above.
 [Actual admission and exact source/receipt bindings](development/validation/mini-actual-terminal-paired-start-r1091-2026-11-14.json).
 
 ## 2026-11-14 — R1088 released, collected and terminal-associated

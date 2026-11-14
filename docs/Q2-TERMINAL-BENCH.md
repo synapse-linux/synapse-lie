@@ -12,7 +12,7 @@ passed in33m39s with47,076 reasoning tokens; this attempt uses69,873, so these
 single application times do not isolate a kernel or cache regression.
 
 The task nevertheless contains11parser rejections across39original replies:
-8without a JSON object,2empty finals,1invalid JSON. Their native/physical
+8NO_JSON_OBJECT,2empty finals,1invalid JSON. Their native/physical
 boundaries agree. No exact token-loop episode or bounded nonempty tool-feedback
 three-cycle is found, without proving semantic-loop freedom. PASS does not
 close those generation anomalies or replace a full-suite score.
@@ -21,11 +21,23 @@ R1090 associates all39actual terminal decisions and correct bounded histories
 with the saved physical requests. Independent/C17 conditional reconstructions
 and captured choices/acceptance/RNG agree. In both empty cases the raw EOS is
 already rank1; DRY leaves the row unchanged, and target EOS probability remains1
-with DRY disabled on that same row. These cases need a fresh causal/neural
-comparison, rather than a speculative penalty change or parser repair. No
-quality fix is claimed; the stable checklist remains3closed/5open.
+with DRY disabled on that same row. R1091 now verifies all three actual rows
+against fresh causal LIE AR, bit for bit, including both empty stops and the
+nonempty control. The independent original-weight engine also strongly prefers
+EOS at both empty histories (99.99529% / 99.99946% full-softmax mass). This
+narrows the cause at those frontiers beyond a row-changing cache/MTP fault;
+earlier trajectory/model/policy causes remain open. All six diagnostic commands,
+native/local review, 216 collection hashes and external retirement pass.
+
+The eight NO_JSON_OBJECT replies actually contain unfinished JSON: all leave an
+object open, seven also an array, one a string. DRY increases same-row EOS
+probability in six of them. Length8 removes that increase on all eight saved
+rows, but no changed generation is qualified yet. This is separate from the
+two truly empty stops and the invalid-JSON case. No quality fix is claimed;
+the stable checklist remains3closed/5open.
 [Original result/configuration/retirement](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
 [Actual terminal evidence and retained local-reader failure](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
+[Fresh LIE/independent numerical comparison](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).
 
 ## Historical full-suite and earlier diagnostics
 

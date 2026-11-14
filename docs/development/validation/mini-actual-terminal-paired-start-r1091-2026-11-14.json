@@ -117,5 +117,9 @@
     "All GPU-masked checks matched expected actual exits: LIE usage2, three independent input checks0.",
     "One local observer adopts the exact existing keeper; it never launches/retries model work and collects only after release.",
     "Different raw rows are diagnostic evidence, not a quality failure threshold or a reason to rewrite results."
-  ]
+  ],
+  "final_result_path": "docs/development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json",
+  "final_result_sha256": "9f5836745f1edfc823c6c5a8739dbba306ba2c726e8e3708ea7ea6caa1048f30",
+  "final_state": "RELEASED_AND_COLLECTED",
+  "admission_record_is_historical": true
 }

@@ -194,6 +194,34 @@
       "seconds": 3.3469799539307132,
       "peak_C": 93.75,
       "receipt_sha256": "c0d154ee9316c8a8500fc4dde8d53c6c14bff9612ef326fbcbf964033308afc8"
+    },
+    "format-shape-initial": {
+      "actual_exit_code": 1,
+      "wrapper_exit_code": 1,
+      "seconds": 1.2141021699644625,
+      "peak_C": 86.875,
+      "receipt_sha256": "2a1a7fa41c0edb94950236bc0282bea484efd6a72333efc6808037ffa86aa632"
+    },
+    "format-shape": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.2131676590070128,
+      "peak_C": 88.5,
+      "receipt_sha256": "2d4aaad21f156399ff2b23b1276b2e8c5502981f8815063c2fd5fb2e58b5c635"
+    },
+    "format-state": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.2128210329683498,
+      "peak_C": 88.125,
+      "receipt_sha256": "3bf8e6b1d73c64522ffdf67ea97e0b3551d7f07bfed3d407fa0cc557f3b094d7"
+    },
+    "format-thresholds": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 8.728609534911811,
+      "peak_C": 94.75,
+      "receipt_sha256": "d8334d44209eaa95f10e025b207c2739e02e83c496c2e47b5c1d2a2e86c442dd"
     }
   },
   "retained_failures": {
@@ -203,7 +231,9 @@
     "reconciliation": "New0600 byte-identical copies under0700; original file bytes, failed receipts and strict reader unchanged",
     "initial_process_namespace_guard_failure_retained": true,
     "strict_old_source_byte_identity_refusal_retained": true,
-    "source_equivalence": "Only an exactly pinned additive chronological DRY history accessor differs; every old numerical source byte matches the independent reference binding"
+    "source_equivalence": "Only an exactly pinned additive chronological DRY history accessor differs; every old numerical source byte matches the independent reference binding",
+    "format_shape_initial_syntax_error_actual_exit_code": 1,
+    "format_shape_initial_source_retained": true
   },
   "new_GPU_work": false,
   "new_original_task": false,
@@ -240,12 +270,61 @@
     "evidence/mini-selected-terminal-offline-audit-20261114-r1090/post-close-failure.json": "fda2dffc1312bc7ebace16caed7b5aa2e67c02d5e2de285b31d8c5211e2fe28a",
     "evidence/mini-selected-terminal-offline-audit-20261114-r1090/reference-readiness.json": "7ab173363396cc612d4cfc895cf31f00d920953d32c9b55b8675f1d20c61ae06",
     "evidence/mini-selected-terminal-offline-audit-20261114-r1090/terminal-audit-v2.py": "9e34e38102e349287f6abaaeb61020dddd816bb889719f5f0f1625b484ee5d22",
-    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/supplement.py": "3c79f81c6a32d001f95981d9c342877f81e6b3de909d3b468a907c9c1382b3cf"
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/supplement.py": "3c79f81c6a32d001f95981d9c342877f81e6b3de909d3b468a907c9c1382b3cf",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/retired-message-fields.json": "7aa3fd392c0c089c8fe81f9b8997ad6950edad779b2a1c4f15ff23f47e695cb9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-shape-initial-failed.py": "97fe25018666ec309e0b1ab877cd4902923d47687a1e1803a83292b6a4250bb2",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-shape.py": "f7e756752baab10231542debb9db1637153ba0bae5ca9e35b8fd71a758420ab9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-shape.json": "3669ff5b66c14bf53f43fb1548e92f8a300510f0f32de2531d522b9e1f2dd86f",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-state.py": "9c39ceeef3e33ac1861661ade086c89395bc8190a6c5965edad5f68339879b73",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-state.json": "1dc25483bd337a4950f57b6ff5bb6bb237e08a7649d3a0f85c04cb1414d6224c",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-thresholds.py": "b3c6f330014fa7d576f0c0a59912b697193974b4078972ddddbfe50a49b26d2e",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/format-thresholds/result.json": "a641d53a95ceb332b0fea8eb09dac6e46bd788b419352254336638ca1a353410",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f"
   },
   "limits": [
     "Each current empty EOT has raw rank1, unchanged DRY-adjusted bits and truncated probability1 with and without DRY; that does not prove why the model reached that history.",
     "The older R1057 short EOS was DRY-sensitive; the current two cases do not erase or generalize that distinct observation.",
     "Selected decisions cover39 actual task terminals, not every emitted decision or neural state.",
     "HOST reference/C17 reconstruction agreement is pointwise and does not assert identical producer libc/libm or every original probability bit."
-  ]
+  ],
+  "retired_final_format_followup": {
+    "original_turns": 39,
+    "no_json_object_rejections": 8,
+    "all_eight_have_a_lexically_unclosed_object": true,
+    "one_stops_inside_a_string": 1,
+    "DRY_increases_same_fixed_row_EOS_probability_in_six": 6,
+    "zero_DRY_removes_same_fixed_row_EOS_support_in_three": 3,
+    "allowed8_matches_zero_DRY_EOS_mass_on_all_eight_saved_rows": true,
+    "threshold_variants": {
+      "rows": 39,
+      "variants_per_row": 3,
+      "allowed_lengths": [
+        4,
+        8
+      ],
+      "zero_DRY_control": true,
+      "independent_adjusted_F32_and_retained_FP64_distributions_match": true
+    },
+    "nonempty_no_JSON_replies_are_all_distinct": true,
+    "semantic_loop_freedom_proven": false,
+    "two_empty_and_one_invalid_JSON_stops_remain_supported_in_all_three_pointwise_controls": true,
+    "changed_generation_replayed": false,
+    "policy_or_original_final_bytes_changed": false,
+    "conclusion": "Allowed length8 is a candidate for generation qualification, not a proven fix; restoring a complete answer is not implied by saved-row EOS sensitivity.",
+    "unclosed_array_count": 7
+  },
+  "retired_message_field_inventory": {
+    "requests": 39,
+    "messages": 1521,
+    "user_messages": 780,
+    "assistant_messages": 741,
+    "only_message_fields": [
+      "role",
+      "content"
+    ],
+    "all_content_values_are_strings": true,
+    "explicit_reasoning_fields": 0,
+    "original_harness_interleaved_thinking": false,
+    "input_fields_discarded_by_LIE_proven": false
+  }
 }

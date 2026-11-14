@@ -43,6 +43,32 @@ change. Stable count remains three closed/five open; no quality repair is claime
 [Released original result](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
 [Actual terminal associations and explicit limits](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
 
+The R1090 format follow-up separates the other rejected replies: all eight
+NO_JSON_OBJECT finals contain a lexically unclosed object; seven also leave an
+array open, and one stops inside a string. The replies are distinct, not an
+identical-response cycle. On these saved rows DRY increases EOS probability in
+six cases; zero DRY removes EOS support in three. Allowed length8 matches the
+zero-DRY EOS mass on all eight, with independent F32 adjustments and retained
+FP64 distributions checked across all39 terminal rows. This is pointwise
+policy sensitivity, not a new generation or a qualified fix. Both empty finals
+and the separate invalid-JSON stop retain EOS support under all three controls.
+The earlier R1068 screen still penalizes all78 inspected long-cycle positions
+at length8; that historical observation is not a whole-trajectory guarantee.
+
+All1521 messages in the39 retired inputs have only role/content fields and
+string content, with no explicit reasoning-history field to discard. Original
+Harbor explicitly defaults interleaved thinking off, as used by this frozen
+scope. No HTTP parser, harness, numerical kernel or production policy is changed.
+R1091 now completes the paired neural check: all three actual rows equal fresh
+LIE causal AR and its fresh-prefix repeat bit for bit. The independent engine
+also ranks EOS first, with 99.99529% and 99.99946% full-softmax mass at the two
+empty frontiers. Its raw rows differ from LIE, so engine numerical equivalence
+is not claimed. These observed stops do not require a row-changing cache/MTP
+state fault; earlier generation divergence and model/policy behavior remain open.
+Six commands, native/local review and all216collected hashes pass; external
+retirement completes. No task retry or generation repair; stable count stays3/5.
+[Paired original-weight result](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).
+
 R1079 qualifies the corrected C17 RAM cache on 32 derived original-weight calls,
 not original task attempts: all 24 initial target rows are bit-identical and all
 24output streams agree, eight reuse checks and complete local replay pass.
