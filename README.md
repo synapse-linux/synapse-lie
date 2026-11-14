@@ -307,8 +307,15 @@ It stopped before model inference and externally retired; the failed exits
 are retained. The corrected diagnostic uses already-present Python3.12 with
 the same retained libc/libm; no dependency installation or generation-policy
 change follows from that compatibility correction.
-The [R1057 diagnostic](docs/development/validation/mini-compatible-sampling-r1057-2026-11-14.json)
-is admitted with its masked preflight passed; actual capture/review is pending.
+The [actual R1057/R1059 result](docs/development/validation/mini-real-sampling-result-r1057-r1059-2026-11-14.json)
+passes conditional sampling/emission/EOS review on both requests. A49-token
+reasoning-only EOS persists; DRY sensitivity at that fixed row is measured,
+with no neural/KV or task-quality qualification. All75remote hashes and external
+retirement pass; the trace remains remote.
+The [R1060 selected original-task screen](docs/development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json)
+is admitted:quote protection retained,only newline removed from the baseline
+DRY breakers. Two original tasks,one attempt each,same saved numerical server;
+no full-suite score or policy promotion is claimed.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

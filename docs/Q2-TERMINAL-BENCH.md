@@ -17,6 +17,14 @@ separately bound.28rejections occur in passing tasks. No exact nonempty tool
 feedback three-cycle is found, but the known SPARQL reasoning cycle remains.
 The remaining causal diagnosis is generation/sampling, not a parser rewrite.
 
+[Actual conditional/EOS diagnosis](development/validation/mini-real-sampling-result-r1057-r1059-2026-11-14.json)
+passes on54506observations and27494output IDs. The49-token empty final remains
+a correctly replayed natural EOS; the fixed-row DRY projection is sensitive,
+without proving a changed full trajectory or qualifying neural/KV state.
+The [R1060 quote-preserving/no-newline screen](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json)
+now runs two original tasks once,without Mini/Harbor/parser changes. Its results
+are pending and do not replace the original16/19experiment or17/19baseline.
+
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and
 identical upstream template bytes in normal/sanitized controls. No model forward

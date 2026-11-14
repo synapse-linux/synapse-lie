@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.original-Mini-newline-only-screen.v1",
+  "date": "2026-11-14",
+  "label": "halo-q2-mini-dry-quote-no-newline-20261114-r1060",
+  "plan_sha256": "cdc353460c0d048d5930657124f1b9626840530759f4178c37ece37becbbd11d",
+  "scope": "Two original Core-19 tasks; not a complete suite or replacement of prior results.",
+  "tasks": [
+    "break-filter-js-from-html",
+    "llm-inference-batching-scheduler"
+  ],
+  "attempts_per_task": 1,
+  "concurrency": 1,
+  "agent_timeout_seconds": 10800,
+  "whole_seconds": 25200,
+  "baseline_configuration_delta": "Remove only newline from original newline/colon/asterisk/quote DRY breakers; retain quote.",
+  "difference_from_rejected_no_quote_experiment": "Restore quote protection and remove newline; numerical server and other controls unchanged.",
+  "DRY": {
+    "allowed_length": 2,
+    "base": 1.75,
+    "multiplier": 1,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "temperature": 1,
+  "top_k": 20,
+  "top_p": 0.95,
+  "context": 262144,
+  "chunk": 2048,
+  "thinking": "medium without numeric cap",
+  "MTP": "embedded",
+  "KV": "auto RAM; same DS4 policy",
+  "server_sha256": "6ca74ad2f5f1e504fda5abef30a137f011e8f5e0805d6905bc06c7f47ceaf025",
+  "model_file_read_only": true,
+  "ROCm": "retained 10.0 runtime",
+  "original_Mini_source_files": 232,
+  "original_Harbor_source_pins": 6,
+  "original_Mini_Harbor_parser_or_verifier_modified": false,
+  "original_Mini_session_byte_identical": true,
+  "executor_outcomes_byte_identical": true,
+  "unchanged_runner_functions": 20,
+  "HOST_refusals": 30,
+  "fresh_live_preflight_exit": 0,
+  "admitted": true,
+  "admission_at": "2026-11-14T06:06:52.805853+00:00",
+  "keeper": {
+    "pid": 727862,
+    "start_ticks": 20615398
+  },
+  "latest_observation_at": "2026-11-14T06:10:26.170704+00:00",
+  "doctor_exit": 0,
+  "first_original_task_active": true,
+  "task_results_available": false,
+  "policy_promoted": false,
+  "quality_fix_proven": false,
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/window-plan.json": "cdc353460c0d048d5930657124f1b9626840530759f4178c37ece37becbbd11d",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/host-controls.json": "7a72beb37a83b8686b941b6ffd8b53308fa14cf054bd5096da677e1a0769370e",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/method-invariance.json": "ef0621aa0fd65c28d61af791f2093c41c2cbbfcad00a164047661fe336645310",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/fresh-predecessor.json": "7b6c41dbb0a562ba050a3cc2a81effd131d4bb8bf9805826ddf32f80b2220c1b",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/latest-observation.json": "b7b09306d217d82b8d45f1437602056b4ce910369eaff8b1fa27d42b4534dd78",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/monitor-local-launch.json": "69f29722b14f45c97cf0b0d3cf63aea68f21b952eb8a4ecd175835e234ad5c20"
+  },
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false
+}

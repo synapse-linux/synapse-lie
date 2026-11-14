@@ -11,6 +11,40 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1057 completes the two exact original-body diagnostics:workload0, independent
+review0, successful strong closure/release and external verification. All75
+remote inventory hashes verify;74small artifacts are collected. The raw trace
+stays remote and is not claimed locally replayed. The actual C17 replay checks
+54506observations,10469scopes and27494emitted IDs, including selected EOS,
+initial DRY history and proposal/verification/deferred associations. Server and
+replay use identical libc/libm. Neural/KV state, original RNG trajectory and
+whole-policy reconstruction remain outside this conditional proof.
+
+The fresh long response has27445output tokens,26250reasoning tokens and a
+nonempty parser-accepted answer. The short response has49reasoning/output
+tokens, no final content and natural EOS. That EOS is a real original stop,
+raw-logit rank2, target probability0.2422819916422131; the largest raw-logit
+candidate is an ordinary ASCII digit, not a reasoning-close token. C17 DRY
+subtracts5.359375from that candidate and0from EOS. Disabling DRY at this fixed
+observed row/history/proposal changes the computed selection. This is local
+sensitivity, not a changed-generation replay or proof DRY alone caused the
+original failure. Repeated-token fingerprint counts are not semantic-loop proof.
+No EOS masking, forced answer, parser repair or quality promotion is introduced.
+[Actual conditional/EOS result and CPU projections](development/validation/mini-real-sampling-result-r1057-r1059-2026-11-14.json).
+
+R1060 now tests the previously prepared narrower policy:retain quote and remove
+only newline from the original four DRY breakers. Same saved original server,
+weights,ROCm10,native RoPE,medium/MTP,cache,context and sampling settings.
+Two original tasks run once:break-filter-js-from-html and the previously timed
+out scheduler. This is a selected screen, not a new full-suite score. The Mini
+session/executor outcome policy are byte-identical;20ownership functions keep
+their qualified bodies. Thirty HOST refusals and fresh live gates pass. Admitted
+06:06:52UTC,doctor0,first task active; outcomes remain pending. The waiver is
+retained:zero leases,no peer admission or future grant claimed. Issue count
+remains3closed/5open.
+[Two-task frozen scope and actual admission](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json).
+
+
 R1058 reconciles all19original completed tasks:491native primary replies
 match their physical outputs and independent whole-buffer channel splits.
 A separately proved original SPARQL LENGTH recovery accounts for one additional

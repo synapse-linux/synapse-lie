@@ -73,11 +73,11 @@
     "start_ticks": 20019595
   },
   "masked_preflight_exit": 0,
-  "latest_observation_at": "2026-11-14T04:29:20.480148+00:00",
-  "GPU_client_count_at_observation": 1,
+  "latest_observation_at": "2026-11-14T05:35:31.079250+00:00",
+  "GPU_client_count_at_observation": 0,
   "active_trace_or_reply_read": false,
-  "model_requests_complete": false,
-  "independent_numerical_review_complete": false,
+  "model_requests_complete": true,
+  "independent_numerical_review_complete": true,
   "new_quality_fix_proven": false,
   "scope_seconds": 14400,
   "per_request_seconds": 1800,
@@ -91,5 +91,9 @@
     "R1056 metadata-to-core job equality failed;zero-ID metadata remains unbound.",
     "Read-only AST diagnosis initially traversed a nonexecuted write epilogue;exit1 retained.",
     "R1057 transport test initially lacked its generated HOST context;exit1 retained;rerun after producer passed."
-  ]
+  ],
+  "final_result_record": "mini-real-sampling-result-r1057-r1059-2026-11-14.json",
+  "final_strong_sha256": "8e31578736dcc5e64bfb800b13c3b67352eb76fc4cd47614cf0eafd2134cb5d7",
+  "final_release_sha256": "8124950eb9831e7dbb915bd3e0fd299e1fa6a1fd20047b2b103295f562367ffc",
+  "external_retirement_passed": true
 }
