@@ -1,4 +1,23 @@
-## 2026-11-14 — current owner is selected Mini screen R1060
+## 2026-11-14 — current owner is selected Mini screen R1069
+
+Plan `cb8f111289211445c4360885825387c8eb24e674d0eddeb87eac15f21b8f9b24`
+admitted 09:58:25 UTC, keeper 764104/start22004662. At the 11:18 UTC approved
+observation, the first original task is PASS and the scheduler task remains
+active under the same server. The existing monitor owns observation and
+post-release collection; no duplicate monitor or task restart is needed.
+
+The owner waiver still applies: leases=[] and lease_policy=owner-waived-five-fds;
+no acquired-lock or peer-ACK claim. Existing thermal, registry, boot, KFD,
+model/resource and automatic owned closure/release checks remain mandatory.
+
+R1073 is a local preparation for the final paired cache binaries, not a frozen
+plan, admission, stage, reservation or future grant. It requires R1069's actual
+collected release/external retirement and fresh live checks before any stage.
+Its derived short-output cache calls are not original Mini retries or a score.
+[Current original scope](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json) ·
+[Prepared cache qualification and remaining gates](development/validation/mini-stable-cache-original-readiness-r1073-2026-11-14.json).
+
+## 2026-11-14 — historical selected Mini screen R1060
 
 Plan `cdc353460c0d048d5930657124f1b9626840530759f4178c37ece37becbbd11d`
 admitted06:06:52UTC,keeper727862/start20615398. The original first task passes;

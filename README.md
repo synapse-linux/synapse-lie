@@ -370,6 +370,9 @@ exact-repeat regression under ample storage. Seven normal and seven native
 sanitizer checks pass. The [final R1072 pair](docs/development/validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json)
 includes that completion and replaces the interim candidate for future model
 qualification. No model speedup or change to the active Mini is claimed.
+The [R1073 cache diagnostic](docs/development/validation/mini-stable-cache-original-readiness-r1073-2026-11-14.json)
+has passed its HOST preparation controls; original-weight AR/MTP checks await
+the running screen's release and fresh admission. It is not a Mini score.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

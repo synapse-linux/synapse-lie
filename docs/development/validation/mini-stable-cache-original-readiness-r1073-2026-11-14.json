@@ -1,0 +1,154 @@
+{
+  "schema": "synapse-lie.stable-cache-original-diagnostic-readiness.v1",
+  "date": "2026-11-14",
+  "state": "PREPARED_NOT_FROZEN_NOT_ADMITTED",
+  "classification": "HOST preparation and synthetic controls; NOT-INFERENCE",
+  "paired_cache_source_commit": "dffce7dbdfc38a6a42493129c5775508e96d16a1",
+  "derived_original_weight_requests_planned": 32,
+  "original_Mini_attempts_planned": 0,
+  "servers_planned": 6,
+  "phases": [
+    "AR",
+    "embedded MTP"
+  ],
+  "roles": [
+    "fresh candidate with cache off",
+    "matched control with automatic RAM",
+    "candidate with automatic RAM"
+  ],
+  "input_counts": [
+    {
+      "case": "short-unaligned",
+      "prefix_tokens": 1995,
+      "growth_tokens": 4650,
+      "expected_exact_stable_prefix": 1963
+    },
+    {
+      "case": "above-cold-limit",
+      "prefix_tokens": 32707,
+      "growth_tokens": 34600,
+      "expected_exact_stable_prefix": 30720
+    }
+  ],
+  "context_tokens": 262144,
+  "chunk_tokens": 2048,
+  "max_output_tokens": 8,
+  "temperature": 1,
+  "seed": 42,
+  "live_session_cache": false,
+  "disk_cache": false,
+  "RAM_budget": "automatic in cache-enabled roles",
+  "source_messages_and_physical_inputs_preserved": true,
+  "unchanged_qualified_keeper_function_bodies": 28,
+  "original_harness_changed": false,
+  "quality_claimed": false,
+  "throughput_claimed": false,
+  "target_stage_started": false,
+  "GPU_work_started": false,
+  "plan_frozen": false,
+  "HOST_checks": [
+    {
+      "group": "HOST-controls.json",
+      "checks": 29,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 88.75
+    },
+    {
+      "group": "HOST-review-controls.json",
+      "checks": 9,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 93.375
+    },
+    {
+      "group": "HOST-keeper-controls.json",
+      "checks": 20,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 90.5
+    },
+    {
+      "group": "collection-method-checks.json",
+      "checks": 21,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 92.375
+    },
+    {
+      "group": "collection-transport-checks.json",
+      "checks": 4,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 93.0
+    },
+    {
+      "group": "six-trace-collection-checks.json",
+      "checks": 4,
+      "actual_exit_code": 0,
+      "peak_HOST_C": 89.5
+    }
+  ],
+  "HOST_checks_total": 87,
+  "source_and_receipt_sha256": {
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/record-readiness.py": "a96570f39bddd27e1a530abb42fe9441f7ebd4ca85118c27825d0523e35b6a83",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/design.json": "450c8a9310bc44752c5b68d2ad7b5a416ee574cc7500cfc661339ebb533382ec",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/prepared-scope.json": "af362c1050258d7b5882983b22618ce253f5ce42e173ffce86d0b4c075cc448b",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/prepare-inputs.py": "9bae66eff3728bb71ae692c87f722dec31f5f6861280286c31fce750f5608b8f",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/input-hashes-private.json": "53934e28914455d708c23492879109dcbf67919b7f061cd004d80571a3399990",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/cache_session.py": "2121865beedb7aa776a717e2cf9ac5aa76f3a978197fe0d715266a866ddf8cd9",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/review_cache.py": "9ea222ed5d6cd4e417f40e8eabd2800fbd9c2f0874f174c9bdc8ac2ae1f65939",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/preflight.py": "e76187ad09adf485a5c37ae4bf79b6ff3b298cf4f3b5b7af545c9d8e73f14ddf",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/freeze.py": "8588c0f6066895e41078264b7a727ba40a09a29d30d1bd59433d84f1bec04bc8",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/keeper-method-invariance.json": "455c47a136422d705cdf5453736a88e6584d2a0b99641f42bc5f2f92592c63bd",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/transport-method-invariance.json": "b20f9f6ff88f9eee479d02586c3d312f716ec0eeb075822844dbafb37b307b2a",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/collection-method-qualification.json": "c277b2901c221f7cd0eda787af9aa6d765def5bcd5fc865ca6763c1c3a076a20",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/launch-window.py": "32d535baa43a5b41eac4c7ad73e5f1e4c275c3b6eeb8a95e95cc7ee8b0efa914",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/collection.py": "9a3faff4cff9cf814dca0917b1c45fe7fe9dbe3c012a67e4dca365c500392969",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/collect.py": "fd1b5780a72a21dbb878dd9a93fbde31f7e53a1e0d1b64eef135a4eff8e57d2d",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/HOST-controls.json": "3d28816d3595b0ab10b1340c168d9d6672c3d7c64f0a05c6632f6ff64808c25c",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/controls-thermal/result.json": "73db5bcd1a23560e38c6494ff59b6711b5f07597835c97f26e9e9bda91446f74",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/controls-thermal/command.log": "5ff0d89926901ec3eb721f9b961e29ac4456bad5536e706231cfaeaccc741636",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/HOST-review-controls.json": "3019adcd339575d43c0278ebefcc739110ef6308f05334084e057f1862f66bd7",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/review-controls-thermal/result.json": "60a28c8534158be636cea87bcc814048d1ddbc91b8f7b357dd9ee477b3be8b36",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/review-controls-thermal/command.log": "4ab2c8beed3004f6e2657033145d02b6478db963eac96ee0a2ccc588df624ab8",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/HOST-keeper-controls.json": "e76e4c1808411bc1e3492d52019f384e005aa0ede0c7deddc57c2854f62264d3",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/keeper-controls-thermal/result.json": "eeb182d9663cc9fb9c61237b679cd42d947f361a4d8a2b7006d24b21574f5faa",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/keeper-controls-thermal/command.log": "1f325bab408b909d056de87df2507758cdee70ab98aebf189d341751593f9b60",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/collection-method-checks.json": "887145b371191373ae3f466f0731c9e81b84a4315249d04cfa5141845a86e0ba",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/collection-controls-thermal/result.json": "777220cf1c0aa8808f4413497fa604da311358da7eafde827995b9c2a828c534",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/collection-controls-thermal/command.log": "9167b248ea3462e00c2f6ef32f05699fb430b1983244c35368fb4b374ef0bdcc",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/collection-transport-checks.json": "cd19a5106105a95701dc622f9623a6dfdcb07aa134629cd5f038e94205e81e6d",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/transport-controls-thermal/result.json": "c05a368659592cf0958d4c6967d4c75b35dafba4927124a2c6c3d4c3d019a201",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/transport-controls-thermal/command.log": "4978a1afc36f56d515bb42f1fcb97a429b9a73e47ca9162f86dc5421c15cffa9",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/six-trace-collection-checks.json": "c0fa72fdc6fa7345117bbfd9841488cf81990b353df09695e6eb9d9b50c18fbd",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/six-trace-controls-thermal/result.json": "c11cc91accea4deefc3e1b8fabf9b75986f5fcbd96fab0eab0c16b67512dca6e",
+    "evidence/mini-stable-cache-original-qualification-20261114-r1073/six-trace-controls-thermal/command.log": "0bd5d606713439169a164c72836ff38cb8de2dc3bd14c7eaf718f4ecf0780815"
+  },
+  "remaining": [
+    {
+      "item": "Fresh R1069 collected release and external retirement",
+      "closed": false
+    },
+    {
+      "item": "Fresh registry, boot, KFD, model metadata, runtime, port and thermal admission checks",
+      "closed": false
+    },
+    {
+      "item": "Frozen plan and actual original-weight AR/MTP cache qualification",
+      "closed": false
+    },
+    {
+      "item": "Complete collection and numerical/timing review",
+      "closed": false
+    }
+  ],
+  "stable_anomaly_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false,
+  "limits": [
+    "Only fully retired R1035 input packets are used; no active native trajectory is read.",
+    "Initial preparation wrongly required an explicit thinking override; it failed locally and is retained.",
+    "The earlier greedy preparation was superseded locally before stage because GPU greedy verification need not expose target rows.",
+    "The original R1069 screen continues unchanged; this preparation neither reserves nor admits a future GPU window.",
+    "Exact raw-row differences, cache counts, physical outputs and real failures will be retained without an invented quality tolerance."
+  ]
+}

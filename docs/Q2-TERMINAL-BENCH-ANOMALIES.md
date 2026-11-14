@@ -47,6 +47,14 @@ Neither HOST result closes a generation anomaly or measures a model speedup.
 [Cache completion](development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json) ·
 [Final paired build](development/validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json).
 
+R1073 prepares the pending original-weight cache check: two retired changed-tail
+input pairs, below 2K and above the 30K cold limit, AR and MTP, fresh references
+and exact repeats. Its 87 HOST controls cover scope, owned lifetime, closed
+review and complete bounded collection. No plan is frozen or staged while
+R1069 runs. Actual snapshot reuse, numerical equality and timing remain pending;
+neither this preparation nor the cache implementation closes TB-A01/TB-A02.
+[Prepared diagnostic and remaining gates](development/validation/mini-stable-cache-original-readiness-r1073-2026-11-14.json).
+
 R1060 is now complete and externally retired: one original break-filter PASS
 and one scheduler AgentTimeoutError at the 10800-second agent limit. Whole-task
 times are 1596.657525/10868.793766 s. Fifteen aggregate reasoning-only STOPs

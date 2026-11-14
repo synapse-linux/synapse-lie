@@ -1,3 +1,38 @@
+## 2026-11-14 — cache model qualification prepared; original scheduler continues
+
+R1073 prepares the final R1072 pair for one bounded original-weight cache/state
+diagnostic. The completely retired R1035 inputs supply a changed-tail pair at
+1995/4650 physical tokens and one at 32707/34600; their exact reusable stable
+frontiers are 1963 and 30720. Original messages, template omission and physical
+token references remain unchanged. Only explicit derived decoding controls are
+used: eight output tokens, temperature 1 and seed 42. These are unscored
+diagnostic calls, not original Mini attempts or a new suite score.
+
+The prepared matrix has AR and embedded MTP, with fresh cache-off references,
+matched cache-enabled control/candidate and exact-repeat checks: six sequential
+servers and 32 calls. Context262144/chunk2048, automatic RAM and unchanged
+numerical archives are retained; resident live-cache reuse is disabled to isolate
+snapshot restoration. Report raw initial target-row differences independently
+of output identity. No arbitrary numerical tolerance, quality or throughput
+promotion follows from this diagnostic. Its capture overhead is not a canonical
+benchmark rate.
+
+All 87 HOST controls pass: input/scope, synthetic transport/lifetime, closed
+packet review, keeper refusals, bounded collection and actual child failure
+exits. The six-file collection fixture verifies that all bounded raw files
+arrive locally and that a failed workload remains failed. The qualified outer
+keeper retains 28 unchanged function bodies; its worker additionally records
+all six owned server identities. These are HOST-only controls, not model
+evidence. Peak HOST temperature is 93.375 C.
+
+R1069 still owns `.157`; the original scheduler continues unchanged. No R1073
+plan is frozen or staged. Its seal requires the actual collected R1069
+release/external retirement, then fresh live gates. The initial mistaken
+explicit-thinking assumption and superseded local greedy preparation remain
+preserved; no failed GPU/model attempt is concealed. Stable checklist remains
+3 closed/5 open.
+[Prepared matrix, controls and precise remaining gates](development/validation/mini-stable-cache-original-readiness-r1073-2026-11-14.json).
+
 ## 2026-11-14 — complete cache policy passes HOST checks; first threshold-4 task PASS
 
 R1071 closes an implementation gap in the prepared cache patch before any
