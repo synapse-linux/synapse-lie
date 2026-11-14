@@ -1,3 +1,27 @@
+## 2026-11-14 — actual short EOS excludes direct RAM prefix restoration
+
+R1062 binds the completely retired R1057short case to its exact terminal row.
+Both cached/live-cached prompt counts are0; the surrounding snapshots show one
+lookup, one miss, zero hits and zero reused tokens. A restored RAM prefix cannot
+directly explain this case. This does not qualify broader KV or sequence-reset
+state, nor explain earlier original trajectories.
+
+The actual verification row is retained privately with its checksummed frame,
+full-trace hash and physical witness:5744prompt/49accepted tokens, EOS raw rank2,
+scope start5791/reservation3. The comparison input preserves that physical prefix,
+context262144/chunk2048 and original penalties; a fresh seed42 is explicitly
+not an original entropy or MTP-schedule replay. No future EOS is forced.
+
+The older client has different archive hashes from the actual producer, so it
+is not assumed identical. A new HOST-only link reuses all64actual producer
+archives and compiles only the existing C17 diagnostic entrypoint. Link/symbol
+and loader checks pass; masked usage exits2as expected before model access.
+No numerical/HIP source is recompiled, model run started, target stage performed
+or active Mini packet read. HOST peaks89.375C(extraction)/86.125C(link).
+The numerical comparison must wait for R1060strong release and fresh admission.
+No quality promotion or stable issue closure follows from preparation.
+[Actual row, source binding, exits and limits](development/validation/mini-actual-eos-frontier-inputs-r1062-2026-11-14.json).
+
 ## 2026-11-14 — closed first-task audit confirms one empty reply
 
 R1061 checks R1060's completed first task only. The original final receipt,

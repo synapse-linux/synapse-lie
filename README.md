@@ -323,6 +323,11 @@ R1057EOS frames matches the requested scalar controls and finds1064compiled
 breakers rather than the1914default records. The CLI replaces defaults on its
 first custom breaker; no extra `none` flag is required. Neither check qualifies
 the complete neural/KV state or promotes the candidate.
+The [R1062 closed-EOS inputs](docs/development/validation/mini-actual-eos-frontier-inputs-r1062-2026-11-14.json)
+show the49-token case had zero reused RAM/live prefix tokens and one cache miss.
+Its actual terminal logits and exact physical prefix are retained privately.
+A HOST-only C17 client links the same64producer archives; numerical/HIP objects
+are unchanged. The numerical comparison is prepared, not run or admitted.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

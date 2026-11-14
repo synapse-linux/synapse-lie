@@ -31,6 +31,12 @@ EMPTY_FINAL rejection with1504reported completion tokens and nonempty reasoning.
 No exact nonempty tool/feedback three-cycle is found; physical-output replay
 remains pending whole-window retirement. The task PASS does not close TB-A02.
 
+[R1062preparation](development/validation/mini-actual-eos-frontier-inputs-r1062-2026-11-14.json)
+retains the actual short-case terminal logits and physical prefix. That case had
+no RAM/live-prefix hit. A client linked to the same producer archives is ready
+for a numerical comparison after the active Mini window releases; no additional
+GPU scope, numerical result or quality repair is claimed yet.
+
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and
 identical upstream template bytes in normal/sanitized controls. No model forward

@@ -67,6 +67,16 @@ HOST peak93.125C, no GPU work or active packet access. This does not independent
 reconstruct every breaker record, seed, ordinary history or neural/KV state.
 [Source-bound query and preserved failed assumption](development/validation/mini-real-sampling-result-r1057-r1059-2026-11-14.json).
 
+R1062 narrows TB-A02using the retired actual49-token case:cached/live-cached
+prompt tokens0, one lookup/miss, zero hits/reused tokens. Direct RAM prefix
+restoration is absent in this case; broader KV/reset correctness is unproved.
+The actual EOS row and5744+49physical prefix are preserved for a fresh numerical
+comparison, rather than substituting one of the earlier reconstructed frontiers.
+A HOST-only client now uses the same64producer archives; only its existing C17
+entrypoint is compiled. This is preparation, not a new model run, GPU admission,
+numerical-equivalence result or quality fix. R1060continues unchanged.
+[Actual-EOS input binding and current-producer client](development/validation/mini-actual-eos-frontier-inputs-r1062-2026-11-14.json).
+
 
 R1058 reconciles all19original completed tasks:491native primary replies
 match their physical outputs and independent whole-buffer channel splits.
