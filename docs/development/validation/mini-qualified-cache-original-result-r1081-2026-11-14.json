@@ -1,0 +1,228 @@
+{
+  "schema": "synapse-lie.original-Mini-qualified-cache-closed.v1",
+  "date": "2026-11-14",
+  "run_label": "halo-q2-mini-dry-length4-cache-20261114-r1081",
+  "plan_sha256": "41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8",
+  "state": "RELEASED_COLLECTED_AUDITED",
+  "complete": true,
+  "selected_tasks": 2,
+  "attempts_per_task": 1,
+  "reward_one": 2,
+  "exceptions": 0,
+  "full_Core19_score": false,
+  "server_sha256": "563096bf189f271c186dcd71896711b2849275c0994f68c6c2407579aaee66b6",
+  "policy": {
+    "context": 262144,
+    "chunk": 2048,
+    "RAM": "automatic",
+    "live_session_cache": true,
+    "MTP": "embedded",
+    "ROCm": "10.0",
+    "thinking": "medium",
+    "reasoning_cap": 0,
+    "sampler": "T1/K20/P0.95/DRY1/base1.75/allowed4/window64/colon-asterisk-quote breakers"
+  },
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 977.679944,
+      "command_wall_seconds": 982.7615560179984,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1135.1378741074886,
+      "TG_tps": 36.7597960787626,
+      "MTP": {
+        "mtp_drafted_tokens": 22314,
+        "mtp_accepted_tokens": 15845
+      },
+      "reasoning_tokens": 25167,
+      "phase_deltas": {
+        "prefill": {
+          "calls": 13,
+          "tokens": 13858,
+          "duration_ns": 12208208638,
+          "failed_calls": 0,
+          "tokens_per_second": 1135.1378741074886
+        },
+        "decode": {
+          "calls": 11592,
+          "tokens": 27436,
+          "duration_ns": 746358873733,
+          "failed_calls": 0,
+          "tokens_per_second": 36.7597960787626
+        }
+      },
+      "original_receipt_sha256": "7199699d2bfcefb4ab5856763a379a32bd78b30416539cfd554e7ae24ef54284",
+      "scheduler_counter_deltas": {
+        "completed": 11,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "token_loops_before": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 665,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "token_loops_after": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 28101,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 2018.762018,
+      "command_wall_seconds": 2023.9449402200116,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1189.5702919934145,
+      "TG_tps": 37.21874575105712,
+      "MTP": {
+        "mtp_drafted_tokens": 50569,
+        "mtp_accepted_tokens": 37171
+      },
+      "reasoning_tokens": 47076,
+      "phase_deltas": {
+        "prefill": {
+          "calls": 50,
+          "tokens": 76792,
+          "duration_ns": 64554402978,
+          "failed_calls": 0,
+          "tokens_per_second": 1189.5702919934145
+        },
+        "decode": {
+          "calls": 26500,
+          "tokens": 63664,
+          "duration_ns": 1710535879576,
+          "failed_calls": 0,
+          "tokens_per_second": 37.21874575105712
+        }
+      },
+      "original_receipt_sha256": "f25e0d38d7062265497513153829215ae099f6977aa8e2f4c5cd21d817c67866",
+      "scheduler_counter_deltas": {
+        "completed": 32,
+        "cancelled": 0,
+        "failed": 0,
+        "output_validation_errors": 0
+      },
+      "token_loops_before": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 28101,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      },
+      "token_loops_after": {
+        "scope": "exact consecutive accepted output token IDs; suspected repetition, not a correctness verdict",
+        "policy": {
+          "mode": "report",
+          "max_period": 256,
+          "min_repetitions": 4,
+          "min_tokens": 128
+        },
+        "observed_tokens": 91765,
+        "detected_jobs": 0,
+        "episodes": 0,
+        "stopped_jobs": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "last": null
+      }
+    }
+  ],
+  "collection": {
+    "passed": true,
+    "inventory_verified": true,
+    "plan_sha256": "41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8",
+    "strong_sha256": "c81019fca4b632048c1b54b8c020737b714a08c059c62235a9e5b5605e6106cd",
+    "release_sha256": "88f64b2181a46f55920fe9832fd57b53756f843c200322d134f218cd556557dd",
+    "external_passed": true,
+    "artifact_hashes_verified": 527,
+    "original_operational_passed": true,
+    "original_review_passed": true,
+    "original_all_tasks_passed": true,
+    "original_reward_one": 2,
+    "extraction": {
+      "headers": 662,
+      "file_bytes": 23433494
+    },
+    "archive_sha256": "595a98fcd3d63987a8a101fd78c9227f10b7bf797733a46bccc8074e2de6e340",
+    "archive_bytes": 13656201,
+    "new_GPU_work": false,
+    "quality_verdicts_unchanged": true,
+    "elapsed_s": 10.023500281968154
+  },
+  "strong_sha256": "c81019fca4b632048c1b54b8c020737b714a08c059c62235a9e5b5605e6106cd",
+  "release_sha256": "88f64b2181a46f55920fe9832fd57b53756f843c200322d134f218cd556557dd",
+  "external_sha256": "dae60fce94e6b7bae1399b17df3ae823d56fdcf903660eb74b073ff46cd1f835",
+  "released_at": "2026-11-14T13:58:46.633517+00:00",
+  "owned_processes_groups_containers_retired": true,
+  "KFD_empty": true,
+  "original_harness_changed": false,
+  "quality_verdicts_modified": false,
+  "ordinary_token_loop_detector_episodes": 0,
+  "parser_rejections": 16,
+  "empty_finals": 3,
+  "physical_native_turns": 43,
+  "all_physical_native_boundaries_match": true,
+  "causal_cache_speedup_proven": false,
+  "quality_fix_proven": false,
+  "policy_promoted": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-qualified-cache-completed-native-audit-20261114-r1085/record.py": "e7d42a40db02fcf72dd3f84443eb61373d0d5516f66f9ab33905d8b7ed60c09f",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/window-plan.json": "41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/collection-verification.json": "0d70441632b8bbd36351af35b8959d89d61c47a0dfc1019277f49c672e6153ce",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/task-summary.json": "1d7f7d1d927f4de52dbd7942f2328f1d09ff8ca3894ed9623b4644f7781254fd",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/halo-q2-mini-dry-length4-cache-20261114-r1081/strong-closure.json": "c81019fca4b632048c1b54b8c020737b714a08c059c62235a9e5b5605e6106cd",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/halo-q2-mini-dry-length4-cache-20261114-r1081/release.json": "88f64b2181a46f55920fe9832fd57b53756f843c200322d134f218cd556557dd",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/halo-q2-mini-dry-length4-cache-20261114-r1081/external-check.json": "dae60fce94e6b7bae1399b17df3ae823d56fdcf903660eb74b073ff46cd1f835",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/halo-q2-mini-dry-length4-cache-20261114-r1081/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "docs/development/validation/mini-qualified-cache-completed-native-audit-r1085-2026-11-14.json": "74c6e9a71f1f67eb61443ebbfcabe6a4400ebdf2393cc76bfeb1e06d225e2a56"
+  },
+  "future_grant": false
+}

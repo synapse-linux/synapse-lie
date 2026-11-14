@@ -387,16 +387,18 @@ eight reuse checks and identical local replay pass. All 288 hashes/six traces ar
 collected; complete repeats execute zero prefill. Native external port failure
 and later positive reconciliation remain separate. This qualifies the cache
 contract for these cases, not Mini quality or canonical kernel throughput.
-The fresh [R1081 original Mini check](docs/development/validation/mini-qualified-cache-original-start-r1081-2026-11-14.json)
-now uses that qualified cache build with the same two tasks, medium/MTP/ROCm10
-and one attempt each. Initial application guards pass and the first task is
-now PASS in 16m18s versus the earlier 32m09s, with fewer reasoning tokens. The
-second task is active; this partial observation is not a causal cache speedup or
-final suite score. The preceding stale-model probe failed before any task and
-its complete failed receipt is retained separately. The
+The [R1081 original Mini check](docs/development/validation/mini-qualified-cache-original-result-r1081-2026-11-14.json)
+now completes both tasks PASS in 16m18s and 33m39s (previously 32m09s and 56m58s),
+medium/MTP/ROCm10, one attempt each. All 527 hashes and retirement checks pass.
+Generated reasoning work also decreases, so this is not a causal cache speedup
+or a full-suite score. Its [43-turn closed audit](docs/development/validation/mini-qualified-cache-completed-native-audit-r1085-2026-11-14.json)
+finds no parser errors in break-filter, but still 16 in scheduler, including three
+empty finals. The generation anomaly remains open. The preceding stale-model
+probe failed before any task; its failed receipt stays preserved. The
 [three retired empty replies](docs/development/validation/mini-length4-empty-stops-r1082-2026-11-14.json)
-are real end-of-turn STOPs with no cache hit or exhausted context. Their original
-terminal logits/RNG remain missing; the generation anomaly is still open.
+from the older R1069 run are real end-of-turn STOPs with no cache hit or exhausted
+context. R1081's three empty stops instead follow RAM prefix hits; their actual
+terminal logits/RNG also remain missing.
 The opt-in [selected-decision diagnostic](docs/development/SAMPLING-TRACE.md)
 is now HOST-qualified to retain those rows with explicit partial coverage.
 Full capture remains strict and byte-identical; real-provider qualification

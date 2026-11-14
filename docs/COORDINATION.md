@@ -1,4 +1,21 @@
-## 2026-11-14 — R1081 current admitted original Mini scope
+## 2026-11-14 — R1081 fully released, collected and audited
+
+Run `halo-q2-mini-dry-length4-cache-20261114-r1081` releases at 13:58:46 UTC;
+both selected original tasks PASS once (16m18s/33m39s), no exceptions. Review,
+strong closure, external retirement and all 527 collected hashes pass. Strong
+SHA256 `c81019fca4b632048c1b54b8c020737b714a08c059c62235a9e5b5605e6106cd`,
+release SHA256 `88f64b2181a46f55920fe9832fd57b53756f843c200322d134f218cd556557dd`.
+Keeper/server and owned workload groups/containers are absent; two KFD scans
+are empty. The observer finishes collection and summary; do not restart it.
+
+No GPU workload, lease, waiter or reservation follows. Owner-waived leases=[]
+remain, peer_ACK_claimed=false, future_grant=false. A new frozen scope must bind
+this release and pass fresh live checks. R1084 selected diagnostic is HOST-only
+qualified, not model-admitted. The closed R1085 audit finds 16 parser rejections,
+including 3 empty stops, so task PASSes do not qualify a generation fix.
+[Final collected scope](development/validation/mini-qualified-cache-original-result-r1081-2026-11-14.json).
+
+## 2026-11-14 — historical R1081 admission and first-task observation
 
 Plan SHA256 `41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8`,
 run `halo-q2-mini-dry-length4-cache-20261114-r1081`, admitted13:07:54UTC,

@@ -82,5 +82,7 @@
     "original_task_retried": false,
     "observation_sha256": "879401c46c5993a8dcbcab5333f0a1e5685bbfda66fdc5f89387ac7ade13857f"
   },
-  "initial_state": "ADMITTED_FIRST_ORIGINAL_TASK_ACTIVE"
+  "initial_state": "ADMITTED_FIRST_ORIGINAL_TASK_ACTIVE",
+  "record_scope": "Historical admission and partial first-task observation; superseded by the separate final result.",
+  "final_result_record": "mini-qualified-cache-original-result-r1081-2026-11-14.json"
 }

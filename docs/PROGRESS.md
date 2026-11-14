@@ -1,3 +1,32 @@
+## 2026-11-14 — original qualified-cache Mini closes 2/2 PASS; errors remain
+
+R1081 completes the same two original tasks, once each: break-filter PASS in
+977.679944 s (16m18s), scheduler PASS in 2018.762018 s (33m39s), no exception.
+The earlier R1069 passing times were 1929.203424/3418.245346 s. Reasoning also
+decreases (25,167/47,076 versus 51,015/73,051 tokens), so these single application
+observations do not isolate cache speedup. Core PP/TG is 1135.138/36.760 and
+1189.570/37.219 token/s; those phase rates are not fixed-prompt kernel evidence.
+All 527 collected hashes, review, strong/release and external retirement pass;
+the sole observer finishes. No model task or future window remains admitted.
+
+R1085 reuses the qualified original parser/metadata decoder on all 43 fully
+retired physical/native turns; every boundary agrees. Break-filter has zero
+parser errors. Scheduler retains 12 NO_JSON_OBJECT, three EMPTY_FINAL and one
+INVALID_JSON: total 16, unchanged from the older two-task total. All three new
+empty responses are real end-of-turn STOPs without reasoning/output/context
+exhaustion, after RAM prefix hits. Their actual terminal logits/RNG were not
+captured. Older empty stops had no cache hits; neither universal cache blame
+nor complete live-neural-state equivalence is established. Exact token-loop
+episodes and bounded nonempty command/feedback cycles are zero; semantic loops
+remain open. No harness, replies, parser or task verdicts were repaired.
+
+The anomaly register stays three closed/five open. R1084's HOST-qualified
+selected-decision diagnostic is the next tool for actual terminal-state
+capture, after coherent real-provider linkage and fresh bounded qualification.
+[Task times and configuration](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-QUALIFIED-CACHE-R1081.md) ·
+[Final receipts](development/validation/mini-qualified-cache-original-result-r1081-2026-11-14.json) ·
+[Closed audit](development/validation/mini-qualified-cache-completed-native-audit-r1085-2026-11-14.json).
+
 ## 2026-11-14 — bounded selected-decision diagnostic implemented and HOST-qualified
 
 R1084 completes one opt-in C17 writer/server/reader block under TB-A02. Immutable

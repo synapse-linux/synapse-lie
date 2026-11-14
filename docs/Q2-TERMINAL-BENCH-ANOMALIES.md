@@ -1602,6 +1602,15 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  **R1081/R1085:** both selected tasks PASS in 16m18s/33m39s, but the 43-turn
+  closed physical/native audit retains 16 parser rejections in scheduler, three
+  of them real empty end-of-turn STOPs. These new three have RAM-prefix hits,
+  unlike the three older R1069 empty stops. They are not context/reasoning caps
+  or transport loss; actual terminal rows/RNG remain uncaptured. Do not generalize
+  the older no-cache finding to these cases or claim whole live-state equivalence
+  from R1079's bounded qualification. Break-filter's 11 turns have no parser errors.
+  [Final task result](development/validation/mini-qualified-cache-original-result-r1081-2026-11-14.json) ·
+  [Closed original audit](development/validation/mini-qualified-cache-completed-native-audit-r1085-2026-11-14.json).
   **R1082:** all three R1069 empty finals are real end-of-turn STOPs with no
   RAM/resident cache hits, no requested stop string, no thinking/forced-token
   limit, and more than 240K remaining context tokens. Physical/native boundaries
