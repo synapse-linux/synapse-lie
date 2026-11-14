@@ -1,0 +1,121 @@
+{
+  "schema": "synapse-lie.native-prefill-boundaries-and-input-retention-HOST.v1",
+  "date": "2026-11-14",
+  "passed": true,
+  "classification": "SYNTHETIC-HOST-C17-NOT-INFERENCE",
+  "source_tree_base_commit": "8f00165ee1f97c4c31016cacbc4c76f368d8a5d3",
+  "reproduced_failures": [
+    {
+      "actual_exit_code": 8,
+      "defect": "Unaligned restored input split into two new prefill calls instead of one."
+    },
+    {
+      "actual_exit_code": 8,
+      "defect": "Three-record budget restores four rather than eight complete-input tokens."
+    }
+  ],
+  "preserved_intermediate_compile_failure": {
+    "actual_exit_code": 2,
+    "cause": "Missing new internal argument at the store reopen quota call; corrected."
+  },
+  "correction": [
+    "Preserve existing numerical prefill partitions; capture only naturally reached stable frontiers.",
+    "Keep distinct stable and exact complete-input anchors during later generated captures.",
+    "Skip optional generated retention before eviction if protected anchors cannot coexist with it."
+  ],
+  "matrix": {
+    "formats": [
+      "native",
+      "KVC"
+    ],
+    "tiers": [
+      "RAM",
+      "SSD with restart"
+    ],
+    "budgets": [
+      "one record",
+      "ample",
+      "roughly three records",
+      "roughly two records"
+    ],
+    "request_kinds": [
+      "text",
+      "framed messages",
+      "alignment beyond short input",
+      "explicit key",
+      "cache off"
+    ],
+    "requests_per_case": 4,
+    "checks": [
+      "changed tail reuse",
+      "exact repeat reuse",
+      "changed tail again",
+      "physical input and synthetic output identity",
+      "prefill call partitions"
+    ]
+  },
+  "checks": [
+    {
+      "phase": "normal",
+      "actual_exit_code": 0,
+      "tests": 13,
+      "ASan_UBSan_default_LSan": false,
+      "peak_HOST_C": 86.5
+    },
+    {
+      "phase": "sanitized",
+      "actual_exit_code": 0,
+      "tests": 13,
+      "ASan_UBSan_default_LSan": true,
+      "peak_HOST_C": 90.625
+    }
+  ],
+  "source_sha256": {
+    "src/worker_internal.h": "2bc7f949a1650e6854304c08464724c491e9feef54ca91f7d7fee51ee0cc371e",
+    "src/core_cache.c": "f852dbaa21b846a0382216a04e471cb156579a65ff64df13e894814968c4277d",
+    "src/core_preparation.c": "2cba57355d95d714b2f6d4ee662e4117db4feaba5b1096943b31897349f264cc",
+    "src/core_prefill_execute.c": "e5acca1e2b0ea87d3e11f848cac27fa58b7455996dfb2e9e85183723938d38fa",
+    "src/prefix_cache.c": "c23528a28c52f96a2b58b1034b2ce151eaad229a12362c003a8e333ee878fe45",
+    "src/prefix_cache.h": "6ada421d20411ab9f974c67507d3aa9cd13ea14d42dc5d720b1e292a177fbfd4",
+    "src/store.c": "9517de353b3577b8e1cbb9685d2ec364cf270c733e2dee5bc3749d4cfbc21043",
+    "include/lie/store.h": "1c87f1bf73c07015a1e9f386bb6b2b483fbc6cb519ec8c23db22fa6cec6e7c7f",
+    "tests/test_prompt_retention.c": "1aa1c585ad6ac568adf23c06547a085805bad7ed1081f4abae8c5dc8a8e19784",
+    "tests/test_cache_policy.c": "c77c692119cc27df3517e858308d1c89a9af34afd2a3ac81b87e9a074691f694",
+    "tests/bench_executor.c": "c108dc464c4bed232f2279c97a6cd71d5b3b91e479ea26487a93ccd4a01c922b"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-cache-native-boundaries-20261114-r1077/run-checks.py": "7dae628e05cc8a32a7f6ab46193dbd893026016025b3de9a2b473715693cb81b",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/record.py": "f4d39b616fa2651c51ba01696839d36d873ec3e8b1299750a8a5893f9d469c3b",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/normal-complete-matrix-commands.json": "65b86b1622deedf52eb87e24ed980e1869dd97a178c00ecbcd2d4ca1c5c36124",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/normal-complete-matrix-thermal/result.json": "adefae699a6df66413332a985cb8805e7d3b9eacd76fb0346996523f4aec7145",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/normal-complete-matrix-thermal/plan.json": "73f8817c226f3ae0a59f13488fff418fd4df6d7a9995eab9aa4ec63203534814",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/normal-complete-matrix-thermal/command.log": "0c200bdc440aeeb0f14b4a3e656123709cc81ddce220e1d9f766c9748262c023",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/sanitized-complete-matrix-commands.json": "acdc7293f33dd31e28b296364498b5d0859d84661cd6ef729c6677a1ded53cdb",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/sanitized-complete-matrix-native-thermal/result.json": "c7a5476425e2efd01803687c76c4e1dbdd77a18f366cd959fd5ae6caa39e6931",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/sanitized-complete-matrix-native-thermal/plan.json": "b0573fcc8ea2d60d03573e4da5be53f5cbfac5c102c2c9dd94e5f1fe08d1326c",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/sanitized-complete-matrix-native-thermal/command.log": "5eb174ea4a4e6bd9d21b17ee8259537609548a106636757c2bd235ccbb2834d8",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/baseline-cuts-commands.json": "01758637afa7fbceef899adeb4688c1296918b3195de4c47ee18a3b17475470e",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/baseline-cuts-thermal/result.json": "a2dd6310e2c28469524872c7a86de9770493ec42b122917f73fb82377b7326b3",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/baseline-cuts-thermal/command.log": "297618a8e2bca63391daf08d3a219d0b8875419db4d7b6b5a23a849cbd8944ed",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-native-boundaries-commands.json": "a9c82aad2f69d51693223862578b0187d1acaedce49ae68aea74613cb6c38159",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-native-boundaries-thermal/result.json": "3366468c06c9fb5569e54eb4fd5d17e1671343d4cfa2a3e21bb639b4f3fdd541",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-native-boundaries-thermal/command.log": "0ec79601bebc3d36d9bb646bcff14de64c856d3e8fe7f581d195fdcc15973ef9",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-two-anchors-commands.json": "2e76fc09e28c970d86ef87758319f3c4f4074f18ccc2a9be5d7f6a5bb280675b",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-two-anchors-thermal/result.json": "e15104c5d07134c07de51a77ed3ca822cb209463a6e9d99dd15136d04399be93",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-two-anchors-thermal/command.log": "a03c41b4a2e65cedd914587eb6e05599099162262e40ad0719cd1eac5f1124a1",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-two-anchors-v2-commands.json": "13073f177724269da8f385b453247db8fae0d49efe43b3e114eae05ab05d162a",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-two-anchors-v2-thermal/result.json": "cfc204f4d4643511c8c032c0444523d5bbb381791f13638fc52094e531426c48",
+    "evidence/mini-cache-native-boundaries-20261114-r1077/after-two-anchors-v2-thermal/command.log": "870a90071c4f0f54a9de1e3fdf51846786e28c1c1ad107a1e57bbffeeeb44a56"
+  },
+  "original_weights_or_GPU_qualified": false,
+  "performance_improvement_measured": false,
+  "numerical_kernel_or_weight_change": false,
+  "original_harness_changed": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "future_grant": false
+}

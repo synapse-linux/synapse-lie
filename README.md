@@ -376,7 +376,12 @@ The [R1073 cache diagnostic](docs/development/validation/mini-stable-cache-origi
 has completed all 32 original-weight AR/MTP calls, but its review exposes cache
 retention and numerical/output gaps. It remains unpromoted; original failed
 release checks and the subsequent independent retirement pass are preserved.
-Collection/reconciliation and correction remain pending. It is not a Mini score.
+The [R1076 reconciliation](docs/development/validation/mini-cache-failed-diagnostic-reconciliation-r1076-2026-11-14.json)
+collects all 286 artifacts and six traces without rewriting native failures.
+The [R1077 C17 correction](docs/development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
+preserves numerical prefill partitions and both input anchors under pressure;
+13 normal and 13 native sanitizer checks pass. Fresh model qualification is
+still required. This is not a Mini score or a promoted quality fix.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

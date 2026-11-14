@@ -56,9 +56,14 @@ review and complete bounded collection. It subsequently completes 32 calls after
 R1069 retirement, but review fails: stable-prefix reuse succeeds while exact-repeat
 retention and numerical/output equality expose new-candidate gaps. The original
 frozen external port check also fails; its later read-only recheck passes.
-Preserve both results and finish collection/reconciliation before reporting full
-qualification. Neither the preparation nor the cache implementation closes
-TB-A01/TB-A02.
+R1076 subsequently collects all 286 artifacts and six traces, then replays the
+same failed review identically. The native failed external receipt stays intact.
+R1077 reproduces and corrects cache-only numerical cuts and complete-input
+eviction under two-/three-record pressure; 13 normal and 13 native sanitizer
+checks pass. Fresh original-weight qualification remains required. Neither the
+cache repair nor the two task PASSes close TB-A01/TB-A02.
+[Collected failed scope](development/validation/mini-cache-failed-diagnostic-reconciliation-r1076-2026-11-14.json) ·
+[HOST correction](development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json).
 [Prepared diagnostic and remaining gates](development/validation/mini-stable-cache-original-readiness-r1073-2026-11-14.json).
 
 R1060 is now complete and externally retired: one original break-filter PASS

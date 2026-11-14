@@ -37,7 +37,7 @@ static bool extends(const lie_state *old,const int32_t *tokens,size_t n,const un
 }
 static unsigned victim(lie_prefix_cache *c,const int32_t *tokens,size_t n,
                        uint32_t context,const lie_cache_metadata *m,
-                       unsigned protected_slot,const unsigned char *scope){
+                       unsigned protected_slot,unsigned complete_slot,const unsigned char *scope){
     unsigned best=c->capacity;
     lie_retention_rank selected={0};
     const uint64_t now=lie_cache_now();
@@ -47,7 +47,8 @@ static unsigned victim(lie_prefix_cache *c,const int32_t *tokens,size_t n,
         bool superseded=lie_retention_supersedes(lie_state_scope_equal(e->state,scope),
             layout->context_tokens,context,&e->metadata,m,extends(e->state,tokens,n,scope));
         lie_retention_rank candidate=lie_retention_rank_entry(&e->utility,now,layout->token_count,
-            lie_state_bytes(e->state)+metadata_bytes(&e->metadata),superseded,e->age,i==protected_slot);
+            lie_state_bytes(e->state)+metadata_bytes(&e->metadata),superseded,e->age,
+            i==protected_slot||i==complete_slot);
         if(lie_retention_precedes(candidate,selected)){best=i;selected=candidate;}
     }
     return best;
@@ -66,7 +67,7 @@ static void refresh_auto(lie_prefix_cache *c,uint64_t state_bytes,
     c->info.desired_bytes=b.desired_bytes;c->info.budget_bytes=b.budget_bytes;
     c->info.budget_status=b.status;
     while(c->info.retained_bytes>b.budget_bytes){
-        unsigned slot=victim(c,NULL,0,0,NULL,UINT32_MAX,NULL);
+        unsigned slot=victim(c,NULL,0,0,NULL,UINT32_MAX,UINT32_MAX,NULL);
         assert(slot<c->capacity);remove_entry(c,slot);++c->info.evictions;
     }
     uint64_t index=b.budget_bytes<16u*1024u*1024u?b.budget_bytes:16u*1024u*1024u;
@@ -150,7 +151,7 @@ void lie_prefix_cache_insert(lie_prefix_cache *c,lie_state *state){
     if(full)(void)grow(c);
     if(!c->capacity){++c->info.skipped;return;}
     unsigned slot=c->capacity;
-    for(;;){unsigned oldest=victim(c,lie_state_tokens(state),l->token_count,l->context_tokens,NULL,c->capacity,scope);
+    for(;;){unsigned oldest=victim(c,lie_state_tokens(state),l->token_count,l->context_tokens,NULL,c->capacity,c->capacity,scope);
         for(unsigned i=0;i<c->capacity;++i){if(!c->entries[i].state)slot=i;
         }
         if(slot<c->capacity&&bytes<=c->info.budget_bytes-c->info.retained_bytes)break;
@@ -178,7 +179,7 @@ lie_status lie_prefix_cache_restore_scope(lie_prefix_cache *c,lie_sequence *s,co
      * Keep the selected checkpoint pinned while evicting only other entries. */
     uint64_t workspace=lie_state_restore_workspace(c->entries[best].state);
     while(workspace>c->info.budget_bytes-c->info.retained_bytes){
-        unsigned evict=victim(c,NULL,0,0,NULL,best,NULL);
+        unsigned evict=victim(c,NULL,0,0,NULL,best,UINT32_MAX,NULL);
         if(evict==c->capacity){++c->info.misses;return LIE_OK;}
         remove_entry(c,evict);++c->info.evictions;
     }
@@ -195,9 +196,10 @@ lie_status lie_prefix_cache_restore(lie_prefix_cache *c,lie_sequence *s,const in
                                     size_t n,uint32_t chunk,unsigned *reused,lie_error *error){
     return lie_prefix_cache_restore_key(c,s,tokens,n,chunk,0,reused,error);
 }
-lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,const int32_t *tokens,
-                                    size_t n,const lie_cache_metadata *metadata,size_t prompt_tokens,uint32_t prompt_flags,const unsigned char scope[32],lie_error *error){
-    if(prompt_tokens>n||(prompt_flags&~15u))return LIE_INVALID;
+lie_status lie_prefix_cache_capture_anchors_scope(lie_prefix_cache *c,lie_sequence *s,const int32_t *tokens,
+                                    size_t n,const lie_cache_metadata *metadata,size_t prompt_tokens,uint32_t prompt_flags,
+                                    size_t complete_tokens,uint32_t complete_flags,const unsigned char scope[32],lie_error *error){
+    if(prompt_tokens>n||complete_tokens>n||((prompt_flags|complete_flags)&~15u))return LIE_INVALID;
     const bool automatic=c->info.requested_bytes==LIE_CACHE_RAM_AUTO&&
         c->info.budget_status!=LIE_CACHE_RAM_UNSUPPORTED;
     if(!automatic&&!c->info.budget_bytes)return LIE_OK;
@@ -224,16 +226,32 @@ lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,co
     if(layout.token_count!=n){if(error)snprintf(error->message,sizeof(error->message),"capture token frontier mismatch");return LIE_BACKEND_FAILED;}
     if(bytes>c->info.budget_bytes||extra>c->info.budget_bytes-bytes){++c->info.skipped;return LIE_OK;}
     bytes+=extra;
-    unsigned keep=UINT32_MAX;size_t longest=0;
+    unsigned keep=UINT32_MAX,complete=UINT32_MAX;size_t longest=0;
     if(prompt_tokens&&prompt_tokens<n){
         for(unsigned i=0;i<c->capacity;++i){lie_prefix_entry *e=&c->entries[i];
             const lie_state_layout *l=lie_state_description(e->state);
-            if(l&&lie_state_scope_equal(e->state,scope)&&l->token_count<=prompt_tokens&&l->token_count>longest&&
+            if(l&&l->context_tokens<=layout.context_tokens&&lie_state_scope_equal(e->state,scope)&&l->token_count<=prompt_tokens&&l->token_count>longest&&
                (e->metadata.flags&6u)==(prompt_flags&6u)&&
                !memcmp(lie_state_tokens(e->state),tokens,l->token_count*sizeof(*tokens))){keep=i;longest=l->token_count;}
         }
-        if(keep<c->capacity&&lie_state_bytes(c->entries[keep].state)+metadata_bytes(&c->entries[keep].metadata)>
-           c->info.budget_bytes-bytes){++c->info.skipped;return LIE_OK;}
+    }
+    if(complete_tokens&&complete_tokens<n){
+        for(unsigned i=0;i<c->capacity;++i){lie_prefix_entry *e=&c->entries[i];
+            const lie_state_layout *l=lie_state_description(e->state);
+            if(l&&l->context_tokens<=layout.context_tokens&&lie_state_scope_equal(e->state,scope)&&
+               l->token_count==complete_tokens&&(e->metadata.flags&6u)==(complete_flags&6u)&&
+               !memcmp(lie_state_tokens(e->state),tokens,complete_tokens*sizeof(*tokens))){complete=i;break;}
+        }
+    }
+    /* Account distinct anchors before any eviction or capture allocation. A
+     * generated state is optional; keeping it must not evict either input. */
+    uint64_t room=c->info.budget_bytes-bytes;
+    unsigned anchors[2]={keep,complete};
+    for(unsigned k=0;k<2;++k){unsigned i=anchors[k];
+        if(i>=c->capacity||(k&&i==anchors[0]))continue;
+        uint64_t retained=lie_state_bytes(c->entries[i].state)+metadata_bytes(&c->entries[i].metadata);
+        if(retained>room){++c->info.skipped;return LIE_OK;}
+        room-=retained;
     }
     bool continued=continuation(c,tokens,n,scope);
     bool full=true;for(unsigned i=0;i<c->capacity;++i)if(!c->entries[i].state)full=false;
@@ -241,7 +259,7 @@ lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,co
     if(!c->capacity){++c->info.skipped;return LIE_OK;}
     unsigned slot=c->capacity;
     for(;;){
-        unsigned oldest=victim(c,tokens,n,layout.context_tokens,metadata,keep,scope);
+        unsigned oldest=victim(c,tokens,n,layout.context_tokens,metadata,keep,complete,scope);
         for(unsigned i=0;i<c->capacity;++i){
             if(!c->entries[i].state)slot=i;
         }
@@ -265,6 +283,12 @@ lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,co
     if(metadata&&!lie_prefix_cache_metadata(c,state,metadata)){remove_entry(c,slot);++c->info.skipped;return LIE_OK;}
     ++c->info.captures;
     return LIE_OK;
+}
+
+lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *c,lie_sequence *s,const int32_t *tokens,
+    size_t n,const lie_cache_metadata *metadata,size_t prompt_tokens,uint32_t prompt_flags,
+    const unsigned char scope[32],lie_error *error){
+    return lie_prefix_cache_capture_anchors_scope(c,s,tokens,n,metadata,prompt_tokens,prompt_flags,0,0,scope,error);
 }
 
 lie_status lie_prefix_cache_capture_prompt(lie_prefix_cache *c,lie_sequence *s,const int32_t *tokens,size_t n,const lie_cache_metadata *metadata,size_t prompt_tokens,uint32_t prompt_flags,lie_error *error){

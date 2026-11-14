@@ -1,3 +1,14 @@
+## 2026-11-14 — additive cache-anchor store entry, unchanged layouts
+
+`lie_store_write_anchors` adds capture-local protection of stable and exact
+complete-input records to the existing bounded asynchronous store ticket.
+`write_prompt`, `write_ex` and `write` keep their old signatures and delegate
+without an extra anchor. No public structure, executor/state ABI, KVC wire
+version, model/provider ownership or metrics layout changes. The core uses this
+same policy for HTTP and bench; generated captures can be skipped under quota.
+[R1077 native HOST qualification](../development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
+is not original-weight numerical or performance qualification.
+
 ## 2026-11-10 — shared named reasoning effort parser
 
 `lie_reasoning_effort_parse` is an additive C17 function. It accepts the exact

@@ -92,29 +92,55 @@ static void clean(const char *path){
     while((e=readdir(d)))if(strcmp(e->d_name,".")&&strcmp(e->d_name,".."))assert(!unlinkat(dirfd(d),e->d_name,0));
     closedir(d);assert(!rmdir(path));
 }
+static void unchanged_prefill_boundaries(void){
+    /* A cache checkpoint must not invent a new numerical prefill partition.
+     * Restore the exact seven-token prefix, then feed the two new tokens in
+     * the same single call as before stable-input checkpointing existed. */
+    static const int32_t first[]={248,249,250,245,246,247,241};
+    static const int32_t second[]={248,249,250,245,246,247,241,248,249};
+    lie_core_options o;lie_core_options_init(&o);
+    o.model_path=":fixture:";o.context=128;o.chunk=4;
+    o.live_session_cache=false;o.prefix_cache_bytes=state_bytes(32)*16;
+    o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,.capture_finish=true,
+        .min_tokens=4,.boundary_trim_tokens=1,.boundary_align_tokens=4};
+    lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
+    lie_core_request r;lie_core_request_init(&r);r.kind=LIE_INPUT_TEXT;r.max_tokens=8;
+    r.text="xyzuvwq";r.text_bytes=7;
+    lie_job_info i=run_request(c,&r,first,7,true);assert(i.prefill_calls==2);
+    r.text="xyzuvwqxy";r.text_bytes=9;
+    i=run_request(c,&r,second,9,true);
+    if(i.cached_tokens!=7||i.prefill_calls!=1)
+        fprintf(stderr,"unaligned restore cached=%u calls=%u expected=7/1\n",i.cached_tokens,i.prefill_calls);
+    assert(i.cached_tokens==7&&i.prefill_calls==1&&i.prefill_tokens==2);
+    stop(c);
+}
 static void changing_tail(const char *path){
     /* The old final LF merges with the next LF. Keep an earlier exact state,
      * including when finish captures cannot coexist with it in the budget.
      * Neither byte-prefix acceptance nor retokenization may change the input. */
     static const int32_t before[]={248,249,250,245,246,247,138};
     static const int32_t after[]={248,249,250,245,246,247,501,241};
+    static const int32_t changed_again[]={248,249,250,245,246,247,501,242};
     static const unsigned char trailer[32768]={1,2,3};
     fake_tokenizer_merge(true);
-    for(unsigned pressure=0;pressure<2;++pressure)for(unsigned disk=0;disk<2;++disk)for(unsigned mode=0;mode<5;++mode){
+    for(unsigned pressure=0;pressure<4;++pressure)for(unsigned disk=0;disk<2;++disk)for(unsigned mode=0;mode<5;++mode){
         fake_tokenizer_controls(mode==2);
         lie_core_options o;lie_core_options_init(&o);
         o.model_path=":fixture:";o.context=128;o.chunk=4;
         o.live_session_cache=false;
-        o.prefix_cache_bytes=disk||mode==4?0:state_bytes(32)*(pressure?16:1);
-        if(disk&&mode!=4)o.ssd=(lie_store_options){path,pressure?512u*1024u:65536u,1024u*1024u};
+        uint64_t budget=pressure>=2?(pressure==2?3:2)*(state_bytes(32)+sizeof(trailer)+256):
+            state_bytes(32)*(pressure?16:1);
+        o.prefix_cache_bytes=disk||mode==4?0:budget;
+        if(disk&&mode!=4)o.ssd=(lie_store_options){path,pressure==3?96u*1024u:pressure==2?128u*1024u:
+            pressure?512u*1024u:65536u,1024u*1024u};
         o.cache_policy=(lie_cache_policy){.enabled=true,.text_prefix=true,
             .capture_finish=true,.min_tokens=4,.boundary_trim_tokens=1,
             .boundary_align_tokens=mode==1?16:4};
         lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
-        for(unsigned step=0;step<3;++step){
+        for(unsigned step=0;step<4;++step){
             lie_core_request r;lie_core_request_init(&r);r.max_tokens=8;
             r.kind=mode==2?LIE_INPUT_MESSAGES:LIE_INPUT_TEXT;
-            const char *text=step?"xyzuvw\n\nq":"xyzuvw\n";
+            const char *text=step==3?"xyzuvw\n\nr":step?"xyzuvw\n\nq":"xyzuvw\n";
             lie_chat_message messages[]={{LIE_CHAT_SYSTEM,"FIXTURE-CONTROL-FRAME",21},
                                         {LIE_CHAT_USER,text,strlen(text)}};
             if(mode==2){r.chat.messages=messages;r.chat.count=2;}
@@ -123,14 +149,15 @@ static void changing_tail(const char *path){
              * prompt contract. A changed physical tail must still miss. */
             if(mode==3)r.cache=(lie_cache_metadata){.text=text,.text_bytes=strlen(text),
                 .flags=LIE_CACHE_RESPONSES_VISIBLE};
-            if(disk){r.cache.trailer=trailer;r.cache.trailer_bytes=sizeof(trailer);}
-            lie_job_info i=run_request(c,&r,step?after:before,step?8:7,true);
+            if(disk||pressure>=2){r.cache.trailer=trailer;r.cache.trailer_bytes=sizeof(trailer);}
+            lie_job_info i=run_request(c,&r,step==3?changed_again:step?after:before,step?8:7,true);
             unsigned expected=!step||mode==4?0:mode==3?(step==2?8:0):
-                pressure&&step==2?8:mode==1?(step==1?6:7):4;
+                mode==1?(step==2?8:0):pressure&&step==2?8:4;
             if(i.cached_tokens!=expected)
                 fprintf(stderr,"changing tail ample=%u disk=%u mode=%u step=%u cached=%u expected=%u\n",
                         pressure,disk,mode,step,i.cached_tokens,expected);
             assert(i.cached_tokens==expected&&i.ssd_cached_tokens==(disk?expected:0));
+            if(!step)assert(i.prefill_calls==2); /* No artificial short-prompt split. */
             if(mode==4)assert(i.prefill_calls==2);
             if(disk){stop(c);c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);}
         }
@@ -190,7 +217,7 @@ int main(int argc,char **argv){
         assert(i.ssd_cached_tokens==(process?13u:0u));ci=stop(c);
         assert(ci.ssd.entries==1&&ci.ssd.skipped>=2);
     }
-    clean(path);changing_tail(path);assert(!rmdir(base));
+    clean(path);unchanged_prefill_boundaries();changing_tail(path);assert(!rmdir(base));
     puts("Prompt retention under RAM/SSD pressure, restart and key isolation: PASS (NOT-INFERENCE)");
     return 0;
 }

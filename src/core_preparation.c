@@ -120,8 +120,6 @@ static size_t prefill_add(const lie_core *w, const lie_job *j, size_t fed) {
       add = j->checkpoint - fed;
     if (j->next_continued > fed && j->next_continued - fed < add)
       add = j->next_continued - fed;
-    if (j->prompt_cache_frontier > fed && j->prompt_cache_frontier - fed < add)
-      add = j->prompt_cache_frontier - fed;
   }
   return add;
 }

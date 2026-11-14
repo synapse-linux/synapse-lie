@@ -65,6 +65,12 @@ bool lie_store_write_ex(lie_store *,lie_state *,const lie_cache_metadata *);
  * If both records cannot fit, the I/O worker counts a skipped write; no error,
  * no prompt eviction and no new staging allocation. Admission is not durability. */
 bool lie_store_write_prompt(lie_store *,lie_state *,const lie_cache_metadata *,size_t prompt_tokens,uint32_t prompt_flags);
+/* Also retain the exact complete-input record during later generated writes.
+ * Both anchors are scoped physical prefixes with their own visibility kind.
+ * The existing quota includes both anchors, replacement and temporary file;
+ * decline the optional write before eviction if that protected set cannot fit. */
+bool lie_store_write_anchors(lie_store *,lie_state *,const lie_cache_metadata *,
+    size_t prompt_tokens,uint32_t prompt_flags,size_t complete_tokens,uint32_t complete_flags);
 /* Text matching returns a candidate only. The owner must verify its exact
  * physical prefix without rewriting prepared tokens. Copied inputs are bounded. */
 uint64_t lie_store_read_text(lie_store *,const char *,size_t,uint32_t chunk);

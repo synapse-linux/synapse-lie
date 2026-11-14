@@ -1,0 +1,103 @@
+{
+  "schema": "synapse-lie.closed-cache-regression-reconciliation.v1",
+  "date": "2026-11-14",
+  "classification": "RETIRED-FAILED-ORIGINAL-WEIGHT-DIAGNOSTIC-NOT-MINI-SCORE",
+  "run_label": "halo-q2-stable-cache-original-20261114-r1073",
+  "plan_sha256": "28c0526b7aad981adbece62b586a1f33378cc486d591e06f9438bb57687d8de7",
+  "workload_actual_exit_code": 0,
+  "independent_review_actual_exit_code": 1,
+  "review_replayed_identically": true,
+  "completed_derived_calls": 32,
+  "compared_calls": 24,
+  "bit_identical_initial_rows": 12,
+  "equal_output_streams": 18,
+  "control_exact_rows": 12,
+  "candidate_exact_rows": 0,
+  "defects": [
+    "Additional unaligned cache checkpoint changes the numerical prefill partition.",
+    "A generated capture can evict the complete input under a roughly three-record automatic budget."
+  ],
+  "cache_checks": [
+    {
+      "mode": "AR",
+      "case": "short-unaligned",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 1963,
+      "actual_cached_tokens": 1963,
+      "passed": true
+    },
+    {
+      "mode": "AR",
+      "case": "above-cold-limit",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 30720,
+      "actual_cached_tokens": 30720,
+      "passed": true
+    },
+    {
+      "mode": "AR",
+      "case": "short-unaligned",
+      "check": "complete exact-repeat retained",
+      "minimum_cached_tokens": 4650,
+      "actual_cached_tokens": 4096,
+      "passed": false
+    },
+    {
+      "mode": "MTP",
+      "case": "short-unaligned",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 1963,
+      "actual_cached_tokens": 1963,
+      "passed": true
+    },
+    {
+      "mode": "MTP",
+      "case": "above-cold-limit",
+      "check": "stable prefix retained",
+      "minimum_cached_tokens": 30720,
+      "actual_cached_tokens": 30720,
+      "passed": true
+    },
+    {
+      "mode": "MTP",
+      "case": "short-unaligned",
+      "check": "complete exact-repeat retained",
+      "minimum_cached_tokens": 4650,
+      "actual_cached_tokens": 4096,
+      "passed": false
+    }
+  ],
+  "candidate_promoted": false,
+  "strong_sha256": "ea84aedfbae57859dbff0e496c7328c353f491446ae52fdd5df210d595962ed7",
+  "release_sha256": "e04fda145cba817654aa56bfc3d29fe75e4da8f1c37424522e3dd8479fc22242",
+  "strong_passed": false,
+  "native_external_actual_exit_code": 1,
+  "native_external_failure": "Both ports were not freely bindable; owned scans, boot/model and receipts agreed.",
+  "later_unchanged_external_actual_exit_code": 0,
+  "reconciliation": "Separate read-only check; native failed receipts remain byte-identical.",
+  "collection_artifacts": 286,
+  "collection_actual_transport_exit_code": 0,
+  "all_six_raw_traces_collected": true,
+  "frozen_review_replay_actual_exit_code": 0,
+  "HOST_replay_scope": "Inventory and identical failed review only; not a numerical qualification pass.",
+  "original_task_attempts": 0,
+  "model_or_task_restarted": false,
+  "original_harness_changed": false,
+  "quality_fix_proven": false,
+  "throughput_claimed": false,
+  "future_grant": false,
+  "source_and_receipt_sha256": {
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collection-verification.json": "7a32ff9b9fd0b57a8cb66657b69770d6f97fdbd76c611b7db82ecdf2aa4cbdfa",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collection-method-qualification.json": "90c656ceba278c19ab565840ed40d767b0da5a8f0562f9cb574a61b386195c9c",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collection-20261114T121201434140Z.json": "e5664a739e66e6637aa16d5a37b983d526e3ce16839f38e62bc27bdfed9e86ed",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/replay-review.py": "efe5b9eedb18830b3ad29564e808e750cfccf51c49a9b2c9c34f0c4067d2437b",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/record.py": "7da30f24f5f478c3f51a8b029e10820ec5812cb52198941ad2f643f8870f4ef2",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collected-20261114T121201434140Z/plan.json": "28c0526b7aad981adbece62b586a1f33378cc486d591e06f9438bb57687d8de7",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collected-20261114T121201434140Z/collection-manifest.json": "1ed0ee8fa590f34310c6a105dc41c435904d3cb9e2bfe8992e17bc885b0e083c",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collected-20261114T121201434140Z/independent-review.json": "0f461956cfff3ec6078fc73bfa9a64daa20505fbf338b8c1dac510af1c829b81",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collected-20261114T121201434140Z/strong-closure.json": "ea84aedfbae57859dbff0e496c7328c353f491446ae52fdd5df210d595962ed7",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collected-20261114T121201434140Z/release.json": "e04fda145cba817654aa56bfc3d29fe75e4da8f1c37424522e3dd8479fc22242",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collected-20261114T121201434140Z/external-check.json": "abf4182eca59a6a78a9a122972d2d1380cccfc7da46caab822c7afe595a8027a",
+    "evidence/mini-cache-release-reconciliation-20261114-r1076/collected-20261114T121201434140Z/external-check-exit.json": "2e70a07bb9210990df553af2bd16075948ec076870731fe6a69b689e6c80ef2d"
+  }
+}

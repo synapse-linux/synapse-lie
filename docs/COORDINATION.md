@@ -14,14 +14,17 @@ Strong/release retain passed=false. Released 11:42:03 UTC, release SHA
 The frozen external checker exits 1 because both ports are not freely bindable;
 its model/boot/receipt and two owned-retirement scans agree. At 11:46 UTC the
 same unchanged checker is rerun read-only: exit 0, both ports free, all owned
-PID/groups and KFD absent. The original failed receipt is preserved. Complete
-local collection/reconciliation remains pending; do not reuse the original
-failed checker as a positive receipt, rewrite it, or restart the model scope.
+PID/groups and KFD absent. The original failed receipt is preserved. R1076 completes
+explicit local collection/reconciliation: 286 hashes and all six raw traces.
+Its unchanged-checker fresh retirement pass is a separate receipt; do not reuse
+the native failed checker as positive, rewrite it, or restart the model scope.
 No current GPU job or future reservation follows from this retired diagnostic.
 
 The owner-waived five-FD policy remains unchanged. Any later model scope needs
 a fresh frozen plan and live gates, preserving both native failure and subsequent
-independent retirement evidence. The cache candidate is not promoted.
+independent retirement evidence. The cache candidate is not promoted. R1077 corrects the two reproduced cache
+regressions in the shared C17 core; normal/native sanitizer HOST checks pass,
+but a fresh frozen model qualification and live admission remain required.
 
 ## 2026-11-14 — historical selected Mini screen R1069
 

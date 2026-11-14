@@ -45,4 +45,10 @@ lie_status lie_prefix_cache_capture(lie_prefix_cache *,lie_sequence *,const int3
 lie_state *lie_prefix_cache_find_scope(lie_prefix_cache *,const int32_t *,size_t,const unsigned char scope[32]);
 lie_status lie_prefix_cache_restore_scope(lie_prefix_cache *,lie_sequence *,const int32_t *,size_t,uint32_t,uint32_t,const unsigned char scope[32],unsigned *,lie_error *);
 lie_status lie_prefix_cache_capture_scope(lie_prefix_cache *,lie_sequence *,const int32_t *,size_t,const lie_cache_metadata *,size_t,uint32_t,const unsigned char scope[32],lie_error *);
+/* In addition to the longest stable prefix, protect an exact complete-input
+ * checkpoint during later generated captures. Protection is capture-local;
+ * skip the optional capture if the distinct anchors plus it cannot coexist. */
+lie_status lie_prefix_cache_capture_anchors_scope(lie_prefix_cache *,lie_sequence *,
+    const int32_t *,size_t,const lie_cache_metadata *,size_t,uint32_t,
+    size_t complete_tokens,uint32_t complete_flags,const unsigned char scope[32],lie_error *);
 #endif

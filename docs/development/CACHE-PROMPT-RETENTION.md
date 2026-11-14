@@ -1,50 +1,60 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Prompt retention under cache pressure
 
-## November 14 correction: stable text/chat input frontier
+## November 14: preserve numerical partitions and both input anchors
 
-The retired Mini token witnesses show that each following conversation changes
-the previous prompt's last token. Preserving only the complete prompt therefore
-leaves useful earlier input uncached. The shared C17 core now selects an exact
-trimmed/aligned input checkpoint for text/chat requests without images or an
-explicit protocol-owned cache text key. A short trimmed prefix remains valid
-when alignment would put it below the minimum. Capture occurs at that live
-frontier; preparation lookahead stops there. Later input and generated captures
-protect the longest compatible checkpoint up to it in both RAM and SSD. Tokens
-are neither retokenized for reuse nor evaluated again to construct a snapshot.
-The completed prompt is also captured, best effort, if it can coexist with that
-stable prefix. This preserves full reuse on exact repeats when storage permits.
-If both cannot fit, the earlier prefix has priority; an exact repeat may then
-execute its uncached tail. Protection remains local to each capture, not a
-permanent pin on both records.
+The original-weight R1073 diagnostic completed all 32 AR/MTP calls but failed
+qualification. The additional unaligned input checkpoint changed numerical
+prefill partitions: no candidate initial row matched the fresh reference bit
+for bit, and some generated outputs changed. Under the real roughly three-state
+automatic budget, generated captures also evicted the complete input. The
+[fully collected failed result](validation/mini-cache-failed-diagnostic-reconciliation-r1076-2026-11-14.json)
+retains all 286 hashes and all six traces, with an identical offline replay of
+the failed review. Its native external port-check failure and the later
+unchanged-checker retirement pass remain separate immutable receipts.
 
-Physical-token requests, explicit visible keys and images keep the complete
-prompt policy. Temporary checkpoints, legacy policy, disabled cache, numerical
-kernels and wire formats are unchanged. Restoration must still validate physical
-tokens, scope and visibility kind.
+The shared C17 core now captures an earlier trimmed/aligned input only when
+ordinary prefill reaches it. It does not add a numerical prefill cut to obtain
+that checkpoint. A short prompt below the minimum aligned frontier retains its
+complete prompt; an unaligned restored prefix does not acquire a new cache-only
+split. Existing cold, continued, explicit-checkpoint and steering boundaries
+keep their prior contracts. Physical input tokens are never rewritten or
+re-evaluated to construct a snapshot.
 
-The [retired attribution](validation/mini-retired-prefix-reuse-r1066-2026-11-14.json)
-is measured; its potential saved tokens are not a quota/eviction replay or a
-speed result. [Seven focused normal and native sanitizer tests](validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json)
-cover both synthetic native/KVC formats, tight RAM/SSD budgets, disk restart,
-changed-tail token identity and unchanged explicit/cache-off/checkpoint paths.
-Original-weight numerical and performance qualification remains pending. The
-active Mini server was not changed.
+The complete input is still captured before decode, best effort. Later generated
+captures protect both the longest compatible stable prefix and the exact
+complete-input record when present. If those distinct anchors plus the new
+capture cannot fit, skip the optional capture before eviction. If the complete
+input itself cannot coexist with the stable prefix, the stable fallback retains
+priority. Protection belongs to that capture, not a permanent pin: unrelated
+requests can replace these records. Matching uses scope, canonical physical
+prefixes, compatible context and each record's visibility kind.
 
-The [R1071 completion](validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json)
-first reproduces the stable-only regression: an exact repeat reused 4 rather
-than 8 synthetic tokens despite ample space. The corrected policy passes all
-seven focused tests normally and under native ASan/UBSan/default LeakSanitizer,
-covering both tight and ample RAM/SSD budgets. The
-[final R1072 pair](validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json)
-retains the same control and numerical archives, with the completed C17 cache
-policy in the candidate. Masked HOST startup passes; this is not original-weight
-qualification or a measured speedup. The interim R1070 candidate remains
-historical evidence and will not be used to qualify the completed policy.
-The [R1074 static ABI audit](validation/mini-cache-pair-static-ABI-r1074-2026-11-14.json)
-also finds identical imported interfaces, dependency/version sets and RUNPATH
-against an actually retired target-qualified server. No new binary is executed
-by that audit; target loading and original-weight checks remain pending.
+RAM includes metadata and in-progress allocation in its existing byte limit.
+SSD independently charges logical and allocated bytes, including a replacement
+until atomic rename. Neither store changes the utility ranking for unprotected
+entries. No new thread, model geometry, numerical kernel or wire format is added.
+The additive `lie_store_write_anchors` API carries the two lengths/kinds on the
+existing bounded I/O ticket; old `write_prompt`, `write_ex` and `write` remain
+wrappers with their original contracts. Public structures and executor ABI stay
+unchanged. Bench and HTTP receive the policy through the same C17 core.
+
+[R1077 HOST qualification](validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json)
+first reproduces both regressions, then passes 13 focused tests normally and
+with native ASan/UBSan/default LeakSanitizer. Native and KVC fixtures cover
+one-, two-, three-record and ample RAM/SSD budgets, exact repeat, another changed
+tail, disk restart, explicit keys, cache-off, preparation, temporary checkpoints,
+automatic budgeting and steering scope. These synthetic checks are not numerical
+model or performance evidence. A new original-weight qualification is required;
+the failed R1073 candidate and DRY policy are not promoted.
+
+The earlier [R1067](validation/mini-stable-prompt-checkpoint-host-r1067-2026-11-14.json),
+[R1071](validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json),
+[R1072](validation/mini-completed-cache-paired-host-build-r1072-2026-11-14.json)
+and [R1074](validation/mini-cache-pair-static-ABI-r1074-2026-11-14.json)
+records qualify their historical HOST slices only. The retired prefix audit
+measures a changed tail in 473 prompt pairs; potential saved input tokens are
+not a measured speedup or a cause of the earlier generation failures.
 
 ## Historical complete-prompt correction
 

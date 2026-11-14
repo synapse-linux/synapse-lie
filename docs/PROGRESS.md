@@ -1,3 +1,30 @@
+## 2026-11-14 — cache regressions reproduced and corrected in the shared C17 core
+
+R1076 completes explicit read-only reconciliation/collection of the failed R1073
+scope: 286 artifacts, all six raw traces, identical failed-review replay. The
+native external check remains exit 1; the unchanged later checker passes with
+owned identities/KFD absent and ports free. No receipt is overwritten, no model
+or task restarted, no candidate promoted. All 12 control rows are bit-identical
+to reference; none of the 12 candidate rows are. No quality/speed claim follows.
+
+R1077 reproduces the cache-only numerical partition and three-record retention
+regressions. The core now captures only naturally reached stable frontiers and
+protects both stable and exact complete-input records during generated capture.
+Optional generated retention is skipped before eviction when these cannot fit.
+RAM/SSD accounting, physical tokens, key kinds, scope, kernels and wire formats
+remain intact. The additive store entry keeps the existing one-ticket worker;
+no public structure/ABI layout changes. Bench and server share this core policy.
+
+All 13 focused tests pass normally and with native ASan/UBSan/default LSan; HOST
+peaks 86.5/90.625 C. The expanded native/KVC matrix covers two- and three-record
+pressure, repeat then changed tail again, restart and explicit/cache-off paths.
+The intermediate compile failure and both reproduced functional failures remain
+in evidence. New original-weight numerical/cache qualification is still required.
+No original Mini rerun, default promotion or numerical tolerance relaxation.
+Stable anomaly checklist remains 3 closed/5 open.
+[Collected failed diagnostic](development/validation/mini-cache-failed-diagnostic-reconciliation-r1076-2026-11-14.json) ·
+[Corrected C17 HOST contract](development/validation/mini-cache-native-boundaries-retention-host-r1077-2026-11-14.json).
+
 ## 2026-11-14 — two original PASSes; cache candidate exposes real gaps
 
 R1069 finishes both selected original tasks once each: break-filter PASS in
@@ -29,8 +56,8 @@ the old Mini failures' cause. No cache promotion or numerical tolerance follows.
 R1073 strongly retires/releases with failed flags preserved. Its frozen external
 check fails because both ports are not yet freely bindable; a later read-only
 rerun of the unchanged checker passes with all owned processes/KFD absent and
-model/boot/receipts unchanged. Complete collection/reconciliation remains
-pending. Preserve the first failure and correct the cache implementation before
+model/boot/receipts unchanged. R1076 subsequently completes collection and
+reconciliation while preserving both receipts. Correct the cache implementation before
 any new qualification; no original task or diagnostic is restarted.
 [Original outcomes and timing](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json) ·
 [Retired parser/boundary/cycle evidence](development/validation/mini-length4-completed-native-audit-r1075-2026-11-14.json).
