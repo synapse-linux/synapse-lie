@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At23:29:02 UTC on November14, **thirteen of19 tasks are finished: eleven PASS, two FAIL**.
-`configure-git-webserver` is running. This is finished-task metadata from the same live scope;
+At23:35:39 UTC on November14, **fourteen of19 tasks are finished: twelve PASS, two FAIL**.
+`build-cython-ext` is running. This is finished-task metadata from the same live scope;
 whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -57,6 +57,7 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | sqlite-with-gcov | 396.088s (6m36s) | 938.278s (15m38s) | Both PASS |
 | sparql-university | 534.765s (8m55s) | 1255.815s (20m56s) | Both PASS |
 | llm-inference-batching-scheduler | 2420.017s (40m20s) | 7339.840s (2h02m20s) | Both PASS |
+| configure-git-webserver | 358.137s (5m58s) | 1473.760s (24m34s) | Both PASS |
 
 The completed scheduler has27native replies, no parser rejection/empty final,
 three empty terminal waits and zero backend failures/token-repeat episodes.
