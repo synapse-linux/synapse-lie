@@ -32,11 +32,27 @@ the next gate is the complete original suite with this unchanged candidate.
 
 The complete original19-task confirmation is now **R1094, active**, admitted
 18:55:29 UTC with the same DRY8/medium/MTP generation profile. One attempt/task,
-retained order, all outcomes kept. Doctor0 and the first task is running.
+retained order, all outcomes kept. Doctor0; the first task starts18:56:07 UTC.
 Physical witnesses remain; the qualified noninterfering detailed EOS observer
 is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
+
+At19:18:26 UTC, **one of19 tasks is finished: one PASS, zero FAIL**.
+`fix-ocaml-gc` is running. This is finished-task metadata from the same live
+scope; collection, native format review and whole-window retirement are pending.
+
+| Finished original task | R1094 LIE | Published Gufo reference | Outcome |
+| --- | ---: | ---: | --- |
+| break-filter-js-from-html | 1034.757s (17m15s) | 1043.912s (17m24s) | Both PASS |
+
+The Gufo reference is the previously retained official snapshot generated
+2026-10-27, commit`60739af2`, UD-Q4_K_XL/MTP7/context133760/ROCm10; its
+sampling/thinking controls are not recorded. R1094 uses original Q2/medium/
+embedded MTP/context262144. These task-wall times include environment, tools
+and verifier work; they are descriptive, not paired engine-speed measurements.
+All18 unfinished LIE rows remain pending; no old LIE durations are substituted.
+[Current finished-task timing projection and pinned source hashes](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 ## Earlier selected R1088 diagnostic
 

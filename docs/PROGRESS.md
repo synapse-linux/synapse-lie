@@ -28,6 +28,17 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
+Finished-task checkpoint at19:18:26 UTC: first original task
+`break-filter-js-from-html` PASS in1034.756615s (17m15s), no exception;
+`fix-ocaml-gc` is running under the same keeper. One of19 tasks is complete,
+with no conditional retry. A metadata-only projection pairs this completed
+task with the retained published Gufo1043.912s reference; all18 unfinished
+LIE times remain pending. The reference differs in weights/context/profile
+and has no recorded thinking/sampling controls, so no causal speedup follows.
+No active trajectory is inspected. Numeric backend/loop counters remain
+separate from the pending post-retirement native parser and quality review.
+[Preliminary timing projection](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
 ## 2026-11-14 — length8 original scheduler PASS, no format rejections or empty finals
 
 R1092 completes its one original scheduler attempt: reward1, no exception,
