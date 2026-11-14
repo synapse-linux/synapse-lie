@@ -1,3 +1,29 @@
+## 2026-11-14 — original scheduler now runs with actual terminal-state capture
+
+R1088 admits at15:12:24 UTC, plan217e6612, keeper801617/start23888485. Exactly one
+original scheduler task, one attempt, same medium/MTP/ROCm10/C1/context262144/
+chunk2048/automatic RAM/live retention and T1/K20/P.95/DRY4 as R1081. The saved
+R1086 diagnostic binary49e8053b retains all numerical archives. No original
+Mini/Harbor/task/parser or original task sampling change. Doctor exit0 and
+runner-01 active. No original result or quality fix is claimed yet.
+
+Selected diagnostics retain all decision kinds only when the end-of-turn ID
+matches, bounded by2GiB/4096 records/4194304 source callbacks, with full coverage
+always false. The existing four unscored warmup guards use T1/seed42 instead of
+GPU-only greedy T0 so their source callbacks remain observable; all pass. No
+original request overrides are added. The owner wrapper writes the actual
+server exit/log/trace/policy binding and requires typed partial completion.
+This is not a canonical performance run. One source-bound observer owns only
+monitoring and post-release collection; no duplicate job, retry or future grant.
+
+The38HOST refusal controls and fresh live predecessor/device/model/resource
+checks pass. One pre-freeze read-only SSH255 timeout is retained; repeating the
+same check succeeds, without a model restart. R1087's native failed external
+receipt and later unchanged positive checker remain separate. Stable anomaly
+register stays three closed/five open. Actual terminal/history/law audit waits
+for complete original task retirement and hash-verified collection.
+[Bounded actual scope](development/validation/mini-selected-terminal-original-start-r1088-2026-11-14.json).
+
 ## 2026-11-14 — real-provider selected capture qualifies; original EOS cause still open
 
 R1087 closes all16 derived requests/eight real C1 servers, 32707 physical IDs,

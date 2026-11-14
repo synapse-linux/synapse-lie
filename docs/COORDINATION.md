@@ -1,3 +1,25 @@
+## 2026-11-14 — R1088 current original scheduler terminal-capture scope
+
+`halo-q2-mini-selected-terminal-20261114-r1088`, plan SHA256
+`217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9`, admitted
+15:12:24 UTC. Keeper801617/start23888485; server801623/start23888594. One original
+`llm-inference-batching-scheduler` task, one attempt, original Mini/Harbor/task/
+parser unchanged. Doctor exits0, runner-01 active. Same medium/no numeric cap,
+T1/K20/P.95/DRY4, automatic RAM/live retention/embedded MTP/ROCm10 and C1/context
+262144/chunk2048. Qualified R1086 binary49e8053b, unchanged numerical archives.
+
+Only actual end-of-turn decisions are selected (all decision kinds retained),
+max2GiB/4096 stored records and4194304 source callbacks; full coverage remains
+false. Four unscored application guards use T1/seed42 instead of unobservable
+greedy T0 and pass. Original task sampling is unchanged. No kernel throughput
+claim from diagnostic timings. Agent10800s, whole14400s, CPU100C. One monitor
+adopts this keeper, collects after release only and never restarts a task.
+Owner-waived leases=[], peer_ACK_claimed=false and future_grant=false remain.
+R1087's native failed-port receipt and later positive reconciliation are both
+bound as predecessor; all fresh live gates pass. An initial SSH255 timeout
+before freeze is preserved; repeating only that read-only check succeeds.
+[Actual admitted scope](development/validation/mini-selected-terminal-original-start-r1088-2026-11-14.json).
+
 ## 2026-11-14 — R1087 released; selected-state review passes, port failure retained
 
 R1087 releases at14:36:50 UTC. All16 derived requests/eight sequential AR/MTP

@@ -1,0 +1,71 @@
+{
+  "schema": "synapse-lie.original-Mini-selected-terminal-start.v1",
+  "date": "2026-11-14",
+  "run_label": "halo-q2-mini-selected-terminal-20261114-r1088",
+  "plan_sha256": "217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9",
+  "state": "ADMITTED_ORIGINAL_RUNNER_ACTIVE",
+  "admission": {
+    "at": "2026-11-14T15:12:24.024729+00:00",
+    "plan_sha256": "217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9",
+    "supervisor_pid": 801617,
+    "supervisor_start_ticks": 23888485
+  },
+  "keeper": {
+    "pid": 801617,
+    "start_ticks": 23888485
+  },
+  "server": {
+    "pid": 801623,
+    "start_ticks": 23888594
+  },
+  "original_task": "llm-inference-batching-scheduler",
+  "attempts": 1,
+  "original_harness_and_task_sources_unchanged": true,
+  "numerical_archives_unchanged": true,
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "context_tokens": 262144,
+  "chunk_tokens": 2048,
+  "RAM_cache": "automatic",
+  "live_session_cache": true,
+  "MTP": "embedded",
+  "thinking": "medium",
+  "numeric_reasoning_cap": 0,
+  "original_sampling_policy": "T1/K20/P0.95/DRY1/base1.75/allowed4/window64/colon-asterisk-quote breakers",
+  "selected_capture": {
+    "model_end_of_turn_tokens": 1,
+    "max_bytes": 2147483648,
+    "max_records": 4096,
+    "source_callback_max": 4194304,
+    "full_inference_coverage": false
+  },
+  "unscored_probe": "Four existing application guards use T1/seed42 instead of greedy T0 for source observability; all passed before the original task.",
+  "original_requests_sampling_overridden": false,
+  "original_doctor_exit": 0,
+  "original_runner_active": true,
+  "actual_original_result_pending": true,
+  "agent_timeout_seconds": 10800,
+  "whole_window_seconds": 14400,
+  "CPU_limit_C": 100,
+  "HOST_refusals": 38,
+  "quality_fix_proven": false,
+  "canonical_performance_claimed": false,
+  "scope_retirement_pending": true,
+  "observer_adopts_existing_keeper": true,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/window-plan.json": "217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/host-controls-complete.json": "aacb52d5a59e46cf8762b7eb20ceab4ad5ddd19dd5e779d96836922e657344f0",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/HOST-final-controls-thermal/result.json": "7dbbcea2e8a07e78d460968b821e52d44571ae9498394d883106048a86081e18",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/launch-precheck.json": "2bdaf070661fd2fb129f1c6b13b7199a46bb9c6dc741af7132b4d77c2daf5fc3",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/observer-source-binding.json": "b4d96b1c4a2db909fcd25d19cdbf5c2ec725e57fa8bc6b0464ea6b0c1d627e91",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/start-observation.json": "1f8def0ba0bfedb7c025feddef5325a49bf01a1c196394bba1179b65bf4f28b4"
+  },
+  "future_grant": false
+}
