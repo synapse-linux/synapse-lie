@@ -1,3 +1,40 @@
+## 2026-11-14 — two original PASSes; cache candidate exposes real gaps
+
+R1069 finishes both selected original tasks once each: break-filter PASS in
+1929.203424 s (32m09s), scheduler PASS in 3418.245346 s (56m58s), zero exceptions.
+The previous scheduler attempt timed out at its 10800-second agent bound; that
+is not a paired completion-speed measurement. The first task remains slower
+than its earlier passing attempt. Review, strong closure, release and external
+retirement all pass; 587 inventory hashes are collected and verified. This is
+2/2 selected tasks, not a complete Core-19 score or global policy promotion.
+
+R1075 rehashes the fully retired records and independently decodes/reconciles all
+58 physical/native turns with the original pinned parser. All boundaries match.
+There are still 16 genuine parser rejections: 3 EMPTY_FINAL, 12 NO_JSON_OBJECT
+and 1 INVALID_JSON, despite the task PASSes. No nonempty exact command/feedback
+three-cycle is found in the bounded search; semantic-loop freedom is unproved.
+No benchmark, parser, command, native history or task reward is modified.
+HOST audit exit 0, peak 92.75 C. Stable issue checklist remains 3 closed/5 open.
+
+After fresh idle gates R1073 is admitted against that actual release under plan
+28c0526b7aad981adbece62b586a1f33378cc486d591e06f9438bb57687d8de7.
+All 32 derived AR/MTP calls and four masked checks complete. Workload exits 0,
+but review exits 1: all four stable-prefix reuse checks pass while both short
+exact-repeat checks fail. Only 18/24 compared output streams match and 12/24
+initial raw rows are bit-identical. The candidate's additional unaligned
+prefill partition changes logits, and full prompt retention is insufficient
+under the real automatic budget. These are new-candidate defects, not proof of
+the old Mini failures' cause. No cache promotion or numerical tolerance follows.
+
+R1073 strongly retires/releases with failed flags preserved. Its frozen external
+check fails because both ports are not yet freely bindable; a later read-only
+rerun of the unchanged checker passes with all owned processes/KFD absent and
+model/boot/receipts unchanged. Complete collection/reconciliation remains
+pending. Preserve the first failure and correct the cache implementation before
+any new qualification; no original task or diagnostic is restarted.
+[Original outcomes and timing](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json) ·
+[Retired parser/boundary/cycle evidence](development/validation/mini-length4-completed-native-audit-r1075-2026-11-14.json).
+
 ## 2026-11-14 — cache-pair runtime interfaces match the retired target baseline
 
 R1074 checks ELF metadata without executing either new binary or contacting

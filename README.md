@@ -359,9 +359,11 @@ The [R1068 threshold controls](docs/development/validation/mini-dry-threshold-co
 remove EOS from that short saved row's support at allowed length 4 while
 retaining penalties at all 78 inspected long-cycle phases. The
 [R1069 original two-task screen](docs/development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json)
-is admitted with only that configured-threshold change. Its first task passes
-in 32m09s versus R1060's 26m37s; the scheduler remains active and aggregate empty
-STOPs remain, so no quality fix is claimed. Separately, the
+completes both selected tasks: break-filter PASS in 32m09s (previously 26m37s),
+scheduler PASS in 56m58s (previously timed out). All 587 collected hashes and
+retirement pass. The [58-turn closed audit](docs/development/validation/mini-length4-completed-native-audit-r1075-2026-11-14.json)
+still finds 16 parser rejections, including three empty finals; no general
+quality fix or full-suite score is claimed. Separately, the
 [R1070 paired C17 binaries](docs/development/validation/mini-stable-cache-paired-host-build-r1070-2026-11-14.json)
 pass masked HOST startup checks, with original-weight cache qualification pending.
 The [R1071 cache completion](docs/development/validation/mini-stable-and-complete-cache-host-r1071-2026-11-14.json)
@@ -371,8 +373,10 @@ sanitizer checks pass. The [final R1072 pair](docs/development/validation/mini-c
 includes that completion and replaces the interim candidate for future model
 qualification. No model speedup or change to the active Mini is claimed.
 The [R1073 cache diagnostic](docs/development/validation/mini-stable-cache-original-readiness-r1073-2026-11-14.json)
-has passed its HOST preparation controls; original-weight AR/MTP checks await
-the running screen's release and fresh admission. It is not a Mini score.
+has completed all 32 original-weight AR/MTP calls, but its review exposes cache
+retention and numerical/output gaps. It remains unpromoted; original failed
+release checks and the subsequent independent retirement pass are preserved.
+Collection/reconciliation and correction remain pending. It is not a Mini score.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

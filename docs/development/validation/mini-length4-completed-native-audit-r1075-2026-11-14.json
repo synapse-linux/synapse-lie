@@ -1,0 +1,97 @@
+{
+  "schema": "synapse-lie.retired-length4-original-boundaries.v1",
+  "passed": true,
+  "completed_tasks_only": true,
+  "original_turns": 58,
+  "parser_rejections": 16,
+  "empty_response_stops": 3,
+  "all_physical_native_boundaries_match": true,
+  "canonical_decoder_source_sha256": {
+    "src/models/qwen_tokenizer.c": "12efe03566d30f0ad349ebc08460c63531a2e719c237734424af6c72416541e8",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "src/reasoning.c": "e06f31edc98119b33029c985750a7784b436e6f5bd3c145ebf26e8f49daa89c3",
+    "src/text.c": "8f1068d91df3378cdbcfa880f4b5ca0e66c9649a9455101ed920bb191c2b7b4d"
+  },
+  "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "original_agent_sha256": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+  "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "cycle_method_sha256": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+  "source_and_receipt_sha256": {
+    "evidence/mini-length4-completed-native-audit-20261114-r1075/audit.py": "8d0e86345b5c83e8c9e678b8fe3f5df418912ee07f3e0e34ab4334652d2dc7e3",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/collection-verification.json": "12ddd65ed1d44441da07dff131a5324a9cf5d675c614b906784771f5f568e760",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/strong-closure.json": "8efe87ffd6218692d1fd6983b7f8386bf24b3f5dd7268b97a48c730af0d2de01",
+    "evidence/halo-q2-mini-dry-length4-20261114-r1069/halo-q2-mini-dry-length4-20261114-r1069/release.json": "c0da7d73d0ee7b040af0af1cabf8a674f9a6fee3a41de4f101e5e18fa9e4acdf",
+    "tools/qualification/mini_physical_boundary.py": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "evidence/mini-length4-completed-native-audit-20261114-r1075/record.py": "975d6474945bd2d4081149f77e788bc5c95c3f0bf44107fb7c59de96a9fa5349",
+    "evidence/mini-length4-completed-native-audit-20261114-r1075/result.json": "21a765126ded7b1b953cb97174f399ec54c448770eb387fc81ec108dcbece683",
+    "evidence/mini-length4-completed-native-audit-20261114-r1075/input-hashes-private.json": "ec32805d3d4381fe191abcc5cc7bc8f1762e3a86fc1c56f745b4507d878705d3",
+    "evidence/mini-length4-completed-native-audit-20261114-r1075/thermal/result.json": "de8dc668118a185d06dc5d25d877f1bde66a887d5af3e3497b3ae9a8cd864b24",
+    "evidence/mini-length4-completed-native-audit-20261114-r1075/thermal/command.log": "371cfa05f361d65b6bdf2823eed55995eb625ef32eec3b8785dec3b417ecf415"
+  },
+  "active_task_packets_read": false,
+  "commands_executed": false,
+  "GPU_used": false,
+  "new_model_forward": false,
+  "original_task_retried": false,
+  "original_harness_changed": false,
+  "numerical_or_task_quality_assessed": false,
+  "quality_fix_proven": false,
+  "future_grant": false,
+  "date": "2026-11-14",
+  "cases": [
+    {
+      "task": "break-filter-js-from-html",
+      "original_turns": 18,
+      "all_physical_native_boundaries_match": true,
+      "parser_rejections": 1,
+      "parser_error_categories": {
+        "EMPTY_FINAL": 1
+      },
+      "warning_turns": 1,
+      "accepted_commands": 34,
+      "completion_markers": 3,
+      "duration_cap_applications": 0,
+      "empty_response_stops": 1,
+      "zero_usage_native_steps": 0,
+      "nonempty_command_feedback_cycle": null,
+      "semantic_loop_freedom_proven": false,
+      "trajectory_sha256": "557407c40479e93dccfbc744482b562658be922191c12c7d6ffd176841827658"
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "original_turns": 40,
+      "all_physical_native_boundaries_match": true,
+      "parser_rejections": 15,
+      "parser_error_categories": {
+        "NO_JSON_OBJECT": 12,
+        "EMPTY_FINAL": 2,
+        "INVALID_JSON": 1
+      },
+      "warning_turns": 17,
+      "accepted_commands": 31,
+      "completion_markers": 2,
+      "duration_cap_applications": 0,
+      "empty_response_stops": 2,
+      "zero_usage_native_steps": 0,
+      "nonempty_command_feedback_cycle": null,
+      "semantic_loop_freedom_proven": false,
+      "trajectory_sha256": "8e59de85a30f3905c3d910d8cada417aab09875c0f30819738c64e425014a7f7"
+    }
+  ],
+  "actual_audit_exit_code": 0,
+  "peak_HOST_C": 92.75,
+  "stable_anomaly_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "limits": [
+    "Both original tasks pass once; their parser rejections remain failures of generated content, not a new score.",
+    "All 58 decoded physical/native turns agree; no command, channel or parser repair was applied.",
+    "No nonempty exact command/feedback cycle of at least three copies was observed in the bounded period search. This does not prove semantic-loop freedom.",
+    "These tasks used the unchanged R1069 server; they do not qualify the new cache candidate."
+  ]
+}

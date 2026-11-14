@@ -1,4 +1,29 @@
-## 2026-11-14 — current owner is selected Mini screen R1069
+## 2026-11-14 — R1069 and R1073 retired; preserve failed cache review/check
+
+R1069 is fully collected: both selected original tasks PASS, review/strong/
+release/external check pass, 587 inventory hashes verify. Its release SHA is
+`c0da7d73d0ee7b040af0af1cabf8a674f9a6fee3a41de4f101e5e18fa9e4acdf`.
+
+The subsequent R1073 cache diagnostic, frozen plan
+`28c0526b7aad981adbece62b586a1f33378cc486d591e06f9438bb57687d8de7`,
+admitted 11:35:36 UTC, keeper 783583/start22587812. All 32 bounded calls and
+four masked checks complete, workload exit 0; numerical/cache review exit 1.
+Strong/release retain passed=false. Released 11:42:03 UTC, release SHA
+`e04fda145cba817654aa56bfc3d29fe75e4da8f1c37424522e3dd8479fc22242`.
+
+The frozen external checker exits 1 because both ports are not freely bindable;
+its model/boot/receipt and two owned-retirement scans agree. At 11:46 UTC the
+same unchanged checker is rerun read-only: exit 0, both ports free, all owned
+PID/groups and KFD absent. The original failed receipt is preserved. Complete
+local collection/reconciliation remains pending; do not reuse the original
+failed checker as a positive receipt, rewrite it, or restart the model scope.
+No current GPU job or future reservation follows from this retired diagnostic.
+
+The owner-waived five-FD policy remains unchanged. Any later model scope needs
+a fresh frozen plan and live gates, preserving both native failure and subsequent
+independent retirement evidence. The cache candidate is not promoted.
+
+## 2026-11-14 — historical selected Mini screen R1069
 
 Plan `cb8f111289211445c4360885825387c8eb24e674d0eddeb87eac15f21b8f9b24`
 admitted 09:58:25 UTC, keeper 764104/start22004662. At the 11:18 UTC approved

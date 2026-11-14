@@ -20,16 +20,18 @@ request override is respected, in normal and native sanitizer checks. These
 HOST controls do not replay a changed generation.
 [Saved thresholds and binding evidence](development/validation/mini-dry-threshold-controls-r1068-2026-11-14.json).
 
-R1069 repeats the two original tasks under only the allowed-length-4 change,
-same numerical server/cache, one attempt each. It was admitted 09:58:25 UTC
-after 32 HOST refusals and fresh ownership gates. The original session and
-outcome policy are unchanged. The first task is PASS in 1929.203424 s, compared
-with 1596.657525 s under R1060: 332.546 s slower on this single attempt. The
-scheduler remains active. Two reasoning-only STOPs appear in aggregate counters
-at the saved 10:50 UTC observation, so the candidate is unpromoted and does not
-close TB-A01/TB-A02.
-Active trajectories are not read.
-[Frozen original scope and partial observation](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json).
+R1069 completes the two original tasks under only the allowed-length-4 change,
+same numerical server/cache, one attempt each: both PASS with zero exceptions.
+Break-filter takes 1929.203424 s versus the earlier 1596.657525 s; scheduler
+takes 3418.245346 s versus an earlier AgentTimeoutError at the 10800-second
+agent limit. All 587 collected hashes and external retirement pass. This is
+not a complete-suite score or a paired completion-speed estimate.
+R1075 reconciles all 58 physical/native turns and retains 16 parser rejections:
+3 EMPTY_FINAL, 12 NO_JSON_OBJECT, 1 INVALID_JSON. No bounded nonempty exact
+command/feedback three-cycle is found, without proving semantic-loop freedom.
+The candidate is retained, unpromoted, and does not close TB-A01/TB-A02/TB-A08.
+[Final original scope and outcomes](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json) ·
+[Closed boundary/parser/cycle audit](development/validation/mini-length4-completed-native-audit-r1075-2026-11-14.json).
 
 The separately prepared R1070 cache pair shares current C17 layout/provider
 archives, differing only in the three cache-policy core members. Masked HOST
@@ -50,9 +52,13 @@ Neither HOST result closes a generation anomaly or measures a model speedup.
 R1073 prepares the pending original-weight cache check: two retired changed-tail
 input pairs, below 2K and above the 30K cold limit, AR and MTP, fresh references
 and exact repeats. Its 87 HOST controls cover scope, owned lifetime, closed
-review and complete bounded collection. No plan is frozen or staged while
-R1069 runs. Actual snapshot reuse, numerical equality and timing remain pending;
-neither this preparation nor the cache implementation closes TB-A01/TB-A02.
+review and complete bounded collection. It subsequently completes 32 calls after
+R1069 retirement, but review fails: stable-prefix reuse succeeds while exact-repeat
+retention and numerical/output equality expose new-candidate gaps. The original
+frozen external port check also fails; its later read-only recheck passes.
+Preserve both results and finish collection/reconciliation before reporting full
+qualification. Neither the preparation nor the cache implementation closes
+TB-A01/TB-A02.
 [Prepared diagnostic and remaining gates](development/validation/mini-stable-cache-original-readiness-r1073-2026-11-14.json).
 
 R1060 is now complete and externally retired: one original break-filter PASS
