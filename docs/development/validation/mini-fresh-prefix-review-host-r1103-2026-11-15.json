@@ -1,0 +1,142 @@
+{
+  "schema": "synapse-lie.fresh-prefix-data-review-HOST-qualification.v1",
+  "date": "2026-11-15",
+  "date_timezone": "Europe/Rome",
+  "recorded_at_UTC": "2026-11-14T23:17:57.730498+00:00",
+  "classification": "HOST-REVIEWER-CONTROLS-NOT-GPU-INFERENCE",
+  "historical_source_scope": "halo-q2-mini-actual-terminal-reference-20261114-r1091",
+  "historical_source_plan_sha256": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494",
+  "historical_source_strong_sha256": "dcfa533c75838b20e6edd6e0d91f02facae4a411b69d01668a8ef4a6c97fd78e",
+  "historical_source_release_sha256": "da489de38c691c28f5fb0e814c036f0d9fece2c70295af9760532a3516dfe241",
+  "unchanged_scalar_math_functions": {
+    "passed": true,
+    "unchanged_functions": [
+      "difference",
+      "require",
+      "terminal"
+    ],
+    "function_sha256": {
+      "require": "367d3f6da8c339c7b5d8aa111ed91a1fb25c52b42197c5707c927dd5303d9fbf",
+      "difference": "b38fe53b5d30a07187cb6e6bba6dbecfa3029aca12aa1c00fc1194c92a3b0759",
+      "terminal": "0b87649749d6f56d0cb0f175bb3c21e674fdce81e73965464d462eaa59ba159f"
+    },
+    "source_sha256": {
+      "evidence/mini-actual-terminal-reference-20261114-r1091/scope_validation.py": "a3906b43b27d328befe5bb5372394828aacfd0eb37727e96f3e405398aabed36",
+      "evidence/mini-actual-terminal-reference-20261114-r1091/review_capture.py": "3adfa1116e4e01b7a3a8dc5709250f595dceba3864f699141f574ea964eefa3f"
+    },
+    "helper_sha256": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "mathematical_algorithm_changed": false,
+    "model_or_GPU_work": false,
+    "original_task_retried": false
+  },
+  "real_historical_capsule_pairs": 3,
+  "meaningful_refusal_controls": 13,
+  "refusals": [
+    {
+      "name": "wrong_case_hash",
+      "refused": true,
+      "reason": "LIE_capsule_frontier_mismatch"
+    },
+    {
+      "name": "wrong_prompt_count",
+      "refused": true,
+      "reason": "LIE_capsule_frontier_mismatch"
+    },
+    {
+      "name": "wrong_prefix_count",
+      "refused": true,
+      "reason": "LIE_capsule_frontier_mismatch"
+    },
+    {
+      "name": "invalid_terminal",
+      "refused": true,
+      "reason": "expected_terminal_invalid"
+    },
+    {
+      "name": "incomplete_capture",
+      "refused": true,
+      "reason": "LIE_capsule_incomplete"
+    },
+    {
+      "name": "floating_integer_metadata",
+      "refused": true,
+      "reason": "LIE_capsule_integer_field_invalid"
+    },
+    {
+      "name": "missing_CPU_guard",
+      "refused": true,
+      "reason": "reference_capsule_incomplete_or_CPU_unqualified"
+    },
+    {
+      "name": "reference_CPU_graph",
+      "refused": true,
+      "reason": "reference_capsule_incomplete_or_CPU_unqualified"
+    },
+    {
+      "name": "reference_sampler_enabled",
+      "refused": true,
+      "reason": "reference_capsule_incomplete_or_CPU_unqualified"
+    },
+    {
+      "name": "reference_wrong_frontier",
+      "refused": true,
+      "reason": "reference_capsule_frontier_mismatch"
+    },
+    {
+      "name": "parent_artifact_path",
+      "refused": true,
+      "reason": "LIE_inventory_path_invalid"
+    },
+    {
+      "name": "reference_row_hash_mismatch",
+      "refused": true,
+      "reason": "reference_row_bytes_differ"
+    },
+    {
+      "name": "nonfinite_reference_row",
+      "refused": true,
+      "reason": "frontier_row_nonfinite"
+    }
+  ],
+  "historical_pairs_exactly_match_previous_HOST_math": true,
+  "valid_zero_byte_EOS_output_artifacts_accepted": true,
+  "synthetic_one_element_fresh_repeat_difference_reported": true,
+  "synthetic_difference_is_not_new_neural_evidence": true,
+  "immutable_source_capsules_unchanged": true,
+  "controls_report_sha256": "336616256aef92e12ed7960af2faafce6e4e861d373df8a1d86f3ed2cc0c52d3",
+  "HOST_check": {
+    "actual_exit_code": 0,
+    "seconds": 2.155550232040696,
+    "peak_C": 89.625,
+    "receipt_sha256": "e3880930fc42d52b2e4774de53596bdb8fe0bad9edc45343ea45494c72fe78dd"
+  },
+  "reader_ready_for_later_frozen_scope_integration": true,
+  "actual_current_R1094_frontiers_compared": false,
+  "actual_new_GPU_or_model_calls": 0,
+  "original_Mini_or_Harbor_attempts": 0,
+  "original_harness_or_task_modified": false,
+  "outer_scope_review_obligations": [
+    "Bind the frozen plan, actual numerical command argv and shared exact case-file hashes for both executables.",
+    "Verify all actual exits, six owned process identities with start ticks, KFD observations and mapped numerical runtime.",
+    "Verify source final inventory/release before admission; a data-reader PASS alone is not an admission or GPU-execution proof.",
+    "Retain fresh/repeat and cross-engine row differences as observations; neither equality nor different precision alone proves model quality.",
+    "Do not compare against invented original rows: R1094 did not capture actual original terminal logits or RNG/state."
+  ],
+  "original_quality_or_performance_qualified": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "future_grant": false,
+  "source_sha256": {
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/publish.py": "447fb04fb3d78bbbd140509a58cc667b20bbfbed7059e07a860f619d81375dad",
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/prepare-math.py": "0755472dfdf26e453796a6033f555935c1141fb8d754c0e61a4e9bea2e428a6e",
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/fresh_pair_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/fresh_pair_review.py": "c2efbd8b76727927138b8daa2f0d491d01a86d2082fd448991dd91e677241bb4",
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/math-source-invariance.json": "18d4c7b6d58ba91ace2e5546c6ce0170844fcf1ac3393fb4dfb30371fc6a1b74",
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/controls.py": "b52130d79418e73d262d809482e6cbb7176cc4f0322cfb7174af31375404c180",
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/controls.json": "336616256aef92e12ed7960af2faafce6e4e861d373df8a1d86f3ed2cc0c52d3",
+    "evidence/mini-fresh-prefix-review-host-20261115-r1103/HOST-thermal/result.json": "e3880930fc42d52b2e4774de53596bdb8fe0bad9edc45343ea45494c72fe78dd",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/window-plan.json": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/closed-verification.json": "152bf577041607dd2426e829b3a90b9ff36c5711424fdf2a9d269ad55ad4661e",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/local-replayed-review.json": "361638cfc5e0eceb143bf670c97a5ff74a7f7bffbf7d6fe8bddb394004fcfc1d"
+  }
+}

@@ -142,6 +142,14 @@ reconciliation and fresh live admission must precede any GPU run. No new model
 call, original task retry, build, stage, reservation or quality fix.
 [Exact input preparation and provenance limits](development/validation/mini-headless-frontier-preparation-r1102-2026-11-14.json).
 
+R1103qualifies a fresh-only data reviewer on three retired numerical capsule
+pairs, with13corruption refusals and unchanged scalar math. Valid empty EOS
+outputs are retained; a deliberate one-element repeat difference is reported,
+not silently rejected. This is CPU reader qualification, not new inference or
+a current headless result. The outer frozen scope must still verify actual
+argv/case hashes, process start identities, KFD/runtime and source retirement.
+[Data-review controls and explicit limits](development/validation/mini-fresh-prefix-review-host-r1103-2026-11-15.json).
+
 The finished regex task uses24,552 reasoning tokens. Live numeric observations
 show one response accumulating more than16,000 reasoning tokens before it
 finishes, without a token-loop alert or backend failure. The long thinking

@@ -96,6 +96,13 @@ The original full inventory must reconcile before fresh GPU admission. No
 stage, current scope change, test retry, future grant or issue closure.
 [Exact frontier preparation](development/validation/mini-headless-frontier-preparation-r1102-2026-11-14.json).
 
+R1103adds only the prepared fresh-only data review: three retired pairs match
+their prior HOST math,13corruptions are refused, and a deliberate one-element
+repeat discrepancy remains visible. Empty EOS artifacts are accepted without
+repairing native empty finals. No new model/GPU work or R1094numerical result;
+actual argv/PID-start/KFD/runtime/final-source bindings remain outer-scope gates.
+No anomaly closes. [CPU reviewer qualification](development/validation/mini-fresh-prefix-review-host-r1103-2026-11-15.json).
+
 Regex finishes in803.254708s (13m23s), with
 24,552 reasoning tokens. Live counters establish one response growing by more
 than16,000 reasoning tokens during the captured regex interval, with no

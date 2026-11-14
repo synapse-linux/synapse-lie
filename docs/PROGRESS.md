@@ -1,3 +1,23 @@
+## 2026-11-15 — fresh-prefix data reviewer qualified on retired evidence
+
+R1103prepares the data-review portion of the pending numerical comparison.
+Three scalar functions are byte-identical to the qualified R1091review. The
+new bounded reader checks complete capsule metadata, case/count identity,
+inventory paths/hashes, finite F32geometry and the reference CPU/sampler guards.
+It accepts legitimate zero-byte EOS output artifacts. Three retired original-Q2
+pairs exactly reproduce prior HOST math;13explicit corruptions are refused.
+A deliberately changed one-element repeat remains visible as a numerical
+difference instead of being discarded. The original qualified bytes stay intact.
+
+These are CPU reader controls, not new neural evidence or a current headless
+result. No actual original row is substituted: the fresh-only interface cannot
+compare R1094logits that were not captured. An outer frozen-scope review still
+must bind actual command case hashes, six PID/start identities, KFD/runtime
+observations and final source inventory/retirement. No new admission, model/GPU
+call, original task retry or quality promotion. HOST checks exit0, peak89.625C.
+The existing R1094scheduler continues unchanged; stable register3closed/5open.
+[Reader controls, reused math and remaining outer-scope obligations](development/validation/mini-fresh-prefix-review-host-r1103-2026-11-15.json).
+
 ## 2026-11-14 — three exact headless frontiers prepared; original suite continues
 
 R1102retains complete sealed prompt/output IDs for headless replies10/23/14:
