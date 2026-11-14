@@ -337,6 +337,10 @@ completion. The candidate remains unpromoted.
 The [R1064 metadata comparison](docs/development/validation/mini-actual-dry-table-reference-r1064-2026-11-14.json)
 also matches all 1064 breaker records captured in both retired EOS decisions
 to the independent pinned reference. It establishes no generation repair.
+The [R1065 original-sampler check](docs/development/validation/mini-actual-EOS-reference-law-r1065-2026-11-14.json)
+also reproduces both captured EOS decisions. In the short case, DRY changes
+the same-row target EOS mass from zero to 24.2%; this is not a corrected
+generation replay or a proven MTP bias.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

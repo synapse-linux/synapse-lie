@@ -42,6 +42,18 @@ record defects are detected; metadata-only build/check exits 0, HOST peak
 decisions; it does not reconstruct neural state or fix empty/malformed answers.
 [Actual EOS table/reference binding](development/validation/mini-actual-dry-table-reference-r1064-2026-11-14.json).
 
+R1065 then checks both actual EOS decisions with the unchanged independent
+original sampler. Adjusted F32 rows, target FP64 distributions, terminal choice,
+acceptance and RNG agree. HOST and original-server libc/libm differ, while the
+two computed terminal FP64 probabilities also match the saved native replay.
+In the short case, target EOS mass is 24.2% and its residual-draw probability
+after rejection is 85.6%. Accepted-plus-residual mass reconstructs 24.2%; the
+conditional figure alone is not MTP bias. With DRY zero at the same raw row,
+target EOS mass is zero. No changed generation is replayed and no DRY-zero
+repair is promoted. Neural/KV state and the whole trajectory remain open;
+the current Mini test and harness are untouched.
+[Actual original-sampler/EOS evidence](development/validation/mini-actual-EOS-reference-law-r1065-2026-11-14.json).
+
 R1060 now tests the previously prepared narrower policy:retain quote and remove
 only newline from the original four DRY breakers. Same saved original server,
 weights,ROCm10,native RoPE,medium/MTP,cache,context and sampling settings.

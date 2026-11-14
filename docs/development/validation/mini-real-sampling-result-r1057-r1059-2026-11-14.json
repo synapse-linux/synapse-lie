@@ -168,5 +168,19 @@
     "records_per_actual_table": 1064,
     "seed_ordinary_history_and_neural_state_still_not_independently_reconstructed": true,
     "quality_fix_proven": false
+  },
+  "subsequent_actual_EOS_independent_sampler_check": {
+    "validation": "mini-actual-EOS-reference-law-r1065-2026-11-14.json",
+    "passed": true,
+    "actual_terminal_cases": 2,
+    "adjusted_F32_and_target_FP64_reference_C17_bits_equal": true,
+    "independent_terminal_acceptance_and_RNG_match_actual_capture": true,
+    "HOST_math_runtime_matches_original_server": false,
+    "native_terminal_probability_FP64_values_match": true,
+    "short_case_target_EOS_probability": 0.2422819916422131,
+    "short_case_EOS_probability_conditioned_on_residual_draw": 0.8560265990073003,
+    "same_observed_short_row_without_DRY_target_EOS_probability": 0.0,
+    "changed_generation_replayed": false,
+    "quality_fix_proven": false
   }
 }

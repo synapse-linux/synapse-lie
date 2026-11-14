@@ -1,3 +1,27 @@
+## 2026-11-14 — independent original sampler reproduces actual EOS decisions
+
+R1065 executes the unchanged pinned original DRY/Gufo sampler against both
+retired R1057 terminal decisions. Adjusted F32 logits and target FP64
+distributions match C17 bit for bit; terminal selection, acceptance and RNG
+match the actual capture. The HOST libc/libm hashes differ from the server,
+but both terminal FP64 masses also equal the saved native replay values.
+This is a two-decision check, not a replay of all 54506 observations.
+
+For the short empty case, target EOS probability is 0.2422819916422131.
+The recorded proposal gives EOS zero mass; after rejection, EOS has
+0.8560265990073003 of the residual draw. This conditional 85.6% is not a
+marginal MTP bias: accepted-plus-residual EOS mass reconstructs the 24.2%
+target mass. On the same raw row/history, disabling DRY leaves a singleton
+target support with EOS mass zero. A changed whole generation is not replayed,
+and disabling DRY is not promoted as a repair for the known repetition problem.
+
+The pre-observation and current DRY math sources are byte-identical after
+removing only the added history getter. HOST child/thermal exits 0, peak
+83.625 C; no new GPU work, original task attempt or harness change. The active
+Mini run continues and the actual-prefix neural comparison still awaits
+its release. Three issues closed/five open, no new closure.
+[Actual rows, conditional/marginal distinction and precise limits](development/validation/mini-actual-EOS-reference-law-r1065-2026-11-14.json).
+
 ## 2026-11-14 — actual EOS breaker tables match the independent reference
 
 R1064 extends the already completed default-table check to the two actual

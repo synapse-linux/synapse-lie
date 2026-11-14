@@ -44,6 +44,10 @@ completion. The current candidate remains unpromoted and TB-A02stays open.
 The [R1064 independent table check](development/validation/mini-actual-dry-table-reference-r1064-2026-11-14.json)
 matches every breaker record in both retired EOS decisions. No policy or neural
 state equivalence beyond those two tables, and no generation repair, is claimed.
+[R1065](development/validation/mini-actual-EOS-reference-law-r1065-2026-11-14.json)
+also reproduces the two captured terminal decisions using the independent
+original sampler. The short case's DRY-sensitive EOS support is now quantified;
+this is not a full changed-generation replay or a proven quality correction.
 
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and
