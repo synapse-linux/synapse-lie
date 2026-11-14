@@ -42,16 +42,24 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at19:18:26 UTC: first original task
-`break-filter-js-from-html` PASS in1034.756615s (17m15s), no exception;
-`fix-ocaml-gc` is running under the same keeper. One of19 tasks is complete,
-with no conditional retry. A metadata-only projection pairs this completed
-task with the retained published Gufo1043.912s reference; all18 unfinished
-LIE times remain pending. The reference differs in weights/context/profile
+Finished-task checkpoint at19:41:23 UTC: `break-filter-js-from-html` PASS
+in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
+without exception. `pypi-server` is running under the same keeper. Two of19
+tasks are complete, with no conditional retry. The metadata-only projection
+pairs these with retained published Gufo1043.912s/4073.976s reference times;
+all17 unfinished LIE times remain pending. The reference differs in weights/context/profile
 and has no recorded thinking/sampling controls, so no causal speedup follows.
 No active trajectory is inspected. Numeric backend/loop counters remain
 separate from the pending post-retirement native parser and quality review.
 [Preliminary timing projection](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
+OCaml's completed native receipt now localizes the observed late Docker wait:
+original verifier511.398516s (8m31s), agent execution906.789503s, agent
+setup27.278990s, environment setup7.653279s. The19:35:41 UTC owned-process
+probe overlaps the verifier interval. Core PP44.450488678s/TG397.395508682s
+remain separate counters; the22.269201s outside named native intervals is
+unattributed. This attribution reads only finished-task timestamps/counters,
+bound to native receipt`3121c849`; active task interactions stay unread.
 
 ## 2026-11-14 — length8 original scheduler PASS, no format rejections or empty finals
 

@@ -38,20 +38,31 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At19:18:26 UTC, **one of19 tasks is finished: one PASS, zero FAIL**.
-`fix-ocaml-gc` is running. This is finished-task metadata from the same live
+At19:41:23 UTC, **two of19 tasks are finished: two PASS, zero FAIL**.
+`pypi-server` is running. This is finished-task metadata from the same live
 scope; collection, native format review and whole-window retirement are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
 | --- | ---: | ---: | --- |
 | break-filter-js-from-html | 1034.757s (17m15s) | 1043.912s (17m24s) | Both PASS |
+| fix-ocaml-gc | 1475.389s (24m35s) | 4073.976s (1h07m54s) | Both PASS |
+
+The finished OCaml receipt attributes511.398516s (8m31s) to the original
+verifier,906.789503s to agent execution,27.278990s to agent setup and7.653279s
+to environment setup. The read-only19:35:41 UTC process observation, with an
+owned Docker Compose child and no task arguments inspected, falls inside that
+verifier interval. Core PP44.450488678s and TG397.395508682s are separate
+phase-counter measurements; do not add them to the native wall phases.
+Another22.269201s of task wall lies outside the four named native intervals;
+no cause is assigned to those gaps. This is finished-task timing attribution,
+not a harness change or proof of the historical installer timeout's cause.
 
 The Gufo reference is the previously retained official snapshot generated
 2026-10-27, commit`60739af2`, UD-Q4_K_XL/MTP7/context133760/ROCm10; its
 sampling/thinking controls are not recorded. R1094 uses original Q2/medium/
 embedded MTP/context262144. These task-wall times include environment, tools
 and verifier work; they are descriptive, not paired engine-speed measurements.
-All18 unfinished LIE rows remain pending; no old LIE durations are substituted.
+All17 unfinished LIE rows remain pending; no old LIE durations are substituted.
 [Current finished-task timing projection and pinned source hashes](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 ## Earlier selected R1088 diagnostic
