@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1048 closes a diagnostic boundary gap: scope emissions are checked against the
+retired HTTP physical output, not only the internal sampler replay. A private
+hash-bound manifest binds prompt/output/request witnesses, trace bytes, actual
+successful server exit and its exact post-close I/O report. The reader hashes
+its consumed frames in one pass. Unknown terminal metadata stays incomplete.
+Conditional laws, original HTTP policy, EOS semantics, provenance and task
+quality are deliberately separate evidence requirements.
+
+Six focused CTest combinations and normal/sanitized C17 HTTP/core fixtures
+pass, including twelve exported synthetic responses and 27 refusal cases per
+standalone run. No numerical/provider code or original task changes. At
+00:06 UTC the original R1035 runner13 remains live, with eleven PASS, one FAIL
+and zero exceptions in twelve completed tasks. Actual model capture and the
+newline candidate remain pending verified original-suite strong release.
+No issue closes or policy is promoted.
+[R1048 physical boundary and I/O evidence](development/validation/mini-physical-trace-binding-r1048-2026-11-14.json).
+
 R1047 prepares the missing conditional-decision/controller verifier for actual
 HTTP/MTP traces. It reuses the unchanged C17 numerical helpers and checks the
 source-confirmed MTP seed draw, root/draft RNG chains, observed proposal binding,

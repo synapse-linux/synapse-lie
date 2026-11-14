@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Original C HTTP/core with a synthetic executor; no real inference claim."""
 import http.client
-import importlib.util
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -14,10 +14,43 @@ import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location('sampling_trace_reader',
-    ROOT / 'tools/qualification/sampling_trace_reader.py')
-reader = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(reader)
+sys.path.insert(0, str(ROOT/'tools/qualification'))
+import sampling_trace_reader as reader
+import sampling_trace_witness as witness_binding
+
+
+def bind_actual_witnesses(root, server, actual_exit_code, stderr):
+    """Use actual synthetic-server exports, not handwritten witness records."""
+    def sha(path):
+        with path.open('rb') as source:
+            return hashlib.file_digest(source, 'sha256').hexdigest()
+    def save(name, value):
+        data = value if isinstance(value, bytes) else json.dumps(value).encode()
+        fd = os.open(root/name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+        with os.fdopen(fd, 'wb') as output:
+            output.write(data)
+    def ref(name):
+        return {'file': name, 'sha256': sha(root/name)}
+    save('server.log', stderr.encode())
+    save('server-exit.json', {'schema': 'synapse-lie.sampling-capture-server-exit.v1',
+         'actual_exit_code': actual_exit_code, 'server_sha256': sha(Path(server)),
+         'trace_sha256': sha(root/'sampling.trace')})
+    jobs = []
+    for path in sorted(root.glob('*.witness.json')):
+        prefix = path.name.removesuffix('.witness.json')
+        request_prefix = prefix.rsplit('.', 1)[0]
+        jobs.append({'witness': ref(path.name), 'prompt': ref(prefix+'.prompt.json'),
+                     'output': ref(prefix+'.output.json'), 'request': ref(request_prefix+'.request.json')})
+    assert len(jobs) == 2
+    manifest = {'schema': 'synapse-lie.sampling-physical-binding.v1',
+                'trace': ref('sampling.trace'), 'server_log': ref('server.log'),
+                'server_exit': ref('server-exit.json'), 'jobs': jobs}
+    save('binding.json', manifest)
+    result = witness_binding.bind(root/'binding.json', 2048)
+    assert result['physical_output_coverage_complete'] and result['jobs'] == 2
+    assert result['server_success_and_final_io_report_checked']
+    assert not result['qualified_inference'] and not result['conditional_laws_checked']
+    assert not result['GPU_used'] and not result['stop_token_semantics_checked']
 
 
 def port():
@@ -47,7 +80,7 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
     if mtp:
         args += ['--mtp']
     if traced:
-        args += ['--debug-sampling-dir', str(root)]
+        args += ['--debug-sampling-dir', str(root), '--debug-request-dir', str(root)]
     if limits is not None:
         args += ['--debug-sampling-max-mb', str(limits[0]),
                  '--debug-sampling-max-events', str(limits[1])]
@@ -106,6 +139,8 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
             header = struct.unpack('<8sIIQQQII', f.read(48))
         assert header[3:6] == ((int(limits[0]) * 1048576 if limits else 2 * 1024**3),
                                int(limits[1]) if limits else 4096, 8 * 1024**2)
+        if not unsupported and not poll_fault and not capped:
+            bind_actual_witnesses(root, server, p.returncode, stderr)
     else:
         assert not (root / 'sampling.trace').exists()
     return replies
@@ -146,7 +181,7 @@ def main():
             q = subprocess.run([server, '--model', ':fixture:', option, '1'],
                                capture_output=True, timeout=10)
             assert q.returncode == 2
-    print('Sampling diagnostics: explicit startup, bounded limits, unchanged synthetic HTTP output, MTP, refusal and lifetime PASS (NOT-INFERENCE)')
+    print('Sampling diagnostics: startup, limits, unchanged synthetic HTTP output, MTP, physical witness binding, refusal and lifetime PASS (NOT-INFERENCE)')
 
 
 if __name__ == '__main__':

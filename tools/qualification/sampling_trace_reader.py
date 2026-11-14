@@ -135,14 +135,20 @@ def decode(body):
     return result
 
 
-def frames(path):
+def frames(path, *, digest=None, dir_fd=None):
     """Yield framed private records; no GPU, tokenizer, model or mutation."""
-    fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK)
+    fd = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK,
+                 dir_fd=dir_fd)
     with os.fdopen(fd, 'rb') as source:
+        def read(count):
+            data = source.read(count)
+            if digest is not None:
+                digest.update(data)
+            return data
         info = os.fstat(source.fileno())
         require(stat.S_ISREG(info.st_mode) and info.st_uid == os.geteuid()
                 and not info.st_mode & 0o077 and info.st_nlink == 1, 'private_file_required')
-        header = source.read(48)
+        header = read(48)
         require(len(header) == 48, 'truncated_header')
         magic, version, size, max_bytes, max_events, max_record, scope_abi, observation_abi = struct.unpack('<8sIIQQQII', header)
         require(magic == b'LIESMP1\0' and version == 1 and size == 48 and scope_abi == 2
@@ -152,13 +158,13 @@ def frames(path):
                 and 512 <= max_record <= MAX_RECORD and info.st_size <= max_bytes, 'file_limit')
         ordinal, position, decisions = 0, 48, 0
         while True:
-            raw = source.read(24)
+            raw = read(24)
             require(len(raw) == 24, 'truncated_record')
             marker, count, number = struct.unpack('<8sQQ', raw)
             require(marker == b'LSREC1\0\0' and number == ordinal + 1 and
                     4 <= count <= max_record and count + 8 <= info.st_size - position - 24,
                     'invalid_frame')
-            body, tail = source.read(count), source.read(8)
+            body, tail = read(count), read(8)
             require(len(body) == count and len(tail) == 8, 'truncated_record')
             require(struct.unpack('<Q', tail)[0] == fnv(body, fnv(raw)), 'checksum_mismatch')
             result = decode(body)
@@ -166,7 +172,7 @@ def frames(path):
                 require(result['bytes_before_footer'] == position and
                         result['events_written'] == ordinal and
                         result['decisions_written'] == decisions, 'footer_count_mismatch')
-                require(not source.read(1), 'trailing_file')
+                require(not read(1), 'trailing_file')
                 core = result['core']
                 if result['complete_claim']:
                     require(decisions and not result['failed'] and not result['limit_reached']

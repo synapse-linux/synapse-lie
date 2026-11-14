@@ -1,3 +1,27 @@
+## 2026-11-14 — sampler scope outputs bind to retired physical HTTP witnesses
+
+R1048 adds the independent boundary check needed for the pending real HTTP/MTP
+capture. It hashes the same framed bytes it reads and joins every scope output
+to its retired job's physical token vector, contiguous position and immutable
+identity. A hash-bound successful server exit and the exact post-close report
+must agree with the trace counts. Unknown terminal metadata remains incomplete;
+EOS identity, conditional sampling laws, input tokenization, artifact provenance
+and task quality remain separate checks.
+
+Three focused CTests pass per mode, six combinations, plus the actual C17
+HTTP/core fixture normally and with ASan/UBSan/default LeakSanitizer. The latter
+binds twelve exported synthetic responses across AR/MTP and explicit diagnostic
+limits. Twenty-seven boundary/hash/retirement/I/O/privacy/path refusal cases
+per standalone run pass. Peak CPU94.125C<98C. No sanitizer suppression,
+production/provider/numerical change or original model forward occurs.
+
+At 2026-11-14 00:06 UTC R1035 still has twelve receipts: eleven PASS, one FAIL,
+no native exceptions; runner13, keeper and server are live. The original suite
+continues unchanged. The real matched-server capture and isolated newline DRY
+candidate still require verified suite closure/release. Three stable anomaly
+IDs remain closed/five open; none closes here.
+[R1048 boundary implementation and checks](development/validation/mini-physical-trace-binding-r1048-2026-11-14.json).
+
 ## 2026-11-14 — conditional sampler/controller verifier is ready for captured data
 
 R1047 adds an offline HOST checker for the existing private sampling trace.

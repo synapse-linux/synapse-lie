@@ -272,6 +272,10 @@ breaker set still requires actual generation and original task qualification.
 The [R1047 conditional verifier](docs/development/validation/mini-sampling-law-replay-r1047-2026-11-14.json)
 checks captured C17 Qwen draws, MTP RNG/proposal/deferred transitions and DRY
 history. HOST fixtures pass; actual HTTP/MTP trace and task qualification remain open.
+The [R1048 physical-output binding](docs/development/validation/mini-physical-trace-binding-r1048-2026-11-14.json)
+joins those scope outputs to retired HTTP token witnesses and the successful
+server/final-I/O receipt. Normal/sanitized synthetic HTTP checks pass; this
+boundary check does not evaluate model quality or prove a generation correction.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.

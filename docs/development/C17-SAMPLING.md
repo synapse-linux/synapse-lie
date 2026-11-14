@@ -2053,6 +2053,42 @@ DRY history, source-confirmed seed transitions, private initial-input binding
 and correctly reframed corruptions. These are HOST controls, not original-weight
 inference or model-quality evidence.
 
+`tools/qualification/sampling_trace_witness.py` independently binds the emitted
+scope token vectors to the existing retired HTTP physical witnesses. It accepts
+a private `synapse-lie.sampling-physical-binding.v1` manifest with `trace`,
+`server_log`, `server_exit` and `jobs`. Every file reference has `file` (a flat
+relative filename) and `sha256`. Each job entry references its existing
+`witness`, `prompt`, `output` and `request` files. All artifacts are private,
+owned regular files in one private directory; symlinks, hard links, duplicate
+paths and unbounded input are refused. The caller collects and inventories them
+after server shutdown. It does not copy or edit an active response.
+
+The server-exit file uses `synapse-lie.sampling-capture-server-exit.v1`, with
+the actually waited `actual_exit_code`, `server_sha256` and `trace_sha256`.
+The caller must preserve the real exit code. The checker requires exit0 and
+exactly one canonical `Sampling trace:` report whose event/decision counts,
+complete flag and successful final I/O agree with the framed file. The trace
+reader computes SHA256 over the same consumed bytes, including the footer.
+
+```sh
+python3 -B tools/qualification/sampling_trace_witness.py PRIVATE_BINDING_MANIFEST \
+  --vocab ACTUAL_VOCABULARY_SIZE
+```
+
+Exit0 establishes complete physical boundary agreement under that supplied
+inventory; exit2 indicates incomplete scope/output coverage or unknown terminal
+metadata; exit1 rejects a mismatch or invalid artifact/receipt. Interruptions,
+backend failures and forced reasoning are outside this checker. It does not
+assert that a terminal ID has correct EOS semantics, reconstruct HTTP policy
+or authenticate the inventory's provenance. `qualified_inference` stays false.
+Use it alongside the conditional replay and independent source/runtime,
+initial-request and original task evidence.
+
+The synthetic C17 HTTP/core fixture exercises the actual trace and physical
+witness exporters, actual child exit and post-close report in normal and
+sanitized builds. Its rows and outputs are synthetic; these checks validate
+the observation pipeline before any new original-model capture.
+
 ## Provenance
 
 The C numerical algorithm is an attributed port of official Gufo

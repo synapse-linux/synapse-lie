@@ -1,0 +1,211 @@
+{
+  "schema": "synapse-lie.private-sampling-physical-boundary-HOST.v1",
+  "date": "2026-11-14",
+  "parent_commit": "106691521",
+  "implementation": {
+    "tool": "tools/qualification/sampling_trace_witness.py",
+    "trace_reader_hashes_consumed_bytes_in_one_pass": true,
+    "wire_scope_observer_ABIs_unchanged": true,
+    "provider_and_core_sources_modified": false,
+    "numerical_helpers_modified": false,
+    "retired_physical_witness_schema_unchanged": true,
+    "private_manifest_schema": "synapse-lie.sampling-physical-binding.v1",
+    "server_exit_receipt_schema": "synapse-lie.sampling-capture-server-exit.v1",
+    "checks": [
+      "framing and SHA256",
+      "retired complete physical witnesses",
+      "scope/job identity and contiguous positions",
+      "exact emitted physical token arrays",
+      "complete witness output coverage",
+      "actually waited successful server exit receipt",
+      "exact successful post-close I/O report and trace counts",
+      "private owned regular artifacts and flat unique paths"
+    ],
+    "bounds": {
+      "per_JSON_file_bytes": 16777216,
+      "log_bytes": 33554432,
+      "aggregate_nontrace_input_bytes": 268435456,
+      "aggregate_IDs": 4194304,
+      "jobs": 65536,
+      "simultaneously_open_scopes": 8
+    },
+    "unknown_terminal_metadata_is_incomplete": true,
+    "CLI_exits": {
+      "complete_boundary": 0,
+      "invalid_or_mismatch": 1,
+      "incomplete_boundary": 2
+    },
+    "raw_text_IDs_RNG_words_or_private_paths_printed": false
+  },
+  "HOST_qualification": {
+    "focused_CTests_per_mode": 3,
+    "focused_CTest_combinations": 6,
+    "normal_and_ASan_UBSan_default_LSan": true,
+    "standalone_refusal_cases_per_mode": 27,
+    "standalone_positive_cases": [
+      "full length output",
+      "natural stop boundary with terminal excluded from physical output"
+    ],
+    "standalone_incomplete_case": "unknown terminal metadata",
+    "standalone_CLI_exits_tested": [
+      0,
+      1,
+      2
+    ],
+    "synthetic_C17_HTTP_executions_per_mode": 7,
+    "HTTP_successfully_bound_responses_per_mode": 6,
+    "HTTP_successfully_bound_responses_total": 12,
+    "HTTP_bound_variants": [
+      "AR default limits",
+      "MTP default limits",
+      "AR maximum explicit limits"
+    ],
+    "HTTP_additional_controls": [
+      "capture disabled preserves output",
+      "unsupported scope preserves output and failure",
+      "event cap preserves output and failure",
+      "poll startup failure",
+      "invalid client/startup fields"
+    ],
+    "ASan_DSO_not_preloaded_into_Python": true,
+    "sanitizer_suppressions_added": false,
+    "checks": {
+      "build-normal-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.2481290739960968,
+        "peak_C": 86.875,
+        "receipt_sha256": "a9b8fba97cc4145c9529a78d83f9e3a5db1e1690457b095b2cb58b4ea15e59fc",
+        "command_log_sha256": "4b6616261882c058bc220e2fbf846f2f29ca25963507513694875e74369d00c5"
+      },
+      "build-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1044159909943119,
+        "peak_C": 93.875,
+        "receipt_sha256": "db0ce5854737e733f7ae7fcd17ec6ab213fd91b4cfe55b7a936b1c9fe2fa9f02",
+        "command_log_sha256": "9622c567d6e61ea0ade26a50064c13888bd929067b7c36e82461136dc5b79c06"
+      },
+      "configure-normal-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.2135549370432273,
+        "peak_C": 86.375,
+        "receipt_sha256": "43c55301319fb2cf540279acc1d9c16444649cccac56bb8b80a94fab6d382407",
+        "command_log_sha256": "27b6ba32056095e82e01852a58dc420c2f61c1ee1adab077ddb03c0c1d232c04"
+      },
+      "configure-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1769345820648596,
+        "peak_C": 93.0,
+        "receipt_sha256": "172c5f2a984d0f7303e179024c28be374a5ca3441bdab85f963dbe9c2016a1c4",
+        "command_log_sha256": "d64522f1cc054e0554e05fc0450aaef966c334f141923580a80d618699544909"
+      },
+      "http-normal-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1231407079612836,
+        "peak_C": 82.875,
+        "receipt_sha256": "f81975ae4ed79b0c8302cc756d6aa76690bd6519b383e7f93de123a815525f9b",
+        "command_log_sha256": "49c53b8b8f3dbe2a4b44bec1a9c8cffb47dc2adf896d57e9a46083c3f350f8eb"
+      },
+      "http-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.1776747950352728,
+        "peak_C": 83.875,
+        "receipt_sha256": "7fbaf2d2e4f0b91eba04ceba6f73f03bd36487c3966601c3c1e5199c34f5e3df",
+        "command_log_sha256": "49c53b8b8f3dbe2a4b44bec1a9c8cffb47dc2adf896d57e9a46083c3f350f8eb"
+      },
+      "test-normal-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.248172439984046,
+        "peak_C": 88.5,
+        "receipt_sha256": "bccd4ff474f3e64938790d82ce9308223ae271ae33862dcb4dc04dc798fa7c6d",
+        "command_log_sha256": "3fa681bdd3ee22883a4cbcade8f66a03c7de94ea24dce91aaa376316eb1d740b"
+      },
+      "test-sanitized-thermal": {
+        "actual_exit_code": 0,
+        "seconds": 1.2478064669994637,
+        "peak_C": 94.125,
+        "receipt_sha256": "f4749243cac845af665d9a2a7ca017e6f8814cdafd4564791f1f9f4e14e83282",
+        "command_log_sha256": "53db555f39aaf8aa1f7fee8f6f9e00b4b41148b36bf7f89442e258a056b6c006"
+      }
+    },
+    "synthetic_server_binaries": {
+      "normal": {
+        "server_sha256": "2570d9dc25b51efc0f98fcbf1eeb24031ade4951408f368aa03a6344e51293e2",
+        "server_bytes": 2856456,
+        "ASan_UBSan_linked": false,
+        "GPU_DSO_dependency": false,
+        "existing_binary_rebuilt": false
+      },
+      "sanitized": {
+        "server_sha256": "fd0de967ef0956b8b27326e5d51ec97506e11e018a0ce2134651e2523fa10b4a",
+        "server_bytes": 16703016,
+        "ASan_UBSan_linked": true,
+        "GPU_DSO_dependency": false,
+        "existing_binary_rebuilt": false
+      }
+    }
+  },
+  "suite_checkpoint": {
+    "at": "2026-11-14T00:06:42.097641+00:00",
+    "completed": 12,
+    "passes": 11,
+    "failures": 1,
+    "exceptions": 0,
+    "active_commands": [
+      "runner-13"
+    ],
+    "keeper_and_server_live": true,
+    "original_suite_or_binary_changed": false,
+    "full_suite_complete": false
+  },
+  "source_sha256": {
+    "tools/qualification/sampling_trace_witness.py": "c9c862b3aec58660b586a90c6957c79a0e446d900d86622253200cfbbc021c39",
+    "tools/qualification/sampling_trace_reader.py": "9ed0e66ad5e5ff25f61d27443d1c5ab3dd4fa0d6b46a02d164e94156c16130b4",
+    "tests/test_sampling_trace_witness.py": "22ffce41509f128486461d5f7b2b57b2dd449aafa0e2f8b089a25ef84712ba0d",
+    "tests/test_sampling_trace_http.py": "7d2542e1ecfe804711ed8226a9a9bfd60f3f90e1fcbee933b70aba868e75f2c3",
+    "tests/sampling_trace_replay/CMakeLists.txt": "09f7b568de9731da14f358f831b3e0b46e4b1a97dd40f4dc9751f84cb8583132",
+    "src/http/debug_witness.c": "f6fbcfe91a50ebe25bb85dad0740e5b2beb9259567303aa71a52ab79d0ecf66e",
+    "src/core_decode_publish.c": "50a166a2af86013435bd958e9d8dfccd160837d7c0a82e88ab949a7431188234",
+    "src/core_sampling_observer.c": "991fecb7f387de444254bfaf958051090feda94e4f6279da28cfdd537a949f72",
+    "src/server.c": "e27f274e0f6bad6c205ac6aa9fe873dec6d83518ebfb62153eee8d9aa9273f12",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "src/dry.c": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+    "src/sampling_trace.c": "b0ae9dc9a1c3db48ffe3bbc32db44b12a5362ebb481d2a45151f8302cf29e0e1",
+    "src/models/qwen_session_control.c": "41101b843c8fbbc854ce98a89769c85b161db12055927052e936146d55415e1a",
+    "include/lie/sampling_observer.h": "81c7d4e1ec36b9961e46d0765a7327a3d8276e593c50fc40f26409860292ad89",
+    "tools/qualification/sampling_trace_replay.py": "563e36d006a622a12bf2b1a9d6d3246ad23b76a3a6783c6372eeabc54799f913"
+  },
+  "receipt_sha256": {
+    "evidence/mini-physical-trace-binding-20261114-r1048/checks.json": "394547eae57c6b9b83de9ce223bcc115012ec7c982a2a0d851e1322b15acfd68",
+    "evidence/mini-physical-trace-binding-20261114-r1048/http-checks.json": "1b284417d1edba37becf57a849ca84b83373ecf32c9c98a4b68ddb8dc3aa66ad",
+    "evidence/mini-physical-trace-binding-20261114-r1048/suite-observation.stdout": "d671a2d4cbf259fdb51c4c590afbd3ce2535ad58af57c9bcb172da12127a3dad",
+    "evidence/mini-physical-trace-binding-20261114-r1048/suite-observation.exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+  },
+  "method_sha256": {
+    "evidence/mini-physical-trace-binding-20261114-r1048/check.py": "2c3cb47bb0e71c43582f9828ca584b74c05008942e47201224feab1ba3808189",
+    "evidence/mini-physical-trace-binding-20261114-r1048/http-checks.py": "fa1df58e11e33e08389ee5bde77c6872a0bc8cd4d849f96d7d815475d389f54e",
+    "evidence/mini-physical-trace-binding-20261114-r1048/record.py": "83fa4078274d91d54ee15c16483eca391abc56658187f47211c284d3f6aff8f9"
+  },
+  "new_GPU_work": false,
+  "new_original_model_forward": false,
+  "new_original_task_attempts": 0,
+  "original_Mini_Harbor_parser_verifier_modified": false,
+  "generation_policy_changed": false,
+  "newline_candidate_promoted": false,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "limits": [
+    "All new executions use synthetic HOST data/executor. No original-model sampling trace has been bound or replayed.",
+    "The successful-exit receipt and file inventory must be produced and independently tied to the actual owned execution; this checker does not authenticate provenance.",
+    "The conditional-law checker remains separate. Physical agreement is not proof of numerical model state, initial RNG or original HTTP policy.",
+    "STOP terminal identity semantics and core string-stop behavior are not reconstructed. Unknown terminal metadata stays incomplete. Forced, cancelled, invalid and backend-failed requests are refused.",
+    "Target loader, real matched HTTP/MTP capture, causal generation correction and original task qualification remain open.",
+    "The live original suite is protected through verified strong closure/release; no overlapping stage or GPU test occurs."
+  ],
+  "next": "After verified original-suite strong closure/release, qualify the matched target loader and real HTTP/MTP capture, preserving actual process exit and private physical witnesses. Join both offline checkers with source/runtime/request evidence; separately qualify the isolated newline-breaker candidate.",
+  "future_grant": false
+}

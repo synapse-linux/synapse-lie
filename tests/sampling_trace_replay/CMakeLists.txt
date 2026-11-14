@@ -30,4 +30,7 @@ add_test(NAME trace-replay-native-law-and-lifetime COMMAND trace-replay-contract
 add_test(NAME trace-replay-wire-and-binding COMMAND "${Python3_EXECUTABLE}" -B
   "${REPO}/tests/test_sampling_trace_replay.py" $<TARGET_FILE:trace-replay-contract>
   $<TARGET_FILE:sampling-trace-replay>)
-set_tests_properties(trace-replay-native-law-and-lifetime trace-replay-wire-and-binding PROPERTIES TIMEOUT 90)
+add_test(NAME trace-physical-witness-and-final-io COMMAND "${Python3_EXECUTABLE}" -B
+  "${REPO}/tests/test_sampling_trace_witness.py" $<TARGET_FILE:trace-replay-contract>)
+set_tests_properties(trace-replay-native-law-and-lifetime trace-replay-wire-and-binding
+  trace-physical-witness-and-final-io PROPERTIES TIMEOUT 90)
