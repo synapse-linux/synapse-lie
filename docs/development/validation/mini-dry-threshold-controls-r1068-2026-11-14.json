@@ -1,0 +1,188 @@
+{
+  "schema": "synapse-lie.saved-EOS-and-cycle-threshold-screen.v1",
+  "passed": true,
+  "actual_EOS_rows": [
+    {
+      "ordinal": 0,
+      "breakers": "actual-no-quote",
+      "allowed_length": 2,
+      "target_support": 1,
+      "EOS_probability": 1.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 0,
+      "breakers": "actual-no-quote",
+      "allowed_length": 4,
+      "target_support": 1,
+      "EOS_probability": 1.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 0,
+      "breakers": "actual-no-quote",
+      "allowed_length": 8,
+      "target_support": 1,
+      "EOS_probability": 1.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 0,
+      "breakers": "quote-no-newline",
+      "allowed_length": 2,
+      "target_support": 1,
+      "EOS_probability": 1.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 0,
+      "breakers": "quote-no-newline",
+      "allowed_length": 4,
+      "target_support": 1,
+      "EOS_probability": 1.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 0,
+      "breakers": "quote-no-newline",
+      "allowed_length": 8,
+      "target_support": 1,
+      "EOS_probability": 1.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 1,
+      "breakers": "actual-no-quote",
+      "allowed_length": 2,
+      "target_support": 3,
+      "EOS_probability": 0.2422819916422131,
+      "raw_maximum_penalty": 5.359375,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 1,
+      "breakers": "actual-no-quote",
+      "allowed_length": 4,
+      "target_support": 1,
+      "EOS_probability": 0.0,
+      "raw_maximum_penalty": 1.75,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 1,
+      "breakers": "actual-no-quote",
+      "allowed_length": 8,
+      "target_support": 1,
+      "EOS_probability": 0.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 1,
+      "breakers": "quote-no-newline",
+      "allowed_length": 2,
+      "target_support": 3,
+      "EOS_probability": 0.2422819916422131,
+      "raw_maximum_penalty": 5.359375,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 1,
+      "breakers": "quote-no-newline",
+      "allowed_length": 4,
+      "target_support": 1,
+      "EOS_probability": 0.0,
+      "raw_maximum_penalty": 1.75,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    },
+    {
+      "ordinal": 1,
+      "breakers": "quote-no-newline",
+      "allowed_length": 8,
+      "target_support": 1,
+      "EOS_probability": 0.0,
+      "raw_maximum_penalty": 0.0,
+      "original_and_C17_adjusted_and_distribution_bits_equal": true
+    }
+  ],
+  "long_cycle_positions": [
+    {
+      "allowed_length": 2,
+      "checked_positions": 78,
+      "positive_positions": 78,
+      "minimum_penalty": 388933.28125,
+      "maximum_penalty": 59871144.0,
+      "reference_and_C17_bits_equal": true
+    },
+    {
+      "allowed_length": 4,
+      "checked_positions": 78,
+      "positive_positions": 78,
+      "minimum_penalty": 126998.625,
+      "maximum_penalty": 19549762.0,
+      "reference_and_C17_bits_equal": true
+    },
+    {
+      "allowed_length": 8,
+      "checked_positions": 78,
+      "positive_positions": 78,
+      "minimum_penalty": 13540.8779296875,
+      "maximum_penalty": 2084439.375,
+      "reference_and_C17_bits_equal": true
+    }
+  ],
+  "model_forward": false,
+  "GPU_used": false,
+  "RNG_drawn": false,
+  "production_policy_changed": false,
+  "quality_fix_proven": false,
+  "new_original_task_attempt": false,
+  "future_grant": false,
+  "limits": [
+    "Saved-row policy sensitivity only; not changed free generation or original Mini quality.",
+    "Only 78 exact saved long-cycle positions are checked, not the complete trajectory."
+  ],
+  "source_sha256": {
+    "evidence/mini-dry-threshold-screen-20261114-r1068/screen.py": "47f0c09c66455bff42bfa6529b3170d6b9b44079ce0ab0d558bb0195b223aa73",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/tables.c": "71d723a1f1a1b197f3d345a7b3acd8538db950b4f31a1a92c0032f6ae6b814e9",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/CMakeLists.txt": "e88148fdf71b559247a1b9deddd3f24a61aa43e0a1342fb2774adca4fd9d4e25",
+    "evidence/mini-dry-quote-newline-20261114-r1052/breaker-scope.c": "4a6e479a588b2c8694f8ed55c3b488eb79f48de96758138b997b7e15ce470492",
+    "evidence/mini-dry-reference-20261113-r978/replay.py": "1a7fbd6d93d4029ddded13d68c4a2beb81115bef8337ccaa1d572e7a818cca23",
+    "evidence/mini-dry-reference-20261113-r978/build-v3/reference.so": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/remote-private.stdout": "75c8b9f248aec827446cc9f0853a0322d876f71599ea4e6d3f90a375e0535d5b",
+    "evidence/mini-actual-EOS-reference-law-20261114-r1065/result.json": "58183d9e24202bd25226d1291a6336e97c050ad804cd89fdfa93c0fe86c57f04",
+    "evidence/halo-q2-mini-dry-no-quote-20261113-r1035/task-physical-11-20261113T221849359741Z/capture-13.ids.json": "859037e1bf0fd1ffb3201acb0f23e9181a4f2a6638ba8d2272deff482054a66c",
+    "evidence/mini-native-capture-audit-20261112-r919/original-catalog.bin": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d"
+  },
+  "date": "2026-11-14",
+  "classification": "HOST saved-row/reference and synthetic core configuration checks; not model inference",
+  "configured_threshold_binding": {
+    "default_4_reaches_provider": true,
+    "explicit_request_2_overrides_global_8": true,
+    "focused_normal_tests": 2,
+    "focused_native_ASan_UBSan_default_LSan_tests": 2
+  },
+  "HOST_peak_C": 95.125,
+  "binding_HOST_peak_C": 94.625,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-dry-threshold-screen-20261114-r1068/result.json": "6eedef1e713b41b94c29757d2336fa852c35efe6249e32fdd5bf810cc5e39fca",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/binding-check.py": "f93ed7d99840483a05493ecfa8fd30fff71531d570daf3e8cf952873abe07a61",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/binding-result.json": "3f91dc2d61213cdfa36083d6280bb7a2a8ea4adb475849a01df05c77ddfa8b2d",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/binding-commands.json": "1fd7a451d5328117b246e10930ef6f35915bbc8526b9a482a8744881a6386c43",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/commands.json": "eb60d037ef9c6400397a343086a016f5477c5c2d7a2fb2719ee4528867a4d3fa",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/thermal/result.json": "b5883a4e8f1dc548f71e46c927f3b2dec60a2ef2085f310e300d50c7a6b9d8d1",
+    "evidence/mini-dry-threshold-screen-20261114-r1068/binding-thermal/result.json": "b83990f7cca26dde446c7cb75b071e97f64d15fabed35ca58e78c8714763db3b",
+    "tests/test_core.c": "ffbe0fa38f1867f72d63f5dafd9a5392d2af6dfcfd03d07720d8481156d7d17b"
+  }
+}

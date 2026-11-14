@@ -11,6 +11,28 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1068 compares DRY allowed lengths 2/4/8 on the two retired EOS rows. The short
+case loses EOS support at 4; the complete long case retains its correct EOS.
+Original/C17 adjusted logits and distributions agree bit for bit. All 78
+checked phases of the saved long reasoning cycle still receive a penalty at 4.
+The configured threshold reaches the synthetic core provider, and an explicit
+request override is respected, in normal and native sanitizer checks. These
+HOST controls do not replay a changed generation.
+[Saved thresholds and binding evidence](development/validation/mini-dry-threshold-controls-r1068-2026-11-14.json).
+
+R1069 repeats the two original tasks under only the allowed-length-4 change,
+same numerical server/cache, one attempt each. It was admitted 09:58:25 UTC
+after 32 HOST refusals and fresh ownership gates. The original session and
+outcome policy are unchanged. A reasoning-only STOP already appears in aggregate
+telemetry while the first task is active, so the candidate is unpromoted and
+does not close TB-A01/TB-A02. Active trajectories are not read.
+[Frozen original scope and partial observation](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json).
+
+The separately prepared R1070 cache pair shares current C17 layout/provider
+archives, differing only in the three cache-policy core members. Masked HOST
+startup passes; the pair is not model/GPU-qualified and does not alter R1069.
+[Pair construction and pending state/performance gates](development/validation/mini-stable-cache-paired-host-build-r1070-2026-11-14.json).
+
 R1060 is now complete and externally retired: one original break-filter PASS
 and one scheduler AgentTimeoutError at the 10800-second agent limit. Whole-task
 times are 1596.657525/10868.793766 s. Fifteen aggregate reasoning-only STOPs

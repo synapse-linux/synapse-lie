@@ -1,3 +1,43 @@
+## 2026-11-14 — threshold-4 original screen admitted; cache pair built locally
+
+R1068 applies allowed lengths 2/4/8 to both retired actual EOS rows with the
+unchanged independent original/C17 sampler. For the short empty case, threshold
+4 changes target EOS mass from 0.2422819916422131 to zero and reduces the raw
+maximum's penalty from 5.359375 to 1.75. The already complete long case keeps
+EOS mass 1. This holds with both the actual no-quote table and the independently
+matched 1714-record quote/no-newline table. All 78 checked phases of the saved
+period-39 reasoning cycle still receive a positive penalty at threshold 4.
+These are saved-row/cycle controls, not changed free generation or a task fix.
+Two core/CLI tests pass normally and under native ASan/UBSan/default LSan:
+configured 4 reaches the provider and explicit request 2 overrides global 8.
+The synthetic provider performs no model computation. HOST peaks 95.125/94.625 C.
+
+R1069 then freezes plan cb8f111289211445c4360885825387c8eb24e674d0eddeb87eac15f21b8f9b24
+after 32 HOST refusals and fresh predecessor/keeper/boot/KFD/port/model gates.
+Admitted 09:58:25 UTC, keeper 764104/start22004662. It repeats the same two
+original tasks once each under the same saved R1060 server and unchanged cache;
+the sole inference-option delta is DRY allowed length 2 to 4. All 20 ownership
+function bodies and original Mini/outcome-policy bytes remain unchanged. The
+selected-subset flag is now correctly true. One aggregate reasoning-only STOP
+has already appeared while the first task remains active: this candidate is
+not a general repair and is not promoted. The original bounds remain 10800 s
+per agent / 25200 s whole scope / CPU100 C, with the owner-waived lease policy.
+
+Meanwhile R1070 coherently rebuilds the current C17 core/HTTP owners on HOST and
+links two real-provider binaries against the same retained GPU archives. Both
+share the current private job layout; the control leaves the reserved frontier
+field unused. Only the three cache/preparation/prefill core members differ.
+All other core members match. No C++/HIP numerical object is rebuilt, old
+embedded sampler members are not selected, and no model is opened. Both masked
+HOST loader/build-info/help checks pass with the retained loader; actual target
+runtime, original-weight state and performance remain unqualified. Initial
+dependency-path/target omissions and actual failed exits remain retained;
+the existing target libyaml SDK is reused without installation. No KV comparison
+is staged while R1069 owns `.157`. Stable checklist remains 3 closed/5 open.
+[Saved EOS/cycle and core binding controls](development/validation/mini-dry-threshold-controls-r1068-2026-11-14.json) ·
+[Original screen scope and partial observation](development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json) ·
+[Paired C17 build and qualification limits](development/validation/mini-stable-cache-paired-host-build-r1070-2026-11-14.json).
+
 ## 2026-11-14 — Mini policy fails scheduler; actual EOS logits reproduced exactly
 
 R1060 is fully retired and collected: 932 inventory hashes verify. One attempt

@@ -355,6 +355,14 @@ reproduces all 248320 raw logits at the actual short-EOS frontier bit for bit.
 All 326 collected hashes and external retirement pass. This narrows the
 inspected cause without establishing a generation-quality fix or qualifying
 the newer serving-cache patch.
+The [R1068 threshold controls](docs/development/validation/mini-dry-threshold-controls-r1068-2026-11-14.json)
+remove EOS from that short saved row's support at allowed length 4 while
+retaining penalties at all 78 inspected long-cycle phases. The
+[R1069 original two-task screen](docs/development/validation/mini-dry-length4-original-screen-r1069-2026-11-14.json)
+is admitted with only that configured-threshold change; an aggregate empty
+STOP already remains, so no quality fix is claimed. Separately, the
+[R1070 paired C17 binaries](docs/development/validation/mini-stable-cache-paired-host-build-r1070-2026-11-14.json)
+pass masked HOST startup checks, with original-weight cache qualification pending.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

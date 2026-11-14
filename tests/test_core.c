@@ -137,6 +137,7 @@ static void penalty_policy_snapshot(void) {
     lie_core *c=lie_core_create(&o);assert(c);wait_state(c,LIE_READY);
     lie_generation_policy policy;lie_generation_policy_init(&policy);
     assert(lie_penalty_cli(&policy.penalties,&policy.frequency_penalty,&policy.presence_penalty,"--dry-multiplier","0.8")==1);
+    assert(lie_penalty_cli(&policy.penalties,&policy.frequency_penalty,&policy.presence_penalty,"--dry-allowed-length","4")==1);
     assert(lie_penalty_cli(&policy.penalties,&policy.frequency_penalty,&policy.presence_penalty,"--repeat-penalty","1.2")==1);
     assert(lie_penalty_cli(&policy.penalties,&policy.frequency_penalty,&policy.presence_penalty,"--frequency-penalty","0.5")==1);
     assert(lie_core_set_generation_policy(c,&policy,NULL)==LIE_OK);
@@ -146,14 +147,18 @@ static void penalty_policy_snapshot(void) {
     assert(!lie_core_submit(c,&r,&job));fake_barrier_wait();
     lie_generation_options observed=fake_generation_snapshot();
     assert(observed.penalties.dry.multiplier==.8f && observed.penalties.repeat_penalty==1.2f && observed.frequency_penalty==.5);
+    assert(observed.penalties.dry.allowed_length==4);
     assert(lie_penalty_cli(&policy.penalties,&policy.frequency_penalty,&policy.presence_penalty,"--dry-multiplier","1")==1);
+    assert(lie_penalty_cli(&policy.penalties,&policy.frequency_penalty,&policy.presence_penalty,"--dry-allowed-length","8")==1);
     assert(lie_core_set_generation_policy(c,&policy,NULL)==LIE_OK);
     fake_barrier_release();assert(consume(job)==8);lie_job_release(job);job=NULL;
     assert(lie_penalty_cli(&r.generation.penalties,&r.generation.frequency_penalty,&r.generation.presence_penalty,"--dry-multiplier","0")==1);
+    assert(lie_penalty_cli(&r.generation.penalties,&r.generation.frequency_penalty,&r.generation.presence_penalty,"--dry-allowed-length","2")==1);
     assert(lie_penalty_cli(&r.generation.penalties,&r.generation.frequency_penalty,&r.generation.presence_penalty,"--frequency-penalty","0")==1);
     fake_barrier_arm_phase(FAKE_PREFILL);assert(!lie_core_submit(c,&r,&job));fake_barrier_wait();
     observed=fake_generation_snapshot();
     assert(!observed.penalties.dry.multiplier && !observed.frequency_penalty && observed.penalties.repeat_penalty==1.2f);
+    assert(observed.penalties.dry.allowed_length==2);
     fake_barrier_release();assert(consume(job)==8);lie_job_release(job);job=NULL;
     r.generation.penalties.dry.multiplier=NAN;job=NULL;
     assert(lie_core_submit(c,&r,&job)==3 && !job);
