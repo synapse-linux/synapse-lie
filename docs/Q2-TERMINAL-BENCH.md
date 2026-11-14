@@ -38,14 +38,16 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At19:41:23 UTC, **two of19 tasks are finished: two PASS, zero FAIL**.
-`pypi-server` is running. This is finished-task metadata from the same live
+At19:50:37 UTC, **four of19 tasks are finished: four PASS, zero FAIL**.
+`git-leak-recovery` is running. This is finished-task metadata from the same live
 scope; collection, native format review and whole-window retirement are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
 | --- | ---: | ---: | --- |
 | break-filter-js-from-html | 1034.757s (17m15s) | 1043.912s (17m24s) | Both PASS |
 | fix-ocaml-gc | 1475.389s (24m35s) | 4073.976s (1h07m54s) | Both PASS |
+| pypi-server | 354.876s (5m55s) | 991.903s (16m32s) | Both PASS |
+| nginx-request-logging | 323.958s (5m24s) | 375.858s (6m16s) | Both PASS |
 
 The finished OCaml receipt attributes511.398516s (8m31s) to the original
 verifier,906.789503s to agent execution,27.278990s to agent setup and7.653279s
@@ -62,7 +64,7 @@ The Gufo reference is the previously retained official snapshot generated
 sampling/thinking controls are not recorded. R1094 uses original Q2/medium/
 embedded MTP/context262144. These task-wall times include environment, tools
 and verifier work; they are descriptive, not paired engine-speed measurements.
-All17 unfinished LIE rows remain pending; no old LIE durations are substituted.
+All15 unfinished LIE rows remain pending; no old LIE durations are substituted.
 [Current finished-task timing projection and pinned source hashes](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 ## Earlier selected R1088 diagnostic
