@@ -22,8 +22,10 @@ passes on54506observations and27494output IDs. The49-token empty final remains
 a correctly replayed natural EOS; the fixed-row DRY projection is sensitive,
 without proving a changed full trajectory or qualifying neural/KV state.
 The [R1060 quote-preserving/no-newline screen](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json)
-now runs two original tasks once,without Mini/Harbor/parser changes. Its results
-are pending and do not replace the original16/19experiment or17/19baseline.
+now runs two original tasks once,without Mini/Harbor/parser changes. At06:34UTC
+break-filter passes in1596.657525s and the scheduler is active. One reasoning-only
+STOP is already recorded; no complete-screen quality promotion follows. These
+results do not replace the original16/19experiment or17/19baseline.
 
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and

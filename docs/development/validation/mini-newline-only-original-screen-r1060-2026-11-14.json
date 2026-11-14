@@ -50,10 +50,10 @@
     "pid": 727862,
     "start_ticks": 20615398
   },
-  "latest_observation_at": "2026-11-14T06:10:26.170704+00:00",
+  "latest_observation_at": "2026-11-14T06:36:32.833650+00:00",
   "doctor_exit": 0,
-  "first_original_task_active": true,
-  "task_results_available": false,
+  "first_original_task_active": false,
+  "task_results_available": true,
   "policy_promoted": false,
   "quality_fix_proven": false,
   "source_and_receipt_sha256": {
@@ -61,11 +61,47 @@
     "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/host-controls.json": "7a72beb37a83b8686b941b6ffd8b53308fa14cf054bd5096da677e1a0769370e",
     "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/method-invariance.json": "ef0621aa0fd65c28d61af791f2093c41c2cbbfcad00a164047661fe336645310",
     "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/fresh-predecessor.json": "7b6c41dbb0a562ba050a3cc2a81effd131d4bb8bf9805826ddf32f80b2220c1b",
-    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/latest-observation.json": "b7b09306d217d82b8d45f1437602056b4ce910369eaff8b1fa27d42b4534dd78",
-    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/monitor-local-launch.json": "69f29722b14f45c97cf0b0d3cf63aea68f21b952eb8a4ecd175835e234ad5c20"
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/monitor-local-launch.json": "69f29722b14f45c97cf0b0d3cf63aea68f21b952eb8a4ecd175835e234ad5c20",
+    "evidence/halo-q2-mini-dry-quote-no-newline-20261114-r1060/checkpoint-20261114T063428Z.json": "e9087029891c601505a09e819763d95f1824c4d7fd509d23e824b54000aa2d28"
   },
   "lease_policy": "owner-waived-five-fds",
   "leases": [],
   "peer_ACK_claimed": false,
-  "future_grant": false
+  "future_grant": false,
+  "completed_original_tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 1596.657525,
+      "phase_rates": {
+        "prefill": 1299.7599541465825,
+        "decode": 34.13724001443207
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 26321,
+        "mtp_accepted_tokens": 17916
+      },
+      "reasoning_tokens": 30194,
+      "exception_type": null
+    }
+  ],
+  "active_original_task": "llm-inference-batching-scheduler",
+  "aggregate_generation_findings": {
+    "completed": 23,
+    "generated_tokens": 39390,
+    "reasoning_tokens": 32769,
+    "reasoning_only_stops": 1,
+    "failed": 0,
+    "output_validation_errors": 0,
+    "forced_reasoning_tokens": 0
+  },
+  "detector_counts": {
+    "detected_jobs": 0,
+    "episodes": 0,
+    "semantic_loop_freedom_claimed": false
+  },
+  "entire_window_released": false
 }

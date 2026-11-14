@@ -1,3 +1,18 @@
+## 2026-11-14 — current owner is selected Mini screen R1060
+
+Plan `cdc353460c0d048d5930657124f1b9626840530759f4178c37ece37becbbd11d`
+admitted06:06:52UTC,keeper727862/start20615398. The original first task passes;
+at06:34UTC the original scheduler task is active under the same owned server.
+This is two single attempts, not a full suite or new admission for R1035.
+The last prior scope R1057 is strongly closed/released and externally checked.
+No overlapping GPU scope, task restart, policy promotion or future grant.
+
+The owner's waiver still applies:leases=[]/ports=[]; no five-FD acquisition
+or peer declaration is claimed. The existing keeper owns automatic collection,
+review, owned process/group/container retirement, strong closure, release and
+external verification. One existing local observer watches that exact keeper.
+[Frozen scope and current receipt projection](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json).
+
 ## 2026-11-13 — original Mini R1035 admitted;first task active
 
 Plan88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119

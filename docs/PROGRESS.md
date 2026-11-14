@@ -1,3 +1,26 @@
+## 2026-11-14 — first selected task passes; empty-final symptom remains
+
+At06:34UTC R1060's original break-filter task passes with reward1 and no
+exception in1596.657525s. Its core phase rates are1299.760PP/34.137TGt/s,
+descriptive task metrics rather than a matched throughput benchmark. The
+scheduler task is now active, one attempt only. Aggregate telemetry already
+contains one reasoning-only STOP, with no forced reasoning or core validation
+error. A PASS does not close the generation anomaly; the candidate is not
+promoted and the two-task window is not yet released.
+[Original receipt projection](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json).
+
+A read-only query of two fully retired R1057EOS frames matches the requested
+sampling scalars, neutral ordinary penalties and the1064-record no-quote
+breaker count, rather than1914default records. No unrequested grammar mask or
+logit bias is observed. Current and retained CLI source clear defaults at the
+first custom breaker. The audit's first assumption incorrectly expected raw
+min_keep1; its exit1 is retained. Source defines raw0 with effective floor1,
+and the corrected query exits0 at HOST peak93.125C. No production fix follows
+from this audit correction. This checks two EOS policies only, not every
+decision, a fully reconstructed breaker table, seed, ordinary history or
+neural/KV state. No active task packet is read and no GPU work is added.
+[Bound sampling query and limits](development/validation/mini-real-sampling-result-r1057-r1059-2026-11-14.json).
+
 ## 2026-11-14 — actual EOS replay passes; narrow DRY quality screen begins
 
 R1057 completes the two exact original-body diagnostics:workload0, independent
@@ -53,7 +76,8 @@ or valid JSON, and absence of exact tool cycles is not semantic progress.
 
 The experiment stays unpromoted. Malformed/empty replies already exist at the
 physical generation boundary; changing the original parser would hide them.
-Causal sampler/EOS capture R1057 is still active and has not been inspected.
+At this earlier R1058 checkpoint, causal sampler/EOS capture R1057 was still
+active and uninspected; its subsequent closed results are recorded above.
 No original test/harness/runtime or quality verdict changes;3issues closed,
 5open. The first equal-count join correctly refuses SPARQL's21physical/20native
 packet; the revised audit binds its retained source-proved recovery explicitly.

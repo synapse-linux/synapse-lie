@@ -316,6 +316,13 @@ The [R1060 selected original-task screen](docs/development/validation/mini-newli
 is admitted:quote protection retained,only newline removed from the baseline
 DRY breakers. Two original tasks,one attempt each,same saved numerical server;
 no full-suite score or policy promotion is claimed.
+At06:34UTC, its first task passes in1596.657525s; the scheduler task is active.
+One reasoning-only STOP remains in aggregate telemetry, so the PASS does not
+close the empty-final anomaly. A separate read-only check of the two retired
+R1057EOS frames matches the requested scalar controls and finds1064compiled
+breakers rather than the1914default records. The CLI replaces defaults on its
+first custom breaker; no extra `none` flag is required. Neither check qualifies
+the complete neural/KV state or promotes the candidate.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

@@ -44,6 +44,21 @@ retained:zero leases,no peer admission or future grant claimed. Issue count
 remains3closed/5open.
 [Two-task frozen scope and actual admission](development/validation/mini-newline-only-original-screen-r1060-2026-11-14.json).
 
+At06:34UTC the first R1060task passes in1596.657525s with no exception; the
+original scheduler task is active. Aggregate telemetry nevertheless retains
+one reasoning-only STOP. No forced answer or retry is introduced, and no issue
+is closed by the task PASS. The whole window remains owned and unpromoted.
+
+The two retired R1057EOS frames also match the requested scalar options,
+neutral ordinary penalties and1064no-quote breaker records, rather than1914
+default records. The CLI replaces defaults on its first custom breaker, in
+both current and retained source; an initial `none` is unnecessary. The first
+audit's raw min_keep1 assumption correctly fails and remains recorded; the
+source initializes0 and the distribution imposes floor1. Corrected query0,
+HOST peak93.125C, no GPU work or active packet access. This does not independently
+reconstruct every breaker record, seed, ordinary history or neural/KV state.
+[Source-bound query and preserved failed assumption](development/validation/mini-real-sampling-result-r1057-r1059-2026-11-14.json).
+
 
 R1058 reconciles all19original completed tasks:491native primary replies
 match their physical outputs and independent whole-buffer channel splits.
@@ -63,7 +78,8 @@ or valid JSON, and absence of exact tool cycles is not semantic progress.
 
 The experiment stays unpromoted. Malformed/empty replies already exist at the
 physical generation boundary; changing the original parser would hide them.
-Causal sampler/EOS capture R1057 is still active and has not been inspected.
+At this earlier R1058 checkpoint, causal sampler/EOS capture R1057 was still
+active and uninspected; its subsequent closed results are recorded above.
 No original test/harness/runtime or quality verdict changes;3issues closed,
 5open. The first equal-count join correctly refuses SPARQL's21physical/20native
 packet; the revised audit binds its retained source-proved recovery explicitly.

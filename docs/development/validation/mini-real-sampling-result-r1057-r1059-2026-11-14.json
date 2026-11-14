@@ -114,7 +114,18 @@
     "evidence/mini-real-eos-projection-20261114-r1059/dry_deductions.py": "3ba2d736d2b9415fe5d1dabcb6c89382dd8e2375aec35961562671638c62741c",
     "evidence/mini-real-eos-projection-20261114-r1059/dry-query-qualification.json": "ae03602e3376e31217563d1962451b70452284504618e5a97cf6f29fee4af6a3",
     "evidence/mini-real-eos-projection-20261114-r1059/remote-v2.stdout": "d6279e2ee0fa9c68dd11c5552923c559d72c2a699b8de05a97406bcefbbabab6",
-    "evidence/mini-real-eos-projection-20261114-r1059/closed-token-patterns.json": "07638975449efa6ff57bd5577ed930c06190bbb114ac21e5d1f4808cdfc64526"
+    "evidence/mini-real-eos-projection-20261114-r1059/closed-token-patterns.json": "07638975449efa6ff57bd5577ed930c06190bbb114ac21e5d1f4808cdfc64526",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-query.py": "38aa647cc4545007461941efdb5e5b1c8aff4c8ba8cc96ff451ce5e033022b3c",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-exit.json": "30611742d6eeb4079ee3c9a1f42b492b0b582685ba5ad46eb180d7713bd82e86",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy.stdout": "14940bdff5f1f4314ac7cdaa1c1f2c6edd4004b3ce5a40fef94190f78b62cd25",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-query-v2.py": "8a0fca0e90ad292007f7204d616f100ff20d791d7785f6c5bc7da4c57f9f0e5b",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-v2-exit.json": "099b037e5fb48e4437b1f68ed915d71457128c7ed4efb83f82c3bef1c648a116",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-v2.stdout": "05d60eeab7a015bc3b669dcf26bf8cb721ead263b7b504483a1eef140fce0110",
+    "evidence/mini-real-eos-projection-20261114-r1059/requested-policy-v2-thermal/result.json": "0b5d9f9a8f17587cb86fc32e0116f2205fd132fe907f6a3fbe75f336b13e9baf",
+    "src/penalties.c": "2c8e499a44490f0d0eedf911ae5cdb2e5d5cf06b32a009f23836503ab98046cd",
+    "src/sampling.c": "9d61864325106c475e630f174d99a46c8c03d2cadf9b5a346aedfeb0ad87e65c",
+    "src/sampling_distribution.c": "f09cb51419164550fa5fcd9cff855eb17f5ccbf13ac5a278e8e635c708531cdf",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/src/penalties.c": "2c8e499a44490f0d0eedf911ae5cdb2e5d5cf06b32a009f23836503ab98046cd"
   },
   "original_harness_or_model_modified": false,
   "stable_checklist": {
@@ -123,5 +134,31 @@
     "newly_closed": 0
   },
   "future_grant": false,
-  "actual_terminal_piece_is_original_IM_END_in_both_cases": true
+  "actual_terminal_piece_is_original_IM_END_in_both_cases": true,
+  "selected_EOS_requested_scalar_policy_check": {
+    "passed": true,
+    "cases": 2,
+    "requested_overrides_match": true,
+    "raw_requests_have_only_model_and_messages": true,
+    "compiled_breaker_records_per_case": 1064,
+    "four_default_breaker_record_count": 1914,
+    "captured_breaker_table_sha256": "7d221ba696e4a514792a22871daaf07c28ba9825e2e0c35c652514a9ab2d9bb7",
+    "first_custom_breaker_replaces_defaults_in_current_and_retained_parser_source": true,
+    "CLI_none_prefix_required": false,
+    "unrequested_logit_bias_or_grammar_mask_observed": false,
+    "raw_min_keep": 0,
+    "effective_minimum_support": 1,
+    "initial_audit_assumption_failure": {
+      "actual_exit_code": 1,
+      "only_mismatch": "Audit expected raw min_keep1; initializer stores0 and the distribution clamps minimum to1.",
+      "production_bug_claimed": false,
+      "failure_preserved": true
+    },
+    "corrected_read_only_audit_exit": 0,
+    "HOST_peak_C": 93.125,
+    "scope": "Two selected EOS frames only; no independent whole breaker table, seed, ordinary history or neural/KV reconstruction.",
+    "R1060_active_packets_read": false,
+    "new_GPU_work": false,
+    "quality_fix_proven": false
+  }
 }
