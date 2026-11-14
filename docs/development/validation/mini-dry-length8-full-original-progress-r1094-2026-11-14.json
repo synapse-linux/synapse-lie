@@ -2,15 +2,15 @@
   "schema": "synapse-lie.original-task-published-timing-progress.v1",
   "run_label": "halo-q2-mini-length8-full-20261114-r1094",
   "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-  "observed_at": "2026-11-14T19:58:14.283798+00:00",
+  "observed_at": "2026-11-14T20:06:05.579056+00:00",
   "state": "ADMITTED",
   "preliminary_metadata_only": true,
   "full_collection_and_review_pending": true,
-  "completed_LIE_tasks": 6,
+  "completed_LIE_tasks": 7,
   "requested_tasks": 19,
-  "LIE_passed_tasks": 6,
+  "LIE_passed_tasks": 7,
   "LIE_failed_tasks": 0,
-  "LIE_completed_wall_sum_s": 3614.4461619999997,
+  "LIE_completed_wall_sum_s": 4050.579296,
   "rows": [
     {
       "task": "break-filter-js-from-html",
@@ -118,9 +118,16 @@
     },
     {
       "task": "cobol-modernization",
-      "LIE_state": "pending",
+      "LIE_state": "finished",
       "Gufo_passed": true,
-      "Gufo_published_wall_s": 8722.055
+      "Gufo_published_wall_s": 8722.055,
+      "LIE_passed": true,
+      "LIE_wall_s": 436.133134,
+      "LIE_exception_type": null,
+      "LIE_application_phase_rates": {
+        "prefill": 1169.1899745890746,
+        "decode": 38.745997384441736
+      }
     },
     {
       "task": "regex-log",
@@ -222,10 +229,10 @@
   ],
   "source_sha256": {
     "plan": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-    "observation_snapshot": "be9d364dd629c042116c38aca82e09769ae4738b76809f46add834fb7e2e4d0c",
+    "observation_snapshot": "95588ad3510e97852f202be37ac4e5e7e1b21ff36388b79ed7b25ae382fc5cdc",
     "reference_report": "8715a3c33b549963e7982e892c3191e0432f1df1c717b933f8844b2d41a771f0",
     "projection": "d8d56bbdd4292d8146315152029b489aad3f03821b06774b733d9ad36d276f2e",
     "finished_OCaml_phase_observation": "338cece852b73ca4695bae0ac2bc0493945ee525debfbac77c24d123cd88e8e1"
   },
-  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-be9d364dd629c042116c38aca82e09769ae4738b76809f46add834fb7e2e4d0c.json"
+  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-95588ad3510e97852f202be37ac4e5e7e1b21ff36388b79ed7b25ae382fc5cdc.json"
 }

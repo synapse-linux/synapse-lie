@@ -42,16 +42,17 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at19:58:14 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at20:06:05 UTC: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
 `git-leak-recovery` PASS in180.752847s (3m01s) and `fix-git` PASS
-in244.713205s (4m05s), also without exception. `cobol-modernization` is running
-under the same keeper. Six of19 tasks are complete, with no conditional retry.
+in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
+436.133134s (7m16s), without exception. `regex-log` is running under the same
+keeper. Seven of19 tasks are complete, with no conditional retry.
 The metadata-only projection pairs these with retained published Gufo
-1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s reference times;
-all13 unfinished LIE times remain pending. The reference differs in weights/context/profile
+1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s reference
+times; all12 unfinished LIE times remain pending. The reference differs in weights/context/profile
 and has no recorded thinking/sampling controls, so no causal speedup follows.
 No active trajectory is inspected. Numeric backend/loop counters remain
 separate from the pending post-retirement native parser and quality review.
