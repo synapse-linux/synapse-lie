@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1052 narrows the pending TB-A01 candidate: retain the original double-quote
+breaker and remove only newline. On the same saved SPARQL cycle it produces
+243835positive deductions/243842positions, identical to removing both quote
+and newline. All six earlier controls reproduce, and normal/sanitized results
+match with22refusals per mode. The initial restricted LSan ptrace failure is
+retained; identical binaries pass outside that restriction without suppressions.
+This preserves the configured quote exemption but proves neither improved JSON
+quality nor corrected live generation. R1035 remains unchanged; no issue closes.
+[R1052 narrower policy control](development/validation/mini-dry-quote-newline-r1052-2026-11-14.json).
+
 R1051 identifies a concrete rejected-output cost in the completed scheduler
 task, which fails with AgentTimeoutError after10868.352214s. All115received
 replies match their physical IDs and independently reconstructed channels.

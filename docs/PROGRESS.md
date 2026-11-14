@@ -1,3 +1,20 @@
+## 2026-11-14 — newline-only DRY candidate retains the original quote protection
+
+R1052 adds the missing original-quote-on/newline-off saved-history control.
+It restores positive DRY deductions at243835of243842periodic SPARQL positions,
+matching the earlier quote-off/newline-off result. The six original R1046
+configuration results remain identical. Thus this one saved cycle does not
+require removing the quote breaker as well as newline; generated JSON quality
+and an actual changed trajectory are not established by the projection.
+
+Normal and ASan/UBSan/default-LSan results agree;22refusal controls pass per
+mode, peak94.375C. The first restricted run's LeakSanitizer ptrace failure is
+retained; identical binaries subsequently pass outside that restriction without
+suppressions. No production algorithm, running R1035 policy, model or GPU work
+changes. This is a narrower candidate for later qualification, not a promoted
+fix or a closed anomaly.
+[R1052 bound controls and limitations](development/validation/mini-dry-quote-newline-r1052-2026-11-14.json).
+
 ## 2026-11-14 — original scheduler timeout is dominated by real rejected outputs
 
 R1051 reconciles the completed `llm-inference-batching-scheduler` failure:

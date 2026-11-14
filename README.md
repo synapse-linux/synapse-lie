@@ -286,6 +286,9 @@ and explicitly unavailable cancelled output; no task-quality fix is claimed.
 The [R1050 outer supervisor](docs/development/validation/mini-real-sampling-supervisor-r1050-2026-11-14.json)
 passes HOST lifecycle controls and refuses to freeze while the original suite
 is live. Actual target capture remains pending its verified release.
+The [R1052 saved-history control](docs/development/validation/mini-dry-quote-newline-r1052-2026-11-14.json)
+retains quote protection while removing newline; it intercepts the same saved
+reasoning cycle. Live generation and JSON-quality qualification remain open.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.
