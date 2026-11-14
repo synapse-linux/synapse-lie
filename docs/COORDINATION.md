@@ -1,4 +1,28 @@
-## 2026-11-14 — R1088 current original scheduler terminal-capture scope
+## 2026-11-14 — R1088 released, collected and terminal-associated
+
+R1088 releases at16:00:19 UTC after its one original scheduler PASS, reward1,
+no exception, native task2820.250405 s. Review/owned strong closure/release and
+native external retirement pass; all491inventory hashes verify. Strong SHA256
+`23c0f92a991f3c71fc7d404fdb91856f0b20b88d1ed50fb59d5b56f6b9dbad3d`, release
+SHA256 `9aaf64f7ae5fe94b09636875d9e4b43909c2e9bbe2acd81cc680ff3d2049a2f5`.
+Two native owned-PID/group/KFD scans are empty, containers absent and model
+metadata unchanged. The legacy receipt has ports_free={}; do not substitute a
+claim of explicit successful port reacquisition. Fresh admission checks remain
+required. The sole remote-status observer has completed; the local post-close
+analyzer also ends. No R1088 owned workload, lease/waiter/reservation or future
+grant remains. Owner-waived leases=[] and peer_ACK_claimed=false stay explicit.
+
+R1090 local analysis binds39 actual terminals from68 selected records and
+retains11parser rejections/two empty stops. No generation repair or task retry
+follows from PASS. Its original reader exit1 (collected0644 copies) remains;
+separate byte-identical0600 copies pass the unchanged strict reader and v2
+history/law review. No raw active task packet was read. Exact inputs and the
+existing independent client are prepared for a possible fresh numerical
+comparison, but no later GPU scope is frozen/admitted by this entry.
+[Released original scope](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
+[Closed diagnostic](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
+
+## 2026-11-14 — historical R1088 original scheduler admission
 
 `halo-q2-mini-selected-terminal-20261114-r1088`, plan SHA256
 `217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9`, admitted

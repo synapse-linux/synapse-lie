@@ -1,0 +1,108 @@
+{
+  "schema": "synapse-lie.original-Mini-selected-terminal-result.v1",
+  "date": "2026-11-14",
+  "parent_commit": "b1196e9e326df2c138bd95c0f888f61d49c38788",
+  "run_label": "halo-q2-mini-selected-terminal-20261114-r1088",
+  "plan_sha256": "217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9",
+  "state": "RELEASED_COLLECTED",
+  "original_task": "llm-inference-batching-scheduler",
+  "original_attempts": 1,
+  "reward": {
+    "reward": 1.0
+  },
+  "exception": null,
+  "runner_actual_exit_code": 0,
+  "original_task_wall_seconds": 2820.250405,
+  "original_CLI_wall_seconds": 2825.710906945984,
+  "application_phase_rates": {
+    "PP_tps": 1157.3967619986138,
+    "TG_tps": 38.41358633042818
+  },
+  "canonical_fixed_input_throughput_claimed": false,
+  "reasoning_tokens": 69873,
+  "MTP": {
+    "mtp_drafted_tokens": 72409,
+    "mtp_accepted_tokens": 54029
+  },
+  "profile": {
+    "thinking": "medium",
+    "numeric_reasoning_cap": 0,
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95,
+    "DRY_allowed_length": 4,
+    "context": 262144,
+    "chunk": 2048,
+    "RAM": "automatic",
+    "live_retention": true,
+    "KV": "F16",
+    "ROCm": "10",
+    "C1": true
+  },
+  "selected_capture": {
+    "schema": "synapse-lie.sampling-selection-counts.v1",
+    "framing_valid": true,
+    "source_events": 241353,
+    "selected_decisions": 68,
+    "dropped": 0,
+    "source_coverage_valid": true,
+    "full_inference_coverage": false,
+    "terminal_semantics_checked": false,
+    "selection_complete": true,
+    "final_io_receipt_checked": true,
+    "qualified_inference": false
+  },
+  "native_review_passed": true,
+  "collected_inventory_hashes": 491,
+  "strong_sha256": "23c0f92a991f3c71fc7d404fdb91856f0b20b88d1ed50fb59d5b56f6b9dbad3d",
+  "release_sha256": "9aaf64f7ae5fe94b09636875d9e4b43909c2e9bbe2acd81cc680ff3d2049a2f5",
+  "released_at": "2026-11-14T16:00:19.350279+00:00",
+  "native_external_passed": true,
+  "owned_PID_group_and_KFD_scans_empty": true,
+  "explicit_free_port_reacquisition_recorded": false,
+  "model_metadata_unchanged": true,
+  "original_harness_task_parser_and_numerical_archives_unchanged": true,
+  "closed_native_audit": {
+    "original_turns": 39,
+    "all_physical_native_boundaries_match": true,
+    "parser_rejections": 11,
+    "parser_error_categories": {
+      "EMPTY_FINAL": 2,
+      "NO_JSON_OBJECT": 8,
+      "INVALID_JSON": 1
+    },
+    "exact_nonempty_command_feedback_cycle": null,
+    "semantic_loop_freedom_proven": false
+  },
+  "quality_fix_proven": false,
+  "full_suite_score": false,
+  "policy_promoted": false,
+  "current_original_job_remaining": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/window-plan.json": "217e6612fd3ada9ab6ba4f2c75c016d17f8de2e7092d4b212ca3f21658e45ff9",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/collection-verification.json": "6d0437ff7c29b023bf50c81157e0c2cc6ff0e5ebb867bd647f597b646448a65c",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/task-summary.json": "8e754570ab9fe2c5bb6859f86f03be96a3f4e9bbe4744c8829b9ade7437292ab",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/strong-closure.json": "23c0f92a991f3c71fc7d404fdb91856f0b20b88d1ed50fb59d5b56f6b9dbad3d",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/release.json": "9aaf64f7ae5fe94b09636875d9e4b43909c2e9bbe2acd81cc680ff3d2049a2f5",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/external-check.json": "ba46c2d778a7dc179280dd12544d2c2c668fd75c7fc724209206345c5c5bc0d7",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/independent-review.json": "11bc89b3eabaa1e7a9c63fea4ea42ea02072ed6cc754e077e27d62a065e5397c",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/halo-q2-mini-selected-terminal-20261114-r1088/sampling-selection-review.json": "7e18ae2d00cf902208f8d1e8f430a7cfce64661d3b8c63e11290db73358a34c9",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/terminal-result.json": "6c253f5d5d3d0960f31c9f0e4b9196a5b6dcf45e2ac686f9851b5cbd366638e7",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/native-boundary.json": "f0769df02426a60087d1a3fab4d5bf216e06248bb70766da7058cae0dac80a33",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/identity-and-frontiers.json": "6eb2f6c21c7510ece7f50e24c07da5ac96631153b337153d77117760d3bf81c9"
+  },
+  "limits": [
+    "Task PASS does not close malformed/empty generation anomalies.",
+    "Application timings include diagnostic capture and different generated work; no isolated kernel/cache speedup or regression is inferred.",
+    "The native external receipt has ports_free={}, not explicit successful free-port reacquisition. Fresh admission must check ports again."
+  ]
+}

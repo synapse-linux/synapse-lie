@@ -67,5 +67,8 @@
     "evidence/halo-q2-mini-selected-terminal-20261114-r1088/observer-source-binding.json": "b4d96b1c4a2db909fcd25d19cdbf5c2ec725e57fa8bc6b0464ea6b0c1d627e91",
     "evidence/halo-q2-mini-selected-terminal-20261114-r1088/start-observation.json": "1f8def0ba0bfedb7c025feddef5325a49bf01a1c196394bba1179b65bf4f28b4"
   },
-  "future_grant": false
+  "future_grant": false,
+  "historical_admission_record": true,
+  "final_result": "mini-selected-terminal-original-result-r1088-2026-11-14.json",
+  "closed_terminal_audit": "mini-selected-terminal-offline-r1090-2026-11-14.json"
 }

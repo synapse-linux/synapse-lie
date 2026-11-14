@@ -1,3 +1,45 @@
+## 2026-11-14 — scheduler PASS; two actual empty stops now numerically associated
+
+R1088 completes its single original scheduler attempt: reward1, no exception,
+2820.250405 s (47m00s); the whole original CLI takes2825.710907 s. Diagnostic
+application PP/TG is1157.397/38.414 token/s, with69,873 reasoning tokens and
+72,409/54,029 MTP draft/accept counts. These are different generated work and
+capture timings, not a canonical kernel comparison. The previous R1081 scheduler
+PASS was2018.762018 s with47,076 reasoning tokens. Original Mini/Harbor/task/
+parser and all numerical archives remain unchanged. Native review, strong
+closure/release/external retirement and491collected hashes pass. The single
+observer and the separate local post-close analysis process have both ended.
+
+R1090 reconciles all39 original physical/native response boundaries and retains
+11 parser rejections:8 NO_JSON_OBJECT,2 EMPTY_FINAL,1 INVALID_JSON. No exact
+token-loop episode or bounded nonempty command/feedback three-cycle is found;
+semantic-loop freedom remains unproved. The68 selected records bind to all43
+retired job identities, including four unscored guards. All39 actual task
+terminals are uniquely associated independently of uncommitted MTP proposals.
+Effective ordinary/DRY history tails match the physical prompt/output suffixes;
+the independent and C17 reconstructed laws, actual choices/acceptance/RNG agree.
+
+Both empty cases already have raw EOS rank1, unchanged DRY-adjusted row bits
+and truncated target probability1 with and without DRY. Offline full-softmax
+EOS probabilities are99.99553%/99.99994%. One is an MTP rejection/residual,
+the other an acceptance. This narrows the current cases beyond a parser,
+history-tail or conditional-law fault, without proving neural/KV equivalence
+or explaining why generation reached those histories. The older DRY-sensitive
+R1057 case remains a distinct valid observation. No EOS mask, forced answer,
+sampling change or quality promotion is made; the register stays3closed/5open.
+
+The first local raw-reader analysis exits1 on legacy extracted0644 file modes.
+Its failure remains intact. Explicit new0600 copies under0700 have identical
+inventory hashes and pass the unchanged strict reader; the v2 analysis exits0.
+The additive DRY history accessor is the only pinned source-byte delta from the
+qualified mathematical reference. HOST analysis peaks93.75 C. Three exact
+frontier inputs (two empty and the preceding nonempty accepted control) are
+prepared; the existing independent client/receipts still hash-match on .157.
+Fresh LIE causal AR and independent original-weight row comparisons remain
+the next numerical question, not an admitted GPU window or a task retry.
+[Original result and receipts](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
+[Closed terminal/history/law audit and retained failures](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
+
 ## 2026-11-14 — retired cache-task prompts match the pristine template
 
 R1089 checks all 43 fully retired R1081 original HTTP requests against the

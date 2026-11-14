@@ -23,14 +23,25 @@ No model forward, new task attempt or active task packet is used by that check.
 [Closed response audit](development/validation/mini-qualified-cache-completed-native-audit-r1085-2026-11-14.json) ·
 [Pristine input/template audit](development/validation/mini-qualified-cache-pristine-prompt-r1089-2026-11-14.json).
 
-R1088 is the current admitted scope: one original scheduler task, unchanged
-medium/MTP/ROCm10/DRY4 policy, with the qualified bounded selected end-of-turn
-diagnostic. The single observer reads only aggregate counters and owned
-identities until complete retirement. The actual history/conditional-law
-association must be checked after collection; a proposal or deferred token
-alone is not proof of the committed terminal decision. Stable count remains
-three closed/five open; no quality repair is claimed.
-[Current original terminal-capture scope](development/validation/mini-selected-terminal-original-start-r1088-2026-11-14.json).
+R1088 is now fully retired/collected: one scheduler PASS in2820.250405 s, no
+exception, native review/retirement and491hashes pass. R1090 reconciles39
+physical/native replies and retains11parser rejections:8 NO_JSON_OBJECT,
+2 EMPTY_FINAL,1 INVALID_JSON. No bounded nonempty exact feedback cycle is
+found; semantic loops remain open. Selected capture binds39 actual terminals,
+with correct effective history tails and independently reproduced conditional
+choices/acceptance/RNG. Neither uncommitted proposals nor deferred tokens are
+substituted for actual stops.
+
+Both current empty stops have raw EOS rank1 and target probability1 even on
+the same row with DRY disabled; raw/adjusted row bits are identical. Their
+offline full-softmax EOS mass is99.99553%/99.99994%. One is accepted and the
+other a residual rejection. These cases differ from the older DRY-sensitive
+R1057 case. No neural/KV equivalence or universal model-policy conclusion
+follows. The next question is fresh causal AR/independent original-weight rows
+at these exact frontiers, not a parser rewrite, EOS mask or guessed penalty
+change. Stable count remains three closed/five open; no quality repair is claimed.
+[Released original result](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
+[Actual terminal associations and explicit limits](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
 
 R1079 qualifies the corrected C17 RAM cache on 32 derived original-weight calls,
 not original task attempts: all 24 initial target rows are bit-identical and all

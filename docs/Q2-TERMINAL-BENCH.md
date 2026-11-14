@@ -1,6 +1,34 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Latest closed selected diagnostic, 2026-11-14
+
+R1088 runs the original scheduler once, medium/MTP/ROCm10/DRY4, with bounded
+selected end-of-turn capture. **PASS, reward1, no exception,47m00s**. All491
+collected hashes, native review and owned strong closure/release/external
+retirement pass. Diagnostic application PP/TG is1157.397/38.414 token/s; it is
+not a fixed-input kernel benchmark. The earlier qualified-cache R1081 attempt
+passed in33m39s with47,076 reasoning tokens; this attempt uses69,873, so these
+single application times do not isolate a kernel or cache regression.
+
+The task nevertheless contains11parser rejections across39original replies:
+8without a JSON object,2empty finals,1invalid JSON. Their native/physical
+boundaries agree. No exact token-loop episode or bounded nonempty tool-feedback
+three-cycle is found, without proving semantic-loop freedom. PASS does not
+close those generation anomalies or replace a full-suite score.
+
+R1090 associates all39actual terminal decisions and correct bounded histories
+with the saved physical requests. Independent/C17 conditional reconstructions
+and captured choices/acceptance/RNG agree. In both empty cases the raw EOS is
+already rank1; DRY leaves the row unchanged, and target EOS probability remains1
+with DRY disabled on that same row. These cases need a fresh causal/neural
+comparison, rather than a speculative penalty change or parser repair. No
+quality fix is claimed; the stable checklist remains3closed/5open.
+[Original result/configuration/retirement](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
+[Actual terminal evidence and retained local-reader failure](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
+
+## Historical full-suite and earlier diagnostics
+
 **Completed experiment,2026-11-14:** R1035 has19original single-attempt receipts:
 **16PASS/3FAIL/one exception**. Git-leak and configure fail with zero reward;
 the scheduler task times out. The no-quote DRY policy is not promoted.
