@@ -1,0 +1,147 @@
+{
+  "schema": "synapse-lie.completed-headless-physical-frontiers-preparation.v1",
+  "source_original_scope": "halo-q2-mini-length8-full-20261114-r1094",
+  "source_plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "cases": [
+    {
+      "task": "headless-terminal",
+      "native_reply_ordinal": 10,
+      "diagnostic_class": "empty final; complete reconstructed terminal DRY no-op",
+      "case_file": "evidence/mini-headless-frontier-preparation-20261114-r1102/private-inputs/headless-10.case.json",
+      "case_sha256": "279051270f438d1a495a3a085c5a82a806b3c27781a05a4b82e29378c11f9a02",
+      "prompt_tokens": 5517,
+      "accepted_prefix_tokens": 31,
+      "total_physical_frontier_tokens": 5548,
+      "original_prompt": {
+        "native_reply_ordinal": 10,
+        "prompt_file": "q2/request-witness/chatcmpl-825957-252271156054964-103.0.prompt.json",
+        "prompt_sha256": "4ce175696f44f565edd76159c744f7f841708caa712478cfac4e9069901c7058",
+        "prompt_bytes": 24584,
+        "prompt_tokens": 5517,
+        "witness_sha256": "4dac5ce77ea97042db742a64585a3af34318e040b112cbdcd1aed25c0d14f467",
+        "output_sha256": "c7363a4f2ebb8816a85c3eb64722f890e60447adee1bdb1e66c59324112966da"
+      },
+      "source_witness_file": "q2/request-witness/chatcmpl-825957-252271156054964-103.0.witness.json",
+      "source_witness_sha256": "4dac5ce77ea97042db742a64585a3af34318e040b112cbdcd1aed25c0d14f467",
+      "source_output_file": "q2/request-witness/chatcmpl-825957-252271156054964-103.0.output.json",
+      "source_output_sha256": "c7363a4f2ebb8816a85c3eb64722f890e60447adee1bdb1e66c59324112966da",
+      "actual_original_logits_available": false
+    },
+    {
+      "task": "headless-terminal",
+      "native_reply_ordinal": 23,
+      "diagnostic_class": "opening object only; reconstructed terminal DRY no-op",
+      "case_file": "evidence/mini-headless-frontier-preparation-20261114-r1102/private-inputs/headless-23.case.json",
+      "case_sha256": "acaa93bb1f57bb0cf2d7605e3f47c1f5f147d46ab16ee0c451fe7be3a9c8d790",
+      "prompt_tokens": 7967,
+      "accepted_prefix_tokens": 981,
+      "total_physical_frontier_tokens": 8948,
+      "original_prompt": {
+        "native_reply_ordinal": 23,
+        "prompt_file": "q2/request-witness/chatcmpl-825957-252271156054964-116.0.prompt.json",
+        "prompt_sha256": "dcc0d1247fd1f562e796730554fffc4d2538c56fd4a09df8cc771357a074426a",
+        "prompt_bytes": 35677,
+        "prompt_tokens": 7967,
+        "witness_sha256": "88d8751e673b7a2db572e01b0331b67f03a3cb24ce887ac9295291ac0d611d21",
+        "output_sha256": "c3aeed6da4b5775a18d8cfc9137a4c4c029e9470c7bbc72bdf17563517b64bb3"
+      },
+      "source_witness_file": "q2/request-witness/chatcmpl-825957-252271156054964-116.0.witness.json",
+      "source_witness_sha256": "88d8751e673b7a2db572e01b0331b67f03a3cb24ce887ac9295291ac0d611d21",
+      "source_output_file": "q2/request-witness/chatcmpl-825957-252271156054964-116.0.output.json",
+      "source_output_sha256": "c3aeed6da4b5775a18d8cfc9137a4c4c029e9470c7bbc72bdf17563517b64bb3",
+      "actual_original_logits_available": false
+    },
+    {
+      "task": "headless-terminal",
+      "native_reply_ordinal": 14,
+      "diagnostic_class": "unfinished nested object/array; reconstructed whitespace-token DRY penalty",
+      "case_file": "evidence/mini-headless-frontier-preparation-20261114-r1102/private-inputs/headless-14.case.json",
+      "case_sha256": "a06ab926e1cead4cfa9d36acfeefbde44e41d24084564e2cc5f968669a350a10",
+      "prompt_tokens": 6128,
+      "accepted_prefix_tokens": 346,
+      "total_physical_frontier_tokens": 6474,
+      "original_prompt": {
+        "native_reply_ordinal": 14,
+        "prompt_file": "q2/request-witness/chatcmpl-825957-252271156054964-107.0.prompt.json",
+        "prompt_sha256": "37bdbb347492f40fca055089826dc38bf3320fd3b20f5569c9551d75fade4b3a",
+        "prompt_bytes": 27377,
+        "prompt_tokens": 6128,
+        "witness_sha256": "56b03d07198cfa50819b99b57d7c8d6863fc5fbe429387434b240249a77f81dc",
+        "output_sha256": "6e151d77e78fbdfd5bd3c84588702890582fbaeaa9aaa72313a8fb8448287418"
+      },
+      "source_witness_file": "q2/request-witness/chatcmpl-825957-252271156054964-107.0.witness.json",
+      "source_witness_sha256": "56b03d07198cfa50819b99b57d7c8d6863fc5fbe429387434b240249a77f81dc",
+      "source_output_file": "q2/request-witness/chatcmpl-825957-252271156054964-107.0.output.json",
+      "source_output_sha256": "6e151d77e78fbdfd5bd3c84588702890582fbaeaa9aaa72313a8fb8448287418",
+      "actual_original_logits_available": false
+    }
+  ],
+  "original_input_hashes_requiring_final_reconciliation": {
+    "q2/request-witness/chatcmpl-825957-252271156054964-103.0.prompt.json": "4ce175696f44f565edd76159c744f7f841708caa712478cfac4e9069901c7058",
+    "q2/request-witness/chatcmpl-825957-252271156054964-116.0.prompt.json": "dcc0d1247fd1f562e796730554fffc4d2538c56fd4a09df8cc771357a074426a",
+    "q2/request-witness/chatcmpl-825957-252271156054964-107.0.prompt.json": "37bdbb347492f40fca055089826dc38bf3320fd3b20f5569c9551d75fade4b3a"
+  },
+  "existing_LIE_client": {
+    "path": "evidence/mini-real-eos-frontier-inputs-20261114-r1062/current-producer-client/lie-mtp-frontier-capture",
+    "sha256": "0485a9471a66d07ce85892b1f0f25a63c16676a7a088edd0de8e36c7884504ad",
+    "numerical_archives_match_selected_server_recorded_provenance": true,
+    "matching_numerical_archives": 6,
+    "same_full_C17_core_or_HTTP_cache_image_claimed": false
+  },
+  "existing_independent_client": {
+    "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/reference-prefix-logits",
+    "sha256": "7216ba8a6c0ac37a486c67c0bc467a5ec8ab2b8e4bad076ee16531ad38d48d00",
+    "source_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0"
+  },
+  "numerical_comparison_executed": false,
+  "source_full_suite_retired": false,
+  "full_source_inventory_reconciliation_required": true,
+  "actual_original_RNG_or_cache_state_resumed": false,
+  "original_task_retries": 0,
+  "GPU_used": false,
+  "model_payload_read": false,
+  "remote_build": false,
+  "remote_stage": false,
+  "frozen_admission_plan_created": false,
+  "future_grant": false,
+  "limits": [
+    "Only3already completed headless frontiers are prepared; the active original suite stays unchanged.",
+    "R1094did not capture actual terminal logits, so a future fresh-row comparison cannot assert original/fresh row bit equality.",
+    "The reused LIE client has the same recorded6numerical archives, not the full current C17core/HTTP/cache image. Cold reconstruction is not a live-state or entropy resume.",
+    "The independent original-Q2 engine retains its own numerical precision; it is not an FP64 oracle or raw-logit bit-identity target.",
+    "No GPU scope may start before full source retirement, final input-hash reconciliation and fresh live admission checks.",
+    "Earlier control-character/escape errors are excluded from terminal-only attribution; original FAILs remain untouched."
+  ],
+  "source_sha256": {
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/prepare.py": "5b28a0f9243a60b41332278c503de67a53a358e6400ae99f821cea51e8196518",
+    "docs/development/validation/mini-closed-terminal-dry-eligibility-r1100-2026-11-14.json": "1f7100cb7ef5552d2d174a2e3085213ec006a0fef60d1b8d4d09826c3f924cba",
+    "evidence/mini-closed-boundaries-20261114-r1099/private-input-index.json": "d9d788d349c1f31e411aab7d0d434fd79b9882a5647d814d05258f033a421c37",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/window-plan.json": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+    "evidence/mini-real-eos-frontier-inputs-20261114-r1062/current-producer-client/result.json": "d76ec10cb8afa719a50b047c022723eb982f096f81e673026a724501fd2183dc",
+    "evidence/mini-selected-sampling-provider-link-20261114-r1086/result.json": "558776e50b5bedbdf6e591027e5a966500786ee9ca185780a2385a02fddf116f",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/window-plan.json": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494"
+  },
+  "date": "2026-11-14",
+  "classification": "CPU-EXACT-INPUT-PREPARATION-ONLY",
+  "final_neural_result": null,
+  "actual_GPU_comparisons": 0,
+  "independent_oracle_role": "Numerical corroboration on the same original-Q2 physical prefix; not the published Gufo task score or an FP64 oracle.",
+  "HOST_check": {
+    "actual_exit_code": 0,
+    "seconds": 2.259278513956815,
+    "peak_C": 85.125,
+    "receipt_sha256": "31bf4446645207d2c6992c791c6a8de8933e2e72e4c1938d805f002e17a56345"
+  },
+  "final_reconciliation_command": "python3 evidence/mini-closed-terminal-dry-eligibility-20261114-r1100/reconcile-final.py",
+  "final_reconciliation_executed": false,
+  "original_full_suite_unchanged": true,
+  "quality_fix_proven": false,
+  "issue_ids_closed": [],
+  "source_and_preparation_sha256": {
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/publish.py": "9344066989bbd6ce8c577bee7005e3ead820763e575bfbc00d2a4eee2a8a11a4",
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/prepare.py": "5b28a0f9243a60b41332278c503de67a53a358e6400ae99f821cea51e8196518",
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/preparation.json": "7b78567aa0ad7ef4c8b4f64aada1f8610ff9dcf141e2e88d6065c127dfbbab4c",
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/read-exit.json": "a54e73b096cba78af4bed534c94ed80031be3947b192daeb1decb7a815aa3583",
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/HOST-thermal/result.json": "31bf4446645207d2c6992c791c6a8de8933e2e72e4c1938d805f002e17a56345"
+  }
+}

@@ -1,3 +1,32 @@
+## 2026-11-14 — three exact headless frontiers prepared; original suite continues
+
+R1102retains complete sealed prompt/output IDs for headless replies10/23/14:
+5548/8948/6474physical frontier tokens. These distinguish an empty final, an
+incomplete object without reconstructed terminal DRY penalty, and a nested
+incomplete object with a whitespace-token penalty. All are already completed
+original replies; no active scheduler packet or original task retry is used.
+The native receipt/witness/output/request bindings stay unchanged. All three
+new case files use context262144/chunk2048/native RoPE/DRY8, fixed diagnostic
+seed42 and zero warmup, without claiming original entropy or cache-state resume.
+
+The existing qualified LIE client is retained byte-exact, with recorded six
+numerical archives matching the selected server's provenance. Its full C17
+core/HTTP/cache image is not the current server image. The independent
+original-Q2 reference executable is rehashed read-only and matches its previous
+qualified identity; it has its own numerical precision, not an FP64 oracle.
+No model tensor payload, new binary, remote build, stage or GPU call occurs.
+HOST preparation exits0, peak85.125C. Actual R1094terminal logits were not
+captured, so no future original/fresh row-bit comparison is implied.
+
+Inputs must reconcile against the final original inventory before any fresh
+GPU admission. The prepared final reconciliation also covers the earlier
+native/witness/request/verifier hashes; it is not executed while the suite is
+active. No future grant or quality fix. At22:55:29UTC Sparql is also PASS in
+534.764642s (8m55s), no exception:12/19complete,10PASS/2FAIL, original scheduler
+active under the same keeper. Stable anomaly count remains3closed/5open.
+[Exact frontiers and explicit preparation limits](development/validation/mini-headless-frontier-preparation-r1102-2026-11-14.json) ·
+[Current task timing checkpoint](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
 ## 2026-11-14 — original mailman announcement failure; SQLite passes next
 
 R1094mailman finishes FAIL/reward0/no exception in4142.358063s (69m02s).
@@ -188,7 +217,7 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at22:41:28 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at22:55:29 UTC: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
@@ -197,13 +226,15 @@ in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
 436.133134s (7m16s), without exception. `regex-log` PASS in803.254708s
 (13m23s), without exception. `headless-terminal` FAIL/reward0/no exception in
 3912.159976s (65m12s);`mailman` FAIL/reward0/no exception in4142.358063s (69m02s).
-`sqlite-with-gcov` PASS in396.088149s (6m36s), no exception; sparql-university
-runs under the same keeper. Eleven of19tasks complete,9PASS/2FAIL, no retry.
+`sqlite-with-gcov` PASS in396.088149s (6m36s) and`sparql-university` PASS in
+534.764642s (8m55s), no exceptions. The original scheduler runs under the same
+keeper. Twelve of19tasks complete,10PASS/2FAIL, no retry.
 The metadata-only projection pairs these with retained published Gufo
 1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
 reference times; Gufo headless PASS takes5029.657s, which is not a paired speed
 comparison with LIE FAIL. Gufo mailman PASS takes3983.871s, SQLite PASS938.278s.
-All8unfinished LIE times remain pending. The reference differs in weights/context/profile
+Gufo Sparql PASS takes1255.815s. All7unfinished LIE times remain pending.
+The reference differs in weights/context/profile
 and has no recorded thinking/sampling controls, so no causal speedup follows.
 No active trajectory is inspected. Numeric backend/loop counters remain
 separate from the preliminary completed native review and pending final inventory.

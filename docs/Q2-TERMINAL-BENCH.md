@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At22:41:28 UTC, **eleven of19 tasks are finished: nine PASS, two FAIL**.
-`sparql-university` is running. This is finished-task metadata from the same live scope;
+At22:55:29 UTC, **twelve of19 tasks are finished: ten PASS, two FAIL**.
+`llm-inference-batching-scheduler` is running. This is finished-task metadata from the same live scope;
 whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -55,6 +55,7 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | headless-terminal | 3912.160s (1h05m12s) | 5029.657s (1h23m50s) | LIE FAIL; Gufo PASS |
 | mailman | 4142.358s (1h09m02s) | 3983.871s (1h06m24s) | LIE FAIL; Gufo PASS |
 | sqlite-with-gcov | 396.088s (6m36s) | 938.278s (15m38s) | Both PASS |
+| sparql-university | 534.765s (8m55s) | 1255.815s (20m56s) | Both PASS |
 
 Mailman fails without exception. Its27native replies have zero parser rejections
 or empty finals; this is distinct from headless formatting. The original
@@ -129,6 +130,18 @@ full retirement, the selected empty/no-penalty/whitespace-penalty frontiers need
 numerical attribution; another policy or original-task trial is not started.
 [Narrow terminal eligibility and completed-request controls](development/validation/mini-closed-terminal-dry-eligibility-r1100-2026-11-14.json).
 
+R1102prepares exact physical frontier inputs for headless10/23/14, with
+5548/8948/6474total tokens. Existing qualified numerical clients suffice:
+the LIE client shares the recorded six numerical archives, while its full
+C17core/HTTP/cache image is not identical to the current server. The independent
+original-Q2 executable matches its retained hash read-only. These are cold
+numerical reconstructions to be executed later, not original cache/RNG resumes
+or the published Gufo task comparison. Actual R1094logits were not captured;
+no original/fresh raw-bit equality can be asserted. Final original inventory
+reconciliation and fresh live admission must precede any GPU run. No new model
+call, original task retry, build, stage, reservation or quality fix.
+[Exact input preparation and provenance limits](development/validation/mini-headless-frontier-preparation-r1102-2026-11-14.json).
+
 The finished regex task uses24,552 reasoning tokens. Live numeric observations
 show one response accumulating more than16,000 reasoning tokens before it
 finishes, without a token-loop alert or backend failure. The long thinking
@@ -178,7 +191,7 @@ The Gufo reference is the previously retained official snapshot generated
 sampling/thinking controls are not recorded. R1094 uses original Q2/medium/
 embedded MTP/context262144. These task-wall times include environment, tools
 and verifier work; they are descriptive, not paired engine-speed measurements.
-All8 unfinished LIE rows remain pending; no old LIE durations are substituted.
+All7 unfinished LIE rows remain pending; no old LIE durations are substituted.
 [Current finished-task timing projection and pinned source hashes](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 ## Earlier selected R1088 diagnostic
