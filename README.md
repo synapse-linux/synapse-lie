@@ -1,10 +1,12 @@
-The [no-quote DRY candidate suite](docs/development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json)
-is running the original 19 Mini tasks, one attempt each. At the seven-task
-checkpoint: six PASS, one FAIL, no exceptions; the full result is pending. Same saved server,
-weights,medium/MTP and harness;only the quote breaker changes. Its
-[first completed task](docs/development/validation/mini-dry-first-task-r1036-2026-11-13.json)
-passes in7:41with9turns,one genuine missing-`plan` rejection and no empty finals.
-No complete new suite score or default promotion is available yet.
+The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
+records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,
+one attempt each. The retained baseline is17PASS/2FAIL/no exception; the
+experimental policy is not promoted. All2784collected hashes and external
+retirement checks pass. The frozen full-capture review remains exit1:496captures
+are complete and one cancelled-window metadata record is incomplete and unbound.
+Its missing physical IDs are not invented. A separate native-result/release
+review does not turn that capture failure or any zero reward into PASS.
+[Final counts, task times and evidence](docs/development/validation/mini-no-quote-suite-final-r1056-2026-11-14.json).
 The [OCaml audit](docs/development/validation/mini-dry-ocaml-r1037-2026-11-13.json)
 matches all21physical/native turns with no parser rejection or empty final.
 Its529.056sverifier phase is separate from model generation.
@@ -294,8 +296,14 @@ also requires the selected final token to match the supplied stop predicate
 and retired terminal metadata. HOST controls pass; actual model capture and
 the cause of premature STOP remain unqualified.
 The [R1054 capture kit](docs/development/validation/mini-real-sampling-ready-r1054-2026-11-14.json)
-binds the current reviewer and bounded collection methods. HOST controls pass;
-the original suite is still active, so no new diagnostic is frozen or admitted.
+subsequently reached an actual preflight:both masked server checks passed,
+but Python3.14 required a newer libm than the retained numerical runtime.
+It stopped before model inference and externally retired; the failed exits
+are retained. The corrected diagnostic uses already-present Python3.12 with
+the same retained libc/libm; no dependency installation or generation-policy
+change follows from that compatibility correction.
+The [R1057 diagnostic](docs/development/validation/mini-compatible-sampling-r1057-2026-11-14.json)
+is admitted with its masked preflight passed; actual capture/review is pending.
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing
 five parser rejections; neither outcome closes the generation anomalies.

@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1035 is now terminal:19attempts,16PASS/threeFAIL/one overlapping timeout.
+The no-quote DRY candidate is not promoted. External retirement and2784hashes
+verify; the frozen full-capture review remains exit1.496physical captures are
+complete and one metadata record lacks a complete vector and usable job ID.
+It is not joined to the separately counted retired cancellation or fabricated
+as a received answer. A supplemental review establishes native results and
+release readiness only. Loops, empty finals, malformed replies and genuine
+verifier failures remain distinct open findings; no issue closes.
+[Final results and per-task evidence](development/validation/mini-no-quote-suite-final-r1056-2026-11-14.json).
+
+
 R1055 separates current TB-A04 quality failure from TB-A01/A02/A07 generation
 symptoms. Configure's11replies/52commands are faithfully delivered with no
 parser rejection or warning, but one original verifier check fails. Cython

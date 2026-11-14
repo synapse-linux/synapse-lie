@@ -1,0 +1,245 @@
+{
+  "schema": "synapse-lie.original-Mini-suite-final.v1",
+  "date": "2026-11-14",
+  "run_id": "halo-q2-mini-dry-no-quote-20261113-r1035",
+  "plan_sha256": "88a83797e2b7d26be4e447d813978075836d7399e9d069379a51b66a199d7119",
+  "complete": true,
+  "attempted": 19,
+  "requested": 19,
+  "PASS": 16,
+  "FAIL": 3,
+  "exceptions": 1,
+  "attempts_per_task": 1,
+  "concurrency": 1,
+  "thinking": "medium; no numeric cap",
+  "MTP": "embedded",
+  "ROCm": "retained 10.0 runtime",
+  "configuration_delta": "Remove quote from original DRY newline/colon/asterisk/quote breakers",
+  "policy_promoted": false,
+  "quality_fix_proven": false,
+  "baseline_preserved": {
+    "PASS": 17,
+    "FAIL": 2,
+    "exceptions": 0
+  },
+  "causal_quality_comparison_claimed": false,
+  "original_review_exit_code": 1,
+  "original_full_capture_review_passed": false,
+  "original_operational_passed": false,
+  "collection_verified": true,
+  "artifact_hashes_verified": 2784,
+  "external_retirement_passed": true,
+  "strong_sha256": "d550a314aa887b026e5e9950b0963573beb522ba0a0203e46a3b266c45020f38",
+  "release_sha256": "706c7b0095eace122575f97dc629fea8c233ae56a323a44b94b8bd706d9da5f3",
+  "complete_physical_captures": 496,
+  "incomplete_unbound_capture_metadata": 1,
+  "complete_physical_capture_claimed": false,
+  "cancelled_token_IDs_reconstructed": false,
+  "supplemental_review_sha256": "25c31ff6829f8556eca11b099924b76e1497695f7b862db4dd9321becb2b31cf",
+  "supplemental_review_source_sha256": "52a34beea30a66b6a784193b85e88195154bfa12532652fe884132778d0e1e6f",
+  "original_frozen_review_failure_location": "capture_review.py:21 requires retired and complete physical capture",
+  "local_extraction_mode_difference": "Archive retains private0700/0600; collected payload extractor uses enclosing private directory but creates0755/0644 children. Supplemental review checks the hashed archive modes.",
+  "supplemental_readiness_refusals": 12,
+  "metadata_refusals": 7,
+  "initial_unbound_job_identity_assertion_exit": 1,
+  "initial_controller_launch_failure": {
+    "actual_exit_code": 1,
+    "exception": "OSError errno7 argument list too long",
+    "occurred_before_SSH_Popen_success": true,
+    "remote_stage_or_GPU_work": false
+  },
+  "stdin_transport_controls": {
+    "positive": 1,
+    "negative": 5,
+    "actual_child_exits": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "GPU_keeper_changed": false
+  },
+  "anomaly_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "tasks": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 461.516596,
+      "shared_core_prefill_tps": 1265.8812613533132,
+      "shared_core_decode_tps": 36.698749793802136,
+      "original_receipt_sha256": "2a100e0736041be64232d1787c8821675ce89e1c8f0eef39c25df310f4a8a81c"
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 1417.940597,
+      "shared_core_prefill_tps": 1293.8382246514172,
+      "shared_core_decode_tps": 38.43655561321302,
+      "original_receipt_sha256": "bc2920ce0b03c787f1dfadff63599ddcb2cc92db44fd96bfeedee8a1caa8c6a4"
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 311.796583,
+      "shared_core_prefill_tps": 1215.8156090819666,
+      "shared_core_decode_tps": 42.53428345969027,
+      "original_receipt_sha256": "d8ae883e11de52c86a2b8e0511634a87d419809309f01460e67e47a238a6e821"
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 184.717078,
+      "shared_core_prefill_tps": 1233.0396781241873,
+      "shared_core_decode_tps": 45.70210820552196,
+      "original_receipt_sha256": "f9e164a27eb41e10132965738699f9c10e02344e7bee0254e592605cd7bd3122"
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": false,
+      "exception_type": null,
+      "original_task_wall_seconds": 483.037335,
+      "shared_core_prefill_tps": 1279.5400350126022,
+      "shared_core_decode_tps": 38.58755438064105,
+      "original_receipt_sha256": "6fcc1dddca41109f4a12485618195d5e38435e08841c295111411d472e02c475"
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 254.666078,
+      "shared_core_prefill_tps": 1284.4384243640438,
+      "shared_core_decode_tps": 37.687766554921296,
+      "original_receipt_sha256": "eebaa000b53b9092c20e75be5d153a2cca06e6011e818edf1086beb0cfd5ef30"
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 1078.157558,
+      "shared_core_prefill_tps": 1296.0338078704474,
+      "shared_core_decode_tps": 38.02656752185895,
+      "original_receipt_sha256": "bfde52458179df78e0ba178c49eae660f72321a00f4f6c8d8b69629e7816d0e2"
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 3966.511378,
+      "shared_core_prefill_tps": 1291.1405397662236,
+      "shared_core_decode_tps": 37.390135560828725,
+      "original_receipt_sha256": "4bd45d7b68ae4a61acece598543cb9dfbf36d381a7794e1fe5f5ae7fcafd3c63"
+    },
+    {
+      "task": "headless-terminal",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 1342.869761,
+      "shared_core_prefill_tps": 1203.911318540161,
+      "shared_core_decode_tps": 39.63323978212215,
+      "original_receipt_sha256": "36e4a5f4a564f20bde3c13c014bab284854da47eb82b8f7ebb8efd7cc7af1623"
+    },
+    {
+      "task": "mailman",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 2824.931488,
+      "shared_core_prefill_tps": 1271.790002636538,
+      "shared_core_decode_tps": 36.8119685887449,
+      "original_receipt_sha256": "f3cec2d509567e7da3102d5774c4c4d9cae9e2e2fdfe7bbfa7d0ad72adc8b9e2"
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 488.790599,
+      "shared_core_prefill_tps": 1204.5979853382057,
+      "shared_core_decode_tps": 40.641095589588865,
+      "original_receipt_sha256": "ebe7d0f361748c41d7d929a228156d1d3fa8c712fe0965ca3dd299dde6407cd2"
+    },
+    {
+      "task": "sparql-university",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 6704.876845,
+      "shared_core_prefill_tps": 1262.4785712355063,
+      "shared_core_decode_tps": 46.33863920008634,
+      "original_receipt_sha256": "a0e24610f8aa4e0bf7766c25b78d7931000c0d793de13fd0f2867949bf856765"
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": false,
+      "exception_type": "AgentTimeoutError",
+      "original_task_wall_seconds": 10868.352214,
+      "shared_core_prefill_tps": 1205.4492104416593,
+      "shared_core_decode_tps": 39.48764168272742,
+      "original_receipt_sha256": "8b44a4a8f6d85a910d42c3c342cec8ab00fe11f7afbcf771aaaf434e9c2db9a6"
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": false,
+      "exception_type": null,
+      "original_task_wall_seconds": 450.2929,
+      "shared_core_prefill_tps": 1174.9316632700122,
+      "shared_core_decode_tps": 40.050014326999076,
+      "original_receipt_sha256": "3a4101493cad23e237060e2f0f4979c9e87c14d2a4b9c957737a28c0ede9acf1"
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 3751.727202,
+      "shared_core_prefill_tps": 1257.8283122055873,
+      "shared_core_decode_tps": 38.33463366706493,
+      "original_receipt_sha256": "4728bcf5af1ab823450293b092ef1469b9f4d3a4dde2bcbcb75be6176d4fdbb6"
+    },
+    {
+      "task": "extract-elf",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 2336.339088,
+      "shared_core_prefill_tps": 1260.3589283476026,
+      "shared_core_decode_tps": 37.02678067042561,
+      "original_receipt_sha256": "1987344af0999113ac58de8d8c064238dd7703402e1afe4fb580d0a1efd0d775"
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 1127.617472,
+      "shared_core_prefill_tps": 1262.1019249790604,
+      "shared_core_decode_tps": 40.44263058910395,
+      "original_receipt_sha256": "917be07534bb12afd0102c23e2bdf0b9434c8e3b67c449fa249c0c5830d10db4"
+    },
+    {
+      "task": "overfull-hbox",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 1033.377118,
+      "shared_core_prefill_tps": 1241.6893298447826,
+      "shared_core_decode_tps": 37.360514804864344,
+      "original_receipt_sha256": "882687a49880cd8c7558bc6ebff40dbe42ee7d8291ce4adc810de32233cfe219"
+    },
+    {
+      "task": "mteb-retrieve",
+      "passed": true,
+      "exception_type": null,
+      "original_task_wall_seconds": 1413.258332,
+      "shared_core_prefill_tps": 1275.444135677622,
+      "shared_core_decode_tps": 37.59971885390865,
+      "original_receipt_sha256": "0f618a5786816e2ac466f3633c90733af6726988e60493820aef1db7bf6a261f"
+    }
+  ],
+  "raw_private_data_exported": false,
+  "new_GPU_work_for_this_review": false,
+  "future_grant": false
+}

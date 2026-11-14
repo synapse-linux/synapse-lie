@@ -1,3 +1,36 @@
+## 2026-11-14 — original no-quote suite finishes; failed capture review stays failed
+
+R1035 completes all19original single attempts:16PASS, threeFAIL, one overlapping
+AgentTimeoutError. No original task/harness/verifier is changed or retried.
+The selected experiment is not promoted over the retained17PASS baseline.
+The final MTEB task passes in1413.258332s. Full task walls and phase rates are
+published separately; the repeated reasoning and malformed-output evidence
+from passing tasks remains relevant.
+
+External retirement and2784collected artifact hashes pass. The frozen review
+exits1because it requires every physical witness to be complete.496are complete;
+one record retains no complete physical vector and a zero adapter job ID.
+A proposed equality to the core cancellation identity correctly fails and is
+retained. The supplemental review explicitly leaves that identity unbound and
+its token IDs unavailable. It checks all original receipts, archive permission
+metadata and release evidence; it does not rewrite original failed receipts.
+Twelve readiness refusals and seven metadata refusals pass.
+
+The first capture launch fails locally before SSH with argv size error7. A
+hash-pinned stdin bootstrap preserves the unchanged keeper and passes one
+large-payload HOST control plus five refusal cases. Actual R1054 then admits,
+but its masked numerical preflight exits1:system Python3.14 needsGLIBC_2.44,
+which the retained ROCm math runtime lacks. No model inference starts; external
+retirement and collection pass. Existing portable Python3.12 successfully runs
+the same CPU binding control against the retained server libc/libm. New scope
+R1057 preserves the original requests/server/policy and pins this interpreter.
+R1057 admits04:27:34UTC; masked preflight passes and one GPU client is
+observed. Two original-body requests run before the independent sampler/EOS
+review; no active trace or response is inspected.
+No quality correction is promoted; issue count remains3closed/5open.
+[R1057 scope and actual admission](development/validation/mini-compatible-sampling-r1057-2026-11-14.json).
+[Final R1035 evidence](development/validation/mini-no-quote-suite-final-r1056-2026-11-14.json).
+
 ## 2026-11-14 — Configure failure and long Cython PASS have distinct causes to investigate
 
 R1055 verifies79received physical/native replies and independent complete-buffer

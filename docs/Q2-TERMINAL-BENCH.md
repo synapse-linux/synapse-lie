@@ -1,14 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
-**Current candidate,2026-11-13:** R1035 has admitted the complete original19task
-Mini with the no-quote DRY candidate, one attempt per task. At22:41UTC, twelve
-tasks are complete: eleven PASS, one FAIL, no native exceptions; task13is active.
-Git-leak-recovery fails and no new full-suite score exists yet.
-Same server,weights,ROCm10,nativeRoPE,medium,
-MTP,cache and output limits. Only the quote sequence breaker is removed. Keep
-task walls,PP/TG and anomaly counts separate;no harness patch or default promotion.
-[Frozen scope and live bindings](development/validation/mini-dry-no-quote-suite-r1035-2026-11-13.json).
+**Completed experiment,2026-11-14:** R1035 has19original single-attempt receipts:
+**16PASS/3FAIL/one exception**. Git-leak and configure fail with zero reward;
+the scheduler task times out. The no-quote DRY policy is not promoted.
+External retirement and2784artifact hashes pass, while the frozen full-capture
+review remains exit1because one physical capture is incomplete. A supplemental
+native-receipt/release review keeps that failure and the missing IDs explicit.
+[All task times and phase rates](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md),
+[final validation](development/validation/mini-no-quote-suite-final-r1056-2026-11-14.json).
 
 The [R1045 metadata replay](development/validation/mini-http-prompt-replay-r1045-2026-11-13.json)
 reconstructs identical physical prompts for all182completed requests and
