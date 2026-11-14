@@ -1,3 +1,24 @@
+## 2026-11-14 — R1091 paired exact-frontier numerical scope admitted
+
+`halo-q2-mini-actual-terminal-reference-20261114-r1091`, plan SHA256
+`2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494`, admitted
+16:36:32 UTC, keeper814367/start24393351. Exactly six sequential original-weight
+numerical processes, LIE and independent reference on each of three actual
+R1088 terminal prefixes. No original Mini attempt, server deployment, remote
+build/install, conversion, model hash, tuning, foreign cleanup or future grant.
+Same context262144/chunk2048/native RoPE/F16 KV; CPU100 C, per process1200 s,
+whole5400 s. First LIE process814375/start24393510, workload group814374.
+
+R1088 strong23c0f92a/release9aaf64f7 and external retirement are verified; fresh
+registry/boot/KFD/model/memory/temperature/port gates pass. Four masked probes
+match expected exits (usage2, input0/0/0),320installed reference files verified.
+All54HOST controls pass and29qualified keeper bodies are byte-identical.
+Owner-waived leases=[], peer_ACK_claimed=false, future_grant=false remain.
+One native local observer adopts only this existing keeper and will collect
+after complete release/external verification; no duplicate model scope or retry.
+Final numerical comparisons and retirement remain pending.
+[Actual admission and exact source/receipt bindings](development/validation/mini-actual-terminal-paired-start-r1091-2026-11-14.json).
+
 ## 2026-11-14 — R1088 released, collected and terminal-associated
 
 R1088 releases at16:00:19 UTC after its one original scheduler PASS, reward1,

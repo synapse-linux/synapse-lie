@@ -1,3 +1,26 @@
+## 2026-11-14 — actual terminal frontiers enter paired independent neural check
+
+R1091 admits at16:36:32 UTC on .157, plan2ed13e6c, keeper814367/start24393351.
+Exactly three closed physical prefixes: early empty9150+6189, later empty
+32236+8399, and preceding native-accepted nonempty control8155+446 tokens.
+Each runs once through the retained LIE R1063 numerical capsule and once through
+the R1017 independent HIP client. Original weights, context262144/chunk2048/
+native RoPE/F16 KV remain. The raw-row comparison starts from fresh causal AR
+prefixes; it does not resume original HTTP/RAM/RNG state or retry a Mini task.
+The existing LIE capsule keeps its11 MTP geometry arms and fresh prefix repeat;
+the independent client uses no sampler/predictor. No new binary/kernel/build.
+
+All54HOST scope/owned-child controls pass, peak93.875 C. A first missing-type
+control failure is retained and corrected before target contact. All29keeper
+function bodies are unchanged. Fresh boot/registry/KFD/model/resource/port gates
+pass; four masked existing-client/input checks match their expected exits
+(LIE usage2, independent input0/0/0), with320installed reference files checked.
+The first LIE numerical capsule is active. Six processes are sequential, each
+bounded1200 s, whole5400 s, CPU100 C. No equivalence, throughput or quality fix
+is claimed before results. The sole observer adopts the keeper and collects
+only after complete release/external verification. Stable register stays3/5.
+[Frozen actual scope and preparation/failure bindings](development/validation/mini-actual-terminal-paired-start-r1091-2026-11-14.json).
+
 ## 2026-11-14 — scheduler PASS; two actual empty stops now numerically associated
 
 R1088 completes its single original scheduler attempt: reward1, no exception,

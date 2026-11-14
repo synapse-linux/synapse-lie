@@ -1,0 +1,121 @@
+{
+  "schema": "synapse-lie.actual-terminal-paired-neural-start.v1",
+  "date": "2026-11-14",
+  "state": "ADMITTED_NUMERICAL_CAPSULES_ACTIVE",
+  "run_label": "halo-q2-mini-actual-terminal-reference-20261114-r1091",
+  "plan_sha256": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494",
+  "admission": {
+    "at": "2026-11-14T16:36:32.136237+00:00",
+    "supervisor_pid": 814367,
+    "supervisor_start_ticks": 24393351,
+    "plan_sha256": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494"
+  },
+  "keeper": {
+    "pid": 814367,
+    "start_ticks": 24393351
+  },
+  "cases": [
+    {
+      "category": "empty-early",
+      "prompt_count": 9150,
+      "forced_prefix_count": 6189,
+      "sha256": "63e6b9c8c25f5d23b3b85d729b80ea3da6ced6d55d5371a1c09a68c4189d83ca",
+      "actual_row_sha256": "61a1cacb708c747c88ad58cfd9ea270fc6725aac529958d531dca570a2a3af0d"
+    },
+    {
+      "category": "empty-later",
+      "prompt_count": 32236,
+      "forced_prefix_count": 8399,
+      "sha256": "e55a498cb4862caf64840a41cf8d11f2730a0345920f2b94acc6bc32526b3a74",
+      "actual_row_sha256": "67a10dc7b52d64da56e4e4ef360048e180c0d855e7ff481f848455349b4ad967"
+    },
+    {
+      "category": "nonempty-prior-control",
+      "prompt_count": 8155,
+      "forced_prefix_count": 446,
+      "sha256": "8fec8429bc756da7eedc61032f33e10512dd460d4d6caffc3db9e17dd24b1776",
+      "actual_row_sha256": "e9c49b28882818c693ef9d08bed6aee571b00ec34540d7181c597bc5c39a5c53"
+    }
+  ],
+  "numerical_processes": 6,
+  "engines": [
+    "Fresh LIE causal prefix and independent repeat using retained R1063 capsule",
+    "Independent original-weight HIP client qualified in R1017"
+  ],
+  "LIE_binary_sha256": "0485a9471a66d07ce85892b1f0f25a63c16676a7a088edd0de8e36c7884504ad",
+  "independent_binary_sha256": "7216ba8a6c0ac37a486c67c0bc467a5ec8ab2b8e4bad076ee16531ad38d48d00",
+  "independent_source_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "new_original_task_attempts": 0,
+  "new_build": false,
+  "kernels_weights_or_precision_changed": false,
+  "context": 262144,
+  "chunk": 2048,
+  "KV": "F16",
+  "rope": "native",
+  "cache_and_original_entropy_resumed": false,
+  "sampling_controls": "Captured DRY4/colon-asterisk-quote breakers; diagnostic seed42; LIE capsule also retains its11 existing MTP geometry arms, independent reference uses no sampler or predictor",
+  "masked_preflights": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "lie-masked-usage",
+        "actual_exit_code": 2,
+        "expected_exit_code": 2
+      },
+      {
+        "name": "empty-early",
+        "actual_exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "empty-later",
+        "actual_exit_code": 0,
+        "expected_exit_code": 0
+      },
+      {
+        "name": "nonempty-prior-control",
+        "actual_exit_code": 0,
+        "expected_exit_code": 0
+      }
+    ],
+    "GPU_used": false,
+    "model_opened": false,
+    "independent_installed_files_checked": 320
+  },
+  "HOST_controls": 54,
+  "qualified_keeper_function_bodies_unchanged": 29,
+  "source_and_receipt_sha256": {
+    "evidence/mini-actual-terminal-reference-20261114-r1091/window-plan.json": "2ed13e6cc4abb1df03a278ad98e172686db19255a3efdb0e7db224f208be7494",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/preparation.json": "f604282aeec2d5a28dfceef21d6521a57de857cffd2a20090897689b25fad8e4",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/design.json": "1dd9928e5b3f257d9c9a157228f51bef4191279796f3b575a0533b6e0dceaf9e",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/keeper-method-invariance.json": "f488ed94dde63ac26b31e6768b1cd751821077b9e1dba0a5f4c228f41866d73c",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/HOST-controls.json": "d34f5ca95c914ad7b675788347ab48c0977844792e861520247e4fd7a11c7103",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/HOST-controls-v2-thermal/result.json": "b2c04f2c1a8d702bc4d0dc1d820406ad3160bc8e5b99d0c621ee738498817004",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/HOST-controls-thermal/result.json": "2b236415161b82ec66cb96efc26819ef3ed9a259f42dedbc781f048d308e5985",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/retained-HOST-attempt1/failure.json": "6f0b751be1d0cb13790acccaa367e8c045b8600239a5f5f014bb68f905b98ac2",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/collection-method-qualification.json": "5927bf49b91ee86454d41ec5da4510be26735e1cee61128cd9e9f3a0cb0703fe",
+    "evidence/mini-actual-terminal-reference-20261114-r1091/monitor-start.json": "3d95b039d5616f1bf3cd47b965c69863dcc2f7a80ded53aaf2749798cbce6994"
+  },
+  "per_command_max_seconds": 1200,
+  "whole_max_seconds": 5400,
+  "CPU_limit_C": 100,
+  "quality_or_numerical_equivalence_claimed": false,
+  "canonical_throughput_claimed": false,
+  "original_Mini_Harbor_parser_or_task_changed": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "final_rows_retirement_and_collection_pending": true,
+  "notes": [
+    "Early HOST attempt exit1 is retained: missing reference-binding type check. Typed refusal corrected before any target contact; final54controls pass.",
+    "All GPU-masked checks matched expected actual exits: LIE usage2, three independent input checks0.",
+    "One local observer adopts the exact existing keeper; it never launches/retries model work and collects only after release.",
+    "Different raw rows are diagnostic evidence, not a quality failure threshold or a reason to rewrite results."
+  ]
+}
