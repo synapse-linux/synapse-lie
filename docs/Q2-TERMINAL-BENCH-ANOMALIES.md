@@ -1602,6 +1602,15 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  **R1087:** the selected diagnostic passes 16 actual derived calls over the
+  same32707-token input, cold/exact RAM repeat and AR/MTP. Outputs/terminal
+  metadata and selected/full raw sampler state agree; actual MTP drafts and
+  mapped math libraries are checked. All200hashes/six traces and identical
+  local review verify. Initial external port failure stays false; a separate
+  unchanged checker later passes. This closes the diagnostic nonintrusion
+  prerequisite, not TB-A02. Actual original-task terminal capture, physical
+  association and effective-history/conditional-law review still remain.
+  [Original-weight observer qualification](development/validation/mini-selected-sampling-original-result-r1087-2026-11-14.json).
   **R1081/R1085:** both selected tasks PASS in 16m18s/33m39s, but the 43-turn
   closed physical/native audit retains 16 parser rejections in scheduler, three
   of them real empty end-of-turn STOPs. These new three have RAM-prefix hits,

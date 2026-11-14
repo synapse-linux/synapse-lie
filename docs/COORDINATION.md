@@ -1,4 +1,25 @@
-## 2026-11-14 — R1087 current selected-diagnostic equivalence scope
+## 2026-11-14 — R1087 released; selected-state review passes, port failure retained
+
+R1087 releases at14:36:50 UTC. All16 derived requests/eight sequential AR/MTP
+servers, masked preflights and independent review exit0. Actual output IDs,
+terminal metadata, full/selected raw states and cold/repeat cache checks pass;
+actual MTP drafts occur in all eight MTP requests. Local replay is identical,
+all200hashes and all six traces collected. Strong SHA256
+`5bdae51fbd4c6c257809733e380eb1b64f9a92195da343069266400faa9bb76f`, release SHA256
+`1f5ab46807218f8aa60658d6d0971e1b378c4c4fda53362af02398799bdcc9c4`.
+
+The native external checker exits1 with both ports not freely bindable; its
+two owned group/PID/KFD scans, model/boot and receipt checks pass. A later
+unchanged checker exits0 with both ports free. Native false receipts remain
+unchanged; explicit read-only reconciliation binds both checks. No model or
+task restart occurs. Do not infer the initial TCP state from the later result.
+The sole observer has stopped; no .157 job, FD/lease/waiter/reservation or
+future grant follows. Fresh scope must bind this release plus the native and
+reconciled retirement evidence, then pass current live gates. Owner-waived
+leases=[] and peer_ACK_claimed=false remain explicit.
+[Final collected diagnostic](development/validation/mini-selected-sampling-original-result-r1087-2026-11-14.json).
+
+## 2026-11-14 — historical R1087 admission
 
 `halo-q2-selected-sampling-equivalence-20261114-r1087`, frozen plan SHA256
 `b2aadae8f6529fcd3c3afd6270d9399d03cddccc3306e0fed0e603f6ca1e2fea`, is admitted

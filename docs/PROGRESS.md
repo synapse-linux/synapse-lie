@@ -1,3 +1,26 @@
+## 2026-11-14 — real-provider selected capture qualifies; original EOS cause still open
+
+R1087 closes all16 derived requests/eight real C1 servers, 32707 physical IDs,
+cold/exact RAM repeat, AR/MTP. The prior/full server and new off/full/selected
+variants emit identical tokens and terminal metadata. New full states match the
+retained control; selected states exactly match the corresponding full subset,
+including rows/history/RNG and proposal/deferred flags. Source callback counts
+agree. Actual draft counters confirm MTP execution in all eight MTP requests;
+all eight mapped libc/libm pairs match the frozen ROCm10 runtime.
+
+All200collected hashes, six raw traces and unchanged local review verify.
+HOST replay peak95.125 C. The native external checker's exit1/false is retained:
+both ports were not freely bindable, while owned scans/KFD/model/boot/receipts
+passed. A separate later unchanged checker exits0 with both ports free. Explicit
+reconciliation collects both without rewriting the native failure or restarting
+any model. No specific initial TCP state is proven. The single monitor retires.
+
+This is diagnostic nonintrusion in bounded real cases, not a new original Mini
+attempt, performance promotion or an EOS quality repair. The same three-closed/
+five-open anomaly register remains. Next: actual original-task selected terminal
+capture, physical witness association and expected-history/conditional-law audit.
+[Collected model qualification and actual receipts](development/validation/mini-selected-sampling-original-result-r1087-2026-11-14.json).
+
 ## 2026-11-14 — selected diagnostic is now in bounded original-weight qualification
 
 R1087 admits at14:31:37 UTC on .157, keeper800852/start23643846, plan b2aadae8.

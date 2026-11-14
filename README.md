@@ -400,9 +400,12 @@ from the older R1069 run are real end-of-turn STOPs with no cache hit or exhaust
 context. R1081's three empty stops instead follow RAM prefix hits; their actual
 terminal logits/RNG also remain missing.
 The opt-in [selected-decision diagnostic](docs/development/SAMPLING-TRACE.md)
-is now HOST-qualified to retain those rows with explicit partial coverage.
-Full capture remains strict and byte-identical; real-provider qualification
-and a terminal witness are still required before a model-level conclusion.
+now passes [bounded original-weight qualification](docs/development/validation/mini-selected-sampling-original-result-r1087-2026-11-14.json):
+16 derived AR/MTP cold/repeat requests, identical outputs and full/selected
+sampler states, 200 verified hashes and identical local replay. Full capture
+remains strict; selected coverage stays explicitly partial. Initial external
+port failure and later positive retirement are preserved separately. An actual
+original-task terminal witness is still required to resolve the empty replies.
 
 The [R1055 completed-task audit](docs/development/validation/mini-configure-Cython-audit-r1055-2026-11-14.json)
 separates a verifier failure without parser errors from a long PASS containing

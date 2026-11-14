@@ -99,6 +99,28 @@ fully retired and collected; this preparation creates no GPU admission.
 [Source-bound HOST qualification](validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
 [Coherent provider link](validation/mini-selected-sampling-provider-link-host-r1086-2026-11-14.json).
 
+R1087 subsequently completes actual target qualification: eight sequential real
+servers, 16 derived requests over an identical 32707-token input, cold and exact
+RAM repeat, AR and embedded MTP. The old/full server and new off/full/selected
+variants emit identical IDs and terminal metadata. New full decision states
+match the retained control; selected records match the exact subset of full
+states, including raw rows, history, masks, penalties, RNG and proposal/deferred
+fields. Source callback counts agree. Actual MTP draft counters are positive
+for all eight MTP requests and zero for AR; mapped libc/libm pairs match the
+frozen runtime in all eight servers. All 200 inventory hashes and six traces are
+collected; unchanged local review is identical. HOST replay peak95.125 C.
+
+The native external checker exits1 because both ports are not freely bindable;
+its two owned scans/KFD/boot/model/receipt checks pass. The unchanged later
+read-only checker exits0 with both ports free. Both actual receipts are retained;
+explicit reconciliation collects them without rewriting a native failure or
+restarting inference. TCP state at the initial failure was not recorded, so no
+specific TCP cause is asserted. This qualification establishes nonintrusion in
+the bounded cases, not a canonical speed gain, original Mini result, arbitrary
+live-state equivalence or actual original terminal-distribution replay. Next:
+capture and bind actual original-task decisions and inspect history/law.
+[Collected original-weight diagnostic](validation/mini-selected-sampling-original-result-r1087-2026-11-14.json).
+
 ## Effective state and API versions
 
 Scope ABI 2 extends the unqualified R1041 scope ABI 1 with a separate borrowed

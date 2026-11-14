@@ -1,0 +1,412 @@
+{
+  "schema": "synapse-lie.selected-sampling-original-weight-equivalence-result.v1",
+  "date": "2026-11-14",
+  "run_label": "halo-q2-selected-sampling-equivalence-20261114-r1087",
+  "plan_sha256": "b2aadae8f6529fcd3c3afd6270d9399d03cddccc3306e0fed0e603f6ca1e2fea",
+  "state": "RELEASED_COLLECTED_REPLAYED",
+  "passed": true,
+  "admitted_at": "2026-11-14T14:31:37.118443+00:00",
+  "released_at": "2026-11-14T14:36:50.634539+00:00",
+  "context_tokens": 262144,
+  "physical_prompt_tokens": 32707,
+  "chunk_tokens": 2048,
+  "max_output_tokens_per_request": 8,
+  "seed": 42,
+  "derived_calls": 16,
+  "servers": 8,
+  "modes": [
+    "AR",
+    "MTP"
+  ],
+  "original_Mini_task_attempts": 0,
+  "all_output_IDs_and_terminal_equal": true,
+  "full_sampler_state_equal": true,
+  "selected_raw_rows_history_RNG_equal": true,
+  "source_callback_counts_equal": true,
+  "cold_and_exact_repeat_cache_checks_passed": true,
+  "selected_full_inference_coverage": false,
+  "rows": [
+    {
+      "mode": "AR",
+      "role": "control-full",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 8,
+      "selected_decisions": 3,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "AR",
+      "role": "control-full",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 8,
+      "selected_decisions": 3,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-off",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 0,
+      "selected_decisions": 0,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-off",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 0,
+      "selected_decisions": 0,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-full",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 8,
+      "selected_decisions": 3,
+      "complete_or_selected_state_equal": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-full",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 8,
+      "selected_decisions": 3,
+      "complete_or_selected_state_equal": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-selected",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 3,
+      "selected_decisions": 3,
+      "complete_or_selected_state_equal": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-selected",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 3,
+      "selected_decisions": 3,
+      "complete_or_selected_state_equal": true
+    },
+    {
+      "mode": "MTP",
+      "role": "control-full",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 19,
+      "selected_decisions": 5,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "MTP",
+      "role": "control-full",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 19,
+      "selected_decisions": 5,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-off",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 0,
+      "selected_decisions": 0,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-off",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 0,
+      "selected_decisions": 0,
+      "complete_or_selected_state_equal": null
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-full",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 19,
+      "selected_decisions": 5,
+      "complete_or_selected_state_equal": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-full",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 19,
+      "selected_decisions": 5,
+      "complete_or_selected_state_equal": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-selected",
+      "step": "cold",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 0,
+      "prefill_tokens": 32707,
+      "captured_decisions": 5,
+      "selected_decisions": 5,
+      "complete_or_selected_state_equal": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-selected",
+      "step": "exact-repeat",
+      "output_tokens": 8,
+      "output_IDs_and_terminal_equal": true,
+      "cached_tokens": 32707,
+      "prefill_tokens": 0,
+      "captured_decisions": 5,
+      "selected_decisions": 5,
+      "complete_or_selected_state_equal": true
+    }
+  ],
+  "numerical_archives_unchanged": true,
+  "original_harness_changed": false,
+  "generation_policy_changed": false,
+  "inventory_hashes_verified": 200,
+  "all_six_raw_traces_collected": true,
+  "inventory_bytes": 204618320,
+  "local_review_replay_identical": true,
+  "HOST_replay_peak_C": 95.125,
+  "strong_sha256": "5bdae51fbd4c6c257809733e380eb1b64f9a92195da343069266400faa9bb76f",
+  "release_sha256": "1f5ab46807218f8aa60658d6d0971e1b378c4c4fda53362af02398799bdcc9c4",
+  "original_external_actual_exit_code": 1,
+  "original_external_passed": false,
+  "original_external_port_status": {
+    "19880": false,
+    "8000": false
+  },
+  "original_external_false_receipts_preserved": true,
+  "later_unchanged_checker_exit_code": 0,
+  "later_ports_free": {
+    "19880": true,
+    "8000": true
+  },
+  "later_owned_PID_groups_KFD_scans_empty": true,
+  "model_metadata_unchanged": true,
+  "original_model_restarted": false,
+  "throughput_claimed": false,
+  "quality_fix_proven": false,
+  "original_terminal_distribution_replayed": false,
+  "original_terminal_semantics_proven": false,
+  "next_evidence": "Capture and bind actual original-task terminal decisions, then compare effective history and conditional sampler law.",
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "source_and_receipt_sha256": {
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/record-final.py": "3e3a6395620e799b4b446097e0f91d08e6a7569ee1b2386bc8c3cbbbe35a9223",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/window-plan.json": "b2aadae8f6529fcd3c3afd6270d9399d03cddccc3306e0fed0e603f6ca1e2fea",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collection-verification.json": "6783f229b9d0748fdc0a95cd7c5bf475c0d9a1e3e4b0ffbbb17b77d9685784e6",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/local-review-replay.json": "6dd4c6b8fac31ed2b42b426d7c4681f7b1a07b3768fcbf3253514f76c46999e1",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/closed-replay-thermal/result.json": "d6d4954ea61e18184e4e94e661e84243f382e95b4efcf4df97a42359562ec1fb",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/closed-replay-thermal/command.log": "ad6196c805f090b9cd09c91bf1dbe26347146704feee24b838cd37d489981429",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/reconciled-collection-qualification.json": "5db7d5c78e4ed25fdb581e0b3d5219f5b80bfb0a13adff25074100176bd14d0f",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/postrelease-diagnosis.py": "a87eb94e200ba274a53b7903bc5a3663d2a3d95111444c0fd6cb2dce09a72ef4",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/reconciled-collection-thermal/result.json": "a21e084e0fe0430a5338802589b013d408fb4893983220e3ab1e2959c230f967",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collection-20261114T144120554621Z.json": "97d237c156d5eb0f1a09d6957693ca8bd6fab1008b13adb093d902248a8aedfa",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collected-20261114T144120554621Z/collection-manifest.json": "13fc942f95af5eac63dc5b223c40401dd43b11769165eaae6d400a920be881bb",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collected-20261114T144120554621Z/strong-closure.json": "5bdae51fbd4c6c257809733e380eb1b64f9a92195da343069266400faa9bb76f",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collected-20261114T144120554621Z/release.json": "1f5ab46807218f8aa60658d6d0971e1b378c4c4fda53362af02398799bdcc9c4",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collected-20261114T144120554621Z/external-check.json": "4f4bd0cd1a4c085616d180116e7532ec098fc5b26400060a9f4cf1bd3d76c811",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/collected-20261114T144120554621Z/external-check-exit.json": "2e70a07bb9210990df553af2bd16075948ec076870731fe6a69b689e6c80ef2d",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/audit-reached-paths.py": "f6d2bb776c3533e69e614e26e0e17d905228df6109b21b4e7104d647bfc8541f",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/postclosed-paths.json": "75260c848b3e5f6b550e73a02c2b1f78616eb0bfecce9c3aef71829d23cd4c9b"
+  },
+  "future_grant": false,
+  "actual_AR_and_MTP_paths_reached": true,
+  "all_eight_mapped_math_pairs_match": true,
+  "actual_MTP_activity": [
+    {
+      "mode": "AR",
+      "role": "control-full",
+      "step": "cold",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "AR",
+      "role": "control-full",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-off",
+      "step": "cold",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-off",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-full",
+      "step": "cold",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-full",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-selected",
+      "step": "cold",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "AR",
+      "role": "candidate-selected",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 0,
+      "actual_MTP_accepted": 0,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "control-full",
+      "step": "cold",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "control-full",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-off",
+      "step": "cold",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-off",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-full",
+      "step": "cold",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-full",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-selected",
+      "step": "cold",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    },
+    {
+      "mode": "MTP",
+      "role": "candidate-selected",
+      "step": "exact-repeat",
+      "actual_MTP_drafted": 9,
+      "actual_MTP_accepted": 4,
+      "mapped_libc_libm_match_frozen_ROCm10_runtime": true
+    }
+  ]
+}
