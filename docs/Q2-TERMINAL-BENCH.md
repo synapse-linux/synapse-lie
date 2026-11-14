@@ -3,6 +3,35 @@
 
 ## Latest closed selected diagnostic, 2026-11-14
 
+R1092 runs the original scheduler once with DRY allowed length8, otherwise the
+same saved server/medium/MTP/ROCm10 configuration. **PASS, reward1, no exception.**
+
+| Original scheduler attempt | R1088, DRY4 | R1092, DRY8 |
+| --- | ---: | ---: |
+| Native task wall | 47m00s | 25m58s |
+| Original replies | 39 | 18 |
+| Parser rejections | 11 | 0 |
+| Parser warnings | 11 | 0 |
+| Empty final replies | 2 | 0 |
+| Reasoning tokens | 69,873 | 32,125 |
+
+All18 physical/native boundaries match. Independent conditional reconstruction
+checks all18 actual terminal decisions/history tails. No observed token-repeat
+episode or bounded nonempty tool-feedback three-cycle; semantic-loop freedom
+is not proved. Application PP/TG is1194.383/42.040 token/s. Different generated
+work prevents an isolated kernel-speed or paired completion-speed claim.
+
+All406 inventory hashes and review pass. The original external port check and
+initial collector/observer fail; the later unchanged checker passes both ports
+and explicit reconciliation collects the same original bytes. These failures
+stay retained, including the local final-report provenance-helper failure before
+the successful unchanged audit. No original harness patch, model/task retry,
+default promotion or full-suite score. Three issue IDs closed/five open;
+the next gate is the complete original suite with this unchanged candidate.
+[Final result, configuration, exact comparison and receipts](development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json).
+
+## Earlier selected R1088 diagnostic
+
 R1088 runs the original scheduler once, medium/MTP/ROCm10/DRY4, with bounded
 selected end-of-turn capture. **PASS, reward1, no exception,47m00s**. All491
 collected hashes, native review and owned strong closure/release/external
@@ -40,7 +69,7 @@ Exact retired request sums associate18m29s of decode with the11 rejected
 replies (48.388% of decode), including9m02s for the six DRY-sensitive incomplete
 JSON responses and6m25s for the two empty responses. These are observed costs,
 not a claimed candidate speedup or complete task-wall decomposition. R1092's
-single original length8 qualification remains active; its outcome is pending.
+single original length8 qualification subsequently completes as reported above.
 [Original result/configuration/retirement](development/validation/mini-selected-terminal-original-result-r1088-2026-11-14.json) ·
 [Actual terminal evidence and retained local-reader failure](development/validation/mini-selected-terminal-offline-r1090-2026-11-14.json).
 [Fresh LIE/independent numerical comparison](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).

@@ -1,4 +1,35 @@
-## 2026-11-14 — length8 DRY candidate enters one original Mini task
+## 2026-11-14 — length8 original scheduler PASS, no format rejections or empty finals
+
+R1092 completes its one original scheduler attempt: reward1, no exception,
+1558.099747 s (25m58s). All18 physical/native response boundaries match, with
+zero parser rejections, zero parser warnings and zero empty finals. There are31
+accepted commands and two original completion markers. No token-repeat episode
+or bounded nonempty command/feedback three-cycle is observed; semantic loop
+freedom is not proved. Independent/C17 conditional reconstruction binds all18
+actual terminal decisions and effective history tails, with no uncovered finish.
+Selected capture retains36 decisions from130250callbacks, no drops, full
+coverage explicitly false. No original harness, task or numerical source change.
+
+The prior R1088 DRY4 attempt took2820.250405 s with39 replies,11 rejections,
+two empty finals and69,873 reasoning tokens. DRY8 uses18 replies/32,125 reasoning
+tokens. Both tasks PASS; different generated work prevents a paired kernel-speed
+claim. Application model-phase PP/TG is1194.383/42.040 token/s, embedded MTP.
+This selected task qualifies further original-suite testing, not a default or
+full-suite promotion; the stable issue register remains three closed/five open.
+
+All406 original inventory hashes and terminal receipts verify. Native strong
+closure/release pass at17:59:08 UTC, but the immediate external check exits1
+because both service ports are not reacquirable; owned scans/KFD/container/model
+checks pass. The unchanged later checker exits0 with both ports free. The first
+observer/collection exit1 remains intact; explicit reconciliation passes22HOST
+refusal controls and uses the unchanged qualified transport/extractor. Original
+failed receipts are byte-identical to the first read-only copy. A local final
+report initially lacks a copied provenance helper, exit1; the exact qualified
+helper is retained and the unchanged terminal audit exits0, peak94.875 C.
+No model/task retry, native receipt rewrite, owned job or future grant remains.
+[Closed result, exact comparison and preserved failures](development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json).
+
+## 2026-11-14 — historical R1092 length8 candidate admission
 
 R1092 admits at 17:32:22 UTC on .157, plan `b04ea0a7`, keeper
 817232/start24728336. One original scheduler task, one attempt. The sole
@@ -15,8 +46,8 @@ predecessor reader differ in the runner. Both actual service ports are now
 listed for the existing external release checker, rather than an empty list.
 No original Mini/Harbor/parser/task or numerical kernel change. One observer
 owns monitoring and post-release collection; no parallel scope or retry.
-Original outcome, parser/empty/repetition burden and task time remain pending;
-stable anomaly count is three closed/five open.
+At admission, original outcome and error burden were pending; the closed result
+is above. Stable anomaly count is three closed/five open.
 [Frozen scope, source bindings and actual admission](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
 
 The closed R1088 cost attribution exactly reconciles all39 request phase sums

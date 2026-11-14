@@ -154,5 +154,9 @@
     "retained_path": "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retained.json",
     "retained_bytes_identical_to_actual_frozen_binding": true,
     "frozen_plan_or_runtime_source_changed": false
-  }
+  },
+  "final_state": "RELEASED_COLLECTED_AND_PHYSICALLY_AUDITED",
+  "admission_record_is_historical": true,
+  "final_result_path": "docs/development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json",
+  "final_result_sha256": "b4b510b566ff97920576038da005af572630d622a0270e1abd66b63a8e76cd5e"
 }

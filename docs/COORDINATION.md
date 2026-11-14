@@ -1,4 +1,27 @@
-## 2026-11-14 — R1092 original length8 candidate admitted
+## 2026-11-14 — R1092 released; native port failure and later success retained
+
+`halo-q2-mini-selected-terminal-length8-20261114-r1092`, plan SHA256
+`b04ea0a7c19b8ee9a111cf3284dc0499a2ec3bbd3b8a131e1488e294cad1a9e0`, completes
+one original scheduler PASS, reward1/no exception,1558.099747 s. Review and
+owned workload/group/container strong closure pass. Release is17:59:08 UTC:
+strong SHA256 `65a9a1a800f894b0e40363518a4e83073f69e84217ee3135a720dc9268cbd9e5`,
+release SHA256 `28b73461f3e494e0a6636c7fcaa2c0474093a3b45feffc67b6e2c9e53bb40fae`.
+
+The native external checker exits1: both ports not reacquirable, with two empty
+owned PID/group/KFD scans, model unchanged and no owned containers. The unchanged
+later checker exits0, both ports free, same release owner. The native failed
+bytes/exit1 and the observer/initial collector exit1 are preserved. Explicit
+port-only reconciliation passes22HOST refusal controls; qualified transport and
+extraction are unchanged. All406 inventory hashes plus terminal files verify.
+The original observer has ended; no task is relaunched. Local physical/native
+and conditional terminal audits pass on all18 replies, zero format errors/empty
+finals. This is one task, not a full-suite or global quality promotion.
+Owner-waived leases=[], peer_ACK_claimed=false, future_grant=false remain.
+Any later scope must bind both the native failed and reconciled positive
+receipts, then pass fresh live admission gates. No owned job/waiter/reservation.
+[Final scope, source bindings and reconciliation](development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json).
+
+## 2026-11-14 — historical R1092 original length8 admission
 
 `halo-q2-mini-selected-terminal-length8-20261114-r1092`, plan SHA256
 `b04ea0a7c19b8ee9a111cf3284dc0499a2ec3bbd3b8a131e1488e294cad1a9e0`, admitted
@@ -14,7 +37,7 @@ verified; fresh live gates pass. All42HOST controls pass. The existing external
 checker receives the actual port list8000/19880, fixing an empty scope list
 without changing its code. Owner-waived leases=[], peer_ACK_claimed=false.
 One observer (unified exec11517) adopts only this keeper and will collect after
-release; no duplicate job or retry. Original outcomes are not yet known.
+release; no duplicate job or retry. The subsequent final result is above.
 [Exact admission and source/receipt hashes](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
 
 ## 2026-11-14 — R1091 fully released and collected

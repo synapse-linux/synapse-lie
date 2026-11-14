@@ -1,0 +1,239 @@
+{
+  "schema": "synapse-lie.original-mini-length8-closed-result.v1",
+  "date": "2026-11-14",
+  "state": "RELEASED_COLLECTED_AND_PHYSICALLY_AUDITED",
+  "passed": true,
+  "run_label": "halo-q2-mini-selected-terminal-length8-20261114-r1092",
+  "plan_sha256": "b04ea0a7c19b8ee9a111cf3284dc0499a2ec3bbd3b8a131e1488e294cad1a9e0",
+  "admitted_at": "2026-11-14T17:32:22.186997+00:00",
+  "released_at": "2026-11-14T17:59:08.846669+00:00",
+  "original_task": "llm-inference-batching-scheduler",
+  "attempts": 1,
+  "reward": {
+    "reward": 1.0
+  },
+  "exception": null,
+  "original_runner_actual_exit_code": 0,
+  "task_wall_seconds": 1558.099747,
+  "original_CLI_wall_seconds": 1563.9202268689987,
+  "only_generation_delta": "DRY allowed length4 ->8",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "server_rebuilt": false,
+  "kernels_weights_precision_or_harness_changed": false,
+  "reasoning_effort": "medium",
+  "numeric_reasoning_budget": 0,
+  "MTP": "embedded",
+  "runtime": "ROCm10",
+  "context": 262144,
+  "chunk": 2048,
+  "KV": "F16",
+  "RoPE": "native",
+  "RAM_cache": "automatic",
+  "live_session_retention": true,
+  "original_turns": 18,
+  "parser_rejections": 0,
+  "empty_finals": 0,
+  "accepted_commands": 31,
+  "completion_markers": 2,
+  "all_physical_native_boundaries_match": true,
+  "token_loop_episodes": 0,
+  "bounded_nonempty_feedback_three_cycle": null,
+  "semantic_loop_freedom_proven": false,
+  "reasoning_tokens": 32125,
+  "application_PP_TG": {
+    "prefill": 1194.3833793261233,
+    "decode": 42.040180103230526
+  },
+  "phase_deltas": {
+    "prefill": {
+      "calls": 40,
+      "tokens": 61577,
+      "duration_ns": 51555472946,
+      "failed_calls": 0,
+      "tokens_per_second": 1194.3833793261233
+    },
+    "decode": {
+      "calls": 16361,
+      "tokens": 50158,
+      "duration_ns": 1193096696466,
+      "failed_calls": 0,
+      "tokens_per_second": 42.040180103230526
+    }
+  },
+  "MTP_counters": {
+    "mtp_drafted_tokens": 41610,
+    "mtp_accepted_tokens": 33803
+  },
+  "original_native_receipt_sha256": "74644e3fcbade211f1759ecd78eaa406d1648e63f959b8f0d3e08852b0978193",
+  "selected_capture": {
+    "schema": "synapse-lie.sampling-selection-counts.v1",
+    "framing_valid": true,
+    "source_events": 130250,
+    "selected_decisions": 36,
+    "dropped": 0,
+    "source_coverage_valid": true,
+    "full_inference_coverage": false,
+    "terminal_semantics_checked": false,
+    "selection_complete": true,
+    "final_io_receipt_checked": true,
+    "qualified_inference": false
+  },
+  "selected_decision_kinds": {
+    "2": 14,
+    "3": 15,
+    "1": 7
+  },
+  "actual_terminal_associations": 18,
+  "uncovered_original_finishes": [],
+  "effective_history_tails_and_independent_conditional_reconstructions_match": true,
+  "native_producer_FP64_full_distribution_replay_claimed": false,
+  "whole_neural_or_entropy_trajectory_reconstructed": false,
+  "comparison": {
+    "prior_run": "halo-q2-mini-selected-terminal-20261114-r1088",
+    "prior_task_wall_seconds": 2820.250405,
+    "prior_original_turns": 39,
+    "prior_parser_rejections": 11,
+    "prior_empty_finals": 2,
+    "prior_reasoning_tokens": 69873,
+    "new_task_wall_seconds": 1558.099747,
+    "new_original_turns": 18,
+    "new_parser_rejections": 0,
+    "new_empty_finals": 0,
+    "new_reasoning_tokens": 32125,
+    "paired_or_causal_throughput_speedup_claimed": false,
+    "limit": "One attempt per scope with different generated work; observed application wall is not a fixed-input kernel benchmark.",
+    "prior_parser_warning_turns": 11,
+    "new_parser_warning_turns": 0
+  },
+  "collection": {
+    "original_inventory_hashes_verified": 406,
+    "copied_regular_files": 410,
+    "archive_bytes": 33401262,
+    "archive_sha256": "15659bda1842d9f2191fc35e53fd8a23d672f1b707ed8d184450df42eceda9dc",
+    "extracted_file_bytes": 42706623,
+    "native_failed_receipts_identical_to_initial_readonly_copy": true
+  },
+  "closure": {
+    "strong_passed": true,
+    "strong_sha256": "65a9a1a800f894b0e40363518a4e83073f69e84217ee3135a720dc9268cbd9e5",
+    "release_passed": true,
+    "release_sha256": "28b73461f3e494e0a6636c7fcaa2c0474093a3b45feffc67b6e2c9e53bb40fae",
+    "native_external_passed": false,
+    "native_external_actual_exit_code": 1,
+    "native_failure": "Both ports not reacquirable; owned PID/group/KFD scans empty, model unchanged and owned containers absent. Socket state/cause was not captured.",
+    "unchanged_later_checker_actual_exit_code": 0,
+    "later_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "two_later_owned_scans_empty": true,
+    "KFD_empty": true,
+    "owned_containers_remaining": [],
+    "model_metadata_unchanged": true,
+    "observer_actual_exit_code": 1,
+    "observer_failure": "Original collection refuses the failed native external receipt",
+    "explicit_reconciliation_completed": true,
+    "reconciliation_HOST_positive_fixture": 1,
+    "reconciliation_HOST_refusals": 22,
+    "frozen_plan_or_failed_native_receipts_rewritten": false
+  },
+  "checks": {
+    "HOST_reconciliation_controls": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.1769931820454076,
+      "peak_C": 86.625,
+      "receipt_sha256": "8d51a6dc4c67402a9c9021a7c52ec6e2fb4ab0c67e9a759121eeada99b72d284"
+    },
+    "reconciled_collection": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 5.492020498029888,
+      "peak_C": 87.875,
+      "receipt_sha256": "e6ec56f1f9d35661eab716567818f89d6c387e091b91150023873e18fad23d7e"
+    },
+    "native_summary": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 1.1666688759578392,
+      "peak_C": 87.875,
+      "receipt_sha256": "6113ea1de7c728f53ff7003b179c2d52f084824e4636568046c76a9af68f2d97"
+    },
+    "physical_native_boundary": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 2.3337560429936275,
+      "peak_C": 90.0,
+      "receipt_sha256": "d88087e4d49f4d6ece78a1a4cd97a2423f7f27dad5ae888314590e6b83cd9d57"
+    },
+    "first_terminal_audit": {
+      "actual_exit_code": 1,
+      "wrapper_exit_code": 1,
+      "seconds": 4.503676700987853,
+      "peak_C": 93.75,
+      "receipt_sha256": "44e9b982cf0ac22bc7b2632efbefa37293bf15351a1764949206d9f4ec7ab5d6"
+    },
+    "completed_terminal_audit": {
+      "actual_exit_code": 0,
+      "wrapper_exit_code": 0,
+      "seconds": 4.470743892947212,
+      "peak_C": 94.875,
+      "receipt_sha256": "443061eca0a546a338bfac4020df2e0d8811e6a5a58086edb0a4222c7370ccb5"
+    }
+  },
+  "retained_local_failure": {
+    "first_terminal_audit_actual_exit_code": 1,
+    "reason": "Final report referenced a missing copied provenance helper; exact qualified helper was then retained and unchanged audit succeeds.",
+    "first_failed_receipt_preserved": true
+  },
+  "candidate_default_or_full_suite_promoted": false,
+  "new_original_task_retries": 0,
+  "original_Mini_Harbor_parser_or_tasks_patched": false,
+  "EOS_masked_or_answer_forced": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "source_and_receipt_sha256": {
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/window-plan.json": "b04ea0a7c19b8ee9a111cf3284dc0499a2ec3bbd3b8a131e1488e294cad1a9e0",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/collection-verification.json": "c1699c07d87ba9fc10035406cc8d65aaba9a805dfe852ba38c503d55743b2b42",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/task-summary.json": "c2bf62a47439671ce9ce3ef8646dcfd7066e83b9e3a36309d37d8b97829c1004",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/reconciliation_mini.py": "56fb9f5616151ba4c09dc62545428443ee707224dfd11a5abc6a532a869df116",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/collect-reconciled-mini.py": "1503bb8a9ce85d3918ac2f5de7e9662b0a769ef2d91714642dff5898b67232b8",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/test-reconciliation.py": "a3e7b79797de1d9e0d875a57749b73cfa9a9390f116ec86988fc0c48aa4a2566",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/reconciliation-host-controls.json": "94570c3f1cfe9652a089f589bdcd5afd16839d93c2cbbe316aee75591787830d",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/monitor-failure.json": "00f6b2a203db260a1cc3cda0d13f55f2c0f34d6d55bc1b015ca32db391b447fa",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/monitor-collect-thermal/result.json": "027609c2bacbff72b2f0008e350baa1a6a81987cec16994f39c8b934c9caa2f8",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/observer-source-binding.json": "806b1a1cdbaeade8ae83a0a943e4639f2accbb3fcd673425831844cd584fba48",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/candidate-evidence-retention.json": "a690e541dd2233958f3c3874dc328d6b05c08536a60c33f5cae9a3f103316097",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/halo-q2-mini-selected-terminal-length8-20261114-r1092/strong-closure.json": "65a9a1a800f894b0e40363518a4e83073f69e84217ee3135a720dc9268cbd9e5",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/halo-q2-mini-selected-terminal-length8-20261114-r1092/release.json": "28b73461f3e494e0a6636c7fcaa2c0474093a3b45feffc67b6e2c9e53bb40fae",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/halo-q2-mini-selected-terminal-length8-20261114-r1092/external-check.json": "cc27b1aadad64fef1ab93918210db1851d386e38d1c7d935215cd71c688805dc",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/halo-q2-mini-selected-terminal-length8-20261114-r1092/external-check-exit.json": "2e70a07bb9210990df553af2bd16075948ec076870731fe6a69b689e6c80ef2d",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/halo-q2-mini-selected-terminal-length8-20261114-r1092/independent-review.json": "933b6c085b7fa10b08dbcc5a09beb8082d78e0fd839289b52f198a2f1686ec48",
+    "evidence/mini-length8-completed-audit-20261114-r1092/native-boundary.json": "bb8a756f62ac4ed88cc7eb6fe3b75acbae1cc55c3c956553ce2773c52ccf0876",
+    "evidence/mini-length8-completed-audit-20261114-r1092/terminal-result.json": "7b3b35c4cf05e56e785c8e56d748cab5659ec4805c39d310501ce9ea403624eb",
+    "evidence/mini-length8-completed-audit-20261114-r1092/method-binding.json": "060519513b5be3e8a08732efd4b08a743e00d4109bfaa2c63e76841e0289824c",
+    "evidence/mini-length8-completed-audit-20261114-r1092/closed_scope.py": "06a73783f6a5df50b870f4de7a6f25812bb8af9245374a9e3133cf1c907f2a3e",
+    "evidence/mini-length8-completed-audit-20261114-r1092/boundary-audit.py": "46f1b1e9d03de4cdad555818bb2273e4bd4edc9a4c991985aed5a54b4fe7216a",
+    "evidence/mini-length8-completed-audit-20261114-r1092/terminal-audit.py": "177d271b62977dbe78ab8485e673568629d8feebaf66b11250a2e1723cb02161",
+    "evidence/mini-length8-completed-audit-20261114-r1092/private-input-copy.json": "bd07e70370973aae52f3379e0fd0793a46f7b810a1ce511c9bcb784cbbbe7baf",
+    "evidence/mini-length8-completed-audit-20261114-r1092/input-hashes-private.json": "17399c04b9c9b7821680f4332c40f553e5736776d67a9dc1a6df6309876e290d",
+    "evidence/mini-length8-completed-audit-20261114-r1092/closed-input-hashes-private.json": "604f6282670a440f0423f026d8752385894920edb6c1111c5d116821be22bdb8",
+    "evidence/mini-selected-terminal-offline-audit-20261114-r1090/native-boundary.json": "f0769df02426a60087d1a3fab4d5bf216e06248bb70766da7058cae0dac80a33",
+    "evidence/halo-q2-mini-selected-terminal-20261114-r1088/task-summary.json": "8e754570ab9fe2c5bb6859f86f03be96a3f4e9bbe4744c8829b9ade7437292ab",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/halo-q2-mini-selected-terminal-length8-20261114-r1092/external-check.py": "5ad0317cdbae20d899173e0508e730cfc7fa253baea6a348657538cc95702f83",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/external-reconciliation-20261114T180240210990Z/fresh-external.json": "0110589a58c9f7f393c20dfe7d5fbb7877d510036931d1b21422d7f1b82f18c4",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/external-reconciliation-20261114T180240210990Z/fresh-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/halo-q2-mini-selected-terminal-length8-20261114-r1092/external-reconciliation-20261114T180240210990Z/transport-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27"
+  },
+  "next": "Qualify this unchanged candidate on the full original Core19 suite under fresh admission. Keep all remaining artifact-correctness, setup and generation anomaly IDs open; one successful task does not complete the objective.",
+  "original_parser_warning_turns": 0,
+  "original_duration_cap_applications": 0,
+  "zero_usage_native_agent_steps": 0
+}

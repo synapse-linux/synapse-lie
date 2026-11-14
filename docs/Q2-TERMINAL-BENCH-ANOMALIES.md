@@ -11,6 +11,20 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1092's original scheduler qualification is now closed: PASS in1558.099747 s,
+18physical/native replies, zero parser rejections/warnings/empty finals. All18
+actual terminal decisions and history tails match independent conditional
+reconstruction. No exact token episode or bounded nonempty tool-feedback cycle
+is found; semantic loop freedom remains unproved. The prior R1088 DRY4 attempt
+had39 replies/11rejections/two empty finals and took2820.250405 s. Only allowed
+length4 to8 changes generation; numerical server and original harness remain.
+Different generated work means no isolated kernel-speed claim. This supports
+full original-suite qualification, not closure of all generation/content items.
+The stable count stays three closed/five open. All406 hashes verify after
+explicit port-only reconciliation; native external/observer/collection failures
+and a local provenance-helper report failure remain retained separately.
+[Closed candidate result and exact limits](development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json).
+
 R1081 is fully retired and collected: both original tasks PASS once, without
 exceptions. R1085 reconciles all 43 physical/native response boundaries but
 retains 16 parser rejections in scheduler, including three real reasoning-only
@@ -69,11 +83,11 @@ Six commands, native/local review and all216collected hashes pass; external
 retirement completes. No task retry or generation repair; stable count stays3/5.
 [Paired original-weight result](development/validation/mini-actual-terminal-paired-result-r1091-2026-11-14.json).
 
-R1092 now qualifies the length8 candidate in one original scheduler attempt,
+R1092 was admitted to qualify the length8 candidate in one original scheduler attempt,
 same server, medium/MTP/ROCm10 and qualified EOS capture. Only the allowed
 length changes generation. Admission is17:32:22 UTC, plan`b04ea0a7`; all42HOST
-scope controls and fresh live gates pass. Original outcome and generation-error
-burden remain pending. No original harness change, automatic retry or promotion;
+scope controls and fresh live gates pass. Its final outcome is now above.
+No original harness change, automatic retry or promotion;
 three stable IDs remain closed/five open.
 [Actual candidate scope](development/validation/mini-dry-length8-original-start-r1092-2026-11-14.json).
 
