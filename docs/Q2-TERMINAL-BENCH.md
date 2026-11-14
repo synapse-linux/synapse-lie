@@ -38,7 +38,7 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At20:25:58 UTC, **eight of19 tasks are finished: eight PASS, zero FAIL**.
+At20:44:21 UTC, **eight of19 tasks are finished: eight PASS, zero FAIL**.
 `headless-terminal` is running. This is finished-task metadata from the same live
 scope; collection, native format review and whole-window retirement are pending.
 
@@ -62,11 +62,18 @@ checks await complete retirement and collection.
 
 **Live A02 signal:** first observed20:24:57 UTC during`headless-terminal`,
 the core counters reach one`reasoning_only_stops`and one`empty_open`;
-backend failures and token-loop episodes remain zero. The task is still in
+backend failures and token-loop episodes are zero at that observation. The task is still in
 progress. These counters are not a native parser or task verdict, and do not
 establish an EOS probability or numerical cause. Exact original-turn binding
 awaits retirement/collection. The length8 profile therefore does not close the
 empty-final anomaly and remains unpromoted; the full frozen suite continues.
+
+**Live token-repeat signal:** first observed20:42:13 UTC in the same headless
+task, the core records one answer-channel episode, zero reasoning-channel
+episodes and zero detector-stopped jobs. Backend failures remain zero.
+Exact token pattern, native parser effect and whether repetition is required
+task content or unproductive generation remain unreviewed. This is a signal
+under A01, not a proven semantic/action cycle or a task FAIL.
 
 R1096 checks the reasoning/history HTTP hypothesis from pinned sources. Gufo
 and LIE use the same separate reasoning/final field names; original Harbor

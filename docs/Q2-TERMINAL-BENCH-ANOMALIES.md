@@ -22,7 +22,7 @@ No original harness or numerical change, full-suite score or issue closure is cl
 The stable count remains three closed/five open until broader evidence exists.
 [Full original admission and limits](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At20:25:58 UTC, eight original tasks are finished, all PASS/no exception;
+At20:44:21 UTC, eight original tasks are finished, all PASS/no exception;
 `headless-terminal` is running. Regex finishes in803.254708s (13m23s), with
 24,552 reasoning tokens. Live counters establish one response growing by more
 than16,000 reasoning tokens during the captured regex interval, with no
@@ -36,6 +36,12 @@ episodes are zero. Headless remains in progress. Retain this independently of
 the eight finished PASSes; exact native turn/terminal association waits for
 retirement, and the counters establish no EOS probability or numerical cause.
 The length8 candidate does not close empty-final generation.
+First observed20:42:13 UTC, the headless task also records one answer-channel
+token-repeat episode, zero reasoning-channel episodes and no detector-stopped
+job. Backend failures remain zero. The actual token pattern/context may be
+required task output; validity, native parser outcome and unproductive-loop
+classification await retirement. Retain this A01 signal without claiming an
+A08 semantic/action cycle or a native task FAIL.
 [Finished-task checkpoint, pinned timing reference and numeric evidence](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
 
 R1096 narrows a separate A02 history hypothesis without changing the active
