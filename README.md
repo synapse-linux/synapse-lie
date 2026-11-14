@@ -279,6 +279,13 @@ boundary check does not evaluate model quality or prove a generation correction.
 The [R1049 HTTP session preparation](docs/development/validation/mini-real-sampling-session-r1049-2026-11-14.json)
 binds the two original empty-final inputs and preserves real failure exits.
 HOST session controls pass; actual target capture and causal correction remain open.
+The [R1051 completed-task audit](docs/development/validation/mini-scheduler-timeout-r1051-2026-11-14.json)
+binds115received replies and identifies58real malformed/empty STOP responses,
+including35consecutive parser rejections. It preserves the original timeout
+and explicitly unavailable cancelled output; no task-quality fix is claimed.
+The [R1050 outer supervisor](docs/development/validation/mini-real-sampling-supervisor-r1050-2026-11-14.json)
+passes HOST lifecycle controls and refuses to freeze while the original suite
+is live. Actual target capture remains pending its verified release.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.

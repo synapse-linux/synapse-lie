@@ -1,3 +1,38 @@
+## 2026-11-14 — original scheduler timeout is dominated by real rejected outputs
+
+R1051 reconciles the completed `llm-inference-batching-scheduler` failure:
+AgentTimeoutError, reward zero, wall10868.352214s. All115received native replies
+match the original retired physical output and an independent whole-buffer
+reasoning/final split. There is no UTF8/channel mismatch in those responses.
+The unchanged original parser rejects58:27unterminated JSON strings,
+16unbalanced objects, two command-schema failures and13empty finals. All58
+have recorded STOP completion; the longest consecutive rejected run is35.
+These rejected turns execute no tools and account for3561.418575s prefill and
+1428.096507s decode. These timers are phase evidence, not a complete wall partition.
+
+The final cancelled call is independently counted:670reasoning/output tokens,
+no native primary reply, and no retained complete physical ID vector. The
+original contiguous collector correctly fails on116retirements/115complete
+witnesses; its exit1 remains. A separate closed-only audit retains that gap
+without assigning an early zero-ID witness to the cancelled job. At the
+task-after snapshot the core has zero active/queued jobs. No stuck cancellation
+is shown, and no exact nonempty command-feedback three-cycle is found; semantic
+progress and the generation cause remain unproved.
+
+R1050 also qualifies the bounded outer capture supervisor locally:66scope
+refusals,18unchanged helper functions, actual child/grandchild retirement,
+preserved signal exit-15, and success/failure review paths. Hardware gates in
+these HOST controls are modeled. The actual freezer exits75 before target
+contact because R1035 is still live: no frozen plan, stage or admission exists.
+The lock waiver is preserved; no five-FD or peer-ACK ownership is claimed.
+
+At01:49UTC R1035 has14receipts:11PASS, threeFAIL and one exception, with
+runner15 live. Neither the original server nor Mini/Harbor/parser is changed.
+Real capture, selected-EOS semantics, large-trace collection, causal correction
+and original task qualification remain open; stable issue count is3closed/5open.
+[R1050 supervisor qualification](development/validation/mini-real-sampling-supervisor-r1050-2026-11-14.json),
+[R1051 original failure audit](development/validation/mini-scheduler-timeout-r1051-2026-11-14.json).
+
 ## 2026-11-14 — ordinary HTTP capture session prepared against original requests
 
 R1049 prepares the next real-capture session using the two unchanged retired

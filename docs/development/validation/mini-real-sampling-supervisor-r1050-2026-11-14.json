@@ -1,0 +1,125 @@
+{
+  "schema": "synapse-lie.real-sampling-outer-supervisor-HOST.v1",
+  "date": "2026-11-14",
+  "parent_commit": "35ef63ad7",
+  "previous_goal_turn_classification": "progress: R1049 ordinary HTTP session and C17 tokenizer metadata qualified; real target capture still pending",
+  "state": "NOT_FROZEN_WAITING_R1035_RELEASE",
+  "frozen": false,
+  "admitted": false,
+  "qualification": {
+    "passed": true,
+    "CPU_only": true,
+    "new_GPU_work": false,
+    "target_contact": false,
+    "scope_refusals": 66,
+    "unchanged_qualified_functions": 18,
+    "live_predecessor_refused": true,
+    "unproved_group_not_signalled": true,
+    "real_deadline_exit_preserved": -15,
+    "owned_grandchild_retired": true,
+    "HOST_worker_flows": [
+      {
+        "workload_exit": 0,
+        "worker_exit": 0,
+        "strong_passed": true,
+        "independent_review_saved": true
+      },
+      {
+        "workload_exit": 7,
+        "worker_exit": 1,
+        "strong_passed": false,
+        "independent_review_saved": true
+      }
+    ],
+    "HOST_hardware_gates_modeled_not_target_qualified": true,
+    "source_sha256": {
+      "prepare.py": "0a79dbac7d32a66355136d46b6fad03a4333eb502b895f3dc9c6decf024dbf59",
+      "owned_helpers.py": "5a3f34739b5b0f89e14b7daf6ef761e96ba3eb5f29e5649bb2bbfa727e57f6de",
+      "controller-template.py": "64c5f9458bcb061f568b44ac012091be70dd3a1c5dedcf25e41716c0c2bbb575",
+      "window-controller.py": "87ac5c07733a10608ea9b760a9434a63f52bb1e09e6706d5c5b435d79fc83f5d",
+      "preflight.py": "5f79449eba559f5b11b2e94412678f41ebf8362853185ef5a962b42c3f507277",
+      "binding_preflight.py": "d8592001b4f68e9b8b6636c87d61848340e78f6bc5696c617e16f6495e320f15",
+      "external-check.py": "6f4adc118b1dbb129660e8c25aa5442e567695d26b1fa04d5606384ab98f7f8a",
+      "freeze.py": "d2eafb0d88ba46cf26399dc303e89c1b59905eb460209045fc50700bebab3410",
+      "launch-window.py": "217b8ec4c3714dabe6fa034fefebe20e2be8f6c1e55f74359a7c443ee5bbb559",
+      "qualify.py": "671b1bb8458811a69af7691e8df1580392d3312f27a7b235aa291bb306c4ee58"
+    },
+    "draft_sha256": "213dbfbc62fa215446230e44db6ceac07d58c4f9d9b2a5fc7ed205b9f2f48ad0"
+  },
+  "actual_qualification_exit": 0,
+  "qualification_peak_C": 85.375,
+  "freeze_gate_actual_exit": 75,
+  "freeze_gate_means": "WAIT_FOR_VERIFIED_ORIGINAL_SUITE_RELEASE",
+  "freeze_gate_target_contact": false,
+  "new_target_stage": false,
+  "current_original_scope_changed": false,
+  "prepared_scope": {
+    "per_request_seconds": 1800,
+    "preflight_seconds": 120,
+    "workload_seconds": 4500,
+    "review_seconds": 7200,
+    "whole_seconds": 14400,
+    "cpu_limit_mc": 100000,
+    "server_sha256": "a459d7d2c51098a7004c309be229d949f6751d3896fd49b25beb310e0ae4be0c",
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "required_free_ports": [
+      8000,
+      19880
+    ],
+    "collection_limits": {
+      "per_file_bytes": 68719476736,
+      "uncompressed_bytes": 75161927680,
+      "remote_disk_floor_bytes": 12884901888
+    }
+  },
+  "controls": {
+    "live_original_keeper_refused": true,
+    "unproved_or_reused_group_not_signalled": true,
+    "actual_failed_child_exit_preserved": -15,
+    "owned_grandchild_retired": true,
+    "HOST_worker_success_and_failure_paths": [
+      {
+        "workload_exit": 0,
+        "worker_exit": 0,
+        "strong_passed": true,
+        "independent_review_saved": true
+      },
+      {
+        "workload_exit": 7,
+        "worker_exit": 1,
+        "strong_passed": false,
+        "independent_review_saved": true
+      }
+    ],
+    "hardware_gates_modeled_not_target_execution": true,
+    "earlier_local_preparations_preserved_before_qualification": true
+  },
+  "receipt_sha256": {
+    "evidence/mini-real-sampling-supervisor-kit-20261114-r1050/local-qualification.json": "ceb97427b0751d94243cff0104a353c313d5818570deac41d98f3b61878cea45",
+    "evidence/mini-real-sampling-supervisor-kit-20261114-r1050/plan-draft.json": "213dbfbc62fa215446230e44db6ceac07d58c4f9d9b2a5fc7ed205b9f2f48ad0",
+    "evidence/mini-real-sampling-supervisor-kit-20261114-r1050/qualify-thermal/result.json": "638c6fa489274109aa13744e96eb17aa9338b0dfad588975ba59e3760f567520",
+    "evidence/mini-real-sampling-supervisor-kit-20261114-r1050/qualify-thermal/command.log": "4ce93851432fd9bd2c0d5faf138e35fa6554f617754f84f3e742eb34d487b464",
+    "evidence/mini-real-sampling-supervisor-kit-20261114-r1050/freeze-gate.exit.json": "dc9b41b0fb2247db8d5e58354219d0bb45c86a5a38b86ba622a04f02ccc9b81c"
+  },
+  "new_GPU_work": false,
+  "new_original_model_forward": false,
+  "original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "policy_promoted": false,
+  "future_grant": false,
+  "remaining": [
+    "Wait for all original nineteen receipts, collected inventory, strong closure, release and external verification.",
+    "Freeze against the actual latest released predecessor, then pass fresh runtime/ownership/resource gates before stage.",
+    "Execute target loader and matching replay/server math runtime checks, then the two actual original-body captures.",
+    "Verify selected EOS decisions against the tokenizer stop predicate and retired physical terminal metadata.",
+    "Add bounded collection for possible large trace files; do not reuse the smaller original collector without an explicit inventory.",
+    "Qualify a real causal correction and original task behavior; HOST controls and saved-history policy deductions are not fixes."
+  ],
+  "limits": [
+    "No new GPU admission, model inference, target runtime qualification or numerical equivalence follows from HOST process tests.",
+    "The original lock waiver is retained; no five-FD ownership or peer acknowledgement is claimed.",
+    "Original entropy seed, headers and exact cohort/KV state were not captured, so body replay is not exact trajectory reproduction.",
+    "Trace caps and time bounds preserve failure; reaching a terminal event within those bounds is not guaranteed."
+  ]
+}

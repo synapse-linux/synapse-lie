@@ -11,6 +11,31 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1051 identifies a concrete rejected-output cost in the completed scheduler
+task, which fails with AgentTimeoutError after10868.352214s. All115received
+replies match their physical IDs and independently reconstructed channels.
+Of58rejections,27have unterminated JSON strings,16unbalanced objects, two
+invalid command schemas and13empty finals; all58record STOP. A consecutive
+run of35rejections executes no tools. Rejected turns consume3561.418575s of
+prefill and1428.096507s of decode. This localizes observed malformed output
+before the native parser; DRY, MTP, EOS and numerical causality remain open.
+
+The cancelled final call is explicitly separate:670counted reasoning tokens,
+no completed native response and no retained complete physical vector. The
+original collector's exit1 is retained. A separate completed-only reader proves
+115bound replies without manufacturing the116th packet. Post-task active/queued
+counts are zero; no hung core job is shown. No exact nonempty command-feedback
+three-cycle is observed, which does not establish semantic progress.
+
+R1050's outer supervisor/freezer is now HOST-qualified, including66scope
+refusals and preserved real child exits, but its hardware checks are modeled
+in those controls. The actual freeze gate returns75 without target contact;
+there is no frozen/admitted diagnostic while R1035 remains live. At01:49UTC
+the original suite has11PASS/threeFAIL/one exception in14receipts and runner15
+active. No issue closes, policy is promoted or original harness/server changes.
+[R1050 scope and remaining execution gates](development/validation/mini-real-sampling-supervisor-r1050-2026-11-14.json),
+[R1051 physical/native and syntax evidence](development/validation/mini-scheduler-timeout-r1051-2026-11-14.json).
+
 R1049 prepares the ordinary HTTP session needed for actual diagnostic capture.
 Both original bodies and physical inputs are hash-bound; empty answers remain
 observations, and actual child/trace failure exits are preserved without retry.
