@@ -293,6 +293,9 @@ The [R1053 EOS check](docs/development/validation/mini-selected-eos-r1053-2026-1
 also requires the selected final token to match the supplied stop predicate
 and retired terminal metadata. HOST controls pass; actual model capture and
 the cause of premature STOP remain unqualified.
+The [R1054 capture kit](docs/development/validation/mini-real-sampling-ready-r1054-2026-11-14.json)
+binds the current reviewer and bounded collection methods. HOST controls pass;
+the original suite is still active, so no new diagnostic is frozen or admitted.
 
 At R913's initial checkpoint,2026-11-10 11:09UTC,the fresh full Core-19
 medium/MTP/ROCm10 suite was admitted and the first original task was active.

@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1054 refreshes and HOST-qualifies the actual capture recipe with the current
+selected-EOS reviewer; its stage hashes now match. Bounded read-only collection
+checks the closed receipts, rehashes every inventoried remote file and transfers
+only smaller artifacts. A retained large trace is explicitly outside local
+collection. Nineteen refusal cases and actual child exits0/9/7/0 pass; none is
+original-model evidence. Both no-scope gates return75 without target contact.
+At02:28UTC the original suite has15receipts/12PASS/threeFAIL/one exception and
+runner16 live. Actual capture and causal/task correction remain pending verified
+suite release; no stable anomaly closes or model policy changes.
+[R1054 current recipe and collection boundaries](development/validation/mini-real-sampling-ready-r1054-2026-11-14.json).
+
 R1053 implements the missing selected-EOS check for pending TB-A02 capture.
 An optional private tokenizer/terminal policy requires the omitted selected
 head/verified/residual EOS to match the retired physical witness; arbitrary

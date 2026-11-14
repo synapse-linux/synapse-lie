@@ -1,3 +1,24 @@
+## 2026-11-14 — current capture inventory and bounded collection are qualified locally
+
+R1054 refreshes the unfrozen capture kit with the current EOS-aware replay and
+prepared reviewer. All staged source/size pins match. The unchanged supervisor
+methods pass66scope refusals,18helper equivalence checks and actual owned-child
+success/failure/retirement controls. Original inputs, saved server and generation
+policy remain unchanged; hardware gates in HOST controls remain modeled.
+
+The new read-only collector verifies plan/strong/release/external retirement
+before rehashing the inventory. It leaves the potentially large trace remote
+and transfers bounded smaller files, checking them locally. Two manufactured
+closed-packet cases,19refusals and four actual local child exits0/9/7/0 pass.
+A valid archive cannot hide a failed transport. Remote-retained bytes are never
+claimed locally collected. The actual target collection has not executed.
+
+Freezer and collector both exit75 without target contact while no new frozen
+scope exists. At02:28UTC original R1035 has15receipts/12PASS/threeFAIL/one
+exception, runner16 live; `build-cython-ext` passes in3751.727202s. The original
+collector remains live. No new GPU scope, task retry or policy promotion occurs.
+[R1054 inventory, collection limits and execution prerequisites](development/validation/mini-real-sampling-ready-r1054-2026-11-14.json).
+
 ## 2026-11-14 — selected EOS must match the physical terminal
 
 R1053 adds optional private terminal-policy verification to the offline C17
