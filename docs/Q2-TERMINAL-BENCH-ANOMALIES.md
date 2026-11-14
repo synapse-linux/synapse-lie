@@ -1602,6 +1602,17 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  **R1082:** all three R1069 empty finals are real end-of-turn STOPs with no
+  RAM/resident cache hits, no requested stop string, no thinking/forced-token
+  limit, and more than 240K remaining context tokens. Physical/native boundaries
+  agree. This excludes those concrete cache/cap/transport explanations for these
+  cases, without proving the remaining sampler/neural cause. Actual terminal
+  logits/RNG were not captured; private physical frontiers alone cannot replay
+  the original entropy or KV state. **Next bounded block:** opt-in selected-token
+  diagnostic capture preserving raw rows/history/RNG and explicit partial-stream
+  coverage; default generation, full-trace strictness and original harness stay
+  unchanged. No implementation or new GPU scope is claimed by that preparation.
+  [Exact retired classification](development/validation/mini-length4-empty-stops-r1082-2026-11-14.json).
   R1039 observes two new global thinking-only stops while regex-log is active;
   all seven completed-task deltas are zero. The active task's physical/native
   packet must complete before classifying these replies. The first 54 audited

@@ -1,3 +1,38 @@
+## 2026-11-14 — first qualified-cache task PASS; three old empty STOPs classified
+
+R1081's first original task now passes in 977.679944 s (16m18s), no exception,
+25,167 reasoning tokens; the earlier R1069 passing attempt took 1929.203424 s
+(32m09s),51,015 reasoning tokens. The second task remains active under the same
+keeper 785220/start 23141539. This is a partial application observation, not a
+causal cache speedup or final two-task/whole-suite result. The source-bound
+starting record retains an immutable first-task observation; no raw active
+trajectory or task reply is inspected and no task is restarted.
+
+R1082 rehashes the retired R1069 physical/native joins for its three EMPTY_FINAL
+responses. They emit 7774/6869/1830 reasoning tokens and stop on the same model
+end-of-turn marker without a final answer. All three have zero RAM/resident
+prefix reuse, no requested stop strings, no reasoning limit or forced thinking,
+and 247248/242697/244113 remaining context tokens. Cache reuse and output/context
+exhaustion therefore do not explain these three failures. The native parser
+matches the physical empty answers; transport did not discard a final answer.
+All exact private frontiers are retained; this is not a new model forward or an
+original entropy/KV replay. The actual original terminal logits/RNG are missing.
+
+R1083 verifies official Gufo source at pin f783fedb and all five retained-provider
+source bindings. The inspected prompt initialization/reset/accept contracts do
+not identify a missing prompt-seeding path. The pinned Gufo SamplingConfig has
+no DRY option; LIE's explicit DRY-law reference is llama.cpp. Source contracts
+are not whole-application or generation-quality equivalence. Both HOST audits
+exit 0, peaks 87/84.625 C, and leave the three-closed/five-open register intact.
+
+Next bounded block under TB-A02 is selected-decision capture of actual terminal
+rows/state, preserving full-trace strictness and unchanged generation. A private
+preparation contract is retained; no implementation, new server, GPU plan or
+future admission is claimed. R1081 remains the sole current GPU scope.
+[Retired empty-stop evidence](development/validation/mini-length4-empty-stops-r1082-2026-11-14.json) ·
+[Pinned history contracts](development/validation/mini-pinned-sampler-history-source-r1083-2026-11-14.json) ·
+[Current original task observation](development/validation/mini-qualified-cache-original-start-r1081-2026-11-14.json).
+
 ## 2026-11-14 — original Mini timing/error check now uses the qualified cache
 
 The first prepared application probe R1080 used a stale model ID. It received
@@ -8,7 +43,7 @@ result. The fresh R1081 validator now rejects this mismatch before stage.
 
 R1081 is admitted13:07:54UTC, plan SHA256
 `41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8`,
-keeper785220/start23141539, selected server785225/start23141612. The initial
+keeper 785220/start 23141539, selected server785225/start23141612. The initial
 application guards complete and original runner-01 is active. The same two
 original tasks, medium/MTP/ROCm10 and DRY4 policy are retained; the updated serving build uses the qualified coherent C17 cache
 core with unchanged numerical archives. This is an application-level comparison,

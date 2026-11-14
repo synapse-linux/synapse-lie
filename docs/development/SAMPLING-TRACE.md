@@ -40,6 +40,32 @@ A retained owner-release failure retains both contexts until process exit and
 does not create a false terminal trace. No raw IDs, rows or request content are
 printed by the count-only reader or added to management endpoints.
 
+## Pending selected-decision capture block
+
+This is a preparation contract, **not an implemented CLI or GPU qualification**.
+[R1082](validation/mini-length4-empty-stops-r1082-2026-11-14.json) proves three
+retired empty replies are genuine model STOPs, without cache reuse or exhausted
+limits; their actual terminal target rows/RNG were not recorded. Capturing an
+entire long original conversation exceeds practical full-trace byte bounds.
+
+The next coherent C17 block will add explicit immutable selected-token capture,
+serializing only matching decision events with their raw rows/history/RNG.
+Default full capture, existing public structures, callback ABI and wire bytes
+remain unchanged. A distinct owner-only selection-policy sidecar must declare
+partial coverage and the separate source-event/selected-record limits. Selected
+capture must always leave the full-inference completeness claim false and use
+an explicit typed selection-completeness close path. Genuine cap/missed/invalid/
+write/fsync/close failures remain failures; no owner-release error is suppressed.
+
+Startup-only selection must reject invalid/duplicate/oversize policies and HTTP
+configuration. Dedicated reader/normal/native sanitizer fixtures must verify
+selected rows against full fixtures, borrowed lifetimes, interleaved jobs,
+proposal/deferred distinctions, original generation identity, fault/limit exits
+and rejection of false full-coverage claims. No EOS masking, generation policy,
+model operation, additional draw or original Mini/Harbor/parser change belongs
+in this diagnostic. Actual terminal association still requires a retired witness.
+This preparation creates no new GPU scope while R1081 is active.
+
 ## Effective state and API versions
 
 Scope ABI 2 extends the unqualified R1041 scope ABI 1 with a separate borrowed

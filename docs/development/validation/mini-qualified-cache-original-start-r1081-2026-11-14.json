@@ -3,7 +3,7 @@
   "date": "2026-11-14",
   "run_label": "halo-q2-mini-dry-length4-cache-20261114-r1081",
   "plan_sha256": "41c36f60f8cbe1cdd57e1d1dac9dfe2a4dcefb181b77a9f586eadf2bc1cb8ad8",
-  "state": "ADMITTED_FIRST_ORIGINAL_TASK_ACTIVE",
+  "state": "ADMITTED_SECOND_ORIGINAL_TASK_ACTIVE",
   "observed_at": "2026-11-14T13:10:24.449017+00:00",
   "admission": {
     "at": "2026-11-14T13:07:54.211081+00:00",
@@ -52,7 +52,35 @@
     "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/prepared-source-binding.json": "4d71c28110d0b1e0d7638e5f984400aad65c3bcfe5c05e3b2453c9743915e40d",
     "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/host-controls-complete.json": "1e0b5bc96a045e0ab6680ca56c52430e080c85ffa9d513035ce8896f6b5a8492",
     "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/observer-source-binding.json": "f48dbb8936847c7bc5ea0c57b84470ee5676c57ae374a7d40d7962ef1d697261",
-    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/start-observation.json": "50eb7e43a1907d21ebeef32bc1d3afdafc757d584577fe4f395c6dffa27e54b5"
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/start-observation.json": "50eb7e43a1907d21ebeef32bc1d3afdafc757d584577fe4f395c6dffa27e54b5",
+    "evidence/halo-q2-mini-dry-length4-cache-20261114-r1081/first-task-observation.json": "879401c46c5993a8dcbcab5333f0a1e5685bbfda66fdc5f89387ac7ade13857f"
   },
-  "first_original_task_active": true
+  "first_original_task_active": false,
+  "partial_first_task_observation": {
+    "observed_at": "2026-11-14T13:39:50.623167+00:00",
+    "task": {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "original_wall_seconds": 977.679944,
+      "phase_rates": {
+        "prefill": 1135.1378741074886,
+        "decode": 36.7597960787626
+      },
+      "MTP": {
+        "mtp_drafted_tokens": 22314,
+        "mtp_accepted_tokens": 15845
+      },
+      "reasoning_tokens": 25167,
+      "exception_type": null
+    },
+    "second_task_active": true,
+    "full_scope_retirement_and_raw_audit_pending": true,
+    "causal_cache_speedup_proven": false,
+    "original_task_retried": false,
+    "observation_sha256": "879401c46c5993a8dcbcab5333f0a1e5685bbfda66fdc5f89387ac7ade13857f"
+  },
+  "initial_state": "ADMITTED_FIRST_ORIGINAL_TASK_ACTIVE"
 }
