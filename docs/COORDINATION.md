@@ -20350,3 +20350,45 @@ admission, reservation or future grant. Any numerical follow-up needs a fresh
 frozen plan and live boot/registry/KFD/model/resource/thermal gates, preserving
 the failed native external receipt and explicit later positive reconciliation.
 [Final inventory, outcomes and native anomaly audit](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json).
+
+
+## 2026-11-15 — R1110 fresh exact-prefix numerical scope, not a Mini retry
+
+Frozen plan`9258ec9f67f00cdf4297a0f3857047f20781b429f8a1591b7e5b91e689724bce`,
+label`halo-q2-mini-headless-fresh-reference-20261115-r1110`. Three actual closed
+R1094headless frontiers,5548/8948/6474physical tokens, are reconciled against
+final strong inventory. Saved LIE and independent original-Q2 clients only;
+six sequential bounded processes, native RoPE/context262144/chunk2048/DRY8,
+zero warmup/fresh seed42, same read-only original model. No original logits
+exist in R1094; this compares fresh numerical states, not original HTTP/KV/RNG
+resumption, task quality or throughput. No original Mini task rerun.
+
+Fifty-eight actual HOST contract controls pass; full real source reconciliation
+validates. Twenty-eight numerical lifecycle bodies and the Mini port-only
+predecessor function remain unchanged, as do the qualified producer/reviewer
+modules. Fresh read-only registry/boot/KFD/model/resources/thermal/ports and
+unchanged predecessor checker gates pass, then repeat before stage/admission.
+The native failed R1094external bytes remain intact; explicit later positive
+reconciliation is required. CPU100C, per case1200s/workload4200s/whole5400s;
+automatic owned process/group closure, hash collection, independent review,
+release and two external scans. Standing owner-waived leases=[]/ports=[],
+peer_ACK_claimed=false; no build/install/tuning/conversion/cleanup/default
+promotion, foreign termination, reservation or future grant. Notice is not
+admission; START/FINE require actual receipts.
+
+
+## 2026-11-15 — R1110 FINE: six numerical processes; no Mini retry
+
+Plan9258ec9f admits01:29:07.792674UTC, keeper1040130/start27588887.
+Four masked input/loader checks and six numerical processes exit as expected;
+independent review and complete local replay exit0 and match exactly.
+All461collection hashes verify. Stronge694e12e99cd650086b630a5339250c4b6d19dec12a58c213ee5b8441a4582f6;
+release86f0ac4cd9bf5a5f247f932041df5b05cc0df111146bc5f37d9e9b754e83c7fa
+at01:34:43.782091UTC. External checker exits0: two empty owned PID/start/group/
+KFD scans, both ports free, boot/model-stat/receipt/registry bindings intact.
+Three cold repeat pairs are bit-identical, while two conditional terminal ranks
+differ from the independent backend; no numerical-quality equivalence is
+claimed. No original task attempt, numerical rebuild/default change, owned
+job/lease/waiter/reservation or future grant remains. Any later work needs its
+own frozen scope and fresh live gates; standing owner-waived leases/ports stay
+explicit. [Qualified result and original-state limits](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json).

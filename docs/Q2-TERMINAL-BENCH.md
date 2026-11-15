@@ -92,6 +92,23 @@ to401with the actual four-completion pre-task baseline. No model/task retry,
 harness patch or quality fix is claimed; the register stays3closed/5open.
 [Final original outcomes, per-task phases, Gufo reference and native anomaly counts](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json).
 
+The subsequent R1110exact-prefix comparison finishes six saved-client GPU
+commands without another Mini attempt. All461hashes and complete native/local
+review pass; three LIE cold repeats are bit-identical. On two current headless
+frontiers LIE ranks stop first (raw mass85.7461/82.1156%), while independent
+original-Q2 ranks it second (24.6068/36.1060%). The third control ranks it second
+in both, below0.1%. All33initial sampling rows match their common frontier;
+the first two cases stop before any MTP draft in all eleven arms.
+
+These are conditional observations, not original live-state replay or proof
+of faulty arithmetic. Earlier HC precision controls demonstrate why the
+independent backend is not itself a full-precision accuracy oracle. No EOS
+mask, JSON injection, harness edit, global MTP disable or numerical replacement
+is justified merely by matching its output. The current stage/accuracy
+localization remains open. Strong/external retirement succeeds at01:34:43UTC;
+no future window or quality fix is granted by this diagnostic.
+[Frozen inputs, complete comparisons and limitations](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json).
+
 The earlier diagnostics below retain their original preliminary status. Their
 listed native sources are now bound by the final reconciliation above; no
 historical report or failed outcome is rewritten.

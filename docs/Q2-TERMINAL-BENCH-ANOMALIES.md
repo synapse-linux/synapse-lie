@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**R1110numerical follow-up:** three exact closed R1094prefixes, six saved-client
+GPU processes, all461hashes/native and complete local review pass. Cold LIE
+repeat rows are bit-identical. For the empty/bare-object frontiers, raw terminal
+rank is1in LIE versus2in independent original-Q2; masses85.7461/82.1156% versus
+24.6068/36.1060%. The whitespace control is rank2in both, below0.1%mass.
+These are raw full-softmax observations, not final filtered probabilities.
+
+All33actual initial sampling rows match the common cold frontier. In each of
+the first two cases, eleven arms stop before any MTP proposal/verification row.
+This does not establish original live-cache/RNG causality or a broken kernel.
+R1029/R1031already expose a reference HC precision difference and a close native
+fixed-operand F32 control; backend agreement is not an accuracy oracle. Locate
+the current numerical cause before proposing an arithmetic change. No EOS mask,
+forced JSON, original retry or quality/default promotion; A01/A02stay open.
+The scope is strongly closed and externally retired; no current .157owner or
+future grant. [Qualified conditional comparison](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json).
+
 **Final R1094/R1109checkpoint:** all19original tasks finish once,16PASS/three
 genuine FAIL/zero exceptions. The failed rewards are headless cancellation,
 Mailman announcement flow and OpenSSL's missing script dependency. All2419

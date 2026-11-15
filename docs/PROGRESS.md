@@ -1,3 +1,36 @@
+## 2026-11-15 — current headless prefixes: conditional stop differs before MTP proposals
+
+R1110uses three exact R1094headless prefixes after final source reconciliation.
+Six saved-client original-Q2 GPU processes and native/complete local review
+exit0;461inventory hashes verify. Three independent LIE reconstructions match
+bit for bit. No Mini task, model file, numerical object or default is changed.
+
+| Fresh fixed frontier | LIE raw terminal rank / mass | Independent Q2 rank / mass |
+| --- | ---: | ---: |
+| Empty after reasoning | 1 / 85.7461% | 2 / 24.6068% |
+| Unclosed object | 1 / 82.1156% | 2 / 36.1060% |
+| Nested whitespace | 2 / 0.0766% | 2 / 0.0938% |
+
+All33actual initial sampling rows equal their common frontier. For the first
+two cases, all eleven requested-budget arms stop at the singleton selection,
+before any proposal or verification row. This narrows these fresh first stops
+away from MTP proposal generation; it does not resume original HTTP/KV/RNG
+state or establish the original task failure's cause. Raw softmax mass is not
+the final top-k/top-p/DRY sampling probability.
+
+The independent backend is not a full-precision oracle. Earlier R1029/R1031
+controls already show a different HC precision contract, with a close native
+fixed-operand F32 comparison. Do not replace accurate native arithmetic merely
+to match that reference. Current per-stage numerical cause remains unlocalized;
+no kernel-speed, wrong-kernel, quality-fix or default-promotion claim follows.
+The existing kernel-specialization method is used to bind reached paths and
+accuracy controls before changing an operator; no new kernel is written.
+
+Admitted01:29:07UTC, released01:34:43UTC; stronge694e12e/release86f0ac4c.
+Two external PID/group/KFD scans, ports, model-stat and registry checks pass.
+No owned job or future grant remains; stable register3closed/5open.
+[Actual conditional rows, execution bindings and limits](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json).
+
 ## 2026-11-15 — original full Mini finished: 16 PASS / 3 FAIL, final native audit
 
 R1094completes all19original tasks once,16PASS/threeFAIL/zero exceptions.
