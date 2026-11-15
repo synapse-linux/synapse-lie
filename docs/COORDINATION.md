@@ -20504,6 +20504,7 @@ above16384are three Mailman calls and one successful regex-log call; these are
 scope counts, not predicted alternative answers or saved time. No cap is
 promoted. Current src/include match the selected server's source commit969f41cc.
 No GPU/model/task work or original score change from this audit.
+[Verified closed-call budget audit](development/validation/mini-generation-budget-audit-r1116-2026-11-15.json).
 
 R1117's high-only plan is withdrawn before stage to include the already-qualified
 selected-terminal recorder in the actual follow-up. A fresh read-only check
