@@ -1,3 +1,20 @@
+## 2026-11-15 — R1133 retired regex collection and unstarted preparation refinement
+
+The completed regex command is verified exit0 and PID/start-retired before
+reading its original receipt/trajectory and seven private calls. HOST template
+and metadata-token decoding preserve four parser failures, including the short
+empty final; no active trajectory, command execution or original retry. Copied
+artifacts still require final strong-inventory reconciliation.
+
+The local next-control preparation now reuses the actual current server/full
+trace for four one-token derived requests in two lifecycles. It supersedes only
+the unstarted/unfrozen R1132FNV-candidate draft; same private inputs, no stage,
+admission, waiter, reservation, new runtime code or future grant. The long-scope
+initial-anchor candidate remains local. R1118completion, source/final-I-O
+reconciliation, strong closure and external release must precede a newly frozen
+numerical scope with live gates.
+[Exact bindings and refined preparation](development/validation/mini-high-regex-completed-r1133-2026-11-15.json).
+
 ## 2026-11-15 — R1132 retired numeric reads and private HTTP input preparation
 
 Only metadata from fourteen already-bound retired requests is read. HOST

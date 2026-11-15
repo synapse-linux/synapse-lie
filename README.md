@@ -2,7 +2,8 @@ The [optional initial-target diagnostic](docs/development/validation/mini-initia
 now has a default-off server integration and26passing HOST CTests, including
 ASan/UBSan/default LSan. It records private first-target RNG metadata without
 changing generation. Original-model qualification is still pending; the active
-Mini suite keeps its immutable earlier server and is 7/19 PASS at 08:01 UTC.
+Mini suite keeps its immutable earlier server and is 8/19 PASS at 08:30 UTC;
+headless-terminal is active at that checkpoint.
 No generation-quality correction or complete high-profile result is claimed.
 The [real-provider HOST link](docs/development/validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json)
 now rebuilds59C17archives while preserving six numerical archives exactly;
@@ -45,6 +46,16 @@ admission checks pass; no cache defect is proven. A same-HTTP cold/RAM compariso
 is prepared at the first target, before generated-prefix/MTP scheduling can
 confound the observation. It reuses the existing candidate and creates no new
 GPU admission; the original suite must first complete and release.
+
+The [completed regex audit](docs/development/validation/mini-high-regex-completed-r1133-2026-11-15.json)
+retains four parser rejections despite PASS, including a physical empty final
+after only 646 reasoning tokens. One malformed answer is entirely cold, without
+RAM/live-cache reuse. Seven checked prompts and physical/native boundaries
+match. The first eight high tasks have nine rejections versus medium's one;
+this is a partial stochastic comparison, not a full quality verdict. The next
+cache control can use the current server's existing full trace and four bounded
+requests to compare raw first-target rows; the earlier unstarted FNV/candidate
+draft is superseded. No new server code or GPU admission is needed to prepare it.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**R1133 checkpoint, 08:30UTC:** 8/19 original high tasks PASS, zero exceptions,
+headless-terminal active. Regex has four native parser rejections, including a
+physical empty final after646reasoning tokens; its cold reply2 is malformed too.
+Seven prompt/template and output/native boundaries match. The first eight tasks
+already pass in both profiles, while high has9rejections/147replies versus
+medium1/89. Higher thinking is not promoted; RAM restore and long reasoning do
+not explain all observed failures. No stable issue closes. The next unstarted
+cache-control preparation reuses current-server full trace for bounded raw
+first-target rows, superseding the earlier FNV draft without any GPU admission.
+[Closed eighth-task evidence and scope](development/validation/mini-high-regex-completed-r1133-2026-11-15.json).
+
 **R1131 checkpoint, 08:01 UTC:** 7/19 original high tasks PASS, zero exceptions,
 regex-log active. COBOL passes but contains three parser rejections, including
 one actual empty final after 9,385 reasoning tokens. All six inspected prompt
@@ -1933,6 +1944,12 @@ without changing native rewards or hiding warnings. These are investigation
 priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A01 — P1: excessive reasoning and within-response repetition.**
+  **R1133:** regex PASS retains four original parser rejections. Reply2 is
+  already malformed with zero cached/live tokens; seven physical boundaries
+  and original-template inputs match. Among the first eight tasks, high has
+  nine rejections/147replies versus medium one/89. Different trajectories and
+  partial task coverage do not establish causal policy or kernel quality.
+  [Cold malformed reply and completed eighth-task audit](development/validation/mini-high-regex-completed-r1133-2026-11-15.json).
   **R1131:** high COBOL passes but generates213767reasoning tokens over52replies
   and has three actual parser rejections; medium passed with5577reasoning
   tokens/12replies and no rejection. Six prompt/template and response-boundary
@@ -2053,6 +2070,13 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  **R1133:** regex reply10 is physically empty after only646reasoning tokens,
+  natural STOP/budget0/forced0. This remains open beyond any long-thinking-cap
+  hypothesis. Seven physical/native and original-template matches pass; actual
+  neural/terminal cause is not replayed. Prioritize the unstarted bounded full-
+  first-target cold/RAM control with the current server, not the superseded
+  FNV-candidate draft; no original retry, new code or admission follows here.
+  [Brief empty final and refined input preparation](development/validation/mini-high-regex-completed-r1133-2026-11-15.json).
   **R1132:** fourteen retired requests have aligned RAM frontiers and remaining
   prefill. The actual typed KVC route differs from native snapshot restore;
   its residual-validity metadata is not encoded, but explicit hidden input

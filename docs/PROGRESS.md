@@ -1,3 +1,34 @@
+## 2026-11-15 — R1133 short empty regex final and cold malformed output
+
+The eighth original high task passes in2032.789033s, but has four native parser
+rejections (2/3/9/10). Reply10 has646reasoning tokens and zero physical answer
+bytes; natural STOP, numeric budget0/forced tokens0. Reply2 is INVALID_JSON
+with zero cached/live-cached tokens. RAM restore is therefore not a universal
+explanation for these format failures, and long-thinking caps are not a general
+demonstrated correction. All seven checked original prompt templates and
+physical/native response boundaries match. Both HOST checks exit0, peak88.625C.
+
+Medium regex passed in803.254708s with four replies and no parser rejection;
+high has13replies/54089reasoning tokens. Its core decode costs1694.208s,
+prefill27.588s, original verifier24.502s. The first eight tasks pass in both
+profiles: high147replies/nine rejections versus medium89replies/one rejection.
+These are different stochastic trajectories, not an isolated engine benchmark
+or a full-suite quality result. No bounded exact nonempty action/feedback cycle
+is observed; semantic loop freedom remains unqualified. At08:30UTC the original
+suite is8/19PASS/zero exceptions, headless-terminal active. No task is retried.
+
+Refined the unstarted R1132next-control preparation: one-token derived requests
+make **existing full sampling trace** sufficient for complete first-target raw
+rows. Reuse the actual current server in two lifecycles/four derived calls:
+cold target, then prime/6144RAM target/exact9911RAM repeat. Same two prepared
+request files, no candidate build or new runtime code; this supersedes the
+unfrozen five-call/FNV-candidate draft before any stage. The optional initial-
+anchor candidate remains useful for later long capture, not required here.
+Original completion/source reconciliation/strong closure/external release and
+a fresh frozen/live gate still precede any execution. Stable issues stay
+three closed/five open; no quality policy is promoted.
+[Exact completed evidence, aggregate counts and refined preparation](development/validation/mini-high-regex-completed-r1133-2026-11-15.json).
+
 ## 2026-11-15 — R1132 actual cache path and a less confounded next control
 
 Fourteen already-bound retired request witnesses confirm nine RAM hits and

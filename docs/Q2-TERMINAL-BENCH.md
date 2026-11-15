@@ -3,10 +3,10 @@
 
 ## Active original suite: high progression with selected stop capture
 
-R1131 checkpoint, 08:01 UTC: **7/19 PASS, zero exceptions**, regex-log active.
-COBOL passes in 128m33s, but its completed trajectory contains three parser
-rejections, including one physically empty final. Twelve originals remain,
-including the active eighth; no full high-profile promotion.
+R1133 checkpoint, 08:30 UTC: **8/19 PASS, zero exceptions**, headless-terminal
+active. Regex passes in33m53s but has four parser rejections, including a
+physically empty final after646reasoning tokens. Eleven originals remain,
+including the active ninth; no full high-profile promotion.
 The optional initial-target diagnostic now passes26HOST CTests but is not
 linked/selected in this immutable active server. It changes no generation
 algorithm and still needs independent original-model qualification.
@@ -53,6 +53,24 @@ format. Neither the passing reward nor high thinking resolves A01/A02. No exact
 bounded action/feedback cycle is detected; semantic cycles remain unqualified.
 [Completed seventh-task phases and physical/template controls](development/validation/mini-high-cobol-completed-r1131-2026-11-15.json).
 
+The completed regex task adds:
+
+| Profile | Original outcome | Wall (s) | Replies | Reasoning tokens | Parser rejections / empty finals |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Medium R1094 | PASS | 803.255 | 4 | 24,552 | 0 / 0 |
+| High R1118 | PASS | 2,032.789 | 13 | 54,089 | 4 / 1 |
+
+Seven physical prompts match the original template and seven output boundaries
+match native evidence. Reply10 is physically empty after646reasoning tokens;
+reply2 is malformed without any RAM/live-prefix hit. Neither long thinking nor
+RAM restore explains every rejected response. Core decode takes1694.208s,
+prefill27.588s and the original verifier24.502s. No bounded exact nonempty
+action/feedback cycle is found; semantic loop freedom is not established.
+Across the first eight passing tasks, high has9rejections/147replies versus
+medium1/89. Different stochastic trajectories preclude an isolated engine
+performance claim or completed high-quality verdict.
+[Closed regex/native/physical audit and aggregate counts](development/validation/mini-high-regex-completed-r1133-2026-11-15.json).
+
 R1127checks four actual original OCaml calls around rejected reply8. All prompt
 bytes, including13/15/17message histories, match the original xhigh template.
 The356-byte answer and11026-byte thought match physical generation exactly;
@@ -94,6 +112,14 @@ seed42/max_tokens1. No original task retry, new frozen scope or GPU admission.
 Source/inventory/release gates remain mandatory; fingerprints are not raw-row
 cryptographic equality, numerical equivalence or task-quality evidence.
 [Reached path, metadata controls and exact prepared geometry](development/validation/mini-original-cache-state-audit-r1132-2026-11-15.json).
+
+R1133 refines that **unfrozen preparation**: with max_tokens1, the existing full
+trace can retain complete raw first-target rows rather than only FNV metadata.
+The current original server suffices; two lifecycles/four derived calls reuse
+the same request inputs for cold/6144RAM/exact9911RAM comparison. The earlier
+five-call diagnostic-candidate/FNV draft was never staged or admitted and is
+superseded. This does not start a numerical scope or qualify any row comparison;
+original final reconciliation/release and fresh frozen/live gates remain.
 
 R1125also completes the new diagnostic's real-provider HOST link without
 changing that active binary:59C17archives rebuilt, six numerical archives
