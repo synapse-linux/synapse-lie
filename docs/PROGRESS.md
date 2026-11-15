@@ -1,3 +1,66 @@
+## 2026-11-16 — R1177/R1179 actual later original MTP rows match causal AR
+
+Two actual current-provider GPU processes reconstruct exact original physical
+prefixes with unchanged C17clientab35e457and the selected49e8053bproducer's
+same64archives. No numerical object is rebuilt. The first case is an accepted
+OCaml reply23(24338prompt+125generated tokens), explicitly a positive control.
+The second is the actual regex reply10EMPTY_FINAL(18376prompt+646thought tokens).
+Both original consumed accepted verifier rows lie three physical tokens after
+their operation start; this extends the earlier first-verification-only check.
+
+Each original248320-entry row equals its fresh causal AR reconstruction bit for
+bit. For the actual regex empty final, EOS has raw probability0.9998875378961799,
+rank1and margin9.633898in both paths. No verifier/preceding-state row divergence
+is observed for that original failure. This does not establish all MTP paths,
+independent neural accuracy or why the model ends without a final answer.
+The original task, parser, reward and malformed output remain unchanged.
+
+R1177plan de90c463admits23:41:15UTC; R1179plan1d911e0badmits23:49:14UTC.
+Both preflight/workload/review and external keeper checks exit0. Owned process/
+group/KFD scans are empty, model/boot/registry/ports match; both windows are
+released. Each collection verifies90files and each local review equals native
+review. HOST replay stays under98C. These process clocks include capture and
+are not throughput comparisons. No original task retry, response repair,
+EOS suppression, policy promotion or quality-fix claim. **3 closed / 5 open**.
+[Original later-verifier joins, actual GPU comparisons and retirement](development/validation/mini-original-later-verifier-ar-r1177-r1179-2026-11-16.json).
+
+## 2026-11-16 — R1173/R1176 reconcile numerical reuse and all original failures
+
+The current producer's three retained Gufo numerical/runtime archives are
+compared member by member against the prior fixed-operand HC qualification:
+186archive members are identical; only host `engine.cpp.o` differs. The reached
+first-HC numerical entry is unchanged. These are archive members, not a count
+of GPU kernels. The old fixed-input precision observations remain reusable
+within their original bounds; they do not prove full current-model accuracy.
+Do not repeat that HC control or replace accurate native arithmetic just to
+match the independent reference's F16 output contract.
+
+All49actual high-suite parser rejections now join final original inventory,
+unique physical prompt/output counts and exact independently decoded answer/
+reasoning channels. Forty-eight actual C17metadata decoder processes pass;
+one empty physical sequence requires no decoder. Every rejection is already
+present in physical generation and has natural-stop finish. No HTTP/UTF8/
+reasoning-channel boundary corruption or output-limit termination is observed.
+The original parser reproduces15empty finals,22missing JSON objects,7invalid
+JSON objects and5missing-field objects. All21unextracted object-like replies
+also fail strict root JSON decoding; none is a complete valid JSON root refused
+by the original extractor. No parser relaxation or response repair is justified.
+
+The selected trace remains explicitly partial and failed at its source cap.
+Its750records include112target,277proposal and361verification decisions,260
+accepted. No BEGIN/END outcome frames are selected, so missing outcome data
+cannot be called zero accepted chains. Actual accepted-EOS rows can instead
+join the exact physical prefix: all260join uniquely. R1176extracts one genuinely
+later accepted verifier three tokens after operation start (24338prompt tokens,
+125actual outputs) for a positive control. The initial extractor wrongly
+required EOS inside emitted IDs; its exit1is preserved. The corrected metadata
+join recognizes that the selected stop is not appended to physical output.
+
+Four bounded HOST investigations exit0under98C, peak95.75C. No GPU/model run,
+task command execution, original retry, harness/parser edit or quality fix is
+claimed by these HOST results. Stable issues remain **3 closed / 5 open**.
+[Actual archive, all-rejection boundary and later-row joins](development/validation/mini-contracts-rejection-boundaries-r1173-r1176-2026-11-16.json).
+
 ## 2026-11-15 — R1172 actual independent Cython rows expose numerical divergence
 
 Three actual original-Q2 reference GPU processes complete under the frozen

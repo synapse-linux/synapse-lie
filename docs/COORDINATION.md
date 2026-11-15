@@ -1,3 +1,18 @@
+## 2026-11-16 — R1177/R1179 later-verifier comparisons fully retired
+
+One bounded current-provider process per scope reconstructs an exact original
+physical prefix, with no new numerical build or original-task retry. R1177
+plan de90c463admits23:41:15UTC against R1172; R1179plan1d911e0badmits23:49:14UTC
+against the actual R1177release. Fresh boot/registry/KFD/CPU/memory/model/runtime
+and unchanged external predecessor checks precede each stage/admission.
+Owner-waived leases remain `[]`; no peer ACK, reservation or future grant.
+
+Both preflight/workload/review and external keeper checks exit0. Owned process/
+group/KFD scans are empty, ports free and model metadata unchanged. Each window
+releases, each90-file collection rehashes and each local review matches native.
+No model/GPU job remains; any new scope needs fresh actual admission.
+[Exact scopes, source hashes and final strong/release receipts](development/validation/mini-original-later-verifier-ar-r1177-r1179-2026-11-16.json).
+
 ## 2026-11-15 — R1172 independent first-target scope fully retired
 
 Frozen plan951fa1421e4caeae53357b1980afad173695d99895c63303aa0f9929e721b323

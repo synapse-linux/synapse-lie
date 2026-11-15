@@ -1,0 +1,238 @@
+{
+  "EOS_masked_or_response_repaired": false,
+  "actual_original_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "cases": [
+    {
+      "HOST_replay_exit": 0,
+      "HOST_replay_peak_C": 94.375,
+      "accepted_original_verification_row": true,
+      "actual_model_processes": 1,
+      "actual_process_wall_seconds_with_capture": 38.42686646501534,
+      "actual_role_exits": [
+        {
+          "actual_exit_code": 0,
+          "role": "preflight"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "workload"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "review"
+        }
+      ],
+      "admitted_at": "2026-11-15T23:41:15.794455+00:00",
+      "collected_hashes_verified": 90,
+      "current_AR_EOS": {
+        "raw_full_softmax_terminal_probability": 0.999999929651182,
+        "raw_terminal_margin_to_next": 16.8056640625,
+        "raw_terminal_rank": 1
+      },
+      "current_AR_row_sha256": "bdf61f7d436fb5ead94dad7dc536935ca353c58ab3689c533d642daa4dff6964",
+      "current_client_restores_original_entropy": false,
+      "diagnostic_client_sha256": "ab35e457d1c71201b78b5e4b550d2e13c3249f03662f34af380cc06b10de5951",
+      "difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "external_keeper_exit": 0,
+      "external_scans": 2,
+      "history_tokens_after_original_operation_start": 3,
+      "model_metadata_unchanged": true,
+      "native_local_review_identical": true,
+      "native_reply_ordinal": 23,
+      "new_warmup_tokens": 0,
+      "numerical_objects_recompiled": false,
+      "original_EOS": {
+        "raw_full_softmax_terminal_probability": 0.999999929651182,
+        "raw_terminal_margin_to_next": 16.8056640625,
+        "raw_terminal_rank": 1
+      },
+      "original_and_current_causal_AR_rows_bit_identical": true,
+      "original_parser_rejected": false,
+      "original_row_sha256": "bdf61f7d436fb5ead94dad7dc536935ca353c58ab3689c533d642daa4dff6964",
+      "owned_groups_and_KFD_empty": true,
+      "plan_sha256": "de90c463bb444862c84ed7ce0a700f15bb37fc889f540cb4f1c62d3d02a88b89",
+      "ports_free": {
+        "19880": true,
+        "8000": true
+      },
+      "positive_control_only": true,
+      "prompt_tokens": 24338,
+      "release_sha256": "4b6e9d0cf04d6eb67f80ab028bd47c669790cc7b31b2f6c77b8840f82bc549ca",
+      "released_at": "2026-11-15T23:41:56.077592+00:00",
+      "run": "halo-q2-original-deep-verifier-current-AR-20261116-r1177",
+      "strong_sha256": "58ca33ab765b4fe448a2fd7e95c9e756c4ef1ac1affe62b4517bfc9c70f61568",
+      "task": "fix-ocaml-gc",
+      "teacher_forced_original_prefix_tokens": 125,
+      "unchanged_diagnostic_client": true
+    },
+    {
+      "HOST_replay_exit": 0,
+      "HOST_replay_peak_C": 90.125,
+      "accepted_original_verification_row": true,
+      "actual_model_processes": 1,
+      "actual_process_wall_seconds_with_capture": 52.23808809800539,
+      "actual_role_exits": [
+        {
+          "actual_exit_code": 0,
+          "role": "preflight"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "workload"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "review"
+        }
+      ],
+      "admitted_at": "2026-11-15T23:49:14.323301+00:00",
+      "collected_hashes_verified": 90,
+      "current_AR_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "current_AR_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "current_client_restores_original_entropy": false,
+      "diagnostic_client_sha256": "ab35e457d1c71201b78b5e4b550d2e13c3249f03662f34af380cc06b10de5951",
+      "difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "external_keeper_exit": 0,
+      "external_scans": 2,
+      "history_tokens_after_original_operation_start": 3,
+      "model_metadata_unchanged": true,
+      "native_local_review_identical": true,
+      "native_reply_ordinal": 10,
+      "new_warmup_tokens": 0,
+      "numerical_objects_recompiled": false,
+      "original_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "original_and_current_causal_AR_rows_bit_identical": true,
+      "original_parser_rejected": true,
+      "original_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "owned_groups_and_KFD_empty": true,
+      "plan_sha256": "1d911e0b5c68f07829e5e46eaca1f2b7a4f7fe7ae1a64ec5443806bba4fe7f6f",
+      "ports_free": {
+        "19880": true,
+        "8000": true
+      },
+      "positive_control_only": false,
+      "prompt_tokens": 18376,
+      "release_sha256": "9598da64c7332cba1ba3d99cd188795a88ff6e2a8b74bdeec195b1a703fdc3fb",
+      "released_at": "2026-11-15T23:50:08.298517+00:00",
+      "run": "halo-q2-original-rejected-verifier-current-AR-20261116-r1179",
+      "strong_sha256": "1e0d9b61e92c311b1e0938123af290cbdf7c5f24571aeefdbc01c2906278f5a3",
+      "task": "regex-log",
+      "teacher_forced_original_prefix_tokens": 646,
+      "unchanged_diagnostic_client": true
+    }
+  ],
+  "classification": "ACTUAL-GPU-CAUSAL-ROW-COMPARISON-NOT-TASK-RETRY-OR-QUALITY-FIX",
+  "date": "2026-11-16",
+  "full_source_coverage_claimed": false,
+  "future_grant": false,
+  "interpretation": [
+    "Both original consumed accepted verifier rows lie three physical tokens after their operation start, extending the earlier first-verification-only control.",
+    "The OCaml125-token output is an accepted-parser positive control; it is not evidence of a malformed-reply fix.",
+    "The regex646-token output is the actual EMPTY_FINAL rejection10. Its original verifier row and fresh causal AR row match every F32 bit.",
+    "For that actual empty reply, EOS already has raw probability0.9998875378961799 in both original MTP verification and current causal AR.",
+    "No target-row divergence caused by that MTP verifier or its preceding original state is observed in this subcase.",
+    "The result does not prove neural accuracy, general MTP correctness or why the model stops without a valid final answer.",
+    "Keep remaining original malformed-response/termination and independent numerical-contract causes open; do not suppress EOS or repair responses."
+  ],
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "model_weights_or_inference_kernels_changed": false,
+  "original_selected_source_cap_failure_preserved": true,
+  "original_task_or_Harbor_or_parser_or_verifier_changed": false,
+  "original_task_retried_or_rescored": false,
+  "passed": true,
+  "peer_ACK_claimed": false,
+  "performance_comparison_claimed": false,
+  "quality_fix_or_policy_promoted": false,
+  "raw_text_token_ID_RNG_or_logits_exported": false,
+  "schema": "synapse-lie.actual-original-later-verifier-vs-current-AR.v1",
+  "source_sha256": {
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/HOST-replay/result.json": "dcd240e15675ee4d5eb0e4bfb9c5002a8365e65525244c1d94af49bd758b4c21",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/closed-verification.json": "0c4db94a65be7b26d0d55685febb67842faa2a78cbaee32c10b5b5446713d138",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/admission.json": "317075545ad823a9b99e614a4ca47c57f852462b6c8d8f7a3b1b895198420d3f",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/capture-session.json": "22d9cce15d66f405fe80c8efe00514534e17fa83d4991e02bb1ec56df86e143c",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/capture_helpers.py": "71c80f1befb0ea5e0bef0787bfd75eca2da50d8530192a30218ccd5c64bffa18",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/capture_session.py": "875dcc946597eb17b538ecbcca5df9bbac176c2c9a42d4ab543c9488936c9a9e",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/collection-manifest.json": "10025e9f4963af52b87cdaa241da8e4b2f2f3509bb790f67f17929b8f96e24f4",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/collection.py": "9a3faff4cff9cf814dca0917b1c45fe7fe9dbe3c012a67e4dca365c500392969",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/current-causal-AR-runtime.json": "68dca16391b6b6438444d94ee871c2192c8e052f28b6523b08e112701abc0741",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/external-check.json": "b8c0de9a34f2fd4d25fbe889c3e085c56e27dacd688f2f8e52a16ace8f410ca7",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/external-check.py": "6f4adc118b1dbb129660e8c25aa5442e567695d26b1fa04d5606384ab98f7f8a",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/fresh_pair_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/input-binding.json": "64235449d1e10b64a0e2d39443effa30e34d471a78709b2106bb812d4fd13905",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/launch-window.py": "32d535baa43a5b41eac4c7ad73e5f1e4c275c3b6eeb8a95e95cc7ee8b0efa914",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/lie-mtp-frontier-capture": "ab35e457d1c71201b78b5e4b550d2e13c3249f03662f34af380cc06b10de5951",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/matched.case.json": "f2e45f6beb60c6108486d76baf51003f26472cd825002d8992fcd9f18b708546",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/original-verifier.f32": "bdf61f7d436fb5ead94dad7dc536935ca353c58ab3689c533d642daa4dff6964",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/preflight.py": "f8fcdd3216a54f845a79495b5a793b99672e5c8685118166cf7bdf3a8f0e41ee",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/process_lifetime.py": "8fc7c438ae0bdc354a0bfef77830566f296c64401ffab164d7e78421dddf8d20",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/release.json": "4b6e9d0cf04d6eb67f80ab028bd47c669790cc7b31b2f6c77b8840f82bc549ca",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/review_capture.py": "9da37d1c3e3172281429acb3ac6dbc1b965d80d7dc1dc586d004761f28b01445",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/scope_validation.py": "058cdd6c5bcc15d4c9ea6263f1ce756aa5f9a91b2e82b84536efdd7b32ec849e",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/strong-closure.json": "58ca33ab765b4fe448a2fd7e95c9e756c4ef1ac1affe62b4517bfc9c70f61568",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/collected-20261115T234307176095Z/window-controller.py": "f2b80fd99b1b5ab22cc0933802b15b4535b2548fe40d3dba1e118df5aa473685",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/local-replayed-review.json": "45613f4cf594ca5f998b8fe1461b20f98c2fb2ac85bf9353d18bdaf4e84e0da3",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/original-case-association.json": "27ffb141e6f3b149700878e6f88111e1a6fc5119b5f0e963227d3a9a0d99f743",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/prepared.json": "083d7f6d6a85da395c271ac36e7c788e54151bb137c711376af64c8c71ad7e30",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/replay.py": "f082874143ba9f643f17bb1da3b19a3069d107347fae780dbafd6831d299a583",
+    "evidence/mini-original-deep-verifier-current-AR-20261116-r1177/window-plan.json": "de90c463bb444862c84ed7ce0a700f15bb37fc889f540cb4f1c62d3d02a88b89",
+    "evidence/mini-original-deep-verifier-input-20261116-r1176/result.json": "64235449d1e10b64a0e2d39443effa30e34d471a78709b2106bb812d4fd13905",
+    "evidence/mini-original-rejected-deep-verifier-input-20261116-r1178/result.json": "3429b91cb0c88b76daa00a99f12512f9f720d3c0dfae92d6a42db190b98d108c",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/HOST-replay/result.json": "4f61562461e3a30c2f7e879f8c6b2a7fb1e1f28476294c9e16ac4f7473377e54",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/closed-verification.json": "d1b7664c2e6a419ff4c43a67a165298c8232fa3462c525e150805d58c9ff674e",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/admission.json": "de6a1262841ddbfb0216ec348d04096013c68f6dbe303b21928bddf3240b8c31",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/capture-session.json": "c211cdfb82c6787bae75086468bcd8e757f5092cb26db30e51fc6176a29bda8b",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/capture_helpers.py": "71c80f1befb0ea5e0bef0787bfd75eca2da50d8530192a30218ccd5c64bffa18",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/capture_session.py": "875dcc946597eb17b538ecbcca5df9bbac176c2c9a42d4ab543c9488936c9a9e",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/collection-manifest.json": "b3d1fc3e56fcd15ef7a2f74fabe5da564c2f524b00fceaedea1084139a7f152c",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/collection.py": "9a3faff4cff9cf814dca0917b1c45fe7fe9dbe3c012a67e4dca365c500392969",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/current-causal-AR-runtime.json": "68dca16391b6b6438444d94ee871c2192c8e052f28b6523b08e112701abc0741",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/external-check.json": "eab1185f09355fdf315cf7938d267910f5646cf79a405b5249e856422887a4dc",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/external-check.py": "6f4adc118b1dbb129660e8c25aa5442e567695d26b1fa04d5606384ab98f7f8a",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/fresh_pair_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/input-binding.json": "3429b91cb0c88b76daa00a99f12512f9f720d3c0dfae92d6a42db190b98d108c",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/launch-window.py": "32d535baa43a5b41eac4c7ad73e5f1e4c275c3b6eeb8a95e95cc7ee8b0efa914",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/lie-mtp-frontier-capture": "ab35e457d1c71201b78b5e4b550d2e13c3249f03662f34af380cc06b10de5951",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/matched.case.json": "fb30a4d2812379411b73aecbb89b791c92e96444e748fdfb664d529d62b87928",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/original-verifier.f32": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/preflight.py": "abd42cabdde20d136c61e64064dae59a2276f911115bf08631694d4e31d86495",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/process_lifetime.py": "8fc7c438ae0bdc354a0bfef77830566f296c64401ffab164d7e78421dddf8d20",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/release.json": "9598da64c7332cba1ba3d99cd188795a88ff6e2a8b74bdeec195b1a703fdc3fb",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/review_capture.py": "d1a4fbca4316aaa4796f3faf0026a4c7a0fe8df9360b6c6b5c30efeea7b1c916",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/scope_validation.py": "058cdd6c5bcc15d4c9ea6263f1ce756aa5f9a91b2e82b84536efdd7b32ec849e",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/strong-closure.json": "1e0d9b61e92c311b1e0938123af290cbdf7c5f24571aeefdbc01c2906278f5a3",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/collected-20261115T235108303061Z/window-controller.py": "5b759a17e065375b0582c1f13b15a26a3511951f16950c30a5833e3e453cc65d",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/local-replayed-review.json": "4a7288f1784fe67a4f872c4d78337199caa8acad9d04c4f1c530463fc4ba4184",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/original-case-association.json": "57d40d5c1fc76a2dfa4ff600da40ed8a7702b36e3b475e7a0e0a82a038f2e8f7",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/prepared.json": "b0809907e5128a8633c1ff41fffe3815501a5156161033f22dbdc32b0f6f8cb0",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/publish.py": "4714903740d65d464a75c6dd997a5de2705516024b52e2ff01aa86012f7f83dc",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/replay.py": "1496f1452fd77c25342a697b96f806c5c0948cfc0345768b065e15b5eadcd572",
+    "evidence/mini-original-rejected-verifier-current-AR-20261116-r1179/window-plan.json": "1d911e0b5c68f07829e5e46eaca1f2b7a4f7fe7ae1a64ec5443806bba4fe7f6f"
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  }
+}

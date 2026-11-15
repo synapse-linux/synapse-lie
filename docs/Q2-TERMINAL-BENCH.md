@@ -1,6 +1,55 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Original later MTP verifier versus causal AR — 2026-11-16 (R1177/R1179)
+
+Two exact original prefixes are reconstructed with the unchanged current C17
+numerical client and selected producer archives. Their original accepted target
+verification rows lie three physical tokens after operation start. This reaches
+later verification state that the prior first-proposal-rejection controls did
+not cover. No original task is rerun and no numerical object is recompiled.
+
+| Original reply | Prompt / generated prefix | Native parser | Original MTP versus fresh AR |
+| --- | ---: | --- | --- |
+| fix-ocaml-gc,23 | 24338 / 125 | Accepted; positive control | All248320F32entries bit-identical |
+| regex-log,10 | 18376 / 646 | EMPTY_FINAL | All248320F32entries bit-identical |
+
+In the actual regex failure, both rows put EOS first with raw probability
+0.9998875378961799. This control finds no target-row discrepancy in that MTP
+verifier or the preceding original state. It does not prove all MTP/long-context
+states or independent model accuracy, explain every empty answer or justify
+masking EOS. Generation-quality/termination issues stay open.
+
+Both actual processes, preflights, independent reviews and external keeper
+checks exit0. Each90-file collection rehashes and local review equals native
+review. Both windows release; no GPU job remains. Original rewards, responses,
+Harbor/parser/verifier, model weights and policies are unchanged.
+[Exact rows, source/provenance, limits and release receipts](development/validation/mini-original-later-verifier-ar-r1177-r1179-2026-11-16.json).
+
+## Complete rejection-boundary audit — 2026-11-16 (R1174)
+
+All49high-suite rejected responses match their original physical generated
+answer and reasoning channels, with final inventory hashes and unique actual
+prompt/output count joins. Forty-eight C17metadata decoder processes pass;
+the one zero-token physical sequence has no bytes to decode. All49finish by
+natural stop. No output-limit truncation or HTTP/UTF8/channel corruption is
+observed. The original parser and task results are unchanged.
+
+| Original rejection | Count |
+| --- | ---: |
+| Empty final (14empty,1whitespace-only) | 15 |
+| No extracted JSON object | 22 |
+| Invalid JSON object | 7 |
+| Missing required fields | 5 |
+
+Of the22no-object cases, one has no object start and21are object-like. All21
+also fail strict whole-root JSON decoding; valid nested fragments do not make
+their full responses valid. The7extracted invalid objects retain four comma-
+delimiter failures, two invalid escapes and one invalid control character.
+The audit runs no task-generated code or command and justifies no parser fix,
+repair, rescore, quality promotion or original retry.
+[Actual original byte joins, structural categories and limitations](development/validation/mini-contracts-rejection-boundaries-r1173-r1176-2026-11-16.json).
+
 ## Independent first-target numerical comparison — 2026-11-15 (R1172)
 
 The reference frontend qualified in R1171now runs on the GPU. It reproduces
