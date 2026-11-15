@@ -11,6 +11,22 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1154 isolates an actual zero-token answer in retired `build-cython-ext` reply
+21: the ordinary first target draw selects a terminal at the 31184-token prompt
+frontier, before any emitted token or proposal verification for that decision.
+RAM prefix reuse is 28672 tokens; live reuse is zero. Native/physical counts,
+history, original selected-record checksum and independent reference/C17 draw
+agree. The raw terminal is rank 3 with probability 0.1055204784; after filters
+it is 0.1196801391, unchanged by zero DRY on that fixed row. The 100273 prompt
+bytes exactly match the original xhigh template for the actual 41 messages.
+This narrows this empty answer to a genuine first-target stop, without proving
+the neural row or earlier cache/MTP state correct. Cold/RAM numerical comparison
+remains necessary, alongside the existing R1142 case. No task retry, output
+repair, benchmark mutation, numerical change or new GPU work occurs. CPU checks
+exit 0 under 98 C. Source-inventory reconciliation remains pending and the
+stable status stays **3 closed / 5 open**.
+[Actual zero-token decision and precise numerical limits](development/validation/mini-cython-zero-token-first-target-r1154-2026-11-15.json).
+
 R1152 closes `configure-git-webserver` as original PASS in 1245.327555 s,
 retaining one exactly empty final answer rejected after 2379 generated tokens.
 All 16 native reply counts match backend completions; no backend error,

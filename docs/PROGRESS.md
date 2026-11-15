@@ -1,3 +1,36 @@
+## 2026-11-15 — R1154 genuine zero-token stop occurs at the first target draw
+
+Retired reply 21 of the still-active original `build-cython-ext` task has
+31184 prompt tokens and zero generated/reasoning tokens. It restores 28672
+RAM-prefix tokens, with zero live-prefix reuse. Witness, physical IDs and the
+unchanged native rejected turn agree. Its exact selected record shows an
+ordinary first target draw at the prompt frontier, without an emitted token
+or proposal verification for that decision. The original record ordinal and
+checksum are retained in a 1007792-byte fragment, without copying/reframing a
+full trace or fabricating a footer. Unrelated payload checksums are not claimed.
+
+Independent reference and C17 replay match the terminal and RNG. The terminal
+is rank 3 in the finite raw row: raw full-softmax probability 0.1055204784,
+filtered probability 0.1196801391. Zero DRY on that same fixed row leaves the
+filtered probability unchanged. This is an actual sampled stop, rather than
+evidence of a lost answer or a verifier acceptance defect. It does not prove
+the preceding neural/cache/MTP state correct, or qualify producer-libm replay.
+
+All 100273 physical prompt bytes match the original Qwen xhigh template for
+the actual 41-message request, including 20 assistant messages. Named LIE high
+continues to map to original xhigh. Original medium/discard-thinking controls
+change the prompt, and the unchanged template refuses literal high. CPU-only
+replay and template checks exit 0 under 98 C, peaks 90.375 C and 86.75 C.
+No original task, response, harness, model or numerical implementation changes.
+
+The next numerical question is whether cold and RAM-restored execution produce
+the same initial target row for these identical physical IDs. Retain this
+concrete zero-token case alongside the existing R1142 case; no substitution of
+an easier input, new GPU admission or quality correction is claimed. Final
+original-suite inventory reconciliation remains pending. Stable anomalies
+remain **3 closed / 5 open**.
+[Retired input, exact first-target record, independent replay and limits](development/validation/mini-cython-zero-token-first-target-r1154-2026-11-15.json).
+
 ## 2026-11-15 — R1152 webserver PASS still includes an empty rejected answer
 
 The original `configure-git-webserver` task passes in 1245.327555 s: agent
