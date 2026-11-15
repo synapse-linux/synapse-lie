@@ -4,6 +4,7 @@
  * private case uses the existing mtp-frontier-capture input contract. */
 #define _POSIX_C_SOURCE 200809L
 #include "reference_cpu_guard.h"
+#include "reference_prefix_input.h"
 #include "llama.h"
 #ifdef LIE_QUAL_LAYER0_TRACE
 #include "layer0_reference.h"
@@ -104,22 +105,7 @@ static bool equal_integer(json_object *j, const char *key, int64_t expected) {
 }
 
 static llama_token *tokens(json_object *j, const char *key, size_t *count) {
-    json_object *a = NULL;
-    if (!json_object_object_get_ex(j, key, &a) ||
-        !json_object_is_type(a, json_type_array)) return NULL;
-    *count = json_object_array_length(a);
-    if (!*count || *count > CONTEXT) return NULL;
-    llama_token *out = calloc(*count, sizeof(*out));
-    if (!out) return NULL;
-    for (size_t i = 0; i < *count; ++i) {
-        json_object *v = json_object_array_get_idx(a, i);
-        if (!json_object_is_type(v, json_type_int) ||
-            json_object_get_int64(v) < 0 || json_object_get_int64(v) >= VOCAB) {
-            free(out); return NULL;
-        }
-        out[i] = (llama_token)json_object_get_int64(v);
-    }
-    return out;
+    return lie_reference_input_tokens(j, key, count, CONTEXT, VOCAB);
 }
 
 static bool no_cpu_graphs(void) {

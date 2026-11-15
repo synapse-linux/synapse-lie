@@ -1,0 +1,70 @@
+{
+  "ASan_UBSan_default_LSan": true,
+  "CLI_reference_shared_libraries_linked_but_unsanitized": true,
+  "CTest_neural_backend_linked": false,
+  "GPU_or_numerical_invariance_qualified": false,
+  "GPU_used": false,
+  "HOST_limit_C": 98,
+  "HOST_peak_C": 93.875,
+  "actual_CLI_invalid_input_checks": 4,
+  "actual_CLI_prior_input_checks": 6,
+  "actual_CLI_real_zero_prefix_checks": 2,
+  "actual_CTests": 4,
+  "actual_case_generated_prefix_tokens": 0,
+  "actual_case_prompt_tokens": 31184,
+  "caller_owns_and_frees_zero_length_prefix_allocation": true,
+  "classification": "HOST-C17-PARSER-AND-MASKED-CLI-NOT-INFERENCE",
+  "date": "2026-11-15",
+  "empty_prompt_still_refused": true,
+  "future_grant": false,
+  "includes_previously_qualified_failed_output_safety_fix": true,
+  "invalid_types_and_ranges_still_refused": true,
+  "model_argument_supplied": false,
+  "next_required": "Fresh frozen reference scope: verify new C17 entry against retained auto baseline, then actual same-weight Cython31K row in auto and F32 modes; no original Mini retry",
+  "normal_reference_client": {
+    "bytes": 33528,
+    "sha256": "9d2625d9ba06eb8f3431328147f563bc942394c6233687c14ce139052daa8432"
+  },
+  "numerical_objects_recompiled": false,
+  "only_new_C17_source_delta": "Extract shared bounded token-array parser; permit an empty generated prefix only",
+  "original_tasks_or_harness_or_model_changed": false,
+  "passed": true,
+  "quality_fix_claimed": false,
+  "reference_shared_libraries_unchanged": true,
+  "reference_successful_model_and_GPU_forward_body_unchanged": true,
+  "remote_build": false,
+  "retained_initial_build_refusal": {
+    "actual_exit_code": 1,
+    "reason": "Historical source pin predates already-qualified failure-output wrapper guard; no compilation/stage before refusal"
+  },
+  "sanitized_reference_client": {
+    "bytes": 194456,
+    "sha256": "1170f63a4d03367ce39b8377b75b4eacd6aed6d5a796aa781ec91dd8c418861b"
+  },
+  "schema": "synapse-lie.reference-empty-prefix-HOST-qualification.v1",
+  "source_libraries": {
+    "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libggml-base.so": "c38a210e9638cb318a006d10451ce1ae1721f55da330d3a6b9d1e84a1c0bbecc",
+    "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libggml.so": "b53a5f9a4187a0287f664239f3970f9ebef4f8cfe9bc4a0742a3daf4dc8a5c39",
+    "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libllama.so": "675f0ccdfb08a0c4f92439b728f91b80ebc1c58c10ff6199de60bb843ee146a3"
+  },
+  "source_sha256": {
+    "evidence/mini-reference-empty-prefix-20261115-r1171/HOST-client-v2/result.json": "90e2b65d71a9e21cd1732829bc99f9534af028d00adb707dd48a28811dece2ae",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/HOST-client/result.json": "38ad14af48cc0456f67cf51bb2d47dbdf0a80ea6c21c49cbd59525156e2dda3f",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/HOST-parser/result.json": "46acec889a1feccfef5c73b48a34a7009cc80d930714cec75b82602a667f7828",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/build-client-v2.py": "0af265deabb187de8771b033ade0df4b11c4e62757d0ab1671c92bd7f453da87",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/build-client.py": "aa99e141271961584563c3ddb66b902f14901d07bf0a64c7765a799fb0b6c77c",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/client-readiness.json": "61325e018df9540c71f8aedd4dd26869c6564ae8ff25a700781e8c34ba2a907c",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/parser-controls.json": "74738641f5a7296338376d28311816d1e30e1b68a3a9b46d608f279d57e7e580",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/qualify-parser.py": "b06ece636a5b4c07d4c09362f4750d18dca1cbdfb38d096df8216c44f1eba21a",
+    "evidence/mini-reference-empty-prefix-20261115-r1171/reference-cython.case.json": "e0c050acbb821b38bca4efdf7f99af5ba1224499866a5303023b4cc45a1af52c",
+    "tests/reference_prefix_input/CMakeLists.txt": "c761fc589b283d1b321d26fabdda02125374e9bf64e4e78e42ee46a84f716e58",
+    "tests/reference_prefix_input/test_input.c": "7a9e131d34cd3b7b2bd3cddc2dadad092dd2f6e7473ffb43c689b0678ba840bd",
+    "tools/qualification/reference-prefix-logits.c": "62790cbab3a8213cbf03208447bcdfbb5805aa4ada69139bcf0a9a750711c64e",
+    "tools/qualification/reference_prefix_input.h": "e6d3e116898bba8ebeb11ff7322364fb4151c35051faf7f39019c6fe2c2372bb"
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "target_contact": false
+}

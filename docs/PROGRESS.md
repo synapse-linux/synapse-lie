@@ -1,3 +1,30 @@
+## 2026-11-15 — R1171 independent reference accepts the real empty-prefix case
+
+The C17 diagnostic array parser now permits `prefix_ids=[]` while retaining a
+nonempty `prompt_ids`, exact integer/range bounds and owned allocation/free.
+The shared private helper is tested directly; the reference client delegates
+only its former token-array parser. File/SHA/geometry checks and every successful
+model/GPU forward remain unchanged. This changes no original Mini/Harbor/task,
+LIE inference, response, sampler, numerical library or model weight.
+
+Four focused CTests pass normally and with ASan/UBSan/default LSan, including
+the actual31184-token input with zero generated tokens and invalid-input/ownership
+checks. Those tests link no neural backend. Both actual C17 reference entries
+are also rebuilt against unchanged reference shared libraries, which are not
+sanitized. Six retained nonempty-prefix checks, two actual empty-prefix checks
+and four invalid-input CLI checks pass with GPU visibility masked and no model
+argument. The earlier build refuses an outdated wrapper-source pin; its exit1
+is retained and the already-qualified failure-output safety fix is explicitly
+composed. It does not alter successful numerical work.
+
+No target contact, GPU build/run/admission or reference accuracy result is
+claimed. The current source supports the case; actual reference GPU/runtime
+and precision comparison remain open. The next scope must verify the new
+frontend against a retained reference baseline before comparing original-Q2
+Cython rows in auto/F32 modes, with fresh actual predecessor/live gates.
+Stable original anomaly register remains **3 closed / 5 open**.
+[Actual parser/CLI checks, source delta and outstanding GPU gate](development/validation/mini-reference-empty-prefix-r1171-2026-11-15.json).
+
 ## 2026-11-15 — R1169/R1170 original Cython zero-token row reproduced exactly
 
 The preserved31Kcase is now executed: two original49e8053bservers/four derived
