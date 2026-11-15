@@ -45,16 +45,27 @@ def _float_bits(value):
     return struct.unpack('<I', struct.pack('<f', value))[0]
 
 
-def read_initial_rows(manifest_path, expected, *, server_sha256):
+def read_initial_rows(manifest_path, expected, *, server_sha256, compiled_breakers):
     """Return PRIVATE rows, refusing another case, role, seed, cap or policy.
 
     expected maps private job IDs to caller-bound dictionaries with exactly:
     label, prompt (physical ID list), request_sha256, cached_tokens.
+    compiled_breakers is the exact ordered (head, little-endian tail bytes)
+    sequence compiled independently from the caller's tokenizer and strings.
+    A string count is not a compiled token-record count.
     Hashes and exit/log fields are checked as data. The outer frozen scope must
     independently authenticate producer identity, GPU/runtime and final inventory.
     """
     require(_digest(server_sha256) and type(expected) is dict and 0 < len(expected) <= 3,
             'initial_expected_binding_invalid')
+    require(type(compiled_breakers) in (list, tuple) and
+            0 < len(compiled_breakers) <= wire.MAX_BREAKERS and all(
+                type(record) is tuple and len(record) == 2 and
+                _integer(record[0]) and record[0] < VOCABULARY and
+                type(record[1]) is bytes and len(record[1]) % 4 == 0 and
+                len(record[1]) <= 80 and all(token < VOCABULARY for token in _words(record[1]))
+                for record in compiled_breakers), 'initial_expected_breakers_invalid')
+    compiled_breakers = tuple(compiled_breakers)
     labels = set()
     for job, value in expected.items():
         require(_integer(job, 1) and type(value) is dict and set(value) == {
@@ -132,8 +143,9 @@ def read_initial_rows(manifest_path, expected, *, server_sha256):
                     p['top_p_bits'] == _float_bits(.95) and p['min_p_bits'] == 0 and p['min_keep'] == 0 and
                     p['repeat_penalty_bits'] == _float_bits(1) and p['repeat_last_n'] == 64 and
                     p['frequency_penalty_bits'] == p['presence_penalty_bits'] == 0 and
-                    p.get('dry') == [_float_bits(1), _float_bits(1.75), 8, 64] and len(d['breakers']) == 3,
+                    p.get('dry') == [_float_bits(1), _float_bits(1.75), 8, 64],
                     'initial_sampling_policy_mismatch')
+            require(tuple(d['breakers']) == compiled_breakers, 'initial_compiled_breakers_mismatch')
             require(not len(d['logit_ids']) and not len(d['allowed']) and not len(d['bias_bits']) and
                     not len(d['proposal_ids']), 'initial_remapped_masked_or_proposal_input')
             require(_words(d['history']) == source['prompt'][-64:] and

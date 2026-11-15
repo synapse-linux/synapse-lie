@@ -1,0 +1,254 @@
+{
+  "ASan_UBSan_default_LSan": true,
+  "HOST_cases_per_mode": 21,
+  "MTP": true,
+  "Mini_Harbor_tasks_parser_verifier_changed": false,
+  "actual_counts": [
+    {
+      "cached_tokens": 0,
+      "case": "cold-target",
+      "output_tokens": 1,
+      "prefill_calls": 5,
+      "prefill_tokens": 9911,
+      "prompt_tokens": 9911
+    },
+    {
+      "cached_tokens": 0,
+      "case": "prime",
+      "output_tokens": 1,
+      "prefill_calls": 4,
+      "prefill_tokens": 8036,
+      "prompt_tokens": 8036
+    },
+    {
+      "cached_tokens": 6144,
+      "case": "warm-target",
+      "output_tokens": 1,
+      "prefill_calls": 2,
+      "prefill_tokens": 3767,
+      "prompt_tokens": 9911
+    },
+    {
+      "cached_tokens": 9911,
+      "case": "repeat-target",
+      "output_tokens": 1,
+      "prefill_calls": 0,
+      "prefill_tokens": 0,
+      "prompt_tokens": 9911
+    }
+  ],
+  "actual_derived_one_token_calls": 4,
+  "actual_servers": 2,
+  "admission": {
+    "at": "2026-11-15T21:35:23.744817+00:00",
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "plan_sha256": "1dc0cf10f89ad4eef0bfcba05065c0e27c80c3131722155dda69f6d4476285d5",
+    "supervisor_pid": 1327003,
+    "supervisor_start_ticks": 34826457
+  },
+  "chunk": 2048,
+  "collected_artifacts_verified": 93,
+  "comparisons": [
+    {
+      "RNG_after_equal": true,
+      "chosen_token_equal": true,
+      "classification": "OFFLINE-INITIAL-ROW-COMPARISON-NOT-INFERENCE",
+      "left_row_sha256": "d12a5163591f4d3f49d2f26e05f57ebcc414a13b90dd345bbc7f1b90d2a57126",
+      "name": "cold-vs-warm",
+      "original_terminal_state_or_earlier_generation_replayed": false,
+      "quality_fix_claimed": false,
+      "raw_row_bit_equal": true,
+      "raw_row_difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "raw_token_row_or_RNG_exported": false,
+      "right_row_sha256": "d12a5163591f4d3f49d2f26e05f57ebcc414a13b90dd345bbc7f1b90d2a57126",
+      "same_physical_case_and_sampling_inputs": true,
+      "source_GPU_or_final_inventory_authenticated": false
+    },
+    {
+      "RNG_after_equal": true,
+      "chosen_token_equal": true,
+      "classification": "OFFLINE-INITIAL-ROW-COMPARISON-NOT-INFERENCE",
+      "left_row_sha256": "d12a5163591f4d3f49d2f26e05f57ebcc414a13b90dd345bbc7f1b90d2a57126",
+      "name": "cold-vs-exact-repeat",
+      "original_terminal_state_or_earlier_generation_replayed": false,
+      "quality_fix_claimed": false,
+      "raw_row_bit_equal": true,
+      "raw_row_difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "raw_token_row_or_RNG_exported": false,
+      "right_row_sha256": "d12a5163591f4d3f49d2f26e05f57ebcc414a13b90dd345bbc7f1b90d2a57126",
+      "same_physical_case_and_sampling_inputs": true,
+      "source_GPU_or_final_inventory_authenticated": false
+    },
+    {
+      "RNG_after_equal": true,
+      "chosen_token_equal": true,
+      "classification": "OFFLINE-INITIAL-ROW-COMPARISON-NOT-INFERENCE",
+      "left_row_sha256": "d12a5163591f4d3f49d2f26e05f57ebcc414a13b90dd345bbc7f1b90d2a57126",
+      "name": "warm-vs-exact-repeat",
+      "original_terminal_state_or_earlier_generation_replayed": false,
+      "quality_fix_claimed": false,
+      "raw_row_bit_equal": true,
+      "raw_row_difference": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "raw_token_row_or_RNG_exported": false,
+      "right_row_sha256": "d12a5163591f4d3f49d2f26e05f57ebcc414a13b90dd345bbc7f1b90d2a57126",
+      "same_physical_case_and_sampling_inputs": true,
+      "source_GPU_or_final_inventory_authenticated": false
+    }
+  ],
+  "compiled_DRY_records": 1714,
+  "compiled_DRY_strings": 3,
+  "compiled_records_match_independent_original_metadata_C17_compilation": true,
+  "context_tokens": 262144,
+  "corrected_offline_review_passed": true,
+  "date": "2026-11-15",
+  "fresh_external": {
+    "boot_matches": true,
+    "model_metadata_unchanged": true,
+    "passed": true,
+    "ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "receipts_match": true,
+    "registry_tail": {
+      "at": "2026-11-15T21:36:07.684935+00:00",
+      "boot_id": "d44e57ce-8c7d-4277-bd79-2cd6a7ece5df",
+      "event": "window_release",
+      "future_grant": false,
+      "label": "halo-q2-initial-target-cold-ram-20261115-r1165",
+      "owner": "synapse-lie-root",
+      "receipt": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/halo-q2-initial-target-cold-ram-20261115-r1165/release.json",
+      "receipt_sha256": "3c1d7dc6fe3c82a7b1b624d2af556dad340e638f027af17b2f86991a74e49782",
+      "strong_closure_sha256": "b415594c7a709e780480d31c0ff698c33505d54414a5532ff3827f83c0ddfc29"
+    },
+    "release_sha256": "3c1d7dc6fe3c82a7b1b624d2af556dad340e638f027af17b2f86991a74e49782",
+    "scans": [
+      {
+        "groups": {
+          "1327021": [],
+          "1327024": [],
+          "1327143": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      },
+      {
+        "groups": {
+          "1327021": [],
+          "1327024": [],
+          "1327143": []
+        },
+        "kfd": [],
+        "owned_pids": []
+      }
+    ]
+  },
+  "fresh_external_exit_code": 0,
+  "future_grant": false,
+  "initial_sandbox_CTest_exit_code": 8,
+  "initial_sanitized_failure_cause_not_diagnosed_from_swallowed_child_stderr": true,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "limitations": [
+    "First target only; no accepted-prefix or later MTP state equivalence claimed",
+    "Separate Cython zero-token cache case remains unexecuted",
+    "Original high entropy, original terminal generation and preceding neural states not restored",
+    "Frozen failed review is not overwritten or relabeled passed",
+    "Initial port failure cause is unproved; only later independent retirement is qualified",
+    "No new original task attempt, repair, rescore or high promotion"
+  ],
+  "model_or_kernel_or_sampling_changed": false,
+  "next_required": "Actual matched accepted-prefix AR/MTP state comparison and separately bound Cython zero-token case",
+  "normal_CTest_passed": true,
+  "original_external_exit_code": 1,
+  "original_external_ports_free": {
+    "19880": false,
+    "8000": false
+  },
+  "original_failed_receipts_unchanged": true,
+  "original_review_error": "initial_sampling_policy_mismatch: compiled record count wrongly assumed equal to three CLI strings",
+  "original_review_exit_code": 1,
+  "original_server_exit_codes": [
+    0,
+    0
+  ],
+  "original_strong_and_release_passed": false,
+  "original_task_retries": 0,
+  "original_workload_exit_code": 0,
+  "other_retained_preparation_failures": [
+    "HOST-qualification-bind/result.json exit1: collection basename resolved against repo instead of parent directory",
+    "HOST-reader-correction/result.json exit1 at sanitized CTest8",
+    "HOST-reader-correction-finish/result.json exit1: wrapper expected CTest1 instead of actual8"
+  ],
+  "partial_RAM_prefix_tokens": 6144,
+  "peer_ACK_claimed": false,
+  "physical_prime_tokens": 8036,
+  "physical_target_tokens": 9911,
+  "plan_sha256": "1dc0cf10f89ad4eef0bfcba05065c0e27c80c3131722155dda69f6d4476285d5",
+  "quality_or_generation_fix_claimed": false,
+  "reader_change": "Required caller-bound exact ordered compiled records including tails, replacing string-count assumption",
+  "release_sha256": "3c1d7dc6fe3c82a7b1b624d2af556dad340e638f027af17b2f86991a74e49782",
+  "run": "halo-q2-initial-target-cold-ram-20261115-r1165",
+  "sanitized_CTest_passed": true,
+  "schema": "synapse-lie.actual-initial-target-cold-RAM-review.v1",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "source_sha256": {
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-corrected-replay/result.json": "075986c6c9bd286177009f2c655d067908d6fa2403fbb6adc6a1416762e4bd3b",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-failure-collection/result.json": "2201bb0d868b1de7c29075c6fe3fd744a06d5e65d6123ea2070cac34946ff8a3",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-freeze/result.json": "075bb1ef96519d50f2e30b87d61e5ee2387ae2673bb97ef3f035da2170c7692d",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-qualification-bind/result.json": "23ed94e441965614a7f2c178d57bb457d2af876a7e0a33a0b31d76be2dfd8e26",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-qualification-finish/result.json": "c001dd7266f90b67cc343b331f5973c3ac14162f5ce42912e1daa9909eafcb08",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-reader-correction-finish/result.json": "5955a99a6415df50ea350ca9db49ee67c21cd1eb42f9182559c6603008182fd7",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-reader-correction-finish2/result.json": "d10e08435c246d405ac68b9b36d03f153456149849b97b92b4232f1b4daa41b3",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-reader-correction/result.json": "5a5fe77937bae30a9570cde3b61ad55cf966decc3a46765a7f3b6494cc0215cc",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-review-diagnosis/result.json": "7df22166b37d6c3a20dd68f646343c7124b13075edc411afb9760262685f0844",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/HOST-sanitized-CTest/result.json": "933193853011e5a93ed348b9362fa8c5c4ff7576d5a072401db404ec82cdfb9e",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/closed-review-diagnosis.json": "245134e715efc074222124818926635f4af0b66f84d4d8cb347330197c9c4a98",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collect-failed-review.py": "a17fe4cfe035050c66031e82c29a215df27c41c13afca9b45389b0027258a2e5",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collected-failure-20261115T213847128185Z/admission.json": "7ee81821b3042a4897e6d2c74c05dc36490f3619f6bea8dd63c9b64b20992891",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collected-failure-20261115T213847128185Z/collection-manifest.json": "65301cbbfbc4b2677ce66c8ea4760f5c92d65eb3d8f82b23ef0cf1975f80c97c",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collected-failure-20261115T213847128185Z/external-check-exit.json": "2e70a07bb9210990df553af2bd16075948ec076870731fe6a69b689e6c80ef2d",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collected-failure-20261115T213847128185Z/external-check.json": "60c8e196a34e86e0b61790dc9fa35e651fa05d11856d14f85518e61eb24174b0",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collected-failure-20261115T213847128185Z/independent-review.json": "36c074faf17436ddb772f89d94de339f3b3e0129a8446f732f683ce9c319e0a9",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collected-failure-20261115T213847128185Z/release.json": "3c1d7dc6fe3c82a7b1b624d2af556dad340e638f027af17b2f86991a74e49782",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collected-failure-20261115T213847128185Z/strong-closure.json": "b415594c7a709e780480d31c0ff698c33505d54414a5532ff3827f83c0ddfc29",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/collection-method-qualification.json": "5d9bdd37636ae85e29bcd554136f87be5fbe1fd313e9b9afc32d58503febb2b8",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/corrected-closed-review.json": "efc36415aaa82b4886c5f04f3a6c0e3c85d2e84b9705218c750ff0cb328dd25e",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/freeze.py": "88f71ab23f8ce4d11902bfb6240ef5af76b849abac5ef87a419f76edd2465c8a",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/metadata.breakers.bin": "67be573db39c85b74705d8cc72cf16f1fcbbbd75cc4f0eee02063a0039adcd3c",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/policy-diagnosis.json": "a95a14c963c278a18cdfdd893a9115d590341194aa8e943d440a0e07a2ca0f82",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/reader-correction-controls.json": "bf80cef894a6e06cfdfa0a558383c74a0036366b22eb3c6365e5f44947272eaa",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/replay-corrected-reader.py": "590f5f56c48f94be2ad59ef8e4c52f0574fc664a83fa41ef166e962a948fec8e",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/window-controller.py": "4ebc21f7d2c485c89779328722aba667520fc6929ec5d5b2b43bef310648c61a",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/window-plan.json": "1dc0cf10f89ad4eef0bfcba05065c0e27c80c3131722155dda69f6d4476285d5",
+    "evidence/mini-first-target-released-predecessor-20261115-r1165/window-plan.sha256": "dd2471db156ddb793ea30fe7344c17014e19d81b0f1df1fa8bc0c61e41e10285",
+    "tests/initial_target_review/fixture.c": "f879d1f8e3c8a1ee705ca352f36b4a1e82cefa5e7d235ab01b70c708743f64b9",
+    "tests/test_initial_target_review.py": "d15709acaee73656486094c2d68493836406049d7a93fd2e6b7d3e3c04feef40",
+    "tools/qualification/qwen_actual_frontier/initial.py": "488aa58340ad414e1316b24c53e858131f04e5fa5f11a46586c9c49f96ba15a6"
+  },
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "strong_sha256": "b415594c7a709e780480d31c0ff698c33505d54414a5532ff3827f83c0ddfc29",
+  "throughput_claimed": false
+}

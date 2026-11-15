@@ -80,8 +80,34 @@ class InitialTargetData(unittest.TestCase):
         save(root / 'binding.json', manifest)
         return root, expected
 
-    def read(self, root, expected):
-        return read_initial_rows(root / 'binding.json', expected, server_sha256=SERVER_SHA)
+    def read(self, root, expected, breakers=None):
+        if breakers is None:
+            breakers = [(17, b''), (18, b''), (19, b'')]
+        return read_initial_rows(root / 'binding.json', expected, server_sha256=SERVER_SHA,
+                                 compiled_breakers=breakers)
+
+    def test_compiled_records_can_exceed_configured_string_count(self):
+        root, expected = self.capsule('expanded-breakers', 1, 9)
+        rows = self.read(root, expected, [(17, b''), (18, b''), (19, b''), (20, b''), (21, b'')])
+        self.assertEqual(rows.public_summary()['initial_rows'], 1)
+
+    def test_same_count_different_breaker_is_refused(self):
+        root, expected = self.capsule('wrong-breaker')
+        with self.assertRaisesRegex(RuntimeError, 'initial_compiled_breakers_mismatch'):
+            self.read(root, expected, [(17, b''), (18, b''), (20, b'')])
+
+    def test_breaker_order_and_tail_are_bound(self):
+        root, expected = self.capsule('wrong-breaker-order')
+        for breakers in [[(18, b''), (17, b''), (19, b'')],
+                         [(17, b'\x01\x00\x00\x00'), (18, b''), (19, b'')]]:
+            with self.assertRaisesRegex(RuntimeError, 'initial_compiled_breakers_mismatch'):
+                self.read(root, expected, breakers)
+
+    def test_invalid_breaker_contract_is_refused(self):
+        root, expected = self.capsule('invalid-breaker')
+        for breakers in [[], [(248320, b'')], [(17, b'x')], [(17, b'\xff'*4)], [(17, b'\0'*84)]]:
+            with self.assertRaisesRegex(RuntimeError, 'initial_expected_breakers_invalid'):
+                self.read(root, expected, breakers)
 
     def reseal(self, root, filename):
         path = root / 'binding.json'

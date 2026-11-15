@@ -1,3 +1,33 @@
+## 2026-11-15 — R1165 actual cold/RAM first-row comparison; reader corrected
+
+The real two-server/four-call diagnostic completes on the unchanged original-Q2
+server49e8053b under plan1dc0cf10. It uses the retained OCaml target9911physical
+IDs and prime8036, seed42/max_tokens1, context262144/chunk2048 and embedded MTP.
+Cold, restored6144-token RAM prefix and exact9911-token repeat produce identical
+248320-entry F32 first rows, selected token and RNG-after state. All three row
+comparisons have zero differing elements/max/RMS. Actual prefill counts are
+9911/3767/0 respectively. This excludes an observed first-row RAM restore
+difference for this case; it does not establish later accepted-prefix/MTP state,
+the separate Cython zero-token case, original entropy or task quality.
+
+The frozen review exits1because it incorrectly expects three compiled DRY
+records for three configured strings. The unchanged real tokenizer/compiler
+produces1714records. The corrected offline reader requires the exact ordered
+records, including tails, independently compiled from retained original metadata;
+it does not accept an arbitrary trace list or change sampling. Twenty-one HOST
+cases pass in normal and native ASan/UBSan/default-LSan CTest runs. The initial
+sandbox CTest8and all preparation failures remain retained. No inference/kernel,
+original task, Harbor/parser/verifier or generation policy is changed.
+
+Both real server processes exit0; the original review/strong/release remain
+failed. Original external checker1on unbindable ports remains unchanged; a later
+unchanged checker exits0with owned PID/groups absent, KFD empty, ports free and
+model/boot/registry intact. Collection verifies93artifacts. Corrected offline
+review succeeds on those saved data without another model request. No task is
+retried/rescored, high is not promoted, no speed/quality fix is claimed. Stable
+issues remain **3 closed / 5 open**. No current job/lease/reservation/future grant.
+[Actual numerical observations, original failures and correction](development/validation/mini-initial-target-cold-ram-r1165-2026-11-15.json).
+
 ## 2026-11-15 — R1164 full original high suite closes 16/19; diagnostic source cap remains failed
 
 All 19 original tasks finish once: **16 PASS/3 FAIL/one exception**, the same

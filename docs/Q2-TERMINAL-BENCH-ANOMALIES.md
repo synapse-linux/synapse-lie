@@ -29,12 +29,22 @@ KFD, containers, model metadata and ports. Collection verifies 3007 artifacts an
 retains all failed receipt bytes. This does not make incomplete sampling data
 complete or establish neural-state accuracy.
 
-Nineteen first-case input artifacts now join the final strong inventory.
-Before actual cold/RAM comparison, create a fresh keeper/sealer that explicitly
-preserves the failed diagnostic predecessor and rechecks positive retirement
-and live ownership. Do not reuse the old R1142 all-positive predecessor assertion,
-flip original flags, weaken the selected-source reader or replace its original
-OCaml case with the additional Cython case. No new GPU admission is claimed.
+Nineteen first-case input artifacts join the final strong inventory. R1165 then
+executes the retained OCaml cold/RAM case with a fresh failed-diagnostic/positive-
+retirement contract, preserving all original failures. Cold, partial6144-token
+RAM restore and exact9911-token reuse yield bit-identical first rows (248320F32
+values), selected token and RNG-after. No first-row restore defect is observed
+in that case. Later accepted-prefix/MTP state and the separate Cython zero-token
+case remain unqualified; no generation issue closes.
+
+The frozen diagnostic reviewer itself wrongly assumes three compiled records
+for three DRY strings. Original tokenizer compilation yields1714records. A
+corrected offline reader binds those exact ordered records, including tails;
+21normal and21sanitized HOST cases pass. Re-reading the93hash-verified collected
+artifacts succeeds without another model request. Original review1and initial
+external-port failure1stay preserved; a later unchanged external checker0
+confirms retirement. No original task/parser/verifier or model arithmetic changes.
+[Actual cold/RAM result and correction scope](development/validation/mini-initial-target-cold-ram-r1165-2026-11-15.json).
 [Final full-suite native/source/receipt reconciliation](development/validation/mini-high-final-native-r1164-2026-11-15.json).
 
 R1162 closes original `overfull-hbox` as PASS in 2299.948407 s, preserving five
@@ -2076,8 +2086,8 @@ remain historical and must not reset completed gates to pending.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. Physical/native bytes match in the inspected actual cases, including all five LaTeX rejections. | Original suite/source inventory collection is complete. Preserve the failed diagnostic cap/exit and admit a fresh first-target cold/RAM comparison with an explicit failed-predecessor/positive-retirement contract. Then compare actual matched accepted-prefix AR/MTP state if first rows agree. No blind cap, EOS mask, output repair or high-profile promotion. |
-| TB-A02 | **Open.** Final high has 15 EMPTY_FINAL rejections: 14 exactly zero answer bytes and one whitespace-only. The actual Cython zero-token reply stops on its ordinary first target with raw terminal rank 3/probability 0.10552, filtered 0.11968; the retained regex stop after 646 thought tokens has raw stop probability 0.9998875/filtered 1. Independent fixed-row sampling agrees, not proof of the preceding neural/cache state. | Nineteen original first-case input artifacts now join final strong inventory. Execute the preserved OCaml cold/RAM case, then the additional Cython zero-token case with its own actual predecessor; if equal, move to matched accepted-prefix AR/MTP state. The original selected source cap failed at 4194304 callbacks and must not be relabeled complete. No EOS mask, invented original entropy or harness edit. |
+| TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. Physical/native bytes match in the inspected actual cases, including all five LaTeX rejections. | Original collection and the actual R1165 cold/RAM first-target comparison are complete. The retained OCaml cold/partial/exact rows agree bit for bit. Compare actual matched accepted-prefix AR/MTP state; the first-row result does not qualify it. Preserve original diagnostic/reviewer failures and the separate Cython zero-token case. No blind cap, EOS mask, output repair or high-profile promotion. |
+| TB-A02 | **Open.** Final high has 15 EMPTY_FINAL rejections: 14 exactly zero answer bytes and one whitespace-only. The actual Cython zero-token reply stops on its ordinary first target with raw terminal rank 3/probability 0.10552, filtered 0.11968; the retained regex stop after 646 thought tokens has raw stop probability 0.9998875/filtered 1. Independent fixed-row sampling agrees, not proof of the preceding neural/cache state. | Nineteen original first-case inputs join final inventory, and R1165 finds no cold/RAM first-row difference in that OCaml case. The additional Cython zero-token case and matched accepted-prefix AR/MTP state still need their own actual qualified comparisons. The original selected source cap failed at 4194304 callbacks and must not be relabeled complete. No EOS mask, invented original entropy or harness edit. |
 | TB-A03 | **Open historical cause gap.** R1095 recovers the exact original combined apt-get update/install of tmux/asciinema behind the120s setup timeout. R1140finds no surviving matching container or Docker-journal record in the exact retained interval; all three read-only queries exit0with no stderr. The specific subcommand, network/repository/lock condition is still unrecorded. | Investigate newly retained actual setup evidence if it becomes available; do not repeat the same exhausted lookup without new evidence. Keep the missing cause explicit. No dependency installation, original-task repair or relabeling of a later PASS as a LIE fix. |
 | TB-A04 | **Open generated-application correctness and command-lifetime cause.** High fails headless (agent 10800.013 s timeout in tmux/Docker sending; verifier 900.087 s with seven passing assertions but no reward), ELF (output differs from reference) and MTEB (`test_data_matches`). Final high score remains 16/19. High Mailman/OpenSSL pass; the retained OpenSSL script has no direct cryptography import, unlike the failed medium program. Different generated programs do not establish a LIE correction. | Keep all failed rewards and the one headless native/backend gap. Headless final generated source was deleted before capture; the 879.219 s after pytest remains unexplained. Actual MTEB process census stops at task transition without inspecting another container. No application/environment repair, hidden retry, rescoring or profile promotion. Investigate a demonstrated LIE-owned state/history/termination cause using real numerical controls. |
 | TB-A05 | **Closed for phase attribution and measured external limits.** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within475.266903s native verifier phase. Final task clocks separately retain setup, agent and verifier work. | Preserve the historical installer gap under A03 and genuine failed rewards. Do not count verifier execution as generation latency or imply an environment fix. |

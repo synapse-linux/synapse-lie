@@ -14,7 +14,7 @@ int main(int argc, char **argv) {
     assert(argc == 4);
     const unsigned jobs = (unsigned)strtoul(argv[2], NULL, 10);
     const unsigned mode = (unsigned)strtoul(argv[3], NULL, 10);
-    assert((jobs == 1 || jobs == 3) && mode <= 8);
+    assert((jobs == 1 || jobs == 3) && mode <= 9);
     int directory = open(argv[1], O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     assert(directory >= 0);
     lie_sampling_trace_options options;
@@ -46,12 +46,13 @@ int main(int argc, char **argv) {
             .rng_before = 42, .rng_after = 42, .logits = row, .logit_count = 248320,
             .history = history, .history_count = 64};
         lie_dry_options dry = {LIE_DRY_ABI, sizeof(dry), 1, 1.75f, 8, 64};
-        lie_dry_breaker breakers[] = {{17, 0, {0}}, {18, 0, {0}}, {19, 0, {0}}};
+        lie_dry_breaker breakers[] = {{17, 0, {0}}, {18, 0, {0}}, {19, 0, {0}},
+                                     {20, 0, {0}}, {21, 0, {0}}};
         lie_sampling_scope_controls controls = {
             .abi_version = LIE_SAMPLING_SCOPE_ABI, .struct_bytes = sizeof(controls),
             .policy = {.temperature = 1, .top_k = 20, .top_p = .95f, .min_keep = 0,
                 .seed = 42, .repeat_penalty = 1, .repeat_last_n = 64},
-            .dry = &dry, .breakers = breakers, .breaker_count = 3,
+            .dry = &dry, .breakers = breakers, .breaker_count = mode == 9 ? 5 : 3,
             .dry_history = {{history, NULL}, {64, 0}}};
         if (mode == 1 && jobs == 3 && job >= 2) row[17] = 1;
         if (mode == 2) decision.rng_before = 43;

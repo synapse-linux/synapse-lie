@@ -48,10 +48,18 @@ sanitizer result implied by these Python tests.
 one-token, seed42 captures. `read_initial_rows()` requires caller-bound exact
 physical prompts, request hashes, labels and expected RAM-cache counts. It
 checks one initial TARGET decision per retired request, original sampler/DRY
-controls, prompt-history tails, full finite F32 rows, actual output/terminal
+controls, the caller-bound compiled DRY records, prompt-history tails, full finite F32 rows, actual output/terminal
 binding, successful recorded server exit and final writer I/O. Selected,
 deferred, forced, incomplete, changed or mismatched data are refused. No model,
 tokenizer, HTTP call or GPU executes in this reader.
+
+The required `compiled_breakers` argument binds the exact ordered token records,
+including tails, compiled independently from the original tokenizer metadata
+and configured strings. Three strings can expand to thousands of records.
+The reader does not infer this count from the number of CLI strings, accept
+an arbitrary recorded list, or weaken other sampler checks. Frozen historical
+readers and failed reviews remain unchanged; corrected replay uses separate
+outputs and preserves the original exit status.
 
 The bound `min_keep` is the actually recorded scope value0, matching retained
 original decisions and the server's default. Sampling later enforces an

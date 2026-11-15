@@ -39,6 +39,22 @@ The 19 original input artifact hashes for the prepared first cold/RAM case now j
 
 [Final native audit, exact source pins and limitations](development/validation/mini-high-final-native-r1164-2026-11-15.json). Stable anomaly register: **3 closed / 5 open**; no numerical or quality correction is claimed.
 
+## Actual first-target cache diagnostic — 2026-11-15 (R1165)
+
+R1165 subsequently executes the retained first-target cold/RAM diagnostic, not
+an original task retry. Cold9911-token prefill, partial RAM restore6144plus3767
+prefill, and exact9911-token reuse all produce bit-identical248320-entry first
+logit rows, selected token and RNG-after. It does not qualify later accepted-
+prefix/MTP state, the separate Cython zero-token case or task quality.
+The frozen reviewer wrongly equates three DRY strings with three compiled
+records; the original tokenizer actually produces1714. A corrected offline
+reader binds their exact ordered contents. Twenty-one HOST cases pass normally
+and with ASan/UBSan/default LSan; re-review of93hash-verified artifacts succeeds.
+All original failed review/strong/release/external receipts remain unchanged;
+later independent retirement checks pass. No inference/kernel/sampling or
+Mini/Harbor/task/parser/verifier changes, retry, rescore or speed claim.
+[Exact numerical observations and retained failures](development/validation/mini-initial-target-cold-ram-r1165-2026-11-15.json).
+
 ## Historical high-profile checkpoints before final collection
 
 R1133 checkpoint, 08:30 UTC: **8/19 PASS, zero exceptions**, headless-terminal
