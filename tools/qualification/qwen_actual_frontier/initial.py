@@ -129,7 +129,7 @@ def read_initial_rows(manifest_path, expected, *, server_sha256):
                     'initial_chosen_token_physical_mismatch')
             require(d['rng_before'] == 42 and p['seed_bits'] == 42 and
                     p['temperature_bits'] == _float_bits(1) and p['top_k_bits'] == 20 and
-                    p['top_p_bits'] == _float_bits(.95) and p['min_p_bits'] == 0 and p['min_keep'] == 1 and
+                    p['top_p_bits'] == _float_bits(.95) and p['min_p_bits'] == 0 and p['min_keep'] == 0 and
                     p['repeat_penalty_bits'] == _float_bits(1) and p['repeat_last_n'] == 64 and
                     p['frequency_penalty_bits'] == p['presence_penalty_bits'] == 0 and
                     p.get('dry') == [_float_bits(1), _float_bits(1.75), 8, 64] and len(d['breakers']) == 3,

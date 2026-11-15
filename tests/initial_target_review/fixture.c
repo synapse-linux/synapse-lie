@@ -14,7 +14,7 @@ int main(int argc, char **argv) {
     assert(argc == 4);
     const unsigned jobs = (unsigned)strtoul(argv[2], NULL, 10);
     const unsigned mode = (unsigned)strtoul(argv[3], NULL, 10);
-    assert((jobs == 1 || jobs == 3) && mode <= 7);
+    assert((jobs == 1 || jobs == 3) && mode <= 8);
     int directory = open(argv[1], O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     assert(directory >= 0);
     lie_sampling_trace_options options;
@@ -49,7 +49,7 @@ int main(int argc, char **argv) {
         lie_dry_breaker breakers[] = {{17, 0, {0}}, {18, 0, {0}}, {19, 0, {0}}};
         lie_sampling_scope_controls controls = {
             .abi_version = LIE_SAMPLING_SCOPE_ABI, .struct_bytes = sizeof(controls),
-            .policy = {.temperature = 1, .top_k = 20, .top_p = .95f, .min_keep = 1,
+            .policy = {.temperature = 1, .top_k = 20, .top_p = .95f, .min_keep = 0,
                 .seed = 42, .repeat_penalty = 1, .repeat_last_n = 64},
             .dry = &dry, .breakers = breakers, .breaker_count = 3,
             .dry_history = {{history, NULL}, {64, 0}}};
@@ -60,6 +60,7 @@ int main(int argc, char **argv) {
         if (mode == 5) { const uint32_t bits = 0x7fc00000u; memcpy(row + 17, &bits, sizeof(bits)); }
         if (mode == 6 && jobs == 3 && job >= 2) row[17] = -0.0f;
         if (mode == 7) decision.token = 3;
+        if (mode == 8) controls.policy.min_keep = 1;
         event.kind = LIE_CORE_SAMPLING_DECISION;
         event.decision = &decision;
         event.controls = &controls;

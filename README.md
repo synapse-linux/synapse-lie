@@ -68,6 +68,10 @@ reproduces and corrects a missing process-group receipt in the unstarted wrapper
 Both real HOST child identities now join the unchanged keeper correctly; the
 original lifecycle receipt is preserved. Actual numerical GPU qualification
 and the five open Mini anomalies remain pending.
+The [recorded-policy alignment](docs/development/validation/mini-first-target-recorded-policy-r1136-2026-11-15.json)
+then corrects the reader to expect the server's recorded `min_keep=0`, rather
+than its later effective minimum1. Seventeen normal/sanitized cases and15data
+integration controls pass. The actual sampler and active suite are unchanged.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

@@ -11,6 +11,13 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1136corrects another unstarted data-contract assumption: all51checked actual
+decisions record `min_keep=0`, while the reader/fixture had expected normalized1.
+The runtime sampler already handles0as an effective minimum of1and is unchanged.
+The corrected reader retains recorded0, refuses recorded1and passes17normal,
+17sanitized HOST cases and15closed-review controls. No model/GPU request, quality
+correction or stable issue closure. [Actual recorded controls and regression](development/validation/mini-first-target-recorded-policy-r1136-2026-11-15.json).
+
 **R1134/R1135 local preparation:** the first-target reader has16normal and16
 sanitized synthetic HOST cases. Client and closed-review checks pass. Reviewing
 the actual keeper integration then reproduces a missing process-group field in

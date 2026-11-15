@@ -140,6 +140,11 @@ class InitialTargetData(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'initial_sampling_policy_mismatch'):
             self.read(root, expected)
 
+    def test_recorded_min_keep_is_not_normalized_before_binding(self):
+        root, expected = self.capsule('min-keep', 1, 8)
+        with self.assertRaisesRegex(RuntimeError, 'initial_sampling_policy_mismatch'):
+            self.read(root, expected)
+
     def test_deferred_initial_target_is_refused(self):
         root, expected = self.capsule('deferred', 1, 3)
         with self.assertRaisesRegex(RuntimeError, 'initial_target_position_or_role_invalid'):

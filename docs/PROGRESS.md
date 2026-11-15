@@ -1,3 +1,28 @@
+## 2026-11-15 — R1136 match recorded sampling controls before comparison
+
+Reviewing51retained actual R1118selected decisions finds recorded `min_keep=0`
+in all51, including five ordinary target decisions. The unchanged C17 sampler
+later normalizes the effective minimum to1. R1134's synthetic fixture and
+reader instead assumed the already-normalized value1, which would reject the
+intended unchanged server before any numerical comparison.
+
+The reader now requires the actual recorded0; it does not normalize evidence
+or accept another scope. The fixture matches the same raw contract and a new
+regression refuses explicit recorded1. The historical reader's refusal is
+reproduced on the same HOST fixture, and the corrected reader accepts it as
+data only. All17Python cases pass in each normal and ASan/UBSan/defaultLSan
+mode, plus15closed-review integration controls. Peak HOST94.875C, below98C.
+Six client/preflight sources are reused unchanged and the six-reader bundle
+matches current source bytes. R1134/R1135evidence stays retained unchanged.
+
+This corrects diagnostic preparation, not model generation. All585native
+provider inputs, runtime sampler, kernels, weights and original Mini remain
+unchanged. No model/GPU work, task retry, frozen numerical scope or quality fix.
+The actual original prefix still requires final source-inventory reconciliation;
+R1118must finish and release before the same-server cold/RAM comparison.
+Stable anomaly checklist remains **3closed/5open**.
+[Recorded-value evidence, regression and source bindings](development/validation/mini-first-target-recorded-policy-r1136-2026-11-15.json).
+
 ## 2026-11-15 — R1135 first-target client/keeper identity bridge
 
 Inspection of the actual R1087keeper's final server-identity join finds a gap

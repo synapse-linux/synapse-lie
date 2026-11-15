@@ -53,6 +53,11 @@ binding, successful recorded server exit and final writer I/O. Selected,
 deferred, forced, incomplete, changed or mismatched data are refused. No model,
 tokenizer, HTTP call or GPU executes in this reader.
 
+The bound `min_keep` is the actually recorded scope value0, matching retained
+original decisions and the server's default. Sampling later enforces an
+effective minimum of1. The reader must not replace recorded0with normalized1:
+that would reject the intended unmodified server before comparing any rows.
+
 The returned owner holds private token/RNG/row data. Never print or serialize
 its private entries. `public_summary()` and `compare_initial()` expose only
 counts, digests, equality observations and the existing unchanged row math.
@@ -64,7 +69,7 @@ that contract. First-target equality does not prove a later generated-prefix
 or terminal state correct.
 
 The standalone `tests/initial_target_review` uses the unchanged C17 trace
-writer with synthetic data. Sixteen Python cases run normally and under
+writer with synthetic data. Seventeen Python cases run normally and under
 ASan/UBSan/default LeakSanitizer, in one CTest per mode. These qualify HOST data
 handling only. The separately prepared two-server/four-call HTTP diagnostic
 must acquire fresh runtime admission after the original suite releases; passing

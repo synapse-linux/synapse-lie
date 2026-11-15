@@ -1,3 +1,14 @@
+## 2026-11-15 — R1136 HOST recorded-policy alignment only
+
+Only retained original selected frames and synthetic HOST data are read to
+correct the first-target reader's recorded-control expectation. Normal and
+native-sanitized fixtures and closed-review controls pass under98C. The six
+client/preflight sources remain unchanged; a new private bundle carries the
+corrected offline reader. No remote stage, model/GPU run, task retry, waiter,
+reservation, frozen numerical scope or future grant. R1118remains unchanged
+and must finish/source-reconcile/strongly close/release before any fresh scope.
+[Actual data and exact boundaries](development/validation/mini-first-target-recorded-policy-r1136-2026-11-15.json).
+
 ## 2026-11-15 — R1135 private owner-join integration only
 
 Seven local HOST controls start and retire nine owned Python children; none is
