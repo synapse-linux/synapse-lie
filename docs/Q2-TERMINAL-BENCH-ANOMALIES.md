@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**R1116/R1118checkpoint:** the401original calls all have numeric reasoning
+limit0. All32parser rejections use at most1324reasoning tokens, so a long-thinking
+cap is not a demonstrated format correction. Current core/model source still
+matches the selected server. R1118now tests the next distinct named level,
+high, with the same original weights, saved numerical server and DRY8; the
+previous medium16/19result is preserved. Exactly19original tasks, one attempt
+each, no original harness/parser repair. No new quality result is available.
+
+The existing selected-terminal recorder now retains actual current-core
+logits/history/RNG, subject to its explicit partial-coverage/record/source/byte
+bounds and final I/O checks. R1117without this observation is withdrawn before
+stage. R1118admits03:31:21UTC; first original task starts03:32:03UTC. A live
+observer follows the same keeper only. Do not substitute more cold-frontier
+comparisons for an actual live-state/conditional-law check after collection.
+[Closed-call budget audit](development/validation/mini-generation-budget-audit-r1116-2026-11-15.json) ·
+[Actual high-suite start and observation bounds](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
+
 **R1115 precision control:** all three native-auto rows reproduce R1110 exactly
 when the observer installs no graph callback. Six actual GPU processes, observed
 BLAS APIs, complete local/native review and89inventory hashes pass. The existing
@@ -1613,7 +1630,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-15, after R1115)
+## Current stable issue register (2026-11-15, R1116 closed / R1118 active)
 
 **Three closed / five open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
@@ -1624,8 +1641,8 @@ remain historical and must not reset completed gates to pending.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | **Open.** Final R1094 has401task replies/32parser rejections. Headless has46,907reasoning tokens,29rejections and one accepted Ctrl-C/newline repeat; Mailman has128,318reasoning tokens with zero parser rejections. The original distinct syntax/EOF failures and all final hashes are retained. R1115 shows that even the F32-BLAS reference puts stop first at the two critical cold prefixes. | Discriminate a demonstrated LIE-owned generation/session-state defect from model-generated content and excessive reasoning. Bind current live policy/state before changing it; neither independent-backend disagreement nor three cold frontiers justifies a numerical downgrade, blind cap or quality promotion. |
-| TB-A02 | **Open.** Headless has31physical reasoning tokens/zero answer bytes at its empty reply. Final MTEB reply4 has67physical reasoning tokens/zero answer bytes; all20MTEBphysical/native boundaries match. R1110 binds33cold initial rows; the two critical cases stop before MTP proposals. R1115 preserves all three auto baselines exactly; F32 reference also ranks stop first in the first two cases. | Qualify the complete current core/cache/sampler image and a fresh actual live-state observation when testing a causal correction. The cold client shares six numerical archives, not the complete current HTTP/cache image. Original logits/RNG were not captured, so exact original-state reconstruction is unavailable. No EOS mask, answer repair or harness edit. |
+| TB-A01 | **Open.** Final R1094 has401task replies/32parser rejections. Headless has46,907reasoning tokens,29rejections and one accepted Ctrl-C/newline repeat; Mailman has128,318reasoning tokens with zero parser rejections. The original distinct syntax/EOF failures and all final hashes are retained. R1115 shows that even the F32-BLAS reference puts stop first at the two critical cold prefixes. | R1116rules out a long-thinking cap as a correction for all32format rejections (maximum1324reasoning tokens). Follow the original high progression R1118with actual selected-terminal state; discriminate LIE-owned state defects from generated content and excessive reasoning; neither independent-backend disagreement nor three cold frontiers justifies a numerical downgrade, blind cap or quality promotion. |
+| TB-A02 | **Open.** Headless has31physical reasoning tokens/zero answer bytes at its empty reply. Final MTEB reply4 has67physical reasoning tokens/zero answer bytes; all20MTEBphysical/native boundaries match. R1110 binds33cold initial rows; the two critical cases stop before MTP proposals. R1115 preserves all three auto baselines exactly; F32 reference also ranks stop first in the first two cases. | R1118uses the complete current server and selected-terminal recorder. After closure bind its actual decision rows, policy/history/RNG, witnesses and original outcomes before any causal correction. The old cold client shares six numerical archives, not the complete current HTTP/cache image. Original logits/RNG were not captured, so exact original-state reconstruction is unavailable. No EOS mask, answer repair or harness edit. |
 | TB-A03 | **Open historical cause gap.** R1095 recovers the exact original combined apt-get update/install of tmux/asciinema behind the120s setup timeout, with final native/source hashes. The specific subcommand, network/repository/lock condition is not recorded. Later OCaml PASSes do not establish the old cause. | Investigate only retained actual setup evidence. Keep missing historical evidence explicit; do not install dependencies, repair the original task or relabel a later success as a LIE fix. |
 | TB-A04 | **Open generated-application correctness.** Final headless fails the generated application's cancellation assertion (6PASS/1FAIL), not LIE request cancellation. Mailman fails announcement count0versus1expected. OpenSSL fails its generated Python script with missing cryptography (5PASS/1FAIL). All three original failed rewards remain unchanged. | Identify any demonstrated LIE-owned cause independently of these genuine solution defects. The exact OpenSSL install outcome/grader environment is unproved. No solution/environment/test repair, rescoring or promotion; any later quality qualification requires a concrete candidate and original attempts preserved. |
 | TB-A05 | **Closed for phase attribution and measured external limits.** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within475.266903s native verifier phase. Final task clocks separately retain setup, agent and verifier work. | Preserve the historical installer gap under A03 and genuine failed rewards. Do not count verifier execution as generation latency or imply an environment fix. |

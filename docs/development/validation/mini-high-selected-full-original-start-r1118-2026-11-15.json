@@ -1,0 +1,136 @@
+{
+  "schema": "synapse-lie.original-mini-high-selected-START.v1",
+  "date": "2026-11-15",
+  "label": "halo-q2-mini-high-selected-full-20261115-r1118",
+  "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "admitted_at": "2026-11-15T03:31:21.592854+00:00",
+  "native_keeper": {
+    "pid": 1044766,
+    "start_ticks": 28322276,
+    "group": 1044766
+  },
+  "native_server": {
+    "pid": 1044776,
+    "start_ticks": 28322352,
+    "group": 1044770
+  },
+  "first_original_runner": {
+    "name": "runner-01",
+    "started_at": "2026-11-15T03:32:03.398398+00:00",
+    "live_identity": {
+      "pid": 1044911,
+      "state": "S",
+      "parent": 1044770,
+      "group": 1044770,
+      "start_ticks": 28326525
+    }
+  },
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "named_effort": "high",
+  "numeric_reasoning_budget": 0,
+  "only_generation_policy_delta_from_R1094": "medium to high",
+  "original_tasks": [
+    "break-filter-js-from-html",
+    "fix-ocaml-gc",
+    "pypi-server",
+    "nginx-request-logging",
+    "git-leak-recovery",
+    "fix-git",
+    "cobol-modernization",
+    "regex-log",
+    "headless-terminal",
+    "mailman",
+    "sqlite-with-gcov",
+    "sparql-university",
+    "llm-inference-batching-scheduler",
+    "configure-git-webserver",
+    "build-cython-ext",
+    "extract-elf",
+    "openssl-selfsigned-cert",
+    "overfull-hbox",
+    "mteb-retrieve"
+  ],
+  "attempts_per_task": 1,
+  "concurrency": 1,
+  "MTP": "embedded",
+  "context_tokens": 262144,
+  "prefill_chunk": 2048,
+  "KV_precision": "F16",
+  "RAM_cache": "automatic",
+  "resident_prefix_cache": true,
+  "sampling_defaults": {
+    "temperature": 1,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "DRY": {
+    "allowed_length": 8,
+    "base": 1.75,
+    "multiplier": 1,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "observer": {
+    "mode": "selected-terminal",
+    "qualified_existing_source": true,
+    "graph_callback_added": false,
+    "selected_model_stop_ID_count": 1,
+    "max_selected_records": 4096,
+    "max_MiB": 2048,
+    "source_callback_cap": 4194304,
+    "full_inference_coverage": false,
+    "actual_decision_completion_not_yet_qualified": true,
+    "observation_cost_included": true
+  },
+  "HOST_original_scope_refusals": 45,
+  "HOST_additional_readiness_checks": 38,
+  "original_Mini_Harbor_parser_tasks_or_verifiers_changed": false,
+  "new_numerical_objects_compiled": false,
+  "numerical_or_model_changed": false,
+  "prior_R1117_withdrawn_before_stage": true,
+  "prior_local_readiness_failures_preserved": true,
+  "original_medium_score": {
+    "passed": 16,
+    "total": 19,
+    "unchanged": true
+  },
+  "new_quality_result_available": false,
+  "quality_fix_proven": false,
+  "first_observation": {
+    "at": "2026-11-15T03:39:19.138151+00:00",
+    "session_state": "RUNNER-01",
+    "doctor_exit_code": 0,
+    "task_verdicts_so_far": 0
+  },
+  "CPU_limit_C": 100,
+  "original_agent_timeout_seconds": 10800,
+  "original_CLI_timeout_seconds": 12600,
+  "whole_window_seconds": 252000,
+  "runtime_gate": "Fresh boot/registry/ROCm/model metadata/KFD/memory/CPU/ports and positive R1115 retirement",
+  "leases": [],
+  "ports_are_availability_checks_only": true,
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "source_sha256": {
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/window-plan.json": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/complete-readiness.json": "221cf7679158ea065af5249fd663bc7f1868dc860b4aa06f8bf5058db3f27d54",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/host-controls-complete.json": "d081c345a8e62fed16c368b3c93bd6bce89692684e98b768e0e26615685c6f54",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/prepared-source-binding.json": "1686f570f5b2e16505a9d9380235953c2ebdaba45187f8749afa4647e08ed168",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/HOST-readiness/result.json": "00b1e12f39a693d0e7c804836ba01dac2d772f1c3e1c0e98fff319d70703997f",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/HOST-freeze/result.json": "5883cbf8903fbd7ac0b1dbcbe3b998ce2b0a5b03c5ef49cb739c45900f70392c",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/halo-q2-mini-high-selected-full-20261115-r1118-launch.json": "1092892a1c9ed10678e6ce78ccabfa40d6cca4e5513d6c16897ec66863f3a0a9",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/watch-binding.json": "a295e1af45f0c114c3ba0c081bf3ba9c1cfe19faa3e638037b63097bd178cc4a",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/observe-20261115T033918897167Z.stdout": "0a57f92c231009448218061902d7b0ce712ca07079be03d0a1653c33af62eb28",
+    "evidence/halo-q2-mini-high-length8-full-20261115-r1117/withdrawal-before-stage.json": "ee9726e07482f8a756fce58d124bfb3e0bd338c9cfcbe3886896367043346611",
+    "evidence/mini-generation-budget-audit-20261115-r1116/result.json": "a60d3c63911720a78a490f8b94200d1bd1ba8c61c396db2ec13bf131f45c9acb",
+    "evidence/mini-generation-budget-audit-20261115-r1116/rejection-lengths.json": "2c44530fb7a2419fac7c7f21536ab9ce5e2669ef65ffc47b7cb0101d55a93163",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/review.py": "ed861a64da978fcb0b0e2d658668fa09840e258b12e9df3fb2363f8e295194a9",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/session.py": "4e45b2c43d8e6d033c0474e5c1d8c4af5af60a94ceb98b58e59daddf06f5eeba",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "evidence/halo-q2-mini-high-selected-full-20261115-r1118/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2"
+  }
+}

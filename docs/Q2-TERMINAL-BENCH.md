@@ -1,6 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Active original suite: high progression with selected stop capture
+
+R1118is admitted03:31:21UTC on November15:19original tasks, one attempt each,
+retained order, same Q2/MTP/cache/sampling/DRY8 and saved binary as R1094.
+The generation-policy change is medium to high. Existing selected-terminal
+observation is enabled to retain actual decision state; its cost is included
+and its partial coverage must pass final I/O/receipt checks. No numeric cap,
+model/algorithm change or benchmark/parser patch. Doctor0; first task begins
+03:32:03UTC. A new result is pending, while original medium stays16PASS/3FAIL.
+[Actual start and immutable scope](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
+
+The preceding CPU-only audit checks401original calls. All32parser-rejected
+replies have at most1324reasoning tokens; a long-thinking cap alone does not
+explain or repair those malformed replies. The existing issue register stays
+three closed/five open.
+[Budget scope counts and explicit limits](development/validation/mini-generation-budget-audit-r1116-2026-11-15.json).
+
 ## 2026-11-15 — qualified precision diagnostic, unchanged original quality score
 
 R1115's six independent-reference processes pass complete native/local review

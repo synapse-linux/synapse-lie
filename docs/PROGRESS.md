@@ -1,3 +1,36 @@
+## 2026-11-15 — distinguish long thinking from malformed output; high suite started
+
+R1116 binds401final original R1094witnesses: every numeric reasoning limit is0,
+every forced-close count0. All32parser rejections have at most1324reasoning
+tokens. A16384token cap intersects only four observed calls (three Mailman,
+one successful regex-log); these are scope counts, not predicted replacement
+answers or saved time. No numeric cap is promoted. Current src/include still
+match the selected server's source commit969f41cc. This avoids treating the
+longest reasoning blocks as the demonstrated cause of every malformed reply.
+[Actual closed-call audit](development/validation/mini-generation-budget-audit-r1116-2026-11-15.json).
+
+The next distinct named effort in the requested progression is now tested as
+**R1118 high**, with the same saved server49e8053b, original Q2, MTP, native
+context262144/chunk2048, automatic RAM/live cache, sampling and DRY8. All19
+original tasks run once in the same order; old rewards stay unchanged.
+The existing qualified selected-terminal recorder is enabled to retain actual
+current-core logits/history/RNG at matching decisions. It is partial coverage,
+not a graph callback, full neural trace or a kernel/performance modification.
+Observation cost is included; no fixed-input throughput comparison is claimed.
+
+Plan e9d56017 admits03:31:21UTC, keeper1044766/start28322276, server1044776/
+start28322352. Doctor0; first original runner1044911/start28326525 begins
+03:32:03UTC in owned group1044770. No new quality result exists. One observer,
+unified exec26021, follows only this keeper through retirement/collection.
+Fresh live gates,45scope refusals and38additional HOST checks pass. R1117was
+withdrawn before any remote root or task, specifically to include this existing
+measurement instead of losing actual terminal state again. Its local readiness
+failures remain preserved; no old failed receipt is rewritten.
+[Actual high scope, start identities and diagnostic bounds](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
+
+Original medium result remains16/19 and the register3closed/5open. Do not change
+kernels, force EOS/JSON, patch Harbor or rescore an old attempt from these facts.
+
 ## 2026-11-15 — reference precision control passes without graph callbacks
 
 R1115 completes six reference-only GPU commands, native and full local review0;

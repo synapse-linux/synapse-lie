@@ -20494,3 +20494,68 @@ No original Mini retry, score/harness change or numerical/default promotion.
 The initial local publication's frequency-as-temperature projection is retained
 and corrected before commit; native sensor values/outcomes remain unchanged.
 [Final controls and all retained failed boundaries](development/validation/mini-reference-blas-control-r1112-r1115-2026-11-15.json).
+
+## 2026-11-15 — R1116 closed-call audit and unstarted R1117 withdrawal
+
+CPU-only audit binds401final original R1094witnesses. All have numeric reasoning
+limit0/forced count0. All32native parser rejections have at most1324reasoning
+tokens: a long-thinking cap alone cannot repair those cases. Observed calls
+above16384are three Mailman calls and one successful regex-log call; these are
+scope counts, not predicted alternative answers or saved time. No cap is
+promoted. Current src/include match the selected server's source commit969f41cc.
+No GPU/model/task work or original score change from this audit.
+
+R1117's high-only plan is withdrawn before stage to include the already-qualified
+selected-terminal recorder in the actual follow-up. A fresh read-only check
+verifies no R1117remote root/admission, unchanged R1115release tail, empty KFD
+and no task attempt. Its frozen plan, two failed local readiness preparations
+(missing historical fixture, local SyntaxError) and corrected positive controls
+are retained. Nothing is admitted under R1117; no prior grant transfers.
+
+## 2026-11-15 — R1118 full original high progression with actual stop capture
+
+Frozen plan`e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e`,
+label`halo-q2-mini-high-selected-full-20261115-r1118`. Same saved original-Q2
+server49e8053b, original weights, embedded MTP, native context262144/chunk2048,
+automatic RAM/live prefix cache, T1/k20/p.95 and DRY1/base1.75/length8/window64
+with the same syntax breakers. The sole generation-policy delta from R1094is
+named effort medium to high, the next distinct level of the requested progression;
+no numeric thinking cap, grammar, EOS mask, model or arithmetic change.
+
+Exactly19original tasks in retained order, one attempt each, C1, original
+Mini/Harbor/agent/parser/verifiers unchanged. A new job namespace preserves every
+old reward and failure; no rescoring or selective retry. Original timeouts remain
+10800s/agent,12600s/CLI,252000s whole and CPU100C. Retain every native outcome;
+unsafe operational failures still trigger bounded owned retirement.
+
+Enable only the existing qualified selected-terminal recorder from R1092/R1087,
+not a graph callback or new numerical instrument. Three model-declared stop IDs
+remain private. Up to4096selected records/2048MiB and4194304source callbacks;
+selection completion and actual server exit/I/O must be checked after closure.
+This is partial coverage and includes observation cost; no full entropy or
+fixed-input throughput claim. Original request/prompt/output witnesses stay on.
+A cap/I/O failure remains a real diagnostic failure, never a fabricated pass.
+
+Forty-five original-scope refusal controls plus38HOST readiness/source checks
+pass, with real sh/fish argv/STDIN roundtrips. Original workload/container/group
+retirement bodies and qualified collectors/readers are unchanged. Source matches
+the selected current core, and the model-free actual high startup passes.
+The retained port-reconciliation proof is reused only on byte-identical source;
+the failed missing-fixture test is not relabeled as newly executed success.
+Fresh read-only registry/boot/KFD/model/resources/thermal/ports and positive
+R1115strong/release/external gates pass, then repeat before stage/admission.
+No remote build/install/conversion/heavy model hash/tuning/foreign cleanup.
+Owner-waived leases=[], peer_ACK_claimed=false; ports8000/19880are availability
+and retirement checks, not leases. No reservation or future grant. Notice is
+not admission; actual START/FINE receipts remain required.
+
+R1118START: admitted03:31:21.592854UTC, keeper1044766/start28322276;
+server1044776/start28322352 in owned group1044770. Masked startup checks pass;
+source/probe/cache checks complete four unscored requests with no backend/empty/
+forced-reasoning event. Doctor exits0; first original runner1044911/start28326525
+begins03:32:03.398398UTC. Original19-task high progression continues unchanged.
+One local observer (unified exec26021) follows the actual keeper only, never
+starts/retries model/task work and collects only after release. Selected trace
+completion is not yet qualified; no task score, quality fix, full-entropy or
+performance claim. Owner waivers remain explicit; no future grant or new window.
+[Actual scope and source/receipt bindings](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
