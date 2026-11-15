@@ -1,3 +1,27 @@
+## 2026-11-15 — R1142 prepare the bounded cold/RAM keeper integration
+
+The next first-target comparison now has a local, unsealed two-server/four-call
+recipe. It reuses the R1136 recorded-policy reader and actual HTTP lifecycle,
+and preserves all 29 R1087 keeper function bodies. Six HOST controls verify
+scope rejection, input pins and refusal of both the unsealed recipe and an
+otherwise sealed shape without the predecessor receipts. No `plan.json`, plan
+seal, target transfer, GPU command or original task attempt is created.
+
+Two local checking errors (module lookup and private-path translation) are
+retained with exit1 and their original check sources. The corrected check exits0;
+the highest observed HOST temperature is90.125C under98C. Only capture-directory
+arguments are translated for local validation; production helpers are unchanged.
+Fresh final R1118 source/collection/release reconciliation, live gates, the final
+seal and exact transport/collection mapping are still required. This is recipe
+preparation, not numerical execution or a quality repair.
+
+The separate source inspection does not support the suspected prefill/verify
+entry-mode conflation: verify is explicit, scoped prefill is set only for
+prefill, and inspected ordinary-prefill fusion guards exclude MTP/verification.
+This does not prove every reached GPU branch or matched-prefix neural state.
+R1118 continues unchanged; the stable register remains3closed/5open.
+[Preparation, retained failures and remaining gates](development/validation/mini-first-target-window-preparation-r1142-2026-11-15.json).
+
 ## 2026-11-15 — R1141 actual long headless packets stay intact
 
 The original headless task is still live. Two already-retired HTTP replies12/13

@@ -91,6 +91,11 @@ also matches actual generated and received bytes on two long retired replies,
 including a199KBthought field. Their malformed/missing JSON fields are already
 present before transport. Earlier neural/cache/MTP state and the whole active
 task verdict remain unproved; no quality correction is claimed.
+The [cold/RAM keeper recipe](docs/development/validation/mini-first-target-window-preparation-r1142-2026-11-15.json)
+is now locally prepared with29unchanged keeper functions and six passing scope
+controls. It is deliberately unsealed and cannot validate without the final
+predecessor receipts. The actual numerical comparison, fresh live admission
+and quality investigation remain pending; the active original suite is unchanged.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

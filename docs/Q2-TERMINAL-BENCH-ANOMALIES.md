@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1142adds the local, unsealed cold/RAM keeper recipe: two servers/four derived
+one-output-token requests, seven unchanged helpers/bundle and29unchanged keeper
+functions. Six HOST controls pass after two retained local checking errors.
+The missing final R1118 receipts deliberately prevent validation/admission;
+final source reconciliation, fresh live gates and transport/collection binding
+remain pending. Source inspection finds explicit prefill/verify separation at
+the inspected entry/guard boundaries, not proof of all numerical paths. No new
+model request, original task retry, numerical result or issue closure follows.
+[Keeper preparation and limits](development/validation/mini-first-target-window-preparation-r1142-2026-11-15.json).
+
 R1141checks two already-retired headless replies inside the still-live task.
 Both raw/channel/native boundaries match exactly, including199487thought bytes
 and20897answer bytes in reply13. Its JSON comma error is7characters from the
