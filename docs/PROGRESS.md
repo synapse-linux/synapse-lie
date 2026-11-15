@@ -1,3 +1,24 @@
+## 2026-11-15 — R1142 bounded transport preparation is complete
+
+The unsealed cold/RAM diagnostic now reuses the byte-identical qualified
+launcher and collection library. The collector changes only its exact run-label
+predicate. Four HOST synthetic-file checks collect both actual planned trace
+paths, preserve a failed-workload flag and reject a false collection claim or
+excessive total. These payloads are explicitly not sampling/model trace data.
+Two entry guards refuse the missing seal without target contact. Existing
+input/policy, reader, real-loopback HTTP and ownership qualifications are
+source-rechecked and bound to the new recipe, not rerun or relabeled as GPU proof.
+
+The new local sealer first requires actual final R1118 collection/release data,
+joins the original OCaml input artifacts to that final inventory and only then
+performs fresh read-only live gates. Its current actual return is75/AWAITING,
+without target contact or a created plan/seal. Its post-release path has not yet
+executed. Preparation/check runs exit0, peak94.75C under98C. The remaining step
+is the real source/release join and live predecessor-bound freeze, followed by
+the bounded numerical run; no model-quality correction or issue closure follows.
+R1118still owns `.157` and continues mailman unchanged.
+[Transport methods, actual guard returns and limits](development/validation/mini-first-target-window-transport-r1142-2026-11-15.json).
+
 ## 2026-11-15 — R1143 headless closes with distinct agent/verifier waits
 
 The original high headless task finishes FAIL:11753.774860s wall,

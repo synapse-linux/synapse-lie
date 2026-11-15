@@ -101,6 +101,10 @@ then fails with an agent timeout during terminal-command transport. Its seven
 assertions pass in7.08s, but the900sverifier phase yields no final reward.
 The post-summary wait and generation anomalies remain unresolved. The suite
 continues with8PASS/1FAIL/1exception over9completed tasks; high is not promoted.
+The [bounded cold/RAM transport](docs/development/validation/mini-first-target-window-transport-r1142-2026-11-15.json)
+is locally prepared and refuses execution without final predecessor evidence
+and a seal. Synthetic transport/entry checks pass; actual neural comparison
+still awaits the original suite's complete collection and release.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

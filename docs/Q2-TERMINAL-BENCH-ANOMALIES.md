@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+The R1142follow-up completes local transport preparation for the same four-call
+cold/RAM diagnostic. Launcher/library bytes remain unchanged; four two-path
+synthetic collection controls and two unsealed entry guards pass. Reused HOST
+qualifications are checked against their actual source pins. The real sealer
+returns75until final R1118data exists, without target contact or a plan. Its
+post-release branch and the numerical comparison remain unexecuted. No new
+original task, GPU work, quality fix or stable-ID closure is claimed.
+[Prepared transport and remaining real gates](development/validation/mini-first-target-window-transport-r1142-2026-11-15.json).
+
 R1143closes the original headless observation, not an anomaly: FAIL with
 AgentTimeoutError after10800.013s agent time, followed by900.087s verifier time.
 Seven original assertions pass in7.078s, but no reward file/native verifier
