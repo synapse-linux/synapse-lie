@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At00:00:18 UTC on November15, **fifteen of19 tasks are finished: thirteen PASS, two FAIL**.
-`extract-elf` is running. This is finished-task metadata from the same live scope;
+At00:19:35 UTC on November15, **sixteen of19 tasks are finished: fourteen PASS, two FAIL**.
+`openssl-selfsigned-cert` is running. This is finished-task metadata from the same live scope;
 whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -59,6 +59,7 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | llm-inference-batching-scheduler | 2420.017s (40m20s) | 7339.840s (2h02m20s) | Both PASS |
 | configure-git-webserver | 358.137s (5m58s) | 1473.760s (24m34s) | Both PASS |
 | build-cython-ext | 1478.647s (24m39s) | 5646.987s (1h34m07s) | Both PASS |
+| extract-elf | 1146.448s (19m06s) | 3603.616s (1h00m04s) | Both PASS |
 
 Cython's completed native audit finds34replies, no parser rejection/empty final/
 empty wait/backend failure/token-repeat episode; all eleven original verifier

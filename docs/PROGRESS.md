@@ -16,6 +16,11 @@ target contact, stage, GPU/model call, task retry or quality fix; R1094continues
 unchanged and stable issue status stays3closed/5open.
 [Prepared input contracts and explicit remaining gates](development/validation/mini-fresh-terminal-input-kit-r1107-2026-11-15.json).
 
+At00:19:35UTC, extract-elf is also PASS in1146.447626s (19m06s), no exception.
+R1094has16/19completed tasks,14PASS/twoFAIL; openssl-selfsigned-cert is active.
+No native interaction/format qualification is inferred from this task verdict;
+remaining full collection and numerical gates stay open.
+
 ## 2026-11-15 — original Cython passes; native formatting and cycle audit
 
 At00:00:18UTC, R1094has15/19completed tasks,13PASS/twoFAIL/no exceptions.
@@ -326,7 +331,7 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at00:00:18 UTC on November15: `break-filter-js-from-html` PASS
+Finished-task checkpoint at00:19:35 UTC on November15: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
@@ -339,8 +344,9 @@ in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
 534.764642s (8m55s), no exceptions. The original scheduler also passes in
 2420.016974s (40m20s), no exception; configure-git-webserver also passes in
 358.137279s (5m58s), no exception. Build-cython-ext also passes in1478.646637s
-(24m39s), no exception. Extract-elf is active under the same keeper.
-Fifteen of19tasks complete,13PASS/2FAIL, no retry.
+(24m39s), no exception. Extract-elf also passes in1146.447626s (19m06s), no
+exception. OpenSSL-selfsigned-cert is active under the same keeper.
+Sixteen of19tasks complete,14PASS/2FAIL, no retry.
 The metadata-only projection pairs these with retained published Gufo
 1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
 reference times; Gufo headless PASS takes5029.657s, which is not a paired speed
