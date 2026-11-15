@@ -1,3 +1,39 @@
+## 2026-11-15 — R1145 original high Mailman PASS, format anomalies retained
+
+The tenth original high R1118 task, Mailman, completes with reward1and no
+exception: all3unchanged verifier assertions pass. Task wall is9715.029192s
+(2h41m55.029s), agent9626.601349s and verifier31.826975s. The original command
+has retired. All73saved replies match73backend completions; three original
+parser rejections and one empty terminal wait remain. Backend failed, cancelled
+and output-validation counters are zero. The bounded exact nonempty action
+projection detects no period; semantic loop freedom is not established.
+
+The retained medium reference genuinely failed this task in4142.358063s, with
+27replies/zero parser rejections and128318reasoning tokens, versus265459now.
+The observed high task wall is2.345times medium. Task and verifier source hashes
+match exactly, but the stochastic trajectories differ: this is neither a
+fixed-input performance comparison nor an isolated causal model/kernel gain.
+High passes this previously failed task; malformed generation remains and the
+profile is not promoted from one result.
+
+The pinned published Gufo Qwen UD-Q4_K_XL/MTP7 row passes Mailman in3983.871s
+(1h06m23.871s), versus9715.029s here (2.439times its wall). That is a historical
+reference with different quantization/context and unrecorded matching sampling,
+not a fresh matched-engine speed comparison. Its exact model/profile and source
+row are retained in the report.
+
+The read-only event observer sees the original verifier at14:21:27UTC. Two
+same-hash reads of each global Mailman/Postfix configuration are retained with
+a report timestamp within that original verifier interval. No container exec,
+service mutation, task retry or harness/model/kernel repair occurs. Global
+configuration copies are not complete list/database state or a causal fix.
+Eleven original packet files are retained; five shared original-artifact hashes
+join the closed reader and packet exactly. Full suite closure/inventory is still
+pending. Actual completed read and local analysis exit0under HOST98C, peaks
+89.5C/90.625C. Suite checkpoint:10/19complete,9PASS/1FAIL/1exception. Stable anomaly
+IDs remain **3closed/5open**; the original suite proceeds to its next task.
+[Original reward, timing, source/receipt joins and limits](development/validation/mini-high-mailman-completed-r1145-2026-11-15.json).
+
 ## 2026-11-15 — R1144 provisional Mailman reasoning and passive configuration retention
 
 The original high R1118 Mailman task is still active at the retained
