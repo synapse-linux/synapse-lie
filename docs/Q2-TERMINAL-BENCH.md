@@ -21,6 +21,14 @@ final strong inventory after release. It is not a quality result or a reason to
 run a duplicate high/xhigh comparison.
 [Template comparison, retained local refusals and scope](development/validation/mini-high-admission-template-r1119-2026-11-15.json).
 
+High has not removed every format error: first-task reply5 is already rejected
+by the original parser. R1120 matches the complete physical answer/reasoning to
+that native rejected turn; an independent JSON parser also finds malformed
+syntax near the answer's end. No HTTP/UTF-8 corruption is observed in this case,
+and no response/parser repair is applied. First-task verdict, final inventory
+and actual selected-stop replay remain pending.
+[Single retired-response evidence](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
+
 The preceding CPU-only audit checks401original calls. All32parser-rejected
 replies have at most1324reasoning tokens; a long-thinking cap alone does not
 explain or repair those malformed replies. The existing issue register stays

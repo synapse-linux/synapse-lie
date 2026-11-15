@@ -41,6 +41,17 @@ is added, and final native-inventory reconciliation remains pending. Two initial
 local audit refusals are retained; the corrected HOST check exits0 at84.625C.
 [Retired admission template proof and limits](development/validation/mini-high-admission-template-r1119-2026-11-15.json).
 
+R1120 locates the first high-suite format rejection in first-task reply5. The
+unmodified original parser rejects it as NO_JSON_OBJECT. Canonical physical
+decoding exactly reproduces both native channels:3042answer bytes,10115reasoning
+tokens/10964output tokens. An independent whole-answer JSON parse also fails
+(expected colon,22characters before the end). The format error is already in
+physical generation; this case supplies no HTTP/UTF-8 boundary corruption or
+sampler/neural-state cause. HOST exit0/peak87.25C. The first task remains active;
+no verdict, fix or score change follows. Copied inputs and actual selected-stop
+state still require final collection/retirement checks.
+[First actual high rejection and boundary proof](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
+
 ## 2026-11-15 — reference precision control passes without graph callbacks
 
 R1115 completes six reference-only GPU commands, native and full local review0;

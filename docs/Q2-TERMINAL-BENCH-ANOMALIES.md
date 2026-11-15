@@ -37,6 +37,15 @@ strong-inventory reconciliation. Do not treat high/xhigh as distinct model
 policies or claim the active suite has passed.
 [CPU-only template proof](development/validation/mini-high-admission-template-r1119-2026-11-15.json).
 
+R1120 records an actual NO_JSON_OBJECT rejection in high first-task reply5.
+The3042-byte physical answer and complete reasoning exactly match native Harbor;
+whole-answer JSON independently fails at an expected colon22characters before
+the end. This is generated malformed syntax, not observed HTTP/UTF-8 boundary
+loss. It follows10115reasoning tokens, so high is not a universal format fix.
+The sampler/neural-state cause and actual selected-stop replay remain unproved;
+the original first-task verdict is still pending. No stable issue is closed.
+[Retired response proof, HOST check and remaining limits](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
+
 **R1115 precision control:** all three native-auto rows reproduce R1110 exactly
 when the observer installs no graph callback. Six actual GPU processes, observed
 BLAS APIs, complete local/native review and89inventory hashes pass. The existing

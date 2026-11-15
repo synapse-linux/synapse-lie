@@ -20571,3 +20571,14 @@ retained; corrected HOST exit0/peak84.625C. The live R1118 keeper/task is unchan
 and copied inputs remain provisional until final native inventory reconciliation.
 No quality fix, score change, new model forward or future grant.
 [Retired-call template proof and provenance](development/validation/mini-high-admission-template-r1119-2026-11-15.json).
+
+R1120 adds read-only/CPU analysis, no GPU scope or original attempt. Only retired
+first-task reply5 is copied privately, with the first five physical/native usage
+bindings. Canonical decoding matches the original NO_JSON_OBJECT rejection
+exactly; independent whole-answer JSON fails near the end. Original parser,
+agent and selected server remain unchanged. HOST exit0/peak87.25C; an initial
+local syntax-category whitelist refusal remains retained. Active trajectory
+observations export only counts/fingerprints and remain provisional; copied
+inputs must reconcile with final inventory. No backend fix, task verdict,
+neural/sampler cause, new inference, reservation or future grant is claimed.
+[Retired rejection analysis and exact source pins](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
