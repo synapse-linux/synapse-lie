@@ -55,6 +55,20 @@ later independent retirement checks pass. No inference/kernel/sampling or
 Mini/Harbor/task/parser/verifier changes, retry, rescore or speed claim.
 [Exact numerical observations and retained failures](development/validation/mini-initial-target-cold-ram-r1165-2026-11-15.json).
 
+## Matched-prefix numerical state — 2026-11-15 (R1167)
+
+R1167also completes a bounded actual matched-prefix AR/MTP comparison on the
+same64provider archives. The original9911-token prompt plus32accepted outputs
+precedes four MTP cycles emitting8tokens, with accepted chains up to2. Three
+independent reconstruction phases and nine first-verification rows match bit
+for bit. Actual arm drafts reach4and all inspected arms reject the first
+proposal; deeper accepted verification is not qualified. All roles/external
+retirement exit0,282collected hashes verify and local replay matches. This is
+same-implementation numerical-state evidence, not original terminal/entropy
+replay, model accuracy, a new Mini result or a quality fix. The earlier masked
+R1166plan-field failure is preserved.
+[Exact reached depths, state comparisons and failures](development/validation/mini-matched-prefix-r1166-r1167-2026-11-15.json).
+
 ## Historical high-profile checkpoints before final collection
 
 R1133 checkpoint, 08:30 UTC: **8/19 PASS, zero exceptions**, headless-terminal

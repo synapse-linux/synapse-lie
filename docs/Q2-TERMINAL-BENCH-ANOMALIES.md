@@ -11,6 +11,25 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1167compares actual MTP state with a fresh singleton-AR reconstruction on the
+same current provider. With the original9911-token OCaml prompt and32accepted
+outputs, four MTP cycles emit8more tokens (accepted chain lengths up to2).
+Rows before/after warmup and after the confirmed seed are bit-identical;
+nine first-verification rows also match AR at their exact causal prefixes.
+Actual arm drafts reach4, not the requested budget maximum8; every arm rejects
+its first proposal. No deeper accepted verification, original entropy/terminal,
+independent architecture, task quality or general MTP correctness is established.
+
+Preflight/client/review/external retirement exit0,282collected hashes verify,
+and local replay equals native review. R1166's missing diagnostic collection-
+limits field caused a masked preflight failure before inference; its real
+failures remain preserved. Scope validation now checks all referenced fields.
+No Mini/Harbor/task/parser/verifier or numerical-model changes, retry or rescore.
+Stable issues remain **3 closed / 5 open**. Next numerical evidence must join
+actual captured terminal rows/prefixes, including the preserved Cython zero-token
+case; do not repeat unchanged first-row/DRY checks.
+[Matched-prefix result and precise coverage](development/validation/mini-matched-prefix-r1166-r1167-2026-11-15.json).
+
 R1164 reconciles the final original high suite: **19/19 complete, 16 PASS/3 FAIL,
 one exception**. Medium also passes 16/19, with the same original task checksums.
 High gains Mailman/OpenSSL and loses ELF/MTEB; headless still times out. MTEB
@@ -2086,7 +2105,7 @@ remain historical and must not reset completed gates to pending.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. Physical/native bytes match in the inspected actual cases, including all five LaTeX rejections. | Original collection and the actual R1165 cold/RAM first-target comparison are complete. The retained OCaml cold/partial/exact rows agree bit for bit. Compare actual matched accepted-prefix AR/MTP state; the first-row result does not qualify it. Preserve original diagnostic/reviewer failures and the separate Cython zero-token case. No blind cap, EOS mask, output repair or high-profile promotion. |
+| TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. Physical/native bytes match in the inspected actual cases, including all five LaTeX rejections. | Original collection and the actual R1165 cold/RAM first-target comparison are complete. The retained OCaml cold/partial/exact rows agree bit for bit. R1167 now finds bit-identical matched-prefix state after eight generated tokens and nine first-verification rows, with accepted chains up to two. Next compare actual captured terminal rows against fresh identical-prefix reconstruction; deeper accepted verification and the original terminal state remain unqualified. Preserve original diagnostic/reviewer failures and the separate Cython zero-token case. No blind cap, EOS mask, output repair or high-profile promotion. |
 | TB-A02 | **Open.** Final high has 15 EMPTY_FINAL rejections: 14 exactly zero answer bytes and one whitespace-only. The actual Cython zero-token reply stops on its ordinary first target with raw terminal rank 3/probability 0.10552, filtered 0.11968; the retained regex stop after 646 thought tokens has raw stop probability 0.9998875/filtered 1. Independent fixed-row sampling agrees, not proof of the preceding neural/cache state. | Nineteen original first-case inputs join final inventory, and R1165 finds no cold/RAM first-row difference in that OCaml case. The additional Cython zero-token case and matched accepted-prefix AR/MTP state still need their own actual qualified comparisons. The original selected source cap failed at 4194304 callbacks and must not be relabeled complete. No EOS mask, invented original entropy or harness edit. |
 | TB-A03 | **Open historical cause gap.** R1095 recovers the exact original combined apt-get update/install of tmux/asciinema behind the120s setup timeout. R1140finds no surviving matching container or Docker-journal record in the exact retained interval; all three read-only queries exit0with no stderr. The specific subcommand, network/repository/lock condition is still unrecorded. | Investigate newly retained actual setup evidence if it becomes available; do not repeat the same exhausted lookup without new evidence. Keep the missing cause explicit. No dependency installation, original-task repair or relabeling of a later PASS as a LIE fix. |
 | TB-A04 | **Open generated-application correctness and command-lifetime cause.** High fails headless (agent 10800.013 s timeout in tmux/Docker sending; verifier 900.087 s with seven passing assertions but no reward), ELF (output differs from reference) and MTEB (`test_data_matches`). Final high score remains 16/19. High Mailman/OpenSSL pass; the retained OpenSSL script has no direct cryptography import, unlike the failed medium program. Different generated programs do not establish a LIE correction. | Keep all failed rewards and the one headless native/backend gap. Headless final generated source was deleted before capture; the 879.219 s after pytest remains unexplained. Actual MTEB process census stops at task transition without inspecting another container. No application/environment repair, hidden retry, rescoring or profile promotion. Investigate a demonstrated LIE-owned state/history/termination cause using real numerical controls. |

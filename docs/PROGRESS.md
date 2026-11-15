@@ -1,3 +1,40 @@
+## 2026-11-15 — R1167 matched-prefix AR/MTP state comparison completes
+
+The actual C17 numerical client is linked to the same64archives as selected
+server49e8053b; no numerical/HIP object is recompiled. It uses the original
+OCaml9911-token prompt, its first32accepted physical outputs, native262144
+context/chunk2048, seed42 and the same T1/k20/p.95/DRY8/64 controls. Four actual
+MTP warmup cycles emit8tokens, including acceptance lengths1,1,2. An independent
+fresh sequence rebuilds that exact prefix through singleton AR forwards, without
+restoring the MTP snapshot. Before warmup, after warmup and after the confirmed
+seed, the248320-entry rows agree bit for bit. Nine observed verification rows
+also equal AR forwards at their exact causal prefixes, with matching histories.
+
+This is bounded same-implementation state evidence, not a separate neural
+accuracy oracle or original entropy/terminal replay. Although budgets1..8are
+requested, the actual arm draft limit reaches4and every inspected arm rejects
+its first proposal. Accepted chains beyond2and verification index>0are not
+qualified by this result. Same-geometry repeats agree. Do not infer full MTP,
+long-context or task-quality correctness from these rows.
+
+R1167plan3b95e864admits22:03:52UTC and releases22:04:29UTC. Preflight/client/review
+all exit0; independent external checker0confirms owned groups/PIDs absent,
+KFD empty, ports free, unchanged model/boot and matching registry. Collection
+verifies282files, including248numerical artifacts; local corrected-path review
+equals the native review exactly. HOST peak95.25C<98C. No model, kernel,
+sampling policy, original Mini/task/parser/verifier or score changes.
+
+The earlier R1166masked preflight fails before inference because its diagnostic
+plan omitted collection limits. Actual child exit-15, review1and failed strong/
+release remain preserved; external retirement0passes. R1167adds the omitted
+limits and checks all32referenced plan fields before sealing. The earlier
+read-only sealer's main-guard extraction failure is also retained. No original
+task retry/rescore, quality correction, performance claim or future grant.
+Stable issue register remains **3 closed / 5 open**. Next: compare actual
+captured terminal rows at their original prefixes, including the separate
+Cython zero-token31Kcache case, rather than repeating these unchanged controls.
+[Actual observations, reached depths and retained failures](development/validation/mini-matched-prefix-r1166-r1167-2026-11-15.json).
+
 ## 2026-11-15 — R1165 actual cold/RAM first-row comparison; reader corrected
 
 The real two-server/four-call diagnostic completes on the unchanged original-Q2
