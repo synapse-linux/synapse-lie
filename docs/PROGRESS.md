@@ -1,3 +1,44 @@
+## 2026-11-15 — R1150/R1151 batching PASS retains 13 rejected replies; count gap explained
+
+The original high batching scheduler task passes in 5391.892073 s (agent
+5320.385398 s, verifier 13.450101 s). Its final 29 native steps join all 29
+retired witnesses by ordinal and exact prompt/completion usage. Thirteen
+responses are rejected by the original parser: five exactly empty answers,
+one whitespace-only answer and seven other `NO_JSON_OBJECT` answers. These
+rejected responses consume 23265 generated tokens, including 18905 from the
+empty/whitespace cases. The backend has no failure/cancel/output-validation
+events; those counters do not establish valid model output. No bounded exact
+nonempty action period is detected; semantic loop freedom remains unproved.
+
+The 16:26:46 UTC snapshot's 19 saved steps/27 backend requests becomes 29/29
+at completion. Its 19-step fingerprint prefix matches the final trajectory.
+The pinned original Harbor source appends a parser-error step and continues
+at lines 1355–1397 before the disk dump at line 1529. Calls 20–26 are seven
+consecutive rejected responses. All 13 original parser feedback messages and
+rejected answers match the following request's user/assistant messages exactly.
+This explains delayed trajectory persistence; auxiliary compaction, HTTP retry
+or transport loss is not demonstrated by that provisional numerical gap.
+Accepted raw JSON bytes and neural state are not thereby qualified.
+
+Retained medium passed in 2420.016974 s with 27 replies and no parser rejection.
+The stored historical Gufo Q4/MTP7 reference passed in 7339.840 s. These are
+different free-generation trajectories/model configurations, not matched engine
+throughput results. High is not promoted and the numerical cause is not fixed.
+
+The read-only observer detected the original verifier at 16:27:34 UTC. The
+later collector correctly stops at `ORIGINAL_TASK_TRANSITIONED`; it copies no
+later task's container. Only R1149's earlier eight-path snapshot is retained,
+not final application source. Its first local SSH attempt exits 255 because
+the sandbox denies network access; the authorized external read exits 0. That
+local access failure is not an original task/backend failure. No original
+workload, parser, generated application or model is patched or retried.
+
+Checkpoint: 13/19 complete, 12 PASS, one headless timeout/exception; the original
+suite continues with `configure-git-webserver`. Stable anomalies remain
+**3 closed / 5 open**. Final full-suite collection and the prepared post-release
+cold/RAM numerical comparison remain pending.
+[Closed result, exact handoffs, source persistence proof and limits](development/validation/mini-high-batching-handoffs-r1150-r1151-2026-11-15.json).
+
 ## 2026-11-15 — R1149 retain current batching source/output evidence without task mutation
 
 The active original batching task's six changed Python source paths are bound

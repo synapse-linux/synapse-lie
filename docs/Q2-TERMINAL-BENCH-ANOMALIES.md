@@ -11,6 +11,30 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1150/R1151 close the original batching task as PASS in 5391.892073 s, retaining
+13 parser rejections: five exactly empty answers, one whitespace-only answer
+and seven other non-JSON answers. All 29 final native steps match 29 backend
+witnesses by prompt/completion usage. All 13 original error feedbacks and
+rejected answers match the next request's user/assistant messages exactly.
+The earlier 19/27 snapshot's prefix matches the final trajectory. The pinned
+Harbor error branch appends a step then continues before its disk dump; seven
+consecutive later rejections explain the delayed saved-step count. A missing
+HTTP response or auxiliary compaction is not established by that count gap.
+This does not prove accepted raw JSON parity, correct neural state or an output
+fix. Rejected answers use 23265 generated tokens, 18905 in empty/whitespace
+cases; zero backend errors are not zero generation anomalies. No bounded exact
+nonempty command period is found; semantic loop freedom remains unproved.
+
+The original verifier event is observed, but a later source collector correctly
+refuses to inspect the next task: final application source was not captured.
+R1149's earlier snapshot remains partial. No original task, parser, application
+or model is repaired/retried. Medium's 2420.017 s and historical Gufo's 7339.840 s
+are different trajectories/configurations, not matched throughput evidence.
+Suite checkpoint: 13/19 complete, 12 PASS/one headless timeout; the stable
+checklist remains **3 closed / 5 open**. The cold/RAM numerical comparison
+still requires the current full suite's actual release and final inventory.
+[Closed batching result, native/backend handoff joins and limits](development/validation/mini-high-batching-handoffs-r1150-r1151-2026-11-15.json).
+
 R1149retains six named changed source files plus two contract-declared output
 plans from the exact active batching container. All16read-only archive reads
 exit0and both hashes match for every path (206816bytes per copy set). Data is
