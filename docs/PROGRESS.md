@@ -1,3 +1,23 @@
+## 2026-11-15 — R1155 retain the exact predecessor input for the zero-token case
+
+Twenty actual preceding retired prompts are compared with R1154's target.
+The immediate predecessor has 30703 physical tokens; its exact common prefix
+with the 31184-token target is 30702, whose chunk2048 frontier is 28672. This
+matches the observed RAM hit. It establishes token-prefix eligibility, without
+proving the actual cache entry payload or neural state correct. The preceding
+request/physical data and unchanged target are retained privately.
+
+Data-only probes add `max_tokens=1, seed=42` to the original request objects;
+model, messages and physical prompt files stay unchanged. They do not restore
+the original generation entropy or retry the task. The unchanged initial-row
+reader already has a zero-output terminal branch and matches the qualified
+bundle. Actual closed GPU execution/review of this new case remains pending.
+HOST preparation exits 0 under 98 C, peak 91.25 C. No new plan is sealed,
+admitted, staged or reserved. R1142's earlier case/recipe is preserved; a later
+additional scope must bind the new 28672/31184 frontiers explicitly. Stable
+issues remain **3 closed / 5 open**.
+[Exact source prefix, retained data and unexecuted numerical scope](development/validation/mini-cython-cache-inputs-r1155-2026-11-15.json).
+
 ## 2026-11-15 — R1154 genuine zero-token stop occurs at the first target draw
 
 Retired reply 21 of the still-active original `build-cython-ext` task has

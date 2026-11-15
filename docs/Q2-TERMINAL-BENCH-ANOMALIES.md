@@ -11,6 +11,18 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1155 retains the real preceding input for the zero-token case. Its 30703-token
+prompt and the 31184-token target share exactly 30702 physical tokens; the
+chunk2048 frontier is 28672, matching the observed RAM hit. This rules out a
+token-prefix-length mismatch for that retained pair, without proving payload
+identity or numerical cache correctness. Data-only one-token/seed42 probes
+preserve model, messages and physical input; their closed GPU run has not
+occurred. The existing initial-row reader's source handles empty output via
+the witness terminal. R1142 remains unchanged; no new admission/reservation,
+original task retry or numerical fix is claimed. Stable status remains
+**3 closed / 5 open**.
+[Actual prefix binding and preparation limits](development/validation/mini-cython-cache-inputs-r1155-2026-11-15.json).
+
 R1154 isolates an actual zero-token answer in retired `build-cython-ext` reply
 21: the ordinary first target draw selects a terminal at the 31184-token prompt
 frontier, before any emitted token or proposal verification for that decision.
