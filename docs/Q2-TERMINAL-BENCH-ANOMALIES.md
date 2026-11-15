@@ -17,7 +17,8 @@ cap is not a demonstrated format correction. Current core/model source still
 matches the selected server. R1118now tests the next distinct named level,
 high, with the same original weights, saved numerical server and DRY8; the
 previous medium16/19result is preserved. Exactly19original tasks, one attempt
-each, no original harness/parser repair. No new quality result is available.
+each, no original harness/parser repair. The full high result is pending; its
+first original task passes (R1122below).
 
 The existing selected-terminal recorder now retains actual current-core
 logits/history/RNG, subject to its explicit partial-coverage/record/source/byte
@@ -45,6 +46,25 @@ loss. It follows10115reasoning tokens, so high is not a universal format fix.
 The sampler/neural-state cause and actual selected-stop replay remain unproved;
 the original first-task verdict is still pending. No stable issue is closed.
 [Retired response proof, HOST check and remaining limits](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
+
+R1121 associates that retired reply with its actual complete terminal record.
+The accepted MTP verification independently matches token/acceptance/RNG and
+both physical-end histories; configured target stop mass1also remains1without
+DRY on that fixed row. This is evidence about the recorded terminal, not the
+earlier malformed syntax, full entropy history or neural/KV state. The9175457-byte
+record prefix is explicitly footerless and provisional: full-source/final-I/O
+qualification and final inventory reconciliation remain pending. Neither A01
+nor A02 is closed by this result.
+[Actual stop-prefix replay and refusal controls](development/validation/mini-high-retired-stop-prefix-r1121-2026-11-15.json).
+
+R1122 verifies first-task PASS/no exception in3458.824122s, with17replies,
+82637reasoning tokens, one parser rejection, one empty terminal wait and zero
+backend failed/cancel/output-validation/reasoning-only-stop deltas. Medium had
+already passed this task in1034.756615s without a parser rejection. High is not
+promoted from this result. The observed exact nonempty command/feedback period
+is absent, which is not semantic loop freedom. Only1/19originals is complete;
+the same keeper now runs fix-ocaml-gc. No stable anomaly is closed.
+[Completed first-task audit and historical comparison](development/validation/mini-high-first-original-task-r1122-2026-11-15.json).
 
 **R1115 precision control:** all three native-auto rows reproduce R1110 exactly
 when the observer installs no graph callback. Six actual GPU processes, observed

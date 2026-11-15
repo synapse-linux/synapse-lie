@@ -20,7 +20,7 @@ Observation cost is included; no fixed-input throughput comparison is claimed.
 
 Plan e9d56017 admits03:31:21UTC, keeper1044766/start28322276, server1044776/
 start28322352. Doctor0; first original runner1044911/start28326525 begins
-03:32:03UTC in owned group1044770. No new quality result exists. One observer,
+03:32:03UTC in owned group1044770. No complete high-suite result exists. One observer,
 unified exec26021, follows only this keeper through retirement/collection.
 Fresh live gates,45scope refusals and38additional HOST checks pass. R1117was
 withdrawn before any remote root or task, specifically to include this existing
@@ -51,6 +51,30 @@ sampler/neural-state cause. HOST exit0/peak87.25C. The first task remains active
 no verdict, fix or score change follows. Copied inputs and actual selected-stop
 state still require final collection/retirement checks.
 [First actual high rejection and boundary proof](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
+
+R1121 now inspects that retired reply's actual terminal record, not another cold
+frontier. A9175457-byte unchanged prefix contains16complete selected frames and
+two records for this job. The one associated terminal is an accepted MTP
+verification: raw rank1, target mass1after the configured filters, draft mass
+0.91370511. Independent token/acceptance/RNG and physical-end history checks pass;
+the same fixed row with DRY disabled still has terminal mass1. The complete reader
+correctly refuses the footerless prefix, and a corrupted record is refused.
+HOST exit0/peak92.5C. No footer is fabricated, full capture/final I/O is not
+qualified, and final-prefix inventory reconciliation remains pending. Investigate
+earlier answer construction; this is no quality fix or neural/KV-state proof.
+[Actual terminal-prefix replay and explicit limits](development/validation/mini-high-retired-stop-prefix-r1121-2026-11-15.json).
+
+R1122 reads the completed original first-task receipt: **break-filter-js-from-html
+PASS**, no exception,3458.824122s(57m39s),17replies,82637reasoning tokens,
+one original parser rejection and one empty terminal wait. Medium already passed
+in1034.756615s(17m15s),14replies/19633reasoning tokens with no parser rejection;
+the retained public Gufo reference passes in1043.912s(17m24s). High is3.34265times
+the observed medium task time, with no outcome improvement on this task; no
+quality/speed promotion follows. These are task times, not a fixed-input engine
+comparison. One of19tasks is complete; runner02/fix-ocaml-gc starts04:29:47UTC
+under the same live keeper. Final high-suite inventory reconciliation remains
+pending; original medium16/19and stable3closed/5open are unchanged.
+[Actual first-task result and pinned historical comparison](development/validation/mini-high-first-original-task-r1122-2026-11-15.json).
 
 ## 2026-11-15 — reference precision control passes without graph callbacks
 

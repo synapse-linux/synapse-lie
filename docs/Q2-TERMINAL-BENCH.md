@@ -9,7 +9,7 @@ The generation-policy change is medium to high. Existing selected-terminal
 observation is enabled to retain actual decision state; its cost is included
 and its partial coverage must pass final I/O/receipt checks. No numeric cap,
 model/algorithm change or benchmark/parser patch. Doctor0; first task begins
-03:32:03UTC. A new result is pending, while original medium stays16PASS/3FAIL.
+03:32:03UTC. The full high result is pending, while original medium stays16PASS/3FAIL.
 [Actual start and immutable scope](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
 
 R1119 independently renders the original model template for the four completed,
@@ -25,9 +25,34 @@ High has not removed every format error: first-task reply5 is already rejected
 by the original parser. R1120 matches the complete physical answer/reasoning to
 that native rejected turn; an independent JSON parser also finds malformed
 syntax near the answer's end. No HTTP/UTF-8 corruption is observed in this case,
-and no response/parser repair is applied. First-task verdict, final inventory
-and actual selected-stop replay remain pending.
+and no response/parser repair is applied. This was the R1120snapshot before the
+first verdict; R1121below adds a provisional actual stop replay, while final
+capture/inventory qualification remains pending.
 [Single retired-response evidence](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
+
+R1121 replays the actual terminal decision for that reply from complete records
+in an unchanged live-file prefix. The accepted MTP stop has configured target
+mass1; independent token/acceptance/RNG and physical history match. Same-row
+DRY-off mass also stays1. This does not explain the earlier malformed JSON or
+validate the complete generation. No footer is invented: final writer closure,
+source coverage and inventory-prefix reconciliation remain pending.
+[Provisional actual stop replay](development/validation/mini-high-retired-stop-prefix-r1121-2026-11-15.json).
+
+R1122 verifies the first completed original task, break-filter-js-from-html:
+
+| Profile | Original outcome | Task wall time |
+| --- | --- | --- |
+| LIE medium R1094 | PASS | 17m15s |
+| LIE high/xhigh R1118 | PASS | 57m39s |
+| Gufo retained public reference | PASS | 17m24s |
+
+High has17replies,82637reasoning tokens, one parser rejection and one empty wait;
+medium has14replies/19633reasoning tokens and no rejection. High supplies no
+outcome improvement on this task and is not promoted. Gufo's retained weights,
+quantization/context and unrecorded sampling differ; this table is descriptive,
+not an isolated engine-speed claim. The high suite continues at fix-ocaml-gc,
+with18original tasks remaining and final inventory reconciliation pending.
+[Original receipt, per-phase times and comparison limits](development/validation/mini-high-first-original-task-r1122-2026-11-15.json).
 
 The preceding CPU-only audit checks401original calls. All32parser-rejected
 replies have at most1324reasoning tokens; a long-thinking cap alone does not

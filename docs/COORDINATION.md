@@ -20582,3 +20582,28 @@ observations export only counts/fingerprints and remain provisional; copied
 inputs must reconcile with final inventory. No backend fix, task verdict,
 neural/sampler cause, new inference, reservation or future grant is claimed.
 [Retired rejection analysis and exact source pins](development/validation/mini-high-first-rejection-r1120-2026-11-15.json).
+
+R1121 is a bounded read-only/CPU diagnostic, no additional model request. It
+copies an unchanged9175457-byte prefix ending at a complete record for a later
+C1job, after verifying the selected retired witness. All16records are checked
+with the unchanged qualified readers; no footer is read or synthesized. The
+associated accepted MTP terminal independently replays token/acceptance/RNG and
+physical-end histories, with configured target mass1. The complete reader
+refuses this footerless prefix and a corrupted-frame control is refused.
+HOST exit0/peak92.5C. This is explicitly provisional, not full capture/final I/O;
+after release compare the exact prefix and retired witness against final strong
+inventory and verify original selected writer closure. The original suite and
+server remain unchanged, with no new GPU scope, score, reservation or future grant.
+[Prefix bindings, actual replay and pending gates](development/validation/mini-high-retired-stop-prefix-r1121-2026-11-15.json).
+
+R1122 reads the original first completed receipt: break-filter-js-from-html
+PASS/reward1/no exception,3458.824122s; runner01actual exit0 and its exact
+1044911/start28326525identity absent. Original trajectory/phase receipts record
+17replies, one parser rejection and one empty terminal wait; no backend failure
+or retry is introduced. This is not full-window retirement: the same keeper
+1044766/start28322276and server remain active. Runner02/fix-ocaml-gc starts
+04:29:47.965775UTC, PID1055756/start28672982, within the existing frozen19-task
+scope. One original task complete/18remaining; no new admission, release,
+reservation, future grant or high-profile promotion. Early scalar hashes must
+still reconcile with final strong inventory.
+[Original first result and bounded comparisons](development/validation/mini-high-first-original-task-r1122-2026-11-15.json).
