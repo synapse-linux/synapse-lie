@@ -11,6 +11,14 @@ It has not replaced the admitted server. A [closed-task comparison](docs/develop
 finds two native parser rejections in the first six high tasks, versus one with
 medium; all six already pass in both. Higher thinking has not yet demonstrated
 a quality correction.
+The [OCaml rejected-turn control](docs/development/validation/mini-high-ocaml-template-stop-r1127-r1129-2026-11-15.json)
+now matches four actual original prompts, including multi-turn history, to the
+original template byte for byte. The356-byte non-JSON answer and reasoning
+also match physical generation. Its final ordinary target draw agrees with the
+saved-state replay; filtered stop probability is1on that row. This does not
+prove the earlier neural/cache state correct. Two actual original logit rows
+and an unchanged positive-control input are prepared for a later cold-prefix
+comparison; no new model scope is admitted.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

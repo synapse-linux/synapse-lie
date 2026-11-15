@@ -1,3 +1,25 @@
+## 2026-11-15 — R1127-R1129 retired evidence; no numerical admission
+
+R1127copies only four completed original OCaml calls, verifying retired command
+PID/start, actual exit0 and prior closed-packet hashes before reading them.
+Independent original-template rendering and physical-channel decoding are HOST
+only. R1128reads an immutable complete-record prefix through that retired
+terminal and a later selected job; it never synthesizes a footer or claims final
+producer I/O. Both prefixes/witnesses must match the final strong inventory
+after R1118fully collects and releases. All raw text, rows, IDs and RNG remain
+private. The original harness, parser, receipts and active binary are unchanged.
+
+R1129prepares two actual original-row/input pairs and an unchanged positive
+control. It reads no model payload, launches no GPU/model process and creates
+no frozen admission plan, remote stage, lease, reservation or future grant.
+Any cold-prefix comparison requires final source reconciliation and its own
+fresh frozen/live admission after the active original scope ends. Existing
+producer compatibility is not claimed to restore the full original HTTP/cache
+or entropy image. The separate R1118active-status helper does read the active
+trajectory privately for counts; that provisional observation is distinguished
+from the completed-only case collection and never infers its verdict.
+[Exact source/prefix and scope boundaries](development/validation/mini-high-ocaml-template-stop-r1127-r1129-2026-11-15.json).
+
 ## 2026-11-15 — R1125/R1126 local readiness and completed-only reads
 
 R1125rebuilds only local C17owners and links the default-off diagnostic against

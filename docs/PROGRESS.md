@@ -1,3 +1,52 @@
+## 2026-11-15 — R1127/R1128 actual OCaml prompt and stop; R1129 original-row inputs
+
+The completed OCaml calls1/7/8/9 include1/13/15/17messages and match the original
+GGUF xhigh template exactly, including the first call and the history before,
+at and after the rejected reply8. Medium, literal-high and discarded-history
+controls retain their expected differences/refusal. The client sends no
+reasoning_content fields; the actual physical input still matches the original
+default history treatment. No template repair is justified by these four calls.
+
+Reply8's356-byte answer contains no JSON braces or required quoted keys. Its
+answer and11026-byte reasoning channel equal physical generation byte for byte.
+The original parser rejects the actual answer. A complete-record prefix contains
+51records/29,556,894bytes through the retired terminal. That terminal is an
+ordinary TARGET, not an accepted MTP proposal; independent token/RNG/history
+replay matches. It ranks first in raw logits and has filtered probability1,
+also with DRY0on that same fixed row. This neither rules out earlier DRY/MTP/
+cache effects nor replays the producer's actual libm, full entropy or neural
+state. Full-reader/footer and checksum negative controls refuse as expected.
+
+R1129prepares the **actual original** rows for both the malformed first-task
+reply and the OCaml non-JSON reply, plus the unchanged qualified headless input
+as a positive control. Each actual row is248320F32values. Exact prefix positions
+are19133and13022: all committed output tokens remain in the prefix; the separate
+terminal is not appended or removed from those arrays. The existing numerical
+client uses2048prompt chunks then singleton forced output-token forwards. It
+shares six numerical archives but does not restore the original full HTTP/cache/
+RNG image. No GPU comparison, plan freeze, stage or admission occurs. Final
+original inventory/prefix reconciliation and a fresh scope remain mandatory.
+This closes a preparation gap in earlier cold-only comparisons, which lacked
+actual original rows; it does not yet establish a state or arithmetic defect.
+Even matching terminal rows would not prove that the earlier first-answer
+decision was correct: EOS-only capture omits that transition. If necessary,
+qualify a separately bounded full-state/initial-anchor capture of that frontier
+instead of treating another correct terminal replay as a generation fix.
+
+Four HOST controls exit0, peaks89.625C/89.75C/94.375C/92.25C. Two separate local
+schema-inspection SyntaxErrors are retained, including a shell-masked Python
+exit; neither ran a model or qualifies a control. Original Mini/parser/response
+and saved server stay unchanged. Stable anomalies remain3closed/5open.
+[Physical bytes, actual terminal replay, prepared rows and remaining gates](development/validation/mini-high-ocaml-template-stop-r1127-r1129-2026-11-15.json).
+
+Separate read-only provisional active status at07:06UTC: cobol-modernization
+still runs,26replies,164435generated/150621reasoning tokens,4545.323s completed
+decode and64.975s prefill over5065.315s runner wall time. Zero observed native
+parser rejections/empty waits/backend errors; no exact repeated command period
+in the bounded projection. No verdict or semantic loop-freedom claim. This
+separate active trajectory read exports counts only and is not part of the
+completed OCaml case collection.
+
 ## 2026-11-15 — R1125 real-provider readiness; R1126 closed high-task audit
 
 The optional diagnostic now cross-links with the actual retained provider:

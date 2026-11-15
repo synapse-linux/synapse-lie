@@ -36,6 +36,23 @@ a quality correction; thirteen original tasks, including the active seventh,
 remain. No full high result or profile promotion.
 [Per-task phases and exact parser evidence](development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json).
 
+R1127checks four actual original OCaml calls around rejected reply8. All prompt
+bytes, including13/15/17message histories, match the original xhigh template.
+The356-byte answer and11026-byte thought match physical generation exactly;
+the answer has no JSON object. R1128associates its actual terminal and replays
+the ordinary target draw: token/RNG/history agree, filtered stop probability1,
+also with DRY0on that same row. This rules out no earlier state or generation
+cause and does not justify masking EOS, repairing output or patching Harbor.
+
+The next numerical comparison is prepared with **two actual original raw rows**
+plus an unchanged positive-control input. Earlier cold-only checks lacked those
+original rows. Exact prompt-plus-committed-output positions are19133and13022;
+the separate terminal token is not included in the committed outputs. No new
+GPU plan is frozen or admitted. Full original source/prefix/final-I/O inventory
+reconciliation must precede a fresh cold-prefix scope. Those rows will help
+test a state/precision discrepancy; they do not already prove one.
+[Original prompt/output/stop controls and prepared comparison](development/validation/mini-high-ocaml-template-stop-r1127-r1129-2026-11-15.json).
+
 R1125also completes the new diagnostic's real-provider HOST link without
 changing that active binary:59C17archives rebuilt, six numerical archives
 preserved; masked no-model startup and ELF interface comparisons pass. Target

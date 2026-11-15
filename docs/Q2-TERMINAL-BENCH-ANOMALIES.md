@@ -35,6 +35,21 @@ semantic loop freedom and a quality improvement are unproved. Stable IDs and
 3closed/5open remain unchanged; finish and inventory-bind the full original run.
 [Completed-only comparison and scope limits](development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json).
 
+R1127/R1128now bind the OCaml rejection more closely: four actual prompts match
+the original template; answer and thought match physical generation. The
+356-byte answer contains no JSON object. Its terminal is an ordinary target
+draw with matching replayed token/RNG/history and filtered stop probability1;
+fixed-row DRY0also gives1. This does not exclude earlier DRY/MTP/cache/neural
+effects, recover initial entropy, validate the producer's math runtime or close
+TB-A01. No EOS mask or response/parser repair is applied.
+
+R1129prepares two actual original full logit rows, exact physical prefixes and
+an unchanged positive control for a later cold-prefix comparison. This addresses
+the evidence gap behind the earlier cold-only controls, not an already proven
+state defect. Source inventory reconciliation and fresh numerical qualification
+remain open. Three closed/five open IDs are unchanged.
+[Case-specific evidence and exact remaining comparison](development/validation/mini-high-ocaml-template-stop-r1127-r1129-2026-11-15.json).
+
 **R1116/R1118checkpoint:** the401original calls all have numeric reasoning
 limit0. All32parser rejections use at most1324reasoning tokens, so a long-thinking
 cap is not a demonstrated format correction. Current core/model source still
