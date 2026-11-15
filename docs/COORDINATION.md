@@ -1,3 +1,19 @@
+## 2026-11-15 — R1139 owned localhost protocol fixtures only
+
+Eight actual HTTP attempts contact only private ephemeral loopback ports and
+five owned Python protocol fixtures on the local host. Synthetic C17 trace
+capsules supply fake model-side data; no tokenizer/model/MTP/ROCm/GPU execution.
+All fixture processes exit0and are reaped. Both intentional failure scenarios
+stop without retry; the first-call failure prevents a second server. Production
+scope validation refuses the fake executable; only this explicit HOST control
+stubs that validation and runtime proof. Existing client/reviewer bytes match
+R1136. This does not qualify target admission, real GPU retirement or inference.
+
+No `.157`stage, command, lease, waiter, reservation, new scope or future grant.
+R1118and its bound observer/server stay unchanged. Actual final collection,
+source/final-I/O/closure/release and the later first-target numerical comparison
+remain required. [Local-only execution and source bindings](development/validation/mini-first-target-local-HTTP-r1139-2026-11-15.json).
+
 ## 2026-11-15 — R1138 local final-profile projection preparation
 
 R1118's frozen summary helper and all eight observer-bound sources remain

@@ -1,3 +1,29 @@
+## 2026-11-15 — R1139 complete local HTTP/client/review wiring
+
+The prepared cold/RAM client now runs its unchanged actual HTTP helper through
+real private ephemeral localhost sockets and five owned Python fixture servers.
+Three scenarios cover a complete four-call sequence, failure on the warm call
+and failure on the first cold call:8HTTP attempts total, no automatic retry.
+All five servers exit0and are reaped, including failure cases. The first-call
+failure prevents the second server; both incomplete workflows are refused by
+the closed reviewer. The successful workflow binds full physical/trace data,
+retains its synthetic raw-row change and checks warm/exact-repeat equality.
+
+This is an integration qualification, not model inference. The server is an
+explicit Python protocol fixture; all logits, IDs and histories are synthetic
+data from the existing C17 writer. Production scope validation correctly
+refuses this fake executable/input. Only inside this HOST check are scope
+validation and GPU-runtime proof replaced by stubs; actual client request,
+receipt, PID/start/group, retirement and closed-reader functions are unchanged.
+There is no C17 model-server, tokenizer, MTP or ROCm execution. Peak91.625C under
+98C, actual control exit0. All585provider inputs stay unchanged.
+
+Actual first-target numerical comparison and final high-suite/profile/source
+reconciliation remain pending completion/release of the same R1118scope. No
+original task attempt, harness change, new GPU stage/admission or quality fix.
+The stable anomaly checklist remains **3closed/5open**.
+[Real local transport, failure propagation and qualification boundaries](development/validation/mini-first-target-local-HTTP-r1139-2026-11-15.json).
+
 ## 2026-11-15 — R1138 retain actual high profile in final reporting
 
 Inspection finds a concrete derived-reporting error: R1118's frozen local

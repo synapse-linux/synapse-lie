@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1139completes local integration of the prepared cache diagnostic: eight real
+loopback HTTP attempts/five owned Python fixture servers, success plus two
+failure scenarios. Actual client/receipt/owner/close/review code passes with
+synthetic C17 row/history data; incomplete workflows stop without retry and
+remain refused. Scope-validation/runtime-proof stubs are explicit and accepted
+only by the HOST test; no real model/GPU or original task runs. Actual numerical
+and quality causes remain open;3closed/5open is unchanged.
+[Integration checks and exact limits](development/validation/mini-first-target-local-HTTP-r1139-2026-11-15.json).
+
 R1138finds that the frozen final-summary projection still labels this high
 scope as medium. A separately prepared local postprocessor reads configured
 high from the actual plan and preserves original verdicts, clocks, CSV and the

@@ -1,0 +1,126 @@
+{
+  "schema": "synapse-lie.first-target-local-HTTP-integration.v1",
+  "date": "2026-11-15",
+  "classification": "REAL-LOCAL-HTTP-WITH-SYNTHETIC-MODEL-SIDE-DATA",
+  "passed": true,
+  "scenarios": [
+    {
+      "name": "complete",
+      "passed": true,
+      "actual_HTTP_attempts": 4,
+      "actual_HTTP_completed": 4,
+      "owned_servers": 2,
+      "all_owned_servers_retired": true,
+      "original_task_attempts": 0
+    },
+    {
+      "name": "warm-HTTP-fails",
+      "passed": true,
+      "actual_HTTP_attempts": 3,
+      "actual_HTTP_completed": 2,
+      "owned_servers": 2,
+      "all_owned_servers_retired": true,
+      "original_task_attempts": 0
+    },
+    {
+      "name": "cold-HTTP-fails",
+      "passed": true,
+      "actual_HTTP_attempts": 1,
+      "actual_HTTP_completed": 0,
+      "owned_servers": 1,
+      "all_owned_servers_retired": true,
+      "original_task_attempts": 0
+    }
+  ],
+  "real_loopback_HTTP_attempts": 8,
+  "real_owned_Python_fixture_servers": 5,
+  "successful_scenario_exact_call_order": [
+    "cold-target",
+    "prime",
+    "warm-target",
+    "repeat-target"
+  ],
+  "successful_scenario_raw_difference_retained_without_quality_veto": true,
+  "successful_warm_and_exact_repeat_synthetic_rows_bit_equal": true,
+  "both_failure_scenarios_stop_without_request_retry": true,
+  "failure_at_first_request_prevents_second_server": true,
+  "incomplete_HTTP_workflow_refused_by_closed_reviewer": true,
+  "actual_client_HTTP_request_receipt_identity_group_and_close_paths_executed": true,
+  "all_five_owned_child_servers_successfully_reaped": true,
+  "original_client_helpers_and_reader_bundle_reused_unchanged": {
+    "capture_helpers.py": {
+      "source": "evidence/mini-first-target-recorded-policy-20261115-r1136/capture_helpers.py",
+      "sha256": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd"
+    },
+    "session_validation.py": {
+      "source": "evidence/mini-first-target-recorded-policy-20261115-r1136/session_validation.py",
+      "sha256": "3764a5b84faf45fe791b41d6466f1289ec9fdf41b6d5145135953940b4717151"
+    },
+    "capture_session.py": {
+      "source": "evidence/mini-first-target-recorded-policy-20261115-r1136/capture_session.py",
+      "sha256": "4afe5e22e9123d24459aa44b241694b7007b17bdab59b2f697685e28efb62d89"
+    },
+    "review_capture.py": {
+      "source": "evidence/mini-first-target-recorded-policy-20261115-r1136/review_capture.py",
+      "sha256": "c6f64ecf1cd56246c8577e2f2e4779060cb1172f546e02f8d8bb2cdff14b9538"
+    },
+    "initial-readers.zip": {
+      "source": "evidence/mini-first-target-recorded-policy-20261115-r1136/initial-readers.zip",
+      "sha256": "56e682401ed24b45eb2a1d38a6c856e9c1641353c9accc8c620eb6336a427341"
+    }
+  },
+  "qualification_boundaries": {
+    "server_is_Python_protocol_fixture_not_C17_model_server": true,
+    "trace_data_from_existing_synthetic_C17_writer_not_model_forward": true,
+    "no_actual_MTP_tokenizer_ROCm_or_model_execution": true,
+    "production_scope_validator_refuses_HOST_fake_executable_and_inputs": true,
+    "only_in_HOST_control_scope_validator_and_GPU_runtime_proof_are_stubs": true,
+    "production_admission_runtime_GPU_retirement_and_numerical_equivalence_not_qualified": true,
+    "data_reader_source_GPU_or_final_inventory_authentication_remains_false": true
+  },
+  "actual_HOST_control_exit": 0,
+  "peak_HOST_C": 91.625,
+  "original_provider_source_files_unchanged": 585,
+  "original_task_attempts_added": 0,
+  "original_Mini_Harbor_task_parser_verifier_or_output_changed": false,
+  "runtime_kernel_sampling_or_model_changed": false,
+  "new_GPU_stage_or_admission": false,
+  "model_cache_or_quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "original_suite_checkpoint": {
+    "observed_at": "2026-11-15T10:27:20.012273+00:00",
+    "completed": 8,
+    "passed": 8,
+    "exceptions": 0,
+    "state": "RUNNER-09",
+    "whole_suite_complete": false
+  },
+  "remaining": [
+    "Finish unchanged R1118 and reconcile final original source, caps, final writer I/O, actual strong closure and external release.",
+    "Then freeze and execute the actual same-server cold/RAM initial-target comparison; local HTTP fixtures do not replace it.",
+    "Run the separate configured-high summary reconciliation after actual final collection, preserving original projection and task outcomes.",
+    "Keep generation, cache/neural-state causality, application correctness and semantic-cycle findings open until verified corrections."
+  ],
+  "source_sha256": {
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/check.py": "39f3948099dd6e0aedf498e30d43ab0315e81bf873fff385f4ec7629a8b39d1b",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/fixture_http.py": "18d56e4cf3bd811c5565eb4a4f20cbd5716df429b07cadae66a1c5e79fb070f7",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/unchanged-sources.json": "f89173fc9b2c67abac00779e6b44746deca3244f4f1a770cd7c7dea8d6104a5c",
+    "tests/test_initial_target_review.py": "b2ccd00b0dcf0f15155fc1f04e0492bf395649485068384b37573cf120fcf684",
+    "tests/initial_target_review/fixture.c": "0575196a69a528f28d52bd3515b0571ab754bbfaed9f15f90783f72bf7382be9",
+    "tools/qualification/qwen_actual_frontier/initial.py": "ab8efdfad815c4b4e1e5577efa6a33572bacd738db16cee68918e3282a009d1e",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/publish.py": "64e2d474478f3b39655975dbd21bda72a3345e37914da3d466862319ba56da7f"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/result.json": "779ee35dd2191348bbf2d7548a7a4a1ed18799de7ee07f7e794b888166329467",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/unchanged-sources.json": "f89173fc9b2c67abac00779e6b44746deca3244f4f1a770cd7c7dea8d6104a5c",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/HOST-HTTP-controls/plan.json": "ebedbb512d2a933cddbbdfc34699cb78adb9262f955b84bb3604348360301450",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/HOST-HTTP-controls/result.json": "f8948772ee02cbc77339dfc89d06ab803cb4ab5bdb47c039046e54f5fda21c5d",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/HOST-HTTP-controls/command.log": "865a2ae6f8797fecfb17f38860539a033b1cc604c3e3e0acfe424daa1500ba0e",
+    "evidence/mini-first-target-HTTP-integration-20261115-r1139/status-checkpoint.json": "ae3b9223094dd172378fbb08248ae5dc6c4fc608b8ce0fcc02ae8ad9942e0a00"
+  },
+  "future_grant": false
+}

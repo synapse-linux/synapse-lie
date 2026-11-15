@@ -81,6 +81,11 @@ The [prepared profile-summary correction](docs/development/validation/mini-high-
 also prevents a stale medium label from being used for this high scope. It
 preserves original results and writes a separate projection only after final
 collection. No final high result or generation-quality fix is implied.
+The [local HTTP integration check](docs/development/validation/mini-first-target-local-HTTP-r1139-2026-11-15.json)
+then exercises the complete prepared client/review path on real loopback sockets,
+with five owned Python fixture servers and synthetic C17 trace data. Success
+and failure propagation pass without retries. It runs no model/GPU and leaves
+the actual cold/RAM numerical comparison and quality correction pending.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,
