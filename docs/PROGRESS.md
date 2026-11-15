@@ -1,3 +1,36 @@
+## 2026-11-15 — R1146/R1148 SQLite and SPARQL close; one format rejection remains
+
+Two more original high R1118 tasks PASS without exception. SQLite completes
+in755.393936s with16native replies, zero parser rejections and zero empty
+terminal waits. SPARQL completes in1386.088207s with13native replies, one actual
+`INVALID_JSON` rejection (369completion tokens) and zero empty terminal waits.
+Both native counts equal their final backend completion counts. SPARQL's earlier
+7native/8backend active snapshot becomes13/13at completion; only the numerical
+gap is resolved, without inferring arbitrary one-to-one content coverage.
+The new rejected response's physical/native byte parity is not claimed here.
+
+The unchanged original parser reproduces the rejection. Both tasks have zero
+backend failure/cancel/output-validation/reasoning-only-stop deltas and no
+bounded exact nonempty command/feedback period. Semantic loop freedom and a
+quality correction remain unproved. HOST reads/retention exit0under98C,
+peaks85.875C/87.125C/86.375C. Original task attempts are not added or repaired.
+
+Retained medium clocks are396.088149s for SQLite and534.764642s for SPARQL.
+The pinned published Gufo Q4/MTP7 clocks are938.278s and1255.815s respectively.
+These are different free-generation trajectories and Gufo model/context;
+no matched engine or kernel speed claim follows from the task wall times.
+
+Source-only checks of the actual C1 path find owned proposal arrays and an
+advanced draft-stream seed, not a demonstrated overwritten-q/plain-state-copy
+defect. They do not prove runtime neural/RNG correctness and introduce no code
+patch or GPU run. A one-time SPARQL process read is preserved; a later container
+read stops at the original-task transition before inspecting any later task.
+Suite checkpoint:12/19complete,11PASS/1FAIL/1exception, next original task
+`llm-inference-batching-scheduler`. Stable issue IDs remain **3closed/5open**.
+The prepared numerical state comparison still awaits the full suite's actual
+closure, collection and fresh live admission.
+[Original cases, source hashes, partial/final count boundary and historical clocks](development/validation/mini-high-sqlite-sparql-completed-r1146-r1148-2026-11-15.json).
+
 ## 2026-11-15 — R1145 original high Mailman PASS, format anomalies retained
 
 The tenth original high R1118 task, Mailman, completes with reward1and no

@@ -11,6 +11,21 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1146/R1148close SQLite and SPARQL with original PASS/no exception in755.394s
+and1386.088s. SQLite has16replies/zero parser rejections; SPARQL has13replies/
+one `INVALID_JSON` rejection after369completion tokens. Both have zero empty
+terminal waits/backend error deltas and matching final native/backend counts.
+The earlier SPARQL7/8active snapshot becomes13/13after completion; this resolves
+that numerical gap, not arbitrary content coverage. Physical/native parity of
+the new rejected reply is not claimed. Neither task shows a bounded exact
+nonempty action/feedback period; semantic loop freedom remains unproved.
+Source-only proposal storage/seed checks do not demonstrate the two inspected
+alias hypotheses or establish neural/RNG correctness. No code or harness patch,
+original retry or new GPU work follows. Suite:12/19complete,11PASS/1FAIL/
+1exception;**3closed/5open** unchanged. Task wall comparisons with retained
+medium/published historical Gufo remain explicitly unmatched trajectories.
+[Two closed tasks and exact limits](development/validation/mini-high-sqlite-sparql-completed-r1146-r1148-2026-11-15.json).
+
 R1145closes the original high Mailman task: reward1/no exception, all3unchanged
 verifier assertions PASS in9715.029192s wall (agent9626.601349s, verifier31.826975s).
 All73native replies match73backend completions;3parser rejections and1empty
@@ -1871,7 +1886,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-15, R1143 headless final / R1145 Mailman final / R1118 active)
+## Current stable issue register (2026-11-15, R1148 SQLite/SPARQL final / R1143 headless timeout / R1118 active)
 
 **Three closed / five open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
@@ -1882,7 +1897,7 @@ remain historical and must not reset completed gates to pending.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | **Open.** Final R1094 has401task replies/32parser rejections. R1118high does not remove malformed output: the closed headless task has11parser rejections, and the closed Mailman task has3among73saved replies, despite reward1. It contains265459reasoning tokens out of288632generated; its9715.029s wall versus medium4142.358s is free generation with different trajectories, not a fixed-input speed comparison. Original medium failures remain retained. | R1116rules out a long-thinking cap as a correction for all32medium format rejections (maximum1324reasoning tokens). Finish unchanged R1118and join selected decisions/packets to the final inventory. Then run the prepared four-call first-target cold/RAM comparison before matched-prefix AR/MTP state checks. No blind cap, EOS mask, neural downgrade or high-profile promotion. |
+| TB-A01 | **Open.** Final R1094 has401task replies/32parser rejections. R1118high does not remove malformed output: the closed headless task has11parser rejections, and the closed Mailman task has3among73saved replies, despite reward1. It contains265459reasoning tokens out of288632generated; its9715.029s wall versus medium4142.358s is free generation with different trajectories, not a fixed-input speed comparison. SPARQL also has one native `INVALID_JSON` rejection after369completion tokens, despite its PASS; physical/native parity of that new reply is not claimed. Original medium failures remain retained. | R1116rules out a long-thinking cap as a correction for all32medium format rejections (maximum1324reasoning tokens). Finish unchanged R1118and join selected decisions/packets to the final inventory. Then run the prepared four-call first-target cold/RAM comparison before matched-prefix AR/MTP state checks. No blind cap, EOS mask, neural downgrade or high-profile promotion. |
 | TB-A02 | **Open.** Medium headless/MTEB physical empty finals remain retained. High COBOL and regex also contain actual empty answers; regex reply10 ends after646reasoning tokens. R1137replays that accepted MTP terminal independently: raw stop mass99.98875%, filtered mass1also remains1without DRY on the same row. This verifies one terminal draw, not its preceding neural/cache state. | Bind actual rows, policy/history/RNG, witnesses and original outcomes to final R1118closure. Execute the current-server first-target cold/RAM control and, if equal, compare matched accepted prefixes across AR/MTP. The older cold client does not establish current HTTP/cache state. No answer repair, EOS mask, fabricated initial entropy or harness edit. |
 | TB-A03 | **Open historical cause gap.** R1095 recovers the exact original combined apt-get update/install of tmux/asciinema behind the120s setup timeout. R1140finds no surviving matching container or Docker-journal record in the exact retained interval; all three read-only queries exit0with no stderr. The specific subcommand, network/repository/lock condition is still unrecorded. | Investigate newly retained actual setup evidence if it becomes available; do not repeat the same exhausted lookup without new evidence. Keep the missing cause explicit. No dependency installation, original-task repair or relabeling of a later PASS as a LIE fix. |
 | TB-A04 | **Open generated-application correctness and command-lifetime cause.** Medium headless cancellation, Mailman announcement count and OpenSSL dependency failures remain genuine failed rewards. High headless also FAILs: agent10800.013s times out inside tmux/Docker command sending; verifier900.087s records7passing assertions but no reward file/native verifier result. The879.219s after pytest completion is unexplained. Final generated app source is unavailable after container deletion. | Investigate an actual LIE-owned cause independently of application/transport/process lifetime; do not infer one from a timeout stack or passing assertions alone. R1143preserves73native replies versus74backend completions and the separate final-response evidence without claiming complete missing-call handoff. High Mailman now passes all3original assertions; medium remains a genuine failed attempt. Retained global configurations do not prove the cause of that difference or complete list/database state. No task/solution/environment repair, rescoring, hidden retry or promotion. |
