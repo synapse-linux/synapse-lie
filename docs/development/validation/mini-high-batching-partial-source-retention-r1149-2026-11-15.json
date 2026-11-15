@@ -1,0 +1,149 @@
+{
+  "schema": "synapse-lie.original-mini-active-source-retention.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "llm-inference-batching-scheduler",
+  "snapshot_observed_at": "2026-11-15T16:03:44.125536+00:00",
+  "named_changed_source_files": 6,
+  "contract_declared_output_files": 2,
+  "archive_reads_verified": 16,
+  "source_bound_bytes": 1048576,
+  "declared_output_bound_bytes": 16777216,
+  "actual_bytes_one_read": 206816,
+  "retained_path_metadata": [
+    {
+      "container_path": "/app/work/analyze.py",
+      "bytes": 860,
+      "sha256": "8b1d687a3991e17d676ed37505123f54f686d97a323a733fe29677aa09399751"
+    },
+    {
+      "container_path": "/app/work/explore.py",
+      "bytes": 1509,
+      "sha256": "09311bcf20d75c1d32bcc336bc20614b4550d80e359d0562295b82552712ccac"
+    },
+    {
+      "container_path": "/app/work/lib.py",
+      "bytes": 1931,
+      "sha256": "0d93b150b8a593c27b9a09af7eb9af5f4341f7c6e85f198d0cf00a0d75e3c03d"
+    },
+    {
+      "container_path": "/app/work/opt.py",
+      "bytes": 7358,
+      "sha256": "efa42acc55cc826251816bc2f6f6eb3ba887e79b34b2a04349945b80b8309bef"
+    },
+    {
+      "container_path": "/app/work/packer.py",
+      "bytes": 2282,
+      "sha256": "c337b7b215694e16b6a18ba2e7bc06f7cb761fa8d933329f47312da335f7189b"
+    },
+    {
+      "container_path": "/app/work/scan.py",
+      "bytes": 1037,
+      "sha256": "f7aab00496ceb4cd627d016f5508787166c9ff0238a1ed29505ee5f2c4c5c401"
+    },
+    {
+      "container_path": "/app/task_file/output_data/plan_b1.jsonl",
+      "bytes": 95188,
+      "sha256": "9aab05c92deb145ead4ba5383af67d64c1077b246d19e9a6a00299744167d535"
+    },
+    {
+      "container_path": "/app/task_file/output_data/plan_b2.jsonl",
+      "bytes": 96651,
+      "sha256": "aa0257bba621c1d0cef008961205228b11149696f0cde2599870984346ad04d0"
+    }
+  ],
+  "all_two_read_hashes_equal": true,
+  "actual_archive_exit_codes": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "original_runner_identity": {
+    "group": 1044770,
+    "pid": 1222877,
+    "session": 1044770,
+    "start_ticks": 32442814,
+    "state": "R"
+  },
+  "container_before": {
+    "id": "bf6f2e5f096797da1dc7d9e85a7c482c433e42d44679bab010afda09b012423f",
+    "name": "/llm-inference-batching-scheduler__pjopkgq__env-main-1",
+    "project": "llm-inference-batching-scheduler__pjopkgq__env",
+    "running": true,
+    "started_at": "2026-11-15T14:58:15.460559895Z"
+  },
+  "container_after": {
+    "id": "bf6f2e5f096797da1dc7d9e85a7c482c433e42d44679bab010afda09b012423f",
+    "name": "/llm-inference-batching-scheduler__pjopkgq__env-main-1",
+    "project": "llm-inference-batching-scheduler__pjopkgq__env",
+    "running": true,
+    "started_at": "2026-11-15T14:58:15.460559895Z"
+  },
+  "original_task_contract_sha256": "0817374767533fbf51bb93345ee1bba266263c216c6cc55c096e71b4a1d37dfc",
+  "no_container_exec_or_mutation": true,
+  "copied_code_executed": false,
+  "original_task_attempts_added": 0,
+  "original_task_or_harness_or_model_changed": false,
+  "new_GPU_work": false,
+  "point_in_time_only": true,
+  "cross_file_atomic_snapshot_claimed": false,
+  "complete_final_program_or_solution_or_quality_claimed": false,
+  "original_verifier_or_task_quality_evaluated": false,
+  "bounded_read_only_verifier_event_wait_started": true,
+  "waiter_starts_retries_or_cancels_workload": false,
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_sha256": {
+    "evidence/mini-high-batching-app-retention-20261115-r1149/discover.py": "7717c04c0acd0cd9c00b22773f90076575ef335223f42821c17ad76e137fb263",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/discovery.json": "a4f62008afa32794f7f64f72e7a9a07ea4a251d10ce25c5c2e153d4957c8e557",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/discovery-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/collect.py": "74a23185f5e0acdb7519572c4fac0a340fc47438ffa58ef85bfed09d867970ed",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/collector-derivation.json": "ef17b18627c3aaf60bcc7e327a6b8191f282049966a36db36a77452f96957e2e",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/20261115T160344358995Z/binding.json": "e32260409ca96e47410d7bdbf3e313bb16a8844e5e4b0317723c041bd981285a",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/20261115T160344358995Z/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/retention-check.json": "c5401af6e50070eed1a020f2eacd975d2dd701131b73ebffce9526953bb62ccc",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/wait-verifier.py": "310d457e98aec3762cfa5aa4a53ea6c84730d04a929ce95820f3c9e662eabeda",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/waiter-derivation.json": "84121da3059af8efcefbdb5d7c6fcba7244bacdc0f846b36b70bfddc67c06d13",
+    "evidence/mini-high-batching-app-retention-20261115-r1149/verifier-wait-start.json": "bcd953a99cc32acf75f46e7a38aeb1890aa439b8aeb2b3a9fbdb658127d76996",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/tasks/llm-inference-batching-scheduler/instruction.md": "0817374767533fbf51bb93345ee1bba266263c216c6cc55c096e71b4a1d37dfc",
+    "evidence/mini-mailman-passive-config-20261115-r1144/collect.py": "c2bef1be411210d3511c1bc722e470b5eb1fb701828ab55337136a9fa310bb4e"
+  },
+  "future_grant": false,
+  "limits": [
+    "These private files are task-generated evidence, not imported LIE implementation or an executed solution.",
+    "Two equal reads per path do not establish atomicity across files or that no later task edits occurred.",
+    "The retained outputs have not been rescored or declared valid; original verifier outcomes remain authoritative.",
+    "The bounded event wait observes only the exact current runner/project and does not create a GPU lease or reservation."
+  ]
+}

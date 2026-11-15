@@ -1,3 +1,25 @@
+## 2026-11-15 — R1149 retain current batching source/output evidence without task mutation
+
+The active original batching task's six changed Python source paths are bound
+to its native trajectory. Two output-plan paths come from the exact unchanged
+original task instruction. Read-only Docker archive retrieval retains all8paths
+twice:16archive reads exit0, all per-path hashes match,206816bytes per one-read
+set. Only the exact inspected container/project/start and live original runner
+are accepted. Source files are bounded at1MiB and declared outputs at16MiB;
+actual source/output data stays private0700/0600 and is never executed here.
+Read failures would remain per-component receipts/stderr, not successful copies.
+
+This is one point-in-time snapshot, not atomic across files, final program/
+solution state or quality evidence. No plan is rescored, task repaired/retried,
+container command executed, model changed or new GPU workload admitted. A
+single bounded read-only event wait follows this exact original runner/project
+for the verifier transition; it does not own, reserve or queue GPU work. A later
+snapshot must retain its own timestamp/identities and limits. This prevents a
+repeat of the earlier missing-application-source investigation gap where the
+necessary files are still available; it does not recover deleted headless code
+or close its cause. Stable issue status remains **3closed/5open**.
+[Actual retained paths/hashes, owned read method and explicit limits](development/validation/mini-high-batching-partial-source-retention-r1149-2026-11-15.json).
+
 ## 2026-11-15 — R1146/R1148 SQLite and SPARQL close; one format rejection remains
 
 Two more original high R1118 tasks PASS without exception. SQLite completes

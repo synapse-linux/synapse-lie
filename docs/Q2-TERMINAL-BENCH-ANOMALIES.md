@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1149retains six named changed source files plus two contract-declared output
+plans from the exact active batching container. All16read-only archive reads
+exit0and both hashes match for every path (206816bytes per copy set). Data is
+private and is not executed or rescored. This is a partial point-in-time state,
+not a final/atomic complete application or valid solution. A bounded verifier-
+event observation follows only that original runner/project for a later
+snapshot, without task control or GPU lease/reservation. It does not recover
+headless's deleted source or close any anomaly;**3closed/5open** is unchanged.
+[Source/output retention and limits](development/validation/mini-high-batching-partial-source-retention-r1149-2026-11-15.json).
+
 R1146/R1148close SQLite and SPARQL with original PASS/no exception in755.394s
 and1386.088s. SQLite has16replies/zero parser rejections; SPARQL has13replies/
 one `INVALID_JSON` rejection after369completion tokens. Both have zero empty
