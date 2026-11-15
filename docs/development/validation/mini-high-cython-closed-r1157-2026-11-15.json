@@ -1,0 +1,232 @@
+{
+  "schema": "synapse-lie.original-mini-cython-closed-timing.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "build-cython-ext",
+  "passed": true,
+  "reward": 1.0,
+  "exception": null,
+  "task_wall_seconds": 4187.408448,
+  "original_phase_seconds": {
+    "environment_setup": 7.58698,
+    "agent_setup": 24.640598,
+    "agent_execution": 4120.423883,
+    "verifier": 12.449776
+  },
+  "high_counts": {
+    "native_replies": 68,
+    "original_API_calls": 68,
+    "original_API_seconds": 1972.6543667316437,
+    "original_bash_commands": 155,
+    "sum_requested_minimum_command_seconds": 1788.5,
+    "summarization_count": 0
+  },
+  "native_parser_rejections": 3,
+  "rejected_reply_metadata": [
+    {
+      "ordinal": 19,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 0,
+      "reasoning_bytes": 932,
+      "completion_tokens": 261,
+      "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "EMPTY_FINAL",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    },
+    {
+      "ordinal": 21,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 0,
+      "reasoning_bytes": 0,
+      "completion_tokens": 0,
+      "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "EMPTY_FINAL",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    },
+    {
+      "ordinal": 25,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 0,
+      "reasoning_bytes": 877,
+      "completion_tokens": 301,
+      "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "EMPTY_FINAL",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    }
+  ],
+  "empty_terminal_waits": 0,
+  "generated_tokens": 66243,
+  "reasoning_tokens": 44538,
+  "backend_completed_requests": 68,
+  "native_backend_count_match": true,
+  "scheduler_deltas": {
+    "completed": 68,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 2
+  },
+  "core_phase_deltas": {
+    "prefill": {
+      "calls": 101,
+      "tokens": 132851,
+      "duration_ns": 117720081055,
+      "failed_calls": 0,
+      "tokens_per_second": 1128.5330319975799
+    },
+    "decode": {
+      "calls": 27946,
+      "tokens": 66243,
+      "duration_ns": 1826823046713,
+      "failed_calls": 0,
+      "tokens_per_second": 36.261311745103576
+    }
+  },
+  "core_phase_rates_are_free_generation_not_fixed_input_benchmark": true,
+  "wall_accounting": {
+    "original_agent_seconds": 4120.423883,
+    "original_API_seconds": 1972.6543667316437,
+    "agent_wall_minus_API_seconds": 2147.7695162683567,
+    "sum_original_command_requested_minimum_seconds": 1788.5,
+    "agent_minus_API_minus_nominal_command_seconds": 359.2695162683567,
+    "minimum_duration_source": "Original _send_non_blocking_keys waits for the requested minimum after transport.",
+    "requested_durations_are_not_measured_shell_or_sleep_time": true,
+    "remaining_time_cause_proven": false,
+    "full_CPU_GPU_or_transport_decomposition_claimed": false
+  },
+  "medium_reference": {
+    "passed": true,
+    "task_wall_seconds": 1478.646637,
+    "counts": {
+      "native_replies": 34,
+      "original_API_calls": 34,
+      "original_API_seconds": 584.2168157100677,
+      "original_bash_commands": 79,
+      "sum_requested_minimum_command_seconds": 656.7,
+      "summarization_count": 0
+    },
+    "native_parser_rejections": 0,
+    "same_original_task_checksum": true
+  },
+  "historical_Gufo": {
+    "passed": true,
+    "task_wall_seconds": 5646.987,
+    "agent_steps": 58,
+    "model": "Qwen3.8-Flash-Next-UD-Q4_K_XL",
+    "context_tokens": 133760,
+    "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "profile": "mtp-7",
+    "backend_version": "10.0",
+    "exported_at": "2026-09-26T18:15:42.293603+00:00",
+    "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-build-cython-ext.json",
+    "stored_snapshot_only": true,
+    "matched_model_or_sampling_claimed": false
+  },
+  "selected_zero_token_case": {
+    "original_reply_ordinal": 21,
+    "closed_native_turn_matches_retained_source": true,
+    "original_retained_artifact_joins": {
+      "q2/request-witness/chatcmpl-1044776-283223614282783-393.0.witness.json": "0e28ff5bc721fe3a7b44854b25a5b77bc2019ce3f5e874db9955dcd17f4c4eda",
+      "q2/request-witness/chatcmpl-1044776-283223614282783-393.request.json": "3211af4b0bfe0e3e5ed7ce77a0769e74ae928712b6c260c551992bace24190bb",
+      "q2/request-witness/chatcmpl-1044776-283223614282783-393.0.prompt.json": "eebffd69948335906b83c5db80de91ca456638ef519fab605d712257749fffca",
+      "q2/request-witness/chatcmpl-1044776-283223614282783-393.0.output.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "q2/sampling/sampling-selection.json": "4a1c3e76920f5f7e8e86d883251af7de075b4f57f12ead8fa5b34001b04d8bd9",
+      "q2/request-witness/chatcmpl-1044776-283223614282783-392.0.witness.json": "3652f52887f2ccfb4d88d3a7d1664c7f3a18921c3520418beae727ebe0b415cf",
+      "q2/request-witness/chatcmpl-1044776-283223614282783-392.request.json": "aa68fe2dae71e0388b3b9d8300b637d40b59e4c2011a2ce8fd79c17936bec3d0",
+      "q2/request-witness/chatcmpl-1044776-283223614282783-392.0.prompt.json": "b03326ee3a120b1778ecf3c9961c2dc58aeb6a1f0ea8348f3cecfde85d9ef17e",
+      "q2/request-witness/chatcmpl-1044776-283223614282783-392.0.output.json": "df1f4c45989df93db0bea04050fe6bb436561eaa0bd3f63d22f6051b620848a1"
+    },
+    "selected_record_range_and_header_still_match": true,
+    "full_suite_source_inventory_pending": true
+  },
+  "process_observation": {
+    "later_read_stopped_at_original_task_transition": true,
+    "no_next_task_process_or_container_inspected": true
+  },
+  "bounded_exact_nonempty_command_period": null,
+  "semantic_loop_freedom_proven": false,
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "suite_checkpoint": {
+    "completed": 15,
+    "passed": 14,
+    "failed": 1,
+    "exceptions": 1,
+    "next_task": "extract-elf"
+  },
+  "source_sha256": {
+    "evidence/mini-high-cython-completed-20261115-r1157/private-input/trial-result.json": "365ecd2eddfd2f2a6371cd790fbb59c34a1f11a17a491f3ca665f34f7c6e5b6b",
+    "evidence/mini-high-cython-completed-20261115-r1157/private-input/trajectory.json": "e026a9a78548d8d94d16b917c102e31900fd00e54775e49349cc17e6aa6c1c39",
+    "evidence/mini-high-cython-completed-20261115-r1157/analyze-closed.py": "cf8c4a00f8ad48323dc5a0b7512a2b48489958a19ed14ad7868ef3b7fddbb024",
+    "evidence/mini-high-cython-completed-20261115-r1157/coverage-result.json": "073ca6a9f38c424289df40032acff13315a913e05807c9a648ff9caf4c3777c4",
+    "evidence/mini-high-cython-completed-20261115-r1157/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-cython-completed-20261115-r1157/reader-derivation.json": "3e50c10931583366ec06c75453ebdb8b3041d76dae3cfc397436fa8161206842",
+    "evidence/mini-high-cython-completed-20261115-r1157/packet-binding.json": "c7181c6a464b492e75fc8126fe86b7c20ff33ddef2aa76c1faa0c58f830ff113",
+    "evidence/mini-high-cython-completed-20261115-r1157/packet-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-cython-completed-20261115-r1157/collect-closed-packet.py": "d5654fa13111cbed8c14608a6120d5af2a8999b9721989154c235e8728f44b3e",
+    "evidence/mini-high-cython-completed-20261115-r1157/timing-and-joins.json": "abd3b4cb9966108d27d0d36b6a104d8cf7e6795e9a1f2937000c92ad7f10f02e",
+    "evidence/mini-high-cython-completed-20261115-r1157/timing-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-cython-completed-20261115-r1157/read-timing-and-joins.py": "10604dbd7c18622a88cc8f8499edeb28ec4904280d05c1bd5fe7e04c2e2e7d5d",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/jobs/lie-q2-mini-length8-full-r1094-15-build-cython-ext/build-cython-ext__YvsbrHh/result.json": "794e33a84e45ade84920582a420d35c5356de69cc3ca7735e5fb9efd06067606",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/jobs/lie-q2-mini-length8-full-r1094-15-build-cython-ext/build-cython-ext__YvsbrHh/agent/trajectory.json": "157ff4328420f1399c06a013d47a8dc2ed36906bb2d2d07f53b552b71589b791",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "evidence/mini-high-cython-completed-20261115-r1157/read-completed.py": "8b31b5c276c02f1e22d56b83d45aaf626cf4575c3dade9a3883927a66e91e549",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+    "evidence/mini-cython-zero-token-target-20261115-r1154/binding.json": "f06b3fd08d2b60919b54f4fed621b7eccd310a3295047b5d00e50b81c94c141b",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/binding.json": "3a650b6f9afa0d36b01036f5d5ab514a0bc9836c8dc104e45e27e735b49f7f9a",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/tmux_session.py": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "evidence/mini-high-cython-process-state-20261115-r1156/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-cython-process-state-20261115-r1156/process-state.json": "031df98e2855d8ad85c8b2365f8a748d305f2a85ac60d2e6ead305a615c1ff2e",
+    "evidence/mini-high-cython-process-state-20261115-r1156/read-process-state.py": "d8f00eb694841b05bd8e246f34cabbc6ad3596f509dd330889b121f89940613e"
+  },
+  "original_closed_artifact_sha256": {
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-15-build-cython-ext/build-cython-ext__3RhfxZo/result.json": "365ecd2eddfd2f2a6371cd790fbb59c34a1f11a17a491f3ca665f34f7c6e5b6b",
+    "q2/build-cython-ext-before.json": "03fda07fdeb1ce8cf7ff5b6d370ab2926c8e08eb99e2d153a7c6bf64ffda28e9",
+    "q2/build-cython-ext-after.json": "379090a8f669ae54b79c2c51e13c47bd480abcd1cdf5d53e3bc328fbb309f1be",
+    "q2/task-metrics/build-cython-ext-audit.json": "44926ee42c0cba7f3ea4eef08bb65f0730910ece800aaa9ef0a12c55417aef89",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-15-build-cython-ext/build-cython-ext__3RhfxZo/agent/trajectory.json": "e026a9a78548d8d94d16b917c102e31900fd00e54775e49349cc17e6aa6c1c39"
+  },
+  "original_task_harness_or_model_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_work": false,
+  "numerical_or_quality_fix_proven": false,
+  "high_profile_promoted": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_inventory": true,
+  "limits": [
+    "All three rejected replies are actual empty answers, including the separately replayed zero-token first-target stop.",
+    "Original task PASS does not fix empty generation or establish earlier cache/MTP neural state correctness.",
+    "Nominal command minimums are recorded controller inputs; this is not measured shell execution, measured sleep, or a proof of every remaining delay.",
+    "High, medium and historical Gufo are different free-generation trajectories; their task clocks are not matched engine/kernel speed measurements.",
+    "The process census correctly stopped after the original task changed; it does not explain earlier command lifetimes."
+  ]
+}

@@ -11,6 +11,25 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1157 closes the original Cython task as PASS in 4187.408448 s with 68 native/
+backend replies, three empty answers and no backend errors or empty terminal
+waits. API latency recorded by original Harbor totals 1972.654367 s; 155 terminal
+commands request nominal minimum durations totaling 1788.5 s. About 359.27 s
+of agent wall remains outside these two quantities. The source really waits
+for requested minima, but nominal input durations are not measured sleep or
+shell time; the remaining cause and full CPU/GPU decomposition are unproved.
+Medium passes the same original task checksum in 1478.646637 s with 34 replies,
+79 commands and no parser rejection. Historical Gufo takes 5646.987 s with
+different weights/context. These are unmatched free-generation clocks.
+
+The closed native turn and nine artifact hashes join the retained zero-token
+case/preceding input; the exact selected record/header still match. No full
+sampling-source inventory or neural-state qualification follows yet. The
+read-only process check stops at the task transition. The suite continues to
+`extract-elf`: **15/19 complete, 14 PASS/one headless timeout**. Stable issues
+remain **3 closed / 5 open**; no model, benchmark, response or task retry changes.
+[Closed Cython evidence and timing boundaries](development/validation/mini-high-cython-closed-r1157-2026-11-15.json).
+
 R1155 retains the real preceding input for the zero-token case. Its 30703-token
 prompt and the 31184-token target share exactly 30702 physical tokens; the
 chunk2048 frontier is 28672, matching the observed RAM hit. This rules out a

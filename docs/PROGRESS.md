@@ -1,3 +1,37 @@
+## 2026-11-15 — R1157 Cython PASS; original API and command clocks explain separate costs
+
+The original high `build-cython-ext` task passes in 4187.408448 s (1h09m47s):
+agent 4120.423883 s, verifier 12.449776 s. Its 68 native replies match 68 backend
+completions and 68 original API timings, with no context summarization. Three
+empty final answers remain, including R1154's zero-token first-target stop.
+There are no empty terminal waits, backend failure/cancel/output-validation
+events or detected bounded exact nonempty action periods. Semantic loop freedom
+and a numerical/output repair remain unproved.
+
+Original Harbor metadata sums API latency to 1972.654367 s (32m53s). The 155
+recorded terminal commands request minimum durations totaling 1788.5 s
+(29m49s). The unchanged tmux code waits for this requested minimum after sending
+keys. Agent wall minus API and those nominal minimums leaves 359.269516 s
+(about six minutes) unattributed. Nominal durations are not measured shell or
+sleep time, and this is not a complete CPU/GPU/transport decomposition. The
+reported PP/TG phase rates are free-generation data, not fixed-input benchmarks.
+
+Medium passes the same original task checksum in 1478.646637 s with 34 replies,
+79 commands, 584.216816 s of API time and 656.7 s of nominal command minimums;
+it has no parser rejection. The stored historical Gufo Q4/MTP7 clock is
+5646.987 s. These differing trajectories/model settings cannot establish an
+isolated engine/kernel speed change or justify high-profile promotion.
+
+Both exact closed original artifacts are retained privately. R1154's selected
+native turn matches the final trajectory; nine retained original artifact
+hashes and the exact selected-record range/header still match. Final full-suite
+source inventory remains pending. A late process census correctly stops at the
+original-task transition before inspecting a later runner. No benchmark,
+response, application or model is repaired/retried. HOST analysis exits 0 under
+98 C, peak 86.375 C. Checkpoint: **15/19 complete, 14 PASS/one headless timeout**;
+next original task `extract-elf`. Stable issues remain **3 closed / 5 open**.
+[Original clocks, source joins and comparison limits](development/validation/mini-high-cython-closed-r1157-2026-11-15.json).
+
 ## 2026-11-15 — R1155 retain the exact predecessor input for the zero-token case
 
 Twenty actual preceding retired prompts are compared with R1154's target.
