@@ -1,3 +1,38 @@
+## 2026-11-15 — R1134 bounded first-target data review and HTTP wiring
+
+Closed one preparation block for the existing TB-A01/A02 investigation. The
+shared `qwen_actual_frontier.initial` reader reuses the qualified full-wire,
+physical-witness and scalar-row math implementations. It binds exact prompt,
+request, first TARGET, seed42, original policy/history and expected cache count,
+and refuses changed, selected, deferred, forced, nonfinite or unclosed data.
+Raw-row, chosen-token and RNG-after differences remain observations; no
+tolerance, numerical-equivalence claim or automatic quality veto is added.
+
+The synthetic C17 fixture uses the unchanged sampling-trace writer. All16Python
+cases pass in each normal and ASan/UBSan/default LeakSanitizer mode, through
+two standalone CTests. No sanitizer suppression or option override is used.
+An unchanged qualified HTTP lifecycle is retained byte for byte;18mock client
+controls verify four-call order, private copies and no next server/retry after
+failure or an input change. Twelve synthetic closed-review controls bind the
+four calls and preserve a changed raw row, while refusing mismatched cache,
+physical input, request, retirement, runtime digest, response or final I/O.
+Peak observed HOST temperature across these checks is94.875C, below98C.
+
+The next derived scope is still unstarted and unfrozen: same original server,
+one cold target, then a fresh automatic-RAM server with prime/warm/repeat calls,
+live-session cache off throughout. Expected target RAM frontiers are0/6144/9911.
+Six offline reader modules are bundled without byte changes. Actual source,
+GPU/runtime and final strong-inventory authentication remain external gates;
+synthetic process/runtime metadata cannot establish them.
+
+No native algorithm, core/request/state ABI, weight, original Mini/Harbor task,
+parser or verifier changes. All585qualified provider inputs remain unchanged.
+R1118continues on its original server; at09:20UTC it remains8/19PASS with no
+exceptions and headless-terminal active. Its actual final source reconciliation,
+strong closure and external release precede any new numerical admission.
+Stable checklist stays **3closed/5open**, with no quality fix promoted.
+[Exact source bindings, HOST checks and remaining work](development/validation/mini-initial-target-data-review-r1134-2026-11-15.json).
+
 ## 2026-11-15 — R1133 short empty regex final and cold malformed output
 
 The eighth original high task passes in2032.789033s, but has four native parser

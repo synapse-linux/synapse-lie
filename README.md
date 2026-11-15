@@ -57,6 +57,13 @@ cache control can use the current server's existing full trace and four bounded
 requests to compare raw first-target rows; the earlier unstarted FNV/candidate
 draft is superseded. No new server code or GPU admission is needed to prepare it.
 
+The [bounded first-target reader and HTTP preparation](docs/development/validation/mini-initial-target-data-review-r1134-2026-11-15.json)
+now pass16synthetic tests in each normal/sanitized mode,18client wiring controls
+and12closed-review controls. The client reuses the unchanged qualified HTTP
+lifecycle and stops after a failure. The shared reader reports raw-row changes
+without treating them as a quality verdict. This is HOST preparation only:
+no new model request or GPU admission, and the original suite keeps running.
+
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,
 one attempt each. The retained baseline is17PASS/2FAIL/no exception; the

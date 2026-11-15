@@ -1,3 +1,18 @@
+## 2026-11-15 — R1134 local diagnostic preparation only
+
+Normal/sanitized C17 HOST fixtures, mocked HTTP wiring and synthetic closed
+review controls run locally under98C; no model payload, server process, network
+request or GPU work. The unchanged qualified lifecycle is copied locally and
+six offline readers are bundled byte for byte. The prototype has no frozen
+predecessor or admission; its CLI refuses an unfrozen plan. Stop-on-failure and
+immutable-input checks do not create a waiter, reservation or future grant.
+
+R1118remains the sole admitted `.157`scope on the original server. Its complete
+source/witness/sidecar/final-I/O reconciliation, strong retirement and external
+release must precede a fresh frozen first-target cold/RAM scope and live gates.
+Status09:20UTC:8/19PASS, zero exceptions, ninth task active; no final verdict
+or release inferred. [Preparation and explicit limits](development/validation/mini-initial-target-data-review-r1134-2026-11-15.json).
+
 ## 2026-11-15 — R1133 retired regex collection and unstarted preparation refinement
 
 The completed regex command is verified exit0 and PID/start-retired before

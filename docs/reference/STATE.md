@@ -1058,6 +1058,13 @@ their own typed views. No State or reactive ownership changes.
 
 ## Optional initial sampling anchors — November 15, 2026
 
+The separate bounded first-target offline reader binds complete trace data to
+exact physical inputs and caller-expected RAM frontiers. It owns private copied
+row/history/RNG evidence, not a model/session/cache object. Comparing cold,
+partial-RAM and exact-repeat rows does not mutate state or qualify a cache fix.
+No serialized KV representation, restore path or native state ABI is changed.
+[HOST data/client controls and remaining GPU gate](../development/validation/mini-initial-target-data-review-r1134-2026-11-15.json).
+
 The initial-target diagnostic records actual first-observed target RNG words,
 configured seed, position and raw-bit fingerprints in an exclusive private
 sidecar. It never consumes RNG or changes sampler/history/KV state. This is not
