@@ -96,6 +96,11 @@ is now locally prepared with29unchanged keeper functions and six passing scope
 controls. It is deliberately unsealed and cannot validate without the final
 predecessor receipts. The actual numerical comparison, fresh live admission
 and quality investigation remain pending; the active original suite is unchanged.
+The [closed high headless task](docs/development/validation/mini-high-headless-timeout-r1143-2026-11-15.json)
+then fails with an agent timeout during terminal-command transport. Its seven
+assertions pass in7.08s, but the900sverifier phase yields no final reward.
+The post-summary wait and generation anomalies remain unresolved. The suite
+continues with8PASS/1FAIL/1exception over9completed tasks; high is not promoted.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

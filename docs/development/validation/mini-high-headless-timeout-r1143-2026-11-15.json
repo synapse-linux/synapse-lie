@@ -1,0 +1,286 @@
+{
+  "CLI_exit_does_not_mean_task_passed": true,
+  "HOST_analysis": {
+    "actual_exit_code": 0,
+    "limit_c": 98,
+    "metadata_decoder_only": true,
+    "no_numerical_model_or_GPU": true,
+    "peak_c": 89.5
+  },
+  "actual_original_CLI_exit_code": 0,
+  "anomaly_ids_closed": [],
+  "anomaly_register": {
+    "closed": 3,
+    "open": 5,
+    "stable_ids_unchanged": true
+  },
+  "backend_completed": 74,
+  "classification": "CLOSED-ORIGINAL-TASK-DIAGNOSTIC-NOT-A-REPAIR",
+  "empty_terminal_waits": 2,
+  "exact_command_feedback_cycle_observed": false,
+  "final_native_trajectory_sha256": "6f07f1041c55564c8c9acabf6fa9c7f48d2f5952fb3fb9232447f9423dba7df9",
+  "future_grant": false,
+  "generated_tokens": 335629,
+  "high_profile_quality_promoted": false,
+  "native_backend_count_match": false,
+  "native_parser_rejections": 11,
+  "native_replies": 73,
+  "native_task_passed": false,
+  "new_GPU_work": false,
+  "new_original_attempts": 0,
+  "old_active_whole_trajectory_snapshot_SHA_expected_to_match": false,
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "original_run": "halo-q2-mini-high-selected-full-20261115-r1118",
+  "original_source_inventory_join_pending": true,
+  "original_success_only_reader": {
+    "actual_backend_completions": 74,
+    "actual_exit_code": 1,
+    "actual_native_replies": 73,
+    "failed_invariant": "Saved native replies equal backend completions",
+    "failure_preserved": true,
+    "observer_now_reports_discrepancy": true,
+    "total_call_coverage_claimed": false
+  },
+  "original_task_or_harness_modified": false,
+  "original_verifier": {
+    "failed": 0,
+    "native_verifier_result": null,
+    "passed": 7,
+    "post_summary_wait_cause_proven": false,
+    "pytest_seconds": 7.077627182006836,
+    "reward_file_present": false,
+    "seconds_after_pytest_summary_before_verifier_end": 879.218836069107,
+    "tests": 7,
+    "verifier_completed_successfully": false
+  },
+  "passed": true,
+  "phase_seconds": {
+    "agent_execution": 10800.012739,
+    "agent_setup": 24.32094,
+    "environment_setup": 7.587673,
+    "verifier": 900.086528
+  },
+  "primary_exception": "AgentTimeoutError",
+  "prior_large_reply_full_native_step_join": [
+    {
+      "matches": true,
+      "ordinal": 12
+    },
+    {
+      "matches": true,
+      "ordinal": 13
+    }
+  ],
+  "quality_fix": false,
+  "raw_dialogue_or_command_exported": false,
+  "reasoning_tokens": 252419,
+  "remaining_actions": [
+    "Finish R1118 without changes and reconcile final source inventory and trace writer.",
+    "Identify the command/verifier post-summary lifetime cause without altering original Mini/Harbor.",
+    "After release, execute the prepared bounded first-target cold/RAM comparison.",
+    "If first-target rows agree, compare matched accepted-prefix AR/MTP neural state."
+  ],
+  "retained_medium_comparison": {
+    "isolated_engine_speed_comparison": false,
+    "native_parser_rejections": 29,
+    "native_replies": 135,
+    "original_exception_type": null,
+    "original_passed": false,
+    "original_wall_seconds": 3912.159976,
+    "reasoning_tokens": 46907,
+    "same_inputs_or_stochastic_trajectory": false
+  },
+  "rewards": {},
+  "scheduler_deltas": {
+    "cancelled": 0,
+    "completed": 74,
+    "failed": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 2
+  },
+  "schema": "synapse-lie.mini-high-headless-timeout-result.v1",
+  "semantic_loop_freedom_proven": false,
+  "source_sha256": {
+    "docs/development/validation/mini-headless-closed-native-r1098-2026-11-14.json": "ddda94db4c1c98297d1bd3bb5f37fda96810a29199536f5957d5365c2c202b82",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/20261115T114514459495Z/binding.json": "8d6974161ec894d2c8f7e97804b5b3f37f0251a03cc321a187d81240fb33eff2",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/HOST-analysis/result.json": "6b353a47186ab4fe573a7bea01a37768f79c94eee4a23828798b9c182310655c",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/analysis.json": "e9371d2dc7c04ea0d9ff9b842fe8d86b5df61ed8edf41e6fa5abca8d2256d10a",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/analyze.py": "bc0523ae972db424c6d0a3f9c3eb6885359b26cef889aba82297c484333a223e",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/completed-reader-derivation.json": "4bbc9f22d202e88f5387f4c4525f9f2a9a8f340f08db306a5de87166f4a47d62",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/coverage-reader-derivation.json": "805e47e81cfb08e7dd2bc8e2c7e23a0cb800bba4f7836c6e5919fc4ba119aa8e",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/coverage-result.json": "51bd8e302d9e47d7c5057ef7600a67d48b7dec60b2cd8828cc64997101337c56",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/read-completed-coverage.py": "9914cffbb3117158a622e924073658eac61b6a5473bee6724ff9199ba7905bba",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/read-completed.py": "21c6b921c40a8aaa166a4525823254b640a0bce7b944fd8049033583687e16ce",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/read-exit.json": "a26c2d6adbc45fddc674de7a9e1d7e7daf8facb70be7d04275dc0918abb86f98",
+    "evidence/mini-high-headless-timeout-state-20261115-r1143/unrecorded-binding.json": "b9fc2d0e7ce184b1c246f32f03497b69585ac14106ba1a4a3c0680d4afddd81f",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_json_plain_parser.py": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "evidence/mini-native-capture-audit-20261112-r919/original-catalog.bin": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "evidence/mini-native-capture-audit-20261112-r919/token-decode-utf8": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f"
+  },
+  "suite_checkpoint": {
+    "completed": 9,
+    "exceptions": 1,
+    "failed": 1,
+    "passed": 8,
+    "planned": 19,
+    "whole_suite_complete": false
+  },
+  "task": "headless-terminal",
+  "task_wall_seconds": 11753.77486,
+  "timeout_stack": {
+    "frames": [
+      {
+        "file": "tasks.py",
+        "function": "wait_for",
+        "line": 520
+      },
+      {
+        "file": "terminus_2.py",
+        "function": "run",
+        "line": 1607
+      },
+      {
+        "file": "terminus_2.py",
+        "function": "_run_agent_loop",
+        "line": 1399
+      },
+      {
+        "file": "terminus_2.py",
+        "function": "_execute_commands",
+        "line": 1215
+      },
+      {
+        "file": "tmux_session.py",
+        "function": "send_keys",
+        "line": 817
+      },
+      {
+        "file": "tmux_session.py",
+        "function": "_send_non_blocking_keys",
+        "line": 772
+      },
+      {
+        "file": "tmux_session.py",
+        "function": "_send_keys_to_session",
+        "line": 745
+      },
+      {
+        "file": "tmux_session.py",
+        "function": "_flush",
+        "line": 735
+      },
+      {
+        "file": "tmux_session.py",
+        "function": "_send_key_batches",
+        "line": 708
+      },
+      {
+        "file": "docker.py",
+        "function": "exec",
+        "line": 1096
+      },
+      {
+        "file": "docker.py",
+        "function": "_compose_exec",
+        "line": 1173
+      },
+      {
+        "file": "docker.py",
+        "function": "_run_docker_compose_command",
+        "line": 649
+      },
+      {
+        "file": "docker.py",
+        "function": "_collect_buffered_output",
+        "line": 679
+      },
+      {
+        "file": "subprocess.py",
+        "function": "communicate",
+        "line": 201
+      },
+      {
+        "file": "subprocess.py",
+        "function": "_read_stream",
+        "line": 181
+      },
+      {
+        "file": "streams.py",
+        "function": "read",
+        "line": 706
+      },
+      {
+        "file": "streams.py",
+        "function": "read",
+        "line": 713
+      },
+      {
+        "file": "streams.py",
+        "function": "_wait_for_data",
+        "line": 545
+      },
+      {
+        "file": "trial.py",
+        "function": "_run_agent_phase",
+        "line": 450
+      },
+      {
+        "file": "tasks.py",
+        "function": "wait_for",
+        "line": 519
+      },
+      {
+        "file": "timeouts.py",
+        "function": "__aexit__",
+        "line": 115
+      },
+      {
+        "file": "single_step.py",
+        "function": "_run_agent",
+        "line": 77
+      },
+      {
+        "file": "trial.py",
+        "function": "_run_agent_phase",
+        "line": 459
+      }
+    ],
+    "waited_in_LLM_query": false,
+    "waited_in_command_transport": true
+  },
+  "unrecorded_last_reply": {
+    "command_shapes": [
+      {
+        "characters": 3,
+        "duration_seconds": 2.0,
+        "first_program": "OTHER",
+        "mentions_process_termination": false,
+        "mentions_tmux": false
+      },
+      {
+        "characters": 1,
+        "duration_seconds": 1.0,
+        "first_program": "OTHER",
+        "mentions_process_termination": false,
+        "mentions_tmux": false
+      },
+      {
+        "characters": 25,
+        "duration_seconds": 1.0,
+        "first_program": "OTHER",
+        "mentions_process_termination": false,
+        "mentions_tmux": false
+      }
+    ],
+    "exact_missing_call_handoff_proven": false,
+    "output_tokens": 170,
+    "parsed_commands": 3,
+    "parser_rejects": false,
+    "reasoning_tokens": 1,
+    "source_inventory_join_pending": true,
+    "source_records_step_after_command_execution": true,
+    "task_complete": false
+  }
+}

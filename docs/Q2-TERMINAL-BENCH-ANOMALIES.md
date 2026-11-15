@@ -11,6 +11,19 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1143closes the original headless observation, not an anomaly: FAIL with
+AgentTimeoutError after10800.013s agent time, followed by900.087s verifier time.
+Seven original assertions pass in7.078s, but no reward file/native verifier
+result completes. The subsequent879.219s wait needs command/process-lifetime
+investigation without patching Mini/Harbor. The agent timeout stack is inside
+tmux/Docker command sending, not the LLM query. There are73saved replies,
+11parser rejections and74backend completions; the separate observer preserves
+the count gap and its initial failed equality check. The last retired response
+has170tokens and parses into three commands. No complete missing-call handoff,
+quality repair or high-profile promotion is claimed. Suite checkpoint:
+9completed,8PASS/1FAIL/1exception;3closed/5open remain unchanged.
+[Closed-task phases, genuine failure and remaining causes](development/validation/mini-high-headless-timeout-r1143-2026-11-15.json).
+
 R1142adds the local, unsealed cold/RAM keeper recipe: two servers/four derived
 one-output-token requests, seven unchanged helpers/bundle and29unchanged keeper
 functions. Six HOST controls pass after two retained local checking errors.

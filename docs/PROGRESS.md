@@ -1,3 +1,31 @@
+## 2026-11-15 — R1143 headless closes with distinct agent/verifier waits
+
+The original high headless task finishes FAIL:11753.774860s wall,
+AgentTimeoutError retained. Agent execution is10800.012739s; its original
+traceback waits in `_execute_commands`/tmux sending/Docker buffered output,
+not `_query_llm`. The verifier then lasts900.086528s. Its unchanged original
+CTRF reports7passed/0failed in7.077627s, but there is no reward file and the
+native verifier result is null. Another879.218836s elapses after pytest's
+reported stop. The post-summary command/process lifetime cause is unproved;
+neither the seven assertions nor CLI exit0 rescores the task as PASS.
+
+The closed trajectory retains73replies,11original parser rejections and two
+empty waits. Backend completion count is74. The previous success-only reader
+correctly refuses its equality assumption, exit1 preserved; the separate
+read-only projection now retains this discrepancy instead of claiming total
+native-call coverage. The last retired170-token reply parses into three
+commands and no completion flag. Original source records normal steps after
+command execution. This is consistent with the timeout stack, without claiming
+an independently proven missing-call handoff. No response or harness is fixed.
+
+The two earlier large replies match the now-final native step hashes; whole
+source/trace inventory reconciliation still awaits R1118release. HOST decoding
+and analysis exit0, peak89.5C under98C. High has not fixed this task: retained
+medium fails without exception in3912.159976s; these different trajectories
+are not an isolated engine-speed comparison. R1118continues unchanged on
+mailman,8PASS/1FAIL/1exception across9completed tasks. Stable3closed/5open.
+[Original timing, coverage limits and unchanged verdict](development/validation/mini-high-headless-timeout-r1143-2026-11-15.json).
+
 ## 2026-11-15 — R1142 prepare the bounded cold/RAM keeper integration
 
 The next first-target comparison now has a local, unsealed two-server/four-call
