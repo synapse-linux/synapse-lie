@@ -3,10 +3,14 @@
 
 ## Active original suite: high progression with selected stop capture
 
-R1123checkpoint,05:21UTC: **2/19PASS, zero exceptions**, pypi-server active;
-break-filter-js-from-html57m39s and fix-ocaml-gc34m59s. Seventeen originals
-remain, and no full high-profile promotion is made. The HOST initial-target
-anchor prototype below is not linked/selected in this active server.
+R1124checkpoint,06:04UTC: **6/19PASS, zero exceptions**, cobol-modernization
+active. The next four completed task walls are pypi-server17m39s,
+nginx-request-logging8m23s, git-leak-recovery5m22s and fix-git5m00s. Thirteen
+originals remain, including the active seventh; no full high-profile promotion.
+The optional initial-target diagnostic now passes26HOST CTests but is not
+linked/selected in this immutable active server. It changes no generation
+algorithm and still needs independent original-model qualification.
+[Server integration and exact remaining gates](development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
 
 R1118is admitted03:31:21UTC on November15:19original tasks, one attempt each,
 retained order, same Q2/MTP/cache/sampling/DRY8 and saved binary as R1094.

@@ -1706,6 +1706,25 @@ legacy files qualify this diagnostic block only. Real-provider capture and
 physical terminal binding require fresh independent qualification.
 [R1084 HOST contract](../development/validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
 
+Initial-anchor ABI 1 (`lie/sampling_initial_anchors.h`) is a separate optional
+C17 diagnostic consumer of the unchanged core observer. Tagged options/info
+and open/observer/snapshot/close entry points use caller-owned output records.
+The wrapper copies an optional downstream observer and forwards every borrowed
+callback exactly once, including after its own capture failure. Downstream
+context lifetime extends through wrapper close; close requires an idle/detached
+or stopped and joined source owner plus its real final sampling snapshot.
+Invalid close arguments preserve handle/output; a valid close frees the writer
+even on final I/O failure. Neither a footer nor source coverage proves producer
+exit, prompt binding, full entropy coverage or model correctness.
+
+The server enables it only with `--debug-sampling-initial-targets` and an
+owner-private `--debug-sampling-dir`. Default is off; HTTP request fields cannot
+enable it. It preserves the existing selected/full trace schema and closes the
+wrapper before its downstream writer. Failed owner retirement retains both
+contexts and emits no false terminal footer. This adds no core/request/executor
+ABI fields or sampler algorithm; original-model qualification remains separate.
+[Server lifecycle and HOST checks](../development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+
 Prefill ABI 1 (`lie/prefill.h`) adds tagged `lie_prefill_options` and
 `lie_prefill_info` without changing executor ABI 3, request ABI 8 or existing
 core/job-info layouts. Initialize both structures before use. The additive

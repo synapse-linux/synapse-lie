@@ -121,6 +121,44 @@ live-state equivalence or actual original terminal-distribution replay. Next:
 capture and bind actual original-task decisions and inspect history/law.
 [Collected original-weight diagnostic](validation/mini-selected-sampling-original-result-r1087-2026-11-14.json).
 
+## Optional first-target anchors
+
+`--debug-sampling-initial-targets` adds the C17 initial-anchor consumer to either
+full or selected capture. It requires `--debug-sampling-dir`, remains off by
+default and is refused as a client-supplied HTTP field. It creates an exclusive
+0600 `sampling-initial-targets.jsonl` under the same owner-only directory. The
+file records one first TARGET per job, actual RNG words, configured seed,
+conditions/position and raw-bit fingerprints. No RNG draw, sampler policy,
+model/KV operation, response repair or trace-schema change is introduced.
+
+The wrapper forwards all callbacks to the existing writer, even on its own
+failure. The server retains both contexts until the source owner stops/joins,
+then closes the wrapper before the downstream trace. Retained-owner failures
+do not finalize either writer. Source caps, missing/late/deferred/forced initial
+targets and final I/O remain diagnostic failures; check both actual close
+returns, producer exit and final SHA256 inventory. A good footer alone cannot
+prove final I/O. Selected tokens can omit the first draw while the separate
+anchor still records it; full entropy and neural state remain unrecorded.
+
+Defaults:32MiB,65536jobs and at most4194304source callbacks, tightened by the
+downstream observer's source cap. A full trace's smaller default4096source cap
+still applies; selected mode uses its independent source bound. No memory/file
+is allocated for the disabled consumer. Bound the diagnostic in a frozen plan.
+Bind each usable initial anchor to the actual physical prompt and first-target
+conditions before any replay claim. The private reader exports counts only and
+never claims final I/O, prompt binding, inference or task quality on its own.
+
+R1124 qualifies13normal and13ASan/UBSan/default-LSan HOST CTests, including
+synthetic HTTP full/selected/MTP forwarding, omitted first draws, source caps,
+startup privacy/exclusivity, forced final-I/O failures and retained-owner
+shutdown. All sampled fields/counters match; independent cores have distinct
+random output namespaces, checked separately. Same-source native writer tests
+also retain byte-identical selected trace/policy output. These are synthetic
+HOST results. The current original suite remains on its immutable earlier
+binary; a new original-model scope is required after its complete release.
+[Initial-anchor API and limits](../../tools/qualification/sampling_initial_anchors/README.md).
+[Server integration and retained failed checks](validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+
 ## Effective state and API versions
 
 Scope ABI 2 extends the unqualified R1041 scope ABI 1 with a separate borrowed

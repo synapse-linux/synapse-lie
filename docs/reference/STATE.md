@@ -1056,6 +1056,23 @@ retains the sidecar and owner for checked retry. The two joined projections
 borrow that sidecar only for decode; original F32 rates and prefill retain
 their own typed views. No State or reactive ownership changes.
 
+## Optional initial sampling anchors — November 15, 2026
+
+The initial-target diagnostic records actual first-observed target RNG words,
+configured seed, position and raw-bit fingerprints in an exclusive private
+sidecar. It never consumes RNG or changes sampler/history/KV state. This is not
+serialized request state, an exact-session resume mechanism or a way to recover
+an unrecorded random-device word from a historical request. It records no full
+logit/history arrays or complete entropy timeline. A usable initial anchor needs
+independent physical-prompt/job/condition and final producer/inventory binding.
+
+The server installs the composed observer before admitted jobs, retains both
+writer contexts through owner shutdown/join and closes the wrapper before its
+forwarded trace. A retained owner failure retains the contexts until process
+exit. Default-off HOST lifetime/HTTP qualification does not establish actual
+original-model equivalence, numerical state reproduction or a quality fix.
+[Explicit scope and source binding](../development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+
 ## Native state diagnostics and optional reports — October 15, 2026
 
 The native state qualification records bounded `first_frontier` top-logit

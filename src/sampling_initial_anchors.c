@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
-/* PRIVATE HOST observer metadata. No numerical operation or model execution. */
-#include "sampling_initial_anchors.h"
+/* PRIVATE opt-in observer metadata. No numerical operation or model execution. */
+#include "lie/sampling_initial_anchors.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <float.h>

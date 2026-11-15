@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
-#ifndef LIE_QUALIFICATION_SAMPLING_INITIAL_ANCHORS_H
-#define LIE_QUALIFICATION_SAMPLING_INITIAL_ANCHORS_H
+#ifndef LIE_SAMPLING_INITIAL_ANCHORS_H
+#define LIE_SAMPLING_INITIAL_ANCHORS_H
 #include "lie/core_sampling_observer.h"
 #ifdef __cplusplus
 extern "C" {
@@ -22,14 +22,14 @@ typedef struct {
 } lie_sampling_initial_anchor_info;
 void lie_sampling_initial_anchor_options_init(lie_sampling_initial_anchor_options *);
 void lie_sampling_initial_anchor_info_init(lie_sampling_initial_anchor_info *);
-/* Qualification-only prototype, not a production caller. Exclusive private
+/* Optional diagnostic consumer. Exclusive private
  * metadata file; no full logit/history rows, model calls or sampler changes.
  * One bounded synchronous observation is saved for each job's first TARGET.
  * RNG words/token IDs are PRIVATE. FNV hashes are fingerprints, not integrity
  * authentication; bind artifacts with the qualification SHA256 inventory.
  * Optional forward is copied, invoked exactly once for every callback, even
  * after this sink fails. Its context must outlive this object. The caller must
- * qualify BOTH sinks independently. max_events is the tighter source bound.
+ * qualify BOTH sinks independently. The tighter source-event bound applies.
  * Installation is allowed only on an idle core; remove/join it before close. */
 lie_status lie_sampling_initial_anchors_openat(int directory_fd,
     const lie_sampling_initial_anchor_options *,

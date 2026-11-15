@@ -1,9 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Initial sampling anchors — HOST prototype
+# Initial sampling anchors — optional diagnostic
 
 This is an opt-in C17 diagnostic consumer of the existing core sampling
-observer ABI. It is built by the standalone HOST fixture. **The production
-server/bench do not link or select it.** It changes no sampler, numerical kernel,
+observer ABI. The server selects it only with **`--debug-sampling-initial-targets`
+and `--debug-sampling-dir PRIVATE-DIRECTORY`**. It is off by default; HTTP clients
+cannot activate it. The bench has no diagnostic CLI switch. It changes no sampler, numerical kernel,
 model, KV state, original task or generated reply. HOST success is not original
 inference, GPU fault qualification, performance or a task-quality correction.
 
@@ -23,13 +24,14 @@ The optional copied `lie_core_sampling_observer` is called exactly once for
 every source callback, including after an anchor sink failure. Its context must
 outlive the wrapper. The wrapper unlocks its own gate before forwarding.
 
-An intended integration, after separate qualification, obtains the existing
+The server integration obtains the existing
 selected-trace observer, supplies it as `forward`, and installs the combined
 observer only on an idle core. At shutdown, remove the observer or stop/join
 the owner, take the real final core sampling snapshot, close the anchor wrapper,
 then close the forwarded writer. **Check both actual close returns, producer
-exit, original witnesses and the final SHA256 inventory.** No production
-integration or GPU admission is implied by this prototype.
+exit, original witnesses and the final SHA256 inventory.** No GPU admission or
+original-model qualification is implied by building this diagnostic. A retained
+owner blocks both writer closures; the forwarded context outlives the wrapper.
 
 Source event gaps/caps, missing or late TARGETs, deferred/forced first TARGETs,
 invalid metadata and writer I/O remain diagnostic failures. The numerical path
@@ -78,8 +80,7 @@ the existing selected trace and policy are byte-identical with and without
 the wrapper. Those are synthetic HOST checks, not numerical invariance or
 performance evidence on an actual model.
 
-Before use for the current Mini anomaly, remaining work is an explicit
-diagnostic-only server lifecycle integration, its HTTP/CLI/sanitizer checks,
-then a separately frozen original-model scope after the current suite releases.
-Production defaults and algorithms stay unchanged. No anomaly closes merely
-because this prototype or its fixtures pass.
+Before use for the current Mini anomaly, qualify the optional server lifecycle
+and HTTP/CLI paths, then freeze a separate original-model scope after the current
+suite releases. Production defaults and algorithms stay unchanged. No anomaly
+closes merely because this diagnostic or its fixtures pass.

@@ -141,7 +141,7 @@ def main():
         source_schema_does_not_claim_final_IO=True,raw_model_seed_or_ID_exported=False,
         artifact_root=str(run),source_sha256={str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest()
             for p in [Path(__file__),R/'tools/qualification/sampling_initial_anchor_reader.py',
-                      R/'tools/qualification/sampling_initial_anchors.c',R/'tools/qualification/sampling_initial_anchors.h']})
+                      R/'src/sampling_initial_anchors.c',R/'include/lie/sampling_initial_anchors.h']})
     (run/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result))
     return 0

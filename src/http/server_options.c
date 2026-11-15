@@ -39,6 +39,7 @@ int lie_http_server_options_parse(int argc, char **argv,
   const char *host = "127.0.0.1", *management_host = "127.0.0.1";
   const char *debug_request_dir = NULL;
   const char *debug_sampling_dir = NULL;
+  bool debug_sampling_initial_targets = false;
   lie_sampling_trace_options sampling_trace;
   lie_sampling_trace_options_init(&sampling_trace);
   unsigned sampling_limits_seen=0;
@@ -112,6 +113,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
           "[--debug-request-dir PRIVATE-DIRECTORY] [--debug-sampling-dir PRIVATE-DIRECTORY] "
           "[--debug-sampling-max-mb 1..65536] [--debug-sampling-max-events 1..4194304] "
+          "[--debug-sampling-initial-targets] "
           "[--loop-detection off|report|stop] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
@@ -169,6 +171,10 @@ int lie_http_server_options_parse(int argc, char **argv,
            "(1..16 unique uint32 IDs; requires --debug-sampling-dir). The private "
            "selection sidecar declares partial coverage; full-inference coverage "
            "is always false. No tokens are masked or forced.");
+      puts("--debug-sampling-initial-targets also records private first-target "
+           "RNG metadata (requires --debug-sampling-dir; off by default). "
+           "It changes no sampling policy. Source coverage and final I/O "
+           "must be checked independently; this is not a complete entropy trace.");
       puts(lie_penalty_cli_help());
       return 0;
     }
@@ -196,6 +202,9 @@ int lie_http_server_options_parse(int argc, char **argv,
     if (!strcmp(key, "--debug-sampling-dir")) {
       if(debug_sampling_dir || i+1==argc || argv[i+1][0]!='/')return 2;
       debug_sampling_dir=argv[++i];continue;
+    }
+    if (!strcmp(key, "--debug-sampling-initial-targets")) {
+      debug_sampling_initial_targets=true;continue;
     }
     if (!strcmp(key, "--debug-sampling-token")) {
       unsigned value;
@@ -395,8 +404,8 @@ int lie_http_server_options_parse(int argc, char **argv,
   if(debug_sampling_dir && !options.model_path) {
     fputs("Sampling diagnostics require --model\n",stderr);return 2;
   }
-  if((sampling_limits_seen||sampling_token_count) && !debug_sampling_dir) {
-    fputs("Sampling limits require --debug-sampling-dir\n",stderr);return 2;
+  if((sampling_limits_seen||sampling_token_count||debug_sampling_initial_targets) && !debug_sampling_dir) {
+    fputs("Sampling controls require --debug-sampling-dir\n",stderr);return 2;
   }
   if (config_check) {
     if (!model_config) {
@@ -415,6 +424,7 @@ int lie_http_server_options_parse(int argc, char **argv,
       .model_id = model_id,
       .debug_request_dir = debug_request_dir,
       .debug_sampling_dir = debug_sampling_dir,
+      .debug_sampling_initial_targets = debug_sampling_initial_targets,
       .sampling_trace = sampling_trace,
       .sampling_token_count = sampling_token_count,
       .debug_timings = debug_timings,

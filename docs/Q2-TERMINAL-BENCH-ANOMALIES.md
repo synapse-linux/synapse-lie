@@ -11,14 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
-**R1123checkpoint:** two original high tasks pass, zero exceptions, pypi-server
-active at05:21UTC. A C17 first-target anchor prototype now passes only HOST
-normal/sanitized metadata tests; no production caller/link or original run is
-changed. It addresses the unrecorded initial random word in selected-terminal
-diagnostics, not generation quality. Server lifecycle/CLI/HTTP integration and
-actual original-model qualification remain pending. Stable IDs and3closed/5open
-are unchanged.
-[HOST prototype status and exact remaining work](development/validation/mini-initial-target-anchors-host-r1123-2026-11-15.json).
+**R1124checkpoint:** six original high tasks pass, zero exceptions,
+cobol-modernization active at06:04UTC. The C17 first-target diagnostic now has
+an explicit default-off server integration, with13normal and13sanitized HOST
+CTests passing. Source caps, private startup, final I/O and retained-owner
+failures remain visible; no RNG/algorithm or original harness is changed.
+The active original server remains immutable. Real-provider/loader and actual
+original-model qualification are still pending. This addresses missing initial
+random-word evidence, not malformed generation or empty-final quality. Stable
+IDs and3closed/5open are unchanged.
+[Integrated HOST checks and exact remaining work](development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+[Earlier prototype qualification](development/validation/mini-initial-target-anchors-host-r1123-2026-11-15.json).
 
 **R1116/R1118checkpoint:** the401original calls all have numeric reasoning
 limit0. All32parser rejections use at most1324reasoning tokens, so a long-thinking

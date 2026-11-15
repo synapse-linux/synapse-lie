@@ -1,0 +1,181 @@
+{
+  "schema": "synapse-lie.mini-initial-target-anchors-server-host.v1",
+  "date": "2026-11-15",
+  "scope": "C17 optional diagnostic server integration; synthetic HOST only",
+  "passed": true,
+  "parent_prototype_commit": "af17160d4",
+  "production_source_link_changed": true,
+  "default_off": true,
+  "option": "--debug-sampling-initial-targets",
+  "requires": "--debug-sampling-dir PRIVATE-DIRECTORY and --model",
+  "consumer_algorithm_unchanged_from_prototype": true,
+  "numerical_or_sampler_algorithm_changed": false,
+  "core_request_executor_ABI_changed": false,
+  "HTTP_clients_cannot_enable": true,
+  "HOST_results": {
+    "normal": {
+      "CTest_actual_exit_code": 0,
+      "CTest_passed": 13,
+      "ASan_UBSan_default_LSan": false,
+      "HTTP_summary": {
+        "path": "build/mini-initial-target-anchor-server-r1124-normal/sampling-trace-http-output/run-ffkkcwc8/fixture-summary.json",
+        "sha256": "6346d6982f07ec18363648d3a699ecf79229ed1c463aa7879ba0188387d62f87"
+      },
+      "server_sha256": "e6edc3783e787709cdecc6d60a0f68969977285b41e9cf7887bcd0c3984ba8fb"
+    },
+    "sanitized": {
+      "CTest_actual_exit_code": 0,
+      "CTest_passed": 13,
+      "ASan_UBSan_default_LSan": true,
+      "HTTP_summary": {
+        "path": "build/mini-initial-target-anchor-server-r1124-sanitized/sampling-trace-http-output/run-ow79mbwa/fixture-summary.json",
+        "sha256": "6346d6982f07ec18363648d3a699ecf79229ed1c463aa7879ba0188387d62f87"
+      },
+      "server_sha256": "350d39d812202534e26027723c3059d443a2a78c9dbe6982d2d57b012bdaea43"
+    }
+  },
+  "HOST_final_peak_C": 88.375,
+  "HOST_limit_C": 98,
+  "CMake_CTest": "Not on PATH; retained locally installed 4.4.0 tools found and used by absolute path; no installation",
+  "sanitizer_overrides": false,
+  "private_file_mode": "0600",
+  "private_directory_mode": "0700",
+  "first_anchor_file_default_bytes": 33554432,
+  "first_anchor_max_jobs": 65536,
+  "source_cap_tightened_by_forward_observer": true,
+  "producer_lifetime": "Install idle; stop/join owner; close wrapper then forwarded trace. Retained owner prevents either closure.",
+  "HTTP_observations": "All sampled fields and counters match. Independently random per-core output namespaces checked separately, never rewritten.",
+  "native_selected_writer_bytes_identical_in_same_source_fixture": true,
+  "final_IO_failures_cannot_be_hidden_by_good_footer": true,
+  "failures_preserved": [
+    {
+      "attempt": 1,
+      "actual_exit_code": 8,
+      "cause": "Sandbox refused loopback sockets; no HTTP fixture started"
+    },
+    {
+      "attempt": 2,
+      "actual_exit_code": 8,
+      "cause": "New fixture incorrectly required byte equality across independent random output namespaces; separate retained diagnostic shows only identity differs"
+    },
+    {
+      "attempt": 3,
+      "actual_exit_code": 8,
+      "cause": "New fixture assumed bytes rather than reader memoryview; corrected fixture source retained"
+    },
+    {
+      "attempt": 4,
+      "actual_exit_code": 0,
+      "cause": "First successful 26 checks, before adding two retained-owner HTTP cases"
+    },
+    {
+      "attempt": 5,
+      "actual_exit_code": 0,
+      "cause": "Final 26 checks include retained-owner cases"
+    }
+  ],
+  "original_Mini_Harbor_parser_tasks_verifier_modified": false,
+  "GPU_used": false,
+  "model_forward": false,
+  "existing_admitted_native_binary_or_scope_changed": false,
+  "new_original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "performance_qualified": false,
+  "original_model_equivalence_qualified": false,
+  "actual_neural_or_full_entropy_replay_qualified": false,
+  "stable_anomalies_closed": 3,
+  "stable_anomalies_open": 5,
+  "native_suite_checkpoint": {
+    "observed_at": "2026-11-15T06:04:04.331490+00:00",
+    "completed": 6,
+    "passed": 6,
+    "exceptions": 0,
+    "active_commands": [
+      "runner-07"
+    ],
+    "full_result_pending": true,
+    "immutable_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4"
+  },
+  "remaining": [
+    "Finish and collect unchanged R1118 original suite, then reconcile provisional copied witnesses/prefixes against final strong inventory",
+    "Coherent real-provider link and no-model loader qualification of optional diagnostic, preserving numerical archives",
+    "Separately frozen original-model off/on AR/MTP and full/selected equivalence after existing scope releases",
+    "Bind actual initial anchors to physical prompts, conditions, complete source counts, successful producer exit and final SHA256 inventory",
+    "Investigate generation-quality causes under stable TB-A01/A02/A04/A08; diagnostic success is not a correction"
+  ],
+  "source_sha256": {
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/CMakeLists.txt": "b6c4e436e2451238f33e5b8be30e49325fc230cee40c987ef5a2a81a7f4ee90e",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/src/server.c": "e897788516a17412025d84d9889f6a719dea0c0c40f30c600d8c98e3ecc0a318",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/src/http/server_options.c": "105e39f1ad3a2f64b03264b702afb9486f08ce64b70943408f9ac819d0ec0fb7",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/src/http/server_options.h": "fca7c9615471c508f17fb4ceea67989dfbda65f158f7e402fe53441b41857f43",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/src/sampling_initial_anchors.c": "b53548ceab3501172b47b0bf69ec41a77367d73da15f62777846d17e120b9e1d",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/include/lie/sampling_initial_anchors.h": "dcfbc3e353a7c98d697603a9b3597aabc59c7dcb26b174b0ff42f2ab89d45039",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tests/test_sampling_trace_http.py": "85829953e27226cac9a3261586789829119e8906e0762aa4f2cb44855fe0a527",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tests/sampling_initial_anchor_fault.c": "bdd32912db299fbb8dfddfc2904bf43e792afc929d0a5243aafe0cae25bc8f53",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tests/test_sampling_initial_anchors.c": "deaebb43743f348d16b5aa333b4ae8cf5eb6ab0082ba76a94651f5536a1890a4",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tests/test_sampling_initial_anchors.py": "a44ebaa1dac676b023ebb40223a189fd54d562dc1aa3b3d2b3e9e8a3631ef1d1",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tests/sampling_initial_anchors/CMakeLists.txt": "94d838a512378189999cf04ea795bcc223055a9b540ff58375625041e8bff664",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tools/qualification/sampling_initial_anchor_reader.py": "0ceeec96b2e1db21cd788978bf29e8bef61c03109f758472f6385ca667604fbf",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tools/qualification/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tools/qualification/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tools/qualification/sampling_trace_witness.py": "c9c862b3aec58660b586a90c6957c79a0e446d900d86622253200cfbbc021c39",
+    "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5/tools/thermal-run.py": "17c0582bc6c6a15ba53fee2824b407cc62f46f5c3d2c6723e52317bf6f88f670"
+  },
+  "dependency_snapshot_members": 396,
+  "receipts": {
+    "attempt-5/result.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/attempt-5/result.json",
+      "sha256": "727029a207980e46d72c1070e9932753d036b8ceeeaeaf34eac8d70266f8bba2"
+    },
+    "HOST-qualification-v5/result.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/HOST-qualification-v5/result.json",
+      "sha256": "a72d70a913cb23c21ac4c3a617d88e918b903063a7eb6fd4f39952718e7ffab4"
+    },
+    "watcher-check.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/watcher-check.json",
+      "sha256": "21f1074a3333fc1958f9880c8961437c12621b5c4bccd13fe82886c7aab19d4d"
+    },
+    "suite-checkpoint.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/suite-checkpoint.json",
+      "sha256": "420143d3837afb555684bc1d57c9fa95cc094f0b63153ce2cd63823f53175dd5"
+    },
+    "HOST-qualification/result.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/HOST-qualification/result.json",
+      "sha256": "65bd0f5daccb9a514c52d0369c751f4a99081f06bfa12ddfbc3f524753f36182"
+    },
+    "HOST-qualification-v2/result.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/HOST-qualification-v2/result.json",
+      "sha256": "52048e24c68b9e0c23edc160dfdc66225efa1b579574a0294080b64b46226678"
+    },
+    "HOST-qualification-v3/result.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/HOST-qualification-v3/result.json",
+      "sha256": "2a1a936091a54025e4a64e346b3e62890df5e14a9371e15bc159644ca1c52e0f"
+    },
+    "HOST-qualification-v4/result.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/HOST-qualification-v4/result.json",
+      "sha256": "182eee78d08c532052b60afb3cb775674db16589723983c3e80a5c8234372528"
+    },
+    "wire-difference/result.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/wire-difference/result.json",
+      "sha256": "974ba8e92bf80e25b6d504b0bf3ac447a472284d4da937ae65622c49fe23f480"
+    },
+    "qualified-source-v5-manifest.json": {
+      "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/qualified-source-v5-manifest.json",
+      "sha256": "0e3e8ba904582ced7509b3fbedb2b7736a9e5230d2563b1b167e2e0f0bc16841"
+    }
+  },
+  "record_method": {
+    "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/record.py",
+    "sha256": "44ba0f3b6d6e8de2d32dfef2ff70fe34da112acd88e7b507419d0d3e99d2206c"
+  },
+  "future_grant": false,
+  "historical_source_reconciliation": {
+    "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/historical-source-reconciliation.json",
+    "sha256": "631151a1951dec965046102aaa77f03a61e13bb4bbd33a2665c373dcbbc70921"
+  },
+  "historical_validator_failure_preserved": {
+    "path": "evidence/mini-initial-target-anchor-server-20261115-r1124/prior-receipts.json",
+    "sha256": "a26c2d6adbc45fddc674de7a9e1d7e7daf8facb70be7d04275dc0918abb86f98",
+    "actual_exit_code": 1
+  }
+}

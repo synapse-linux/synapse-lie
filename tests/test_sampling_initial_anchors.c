@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic HOST metadata/lifetime contract. No model or GPU inference. */
-#include "sampling_initial_anchors.h"
+#include "lie/sampling_initial_anchors.h"
 #include "lie/sampling_trace.h"
 #include <assert.h>
 #include <errno.h>

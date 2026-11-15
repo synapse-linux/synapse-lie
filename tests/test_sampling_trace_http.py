@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: MIT
 """Original C HTTP/core with a synthetic executor; no real inference claim."""
 import http.client
+from contextlib import contextmanager
 import hashlib
 import json
 import os
 from pathlib import Path
 import socket
+import stat
 import struct
 import subprocess
 import sys
@@ -18,6 +20,37 @@ sys.path.insert(0, str(ROOT/'tools/qualification'))
 import sampling_trace_reader as reader
 import sampling_trace_witness as witness_binding
 import sampling_selection_reader as selection
+import sampling_initial_anchor_reader as initial
+
+
+@contextmanager
+def fixture_directory():
+    if len(sys.argv) > 2:
+        parent = Path(sys.argv[2])
+        parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        assert not parent.is_symlink() and stat.S_IMODE(parent.stat().st_mode) == 0o700
+        # Keep actual failed/successful HOST artifacts for qualification.
+        yield tempfile.mkdtemp(prefix='run-', dir=parent)
+    else:
+        with tempfile.TemporaryDirectory(prefix='lie-sampling-http-') as folder:
+            yield folder
+
+
+def same_observations(first, second, selected=False):
+    def read(root):
+        events = list(selection.frames(root/'sampling.trace', root/'sampling-selection.json')
+            if selected else reader.frames(root/'sampling.trace'))
+        identities = {}
+        for event in events:
+            if event['kind'] != 255:
+                identity = bytes(event['identity'])
+                assert identity.startswith(b'lie-') and len(identity) < 64
+                assert identities.setdefault(event['job_id'], identity) == identity
+        assert len(set(identities.values())) == len(identities) == 2
+        # Each core creates its own random output namespace. Preserve it in
+        # artifacts; compare every other decoded bit/count, including footers.
+        return [{k: v for k, v in event.items() if k != 'identity'} for event in events]
+    assert read(first) == read(second)
 
 
 def bind_actual_witnesses(root, server, actual_exit_code, stderr):
@@ -72,11 +105,13 @@ def transfer(port_number, method, path, body=None):
 
 
 def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
-        limits=None, capped=False, tokens=None):
+        limits=None, capped=False, tokens=None, anchors=False, anchor_io=None,
+        retained_owner=False):
     api, management = port(), port()
     while management == api:
         management = port()
-    args = [server, '--model', ':fixture:', '--context', '128', '--prefill-chunk', '4',
+    model = ':fixture-model-retained-close-failure:' if retained_owner else ':fixture:'
+    args = [server, '--model', model, '--context', '128', '--prefill-chunk', '4',
             '--port', str(api), '--management-port', str(management)]
     if mtp:
         args += ['--mtp']
@@ -88,11 +123,15 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
     if tokens is not None:
         for token in tokens:
             args += ['--debug-sampling-token', str(token)]
+    if anchors:
+        args += ['--debug-sampling-initial-targets']
     env = dict(os.environ)
     if unsupported:
         env['LIE_TEST_SAMPLING_SCOPE_UNSUPPORTED'] = '1'
     if poll_fault:
         env['LIE_TEST_WORKER_POLL_START_FAILURE'] = '1'
+    if anchor_io:
+        env['LIE_TEST_INITIAL_ANCHOR_'+anchor_io.upper()+'_FAILURE'] = '1'
     p = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
                          text=True, env=env)
     replies = []
@@ -118,7 +157,8 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
                                ('debug_sampling_max_mb', 1),
                                ('debug_sampling_max_events', 1),
                                ('debug_sampling_token', 1),
-                               ('debug_sampling_tokens', [1])]:
+                               ('debug_sampling_tokens', [1]),
+                               ('debug_sampling_initial_targets', True)]:
                 status, _ = transfer(api, 'POST', '/v1/chat/completions',
                                      dict(payload, **{key: value}))
                 assert status == 400
@@ -135,7 +175,22 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
         except subprocess.TimeoutExpired:
             p.kill();p.communicate(timeout=5)
             raise AssertionError('owned synthetic server shutdown timeout')
-    assert p.returncode == (1 if unsupported or poll_fault or capped else 0), stderr
+    assert p.returncode == (1 if unsupported or poll_fault or capped or anchor_io or retained_owner else 0), stderr
+    if retained_owner:
+        assert anchors and traced
+        assert 'synthetic_retained_model_close_failure' in stderr
+        assert 'Sampling trace:' not in stderr and 'Initial sampling anchors:' not in stderr
+        for read, args in [(initial.read, [root/'sampling-initial-targets.jsonl']),
+                           (selection.summary if tokens is not None else reader.summary,
+                            [root/'sampling.trace', root/'sampling-selection.json'] if tokens is not None
+                            else [root/'sampling.trace'])]:
+            try:
+                read(*args)
+            except reader.InvalidTrace:
+                pass
+            else:
+                raise AssertionError('retained owner received a false final capture')
+        return replies
     if traced:
         assert 'Sampling trace:' in stderr
         result = reader.summary(root / 'sampling.trace')
@@ -160,7 +215,7 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
             assert r['source_coverage_valid'] == (not unsupported and not poll_fault and not capped)
             success = not unsupported and not poll_fault and not capped
             assert ('Sampling selection: complete=yes full_inference_coverage=no' in stderr) == success
-            if success:
+            if success and not anchor_io:
                 save('server.log', stderr.encode())
                 receipt = {'schema': 'synapse-lie.sampling-selection-server-exit.v1',
                            'actual_exit_code': p.returncode, 'server_sha256': sha(Path(server)),
@@ -181,16 +236,58 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
                         pass
                     else:
                         raise AssertionError('invalid selected close accepted')
-        elif not unsupported and not poll_fault and not capped:
+        elif not unsupported and not poll_fault and not capped and not anchor_io:
             bind_actual_witnesses(root, server, p.returncode, stderr)
     else:
         assert not (root / 'sampling.trace').exists()
+    sidecar = root/'sampling-initial-targets.jsonl'
+    assert sidecar.exists() == anchors
+    assert ('Initial sampling anchors:' in stderr) == anchors
+    if anchors:
+        header, rows, footer, _ = initial.read(sidecar)
+        source_ok = not unsupported and not poll_fault and not capped
+        assert bool(footer['source_coverage']) == source_ok
+        assert header['max_source_events'] == (4194304 if tokens is not None else
+            int(limits[1]) if limits else 4096)
+        success = source_ok and not anchor_io
+        assert ('source_complete=yes final_io=ok status=0' in stderr) == success
+        # A readable good footer cannot conceal the actual producer's failed
+        # fsync/close. The existing reader explicitly makes no final-I/O claim.
+        report = initial.summary(sidecar)
+        assert not report['final_io_receipt_checked'] and not report['qualified_inference']
+        if source_ok:
+            assert len(rows) == footer['jobs'] == 2
+            assert report['source_coverage_valid']
+            decisions = [e for e in (selection.frames(root/'sampling.trace', root/'sampling-selection.json')
+                if tokens is not None else reader.frames(root/'sampling.trace')) if e['kind'] == 2]
+            # Selected terminal capture can omit the first draw. Use the real
+            # synthetic job witness identity, not an invented request ID.
+            witnesses = [json.loads(p.read_bytes()) for p in root.glob('*.witness.json')]
+            assert len(witnesses) == 2
+            assert {w['job_id'] for w in witnesses} == set(rows)
+            if tokens is None or tokens == [1]:
+                first = {}
+                for event in decisions:
+                    first.setdefault(event['job_id'], event['decision'])
+                assert set(first) == set(rows)
+                for job, row in rows.items():
+                    assert all(row[k] == first[job][k] for k in ('token', 'rng_before', 'rng_after'))
+            if decisions:
+                for event in decisions:
+                    assert rows[event['job_id']]['identity_fnv64'] == f"{reader.fnv(event['identity']):016x}"
+            for witness in witnesses:
+                row = rows[witness['job_id']]
+                assert row['position'] == witness['prompt_tokens']
+                assert row['flags'] & 2 == row['deferred'] == 0 and row['first_kind'] == 1
+            if anchor_io:
+                assert p.returncode == 1 and 'final_io=failed' in stderr
     return replies
 
 
 def main():
+    os.umask(0o077)
     server = sys.argv[1]
-    with tempfile.TemporaryDirectory(prefix='lie-sampling-http-') as folder:
+    with fixture_directory() as folder:
         root = Path(folder)
         def child(name):
             p = root / name;p.mkdir(mode=0o700);return p
@@ -210,6 +307,21 @@ def main():
         assert run(server, child('selected-unsupported'), True, tokens=[1], unsupported=True) == baseline
         assert run(server, child('selected-cap'), True, tokens=[1], limits=(1, 1), capped=True) == baseline
         run(server, child('selected-poll-fault'), True, tokens=[1], poll_fault=True)
+        assert run(server, child('anchors-full'), True, anchors=True) == baseline
+        assert run(server, child('anchors-selected'), True, anchors=True, tokens=[1]) == baseline
+        assert run(server, child('anchors-omitted-first'), True, anchors=True, tokens=[2**32-1]) == baseline
+        assert run(server, child('anchors-mtp'), True, anchors=True, mtp=True, tokens=[1]) == baseline
+        assert run(server, child('anchors-unsupported'), True, anchors=True, unsupported=True) == baseline
+        assert run(server, child('anchors-cap'), True, anchors=True, limits=(1, 1), capped=True) == baseline
+        run(server, child('anchors-poll-fault'), True, anchors=True, poll_fault=True)
+        for fault in ('fsync', 'close'):
+            assert run(server, child('anchors-'+fault), True, anchors=True, anchor_io=fault) == baseline
+        assert run(server, child('anchors-retained-owner'), True, anchors=True, retained_owner=True) == baseline
+        assert run(server, child('anchors-selected-retained-owner'), True, anchors=True,
+                   retained_owner=True, tokens=[1]) == baseline
+        same_observations(root/'enabled', root/'anchors-full')
+        same_observations(root/'selected', root/'anchors-selected', selected=True)
+        assert (root/'selected/sampling-selection.json').read_bytes() == (root/'anchors-selected/sampling-selection.json').read_bytes()
         full = [e['decision'] for e in reader.frames(root/'enabled/sampling.trace') if e['kind'] == 2]
         part = [e['decision'] for e in selection.frames(root/'selected/sampling.trace',
                 root/'selected/sampling-selection.json') if e['kind'] == 2]
@@ -233,6 +345,35 @@ def main():
         q = subprocess.run([server, '--model', ':fixture:', '--debug-sampling-token', '1'],
                            capture_output=True, timeout=10)
         assert q.returncode == 2
+        for args in [[], ['--model', ':fixture:'], ['--debug-sampling-dir', str(root)]]:
+            q = subprocess.run([server, *args, '--debug-sampling-initial-targets'], capture_output=True, timeout=10)
+            assert q.returncode == 2
+        # Startup cannot overwrite an old sidecar or follow file/directory
+        # symlinks. Each owned fixture uses private ephemeral loopback ports.
+        for kind in ('existing', 'file-symlink', 'directory-symlink', 'nonprivate', 'missing'):
+            folder = child('anchors-refuse-'+kind)
+            target = folder/'sampling-initial-targets.jsonl'
+            original = None
+            if kind == 'existing':
+                original = b'preserved existing sidecar\n';target.write_bytes(original)
+            elif kind == 'file-symlink':
+                original = b'preserved symlink target\n'
+                (folder/'target').write_bytes(original);target.symlink_to(folder/'target')
+            elif kind == 'directory-symlink':
+                link = root/'directory-link';link.symlink_to(folder, target_is_directory=True);folder = link
+            elif kind == 'nonprivate':
+                folder.chmod(0o755)
+            elif kind == 'missing':
+                folder = folder/'absent'
+            api, management = port(), port()
+            while management == api:
+                management = port()
+            q = subprocess.run([server, '--model', ':fixture:', '--port', str(api),
+                '--management-port', str(management), '--debug-sampling-dir', str(folder),
+                '--debug-sampling-initial-targets'], capture_output=True, timeout=10)
+            assert q.returncode == 1
+            if original is not None:
+                assert target.read_bytes() == original
         for option, maximum in [('--debug-sampling-max-mb', 65536),
                                 ('--debug-sampling-max-events', 4194304)]:
             prefix = [server, '--model', ':fixture:', '--debug-sampling-dir', str(root)]
@@ -246,7 +387,13 @@ def main():
             q = subprocess.run([server, '--model', ':fixture:', option, '1'],
                                capture_output=True, timeout=10)
             assert q.returncode == 2
-    print('Sampling diagnostics: startup, limits, unchanged synthetic HTTP output, MTP, physical witness binding, refusal and lifetime PASS (NOT-INFERENCE)')
+        (root/'fixture-summary.json').write_text(json.dumps(dict(passed=True,
+            baseline_HTTP_cases=14,additional_anchor_HTTP_cases=11,anchor_startup_refusals=5,
+            anchor_final_IO_failures=2,all_sampler_fields_and_source_counters_unchanged=True,
+            retained_owner_refuses_both_writer_closures=True,
+            per_core_output_namespaces_checked_separately=True,
+            original_model_or_GPU_used=False,qualified_inference=False), indent=2)+'\n')
+    print('Sampling diagnostics: startup, limits, unchanged synthetic HTTP output/sampling, initial anchors, MTP, physical witness binding, refusal and lifetime PASS (NOT-INFERENCE)')
 
 
 if __name__ == '__main__':

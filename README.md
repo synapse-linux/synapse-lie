@@ -1,3 +1,10 @@
+The [optional initial-target diagnostic](docs/development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json)
+now has a default-off server integration and26passing HOST CTests, including
+ASan/UBSan/default LSan. It records private first-target RNG metadata without
+changing generation. Original-model qualification is still pending; the active
+Mini suite keeps its immutable earlier server and is6/19PASS at06:04UTC.
+No generation-quality correction or complete high-profile result is claimed.
+
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,
 one attempt each. The retained baseline is17PASS/2FAIL/no exception; the

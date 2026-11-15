@@ -393,6 +393,19 @@ The ring retains 128 records and drops excess records without blocking the
 device owner. Disabled tracing performs no additional trace clock read or
 per-token allocation. No HTTP/Actuator projection is added by this slice.
 
+## Private initial-target diagnostic counts
+
+`--debug-sampling-initial-targets` is off by default and requires a private
+sampling directory. Its close line exports only anchor/job counts, source
+coverage, final-close status and numeric status. IDs, seeds, RNG words, row
+fingerprints and prompt content stay in owner-only artifacts; no Actuator,
+Prometheus or HTTP download projection is added. Capture source/cap/I/O failure
+makes the diagnostic process exit nonzero without vetoing or retrying inference.
+A footer can precede a later fsync/close failure: bind the actual server exit,
+close log and artifact inventory independently. First-target hashing and I/O add
+diagnostic overhead; these runs cannot qualify a throughput improvement.
+[HOST qualification and remaining original-model gate](../development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+
 ## Prefill configuration
 
 `lie_core_prefill_snapshot()` and `lie_job_prefill_snapshot()` expose selected

@@ -1,3 +1,17 @@
+## 2026-11-15 — R1124 HOST integration does not change admitted R1118
+
+At06:04UTC R1118remains admitted under its original keeper/server:6/19PASS,
+zero exceptions, cobol-modernization active. The optional initial-target server
+diagnostic is qualified only with synthetic HOST fixtures (13normal plus13
+sanitized CTests). The active saved server has not been replaced or staged;
+no model/GPU command, task retry, lease or future window is added. All eight
+frozen observer/collector source hashes and the actual local monitor PID/start
+remain verified. Fresh original-model qualification must follow R1118's full
+collection, strong release and external verification with its own frozen plan.
+The existing owner-waived lease policy is unchanged. Stable issue register
+remains3closed/5open; no inference, performance or task-quality fix is inferred.
+[Exact local scope and receipts](development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+
 ## 2026-11-15 — original OpenSSL failure preserved; R1094 continues
 
 At00:38:06UTC,17original tasks are complete,14PASS/threeFAIL/no exception.

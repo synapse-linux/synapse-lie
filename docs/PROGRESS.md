@@ -1,3 +1,32 @@
+## 2026-11-15 — R1124 optional diagnostic server integration; original suite6/19
+
+The C17 first-target consumer moves into src/include and is linked for the
+server's explicit `--debug-sampling-initial-targets` option. It is off by default
+and requires the existing private sampling directory/model. Clients cannot opt
+in. It forwards every source callback, never consumes RNG or changes algorithms,
+and closes before the downstream trace only after owner shutdown/join. A
+retained-owner failure prevents both writer closures; final I/O failure remains
+a nonzero diagnostic exit even when the footer was already written.
+
+Thirteen normal and thirteen ASan/UBSan/default-LSan HOST CTests pass. They
+include11additional anchor HTTP cases, five startup refusals, two final-I/O
+failures and full/selected retained-owner shutdown. Synthetic observations and
+RNG match; independently random output namespaces are checked separately, not
+rewritten. Same-source native selected trace/policy bytes remain identical.
+All396dependency/source snapshots and actual failed checks are retained. Final
+HOST peak88.375C. Retained local CMake/CTest4.4.0 were found outside PATH and
+used without installation; the prior PATH-only availability check is not reused
+as proof that these tools do not exist.
+
+At06:04UTC the unchanged original high suite is **6/19PASS, zero exceptions**;
+cobol-modernization is active. Its saved earlier server and eight frozen
+observer/collector helpers are unchanged; the monitor's actual PID/start is
+verified. This work adds no model/GPU run, original-task retry or harness change.
+The full high result, real-provider/loader link and independently admitted
+original-model anchor equivalence remain pending. Stable anomalies3closed/5open;
+this is a diagnostic completeness improvement, not a generation-quality fix.
+[Source-bound integration, tests, retained failures and remaining gates](development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
+
 ## 2026-11-15 — R1123 first-target diagnostic prototype; original suite2/19
 
 At05:21UTC the unchanged original high suite has two PASSes, zero exceptions,
