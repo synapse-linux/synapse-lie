@@ -1,3 +1,20 @@
+## 2026-11-15 — R1172 independent first-target scope fully retired
+
+Frozen plan951fa1421e4caeae53357b1980afad173695d99895c63303aa0f9929e721b323
+admits22:57:56UTC against the actual R1169release. R1169's original failed
+external-port receipt1is preserved; the unchanged fresh checker must pass0
+before stage/admission. Boot, registry, KFD, memory, CPU, model metadata and
+runtime identities pass fresh gates. Owner-waived `leases=[]`,
+`peer_ACK_claimed=false`; no reservation or future grant.
+
+Exactly three serial reference GPU processes complete: retained auto baseline
+first, then Cython auto/F32. No LIE model rerun, original task retry, remote
+build/install/tuning, model modification or service deployment. Preflight,
+workload and independent review exit0. Owned strong closure, release and
+external keeper verification pass;63collected artifact hashes and local review
+match. No GPU job remains. A later scope requires fresh actual admission.
+[Source, numerical scope and exact closure hashes](development/validation/mini-cython-independent-reference-r1172-2026-11-15.json).
+
 ## 2026-11-15 — R1141 retired packets within a live original task
 
 The same R1118keeper/boot and runner09PID/start are confirmed live. The collector

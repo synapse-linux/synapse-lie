@@ -1,3 +1,36 @@
+## 2026-11-15 — R1172 actual independent Cython rows expose numerical divergence
+
+Three actual original-Q2 reference GPU processes complete under the frozen
+R1172 scope. The new C17 frontend first reproduces the retained5517+31-token
+auto baseline bit for bit; that gate precedes both31184+0-token Cython forwards.
+Actual mapped HIP/BLAS and five canonical reference modules are verified in
+each process. No numerical object is rebuilt and no original task is retried.
+
+The original LIE first row, already reproduced exactly across cold and RAM
+states, differs materially from both independent modes. EOS raw probability
+is0.105520 in original LIE,0.000226488 in reference auto and0.461687 in the
+reference F32 control; ranks are3,16,1respectively. Centered full-row RMS is
+1.711624 for LIE/auto and1.151158 for LIE/F32, so a uniform logit offset cannot
+explain the differences. The independent precision axis also changes its own
+rows substantially. Observing its first HC BLAS call does not make it a
+whole-graph F32/FP64 accuracy oracle.
+
+CPU replay with the actual original history, compiled DRY policy and entropy
+gives filtered EOS mass0(auto) and0.487197(F32), versus original LIE0.119680.
+Both independent rows choose a non-stop token for that particular draw;
+reference and C17 samplers agree. This is not proof of producer-libm identity,
+the correct neural distribution or a quality fix. Blanket F32 is not promoted;
+it raises EOS mass in this control. Next localize the first numerical divergence
+with matched operator inputs before changing precision, kernels or policy.
+
+Plan951fa142admits22:57:56UTC; preflight, three model processes, workload and
+independent review exit0. Strong closure/release and external keeper check pass.
+All63collected artifacts rehash; local review equals native review. New-row
+HOST replay exits0under98C(peak87.875C). No LIE model rerun, original Mini/Harbor/
+parser/verifier edit, response repair, EOS mask or new throughput claim.
+The stable anomaly register remains **3 closed / 5 open**.
+[Actual rows, precision/runtime contracts, retirement and limitations](development/validation/mini-cython-independent-reference-r1172-2026-11-15.json).
+
 ## 2026-11-15 — R1171 independent reference accepts the real empty-prefix case
 
 The C17 diagnostic array parser now permits `prefix_ids=[]` while retaining a

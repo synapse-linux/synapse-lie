@@ -1,6 +1,36 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Independent first-target numerical comparison — 2026-11-15 (R1172)
+
+The reference frontend qualified in R1171now runs on the GPU. It reproduces
+one old auto baseline bit for bit before two original-Q2 Cython forwards on
+the exact31184-token prompt, empty generated prefix, native262144context and
+chunk2048. All three processes bind the actual HIP/BLAS runtime and five
+canonical reference modules. The original Mini task is not rerun.
+
+| Same first-target row | EOS raw rank | EOS raw probability | EOS filtered probability |
+| --- | ---: | ---: | ---: |
+| Original LIE, also equal to cold/partial/exact RAM | 3 | 0.1055204784 | 0.1196801391 |
+| Independent auto | 16 | 0.0002264879 | 0 |
+| Independent F32 control | 1 | 0.4616873749 | 0.4871974623 |
+
+Filtered values use the original retained history, compiled DRY policy and
+sampling settings. Reference and C17 CPU samplers agree; both independent
+rows choose non-stop under the particular original entropy. This replay is
+not producer-libm qualification. Full-row centered RMS differences against
+LIE are1.711624(auto)/1.151158(F32), beyond a uniform offset. The control
+observes first-forward HC BLAS precision, not a whole-graph F32 accuracy oracle.
+It does not determine which implementation is correct. F32 is not promoted;
+it raises EOS probability here. The next step is locating the first numerical
+divergence with identical operator inputs, not suppressing EOS or retrying tasks.
+
+Preflight, workload, independent review and external release verification
+exit0. All63collected hashes verify and local review equals native review.
+No LIE inference/kernel/policy, model weight or original harness is changed.
+Original suite results and stable **3 closed / 5 open** issues remain unchanged.
+[Exact numerical, runtime, source and retirement evidence](development/validation/mini-cython-independent-reference-r1172-2026-11-15.json).
+
 ## Final original high profile — 2026-11-15 (R1118/R1164)
 
 **19/19 original tasks completed: 16 PASS, 3 FAIL, one exception.** All 19 original CLI commands exit 0; original task rewards and the headless timeout remain unchanged. High is not promoted. Medium also passed 16/19, on the same original task checksums. High passes Mailman/OpenSSL but fails ELF/MTEB, which medium passed.
