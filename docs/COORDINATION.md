@@ -1,3 +1,19 @@
+## 2026-11-15 — original Cython PASS; same R1094 keeper continues
+
+At00:00:18UTC,15original tasks are finished,13PASS/twoFAIL/no exception.
+Build-cython-ext passes in1478.646637s; extract-elf runner1006911/start27048310
+starts23:59:01.245443UTC on November14 in the same owned group825956.
+Keeper825937/start25227001 and server825957/start25227106 remain unchanged;
+observer9846follows only this scope. No new GPU admission, retry or future grant.
+
+R1106's three masked read-only HOST checks inspect completed native data only,
+exit0/peak84.75C:34replies, zero format rejections/empty finals, eleven original
+verifier tests passed. All34numeric witnesses match canonical phase sums.
+Local report-preparation exits1/2 remain separate and retained. No active ELF
+interaction is read. Native hashes await full collection; the prepared final
+reader is extended to15early cases without executing final reconciliation.
+[Completed Cython evidence and limits](development/validation/mini-cython-closed-native-r1106-2026-11-15.json).
+
 ## 2026-11-15 — numerical reader preparation leaves R1094 ownership unchanged
 
 R1105runs only local CPU replay on the fully retired R1091collection. Six exact

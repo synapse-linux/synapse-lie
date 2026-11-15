@@ -1,3 +1,27 @@
+## 2026-11-15 — original Cython passes; native formatting and cycle audit
+
+At00:00:18UTC, R1094has15/19completed tasks,13PASS/twoFAIL/no exceptions.
+Build-cython-ext passes in1478.646637s (24m39s); extract-elf is active. R1106
+reads only completed evidence:34replies, zero parser rejection/empty final/
+empty terminal wait/backend failure/token-repeat episode. All eleven original
+verifier tests pass. No bounded exact nonempty three-cycle is found; semantic
+loop freedom is not established by34turns or by this PASS.
+
+Reasoning is10,404of21,183output tokens. All34sealed numeric witnesses sum
+exactly to canonical66.424113s prefill and505.807607s decode. Native agent
+execution1408.078992s and verifier12.241043s use different clocks; remaining
+time is not assigned to tools, transport or GPU without further evidence.
+Application phase rates are not fixed-input kernel throughput.
+
+Three HOST reads exit0, peak84.75C. The local report preparation's exit1 and
+dependent missing-file exit2 remain preserved; the corrected publication does
+not change any original task or outcome. Native/verifier/witness hashes still
+require final source reconciliation; the prepared reader now covers15early
+native cases and this task's34witnesses, but has not run against a final scope.
+No current numerical result, task retry or promotion;3closed/5open.
+[Completed Cython native audit](development/validation/mini-cython-closed-native-r1106-2026-11-15.json) ·
+[Original task timings](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
 ## 2026-11-15 — fresh numerical execution reader qualified, without admission
 
 R1105binds the prepared R1103data reviewer to six actual retired command argv,
@@ -284,7 +308,7 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at23:35:39 UTC: `break-filter-js-from-html` PASS
+Finished-task checkpoint at00:00:18 UTC on November15: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
@@ -296,8 +320,9 @@ in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
 `sqlite-with-gcov` PASS in396.088149s (6m36s) and`sparql-university` PASS in
 534.764642s (8m55s), no exceptions. The original scheduler also passes in
 2420.016974s (40m20s), no exception; configure-git-webserver also passes in
-358.137279s (5m58s), no exception. Build-cython-ext is active under the same
-keeper. Fourteen of19tasks complete,12PASS/2FAIL, no retry.
+358.137279s (5m58s), no exception. Build-cython-ext also passes in1478.646637s
+(24m39s), no exception. Extract-elf is active under the same keeper.
+Fifteen of19tasks complete,13PASS/2FAIL, no retry.
 The metadata-only projection pairs these with retained published Gufo
 1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
 reference times; Gufo headless PASS takes5029.657s, which is not a paired speed

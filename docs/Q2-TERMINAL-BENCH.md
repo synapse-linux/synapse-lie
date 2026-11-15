@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At23:35:39 UTC on November14, **fourteen of19 tasks are finished: twelve PASS, two FAIL**.
-`build-cython-ext` is running. This is finished-task metadata from the same live scope;
+At00:00:18 UTC on November15, **fifteen of19 tasks are finished: thirteen PASS, two FAIL**.
+`extract-elf` is running. This is finished-task metadata from the same live scope;
 whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -58,6 +58,17 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | sparql-university | 534.765s (8m55s) | 1255.815s (20m56s) | Both PASS |
 | llm-inference-batching-scheduler | 2420.017s (40m20s) | 7339.840s (2h02m20s) | Both PASS |
 | configure-git-webserver | 358.137s (5m58s) | 1473.760s (24m34s) | Both PASS |
+| build-cython-ext | 1478.647s (24m39s) | 5646.987s (1h34m07s) | Both PASS |
+
+Cython's completed native audit finds34replies, no parser rejection/empty final/
+empty wait/backend failure/token-repeat episode; all eleven original verifier
+tests pass. No bounded exact nonempty three-cycle is observed, without proving
+semantic-loop freedom. Reasoning10,404of21,183output tokens accompanies66.424113s
+core prefill and505.807607s core decode. Native agent execution1408.078992s and
+verifier12.241043s are separate clocks; the remaining interval is not attributed
+to tools or GPU. Early hashes still await final collection. Local report
+preparation exits1/2 are retained separately from the successful native task.
+[Cython native audit and timing definitions](development/validation/mini-cython-closed-native-r1106-2026-11-15.json).
 
 The completed scheduler has27native replies, no parser rejection/empty final,
 three empty terminal waits and zero backend failures/token-repeat episodes.
