@@ -1,3 +1,34 @@
+## 2026-11-15 — R1141 actual long headless packets stay intact
+
+The original headless task is still live. Two already-retired HTTP replies12/13
+are bound to their earlier10:00native reply-prefix fingerprints, physical
+counts and request hashes before copying only those completed packets. The
+active trajectory is read but no active output packet, original task rerun or
+task-completion verdict is invented.
+
+Canonical metadata decoding proves exact physical/native thought and answer
+bytes for both. Reply12has102901thought bytes/618answer bytes after29533reasoning
+tokens; its JSON object omits `commands`. Reply13has199487thought bytes/20897
+answer bytes after54725reasoning tokens; strict whole-answer JSON expects a
+comma7characters before the end. For both, the complete raw decoded stream is
+exactly thought + `</think>` + answer, without a discarded tail. The original
+parser records the same MISSING_FIELDS/INVALID_JSON categories. Prompt histories
+with23/25messages match the original xhigh template byte for byte.
+
+Both HOST boundary/template checks exit0, peak91C under98C. No observed large
+field HTTP/UTF-8/channel loss in these two packets; this does not establish
+earlier neural/cache/MTP state correct or close generation anomalies. Immutable
+packet hashes and full selected native-step canonical hashes must join the final
+source inventory. The growing whole-trajectory SHA is explicitly only a snapshot,
+not expected to equal its later final-file SHA.
+
+Continue R1118unchanged, then execute the prepared first-target cold/RAM neural
+comparison after actual release. If those rows agree, the next distinct gap is
+matched accepted-prefix AR/MTP neural state, not another fixed-terminal replay:
+the earlier observation-equivalence comparisons are within mode. No parser,
+response, original task, model or kernel repair;3closed/5open remain unchanged.
+[Exact long-packet evidence and final-join requirements](development/validation/mini-high-headless-large-boundary-r1141-2026-11-15.json).
+
 ## 2026-11-15 — R1140 historical setup log availability checked
 
 TB-A03's exact original failed receipt is rehashed before inspecting accessible

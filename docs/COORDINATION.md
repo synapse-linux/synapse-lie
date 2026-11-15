@@ -1,3 +1,15 @@
+## 2026-11-15 — R1141 retired packets within a live original task
+
+The same R1118keeper/boot and runner09PID/start are confirmed live. The collector
+reads its active native trajectory but exports only already-retired HTTP turns
+12/13, matching the earlier native reply prefix and request/physical metadata.
+No whole-task completion or result is inferred. Immutable copied packets need
+final source-inventory joining; full selected native-step canonical hashes
+handle the growing trajectory rather than requiring its snapshot SHA to stay
+unchanged. HOST-only metadata decoding/template checks pass under98C. No model,
+GPU, original task retry, source mutation, stage, lease/waiter/reservation or
+future grant. [Exact partial-read and final-join boundaries](development/validation/mini-high-headless-large-boundary-r1141-2026-11-15.json).
+
 ## 2026-11-15 — R1140 read-only historical setup log lookup
 
 After verifying the same live R1118keeper/boot, only exact old-container name

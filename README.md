@@ -86,6 +86,11 @@ then exercises the complete prepared client/review path on real loopback sockets
 with five owned Python fixture servers and synthetic C17 trace data. Success
 and failure propagation pass without retries. It runs no model/GPU and leaves
 the actual cold/RAM numerical comparison and quality correction pending.
+The [large headless reply check](docs/development/validation/mini-high-headless-large-boundary-r1141-2026-11-15.json)
+also matches actual generated and received bytes on two long retired replies,
+including a199KBthought field. Their malformed/missing JSON fields are already
+present before transport. Earlier neural/cache/MTP state and the whole active
+task verdict remain unproved; no quality correction is claimed.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

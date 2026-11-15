@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1141checks two already-retired headless replies inside the still-live task.
+Both raw/channel/native boundaries match exactly, including199487thought bytes
+and20897answer bytes in reply13. Its JSON comma error is7characters from the
+end; reply12's well-formed object omits `commands`. Histories of23/25messages
+match the original template. No large-field transport loss is observed in these
+packets. Final source joining is still pending: use immutable packet and full
+selected-step hashes, not the mutable whole-trajectory snapshot SHA. No whole
+task verdict, neural-state correctness or quality fix is inferred;3closed/5open.
+[Long-packet proof and remaining model-state comparison](development/validation/mini-high-headless-large-boundary-r1141-2026-11-15.json).
+
 R1140checks remaining accessible historical setup logs for TB-A03: no matching
 old container and no Docker journal records in the exact failed-task interval
 plus60seconds. All three read-only queries exit0with no stderr. This does not
