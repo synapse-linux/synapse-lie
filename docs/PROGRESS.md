@@ -1,3 +1,35 @@
+## 2026-11-15 — original full Mini finished: 16 PASS / 3 FAIL, final native audit
+
+R1094completes all19original tasks once,16PASS/threeFAIL/zero exceptions.
+All original commands exit0. Task-wall sum21528.157374s (5h58m48s); the three
+failed rewards are headless cancellation, Mailman announcement flow and the
+OpenSSL script's missing cryptography dependency. No generated application,
+original test, dependency environment or score is repaired.
+
+R1109audits all401native task replies after full collection. The final server
+counter405includes four completions before the first task baseline; an initial
+HOST reader's mistaken405 assertion/exit1 and source are preserved. Corrected
+reader exits0, peak89.875C. Native parser rejects32responses, including two
+EMPTY_FINALs; one answer-repeat episode belongs to headless. No backend failed,
+cancelled or output-validation call is recorded. Seventy-six empty terminal
+waits and bounded exact-cycle checks do not establish semantic-loop freedom.
+
+MTEB passes in1097.596658s, despite a fourth response containing67physical
+reasoning tokens and zero answer bytes. All20physical/native boundaries agree.
+Native agent580.040185s and verifier476.246497s account for most task wall,
+without a kernel-regression or avoidable-time conclusion.
+
+All2419inventory hashes and606early native source bindings verify, including
+17early closed cases and three prepared exact frontiers. Original strong
+b9e8edd7/releaseb222451c retires at00:56:38UTC. Its external checker exits1 on
+port19880only; the later unchanged checker exits0 with clean owned scans and
+both ports free. The initial observer/collector and native external failures
+remain preserved. Collection-only recovery, summary and canonical integration
+exit0 without another model/task attempt. No numerical/default promotion or
+quality fix; stable register3closed/5open. Prepared numerical execution still
+requires its own complete frozen scope and fresh live gates.
+[Final original result, native counts and per-task timings](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json).
+
 ## 2026-11-15 — original OpenSSL FAIL: missing script dependency, separate syntax fault
 
 R1094OpenSSL fails in274.411448s (4m34s), reward0/no exception. At00:38:06UTC,

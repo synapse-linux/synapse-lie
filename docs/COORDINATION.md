@@ -20325,3 +20325,28 @@ Standing waived FD/port gates are accurately leases=[]/ports=[]; no peer ACK,
 lock acquisition, default promotion, quality fix or future grant is claimed.
 The first read-only freezer's SSH timeout and local reader preparation error
 are retained; no stage occurred under those failures and fresh live gates pass.
+
+
+## 2026-11-15 — R1094 complete; port-only external failure explicitly reconciled
+
+Original Core19 R1094 plan2de8987f completes19tasks/16PASS/three genuineFAIL/
+zero exceptions, one attempt per task. Strong
+`b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7`;
+release`b222451c68eccf6148626665546403c87fbbd8cf0c5bf890c66241ca162d030d`
+at00:56:38.580045UTC. Original review and workload exit0. Native external
+exit1 is retained: port19880fails, while owned PID/start/groups, containers,
+KFD, model metadata and registry tail pass. Later unchanged checker exit0
+verifies both ports free and the same release/boot/owned retirement. No
+explanation of the transient port state is inferred and no process is killed.
+
+The observer and first collector exit1 before archive transfer. A separate
+collection-only recovery using byte-identical qualified collectors succeeds,
+verifying2419artifact hashes. Summary and canonical local integration exit0;
+606early native files and three prepared physical frontiers reconcile against
+actual final strong inventory. All original failed rewards and external bytes
+remain unchanged. No model/task rerun or edit to the old remote scope occurs.
+Standing owner-waived leases=[]/ports=[] remain explicit; no peer ACK, new
+admission, reservation or future grant. Any numerical follow-up needs a fresh
+frozen plan and live boot/registry/KFD/model/resource/thermal gates, preserving
+the failed native external receipt and explicit later positive reconciliation.
+[Final inventory, outcomes and native anomaly audit](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json).

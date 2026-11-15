@@ -11,7 +11,34 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
-R1094 is now the admitted full original Core19 qualification of the unchanged
+**Final R1094/R1109checkpoint:** all19original tasks finish once,16PASS/three
+genuine FAIL/zero exceptions. The failed rewards are headless cancellation,
+Mailman announcement flow and OpenSSL's missing script dependency. All2419
+collection hashes verify;606early native files and the three prepared exact
+frontiers reconcile to the final inventory. No task retry, harness patch or
+score change. The stable register remains3closed/5open.
+
+Final native audit:401task replies,32parser rejections, two EMPTY_FINALs and
+one headless answer-repeat episode. Four pre-task server completions are
+excluded. MTEB passes but its fourth reply has67physical reasoning tokens and
+zero answer bytes; all20physical/native boundaries match. No backend failure,
+cancel or output-validation error is recorded. Seventy-six empty terminal
+waits and bounded exact-cycle projections are not semantic-loop freedom.
+The empty-response and reasoning-quality issues remain open.
+
+Strongb9e8edd7/releaseb222451c closes at00:56:38UTC. The original external
+check exits1 on port19880only; a later execution of the unchanged checker
+exits0 with both ports free and clean owned PID/group/KFD/container scans.
+Original failed receipts and collection/observer failures remain unchanged.
+Collection-only recovery succeeds without new inference. The initial final
+reader's wrong405-reply assertion is preserved before its401-reply correction.
+[Final original outcome and native audit](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json).
+
+The following paragraphs retain dated intermediate observations. Their native
+source bindings are now finalized above; their original diagnostic limits and
+failed outcomes remain unchanged.
+
+R1094 was admitted as the full original Core19 qualification of the unchanged
 length8 generation profile:19 tasks in retained order, one attempt each, no
 retry or stop at first reward failure. Admission18:55:29 UTC, plan`2de8987f`;
 doctor0 and original tasks execute sequentially. Physical request witnesses stay

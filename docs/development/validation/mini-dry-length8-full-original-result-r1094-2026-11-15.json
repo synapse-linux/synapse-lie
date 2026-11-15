@@ -1,0 +1,940 @@
+{
+  "schema": "synapse-lie.final-original-mini-result.v1",
+  "date": "2026-11-15",
+  "run_label": "halo-q2-mini-length8-full-20261114-r1094",
+  "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+  "release_sha256": "b222451c68eccf6148626665546403c87fbbd8cf0c5bf890c66241ca162d030d",
+  "requested": 19,
+  "completed": 19,
+  "reward_one": 16,
+  "genuine_failures": 3,
+  "exceptions": 0,
+  "all_tasks_passed": false,
+  "task_wall_sum_seconds": 21528.157374,
+  "original_replies": 401,
+  "pre_task_completed_baseline": 4,
+  "server_completed_after_suite": 405,
+  "parser_rejections": 32,
+  "empty_rejected_finals": 2,
+  "empty_terminal_waits": 76,
+  "token_repeat_episodes": 1,
+  "reasoning_only_stops": 2,
+  "backend_failed": 0,
+  "cancelled": 0,
+  "output_validation_errors": 0,
+  "artifact_hashes_verified": 2419,
+  "early_native_hashes_reconciled": 606,
+  "prepared_frontier_source_hashes_reconciled": 3,
+  "original_operational_passed": true,
+  "original_review_passed": true,
+  "original_external_passed": false,
+  "original_external_actual_exit_code": 1,
+  "unchanged_fresh_external_passed": true,
+  "unchanged_fresh_external_actual_exit_code": 0,
+  "original_failed_receipts_preserved": true,
+  "failed_tasks": [
+    {
+      "task": "headless-terminal",
+      "native_failed_check": "test_cancel_command",
+      "original_verifier_passed": 6,
+      "original_verifier_failed": 1,
+      "observed_failure": "Required output path exists after cancellation sequence; tests the generated application, not LIE request cancellation."
+    },
+    {
+      "task": "mailman",
+      "native_failed_check": "test_join_announce_leave_flow",
+      "original_verifier_passed": 2,
+      "original_verifier_failed": 1,
+      "observed_failure": "No announcement message where one is expected; no parser rejection or empty final in this task."
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "native_failed_check": "test_python_verification_script",
+      "original_verifier_passed": 5,
+      "original_verifier_failed": 1,
+      "observed_failure": "Generated Python child exits 1 with ModuleNotFoundError: cryptography; successful installation or verifier environment equivalence is not proven."
+    }
+  ],
+  "MTEB": {
+    "original_passed": true,
+    "wall_seconds": 1097.596658,
+    "native_phase_seconds": {
+      "environment_setup": 7.554174,
+      "agent_setup": 9.96493,
+      "agent_execution": 580.040185,
+      "verifier": 476.246497
+    },
+    "original_replies": 20,
+    "parser_rejections": 1,
+    "rejection_category": "EMPTY_FINAL",
+    "empty_reply_ordinal": 4,
+    "physical_output_tokens": 67,
+    "physical_reasoning_tokens": 67,
+    "physical_answer_bytes": 0,
+    "all_20_physical_native_boundaries_match": true,
+    "token_repeat_episodes": 0,
+    "original_logits_captured": false
+  },
+  "rows": [
+    {
+      "task": "break-filter-js-from-html",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 1034.756615,
+      "command_wall_seconds": 1039.9025879320106,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1136.6010437600553,
+      "TG_tps": 34.95215765486592,
+      "reasoning_tokens": 19633,
+      "original_receipt_sha256": "ddba04e61ff8d903ced165bc6faf2438348779c89d4ec720186d2ae5c61eb5f6",
+      "native_phase_seconds": {
+        "environment_setup": 7.507342,
+        "agent_setup": 21.832125,
+        "agent_execution": 968.061052,
+        "verifier": 15.750595
+      },
+      "original_replies": 14,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 14,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1043.912
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 1475.389489,
+      "command_wall_seconds": 1480.04497273601,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1179.7620579580887,
+      "TG_tps": 36.407054644337826,
+      "reasoning_tokens": 10323,
+      "original_receipt_sha256": "3121c849dc9ae6b081478266970386f86b187b51dd5cbb801a8bc6820949c041",
+      "native_phase_seconds": {
+        "environment_setup": 7.653279,
+        "agent_setup": 27.27899,
+        "agent_execution": 906.789503,
+        "verifier": 511.398516
+      },
+      "original_replies": 22,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 4,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 22,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 4073.976
+    },
+    {
+      "task": "pypi-server",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 354.876304,
+      "command_wall_seconds": 360.1683995120111,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1145.8680273245575,
+      "TG_tps": 41.95270659830281,
+      "reasoning_tokens": 1674,
+      "original_receipt_sha256": "2c38ac68937c1dea9b4be25026ed599d50918baafcfbe0c2a24c4ad99fff1d00",
+      "native_phase_seconds": {
+        "environment_setup": 7.748777,
+        "agent_setup": 28.047681,
+        "agent_execution": 283.776839,
+        "verifier": 13.689458
+      },
+      "original_replies": 10,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 10,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 991.903
+    },
+    {
+      "task": "nginx-request-logging",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 323.957702,
+      "command_wall_seconds": 329.116249409999,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1176.2575459149673,
+      "TG_tps": 42.22279965756348,
+      "reasoning_tokens": 1623,
+      "original_receipt_sha256": "f734e93ed8546579deff85439dde7bc103cf9b41a8aa968e6d98fd9bd47996ab",
+      "native_phase_seconds": {
+        "environment_setup": 7.5285,
+        "agent_setup": 27.527314,
+        "agent_execution": 253.924464,
+        "verifier": 13.238676
+      },
+      "original_replies": 11,
+      "parser_rejection_categories": {
+        "NO_JSON_OBJECT": 1
+      },
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 11,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 375.858
+    },
+    {
+      "task": "git-leak-recovery",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 180.752847,
+      "command_wall_seconds": 186.05402615098865,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1168.887555911716,
+      "TG_tps": 39.47887858070373,
+      "reasoning_tokens": 653,
+      "original_receipt_sha256": "67c9570b290923a1a2686f6580b77331cea6e2c25f9b70592ac0b61bbb792fd7",
+      "native_phase_seconds": {
+        "environment_setup": 7.560975,
+        "agent_setup": 27.417763,
+        "agent_execution": 103.688223,
+        "verifier": 20.256125
+      },
+      "original_replies": 6,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 6,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 347.466
+    },
+    {
+      "task": "fix-git",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 244.713205,
+      "command_wall_seconds": 250.06645164699876,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1176.6089277017938,
+      "TG_tps": 40.566187650136925,
+      "reasoning_tokens": 1732,
+      "original_receipt_sha256": "f62976c213b5cf1e112749f0549f715d1fa23fe02581f56318d8ae6e805931af",
+      "native_phase_seconds": {
+        "environment_setup": 7.535478,
+        "agent_setup": 26.155558,
+        "agent_execution": 177.431247,
+        "verifier": 12.075931
+      },
+      "original_replies": 10,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 10,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 303.541
+    },
+    {
+      "task": "cobol-modernization",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 436.133134,
+      "command_wall_seconds": 441.10097412299365,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1169.1899745890746,
+      "TG_tps": 38.745997384441736,
+      "reasoning_tokens": 5577,
+      "original_receipt_sha256": "854304e902d3985421ff597f9068f6beaf36d33320c7b370d5f5f3f5eabaa8e6",
+      "native_phase_seconds": {
+        "environment_setup": 7.528819,
+        "agent_setup": 26.512996,
+        "agent_execution": 367.40647,
+        "verifier": 13.085714
+      },
+      "original_replies": 12,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 12,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 8722.055
+    },
+    {
+      "task": "regex-log",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 803.254708,
+      "command_wall_seconds": 808.166819045,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1198.9039710230177,
+      "TG_tps": 40.95983657621883,
+      "reasoning_tokens": 24552,
+      "original_receipt_sha256": "be68b1c2c85e63aaf562281eef0a80b8957932e340fc449da16ed0880dfcd745",
+      "native_phase_seconds": {
+        "environment_setup": 7.55249,
+        "agent_setup": 34.287492,
+        "agent_execution": 718.961609,
+        "verifier": 20.618699
+      },
+      "original_replies": 4,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 4,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1003.946
+    },
+    {
+      "task": "headless-terminal",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "task_wall_seconds": 3912.159976,
+      "command_wall_seconds": 3916.9587223390117,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1115.574485098431,
+      "TG_tps": 35.33672923289662,
+      "reasoning_tokens": 46907,
+      "original_receipt_sha256": "96e77083c982770c6053e4a0f4f0ef3ca9a97d552e67dbf37d408a19a121fccf",
+      "native_phase_seconds": {
+        "environment_setup": 7.647945,
+        "agent_setup": 24.435435,
+        "agent_execution": 3454.789364,
+        "verifier": 403.417409
+      },
+      "original_replies": 135,
+      "parser_rejection_categories": {
+        "EMPTY_FINAL": 1,
+        "NO_JSON_OBJECT": 27,
+        "INVALID_JSON": 1
+      },
+      "empty_terminal_waits": 63,
+      "token_repeat_episodes": 1,
+      "scheduler_deltas": {
+        "completed": 135,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 1,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 5029.657
+    },
+    {
+      "task": "mailman",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "task_wall_seconds": 4142.358063,
+      "command_wall_seconds": 4147.428616890975,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1162.2539906444786,
+      "TG_tps": 38.47643759430047,
+      "reasoning_tokens": 128318,
+      "original_receipt_sha256": "0f10fb5a00f648c74908090a69e9067c9a0fd119413d3ff03db71b9676948c8f",
+      "native_phase_seconds": {
+        "environment_setup": 7.539426,
+        "agent_setup": 28.10662,
+        "agent_execution": 3974.462446,
+        "verifier": 109.869061
+      },
+      "original_replies": 27,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 27,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 3983.871
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 396.088149,
+      "command_wall_seconds": 401.1741252290085,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1202.823490358111,
+      "TG_tps": 39.93234903753396,
+      "reasoning_tokens": 877,
+      "original_receipt_sha256": "eaafa23d9391751ed7a40353d2c5869bdf96b3634e6d2347e4fefd64942e60ba",
+      "native_phase_seconds": {
+        "environment_setup": 7.564337,
+        "agent_setup": 34.034547,
+        "agent_execution": 309.419619,
+        "verifier": 22.840561
+      },
+      "original_replies": 13,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 2,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 13,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 938.278
+    },
+    {
+      "task": "sparql-university",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 534.764642,
+      "command_wall_seconds": 540.1540194220142,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1193.6062107771206,
+      "TG_tps": 39.183851189592396,
+      "reasoning_tokens": 10300,
+      "original_receipt_sha256": "fa31bd21e954032b2c44e84f2d55cb68a21cbad095bbd8b20c695ff533238b61",
+      "native_phase_seconds": {
+        "environment_setup": 7.675396,
+        "agent_setup": 31.060801,
+        "agent_execution": 452.004802,
+        "verifier": 22.203172
+      },
+      "original_replies": 10,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 10,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1255.815
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 2420.016974,
+      "command_wall_seconds": 2425.6618908140226,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1196.4223385151308,
+      "TG_tps": 37.66709494932021,
+      "reasoning_tokens": 42885,
+      "original_receipt_sha256": "ec62b019b90fda4b8439cd2deff7de57d14c4634fd33d15c0dd4ab93d0ed1b66",
+      "native_phase_seconds": {
+        "environment_setup": 7.601487,
+        "agent_setup": 28.897209,
+        "agent_execution": 2349.429076,
+        "verifier": 12.236858
+      },
+      "original_replies": 27,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 3,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 27,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 7339.84
+    },
+    {
+      "task": "configure-git-webserver",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 358.137279,
+      "command_wall_seconds": 363.1053891759948,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1196.8913530984767,
+      "TG_tps": 42.15985599945984,
+      "reasoning_tokens": 1597,
+      "original_receipt_sha256": "74e9b1b9174f83117d31008b828580342edcea5346fbdaa89e902663941f51a4",
+      "native_phase_seconds": {
+        "environment_setup": 7.582493,
+        "agent_setup": 27.564077,
+        "agent_execution": 279.088305,
+        "verifier": 21.780422
+      },
+      "original_replies": 10,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 10,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 1473.76
+    },
+    {
+      "task": "build-cython-ext",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 1478.646637,
+      "command_wall_seconds": 1484.2590759139857,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1169.1236272689628,
+      "TG_tps": 41.87955994772496,
+      "reasoning_tokens": 10404,
+      "original_receipt_sha256": "794e33a84e45ade84920582a420d35c5356de69cc3ca7735e5fb9efd06067606",
+      "native_phase_seconds": {
+        "environment_setup": 7.614588,
+        "agent_setup": 29.008811,
+        "agent_execution": 1408.078992,
+        "verifier": 12.241043
+      },
+      "original_replies": 34,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 34,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 5646.987
+    },
+    {
+      "task": "extract-elf",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 1146.447626,
+      "command_wall_seconds": 1151.7389739580103,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1186.0530456629178,
+      "TG_tps": 39.94002996110411,
+      "reasoning_tokens": 32678,
+      "original_receipt_sha256": "df5f30de590d36922877eb1b5e4e7c9360923e24fc609f0be13437e0a9da6d56",
+      "native_phase_seconds": {
+        "environment_setup": 7.558154,
+        "agent_setup": 22.80466,
+        "agent_execution": 1073.26277,
+        "verifier": 20.943314
+      },
+      "original_replies": 12,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 12,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 3603.616
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "passed": false,
+      "rewards": {
+        "reward": 0.0
+      },
+      "exception": null,
+      "task_wall_seconds": 274.411448,
+      "command_wall_seconds": 280.0801717150025,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1159.3115577943404,
+      "TG_tps": 43.36239254431466,
+      "reasoning_tokens": 1469,
+      "original_receipt_sha256": "0ff1397b5328ee8f66db826b282e6e4952b20969733c494d40bb4c89fd81f8e3",
+      "native_phase_seconds": {
+        "environment_setup": 7.562287,
+        "agent_setup": 28.623831,
+        "agent_execution": 204.845761,
+        "verifier": 11.738281
+      },
+      "original_replies": 8,
+      "parser_rejection_categories": {
+        "NO_JSON_OBJECT": 1
+      },
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 8,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 643.87
+    },
+    {
+      "task": "overfull-hbox",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 913.695918,
+      "command_wall_seconds": 919.2320186839788,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1140.772413209318,
+      "TG_tps": 40.27138226963715,
+      "reasoning_tokens": 19594,
+      "original_receipt_sha256": "7c06618b950c302a4bfbe8304f3a38f321032336b474c3856ab317604d3e3347",
+      "native_phase_seconds": {
+        "environment_setup": 7.622815,
+        "agent_setup": 33.512888,
+        "agent_execution": 809.010677,
+        "verifier": 41.756459
+      },
+      "original_replies": 16,
+      "parser_rejection_categories": {},
+      "empty_terminal_waits": 0,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 16,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 890.271
+    },
+    {
+      "task": "mteb-retrieve",
+      "passed": true,
+      "rewards": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "task_wall_seconds": 1097.596658,
+      "command_wall_seconds": 1102.3704952879925,
+      "actual_runner_exit_code": 0,
+      "PP_tps": 1182.9172476446747,
+      "TG_tps": 37.72762048502576,
+      "reasoning_tokens": 4209,
+      "original_receipt_sha256": "48128be5695e035194ef0dd04ae8ee61fbcd62b597f572009225c38018381eea",
+      "native_phase_seconds": {
+        "environment_setup": 7.554174,
+        "agent_setup": 9.96493,
+        "agent_execution": 580.040185,
+        "verifier": 476.246497
+      },
+      "original_replies": 20,
+      "parser_rejection_categories": {
+        "EMPTY_FINAL": 1
+      },
+      "empty_terminal_waits": 4,
+      "token_repeat_episodes": 0,
+      "scheduler_deltas": {
+        "completed": 20,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 1,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0
+      },
+      "exact_nonempty_cycle_projection": {
+        "native_full_roundtrip": null,
+        "nonempty_bash_full_args": null,
+        "nonempty_bash_without_duration": null,
+        "nonempty_bash_feedback_without_duration": null
+      },
+      "Gufo_passed": true,
+      "Gufo_published_wall_s": 2046.749
+    }
+  ],
+  "reference": {
+    "source_url": "https://kyuz0.github.io/terminal-bench-mini/",
+    "official_commit": "60739af26cf4714792e215675a0e033eff042c12",
+    "official_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "published_generated_at": "2026-10-27T19:56:27.583409+00:00",
+    "reference_engine_version": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "reference_quant": "UD-Q4_K_XL",
+    "reference_context": 133760,
+    "reference_profile": "mtp-7",
+    "reference_backend_version": "10.0",
+    "reference_sampling_or_thinking_controls_recorded": false
+  },
+  "LIE_profile": "original-antirez-Q2; medium thinking; numeric reasoning budget 0 (uncapped); embedded MTP; ROCm10; DRY allowed length 8; native RoPE; context262144; chunk2048; auto RAM KV; live-prefix reuse",
+  "causal_engine_speedup_claim": false,
+  "canonical_fixed_input_throughput_claim": false,
+  "original_task_retries": 0,
+  "original_harness_or_tasks_modified": false,
+  "model_or_numerical_default_changed": false,
+  "new_GPU_or_model_work": false,
+  "raw_interaction_or_command_text_exported": false,
+  "anomaly_register": {
+    "closed": 3,
+    "open": 5,
+    "issue_ids_closed_by_this_audit": []
+  },
+  "limits": [
+    "Original task wall includes environment, agent, tools and verifier clocks; phase counters are application rates, not fixed-input kernel throughput.",
+    "Published Gufo uses different weights/context/profile and does not record matched sampling/thinking controls; failed LIE tasks cannot be speed wins.",
+    "Exact bounded cycle projections and one token-repeat detector do not prove semantic-loop freedom.",
+    "Output/native equality does not prove earlier numerical correctness or quality. R1094 original terminal logits were not captured.",
+    "Four server completions precede the first task baseline. Only 401 task replies are counted; the initial HOST reader's incorrect 405 assertion is preserved."
+  ],
+  "source_sha256": {
+    "evidence/mini-full-native-audit-20261115-r1109/publish-final.py": "85e48de51865c7ff5645ff235d0ef3e68aabad7ee9dae72da0c7251200a43161",
+    "evidence/mini-full-native-audit-20261115-r1109/audit-full-native.py": "0a5c4a54d732a1a5b12f6c834dafdbd11df888d0787c738045e80351b7783611",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-full-native-audit-20261115-r1109/HOST-audit-corrected/result.json": "17a32a7585cfea5e36553f5275ac04ff246c983f855bbacfbab827136aa00364",
+    "evidence/mini-full-native-audit-20261115-r1109/initial-reader-failure/audit-full-native.py": "77c1790d83b16463b78acce68cf69223b7a8aa04147a0b30b683fcc92fb07437",
+    "evidence/mini-full-native-audit-20261115-r1109/initial-reader-failure/failure.json": "1a790d33f32c5e96eaab797b2a72195d8b8b940c74152c62ec199bfbdc0f7718",
+    "evidence/mini-full-native-audit-20261115-r1109/HOST-audit/result.json": "1acab97cdfb387579b31b8cf87abc6c92218539ba990370fd9fb79c33869ede3",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/collection-verification.json": "c68c2979860b2d4945b5b053ba92006385cc9dacfd3b776b022e1719ba461c7d",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.csv": "a62f95f8198ebb64dce4945e0e9650694bbecaf8284cdd08b0e654c8b6ab3d06",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/collection-recovery-integration.json": "5c6bd5b84052502b1d2a7cf30e4e25bdbe35cb6ababaa8f0689cfff3db1b4ead",
+    "evidence/mini-closed-terminal-dry-eligibility-20261114-r1100/final-reconciliation.json": "38d60acc34fab58f90a91ac10a858db3afe12f1eefdeeb30169a82d38ceacbe0",
+    "docs/development/validation/mini-published-gufo-times-r1003-2026-11-13.json": "8715a3c33b549963e7982e892c3191e0432f1df1c717b933f8844b2d41a771f0",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094-collection-r2/HOST-collection/result.json": "5c15ac4a1948fde92058150852f976fc18d2b9abd996043ad6e822f42642f7ea",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094-collection-r2/HOST-summary/result.json": "4892bba201092edafa0bde2249cd9521e98c0803b5f03339bfc5efed9a05399b",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094-collection-r2/HOST-integrate/result.json": "7599b939b7b4e1ed6ee03242fcd02dca262f09e818703f5437e5e39522d34d39",
+    "evidence/mini-closed-terminal-dry-eligibility-20261114-r1100/HOST-final-reconciliation/result.json": "1ce13e9160a0b31bb1cc8a77881c22f45a9c6400c430f5823cec1ac2d851df59"
+  }
+}

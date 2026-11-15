@@ -30,17 +30,20 @@ default promotion or full-suite score. Three issue IDs closed/five open;
 the next gate is the complete original suite with this unchanged candidate.
 [Final result, configuration, exact comparison and receipts](development/validation/mini-dry-length8-original-result-r1092-2026-11-14.json).
 
-The complete original19-task confirmation is now **R1094, active**, admitted
+The complete original19-task confirmation **R1094 is finished and released**,
+with **16 PASS, three genuine FAIL and zero task exceptions**. All19original
+commands complete with exit0; the failed rewards remain failed. The unchanged
+profile was admitted
 18:55:29 UTC with the same DRY8/medium/MTP generation profile. One attempt/task,
 retained order, all outcomes kept. Doctor0; the first task starts18:56:07 UTC.
 Physical witnesses remain; the qualified noninterfering detailed EOS observer
-is disabled. No full-suite result or promotion yet. The earlier R1093 transport
+is disabled. No default promotion follows. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At00:43:14 UTC on November15, **eighteen of19 tasks are finished: fifteen PASS, three FAIL**.
-Only `mteb-retrieve` is running. This is finished-task metadata from the same live scope;
-whole-window collection, retirement and final inventory reconciliation are pending.
+All19task receipts, timings and outcomes are now collected and verified against
+the final strong inventory. Task-wall sum is5h58m48s; these clocks include setup,
+agent, tool and verifier work and are not fixed-input GPU throughput.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
 | --- | ---: | ---: | --- |
@@ -62,13 +65,36 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | extract-elf | 1146.448s (19m06s) | 3603.616s (1h00m04s) | Both PASS |
 | openssl-selfsigned-cert | 274.411s (4m34s) | 643.870s (10m44s) | LIE FAIL; Gufo PASS |
 | overfull-hbox | 913.696s (15m14s) | 890.271s (14m50s) | Both PASS |
+| mteb-retrieve | 1097.597s (18m18s) | 2046.749s (34m07s) | Both PASS |
 
-Numeric before/after metadata locates a new reasoning-only stop/empty-open
-response during the active MTEB task: baseline1, current2. The finished
-overfull-after and MTEB-before files match exactly; no earlier task is blamed.
-Native response classification and task outcome remain pending. No active
-interaction is read; no new repeat episode/backend error is recorded at this
-checkpoint. The linked progress record preserves the source-bound counters.
+The final R1109audit covers401native task replies; four server completions
+precede the first task baseline and are excluded. It finds32native parser
+rejections, two EMPTY_FINAL responses and one answer-repeat episode. No failed,
+cancelled or output-validation backend call is recorded. There are76empty
+terminal waits; these are not automatically unproductive loops. Bounded exact
+cycle projections do not prove semantic-loop freedom.
+
+MTEB passes, but its fourth reply contains67physical reasoning tokens and zero
+answer bytes, yielding native EMPTY_FINAL. All20physical/native response
+boundaries match. Its580.040185s agent execution and476.246497s verifier time
+are separate clocks. No new repeat episode occurs there, and the PASS does not
+close the empty-response anomaly.
+
+All2419artifact hashes verify. Final reconciliation binds606early native files,
+the17early closed-task records and all three prepared numerical frontiers to
+the completed inventory. Release is00:56:38UTC on November15. The original
+external check exits1 on port19880 alone; the unchanged later checker exits0
+with both ports free, empty owned PID/group/KFD scans and unchanged model
+metadata. The failed external receipt and collector/observer failures are kept;
+collection-only recovery changes no original reward or task. The local final
+reader's incorrect405-task-reply assertion is retained before its correction
+to401with the actual four-completion pre-task baseline. No model/task retry,
+harness patch or quality fix is claimed; the register stays3closed/5open.
+[Final original outcomes, per-task phases, Gufo reference and native anomaly counts](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json).
+
+The earlier diagnostics below retain their original preliminary status. Their
+listed native sources are now bound by the final reconciliation above; no
+historical report or failed outcome is rewritten.
 
 OpenSSL's original verifier passes five tests and fails execution of the
 generated Python verification script: child exit1/ModuleNotFoundError:
