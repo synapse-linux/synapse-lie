@@ -37,6 +37,15 @@ template and all six physical/native response boundaries match. High takes
 decode. These are different stochastic trajectories, not an isolated engine
 speed comparison. No high-profile quality promotion or anomaly closure follows.
 
+The [cache-path audit](docs/development/validation/mini-original-cache-state-audit-r1132-2026-11-15.json)
+checks 14 retired requests: nine RAM hits, all aligned to 2,048 tokens, with
+prefill remaining before decode. The selected server uses the typed component
+KVC path, rather than native session snapshots. HOST normal/sanitized residual
+admission checks pass; no cache defect is proven. A same-HTTP cold/RAM comparison
+is prepared at the first target, before generated-prefix/MTP scheduling can
+confound the observation. It reuses the existing candidate and creates no new
+GPU admission; the original suite must first complete and release.
+
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,
 one attempt each. The retained baseline is17PASS/2FAIL/no exception; the

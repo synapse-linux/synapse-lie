@@ -1,0 +1,169 @@
+{
+  "schema": "synapse-lie.original-mini-cache-state-path-audit.v1",
+  "date": "2026-11-15",
+  "passed": true,
+  "scope": "Source inspection, fourteen retired numeric metadata records, HOST admission probes and private derived-input preparation only.",
+  "actual_original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "retired_request_metadata": {
+    "checked": 14,
+    "RAM_hits": 9,
+    "no_cache_hits": 5,
+    "live_cache_hits": 0,
+    "every_restore_frontier_aligned2048": true,
+    "every_target_has_remaining_prefill": true,
+    "cache_frontiers": [
+      0,
+      2048,
+      4096,
+      6144,
+      8192
+    ],
+    "malformed_cases": [
+      {
+        "task": "break-filter-js-from-html",
+        "original_reply": 5,
+        "prompt_tokens": 8169,
+        "cached_tokens": 6144,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 2025,
+        "prefill_calls": 1
+      },
+      {
+        "task": "fix-ocaml-gc",
+        "original_reply": 8,
+        "prompt_tokens": 9911,
+        "cached_tokens": 6144,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 3767,
+        "prefill_calls": 2
+      }
+    ],
+    "original_predictor_positions_or_residual_flags_observed": false,
+    "source_final_inventory_reconciliation_pending": true
+  },
+  "selected_source_path": {
+    "compile_profile_has_DS4_runtime_and_state_access": true,
+    "RAM_call_chain": [
+      "lie_core_cache_step",
+      "lie_prefix_cache_restore_scope",
+      "lie_state_restore",
+      "lie_sequence_state_write",
+      "state_copy",
+      "LieStateAccess::Copy"
+    ],
+    "native_Session_RestoreSnapshot_is_not_this_RAM_path": true,
+    "component_header_matches_retained_provider_input": true,
+    "observed_code_uses_completed_component_copies_without_new_lossy_conversion": true,
+    "static_source_inspection_is_not_original_neural_state_equivalence": true
+  },
+  "residual_validity_finding": {
+    "component_path_copies_residual_but_does_not_encode_or_assign_validity_flag": true,
+    "native_snapshot_path_does_encode_and_restore_flag": true,
+    "component_restore_requires_fresh_unstarted_destination": true,
+    "explicit_hidden_row_admission_does_not_depend_on_prior_residual_flag": true,
+    "recursive_hidden_input_requires_valid_residual": true,
+    "selected_prefill_consumes_explicit_hidden_rows_and_invalidates_cache_only_residual": true,
+    "current_fourteen_requests_have_nonempty_prefill_after_restore": true,
+    "universal_component_state_equivalence_or_reachability_proven": false,
+    "original_malformed_or_empty_response_cause_proven": false,
+    "codec_change_or_reconstructed_flag_not_justified_by_this_probe": true
+  },
+  "HOST_probe": {
+    "classification": "HOST-CONTROL-PLANE-NOT-INFERENCE",
+    "passed": true,
+    "explicit_hidden_flag_pairs": 128,
+    "recursive_flag_pairs": 8,
+    "cache_only_recursive_refusals": 16,
+    "actual_original_predictor_position_known": false,
+    "numerical_equivalence_or_cache_cause_proven": false
+  },
+  "normal_actual_exit": 0,
+  "native_sanitized_actual_exit": 0,
+  "ASan_UBSan_default_LSan": true,
+  "sanitizer_options_overridden": false,
+  "preserved_sandbox_sanitized_exit": 1,
+  "sandbox_failure": "LeakSanitizer cannot operate under ptrace; same unmodified binary succeeds outside that sandbox.",
+  "numerical_replay_limit": "Original terminal rows followed sampled/MTP generation; the cold client teacher-forces singleton outputs. A row difference would not isolate cache corruption from changed numerical scheduling or earlier generation state.",
+  "next_prepared_comparison": {
+    "inputs_prepared": 2,
+    "common_physical_prefix_tokens": 8035,
+    "stable_priming_frontier": 6144,
+    "prime_physical_tokens": 8036,
+    "target_physical_tokens": 9911,
+    "target_before_any_generated_prefix_or_MTP_proposal": true,
+    "proposed_model_requests": 5,
+    "proposed_separate_server_lifecycles": 3,
+    "live_session_cache_disabled_in_all_proposed_arms_to_isolate_RAM": true,
+    "expected_target_RAM_hits": [
+      0,
+      0,
+      6144,
+      9911
+    ],
+    "same_existing_candidate_full_HTTP_core_and_numerical_image_in_candidate_arms": true,
+    "same_original_prompt_messages_and_model": true,
+    "only_added_request_controls": {
+      "max_tokens": 1,
+      "seed": 42
+    },
+    "current_control_versus_candidate_first_token_control_included": true,
+    "existing_optional_initial_anchor_candidate_reused": true,
+    "original_provider_inputs_unchanged": 585,
+    "numerical_archives_verified": 6,
+    "comparison_uses_private_FNV_fingerprints_not_cryptographic_raw_row_equality": true,
+    "actual_execution_or_equivalence_or_task_quality_qualified": false,
+    "frozen_or_admitted": false
+  },
+  "remaining": [
+    "Finish, collect, strongly retire and externally release unchanged R1118; reconcile actual source prefixes, witnesses and writer final-I/O against the final inventory.",
+    "Freeze the prepared same-HTTP cold/RAM first-target comparison with fresh predecessor/live gates. Do not overlap the original suite.",
+    "Require target loading, actual producer exits, original prompt/first-target bindings, source caps and final I/O/inventory before interpreting fingerprints.",
+    "A fingerprint mismatch needs full-row capture before assigning a numerical/cache cause. Matching first rows do not validate original terminal states or whole task quality.",
+    "Separately investigate complete residual validity for any zero-prefill/continued-state resume; the HOST admission examples do not prove a reached original failure or justify a format rewrite."
+  ],
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "native_runtime_or_numerical_code_changed": false,
+  "original_task_attempts_added": 0,
+  "original_Mini_Harbor_parser_or_response_modified": false,
+  "new_GPU_or_model_forward": false,
+  "target_contact_for_inference": false,
+  "model_payload_read": false,
+  "new_remote_stage_or_frozen_scope_or_admission": false,
+  "quality_fix_proven": false,
+  "future_grant": false,
+  "source_sha256": {
+    "evidence/mini-original-cache-state-audit-20261115-r1132/publish.py": "2f765331e297e8fca840885fe8ddc9f354a92c7fedcf5dce4e0203ef55c99239",
+    "adapters/gufo.cpp": "93a5ae7951aa6f32b823565558fb816152cbb86db4e5923ac16cb10e2f13ecdb",
+    "adapters/gufo-state/access.hpp": "e09c142c9deb200c0d5af0314b00134e0afa5d1d7708b67b976c4fda52f742ca",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/engine.cpp": "c2c60c8bfb0e1662c057ed8a1fcf13d8b203330545b59f6cb190738bf02ac51a",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+    "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.hpp": "f6be376af628974700f76a2725d7996a413f68b0e731e71af8123dccf8f6da11",
+    "src/core_cache.c": "f852dbaa21b846a0382216a04e471cb156579a65ff64df13e894814968c4277d",
+    "src/core_preparation.c": "2cba57355d95d714b2f6d4ee662e4117db4feaba5b1096943b31897349f264cc",
+    "src/core_prefill_execute.c": "e5acca1e2b0ea87d3e11f848cac27fa58b7455996dfb2e9e85183723938d38fa",
+    "src/prefix_cache.c": "c23528a28c52f96a2b58b1034b2ce151eaad229a12362c003a8e333ee878fe45",
+    "src/state.c": "e6e2029dc8ca0041af22786a7a9151b4e20f2c8f8c95837758043f7e42719d10",
+    "src/models/qwen_session_control.c": "41101b843c8fbbc854ce98a89769c85b161db12055927052e936146d55415e1a",
+    "src/models/qwen_mtp_cache.c": "ccf20a59da3b697dec082d02a5a970c76daad20b40da564d32cf3aa8edec92a4",
+    "src/models/kvc_qwen_state.c": "7e66bca04abc1babaa41234f4c05f416f2b8746e969ec929bb38fd1771f7edc2",
+    "include/lie/kvc_qwen_state.h": "74a407ee709b92016fb063932a83f7886db124a275ddb2df5d8148043faf3c42",
+    "include/lie/qwen_session_control.h": "0f16be986229b014672365b6d7ba32414f995dbf1600eff24c351328dfd5ebeb",
+    "include/lie/sampling_initial_anchors.h": "dcfbc3e353a7c98d697603a9b3597aabc59c7dcb26b174b0ff42f2ab89d45039",
+    "tools/qualification/sampling_initial_anchor_reader.py": "0ceeec96b2e1db21cd788978bf29e8bef61c03109f758472f6385ca667604fbf"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-live-profile-match-20261113-r1044/profile-match.json": "7b68cc677abee575b5d9758266a519a27fa7b33ab9f9aec9a4f09da7b0a15f32",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/cache-metadata.json": "71b4d3740d2988e43cb385fb7f25ca7f786a6783e262a471b0cd59bff708c8c2",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/probe-qualified-result.json": "51edd1ebc0d455f1e2178c72315f3e0c073638e045dad7dc57df84735b1041c9",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/http-input-preparation.json": "8e97e04e1698d166406c765d2e6273acb56ed04efb96e171d531f204b37be5a3",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/HOST-probe/result.json": "c5c13702cd2edd429f445ae9d2ff98d8e0d65b3f8cffd9c6729ba8acb2111c53",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/HOST-sanitized-native/result.json": "83bdfe9a94115bbb393deb7da11f8ca9e31b81b3ac6fe272b0599f25c3f3a58b",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/HOST-sanitized-native/command.log": "8ef37c8ca772e16b555ccd8d3df1c520761be280045a6831982059a353c58ceb",
+    "evidence/mini-original-cache-state-audit-20261115-r1132/HOST-http-inputs/result.json": "64e7c3c2674dba75208e8763b567f317287ab5d6a55c5d93a19e49ca98744ea2"
+  }
+}

@@ -2053,6 +2053,16 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  **R1132:** fourteen retired requests have aligned RAM frontiers and remaining
+  prefill. The actual typed KVC route differs from native snapshot restore;
+  its residual-validity metadata is not encoded, but explicit hidden input
+  does not read the old flag. HOST admission controls do not prove a reached
+  numerical defect or justify a format rewrite. Prioritize the prepared
+  same-HTTP cold/RAM first-target control after original release: it avoids
+  confusing cache differences with subsequent sampled/MTP-versus-singleton
+  scheduling. Reuse the existing candidate, preserve source/final-I/O gates;
+  FNV agreement alone is not raw-row equality or task-quality qualification.
+  [Actual source route and prepared bounded inputs](development/validation/mini-original-cache-state-audit-r1132-2026-11-15.json).
   **R1131:** high COBOL reply44 physically contains9385reasoning tokens and
   zero answer bytes. Natural STOP, numeric reasoning budget0, forced-token0;
   the80679-token physical prompt matches the original template. The original

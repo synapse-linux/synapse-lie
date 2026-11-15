@@ -1,3 +1,16 @@
+## 2026-11-15 — R1132 retired numeric reads and private HTTP input preparation
+
+Only metadata from fourteen already-bound retired requests is read. HOST
+admission examples, including the unchanged sanitizer binary rerun outside the
+LSan/ptrace-restricted sandbox, run no model or GPU. Two private derived HTTP
+request files preserve original messages/model and add seed42/max_tokens1; they
+are inputs, not an original task attempt, launch plan or admission. The existing
+candidate and current control remain local and unmodified. No stage, workload,
+waiter, reservation or future grant. The first-target cold/RAM comparison must
+be separately frozen only after R1118completion, actual final source/inventory
+reconciliation, strong closure and external release, with fresh live gates.
+[Exact scope, source bindings and limitations](development/validation/mini-original-cache-state-audit-r1132-2026-11-15.json).
+
 ## 2026-11-15 — R1131 completed seventh-task read only
 
 The COBOL audit verifies the original command's actual exit0 and retired

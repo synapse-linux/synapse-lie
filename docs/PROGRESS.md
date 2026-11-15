@@ -1,3 +1,38 @@
+## 2026-11-15 — R1132 actual cache path and a less confounded next control
+
+Fourteen already-bound retired request witnesses confirm nine RAM hits and
+five cold requests. Every restored frontier is aligned2048; all fourteen still
+prefill before decode. The malformed first-task and OCaml replies both restore
+6144tokens. This finds no shifted cache frontier in those chains, without
+claiming universal cache or neural-state correctness.
+
+The selected compile profile calls `LieStateAccess::Copy` through the C17 state
+API, not native `Session::RestoreSnapshot`. The component path copies residual
+bytes but does not encode/assign their validity flag; native snapshots do.
+The fresh-destination contract and subsequent prefill matter: explicit hidden
+rows do not consult the old residual flag, recursive input does, and cache-only
+prefill invalidates that residual. A HOST probe verifies128explicit-hidden flag
+pairs,8recursive pairs and16cache-only refusals per normal/sanitized mode. The
+initial sandbox LSan/ptrace exit1 is retained; the same binary exits0 outside
+that sandbox with ASan/UBSan/default LSan and no option override. No original
+predictor position/flag was recorded, no actual failure is attributed to this
+metadata difference, and no speculative codec change is made.
+
+The terminal-row comparison still has a scheduling limit: actual sampled/MTP
+generation differs from teacher-forced singleton replay. Prioritize the prepared
+same-HTTP first-target comparison before assigning a row difference to cache.
+Two private original-message requests are prepared (8036-token prime,9911-token
+target;8035common tokens,6144stable frontier), adding only seed42/max_tokens1.
+The five proposed derived requests compare current-control/candidate cold,
+candidate RAM-prefix and exact repeat, using the existing optional diagnostic;
+live-session reuse is disabled in all arms to isolate RAM. No original task
+attempt, frozen scope, remote stage or GPU admission is created. All585provider
+inputs and six numerical archives remain unchanged. FNV consistency is not a
+cryptographic raw-row equality or quality verdict. R1118must finish, inventory-
+reconcile and externally release before this fresh bounded scope can freeze.
+Stable issues remain three closed/five open.
+[Source path, actual counters, qualified HOST controls and prepared inputs](development/validation/mini-original-cache-state-audit-r1132-2026-11-15.json).
+
 ## 2026-11-15 — R1131 completed COBOL: high still has format and empty-final errors
 
 Read only the completed seventh original task after its actual CLI exit0 and

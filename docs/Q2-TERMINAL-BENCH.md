@@ -78,6 +78,23 @@ bug or numerical fix is proven. No original attempt, core/numerical change or
 new GPU scope occurs. Source and GPU authentication remain external gates.
 [Exact data contract, controls and private-binding receipts](development/validation/mini-original-frontier-offline-reader-r1130-2026-11-15.json).
 
+R1132 now checks the reached cache route and14retired numeric witnesses: all
+nine RAM hits are aligned2048and every request still prefills before decode.
+The typed component path differs from native session snapshots. A residual-flag
+metadata difference is identified, but explicit hidden input ignores that flag
+and subsequent cache-only prefill invalidates it; original runtime values remain
+unobserved. Normal/sanitized HOST controls do not establish a causal cache bug.
+
+Before interpreting the original terminal-versus-singleton row comparison,
+prioritize the prepared **same-HTTP first-target cold/RAM control**. It observes
+the target before generated-prefix/MTP scheduling can confound the result,
+reuses the existing optional diagnostic candidate and adds no runtime code.
+The two prepared requests preserve original messages/model and add only
+seed42/max_tokens1. No original task retry, new frozen scope or GPU admission.
+Source/inventory/release gates remain mandatory; fingerprints are not raw-row
+cryptographic equality, numerical equivalence or task-quality evidence.
+[Reached path, metadata controls and exact prepared geometry](development/validation/mini-original-cache-state-audit-r1132-2026-11-15.json).
+
 R1125also completes the new diagnostic's real-provider HOST link without
 changing that active binary:59C17archives rebuilt, six numerical archives
 preserved; masked no-model startup and ELF interface comparisons pass. Target
