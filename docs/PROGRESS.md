@@ -1,3 +1,32 @@
+## 2026-11-15 — R1161 original OpenSSL PASS and retained generated source
+
+The unchanged high OpenSSL trial passes all six original assertions, reward 1/
+no exception, in 648.837453 s (agent 579.432600 s; verifier 14.145520 s). Eight
+native replies match eight backend completions; there are no parser rejections,
+empty terminal waits or backend failure/cancel/output-validation events. It
+generates 19658 tokens, including 15982 reasoning tokens. Medium failed the same
+original task checksum in 274.411448 s because its generated script raised
+`ModuleNotFoundError` for `cryptography`. The stored historical Gufo Q4/MTP7
+result passes in 643.870 s; these are different free-generation configurations,
+not matched engine performance or causal high-profile qualification.
+
+The passive observer exits 0. Its first ten archive reads exit 1 because the
+five named files have not yet been created; all component failures remain.
+A later snapshot starts at 19:08:07 UTC, inside the original verifier phase,
+and retains all five files twice with identical hashes. The 4049-byte generated
+script, certificate, private key, PEM and verification output remain private.
+Static AST inspection finds only `hashlib`, `os`, `ssl`, `subprocess`, `sys` and
+`datetime` imports, without a direct `cryptography` import. The diagnostic does
+not import/execute the script or repair dependencies. Per-file completion
+timestamps and an atomic final application image are unavailable; this is a
+bounded point-in-time capture, not full source/execution authentication.
+
+HOST data analysis exits 0 under 98 C (peak 88.75 C), with 47 source pins
+verified. Checkpoint: **17/19 complete, 15 PASS/two FAIL/one exception**, next
+`overfull-hbox`. Stable issues remain **3 closed / 5 open**. No original task
+retry, harness/model change, numerical fix or high-profile promotion occurs.
+[Original OpenSSL result, generated-source evidence and limits](development/validation/mini-high-openssl-closed-r1161-2026-11-15.json).
+
 ## 2026-11-15 — R1160 original ELF FAIL; R1159 prepares the actual zero-token cache case
 
 The unchanged high `extract-elf` trial completes with reward 0/no exception in

@@ -1,0 +1,221 @@
+{
+  "schema": "synapse-lie.original-mini-openssl-closed-source.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "openssl-selfsigned-cert",
+  "passed": true,
+  "reward": 1.0,
+  "exception": null,
+  "task_wall_seconds": 648.837453,
+  "original_phase_seconds": {
+    "environment_setup": 7.574546,
+    "agent_setup": 25.941192,
+    "agent_execution": 579.4326,
+    "verifier": 14.14552
+  },
+  "original_verifier": {
+    "passed_assertions": 6,
+    "failed_assertions": 0
+  },
+  "original_replies": 8,
+  "backend_completed_requests": 8,
+  "native_backend_count_match": true,
+  "native_parser_rejections": 0,
+  "empty_terminal_waits": 0,
+  "scheduler_deltas": {
+    "completed": 8,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 0
+  },
+  "generated_tokens": 19658,
+  "reasoning_tokens": 15982,
+  "core_phase_deltas": {
+    "prefill": {
+      "calls": 12,
+      "tokens": 16514,
+      "duration_ns": 13733555590,
+      "failed_calls": 0,
+      "tokens_per_second": 1202.4562679183068
+    },
+    "decode": {
+      "calls": 7785,
+      "tokens": 19658,
+      "duration_ns": 512932315478,
+      "failed_calls": 0,
+      "tokens_per_second": 38.3247446238219
+    }
+  },
+  "core_rates_are_free_generation_not_fixed_input_benchmark": true,
+  "generated_application": {
+    "source_bytes": 4049,
+    "static_import_modules": [
+      "hashlib",
+      "os",
+      "ssl",
+      "subprocess",
+      "sys",
+      "datetime"
+    ],
+    "direct_cryptography_import": false,
+    "dynamic_dependency_freedom_proven": false,
+    "source_imported_or_executed_by_diagnostic": false
+  },
+  "read_only_observer": {
+    "actual_exit_code": 0,
+    "snapshots": 2,
+    "early_file_reads": 10,
+    "early_component_exit_code": 1,
+    "early_stderr_reports_paths_missing": true,
+    "verifier_file_reads": 10,
+    "verifier_component_exit_code": 0,
+    "verifier_snapshot_started_at": "2026-11-15T19:08:07.386316+00:00",
+    "snapshot_start_inside_original_verifier_phase": true,
+    "original_verifier_transport_PID_start_bound": true,
+    "same_container_identity": true,
+    "files": [
+      {
+        "container_path": "/app/check_cert.py",
+        "bytes": 4049,
+        "sha256": "c0af6e8715dc68d95cc1661ec7f3f6d979e96e0ff52f80fccbeaef93889ec02f",
+        "stable_across_two_reads": true
+      },
+      {
+        "container_path": "/app/ssl/server.crt",
+        "bytes": 1273,
+        "sha256": "79a47901c4f197af1bcec456f55f34b100f36208b555a29d496842e2a880cf34",
+        "stable_across_two_reads": true
+      },
+      {
+        "container_path": "/app/ssl/server.key",
+        "bytes": 1704,
+        "sha256": "f025aaaa3f8c96bcd016acc223bdf0f14a5522b51bdf8ca67ba363db62189c35",
+        "stable_across_two_reads": true
+      },
+      {
+        "container_path": "/app/ssl/server.pem",
+        "bytes": 2977,
+        "sha256": "448a6c2533d97ce4cfe72f6c3a78250fe776ac2583250d215b1ad95d283fe9dd",
+        "stable_across_two_reads": true
+      },
+      {
+        "container_path": "/app/ssl/verification.txt",
+        "bytes": 437,
+        "sha256": "12917ec3586ff4061d97e023d46d823535b272b0a2fa1b7435becf96fb0b47a5",
+        "stable_across_two_reads": true
+      }
+    ],
+    "per_file_read_completion_timestamps_available": false,
+    "complete_atomic_filesystem_or_exact_execution_image_claimed": false,
+    "no_container_exec_or_mutation": true,
+    "private_key_or_source_content_exported": false
+  },
+  "medium_reference": {
+    "passed": false,
+    "task_wall_seconds": 274.411448,
+    "original_replies": 8,
+    "native_parser_rejections": 1,
+    "same_original_task_checksum": true,
+    "original_failure": "Generated script raised ModuleNotFoundError for cryptography; original failed reward retained"
+  },
+  "historical_Gufo": {
+    "passed": true,
+    "task_wall_seconds": 643.87,
+    "agent_steps": 7,
+    "model": "Qwen3.8-Flash-Next-UD-Q4_K_XL",
+    "context_tokens": 133760,
+    "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "profile": "mtp-7",
+    "backend_version": "10.0",
+    "exported_at": "2026-09-26T18:15:42.293603+00:00",
+    "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-openssl-selfsigned-cert.json",
+    "stored_snapshot_only": true,
+    "matched_model_or_sampling_claimed": false
+  },
+  "bounded_exact_nonempty_command_period": null,
+  "semantic_loop_freedom_proven": false,
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "suite_checkpoint": {
+    "completed": 17,
+    "passed": 15,
+    "failed": 2,
+    "exceptions": 1,
+    "next_task": "overfull-hbox"
+  },
+  "source_sha256": {
+    "evidence/mini-high-openssl-completed-20261115-r1161/private-input/trial-result.json": "31c9a51de772d1c0344b189cca31043e146487ba1db9eefda3867aa87f3b1050",
+    "evidence/mini-high-openssl-completed-20261115-r1161/private-input/trajectory.json": "9e2db47b1d069f8ca592d44b366197d34c16a2c0cd5c6bd01a3e1f66cf739e7f",
+    "evidence/mini-high-openssl-completed-20261115-r1161/private-input/verifier-test-stdout.txt": "8308dfb31ded3f41c8e3e726b573c5d4d48348d53b3a69bca0af42aa5fa75017",
+    "evidence/mini-high-openssl-completed-20261115-r1161/private-input/verifier-reward.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-1-read-1.stderr": "9461c57b777312ef8cb9ca8a53367be939807eb70197cb00283eaeed77dcb66e",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-1-read-2.stderr": "9461c57b777312ef8cb9ca8a53367be939807eb70197cb00283eaeed77dcb66e",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-2-read-1.stderr": "6d310d355485db7d90db57aaddc13a0a4600df2d4597d961171bef35007a2706",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-2-read-2.stderr": "6d310d355485db7d90db57aaddc13a0a4600df2d4597d961171bef35007a2706",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-3-read-1.stderr": "c9cca472b97521ee5a741583160abb562429a38695c5f2c4d3fd02e47f234e58",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-3-read-2.stderr": "c9cca472b97521ee5a741583160abb562429a38695c5f2c4d3fd02e47f234e58",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-4-read-1.stderr": "6a8a862cc60462322f42b14e9d22cfd060bbc1b065dd9b745b2661e9b9056e45",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-4-read-2.stderr": "6a8a862cc60462322f42b14e9d22cfd060bbc1b065dd9b745b2661e9b9056e45",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-5-read-1.stderr": "d6f6f7659e571203b55cb8864e1a5a7d59fa2c10613125c9b276669cc65cec0d",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T185957154550Z/path-5-read-2.stderr": "d6f6f7659e571203b55cb8864e1a5a7d59fa2c10613125c9b276669cc65cec0d",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-1-read-1.data": "c0af6e8715dc68d95cc1661ec7f3f6d979e96e0ff52f80fccbeaef93889ec02f",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-1-read-2.data": "c0af6e8715dc68d95cc1661ec7f3f6d979e96e0ff52f80fccbeaef93889ec02f",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-2-read-1.data": "79a47901c4f197af1bcec456f55f34b100f36208b555a29d496842e2a880cf34",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-2-read-2.data": "79a47901c4f197af1bcec456f55f34b100f36208b555a29d496842e2a880cf34",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-3-read-1.data": "f025aaaa3f8c96bcd016acc223bdf0f14a5522b51bdf8ca67ba363db62189c35",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-3-read-2.data": "f025aaaa3f8c96bcd016acc223bdf0f14a5522b51bdf8ca67ba363db62189c35",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-4-read-1.data": "448a6c2533d97ce4cfe72f6c3a78250fe776ac2583250d215b1ad95d283fe9dd",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-4-read-2.data": "448a6c2533d97ce4cfe72f6c3a78250fe776ac2583250d215b1ad95d283fe9dd",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-5-read-1.data": "12917ec3586ff4061d97e023d46d823535b272b0a2fa1b7435becf96fb0b47a5",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/private-input/20261115T190807386316Z/path-5-read-2.data": "12917ec3586ff4061d97e023d46d823535b272b0a2fa1b7435becf96fb0b47a5",
+    "evidence/mini-high-openssl-completed-20261115-r1161/analyze-closed.py": "40666083ce0aa4c39c94efbc325caf97b0b35f9a8530ab7557342bec1a0c51b7",
+    "evidence/mini-high-openssl-completed-20261115-r1161/coverage-result.json": "4f1b694098a3112aef60ca7e35e3ccfbc4bd268cd6cf4ae22d04a6f03ee32800",
+    "evidence/mini-high-openssl-completed-20261115-r1161/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-openssl-completed-20261115-r1161/read-completed.py": "4fe33f24be7fd4c85dcbb0c1850b30b21bc4b2fc1fe3b82bd9478ef2059e5d83",
+    "evidence/mini-high-openssl-completed-20261115-r1161/reader-derivation.json": "5329c9382391f110d66ef0a0dff1a76a13c1154ac8251b84f0273c2d90cb437e",
+    "evidence/mini-high-openssl-completed-20261115-r1161/packet-binding.json": "899817dc358fd836fdd2028f7c254a476a85c975001a9d2f2923a1c241310bd0",
+    "evidence/mini-high-openssl-completed-20261115-r1161/packet-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-openssl-completed-20261115-r1161/collect-closed-packet.py": "c1ab5415a0c22efe168275d7a9718a794be4a2ee72334d78dfa6c45dbd3a3ac0",
+    "evidence/mini-high-openssl-completed-20261115-r1161/packet-collector-derivation.json": "6dd11fc965dbc1376a9428dbe7411294bab2d8d3729aba9307f0c363603b76c4",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/observer-result.json": "671bbbecf18ede66023dcc4b9f1593f04f4fce2d05e5820ea95e081f7408d0dc",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/observer-start.json": "7a2c43f3dc21ee0f156ab0cc56111dd192cc9e81ebf609a8ccfaf00c36fc1558",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/observe-and-retain.py": "b742b6391f0eece4b343dd27803e2639045dbf74af74494e943dfba28d70d668",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/archive-reader-functions.py": "e3a8fefe57edd2c1170f15f660cc57749c7d10b947b152e3a0c4c4d5f78e46e1",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/reader-derivation.json": "6c7346f8a73706c60e35a5745128738761021cd97242500ed30b4b51affa0c29",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/jobs/lie-q2-mini-length8-full-r1094-17-openssl-selfsigned-cert/openssl-selfsigned-cert__84BLCqP/result.json": "0ff1397b5328ee8f66db826b282e6e4952b20969733c494d40bb4c89fd81f8e3",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/jobs/lie-q2-mini-length8-full-r1094-17-openssl-selfsigned-cert/openssl-selfsigned-cert__84BLCqP/verifier/test-stdout.txt": "85226b92d327bbdd13254c3821b92302ee439c66560f93eced4aae6a9c49181e",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276"
+  },
+  "original_closed_artifact_sha256": {
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-17-openssl-selfsigned-cert/openssl-selfsigned-cert__wo3W4WW/result.json": "31c9a51de772d1c0344b189cca31043e146487ba1db9eefda3867aa87f3b1050",
+    "q2/openssl-selfsigned-cert-before.json": "4ed27fc8b7c9124947a5a9978ca20bfad8953e9cc964e7c2f9b66a5763396a09",
+    "q2/openssl-selfsigned-cert-after.json": "0b7272d679b3665d114ed8c67e92c0fce2bf7ac1a337655e7e018a635312b479",
+    "q2/task-metrics/openssl-selfsigned-cert-audit.json": "e4522f81a41614d537b05894a837c60e6f019a63880ead111acc35d512b82435",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-17-openssl-selfsigned-cert/openssl-selfsigned-cert__wo3W4WW/agent/trajectory.json": "9e2db47b1d069f8ca592d44b366197d34c16a2c0cd5c6bd01a3e1f66cf739e7f"
+  },
+  "original_task_harness_or_model_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_work": false,
+  "numerical_or_quality_fix_proven": false,
+  "high_profile_promoted": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_inventory": true,
+  "limits": [
+    "An actual original PASS with a different generated program is not a demonstrated LIE/backend quality correction.",
+    "No dependency installation, task application repair, original retry or rescoring is performed.",
+    "The first snapshot failed because named paths were not created yet; those ten component exit1 receipts remain.",
+    "The successful snapshot started during verification; per-file completion times and an atomic final application image are not available.",
+    "Static imports do not prove absence of every dynamic dependency.",
+    "Medium/high/historical Q4 Gufo are different free-generation trajectories, not matched engine speed.",
+    "Whole-suite source/final-I/O/inventory and independent external release remain pending."
+  ]
+}
