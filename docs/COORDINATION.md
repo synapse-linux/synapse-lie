@@ -20560,3 +20560,14 @@ starts/retries model/task work and collects only after release. Selected trace
 completion is not yet qualified; no task score, quality fix, full-entropy or
 performance claim. Owner waivers remain explicit; no future grant or new window.
 [Actual scope and source/receipt bindings](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
+
+R1119 is CPU-only and creates no new GPU scope. It copies exactly the four already
+retired unscored admission witnesses, bounded by the first task's before-job4
+receipt; it reads no active task dialogue. Original GGUF Jinja at xhigh produces
+the exact physical bytes for all four; LIE's named high is that instruction
+alias, not an additional original-template level. Original Jinja refuses literal
+high and the medium controls differ. Two initial local audit failures remain
+retained; corrected HOST exit0/peak84.625C. The live R1118 keeper/task is unchanged,
+and copied inputs remain provisional until final native inventory reconciliation.
+No quality fix, score change, new model forward or future grant.
+[Retired-call template proof and provenance](development/validation/mini-high-admission-template-r1119-2026-11-15.json).

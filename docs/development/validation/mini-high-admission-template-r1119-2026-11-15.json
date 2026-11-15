@@ -1,0 +1,161 @@
+{
+  "schema": "synapse-lie.mini-high-admission-template-report.v1",
+  "date": "2026-11-15",
+  "passed": true,
+  "scope": "Four retired unscored admission calls; original high suite remains active",
+  "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+  "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "selected_LIE_named_effort": "high",
+  "effective_original_template_effort": "xhigh",
+  "LIE_high_is_original_xhigh_instruction_alias": true,
+  "original_template_literal_high_is_refused": true,
+  "original_template_modified": false,
+  "original_compiler_function_unmodified": true,
+  "actual_retired_unscored_calls": 4,
+  "rows": [
+    {
+      "unscored_admission_call": 1,
+      "request_fields": [
+        "chat_template_kwargs",
+        "max_tokens",
+        "messages",
+        "model",
+        "seed",
+        "temperature"
+      ],
+      "explicit_template_controls": {
+        "enable_thinking": true
+      },
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 7385,
+      "messages": 2,
+      "actual_physical_bytes": 26180,
+      "reference_bytes": 26180,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "8f362d1e1719adf3d8866a0649289fb07911a4b0fb7bb6d834643b5d02acac56",
+      "reference_sha256": "8f362d1e1719adf3d8866a0649289fb07911a4b0fb7bb6d834643b5d02acac56"
+    },
+    {
+      "unscored_admission_call": 2,
+      "request_fields": [
+        "chat_template_kwargs",
+        "max_tokens",
+        "messages",
+        "model",
+        "seed",
+        "temperature"
+      ],
+      "explicit_template_controls": {
+        "enable_thinking": true
+      },
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 7532,
+      "messages": 4,
+      "actual_physical_bytes": 26459,
+      "reference_bytes": 26459,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "5da936aaf1afff88df21fb5a1943b7248db1ae13b6b707b37142f2c90e84893b",
+      "reference_sha256": "5da936aaf1afff88df21fb5a1943b7248db1ae13b6b707b37142f2c90e84893b"
+    },
+    {
+      "unscored_admission_call": 3,
+      "request_fields": [
+        "chat_template_kwargs",
+        "max_tokens",
+        "messages",
+        "model",
+        "seed",
+        "temperature"
+      ],
+      "explicit_template_controls": {
+        "enable_thinking": true
+      },
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 7689,
+      "messages": 6,
+      "actual_physical_bytes": 26748,
+      "reference_bytes": 26748,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "6cdc6e65d56672fccc67992bcf04c8e5653ac7c9624be5e98c4cf44fc35f3241",
+      "reference_sha256": "6cdc6e65d56672fccc67992bcf04c8e5653ac7c9624be5e98c4cf44fc35f3241"
+    },
+    {
+      "unscored_admission_call": 4,
+      "request_fields": [
+        "chat_template_kwargs",
+        "max_tokens",
+        "messages",
+        "model",
+        "seed",
+        "temperature"
+      ],
+      "explicit_template_controls": {
+        "enable_thinking": true
+      },
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 7868,
+      "messages": 8,
+      "actual_physical_bytes": 27059,
+      "reference_bytes": 27059,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "bbadd1ebc244c0ae3f121fccf228ffcfb2f524b11145918ad6350747544cb5ee",
+      "reference_sha256": "bbadd1ebc244c0ae3f121fccf228ffcfb2f524b11145918ad6350747544cb5ee"
+    }
+  ],
+  "independent_reference": {
+    "template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "compiler_module_sha256": "3125114cf05646e7bc526ec30a6838da15bc9aa4591e42527e1012eaca3d276d",
+    "compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+    "compiler_distribution_version": "5.16.1",
+    "jinja2_version": "3.1.6"
+  },
+  "checks": {
+    "exact_original_xhigh_bytes_for_all_four": true,
+    "medium_negative_control_changes_all_four": true,
+    "active_task_dialogue_read": false,
+    "new_GPU_or_model_forward": false,
+    "production_source_changed": false,
+    "native_suite_or_scores_modified": false,
+    "quality_fix_or_generation_cause_proven": false,
+    "provisional_until_final_strong_inventory": true,
+    "actual_HOST_exit_code": 0,
+    "peak_HOST_CPU_C": 84.625
+  },
+  "initial_local_failures": [
+    {
+      "actual_exit_code": 1,
+      "category": "Audit incorrectly assumed admission probes have the same request fields as original scored calls",
+      "retained": true
+    },
+    {
+      "actual_exit_code": 1,
+      "category": "Unmodified original Jinja refuses literal high; compare the LIE alias with original xhigh instead",
+      "retained": true
+    }
+  ],
+  "source_sha256": {
+    "evidence/mini-high-admission-template-20261115-r1119/result.json": "e15b9b9ba4ae002bea2b73153547f71eab9224796a70113f48580da8c71403ab",
+    "evidence/mini-high-admission-template-20261115-r1119/binding.json": "1bc56206277cb0fcf5a9b15f272167ffbdbb9f7fed60b027c8ae87c4893d9dd3",
+    "evidence/mini-high-admission-template-20261115-r1119/collect-retired-admission.py": "9675c415373a9bf82a5520534ae0e4239de278023c84c0c99f63620dae81510c",
+    "evidence/mini-high-admission-template-20261115-r1119/audit-template.py": "fddef36c417e6d4d723e1bf448e8254eb794e26a5b7c393d7a66fba7cac84be2",
+    "evidence/mini-high-admission-template-20261115-r1119/HOST-template/result.json": "497f82674a39f3d282ce2563776bdf09d633b104daf6dbf5c8185911e7f3af46",
+    "evidence/mini-high-admission-template-20261115-r1119/HOST-template-v2/result.json": "e04a50945dc267f68804381ded7ef1c46f62f7218d9a06385d161edbb63e9dc7",
+    "evidence/mini-high-admission-template-20261115-r1119/HOST-template-v3/result.json": "ca4a4054945ee66bb565d373c7bc590ca72aaa531dc277b2acc21aa4e4afa52f",
+    "evidence/mini-high-admission-template-20261115-r1119/initial-audit-assumption/audit-template.py": "ab79bd0a2a10d52fb33a3e6c4131a6e0f5aa4fa935796816c9deebb28446b87d",
+    "evidence/mini-high-admission-template-20261115-r1119/literal-high-template-refusal/audit-template.py": "b2542e372e1943b1ec74757c837ad9008d609ecc3151aca148f1ded8765a1638"
+  },
+  "limits": [
+    "Physical serialization parity on the four completed admission calls does not establish subsequent task outcomes or model state correctness.",
+    "The copied native files must reconcile with the original final strong inventory after retirement.",
+    "The original 16/19 medium result and all eight stable anomaly IDs are unchanged; the new high result is pending.",
+    "Literal high is an LIE API alias for the original xhigh instruction, not a fourth original GGUF template level. No duplicate high versus xhigh suite is needed."
+  ]
+}

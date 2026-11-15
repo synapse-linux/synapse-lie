@@ -28,6 +28,15 @@ comparisons for an actual live-state/conditional-law check after collection.
 [Closed-call budget audit](development/validation/mini-generation-budget-audit-r1116-2026-11-15.json) ·
 [Actual high-suite start and observation bounds](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
 
+R1119 verifies four retired unscored admission prompts, not active task history.
+All match the original GGUF **xhigh** rendering exactly; LIE **high** maps to that
+instruction, and original Jinja refuses literal high. All medium controls differ.
+This removes a configuration ambiguity for those four calls only. It closes no
+anomaly and adds no inference; the copied witness hashes still require final
+strong-inventory reconciliation. Do not treat high/xhigh as distinct model
+policies or claim the active suite has passed.
+[CPU-only template proof](development/validation/mini-high-admission-template-r1119-2026-11-15.json).
+
 **R1115 precision control:** all three native-auto rows reproduce R1110 exactly
 when the observer installs no graph callback. Six actual GPU processes, observed
 BLAS APIs, complete local/native review and89inventory hashes pass. The existing

@@ -12,6 +12,15 @@ model/algorithm change or benchmark/parser patch. Doctor0; first task begins
 03:32:03UTC. A new result is pending, while original medium stays16PASS/3FAIL.
 [Actual start and immutable scope](development/validation/mini-high-selected-full-original-start-r1118-2026-11-15.json).
 
+R1119 independently renders the original model template for the four completed,
+unscored admission calls. All physical prompt bytes match original **xhigh**;
+LIE's **high** is its instruction alias, while original Jinja rejects literal
+high. All medium negative controls differ. This CPU-only check leaves the active
+task dialogue and original results untouched; reconcile copied inputs with the
+final strong inventory after release. It is not a quality result or a reason to
+run a duplicate high/xhigh comparison.
+[Template comparison, retained local refusals and scope](development/validation/mini-high-admission-template-r1119-2026-11-15.json).
+
 The preceding CPU-only audit checks401original calls. All32parser-rejected
 replies have at most1324reasoning tokens; a long-thinking cap alone does not
 explain or repair those malformed replies. The existing issue register stays

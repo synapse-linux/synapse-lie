@@ -31,6 +31,16 @@ failures remain preserved; no old failed receipt is rewritten.
 Original medium result remains16/19 and the register3closed/5open. Do not change
 kernels, force EOS/JSON, patch Harbor or rescore an old attempt from these facts.
 
+R1119 checks only the four retired unscored admission calls on CPU: their physical
+prompts exactly match the unmodified original GGUF template at **xhigh**. LIE's
+named **high** is that original xhigh instruction alias; the original Jinja
+refuses literal high. Medium changes all four reference renderings, so the
+requested progression is actually applied. No duplicate high/xhigh suite is
+needed. Original task conversations are not read by this check, no GPU forward
+is added, and final native-inventory reconciliation remains pending. Two initial
+local audit refusals are retained; the corrected HOST check exits0 at84.625C.
+[Retired admission template proof and limits](development/validation/mini-high-admission-template-r1119-2026-11-15.json).
+
 ## 2026-11-15 — reference precision control passes without graph callbacks
 
 R1115 completes six reference-only GPU commands, native and full local review0;
