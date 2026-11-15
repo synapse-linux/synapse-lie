@@ -1,4 +1,38 @@
-## 2026-11-15 — distinguish long thinking from malformed output; high suite started
+## 2026-11-15 — R1123 first-target diagnostic prototype; original suite2/19
+
+At05:21UTC the unchanged original high suite has two PASSes, zero exceptions,
+and pypi-server active under the same keeper. break-filter-js-from-html takes
+57m39s and fix-ocaml-gc34m59s. No backend failure, reasoning-only empty reply or
+token-loop episode is recorded at this checkpoint. Seventeen original tasks,
+including the active third task, remain; the full high result is unqualified.
+
+The actual R1121stop replay matches, but its negative configured seed and missing
+initial TARGET do not recover the original initial random-device word. R1123
+adds a **C17 HOST-only prototype** that stores one private first-target anchor
+per job: actual RNG words, conditions, positions and raw-bit fingerprints.
+It does not copy complete rows, consume RNG or change sampling. Every source
+callback is forwarded exactly once, even on this sink's failure; the downstream
+context outlives the wrapper. The production server/bench have no caller/link
+change, and the running original suite remains on the saved old binary.
+
+Direct normal and ASan/UBSan/default-LSan checks pass: eight positive wire
+profiles, thirteen source-condition failures, two final-I/O failures, two partial
+writer failures, fourteen framed semantic mutations and two privacy refusals
+per mode. The coupled HOST fixture's existing selected trace/policy bytes are
+identical. Build peak86.75C; successful tests90.875C. CMake/CTest are absent;
+their standalone focused target is supplied, while actual direct checks are
+recorded. The initial private test-driver SyntaxError is retained and happened
+before any fixture. These are not model/GPU or task-quality results.
+
+Remaining for this diagnostic: explicit opt-in server lifecycle integration,
+focused CLI/HTTP/sanitizer checks, then a new frozen original-model scope after
+R1118retires. Bind first TARGET to the physical prompt and real final writer
+I/O/producer exit/inventory; a readable footer alone is insufficient. This
+prototype closes no anomaly: the stable register remains3closed/5open.
+[Qualified source snapshot, actual HOST exits and remaining integration](development/validation/mini-initial-target-anchors-host-r1123-2026-11-15.json) ·
+[Component contract](../tools/qualification/sampling_initial_anchors/README.md).
+
+## 2026-11-15 — earlier checkpoints: long thinking, malformed output and high start
 
 R1116 binds401final original R1094witnesses: every numeric reasoning limit is0,
 every forced-close count0. All32parser rejections have at most1324reasoning

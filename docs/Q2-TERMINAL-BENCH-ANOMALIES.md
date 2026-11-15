@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**R1123checkpoint:** two original high tasks pass, zero exceptions, pypi-server
+active at05:21UTC. A C17 first-target anchor prototype now passes only HOST
+normal/sanitized metadata tests; no production caller/link or original run is
+changed. It addresses the unrecorded initial random word in selected-terminal
+diagnostics, not generation quality. Server lifecycle/CLI/HTTP integration and
+actual original-model qualification remain pending. Stable IDs and3closed/5open
+are unchanged.
+[HOST prototype status and exact remaining work](development/validation/mini-initial-target-anchors-host-r1123-2026-11-15.json).
+
 **R1116/R1118checkpoint:** the401original calls all have numeric reasoning
 limit0. All32parser rejections use at most1324reasoning tokens, so a long-thinking
 cap is not a demonstrated format correction. Current core/model source still

@@ -3,6 +3,11 @@
 
 ## Active original suite: high progression with selected stop capture
 
+R1123checkpoint,05:21UTC: **2/19PASS, zero exceptions**, pypi-server active;
+break-filter-js-from-html57m39s and fix-ocaml-gc34m59s. Seventeen originals
+remain, and no full high-profile promotion is made. The HOST initial-target
+anchor prototype below is not linked/selected in this active server.
+
 R1118is admitted03:31:21UTC on November15:19original tasks, one attempt each,
 retained order, same Q2/MTP/cache/sampling/DRY8 and saved binary as R1094.
 The generation-policy change is medium to high. Existing selected-terminal
@@ -53,6 +58,15 @@ quantization/context and unrecorded sampling differ; this table is descriptive,
 not an isolated engine-speed claim. The high suite continues at fix-ocaml-gc,
 with18original tasks remaining and final inventory reconciliation pending.
 [Original receipt, per-phase times and comparison limits](development/validation/mini-high-first-original-task-r1122-2026-11-15.json).
+
+The new initial-RNG diagnostic is a C17 qualification-only prototype. Its private
+first-target metadata and raw-bit fingerprints preserve the word omitted by
+terminal-only capture under automatic seeds. Normal and sanitized HOST fixtures,
+I/O/resource/privacy refusals and unchanged downstream selected bytes pass.
+It has no production server/bench caller, no GPU/model result and no effect on
+the original suite. Lifecycle/CLI/HTTP integration and a fresh admitted original
+scope after R1118release remain required; do not treat it as an anomaly fix.
+[HOST proof, absent CTest limitation and pending gates](development/validation/mini-initial-target-anchors-host-r1123-2026-11-15.json).
 
 The preceding CPU-only audit checks401original calls. All32parser-rejected
 replies have at most1324reasoning tokens; a long-thinking cap alone does not
