@@ -1,3 +1,29 @@
+## 2026-11-15 — R1138 retain actual high profile in final reporting
+
+Inspection finds a concrete derived-reporting error: R1118's frozen local
+`make-summary.py` still writes literal `thinking_effort='medium'`, inherited
+from R1094, although the hash-bound server arguments set high. The actual xhigh
+prompt alias is already checked separately. Neither the frozen helper nor its
+live observer is edited.
+
+A separate local postprocessor preserves the original calculation and uses
+the configured effort from the bound plan. Its output uses new reconciled
+filenames; it requires byte-identical original task rows/CSV and unchanged
+original helper/JSON/CSV hashes. AST comparison proves that phase math and all
+verdict/timing code remain unchanged. The actual19-task medium summary remains
+exactly equal; a zero-completed-task HOST high fixture reproduces the old wrong
+label and verifies the corrected label without inventing a high result.
+Four invalid-effort scopes are refused. The real postprocessor is invoked now
+and correctly returns75before final collection, with no target contact or
+output in the active scope. HOST controls exit0, peak89.5C under98C.
+
+Actual final high reconciliation remains pending R1118completion, collection
+and release. Preserve its original stale-label projection; run the separate
+postprocessor only after final artifacts exist. No original task, harness,
+receipt, score, server, kernel, sampler or model is changed. All585provider
+inputs remain unchanged. This fixes reporting preparation only;3closed/5open.
+[Exact projection contract and HOST checks](development/validation/mini-high-summary-profile-correction-r1138-2026-11-15.json).
+
 ## 2026-11-15 — R1137 actual short-empty regex terminal replay
 
 Collected a true complete-record prefix from R1118without stopping the writer:

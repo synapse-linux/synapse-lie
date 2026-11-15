@@ -77,6 +77,10 @@ now matches independent token/acceptance/RNG replay: its saved raw row already
 assigns stop99.98875%mass. This narrows the inspected final decision without
 proving earlier neural/cache state correct. No quality fix, EOS mask or new
 model request follows; final source reconciliation remains pending.
+The [prepared profile-summary correction](docs/development/validation/mini-high-summary-profile-correction-r1138-2026-11-15.json)
+also prevents a stale medium label from being used for this high scope. It
+preserves original results and writes a separate projection only after final
+collection. No final high result or generation-quality fix is implied.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

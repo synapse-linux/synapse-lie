@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1138finds that the frozen final-summary projection still labels this high
+scope as medium. A separately prepared local postprocessor reads configured
+high from the actual plan and preserves original verdicts, clocks, CSV and the
+stale original JSON. HOST AST/data checks pass; the real helper returns75while
+final collection is absent. The original observer/helper/task is not patched,
+and no final high result or generation-quality fix is claimed. Stable IDs and
+3closed/5open are unchanged.
+[Reporting preparation and limits](development/validation/mini-high-summary-profile-correction-r1138-2026-11-15.json).
+
 **Live10:00UTC:** headless-terminal remains active,15native saved replies and
 two original parser rejections after96m27s. Core phase deltas are5542.690s decode
 versus38.765s prefill, with no backend failure/cancel/output-validation event.
