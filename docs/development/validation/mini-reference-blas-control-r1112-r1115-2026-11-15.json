@@ -1,0 +1,670 @@
+{
+  "schema": "synapse-lie.reference-BLAS-no-callback-control-result.v1",
+  "date": "2026-11-15",
+  "label": "halo-q2-mini-reference-blas-control-20261115-r1115",
+  "plan_sha256": "5d92b52bba3c5924f00da523b2aff12f22c2c3ef464d836df7e230e27b1d6295",
+  "native_review_passed": true,
+  "local_review_passed": true,
+  "local_native_review_exactly_equal": true,
+  "HOST_native_FP64_differences": [],
+  "admission_at": "2026-11-15T02:31:57.539308+00:00",
+  "release_at": "2026-11-15T02:36:43.243492+00:00",
+  "strong_sha256": "7ed9b34d4a8c7ebb7cc230a8661cbee85fe6d790c3af9dd3217b71d48cdb2b00",
+  "release_sha256": "2d42f5b7a1539d9eac184b5771155101565139e3cf851cabb7e5327c60a39b48",
+  "inventory_hashes_verified": 89,
+  "inventory_bytes": 14593520,
+  "model_command_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "reference_client_sha256": "27d9dd87d5e1790acc3ae7b8414b215aea1f0b180c4784869b2e114564a6bff3",
+  "graph_callbacks_absent": true,
+  "auto_rows_bit_equal_R1110": 3,
+  "observed_precision_calls": 6,
+  "actual_loaded_reference_modules": [
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml-base.so.0",
+      "canonical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml-base.so.0.25.1",
+      "bytes": 966032,
+      "sha256": "23cb017af380be09eec9dfd6a2260264a911441ca759b5bdae7d5b7a54e2aa56"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml-cpu.so.0",
+      "canonical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml-cpu.so.0.25.1",
+      "bytes": 1255368,
+      "sha256": "87f0dcda800d247fe13052f01ba25673f3289cd42ca2571fe5d3e4376f222aee"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml-hip.so.0",
+      "canonical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml-hip.so.0.25.1",
+      "bytes": 60449472,
+      "sha256": "e6b8f4ceedd9cb62ddb54d4bb46168ed5942efdff76a1332ee681ad61fd9ee96"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml.so.0",
+      "canonical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libggml.so.0.25.1",
+      "bytes": 55360,
+      "sha256": "928d42c0b17ac31874e70c0f27e5904dfa7b2688234666aef12c17e2f910ce29"
+    },
+    {
+      "path": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libllama.so.0",
+      "canonical": "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/run/lie-mini-independent-reference-demand-build-20261113-r1016/build-hip/bin/libllama.so.0.5.0",
+      "bytes": 4820680,
+      "sha256": "833e158f0d4bf3131584c38e7cc5d33f3fd69208de11b08c16ed3fd4c5d3b703"
+    }
+  ],
+  "temperatures_peak_C": {
+    "amdgpu/temp1_input": 76.0,
+    "k10temp/temp1_input": 74.25
+  },
+  "rows": [
+    {
+      "category": "headless-empty-no-penalty",
+      "native_auto_logits_equal_R1110_reference": true,
+      "actual_BLAS_calls": {
+        "auto": {
+          "source": 1,
+          "status": 0,
+          "trans_a": 112,
+          "trans_b": 111,
+          "m": 320,
+          "n": 2048,
+          "k": 10240,
+          "a_type": 2,
+          "b_type": 2,
+          "c_type": 2,
+          "lda": 10240,
+          "ldb": 10240,
+          "ldc": 320,
+          "compute_type": 0,
+          "algorithm": 160
+        },
+        "f32": {
+          "source": 2,
+          "status": 0,
+          "trans_a": 112,
+          "trans_b": 111,
+          "m": 320,
+          "n": 2048,
+          "k": 10240,
+          "a_type": 0,
+          "b_type": 0,
+          "c_type": 0,
+          "lda": 10240,
+          "ldb": 10240,
+          "ldc": 320,
+          "compute_type": 2,
+          "algorithm": -1
+        }
+      },
+      "auto_reference": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -1.0838737487792969,
+        "raw_full_softmax_terminal_probability": 0.24606802778955258
+      },
+      "f32_reference": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 0.7859840393066406,
+        "raw_full_softmax_terminal_probability": 0.6617689960227533
+      },
+      "saved_LIE": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 1.8252334594726562,
+        "raw_full_softmax_terminal_probability": 0.8574608964121123
+      },
+      "auto_vs_f32": {
+        "different_F32_elements": 248320,
+        "max_abs": 5.4699015617370605,
+        "RMS": 1.0933595432353287,
+        "mean_offset": 0.05646926704914184,
+        "centered_RMS": 1.0919003217614232
+      },
+      "LIE_vs_auto": {
+        "different_F32_elements": 248320,
+        "max_abs": 5.935025453567505,
+        "RMS": 1.0646840514183316,
+        "mean_offset": -0.10127578693800293,
+        "centered_RMS": 1.0598562847502677
+      },
+      "LIE_vs_f32": {
+        "different_F32_elements": 248320,
+        "max_abs": 4.626979827880859,
+        "RMS": 0.8654764894455401,
+        "mean_offset": -0.04480651988886109,
+        "centered_RMS": 0.8643158737165628
+      },
+      "original_live_logits_available": false,
+      "accuracy_or_quality_claimed": false,
+      "no_graph_callback_installed": true
+    },
+    {
+      "category": "headless-object-no-penalty",
+      "native_auto_logits_equal_R1110_reference": true,
+      "actual_BLAS_calls": {
+        "auto": {
+          "source": 1,
+          "status": 0,
+          "trans_a": 112,
+          "trans_b": 111,
+          "m": 320,
+          "n": 2048,
+          "k": 10240,
+          "a_type": 2,
+          "b_type": 2,
+          "c_type": 2,
+          "lda": 10240,
+          "ldb": 10240,
+          "ldc": 320,
+          "compute_type": 0,
+          "algorithm": 160
+        },
+        "f32": {
+          "source": 2,
+          "status": 0,
+          "trans_a": 112,
+          "trans_b": 111,
+          "m": 320,
+          "n": 2048,
+          "k": 10240,
+          "a_type": 0,
+          "b_type": 0,
+          "c_type": 0,
+          "lda": 10240,
+          "ldb": 10240,
+          "ldc": 320,
+          "compute_type": 2,
+          "algorithm": -1
+        }
+      },
+      "auto_reference": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -0.5705528259277344,
+        "raw_full_softmax_terminal_probability": 0.3610602058793759
+      },
+      "f32_reference": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 3.0771827697753906,
+        "raw_full_softmax_terminal_probability": 0.9558585192679393
+      },
+      "saved_LIE": {
+        "raw_terminal_rank": 1,
+        "raw_terminal_margin_to_next": 1.526123046875,
+        "raw_full_softmax_terminal_probability": 0.8211563101445865
+      },
+      "auto_vs_f32": {
+        "different_F32_elements": 248320,
+        "max_abs": 4.742468357086182,
+        "RMS": 0.8981693947174878,
+        "mean_offset": -0.3439178543314146,
+        "centered_RMS": 0.8297160785951146
+      },
+      "LIE_vs_auto": {
+        "different_F32_elements": 248320,
+        "max_abs": 6.026984214782715,
+        "RMS": 1.082469594694979,
+        "mean_offset": 0.5736336396314616,
+        "centered_RMS": 0.9179786876187671
+      },
+      "LIE_vs_f32": {
+        "different_F32_elements": 248320,
+        "max_abs": 4.238438606262207,
+        "RMS": 0.8072173726163537,
+        "mean_offset": 0.22971578530004708,
+        "centered_RMS": 0.7738414208593591
+      },
+      "original_live_logits_available": false,
+      "accuracy_or_quality_claimed": false,
+      "no_graph_callback_installed": true
+    },
+    {
+      "category": "headless-nested-whitespace",
+      "native_auto_logits_equal_R1110_reference": true,
+      "actual_BLAS_calls": {
+        "auto": {
+          "source": 1,
+          "status": 0,
+          "trans_a": 112,
+          "trans_b": 111,
+          "m": 320,
+          "n": 2048,
+          "k": 10240,
+          "a_type": 2,
+          "b_type": 2,
+          "c_type": 2,
+          "lda": 10240,
+          "ldb": 10240,
+          "ldc": 320,
+          "compute_type": 0,
+          "algorithm": 160
+        },
+        "f32": {
+          "source": 2,
+          "status": 0,
+          "trans_a": 112,
+          "trans_b": 111,
+          "m": 320,
+          "n": 2048,
+          "k": 10240,
+          "a_type": 0,
+          "b_type": 0,
+          "c_type": 0,
+          "lda": 10240,
+          "ldb": 10240,
+          "ldc": 320,
+          "compute_type": 2,
+          "algorithm": -1
+        }
+      },
+      "auto_reference": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -6.971040725708008,
+        "raw_full_softmax_terminal_probability": 0.0009376266698022679
+      },
+      "f32_reference": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -7.15937614440918,
+        "raw_full_softmax_terminal_probability": 0.0007768179882143375
+      },
+      "saved_LIE": {
+        "raw_terminal_rank": 2,
+        "raw_terminal_margin_to_next": -7.1733903884887695,
+        "raw_full_softmax_terminal_probability": 0.0007660063880089382
+      },
+      "auto_vs_f32": {
+        "different_F32_elements": 248320,
+        "max_abs": 3.619762361049652,
+        "RMS": 0.5276085756086794,
+        "mean_offset": -0.2882696964290592,
+        "centered_RMS": 0.44189522646948526
+      },
+      "LIE_vs_auto": {
+        "different_F32_elements": 248320,
+        "max_abs": 3.610821306705475,
+        "RMS": 0.4633549888774726,
+        "mean_offset": 0.05609105378393859,
+        "centered_RMS": 0.4599474311299609
+      },
+      "LIE_vs_f32": {
+        "different_F32_elements": 248320,
+        "max_abs": 1.7058682441711426,
+        "RMS": 0.3356527504323896,
+        "mean_offset": -0.23217864264512061,
+        "centered_RMS": 0.24239605354109509
+      },
+      "original_live_logits_available": false,
+      "accuracy_or_quality_claimed": false,
+      "no_graph_callback_installed": true
+    }
+  ],
+  "prior_graph_observer": {
+    "label": "R1112",
+    "native_frozen_review_passed": false,
+    "native_review_exit_code": 1,
+    "failure_category": "instrumented_auto_reference_changes_R1110_logits",
+    "strong_sha256": "9ed9e9421e75372c6f161bce6aa6706840020efc9c1d838a659da5ba7c489b28",
+    "release_sha256": "89a496850c7a9f2665ae213a7ad6aa7b75226a8ec29d23885802ef498be070ef",
+    "inventory_hashes_verified": 119,
+    "independent_retirement_passed": true,
+    "first_two_auto_rows_reproduce_R1110": true,
+    "third_auto_row_reproduces_R1110": false,
+    "frozen_failure_preserved": true,
+    "postfailure_observations_only": [
+      {
+        "category": "headless-empty-no-penalty",
+        "auto_equals_R1110_baseline": true,
+        "auto_vs_R1110_baseline": {
+          "different_F32_elements": 0,
+          "max_abs": 0.0,
+          "RMS": 0.0,
+          "mean_offset": 0.0,
+          "centered_RMS": 0.0
+        },
+        "original_R1110_reference": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -1.0838737487792969,
+          "raw_full_softmax_terminal_probability": 0.24606802778955258
+        },
+        "instrumented_auto": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -1.0838737487792969,
+          "raw_full_softmax_terminal_probability": 0.24606802778955258
+        },
+        "instrumented_F32": {
+          "raw_terminal_rank": 1,
+          "raw_terminal_margin_to_next": 0.7859840393066406,
+          "raw_full_softmax_terminal_probability": 0.6617689960227533
+        },
+        "saved_LIE": {
+          "raw_terminal_rank": 1,
+          "raw_terminal_margin_to_next": 1.8252334594726562,
+          "raw_full_softmax_terminal_probability": 0.8574608964121123
+        },
+        "auto_vs_F32": {
+          "different_F32_elements": 248320,
+          "max_abs": 5.4699015617370605,
+          "RMS": 1.0933595432353287,
+          "mean_offset": 0.05646926704914184,
+          "centered_RMS": 1.0919003217614232
+        },
+        "LIE_vs_instrumented_F32": {
+          "different_F32_elements": 248320,
+          "max_abs": 4.626979827880859,
+          "RMS": 0.8654764894455401,
+          "mean_offset": -0.04480651988886109,
+          "centered_RMS": 0.8643158737165628
+        },
+        "actual_BLAS_calls": {
+          "auto": {
+            "source": 1,
+            "status": 0,
+            "trans_a": 112,
+            "trans_b": 111,
+            "m": 320,
+            "n": 2048,
+            "k": 10240,
+            "a_type": 2,
+            "b_type": 2,
+            "c_type": 2,
+            "lda": 10240,
+            "ldb": 10240,
+            "ldc": 320,
+            "compute_type": 0,
+            "algorithm": 160
+          },
+          "f32": {
+            "source": 2,
+            "status": 0,
+            "trans_a": 112,
+            "trans_b": 111,
+            "m": 320,
+            "n": 2048,
+            "k": 10240,
+            "a_type": 0,
+            "b_type": 0,
+            "c_type": 0,
+            "lda": 10240,
+            "ldb": 10240,
+            "ldc": 320,
+            "compute_type": 2,
+            "algorithm": -1
+          }
+        },
+        "precision_effect_isolated_under_frozen_review": false
+      },
+      {
+        "category": "headless-object-no-penalty",
+        "auto_equals_R1110_baseline": true,
+        "auto_vs_R1110_baseline": {
+          "different_F32_elements": 0,
+          "max_abs": 0.0,
+          "RMS": 0.0,
+          "mean_offset": 0.0,
+          "centered_RMS": 0.0
+        },
+        "original_R1110_reference": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -0.5705528259277344,
+          "raw_full_softmax_terminal_probability": 0.3610602058793759
+        },
+        "instrumented_auto": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -0.5705528259277344,
+          "raw_full_softmax_terminal_probability": 0.3610602058793759
+        },
+        "instrumented_F32": {
+          "raw_terminal_rank": 1,
+          "raw_terminal_margin_to_next": 3.0771827697753906,
+          "raw_full_softmax_terminal_probability": 0.9558585192679393
+        },
+        "saved_LIE": {
+          "raw_terminal_rank": 1,
+          "raw_terminal_margin_to_next": 1.526123046875,
+          "raw_full_softmax_terminal_probability": 0.8211563101445865
+        },
+        "auto_vs_F32": {
+          "different_F32_elements": 248320,
+          "max_abs": 4.742468357086182,
+          "RMS": 0.8981693947174878,
+          "mean_offset": -0.3439178543314146,
+          "centered_RMS": 0.8297160785951146
+        },
+        "LIE_vs_instrumented_F32": {
+          "different_F32_elements": 248320,
+          "max_abs": 4.238438606262207,
+          "RMS": 0.8072173726163537,
+          "mean_offset": 0.22971578530004708,
+          "centered_RMS": 0.7738414208593591
+        },
+        "actual_BLAS_calls": {
+          "auto": {
+            "source": 1,
+            "status": 0,
+            "trans_a": 112,
+            "trans_b": 111,
+            "m": 320,
+            "n": 2048,
+            "k": 10240,
+            "a_type": 2,
+            "b_type": 2,
+            "c_type": 2,
+            "lda": 10240,
+            "ldb": 10240,
+            "ldc": 320,
+            "compute_type": 0,
+            "algorithm": 160
+          },
+          "f32": {
+            "source": 2,
+            "status": 0,
+            "trans_a": 112,
+            "trans_b": 111,
+            "m": 320,
+            "n": 2048,
+            "k": 10240,
+            "a_type": 0,
+            "b_type": 0,
+            "c_type": 0,
+            "lda": 10240,
+            "ldb": 10240,
+            "ldc": 320,
+            "compute_type": 2,
+            "algorithm": -1
+          }
+        },
+        "precision_effect_isolated_under_frozen_review": false
+      },
+      {
+        "category": "headless-nested-whitespace",
+        "auto_equals_R1110_baseline": false,
+        "auto_vs_R1110_baseline": {
+          "different_F32_elements": 248320,
+          "max_abs": 2.6677125692367554,
+          "RMS": 0.47357083496223107,
+          "mean_offset": 0.23958390594517678,
+          "centered_RMS": 0.40849588460457886
+        },
+        "original_R1110_reference": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -6.971040725708008,
+          "raw_full_softmax_terminal_probability": 0.0009376266698022679
+        },
+        "instrumented_auto": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -8.147026062011719,
+          "raw_full_softmax_terminal_probability": 0.00028946781380519924
+        },
+        "instrumented_F32": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -7.15937614440918,
+          "raw_full_softmax_terminal_probability": 0.0007768179882143375
+        },
+        "saved_LIE": {
+          "raw_terminal_rank": 2,
+          "raw_terminal_margin_to_next": -7.1733903884887695,
+          "raw_full_softmax_terminal_probability": 0.0007660063880089382
+        },
+        "auto_vs_F32": {
+          "different_F32_elements": 248320,
+          "max_abs": 2.2645740509033203,
+          "RMS": 0.2732432666748735,
+          "mean_offset": -0.04868579048388241,
+          "centered_RMS": 0.26887092923578687
+        },
+        "LIE_vs_instrumented_F32": {
+          "different_F32_elements": 248320,
+          "max_abs": 1.7058682441711426,
+          "RMS": 0.3356527504323896,
+          "mean_offset": -0.23217864264512061,
+          "centered_RMS": 0.24239605354109509
+        },
+        "actual_BLAS_calls": {
+          "auto": {
+            "source": 1,
+            "status": 0,
+            "trans_a": 112,
+            "trans_b": 111,
+            "m": 320,
+            "n": 2048,
+            "k": 10240,
+            "a_type": 2,
+            "b_type": 2,
+            "c_type": 2,
+            "lda": 10240,
+            "ldb": 10240,
+            "ldc": 320,
+            "compute_type": 0,
+            "algorithm": 160
+          },
+          "f32": {
+            "source": 2,
+            "status": 0,
+            "trans_a": 112,
+            "trans_b": 111,
+            "m": 320,
+            "n": 2048,
+            "k": 10240,
+            "a_type": 0,
+            "b_type": 0,
+            "c_type": 0,
+            "lda": 10240,
+            "ldb": 10240,
+            "ldc": 320,
+            "compute_type": 2,
+            "algorithm": -1
+          }
+        },
+        "precision_effect_isolated_under_frozen_review": false
+      }
+    ]
+  },
+  "prior_module_path_refusal": {
+    "label": "R1114",
+    "native_scope_passed": false,
+    "model_command_exit_code": 2,
+    "workload_exit_code": 1,
+    "native_status": "MODEL_BINDING_FAILED",
+    "failure": "observer confuses ELF aliases with versioned canonical module paths",
+    "complete_numerical_comparison": false,
+    "strong_sha256": "72febb3b4f6690e370b176a0df5e4ca2d23830e7c69b998c60121a0a643dda3e",
+    "release_sha256": "d831ef1922fbfe8ff4dfe14945327cfbf152c51de205e4e020dff4006bdf82d7",
+    "external_exit_code": 0,
+    "failed_bytes_preserved": true
+  },
+  "HOST_contract": {
+    "direct_C17_contract_executions": 2,
+    "ASan_UBSan": true,
+    "default_LeakSanitizer_retained": true,
+    "native_libraries_sanitized": false,
+    "saved_input_checks": 6,
+    "CMake_CTest_available": false,
+    "CTest_executed": false,
+    "initial_missing_CMake_exit_code": 1,
+    "initial_thermal_argv_exit_code": 2,
+    "corrected_direct_build_exit_code": 0,
+    "numerical_objects_compiled": false,
+    "GPU_control_qualified_separately": true
+  },
+  "private_CLI_failure_safety_fix": {
+    "passed": true,
+    "CPU_only": true,
+    "GPU_or_model_work": false,
+    "normal_and_ASan_UBSan": true,
+    "default_LeakSanitizer_retained": true,
+    "retained_pre_fix_counterexample": true,
+    "original_nonzero_exit_preserved": true,
+    "failed_input_output_directory_unchanged": true,
+    "saved_input_checks": 2,
+    "native_R1115_binary_is_retained_pre_safety_fix": true,
+    "new_safety_binary_GPU_invariance_not_claimed": true,
+    "successful_forward_or_numerical_code_changed": false,
+    "numerical_objects_compiled": false,
+    "source_sha256": {
+      "evidence/mini-reference-blas-call-kit-20261115-r1113/check-failure-output.py": "6783f92a520920f63bffec43497fc7946c4f594c43b88e9ab17459db6e3af3c2",
+      "tools/qualification/reference-blas-prefix-logits.c": "50054a6ef098bfc3601297066fbaa14c752886fbb55b85d26afb033566a05ff7"
+    },
+    "binary_sha256": {
+      "normal": "b2abf5d546f0b9acd57c11c667fe5ade7ab421d6dba17b96925d61ac7358fc02",
+      "sanitized": "78bded47dc8805f1602a3cf75bf9725cf034b9cf48b179c770fca2ffe3e15435"
+    }
+  },
+  "production_runtime_changed": false,
+  "LIE_model_rerun": false,
+  "original_Mini_tasks_retried": 0,
+  "original_Mini_score_changed": false,
+  "whole_graph_FP32_or_FP64_accuracy_oracle_claimed": false,
+  "original_live_HTTP_cache_RNG_resumed": false,
+  "numerical_cause_of_original_task_failures_proven": false,
+  "quality_fix_proven": false,
+  "initial_publication_frequency_unit_projection_corrected": true,
+  "performance_or_throughput_measured": false,
+  "numerical_policy_promoted": false,
+  "external_retirement_passed": true,
+  "issue_register": {
+    "closed": 3,
+    "open": 5,
+    "issue_ids_closed": []
+  },
+  "raw_token_IDs_logits_or_text_exported": false,
+  "future_grant": false,
+  "conclusions": [
+    "All three auto reference rows reproduce the original uninstrumented R1110 rows exactly with the no-graph-callback observer.",
+    "The first HC API is observed as native F16 GemmEx versus F32 Sgemm; the option also affects other eligible BLAS calls, so no isolated first-HC causal claim is made.",
+    "R1112 graph-callback instrumentation failed the third-row invariant. Its failed result stays failed; R1115 is a separately frozen control.",
+    "The F32 independent-reference terminal ranks are a conditional numerical observation, not full-graph accuracy, original live-state replay or task-quality qualification.",
+    "No EOS mask, forced JSON, original harness repair, numerical downgrade, production default change or quality promotion follows."
+  ],
+  "source_sha256": {
+    "evidence/mini-reference-blas-control-20261115-r1115/publish.py": "04f77cd1727e0d7394d0e85a02d1a09cbde09decc3a52249ea17bc43965332e1",
+    "evidence/mini-reference-blas-control-20261115-r1115/window-plan.json": "5d92b52bba3c5924f00da523b2aff12f22c2c3ef464d836df7e230e27b1d6295",
+    "evidence/mini-reference-blas-control-20261115-r1115/refreeze.py": "1df056c224726ad1dc99ca2c13f3ea470387da19c118a42723d912ec306a5d6c",
+    "evidence/mini-reference-blas-control-20261115-r1115/qualify-freeze.py": "d2f56f798200a9d38d03ee974a00f4ec35a7132ea93f527f71861d35f58b1b9b",
+    "evidence/mini-reference-blas-control-20261115-r1115/HOST-controls.json": "edf3468ed5d462ef93b001d91347d9bb1df0ac9ee17773ecc8f1b335e3f81628",
+    "evidence/mini-reference-blas-control-20261115-r1115/HOST-freeze/result.json": "5c74fc373d8b598e9a36086b5236b300e796fa41fac58a076415973196784ade",
+    "evidence/mini-reference-blas-control-20261115-r1115/closed-verification.json": "c067f8dd77c16f1098fcf6bfa113e87751455e40f5300f269e6c7682b8cdeea7",
+    "evidence/mini-reference-blas-control-20261115-r1115/HOST-verify-closed/result.json": "0c79a3a15083664ce4d68b65cb317fd71b58832958a8a6e0f81ceef0d9d28c3d",
+    "evidence/mini-reference-blas-control-20261115-r1115/monitor-result.json": "975d3320928f862b26fc290dfe1f1e948c91484ec1eae895b1cd8741078ca194",
+    "evidence/mini-reference-blas-control-20261115-r1115/collected-20261115T023647150784Z/independent-review.json": "4fc1bd3bbec92b8a1d98ce245735cc9e157126b012ab240fb673cc58a238310f",
+    "evidence/mini-reference-blas-control-20261115-r1115/collected-20261115T023647150784Z/external-check.json": "647161881ab01bad646ea554e94cb326771b8612bb9bfd0e8e39151fbbefff0c",
+    "evidence/mini-reference-blas-control-20261115-r1115/collected-20261115T023647150784Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/mini-reference-f32-control-20261115-r1112/failed-control-audit.json": "8b69765b2d7fc1e7c451092e2dfb10430e93f17e0070102ef59fa63afeacb23b",
+    "evidence/mini-reference-f32-control-20261115-r1112/HOST-failed-control-audit/result.json": "89cab0e2c33fd2d9216edc717be38c4ff27cc855153c79cc332486993f7f9ba1",
+    "evidence/mini-reference-blas-control-20261115-r1114/collected-20261115T022920576095Z/strong-closure.json": "72febb3b4f6690e370b176a0df5e4ca2d23830e7c69b998c60121a0a643dda3e",
+    "evidence/mini-reference-blas-control-20261115-r1114/collected-20261115T022920576095Z/release.json": "d831ef1922fbfe8ff4dfe14945327cfbf152c51de205e4e020dff4006bdf82d7",
+    "evidence/mini-reference-blas-control-20261115-r1114/collected-20261115T022920576095Z/external-check.json": "fb29161e076b60c630341a7a3c84a98d65d22e4efdb767029b61d750b5b43f7e",
+    "evidence/mini-reference-blas-control-20261115-r1114/closed-module-paths.stdout": "1fd195bae7f181e2df39dc0f781f3a882b05c6b64eb059d5585ae505d22a9c15",
+    "evidence/mini-reference-blas-call-kit-20261115-r1113/direct-result.json": "09c1f272397f7417605d03a9db5c349fce3fb58b59f8ed85a41d16a6c422532d",
+    "evidence/mini-reference-blas-call-kit-20261115-r1113/HOST-direct-build/result.json": "0113c1fa8c9a20698609ecc4117581905ebd86be2303bc3f393f0aca4f97bdfc",
+    "evidence/mini-reference-blas-call-kit-20261115-r1113/qualified-source-manifest.json": "82869f87bf70553e4d9043df98031e8cf73284b2769e683cec8b141b9d8856de",
+    "evidence/mini-reference-blas-call-kit-20261115-r1113/HOST-build/result.json": "7ba0a7a4bd2dc6c7569b5a00de3d49d9266dfc892570f255d7450e96bf2c1af0",
+    "evidence/mini-reference-blas-call-kit-20261115-r1113/HOST-direct-invocation-failure.json": "b354e477acf6e133c3e42ca7af7c9eee08fe16a4875a462a1a0caee924a4fb98",
+    "evidence/mini-reference-blas-call-kit-20261115-r1113/failure-output-safety/result.json": "ecaf61fd5124a7a0e0d853da4e2ed7fe65ae55d2a383346092893d442a0b089c",
+    "evidence/mini-reference-blas-call-kit-20261115-r1113/HOST-failure-output-safety/result.json": "bfbfb8419f491730e3c5f30f5b711ca179eb63d699e5eb769d26a8fbc6cab490",
+    "evidence/mini-reference-blas-control-20261115-r1115/initial-temperature-projection-report.json": "9319bacbef6af2bd6f4660032a250a3978c461906e20310801100f1835851397",
+    "evidence/mini-reference-blas-control-20261115-r1115/initial-temperature-projection-publish.py": "d916156006737936aecec3d645063ce5ddf8d6fff1011233c16d037faef305f6",
+    "evidence/mini-reference-blas-control-20261115-r1115/HOST-publish/result.json": "298e3d23a00dd912235313f4c05bfbd9243ec1655695f14e4f95dba54c7d580f"
+  }
+}

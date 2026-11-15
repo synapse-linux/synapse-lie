@@ -1,3 +1,44 @@
+## 2026-11-15 — reference precision control passes without graph callbacks
+
+R1115 completes six reference-only GPU commands, native and full local review0;
+89 inventory hashes verify and all three auto rows reproduce R1110 exactly.
+The separate actual-API receipt observes F16 GemmEx versus F32 Sgemm, and the
+five loaded reference libraries match their pinned versioned files. No LIE,
+model, Mini task, numerical object or production default is changed.
+
+| Cold fixed frontier | Native-auto reference: stop rank / raw mass | F32-BLAS reference: stop rank / raw mass | Saved LIE: stop rank / raw mass |
+| --- | ---: | ---: | ---: |
+| Empty after reasoning | 2 / 24.6068% | 1 / 66.1769% | 1 / 85.7461% |
+| Unclosed object | 2 / 36.1060% | 1 / 95.5859% | 1 / 82.1156% |
+| Nested whitespace | 2 / 0.0938% | 2 / 0.0777% | 2 / 0.0766% |
+
+F32 here is the reference's existing eligible-BLAS precision option, not an
+unquantized whole-graph oracle. It changes multiple eligible operators; the
+first HC call alone is not isolated. The rank difference against native-auto
+cannot establish an erroneous LIE kernel. Matching ranks also does not prove
+complete numerical agreement, original live-state causality or a quality fix.
+No arithmetic downgrade, EOS mask or forced output is justified by this result.
+
+R1112 remains a failed full control: its graph-callback observer changes the
+third auto row. R1114's canonical-library-name observer refusal, actual child2,
+workload1 and successful external retirement remain intact. R1115 fixes that
+observer check only; aliases and real versioned files retain exact hash checks.
+The six commands finish once, with no Mini retries or rescoring. Original suite
+remains16PASS/3FAIL and the issue register remains3closed/5open.
+
+C17 observer lifetime tests pass directly in normal and ASan/UBSan/defaultLSan
+builds; CMake/CTest is unavailable and no CTest pass is claimed. A separate
+CPU-only failure-output guard preserves original nonzero exits without writing
+an observation receipt after invalid input. Its new binary is not presented as
+the measured R1115 binary; the native probe source snapshot is retained.
+
+Released02:36:43UTC, strong7ed9b34d/release2d42f5b7; two external owned PID/group/
+KFD scans, ports, model metadata and registry checks pass. GPU peak76C/CPU74.25C.
+No current .157job or future grant. Next work must distinguish original
+live-state generation policy from demonstrated numerical defects; no repeated
+kernel replacement or suite rerun follows from backend disagreement alone.
+[Precision controls, failures, source snapshots and actual receipts](development/validation/mini-reference-blas-control-r1112-r1115-2026-11-15.json).
+
 ## 2026-11-15 — current headless prefixes: conditional stop differs before MTP proposals
 
 R1110uses three exact R1094headless prefixes after final source reconciliation.

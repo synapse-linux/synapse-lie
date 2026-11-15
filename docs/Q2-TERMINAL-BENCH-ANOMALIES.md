@@ -11,6 +11,24 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**R1115 precision control:** all three native-auto rows reproduce R1110 exactly
+when the observer installs no graph callback. Six actual GPU processes, observed
+BLAS APIs, complete local/native review and89inventory hashes pass. The existing
+F32-BLAS reference also ranks the terminal first in both critical prefixes
+(66.1769% and95.5859% raw mass); saved LIE ranks it first too. This does not
+identify an erroneous LIE kernel or justify lowering its numerical precision.
+The precision option affects multiple eligible operators, not only the first HC.
+Original live HTTP/KV/RNG state remains unobserved in this cold reconstruction.
+
+R1112's third-row invariance failure stays FAIL. R1114's versioned-ELF-path
+observer refusal also stays failed, with successful independent retirement.
+R1115 fixes that observation contract and is a new frozen scope. No Mini retry,
+score change, original harness patch or production policy/kernel change.
+A01/A02remain open; the register remains3closed/5open. The full original outcome
+remains16PASS/three genuineFAIL. Do not turn independent-backend disagreement,
+or agreement under a different precision option, into a quality verdict.
+[Actual precision controls and retained failures](development/validation/mini-reference-blas-control-r1112-r1115-2026-11-15.json).
+
 **R1110numerical follow-up:** three exact closed R1094prefixes, six saved-client
 GPU processes, all461hashes/native and complete local review pass. Cold LIE
 repeat rows are bit-identical. For the empty/bare-object frontiers, raw terminal

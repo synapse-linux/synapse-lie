@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## 2026-11-15 — qualified precision diagnostic, unchanged original quality score
+
+R1115's six independent-reference processes pass complete native/local review
+and89hash checks. The no-graph-callback observer preserves all three original
+R1110auto rows exactly. F32-BLAS reference places stop first at both critical
+prefixes, as does LIE; native-auto places it second. This is a conditional
+precision observation, not a full-graph accuracy oracle or original task replay.
+No LIE arithmetic/default change or new Mini attempt; original16/19score and
+three closed/five open issue IDs remain unchanged. Earlier R1112and R1114failed
+controls and successful external retirement are preserved, without rescoring.
+[Full scalar results, source provenance and limitations](development/validation/mini-reference-blas-control-r1112-r1115-2026-11-15.json).
+
 ## Latest closed selected diagnostic, 2026-11-14
 
 R1092 runs the original scheduler once with DRY allowed length8, otherwise the

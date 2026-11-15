@@ -20392,3 +20392,105 @@ claimed. No original task attempt, numerical rebuild/default change, owned
 job/lease/waiter/reservation or future grant remains. Any later work needs its
 own frozen scope and fresh live gates; standing owner-waived leases/ports stay
 explicit. [Qualified result and original-state limits](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json).
+
+
+## 2026-11-15 — R1112 reference precision diagnostic, no LIE/task change
+
+Frozen plan`724d319db59f5f36057e178b351a41a007169e5eeb4579ba551e2b371d6fa10a`,
+label`halo-q2-mini-reference-f32-control-20261115-r1112`. Six sequential saved
+independent-reference processes, auto versus existing F32 BLAS compute option,
+on the same three reconciled current headless prefixes. Reuse the R1031
+instrumented client5ba9a9a0 and R1016libraries; no source/device rebuild. Saved
+R1110 LIE and reference full rows are stage inputs. Auto mode must reproduce
+all R1110reference row bits; the first observed HC BLAS call must actually be
+F16-native versus F32-SGEMM as specified, not merely an environment flag.
+Identical first-HC embedding/norm and all complete finite rows are required.
+
+Fifty-eight HOST contract/refusal checks pass, with synthetic F32 metadata
+clearly labeled HOST-only; real native F32 proof remains mandatory. All29owned
+lifecycle bodies are unchanged. Fresh predecessor R1110 strong/release/external,
+registry, boot, KFD, model-stat, resources, ports and thermal gates pass and
+repeat before stage. CPU100C,1200s/case,4200sworkload/5400swhole; owned strong
+closure, collection/review, release and independent external scans required.
+No LIE rerun, Mini task attempt, model conversion/hash, install, remote build,
+host tuning, cleanup, production/default change or future grant. This is a
+numerical precision comparison, not a whole-graph accuracy or throughput claim.
+Standing owner-waived leases=[]/ports=[], no peer ACK or reservation. Notice
+is not admission; START/FINE require actual native receipts.
+
+## 2026-11-15 — R1112 failed numerical control, independently retired
+
+Plan724d319d admits02:00:15.244009UTC, keeper1041270/start27775664. All six
+reference commands and masked checks exit0; frozen review exits1 because the
+third auto row differs from R1110. First two auto rows reproduce exactly.
+The full frozen result remains FAIL; no partial PASS replaces it. Strong
+`9ed9e9421e75372c6f161bce6aa6706840020efc9c1d838a659da5ba7c489b28`
+and release`89a496850c7a9f2665ae213a7ad6aa7b75226a8ec29d23885802ef498be070ef`
+retain passed=false. Release02:05:05.036995UTC; independent external check0,
+two empty owned PID/start/group/KFD scans, free ports, unchanged model and
+correct registry/boot/receipts. All119collected inventory hashes verify.
+No original task retry, native failed receipt rewrite, quality fix or future
+grant. Graph-callback interference is a hypothesis, not an established cause.
+
+## 2026-11-15 — R1114 no-graph-callback reference control
+
+Frozen plan`6eb09653a792e6955567746bbd769e6a87c44e99e42b996ca5cc224d6bc911ea`,
+label`halo-q2-mini-reference-blas-control-20261115-r1114`: six sequential
+reference-only processes on the exact same three physical prefixes, auto/F32.
+The C17 observer forwards the unchanged decode API once and records only the
+actual first HC BLAS call. Context construction requires absent graph callbacks;
+no device data is copied for observation. All three auto rows must reproduce
+R1110bits. Actual loaded llama/GGML and ROCm/scalar-library hashes are required.
+No full-graph accuracy oracle or Mini/throughput qualification is claimed.
+
+Two direct HOST contract executions (normal/ASan/UBSan/defaultLSan) and six
+saved-input checks pass. CMake/CTest is absent: the initial preparation failure
+and separate invalid-wrapper-argv failure are preserved; no CTest run is claimed.
+Sixty-five scope/refusal controls pass, including exact failed-but-independently-
+retired R1112 handling. Twenty-eight lifecycle bodies and the child ownership
+loop are unchanged. The failed native parent is not relabeled passed.
+Fresh read-only registry/boot/KFD/model/resources/CPU/ports gates pass and repeat
+before stage. CPU100C,1200s/case,4200sworkload/5400swhole; automatic owned closure,
+collection/hash/review, release and external keeper verification. Owner-waived
+leases=[]/ports=[], peer_ACK_claimed=false. No LIE/model/task change, numerical
+rebuild, remote build/install, tuning, cleanup, reservation or future grant.
+This notice is not admission; START/FINE require actual receipts.
+
+R1114 admits02:28:24.814760UTC (keeper1042893/start27944621), masked
+preflight0. The first observer refuses a library's versioned canonical path,
+terminates only its own child and exits1; that child retains exit2 and
+MODEL_BINDING_FAILED. No full comparison or performance result exists.
+Strong72febb3b/released831ef19 remain passed=false. External checker0 confirms
+complete retirement at02:28:28UTC; collection exits0. Aliases resolve to
+libggml*.so.0.25.1 and libllama.so.0.5.0, with unchanged qualified byte sizes.
+No failed receipt or original source is rewritten.
+
+## 2026-11-15 — R1115 canonical-module identity correction only
+
+Frozen plan`5d92b52bba3c5924f00da523b2aff12f22c2c3ef464d836df7e230e27b1d6295`,
+label`halo-q2-mini-reference-blas-control-20261115-r1115`. Same C17 probe,
+physical inputs, six reference auto/F32 commands, precision/invariance review
+and bounds as R1114. Pin the five actual versioned module paths read-only,
+including each alias, exact size and SHA256. Loaded /proc mappings must match
+those paths and bytes; an alias is not confused with its canonical filename.
+Sixty-six HOST scope/refusal checks pass. The exact failed-but-externally-retired
+R1114 is required as parent, preserving its failure. Twenty-eight lifecycle
+bodies and the child ownership loop stay unchanged. Fresh live gates pass and
+repeat before stage. No new numerical compile, LIE/task/model/default change,
+remote build/install/tuning/cleanup/reservation/future grant. Standing owner
+waivers and all bounds remain as above; this notice is not admission.
+
+R1115 admits02:31:57.539308UTC (keeper1042967/start27965894). All six reference
+commands, masked checks, native and complete local reviews exit0;89collected
+hashes verify and all three auto rows equal R1110exactly. Strong
+`7ed9b34d4a8c7ebb7cc230a8661cbee85fe6d790c3af9dd3217b71d48cdb2b00`,
+release`2d42f5b7a1539d9eac184b5771155101565139e3cf851cabb7e5327c60a39b48`
+at02:36:43.243492UTC. Independent external checker0: both owned PID/start/group
+scans empty, KFD empty, ports8000/19880free, model/boot/registry/receipts intact.
+No .157job/lease/waiter/reservation/future grant remains. The F32-BLAS reference
+shares the first-place terminal rank with LIE in both critical cold prefixes;
+no whole-graph accuracy, original live-state causality or quality fix is claimed.
+No original Mini retry, score/harness change or numerical/default promotion.
+The initial local publication's frequency-as-temperature projection is retained
+and corrected before commit; native sensor values/outcomes remain unchanged.
+[Final controls and all retained failed boundaries](development/validation/mini-reference-blas-control-r1112-r1115-2026-11-15.json).
