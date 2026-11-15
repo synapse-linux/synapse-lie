@@ -1,3 +1,22 @@
+## 2026-11-15 — R1140 historical setup log availability checked
+
+TB-A03's exact original failed receipt is rehashed before inspecting accessible
+retained service evidence. Its task interval is12:00:12.320966Z–12:02:48.473017Z
+on November10; queries cover60seconds on either side. Both exact old-container
+suffix queries and the bounded Docker service journal query exit0with empty
+stdout/stderr: no matching container and no accessible journal entry in that
+interval. No container archive is available, so no copy or exec is attempted.
+
+This negative search does not prove the old daemon/journal identical to the
+current one or exclude a historical environment fault. The timed-out install
+subcommand, network/repository/lock/runtime cause remain unrecorded; the failed
+reward and original installer limits are unchanged. No reinstall, original
+task retry, service/container mutation or GPU/model operation. The same R1118
+keeper/boot is verified live before this read. Do not repeat this exact search
+without newly retained evidence. TB-A03and the stable3closed/5open remain open;
+continue the active original suite and actual model-state comparison.
+[Exact query exits, scope and evidence limits](development/validation/mini-ocaml-retained-service-logs-r1140-2026-11-15.json).
+
 ## 2026-11-15 — R1139 complete local HTTP/client/review wiring
 
 The prepared cold/RAM client now runs its unchanged actual HTTP helper through

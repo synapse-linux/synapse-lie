@@ -1,3 +1,13 @@
+## 2026-11-15 — R1140 read-only historical setup log lookup
+
+After verifying the same live R1118keeper/boot, only exact old-container name
+queries and a bounded historical Docker-service journal interval are read.
+All three queries exit0and return no entries. No archive copy, container exec,
+installer, dependency operation, service/container change, model/GPU access,
+stage, ownership request, reservation or future grant. No causal repair or
+original result change is inferred from missing accessible logs.
+[Exact read-only scope and limitations](development/validation/mini-ocaml-retained-service-logs-r1140-2026-11-15.json).
+
 ## 2026-11-15 — R1139 owned localhost protocol fixtures only
 
 Eight actual HTTP attempts contact only private ephemeral loopback ports and

@@ -11,6 +11,14 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1140checks remaining accessible historical setup logs for TB-A03: no matching
+old container and no Docker journal records in the exact failed-task interval
+plus60seconds. All three read-only queries exit0with no stderr. This does not
+prove the old environment healthy or reconstruct its daemon identity; cause
+remains unknown and the failure stays preserved. No reinstall/task retry or
+environment patch. Repeat this search only if new retained evidence appears.
+[Historical evidence availability](development/validation/mini-ocaml-retained-service-logs-r1140-2026-11-15.json).
+
 R1139completes local integration of the prepared cache diagnostic: eight real
 loopback HTTP attempts/five owned Python fixture servers, success plus two
 failure scenarios. Actual client/receipt/owner/close/review code passes with
