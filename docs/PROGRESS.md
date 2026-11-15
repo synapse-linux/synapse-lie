@@ -1,3 +1,35 @@
+## 2026-11-15 — R1135 first-target client/keeper identity bridge
+
+Inspection of the actual R1087keeper's final server-identity join finds a gap
+in R1134's unstarted wrapper: it returns server PID/start but not process group.
+A HOST regression executes the unchanged keeper join and reproduces successful
+capture followed by rejected closure. No original-model attempt used this
+client. R1134's source, successful data controls and historical receipts remain
+unchanged in place.
+
+The new private wrapper observes child PID/start/group at live readiness,
+before HTTP inference, and requires the admitted workload group. It keeps the
+original HTTP lifecycle receipt unmodified, writes a separate owned-session
+receipt and joins both through the closed reviewer. The unchanged helper also
+matches the actual earlier R1057capture-session source byte for byte; it is not
+treated as executed merely because it was later staged under R1087.
+
+Seven HOST ownership controls use nine real owned children, all exit0. The
+corrected two-server case joins both identities into the unchanged keeper.
+Wrong group/start, missing live proof, first-server failure and changed input
+prevent the next server without retry. Fifteen synthetic closed-review controls
+pass, including three new identity/group/receipt refusals and the previous12
+data controls. Peak HOST temperature93.625C, below98C. No HTTP server, model,
+GPU or native algorithm executes in these controls;585provider inputs and six
+reader-bundle modules remain unchanged.
+
+R1118is still the only admitted `.157`scope at09:37UTC:8/19PASS, zero exceptions,
+headless-terminal live. The corrected wrapper is preparation only, without a
+new frozen plan or admission. Finish/source-reconcile/strongly close and verify
+release before the first-target cold/RAM numerical comparison. No stable anomaly
+closes; checklist remains **3closed/5open**.
+[Reproduced gap, actual HOST child joins and source bindings](development/validation/mini-initial-target-owner-integration-r1135-2026-11-15.json).
+
 ## 2026-11-15 — R1134 bounded first-target data review and HTTP wiring
 
 Closed one preparation block for the existing TB-A01/A02 investigation. The

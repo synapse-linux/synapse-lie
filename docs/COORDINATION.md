@@ -1,3 +1,18 @@
+## 2026-11-15 — R1135 private owner-join integration only
+
+Seven local HOST controls start and retire nine owned Python children; none is
+an HTTP/model/GPU server. They reproduce the unstarted client's missing group
+receipt and qualify its PID/start/group bridge against the exact unchanged
+keeper join. Fifteen synthetic closed-review controls pass. Original R1134
+sources and receipts remain in place unchanged; the new wrapper supersedes
+only that unstarted client preparation, not any admitted/frozen scope.
+
+No target stage, FD, lease, waiter, reservation, model read, runtime change or
+new GPU admission. R1118's same keeper/server/ninth-task identities are confirmed
+live09:37UTC,8/19PASS/no exception. Its actual source/final-I/O/inventory closure
+and external release still precede any new frozen first-target numerical scope.
+No future grant. [Exact integration and qualification limits](development/validation/mini-initial-target-owner-integration-r1135-2026-11-15.json).
+
 ## 2026-11-15 — R1134 local diagnostic preparation only
 
 Normal/sanitized C17 HOST fixtures, mocked HTTP wiring and synthetic closed

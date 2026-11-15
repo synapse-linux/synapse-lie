@@ -11,6 +11,20 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**R1134/R1135 local preparation:** the first-target reader has16normal and16
+sanitized synthetic HOST cases. Client and closed-review checks pass. Reviewing
+the actual keeper integration then reproduces a missing process-group field in
+the unstarted client: capture would pass but final identity joining would fail.
+The corrected wrapper binds PID/start/group while the owned child is live,
+preserves the original HTTP receipt and passes the unchanged keeper join with
+two real HOST child processes. Seven ownership controls and15closed-review
+controls pass; no actual model request, original retry or GPU scope. Original
+R1134results remain unchanged. R1118still runs headless-terminal at09:37UTC,
+with8/19PASS and zero exceptions. This repairs preparation, not generation;
+three stable issues remain closed and five open.
+[Bounded data/client readiness](development/validation/mini-initial-target-data-review-r1134-2026-11-15.json) ·
+[Owner integration correction and regression](development/validation/mini-initial-target-owner-integration-r1135-2026-11-15.json).
+
 **R1133 checkpoint, 08:30UTC:** 8/19 original high tasks PASS, zero exceptions,
 headless-terminal active. Regex has four native parser rejections, including a
 physical empty final after646reasoning tokens; its cold reply2 is malformed too.
@@ -1738,7 +1752,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-15, R1131 completed-task audit / R1118 active)
+## Current stable issue register (2026-11-15, R1133 completed-task audit / R1135 preparation / R1118 active)
 
 **Three closed / five open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles

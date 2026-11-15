@@ -63,6 +63,11 @@ and12closed-review controls. The client reuses the unchanged qualified HTTP
 lifecycle and stops after a failure. The shared reader reports raw-row changes
 without treating them as a quality verdict. This is HOST preparation only:
 no new model request or GPU admission, and the original suite keeps running.
+The [subsequent keeper integration control](docs/development/validation/mini-initial-target-owner-integration-r1135-2026-11-15.json)
+reproduces and corrects a missing process-group receipt in the unstarted wrapper.
+Both real HOST child identities now join the unchanged keeper correctly; the
+original lifecycle receipt is preserved. Actual numerical GPU qualification
+and the five open Mini anomalies remain pending.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

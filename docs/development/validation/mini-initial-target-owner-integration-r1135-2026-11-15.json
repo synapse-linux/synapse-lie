@@ -1,0 +1,209 @@
+{
+  "schema": "synapse-lie.initial-target-owned-lifecycle-integration.v1",
+  "date": "2026-11-15",
+  "classification": "HOST-OWNED-PROCESS-INTEGRATION-NOT-INFERENCE",
+  "passed": true,
+  "prior_unstarted_client_issue": {
+    "path": "evidence/mini-initial-target-data-review-20261115-r1134/capture_session.py",
+    "source_sha256": "76fe68a00e6c1263cc981378f34942e8c8824c8afef6d4987e068e3387b0a38f",
+    "actual_HOST_capture_passed_but_keeper_join_failed": true,
+    "missing_field": "process_group",
+    "actual_model_or_GPU_attempts": 0,
+    "historical_R1134_results_and_sources_retained_unchanged": true
+  },
+  "corrected_private_preparation": {
+    "path": "evidence/mini-initial-target-owner-integration-20261115-r1135/capture_session.py",
+    "live_PID_start_and_group_bound_before_HTTP": true,
+    "server_must_stay_in_admitted_workload_group": true,
+    "original_lifecycle_receipt_preserved_without_overwrite": true,
+    "owned_session_receipt_and_server_start_joined_by_reviewer": true,
+    "both_closed_server_identities_join_existing_keeper": true,
+    "stop_on_changed_input_failed_proof_or_identity_without_next_server_or_retry": true,
+    "original_HTTP_lifecycle_and_six_reader_bundle_modules_unchanged": true,
+    "new_plan_frozen_or_GPU_admitted": false
+  },
+  "actual_earlier_HTTP_helper": {
+    "scope": "halo-q2-mini-real-sampling-20261114-r1057",
+    "source": "evidence/mini-real-sampling-capture-kit-20261114-r1049/capture_session.py",
+    "sha256": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd",
+    "actual_prior_capture_session_source_matches": true
+  },
+  "qualification": {
+    "HOST_owner_controls": 7,
+    "actual_owned_HOST_children": 9,
+    "actual_child_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "unchanged_keeper_join_AST_sha256": "fcb9cca965dd91c68ed945e73bc6c38e00d4683d904e1f5171a855e79692600c",
+    "HOST_synthetic_closed_review_controls": 15,
+    "prior_12_data_checks_retained": true,
+    "new_identity_group_receipt_refusals": 3,
+    "actual_HTTP_or_model_or_GPU_execution_proven": false
+  },
+  "controls": [
+    {
+      "name": "prior-missing-group",
+      "prior_unstarted_client_closure_gap_reproduced": true
+    },
+    {
+      "name": "current-owned-group",
+      "exact_two_real_child_identities_join_existing_keeper": true
+    },
+    {
+      "name": "child-escapes-group",
+      "failed_before_next_server_or_retry": true
+    },
+    {
+      "name": "returned-start-differs",
+      "failed_before_next_server_or_retry": true
+    },
+    {
+      "name": "runtime-proof-not-called",
+      "failed_before_next_server_or_retry": true
+    },
+    {
+      "name": "first-server-fails",
+      "failed_before_next_server_or_retry": true
+    },
+    {
+      "name": "input-changes-after-cold",
+      "failed_before_next_server_or_retry": true
+    },
+    {
+      "name": "none",
+      "accepted_as_data_only": true,
+      "raw_difference_preserved": true
+    },
+    {
+      "name": "different-row",
+      "accepted_as_data_only": true,
+      "raw_difference_preserved": true
+    },
+    {
+      "name": "closed-exit",
+      "refused": true
+    },
+    {
+      "name": "wrong-cache",
+      "refused": true
+    },
+    {
+      "name": "same-count-wrong-physical-input",
+      "refused": true
+    },
+    {
+      "name": "changed-request",
+      "refused": true
+    },
+    {
+      "name": "wrong-retirement",
+      "refused": true
+    },
+    {
+      "name": "failed-final-IO",
+      "refused": true
+    },
+    {
+      "name": "runtime-digest",
+      "refused": true
+    },
+    {
+      "name": "case-order",
+      "refused": true
+    },
+    {
+      "name": "selected-trace",
+      "refused": true
+    },
+    {
+      "name": "response-tamper",
+      "refused": true
+    },
+    {
+      "name": "root-group-mismatch",
+      "refused": true
+    },
+    {
+      "name": "start-identity-mismatch",
+      "refused": true
+    },
+    {
+      "name": "owned-receipt-mismatch",
+      "refused": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "HOST-owner-controls",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 86.375
+    },
+    {
+      "name": "HOST-reviewer-controls",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 93.625
+    }
+  ],
+  "observed_original_suite_checkpoint": {
+    "observed_at": "2026-11-15T09:38:53.211034+00:00",
+    "completed": 8,
+    "passed": 8,
+    "exceptions": 0,
+    "active_runner": "RUNNER-09",
+    "whole_suite_complete": false
+  },
+  "original_native_provider_source_files_unchanged": 585,
+  "original_Mini_Harbor_parser_verifier_or_task_modified": false,
+  "runtime_kernel_model_or_sampling_changed": false,
+  "original_task_attempts_added": 0,
+  "source_GPU_final_inventory_or_model_quality_authenticated": false,
+  "new_GPU_stage_job_or_admission": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "remaining": [
+    "Finish unchanged R1118 and reconcile its original source, trace caps, actual final I/O and final inventory.",
+    "Require actual strong closure and external release before freezing a new cold/RAM first-target numerical scope.",
+    "Retain the corrected ownership bridge in that fresh scope, with current predecessor and actual live runtime guards.",
+    "Execute and independently reconcile the actual numerical comparison; HOST owner checks do not substitute for it.",
+    "Keep malformed/empty generation, excessive thinking, application correctness and semantic-cycle findings open until causal corrections are verified."
+  ],
+  "source_sha256": {
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/owner-controls.py": "b11ec2e5f3273dae6707dd6c2c7b3d8a1e017d89fed8e29851bab7f2c5e7a924",
+    "evidence/mini-initial-target-data-review-20261115-r1134/capture_session.py": "76fe68a00e6c1263cc981378f34942e8c8824c8afef6d4987e068e3387b0a38f",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/capture_session.py": "4afe5e22e9123d24459aa44b241694b7007b17bdab59b2f697685e28efb62d89",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/capture_helpers.py": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/client_prototype.py": "d3815d21e68db82af90fe92e40af35a9a72bfd36001ca2160c43ed7205c7a514",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/session_validation.py": "3764a5b84faf45fe791b41d6466f1289ec9fdf41b6d5145135953940b4717151",
+    "evidence/mini-selected-sampling-equivalence-20261114-r1087/window-controller.py": "a6a9d4d2a9d1ea8d259175b8dea36a914f46538dc672393bd5f162295e980c7f",
+    "evidence/mini-real-sampling-compatible-python-20261114-r1057/window-plan.json": "62b78dc8d284e62ff4addf07a404b79c0caf4294672db730e65c68a32af9dd1c",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/reviewer-controls.py": "1b3d72556c2685425fe6f5ce15abad326e3bfec8d9270f3cb4c954f2b8db6907",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/review_capture.py": "c6f64ecf1cd56246c8577e2f2e4779060cb1172f546e02f8d8bb2cdff14b9538",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/initial-readers.zip": "08c7568451b33d868b403e0bd4d9645b14062b53d2d0aff14b962cce9ed5e5a4",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/publish.py": "3596050d3984c7a1492b653df2fbbc6ee003be8983b3966fb84a69f9a0dc005a"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/owner-controls.json": "f286f0c38eb9d2b5da9c631db167d06bb2963c126c427021c59eac2c18fcaefb",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/reviewer-controls.json": "8d78edee1e8a00ca4258f2d17b1dbe97f24b5e71f437d7003e213dba6909b06e",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/unchanged-input-sources.json": "48142c5c47f2993059acec8e46849b36c24e6bf1dd17b9b6d122d9556ca88d4e",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/status-checkpoint.json": "33af2822a9deb7d4724ed9c99b6056dfc0394d232252bd9161700cf535e98a5b",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/HOST-owner-controls/plan.json": "8216fbab08cd102ccc4811f78d328a75ef52c23201ab3e80c59c886561cd05bf",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/HOST-owner-controls/result.json": "136a015472a7e05adb1e0ea0f453ce579dcc278ba621b7aa6025eb9022999f2e",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/HOST-owner-controls/command.log": "c8974f50bfc2a3c99b5f1a602e99a6e43069ac6e7d946283fe9eb715f609ef64",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/HOST-reviewer-controls/plan.json": "7bd6e873f037249310145f2c82f5f94139b588294393137bde0cf506c56e74bd",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/HOST-reviewer-controls/result.json": "97c5710a0d36cacd868ac976fa43ad297e94ae256a7859b1d9877a3ba1cd27a0",
+    "evidence/mini-initial-target-owner-integration-20261115-r1135/HOST-reviewer-controls/command.log": "c4fa71c091993cec68fbe64ccabb812716d5a31cf1fe3a975501ca764fcbbc5d"
+  },
+  "future_grant": false
+}
