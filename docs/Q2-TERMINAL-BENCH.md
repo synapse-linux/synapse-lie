@@ -69,6 +69,21 @@ replay, model accuracy, a new Mini result or a quality fix. The earlier masked
 R1166plan-field failure is preserved.
 [Exact reached depths, state comparisons and failures](development/validation/mini-matched-prefix-r1166-r1167-2026-11-15.json).
 
+## Original zero-token first-row comparison — 2026-11-15 (R1169/R1170)
+
+The preserved Cython reply21case is now measured. Cold31184-token prefill,
+partial28672-token RAM reuse plus2512prefill, and exact31184reuse yield identical
+first rows, selected token and RNG-after. The actual original zero-output row
+also matches bit for bit, joined to final original record622and its native step.
+Two saved draws on the same row reproduce independently in reference and C17:
+the original stop and the seed42non-stop choice. All effective non-seed controls/history/
+compiled breakers match; recorded entropy differs. Original stop mass is0.119680
+after filtering, raw rank3. This diagnoses that choice, not model accuracy or
+a quality correction. Both servers/review exit0;96collected hashes and local
+replay pass. The original external-port failure1and later retirement0remain
+separate. No original task or harness changes, retry, rescore or EOS mask.
+[Exact bindings, observed choices and remaining accuracy gate](development/validation/mini-cython-first-row-r1168-r1170-2026-11-15.json).
+
 ## Historical high-profile checkpoints before final collection
 
 R1133 checkpoint, 08:30 UTC: **8/19 PASS, zero exceptions**, headless-terminal

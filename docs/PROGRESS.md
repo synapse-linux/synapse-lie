@@ -1,3 +1,41 @@
+## 2026-11-15 — R1169/R1170 original Cython zero-token row reproduced exactly
+
+The preserved31Kcase is now executed: two original49e8053bservers/four derived
+max_tokens1seed42calls, original prompt31184and prime30703, native262144context,
+chunk2048and embedded MTP. Cold, partial28672-token RAM restore and exact31184-
+token reuse have bit-identical248320-entry first rows, selected token and RNG-
+after. Prefill is31184/2512/0respectively. Crucially, the actual original empty
+reply21row is also bit-identical. Its record622and header match exact byte ranges
+in the final hash-verified original trace; the retired native step and original
+inputs join the final inventory. The original source-recorder cap remains failed.
+
+Two actual saved decisions are independently replayed on that same row: the
+original zero-output draw and the new seed42draw. Effective non-seed controls, histories
+and1714compiled DRY records match; recorded entropy differs. Reference and C17
+samplers both reproduce each recorded token/RNG exactly. One chooses the stop
+token, the other does not. The original stop has filtered probability0.119680
+and raw rank3. This explains the differing choices on an equal row; it is not
+proof that the underlying Q2 neural distribution is accurate or a quality fix.
+No first-row cache/state or sampler discrepancy is observed in this actual case.
+
+R1169plan8dcc1762admits22:21:04UTC and releases22:22:21UTC. Both servers,
+preflight/workload/review exit0. Original external checker1on unbindable ports
+is preserved; later unchanged checker0confirms full retirement/model/boot/registry
+and ports. Collection verifies96files; local replay equals native review.
+HOST metadata/replay checks pass under98C, peak94.875C. No original task retry,
+Harbor/parser/verifier edit, EOS mask, response repair or inference change.
+Initial metadata-join and stale-qualification refusals are retained and corrected
+without rewriting original evidence. The issue register remains **3 closed /
+5 open**; this is a diagnosed subcase, not resolution of all empty answers.
+
+Next compare this actual row with the independent reference backend. Its current
+C17 input parser refuses an empty generated prefix, so that bounded diagnostic
+contract must first support this real case and retain its other refusal gates.
+Do not repeat unchanged DRY/cache/MTP controls or reopen the original-F32 loader
+work already qualified in R897/R900/R902; current provider precision provenance
+remains bound separately from independent neural accuracy.
+[Actual first-row equality, two-draw causality and limits](development/validation/mini-cython-first-row-r1168-r1170-2026-11-15.json).
+
 ## 2026-11-15 — R1167 matched-prefix AR/MTP state comparison completes
 
 The actual C17 numerical client is linked to the same64archives as selected
