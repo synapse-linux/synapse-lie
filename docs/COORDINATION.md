@@ -1,3 +1,27 @@
+## 2026-11-15 — original OpenSSL failure preserved; R1094 continues
+
+At00:38:06UTC,17original tasks are complete,14PASS/threeFAIL/no exception.
+OpenSSL fails in274.411448s; overfull-hbox runner1020338/start27191497 starts
+00:22:53.121865UTC in the same group825956, keeper/server/observer unchanged.
+No retry, new GPU admission, package/harness change or future grant.
+
+R1108's eight masked read-only HOST checks inspect only closed native/source/
+witness/output records, exit0/peak94.25C. Native verifier5PASS/1FAIL: generated
+Python-script child exit1, missing cryptography. One separate syntax rejection;
+all eight physical/native boundaries match. Raw copies are private; active
+overfull interactions are excluded. Local publication exit1 is preserved apart
+from native outcomes. Native/private20/verifier hashes await full collection;
+the prepared post-release reader is extended to17early cases, not executed.
+[Actual failed task and explicit attribution limits](development/validation/mini-openssl-closed-native-r1108-2026-11-15.json).
+
+At00:43:14UTC, overfull-hbox is PASS in913.695918s/no exception:18tasks
+complete,15PASS/threeFAIL. Final MTEB runner1031830/start27283423 starts
+00:38:12.383859UTC in group825956; same keeper/server/observer. A numeric-only
+read proves overfull-after equals MTEB-before (reasoning-only stop/empty-open1);
+the current counters2locate a new signal during MTEB, without native verdict or
+active interaction access. All three boundary metadata hashes await final
+collection. No new GPU scope, task retry, harness change or future grant.
+
 ## 2026-11-15 — R1107 local input preparation grants no numerical window
 
 Only local HOST input checks run: three exact already-prepared headless prefixes,

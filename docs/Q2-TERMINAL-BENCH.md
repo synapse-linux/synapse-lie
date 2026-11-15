@@ -38,8 +38,8 @@ is disabled. No full-suite result or promotion yet. The earlier R1093 transport
 failure occurs before any stage/model/task attempt and remains preserved.
 [Full original qualification scope and live admission](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-At00:19:35 UTC on November15, **sixteen of19 tasks are finished: fourteen PASS, two FAIL**.
-`openssl-selfsigned-cert` is running. This is finished-task metadata from the same live scope;
+At00:43:14 UTC on November15, **eighteen of19 tasks are finished: fifteen PASS, three FAIL**.
+Only `mteb-retrieve` is running. This is finished-task metadata from the same live scope;
 whole-window collection, retirement and final inventory reconciliation are pending.
 
 | Finished original task | R1094 LIE | Published Gufo reference | Outcome |
@@ -60,6 +60,26 @@ whole-window collection, retirement and final inventory reconciliation are pendi
 | configure-git-webserver | 358.137s (5m58s) | 1473.760s (24m34s) | Both PASS |
 | build-cython-ext | 1478.647s (24m39s) | 5646.987s (1h34m07s) | Both PASS |
 | extract-elf | 1146.448s (19m06s) | 3603.616s (1h00m04s) | Both PASS |
+| openssl-selfsigned-cert | 274.411s (4m34s) | 643.870s (10m44s) | LIE FAIL; Gufo PASS |
+| overfull-hbox | 913.696s (15m14s) | 890.271s (14m50s) | Both PASS |
+
+Numeric before/after metadata locates a new reasoning-only stop/empty-open
+response during the active MTEB task: baseline1, current2. The finished
+overfull-after and MTEB-before files match exactly; no earlier task is blamed.
+Native response classification and task outcome remain pending. No active
+interaction is read; no new repeat episode/backend error is recorded at this
+checkpoint. The linked progress record preserves the source-bound counters.
+
+OpenSSL's original verifier passes five tests and fails execution of the
+generated Python verification script: child exit1/ModuleNotFoundError:
+cryptography, line146. No task exception or backend error is recorded.
+Its eight model replies include one NO_JSON_OBJECT rejection, with a diagnostic
+invalid control character at429of435lstripped characters, before EOF. All eight
+physical/native boundaries match. The rejected reply mentions neither the
+dependency nor its installation; a causal link to the later failure is unproved.
+Accepted command-pattern evidence does not establish successful installation
+or grader environment equality. No script, package, harness or score is repaired.
+[Native OpenSSL failure and bounded dependency/format evidence](development/validation/mini-openssl-closed-native-r1108-2026-11-15.json).
 
 Cython's completed native audit finds34replies, no parser rejection/empty final/
 empty wait/backend failure/token-repeat episode; all eleven original verifier

@@ -2,17 +2,17 @@
   "schema": "synapse-lie.original-task-published-timing-progress.v1",
   "run_label": "halo-q2-mini-length8-full-20261114-r1094",
   "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-  "observed_at": "2026-11-15T00:20:36.133601+00:00",
+  "observed_at": "2026-11-15T00:43:14.937574+00:00",
   "state": "ADMITTED",
   "preliminary_metadata_only": true,
   "full_collection_and_review_pending": true,
-  "completed_LIE_tasks": 16,
+  "completed_LIE_tasks": 18,
   "requested_tasks": 19,
-  "current_session_state": "RUNNER-17",
+  "current_session_state": "RUNNER-19",
   "live_generation_counters": {
     "backend_failed": 0,
-    "reasoning_only_stops": 1,
-    "empty_open": 1,
+    "reasoning_only_stops": 2,
+    "empty_open": 2,
     "empty_closed": 0,
     "empty_no_reasoning": 0,
     "token_loop_episodes": 1,
@@ -21,9 +21,9 @@
     "token_loop_stopped_jobs": 0
   },
   "live_counters_are_not_native_parser_or_task_verdicts": true,
-  "LIE_passed_tasks": 14,
-  "LIE_failed_tasks": 2,
-  "LIE_completed_wall_sum_s": 19242.45335,
+  "LIE_passed_tasks": 15,
+  "LIE_failed_tasks": 3,
+  "LIE_completed_wall_sum_s": 20430.560716,
   "rows": [
     {
       "task": "break-filter-js-from-html",
@@ -287,15 +287,31 @@
     },
     {
       "task": "openssl-selfsigned-cert",
-      "LIE_state": "pending",
+      "LIE_state": "finished",
       "Gufo_passed": true,
-      "Gufo_published_wall_s": 643.87
+      "Gufo_published_wall_s": 643.87,
+      "LIE_passed": false,
+      "LIE_wall_s": 274.411448,
+      "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 1469,
+      "LIE_application_phase_rates": {
+        "prefill": 1159.3115577943404,
+        "decode": 43.36239254431466
+      }
     },
     {
       "task": "overfull-hbox",
-      "LIE_state": "pending",
+      "LIE_state": "finished",
       "Gufo_passed": true,
-      "Gufo_published_wall_s": 890.271
+      "Gufo_published_wall_s": 890.271,
+      "LIE_passed": true,
+      "LIE_wall_s": 913.695918,
+      "LIE_exception_type": null,
+      "LIE_reasoning_tokens": 19594,
+      "LIE_application_phase_rates": {
+        "prefill": 1140.772413209318,
+        "decode": 40.27138226963715
+      }
     },
     {
       "task": "mteb-retrieve",
@@ -331,12 +347,27 @@
   ],
   "source_sha256": {
     "plan": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
-    "observation_snapshot": "1f408ff265a44d0e0c167ed8b119e713a1bd4786d8925d7ac38aef53dfa09279",
+    "observation_snapshot": "453d8018687eaf1199f7340e1083df3b1a6e11bd73208f4e0df1522af190910c",
     "reference_report": "8715a3c33b549963e7982e892c3191e0432f1df1c717b933f8844b2d41a771f0",
-    "projection": "3ba80af74234841e78411cb823af0d91785afbfe255f333716e507f9ba09a455",
+    "projection": "e3ef68990f71b629846409a5f249867260f2521a685fa00f2638e4b06930ed5a",
     "finished_OCaml_phase_observation": "338cece852b73ca4695bae0ac2bc0493945ee525debfbac77c24d123cd88e8e1",
     "status-20261114T200533886709Z.json": "c68bd08b0ca0f9a3b21f19faba72a2263a05190d93b423c24cc55ebeb0e1b19f",
-    "status-20261114T201223541178Z.json": "f92c64d072f5e4fc7a7568a47a5a299291b36392bf6e3bcde522021779ce2d17"
+    "status-20261114T201223541178Z.json": "f92c64d072f5e4fc7a7568a47a5a299291b36392bf6e3bcde522021779ce2d17",
+    "MTEB_counter_boundary_observation": "88fa3c0111962d60ffebc082763f90bbc4890c4cc9fc3876218c7e30aff82b90"
   },
-  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-1f408ff265a44d0e0c167ed8b119e713a1bd4786d8925d7ac38aef53dfa09279.json"
+  "MTEB_numeric_empty_stop_signal": {
+    "before_task_reasoning_only_stops": 1,
+    "current_scope_reasoning_only_stops": 2,
+    "before_task_empty_open": 1,
+    "current_scope_empty_open": 2,
+    "new_reasoning_only_stops_since_MTEB_start": 1,
+    "new_empty_open_since_MTEB_start": 1,
+    "before_task_metadata_sha256": "2eb4f0cd1620f9007d79f23b336c377bf1f8f897f5d20c14d8a7f8aa638a6872",
+    "same_as_finished_overfull_after_metadata": true,
+    "native_response_classification_pending": true,
+    "active_task_interactions_read": false,
+    "task_outcome_inferred_from_counter": false
+  },
+  "MTEB_counter_boundary_observation": "evidence/mini-full-progress-20261114-r1094/finished-overfull-counters-20261115T004158377390Z.json",
+  "private_observation_snapshot": "evidence/mini-full-progress-20261114-r1094/observation-snapshot-453d8018687eaf1199f7340e1083df3b1a6e11bd73208f4e0df1522af190910c.json"
 }

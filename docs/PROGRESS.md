@@ -1,3 +1,39 @@
+## 2026-11-15 — original OpenSSL FAIL: missing script dependency, separate syntax fault
+
+R1094OpenSSL fails in274.411448s (4m34s), reward0/no exception. At00:38:06UTC,
+17/19tasks are complete:14PASS/threeFAIL; overfull-hbox is active. R1108reads
+only completed evidence. The original verifier passes five of six tests, then
+test_python_verification_script fails at line146 because its child exits1:
+ModuleNotFoundError: cryptography. Directory/key/certificate/combined-PEM and
+verification-file checks pass. No solution, dependency, verifier or score is
+repaired; this is not a backend exception.
+
+Eight model replies include one native NO_JSON_OBJECT rejection at reply3,
+zero empty finals/token episodes/backend failures. A diagnostic JSON parser
+finds an invalid control character at429of435lstripped characters, before EOF.
+All eight physical/native boundaries match through the unchanged C17 metadata
+decoder; malformed content is generated, without inspected HTTP/channel/native
+truncation. Accepted turns contain install/import/script-invocation patterns,
+but complete install outcome and grader interpreter/package inventory were not
+captured. The rejected reply mentions neither cryptography nor pip install;
+causality between that rejection and the later dependency failure is unproved.
+
+Eight HOST reads exit0, peak94.25C. Local publication exit1 from a wrong report
+component lookup is retained with its failed source, then corrected without
+changing evidence or workload. Native/private20/verifier hashes still require
+final inventory reconciliation; the prepared reader now covers17early cases.
+No current numerical result, original retry or quality fix;3closed/5open.
+[OpenSSL failure, physical boundary and dependency limits](development/validation/mini-openssl-closed-native-r1108-2026-11-15.json) ·
+[Current original timings](development/validation/mini-dry-length8-full-original-progress-r1094-2026-11-14.json).
+
+At00:43:14UTC, overfull-hbox is also PASS in913.695918s (15m14s), no exception:
+18/19complete,15PASS/threeFAIL; only mteb-retrieve remains active. Immutable
+overfull-after and MTEB-before metadata match, both with one reasoning-only
+stop/empty-open response. Current numeric counters reach two of each, locating
+the new signal during MTEB; no active interaction is read and native response
+classification/outcome remain pending. There is still only the earlier one
+answer-repeat episode, with no backend failure. No anomaly is closed.
+
 ## 2026-11-15 — fresh-frontier input contract adapted without an original-logit claim
 
 R1107adapts the diagnostic input validator to the three exact current prefixes,
@@ -331,7 +367,7 @@ covering all19 worst-case commands, not an ETA or future reservation. Outcomes
 and full-suite qualification remain pending; stable checklist stays3closed/5open.
 [Actual admission, retained zero-stage failure and exact source bindings](development/validation/mini-dry-length8-full-original-start-r1094-2026-11-14.json).
 
-Finished-task checkpoint at00:19:35 UTC on November15: `break-filter-js-from-html` PASS
+Finished-task checkpoint at00:43:14 UTC on November15: `break-filter-js-from-html` PASS
 in1034.756615s (17m15s), `fix-ocaml-gc` PASS in1475.389489s (24m35s), both
 without exception. `pypi-server` PASS in354.876304s (5m55s) and
 `nginx-request-logging` PASS in323.957702s (5m24s), also without exception.
@@ -345,8 +381,10 @@ in244.713205s (4m05s), also without exception. `cobol-modernization` PASS in
 2420.016974s (40m20s), no exception; configure-git-webserver also passes in
 358.137279s (5m58s), no exception. Build-cython-ext also passes in1478.646637s
 (24m39s), no exception. Extract-elf also passes in1146.447626s (19m06s), no
-exception. OpenSSL-selfsigned-cert is active under the same keeper.
-Sixteen of19tasks complete,14PASS/2FAIL, no retry.
+exception. OpenSSL-selfsigned-cert FAIL/reward0/no exception in274.411448s
+(4m34s). Overfull-hbox also passes in913.695918s (15m14s), no exception;
+only mteb-retrieve is active under the same keeper.
+Eighteen of19tasks complete,15PASS/3FAIL, no retry.
 The metadata-only projection pairs these with retained published Gufo
 1043.912s/4073.976s/991.903s/375.858s/347.466s/303.541s/8722.055s/1003.946s
 reference times; Gufo headless PASS takes5029.657s, which is not a paired speed
