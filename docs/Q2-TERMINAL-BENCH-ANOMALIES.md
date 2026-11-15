@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1130 completes only offline reader readiness: 12 synthetic HOST cases, one
+CTest and two missing-fresh-capsule refusals pass. It binds the actual original
+rows without promoting source hashes to execution proof. Both malformed calls
+restored 6,144 RAM tokens, but cache correctness has not yet been compared with
+the cold state. All 585 qualified native-provider inputs remain unchanged.
+No original retry, generation repair, GPU scope or newly closed anomaly.
+Final original inventory reconciliation and the actual-versus-cold comparison
+remain pending; terminal agreement would not validate the first-answer frontier.
+[Reader controls and remaining gates](development/validation/mini-original-frontier-offline-reader-r1130-2026-11-15.json).
+
 **R1124checkpoint:** six original high tasks pass, zero exceptions,
 cobol-modernization active at06:04UTC. The C17 first-target diagnostic now has
 an explicit default-off server integration, with13normal and13sanitized HOST

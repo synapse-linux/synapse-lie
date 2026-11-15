@@ -1,3 +1,24 @@
+## 2026-11-15 — R1130 shared original/fresh row reader, HOST only
+
+Centralized the owned qualified R1110 scalar math and capsule reader under
+`tools/qualification/qwen_actual_frontier`; math is byte-identical and the
+capsule reader changes only its relative import. The new original-row wrapper
+binds case, full committed-token frontier, source digests and private finite F32
+rows. It preserves signed differences, offsets, bit mismatches and fresh-repeat
+failures. Source digests never become GPU, final-I/O or quality authentication.
+
+Twelve synthetic Python cases and one standalone CTest pass. Two actual input
+bindings are prepared privately, and both refuse missing fresh capsules instead
+of manufacturing a comparison. Both malformed original calls restored 6,144 RAM
+tokens with zero live-cache tokens; this is not proof of a cache defect. All 585
+qualified native-provider source inputs remain unchanged. No native code change,
+new sanitizer result, model forward, remote stage, new frozen GPU scope or task
+attempt is claimed. Stable anomaly checklist remains three closed/five open.
+After R1118 releases: reconcile original prefixes/witnesses/final inventory,
+then bind and run a separately frozen actual-versus-cold numerical comparison.
+Matching terminal rows alone will not qualify the earlier first-answer frontier.
+[Checks, exact cache counters and remaining gates](development/validation/mini-original-frontier-offline-reader-r1130-2026-11-15.json).
+
 ## 2026-11-15 — R1127/R1128 actual OCaml prompt and stop; R1129 original-row inputs
 
 The completed OCaml calls1/7/8/9 include1/13/15/17messages and match the original

@@ -20,6 +20,15 @@ prove the earlier neural/cache state correct. Two actual original logit rows
 and an unchanged positive-control input are prepared for a later cold-prefix
 comparison; no new model scope is admitted.
 
+The [shared original/fresh data reader](docs/development/validation/mini-original-frontier-offline-reader-r1130-2026-11-15.json)
+now passes 12 synthetic HOST tests and one standalone CTest. It preserves row
+differences and refuses mismatched inputs, corrupt/private-file violations and
+mid-review changes. Both actual malformed calls restored 6,144 RAM-cache tokens;
+this is a diagnostic observation, not a cache-defect verdict. The reader checks
+data integrity only: actual GPU/source authentication and original-versus-cold
+numerical comparison remain pending. Native core, sampler and numerical code
+are unchanged; no original task or parser is repaired.
+
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,
 one attempt each. The retained baseline is17PASS/2FAIL/no exception; the

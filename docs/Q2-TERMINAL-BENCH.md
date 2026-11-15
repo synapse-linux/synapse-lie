@@ -53,6 +53,14 @@ reconciliation must precede a fresh cold-prefix scope. Those rows will help
 test a state/precision discrepancy; they do not already prove one.
 [Original prompt/output/stop controls and prepared comparison](development/validation/mini-high-ocaml-template-stop-r1127-r1129-2026-11-15.json).
 
+R1130 adds the shared offline original/fresh row reader: 12 synthetic HOST cases
+and one CTest pass, including mismatched case/frontier, private-file, row and
+mid-review-change refusals. Actual original inputs also refuse absent fresh
+capsules. The two malformed calls restored 6,144 RAM-cache tokens each; no cache
+bug or numerical fix is proven. No original attempt, core/numerical change or
+new GPU scope occurs. Source and GPU authentication remain external gates.
+[Exact data contract, controls and private-binding receipts](development/validation/mini-original-frontier-offline-reader-r1130-2026-11-15.json).
+
 R1125also completes the new diagnostic's real-provider HOST link without
 changing that active binary:59C17archives rebuilt, six numerical archives
 preserved; masked no-model startup and ELF interface comparisons pass. Target

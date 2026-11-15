@@ -1,0 +1,159 @@
+{
+  "schema": "synapse-lie.original-frontier-offline-reader-readiness.v1",
+  "date": "2026-11-15",
+  "classification": "HOST-OFFLINE-DATA-REVIEW-NOT-INFERENCE",
+  "passed": true,
+  "shared_reader": "tools/qualification/qwen_actual_frontier",
+  "fixed_contract": {
+    "vocabulary": 248320,
+    "format": "little-endian-F32",
+    "row_bytes": 993280
+  },
+  "immutable_R1110_scalar_math_unchanged": true,
+  "immutable_R1110_capsule_reader_only_relative_import_changed": true,
+  "source_runtime_and_original_final_inventory_authentication_owned_by_outer_scope": true,
+  "synthetic_HOST_unittest_cases": 12,
+  "CTest_passed": 1,
+  "actual_command_exits": [
+    0,
+    0,
+    0
+  ],
+  "checks": [
+    {
+      "name": "HOST-checks",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 94.75
+    },
+    {
+      "name": "HOST-actual-inputs",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 87.25
+    }
+  ],
+  "meaningful_controls": [
+    "Original/fresh/reference row roles and signed differences",
+    "Nonzero constant offset retained even when centered RMS is zero",
+    "Signed-zero bit changes distinguished from numeric RMS",
+    "Fresh-repeat mismatch remains visible, not converted into equivalence",
+    "Wrong original case, frontier geometry, types or unknown authority flag refused",
+    "Wrong original digest, short or nonfinite row refused",
+    "Nonprivate paths, symlink and hardlink refused",
+    "Swapped fresh-case/reference geometry refused",
+    "Metadata or row changed after initial pair review refused"
+  ],
+  "actual_original_inputs": [
+    {
+      "category": "break-json-syntax",
+      "original_task": "break-filter-js-from-html",
+      "original_reply": 5,
+      "case_sha256": "111e34065f337612318c1402b76a5f48bce674a7be17ff24ea76c05ed5cba9a5",
+      "actual_row_sha256": "a059225f488f521a6d1546a1a3ea1e6a0c26e8923ca7a6413785df0544cdf572",
+      "original_binding_file": "evidence/mini-original-frontier-data-review-20261115-r1130/private-bindings/break-json-syntax.binding.json",
+      "original_binding_sha256": "182f701343d7d069713dbe69485054ff458234f67cea4275a059da96bfd5efec",
+      "source_witness_sha256": "a1975c4ee7daf4cda06dddd1405b5b3fb39384c92926aad011e99fc74e2a9380",
+      "source_prefix_sha256": "08b5c3dcb17e718273c2852fbfeaa4bdbae779e4705982df4863cbb3f2ad732d",
+      "source_original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+      "prompt_tokens": 8169,
+      "all_committed_output_tokens": 10964,
+      "position": 19133,
+      "cache": {
+        "cached_tokens": 6144,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 2025,
+        "prefill_calls": 1,
+        "cache_restore_ns": 5272294,
+        "cache_capture_ns": 139503806
+      },
+      "finish_natural_stop": true,
+      "forced_reasoning_tokens": 0,
+      "missing_fresh_capsules_refused": "capsule_directory_invalid",
+      "source_final_inventory_reconciliation_pending": true,
+      "fresh_numerical_comparison_executed": false
+    },
+    {
+      "category": "ocaml-plain-nonjson",
+      "original_task": "fix-ocaml-gc",
+      "original_reply": 8,
+      "case_sha256": "a686bf68c3bb6d9bb0f7e5fba5c39a1a5e2f121f4933c92d4d59616045f5ffb8",
+      "actual_row_sha256": "480c24370e035aa3a5be7010fed47f61701a71487577490443bbb081d34899e3",
+      "original_binding_file": "evidence/mini-original-frontier-data-review-20261115-r1130/private-bindings/ocaml-plain-nonjson.binding.json",
+      "original_binding_sha256": "55307979137e880288df636c3f6fc9eb20d923beda0c7ace524c98cb869bf7ab",
+      "source_witness_sha256": "5576d46598c3ba8b411fd6da9358e9c90c231470b9cf7aabb4d30d9f6c1f5fda",
+      "source_prefix_sha256": "112ef355262d1ca7b3af70f3f91d3399897b6c4f99872d75637de87552175720",
+      "source_original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+      "prompt_tokens": 9911,
+      "all_committed_output_tokens": 3111,
+      "position": 13022,
+      "cache": {
+        "cached_tokens": 6144,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 3767,
+        "prefill_calls": 2,
+        "cache_restore_ns": 6224972,
+        "cache_capture_ns": 160570791
+      },
+      "finish_natural_stop": true,
+      "forced_reasoning_tokens": 0,
+      "missing_fresh_capsules_refused": "capsule_directory_invalid",
+      "source_final_inventory_reconciliation_pending": true,
+      "fresh_numerical_comparison_executed": false
+    }
+  ],
+  "actual_original_missing_fresh_capsule_refusals": 2,
+  "source_cache_observation": "Both malformed original calls restored6144RAMtokens, live-cache0. This motivates original-versus-cold comparison but proves no cache defect.",
+  "original_fresh_numerical_comparison_executed": false,
+  "original_C17_provider_input_files_unchanged": 585,
+  "root_CMake_or_native_core_or_numerical_code_changed": false,
+  "sanitizer_result_claimed": false,
+  "reason_no_new_native_sanitizers": "Only offline Python data review and standalone test configuration added; prior native sanitizer qualifications retain their original scope.",
+  "target_contact": false,
+  "new_GPU_or_model_forward": false,
+  "model_payload_read": false,
+  "new_GPU_scope_frozen_or_admitted": false,
+  "original_task_attempts_added": 0,
+  "original_Mini_Harbor_parser_task_verifier_or_response_modified": false,
+  "quality_fix_proven": false,
+  "source_or_GPU_authentication_claimed": false,
+  "original_HTTP_cache_or_RNG_image_restored": false,
+  "raw_text_logits_token_ID_or_RNG_exported": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "remaining": [
+    "Complete, collect and independently strongly retire/release the unchanged original R1118 suite.",
+    "Reconcile actual original prefix, witness, selected sidecar and producer final exit/caps/I-O with the final strong inventory.",
+    "Freeze a fresh numerical scope that binds same-case original/fresh/reference inputs, argv, binaries, GPU processes, runtime and inventory; run only after release.",
+    "Report original-versus-cold row differences without assuming a cache/precision cause or restoring unrecorded original entropy.",
+    "Terminal agreement alone cannot validate the earlier first-answer frontier; separately qualify that bounded capture if needed."
+  ],
+  "source_sha256": {
+    "evidence/mini-original-frontier-data-review-20261115-r1130/qualify.py": "662880a54da9f50b853a7da14960177314d587cb24558e769c5b932d8fae3761",
+    "tests/test_original_frontier_review.py": "8775256d98d10d2bb82e9e05347001fd46ea1c34aa930b45800d3d7332ec3b5f",
+    "tests/original_frontier_review/CMakeLists.txt": "f55f5f4c5912c501fa7896744a9405e5bdf53ea86314b35a89a972e0b64d8a87",
+    "tools/qualification/qwen_actual_frontier/__init__.py": "fad6c70479d069ae90eedfb6e052320176616cf44689091603f6a7515d4d39c1",
+    "tools/qualification/qwen_actual_frontier/row_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "tools/qualification/qwen_actual_frontier/pair.py": "ddd02c2fb46b2dae1900bbdebe7a05c19b8e305a2e629ae2b871a6f9571aa4e0",
+    "tools/qualification/qwen_actual_frontier/review.py": "445e556a074069682103a6a3299cc21d5c377946399672a424d7b8320c634827",
+    "tools/qualification/qwen_actual_frontier/README.md": "ea486b84b27140fcdcaaa690a5989cfb415b811376f1feaf5d9f514c6ffe741e",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/fresh_pair_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "evidence/mini-headless-fresh-reference-20261115-r1110/fresh_pair_review.py": "c2efbd8b76727927138b8daa2f0d491d01a86d2082fd448991dd91e677241bb4",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/bind-actual-inputs.py": "b7ea4206a88649853f2852bd39a32e770f3c27fcd205df0d0512b5580cc62b92",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/publish.py": "ea801878f85806ded207e6ca92385f09b2ad13a7ce858dda7e4854f21edb910b"
+  },
+  "receipts_sha256": {
+    "evidence/mini-original-frontier-data-review-20261115-r1130/result.json": "b268d4c16d9099d93e93b85af7455946d75e56ad6f4cf22c5a0db0194243f16f",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/commands.json": "7f617cfc5393d27dbc568b2a6de1de2ab9f746647b5e5b3b4fa0be20d7f52dc7",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/actual-input-bindings.json": "8154e11a4a8972ef17c336987e38357a283486363907b5d3b19617a0bd2aa28b",
+    "evidence/mini-initial-anchor-provider-link-20261115-r1125/qualified-source-manifest.json": "39e1282362ac23823d6566b9e6496744042eb3be9ac8bddf586a1e060e161b98",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/HOST-checks/plan.json": "f6296e4fdf268c4bcfd74e05aa4483ee69fc680223dcab12ce8cb8d7684f0d4b",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/HOST-checks/result.json": "5bfcc16f875c3aa1e20a74104ec3a4a7ae44440066814a036fbcadae0cb75471",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/HOST-checks/command.log": "ff08b23c8f80d43520a4477ca96efceda3b0068a41714e8337dd07286f87e9ca",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/HOST-actual-inputs/plan.json": "128f564a242d87a5dc5d5272198360a6d6f11d7760e30d2cdaacc68fc6faf714",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/HOST-actual-inputs/result.json": "6377d08e64ab771ba6310c057e3cf8b35092ae4023d44e311e9880099b97c5d7",
+    "evidence/mini-original-frontier-data-review-20261115-r1130/HOST-actual-inputs/command.log": "5754f19cea57fa54ff85023c1f9d2e6f0f987e3f7aa7536fef44ab9121eed0db"
+  },
+  "future_grant": false
+}

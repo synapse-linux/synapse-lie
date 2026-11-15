@@ -1,3 +1,15 @@
+## 2026-11-15 — R1130 offline original/fresh reader; no admission
+
+The reusable data reader and its synthetic HOST tests contact no target and run
+no model. Original bindings remain private; source digests and matching data do
+not authenticate the original source, GPU execution, final I/O or task quality.
+Both actual original inputs explicitly refuse absent fresh capsules. The active
+R1118 server, frozen helpers, native/provider inputs and workload stay unchanged.
+Its final source-prefix/witness/sidecar reconciliation and independent release
+must precede any fresh frozen numerical scope. No new stage, reservation or
+future grant is created by local preparation or passing reader tests.
+[Exact checks and remaining boundaries](development/validation/mini-original-frontier-offline-reader-r1130-2026-11-15.json).
+
 ## 2026-11-15 — R1127-R1129 retired evidence; no numerical admission
 
 R1127copies only four completed original OCaml calls, verifying retired command
