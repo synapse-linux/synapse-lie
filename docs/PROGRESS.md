@@ -1,3 +1,29 @@
+## 2026-11-15 — R1162 original LaTeX PASS retains five actual malformed responses
+
+The unchanged `overfull-hbox` trial passes in 2299.948407 s, with 26 native
+replies matching 26 backend completions, five parser rejections and no empty
+terminal waits or backend failure/cancel/output-validation events. It generates
+61421 tokens, including 40114 reasoning tokens. Medium's retained PASS takes
+913.695918 s; historical Gufo Q4/MTP7 takes 890.271 s. These different generated
+trajectories and configurations do not establish matched engine performance.
+
+Six retired calls (all five rejections and one accepted control) are copied
+privately, bound by original usage/witness/source hashes, and decoded with the
+unchanged qualified C17 metadata decoder. Answer and reasoning bytes match
+the native replies exactly, including backslash-heavy LaTeX. The same original
+parser reproduces one `NO_JSON_OBJECT`, one `MISSING_FIELDS` and three
+`INVALID_JSON` errors. No HTTP/UTF-8/JSON escape alteration is observed in
+these six frames; this does not qualify every frame or the earlier neural
+cache/MTP state. Raw commands, token IDs and text remain private.
+
+HOST checks exit 0 under 98 C (peak 87.625 C); 25 source pins verify. Original
+tasks/parser/responses/model and workload stay unchanged. Checkpoint:
+**18/19 complete, 16 PASS/two FAIL (including one timeout)**, `mteb-retrieve`
+active. Stable issues remain **3 closed / 5 open**. Final source/inventory,
+same-task contract joining, retirement/release and actual KV numerical controls
+remain pending; no high-profile promotion or quality correction is claimed.
+[Closed task and actual escape-boundary evidence](development/validation/mini-high-overfull-boundaries-r1162-2026-11-15.json).
+
 ## 2026-11-15 — R1161 original OpenSSL PASS and retained generated source
 
 The unchanged high OpenSSL trial passes all six original assertions, reward 1/

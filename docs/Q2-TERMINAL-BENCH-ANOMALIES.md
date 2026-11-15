@@ -11,6 +11,25 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1162 closes original `overfull-hbox` as PASS in 2299.948407 s, preserving five
+parser rejections among 26 native/backend replies. Six actual retired calls
+(all rejected replies plus one accepted control) have exactly equal physical/
+native answer and reasoning bytes, including LaTeX backslashes. The unchanged
+original parser reproduces the same five failures. HTTP/UTF-8/JSON escape
+alteration is not observed in those frames; this is scoped byte agreement,
+not proof that earlier cache/MTP neural state or every response is correct.
+Zero empty terminal waits/backend error deltas and no bounded exact nonempty
+action period are recorded; semantic loop freedom remains unproved.
+
+Medium/historical Gufo PASS clocks are 913.695918/890.271 s with different
+trajectories/configurations. No task, parser, response or environment repair,
+new original attempt, high-profile promotion or numerical fix. HOST metadata
+checks exit 0 under 98 C. Checkpoint: **18/19 complete, 16 PASS/two FAIL
+(including one timeout)**, final task `mteb-retrieve` active; **3 closed / 5 open**
+unchanged. Actual final inventory/contract joins, release and KV numerical
+comparison still precede any numerical conclusion.
+[LaTeX result and inspected boundary scope](development/validation/mini-high-overfull-boundaries-r1162-2026-11-15.json).
+
 R1161 closes original OpenSSL as PASS with all six assertions, reward 1/no
 exception in 648.837453 s. Eight native replies match eight backend completions;
 zero parser rejections, empty terminal waits and backend error deltas. Medium
