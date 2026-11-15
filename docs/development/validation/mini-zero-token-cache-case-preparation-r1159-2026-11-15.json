@@ -1,0 +1,86 @@
+{
+  "schema": "synapse-lie.zero-token-cache-case-preparation.v1",
+  "date": "2026-11-15",
+  "original_case": "R1118/build-cython-ext/reply21",
+  "classification": "HOST-CASE-PREPARATION-NOT-INFERENCE",
+  "passed": true,
+  "input_counts": {
+    "prime": 30703,
+    "target": 31184,
+    "common_prefix": 30702,
+    "warm_frontier": 28672,
+    "exact_repeat_frontier": 31184
+  },
+  "actual_private_inputs_accepted": true,
+  "stale_OCaml_case_refused": true,
+  "original_R1142_case_replaced": false,
+  "original_R1142_sources_unchanged": true,
+  "changed_helpers": {
+    "session_validation": "Prompt lengths 30703/31184 only",
+    "review_capture": "Expected warm/repeat cache lengths 28672/31184 only"
+  },
+  "unchanged_keeper_function_count": 29,
+  "unchanged_helpers": {
+    "capture_helpers.py": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd",
+    "capture_session.py": "4afe5e22e9123d24459aa44b241694b7007b17bdab59b2f697685e28efb62d89",
+    "external-check.py": "6f4adc118b1dbb129660e8c25aa5442e567695d26b1fa04d5606384ab98f7f8a",
+    "initial-readers.zip": "56e682401ed24b45eb2a1d38a6c856e9c1641353c9accc8c620eb6336a427341",
+    "preflight.py": "4c7ba38e0e693c017c504210ece921008a03b2b73c23dee417b60afe08f5e92c"
+  },
+  "same_original_server": true,
+  "binary_local_storage_shared": true,
+  "original_entropy_restored": false,
+  "HOST_actual_exit_code": 0,
+  "HOST_peak_temperature_c": 84.0,
+  "numerical_comparison_executed": false,
+  "closed_review_executed": false,
+  "source_final_inventory_join_pending": true,
+  "target_contact": false,
+  "model_payload_access": false,
+  "new_GPU_work": false,
+  "original_task_attempts_added": 0,
+  "frozen": false,
+  "admitted": false,
+  "reservation": false,
+  "future_grant": false,
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "remaining": [
+    "Original final inventory joins",
+    "R1142 numerical comparison and actual latest closure",
+    "Bind actual predecessor and qualifications, fresh live gates, seal",
+    "Target stage/owned execution/closed numerical review/source and release reconciliation"
+  ],
+  "source_sha256": {
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/prepare.py": "bdc4ddee4d5e43e2f148cd1932b658daadff498dee074c7fd452ee45ff3b8f45",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/prepared.json": "67620cd8bd5aaf01854b34f4bee095ea6e742f5519ddaa021380611396cf5ff2",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/HOST-prepare/result.json": "34f6cb6df6ca97418fce4a16715e66da76ab96b79f3617a70d2d00afb54b3c8d",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/UNFROZEN-recipe.json": "471d0e4b18adba0f401db7819d6ef3a0ce9969b352b7ddf2396693024b796871",
+    "evidence/mini-cython-zero-token-cache-inputs-20261115-r1155/prepared.json": "7427c762f580299b472694d97faf09314068f1036f62f46c29b47c33f248fb1d",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/bundle/halo-q2-initial-target-cold-ram-20261115-r1142/UNFROZEN-recipe.json": "901dd8425039c9bf7aa3fb298df57172327d166a525f546b41010a6f0ea15c1b",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/bundle/halo-q2-initial-target-cold-ram-20261115-r1142/review_capture.py": "c6f64ecf1cd56246c8577e2f2e4779060cb1172f546e02f8d8bb2cdff14b9538",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/bundle/halo-q2-initial-target-cold-ram-20261115-r1142/session_validation.py": "3764a5b84faf45fe791b41d6466f1289ec9fdf41b6d5145135953940b4717151",
+    "evidence/mini-first-target-window-preparation-20261115-r1142/window-controller.py": "1b79d813b5f359b3a6899efcbfcedf85531c79aa802743dae2f1fd83fe3b2483",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/capture_helpers.py": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/capture_session.py": "4afe5e22e9123d24459aa44b241694b7007b17bdab59b2f697685e28efb62d89",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/external-check.py": "6f4adc118b1dbb129660e8c25aa5442e567695d26b1fa04d5606384ab98f7f8a",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/initial-readers.zip": "56e682401ed24b45eb2a1d38a6c856e9c1641353c9accc8c620eb6336a427341",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/preflight.py": "4c7ba38e0e693c017c504210ece921008a03b2b73c23dee417b60afe08f5e92c",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/prime.prompt.json": "b03326ee3a120b1778ecf3c9961c2dc58aeb6a1f0ea8348f3cecfde85d9ef17e",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/prime.request.json": "61d4db8d20b8b93c5d4f684b5ab043a46dfe5698eae0ae370532ad5fc5ccc8d5",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/review_capture.py": "ccdf96411459166360c42eb8905795e9b43ff8ebef6bc13c10389967ecab76a5",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/session_validation.py": "5c236a1195f076d3067df73059d36b57dc37fae72f265b1980297d1553631512",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/synapse-lie-server": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/target.prompt.json": "eebffd69948335906b83c5db80de91ca456638ef519fab605d712257749fffca",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/target.request.json": "84fb1e443a521e0f648656dc3a285bc20877b871553a040496c8bb42ba09b9ea",
+    "evidence/mini-zero-token-cache-case-preparation-20261115-r1159/bundle/halo-q2-zero-token-cache-row-20261115-r1159/window-controller.py": "afc669d6d8dc28115b93d9c63b31ba3d279df7613698bb79bb9e97bf74cde03c"
+  },
+  "limits": [
+    "Preparation is a second actual original case, not a replacement for R1142.",
+    "No actual cold/RAM numerical or quality conclusion is available.",
+    "The unchanged initial-row reader handles zero output, but this case has not had a closed GPU review.",
+    "No latest predecessor, admission, target stage or runtime is authorized by this local data check."
+  ]
+}

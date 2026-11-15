@@ -1,0 +1,203 @@
+{
+  "schema": "synapse-lie.original-mini-extract-closed.v1",
+  "date": "2026-11-15",
+  "task": "extract-elf",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "passed": false,
+  "reward": 0.0,
+  "exception": null,
+  "task_wall_seconds": 3528.959681,
+  "original_phase_seconds": {
+    "environment_setup": 7.571045,
+    "agent_setup": 26.386639,
+    "agent_execution": 3448.875766,
+    "verifier": 24.368356
+  },
+  "high_counts": {
+    "native_replies": 48,
+    "original_API_calls": 48,
+    "original_API_seconds": 2746.480669736862,
+    "original_bash_commands": 120,
+    "sum_requested_minimum_command_seconds": 527.4,
+    "summarization_count": 0
+  },
+  "native_parser_rejections": 2,
+  "rejected_reply_metadata": [
+    {
+      "ordinal": 13,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 485,
+      "reasoning_bytes": 2300,
+      "completion_tokens": 654,
+      "message_sha256": "f8a4f7df777fe515ce7ee93e223ddb742e918ae14fe066f0bfaaf727dbaed0b0",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "MISSING_FIELDS",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": false,
+      "parsed_commands": 0
+    },
+    {
+      "ordinal": 16,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 0,
+      "reasoning_bytes": 257,
+      "completion_tokens": 63,
+      "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "EMPTY_FINAL",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    }
+  ],
+  "empty_terminal_waits": 30,
+  "generated_tokens": 93333,
+  "reasoning_tokens": 82694,
+  "original_verifier": {
+    "passed_assertions": 1,
+    "failed_assertions": 1,
+    "failed_test": "../tests/test_outputs.py::test_output_matches_reference",
+    "failure_category": "OUTPUT_DOES_NOT_MATCH_REFERENCE",
+    "reward": 0.0,
+    "application_cause_proven": false
+  },
+  "backend_completed_requests": 48,
+  "native_backend_count_match": true,
+  "scheduler_deltas": {
+    "completed": 48,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 1
+  },
+  "core_phase_deltas": {
+    "prefill": {
+      "calls": 66,
+      "tokens": 83873,
+      "duration_ns": 73444866738,
+      "failed_calls": 0,
+      "tokens_per_second": 1141.9858694713178
+    },
+    "decode": {
+      "calls": 42981,
+      "tokens": 93333,
+      "duration_ns": 2656799493243,
+      "failed_calls": 0,
+      "tokens_per_second": 35.12986216587758
+    }
+  },
+  "core_rates_are_free_generation_not_fixed_input_benchmark": true,
+  "wall_accounting": {
+    "original_agent_seconds": 3448.875766,
+    "original_API_seconds": 2746.480669736862,
+    "sum_original_command_requested_minimum_seconds": 527.4,
+    "agent_minus_API_minus_nominal_command_seconds": 174.99509626313795,
+    "nominal_minima_are_not_measured_shell_or_sleep_time": true,
+    "complete_cause_proven": false
+  },
+  "medium_reference": {
+    "passed": true,
+    "task_wall_seconds": 1146.447626,
+    "counts": {
+      "native_replies": 12,
+      "original_API_calls": 12,
+      "original_API_seconds": 984.8152358531952,
+      "original_bash_commands": 33,
+      "sum_requested_minimum_command_seconds": 26.0,
+      "summarization_count": 0
+    },
+    "native_parser_rejections": 0,
+    "same_original_task_checksum": true
+  },
+  "historical_Gufo": {
+    "passed": true,
+    "task_wall_seconds": 3603.616,
+    "agent_steps": 15,
+    "model": "Qwen3.8-Flash-Next-UD-Q4_K_XL",
+    "context_tokens": 133760,
+    "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "profile": "mtp-7",
+    "backend_version": "10.0",
+    "exported_at": "2026-09-26T18:15:42.293603+00:00",
+    "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-extract-elf.json",
+    "stored_snapshot_only": true,
+    "matched_model_or_sampling_claimed": false
+  },
+  "active_process_observation": {
+    "read_only": true,
+    "point_in_time": true,
+    "application_CPU_percent": 81.0,
+    "does_not_prove_whole_task_or_command_lifetime": true
+  },
+  "bounded_exact_nonempty_command_period": null,
+  "semantic_loop_freedom_proven": false,
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "suite_checkpoint": {
+    "completed": 16,
+    "passed": 14,
+    "failed": 2,
+    "exceptions": 1,
+    "next_task": "openssl-selfsigned-cert"
+  },
+  "source_sha256": {
+    "evidence/mini-high-extract-completed-20261115-r1160/private-input/trial-result.json": "f6d365d3b74d70004dc179f8c34cc3b54cdf2ded8b945725c6f2b33be7daf357",
+    "evidence/mini-high-extract-completed-20261115-r1160/private-input/trajectory.json": "1f02accb7496386d2cb8cd89a1b549d80ba262911e5ecc8afe5ac9833dd37f03",
+    "evidence/mini-high-extract-completed-20261115-r1160/private-input/verifier-test-stdout.txt": "88dda4eb4ade17172720d53337112bf1aeb8db7a061ae23e6a084e3ce2fbc288",
+    "evidence/mini-high-extract-completed-20261115-r1160/private-input/verifier-reward.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "evidence/mini-high-extract-completed-20261115-r1160/analyze-closed.py": "98c6d3a823b44509bad697c3dc2f24a973d05cc0bc64e7ef10591a0cf5b59b40",
+    "evidence/mini-high-extract-completed-20261115-r1160/coverage-result.json": "9c69f931040e96804c76d0e2be7f85cdd37f0dcb98172f48e0904a2a68d9dac0",
+    "evidence/mini-high-extract-completed-20261115-r1160/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-extract-completed-20261115-r1160/read-completed.py": "98e12784647da8ae2116e2501221e9a2f725299846f7601de3e95e4327ca5a14",
+    "evidence/mini-high-extract-completed-20261115-r1160/reader-derivation.json": "a74b83c2e6d62634a81ed04aff57f115a8c83c41ace772eddabd2000e7a05078",
+    "evidence/mini-high-extract-completed-20261115-r1160/packet-binding.json": "9b2d93ceb5e207fe04048306bcc1c42153c54dd0f2b4c07ca30fc35097d332b7",
+    "evidence/mini-high-extract-completed-20261115-r1160/packet-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-extract-completed-20261115-r1160/collect-closed-packet.py": "dd8cb34761b10fa261a4b118334c4322fc777fd35b596f6ffdd4768a24ac3208",
+    "evidence/mini-high-extract-completed-20261115-r1160/packet-collector-derivation.json": "cbd1177a7c07133be660a3e579d80e23c3fc377a74241e15818db7190a7c1cd8",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/jobs/lie-q2-mini-length8-full-r1094-16-extract-elf/extract-elf__5mJwEhb/result.json": "df5f30de590d36922877eb1b5e4e7c9360923e24fc609f0be13437e0a9da6d56",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/halo-q2-mini-length8-full-20261114-r1094/q2/benchmark/jobs/lie-q2-mini-length8-full-r1094-16-extract-elf/extract-elf__5mJwEhb/agent/trajectory.json": "952de7a27c7d6eaddf6d16c5f6c45d406261513a317eefdb97b0dd16842aa29c",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+    "evidence/mini-high-extract-process-state-20261115-r1158/read-process-state.py": "e490cd9e9327a070298216ddc6388af01aa6973d5976926c47062af20f2cf9c4",
+    "evidence/mini-high-extract-process-state-20261115-r1158/reader-derivation.json": "1474580ee542a9e6416b0c16f2054c3e5abcdb901ff6c6394c3d01f328f0b381",
+    "evidence/mini-high-extract-process-state-20261115-r1158/process-state.json": "455ae06bd07994ad74d3a33b4c743b6d3eb93d1eecd4a9e9ec68ad6e06b67c9f",
+    "evidence/mini-high-extract-process-state-20261115-r1158/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-extract-process-state-20261115-r1158/interpretation.json": "1824647dc871109e2edc76b6776538eb812a0fc8e98e443df964b481730a9fe1"
+  },
+  "original_closed_artifact_sha256": {
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-16-extract-elf/extract-elf__FCyYxmt/result.json": "f6d365d3b74d70004dc179f8c34cc3b54cdf2ded8b945725c6f2b33be7daf357",
+    "q2/extract-elf-before.json": "379090a8f669ae54b79c2c51e13c47bd480abcd1cdf5d53e3bc328fbb309f1be",
+    "q2/extract-elf-after.json": "4ed27fc8b7c9124947a5a9978ca20bfad8953e9cc964e7c2f9b66a5763396a09",
+    "q2/task-metrics/extract-elf-audit.json": "f66e3a71b8d6f420ae3f182630c19e0e2d8ac57bc182fe4bbc41395dab406ad1",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-16-extract-elf/extract-elf__FCyYxmt/agent/trajectory.json": "1f02accb7496386d2cb8cd89a1b549d80ba262911e5ecc8afe5ac9833dd37f03"
+  },
+  "original_task_harness_or_model_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_work": false,
+  "numerical_or_quality_fix_proven": false,
+  "high_profile_promoted": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_inventory": true,
+  "limits": [
+    "Reward0 is an actual original assertion failure, not a backend transport exception.",
+    "Two malformed/empty replies and 30 empty terminal waits remain; no application cause is established.",
+    "Absence of a bounded exact nonempty period does not establish semantic progress.",
+    "High, medium and historical Q4 Gufo use different free-generation trajectories; clocks are not matched engine speed.",
+    "Current whole-suite source/final-I/O/inventory and external release remain pending."
+  ]
+}

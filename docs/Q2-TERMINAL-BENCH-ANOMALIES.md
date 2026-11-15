@@ -11,6 +11,29 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1160 closes original `extract-elf` as reward 0/no exception in 3528.959681 s:
+one original assertion passes, `test_output_matches_reference` fails. All 48
+native replies match 48 backend completions, with 2 parser rejections, 30 empty
+terminal waits and zero backend failure/cancel/output-validation events.
+The failed reward remains unchanged. Medium passes the same original task
+checksum in 1146.447626 s with 12 replies and zero parser rejections; high is not
+promoted. A point-in-time process census observes active application CPU work,
+not whole-command lifetime or a causal application fix. No bounded exact
+nonempty period is observed; semantic loop freedom remains unproved.
+Checkpoint: **16/19 complete, 14 PASS/two FAIL/one exception**, OpenSSL active;
+stable issues remain **3 closed/5 open**.
+[Closed ELF result and exact timing limits](development/validation/mini-high-extract-closed-r1160-2026-11-15.json).
+
+R1159 prepares, but does not execute, the separate actual zero-token Cython
+cold/RAM case: prime 30703/target 31184, warm frontier 28672/exact repeat 31184.
+Two private helpers change only their case-specific lengths; 29 keeper functions
+and five other helpers stay unchanged. HOST checks accept those real inputs
+and reject the stale OCaml case. R1142 stays unchanged and still precedes this
+additional comparison. No seal/admission/stage/GPU run, numerical result,
+original task retry or quality correction is inferred. Final source joins,
+actual latest closure and fresh live gates remain required.
+[Additional actual-case preparation](development/validation/mini-zero-token-cache-case-preparation-r1159-2026-11-15.json).
+
 R1157 closes the original Cython task as PASS in 4187.408448 s with 68 native/
 backend replies, three empty answers and no backend errors or empty terminal
 waits. API latency recorded by original Harbor totals 1972.654367 s; 155 terminal

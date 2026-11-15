@@ -1,3 +1,37 @@
+## 2026-11-15 — R1160 original ELF FAIL; R1159 prepares the actual zero-token cache case
+
+The unchanged high `extract-elf` trial completes with reward 0/no exception in
+3528.959681 s. Its original verifier records one PASS and one FAIL:
+`test_output_matches_reference`. All 48 saved native replies match 48 backend
+completions; two parser rejections and 30 empty terminal waits remain. Backend
+failure/cancel/output-validation deltas are zero. The task uses 93333 generated
+tokens, 82694 reasoning. Original API time totals 2746.480670 s, while 120
+commands request nominal minimum durations totaling 527.4 s. The remaining
+174.995096 s of agent wall is unassigned; nominal inputs are not measured shell
+or sleep time. A read-only process census caught a task application at 81% CPU
+at one instant; it does not establish whole-command lifetime or semantic
+progress. No bounded exact nonempty period is detected.
+
+Medium passes the same original task checksum in 1146.447626 s with 12 replies,
+zero parser rejections and 33 commands. The stored historical Gufo Q4/MTP7 task
+passes in 3603.616 s with different weights/context. These free-generation
+trajectories are not matched kernel or engine throughput. No high-profile
+promotion, task retry, verifier patch or numerical fix follows. Checkpoint:
+**16/19 complete, 14 PASS/two FAIL/one exception**, OpenSSL active; stable
+issues remain **3 closed / 5 open**.
+[Closed original ELF evidence](development/validation/mini-high-extract-closed-r1160-2026-11-15.json).
+
+R1159 privately prepares the separate actual Cython zero-token case for a
+later cold/RAM first-row comparison. Real prime/target inputs 30703/31184 and
+cache frontiers 28672/31184 replace only the two helpers' case-specific constants;
+29 keeper function bodies and five other helpers are unchanged. HOST checks
+accept the real data and refuse the stale 8036/9911 case, exit 0 under 98 C (peak 84 C).
+The existing R1142 case/recipe stays unchanged and precedes this additional case.
+No seal, admission, stage, model read, GPU execution, closed numerical review or
+quality fix is claimed. Actual final source joins, latest release, qualifications
+and fresh live gates remain required.
+[Private preparation and exact limits](development/validation/mini-zero-token-cache-case-preparation-r1159-2026-11-15.json).
+
 ## 2026-11-15 — R1157 Cython PASS; original API and command clocks explain separate costs
 
 The original high `build-cython-ext` task passes in 4187.408448 s (1h09m47s):
