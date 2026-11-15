@@ -1,7 +1,45 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
-## Active original suite: high progression with selected stop capture
+## Final original high profile — 2026-11-15 (R1118/R1164)
+
+**19/19 original tasks completed: 16 PASS, 3 FAIL, one exception.** All 19 original CLI commands exit 0; original task rewards and the headless timeout remain unchanged. High is not promoted. Medium also passed 16/19, on the same original task checksums. High passes Mailman/OpenSSL but fails ELF/MTEB, which medium passed.
+
+The complete native audit retains 546 saved replies/547 backend completions, 49 parser rejections and 37 empty terminal waits. The one native/backend count gap belongs to the interrupted headless task; it is not repaired or automatically labeled a lost response. No bounded exact nonempty action cycle proves or excludes semantic loops.
+
+| Original task | High wall (s) | Medium wall (s) | Historical Gufo wall (s) | High outcome | High parser rejections |
+| --- | ---: | ---: | ---: | --- | ---: |
+| break-filter-js-from-html | 3458.824 | 1034.757 | 1043.912 | PASS | 1 |
+| fix-ocaml-gc | 2099.728 | 1475.389 | 4073.976 | PASS | 1 |
+| pypi-server | 1059.193 | 354.876 | 991.903 | PASS | 0 |
+| nginx-request-logging | 503.100 | 323.958 | 375.858 | PASS | 0 |
+| git-leak-recovery | 322.321 | 180.753 | 347.466 | PASS | 0 |
+| fix-git | 300.205 | 244.713 | 303.541 | PASS | 0 |
+| cobol-modernization | 7712.767 | 436.133 | 8722.055 | PASS | 3 |
+| regex-log | 2032.789 | 803.255 | 1003.946 | PASS | 4 |
+| headless-terminal | 11753.775 | 3912.160 | 5029.657 | FAIL | 11 |
+| mailman | 9715.029 | 4142.358 | 3983.871 | PASS | 3 |
+| sqlite-with-gcov | 755.394 | 396.088 | 938.278 | PASS | 0 |
+| sparql-university | 1386.088 | 534.765 | 1255.815 | PASS | 1 |
+| llm-inference-batching-scheduler | 5391.892 | 2420.017 | 7339.840 | PASS | 13 |
+| configure-git-webserver | 1245.328 | 358.137 | 1473.760 | PASS | 1 |
+| build-cython-ext | 4187.408 | 1478.647 | 5646.987 | PASS | 3 |
+| extract-elf | 3528.960 | 1146.448 | 3603.616 | FAIL | 2 |
+| openssl-selfsigned-cert | 648.837 | 274.411 | 643.870 | PASS | 0 |
+| overfull-hbox | 2299.948 | 913.696 | 890.271 | PASS | 5 |
+| mteb-retrieve | 3533.301 | 1097.597 | 2046.749 | FAIL | 1 |
+
+Task-wall sums: high **61934.888s**, medium **21528.157s**, historical Gufo **49715.371s**. These are different stochastic trajectories; the stored Gufo Q4/MTP7/context 133760 snapshot was exported 2026-09-26. They are observed task costs, not matched engine or kernel throughput. LIE uses original Q2, context 262144, chunk 2048, embedded MTP, auto RAM/live cache and high (original-template xhigh) thinking.
+
+All 3007 collected artifact hashes verify. The original selected-trace review and server exit 1remain failed: the source recorder reaches 4194304 events and reports 493331 missed callbacks/77540 incomplete scopes. The 750 saved selected records pass framing/checksum checks, but source coverage and final-I/O qualification fail. This is not a complete sampling-source or numerical-accuracy claim.
+
+The original external checker also exits1because 19880 is not bindable at its first check; original process/group/KFD/container/model checks are clean. A separate later unchanged checker exits0with both ports free. All original failed receipts, collector/watch exits and their bytes remain preserved. The corrected summary changes only the stale medium label to configured high; task times, rewards and CSV are unchanged.
+
+The 19 original input artifact hashes for the prepared first cold/RAM case now join the final strong inventory. That authenticates copied inputs, not neural correctness. A fresh numerical scope must explicitly preserve this failed diagnostic predecessor, independently recheck retirement/live ownership and compare cold/restored first rows; the old all-positive predecessor recipe cannot be reused. No new GPU run or future grant is implied.
+
+[Final native audit, exact source pins and limitations](development/validation/mini-high-final-native-r1164-2026-11-15.json). Stable anomaly register: **3 closed / 5 open**; no numerical or quality correction is claimed.
+
+## Historical high-profile checkpoints before final collection
 
 R1133 checkpoint, 08:30 UTC: **8/19 PASS, zero exceptions**, headless-terminal
 active. Regex passes in33m53s but has four parser rejections, including a

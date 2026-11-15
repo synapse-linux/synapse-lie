@@ -1,3 +1,43 @@
+## 2026-11-15 — R1164 full original high suite closes 16/19; diagnostic source cap remains failed
+
+All 19 original tasks finish once: **16 PASS/3 FAIL/one exception**, the same
+passed count as medium. High passes Mailman/OpenSSL but fails ELF/MTEB, which
+medium passed; headless remains an original timeout. MTEB's original verifier
+fails `test_data_matches`; no task is repaired or rescored. All 19 task checksums
+match medium. Native audit records 546 saved replies/547 backend completions,
+49 parser rejections (22 non-JSON, 15 empty-final, 7 invalid-JSON, 5 missing-fields) and
+37 empty terminal waits. Fourteen rejected answers have exactly zero answer
+bytes; one more is whitespace-only. The one native/backend gap remains with
+the interrupted headless task. No bounded exact nonempty action period proves
+semantic-loop freedom. Stable issues remain **3 closed / 5 open**.
+
+Task-wall sums are 61934.887594 s high, 21528.157374 s medium and 49715.371 s stored
+historical Gufo Q4/MTP7. These distinct stochastic trajectories/configurations
+are not matched engine throughput. High is not promoted. The final 19-task
+table is in [Q2 task qualification](Q2-TERMINAL-BENCH.md).
+
+The original server exits 1 and its review remains failed. Its recorder reaches
+the 4194304 source-event cap and reports 493331 missed callbacks/77540 incomplete
+scopes. All 750 saved selected records pass framing/checksum checks and match the
+final inventory, but source coverage/final-I/O qualification fails. The original
+external checker separately exits 1 because 19880 cannot be bound; other original
+PID/group/KFD/container/model checks pass. A later unchanged checker exits 0 with
+both ports free. All failed original receipt bytes, frozen sources and their
+actual exits remain unchanged. The source cap is not silently relaxed and no
+incomplete stream is promoted to complete evidence.
+
+The separate read-only collection succeeds: 3007 artifact hashes verified, all
+native rewards unchanged. Original/fixed-label summaries share identical task
+times/rewards/CSV; only stale medium labeling is corrected to configured high.
+All 19 first-case source artifacts join the final strong inventory. HOST
+collection/framing/final-audit checks exit 0 under 98 C, maximum 92 C across these
+checks. No model/GPU work or new original attempt occurs. Numerical admission
+still needs a new explicit failed-diagnostic/positive-retirement predecessor
+contract; the unstarted all-positive-only R1142 recipe cannot be reused. Preserve
+its OCaml case, then the separate zero-token Cython case, before claiming cache
+or MTP correctness. No numerical/quality correction is claimed.
+[Final native audit, actual receipts and source-budget evidence](development/validation/mini-high-final-native-r1164-2026-11-15.json).
+
 ## 2026-11-15 — R1162 original LaTeX PASS retains five actual malformed responses
 
 The unchanged `overfull-hbox` trial passes in 2299.948407 s, with 26 native
