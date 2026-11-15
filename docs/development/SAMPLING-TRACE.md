@@ -159,6 +159,18 @@ binary; a new original-model scope is required after its complete release.
 [Initial-anchor API and limits](../../tools/qualification/sampling_initial_anchors/README.md).
 [Server integration and retained failed checks](validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
 
+R1125then rebuilds59C17archives in a fresh tree and links the new consumer to
+the same six retained numerical archives. No numerical object is recompiled.
+The link contains the actual provider and no unavailable/fake executor. Masked
+no-model startup and static requirements match the retired qualified control:
+21DSOs,475imports and41required version names. A refused initial validator
+included the intentionally replaced stub in its expected HTTP object set; the
+corrected exact replacement check and actual exit are retained. This is HOST
+readiness, not fresh target loading, model-state equivalence or original Mini
+quality. The currently admitted server stays unchanged. Actual off/on AR/MTP
+anchor equivalence must follow its complete release under a new frozen plan.
+[Provider link, snapshots and remaining gates](validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json).
+
 ## Effective state and API versions
 
 Scope ABI 2 extends the unqualified R1041 scope ABI 1 with a separate borrowed

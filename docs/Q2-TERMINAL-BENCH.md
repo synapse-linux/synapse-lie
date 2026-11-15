@@ -12,6 +12,37 @@ linked/selected in this immutable active server. It changes no generation
 algorithm and still needs independent original-model qualification.
 [Server integration and exact remaining gates](development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
 
+R1126now audits the six completed native trajectories. All six pass in both
+profiles, but high has two parser rejections versus medium's one. OCaml high
+reply8 is NO_JSON_OBJECT in both the native record and unchanged-parser replay.
+Empty terminal waits are separate valid protocol actions, not automatically
+empty LLM finals or semantic loops. Completed command exits remain0; no task,
+parser or verifier is repaired. Metadata hashes await the final strong inventory.
+
+| Original task | Medium wall (s) | High wall (s) | Medium/high parser rejections |
+| --- | ---: | ---: | ---: |
+| break-filter-js-from-html | 1034.757 | 3458.824 | 0 / 1 |
+| fix-ocaml-gc | 1475.389 | 2099.728 | 0 / 1 |
+| pypi-server | 354.876 | 1059.193 | 0 / 0 |
+| nginx-request-logging | 323.958 | 503.100 | 1 / 0 |
+| git-leak-recovery | 180.753 | 322.321 | 0 / 0 |
+| fix-git | 244.713 | 300.205 | 0 / 0 |
+
+Totals3614.446s medium/7743.371s high; reasoning35638/142343tokens. Original
+environment, agent and verifier phases remain separately available. These
+different stochastic trajectories are observed task costs, not a paired
+fixed-input benchmark or proof of an engine slowdown. High has not demonstrated
+a quality correction; thirteen original tasks, including the active seventh,
+remain. No full high result or profile promotion.
+[Per-task phases and exact parser evidence](development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json).
+
+R1125also completes the new diagnostic's real-provider HOST link without
+changing that active binary:59C17archives rebuilt, six numerical archives
+preserved; masked no-model startup and ELF interface comparisons pass. Target
+loading and actual original-model anchor equivalence still need a separate
+frozen scope after the original suite completely releases.
+[Qualified local candidate and remaining gates](development/validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json).
+
 R1118is admitted03:31:21UTC on November15:19original tasks, one attempt each,
 retained order, same Q2/MTP/cache/sampling/DRY8 and saved binary as R1094.
 The generation-policy change is medium to high. Existing selected-terminal

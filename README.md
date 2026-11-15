@@ -4,6 +4,13 @@ ASan/UBSan/default LSan. It records private first-target RNG metadata without
 changing generation. Original-model qualification is still pending; the active
 Mini suite keeps its immutable earlier server and is6/19PASS at06:04UTC.
 No generation-quality correction or complete high-profile result is claimed.
+The [real-provider HOST link](docs/development/validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json)
+now rebuilds59C17archives while preserving six numerical archives exactly;
+masked no-model loading and imported interfaces match the qualified control.
+It has not replaced the admitted server. A [closed-task comparison](docs/development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json)
+finds two native parser rejections in the first six high tasks, versus one with
+medium; all six already pass in both. Higher thinking has not yet demonstrated
+a quality correction.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

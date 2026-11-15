@@ -16,12 +16,24 @@ cobol-modernization active at06:04UTC. The C17 first-target diagnostic now has
 an explicit default-off server integration, with13normal and13sanitized HOST
 CTests passing. Source caps, private startup, final I/O and retained-owner
 failures remain visible; no RNG/algorithm or original harness is changed.
-The active original server remains immutable. Real-provider/loader and actual
+The active original server remains immutable. R1125subsequently completes the
+real-provider HOST link and masked local loading; target loading and actual
 original-model qualification are still pending. This addresses missing initial
 random-word evidence, not malformed generation or empty-final quality. Stable
 IDs and3closed/5open are unchanged.
 [Integrated HOST checks and exact remaining work](development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json).
 [Earlier prototype qualification](development/validation/mini-initial-target-anchors-host-r1123-2026-11-15.json).
+[Actual-provider HOST readiness, without a new model scope](development/validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json).
+
+R1126finds two native parser rejections among82replies in the first six high
+tasks; medium has one among73replies for the same six tasks. Both profiles pass
+all six. The new OCaml reply8 rejection replays with the unchanged original
+parser; its physical boundary and actual sampler association remain to be bound
+separately. Four empty terminal waits in each profile are not relabeled as empty
+LLM finals. No exact command/feedback cycle is found by the bounded projection;
+semantic loop freedom and a quality improvement are unproved. Stable IDs and
+3closed/5open remain unchanged; finish and inventory-bind the full original run.
+[Completed-only comparison and scope limits](development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json).
 
 **R1116/R1118checkpoint:** the401original calls all have numeric reasoning
 limit0. All32parser rejections use at most1324reasoning tokens, so a long-thinking

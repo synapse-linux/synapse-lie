@@ -1,3 +1,23 @@
+## 2026-11-15 — R1125/R1126 local readiness and completed-only reads
+
+R1125rebuilds only local C17owners and links the default-off diagnostic against
+the same six retained numerical archives. Fresh local build tree and isolated
+candidate; masked no-model startup and static ELF requirements pass. No GPU,
+model access, remote stage, active-server change or future grant. The initial
+pre-link validation refusal and corrected exact provider replacement are
+retained separately. Actual target loading/capture still requires the existing
+R1118scope to finish, strongly close, collect and externally release first.
+[Exact HOST candidate and scope limits](development/validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json).
+
+R1126reads only the next five completed original trials, after verifying their
+actual CLI exits0 and retired PID/start identities, plus the previously read
+first trial. It does not read the active trajectory, start commands from a
+trajectory, patch a parser or retry a task. Native/parser metadata are private
+or numeric only. These copied hashes remain provisional until final strong
+inventory reconciliation. Six high PASSes contain two parser rejections; the
+same medium tasks have six PASSes/one rejection. No quality promotion follows.
+[Completed-only source/receipt binding](development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json).
+
 ## 2026-11-15 — R1124 HOST integration does not change admitted R1118
 
 At06:04UTC R1118remains admitted under its original keeper/server:6/19PASS,

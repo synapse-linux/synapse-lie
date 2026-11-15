@@ -1,3 +1,37 @@
+## 2026-11-15 — R1125 real-provider readiness; R1126 closed high-task audit
+
+The optional diagnostic now cross-links with the actual retained provider:
+59current C17archives rebuilt in a fresh tree, all six numerical archives
+byte-identical, unchanged backend build-info, no unavailable/fake provider in
+the link map. Masked no-model startup passes. Relative to the retired qualified
+control, both binaries require the same21DSOs,475imported interfaces and41
+version names. HOST build/ELF peaks89.125C/88.125C. The initial new link validator
+refuses before linking because it counts the explicitly unavailable-provider
+stub as an HTTP object; that exit1 is retained. The corrected check includes
+every HTTP object and replaces only that stub with the qualified adapter.
+No GPU, model access, remote stage or running-server replacement occurs.
+[585source snapshots, preserved archives and exact remaining target gates](development/validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json).
+
+The read-only native audit now covers the first six completed high tasks:
+six PASSes,82replies,two parser rejections,142343reasoning tokens and7743.371s
+combined wall time. The same first six medium tasks already pass, with73replies,
+one rejection,35638reasoning tokens and3614.446s. The new OCaml rejection is
+native NO_JSON_OBJECT at reply8; the unchanged original parser also rejects it.
+Four empty terminal waits in each profile are counted separately from empty
+LLM finals. No exact nonempty command/feedback cycle is found in this bounded
+projection; semantic loop freedom remains unproved. These are different
+stochastic trajectories, not a paired throughput or causal quality benchmark.
+High is not promoted; all five anomaly IDs remain open.
+[Per-task walls, original phases, parser evidence and attribution limits](development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json).
+
+R1118still owns .157; cobol-modernization is active at06:12UTC. Its separate
+read-only provisional observation is not part of the completed-only R1126
+packet and establishes no verdict. Before new GPU work, compare the actual
+closed multi-turn prompt with the original model template; the earlier R1119
+comparison covered four unscored admission prompts, not this rejected turn.
+Finish the unchanged suite, collect and reconcile all provisional
+R1119-R1122/R1126 hashes/prefixes before a new model scope.
+
 ## 2026-11-15 — R1124 optional diagnostic server integration; original suite6/19
 
 The C17 first-target consumer moves into src/include and is linked for the
