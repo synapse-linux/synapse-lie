@@ -1,3 +1,29 @@
+## 2026-11-15 — R1144 provisional Mailman reasoning and passive configuration retention
+
+The original high R1118 Mailman task is still active at the retained
+13:29:15 UTC observation. Its 38 saved native replies contain two original
+parser rejections (`NO_JSON_OBJECT`), replayed with the unchanged parser, and
+no empty terminal waits. Backend deltas report 202,860 generated tokens,
+192,609 reasoning tokens (94.947%); failed, cancelled and output-validation
+counters remain zero. No exact nonempty action period is detected by the
+bounded existing checks. Semantic/unproductive-loop freedom is not proven.
+Reported phase totals remain provisional free-generation measurements, not
+fixed-input throughput or a completed task verdict.
+
+Two reads each of the owned active container's global Mailman and Postfix
+configuration files have identical hashes at the earlier 12:47:51 UTC capture.
+These are private point-in-time copies, not final application state, list-level
+settings, verifier results or causal evidence. No container command execution,
+service mutation, task retry, harness/model/kernel change or new GPU work is
+performed. A separate already-running bounded wait is observing the original
+verifier transition before any later snapshot is considered.
+
+Actual local retention exits 0 under the 98 C HOST bound, peak 86.75 C.
+Stable anomaly status remains **3 closed / 5 open**; no quality fix is claimed.
+The original suite and its automatic closure remain unchanged. Final inventory
+joins and actual task outcome remain pending.
+[Actual snapshot, source hashes and explicit limits](development/validation/mini-high-mailman-provisional-r1144-2026-11-15.json).
+
 ## 2026-11-15 — R1142 bounded transport preparation is complete
 
 The unsealed cold/RAM diagnostic now reuses the byte-identical qualified
