@@ -1,0 +1,151 @@
+{
+  "schema": "synapse-lie.original-mini-git-webserver-closed.v1",
+  "date": "2026-11-15",
+  "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "configure-git-webserver",
+  "high": {
+    "passed": true,
+    "reward": 1.0,
+    "exception": null,
+    "task_wall_seconds": 1245.327555,
+    "phase_seconds": {
+      "environment_setup": 7.611209,
+      "agent_setup": 27.23298,
+      "agent_execution": 1166.347565,
+      "verifier": 21.867875
+    },
+    "native_replies": 16,
+    "backend_completed_requests": 16,
+    "native_backend_count_match": true,
+    "native_parser_rejections": 1,
+    "rejected_reply_metadata": [
+      {
+        "ordinal": 6,
+        "content_scope": "RAW_REJECTED_RESPONSE",
+        "message_bytes": 0,
+        "reasoning_bytes": 8392,
+        "completion_tokens": 2379,
+        "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "native_parser_rejection_recorded": true,
+        "original_parser_replayed": true,
+        "parser_error_category": "EMPTY_FINAL",
+        "commands_executed_inferred": false,
+        "private_text_exported": false,
+        "original_parser_rejects": true,
+        "replay_matches_native_rejection": true,
+        "original_parser_warning": true,
+        "parsed_commands": 0
+      }
+    ],
+    "reasoning_tokens": 17311,
+    "generated_tokens": 26779,
+    "empty_terminal_waits": 0,
+    "scheduler_deltas": {
+      "completed": 16,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 1
+    },
+    "bounded_exact_nonempty_action_period": null
+  },
+  "medium": {
+    "passed": true,
+    "task_wall_seconds": 358.137279,
+    "native_replies": 10,
+    "parser_rejections": 0
+  },
+  "historical_Gufo": {
+    "passed": true,
+    "task_wall_seconds": 1473.76,
+    "model": "Qwen3.8-Flash-Next-UD-Q4_K_XL",
+    "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+    "context_tokens": 133760,
+    "profile": "mtp-7",
+    "exported_at": "2026-09-26T18:15:42.293603+00:00",
+    "result_source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-configure-git-webserver.json",
+    "stored_snapshot_only": true,
+    "matched_configuration_claimed": false
+  },
+  "original_closed_artifact_sha256": {
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-14-configure-git-webserver/configure-git-webserver__HbDXT9p/result.json": "6fabbee72fadc95ad67a55b79cf3c850cdea603735fb6d5149e7a471d9440538",
+    "q2/configure-git-webserver-before.json": "f6c23446b917dea33f3941cc2c4ec69f9673428b4bcf1768721c495b518e58db",
+    "q2/configure-git-webserver-after.json": "03fda07fdeb1ce8cf7ff5b6d370ab2926c8e08eb99e2d153a7c6bf64ffda28e9",
+    "q2/task-metrics/configure-git-webserver-audit.json": "451016860ef30eb9644e3f7c9a78b5d3004968c9e72c8185cc7182ef265b6250",
+    "q2/benchmark/jobs/lie-q2-mini-high-selected-full-r1118-14-configure-git-webserver/configure-git-webserver__HbDXT9p/agent/trajectory.json": "be925ac95ec8affbb0e4de93f0ef5505ca856ada486572a81b07bfc628493439"
+  },
+  "passive_openssl_observer": {
+    "original_task": "openssl-selfsigned-cert",
+    "started": true,
+    "actual_host_identity": {
+      "observed_at": "2026-11-15T16:55:51.718064+00:00",
+      "pid": 4109951,
+      "start_ticks": 98545904,
+      "live": true,
+      "group": 4109951,
+      "child_count": 1,
+      "read_only": true,
+      "new_GPU_work": false
+    },
+    "maximum_wait_seconds": 21600,
+    "paths": [
+      "/app/check_cert.py",
+      "/app/ssl/server.crt",
+      "/app/ssl/server.key",
+      "/app/ssl/server.pem",
+      "/app/ssl/verification.txt"
+    ],
+    "all_file_limits_bytes": 1048576,
+    "archive_functions_copied_unchanged": true,
+    "before_and_during_verifier_snapshots_requested": true,
+    "actual_snapshots_or_final_application_retention_claimed": false,
+    "no_container_exec_or_mutation": true,
+    "data_stays_private_and_is_never_executed": true,
+    "starts_retries_or_cancels_original_workload": false,
+    "new_GPU_work": false,
+    "earlier_restricted_proc_view_error_preserved": true,
+    "same_elevated_observer_verified_live": true
+  },
+  "suite_checkpoint": {
+    "completed": 14,
+    "passed": 13,
+    "failed": 1,
+    "exceptions": 1,
+    "next_task": "build-cython-ext"
+  },
+  "stable_issue_status": {
+    "closed": 3,
+    "open": 5
+  },
+  "source_sha256": {
+    "evidence/mini-high-git-webserver-completed-20261115-r1152/read-completed.py": "9ec32a638dd0e31d7bbfcaf12305a0aea28766d6713632b38f4034722204c82a",
+    "evidence/mini-high-git-webserver-completed-20261115-r1152/coverage-result.json": "2287773a6d038e6b9e06ba1638b4af6c059deef1efb97b402d6717039d46f574",
+    "evidence/mini-high-git-webserver-completed-20261115-r1152/coverage-read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-git-webserver-completed-20261115-r1152/reader-derivation.json": "b2819782118fb499501070620ba47ce03269540e4a87e2fe5e0487701d1ba7cc",
+    "evidence/halo-q2-mini-length8-full-20261114-r1094/task-summary.json": "6cd3d9c1cf371f7eb2910184d7838cba070c209bffcb356a37380df283d919c7",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-gufo-published-comparison-20261113-r1003/official-data.json": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/observer-start.json": "7a2c43f3dc21ee0f156ab0cc56111dd192cc9e81ebf609a8ccfaf00c36fc1558",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/observer-live-identity.json": "e02b98e8862adad62b1c2a2ea12f75e376c641ae08e43b1dfd790466c5bb19e8",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/reader-derivation.json": "6c7346f8a73706c60e35a5745128738761021cd97242500ed30b4b51affa0c29",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/observe-and-retain.py": "b742b6391f0eece4b343dd27803e2639045dbf74af74494e943dfba28d70d668",
+    "evidence/mini-high-openssl-source-retention-20261115-r1153/archive-reader-functions.py": "e3a8fefe57edd2c1170f15f660cc57749c7d10b947b152e3a0c4c4d5f78e46e1",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276"
+  },
+  "original_task_or_harness_or_model_changed": false,
+  "original_task_attempts_added": 0,
+  "new_GPU_work": false,
+  "semantic_loop_freedom_proven": false,
+  "numerical_or_quality_fix_proven": false,
+  "whole_suite_complete": false,
+  "provisional_until_final_inventory": true,
+  "limits": [
+    "The original task PASS coexists with an exactly empty rejected answer.",
+    "Count agreement does not compare all raw accepted bytes or qualify model/cache/MTP neural state.",
+    "The passive observer has started; actual future snapshots and verifier phase linkage are not yet claimed.",
+    "High/medium/published Gufo task clocks come from different trajectories and are not matched throughput benchmarks."
+  ]
+}

@@ -1,3 +1,28 @@
+## 2026-11-15 — R1152 webserver PASS still includes an empty rejected answer
+
+The original `configure-git-webserver` task passes in 1245.327555 s: agent
+1166.347565 s, verifier 21.867875 s. Sixteen native replies match sixteen
+backend completions. Reply 6 has an exactly empty final answer after 2379
+generated tokens; the original parser rejects it. No empty terminal wait,
+backend failure/cancel/output-validation event or bounded exact nonempty action
+period is observed. Semantic loop freedom and a numerical/output repair remain
+unproved. Medium passed in 358.137279 s without parser rejection; the stored
+historical Gufo Q4/MTP7 reference passed in 1473.760 s. Different trajectories
+and model/context settings prevent a matched-throughput interpretation.
+
+Checkpoint: 14/19 complete, 13 PASS, one headless timeout/exception. The suite
+proceeds to `build-cython-ext` unchanged. R1153 starts a passive observer for
+the already-scheduled original OpenSSL task. It reuses the exact bounded Docker
+archive-reader functions and only five paths declared in the pinned original
+instruction, with a 1 MiB limit per file. Source/certificate data stays private
+and is never executed. The same observer is verified live with one SSH child;
+its earlier restricted `/proc` lookup failure is preserved separately. No
+actual future snapshot, verifier linkage, final application retention or task
+repair is claimed yet. No GPU work, retry or benchmark mutation is added.
+Stable issues remain **3 closed / 5 open**; the numerical comparison awaits
+the current suite's final release and inventory.
+[Original result, empty answer, comparisons and observer limits](development/validation/mini-high-git-webserver-r1152-2026-11-15.json).
+
 ## 2026-11-15 — R1150/R1151 batching PASS retains 13 rejected replies; count gap explained
 
 The original high batching scheduler task passes in 5391.892073 s (agent

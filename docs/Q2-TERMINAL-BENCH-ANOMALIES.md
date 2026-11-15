@@ -11,6 +11,19 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1152 closes `configure-git-webserver` as original PASS in 1245.327555 s,
+retaining one exactly empty final answer rejected after 2379 generated tokens.
+All 16 native reply counts match backend completions; no backend error,
+empty terminal wait or bounded exact nonempty action period is observed.
+An empty answer remains a generation anomaly despite PASS. Checkpoint:
+14/19 complete, 13 PASS/one headless timeout. R1153 starts a passive observer
+for five instruction-declared files in the existing OpenSSL task, reusing
+unchanged bounded archive reads. It adds no inference, task retry, container
+execution or mutation; actual captures/final source retention are still pending.
+Model-state numerical qualification and the stable **3 closed / 5 open** status
+are unchanged.
+[Webserver result and precise passive-observation scope](development/validation/mini-high-git-webserver-r1152-2026-11-15.json).
+
 R1150/R1151 close the original batching task as PASS in 5391.892073 s, retaining
 13 parser rejections: five exactly empty answers, one whitespace-only answer
 and seven other non-JSON answers. All 29 final native steps match 29 backend
