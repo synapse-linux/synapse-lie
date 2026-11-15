@@ -1,3 +1,21 @@
+## 2026-11-15 — fresh-frontier input contract adapted without an original-logit claim
+
+R1107adapts the diagnostic input validator to the three exact current prefixes,
+5548/8948/6474tokens, native RoPE/DRY8/zero warmup. It removes the old diagnostic
+requirement for an original logits file that R1094never captured; it does not
+change a model path, create a substitute row or weaken an original/fresh bit
+claim. Seven producer/preflight/review modules stay byte-identical to the
+qualified R1091/R1105sources. The actual prepared input bytes remain unchanged.
+
+HOST input-only validation passes and34invalid cases are refused; exit0,
+peak95.25C. Full validation still refuses absent actual19-task source retirement
+and prefix reconciliation before accessing a client image or model. No positive
+current source receipt is fabricated; a complete plan/keeper, actual later
+predecessor and masked native checks remain unqualified. No frozen admission,
+target contact, stage, GPU/model call, task retry or quality fix; R1094continues
+unchanged and stable issue status stays3closed/5open.
+[Prepared input contracts and explicit remaining gates](development/validation/mini-fresh-terminal-input-kit-r1107-2026-11-15.json).
+
 ## 2026-11-15 — original Cython passes; native formatting and cycle audit
 
 At00:00:18UTC, R1094has15/19completed tasks,13PASS/twoFAIL/no exceptions.

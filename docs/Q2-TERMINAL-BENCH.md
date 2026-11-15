@@ -179,6 +179,14 @@ No current frontier is run. Final source/retirement verification and fresh
 admission remain separate; absent mappings and original R1094logits are not
 invented. [Execution reader controls](development/validation/mini-fresh-scope-review-host-r1105-2026-11-15.json).
 
+R1107adapts the input contract to those three current prefixes without requiring
+an unavailable original-logit file. Exact DRY8/native-RoPE input validation passes;
+34invalid cases are refused and seven diagnostic modules remain unchanged.
+Full source validation still refuses missing actual retirement/reconciliation.
+No current frontier is executed or missing row invented; the complete frozen
+scope and actual native preflights remain pending.
+[Input-only checks and limits](development/validation/mini-fresh-terminal-input-kit-r1107-2026-11-15.json).
+
 The finished regex task uses24,552 reasoning tokens. Live numeric observations
 show one response accumulating more than16,000 reasoning tokens before it
 finishes, without a token-loop alert or backend failure. The long thinking

@@ -1,0 +1,274 @@
+{
+  "schema": "synapse-lie.fresh-terminal-input-kit-HOST-qualification.v1",
+  "report_date": "2026-11-15",
+  "report_timezone": "Europe/Rome",
+  "HOST_only": true,
+  "source_original_plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "exact_actual_prepared_frontiers_validated": 3,
+  "total_frontier_tokens": [
+    5548,
+    8948,
+    6474
+  ],
+  "actual_original_logits_available": false,
+  "obsolete_actual_logits_file_dependency_removed": true,
+  "original_prepared_physical_IDs_unchanged": true,
+  "actual_original_cache_or_RNG_state_resumed": false,
+  "diagnostic_module_byte_identities": {
+    "capture_session.py": {
+      "source": "evidence/mini-actual-terminal-reference-20261114-r1091/capture_session.py",
+      "sha256": "8fc7c438ae0bdc354a0bfef77830566f296c64401ffab164d7e78421dddf8d20"
+    },
+    "capture_helpers.py": {
+      "source": "evidence/mini-actual-terminal-reference-20261114-r1091/capture_helpers.py",
+      "sha256": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd"
+    },
+    "preflight.py": {
+      "source": "evidence/mini-actual-terminal-reference-20261114-r1091/preflight.py",
+      "sha256": "770c31a80a0aa94a85002dc02c0323cba239942911453fb2c075a9b6e034fb6d"
+    },
+    "fresh_pair_math.py": {
+      "source": "evidence/mini-fresh-scope-review-host-20261115-r1105/fresh_pair_math.py",
+      "sha256": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163"
+    },
+    "fresh_pair_review.py": {
+      "source": "evidence/mini-fresh-scope-review-host-20261115-r1105/fresh_pair_review.py",
+      "sha256": "c2efbd8b76727927138b8daa2f0d491d01a86d2082fd448991dd91e677241bb4"
+    },
+    "fresh_scope_review.py": {
+      "source": "evidence/mini-fresh-scope-review-host-20261115-r1105/fresh_scope_review.py",
+      "sha256": "27851e2275b18b1f8be2e761efa843226a50ca39405c94ce2dcac8ddcb711e05"
+    },
+    "review_capture.py": {
+      "source": "evidence/mini-fresh-scope-review-host-20261115-r1105/review_capture.py",
+      "sha256": "48536265fed301912fcae7f8bad73e93d0ca6b3dd40139bfbb7a75a0d1b3b681"
+    }
+  },
+  "unchanged_diagnostic_modules": 7,
+  "producer_import_contracts_preserved": true,
+  "input_only_positive": {
+    "input_only": true,
+    "exact_physical_frontiers": 3,
+    "actual_original_logits_available": false,
+    "source_retirement_verified": false,
+    "GPU_admission_granted": false,
+    "future_grant": false
+  },
+  "refusal_controls": [
+    {
+      "name": "wrong_order",
+      "refused": true,
+      "reason": "prepared_input_design_differs"
+    },
+    {
+      "name": "invented_actual_logits",
+      "refused": true,
+      "reason": "prepared_input_design_differs"
+    },
+    {
+      "name": "skipped_final_reconciliation",
+      "refused": true,
+      "reason": "prepared_input_design_differs"
+    },
+    {
+      "name": "old_actual_row_dependency",
+      "refused": true,
+      "reason": "prepared_input_design_differs"
+    },
+    {
+      "name": "missing_frontier",
+      "refused": true,
+      "reason": "three_exact_input_files_required"
+    },
+    {
+      "name": "extra_frontier",
+      "refused": true,
+      "reason": "three_exact_input_files_required"
+    },
+    {
+      "name": "changed_original_bytes",
+      "refused": true,
+      "reason": "prepared_case_bytes_differ"
+    },
+    {
+      "name": "negative_physical_ID",
+      "refused": true,
+      "reason": "physical_ID_geometry_differs"
+    },
+    {
+      "name": "boolean_physical_ID",
+      "refused": true,
+      "reason": "physical_ID_geometry_differs"
+    },
+    {
+      "name": "out_of_vocabulary_physical_ID",
+      "refused": true,
+      "reason": "physical_ID_geometry_differs"
+    },
+    {
+      "name": "missing_accepted_ID",
+      "refused": true,
+      "reason": "physical_ID_geometry_differs"
+    },
+    {
+      "name": "old_DRY4",
+      "refused": true,
+      "reason": "fresh_prefix_controls_differ"
+    },
+    {
+      "name": "extra_newline_breaker",
+      "refused": true,
+      "reason": "fresh_prefix_controls_differ"
+    },
+    {
+      "name": "extra_warmup",
+      "refused": true,
+      "reason": "fresh_prefix_controls_differ"
+    },
+    {
+      "name": "wrong_chunk",
+      "refused": true,
+      "reason": "fresh_prefix_controls_differ"
+    },
+    {
+      "name": "boolean_seed",
+      "refused": true,
+      "reason": "fresh_prefix_controls_differ"
+    },
+    {
+      "name": "disabled_fresh_repeat",
+      "refused": true,
+      "reason": "fresh_prefix_controls_differ"
+    },
+    {
+      "name": "extra_payload_field",
+      "refused": true,
+      "reason": "extra_or_missing_case_field"
+    },
+    {
+      "name": "actual_source_receipt_unavailable",
+      "refused": true,
+      "reason": "original_source_not_reconciled"
+    },
+    {
+      "name": "invalid_context_tokens",
+      "refused": true,
+      "reason": "frozen_geometry_or_limits_differ"
+    },
+    {
+      "name": "invalid_chunk_tokens",
+      "refused": true,
+      "reason": "frozen_geometry_or_limits_differ"
+    },
+    {
+      "name": "invalid_vocabulary",
+      "refused": true,
+      "reason": "frozen_geometry_or_limits_differ"
+    },
+    {
+      "name": "invalid_whole_seconds",
+      "refused": true,
+      "reason": "frozen_geometry_or_limits_differ"
+    },
+    {
+      "name": "invalid_workload_seconds",
+      "refused": true,
+      "reason": "frozen_geometry_or_limits_differ"
+    },
+    {
+      "name": "invalid_per_case_seconds",
+      "refused": true,
+      "reason": "frozen_geometry_or_limits_differ"
+    },
+    {
+      "name": "invalid_cpu_limit_mc",
+      "refused": true,
+      "reason": "frozen_geometry_or_limits_differ"
+    },
+    {
+      "name": "forbidden_future_grant",
+      "refused": true,
+      "reason": "ownership_policy_differs"
+    },
+    {
+      "name": "forbidden_peer_ACK_claimed",
+      "refused": true,
+      "reason": "ownership_policy_differs"
+    },
+    {
+      "name": "invented_leases",
+      "refused": true,
+      "reason": "ownership_policy_differs"
+    },
+    {
+      "name": "forbidden_original_task_retry",
+      "refused": true,
+      "reason": "forbidden_extra_scope"
+    },
+    {
+      "name": "forbidden_remote_build",
+      "refused": true,
+      "reason": "forbidden_extra_scope"
+    },
+    {
+      "name": "forbidden_remote_installation",
+      "refused": true,
+      "reason": "forbidden_extra_scope"
+    },
+    {
+      "name": "forbidden_policy_promoted",
+      "refused": true,
+      "reason": "forbidden_extra_scope"
+    },
+    {
+      "name": "forbidden_tuning",
+      "refused": true,
+      "reason": "forbidden_extra_scope"
+    }
+  ],
+  "actual_HOST_exit_code": 0,
+  "HOST_peak_CPU_C": 95.25,
+  "HOST_elapsed_seconds": 1.217476055957377,
+  "current_GPU_frontiers_executed": 0,
+  "target_contact": false,
+  "full_scope_validation_with_actual_source_receipt_executed": false,
+  "actual_source_final_receipt_fabricated": false,
+  "frozen_admission_plan_created": false,
+  "new_GPU_or_model_calls": 0,
+  "original_task_retried": false,
+  "original_harness_modified": false,
+  "numerical_equivalence_or_quality_fix_claimed": false,
+  "future_grant": false,
+  "stable_anomaly_register": {
+    "closed": 3,
+    "open": 5
+  },
+  "remaining_gates": [
+    "Original R1094 full inventory, actual strong closure/release/external verification and executed source-prefix reconciliation are still required.",
+    "The new full validator has not accepted a real current source receipt; it correctly refuses its absence before accessing a client image or model.",
+    "Freeze only after actual source completion, with actual reconciliation-builder and receipt hashes and the immediate live registry predecessor.",
+    "Qualify the resulting complete keeper/plan and run actual masked native client/input checks before any newly admitted numerical commands.",
+    "The seven unchanged modules and prepared inputs are HOST preparation, not remote stage, GPU admission, current numerical results or a model quality fix.",
+    "The qualified cold LIE client shares the six recorded numerical archives, not the complete current C17 HTTP/cache server image. No original-state replay or missing original-logit comparison is claimed."
+  ],
+  "source_sha256": {
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/scope_validation.py": "b4282bd2b50b5c69649c9e0883af279dfced2d7f63357c791abe61cda1211466",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/frontier_inputs.py": "b7adbafec675cfda84b6086eb66e5cc1fcba38118386488c4ceace5cb4ff1b8a",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/design.json": "9f423c7aa3e8f0ed514c260348259d096a90f68ee430a7526501833bf8f3e932",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/source-bindings.json": "c193d95cfd570d8dc10a17dcafc140f3c6d770a8e6b24a507beeec4ffffdb7c9",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/controls.py": "e03e0e0f3711b634c265afa8650ddafb29b3fbc982b883f48d49844b4aade1b1",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/HOST-controls.json": "7ccfa304476325d70f67af4bac0c1718d94e0852188cc5afd09d4064f047971c",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/HOST-controls/result.json": "d967dd7368ebdbeb41050257712969c24d5157cf5c8e86afdea10de9b6343bb5",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/publish.py": "c2617ba37c3b5afbb842cbdee4bb9880d9a71940598ee6bbf5a18015cafdcc00",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/capture_session.py": "8fc7c438ae0bdc354a0bfef77830566f296c64401ffab164d7e78421dddf8d20",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/capture_helpers.py": "94c2df9be910d5843312555e245a33de400f277f617ed6647e723836d85dc6bd",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/preflight.py": "770c31a80a0aa94a85002dc02c0323cba239942911453fb2c075a9b6e034fb6d",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/fresh_pair_math.py": "d1eb0354f756fee6120c9d674dd26037ec8160fdafd6f60ed82cb794af1fb163",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/fresh_pair_review.py": "c2efbd8b76727927138b8daa2f0d491d01a86d2082fd448991dd91e677241bb4",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/fresh_scope_review.py": "27851e2275b18b1f8be2e761efa843226a50ca39405c94ce2dcac8ddcb711e05",
+    "evidence/mini-headless-fresh-input-kit-20261115-r1107/review_capture.py": "48536265fed301912fcae7f8bad73e93d0ca6b3dd40139bfbb7a75a0d1b3b681",
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/private-inputs/headless-10.case.json": "279051270f438d1a495a3a085c5a82a806b3c27781a05a4b82e29378c11f9a02",
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/private-inputs/headless-23.case.json": "acaa93bb1f57bb0cf2d7605e3f47c1f5f147d46ab16ee0c451fe7be3a9c8d790",
+    "evidence/mini-headless-frontier-preparation-20261114-r1102/private-inputs/headless-14.case.json": "a06ab926e1cead4cfa9d36acfeefbde44e41d24084564e2cc5f968669a350a10"
+  }
+}

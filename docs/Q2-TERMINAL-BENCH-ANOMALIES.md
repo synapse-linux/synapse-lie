@@ -111,6 +111,14 @@ new producer qualification and fresh admission remain required. Unrecorded
 reference mappings are not inferred.
 [Execution binding qualification](development/validation/mini-fresh-scope-review-host-r1105-2026-11-15.json).
 
+R1107adapts only the exact current input contract: DRY8/native RoPE/zero warmup,
+three actual prepared prefixes and34HOST refusal cases. Original R1094logits
+remain unavailable; none are invented. Full validation refuses missing actual
+source retirement/reconciliation. Seven diagnostic modules are unchanged;
+complete-plan/native-preflight qualification and GPU execution remain open.
+No A01/A02closure or quality fix follows.
+[Prepared input validator](development/validation/mini-fresh-terminal-input-kit-r1107-2026-11-15.json).
+
 R1104inspects the now-completed original scheduler PASS in2420.016974s:
 27native replies, no parser rejection/empty final/backend failure/token-repeat
 episode, three empty terminal waits. All six verifier tests pass. Reasoning
