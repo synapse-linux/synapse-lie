@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**R1131 checkpoint, 08:01 UTC:** 7/19 original high tasks PASS, zero exceptions,
+regex-log active. COBOL passes but contains three parser rejections, including
+one actual empty final after 9,385 reasoning tokens. All six inspected prompt
+templates and physical/native response boundaries match. Core decode accounts
+for 6733.881s of its 7712.767s task wall; the verifier takes11.996s. This is not
+an isolated engine benchmark, and higher thinking is not a demonstrated fix.
+No bounded exact nonempty action/feedback cycle is found, which does not prove
+semantic loop freedom. Stable IDs remain three closed/five open.
+[Completed COBOL anomaly and phase evidence](development/validation/mini-high-cobol-completed-r1131-2026-11-15.json).
+
 R1130 completes only offline reader readiness: 12 synthetic HOST cases, one
 CTest and two missing-fresh-capsule refusals pass. It binds the actual original
 rows without promoting source hashes to execution proof. Both malformed calls
@@ -1717,7 +1727,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-15, R1116 closed / R1118 active)
+## Current stable issue register (2026-11-15, R1131 completed-task audit / R1118 active)
 
 **Three closed / five open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
@@ -1923,6 +1933,12 @@ without changing native rewards or hiding warnings. These are investigation
 priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A01 — P1: excessive reasoning and within-response repetition.**
+  **R1131:** high COBOL passes but generates213767reasoning tokens over52replies
+  and has three actual parser rejections; medium passed with5577reasoning
+  tokens/12replies and no rejection. Six prompt/template and response-boundary
+  matches exclude observed framing loss for those calls. High is not promoted;
+  different trajectories do not establish an isolated kernel regression.
+  [Completed-task evidence](development/validation/mini-high-cobol-completed-r1131-2026-11-15.json).
   R1039 reconstructs both DRY profiles on 54 saved outputs: 71 thinking and
   246 answer positions have different chosen-token deductions. This rules out
   describing the no-quote candidate as thinking-only; neural logits, alternative
@@ -2037,6 +2053,13 @@ priorities, not confirmed product-defect severities.
   alone or silently impose a thinking budget.
 
 - [ ] **TB-A02 — P1: reasoning-only completions without a final answer.**
+  **R1131:** high COBOL reply44 physically contains9385reasoning tokens and
+  zero answer bytes. Natural STOP, numeric reasoning budget0, forced-token0;
+  the80679-token physical prompt matches the original template. The original
+  parser's EMPTY_FINAL agrees with native and decoded physical output. No
+  transport loss or numeric cap is observed; actual terminal/neural cause and
+  final source inventory remain unqualified. Task PASS does not close A02.
+  [Exact boundary and source bindings](development/validation/mini-high-cobol-completed-r1131-2026-11-15.json).
   **R1087:** the selected diagnostic passes 16 actual derived calls over the
   same32707-token input, cold/exact RAM repeat and AR/MTP. Outputs/terminal
   metadata and selected/full raw sampler state agree; actual MTP drafts and

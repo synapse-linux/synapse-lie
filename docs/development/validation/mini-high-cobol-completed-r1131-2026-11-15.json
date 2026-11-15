@@ -1,0 +1,556 @@
+{
+  "schema": "synapse-lie.original-mini-high-cobol-completed-audit.v1",
+  "date": "2026-11-15",
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "cobol-modernization",
+  "original_task_passed": true,
+  "original_exception": null,
+  "actual_original_command_exit_code": 0,
+  "original_command_identity_absent": true,
+  "original_task_attempts_added": 0,
+  "comparison": {
+    "medium": {
+      "original_wall_seconds": 436.133134,
+      "original_replies": 12,
+      "reasoning_tokens": 5577,
+      "native_parser_rejections": 0,
+      "empty_final_replies": 0,
+      "original_phase_seconds": {
+        "environment_setup": 7.528819,
+        "agent_setup": 26.512996,
+        "agent_execution": 367.40647,
+        "verifier": 13.085714
+      }
+    },
+    "high": {
+      "original_wall_seconds": 7712.766501,
+      "original_replies": 52,
+      "reasoning_tokens": 213767,
+      "generated_tokens": 247122,
+      "native_parser_rejections": 3,
+      "empty_final_replies": 1,
+      "original_phase_seconds": {
+        "environment_setup": 7.611038,
+        "agent_setup": 26.421033,
+        "agent_execution": 7645.208571,
+        "verifier": 11.99553
+      },
+      "core_phase_deltas": {
+        "prefill": {
+          "calls": 95,
+          "tokens": 149014,
+          "duration_ns": 126424944668,
+          "failed_calls": 0,
+          "tokens_per_second": 1178.6756196834438
+        },
+        "decode": {
+          "calls": 101436,
+          "tokens": 247122,
+          "duration_ns": 6733881336460,
+          "failed_calls": 0,
+          "tokens_per_second": 36.698300378710265
+        }
+      }
+    },
+    "observed_wall_ratio": 17.684431426391008,
+    "stochastic_trajectories_not_paired_or_isolated_engine_comparison": true
+  },
+  "high_original_rejected_replies": [
+    {
+      "ordinal": 44,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 0,
+      "reasoning_bytes": 17421,
+      "completion_tokens": 9385,
+      "message_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "EMPTY_FINAL",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    },
+    {
+      "ordinal": 45,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 2170,
+      "reasoning_bytes": 26430,
+      "completion_tokens": 12095,
+      "message_sha256": "7c819508c9c293f7610733926893c848c27816e46b7c0c2f9fae782d88a234b7",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "NO_JSON_OBJECT",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    },
+    {
+      "ordinal": 46,
+      "content_scope": "RAW_REJECTED_RESPONSE",
+      "message_bytes": 3,
+      "reasoning_bytes": 5228,
+      "completion_tokens": 1548,
+      "message_sha256": "b0befe430ea121908c3b1b205aaa1b159eb5c7248e3c7783da137082b57b5d5e",
+      "native_parser_rejection_recorded": true,
+      "original_parser_replayed": true,
+      "parser_error_category": "NO_JSON_OBJECT",
+      "commands_executed_inferred": false,
+      "private_text_exported": false,
+      "original_parser_rejects": true,
+      "replay_matches_native_rejection": true,
+      "original_parser_warning": true,
+      "parsed_commands": 0
+    }
+  ],
+  "actual_original_prompt_templates": [
+    {
+      "original_task_reply": 1,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 1120,
+      "messages": 1,
+      "actual_physical_bytes": 4641,
+      "reference_bytes": 4641,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "950061e5d33115eab34ef0a4a950e6b786e72c39050dfa83eb61af3457aaa39a",
+      "reference_sha256": "950061e5d33115eab34ef0a4a950e6b786e72c39050dfa83eb61af3457aaa39a",
+      "assistant_messages": 0,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": false,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 43,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 79167,
+      "messages": 85,
+      "actual_physical_bytes": 189058,
+      "reference_bytes": 189058,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "a8c3db7d2757da3d034033265a36b26fed6605124be2d5b0afa9ef4333b15a6e",
+      "reference_sha256": "a8c3db7d2757da3d034033265a36b26fed6605124be2d5b0afa9ef4333b15a6e",
+      "assistant_messages": 42,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 44,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 80679,
+      "messages": 87,
+      "actual_physical_bytes": 192786,
+      "reference_bytes": 192786,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "c1070a09f6692f8c8eaf9155caf6e270ea91c5301a2ce34a5079df6ca011abac",
+      "reference_sha256": "c1070a09f6692f8c8eaf9155caf6e270ea91c5301a2ce34a5079df6ca011abac",
+      "assistant_messages": 43,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 45,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 80730,
+      "messages": 89,
+      "actual_physical_bytes": 193042,
+      "reference_bytes": 193042,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "e0495d55afad0e04882a2cdd77ba1afb57a06c17284baae3a9130495faa696b0",
+      "reference_sha256": "e0495d55afad0e04882a2cdd77ba1afb57a06c17284baae3a9130495faa696b0",
+      "assistant_messages": 44,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 46,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 81485,
+      "messages": 91,
+      "actual_physical_bytes": 195466,
+      "reference_bytes": 195466,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "fe9c6a98a854c036bdd560e3b38f8db4bb1d3e6da7046aa56f0d014288a8e362",
+      "reference_sha256": "fe9c6a98a854c036bdd560e3b38f8db4bb1d3e6da7046aa56f0d014288a8e362",
+      "assistant_messages": 45,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    },
+    {
+      "original_task_reply": 47,
+      "request_fields": [
+        "messages",
+        "model"
+      ],
+      "explicit_template_controls": null,
+      "reasoning_effort_inherits_server_high": true,
+      "prompt_tokens": 81537,
+      "messages": 93,
+      "actual_physical_bytes": 195723,
+      "reference_bytes": 195723,
+      "exact_physical_original_xhigh_template": true,
+      "medium_negative_control_changes_prompt": true,
+      "original_template_refuses_literal_high": true,
+      "physical_sha256": "6cee097ca6f1f9b4daee5c7faae6cfeeb78df01d43a9873deb8f5c2180d66ca2",
+      "reference_sha256": "6cee097ca6f1f9b4daee5c7faae6cfeeb78df01d43a9873deb8f5c2180d66ca2",
+      "assistant_messages": 46,
+      "reasoning_content_fields": 0,
+      "discard_thinking_negative_control_changes_prompt": true,
+      "first_differing_byte_offset": null
+    }
+  ],
+  "all_six_physical_prompts_equal_original_template": true,
+  "all_six_physical_native_boundaries_equal": true,
+  "original_rejected_physical_boundaries": [
+    {
+      "original_reply_ordinal": 44,
+      "prompt_tokens": 80679,
+      "committed_output_tokens": 9385,
+      "reasoning_tokens": 9385,
+      "natural_stop": true,
+      "forced_reasoning_tokens": 0,
+      "numeric_reasoning_budget": 0,
+      "shape_only": {
+        "answer_bytes": 0,
+        "reasoning_bytes": 17421,
+        "open_braces": 0,
+        "close_braces": 0,
+        "quoted_required_field_presence": {
+          "analysis": false,
+          "plan": false,
+          "commands": false
+        }
+      },
+      "boundary": {
+        "schema": "lie.native-mini-physical-turn.v1",
+        "boundary_matches": true,
+        "native_parser_rejection": true,
+        "parser_error_category": "EMPTY_FINAL",
+        "original_parser_warning": true,
+        "physical_answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "physical_reasoning_sha256": "2ae6afe82cdab9f60775fcaac6da7cfab2ff6c751775985b7e656f6880ed44a5",
+        "native_projection_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "native_commands": 0,
+        "native_completion_markers": 0,
+        "original_duration_cap_applications": 0,
+        "normalized_native_prose_reparsed": false,
+        "caller_must_verify_source_decoder_and_join": true,
+        "numerical_correctness_assessed": false,
+        "task_quality_assessed": false,
+        "commands_executed": false,
+        "exports_raw_text": false
+      },
+      "cache": {
+        "cached_tokens": 77824,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 2855,
+        "prefill_calls": 2,
+        "cache_restore_ns": 34895316,
+        "cache_capture_ns": 545332285
+      },
+      "source_witness_sha256": "d6b0adca6086b7a32da9b83c9eca4cc793c45aa841296322a67b2973b81cc484"
+    },
+    {
+      "original_reply_ordinal": 45,
+      "prompt_tokens": 80730,
+      "committed_output_tokens": 12095,
+      "reasoning_tokens": 11390,
+      "natural_stop": true,
+      "forced_reasoning_tokens": 0,
+      "numeric_reasoning_budget": 0,
+      "shape_only": {
+        "answer_bytes": 2170,
+        "reasoning_bytes": 26430,
+        "open_braces": 3,
+        "close_braces": 1,
+        "quoted_required_field_presence": {
+          "analysis": true,
+          "plan": true,
+          "commands": true
+        }
+      },
+      "boundary": {
+        "schema": "lie.native-mini-physical-turn.v1",
+        "boundary_matches": true,
+        "native_parser_rejection": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "original_parser_warning": true,
+        "physical_answer_sha256": "7c819508c9c293f7610733926893c848c27816e46b7c0c2f9fae782d88a234b7",
+        "physical_reasoning_sha256": "9ff1b9f6385a2d0a1e6e4b0a3f20f01fd22f62fad86190705ed2c5f6f5637a99",
+        "native_projection_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "native_commands": 0,
+        "native_completion_markers": 0,
+        "original_duration_cap_applications": 0,
+        "normalized_native_prose_reparsed": false,
+        "caller_must_verify_source_decoder_and_join": true,
+        "numerical_correctness_assessed": false,
+        "task_quality_assessed": false,
+        "commands_executed": false,
+        "exports_raw_text": false
+      },
+      "cache": {
+        "cached_tokens": 79872,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 858,
+        "prefill_calls": 1,
+        "cache_restore_ns": 36104287,
+        "cache_capture_ns": 572935653
+      },
+      "source_witness_sha256": "0da1ee9b37c9279f2d1fdb88a30ea5dbad78b7c1fd21993ebf4b978c0db78414"
+    },
+    {
+      "original_reply_ordinal": 46,
+      "prompt_tokens": 81485,
+      "committed_output_tokens": 1548,
+      "reasoning_tokens": 1546,
+      "natural_stop": true,
+      "forced_reasoning_tokens": 0,
+      "numeric_reasoning_budget": 0,
+      "shape_only": {
+        "answer_bytes": 3,
+        "reasoning_bytes": 5228,
+        "open_braces": 1,
+        "close_braces": 0,
+        "quoted_required_field_presence": {
+          "analysis": false,
+          "plan": false,
+          "commands": false
+        }
+      },
+      "boundary": {
+        "schema": "lie.native-mini-physical-turn.v1",
+        "boundary_matches": true,
+        "native_parser_rejection": true,
+        "parser_error_category": "NO_JSON_OBJECT",
+        "original_parser_warning": true,
+        "physical_answer_sha256": "b0befe430ea121908c3b1b205aaa1b159eb5c7248e3c7783da137082b57b5d5e",
+        "physical_reasoning_sha256": "e2d922d81ba16aa9810f537fdb0c59e1f57bcd0f4c78b122869e8723faa939e8",
+        "native_projection_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "native_commands": 0,
+        "native_completion_markers": 0,
+        "original_duration_cap_applications": 0,
+        "normalized_native_prose_reparsed": false,
+        "caller_must_verify_source_decoder_and_join": true,
+        "numerical_correctness_assessed": false,
+        "task_quality_assessed": false,
+        "commands_executed": false,
+        "exports_raw_text": false
+      },
+      "cache": {
+        "cached_tokens": 79872,
+        "live_cached_tokens": 0,
+        "prefill_tokens": 1613,
+        "prefill_calls": 1,
+        "cache_restore_ns": 35990918,
+        "cache_capture_ns": 405137765
+      },
+      "source_witness_sha256": "63bfc2863d4244dbb586bc3a29344377804f21ac77ac49f6551e3e90512c01e9"
+    }
+  ],
+  "actual_empty_final": {
+    "reply": 44,
+    "physical_answer_bytes": 0,
+    "reasoning_tokens": 9385,
+    "physical_reasoning_bytes": 17421,
+    "physical_prompt_tokens": 80679,
+    "natural_stop": true,
+    "numeric_reasoning_budget": 0,
+    "forced_reasoning_tokens": 0,
+    "HTTP_or_UTF8_loss_observed": false,
+    "actual_terminal_logits_or_sampler_replayed": false
+  },
+  "high_task_phase_attribution": {
+    "prefill_seconds": 126.424944668,
+    "decode_seconds": 6733.88133646,
+    "decode_fraction_of_original_wall": 0.8730824841627084,
+    "agent_execution_minus_core_phases_seconds": 784.9022898720004,
+    "remaining_agent_time_is_not_an_isolated_idle_or_scheduler_delay": true
+  },
+  "completions_deltas": {
+    "retired_jobs": 52,
+    "empty_open": 1,
+    "empty_closed": 0,
+    "empty_no_reasoning": 0,
+    "stop_token_known": 52,
+    "stop_token_unknown": 0,
+    "whitespace_only": 0
+  },
+  "scheduler_deltas": {
+    "completed": 52,
+    "failed": 0,
+    "cancelled": 0,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 1
+  },
+  "empty_terminal_waits": 0,
+  "exact_nonempty_command_feedback_period": {
+    "schema": "lie.native-fingerprint-periods.v1",
+    "agent_turns": 52,
+    "max_period": 32,
+    "minimum_complete_cycles": 3,
+    "strongest_observed_period": null,
+    "per_period_longest": [],
+    "raw_text_exported": false,
+    "unproductive_loop_cause_proven": false,
+    "task_verdict_inferred": false,
+    "agent_or_model_modified": false
+  },
+  "exact_tool_repetitions": {
+    "total": 93,
+    "distinct": 91,
+    "occurrences_beyond_first": 2,
+    "maximum_count": 2,
+    "longest_consecutive": 2,
+    "most_frequent": [
+      {
+        "sha256": "ac2920c1eaf71308751e8dfb2def2d9562d1ac4e2b35108715e41b33823cf921",
+        "count": 2
+      },
+      {
+        "sha256": "ec110c3771e60b6bcb08a93238e3c7c715eac0f26249be048e259bb77ddc956e",
+        "count": 2
+      },
+      {
+        "sha256": "e00139376ce9554ea71134f9b3e389efb5e8f2fbe4467e654c439745dd9c841c",
+        "count": 1
+      },
+      {
+        "sha256": "e08b0befcbea3d812b3671e7f0d4ee2cac575bc7f7c807cc989ad8b62f4adccf",
+        "count": 1
+      },
+      {
+        "sha256": "082bc0142ab5708687b439a764240e3c515bb98612620c2df93d59b9b3326b4a",
+        "count": 1
+      }
+    ]
+  },
+  "semantic_loop_freedom_proven": false,
+  "observed_suite_checkpoint": {
+    "observed_at": "2026-11-15T08:02:36.756691+00:00",
+    "completed_original_tasks": 7,
+    "original_passed": 7,
+    "original_exceptions": 0,
+    "active_runner": "RUNNER-08",
+    "whole_suite_complete": false
+  },
+  "original_Mini_Harbor_task_parser_verifier_or_model_response_modified": false,
+  "new_GPU_or_model_forward": false,
+  "model_payload_read": false,
+  "raw_text_token_ID_or_RNG_exported": false,
+  "source_final_inventory_reconciliation_pending": true,
+  "source_cache_or_neural_cause_proven": false,
+  "high_profile_quality_improvement_proven": false,
+  "high_profile_promoted": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "checks": [
+    {
+      "name": "HOST-template",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 91.625
+    },
+    {
+      "name": "HOST-boundaries",
+      "actual_exit_code": 0,
+      "peak_HOST_C": 91.625
+    },
+    {
+      "name": "Completed original read-only observation",
+      "actual_exit_code": 0
+    },
+    {
+      "name": "Completed original six-call private collection",
+      "actual_exit_code": 0
+    }
+  ],
+  "remaining": [
+    "Complete the unchanged original high suite; retain all actual native verdicts.",
+    "Reconcile completed-task artifacts, physical witnesses and selected traces against final strong inventory and writer final-I/O receipts.",
+    "Use the prepared actual-versus-cold comparison after release to investigate state differences; do not assume a cache, MTP or precision cause.",
+    "The empty final at high confirms A02 remains open. Do not mask EOS, repair response JSON, patch the original harness or rescore this task."
+  ],
+  "source_sha256": {
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/read-completed.py": "0e01a68237ea6f65e600e79d8ec92953c4c8c2caff92d9e99fcc2cc80b868127",
+    "tools/qualification/mini_trajectory_audit.py": "a0c48baab9a8b9a16a4f0dcc2570911470246bf25785efa2b8c96e252b6a273a",
+    "tools/qualification/mini_periodic_fingerprints.py": "402c99cc33e831d689eafc75963f153f78415eef2bb8afb128519a8febb51ea6",
+    "tools/qualification/mini_parser_evidence.py": "c08f56801d27408acf5a19631d4f5528f601694d49084fc9141cda1e2f3322e2",
+    "evidence/mini-command-feedback-cycles-20261113-r991/project.py": "8fa7e47e6239fde9019cf1c1438cf1cc9b715dfbc8a58009049a9eb978585276",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/audit-template.py": "308eea9a62bf23a1e320082fae1ff32b82f60edafb3b9fb8e9da0a90c90008ec",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/collect-retired.py": "e139c6d2a0d745783cb127a17ae146ef86d815c87f7cac66a947c534a014f745",
+    "evidence/mini-original-template-parity-20261112-r956/original-template.jinja": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "evidence/mini-native-capture-audit-20261112-r919/token-decode-utf8": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "evidence/mini-native-capture-audit-20261112-r919/original-catalog.bin": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "src/models/qwen_chat.c": "042663f45a37bf53a09eddcc81d440d191c532843bf16f71a12a165a3ea2f772",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/check-boundaries.py": "a1a259a6400a46dc01ec9225be525dcc82a379033a2cf4ac2d5f7a958ee600c4",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/binding.json": "dd3454c0a7cd5bcfaba63ea6a0f50fd049c76dd174ef6a987d50ce0dcac2285b",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_json_plain_parser.py": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "evidence/mini-native-audit-20261111-r915/original-harbor/harbor/agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "tools/qualification/mini_physical_boundary.py": "2d0c43efc0587b07029017174040cf9e5aa52cc6403a0dbac39b3bc38e6e4bd5",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/publish.py": "7ea0ea23d87276c85ca88554871e8a798d9e52cd856c1928d50872b70dfdd542"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/result.json": "5594e93e379222321218b79dc70263b06ad63d6bb5fdddbaaf9827930e0ab545",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/read-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/reader-derivation.json": "850fcf7cec796f3a4065f4d69450aac1c8ebd951466b22e7cfb71ce1c441c721",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/collector-derivation.json": "14c9087e2a9ddff948e98bda058a4d453cc25547810ac4a997a2145d242479f5",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/binding.json": "dd3454c0a7cd5bcfaba63ea6a0f50fd049c76dd174ef6a987d50ce0dcac2285b",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/collect-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/template-result.json": "fa7bbf076d4846bdd8e7a8ef0d1942878af03ac90b229ae71f9a0e5135956022",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/boundaries-result.json": "6150284f056527ef1b59e95d6d18456daee6ef48e96490dc8d855c2d990915ff",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/status-checkpoint.json": "46a63b5ba0dd8a0411c76dcea2119ae6f4833e2da02ed9461d598dabef9c62a3",
+    "evidence/mini-full-native-audit-20261115-r1109/final-native-audit.json": "a7c885ba92e05c73125d3979f2971be6e3e2f46b25c2758c80e2e3bba5481aee",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/HOST-template/plan.json": "d25e7242adda2ecfc878a67a70c0eeac85fc2bd2cd07c53f1609aae2d08e4d69",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/HOST-template/result.json": "cbc925123e5b223874fec739bf57c0f724fd8624e18fdd048327e6a652bc9e43",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/HOST-template/command.log": "5ad3deee490e37289d52ce6bb475d1acb6753ea763aa7c38e5eaf0281def1a26",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/HOST-boundaries/plan.json": "894697f4d51610a907b54860fc54bf38f0a9755377185a0d7996460fcd5a675d",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/HOST-boundaries/result.json": "d2a829f290de37065f8ad27d929a0cfc12b11c1a5c3384f97c655958c8f857cc",
+    "evidence/mini-high-cobol-completed-audit-20261115-r1131/HOST-boundaries/command.log": "1a48bf67aa5ac721c7d3c2a116820cb9ddbcea1e044559ad21b9df7f7d24fa76"
+  },
+  "future_grant": false
+}

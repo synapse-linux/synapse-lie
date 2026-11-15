@@ -1,3 +1,16 @@
+## 2026-11-15 — R1131 completed seventh-task read only
+
+The COBOL audit verifies the original command's actual exit0 and retired
+PID/start before reading its receipt, native trajectory, six private calls and
+physical witnesses. No active trajectory is read by this collector. HOST-only
+template rendering and metadata-token decoding preserve the actual three parser
+rejections, including an empty final; no command from a trajectory is executed.
+Original artifacts, scores, parser, server and workload remain unchanged. The
+separate status checkpoint is provisional, not a release or fresh admission.
+All copied source/witness/receipt digests still require final strong-inventory
+reconciliation. No new GPU work, stage, reservation or future grant.
+[Exact source and scope boundaries](development/validation/mini-high-cobol-completed-r1131-2026-11-15.json).
+
 ## 2026-11-15 — R1130 offline original/fresh reader; no admission
 
 The reusable data reader and its synthetic HOST tests contact no target and run

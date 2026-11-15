@@ -3,10 +3,10 @@
 
 ## Active original suite: high progression with selected stop capture
 
-R1124checkpoint,06:04UTC: **6/19PASS, zero exceptions**, cobol-modernization
-active. The next four completed task walls are pypi-server17m39s,
-nginx-request-logging8m23s, git-leak-recovery5m22s and fix-git5m00s. Thirteen
-originals remain, including the active seventh; no full high-profile promotion.
+R1131 checkpoint, 08:01 UTC: **7/19 PASS, zero exceptions**, regex-log active.
+COBOL passes in 128m33s, but its completed trajectory contains three parser
+rejections, including one physically empty final. Twelve originals remain,
+including the active eighth; no full high-profile promotion.
 The optional initial-target diagnostic now passes26HOST CTests but is not
 linked/selected in this immutable active server. It changes no generation
 algorithm and still needs independent original-model qualification.
@@ -35,6 +35,23 @@ fixed-input benchmark or proof of an engine slowdown. High has not demonstrated
 a quality correction; thirteen original tasks, including the active seventh,
 remain. No full high result or profile promotion.
 [Per-task phases and exact parser evidence](development/validation/mini-high-next-completed-tasks-r1126-2026-11-15.json).
+
+The completed seventh task, cobol-modernization, extends that comparison:
+
+| Profile | Original outcome | Wall (s) | Replies | Reasoning tokens | Parser rejections / empty finals |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Medium R1094 | PASS | 436.133 | 12 | 5,577 | 0 / 0 |
+| High R1118 | PASS | 7,712.767 | 52 | 213,767 | 3 / 1 |
+
+High spends 6,733.881s in core decode and 126.425s in prefill; the original
+verifier takes 11.996s. Different stochastic trajectories preclude an isolated
+engine-speed claim. Six actual prompts match the original template, including
+the 80,679-token prompt before the empty reply. Six physical/native output
+boundaries match exactly. The empty reply naturally stops after 9,385 reasoning
+tokens, with no numeric cap or forced token; two more answers have invalid
+format. Neither the passing reward nor high thinking resolves A01/A02. No exact
+bounded action/feedback cycle is detected; semantic cycles remain unqualified.
+[Completed seventh-task phases and physical/template controls](development/validation/mini-high-cobol-completed-r1131-2026-11-15.json).
 
 R1127checks four actual original OCaml calls around rejected reply8. All prompt
 bytes, including13/15/17message histories, match the original xhigh template.

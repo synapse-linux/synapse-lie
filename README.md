@@ -2,7 +2,7 @@ The [optional initial-target diagnostic](docs/development/validation/mini-initia
 now has a default-off server integration and26passing HOST CTests, including
 ASan/UBSan/default LSan. It records private first-target RNG metadata without
 changing generation. Original-model qualification is still pending; the active
-Mini suite keeps its immutable earlier server and is6/19PASS at06:04UTC.
+Mini suite keeps its immutable earlier server and is 7/19 PASS at 08:01 UTC.
 No generation-quality correction or complete high-profile result is claimed.
 The [real-provider HOST link](docs/development/validation/mini-initial-target-anchors-provider-link-host-r1125-2026-11-15.json)
 now rebuilds59C17archives while preserving six numerical archives exactly;
@@ -28,6 +28,14 @@ this is a diagnostic observation, not a cache-defect verdict. The reader checks
 data integrity only: actual GPU/source authentication and original-versus-cold
 numerical comparison remain pending. Native core, sampler and numerical code
 are unchanged; no original task or parser is repaired.
+
+The [completed COBOL audit](docs/development/validation/mini-high-cobol-completed-r1131-2026-11-15.json)
+confirms three rejected high-profile responses, including one physically empty
+final, despite the task passing. All six inspected prompts match the original
+template and all six physical/native response boundaries match. High takes
+128m33s versus the retained medium task's 7m16s; most of its wall time is actual
+decode. These are different stochastic trajectories, not an isolated engine
+speed comparison. No high-profile quality promotion or anomaly closure follows.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

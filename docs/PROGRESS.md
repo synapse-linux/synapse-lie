@@ -1,3 +1,29 @@
+## 2026-11-15 — R1131 completed COBOL: high still has format and empty-final errors
+
+Read only the completed seventh original task after its actual CLI exit0 and
+PID/start retirement. COBOL passes without exception in 7712.766501s, compared
+with the retained medium PASS in 436.133134s. High generates 247,122 tokens,
+including 213,767 reasoning tokens over 52 replies; medium has 5,577 reasoning
+tokens over 12 replies. The high trajectory contains three original parser
+rejections (44/45/46), including one empty final. No original task is retried.
+
+Six physical prompts, including the 80,679-token input before the empty reply,
+match the original xhigh template. All six response boundaries match native
+evidence exactly. Reply44 has 9,385 reasoning tokens and zero answer bytes;
+the stop is natural, numeric reasoning budget0 and forced-token count0. The
+other two rejected answers have 2,170 and 3 bytes. No observed HTTP/UTF8 loss or
+numeric-cap truncation explains them; actual terminal/neural causality is not
+yet qualified. Accepted replies before and after these errors remain accepted.
+
+Core decode costs 6733.881s, prefill126.425s, original verifier11.996s. The
+remaining agent phase is not labeled GPU idle or scheduler delay. No bounded
+exact nonempty action/feedback three-cycle is found, but semantic loop freedom
+is unproved. Both HOST checks pass, peak91.625C. The original suite remains
+7/19 PASS, zero exceptions, regex-log active at08:01UTC. Stable IDs remain
+three closed/five open; high is not promoted. Final inventory/source checks
+remain mandatory after release.
+[Task phases, physical boundaries, exact template and retained anomalies](development/validation/mini-high-cobol-completed-r1131-2026-11-15.json).
+
 ## 2026-11-15 — R1130 shared original/fresh row reader, HOST only
 
 Centralized the owned qualified R1110 scalar math and capsule reader under
