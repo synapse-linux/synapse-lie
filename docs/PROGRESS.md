@@ -1,3 +1,43 @@
+## 2026-11-15 — R1137 actual short-empty regex terminal replay
+
+Collected a true complete-record prefix from R1118without stopping the writer:
+150552565bytes,241selected records, including two records from completed regex
+reply10. The original regex command is exit0and PID/start-retired before the
+read. Its646generated tokens are all reasoning; physical answer bytes0, natural
+STOP, forced tokens0, RAM16384/live0. Existing original-template and physical
+native boundary checks already match this call.
+
+The unique terminal association is an accepted MTP verification. The actual
+raw row ranks stop first with full-softmax mass0.9998875378961799; filtered
+target mass1and draft mass0.26974278688430786. Independent HOST replay agrees
+with recorded token, acceptance and RNG, using the physical-end history tails.
+Disabling DRY on this same fixed row leaves filtered stop mass1. This does not
+exclude earlier DRY effects, an earlier neural/cache/history defect or another
+sampling decision. No rejected-proposal residual draw is claimed for this
+accepted branch. The replay does not reproduce the producer's libc/libm.
+
+HOST replay exits0, peak95C under98C; the complete reader correctly refuses the
+footerless prefix and corrupted frame. The first publication helper exits1on
+a wrong field name; its exact source/result/log are retained, and corrected
+publication exits0without rerunning inference or the original task.
+
+This strengthens the short-empty case beyond a long-thinking hypothesis:
+the inspected final draw agrees, while earlier state causality remains open.
+The actual prefix/witness/sidecar still needs final R1118source-inventory and
+final-I/O reconciliation. No EOS mask, response/parser repair, model/kernel
+change, new GPU work or quality correction. R1118and3closed/5open are unchanged.
+[Actual data, replay and explicit remaining state comparison](development/validation/mini-high-short-empty-regex-terminal-r1137-2026-11-15.json).
+
+The same original headless runner is still active at10:00:42UTC,96m27s after
+start. Read-only native observation finds15saved replies and two parser
+rejections; core deltas show16retired jobs,177665reasoning tokens,5542.690s decode
+and38.765s prefill. This is partial free generation, not a fixed-input benchmark
+or final task verdict. No backend failure, cancellation or output-validation
+error is observed; no bounded exact nonempty command cycle is found, without
+claiming semantic progress. No original task retry or response repair. The
+retained reader record is
+`evidence/halo-q2-mini-high-selected-full-20261115-r1118/native-progress-20261115T100042157431Z.json`.
+
 ## 2026-11-15 — R1136 match recorded sampling controls before comparison
 
 Reviewing51retained actual R1118selected decisions finds recorded `min_keep=0`

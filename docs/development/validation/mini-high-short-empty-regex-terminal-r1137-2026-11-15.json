@@ -1,0 +1,131 @@
+{
+  "schema": "synapse-lie.actual-short-empty-regex-terminal-state.v1",
+  "date": "2026-11-15",
+  "classification": "ACTUAL-RETIRED-TERMINAL-DATA-AND-HOST-REPLAY",
+  "passed": true,
+  "original_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "task": "regex-log",
+  "original_reply": 10,
+  "original_task_passed": true,
+  "actual_original_command_exit_code": 0,
+  "original_command_identity_absent": true,
+  "physical": {
+    "prompt_tokens": 18376,
+    "generated_tokens": 646,
+    "reasoning_tokens": 646,
+    "answer_bytes": 0,
+    "natural_stop": true,
+    "forced_reasoning_tokens": 0,
+    "cached_tokens": 16384,
+    "live_cached_tokens": 0,
+    "physical_native_boundary_matches": true
+  },
+  "actual_prefix": {
+    "bytes": 150552565,
+    "complete_records": 241,
+    "target_job_records": 2,
+    "prefix_sha256": "3aef1662db69db7c3823fab78c6e3d31519f12ed33ba220fd993e3b3608178a2",
+    "selection_sha256": "4a1c3e76920f5f7e8e86d883251af7de075b4f57f12ead8fa5b34001b04d8bd9",
+    "footer_read_or_synthesized": false,
+    "whole_source_coverage_or_final_IO_claimed": false,
+    "original_final_inventory_reconciliation_pending": true
+  },
+  "actual_terminal": {
+    "decision_kind": 3,
+    "accepted_MTP_verification": true,
+    "raw_terminal_rank": 1,
+    "raw_full_softmax_terminal_probability": 0.9998875378961799,
+    "filtered_target_terminal_probability": 1.0,
+    "draft_terminal_probability": 0.26974278688430786,
+    "same_fixed_row_without_DRY_terminal_probability": 1.0,
+    "recorded_min_keep": 0,
+    "independent_token_acceptance_and_RNG_match": true,
+    "independent_full_physical_end_histories_match": true,
+    "no_actual_rejection_residual_draw_claimed": true
+  },
+  "diagnosis": {
+    "short_empty_final_is_not_a_long_thinking_cap_only_case": true,
+    "no_observed_terminal_draw_disagreement_in_this_replay": true,
+    "disabling_DRY_at_only_this_fixed_terminal_row_does_not_remove_stop": true,
+    "earlier_DRY_effects_or_neural_cache_state_not_excluded": true,
+    "original_initial_entropy_and_earlier_generated_state_not_restored": true,
+    "actual_producer_libm_replay_or_numerical_cause_proven": false
+  },
+  "HOST_math_runtime": {
+    "libc.so.6": {
+      "path": "/usr/lib/libc.so.6",
+      "sha256": "911cf3db7875760dc893b464ae89bddd4f697a377c710ffc13b84f67cbe1237b"
+    },
+    "libm.so.6": {
+      "path": "/usr/lib/libm.so.6",
+      "sha256": "b42c5cc9e920e2df2038d06dce1124432e874fbe692c7275c866f9c19137b7a7"
+    }
+  },
+  "producer_math_runtime_replay_claimed": false,
+  "refusal_controls": {
+    "complete_reader_refuses_footerless_prefix": true,
+    "bad_complete_frame_checksum_refused": true
+  },
+  "actual_HOST_replay_exit_code": 0,
+  "peak_HOST_C": 95.0,
+  "earlier_publication_field_KeyError_exit1_preserved": true,
+  "new_GPU_or_model_forward": false,
+  "original_task_attempts_added": 0,
+  "original_task_harness_parser_verifier_or_output_changed": false,
+  "runtime_model_sampling_or_kernel_changed": false,
+  "EOS_mask_or_response_repair": false,
+  "raw_text_IDs_rows_or_RNG_exported": false,
+  "quality_fix_proven": false,
+  "stable_checklist": {
+    "closed": 3,
+    "open": 5,
+    "newly_closed": 0
+  },
+  "original_suite_checkpoint": {
+    "observed_at": "2026-11-15T09:59:42.550432+00:00",
+    "completed": 8,
+    "passed": 8,
+    "exceptions": 0,
+    "state": "RUNNER-09",
+    "whole_suite_complete": false
+  },
+  "remaining": [
+    "Finish unchanged R1118 and reconcile this true prefix, witnesses and selection policy against its final source inventory and I/O/retirement.",
+    "After verified release, compare same-server first-target cold/partial-RAM/exact-repeat rows with the corrected recorded-policy reader and live owner bridge.",
+    "Do not mask EOS or treat a fixed-row replay as proof of earlier neural/cache/history correctness or a quality correction."
+  ],
+  "source_sha256": {
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/collect-prefix.py": "173f0f460497b7233116002dfd957f8e1f441bc4ff1e4289b4c4247c8d01eb28",
+    "tools/qualification/sampling_trace_reader.py": "c70fc63d2ae1e15394c3693119e806205671fcd0ddefe6646c8ce290af58b6f2",
+    "tools/qualification/sampling_selection_reader.py": "4fdb2a7d01207f4321c34f9928be7437c3ab2d83c485f93453d2a26bc3df210d",
+    "src/sampling_trace.c": "1efb62144d79e7ae9a31af2ee627326eb76b634c3d7643a9890f551cd1076ce4",
+    "evidence/mini-high-regex-completed-audit-20261115-r1133/binding.json": "385e19b4b3366bbb8597c11e8265d814764d854c28663426f586bf95f38335d1",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/replay-retired-stop.py": "2178234e9a2f70804d697587a665af62b6dfa384f575cb496f1adb4e2dbf8799",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/binding.json": "156bb03209fe599c2e3bcaa13e2fab2cee9428c85734be1a8cb94276576baf8e",
+    "evidence/mini-high-regex-completed-audit-20261115-r1133/boundaries-result.json": "bfebbda7abfb021d0e98284793e3ff927cabc99600e8f121174e9bc437dfe40e",
+    "evidence/mini-length8-completed-audit-20261114-r1092/association.py": "7fe55231d9e4ef01ffddc2c471db5c5a8336e5cfc9362ba03f307e78857c6da9",
+    "evidence/mini-length8-completed-audit-20261114-r1092/association-controls.json": "3f16d47197d9fc0993182e62b7f6dcc57f2611056b3ae0bf184acad2fff6939b",
+    "evidence/mini-length8-completed-audit-20261114-r1092/sampler-source-binding.json": "fb344a71b0694a44fc6fddc74628d685527fc28ea0857c0c2933d33dd7bed5b2",
+    "evidence/mini-dry-reference-20261113-r978/replay.py": "1a7fbd6d93d4029ddded13d68c4a2beb81115bef8337ccaa1d572e7a818cca23",
+    "evidence/mini-dry-reference-20261113-r978/build-v3/reference.so": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/publish.py": "c805b5e6728cdad137faec41d74938eb3170eb3853f14489e38d53d59e9bafd2"
+  },
+  "source_and_receipt_sha256": {
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/binding.json": "156bb03209fe599c2e3bcaa13e2fab2cee9428c85734be1a8cb94276576baf8e",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/result.json": "00d2469d689c7b92018254835d5a7b6224402ef863fc6419b3b6129db1233c15",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/collect-exit.json": "a038f7d85b04725d3b15dcb2c71914ddf36ca45d737f141ffe4d23a679292d27",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/reader-derivation.json": "2d99e9bfc5bdbb01797aea09e52ddee6659a46f64810a764e8066626e1427f7c",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/HOST-replay/plan.json": "306440477ce044b03593c82719437910c5ffe60b361ee85c62c062ff33b4c629",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/HOST-replay/result.json": "30b1ff1b7fd057846cb29d71f8762a3395852984e5ec2866956244332c13d429",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/HOST-replay/command.log": "479453ad9b2a18b7f222de25bcb49349e3baedffb3e79842feb189ff8f45d8e8",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/status-checkpoint.json": "ea94d304de6a54a2d78fe76b4ab9305526ac6d3fdfd7f46215c42488595b5671",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/publication-attempt-1.json": "373ba4e33773ca1865a80b837a5081e809409f42f947971a4da404c5550659f5",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/publish-attempt-1.py": "7b09a4c157c79de2f57218fa57c1770b608b29bc71ac6bb67c0a63ecce056a9e",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/HOST-publication/result.json": "d485cb1bb3a2957bd07d07cff5900315197a39a2f1be9a221b5c1ce299fd33cc",
+    "evidence/mini-high-regex-terminal-state-20261115-r1137/HOST-publication/command.log": "f4f095f127368c6cf6e18f35619d4526f33f791e511d87286b563f55963febe8",
+    "evidence/mini-high-regex-completed-audit-20261115-r1133/binding.json": "385e19b4b3366bbb8597c11e8265d814764d854c28663426f586bf95f38335d1",
+    "evidence/mini-high-regex-completed-audit-20261115-r1133/boundaries-result.json": "bfebbda7abfb021d0e98284793e3ff927cabc99600e8f121174e9bc437dfe40e",
+    "evidence/mini-high-regex-completed-audit-20261115-r1133/private-input/chatcmpl-1044776-283223614282783-148.0.witness.json": "ed9cdfcfc94ac3bd5ed1bdb6eaf0919e5114c8a925199baf48175cf7f25c725c"
+  },
+  "future_grant": false
+}

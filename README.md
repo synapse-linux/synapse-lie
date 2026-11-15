@@ -72,6 +72,11 @@ The [recorded-policy alignment](docs/development/validation/mini-first-target-re
 then corrects the reader to expect the server's recorded `min_keep=0`, rather
 than its later effective minimum1. Seventeen normal/sanitized cases and15data
 integration controls pass. The actual sampler and active suite are unchanged.
+The [actual short-empty regex terminal](docs/development/validation/mini-high-short-empty-regex-terminal-r1137-2026-11-15.json)
+now matches independent token/acceptance/RNG replay: its saved raw row already
+assigns stop99.98875%mass. This narrows the inspected final decision without
+proving earlier neural/cache state correct. No quality fix, EOS mask or new
+model request follows; final source reconciliation remains pending.
 
 The [completed no-quote DRY experiment](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-DRY-NO-QUOTE-R1035.md)
 records **16 PASS / 3 FAIL / 1 exception** over all19original Mini tasks,

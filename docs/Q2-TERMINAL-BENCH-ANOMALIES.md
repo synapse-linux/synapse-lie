@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+**Live10:00UTC:** headless-terminal remains active,15native saved replies and
+two original parser rejections after96m27s. Core phase deltas are5542.690s decode
+versus38.765s prefill, with no backend failure/cancel/output-validation event.
+No bounded exact nonempty action cycle is observed; this does not prove semantic
+progress or a final task result. Original same-owner read-only record:
+`evidence/halo-q2-mini-high-selected-full-20261115-r1118/native-progress-20261115T100042157431Z.json`.
+
+R1137binds the actual terminal of the short empty regex reply10(646reasoning
+tokens/zero answer bytes). Its accepted MTP verification agrees with independent
+HOST token/acceptance/RNG replay. The raw row already gives stop99.98875%mass;
+filtered mass1remains1without DRY on that same row. No observed terminal-draw
+disagreement is found in this case, and a long-thinking cap is not a general
+correction. Earlier neural/cache/history/DRY effects remain unproved, as do
+producer-math and final original source-inventory qualification. No EOS mask,
+original retry, quality promotion or stable issue closure.
+[Actual short-empty terminal and scope](development/validation/mini-high-short-empty-regex-terminal-r1137-2026-11-15.json).
+
 R1136corrects another unstarted data-contract assumption: all51checked actual
 decisions record `min_keep=0`, while the reader/fixture had expected normalized1.
 The runtime sampler already handles0as an effective minimum of1and is unchanged.
