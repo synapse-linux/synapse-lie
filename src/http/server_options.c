@@ -226,7 +226,7 @@ int lie_http_server_options_parse(int argc, char **argv,
     if (!strcmp(key, "--debug-sampling-max-events")) {
       unsigned value;
       if((sampling_limits_seen&2u) || i+1==argc ||
-         !lie_cli_uint(argv[++i],1,LIE_CORE_SAMPLING_MAX_EVENTS,&value))
+         !lie_cli_uint(argv[++i],1,LIE_SAMPLING_TRACE_MAX_EVENTS,&value))
         return 2;
       sampling_trace.max_events=value;
       sampling_limits_seen|=2u;continue;

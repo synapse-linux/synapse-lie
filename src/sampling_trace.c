@@ -29,6 +29,7 @@ struct lie_sampling_trace {
   bool overflow;
   uint32_t tokens[LIE_SAMPLING_SELECTION_MAX_TOKENS];
   size_t token_count;
+  uint64_t max_source_events;
 };
 static lie_status fail(lie_error *e,lie_status status,const char *text) {
   if(e)snprintf(e->message,sizeof(e->message),"%s",text);
@@ -192,7 +193,7 @@ static void observe(void *context,const lie_core_sampling_event *event) {
   lie_sampling_trace *t=context;pthread_mutex_lock(&t->gate);
   increment(&t->info.events_seen);
   if(t->token_count) {
-    if(t->info.events_seen>LIE_CORE_SAMPLING_MAX_EVENTS){drop(t,true);goto done;}
+    if(t->info.events_seen>t->max_source_events){drop(t,true);goto done;}
     if(!valid_event(event)||event->kind==LIE_CORE_SAMPLING_MISSED){drop(t,false);goto done;}
     if(t->info.failed){drop(t,false);goto done;}
     if(event->kind!=LIE_CORE_SAMPLING_DECISION)goto done;
@@ -215,7 +216,8 @@ done:
   pthread_mutex_unlock(&t->gate);
 }
 static bool selection_file(int dir,const lie_sampling_trace_options *o,
-                           const uint32_t *tokens,size_t count) {
+                           const uint32_t *tokens,size_t count,
+                           uint64_t max_source_events) {
   int fd=openat(dir,LIE_SAMPLING_SELECTION_FILE,
       O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
   if(fd<0)return false;
@@ -226,8 +228,8 @@ static bool selection_file(int dir,const lie_sampling_trace_options *o,
   int n=snprintf(data,sizeof(data),
       "{\"schema\":\"synapse-lie.sampling-selection.v1\","
       "\"mode\":\"selected-decisions\",\"full_inference_coverage\":false,"
-      "\"source_max_events\":%u,\"max_events\":%llu,\"max_bytes\":%llu,"
-      "\"max_record_bytes\":%u,\"tokens\":[",LIE_CORE_SAMPLING_MAX_EVENTS,
+      "\"source_max_events\":%llu,\"max_events\":%llu,\"max_bytes\":%llu,"
+      "\"max_record_bytes\":%u,\"tokens\":[",(unsigned long long)max_source_events,
       (unsigned long long)o->max_events,(unsigned long long)o->max_bytes,
       o->max_record_bytes);
   size_t used=n>0?(size_t)n:sizeof(data);
@@ -246,10 +248,11 @@ static bool selection_file(int dir,const lie_sampling_trace_options *o,
   return ok;
 }
 static lie_status open_trace(int dir,const lie_sampling_trace_options *o,
-    const uint32_t *tokens,size_t count,lie_sampling_trace **out,lie_error *e) {
+    const uint32_t *tokens,size_t count,uint64_t max_source_events,
+    lie_sampling_trace **out,lie_error *e) {
   if(!o||!out||*out||o->abi_version!=LIE_SAMPLING_TRACE_ABI||o->struct_bytes!=sizeof(*o)||
      o->max_bytes<1024||o->max_bytes>LIE_SAMPLING_TRACE_MAX_BYTES||!o->max_events||
-     o->max_events>LIE_CORE_SAMPLING_MAX_EVENTS||o->max_record_bytes<512||
+     o->max_events>LIE_SAMPLING_TRACE_MAX_EVENTS||o->max_record_bytes<512||
      o->max_record_bytes>LIE_SAMPLING_TRACE_MAX_RECORD)
     return fail(e,LIE_INVALID,"invalid sampling trace options");
   struct stat st;
@@ -259,12 +262,13 @@ static lie_status open_trace(int dir,const lie_sampling_trace_options *o,
   if(!t)return fail(e,LIE_RESOURCE_LIMIT,"sampling trace allocation failed");
   t->fd=-1;t->buffer=malloc(o->max_record_bytes);t->options=*o;
   t->token_count=count;
+  t->max_source_events=max_source_events;
   if(count)memcpy(t->tokens,tokens,count*sizeof(*tokens));
   if(!t->buffer || pthread_mutex_init(&t->gate,NULL)){
     free(t->buffer);free(t);return fail(e,LIE_RESOURCE_LIMIT,"sampling trace allocation failed");
   }
   lie_sampling_trace_info_init(&t->info);
-  bool policy_ok=!count||selection_file(dir,o,tokens,count);
+  bool policy_ok=!count||selection_file(dir,o,tokens,count,max_source_events);
   if(policy_ok)t->fd=openat(dir,LIE_SAMPLING_TRACE_FILE,O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC|O_NOFOLLOW,0600);
   bool ok=t->fd>=0 && !fchmod(t->fd,0600) && !fstat(t->fd,&st) && S_ISREG(st.st_mode) && st.st_uid==geteuid() &&
       !(st.st_mode&077) && st.st_nlink==1;
@@ -282,21 +286,28 @@ static lie_status open_trace(int dir,const lie_sampling_trace_options *o,
 }
 lie_status lie_sampling_trace_openat(int dir,const lie_sampling_trace_options *o,
     lie_sampling_trace **out,lie_error *e) {
-  return open_trace(dir,o,NULL,0,out,e);
+  return open_trace(dir,o,NULL,0,0,out,e);
 }
 lie_status lie_sampling_trace_open_selectedat(int dir,const lie_sampling_trace_options *o,
     const uint32_t *tokens,size_t count,lie_sampling_trace **out,lie_error *e) {
-  if(!tokens||!count||count>LIE_SAMPLING_SELECTION_MAX_TOKENS)
+  return lie_sampling_trace_open_selected_boundedat(dir,o,tokens,count,
+      LIE_CORE_SAMPLING_MAX_EVENTS,out,e);
+}
+lie_status lie_sampling_trace_open_selected_boundedat(int dir,const lie_sampling_trace_options *o,
+    const uint32_t *tokens,size_t count,uint64_t max_source_events,
+    lie_sampling_trace **out,lie_error *e) {
+  if(!tokens||!count||count>LIE_SAMPLING_SELECTION_MAX_TOKENS||
+     !max_source_events||max_source_events>LIE_CORE_SAMPLING_MAX_EVENTS)
     return fail(e,LIE_INVALID,"invalid sampling selection");
   for(size_t i=0;i<count;++i)for(size_t j=0;j<i;++j)
     if(tokens[i]==tokens[j])return fail(e,LIE_INVALID,"duplicate sampling selection");
-  return open_trace(dir,o,tokens,count,out,e);
+  return open_trace(dir,o,tokens,count,max_source_events,out,e);
 }
 lie_status lie_sampling_trace_observer(lie_sampling_trace *t,
                                       lie_core_sampling_observer *out,lie_error *e) {
   if(!t||!out)return fail(e,LIE_INVALID,"invalid sampling trace observer");
   *out=(lie_core_sampling_observer){LIE_CORE_SAMPLING_OBSERVER_ABI,sizeof(*out),
-      t->token_count?LIE_CORE_SAMPLING_MAX_EVENTS:t->options.max_events,observe,t};return LIE_OK;
+      t->token_count?t->max_source_events:t->options.max_events,observe,t};return LIE_OK;
 }
 lie_status lie_sampling_trace_snapshot(lie_sampling_trace *t,
                                       lie_sampling_trace_info *out,lie_error *e) {
@@ -314,7 +325,7 @@ static lie_status close_trace(lie_sampling_trace **source,
   bool coverage=core->revision &&
       core->scopes && !core->capture_failed && !core->missed_events && !core->incomplete_scopes &&
       core->delivered_events==t->info.events_seen;
-  if(selection_complete && (!coverage || t->info.events_seen>LIE_CORE_SAMPLING_MAX_EVENTS))
+  if(selection_complete && (!coverage || t->info.events_seen>t->max_source_events))
     broken(t,0);
   t->info.complete=!t->token_count && !t->info.failed && t->info.decisions_written && coverage;
   t->used=0;t->overflow=false;

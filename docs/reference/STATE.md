@@ -1058,6 +1058,14 @@ their own typed views. No State or reactive ownership changes.
 
 ## Optional initial sampling anchors — November 15, 2026
 
+R1180 separates callback counts from stored-record budgets: selected traces and
+initial anchors may observe up to16777216 callbacks after rebuild, while trace
+record, byte and scratch limits remain unchanged. The explicit bounded selected
+opener copies its immutable budget into the private writer and policy sidecar.
+Readers check that recorded budget; they do not upgrade historical4194304-event
+captures. No RNG, history, KV/session, checkpoint or state ABI is changed.
+[HOST qualification and remaining HTTP/model limits](../development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
 The separate bounded first-target offline reader binds complete trace data to
 exact physical inputs and caller-expected RAM frontiers. It owns private copied
 row/history/RNG evidence, not a model/session/cache object. Comparing cold,

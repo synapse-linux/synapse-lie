@@ -1,3 +1,12 @@
+The [R1180 diagnostic budget correction](docs/development/validation/mini-sampling-source-budget-r1180-2026-11-16.json)
+separates source callbacks (up to16M after rebuild) from serialized records
+(still at most4M), with unchanged byte/scratch bounds and explicit failure on
+exhaustion. Twelve focused normal/sanitized HOST CTests pass; the original
+failed capture remains failed under the new reader. Complete HTTP requalification
+is pending the unavailable YAML dependency. This is not a generation-quality
+fix: the completed original high and medium suites remain16/19, with3closed
+and5open anomaly items. No original task or numerical kernel is changed.
+
 The [optional initial-target diagnostic](docs/development/validation/mini-initial-target-anchors-server-r1124-2026-11-15.json)
 now has a default-off server integration and26passing HOST CTests, including
 ASan/UBSan/default LSan. It records private first-target RNG metadata without

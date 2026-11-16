@@ -47,6 +47,23 @@ def selected_controls(root, full):
     for folder in ('selected-short-writes', 'selected-restrictive-umask'):
         assert path.read_bytes() == (root / folder / 'sampling.trace').read_bytes()
         assert policy.read_bytes() == (root / folder / policy.name).read_bytes()
+    # Real source-callback volume from the failed original suite fits the new
+    # source ceiling while selected bytes and record counts stay fixed.
+    large = root / 'selected-past-legacy-source/sampling.trace'
+    large_policy = large.with_name('sampling-selection.json')
+    large_frames = list(selection.frames(large, large_policy))
+    assert large_frames[:4] == chosen[:4]
+    assert large_frames[-1]['events_seen'] == 4*1024**2+493331
+    assert large_frames[-1]['events_written'] == 4
+    assert large.stat().st_size == path.stat().st_size
+    assert selection.summary(large, large_policy)['source_coverage_valid']
+    assert json.loads(large_policy.read_bytes())['source_max_events'] == reader.MAX_SOURCE_EVENTS
+
+    legacy = root / 'legacy-source-policy.json'
+    legacy.write_text(json.dumps(dict(json.loads(policy.read_bytes()), source_max_events=4*1024**2)))
+    legacy.chmod(0o600)
+    assert selection.summary(path, legacy)['source_coverage_valid']
+    assert not selection.summary(large, legacy)['source_coverage_valid']
     empty = selection.summary(root / 'selected-empty/sampling.trace',
                               root / 'selected-empty/sampling-selection.json')
     assert empty['source_coverage_valid'] and empty['selected_decisions'] == 0
@@ -86,7 +103,8 @@ def selected_controls(root, full):
     p = json.loads(policy.read_bytes())
     mutations = [dict(p, tokens=[]), dict(p, tokens=[3, 3]), dict(p, tokens=[True]),
                  dict(p, tokens=[-1]), dict(p, tokens=[2**32]), dict(p, tokens=list(range(17))),
-                 dict(p, max_events=True), dict(p, source_max_events=1),
+                 dict(p, max_events=True), dict(p, source_max_events=0),
+                 dict(p, source_max_events=True), dict(p, source_max_events=reader.MAX_SOURCE_EVENTS+1),
                  dict(p, full_inference_coverage=True), dict(p, tokens=[9]),
                  dict(p, max_events=5), dict(p, mode='full'), dict(p, extra=1)]
     for bad in mutations:

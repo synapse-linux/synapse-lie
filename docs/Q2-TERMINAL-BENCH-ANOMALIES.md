@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1180 corrects a diagnostic budget problem, not generation quality. Rebuilt
+selected writers separate a16Msource-callback ceiling from the unchanged4M
+stored-record ceiling and retain strict source/I/O failures. Twelve normal/
+sanitized HOST CTests pass. The actual historical trace still fails coverage
+under its recorded4Mbudget and its server exit1 remains unchanged. Complete
+HTTP requalification is pending the unavailable YAML dependency; no original
+model/task is rerun or repaired. **3 closed / 5 open** unchanged.
+[Actual source-budget qualification and limits](development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
 R1177/R1179extends actual row comparisons beyond the first MTP verification.
 Two consumed original accepted verifier rows lie three tokens after operation
 start. The OCaml accepted reply23is a positive control; the regex reply10is an

@@ -1,0 +1,177 @@
+{
+  "HOST_peak_C": 95.25,
+  "HTTP_lifetime_blocker": "root configure requires unavailable yaml-0.1; no dependency installed or stubbed",
+  "HTTP_lifetime_fixture_executed": false,
+  "HTTP_options_strict_C17_syntax_exit": 0,
+  "actual_commands": [
+    {
+      "actual_exit_code": 0,
+      "label": "normal-configure"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "normal-build"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "normal-CTest"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "normal-replay-configure"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "normal-replay-build"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "normal-replay-CTest"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "sanitized-configure"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "sanitized-build"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "sanitized-CTest"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "sanitized-replay-configure"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "sanitized-replay-build"
+    },
+    {
+      "actual_exit_code": 0,
+      "label": "sanitized-replay-CTest"
+    }
+  ],
+  "actual_fixture_callbacks": 4687635,
+  "actual_focused_CTests": 12,
+  "actual_selected_fixture_records": 4,
+  "byte_and_scratch_limits_unchanged": true,
+  "classification": "C17-HOST-FIXTURES-NOT-INFERENCE",
+  "date": "2026-11-16",
+  "future_grant": false,
+  "generation_quality_fix_claimed": false,
+  "high_result_unchanged": "16/19",
+  "historical_current_reader_result": {
+    "dropped": 0,
+    "final_io_receipt_checked": false,
+    "framing_valid": true,
+    "full_inference_coverage": false,
+    "qualified_inference": false,
+    "schema": "synapse-lie.sampling-selection-counts.v1",
+    "selected_decisions": 750,
+    "selection_complete": false,
+    "source_coverage_valid": false,
+    "source_events": 4194304,
+    "terminal_semantics_checked": false
+  },
+  "historical_failed_receipts_rewritten": false,
+  "historical_original_server_exit": 1,
+  "historical_source_budget": 4194304,
+  "initial_full_configuration_exit": 1,
+  "initial_syntax_command_exit": 1,
+  "initial_syntax_command_reason": "Missing required build compile definitions, not a source error",
+  "low_source_record_byte_IO_failures_preserved": true,
+  "medium_result_unchanged": "16/19",
+  "model_or_GPU_used": false,
+  "model_sampler_RNG_KV_or_kernel_changed": false,
+  "normal_and_ASan_UBSan_default_LSan": true,
+  "original_Mini_Harbor_task_parser_or_verifier_changed": false,
+  "original_model_server_rebuilt_or_requalified": false,
+  "original_task_retried": false,
+  "qualified_HOST_checks_passed": true,
+  "retained_private_evidence_sha256": {
+    "evidence/mini-sampling-source-budget-20261116-r1180/HOST-historical-regression/result.json": "ae88d578caa2c9221751d6e7a58f1422f1f86d29ded167ff6fe49a83cf1b8e9e",
+    "evidence/mini-sampling-source-budget-20261116-r1180/HOST-qualification-r2/result.json": "071d989bac24dbbebc86dee32e246dfac2c730c5367e780ba396ea08efc8d814",
+    "evidence/mini-sampling-source-budget-20261116-r1180/HTTP-options-syntax-r2.json": "577b4cb9c3016054817ed66a43f4a6bb16f509785c67ccb46eb90c334daba263",
+    "evidence/mini-sampling-source-budget-20261116-r1180/HTTP-options-syntax.json": "e8faecb1bbecb4130abeee17d688fa3619af35f5572ad9f960f014ae378a22b8",
+    "evidence/mini-sampling-source-budget-20261116-r1180/historical-regression.json": "8016b47b649cac5544afd8acdf7402998e6e3d2a414d9c238540b54b5627a0ec",
+    "evidence/mini-sampling-source-budget-20261116-r1180/historical-regression.py": "89a694f17bc1ccb4ba77e4e1585172ade60aad3ac85fa94fa51b0826acfb5ecb",
+    "evidence/mini-sampling-source-budget-20261116-r1180/normal-configure.exit.json": "5f3bd059e96c79bb039229e922badcaf6f13d59cc776d4282449118270630367",
+    "evidence/mini-sampling-source-budget-20261116-r1180/publish.py": "09d85d1d7a5ce68e963fd9d517ceadb99c5af8fa0ad31983940df4464d235b35",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-CTest.exit.json": "d8b6dc10dc56e11a161cb4c1799d960eb1dc7edf9014a233bca82f3495968743",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-CTest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-CTest.stdout": "21a5812cde8c95ef06025431498acdac4e6bf70fd55829e370809a5fc3e49642",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-build.exit.json": "d09884414d4220bae363eac5eb3a3d7c71c0889e8f03f4eecd9279b0d7a43dbc",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-build.stdout": "72dcb2a1d7ca3cadca610ac75c29a49edc691364f4c874074e70bf2bd0621088",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-configure.exit.json": "f60ec997fe74b5e593a9a8e2bb2a2e93187a8507c03750ef54028e6ffc2bf665",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-configure.stdout": "0c8ea0c78a1a9032b0b2ad0efe75f28bbb4cc492f1c2b6353e2cd71490446231",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-CTest.exit.json": "0c6a1bb817f21b800d553fb78f7cc9e2001f4ed7361a9355dc3b9fb419da1663",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-CTest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-CTest.stdout": "9601a4044a955f95fd1d6e4abc4f45fa245d433f6881572ca2c16e4e438cee28",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-build.exit.json": "1b55f9c225d1149676235dbc58a634caf9c343e78355c9cc50a01a14c5ee0905",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-build.stdout": "5b343b55ace914f06ba380e19e0c6c46c75367aa7f187293e181301542eb0f4c",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-configure.exit.json": "a5952db9e2bb5a4953157973c72549cadf7820b7fa02e63121cef0e814b96bf2",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/normal-replay-configure.stdout": "c05c2a588c86c58576f93d7bc0e6b4560617e4c3d2065eb99500cda06effb24f",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/result-r2.json": "5db5a4c61d3f780e5cc9fb824e5d2534d816c1b86d323063d928a7dfa0137a59",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-CTest.exit.json": "6d48e0439d211a8e43c1ee8502978569f577caa57a8f3e85a91a48171d6e8f2a",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-CTest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-CTest.stdout": "4719f32c2607fc5c5fb1dad2e293a3c556506779cd8a03e3702ebbff5d314aad",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-build.exit.json": "64d86e0977ee6609816c90d96575f528cc40758a82832e8985fa0c064937775e",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-build.stdout": "4f76f6ea6774f997ba138950d86f2cc2e79051508ec79ec6b59066d020cb0899",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-configure.exit.json": "1986ef5b3848b705ef978b20f2f2c76284ab008cc15442aa199dff72d0089051",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-configure.stdout": "7afc3f6312212e0fcacbd04537138efd094436e4b0432ce1c9eb532654d42ff6",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-CTest.exit.json": "91565ea7dec3a01ad82b6e89c16a6fdf560bf49f2aeb9e61a29c55dab72b22c9",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-CTest.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-CTest.stdout": "e47afaccbccbd5761d8da91c424d689fbd3c5ca99f5c0ed1dcb335ac2883437a",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-build.exit.json": "b5c9847c951de346e891eacf2ae78b8ecfd761472883bc2a71b6ee46b06ec344",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-build.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-build.stdout": "00b8e856effc09723b99bd509e18d0afaa86e69ecd9a78d4bcd4a43cd642edb5",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-configure.exit.json": "0239f040bc2483943d63a0c2d3e51685ffe24945b3695508d621e8be169f2f6c",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-configure.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualification-r2/sanitized-replay-configure.stdout": "ecc7d73b3ab6879025767be1a0b4f5acc29cfd1f521f6d6323965053792af950",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualify-v2.py": "65ba81e879f18b8888314f74e3dc953df599ddc2c324930dfe638da49edad738",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualify.py": "c477d09c5a334ee1a71aba7acc113098b8d86df040480ef13a3a54af98429a13"
+  },
+  "run": "R1180",
+  "sanitizer_runtime_settings_overridden": false,
+  "schema": "synapse-lie.sampling-source-budget-qualification.v1",
+  "selected_fixture_trace_bytes_unchanged": true,
+  "serialized_record_ceiling_unchanged": 4194304,
+  "source_callback_ceiling": {
+    "explicit_bounded_opener": true,
+    "new": 16777216,
+    "old": 4194304
+  },
+  "source_sha256": {
+    "CMakeLists.txt": "b6c4e436e2451238f33e5b8be30e49325fc230cee40c987ef5a2a81a7f4ee90e",
+    "evidence/mini-sampling-source-budget-20261116-r1180/qualify-v2.py": "65ba81e879f18b8888314f74e3dc953df599ddc2c324930dfe638da49edad738",
+    "include/lie/core_sampling_observer.h": "d2bf06fef90b39f056591535444370d9ab04c34572c0617e32431e93d867c064",
+    "include/lie/sampling_trace.h": "614c4d9d0336e941ca665d939641cc7bce2a0ade62f062f997c659bdaac6557b",
+    "src/core_sampling_observer.c": "991fecb7f387de444254bfaf958051090feda94e4f6279da28cfdd537a949f72",
+    "src/http/server_options.c": "38d349c886e5edcbd41bb0fff2e9836c01b09b282f6d02ab8540500dda422f47",
+    "src/sampling_initial_anchors.c": "b53548ceab3501172b47b0bf69ec41a77367d73da15f62777846d17e120b9e1d",
+    "src/sampling_trace.c": "f2a68a5edad75e762eda3a2a819cae35362da6be05b94adc0488329fbd78266b",
+    "tests/sampling_trace_replay/CMakeLists.txt": "09f7b568de9731da14f358f831b3e0b46e4b1a97dd40f4dc9751f84cb8583132",
+    "tests/test_core_sampling_observer.c": "c10c5f0fe049649ae2ea680b8b789a18decb1eefe1528b54c6f74d2ec09e44a7",
+    "tests/test_sampling_initial_anchors.c": "deaebb43743f348d16b5aa333b4ae8cf5eb6ab0082ba76a94651f5536a1890a4",
+    "tests/test_sampling_initial_anchors.py": "a44ebaa1dac676b023ebb40223a189fd54d562dc1aa3b3d2b3e9e8a3631ef1d1",
+    "tests/test_sampling_trace.c": "939b456353e2c95962642c1680c73e0a2433104a151fcd22d330484948c733bd",
+    "tests/test_sampling_trace.py": "2a9bf93cc59655a772589121c8f3ae135fde06547d604c1f9bcc46491ac3946e",
+    "tests/test_sampling_trace_http.py": "ce648db785e21286515317436656499e47edbb0141fd671661d6e34fda4ab02a",
+    "tools/qualification/sampling_initial_anchor_reader.py": "ce5119f14657703f642197a82b04e6fd5d22c3973389dce00f054587eca45558",
+    "tools/qualification/sampling_selection_reader.py": "f67859b4f146e9d64081afcc2c831fa3c7603b7ddb7f01d4d77d4c4e27ba310c",
+    "tools/qualification/sampling_trace_reader.py": "29fc010215def675a01312dbd2859b01d20d7102d225d3048789c5a8192b44c5"
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "throughput_improvement_claimed": false
+}

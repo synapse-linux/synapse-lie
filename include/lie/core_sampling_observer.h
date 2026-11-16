@@ -7,7 +7,8 @@
 extern "C" {
 #endif
 #define LIE_CORE_SAMPLING_OBSERVER_ABI 1u
-#define LIE_CORE_SAMPLING_MAX_EVENTS (4u * 1024u * 1024u)
+/* Source callback ceiling, independent of serialized trace record limits. */
+#define LIE_CORE_SAMPLING_MAX_EVENTS (16u * 1024u * 1024u)
 typedef enum {
   LIE_CORE_SAMPLING_BEGIN = 1,
   LIE_CORE_SAMPLING_DECISION,

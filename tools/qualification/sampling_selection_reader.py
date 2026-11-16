@@ -55,7 +55,7 @@ def policy(path):
     wire.require(p['schema'] == 'synapse-lie.sampling-selection.v1' and
                  p['mode'] == 'selected-decisions' and
                  p['full_inference_coverage'] is False, 'invalid_selection_mode')
-    for key, lo, hi in [('source_max_events', wire.MAX_EVENTS, wire.MAX_EVENTS),
+    for key, lo, hi in [('source_max_events', 1, wire.MAX_SOURCE_EVENTS),
                          ('max_events', 1, wire.MAX_EVENTS),
                          ('max_bytes', 1024, wire.MAX_BYTES),
                          ('max_record_bytes', 512, wire.MAX_RECORD)]:
@@ -103,7 +103,7 @@ def summary(path, selection, *, server_log=None, server_exit=None):
         not footer['system_error'] and not footer['dropped'] and core['revision'] and
         core['scopes'] and not core['capture_failed'] and not core['missed_events'] and
         not core['incomplete_scopes'] and
-        core['delivered_events'] == footer['events_seen'] <= wire.MAX_EVENTS)
+        core['delivered_events'] == footer['events_seen'] <= p['source_max_events'])
     final_io = False
     wire.require((server_log is None) == (server_exit is None), 'missing_close_binding')
     if server_log is not None:

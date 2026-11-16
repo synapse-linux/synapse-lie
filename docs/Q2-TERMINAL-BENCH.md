@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Diagnostic source-budget correction — 2026-11-16 (R1180)
+
+The selected writer's source budget is now independent of stored records:
+16Mcallbacks after rebuild, still4Mrecords and unchanged byte/scratch bounds.
+Twelve normal/sanitized HOST CTests pass, including the historical callback
+volume and retained cap/I/O failures. The original failed trace still fails
+under its own recorded4Mbudget. Complete HTTP requalification remains pending
+the unavailable YAML dependency. No model/task is retried, no numerical or
+generation policy is changed, and no task-quality improvement is claimed.
+[Executed qualification and source bindings](development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
 ## Original later MTP verifier versus causal AR — 2026-11-16 (R1177/R1179)
 
 Two exact original prefixes are reconstructed with the unchanged current C17

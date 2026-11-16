@@ -1,3 +1,29 @@
+## 2026-11-16 — R1180 separates diagnostic source and stored-record budgets
+
+The actual high-suite source-cap failure has a bounded C17 correction. Selected
+writers now permit up to16777216 source callbacks independently of the unchanged
+4194304 stored-record ceiling, total-byte limits and preallocated scratch buffer.
+An additive bounded opener records an explicit smaller source budget; the
+existing selected opener uses the new ceiling. Full capture and CLI record
+limits remain unchanged. Public structures, wire versions, model execution,
+sampling/RNG, KV state and original Mini/Harbor are unchanged.
+
+Twelve focused CTests pass normally and with ASan/UBSan/default LSan. The writer
+handles4687635 actual fixture callbacks with four selected records and unchanged
+trace size; source/record/byte exhaustion and I/O failures still fail. The
+updated reader scans the complete preserved original trace and retains its
+failed source coverage and server exit1. It enforces each sidecar's recorded
+budget, rather than retroactively applying the higher global ceiling.
+
+The initial full configure exits1 because `yaml-0.1` is unavailable. No package
+is installed or stubbed; core-only and standalone replay checks provide the
+executed coverage. Complete HTTP lifetime requalification is explicitly pending.
+The changed HTTP options source passes strict C17 syntax checking with actual
+configuration definitions; an initial command missing those definitions remains
+exit1. HOST peak95.25C, no GPU/model run or numerical rebuild. This diagnostic
+fix does not close a generation anomaly: **3 closed / 5 open** unchanged.
+[Source, actual commands, regressions and remaining qualification](development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
 ## 2026-11-16 — R1177/R1179 actual later original MTP rows match causal AR
 
 Two actual current-provider GPU processes reconstruct exact original physical

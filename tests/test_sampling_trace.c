@@ -95,6 +95,9 @@ static void refuse(int root) {
   assert(lie_sampling_trace_openat(fd,&bad,&t,&e)==LIE_INVALID&&!t);
   bad=good;bad.max_events=0;
   assert(lie_sampling_trace_openat(fd,&bad,&t,&e)==LIE_INVALID&&!t);
+  bad=good;bad.max_events=LIE_SAMPLING_TRACE_MAX_EVENTS+1ull;
+  assert(bad.max_events<=LIE_CORE_SAMPLING_MAX_EVENTS);
+  assert(lie_sampling_trace_openat(fd,&bad,&t,&e)==LIE_INVALID&&!t);
   bad=good;bad.max_record_bytes=511;
   assert(lie_sampling_trace_openat(fd,&bad,&t,&e)==LIE_INVALID&&!t);
   bad=good;bad.max_bytes=LIE_SAMPLING_TRACE_MAX_BYTES+1;
@@ -181,6 +184,9 @@ static void selected_refuse(int root) {
   assert(lie_sampling_trace_open_selectedat(dir,&o,ids,0,&t,&e)==LIE_INVALID);
   assert(lie_sampling_trace_open_selectedat(dir,&o,ids,17,&t,&e)==LIE_INVALID);
   assert(lie_sampling_trace_open_selectedat(dir,&o,ids,2,&t,&e)==LIE_INVALID);
+  assert(lie_sampling_trace_open_selected_boundedat(dir,&o,ids,1,0,&t,&e)==LIE_INVALID);
+  assert(lie_sampling_trace_open_selected_boundedat(dir,&o,ids,1,
+      LIE_CORE_SAMPLING_MAX_EVENTS+1ull,&t,&e)==LIE_INVALID);
   assert(!t);
   assert(!fchmod(dir,0750));
   assert(lie_sampling_trace_open_selectedat(dir,&o,ids,1,&t,&e)==LIE_INVALID);
@@ -205,7 +211,10 @@ static void selected_run(int root,const char *name,unsigned mode) {
   if(mode==14)fail_close=true;
   if(mode==15){short_write=7;interrupt_write=true;}
   mode_t previous=0;if(mode==16)previous=umask(0777);
-  lie_status rc=lie_sampling_trace_open_selectedat(dir,&o,ids,2,&t,&e);
+  const uint64_t source_cap=mode==11?32:LIE_CORE_SAMPLING_MAX_EVENTS;
+  lie_status rc=mode==11?
+      lie_sampling_trace_open_selected_boundedat(dir,&o,ids,2,source_cap,&t,&e):
+      lie_sampling_trace_open_selectedat(dir,&o,ids,2,&t,&e);
   if(mode==16)umask(previous);
   if(mode>=12&&mode<=14) {
     assert(rc==LIE_BACKEND_FAILED&&!t);reset();assert(!close(dir));return;
@@ -220,7 +229,7 @@ static void selected_run(int root,const char *name,unsigned mode) {
   assert(lie_sampling_trace_open_selectedat(dir,&o,&id,1,&duplicate,&e)==LIE_BACKEND_FAILED&&!duplicate);
   lie_core_sampling_observer observer;
   assert(lie_sampling_trace_observer(t,&observer,&e)==LIE_OK);
-  assert(observer.max_events==LIE_CORE_SAMPLING_MAX_EVENTS);
+  assert(observer.max_events==source_cap);
   unsigned count;
   if(mode==17) {
     lie_sampling_observation d={.abi_version=LIE_SAMPLING_OBSERVER_ABI,
@@ -241,7 +250,14 @@ static void selected_run(int root,const char *name,unsigned mode) {
   }
   if(mode==11) {
     lie_core_sampling_event begin=event(LIE_CORE_SAMPLING_BEGIN);
-    while(count<=LIE_CORE_SAMPLING_MAX_EVENTS){push(&observer,&begin);++count;}
+    while(count<=source_cap){push(&observer,&begin);++count;}
+  }
+  if(mode==19) {
+    /* The original full suite exceeded 4M source callbacks while writing only
+     * 750 selected decisions. Cross that old ceiling without growing records. */
+    const uint64_t historical_source_events=4u*1024u*1024u+493331u;
+    lie_core_sampling_event begin=event(LIE_CORE_SAMPLING_BEGIN);
+    while(count<historical_source_events){push(&observer,&begin);++count;}
   }
   lie_core_sampling_info core=core_info(count);
   if(mode==6){core.capture_failed=1;core.missed_events=1;core.incomplete_scopes=1;}
@@ -261,7 +277,7 @@ static void selected_run(int root,const char *name,unsigned mode) {
   assert(!t&&out.finished&&!out.complete&&out.events_seen==count);
   assert(rc==(failed?LIE_BACKEND_FAILED:LIE_OK));
   assert(out.failed==failed&&complete==!failed);
-  if(mode==0||mode==15||mode==16)assert(out.events_written==4&&!out.dropped);
+  if(mode==0||mode==15||mode==16||mode==19)assert(out.events_written==4&&!out.dropped);
   if(mode==1)assert(!out.events_written&&!out.dropped);
   if(mode==2)assert(out.events_written==8&&out.events_seen==18&&!out.dropped);
   if(mode==3||mode==4||mode==5||mode==11)assert(out.limit_reached);
@@ -282,7 +298,7 @@ int main(int argc,char **argv) {
     "selected-invalid","selected-count-mismatch","selected-sync-fault","selected-close-fault",
     "selected-source-cap","selected-policy-write-fault","selected-policy-sync-fault",
     "selected-policy-close-fault","selected-short-writes","selected-restrictive-umask",
-    "selected-invalid-unmatched","selected-row-write-fault"};
+    "selected-invalid-unmatched","selected-row-write-fault","selected-past-legacy-source"};
   for(unsigned i=0;i<sizeof(selection_names)/sizeof(*selection_names);++i)
     selected_run(root,selection_names[i],i);
   assert(!close(root));puts("Sampling trace bounds, borrowed data, private files and I/O faults: PASS (HOST-NOT-INFERENCE)");

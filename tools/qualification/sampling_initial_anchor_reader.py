@@ -13,11 +13,10 @@ from pathlib import Path
 import re
 import stat
 
-from sampling_trace_reader import InvalidTrace, require
+from sampling_trace_reader import InvalidTrace, MAX_SOURCE_EVENTS, require
 
 MAX_JOBS = 65536
 MAX_BYTES = 64 * 1024**2
-MAX_EVENTS = 4 * 1024**2
 U64 = 2**64 - 1
 
 
@@ -64,7 +63,7 @@ def read(path):
                 header['mode'] == 'initial-targets-only' and
                 integer(header['max_jobs'], 1, MAX_JOBS) and
                 integer(header['max_bytes'], 1024, MAX_BYTES) and
-                integer(header['max_source_events'], 1, MAX_EVENTS) and
+                integer(header['max_source_events'], 1, MAX_SOURCE_EVENTS) and
                 info.st_size <= header['max_bytes'], 'invalid_anchor_limits')
         anchors = {}
         footer = None

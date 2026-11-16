@@ -1706,6 +1706,16 @@ legacy files qualify this diagnostic block only. Real-provider capture and
 physical terminal binding require fresh independent qualification.
 [R1084 HOST contract](../development/validation/mini-selected-sampling-capture-host-r1084-2026-11-14.json).
 
+R1180 adds `lie_sampling_trace_open_selected_boundedat` with an explicit
+1..16777216 source-callback budget. The existing selected opener now defaults
+to that source ceiling; serialized trace records remain bounded at4194304.
+Public structure layouts, callback ABI1, wire versions, default record/byte/
+scratch allocations and full-trace semantics remain unchanged. The sidecar
+retains its actual source budget and old failed captures remain failed.
+Initial-anchor source budgets share the raised core ceiling. This is a HOST
+diagnostic change, not model/server requalification or a generation-quality fix.
+[Source-budget checks and HTTP qualification limit](../development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
 Initial-anchor ABI 1 (`lie/sampling_initial_anchors.h`) is a separate optional
 C17 diagnostic consumer of the unchanged core observer. Tagged options/info
 and open/observer/snapshot/close entry points use caller-owned output records.

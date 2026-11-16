@@ -395,6 +395,14 @@ per-token allocation. No HTTP/Actuator projection is added by this slice.
 
 ## Private initial-target diagnostic counts
 
+R1180 keeps source callbacks separate from serialized records: the source
+ceiling becomes16777216 after rebuild, while the record ceiling remains4194304.
+`source_max_events` records the actual immutable budget. Source overflow,
+missing callbacks and final I/O faults still invalidate capture and cause a
+nonzero diagnostic exit. Existing historical failed receipts stay failed; no
+public metric or throughput claim is added.
+[Executed HOST checks and qualification limits](../development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
+
 `--debug-sampling-initial-targets` is off by default and requires a private
 sampling directory. Its close line exports only anchor/job counts, source
 coverage, final-close status and numeric status. IDs, seeds, RNG words, row

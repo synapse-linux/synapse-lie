@@ -52,7 +52,9 @@ are diagnostic fingerprints, **not cryptographic authentication**. Preserve
 the immutable source/binary and artifact SHA256 bindings independently.
 
 The default file bound is32MiB, with a64MiB absolute ceiling; at most65536jobs
-and4194304source callbacks are supported. A bounded open-addressed table retains
+and16777216source callbacks are supported after the R1180 rebuild. The actual
+budget is recorded in the header; readers still enforce older4194304budgets.
+A bounded open-addressed table retains
 one first-target state per job through close. Serialized source coverage is
 not final fsync/close: the reader always reports final-I/O/producer-exit and
 physical-prompt checks as unverified. In particular, a successful pre-close

@@ -247,7 +247,7 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
         header, rows, footer, _ = initial.read(sidecar)
         source_ok = not unsupported and not poll_fault and not capped
         assert bool(footer['source_coverage']) == source_ok
-        assert header['max_source_events'] == (4194304 if tokens is not None else
+        assert header['max_source_events'] == (initial.MAX_SOURCE_EVENTS if tokens is not None else
             int(limits[1]) if limits else 4096)
         success = source_ok and not anchor_io
         assert ('source_complete=yes final_io=ok status=0' in stderr) == success

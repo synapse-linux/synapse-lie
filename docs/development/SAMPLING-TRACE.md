@@ -57,8 +57,15 @@ clients cannot select or enable capture. Omitting this option preserves full mod
 `lie_sampling_trace_open_selectedat` copies the immutable policy and exclusively
 creates private `sampling-selection.json` plus the existing framed trace. The
 versioned sidecar declares `mode=selected-decisions`, selected IDs,
-`full_inference_coverage=false` and all limits. The source callback cap remains
-4194304; `max_events` and `max_bytes` instead bound stored selected records.
+`full_inference_coverage=false` and all limits. R1084 used a 4194304 source
+callback cap. R1180 separates that resource from serialized records: rebuilt
+selected writers default to 16777216 source callbacks; `max_events` still permits
+at most 4194304 stored records and `max_bytes` bounds actual writes.
+`lie_sampling_trace_open_selected_boundedat` accepts an explicit source budget
+from 1 through 16777216 without changing record, byte or scratch limits. The
+sidecar records that exact budget; readers enforce the recorded value, including
+the old 4194304 limit. Raising the current ceiling cannot repair an old failed
+capture. The ordinary selected opener remains source compatible.
 The writer counts and validates all delivered callbacks, but stores only matching
 DECISION records, including unchanged proposal/verification/deferred flags,
 raw Float32 rows, masks, penalties, DRY history/breakers and causal RNG. Intentional
@@ -140,13 +147,23 @@ returns, producer exit and final SHA256 inventory. A good footer alone cannot
 prove final I/O. Selected tokens can omit the first draw while the separate
 anchor still records it; full entropy and neural state remain unrecorded.
 
-Defaults:32MiB,65536jobs and at most4194304source callbacks, tightened by the
+Defaults:32MiB,65536jobs and, after the R1180 rebuild, at most16777216source callbacks, tightened by the
 downstream observer's source cap. A full trace's smaller default4096source cap
 still applies; selected mode uses its independent source bound. No memory/file
 is allocated for the disabled consumer. Bound the diagnostic in a frozen plan.
 Bind each usable initial anchor to the actual physical prompt and first-target
 conditions before any replay claim. The private reader exports counts only and
 never claims final I/O, prompt binding, inference or task quality on its own.
+
+R1180's normal and ASan/UBSan/default-LSan HOST checks exercise 4687635 source
+callbacks with four selected records and unchanged trace size. Lower source
+caps, record/byte caps and final I/O faults still fail. Twelve focused CTests
+pass; the complete HTTP fixture is not rerun because root configuration requires
+the unavailable `yaml-0.1` dependency. Its actual configure exit1 is retained.
+The unchanged original high-suite trace still has invalid source coverage and
+server exit1 under the updated reader. No original-model server is rebuilt or
+requalified by these checks; no Mini task, sampler or numerical path is changed.
+[Source-budget qualification](validation/mini-sampling-source-budget-r1180-2026-11-16.json).
 
 R1124 qualifies13normal and13ASan/UBSan/default-LSan HOST CTests, including
 synthetic HTTP full/selected/MTP forwarding, omitted first draws, source caps,

@@ -11,6 +11,7 @@ extern "C" {
 #define LIE_SAMPLING_SELECTION_MAX_TOKENS 16u
 #define LIE_SAMPLING_TRACE_MAX_BYTES (UINT64_C(64) * 1024 * 1024 * 1024)
 #define LIE_SAMPLING_TRACE_MAX_RECORD (64u * 1024u * 1024u)
+#define LIE_SAMPLING_TRACE_MAX_EVENTS (4u * 1024u * 1024u)
 typedef struct lie_sampling_trace lie_sampling_trace;
 typedef struct {
   uint32_t abi_version, struct_bytes;
@@ -44,6 +45,13 @@ lie_status lie_sampling_trace_openat(int directory_fd,
 lie_status lie_sampling_trace_open_selectedat(int directory_fd,
     const lie_sampling_trace_options *, const uint32_t *tokens, size_t count,
     lie_sampling_trace **, lie_error *);
+/* Same partial capture with an explicit 1..LIE_CORE_SAMPLING_MAX_EVENTS source
+ * callback budget. It does not change the record/byte/scratch limits or allocate
+ * per callback. The ordinary selected opener uses the full source ceiling.
+ * A source-budget failure remains an incomplete capture at close. */
+lie_status lie_sampling_trace_open_selected_boundedat(int directory_fd,
+    const lie_sampling_trace_options *, const uint32_t *tokens, size_t count,
+    uint64_t max_source_events, lie_sampling_trace **, lie_error *);
 /* Copy this configuration into an idle core before admitting work. The trace
  * must outlive every callback. A live snapshot is synchronized; no raw sampler
  * rows or request text are returned through this API. */

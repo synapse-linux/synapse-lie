@@ -183,6 +183,9 @@ int main(void) {
     exercise(w,SUPPORTED,1,1,100,false,true);
     exercise(w,POST_FAILURE,1,1,100,false,true);
     for(uint64_t cap=1;cap<6;++cap)exercise(w,SUPPORTED,1,2,cap,false,false);
+    /* A source budget above the old 4M ceiling is accepted by the actual core
+     * and preserves exactly-once dispatch and ordinary fixture output. */
+    exercise(w,SUPPORTED,1,2,4u*1024u*1024u+493331u,false,false);
     assert(!pthread_mutex_destroy(&w->gate));free(w);
     puts("Core passive observation, mapping, caps, refusal, cancellation and exactly-once dispatch: PASS (NOT-INFERENCE)");
 }
