@@ -11,6 +11,16 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1183–R1185 independently validates the captured first GDN projection and
+four-tap convolution against FP64 GPU arithmetic. All49,152 raw and10,240
+convolved/activated entries meet predefined local bounds; five negative
+comparisons are rejected. The initial rocBLAS synthetic-gate failure is retained;
+the independent gfx1151 kernel and local replay succeed. This narrows arithmetic
+attribution at that boundary, not full-model quality or the original empty-final
+cause. Native SiLU is still shared. Next inspect the GDN recurrent-state/gating
+transition, preserving all original failures. **3 closed / 5 open** unchanged.
+[Independent arithmetic evidence and limits](development/validation/mini-gdn-fp64-r1183-r1185-2026-11-16.json).
+
 R1181/R1182 reaches the actual first GDN projection on the original regex 10
 EMPTY_FINAL prefix. The native final row remains bit-identical and all 10,240
 paired F32/F16 inputs have the expected half rounding. Six private operand

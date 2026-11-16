@@ -1,10 +1,11 @@
-The [R1181/R1182 passive GDN capture](docs/development/validation/mini-gdn-projection-capture-r1181-r1182-2026-11-16.json)
-now records actual first-projection operands on the original regex empty-answer
-prefix. The retained final row stays bit-identical; all 10,240 paired F32/F16 inputs
-have the expected half rounding. This narrows stale-input attribution, not
-matrix/convolution correctness or the cause of the malformed answer. All 97
-collected hashes/local review and external retirement pass. Production inference,
-original tasks and the 3 closed / 5 open anomaly status are unchanged.
+The [R1183–R1185 independent FP64 GPU check](docs/development/validation/mini-gdn-fp64-r1183-r1185-2026-11-16.json)
+validates 49,152 first-GDN projection values and 10,240 convolved/activated values
+against predefined local FP32 error bounds on captured original operands.
+All five deliberately incorrect comparisons are rejected; local replay agrees.
+The first rocBLAS attempt failed its synthetic gate and remains failed; the
+independent gfx1151 kernel succeeds. Production precision and original tasks
+are unchanged. This is a local numerical check, not a generation-quality fix:
+**3 closed / 5 open** anomaly items remain.
 
 The [R1180 diagnostic budget correction](docs/development/validation/mini-sampling-source-budget-r1180-2026-11-16.json)
 separates source callbacks (up to16M after rebuild) from serialized records

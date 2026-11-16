@@ -1,3 +1,30 @@
+## 2026-11-16 — R1183–R1185 independently checks captured GDN arithmetic
+
+The new private C17 resource owner/frontend and device-only C++20 FP64 kernels
+use actual R1182 Q8_0 weights and paired F32/F16 inputs. Every projection,
+convolution and activation stays on GPU; CPU work decodes formats and reviews
+errors. The tiny independent dot/convolution kernels use no WMMA, shared tiles
+or production reduction. The final gfx1151 ELF contains FP64 multiply/add with
+contraction disabled. Shared native F32 SiLU remains a stated limit.
+
+Four focused HOST CTests pass normally and with ASan/UBSan/default LSan:
+253,963 representation cases and 17 synthetic module/lifetime cases per mode.
+R1184 correctly stops at its synthetic gate with rocBLAS `hipErrorInvalidImage`
+(exit1), before real operands. Failure/review1 and successful external retirement
+are retained. R1185 uses the independent kernel, with no installation/remote build.
+Masked preflight, actual GPU work and numerical review all exit0. Local replay
+rehashes 56 inventoried artifacts and 18 staged inputs and matches remote review.
+
+All49,152 raw entries satisfy the predefined bound (relative L2 7.3014e-6), as do
+all10,240 convolved/activated entries (8.1118e-6); five negative comparisons fail
+as required. Exact-weight and F32-input axes show relative L2 changes7.2868e-5
+and7.1606e-5. These local differences do not establish full-model quality.
+No sampling, precision default, original Mini/Harbor/task or reward changes.
+The next numerical boundary is GDN recurrent-state/normalization/gating; do not
+repeat already qualified first-HC/projection, cache or MTP-verifier controls.
+The .157 is released with two clean external scans; no future grant.
+[Executed sources, precise limits and closure receipts](development/validation/mini-gdn-fp64-r1183-r1185-2026-11-16.json).
+
 ## 2026-11-16 — R1181/R1182 captures actual GDN operands without changing the row
 
 A private C17 diagnostic observes the first reached Q8_0/F16 SSM projection of

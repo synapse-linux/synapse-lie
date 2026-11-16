@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.20)
+project(lie_ssm_fp64_oracle_host C)
+enable_testing()
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+get_filename_component(LIE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+add_executable(ssm-fp64-format "${LIE_ROOT}/tools/qualification/test-ssm-fp64-format.c")
+target_compile_features(ssm-fp64-format PRIVATE c_std_17)
+target_compile_options(ssm-fp64-format PRIVATE -Wall -Wextra -Wpedantic -Werror)
+target_link_libraries(ssm-fp64-format PRIVATE m)
+option(LIE_QUAL_SANITIZE "Use host address/undefined sanitizers" OFF)
+if(LIE_QUAL_SANITIZE)
+  target_compile_options(ssm-fp64-format PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(ssm-fp64-format PRIVATE -fsanitize=address,undefined)
+endif()
+add_test(NAME ssm-fp64-format COMMAND "${Python3_EXECUTABLE}" -B
+  "${CMAKE_CURRENT_LIST_DIR}/check_format.py" "$<TARGET_FILE:ssm-fp64-format>")
+add_executable(ssm-fp64-owner
+  "${LIE_ROOT}/tools/qualification/test-ssm-fp64-oracle.c"
+  "${LIE_ROOT}/tools/qualification/ssm_fp64_oracle.c"
+  "${LIE_ROOT}/src/gpu_resources.c" "${LIE_ROOT}/src/gpu_transfers.c")
+target_include_directories(ssm-fp64-owner PRIVATE "${LIE_ROOT}/include")
+target_compile_definitions(ssm-fp64-owner PRIVATE LIE_QUAL_SSM_ORACLE_HOST_FIXTURE=1)
+target_compile_features(ssm-fp64-owner PRIVATE c_std_17)
+target_compile_options(ssm-fp64-owner PRIVATE -Wall -Wextra -Wpedantic -Werror -Wno-misleading-indentation -UNDEBUG)
+target_link_libraries(ssm-fp64-owner PRIVATE m pthread)
+if(LIE_QUAL_SANITIZE)
+  target_compile_options(ssm-fp64-owner PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(ssm-fp64-owner PRIVATE -fsanitize=address,undefined)
+endif()
+add_test(NAME ssm-fp64-owner COMMAND ssm-fp64-owner)

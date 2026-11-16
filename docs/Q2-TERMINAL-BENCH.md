@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Independent fixed-operand GDN arithmetic — 2026-11-16 (R1183–R1185)
+
+Independent FP64 gfx1151 kernels validate all49,152 captured raw projection
+values and10,240 convolved/activated values within predefined local FP32 bounds.
+Five deliberate wrong-row/channel/scale/nonfinite comparisons are rejected.
+Normal/sanitized HOST checks and actual GPU/replayed reviews pass. The earlier
+rocBLAS synthetic-gate failure remains exit1. Native SiLU is shared; this is not
+full-graph or generation-quality qualification. Original suite16/19 and stable
+anomaly3closed/5open remain. No new original task or production default changed.
+[Sources, numerical results and limits](development/validation/mini-gdn-fp64-r1183-r1185-2026-11-16.json).
+
 ## Actual first GDN operand capture — 2026-11-16 (R1181/R1182)
 
 One passive diagnostic uses the exact original regex 10 EMPTY_FINAL prefix,
