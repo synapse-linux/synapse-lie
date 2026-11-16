@@ -1,3 +1,43 @@
+## 2026-11-16 — R1181/R1182 captures actual GDN operands without changing the row
+
+A private C17 diagnostic observes the first reached Q8_0/F16 SSM projection of
+the exact original regex reply 10 EMPTY_FINAL prefix. It pairs the completed HC
+F32 input with its actual half side-output and requires the same input pointer,
+queue and frozen `rows=2048, M=16384, K=2560` shape. It stores six private artifacts: original
+Q8 weights, last 4 F32/F16 inputs, convolution weights, last 3 raw projection rows
+and the last convolved row. Copies use fixed scratch and checked queue drains;
+pending-copy failure retains the source owner and buffer. No numerical kernel,
+model weights, generation policy, KV state or original Mini/Harbor is changed.
+
+The actual GPU process exits 0, native/local review agrees and 97 collected hashes
+verify. All 248,320 final-frontier entries match the preserved original row. Each
+of 10,240 actual half inputs equals the expected F32-to-F16 rounding; relative L2
+rounding is 0.000207462. This finds no wrong/stale input copy in this projection.
+Reconstructing the source-declared F16 weight rounding from 41,943,040 captured Q8
+values gives relative L2 0.000206261. That is a representation calculation, not a
+captured GPU weight tile, full operator accuracy verdict or quality cause.
+The matrix reduction and complete fused convolution still need a fixed-input
+GPU arithmetic oracle. Do not replace kernels or promote global F32 from these
+small representation errors alone.
+
+The final source also preserves the numerical entry's return on diagnostic
+failure: otherwise a false observation result could activate the fused-SSM
+caller's Dense fallback. Two final normal/sanitized CTests execute 35 HOST cases
+each; four unchanged default-client checks remain valid and the disabled client
+preprocesses byte-identically. The final wrapper is HOST-linked to the same 64
+producer archives. Its changed failure branch is not GPU requalified; the
+actual successful capture never entered that branch and its original source/
+binary remain retained. No unchanged model rerun is needed for the captured data.
+
+R1182 plan b140b799 admits at 00:47:22 UTC. Workload 52.112 s includes capture and is not
+throughput evidence. Preflight/workload/review/external exit 0; two owned scans,
+KFD, ports and model metadata pass, and release completes. The first optional
+NumPy analysis exits 1; a bounded standard-library format histogram succeeds
+without installing dependencies. Failures remain retained. HOST peak 94.75 C.
+No original task retry, entropy restoration, exact HTTP-session resume, quality
+fix, precision promotion or new score. **3 closed / 5 open** unchanged.
+[Executed HOST/source gates, actual operands, limits and release receipts](development/validation/mini-gdn-projection-capture-r1181-r1182-2026-11-16.json).
+
 ## 2026-11-16 — R1180 separates diagnostic source and stored-record budgets
 
 The actual high-suite source-cap failure has a bounded C17 correction. Selected

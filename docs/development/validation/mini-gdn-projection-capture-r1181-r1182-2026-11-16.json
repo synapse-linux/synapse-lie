@@ -1,0 +1,159 @@
+{
+  "CPU_neural_forward_executed": false,
+  "HOST_peak_C": 94.75,
+  "Mini_Harbor_parser_or_verifier_changed": false,
+  "actual_captured_bytes": 45027328,
+  "actual_captured_records": 6,
+  "actual_half_RNE_input_mismatches": 0,
+  "actual_half_input_values": 10240,
+  "actual_matrix_reduction_or_convolution_correctness_proved": false,
+  "actual_model_processes": 1,
+  "actual_original_frontier_F32_values": 248320,
+  "actual_original_frontier_bit_identical": true,
+  "actual_role_exits": [
+    {
+      "actual_exit_code": 0,
+      "role": "preflight"
+    },
+    {
+      "actual_exit_code": 0,
+      "role": "workload"
+    },
+    {
+      "actual_exit_code": 0,
+      "role": "review"
+    }
+  ],
+  "admission": "2026-11-16T00:47:22.468501+00:00",
+  "all_collected_artifacts_rehashed": 97,
+  "captured_data": [
+    "original Q8_0 weights",
+    "paired last4 F32/F16 input rows",
+    "F32 convolution weights",
+    "last3 native raw projection rows",
+    "last convolved row"
+  ],
+  "classification": "ACTUAL-ORIGINAL-PREFIX-PASSIVE-GPU-CAPTURE-NOT-A-QUALITY-RESULT",
+  "date": "2026-11-16",
+  "dependencies_installed": false,
+  "exact_HTTP_or_cache_session_resume_claimed": false,
+  "external_keeper_exit": 0,
+  "external_owned_scans": 2,
+  "future_grant": false,
+  "individual_GPU_kernel_launch_trace_collected": false,
+  "initial_optional_NumPy_analysis_exit": 1,
+  "input_representation": {
+    "RMS": 0.00014805980601092378,
+    "half_RNE_bit_mismatches": 0,
+    "max_absolute": 0.0017189979553222656,
+    "relative_L2": 0.00020746174140471796,
+    "values": 10240,
+    "values_changed": 10240
+  },
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "local_review_identical": true,
+  "model_metadata_unchanged": true,
+  "native_capture_inventory_artifacts": 52,
+  "native_projection_entry_observed": "lie_hip_qwen_f16_ssm_variant",
+  "native_reply_ordinal": 10,
+  "native_review_passed": true,
+  "next": "Fixed-input GPU numerical oracle of the complete captured SSM projection/convolution, separating reduction and operand-rounding axes; no more unchanged cache/template/HC or final-row reruns.",
+  "numerical_objects_recompiled": false,
+  "numerical_tolerance_or_precision_policy_promoted": false,
+  "original_Q8_weight_values_examined": 41943040,
+  "original_analysis_failure_preserved": true,
+  "original_production_model_or_sampler_or_RNG_or_KV_changed": false,
+  "original_rejection": "EMPTY_FINAL",
+  "original_request_entropy_restored": false,
+  "original_task": "regex-log",
+  "original_task_retried": false,
+  "owned_process_groups_and_KFD_empty": true,
+  "peer_ACK_claimed": false,
+  "performance_qualified": false,
+  "physical_prompt_tokens": 18376,
+  "plan_sha256": "b140b7995d18c35e8e181728654646870e8a4381cab3f0ec61c0940a163d3699",
+  "ports_free": {
+    "19880": true,
+    "8000": true
+  },
+  "process_wall_seconds_with_capture": 52.11165907600662,
+  "projection": {
+    "channels": 10240,
+    "k": 2560,
+    "last_physical_position": 2047,
+    "m": 16384,
+    "rows": 2048,
+    "taps": 4
+  },
+  "quality_cause_or_fix_proven": false,
+  "release_sha256": "df42863ad71ce992da7a27a540cce262cb250d6c5ef86b39f0bc72e87a37acd4",
+  "retained_evidence_sha256": {
+    "evidence/mini-gdn-projection-capture-20261116-r1181/disabled-mode-source-parity.json": "998dda2c8c9c8fff5b487a57d55b46b1916ccf0928156d830ed488247b1be623",
+    "evidence/mini-gdn-projection-capture-20261116-r1181/qualification-r4/HOST-contracts.json": "68fc269ea98163983022df762a709c4de5f36e0ae6d774bd978804945dd6fe4e",
+    "evidence/mini-gdn-projection-capture-20261116-r1181/ssm-projection-client-r2/result.json": "2ebe6c8f73a33312871ba2e64f4e294c5187d0895061143d57a29d783bbaa81c",
+    "evidence/mini-gdn-projection-capture-20261116-r1181/ssm-projection-client-r3/result.json": "5e168aed31760d18d23f5db02c6293b42cfdfda79ed48854d131ff865797830e",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/HOST-analysis-exits.json": "e87a38c22275e921a5c9109c7c55822e7d07c0f1a302c5fcc54a82c604021334",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/HOST-representation-v2/result.json": "1a5edec6d96983b20d031d31be541e1d25b9e580ba1082e64660ba4924be9a2e",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/closed-verification.json": "64edfa3c0254facaf06a2b212724bc08700e35718e46798f7edd95080b8e5fda",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/admission.json": "9ab1a09e46c9d9a2cff5bca5aaa64876b6921b4fbe3a686f37b9e048e755874c",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/capture/capture.json": "cda488013702d94ad7ba9bee32ec0b18e00fa64160536445f4463dd57b1789a3",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/collection-manifest.json": "dc034a4a18007dab71dd77cc5994b802a0786c2aebfe0f22e29e8419defc9de5",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/external-check-exit.json": "b166d8eb83a7715d83c4c806c2a3ad6c12cc4ba79da0500a01a7f75597625828",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/external-check.json": "4cd33b8557e16eef2bc0d836ef3b589bfdbb4c8a9ecaab0b428ba9bb983adf92",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/independent-review.json": "a745d3ccbe65b2ed58541074b9fae68b46d48be580749cd9c7b00282cced934e",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/plan.json": "b140b7995d18c35e8e181728654646870e8a4381cab3f0ec61c0940a163d3699",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/release.json": "df42863ad71ce992da7a27a540cce262cb250d6c5ef86b39f0bc72e87a37acd4",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/collected-20261116T004944147461Z/strong-closure.json": "a5388aad664329e1c5cc4bbbf8764d46d3733651936d195e85f9144774bc2bc1",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/local-replayed-review.json": "f7150f72b395631dcb9efa4811466d16a6c0363d2ffe22882516fc7e857d2dc9",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/publish.py": "5b8c2c93cd589b9bbc6da140fe3fd1a0b05e75cf921539237375d9ca6f620c19",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/representation-audit-v2.py": "3fe6d4fec322502ad1fbc9f4e01e91166e6aaa11163a3c81cfa039e5e44f3b0d",
+    "evidence/mini-gdn-projection-original-input-20261116-r1182/representation-audit.json": "1fa0bffd1160bb6288ac89f43ad61cf768f5b5a21ed89fc4986fb6f99acd05f8"
+  },
+  "run": "R1181-R1182",
+  "schema": "synapse-lie.original-GDN-operand-capture-qualification.v1",
+  "source_C17_probe": {
+    "ASan_UBSan_default_LSan": true,
+    "HOST_cases_each": 35,
+    "actual_GPU_client_sha256": "0fb8c708aa4c1a1c6e5f6d7aeea962afe6799257ac009c0432cd36c319c5612c",
+    "actual_GPU_probe_sources": {
+      "evidence/mini-gdn-projection-capture-20261116-r1181/actual-R1182-probe-source/ssm_projection_trace.c": "09d83e86bd6533963dc4bafdbc25acf7a12067e0c6602cd6f9616388638c7900",
+      "evidence/mini-gdn-projection-capture-20261116-r1181/actual-R1182-probe-source/ssm_projection_wrap.c": "99514d8068bf9e8c40fe050bcc0a90a1ec3afb147e671d39d273cfebe4b2a135"
+    },
+    "actual_vs_final_wrapper_difference": "Final wrapper preserves native success even after diagnostic failure; actual capture never entered that failure branch.",
+    "default_disabled_preprocessed_client_byte_identical": true,
+    "diagnostic_fault_cannot_trigger_extra_fused_projection_fallback": true,
+    "final_HOST_client_original_producer_archives": 64,
+    "final_HOST_client_sha256": "fe57cb61af9e9a15b4118521fc9b1bbdc87338eb58c1a6ac863fcb8f88cd9656",
+    "final_failure_path_wrapper_original_model_GPU_requalified": false,
+    "final_normal_and_sanitized_CTests": 2,
+    "native_return_preserved_on_diagnostic_failure": true,
+    "retained_unchanged_default_client_CTests": 4,
+    "successful_actual_capture_has_no_copy_drain_write_failure": true
+  },
+  "source_declared_weight_rounding_reconstruction": {
+    "RMS": 3.7874325096548937e-06,
+    "actual_F16_weight_tile_captured": false,
+    "changed_percent": 80.90779542922974,
+    "comparison": "Reconstruction of source-declared F16 rounding from actual encoded Q8_0 weights; not a new GPU arithmetic measurement",
+    "max_absolute": 0.000240325927734375,
+    "relative_L2": 0.0002062612578780947,
+    "values_changed_under_RNE": 33935189
+  },
+  "source_sha256": {
+    "tests/mtp-frontier/CMakeLists.txt": "f38ba9e95d0f0354b37215564d5966327590257c193b163cbf93c9af455b8a6a",
+    "tests/ssm_projection_trace/CMakeLists.txt": "96475bfa96e0f8daf90e6e4f527701a744a8ca2a19afd2827cf9198dda5e9c7b",
+    "tools/qualification/mtp-frontier-capture.c": "5380512d58d697e0152a81ab963f4a7a3828883297410601bc95b0cbd916ccb0",
+    "tools/qualification/ssm_projection_trace.c": "09d83e86bd6533963dc4bafdbc25acf7a12067e0c6602cd6f9616388638c7900",
+    "tools/qualification/ssm_projection_trace.h": "2af735e8092fa2d4b0e677e71c4b305e9a7d99124a7ae6db2f016b617cd4a185",
+    "tools/qualification/ssm_projection_wrap.c": "658da493d303d448187b3861237361bfc0a4639232517667d0e3aa9a23f8df82",
+    "tools/qualification/test-ssm-projection-trace.c": "38a915a47bddd3871ea48d9ee1b341dd3d019cc21e89f16b93427609ef61990a"
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "standard_library_analysis_exit": 0,
+  "strong_sha256": "a5388aad664329e1c5cc4bbbf8764d46d3733651936d195e85f9144774bc2bc1",
+  "teacher_forced_original_prefix_tokens": 646
+}

@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1181/R1182 reaches the actual first GDN projection on the original regex 10
+EMPTY_FINAL prefix. The native final row remains bit-identical and all 10,240
+paired F32/F16 inputs have the expected half rounding. Six private operand
+artifacts and 97 collection hashes/local review verify, with clean external
+retirement. This narrows wrong/stale-input attribution in that projection;
+neither matrix/convolution correctness nor the model's empty-answer cause is
+established. A numerical oracle must use these captured operands next, rather
+than repeat unchanged cache/template/HC/final-row checks. No original task,
+parser, numerical default or reward changes. **3 closed / 5 open** unchanged.
+[Actual passive GDN capture and precise limits](development/validation/mini-gdn-projection-capture-r1181-r1182-2026-11-16.json).
+
 R1180 corrects a diagnostic budget problem, not generation quality. Rebuilt
 selected writers separate a16Msource-callback ceiling from the unchanged4M
 stored-record ceiling and retain strict source/I/O failures. Twelve normal/

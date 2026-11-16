@@ -1,3 +1,11 @@
+The [R1181/R1182 passive GDN capture](docs/development/validation/mini-gdn-projection-capture-r1181-r1182-2026-11-16.json)
+now records actual first-projection operands on the original regex empty-answer
+prefix. The retained final row stays bit-identical; all 10,240 paired F32/F16 inputs
+have the expected half rounding. This narrows stale-input attribution, not
+matrix/convolution correctness or the cause of the malformed answer. All 97
+collected hashes/local review and external retirement pass. Production inference,
+original tasks and the 3 closed / 5 open anomaly status are unchanged.
+
 The [R1180 diagnostic budget correction](docs/development/validation/mini-sampling-source-budget-r1180-2026-11-16.json)
 separates source callbacks (up to16M after rebuild) from serialized records
 (still at most4M), with unchanged byte/scratch bounds and explicit failure on

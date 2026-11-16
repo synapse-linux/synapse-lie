@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Actual first GDN operand capture — 2026-11-16 (R1181/R1182)
+
+One passive diagnostic uses the exact original regex 10 EMPTY_FINAL prefix,
+without rerunning the task or restoring its original entropy. Six private
+artifacts retain the Q8 weights, paired F32/F16 inputs and raw/convolved output
+tails. The complete retained frontier stays bit-identical; the 10,240 half inputs
+match expected rounding. All 97 collected hashes and native/local review pass;
+the GPU process is strongly closed, released and externally verified.
+
+This is input/capture qualification, not a numerical oracle or quality repair.
+The source-declared rounding reconstruction is separate from actual GPU weight-
+tile observation. Next compare the captured full operator against independent
+GPU arithmetic. Original suite scores and all failed responses stay unchanged.
+[Source, executed checks, data provenance and remaining work](development/validation/mini-gdn-projection-capture-r1181-r1182-2026-11-16.json).
+
 ## Diagnostic source-budget correction — 2026-11-16 (R1180)
 
 The selected writer's source budget is now independent of stored records:
