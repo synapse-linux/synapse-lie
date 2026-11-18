@@ -60,6 +60,32 @@ int main(void){
         while((e=readdir(dir)))if(e->d_name[0]!='.')assert(unlink(e->d_name)==0);
         assert(closedir(dir)==0);
     }
+    /* Saved-score input is copied unchanged; no CPU top-k computation. */
+    mode=0;float fixed[16];for(unsigned i=0;i<16;++i)fixed[i]=(float)(i%3);
+    assert(one_input((void*)&backend_token,0,shapes[0],fixed));
+    for(unsigned i=0;i<64;++i)assert(in[i]==fixed[i%16]);
+    DIR *dir=opendir(".");assert(dir);struct dirent *e;
+    while((e=readdir(dir)))if(e->d_name[0]!='.')assert(unlink(e->d_name)==0);
+    assert(closedir(dir)==0);
+    for(unsigned m=0;m<11;++m){
+        uint32_t header[]={UINT32_C(0x31524b54),1,16,5};
+        float data[16];for(unsigned i=0;i<16;++i)data[i]=(float)i;
+        if(m==1)header[0]=0;
+        if(m==2)header[1]=0;
+        if(m==3)header[1]=9;
+        if(m==4)header[2]=32769;
+        if(m==5)header[3]=17;
+        if(m==6)data[0]=NAN;
+        if(m==7)data[0]=INFINITY;
+        if(m==8)for(unsigned i=0;i<16;++i)data[i]=-INFINITY;
+        FILE *f=fopen("saved.bin","wb");assert(f);
+        assert(fwrite(header,4,4,f)==4&&fwrite(data,4,m==9?15:16,f)==(m==9?15u:16u));
+        if(m==10)assert(fputc(0,f)!=EOF);
+        assert(fclose(f)==0);struct saved_rows p={0};assert(read_saved("saved.bin",&p)==(m==0));
+        if(m==0)assert(p.count==1&&p.row[0].shape.rows==32&&!memcmp(p.row[0].scores,data,sizeof(data)));
+        else for(unsigned i=0;i<MAX_SAVED_ROWS;++i)assert(!p.row[i].scores);
+        free_saved(&p);assert(unlink("saved.bin")==0);
+    }
     assert(chdir("/")==0&&rmdir(path)==0);
-    puts("HOST top-k lifetime: 7 cases PASS; NOT GPU/INFERENCE");return 0;
+    puts("HOST top-k lifetime: 7 failure cases, saved copy and 11 packet cases PASS; NOT GPU/INFERENCE");return 0;
 }

@@ -11,28 +11,33 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
-The saved HIP backend completes 192 synthetic top-k graphs in two processes.
-Every selection passes the independent threshold/unique-ID/range review. With
-all 31,184 input scores equal, each of 32 rows produces 32 different selected
-sets across the two processes. Unique scores and the tested four-cell ties,
-including causal tails, retain the same membership; their raw ordering can
-still change. Arbitrary cutoff tie selection is permitted by GGML's contract.
-This establishes an operator repeatability limit, not an invalid result or a
-proven cause of the original model/task failures.
+The actual failed-prefix QSA observation records 192 final query rows (12 layers
+across 16 chunks), after an 80-row GPU observer copy check passes byte for byte.
+Every observed cutoff has four equal scores; 180 cut through that group, but
+none has the broad cutoff tie that varied in R1232's synthetic test.
 
-The exact library disassembly binds the wide-row branch to radix gather with
-atomic counters. Four normal/sanitized HOST CTests pass. R1228's plugin-loader
-failure and R1230's GPU-only device-filter failure remain preserved (38 hashes
-and clean external retirement each); neither executes a top-k graph. The final
-client resolves the linked backend entry and accepts the observed IGPU type 2.
-R1232 replays locally with 257 verified hashes and five rejected invalid saved
-comparisons. External retirement passes; no owned GPU work remains.
+R1236 replays four captured score vectors (4,096 / 16,384 / 31,232 columns) in
+two independent GPU processes: 128 graphs and 4,096 selected rows. Membership
+is stable and equals the original capture in every checked row. The replay
+replicates each captured row 32 times; it does not reproduce the original
+2,048/464-query grid or inspect the other original query rows. This is negative
+evidence for the proposed mechanism on this cohort, not whole-model accuracy.
+No tie-break algorithm or production policy is changed.
 
-Next: inspect bounded actual QSA cutoff scores/selection from the failed prefix
-without splitting its graph, then replay those fixed rows. Do not repeat the
-unchanged synthetic SGEMM/top-k controls or claim LIE quality repair. Original
-high/medium remain **16/19; three anomalies closed / five open**.
-[Exact evidence, failure boundaries and limits](development/validation/mini-reference-topk-r1227-r1232-2026-11-19.json).
+Eight normal/sanitized HOST CTests and six saved-review methods pass. The
+private C17 observer forwards the original top-k call, reads after device
+drain and preserves pending-copy lifetime. No graph callback is added. Timing
+changes, and final-logit invariance is not claimed for the previously unstable
+reference. Both scopes pass review/strong closure/external retirement;
+977 capture plus 189 replay hashes and independent local reviews match.
+Five capture and four replay invalid saved comparisons are rejected.
+
+Original high/medium stay **16/19; three anomalies closed / five open**.
+No original task retry, harness/parser patch or quality promotion. Do not
+repeat unchanged top-k/SGEMM/first-block tests. The complete reference remains
+unqualified as an accuracy oracle; pending source-budget GPU/server integration
+and the original generation/external-wait anomalies remain separate work.
+[Exact evidence and limitations](development/validation/mini-reference-topk-actual-r1233-r1236-2026-11-19.json).
 
 R1225 narrows the repeatability investigation: 112 fixed-input synthetic SGEMMs
 on the exact target runtime are bit-identical within and across two processes.

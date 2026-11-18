@@ -37,5 +37,20 @@ graph. R1232 completes 192 GPU graphs: all selections valid; all-equal rows have
 32 different memberships across the two processes; four-cell ties remain stable
 in the tested cases. See the retained report in
 `docs/development/validation/mini-reference-topk-r1227-r1232-2026-11-19.json`.
-An actual failed-prefix cutoff/membership observation is still required before
-attributing whole-reference variation or a Terminal Bench anomaly to this path.
+
+`--replay BACKEND PACKET OUTPUT` also accepts up to eight saved score rows.
+The little-endian packet contains `TKR1`, a u32 row count, then each row's u32
+column count, u32 k and raw F32 scores. Each row is replicated into 32 query
+rows and evaluated 16 times. `--check-rows PACKET` validates bytes and bounds
+without initializing a GPU. NaNs, positive infinity, insufficient finite
+values, excess data and truncated packets are refused. The same GPU lifetime
+and CPU-forward guard apply. Eleven HOST packet cases and a saved-copy case
+extend the original lifetime tests; six separate saved-review methods cover
+the new comparison path.
+
+R1234 captures 192 actual last-query QSA rows. All cutoff ties have four values.
+R1236 replays four saved rows: all 4,096 selections retain the original captured
+membership. The original query grid and other query rows are not reproduced;
+this narrows the hypothesis without proving whole-model correctness or a
+Terminal Bench fix. See
+`docs/development/validation/mini-reference-topk-actual-r1233-r1236-2026-11-19.json`.

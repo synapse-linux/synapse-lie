@@ -1,3 +1,19 @@
+## 2026-11-19 — R1234/R1236 actual-row diagnostic scopes retired
+
+R1234 plan `8de78ed74db4b38ccde46fc8796b09bcfbf47488b69c46cce3cb9aaad13becb2`
+runs one synthetic observer check and one saved 31,184-token reference prefix.
+Strong `c40e70f3621099d4b93c5d1b07f1fee6bbb67f3350d919e15e07b5dbca4daf6a`,
+release `0bba168571175fa485f05f1aff5900be4738fac4764e98cf10a1a6f2510b7630`.
+R1236 plan `1cc92a3838367e126d1144c586ddddf2cb7166538449c6a609b120e23fff32a5`
+then replays four saved score vectors in two GPU processes without model access.
+Strong `3c580bb6057f4f9c95dfce26e5b868dcc655516ef5894801f951cf60afd30d5c`,
+release `96c70e6cbf6de4b24dfca6b636593b01b1a68ad5af65d5c0e8de33b9aa923f23`.
+Both preflight/workload/review and independent external retirement pass; all
+977/189 collected hashes and local reviews match. No original Mini retry or
+current owned workload. A later scope must bind the actual R1236 release and
+repeat fresh live gates. Owner-waived leases=[], no peer ACK or future grant.
+[Scope and limits](development/validation/mini-reference-topk-actual-r1233-r1236-2026-11-19.json).
+
 ## 2026-11-19 — R1232 synthetic top-k scope fully retired
 
 Frozen plan `089a47b90bbe3a748288d9900e35af571487ab56c4b4ec85fa41fb37ea95ee49` admits at

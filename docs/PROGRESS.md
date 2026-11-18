@@ -1,3 +1,33 @@
+## 2026-11-19 — R1234/R1236: actual QSA membership stays stable
+
+The actual failed-prefix QSA observation records 192 final query rows (12 layers
+across 16 chunks), after an 80-row GPU observer copy check passes byte for byte.
+Every observed cutoff has four equal scores; 180 cut through that group, but
+none has the broad cutoff tie that varied in R1232's synthetic test.
+
+R1236 replays four captured score vectors (4,096 / 16,384 / 31,232 columns) in
+two independent GPU processes: 128 graphs and 4,096 selected rows. Membership
+is stable and equals the original capture in every checked row. The replay
+replicates each captured row 32 times; it does not reproduce the original
+2,048/464-query grid or inspect the other original query rows. This is negative
+evidence for the proposed mechanism on this cohort, not whole-model accuracy.
+No tie-break algorithm or production policy is changed.
+
+Eight normal/sanitized HOST CTests and six saved-review methods pass. The
+private C17 observer forwards the original top-k call, reads after device
+drain and preserves pending-copy lifetime. No graph callback is added. Timing
+changes, and final-logit invariance is not claimed for the previously unstable
+reference. Both scopes pass review/strong closure/external retirement;
+977 capture plus 189 replay hashes and independent local reviews match.
+Five capture and four replay invalid saved comparisons are rejected.
+
+Original high/medium stay **16/19; three anomalies closed / five open**.
+No original task retry, harness/parser patch or quality promotion. Do not
+repeat unchanged top-k/SGEMM/first-block tests. The complete reference remains
+unqualified as an accuracy oracle; pending source-budget GPU/server integration
+and the original generation/external-wait anomalies remain separate work.
+[Exact evidence and limitations](development/validation/mini-reference-topk-actual-r1233-r1236-2026-11-19.json).
+
 ## 2026-11-19 — R1232: valid reference top-k can change membership
 
 The saved HIP backend completes 192 synthetic top-k graphs in two processes.

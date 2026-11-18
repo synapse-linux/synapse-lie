@@ -1,0 +1,221 @@
+{
+  "GPU_date": "2026-11-18",
+  "HOST": {
+    "focused_CTests": 8,
+    "limit_C": 98,
+    "observer_compiled_source_snapshot": "evidence/mini-reference-topk-capture-kit-20261119-r1233/source-snapshot",
+    "observer_lifetime_cases_per_mode": 22,
+    "peak_C": 95.0,
+    "replay_lifetime_cases_per_mode": 7,
+    "replay_saved_input_cases_per_mode": 12,
+    "sanitizers": "ASan/UBSan/default LSan",
+    "standalone_saved_review_methods": 6
+  },
+  "capture": {
+    "actual_rows": 192,
+    "broad_cutoff_locations": [],
+    "broad_partial_cutoff_rows": 0,
+    "collected": "evidence/mini-reference-topk-capture-gpu-20261119-r1234/collected-20261118T232557896019Z",
+    "collected_hashes_verified": 977,
+    "future_grant": false,
+    "last_batch_broad_partial_cutoff_rows": 0,
+    "limits": [
+      "One last query row per QSA call; other rows unobserved.",
+      "Whole reference already failed repeatability before this observer.",
+      "No task-quality or throughput claim.",
+      "Saved actual-row GPU membership replay remains separate."
+    ],
+    "local_review_matches_remote": true,
+    "negative_controls_rejected": [
+      "duplicate-ID",
+      "incomplete-count",
+      "wrong-tail",
+      "nonfinite-score",
+      "missing-row"
+    ],
+    "observer_output_invariance_claim": false,
+    "original_task_retry": false,
+    "passed": true,
+    "plan_sha256": "8de78ed74db4b38ccde46fc8796b09bcfbf47488b69c46cce3cb9aaad13becb2",
+    "production_changed": false,
+    "quality_cause_or_fix_proven": false,
+    "release_sha256": "0bba168571175fa485f05f1aff5900be4738fac4764e98cf10a1a6f2510b7630",
+    "strong_sha256": "c40e70f3621099d4b93c5d1b07f1fee6bbb67f3350d919e15e07b5dbca4daf6a",
+    "synthetic_observer_rows_exact": 80
+  },
+  "date": "2026-11-19",
+  "evidence_sha256": {
+    "evidence/mini-reference-topk-capture-gpu-20261119-r1234/local-independent-review.json": "38ad83bd6dce82990d4f93ec464e963bb02276752c14c4e41465dea95fc7a985",
+    "evidence/mini-reference-topk-capture-gpu-20261119-r1234/result.json": "015f3318376b484fed12af944717a58a57eb80f6955471cdd171e83bc69b8324",
+    "evidence/mini-reference-topk-capture-gpu-20261119-r1234/verify-local.py": "a1cb1cae3cafee18680028fe243050fc000f261508318bd4119c29671f32a374",
+    "evidence/mini-reference-topk-capture-kit-20261119-r1233/caller-v3.stdout": "2be14b7b2d9a7474d5efb0d04d4d8cfb08f169dd8e16355030cd6208f4a1dfe1",
+    "evidence/mini-reference-topk-capture-kit-20261119-r1233/result.json": "ed2271f939cd3a4bc7a3aab5097551ed5b312fee1e3424ac90d4323f5265506d",
+    "evidence/mini-reference-topk-capture-kit-20261119-r1233/thermal-host-final/result.json": "64ea1c360c6675cc60fdcf7e598b6a17693db4c15c869e72ec3f79038074f683",
+    "evidence/mini-reference-topk-replay-gpu-20261119-r1236/local-independent-review.json": "d221c44e6d100f8aeea6bbc942b4e9b24adf516b6da0ded4637e60530ce31265",
+    "evidence/mini-reference-topk-replay-gpu-20261119-r1236/result.json": "24844c5160f09a8a655373250613f2deac007985c20146bf3522c91fe6aa1a1a",
+    "evidence/mini-reference-topk-replay-gpu-20261119-r1236/verify-local.py": "d8a0fa8630e06ad5c7d037a3b5bee11b7988326ef850a09d3cecd98db053cafa",
+    "evidence/mini-reference-topk-replay-kit-20261119-r1235/result.json": "214dea12c5cd1ecdc52decac29eaeb2da7485f8d5add06d5a0ae2748a9181cfa",
+    "evidence/mini-reference-topk-replay-kit-20261119-r1235/review-thermal/result.json": "eee4be573a53578c54646ccf9242c5895a630db6bf65d002ff320d39d1c51474",
+    "evidence/mini-reference-topk-replay-kit-20261119-r1235/thermal-host/result.json": "2506451ed13da08cb65cddbbed6c13b1c7438ce519580919f73a0a2658a52640"
+  },
+  "future_grant": false,
+  "high_result": "16/19",
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "medium_result": "16/19",
+  "next": [
+    "Do not repeat unchanged synthetic top-k, SGEMM or first-block qualifications.",
+    "Do not promote a tie-break change: actual observed membership is stable and arbitrary cutoff ties are API-valid.",
+    "The whole F32 reference remains unqualified as a quality oracle. A new numerical hypothesis needs an actual divergent boundary and independent accuracy evidence.",
+    "Complete pending R1180 original GPU/server source-budget integration qualification; HOST HTTP dependency was already resolved in R1191.",
+    "Keep original generation/semantic/verifier failures and headless external wait open; no fabricated quality closure."
+  ],
+  "no_owned_GPU_work_remaining": true,
+  "observation": {
+    "broad_partial_cutoff_rows": 0,
+    "equal_cutoff_scores_per_row": 4,
+    "graph_callback_installed": false,
+    "last_query_rows_only": 192,
+    "layers_per_chunk": 12,
+    "observer_timing_invariance_claim": false,
+    "original_forward_calls": 16,
+    "original_outputs_written": false,
+    "partial_cutoff_rows": 180,
+    "reference_final_logit_invariance_claim": false,
+    "synthetic_observer_copies_exact": 80
+  },
+  "original_tasks_harness_parser_verifier_changed": false,
+  "original_tasks_retried": false,
+  "passed": true,
+  "peer_ACK_claimed": false,
+  "production_changed": false,
+  "quality_cause_or_fix_proven": false,
+  "replay": {
+    "classification": "SAVED-ACTUAL-QSA-SCORES-GPU-REPLAY-NOT-MODEL-QUALITY",
+    "collected": "evidence/mini-reference-topk-replay-gpu-20261119-r1236/collected-20261118T233214080488Z",
+    "collected_hashes_verified": 189,
+    "future_grant": false,
+    "limits": [
+      "Four actual score vectors, copied into32 identical query rows per graph.",
+      "Original2048/464 query grids are not reproduced.",
+      "No generation, throughput or task-quality claim."
+    ],
+    "local_review_matches_remote": true,
+    "membership_repeatable": true,
+    "negative_controls_rejected": [
+      "duplicate-ID",
+      "out-of-range",
+      "changed-input",
+      "missing-repeat"
+    ],
+    "original_task_retry": false,
+    "passed": true,
+    "plan_sha256": "1cc92a3838367e126d1144c586ddddf2cb7166538449c6a609b120e23fff32a5",
+    "production_changed": false,
+    "quality_cause_or_fix_proven": false,
+    "release_sha256": "96c70e6cbf6de4b24dfca6b636593b01b1a68ad5af65d5c0e8de33b9aa923f23",
+    "selected_rows_checked": 4096,
+    "strong_sha256": "3c580bb6057f4f9c95dfce26e5b868dcc655516ef5894801f951cf60afd30d5c",
+    "summary": [
+      {
+        "cols": 4096,
+        "distinct_memberships": 1,
+        "matches_original_capture": 1024,
+        "ordinal": 12,
+        "selected_rows_checked": 1024
+      },
+      {
+        "cols": 16384,
+        "distinct_memberships": 1,
+        "matches_original_capture": 1024,
+        "ordinal": 84,
+        "selected_rows_checked": 1024
+      },
+      {
+        "cols": 31232,
+        "distinct_memberships": 1,
+        "matches_original_capture": 1024,
+        "ordinal": 180,
+        "selected_rows_checked": 1024
+      },
+      {
+        "cols": 31232,
+        "distinct_memberships": 1,
+        "matches_original_capture": 1024,
+        "ordinal": 191,
+        "selected_rows_checked": 1024
+      }
+    ],
+    "topk_graph_calls": 128,
+    "valid_selections": true
+  },
+  "retirement": [
+    {
+      "commands": [
+        {
+          "actual_exit_code": 0,
+          "role": "preflight"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "workload"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "review"
+        }
+      ],
+      "external_exit": 0,
+      "external_passed": true,
+      "label": "halo-q2-reference-topk-capture-20261119-r1234",
+      "plan_sha256": "8de78ed74db4b38ccde46fc8796b09bcfbf47488b69c46cce3cb9aaad13becb2",
+      "release_sha256": "0bba168571175fa485f05f1aff5900be4738fac4764e98cf10a1a6f2510b7630",
+      "released_at": "2026-11-18T23:24:22.340913+00:00",
+      "strong_sha256": "c40e70f3621099d4b93c5d1b07f1fee6bbb67f3350d919e15e07b5dbca4daf6a"
+    },
+    {
+      "commands": [
+        {
+          "actual_exit_code": 0,
+          "role": "preflight"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "workload"
+        },
+        {
+          "actual_exit_code": 0,
+          "role": "review"
+        }
+      ],
+      "external_exit": 0,
+      "external_passed": true,
+      "label": "halo-q2-reference-topk-replay-20261119-r1236",
+      "plan_sha256": "1cc92a3838367e126d1144c586ddddf2cb7166538449c6a609b120e23fff32a5",
+      "release_sha256": "96c70e6cbf6de4b24dfca6b636593b01b1a68ad5af65d5c0e8de33b9aa923f23",
+      "released_at": "2026-11-18T23:31:43.185012+00:00",
+      "strong_sha256": "3c580bb6057f4f9c95dfce26e5b868dcc655516ef5894801f951cf60afd30d5c"
+    }
+  ],
+  "schema": "synapse-lie.reference-QSA-topk-actual-rows.v1",
+  "source_sha256": {
+    "tools/qualification/reference-topk-repeat.c": "67c61a61a507df3ea5d2ed7482c621eb8298fb020b6cdae4e826d39a48e1404a",
+    "tools/qualification/reference_topk_rows.c": "e0f2d2af79e981a652ae0ae689344f2dcd8196b56d936a12db6019fd8220f9fd",
+    "tools/qualification/reference_topk_rows.h": "93c0c95c5a335f0a9d42c7f59841e63b9b4d94a2a529ee0664b8726cbbeb848f",
+    "tools/qualification/reference_topk_wrap.c": "e0dac3b45572850d0c50d9fe5c76d81309f98905a9ec5b198fd4da32909d76d2",
+    "tools/qualification/test-reference-topk-repeat.c": "73d7de5c98b90afbee6845cb24523c8ce663a8e1f78f7d6234e3d86414da7cba",
+    "tools/qualification/test-reference-topk-rows.c": "0c54398175519d65bffafcfaece84a0a1d0a661c1929eb3c3c83cbfd34db0cbc",
+    "tools/qualification/test-topk-rows-review.py": "dc458409ac477d726ed4e578b99a447bc0d8ad1ff9b3d79e57cfdb84b63b7524",
+    "tools/qualification/test-topk-saved-review.py": "b4eae7d4ef2254affd5975147e4ff0177f7649034330369c7c7cd262e52f723c",
+    "tools/qualification/topk_repeat/README.md": "d8456b2b3747ca8c60e7bb1fccb5bc908087858cca42aa08f85f12ef8bacad3c",
+    "tools/qualification/topk_rows/CMakeLists.txt": "02b7c0300da720913b48d435881df89a27c15f1ea5fd6cacb41ad46b7634509c",
+    "tools/qualification/topk_rows/README.md": "71f12e457340a56bbed72cfa137728a3f7b6be6cd5c7cd0134a3f80b81977121",
+    "tools/qualification/topk_rows_review.py": "3cbafec579882607a6e3ce9e4a8592b4764d2f8722387643b979a330cbb7abfd",
+    "tools/qualification/topk_saved_review.py": "12a5b6427282ab90bbea8ac3edbff9cccc534accb88b6b40f1b9906f05e79281"
+  },
+  "stable_anomalies": {
+    "closed": 3,
+    "open": 5
+  },
+  "verdict": "Four captured real score rows retain selected membership in4096 GPU selections. Broad cutoff tie mechanism is not supported on this observed cohort; not whole-model exoneration."
+}

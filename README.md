@@ -1,9 +1,9 @@
-The [controlled reference top-k check](docs/development/validation/mini-reference-topk-r1227-r1232-2026-11-19.json) finds valid but changing
-membership for broad cutoff ties: 192 synthetic GPU graphs, 257 verified
-artifacts. Four-cell ties remain stable in the tested cases. This narrows the
-reference-repeatability investigation; original Mini high/medium stay 16/19,
-with three anomalies closed / five open. Actual failed-prefix ties remain to
-be observed. No production or original-task change.
+The [actual QSA top-k check](docs/development/validation/mini-reference-topk-actual-r1233-r1236-2026-11-19.json)
+captures 192 last-query rows from a retained failed prefix, then replays four
+real score vectors: all 4,096 checked selections keep the original membership.
+The broad-tie instability seen synthetically is not observed in this cohort.
+Both scopes are retired; 1,166 collected hashes verify. No production or original
+task change: **high/medium 16/19; three anomalies closed / five open**.
 
 The [fixed-input SGEMM check](docs/development/validation/mini-reference-sgemm-r1223-r1226-2026-11-18.json)
 passes 112 synthetic executions across two processes, with exact repeatability
