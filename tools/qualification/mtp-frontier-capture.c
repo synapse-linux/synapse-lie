@@ -17,6 +17,10 @@ static lie_qual_hc_trace *hc_combine;
 #endif
 #ifdef LIE_QUAL_MOE_INPUT
 #include "moe_input_trace.h"
+#ifdef LIE_QUAL_MOE_ROUTED
+#include "moe_routed_trace.h"
+static lie_qual_mr_trace *moe_routed;
+#endif
 #if defined(LIE_QUAL_HC_FFN) || defined(LIE_QUAL_HC_COMBINE) || defined(LIE_QUAL_GDN_OUTPUT) || defined(LIE_QUAL_GDN_STATE) || defined(LIE_QUAL_SSM_PROJECTION) || defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
 #error "Use one independently qualified observation per client"
 #endif
@@ -144,6 +148,12 @@ static bool mi_write(void *data,enum lie_qual_mi_role role,const void *values,si
     struct mi_output *out=data;const char *name=lie_qual_mi_filename(role);
     return name&&blob(out->dir,name,values,bytes,out->inventory);
 }
+#ifdef LIE_QUAL_MOE_ROUTED
+static bool mr_write(void *data,const char *name,const void *values,size_t bytes) {
+    struct mi_output *out=data;
+    return blob(out->dir,name,values,bytes,out->inventory);
+}
+#endif
 #endif
 #ifdef LIE_QUAL_HC_FFN
 struct ffn_output {int dir;json_object *inventory;};
@@ -455,8 +465,16 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
         if(moe_input&&!moe_input->sealed&&at==chunk) {
             if(chunk!=2048)return false;
             lie_qual_mi_wrap_bind(moe_input);
+#ifdef LIE_QUAL_MOE_ROUTED
+            lie_qual_mr_wrap_bind(moe_routed);
+#endif
             bool good=!interrupted&&lie_sequence_prefill(sequence,prompt,at,error)==LIE_OK;
             lie_qual_mi_wrap_bind(NULL);
+#ifdef LIE_QUAL_MOE_ROUTED
+            lie_qual_mr_wrap_bind(NULL);
+            bool mr_ok=lie_qual_mr_retire(moe_routed);
+            if(!mr_ok||moe_routed->failed||!moe_routed->sealed)return false;
+#endif
             bool retired=lie_qual_mi_retire(moe_input);
             if(!good||!retired||moe_input->failed||!moe_input->sealed)return false;
             continue;
@@ -654,10 +672,18 @@ int main(int argc, char **argv) {
 #endif
 #ifdef LIE_QUAL_MOE_INPUT
     lie_qual_mi_trace mi_sink={0};bool mi_retired=false;
+#ifdef LIE_QUAL_MOE_ROUTED
+    lie_qual_mr_trace mr_sink={0};bool mr_retired=false;
+#endif
     struct mi_output mi_artifacts={dir,inventory};
     if(chunk!=2048||prompt_count<2048||!lie_qual_mi_init(&mi_sink,
         lie_qual_mi_hip_copy,lie_qual_mi_hip_drain,mi_write,&mi_artifacts))goto done;
     moe_input=&mi_sink;
+#ifdef LIE_QUAL_MOE_ROUTED
+    if(!lie_qual_mr_init(&mr_sink,&mi_sink,lie_qual_mi_hip_copy,
+        lie_qual_mi_hip_drain,mr_write,&mi_artifacts))goto done;
+    moe_routed=&mr_sink;
+#endif
 #endif
 #ifdef LIE_QUAL_HC_FFN
     lie_qual_ffn_trace ffn_sink={0};bool ffn_retired=false;
@@ -912,6 +938,18 @@ done:
     boolean(mi_report,"pending_copy",mi_sink.pending);boolean(mi_report,"retired",mi_retired);
     json_object_object_add(report,"moe_input",mi_report);
     if(!mi_retired||mi_sink.failed||!mi_sink.sealed)ok=false;
+#ifdef LIE_QUAL_MOE_ROUTED
+    moe_routed=NULL;lie_qual_mr_wrap_bind(NULL);mr_retired=lie_qual_mr_retire(&mr_sink);
+    json_object *mr_report=json_object_new_object();
+    number(mr_report,"records",mr_sink.records);number(mr_report,"bytes",mr_sink.bytes_written);
+    number(mr_report,"pair_calls",mr_sink.pair_calls);number(mr_report,"down_calls",mr_sink.down_calls);
+    number(mr_report,"down_half",mr_sink.down_half);number(mr_report,"final_kind",mr_sink.final_kind);
+    number(mr_report,"inject_parts",mr_sink.parts);
+    boolean(mr_report,"complete",mr_sink.sealed&&!mr_sink.failed);
+    boolean(mr_report,"pending_copy",mr_sink.pending);boolean(mr_report,"retired",mr_retired);
+    json_object_object_add(report,"moe_routed",mr_report);
+    if(!mr_retired||mr_sink.failed||!mr_sink.sealed)ok=false;
+#endif
 #endif
 #ifdef LIE_QUAL_HC_FFN
     hc_ffn=NULL;lie_qual_ffn_wrap_bind(NULL);
@@ -1008,6 +1046,9 @@ done:
     if(hc_retired) {
 #endif
 #ifdef LIE_QUAL_MOE_INPUT
+#ifdef LIE_QUAL_MOE_ROUTED
+    if(mr_retired) {
+#endif
     if(mi_retired) {
 #endif
 #ifdef LIE_QUAL_HC_FFN
@@ -1026,6 +1067,10 @@ done:
 #ifdef LIE_QUAL_MOE_INPUT
     }
     if(!lie_qual_mi_destroy(&mi_sink))ok=false;
+#ifdef LIE_QUAL_MOE_ROUTED
+    }
+    if(!lie_qual_mr_destroy(&mr_sink))ok=false;
+#endif
 #endif
 #ifdef LIE_QUAL_HC_FFN
     }

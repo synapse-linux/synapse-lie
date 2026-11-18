@@ -1,9 +1,21 @@
-The [first router/shared check](docs/development/validation/mini-moe-input-r1207-r1210-2026-11-18.json)
+The [first routed-MoE check](docs/development/validation/mini-moe-routed-r1211-r1214-2026-11-18.json)
+completes the observed first-block interval: all 20,480 routing slots and tile
+maps agree; top-ten IDs and activation packing match exactly. Independent GPU
+FP64 comparisons pass predefined bounds for IQ2 gate/up, Q2 down and the final
+MoE combination on four captured rows. Both scopes are externally retired;
+130 capture and 58 reference files rehash locally. This is a bounded numerical
+qualification, not a quality correction. The next investigation must establish
+a causal difference at a retained failed generation prefix, rather than repeat
+the completed first-block checks. **Original high and medium remain 16/19;
+three anomaly IDs closed / five open.**
+
+The [preceding router/shared check](docs/development/validation/mini-moe-input-r1207-r1210-2026-11-18.json)
 now binds actual F32 router, Q8 shared-pair and F16 shared-down inputs. Independent
 FP64 GPU comparisons pass predefined local bounds; the passive replay preserves
 all final logits. Q8 versus F32 shared input changes the down output by 0.07602%
 relative L2 on this cohort, without proving a generation cause. Both scopes and
-external retirement pass. Next check routed selection/experts and MoE combination.
+external retirement pass. Routed selection/experts and combination are covered
+by the later bounded check above.
 Production and original Mini remain unchanged: **16/19; 3 closed / 5 open**.
 
 The [first FFN HC check](docs/development/validation/mini-hc-ffn-r1203-r1206-2026-11-18.json)

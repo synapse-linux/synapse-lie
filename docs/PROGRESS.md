@@ -1,3 +1,48 @@
+## 2026-11-18 — R1211–R1214 completes the observed first routed-MoE interval
+
+R1212 passively captures 23 routed records (60,373,936 bytes). All 20,480
+token/expert slots, padded maps and pair/down tile maps agree. The actual route
+has two IQ2 paired calls, power-of-two activation packing, one Q2 down call
+with F16 output, and a separate MoE epilogue. Selected original weights and
+the last four rows of the first 2048-token prefill block are bound to their
+actual consumers. Earlier HC/router/shared anchors and all 248,320 final
+logits remain identical to the retained original failure.
+
+R1214 evaluates independent FP64 GPU equations on the captured operands,
+after two synthetic known-answer gates including negative signs and top-k
+ties. Top-ten IDs and activation packing match exactly. All predefined bounds
+pass; 19 deliberately incorrect stage/order/scale comparisons are rejected.
+
+| Observed stage | Values | Relative L2 | Maximum absolute error |
+| --- | ---: | ---: | ---: |
+| Top-ten weights | 40 | 8.87328e-8 | 4.56733e-8 |
+| IQ2 gate/up pair | 25,600 | 1.47168e-5 | 8.85371e-5 |
+| Q2 down including native F16 output | 102,400 | 2.05751e-4 | 1.07200e-4 |
+| MoE combination | 10,240 | 5.30815e-8 | 3.83173e-8 |
+
+Each reference isolates a stage on its native captured inputs. This does not
+measure error propagated through a complete FP64 network. Reconstructing the
+IQ2/Q2 weights without native F16 rounding changes the corresponding local
+outputs by 0.02005%/0.01886% relative L2; neither axis proves a generation
+cause. The sigmoid envelope remains a diagnostic tolerance, not a libm proof.
+Other rows, later layers and the final generation frontier are not qualified.
+
+Both scopes have actual preflight/workload/review exit 0, strong closure,
+release and external verification. Local rehash covers 130 capture and 58
+reference files; both reviews agree. Six normal/sanitized CTests pass with
+ASan/UBSan/default LSan: 331 transport, 13 owner and ten reader cases per mode,
+plus ten synthetic Python review controls. The default-off client body and
+production numerical objects are unchanged. The first local collection-proof
+failure and synthetic reviewer failure remain recorded; neither was a GPU
+model failure. No owned GPU scope remains.
+
+The bounded first GDN/HC/MoE interval is now complete. Stop repeating its local
+checks. Audit existing full-prefix precision/dispatch variants and select a
+causally isolated comparison at a retained failed prefix before changing
+production. Original Mini/Harbor, scores and issue IDs remain unchanged:
+**high and medium 16/19; three closed / five open**.
+[Actual bindings, equations, bounds, limits and receipts](development/validation/mini-moe-routed-r1211-r1214-2026-11-18.json).
+
 ## 2026-11-18 — R1207–R1210 binds and checks the first router/shared inputs
 
 R1208 passively captures fifteen files (11,216,192 bytes) from the last sixteen

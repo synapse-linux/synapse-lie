@@ -11,6 +11,21 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1212/R1214 completes the observed first routed-MoE interval. The 20,480
+token/expert slots and all tile maps agree; top-ten IDs and activation packing
+match exactly. Independent FP64 GPU comparisons meet predefined local bounds
+for routing weights, IQ2 gate/up, Q2 down and MoE combination. The passive
+capture preserves all final logits. Both scopes are externally retired;
+130 capture and 58 reference files rehash locally, with matching local reviews.
+
+This checks four rows of the first prefill block using captured native inputs
+at each stage. It does not qualify later layers or establish a whole-graph
+precision/quality result. No production correction is justified by these
+passes alone. Stop repeating this completed interval; the next comparison
+must isolate a causal difference at a retained failed generation prefix.
+**Three closed / five open; original high and medium 16/19.**
+[Completed routed interval, numerical contracts and limits](development/validation/mini-moe-routed-r1211-r1214-2026-11-18.json).
+
 R1208/R1210 now binds and independently checks the first router/shared path.
 Actual router input is F32; the shared gate/up consumes the captured Q8 view,
 and shared down consumes its native F16 output. All three fixed-input FP64 GPU
@@ -18,8 +33,8 @@ comparisons pass their predefined bounds. The shared-output input-precision
 axis differs from F32 by 0.07602% for Q8 and 0.008115% for F16. Neither result
 proves a generation cause or a quality fix. The original final logits remain
 identical; 105 capture and 53 reference files verify, reviews agree and both
-scopes are externally retired. The next interval is actual routing selection/
-normalization, routed IQ2/Q2 experts and MoE combination. **3 closed / 5 open;
+scopes are externally retired. R1212/R1214 subsequently checks actual routing
+selection/normalization, routed IQ2/Q2 experts and MoE combination. **3 closed / 5 open;
 high and medium 16/19** remain unchanged.
 [Captured calls, numerical contracts and exact limits](development/validation/mini-moe-input-r1207-r1210-2026-11-18.json).
 
@@ -2257,7 +2272,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-18, completed R1118 / R1210 router and shared / R1190 handoff / R1191 HTTP)
+## Current stable issue register (2026-11-18, completed R1118 / R1214 first MoE / R1190 handoff / R1191 HTTP)
 
 **Three closed / five open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
@@ -2266,17 +2281,18 @@ R1110/R1115 are retired numerical diagnostics, not new Mini task attempts.
 The table is the current actionable checklist; dated observations elsewhere
 remain historical and must not reset completed gates to pending.
 
-R1197–R1210 narrow the numerical work in A01/A02/A08. First-block GDN output,
-HC combine/normalization, FFN HC, router projection and shared-expert arithmetic
-now have fixed-input FP64 controls. Actual router/shared input bindings match.
-Next qualify routing selection/normalization, routed IQ2/Q2 operands and the
-final MoE combination. The local Q8 representation error is not a demonstrated
-generation cause. This adds no issue closure or task attempt and does not
-qualify later layers; do not reset completed numerical gates to pending.
+R1197–R1214 narrow the numerical work in A01/A02/A08. First-block GDN output,
+HC combine/normalization, FFN HC, router/shared and routed IQ2/Q2 arithmetic,
+selection/normalization and MoE combination now have fixed-input FP64 controls.
+Actual input bindings and compaction/tile maps agree. The next work is a
+causally isolated comparison at a retained failed generation prefix, after
+auditing existing full-prefix variants. Local representation errors are not
+demonstrated generation causes. This adds no issue closure or task attempt,
+does not qualify later layers and must not reset completed gates to pending.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
-| TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. R1174now joins all49original high rejections to exact physical answer/reasoning bytes and final inventory. Every rejection finishes naturally; no byte/channel corruption or output-limit termination is observed. | Original collection and the actual R1165 cold/RAM first-target comparison are complete. The retained OCaml cold/partial/exact rows agree bit for bit. R1167 now finds bit-identical matched-prefix state after eight generated tokens and nine first-verification rows, with accepted chains up to two. R1169reproduces the actual original Cython zero-token row exactly across cold/partial/exact RAM; R1172compares it with the independent backend and exposes substantial precision-sensitive row differences. R1177/R1179 also qualify the retained actual later accepted verifier rows against causal AR. R1210 completes first-block router-projection/shared checks; next bind routing selection, routed expert arithmetic and final combination. Later layers and other original terminal states remain unqualified. Preserve all original diagnostic/reviewer failures. No blind cap, EOS mask, output repair or high-profile promotion. |
+| TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. R1174now joins all49original high rejections to exact physical answer/reasoning bytes and final inventory. Every rejection finishes naturally; no byte/channel corruption or output-limit termination is observed. | Original collection and the actual R1165 cold/RAM first-target comparison are complete. The retained OCaml cold/partial/exact rows agree bit for bit. R1167 now finds bit-identical matched-prefix state after eight generated tokens and nine first-verification rows, with accepted chains up to two. R1169reproduces the actual original Cython zero-token row exactly across cold/partial/exact RAM; R1172compares it with the independent backend and exposes substantial precision-sensitive row differences. R1177/R1179 also qualify the retained actual later accepted verifier rows against causal AR. R1214 completes the observed first-block routed interval, including exact slot/tile maps, top-ten selection and packing, and independent IQ2/Q2/combine comparisons. Next audit existing full-prefix variants and isolate a causal change at the retained failed prefix; do not repeat this local interval. Later layers and other original terminal states remain unqualified. Preserve all original diagnostic/reviewer failures. No blind cap, EOS mask, output repair or high-profile promotion. |
 | TB-A02 | **Open.** Final high has 15 EMPTY_FINAL rejections: 14 exactly zero answer bytes and one whitespace-only. The actual Cython zero-token reply stops on its ordinary first target with raw terminal rank 3/probability 0.10552, filtered 0.11968; the retained regex stop after 646 thought tokens has raw stop probability 0.9998875/filtered 1. Independent fixed-row sampling agrees, not proof of the preceding neural/cache state. | R1165/R1167/R1169 now complete the bounded OCaml first-row, matched-prefix and Cython31K comparisons. The actual original Cython empty row equals cold/restored rows, and both saved choices independently replay with only entropy differing. No cache/state/sampler discrepancy is found in this subcase. R1172completes that independent GPU/runtime comparison: the retained old baseline is bit-identical before Cython auto/F32. EOS raw probability becomes0.000226488/0.461687 versus LIE0.105520; centered full-row RMS against LIE is1.711624/1.151158. Both independent rows draw non-stop under original entropy, while F32 raises filtered EOS mass to0.487197. This is not a whole-graph accuracy oracle or a quality fix. R1173reconciles current archives with the earlier accurate native HC fixed-input control; do not repeat it to match lower-precision reference auto. R1179also reproduces the actual regex EMPTY_FINAL later accepted verifier row exactly through causal AR, with EOSraw0.999887538. Next investigate the remaining generation/termination causes and demonstrable numerical-contract defects; do not repeat these unchanged cache/sampler/actual-verifier controls. The original selected source cap failed at 4194304 callbacks and must not be relabeled complete. No EOS mask, invented original entropy or harness edit. |
 | TB-A03 | **Open historical cause gap.** R1095 recovers the exact original combined apt-get update/install of tmux/asciinema behind the120s setup timeout. R1140finds no surviving matching container or Docker-journal record in the exact retained interval; all three read-only queries exit0with no stderr. The specific subcommand, network/repository/lock condition is still unrecorded. | Investigate newly retained actual setup evidence if it becomes available; do not repeat the same exhausted lookup without new evidence. Keep the missing cause explicit. No dependency installation, original-task repair or relabeling of a later PASS as a LIE fix. |
 | TB-A04 | **Open generated-application correctness and command-lifetime cause.** High fails headless (agent 10800.013 s timeout in tmux/Docker sending; verifier 900.087 s with seven passing assertions but no reward), ELF (output differs from reference) and MTEB (`test_data_matches`). Final high score remains 16/19. High Mailman/OpenSSL pass; the retained OpenSSL script has no direct cryptography import, unlike the failed medium program. Different generated programs do not establish a LIE correction. | Keep all failed rewards. R1190reconciles the headless74/73count gap with exact physical replies and deferred native step recording; it does not establish the blocked command/pipe cause. Headless final generated source was deleted before capture; the 879.219 s after pytest remains unexplained. Actual MTEB process census stops at task transition without inspecting another container. No application/environment repair, hidden retry, rescoring or profile promotion. Investigate a demonstrated LIE-owned state/history/termination cause using real numerical controls. |
