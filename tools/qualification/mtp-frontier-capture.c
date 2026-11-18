@@ -8,6 +8,10 @@
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/state.h"
+#ifdef LIE_QUAL_GDN_OUTPUT
+#include "gdn_output_trace.h"
+static lie_qual_go_trace *gdn_output;
+#endif
 #ifdef LIE_QUAL_GDN_STATE
 #include "gdn_state_trace.h"
 static lie_qual_gdn_trace *gdn_state;
@@ -106,6 +110,13 @@ static bool blob(int dir, const char *name, const void *data, size_t bytes, json
     json_object *entry = json_object_new_object(); number(entry, "bytes", bytes); text(entry, "sha256", hash);
     json_object_object_add(inventory, name, entry); return true;
 }
+#ifdef LIE_QUAL_GDN_OUTPUT
+struct go_output {int dir;json_object *inventory;};
+static bool go_write(void *data,enum lie_qual_go_role role,const void *values,size_t bytes) {
+    struct go_output *out=data;const char *name=lie_qual_go_filename(role);
+    return name&&bytes==lie_qual_go_bytes(role)&&blob(out->dir,name,values,bytes,out->inventory);
+}
+#endif
 #ifdef LIE_QUAL_GDN_STATE
 struct gdn_state_output {int dir;json_object *inventory;};
 static bool gdn_state_write(void *data,enum lie_qual_gdn_role role,const void *values,size_t bytes) {
@@ -383,6 +394,17 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
     const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
     for(size_t at=0;at<prompt_count;) {
         at=prompt_count-at>chunk?at+chunk:prompt_count;
+#ifdef LIE_QUAL_GDN_OUTPUT
+        if(gdn_output&&!gdn_output->sealed&&at==chunk) {
+            if(chunk!=2048)return false;
+            lie_qual_go_wrap_bind(gdn_output);
+            bool good=!interrupted&&lie_sequence_prefill(sequence,prompt,at,error)==LIE_OK;
+            lie_qual_go_wrap_bind(NULL);
+            bool retired=lie_qual_go_retire(gdn_output);
+            if(!good||!retired||gdn_output->failed||!gdn_output->sealed)return false;
+            continue;
+        }
+#endif
 #ifdef LIE_QUAL_GDN_STATE
         if(gdn_state&&!gdn_state->sealed&&at==chunk) {
             if(chunk!=2048)return false;
@@ -544,6 +566,13 @@ int main(int argc, char **argv) {
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
     bool ok=false, repeat_equal=true, continuation_stop=false;
     unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
+#ifdef LIE_QUAL_GDN_OUTPUT
+    lie_qual_go_trace go_sink={0};bool go_retired=false;
+    struct go_output go_artifacts={dir,inventory};
+    if(chunk!=2048||prompt_count<2048||!lie_qual_go_init(&go_sink,
+        lie_qual_go_hip_copy,lie_qual_go_hip_drain,go_write,&go_artifacts))goto done;
+    gdn_output=&go_sink;
+#endif
 #ifdef LIE_QUAL_GDN_STATE
     lie_qual_gdn_trace gdn_sink={0};
     bool gdn_retired=false;
@@ -762,6 +791,16 @@ int main(int argc, char **argv) {
     }
     ok=completed==ARMS&&repeat_equal;
 done:
+#ifdef LIE_QUAL_GDN_OUTPUT
+    gdn_output=NULL;lie_qual_go_wrap_bind(NULL);
+    go_retired=lie_qual_go_retire(&go_sink);
+    json_object *go_report=json_object_new_object();
+    number(go_report,"records",go_sink.records);number(go_report,"bytes",go_sink.bytes_written);
+    boolean(go_report,"complete",go_sink.sealed&&!go_sink.failed&&go_sink.records==LIE_QUAL_GO_COUNT);
+    boolean(go_report,"pending_copy",go_sink.pending);boolean(go_report,"retired",go_retired);
+    json_object_object_add(report,"gdn_output",go_report);
+    if(!go_retired||go_sink.failed||!go_sink.sealed)ok=false;
+#endif
 #ifdef LIE_QUAL_GDN_STATE
     gdn_state=NULL;lie_qual_gdn_wrap_bind(NULL);
     gdn_retired=lie_qual_gdn_retire(&gdn_sink);
@@ -831,9 +870,16 @@ done:
 #ifdef LIE_QUAL_GDN_STATE
     if(gdn_retired) {
 #endif
+#ifdef LIE_QUAL_GDN_OUTPUT
+    if(go_retired) {
+#endif
     if(sequence && lie_sequence_close(&sequence,&error)!=LIE_OK) ok=false;
     lie_state_destroy(&state);
     if(model && lie_model_close(&model,&error)!=LIE_OK) ok=false;
+#ifdef LIE_QUAL_GDN_OUTPUT
+    }
+    if(!lie_qual_go_destroy(&go_sink))ok=false;
+#endif
 #ifdef LIE_QUAL_GDN_STATE
     }
     if(!lie_qual_gdn_destroy(&gdn_sink))ok=false;

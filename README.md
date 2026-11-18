@@ -1,3 +1,12 @@
+The [GDN output projection check](docs/development/validation/mini-gdn-output-r1193-r1197-2026-11-18.json)
+now compares 10,240 actual output values against independent FP64 GPU dot
+products. All satisfy predefined bounds; four incorrect comparisons are
+rejected. Passive capture preserves the original final logits. The first
+attempt failed at the diagnostic loader before inference and remains failed;
+the corrected link, capture, numerical review and external retirement pass.
+This qualifies four rows of one reached operator, not generation quality.
+Production kernels, original Mini tasks and the 16/19 result are unchanged.
+
 The [original-prefix GDN state check](docs/development/validation/mini-gdn-state-r1186-r1189-2026-11-18.json)
 now compares all12,582,912 recurrent outputs,786,432 final-state values and32,768
 Q/K normalization rows against independent FP64 GPU work. Declared diagnostic

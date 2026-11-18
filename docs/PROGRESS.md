@@ -1,3 +1,43 @@
+## 2026-11-18 — R1193–R1197 checks the reached GDN output projection
+
+An opt-in C17 diagnostic binds the first GDN F16 output pointer and stream to
+the following Q8_0/F16 projection, at N2048/M2560/K6144. It captures the original
+weights and last four input/output rows in three private files, 16,801,792 bytes.
+Copy/write failures remain diagnostic failures without changing the native
+numerical return or activating a fallback. Pending copies retain their owners.
+The default-off client preprocesses byte-identically to its prior version.
+
+R1194 fails its masked loader check before inference because the local linker
+selected libcrypto.so.4 absent from the pinned target runtime. Its failed
+preflight/review and successful external retirement remain recorded. R1195 pins
+the retained libcrypto.so.3 without installation or a numerical rebuild. The
+actual capture, review and retirement pass; its final 248,320-value row is
+bit-identical to the original, and the last input matches qualified GDN output.
+
+R1197 reuses the R1185 FP64 device object with runtime dimensions, independently
+computing three fixed-operand dot-product axes on GPU. All 10,240 native values
+satisfy the predeclared F32/FP64 gamma-K error bound: maximum absolute error
+2.07565e-5, relative L2 1.87799e-5, maximum bound fraction 0.01987. Four wrong
+channel/token/scale/nonfinite comparisons fail as required. Holding native
+F16 inputs fixed, the exact-Q8-weight representation axis differs by relative
+L2 0.000174191; it is not a full-graph or quality result. Both local reviews
+match remote reviews; 93 capture and 48 reference files are independently
+rehashed. All actual work/review/retirement exits pass, with two empty owned
+scans, unchanged model metadata and free ports. No new task or score.
+
+Six normal/ASan/UBSan/default-LSan HOST CTests pass: 30 passive-transport,
+13 module-owner and 10 private-file reader cases per mode. The masked client
+input checks and synthetic review controls also pass. The initial ptrace/LSan failure, local script
+parse failure and pre-transport collection failure remain preserved. No
+production algorithm, precision, model or original Mini/Harbor code changes.
+
+The next unqualified reached boundary is the post-attention
+`CombinePrepared` residual/injection/normalization followed by
+`HcMixPrepared(hc_ffn)` and routed experts. First bind its actual dispatch and
+operands; do not repeat the completed first-GDN or cache/sampler controls.
+Anomaly status stays **3 closed / 5 open**; no generation-quality fix is claimed.
+[Source, actual failures, numerical results and closure receipts](development/validation/mini-gdn-output-r1193-r1197-2026-11-18.json).
+
 ## 2026-11-18 — Thinking policy source check and next numerical boundary
 
 The current Qwen CLI/API path parses and forwards named reasoning effort to

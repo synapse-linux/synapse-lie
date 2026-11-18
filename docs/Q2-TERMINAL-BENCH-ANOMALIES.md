@@ -11,14 +11,25 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1195/R1197 now checks the first GDN output projection with actual captured
+Q8_0 weights, F16 inputs and F32 outputs. All 10,240 values from four rows meet
+predeclared independent FP64 GPU bounds (relative L2 1.87799e-5); wrong
+channel/token/scale/nonfinite comparisons are rejected. The passive capture
+preserves the original final logits and matches the qualified GDN last input.
+The initial diagnostic-loader failure before inference remains failed; corrected
+capture/reference scopes and both local reviews pass with verified retirement.
+Next bind the actual post-attention residual/injection/normalization and FFN
+HC/expert path. This is one operator boundary, not a whole-model accuracy or
+generation-quality claim. **3 closed / 5 open**, original high **16/19**, unchanged.
+[Numerical evidence and precise limits](development/validation/mini-gdn-output-r1193-r1197-2026-11-18.json).
+
 The named-thinking source check confirms that Qwen effort selects prompt
 instructions, separately from `reasoning_budget`. `minimal`/`low` and
 `high`/`xhigh` are aliases within their respective instruction groups;
 `medium` adds no effort instruction. No runtime/policy change or quality fix
-follows from this check. After R1189, the next unqualified numerical interval
-is the reached first GDN output projection, whose native caller consumes the
-F16 epilogue through `DenseF16Gemm`. Preserve the already qualified GDN controls
-and require matched projection operands before attributing a discrepancy.
+follows from this check. The output projection identified after R1189 is now
+checked by R1195/R1197 above. Preserve those qualified first-block controls;
+later residual/HC/expert stages and later layers remain unqualified.
 
 R1187/R1189 now checks the first complete2048-token GDN block: all12,582,912
 raw outputs,786,432 final-state entries,32,768 Q/K rows and6144 epilogue values
@@ -2216,7 +2227,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-18, completed R1118 / R1189 GDN / R1190 handoff / R1191 HTTP)
+## Current stable issue register (2026-11-18, completed R1118 / R1197 GDN output / R1190 handoff / R1191 HTTP)
 
 **Three closed / five open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
@@ -2224,6 +2235,11 @@ all606early native files and the three exact prepared frontiers to final data.
 R1110/R1115 are retired numerical diagnostics, not new Mini task attempts.
 The table is the current actionable checklist; dated observations elsewhere
 remain historical and must not reset completed gates to pending.
+
+R1197 narrows the numerical work in A01/A02/A08: the first GDN output matrix
+now passes a fixed-input FP64 control. The next reached interval is its
+residual/injection/normalization and FFN HC/expert path. This adds no issue
+closure or original-task attempt and does not qualify later layers.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
