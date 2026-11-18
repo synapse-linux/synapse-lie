@@ -14,7 +14,7 @@ typedef struct {
 } lie_qual_reference_slice;
 enum lie_qual_reference_selection { LIE_QUAL_IGNORE, LIE_QUAL_SELECT, LIE_QUAL_INVALID };
 enum lie_qual_reference_selection lie_qual_reference_activation_slice(
-    const struct ggml_tensor *, const lie_qual_activation_geometry *,
+    const struct ggml_tensor *, const lie_qual_activation_geometry *, uint64_t batch_rows,
     lie_qual_reference_slice *);
 typedef struct {
     uint32_t reason, endpoint, dtype;
@@ -29,10 +29,14 @@ typedef struct {
     lie_qual_activation_trace *sink;
     float *row;
     size_t row_bytes;
+    uint64_t batch_rows;
     bool active, failed;
     lie_qual_reference_trace_failure failure;
 } lie_qual_reference_trace;
 bool lie_qual_reference_trace_init(lie_qual_reference_trace *, lie_qual_activation_trace *);
+/* Absolute token position and current graph row count are separate. The
+ * selected token must be the batch tail; never index by total prefix length. */
+bool lie_qual_reference_trace_batch(lie_qual_reference_trace *, uint64_t start, uint64_t count);
 void lie_qual_reference_trace_destroy(lie_qual_reference_trace *);
 bool lie_qual_reference_trace_callback(struct ggml_tensor *, bool ask, void *);
 #endif

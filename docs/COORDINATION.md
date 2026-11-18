@@ -1,3 +1,18 @@
+## 2026-11-18 — R1216/R1217 released, failed review preserved
+
+R1216 fails masked preflight before model execution (reference Crypto4 loader
+mismatch). R1217 binds that exact failed but externally retired predecessor,
+then runs two bounded diagnostic prefill processes with the Crypto3 frontend.
+Preflight/workload exit 0; review exits 1 because the reference graph observer
+changes the retained final logits. LIE's final row is bit-identical. Both
+original failure verdicts remain unchanged. Two external owned-process/group
+scans, KFD/model/ports and receipt checks pass; no owned workload remains.
+
+Owner-waived `leases=[]`, no peer ACK, reservation or future grant. The next
+scope must bind R1217's actual release and failed review explicitly, with fresh
+live gates. Do not require a fictional passed numerical review or reuse R1214
+as the latest predecessor. [Exact closure and release receipts](development/validation/mini-prompt-tail-r1215-r1217-2026-11-18.json).
+
 ## 2026-11-16 — R1177/R1179 later-verifier comparisons fully retired
 
 One bounded current-provider process per scope reconstructs an exact original

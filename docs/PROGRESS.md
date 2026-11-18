@@ -1,3 +1,31 @@
+## 2026-11-18 — R1215–R1217: final-prompt capture, reference observer rejected
+
+The diagnostic now separates absolute token position from the current graph's
+row count. It captures the last prompt token (31,183) in the 464-row tail after
+fifteen canonical 2048-token chunks. Normal and ASan/UBSan/default-LSan CTests
+cover partial tails, single-token batches, invalid geometry and device-buffer
+refusal. No production numerical object or default client body changes.
+
+R1216 stops in masked preflight because the reference frontend linked the host's
+Crypto4 instead of the retained Crypto3 runtime. No model process starts. That
+failure remains preserved; R1217 uses the corrected, loader-checked frontend.
+
+Both R1217 forwards exit 0 and capture 96 endpoints. **LIE's complete 248,320
+logit row is bit-identical to the original Cython failure. The reference's is
+not** (centered RMS 0.7576903). The frozen reviewer therefore exits 1; local
+replay agrees and all 238 collected artifact hashes verify. External retirement
+passes for both scopes; no owned GPU workload remains. Workload completion is
+not a passed numerical comparison or a quality repair.
+
+Source inspection shows that the reference graph callback submits graph views
+ending at observed tensors and synchronizes between them. This can alter fusion
+boundaries. R1112 already recorded a failed callback-invariance case; do not
+repeat that method or promote these layer distances as causal evidence. The
+invariant LIE tail capture is retained for later work. A reference observation
+must preserve its original graph execution before another paired comparison.
+**Original high/medium remain 16/19; three anomaly IDs closed / five open.**
+[Exact records, failure boundaries and receipts](development/validation/mini-prompt-tail-r1215-r1217-2026-11-18.json).
+
 ## 2026-11-18 — R1211–R1214 completes the observed first routed-MoE interval
 
 R1212 passively captures 23 routed records (60,373,936 bytes). All 20,480

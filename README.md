@@ -1,3 +1,10 @@
+The [final-prompt observation check](docs/development/validation/mini-prompt-tail-r1215-r1217-2026-11-18.json)
+captures 96 LIE endpoints at token 31,183 and preserves the original failed
+prompt's complete logits exactly. The reference callback changes its own final
+row, so the paired comparison is rejected and its failed review is retained.
+Both scopes are externally retired. No production quality fix or task retry:
+**original high and medium remain 16/19; three anomalies closed / five open**.
+
 The [first routed-MoE check](docs/development/validation/mini-moe-routed-r1211-r1214-2026-11-18.json)
 completes the observed first-block interval: all 20,480 routing slots and tile
 maps agree; top-ten IDs and activation packing match exactly. Independent GPU

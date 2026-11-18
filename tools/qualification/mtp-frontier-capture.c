@@ -65,6 +65,9 @@ static lie_qual_hcp *hc_precision;
 #include "activation_frontier_trace.h"
 static lie_qual_activation_trace *activation_trace;
 #endif
+#if defined(LIE_QUAL_ACTIVATION_PROMPT_TAIL) && !defined(LIE_QUAL_ACTIVATION_TRACE)
+#error "Prompt-tail observation requires activation tracing"
+#endif
 #ifdef LIE_QUAL_PREFIX_SUPPORT
 #include "prefix_support_trace.h"
 #include <json-c/json.h>
@@ -543,7 +546,7 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
         }
 #endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
-        if(activation_trace && !activation_trace->sealed && at==chunk) {
+        if(activation_trace && !activation_trace->sealed && at-1==activation_trace->geometry.position) {
             lie_activation_observer observer={.abi_version=LIE_ACTIVATION_OBSERVER_ABI,
                 .struct_bytes=sizeof(observer),.components=LIE_ACTIVATION_ATTENTION|LIE_ACTIVATION_FFN,
                 .max_row_bytes=(uint64_t)activation_trace->geometry.width*activation_trace->geometry.ffn_branches*sizeof(float),
@@ -637,6 +640,10 @@ int main(int argc, char **argv) {
     }
     valid=valid&&(!continuation_only||(warmup_cycles>0&&!independent_prefix_oracle));
     valid=valid&&prompt_count+prefix_count+warmup_cycles*8+16<context;
+#ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
+    /* This client stops at the first target row: no draft, sampler or retry. */
+    valid=valid&&prefix_count==0&&warmup_cycles==0&&!continuation_only&&!independent_prefix_oracle;
+#endif
     if (!valid) { json_object_put(input); free(prompt); free(prefix); fputs("Invalid or mismatched private case.\n",stderr); return 2; }
     generation.seed=(int64_t)seed;
     if (mkdir(argv[4],0700)) { json_object_put(input); free(prompt); free(prefix); return 2; }
@@ -753,6 +760,9 @@ int main(int argc, char **argv) {
     lie_activation_geometry geometry={.abi_version=LIE_ACTIVATION_OBSERVER_ABI,.struct_bytes=sizeof(geometry)};
     if(chunk!=2048 || prompt_count<chunk || lie_model_activation_geometry(model,&geometry,&error)!=LIE_OK)goto done;
     lie_qual_activation_geometry trace_geometry={geometry.layers,geometry.width,geometry.ffn_branches,chunk-1,8u*1024u*1024u};
+#ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
+    trace_geometry.position=prompt_count-1;
+#endif
     if(!lie_qual_activation_init(&trace_sink,&trace_geometry,activation_write,&trace_output))goto done;
     activation_trace=&trace_sink;
 #endif
@@ -766,6 +776,11 @@ int main(int argc, char **argv) {
     if(lie_sequence_create(model,&sequence,&error)!=LIE_OK || lie_sequence_configure(sequence,&generation,&error)!=LIE_OK) goto done;
     if(!prime(sequence,prompt,prompt_count,prefix,prefix_count,(size_t)chunk,&error)) goto done;
     if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"forced-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
+#ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
+    boolean(report,"prompt_tail_only",true);
+    ok=trace_sink.sealed&&!trace_sink.failed;
+    goto done;
+#endif
     if(independent_prefix_oracle)memcpy(forced_frontier,initial,vocab*sizeof(float));
     /* An optional bounded real MTP warmup lets the unchanged adaptive policy
      * explore deeper chains. Save every new token; never call this the exact

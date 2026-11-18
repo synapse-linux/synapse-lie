@@ -5,10 +5,11 @@
 #include <string.h>
 
 enum lie_qual_reference_selection lie_qual_reference_activation_slice(
-    const struct ggml_tensor *t, const lie_qual_activation_geometry *g,
+    const struct ggml_tensor *t, const lie_qual_activation_geometry *g, uint64_t batch_rows,
     lie_qual_reference_slice *out) {
     if (!t || !g || !out || g->layers!=48 || !g->width || g->width>32768 ||
         !g->ffn_branches || g->ffn_branches>16 || g->position==UINT64_MAX ||
+        !batch_rows || batch_rows>g->position+1 ||
         !memchr(t->name,0,sizeof(t->name)))
         return LIE_QUAL_INVALID;
     static const char *const names[]={"linear_attn_out-","attn_output-","l_last-"};
@@ -53,7 +54,7 @@ enum lie_qual_reference_selection lie_qual_reference_activation_slice(
      * Only the latter corresponds to LIE_ACTIVATION_ATTENTION. Never flatten
      * or crop the internal GDN tensor into a purported projected row. */
     if (kind==1 && t->type==GGML_TYPE_F32 && t->ne[0]==128 && t->ne[1]==48 &&
-        t->ne[2]>0 && (uint64_t)t->ne[2]==g->position+1 && t->ne[3]==1 &&
+        t->ne[2]>0 && (uint64_t)t->ne[2]==batch_rows && t->ne[3]==1 &&
         t->nb[0]==sizeof(float) && t->nb[1]==128*sizeof(float) &&
         t->nb[2]==128*48*sizeof(float)) return LIE_QUAL_IGNORE;
     const bool ffn=kind==2;
@@ -61,7 +62,7 @@ enum lie_qual_reference_selection lie_qual_reference_activation_slice(
     const unsigned axis=ffn?2u:1u;
     if (t->type!=GGML_TYPE_F32 || t->ne[0]!=(int64_t)g->width || t->nb[0]!=sizeof(float) ||
         row_bytes>SIZE_MAX || !row_bytes || t->ne[axis]<=0 ||
-        ((uint64_t)t->ne[axis]!=g->position+1 && !(ffn && layer==47 && t->ne[axis]==1)) ||
+        ((uint64_t)t->ne[axis]!=batch_rows && !(ffn && layer==47 && t->ne[axis]==1)) ||
         (ffn && (t->ne[1]!=(int64_t)g->ffn_branches || t->nb[1]!=(size_t)g->width*sizeof(float))) ||
         t->nb[axis]<row_bytes || t->ne[3]!=1 || (!ffn && t->ne[2]!=1))
         return LIE_QUAL_INVALID;
@@ -81,6 +82,17 @@ bool lie_qual_reference_trace_init(lie_qual_reference_trace *t, lie_qual_activat
     float *row=malloc(bytes);
     if (!row) return false;
     *t=(lie_qual_reference_trace){.sink=sink,.row=row,.row_bytes=bytes};
+    return true;
+}
+
+bool lie_qual_reference_trace_batch(lie_qual_reference_trace *t, uint64_t start, uint64_t count) {
+    if (!t || !t->sink || t->failed || t->active || !count || start>UINT64_MAX-count)
+        return false;
+    const uint64_t target=t->sink->geometry.position, end=start+count;
+    if (!t->sink->sealed && start<=target && target<end && target!=end-1)
+        return false;
+    t->batch_rows=count;
+    t->active=!t->sink->sealed && end-1==target;
     return true;
 }
 
@@ -117,7 +129,7 @@ bool lie_qual_reference_trace_callback(struct ggml_tensor *tensor, bool ask, voi
     if (!t || !t->sink || t->failed) return false;
     if (!t->active) return !ask;
     lie_qual_reference_slice row;
-    enum lie_qual_reference_selection selection=lie_qual_reference_activation_slice(tensor,&t->sink->geometry,&row);
+    enum lie_qual_reference_selection selection=lie_qual_reference_activation_slice(tensor,&t->sink->geometry,t->batch_rows,&row);
     if (selection==LIE_QUAL_IGNORE) return !ask;
     if (selection==LIE_QUAL_INVALID || row.bytes>t->row_bytes) {
         record_failure(t,tensor,LIE_QUAL_TRACE_BAD_SLICE);return false;

@@ -6,6 +6,9 @@
 #include "reference_cpu_guard.h"
 #include "reference_prefix_input.h"
 #include "llama.h"
+#if defined(LIE_QUAL_ACTIVATION_PROMPT_TAIL) && !defined(LIE_QUAL_ACTIVATION_TRACE)
+#error "Prompt-tail observation requires activation tracing"
+#endif
 #ifdef LIE_QUAL_LAYER0_TRACE
 #include "layer0_reference.h"
 static lie_qual_layer0_reference *layer0_reader;
@@ -126,7 +129,8 @@ static bool decode(struct llama_context *ctx, struct llama_batch *batch,
         batch->logits[i] = i + 1 == count;
     }
 #ifdef LIE_QUAL_ACTIVATION_TRACE
-    if (activation_trace) activation_trace->active = position == 0 && count == CHUNK;
+    if (activation_trace && !lie_qual_reference_trace_batch(activation_trace,position,count))
+        return false;
 #endif
 #ifdef LIE_QUAL_LAYER0_TRACE
     if(layer0_reader)layer0_reader->active=position==0&&count==CHUNK;
@@ -289,6 +293,9 @@ int main(int argc, char **argv) {
 #ifdef LIE_QUAL_ACTIVATION_TRACE
     trace_output.dir=dir; trace_output.artifacts=json_object_new_object();
     lie_qual_activation_geometry geometry={48,(uint32_t)llama_model_n_embd(model),4,CHUNK-1,8u*1024u*1024u};
+#ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
+    geometry.position=n_prompt-1;
+#endif
     if (n_prompt < CHUNK || !trace_output.artifacts ||
         !lie_qual_activation_init(&trace_sink,&geometry,write_activation,&trace_output) ||
         !lie_qual_reference_trace_init(&trace_reader,&trace_sink)) {
@@ -339,7 +346,7 @@ int main(int argc, char **argv) {
 #endif
 #endif
 #ifdef LIE_QUAL_ACTIVATION_TRACE
-        if (at == 0 && !lie_qual_activation_finish(&trace_sink)) {
+        if (at+n-1 == trace_sink.geometry.position && !lie_qual_activation_finish(&trace_sink)) {
             status="ACTIVATION_CAPTURE_INCOMPLETE";goto done;
         }
 #endif
