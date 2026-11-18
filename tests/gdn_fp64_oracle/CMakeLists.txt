@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+project(lie_gdn_fp64_host C)
+get_filename_component(REPO "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+option(LIE_SANITIZERS "ASan/UBSan/default LSan" OFF)
+add_executable(gdn-fp64-owner "${REPO}/tools/qualification/gdn_fp64_oracle.c"
+ "${REPO}/tools/qualification/test-gdn-fp64-oracle.c"
+ "${REPO}/src/gpu_resources.c" "${REPO}/src/gpu_transfers.c")
+target_include_directories(gdn-fp64-owner PRIVATE "${REPO}/include")
+target_compile_definitions(gdn-fp64-owner PRIVATE LIE_QUAL_GDN_ORACLE_HOST_FIXTURE=1)
+target_compile_options(gdn-fp64-owner PRIVATE -Wall -Wextra -Wpedantic -Werror -Wno-misleading-indentation -UNDEBUG)
+target_link_libraries(gdn-fp64-owner PRIVATE m pthread)
+if(LIE_SANITIZERS)
+ target_compile_options(gdn-fp64-owner PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+ target_link_options(gdn-fp64-owner PRIVATE -fsanitize=address,undefined)
+endif()
+include(CTest)
+add_test(NAME gdn-fp64-owner COMMAND gdn-fp64-owner)
+set_tests_properties(gdn-fp64-owner PROPERTIES TIMEOUT 60)

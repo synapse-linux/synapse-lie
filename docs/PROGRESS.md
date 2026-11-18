@@ -1,3 +1,41 @@
+## 2026-11-18 — R1186–R1191 GDN checked, headless gap reconciled, HTTP budget validation complete
+
+R1187 executes one new passive original-prefix diagnostic on November16, not a
+new task attempt. Fourteen artifacts142,758,784bytes capture the actual first
+2048-token GDN block. Initial state/history are zero; final history and the
+convolved input agree with R1182, and the final248320-value original frontier
+remains bit-identical. All capture/review/release/retirement checks pass.
+
+R1189 independently computes the linear recurrence and Q/K statistics on GPU
+with actual native scales, decay and beta held fixed. All12,582,912 outputs
+(relative L2 5.72197e-7),786,432 final-state values(1.57127e-6),32,768 Q/K rows
+and6144 final epilogue values pass predefined diagnostic thresholds. Sigmoid
+is shared; the epilogue holds native last-row raw values fixed. Five deliberately
+wrong comparisons are rejected. This narrows that first GDN boundary, not all
+layers or generation quality. Four normal/sanitized HOST CTests pass:65 transport
+and19 module cases per mode; default-off client preprocessing is byte-identical.
+All mathematical reference work stays GPU. No production algorithm, precision,
+sampling default or original task changes. Local replays match both remote reviews.
+[Source, data, numerical results and actual closure receipts](development/validation/mini-gdn-state-r1186-r1189-2026-11-18.json).
+
+R1190 binds all73 saved headless replies to exact physical output and accounts
+for the sole extra completed reply: valid original-parser output with three
+commands. Its request contains the prior exact native turn. The original agent
+awaits commands at line1399, appends the accepted step at1503 and dumps it at1529.
+The recorded timeout is inside that command await, so a74/73 saved-count difference
+does not demonstrate a lost LIE response. The blocked Docker/Tmux operation and
+879-second verifier wait remain unresolved. Initial local projection-analysis
+failure1 is preserved; corrected analysis0 reuses the original projection helper.
+[Final-inventory reconciliation and precise remaining limits](development/validation/mini-headless-final-handoff-r1190-2026-11-18.json).
+
+R1191 completes R1180's previously blocked HTTP validation with the existing
+pinned libyaml SDK and its existing pkg-config metadata, without installation,
+stubs or source changes. Eight normal/ASan/UBSan/defaultLSan core/HTTP CTests pass
+on private loopback children, peak monitored HOST88C below98C. This is synthetic
+HOST serving qualification, not original-weight server requalification or a
+quality fix. Original failed receipts remain failed. Anomaly IDs stay3closed/5open.
+[Executed commands and cached dependency identity](development/validation/mini-source-budget-http-r1191-2026-11-18.json).
+
 ## 2026-11-16 — R1183–R1185 independently checks captured GDN arithmetic
 
 The new private C17 resource owner/frontend and device-only C++20 FP64 kernels

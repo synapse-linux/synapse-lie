@@ -8,6 +8,10 @@
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/state.h"
+#ifdef LIE_QUAL_GDN_STATE
+#include "gdn_state_trace.h"
+static lie_qual_gdn_trace *gdn_state;
+#endif
 #ifdef LIE_QUAL_SSM_PROJECTION
 #include "ssm_projection_trace.h"
 static lie_qual_ssm_projection *ssm_projection;
@@ -102,6 +106,13 @@ static bool blob(int dir, const char *name, const void *data, size_t bytes, json
     json_object *entry = json_object_new_object(); number(entry, "bytes", bytes); text(entry, "sha256", hash);
     json_object_object_add(inventory, name, entry); return true;
 }
+#ifdef LIE_QUAL_GDN_STATE
+struct gdn_state_output {int dir;json_object *inventory;};
+static bool gdn_state_write(void *data,enum lie_qual_gdn_role role,const void *values,size_t bytes) {
+ struct gdn_state_output *out=data;const char *name=lie_qual_gdn_filename(role);
+ return name&&bytes==lie_qual_gdn_bytes(role)&&blob(out->dir,name,values,bytes,out->inventory);
+}
+#endif
 #ifdef LIE_QUAL_SSM_PROJECTION
 struct ssm_projection_output {int dir;json_object *inventory;};
 static bool ssm_projection_write(void *data,enum lie_qual_ssm_role role,const void *values,size_t bytes) {
@@ -372,6 +383,17 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
     const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
     for(size_t at=0;at<prompt_count;) {
         at=prompt_count-at>chunk?at+chunk:prompt_count;
+#ifdef LIE_QUAL_GDN_STATE
+        if(gdn_state&&!gdn_state->sealed&&at==chunk) {
+            if(chunk!=2048)return false;
+            lie_qual_gdn_wrap_bind(gdn_state);
+            bool good=!interrupted&&lie_sequence_prefill(sequence,prompt,at,error)==LIE_OK;
+            lie_qual_gdn_wrap_bind(NULL);
+            bool retired=lie_qual_gdn_retire(gdn_state);
+            if(!good||!retired||gdn_state->failed||!gdn_state->sealed)return false;
+            continue;
+        }
+#endif
 #ifdef LIE_QUAL_SSM_PROJECTION
         if(ssm_projection&&!ssm_projection->sealed&&at==chunk) {
             if(chunk!=2048)return false;
@@ -522,6 +544,14 @@ int main(int argc, char **argv) {
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
     bool ok=false, repeat_equal=true, continuation_stop=false;
     unsigned completed=0; size_t vocab=0, common_count=prompt_count+prefix_count;
+#ifdef LIE_QUAL_GDN_STATE
+    lie_qual_gdn_trace gdn_sink={0};
+    bool gdn_retired=false;
+    struct gdn_state_output gdn_output={dir,inventory};
+    if(chunk!=2048||prompt_count<2048||!lie_qual_gdn_init(&gdn_sink,
+        lie_qual_gdn_hip_copy,lie_qual_gdn_hip_drain,gdn_state_write,&gdn_output))goto done;
+    gdn_state=&gdn_sink;
+#endif
 #ifdef LIE_QUAL_SSM_PROJECTION
     lie_qual_ssm_projection ssm_sink={0};
     bool ssm_retired=false;
@@ -732,6 +762,16 @@ int main(int argc, char **argv) {
     }
     ok=completed==ARMS&&repeat_equal;
 done:
+#ifdef LIE_QUAL_GDN_STATE
+    gdn_state=NULL;lie_qual_gdn_wrap_bind(NULL);
+    gdn_retired=lie_qual_gdn_retire(&gdn_sink);
+    json_object *gdn_report=json_object_new_object();
+    number(gdn_report,"records",gdn_sink.records);number(gdn_report,"bytes",gdn_sink.bytes_written);
+    boolean(gdn_report,"complete",gdn_sink.sealed&&!gdn_sink.failed&&gdn_sink.records==LIE_QUAL_GDN_ROLES);
+    boolean(gdn_report,"pending_copy",gdn_sink.pending);boolean(gdn_report,"retired",gdn_retired);
+    json_object_object_add(report,"gdn_state",gdn_report);
+    if(!gdn_retired||gdn_sink.failed||!gdn_sink.sealed)ok=false;
+#endif
 #ifdef LIE_QUAL_SSM_PROJECTION
     ssm_projection=NULL;lie_qual_ssm_wrap_bind(NULL);
     ssm_retired=lie_qual_ssm_retire(&ssm_sink);
@@ -788,9 +828,16 @@ done:
 #ifdef LIE_QUAL_SSM_PROJECTION
     if(ssm_retired) {
 #endif
+#ifdef LIE_QUAL_GDN_STATE
+    if(gdn_retired) {
+#endif
     if(sequence && lie_sequence_close(&sequence,&error)!=LIE_OK) ok=false;
     lie_state_destroy(&state);
     if(model && lie_model_close(&model,&error)!=LIE_OK) ok=false;
+#ifdef LIE_QUAL_GDN_STATE
+    }
+    if(!lie_qual_gdn_destroy(&gdn_sink))ok=false;
+#endif
 #ifdef LIE_QUAL_SSM_PROJECTION
     }
     if(!lie_qual_ssm_destroy(&ssm_sink))ok=false;

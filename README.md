@@ -1,3 +1,14 @@
+The [original-prefix GDN state check](docs/development/validation/mini-gdn-state-r1186-r1189-2026-11-18.json)
+now compares all12,582,912 recurrent outputs,786,432 final-state values and32,768
+Q/K normalization rows against independent FP64 GPU work. Declared diagnostic
+thresholds pass; shared native decay/beta and sigmoid remain explicit limits.
+The [headless74/73 response gap](docs/development/validation/mini-headless-final-handoff-r1190-2026-11-18.json)
+is reconciled with exact physical replies and the original agent's deferred
+trajectory recording. The Docker/Tmux stall itself remains unexplained.
+[Eight normal/sanitized HTTP/core checks](docs/development/validation/mini-source-budget-http-r1191-2026-11-18.json)
+complete the R1180 source-budget HTTP validation using the already cached SDK.
+Production generation, original tasks/rewards and anomaly3closed/5open are unchanged.
+
 The [R1183–R1185 independent FP64 GPU check](docs/development/validation/mini-gdn-fp64-r1183-r1185-2026-11-16.json)
 validates 49,152 first-GDN projection values and 10,240 convolved/activated values
 against predefined local FP32 error bounds on captured original operands.

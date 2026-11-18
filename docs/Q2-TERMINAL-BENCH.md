@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## GDN state and original headless handoff — 2026-11-18 (R1186–R1191)
+
+The first complete2048-token GDN block now passes independent GPU recurrence,
+Q/K-statistic and epilogue comparisons under predefined diagnostic thresholds.
+Native decay/beta/scales and sigmoid are held as stated input axes; full-model
+accuracy and generation quality are not established. No original task is retried.
+The final headless source inventory also reconciles all73saved native replies
+and the extra valid reply before the command-transport timeout; the original
+agent saves accepted steps after commands return. It is not evidence of a lost
+LIE response. Exact Docker/Tmux blocking and verifier lifetime causes remain open.
+Eight normal/sanitized HOST HTTP/core tests complete R1180's source-budget HTTP
+validation using already cached dependencies. Original scores and3closed/5open
+issues remain. [Numerical and source proof](development/validation/mini-gdn-state-r1186-r1189-2026-11-18.json),
+[headless reconciliation](development/validation/mini-headless-final-handoff-r1190-2026-11-18.json),
+[HTTP qualification](development/validation/mini-source-budget-http-r1191-2026-11-18.json).
+
 ## Independent fixed-operand GDN arithmetic — 2026-11-16 (R1183–R1185)
 
 Independent FP64 gfx1151 kernels validate all49,152 captured raw projection

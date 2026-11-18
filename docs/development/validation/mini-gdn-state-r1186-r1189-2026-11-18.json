@@ -1,0 +1,325 @@
+{
+  "GPU_execution_date": "2026-11-16",
+  "HOST": {
+    "ASan_UBSan_default_LSan": true,
+    "default_client_preprocessing_byte_identical": true,
+    "module_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ],
+    "module_reference_cases_per_mode": 19,
+    "normal_sanitized_CTests": 4,
+    "passive_transport_cases_per_mode": 65,
+    "retained_failures": [
+      "Initial HOST fixture assumed NULL rather than its explicitly selected stream; corrected before target",
+      "Initial strict compile rejected compact indentation, corrected before target",
+      "Initial prototype used nonexistent rsq_f64 builtin; corrected before target, emitted ELF has no unresolved symbols"
+    ],
+    "third_party_GPU_runtime_sanitized": false,
+    "transport_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ]
+  },
+  "R1187": {
+    "GPU_process_seconds": 52.234554080001544,
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "all_initial_state_and_history_zero": true,
+    "artifact_hashes_verified": 101,
+    "capture_bytes": 142758784,
+    "dimension": 128,
+    "domains": {
+      "A_not_negative": 0,
+      "beta_outside_unit": 0,
+      "decay_outside_unit": 0,
+      "half_output_nonfinite": 0,
+      "nonpositive_K_or_Q_scales": 0,
+      "state_after_has_written_bytes": true
+    },
+    "external_exit": 0,
+    "final_original_frontier_row_bit_identical": true,
+    "history_and_convolved_last_match_actual_R1182": true,
+    "key_heads": 16,
+    "local_replay_matches": true,
+    "plan_sha256": "0c9c0b38e19409843f2c7ba64bbb46fadda97b433ac422bc453af8e1666565a1",
+    "records": 14,
+    "release_sha256": "5d4daa750f7f92d63016d9eb03fb4aaf0111fef52ed1d3b92642e987f8b6285b",
+    "rows": 2048,
+    "staged_hashes_verified": 16,
+    "strong_sha256": "2b450616178c1bc76282d1be0350add68f652b0a2a48f6fbda993f5df441971b",
+    "timing_is_not_PP_or_TG": true,
+    "value_heads": 48
+  },
+  "R1189": {
+    "GPU_process_seconds": 0.6480745879816823,
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "artifact_hashes_verified": 55,
+    "external_exit": 0,
+    "local_replay_matches": true,
+    "plan_sha256": "53c4c7f39079e790b4751eed89db80a9048621581591e5830d02ff170f4456ed",
+    "release_sha256": "95b11239e651514d1ad06aa865310a48545ac6849f23143246b27a2d84ea08b4",
+    "staged_hashes_verified": 25,
+    "strong_sha256": "72f681a74c3df2433a69f08e066d1c11756ca91baa5f8f248b051e0a087589cc",
+    "timing_is_not_PP_or_TG": true
+  },
+  "classification": "original-fixed-prefix-passive-capture-and-fixed-operand-GPU-reference",
+  "future_grant": false,
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "limits": [
+    "All neural reference operations are GPU; CPU decodes representations and computes error statistics only.",
+    "The reference holds actual native scales, decay and beta fixed, separately checking Q/K normalization invariants and dot products. Decay/beta functions are not independently qualified.",
+    "Native sigmoid is shared. The epilogue holds the native raw last row fixed to isolate RMS normalization, weight multiplication and F16 publication.",
+    "Recurrence thresholds are predefined diagnostic comparisons, not a proof about all 48 layers, full-model quality, throughput or every original failure.",
+    "No current generation, sampling, precision or policy is promoted. Original rewards and failed diagnostic exits remain unchanged."
+  ],
+  "new_original_task_attempts": 0,
+  "numerical_review": {
+    "CPU_neural_forward": false,
+    "QK_normalization_and_dot": {
+      "decay_and_beta_independently_verified": false,
+      "failures": 0,
+      "key_head_rows": 32768,
+      "max_KQ_error_bound_fraction": 0.023824335630650815,
+      "max_squared_norm_residual": 4.7098360977937404e-07,
+      "passed": true
+    },
+    "epilogue_with_shared_sigmoid": {
+      "RMS": 1.3680663815092454e-05,
+      "elements": 6144,
+      "max_absolute": 0.0002845851465029803,
+      "max_scaled": 0.00027614665089128836,
+      "nonfinite": 0,
+      "passed": true,
+      "predefined_relative_L2_limit": 0.001,
+      "predefined_scaled_limit": 0.0015,
+      "relative_L2": 0.00018864047765839448
+    },
+    "final_state": {
+      "RMS": 7.308117601135067e-08,
+      "elements": 786432,
+      "max_absolute": 1.90463054252632e-05,
+      "max_scaled": 1.7656469174989642e-05,
+      "nonfinite": 0,
+      "passed": true,
+      "predefined_relative_L2_limit": 0.0001,
+      "predefined_scaled_limit": 0.001,
+      "relative_L2": 1.5712687868034058e-06
+    },
+    "full_graph_or_quality_proof": false,
+    "negative_controls": {
+      "nonfinite": true,
+      "wrong_head": true,
+      "wrong_normalization_scale": true,
+      "wrong_scale": true,
+      "wrong_token_row": true
+    },
+    "passed": true,
+    "predeclared_thresholds": {
+      "KQ_absolute": 1e-12,
+      "KQ_gamma": 7.629452739355006e-06,
+      "QK_norm_residual": 3.0517810957420024e-05,
+      "epilogue_max_scaled": 0.0015,
+      "epilogue_relative_L2": 0.001,
+      "raw_max_scaled": 0.001,
+      "raw_relative_L2": 0.0001,
+      "state_max_scaled": 0.001,
+      "state_relative_L2": 0.0001
+    },
+    "raw_recurrence": {
+      "RMS": 1.1075854993282467e-08,
+      "elements": 12582912,
+      "max_absolute": 2.072462661151242e-06,
+      "max_scaled": 2.072462661151242e-06,
+      "nonfinite": 0,
+      "passed": true,
+      "predefined_relative_L2_limit": 0.0001,
+      "predefined_scaled_limit": 0.001,
+      "relative_L2": 5.721971015164425e-07
+    },
+    "shared_native_decay_beta_and_scales": true,
+    "shared_native_sigmoid": true,
+    "throughput_claim": false
+  },
+  "original_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "original_task_or_harness_or_parser_or_verifier_changed": false,
+  "peer_ACK_claimed": false,
+  "production_algorithms_or_precision_changed": false,
+  "recorded_date": "2026-11-18",
+  "reference_ISA": {
+    "GPU_used": false,
+    "code_object_sha256": "692755c625545759cef7cf2e7a1bea9d8665c0d86edab76a1e185facf58937f7",
+    "functions": {
+      "lie_qual_gdn_norm_fp64": {
+        "v_add_f64": 10,
+        "v_fma_f64": 17,
+        "v_mul_f64": 28,
+        "v_rsq_f64": 1,
+        "v_sqrt_f64": 0
+      },
+      "lie_qual_gdn_prep_stats_fp64": {
+        "v_add_f64": 20,
+        "v_fma_f64": 0,
+        "v_mul_f64": 15,
+        "v_rsq_f64": 0,
+        "v_sqrt_f64": 0
+      },
+      "lie_qual_gdn_recurrence_fp64": {
+        "v_add_f64": 20,
+        "v_fma_f64": 0,
+        "v_mul_f64": 45,
+        "v_rsq_f64": 0,
+        "v_sqrt_f64": 0
+      }
+    },
+    "norm_backend_reciprocal_FMA_if_present_is_compiler_lowering": true,
+    "passed": true,
+    "source_contract_FMA_disabled": true,
+    "source_sha256": "bc70b1a12b45f612e62e61df6b9f6f44ad9fd4728702ba98842a633e37385ac0",
+    "unresolved_symbols": 0
+  },
+  "schema": "synapse-lie.original-GDN-state-qualification.v1",
+  "source_boundary_audit": {
+    "CPU_neural_forward": false,
+    "GPU_used": false,
+    "QK_norm": {
+      "epsilon": 1e-06,
+      "mathematically_same": true,
+      "native": "rsqrt(sum_squares + eps)",
+      "numerical_reduction_equivalence_not_claimed": true,
+      "reference": "RMSNorm(eps/d) followed by scale 1/sqrt(d)"
+    },
+    "V_head_mapping": {
+      "encoding": "GGUF converter groups [K][VperK][dim], swaps K/VperK axes to tiled order",
+      "geometry": {
+        "dim": 128,
+        "key_heads": 16,
+        "value_heads": 48
+      },
+      "mismatch_demonstrated": false,
+      "native": "kh = value_head % key_heads",
+      "reference": "GGML tiled repeat to value-head count; fused GDN consumes corresponding mapping"
+    },
+    "classification": "source and ABI binding, not numerical equivalence",
+    "decay_beta": {
+      "native": "exp(a[h]*softplus(alpha+dt[h])), sigmoid(beta)",
+      "numerical_equivalence_not_claimed": true,
+      "reference": "same mathematical expressions"
+    },
+    "gate": {
+      "SiLU_not_selected_for_final_GDN_gate": true,
+      "native": "per-head RMSNorm then sigmoid(z)",
+      "reference": "per-head RMSNorm then sigmoid(z)"
+    },
+    "passed": true,
+    "production_changed": false,
+    "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+    "source_sha256": {
+      "conversion/qwen.py": "69442623bc47828f675ba798cd596708934ee313c8b5dc3e11afcb5eb0af77f4",
+      "src/models/models.h": "3b38621e1b29a54b1a8338352e1e71d6336c999e7e22e05c5c2d217373e7dc40",
+      "src/models/qwen4exp.cpp": "79611227b58b983b94ff8ef596ea4d88369847339e7c75a45c88542b97e85d72"
+    }
+  },
+  "source_sha256": {
+    "tests/gdn_fp64_oracle/CMakeLists.txt": "6761c5b9cd1e1d61392966fcac351b65fe21165d3843879c4ddc8b0bc76c0d3b",
+    "tests/gdn_state_trace/CMakeLists.txt": "283538232fd5f49cd1303f81ae796797f7f1304f74f5a40ea4caaa56e6f74101",
+    "tools/qualification/gdn-fp64-reference.c": "c15fe1fe7e47c62ef37dfb2eb775b1233cb3741a55379368011872b1486e8397",
+    "tools/qualification/gdn-fp64-reference.hip": "bc70b1a12b45f612e62e61df6b9f6f44ad9fd4728702ba98842a633e37385ac0",
+    "tools/qualification/gdn_fp64_oracle.c": "64255c2c5c662b7440b872947e23b1f78ece38fa4a29ccbecd37458c4f1c56a3",
+    "tools/qualification/gdn_fp64_oracle.h": "817d22b145fe432f86266f6737a2cf1778e9dfea93397a9be7c036a0b3ec02cf",
+    "tools/qualification/gdn_fp64_review.py": "84d38a15f807442c298fa793ead50f4aee063452ec542e9363b2be1673e3888c",
+    "tools/qualification/gdn_state_trace.c": "cdf584994708a7209e3decca2c6674dd3cbae9c4add9632dde67ea360af2daa6",
+    "tools/qualification/gdn_state_trace.h": "3cb0988d3206ffe6df2468b157d128101a649ff965e76238a8510c548390fffc",
+    "tools/qualification/gdn_state_wrap.c": "cb78e6c33ca0668b85141056585617531e2d34e202dd58054bfeff33b125b482",
+    "tools/qualification/mtp-frontier-capture.c": "fc76ec055ebf14533754e70eeb39e292db88edf5d5becef9734cbf0ad27a6ace",
+    "tools/qualification/qual_gpu_module.h": "a4d71a80bd35f44b068e4adba3811ca26af3461d9e675fcc50f099fcc590a8b9",
+    "tools/qualification/test-gdn-fp64-oracle.c": "5bcd68301e6186db1ec25d984c6a4e7fa1dcdda46ab25c1d552f380c976c09b8",
+    "tools/qualification/test-gdn-state-trace.c": "6ee49a1e84f0f949d3fdbda087f8f22fbc8c305cb6e3ddc22ef9832f89dfc9e7"
+  },
+  "stable_anomalies": {
+    "closed": 3,
+    "open": 5
+  }
+}

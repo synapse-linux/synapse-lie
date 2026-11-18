@@ -1,0 +1,149 @@
+{
+  "SDK_sha256": {
+    "evidence/mini-sampling-trace-writer-20261113-r1042/existing-target-sdk/include/yaml.h": "de39c9fc2b2c8584775e6d0dc0f13c8e778ceba47d419cff9d85465ca35d6954",
+    "evidence/mini-sampling-trace-writer-20261113-r1042/existing-target-sdk/lib/libyaml-0.so.2.0.9": "b5b99bfa486f3dcbb67e5a22b11ce3536e4bee576999d03f8d62a3b53612fda3",
+    "evidence/mini-sampling-trace-writer-20261113-r1042/existing-target-sdk/pkgconfig/yaml-0.1.pc": "54d06de417c190fa72b712fa51fa9b4f318a3f8aab6784441e9256d7a323cb83"
+  },
+  "actual_CTests": 8,
+  "cached_SDK_reused_without_installation": true,
+  "commands": [
+    {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/mini-source-budget-http-normal-r1191",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GLM53_RUNTIME=OFF",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_CORE_ONLY=OFF",
+        "-DLIE_SANITIZERS=OFF"
+      ],
+      "elapsed_seconds": 2.0688400509998246,
+      "label": "normal-configure"
+    },
+    {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/mini-source-budget-http-normal-r1191",
+        "--parallel",
+        "2",
+        "--target",
+        "test-sampling-trace",
+        "test-sampling-initial-anchors",
+        "test-core-sampling-observer",
+        "test-sampling-trace-http-server"
+      ],
+      "elapsed_seconds": 4.351370525999982,
+      "label": "normal-build"
+    },
+    {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/mini-source-budget-http-normal-r1191",
+        "--output-on-failure",
+        "-R",
+        "^(sampling-trace-private-wire-contract|sampling-initial-target-anchors-contract|core-passive-sampling-observation|sampling-trace-core-http-lifetime)$"
+      ],
+      "elapsed_seconds": 0.839544867000086,
+      "label": "normal-CTest"
+    },
+    {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "-S",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration",
+        "-B",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/mini-source-budget-http-sanitized-r1191",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DBUILD_TESTING=ON",
+        "-DLIE_GUFO_STATE_ACCESS=ON",
+        "-DLIE_GUFO_RUNTIME=OFF",
+        "-DLIE_GLM53_RUNTIME=OFF",
+        "-DLIE_CUDA_KERNELS=OFF",
+        "-DLIE_CORE_ONLY=OFF",
+        "-DLIE_SANITIZERS=ON"
+      ],
+      "elapsed_seconds": 1.8172585099998741,
+      "label": "sanitized-configure"
+    },
+    {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/cmake",
+        "--build",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/mini-source-budget-http-sanitized-r1191",
+        "--parallel",
+        "2",
+        "--target",
+        "test-sampling-trace",
+        "test-sampling-initial-anchors",
+        "test-core-sampling-observer",
+        "test-sampling-trace-http-server"
+      ],
+      "elapsed_seconds": 7.6863043770001696,
+      "label": "sanitized-build"
+    },
+    {
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/paperboy/.cache/uv/archive-v0/Pu1VKAKLnJXDnhk2/cmake/data/bin/ctest",
+        "--test-dir",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/build/mini-source-budget-http-sanitized-r1191",
+        "--output-on-failure",
+        "-R",
+        "^(sampling-trace-private-wire-contract|sampling-initial-target-anchors-contract|core-passive-sampling-observation|sampling-trace-core-http-lifetime)$"
+      ],
+      "elapsed_seconds": 1.7002106939999067,
+      "label": "sanitized-CTest"
+    }
+  ],
+  "date": "2026-11-18",
+  "dependency_stub_created": false,
+  "future_grant": false,
+  "generation_quality_fix_claimed": false,
+  "model_or_GPU_used": false,
+  "new_source_changes": false,
+  "normal_ASan_UBSan_default_LSan": true,
+  "original_failed_source_receipt_preserved": true,
+  "original_real_model_server_requalified": false,
+  "original_tasks_or_harness_changed": false,
+  "passed": true,
+  "private_loopback_fake_HTTP_children_only": true,
+  "qualification_receipt_sha256": "16db30b88b6c3974f6ac778435996143a3610b0aa2628a21dfa5a7f2a7597c20",
+  "schema": "synapse-lie.source-budget-HTTP-requalification.v1",
+  "source_correction_commit": "718f17c89",
+  "source_sha256": {
+    "CMakeLists.txt": "b6c4e436e2451238f33e5b8be30e49325fc230cee40c987ef5a2a81a7f4ee90e",
+    "evidence/mini-source-budget-cached-sdk-http-20261118-r1191/qualify.py": "2ed19b77ccc5a50619cc83c8b3736b8d5be87fa1cb0f44e83345ea201fc0cdbd",
+    "include/lie/core_sampling_observer.h": "d2bf06fef90b39f056591535444370d9ab04c34572c0617e32431e93d867c064",
+    "include/lie/sampling_trace.h": "614c4d9d0336e941ca665d939641cc7bce2a0ade62f062f997c659bdaac6557b",
+    "src/core_sampling_observer.c": "991fecb7f387de444254bfaf958051090feda94e4f6279da28cfdd537a949f72",
+    "src/sampling_initial_anchors.c": "b53548ceab3501172b47b0bf69ec41a77367d73da15f62777846d17e120b9e1d",
+    "src/sampling_trace.c": "f2a68a5edad75e762eda3a2a819cae35362da6be05b94adc0488329fbd78266b",
+    "tests/test_core_sampling_observer.c": "c10c5f0fe049649ae2ea680b8b789a18decb1eefe1528b54c6f74d2ec09e44a7",
+    "tests/test_sampling_initial_anchors.c": "deaebb43743f348d16b5aa333b4ae8cf5eb6ab0082ba76a94651f5536a1890a4",
+    "tests/test_sampling_initial_anchors.py": "a44ebaa1dac676b023ebb40223a189fd54d562dc1aa3b3d2b3e9e8a3631ef1d1",
+    "tests/test_sampling_trace.c": "939b456353e2c95962642c1680c73e0a2433104a151fcd22d330484948c733bd",
+    "tests/test_sampling_trace.py": "2a9bf93cc59655a772589121c8f3ae135fde06547d604c1f9bcc46491ac3946e",
+    "tests/test_sampling_trace_http.py": "ce648db785e21286515317436656499e47edbb0141fd671661d6e34fda4ab02a",
+    "tools/qualification/sampling_initial_anchor_reader.py": "ce5119f14657703f642197a82b04e6fd5d22c3973389dce00f054587eca45558",
+    "tools/qualification/sampling_selection_reader.py": "f67859b4f146e9d64081afcc2c831fa3c7603b7ddb7f01d4d77d4c4e27ba310c",
+    "tools/qualification/sampling_trace_reader.py": "29fc010215def675a01312dbd2859b01d20d7102d225d3048789c5a8192b44c5"
+  },
+  "thermal_guard": {
+    "actual_exit": 0,
+    "limit_C": 98,
+    "peak_C": 88
+  }
+}
