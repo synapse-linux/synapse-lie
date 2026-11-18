@@ -1,0 +1,338 @@
+{
+  "CPU_neural_forward": false,
+  "HOST": {
+    "ASan_UBSan_default_LSan": true,
+    "default_off_parity": {
+      "GPU_used": false,
+      "default_preprocessed_equal": true,
+      "passed": true,
+      "sha256": "bf6e23121e37244e58db6f07ccf5deb505bfbe5e66eb4ad406570a72e0ea78b7"
+    },
+    "device_ISA": {
+      "FP64_add": 29,
+      "FP64_mul": 34,
+      "GPU_used": false,
+      "bundles": [
+        [
+          "host-x86_64-unknown-linux-gnu-",
+          4096,
+          0
+        ],
+        [
+          "hipv4-amdgcn-amd-amdhsa--gfx1151",
+          4096,
+          8008
+        ]
+      ],
+      "code_sha256": "53f0418f3e413641b7192afd770e7cc21e158983be851eed466334d64c8ee476",
+      "disassembly_exit": 0,
+      "nm_exit": 0,
+      "source_FP_contract_off": true,
+      "undefined": ""
+    },
+    "input_controls": {
+      "GPU_used": false,
+      "checks_sha256": "f56f999a8b0627b941d88e58ddbbfea4c7d8913ff84497e1e7d083b8cf2bfe89",
+      "contracts": 10,
+      "normal_and_sanitized_CTest": true,
+      "passed": true
+    },
+    "input_reader_cases_per_mode": 10,
+    "normal_sanitized_CTests": 6,
+    "oracle_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ],
+    "oracle_owner_cases_per_mode": 13,
+    "review_controls": {
+      "GPU_used": false,
+      "comparison_negative_controls": 8,
+      "negative_controls": [
+        "residual.f64",
+        "normal.f64",
+        "residual-bound.f64"
+      ],
+      "passed": true,
+      "positive_synthetic": true
+    },
+    "runtime_receipt_binding": {
+      "GPU_used": false,
+      "matching_runtime_receipt": true,
+      "passed": true,
+      "role": "hc-combine-fp64"
+    },
+    "transport_cases_per_mode": 49,
+    "transport_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ]
+  },
+  "R1199": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_replay_matches": true,
+    "model_metadata_unchanged": true,
+    "peer_ACK_claimed": false,
+    "ports_free": true,
+    "receipts_sha256": {
+      "external-check.json": "1202e66037536463796352975a1030f474b6f75b82024d58b92461dc8a812025",
+      "independent-review.json": "5c86297caa6f17db080d212bfed07d7532d275162408414f6258a09f141280e1",
+      "plan.json": "aff0abe203a22ad43f4708cf38ffa2916803575738fe8d62789badd9113b5138",
+      "release.json": "a3cbfa8978e6ec08cff92e797a0d3683b2a5749a05b0b10a12e7666610bfc6d1",
+      "strong-closure.json": "9b5997087b01afe544b2ac10d977b7060f414b270b15a58a245b6d9166dfde6c"
+    },
+    "review": {
+      "F32_to_F16_RNE_exact": true,
+      "HC_arithmetic_accuracy_proven": false,
+      "HC_capture_bytes": 655552,
+      "HC_records": 7,
+      "actual_original_verification_accepted": true,
+      "block_matches_qualified_GDN_output": true,
+      "fresh_AR_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "fresh_AR_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "future_grant": false,
+      "history_tokens_after_original_operation_start": 3,
+      "inventory_artifacts_verified": 53,
+      "original_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "original_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "original_task_retried": false,
+      "original_verifier_vs_fresh_causal_AR": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "passed": true,
+      "passive_HC_combine_capture_complete": true,
+      "performance_qualified": false,
+      "plan_sha256": "aff0abe203a22ad43f4708cf38ffa2916803575738fe8d62789badd9113b5138",
+      "quality_fix_claimed": false,
+      "quality_fix_proven": false,
+      "rows_bit_identical": true
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 98
+  },
+  "R1202": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_replay_matches": true,
+    "model_metadata_unchanged": true,
+    "peer_ACK_claimed": false,
+    "ports_free": true,
+    "receipts_sha256": {
+      "external-check.json": "6804738651a8cbe2d176b0d964403dc0b32c4349e16f5bac57cfa61a6f98d3be",
+      "independent-review.json": "ba54929d3fd2e61913ff691272387d4c2adaa89adb173fce9caf2225d8a5293e",
+      "plan.json": "61ce646533fa34ab79ab1fd170dfcfea47aed1549589596383fe963d90983365",
+      "release.json": "22b578cf1cd7352089dd5e1fdc922c63e21e8cfe29f260ca791a216e110573d3",
+      "strong-closure.json": "5b1ee29007fbc8b65df1495eaf320c2e69603dd972f3536c96e143946e9a0c7d"
+    },
+    "review": {
+      "CPU_neural_forward": false,
+      "full_graph_or_quality_claim": false,
+      "isolated_normalization": {
+        "measured": {
+          "RMS": 6.391944076962843e-08,
+          "elements": 40960,
+          "max_absolute": 9.66889315279218e-07,
+          "maximum_bound_fraction": 0.0004130855811238318,
+          "outside_predeclared_bound": 0,
+          "relative_L2": 5.7768742026231125e-08
+        },
+        "negative_controls": {
+          "nonfinite": true,
+          "wrong_channel": true,
+          "wrong_scale": true,
+          "wrong_stream": true
+        },
+        "passed": true
+      },
+      "normalization_input_is_captured_native_residual": true,
+      "normalization_relative_envelope": 0.00045831036888606684,
+      "passed": true,
+      "performance_claim": false,
+      "residual": {
+        "measured": {
+          "RMS": 1.389724539742252e-09,
+          "elements": 40960,
+          "max_absolute": 3.7171417166526055e-08,
+          "maximum_bound_fraction": 0.039458069524053216,
+          "outside_predeclared_bound": 0,
+          "relative_L2": 1.8229196791201447e-07
+        },
+        "negative_controls": {
+          "nonfinite": true,
+          "wrong_channel": true,
+          "wrong_scale": true,
+          "wrong_stream": true
+        },
+        "passed": true
+      },
+      "residual_sigmoid_absolute_weight_envelope": 3.814697265625e-06
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 52
+  },
+  "classification": "ACTUAL_PASSIVE_CAPTURE_AND_INDEPENDENT_GPU_FP64_NOT_TASK_RETRY",
+  "date": "2026-11-18",
+  "evidence_roots": [
+    "evidence/mini-hc-combine-capture-20261118-r1198",
+    "evidence/mini-hc-combine-original-input-20261118-r1199",
+    "evidence/mini-hc-combine-fp64-20261118-r1200",
+    "evidence/mini-hc-combine-fp64-original-20261118-r1202"
+  ],
+  "failures_preserved": [
+    {
+      "GPU_used": false,
+      "actual_exit_code": 1,
+      "passed": false,
+      "reason": "collector run identity expected to differ, initial full-byte assertion was too broad",
+      "transport_started": false
+    },
+    {
+      "GPU_used": false,
+      "admitted": false,
+      "frozen_plan_sha256": "3299465c32edf8165fc6e9acad89c0e2277c8509210e3a95086b6b5d424f7390",
+      "reason": "LOCAL_RUNTIME_RECEIPT_STEM_MISMATCH",
+      "target_stage_started": false,
+      "withdrawn": true
+    },
+    {
+      "GPU_used": false,
+      "actual_exit_code": 1,
+      "cause": "container is not an ELF code object; exact gfx1151 embedded object then extracted and audited",
+      "operation": "llvm-nm on outer clang bundle"
+    }
+  ],
+  "future_grant": false,
+  "next_boundary": "Reached HcMixPrepared(hc_ffn): bind actual down/up/inject/mix operands and compare fixed inputs; preserve all already qualified first-GDN/HC/cache/sampling controls",
+  "original_Mini_Harbor_or_task_modified": false,
+  "precise_limits": [
+    "Only last four rows of the first reached post-GDN HC combine, not all layers/tokens",
+    "Actual MTP model opening disables normalized-Q8 view and next-inject shortcut here; reached F32/F16 entry captured",
+    "Sigmoid comparison uses a predefined diagnostic absolute-weight envelope 2^-18, not a formal native libm error proof",
+    "Normalization input is the native captured updated residual, isolating normalization from combine error",
+    "Half outputs are exact RNE conversions of captured native F32; does not qualify later HC matrix/expert arithmetic",
+    "No original task retry, output repair, EOS masking or quality/default promotion"
+  ],
+  "production_numerical_objects_recompiled": false,
+  "production_server_replaced": false,
+  "quality_fix_proven": false,
+  "schema": "synapse-lie.original-hc-combine-qualification.v1",
+  "score_unchanged": "16/19 original high;3 stable anomaly IDs closed/5 open",
+  "source_sha256": {
+    "tests/hc_combine_fp64/CMakeLists.txt": "6b6059b58f7a91d557c458cdb87f2d2b81a22c0c93224b457bfbf531825af066",
+    "tests/hc_combine_fp64/input_controls.py": "1a89ca1298c1ae5e2d0855c30651e77a56197759b44b34fc513a9c6ca175d0bd",
+    "tests/hc_combine_trace/CMakeLists.txt": "e669c4a1854d7d39d802c3736fc4b4fd38cf6c41ad08e4adb905028552ba0c77",
+    "tools/qualification/hc-combine-fp64-reference.c": "685de782fda60b928ef5e43da81ac1f310b1d890b312669c474e509b23d840c9",
+    "tools/qualification/hc-combine-fp64-reference.hip": "85c937ab23ba04739d8cf544faa0ded26fc57895d4d1004c1659880c98a26fe4",
+    "tools/qualification/hc_combine_fp64.c": "b4578fb8cf7b01355d2bc89285ab4f67806110888f041b7d133c534b0f6b4415",
+    "tools/qualification/hc_combine_fp64.h": "cc5b6d10e42ef4fb224dbcadd76b074bc98b491ab0676102c0043d484f8e1df0",
+    "tools/qualification/hc_combine_fp64_review.py": "5e24073699aae28709e0a17699f98e7327edb9f6bf0a91017d24098296eee9dc",
+    "tools/qualification/hc_combine_trace.c": "624017cdd86d96cdbc0ed98c4f6407bfa9f682d00d83ad3c0e6d09509d4f1c16",
+    "tools/qualification/hc_combine_trace.h": "3391cd1c75f112cb54df252e18a3ccd07a7b3a49b5f932527f123c6caafcb6d6",
+    "tools/qualification/hc_combine_wrap.c": "a4295ff50f04bf2e6a90d385203607b0f99da4838b39a02c7582191f3af3af9a",
+    "tools/qualification/mtp-frontier-capture.c": "9cb8417d0cd2b79ec4ab4297fce75befd5f7d2a43cffef4c4aa52105fe7d59be",
+    "tools/qualification/qual_gpu_module.h": "a4d71a80bd35f44b068e4adba3811ca26af3461d9e675fcc50f099fcc590a8b9",
+    "tools/qualification/ssm_fp64_review.py": "811e365ac5661cfc1d44de641dded9dc9119087c45eb66d11c083af245a8cfe6",
+    "tools/qualification/test-hc-combine-fp64.c": "462eb94098a548b087e9b0d9c36809d4c3d7e622c0086a9da766273d878fe67c",
+    "tools/qualification/test-hc-combine-trace.c": "45a44480994433341b3bc1d864bc4776082cd844291b65424a5296a84f567a78"
+  }
+}

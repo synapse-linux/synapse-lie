@@ -1,11 +1,12 @@
-The [GDN output projection check](docs/development/validation/mini-gdn-output-r1193-r1197-2026-11-18.json)
-now compares 10,240 actual output values against independent FP64 GPU dot
-products. All satisfy predefined bounds; four incorrect comparisons are
-rejected. Passive capture preserves the original final logits. The first
-attempt failed at the diagnostic loader before inference and remains failed;
-the corrected link, capture, numerical review and external retirement pass.
-This qualifies four rows of one reached operator, not generation quality.
-Production kernels, original Mini tasks and the 16/19 result are unchanged.
+The [actual post-GDN residual and normalization check](docs/development/validation/mini-hc-combine-r1198-r1202-2026-11-18.json)
+now captures the first reached MTP F32/F16 combine, preserving the original final
+logits and exact F32-to-F16 rounding. Independent FP64 GPU equations check
+40,960 residual values and 40,960 normalized values: all meet predefined bounds,
+with relative L2 errors 1.82e-7 and 5.78e-8. Eight incorrect comparisons fail.
+Both scopes, local replays and external retirement pass. Six normal/sanitized
+HOST CTests pass. This covers four rows of one boundary, not generation quality.
+Original Mini remains **16/19; 3 anomaly IDs closed / 5 open**. Later HC/FFN,
+routed experts and layers remain outside this check; production code is unchanged.
 
 The [original-prefix GDN state check](docs/development/validation/mini-gdn-state-r1186-r1189-2026-11-18.json)
 now compares all12,582,912 recurrent outputs,786,432 final-state values and32,768

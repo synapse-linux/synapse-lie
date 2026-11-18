@@ -1,3 +1,40 @@
+## 2026-11-18 — R1198–R1202 checks reached post-GDN residual and normalization
+
+Actual model opening has MTP enabled, so the retained executor disables the
+normalized-Q8 view and next-inject shortcut at this boundary. A passive C17
+observer binds the first GDN output pointer through the Q8/F16 projection to
+`lie_hip_qwen_hc_combine_f32_half`. R1199 captures seven private files,
+655,552 bytes, covering the last four rows of N2048/H2560/four streams.
+The incoming block matches the earlier qualified GDN output exactly. All
+40,960 half values equal RNE conversion of the captured normalized F32 values.
+The final 248,320 logits remain bit-identical to the retained original failure.
+
+R1202 evaluates independent FP64 GPU equations on those operands, without a
+model load or production numerical kernel reuse. Residual combination:
+40,960 values, maximum absolute error 3.71714e-8, relative L2 1.82292e-7.
+Normalization, isolated on the captured native updated residual: 40,960 values,
+maximum absolute error 9.66889e-7, relative L2 5.77687e-8. Neither comparison
+exceeds its predefined envelope; all eight channel/stream/scale/nonfinite
+controls are rejected. The sigmoid envelope is a diagnostic tolerance, not a
+formal native libm proof. Later HC matrix/expert operations and other layers
+are not qualified by this result. No production precision/default or task change.
+
+Both scopes have actual preflight/workload/review exit0, strong closure and
+external verification0. Collection rehashes 98 and 52 unique files; offline
+reviews reproduce both results. Owner-waived peer/five-FD gates remain explicit,
+with fresh runtime/registry/thermal/model-metadata checks and owned retirement.
+No owned job, reservation or future grant remains. The unstarted R1201 is
+retained as withdrawn after detecting a mismatched runtime receipt stem; R1202
+corrects that binding before admission. Initial local collection identity and
+outer-bundle inspection errors remain recorded, with no GPU effect.
+
+Six CTests pass normally and with ASan/UBSan/default LSan: 49 transport/lifetime,
+13 synthetic module-owner and 10 private-input cases per mode. The default-off
+client preprocesses identically. Next bind the actual FFN `HcMixPrepared`
+down/up/inject/mix operands, preserving the completed first-GDN and combine
+checks. **3 closed / 5 open**, original high **16/19**, no quality fix claimed.
+[Source, limits, actual results and retirement](development/validation/mini-hc-combine-r1198-r1202-2026-11-18.json).
+
 ## 2026-11-18 — R1193–R1197 checks the reached GDN output projection
 
 An opt-in C17 diagnostic binds the first GDN F16 output pointer and stream to

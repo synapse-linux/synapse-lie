@@ -11,6 +11,18 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1199/R1202 checks the actual first post-GDN residual combine and normalization
+with MTP enabled. The seven captured operand/output files preserve the original
+final logits; all 40,960 half outputs match native F32 rounding exactly.
+Independent FP64 GPU comparisons cover 40,960 residual and 40,960 normalized
+values, with relative L2 errors 1.82e-7 and 5.78e-8 and zero violations of
+predeclared bounds. Eight wrong comparisons are refused. Collection/local
+replay/strong closure/external retirement pass. This excludes a detected
+arithmetic discrepancy in those four rows, not other layers or a generation
+cause. Next inspect actual FFN HC mixing, rather than repeat completed GDN or
+cache/sampling controls. **3 closed / 5 open**, original high **16/19**, unchanged.
+[Actual capture, independent reference and limits](development/validation/mini-hc-combine-r1198-r1202-2026-11-18.json).
+
 R1195/R1197 now checks the first GDN output projection with actual captured
 Q8_0 weights, F16 inputs and F32 outputs. All 10,240 values from four rows meet
 predeclared independent FP64 GPU bounds (relative L2 1.87799e-5); wrong
@@ -18,8 +30,8 @@ channel/token/scale/nonfinite comparisons are rejected. The passive capture
 preserves the original final logits and matches the qualified GDN last input.
 The initial diagnostic-loader failure before inference remains failed; corrected
 capture/reference scopes and both local reviews pass with verified retirement.
-Next bind the actual post-attention residual/injection/normalization and FFN
-HC/expert path. This is one operator boundary, not a whole-model accuracy or
+The residual/injection/normalization boundary is subsequently checked above;
+FFN HC/expert work remains. This is one operator boundary, not a whole-model accuracy or
 generation-quality claim. **3 closed / 5 open**, original high **16/19**, unchanged.
 [Numerical evidence and precise limits](development/validation/mini-gdn-output-r1193-r1197-2026-11-18.json).
 
