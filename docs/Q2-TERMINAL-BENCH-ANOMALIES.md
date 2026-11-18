@@ -11,17 +11,22 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
-R1199/R1202 checks the actual first post-GDN residual combine and normalization
-with MTP enabled. The seven captured operand/output files preserve the original
-final logits; all 40,960 half outputs match native F32 rounding exactly.
-Independent FP64 GPU comparisons cover 40,960 residual and 40,960 normalized
-values, with relative L2 errors 1.82e-7 and 5.78e-8 and zero violations of
-predeclared bounds. Eight wrong comparisons are refused. Collection/local
-replay/strong closure/external retirement pass. This excludes a detected
-arithmetic discrepancy in those four rows, not other layers or a generation
-cause. Next inspect actual FFN HC mixing, rather than repeat completed GDN or
-cache/sampling controls. **3 closed / 5 open**, original high **16/19**, unchanged.
-[Actual capture, independent reference and limits](development/validation/mini-hc-combine-r1198-r1202-2026-11-18.json).
+R1204/R1206 checks the first reached FFN HC block after the previously qualified
+GDN/combine boundary. Actual down/up weights and sixteen-row operands are
+captured passively; all final logits and earlier combine files remain identical.
+Independent GPU FP64 checks pass predefined bounds for down, isolated
+SiLU(native down/4), up/mix and inject partials. The packed Q8 view is correctly
+encoded but lossy: relativeL2 error0.00654552 versus its F32 producer fits the
+half-step envelope. This alone does not explain a generation failure.
+Twenty-one negative comparisons are refused.110capture and55reference files
+rehash locally, reviews match and both scopes are externally retired.
+Source tracing shows the routed IQ2 branch consumes F16, while the shared pair
+can consume Q8. Next bind these actual downstream calls and precision axes;
+do not repeat unchanged first-HC/GDN/cache/sampler checks. No production or
+original task change: **3 closed /5 open; high and medium16/19** unchanged.
+[Actual capture, independent reference and limits](development/validation/mini-hc-ffn-r1203-r1206-2026-11-18.json).
+The [preceding post-GDN combine/norm qualification](development/validation/mini-hc-combine-r1198-r1202-2026-11-18.json)
+remains valid within its four-row scope.
 
 R1195/R1197 now checks the first GDN output projection with actual captured
 Q8_0 weights, F16 inputs and F32 outputs. All 10,240 values from four rows meet
@@ -31,7 +36,7 @@ preserves the original final logits and matches the qualified GDN last input.
 The initial diagnostic-loader failure before inference remains failed; corrected
 capture/reference scopes and both local reviews pass with verified retirement.
 The residual/injection/normalization boundary is subsequently checked above;
-FFN HC/expert work remains. This is one operator boundary, not a whole-model accuracy or
+FFN HC is checked above; downstream expert work remains. This is one operator boundary, not a whole-model accuracy or
 generation-quality claim. **3 closed / 5 open**, original high **16/19**, unchanged.
 [Numerical evidence and precise limits](development/validation/mini-gdn-output-r1193-r1197-2026-11-18.json).
 

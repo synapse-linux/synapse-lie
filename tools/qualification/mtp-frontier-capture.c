@@ -15,6 +15,13 @@
 #endif
 static lie_qual_hc_trace *hc_combine;
 #endif
+#ifdef LIE_QUAL_HC_FFN
+#include "hc_ffn_trace.h"
+#if defined(LIE_QUAL_HC_COMBINE) || defined(LIE_QUAL_GDN_OUTPUT) || defined(LIE_QUAL_GDN_STATE) || defined(LIE_QUAL_SSM_PROJECTION) || defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
+#error "Use one independently qualified observation per client"
+#endif
+static lie_qual_ffn_trace *hc_ffn;
+#endif
 #ifdef LIE_QUAL_GDN_OUTPUT
 #include "gdn_output_trace.h"
 static lie_qual_go_trace *gdn_output;
@@ -121,6 +128,17 @@ static bool blob(int dir, const char *name, const void *data, size_t bytes, json
 struct hc_output {int dir;json_object *inventory;};
 static bool hc_write(void *data,enum lie_qual_hc_role role,const void *values,size_t bytes) {
     struct hc_output *out=data;const char *name=lie_qual_hc_filename(role);
+    return name&&bytes==lie_qual_hc_bytes(role)&&blob(out->dir,name,values,bytes,out->inventory);
+}
+#endif
+#ifdef LIE_QUAL_HC_FFN
+struct ffn_output {int dir;json_object *inventory;};
+static bool ffn_write(void *data,enum lie_qual_ffn_role role,const void *values,size_t bytes) {
+    struct ffn_output *out=data;const char *name=lie_qual_ffn_filename(role);
+    return name&&bytes==lie_qual_ffn_bytes(role)&&blob(out->dir,name,values,bytes,out->inventory);
+}
+static bool ffn_anchor_write(void *data,enum lie_qual_hc_role role,const void *values,size_t bytes) {
+    struct ffn_output *out=data;const char *name=lie_qual_hc_filename(role);
     return name&&bytes==lie_qual_hc_bytes(role)&&blob(out->dir,name,values,bytes,out->inventory);
 }
 #endif
@@ -419,6 +437,17 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
             continue;
         }
 #endif
+#ifdef LIE_QUAL_HC_FFN
+        if(hc_ffn&&!hc_ffn->sealed&&at==chunk) {
+            if(chunk!=2048)return false;
+            lie_qual_ffn_wrap_bind(hc_ffn);
+            bool good=!interrupted&&lie_sequence_prefill(sequence,prompt,at,error)==LIE_OK;
+            lie_qual_ffn_wrap_bind(NULL);
+            bool retired=lie_qual_ffn_retire(hc_ffn);
+            if(!good||!retired||hc_ffn->failed||!hc_ffn->sealed)return false;
+            continue;
+        }
+#endif
 #ifdef LIE_QUAL_GDN_OUTPUT
         if(gdn_output&&!gdn_output->sealed&&at==chunk) {
             if(chunk!=2048)return false;
@@ -597,6 +626,13 @@ int main(int argc, char **argv) {
     if(chunk!=2048||prompt_count<2048||!lie_qual_hc_init(&hc_sink,
         lie_qual_hc_hip_copy,lie_qual_hc_hip_drain,hc_write,&hc_artifacts))goto done;
     hc_combine=&hc_sink;
+#endif
+#ifdef LIE_QUAL_HC_FFN
+    lie_qual_ffn_trace ffn_sink={0};bool ffn_retired=false;
+    struct ffn_output ffn_artifacts={dir,inventory};
+    if(chunk!=2048||prompt_count<2048||!lie_qual_ffn_init(&ffn_sink,
+        lie_qual_ffn_hip_copy,lie_qual_ffn_hip_drain,ffn_anchor_write,ffn_write,&ffn_artifacts))goto done;
+    hc_ffn=&ffn_sink;
 #endif
 #ifdef LIE_QUAL_GDN_OUTPUT
     lie_qual_go_trace go_sink={0};bool go_retired=false;
@@ -833,6 +869,18 @@ done:
     json_object_object_add(report,"hc_combine",hc_report);
     if(!hc_retired||hc_sink.failed||!hc_sink.sealed)ok=false;
 #endif
+#ifdef LIE_QUAL_HC_FFN
+    hc_ffn=NULL;lie_qual_ffn_wrap_bind(NULL);
+    ffn_retired=lie_qual_ffn_retire(&ffn_sink);
+    json_object *ffn_report=json_object_new_object();
+    number(ffn_report,"records",ffn_sink.records);number(ffn_report,"bytes",ffn_sink.bytes_written);
+    boolean(ffn_report,"complete",ffn_sink.sealed&&!ffn_sink.failed&&ffn_sink.records==LIE_QUAL_FFN_COUNT);
+    number(ffn_report,"down_source",ffn_sink.down_source);
+    boolean(ffn_report,"anchor_complete",ffn_sink.anchor.sealed&&!ffn_sink.anchor.failed);
+    boolean(ffn_report,"pending_copy",ffn_sink.pending||ffn_sink.anchor.pending);boolean(ffn_report,"retired",ffn_retired);
+    json_object_object_add(report,"hc_ffn",ffn_report);
+    if(!ffn_retired||ffn_sink.failed||!ffn_sink.sealed)ok=false;
+#endif
 #ifdef LIE_QUAL_GDN_OUTPUT
     gdn_output=NULL;lie_qual_go_wrap_bind(NULL);
     go_retired=lie_qual_go_retire(&go_sink);
@@ -915,6 +963,9 @@ done:
 #ifdef LIE_QUAL_HC_COMBINE
     if(hc_retired) {
 #endif
+#ifdef LIE_QUAL_HC_FFN
+    if(ffn_retired) {
+#endif
 #ifdef LIE_QUAL_GDN_OUTPUT
     if(go_retired) {
 #endif
@@ -924,6 +975,10 @@ done:
 #ifdef LIE_QUAL_HC_COMBINE
     }
     if(!lie_qual_hc_destroy(&hc_sink))ok=false;
+#endif
+#ifdef LIE_QUAL_HC_FFN
+    }
+    if(!lie_qual_ffn_destroy(&ffn_sink))ok=false;
 #endif
 #ifdef LIE_QUAL_GDN_OUTPUT
     }

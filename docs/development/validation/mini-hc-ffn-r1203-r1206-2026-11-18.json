@@ -1,0 +1,444 @@
+{
+  "CPU_neural_forward": false,
+  "HOST": {
+    "ASan_UBSan_default_LSan": true,
+    "default_off_parity": {
+      "classification": "HOST-PREPROCESSOR-ONLY",
+      "disabled_byte_identical": true,
+      "passed": true,
+      "production_changed": false,
+      "sha256": "bf6e23121e37244e58db6f07ccf5deb505bfbe5e66eb4ad406570a72e0ea78b7"
+    },
+    "device_ISA": {
+      "FP64_add_instructions": 61,
+      "FP64_multiply_instructions": 39,
+      "GPU_used": false,
+      "code_object_sha256": "3efec3d73b3a7f911d0a60f19b3f27fde48c2f813972686b3e64273cd771f153",
+      "passed": true,
+      "shared_production_kernels": false,
+      "target": "hipv4-amdgcn-amd-amdhsa--gfx1151",
+      "undefined_symbols": 0
+    },
+    "input_controls": {
+      "GPU_used": false,
+      "actual_exit_code": 0,
+      "argv": [
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/mini-independent-prefix-link-20261112-r960/build-v7/lib/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/mini-independent-prefix-link-20261112-r960/build-v7/lib",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/mini-hc-ffn-fp64-20261118-r1205/hc-ffn-fp64-client-r1/lie-hc-ffn-fp64-reference",
+        "--input-only",
+        "/home/paperboy/workspace/projects/synapse-linux/synapse-lie/worktrees/refactor-core-integration/evidence/mini-hc-ffn-original-input-20261118-r1204/collected-20261118T195809756386Z/capture"
+      ],
+      "client_sha256": "e3635d50284402d2cce79f5c2f288640c0eb2180fe41c56b5a8d8b92d54572db",
+      "original_model_arithmetic": false,
+      "passed": true
+    },
+    "input_reader_cases_per_mode": 10,
+    "normal_sanitized_CTests": 6,
+    "oracle_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ],
+    "oracle_owner_cases_per_mode": 13,
+    "review_controls": {
+      "CPU_model_forward": false,
+      "GPU_used": false,
+      "cases": [
+        "exact-synthetic-positive",
+        "reject-single-output-corruption",
+        "reject-single-output-corruption",
+        "reject-single-output-corruption",
+        "reject-single-output-corruption",
+        "reject-negative-bound",
+        "reject-negative-bound",
+        "reject-negative-bound",
+        "reject-truncation",
+        "reject-nonfinite",
+        "unobservable-negatives-not-qualification"
+      ],
+      "passed": true
+    },
+    "runtime_receipt_binding": {
+      "GPU_used": false,
+      "expected_receipt": "hc-ffn-fp64-runtime.json",
+      "passed": true,
+      "role": "hc-ffn-fp64",
+      "source_sha256": {
+        "capture_session.py": "a606d1955fe964d024514bbe5cde1f821f3c05639b08c54d1ef1296ed5bb4e79",
+        "review_capture.py": "44e5476e68d031b84e7cdcda07efd6a6516dcd9ba8f6cba24b194b4c086f2c57"
+      }
+    },
+    "source_equations": {
+      "GPU_used": false,
+      "Q8": "16-token tiles;32-feature scales;576bytes per tile",
+      "SiLU": "SiLU(native_down/4)",
+      "inject": "three F32 partials over 1024-hidden-feature blocks",
+      "mixed": "sum_streams xn*sigmoid(up*captured_low_F16)/4",
+      "passed": true,
+      "production_files_unchanged": true,
+      "source_sha256": {
+        "include/lie/qwen_stage.h": "0ab00250dbd38e3da413cd2c0c6facb14e22e7374be9f8b980e58c97708ed498",
+        "kernels/hip/qwen_flash/activations.hip": "150f4249cd57f300eef7efa7293a2ef6041e278f79e9989c9a1c720fd11c9565",
+        "kernels/hip/qwen_flash/f16_projection.hip": "9153d52711bf920dc173882c4b0c1a010c4ff0e1cdd1f7ca6b82fd972225387b",
+        "kernels/hip/qwen_flash/f16_projection_body.inc": "375c072bfc0cc927e9222b27312314b7a58e054105c55525e1e8dd76f4f4a5a4",
+        "kernels/hip/qwen_flash/hc_mix_epilogue.hpp": "66a0a40fe30739067b50058089497f42aa07ee9a6a548e05bf49b6b163d20335",
+        "kernels/hip/qwen_flash/scalar.hpp": "7d0246af913fe4a28945b6ca29f7e7e197ffb94c9d9f30e8cc7da03b74cb5a51"
+      }
+    },
+    "transport_cases_per_mode": 66,
+    "transport_checks": [
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "normal",
+        "phase": "ctest"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "configure"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "build"
+      },
+      {
+        "actual_exit_code": 0,
+        "mode": "sanitized",
+        "phase": "ctest"
+      }
+    ]
+  },
+  "R1204": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_replay_matches": true,
+    "model_metadata_unchanged": true,
+    "peer_ACK_claimed": false,
+    "ports_free": true,
+    "receipts_sha256": {
+      "external-check.json": "55ba6e00762474dba2962132a20a01624179c52eb8c36879dc20f4a86d04ecd1",
+      "independent-review.json": "40869824529bc4a23a11e6173ca09f797241c2e84e207427796b174f21accb82",
+      "plan.json": "52b3de879c3158a03eef6d8aefa355051d1be161ce94dc8e39e5192afc918dcf",
+      "release.json": "acd0d621d3a33b283da873accbf0a88711188527393e199cb65e5760820936ee",
+      "strong-closure.json": "640fbeee7686051cbada5b942355e68ecc04d8230ccda88b3ecc8a98a8ece9b8"
+    },
+    "review": {
+      "F32_to_F16_RNE_exact": true,
+      "HC_FFN_capture_bytes": 14597888,
+      "HC_FFN_records": 12,
+      "HC_arithmetic_accuracy_proven": false,
+      "HC_down_source": 2,
+      "actual_original_verification_accepted": true,
+      "block_matches_qualified_GDN_output": true,
+      "fresh_AR_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "fresh_AR_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "future_grant": false,
+      "history_tokens_after_original_operation_start": 3,
+      "inventory_artifacts_verified": 65,
+      "original_EOS": {
+        "raw_full_softmax_terminal_probability": 0.9998875378961799,
+        "raw_terminal_margin_to_next": 9.63389778137207,
+        "raw_terminal_rank": 1
+      },
+      "original_row_sha256": "b977ed0a20d5c81068ef09a23101c1294546458f377a5e013177b1d2919c1e1e",
+      "original_task_retried": false,
+      "original_verifier_vs_fresh_causal_AR": {
+        "RMS": 0.0,
+        "centered_RMS": 0.0,
+        "different_F32_elements": 0,
+        "max_abs": 0.0,
+        "mean_offset": 0.0
+      },
+      "passed": true,
+      "passive_HC_FFN_capture_complete": true,
+      "performance_qualified": false,
+      "plan_sha256": "52b3de879c3158a03eef6d8aefa355051d1be161ce94dc8e39e5192afc918dcf",
+      "quality_fix_claimed": false,
+      "quality_fix_proven": false,
+      "rows_bit_identical": true
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 110
+  },
+  "R1206": {
+    "actual_commands": [
+      {
+        "actual_exit_code": 0,
+        "role": "preflight"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "workload"
+      },
+      {
+        "actual_exit_code": 0,
+        "role": "review"
+      }
+    ],
+    "external_exit": 0,
+    "future_grant": false,
+    "lease_policy": "owner-waived-five-fds",
+    "leases": [],
+    "local_replay_matches": true,
+    "model_metadata_unchanged": true,
+    "peer_ACK_claimed": false,
+    "ports_free": true,
+    "receipts_sha256": {
+      "external-check.json": "d5e242ba2da8c9366d3df06d098f100fe6be432a3e320d6fb33c5a602d0cc311",
+      "independent-review.json": "cc6b7bd8d2229c6fe20acad0bb94ca05ac15909bb0a882ea58477e95cd209c93",
+      "plan.json": "f0deb2c40dcf5f6006f725466d05c501fb02dfb85b0be8ad370cf2ed46d8a7f1",
+      "release.json": "ab59585f41cffa1647287faef428035ab45d141747c43ff47cc16c58dc1ae0b6",
+      "strong-closure.json": "1020574e1741c267d2a068f405b3bbbd0223a3c7bc6afa7422e6f1681c64e6e4"
+    },
+    "review": {
+      "CPU_neural_forward": false,
+      "Q8_quantization_is_lossy": true,
+      "captured_actual_native_operands": true,
+      "declared_sigmoid_absolute_envelope": 9.5367431640625e-07,
+      "isolated_SiLU_uses_native_down": true,
+      "mixed_uses_captured_low_F16": true,
+      "no_entire_chain_error_or_quality_claim": true,
+      "packed_Q8_scale": {
+        "RMS": 2.3209828733557787e-10,
+        "elements": 40960,
+        "max_absolute": 7.773243541897568e-10,
+        "maximum_bound_fraction": 0.12956069255501126,
+        "outside_predeclared_bound": 0,
+        "relative_L2": null
+      },
+      "passed": true,
+      "performance_claim": false,
+      "scale_negative_control_refused": true,
+      "stages": {
+        "down": {
+          "measured": {
+            "RMS": 0.00031708910806398945,
+            "elements": 5120,
+            "max_absolute": 0.002002529437731937,
+            "maximum_bound_fraction": 0.008270343067492334,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 1.0309101834164469e-05
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        },
+        "inject_partials": {
+          "measured": {
+            "RMS": 4.7255963330096196e-07,
+            "elements": 192,
+            "max_absolute": 3.471318844816551e-06,
+            "maximum_bound_fraction": 0.01587964665498169,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 5.71491150559995e-08
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        },
+        "isolated_silu": {
+          "measured": {
+            "RMS": 8.91146135164018e-08,
+            "elements": 5120,
+            "max_absolute": 1.1313228256426555e-06,
+            "maximum_bound_fraction": 0.08201263392145015,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 3.8008477679453125e-08
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        },
+        "packed_Q8_view": {
+          "measured": {
+            "RMS": 0.0025865949986051914,
+            "elements": 40960,
+            "max_absolute": 0.01276339404284954,
+            "maximum_bound_fraction": 0.9998604092992052,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 0.006545518907641134
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        },
+        "up_and_mix": {
+          "measured": {
+            "RMS": 8.823702295305036e-08,
+            "elements": 40960,
+            "max_absolute": 2.0416217073604415e-06,
+            "maximum_bound_fraction": 0.015302496116133523,
+            "outside_predeclared_bound": 0,
+            "relative_L2": 2.233053234551331e-07
+          },
+          "negative_controls": {
+            "nonfinite": true,
+            "wrong_channel": true,
+            "wrong_row": true,
+            "wrong_scale": true
+          },
+          "passed": true
+        }
+      }
+    },
+    "two_empty_owned_scans": true,
+    "verified_unique_files": 55
+  },
+  "classification": "ACTUAL_PASSIVE_CAPTURE_AND_INDEPENDENT_GPU_FP64_NOT_TASK_RETRY",
+  "consumer_source_audit": {
+    "HC_FFN_producer": "HcMixPrepared publishes F16 and Q8 from same mixed F32 identity",
+    "actual_downstream_call_capture_pending": true,
+    "causal_quality_effect_proven": false,
+    "executor_path": "evidence/q2-ar-prefill-recovery-20261019/r886-q8-weight-hint-normal-build-retry/lie-q8-weight-hint-normal-build-20261108-r886/workspace/vendor-selected/src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+    "executor_sha256": "e9339144a816740dcd1ba14b028dd8c4d1842b6f60ec4f04bd9c7bf625c263c6",
+    "routed_IQ2_consumer": "MoeExperts IQ2 WMMA branch reads x_half, not x_q8t",
+    "router": "MoePrepare calls Dense on the mixed identity; exact next runtime tensor/dispatch must be bound",
+    "shared_candidate_consumer": "GatedDense SHARED_HALF branch passes x_q8t to SharedQ8PairHalf at up/gate K2560 M640"
+  },
+  "date": "2026-11-18",
+  "evidence_roots": [
+    "evidence/mini-hc-ffn-capture-20261118-r1203",
+    "evidence/mini-hc-ffn-original-input-20261118-r1204",
+    "evidence/mini-hc-ffn-fp64-20261118-r1205",
+    "evidence/mini-hc-ffn-fp64-original-20261118-r1206"
+  ],
+  "failures_preserved": [
+    {
+      "GPU_used": false,
+      "actual_exit_code": 1,
+      "operation": "initial HOST observer test compile",
+      "reason": "two misleading-indentation errors corrected in fixture"
+    },
+    {
+      "GPU_used": false,
+      "actual_exit_code": 1,
+      "operation": "initial HOST module test",
+      "reason": "stub expected wrong private symbol; corrected before GPU"
+    },
+    {
+      "GPU_used": false,
+      "actual_exit_code": 1,
+      "error": "Synthetic Python array F32/F64 container extension mismatch",
+      "original_model_arithmetic": false
+    },
+    {
+      "GPU_used": false,
+      "admitted": false,
+      "frozen": false,
+      "reason": "Pre-GPU source audit corrects independent SiLU reference: SiLU(native_down*0.25), not 0.25*SiLU(native_down). Production source unchanged."
+    }
+  ],
+  "future_grant": false,
+  "next_boundary": "Bind actual router/shared-expert/routed-expert consumers. Prioritize reached shared Q8 input versus original F32/F16 precision axis before blaming IQ2; do not repeat completed HC/GDN/cache/sampler checks",
+  "original_Mini_Harbor_or_task_modified": false,
+  "precise_limits": [
+    "Only last16 rows of first2048-token prefill FFN HC block, not final frontier/later layers",
+    "Captured original down/up F16 weights and native normalized operands; reference is independent FP64 GPU",
+    "SiLU(native_down/4) is isolated on the captured native down output; up/mix uses captured narrowed low-rank values",
+    "Sigmoid envelope2^-20 is a predeclared diagnostic tolerance, not formal native libm proof",
+    "Q8 activation quantization is lossy and decoded correctly within half-step envelope; this does not prove its generation quality",
+    "Final248320logits remain bit-identical to retained original failure; no task retry/EOS masking/output repair/default promotion"
+  ],
+  "production_numerical_objects_recompiled": false,
+  "production_server_replaced": false,
+  "quality_fix_proven": false,
+  "schema": "synapse-lie.original-hc-ffn-qualification.v1",
+  "score_unchanged": "16/19 original high and medium;3 stable anomaly IDs closed/5 open",
+  "source_sha256": {
+    "tests/hc_ffn_fp64/CMakeLists.txt": "57376a644dbbe0e02f9bdf1a06302f8d7b11238926b7953cb3424fa86dff62e3",
+    "tests/hc_ffn_fp64/input_controls.py": "57fbb43f03135382691ffd8d081999721c18780730a134084332868b1d721b8f",
+    "tests/hc_ffn_fp64/review_controls.py": "945420235686df67765d8592d03b70ef0384853986e71adecb13fca2396a62e4",
+    "tests/hc_ffn_trace/CMakeLists.txt": "090d59c6acc9bf6292c9ca5325251ee19b71fbfea63182edcf3022ae87049215",
+    "tools/qualification/hc-ffn-fp64-reference.c": "be64c36d21151ac7ed125fd130a329c8534271b4f837575cb383c7ad41b4302f",
+    "tools/qualification/hc-ffn-fp64-reference.hip": "934f081509ff1b51ccd40eaa48a96b82a07c70b869859159acaa9845f2677e04",
+    "tools/qualification/hc_combine_trace.c": "624017cdd86d96cdbc0ed98c4f6407bfa9f682d00d83ad3c0e6d09509d4f1c16",
+    "tools/qualification/hc_combine_trace.h": "3391cd1c75f112cb54df252e18a3ccd07a7b3a49b5f932527f123c6caafcb6d6",
+    "tools/qualification/hc_ffn_fp64.c": "d4e7642cedd97369aa8d22eba028ace2f6714b13eb6ad811e1284144014327cc",
+    "tools/qualification/hc_ffn_fp64.h": "4e5678ad8009d8958a427d064a30301434365ee7592df759e26b268910d251b7",
+    "tools/qualification/hc_ffn_fp64_review.py": "6c1c3782ba360fcb06deec3d8d7370a778aa9ada9953e181c24cacb7895f0764",
+    "tools/qualification/hc_ffn_trace.c": "9cfe616d05e285649499d290f3ebc168b29d3b41d3ba0e5278646799c7bd1322",
+    "tools/qualification/hc_ffn_trace.h": "4db09ad997049d6a24ea0a0f77a2228fd6b3486c62c19c92ffa1a89ee9d9f915",
+    "tools/qualification/hc_ffn_wrap.c": "1a2831377ef5d7611be7b847272e36d1e84b391521a0cb0a6ecafb658e34f0ae",
+    "tools/qualification/mtp-frontier-capture.c": "8445ff7f4b12afe8bde807babca46ebbc86e106acc3eb44d72e23948b2b970ab",
+    "tools/qualification/qual_gpu_module.h": "a4d71a80bd35f44b068e4adba3811ca26af3461d9e675fcc50f099fcc590a8b9",
+    "tools/qualification/ssm_fp64_review.py": "811e365ac5661cfc1d44de641dded9dc9119087c45eb66d11c083af245a8cfe6",
+    "tools/qualification/test-hc-ffn-fp64.c": "6774d3723c8bfe2e31ef15ba49c53bb0feade61873fc12808212ad5459cb56c5",
+    "tools/qualification/test-hc-ffn-trace.c": "d1842927183fef5aa38c562207bfdf6d626f5d7fb4690c962ce5568db81e9c81"
+  }
+}

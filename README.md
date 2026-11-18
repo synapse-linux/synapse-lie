@@ -1,12 +1,12 @@
-The [actual post-GDN residual and normalization check](docs/development/validation/mini-hc-combine-r1198-r1202-2026-11-18.json)
-now captures the first reached MTP F32/F16 combine, preserving the original final
-logits and exact F32-to-F16 rounding. Independent FP64 GPU equations check
-40,960 residual values and 40,960 normalized values: all meet predefined bounds,
-with relative L2 errors 1.82e-7 and 5.78e-8. Eight incorrect comparisons fail.
-Both scopes, local replays and external retirement pass. Six normal/sanitized
-HOST CTests pass. This covers four rows of one boundary, not generation quality.
-Original Mini remains **16/19; 3 anomaly IDs closed / 5 open**. Later HC/FFN,
-routed experts and layers remain outside this check; production code is unchanged.
+The [first FFN HC check](docs/development/validation/mini-hc-ffn-r1203-r1206-2026-11-18.json)
+now follows actual down/up, SiLU, mixing and injection on sixteen captured
+prefill rows. Independent GPU FP64 comparisons meet predefined local bounds.
+The packed Q8 activation view also matches its quantization contract, with
+0.6546%relative-L2 error versus the native F32 values; this is expected lossy
+quantization, not a quality verdict. Original final logits are unchanged.
+Both scopes, local reviews and external retirement pass; normal/sanitized HOST
+checks pass. Next bind the actual shared/router/routed consumers. Production
+and original Mini remain unchanged: **16/19;3 anomaly IDs closed /5 open**.
 
 The [original-prefix GDN state check](docs/development/validation/mini-gdn-state-r1186-r1189-2026-11-18.json)
 now compares all12,582,912 recurrent outputs,786,432 final-state values and32,768

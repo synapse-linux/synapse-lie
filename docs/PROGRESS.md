@@ -1,3 +1,49 @@
+## 2026-11-18 — R1203–R1206 checks first FFN HC and its packed activation view
+
+The passive observer extends the qualified first-GDN/combine pointer chain to
+actual FFN HC down, SiLU, up/mix, injection and F16/Q8 publication. R1204 captures
+the last sixteen rows of the first2048-token prefill block, not the final
+frontier. The reached down entry is BK256 and the mixer is RAW_Q8. Nineteen
+HC files total15,253,440bytes. The seven prior combine files match exactly;
+low-rank and mixed half values are exact RNE conversions of their native F32
+values. All248,320final logits remain bit-identical to the original failure.
+
+R1206 uses an independent FP64 GPU entry over captured operands, preceded by a
+synthetic known-answer gate. No production numerical helpers are reused.
+
+| Observed stage | Values | Relative L2 | Maximum absolute error |
+| --- | ---: | ---: | ---: |
+| F16 HC down | 5,120 | 1.03091e-5 | 2.00253e-3 |
+| Isolated SiLU(native down / 4) | 5,120 | 3.80085e-8 | 1.13132e-6 |
+| F16 up and F32 mix | 40,960 | 2.23305e-7 | 2.04162e-6 |
+| F32 inject partials | 192 | 5.71491e-8 | 3.47132e-6 |
+| Packed Q8 view versus native mixed F32 | 40,960 | 0.00654552 | 0.0127634 |
+
+All stages satisfy their predefined envelopes; twenty wrong-channel/row/scale/
+nonfinite comparisons and the scale-error control are rejected. Q8 is lossy:
+the0.6546%relative-L2 difference fits its half-step quantization envelope. That
+is neither a corrupt layout nor a generation-quality qualification. SiLU uses
+captured native down outputs; up/mix uses captured narrowed low-rank values.
+The sigmoid tolerance is an explicit diagnostic envelope, not a libm proof.
+
+Both scopes have actual preflight/workload/review0 and passed strong closure,
+release and external checks.110capture and55reference files rehash locally;
+both offline reviews match. No owned scope remains. Normal and ASan/UBSan/
+default-LSan CTests pass:66transport,13owner and10reader cases per mode, plus
+11synthetic review controls. Initial local test compilation/symbol/container
+errors are retained. The initial independent SiLU formula was corrected by
+source audit before any GPU reference run or frozen reference plan; production
+already applies the scale before SiLU. Default-off client bytes are unchanged.
+
+Source tracing distinguishes consumers: the IQ2 WMMA expert branch reads
+`x_half`; the shared-Q8 pair branch reads `x_q8t`. The exact downstream runtime
+calls still need capture. Prioritize that shared-expert precision boundary and
+router/routed binding; do not repeat completed HC/GDN/cache/sampling checks or
+attribute the Q8 error to IQ2 without evidence. No original Mini/Harbor/task or
+production precision/default changes. **3 closed / 5 open; original high and
+medium16/19.**
+[Actual scopes, numerical bounds, source contracts and receipts](development/validation/mini-hc-ffn-r1203-r1206-2026-11-18.json).
+
 ## 2026-11-18 — R1198–R1202 checks reached post-GDN residual and normalization
 
 Actual model opening has MTP enabled, so the retained executor disables the
