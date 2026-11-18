@@ -1,3 +1,18 @@
+## 2026-11-19 — R1232 synthetic top-k scope fully retired
+
+Frozen plan `089a47b90bbe3a748288d9900e35af571487ab56c4b4ec85fa41fb37ea95ee49` admits at
+22:57:17 UTC on November 18. Two bounded synthetic GPU processes, no model
+payload or original-task retry; preflight/workload/review and external checks
+exit 0. All 257 collected hashes and local replay agree.
+Strong receipt `d4053bab82f9136620a83ca1271f5d81532bcd02522d6bae5fb99740e8f4044d`;
+release `9ae34f069404cc6017af82992b3e9aab577e637c2c8cfd0f2fc2337ca67c6ace`.
+Owned process/group scans, KFD, ports, model metadata and receipts pass.
+R1228/R1230 failed diagnostic setup attempts remain preserved and externally
+retired. No owned GPU workload remains; any later scope must pin R1232's actual
+passed receipts and repeat fresh live gates. Owner-waived `leases=[]`, no peer
+ACK, reservation or future grant.
+[Actual scope and numerical limits](development/validation/mini-reference-topk-r1227-r1232-2026-11-19.json).
+
 ## 2026-11-18 — R1225 synthetic SGEMM scope released
 
 Plan `cb7c224d1a9f9b9c2c4ff38d0c9d2780157e6d2e74feccfb2704758214204449`

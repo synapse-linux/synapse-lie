@@ -1,3 +1,10 @@
+The [controlled reference top-k check](docs/development/validation/mini-reference-topk-r1227-r1232-2026-11-19.json) finds valid but changing
+membership for broad cutoff ties: 192 synthetic GPU graphs, 257 verified
+artifacts. Four-cell ties remain stable in the tested cases. This narrows the
+reference-repeatability investigation; original Mini high/medium stay 16/19,
+with three anomalies closed / five open. Actual failed-prefix ties remain to
+be observed. No production or original-task change.
+
 The [fixed-input SGEMM check](docs/development/validation/mini-reference-sgemm-r1223-r1226-2026-11-18.json)
 passes 112 synthetic executions across two processes, with exact repeatability
 and independent FP64 checks. The observed atomics mode is zero. This narrows

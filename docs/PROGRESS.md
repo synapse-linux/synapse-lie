@@ -1,3 +1,28 @@
+## 2026-11-19 — R1232: valid reference top-k can change membership
+
+The saved HIP backend completes 192 synthetic top-k graphs in two processes.
+Every selection passes the independent threshold/unique-ID/range review. With
+all 31,184 input scores equal, each of 32 rows produces 32 different selected
+sets across the two processes. Unique scores and the tested four-cell ties,
+including causal tails, retain the same membership; their raw ordering can
+still change. Arbitrary cutoff tie selection is permitted by GGML's contract.
+This establishes an operator repeatability limit, not an invalid result or a
+proven cause of the original model/task failures.
+
+The exact library disassembly binds the wide-row branch to radix gather with
+atomic counters. Four normal/sanitized HOST CTests pass. R1228's plugin-loader
+failure and R1230's GPU-only device-filter failure remain preserved (38 hashes
+and clean external retirement each); neither executes a top-k graph. The final
+client resolves the linked backend entry and accepts the observed IGPU type 2.
+R1232 replays locally with 257 verified hashes and five rejected invalid saved
+comparisons. External retirement passes; no owned GPU work remains.
+
+Next: inspect bounded actual QSA cutoff scores/selection from the failed prefix
+without splitting its graph, then replay those fixed rows. Do not repeat the
+unchanged synthetic SGEMM/top-k controls or claim LIE quality repair. Original
+high/medium remain **16/19; three anomalies closed / five open**.
+[Exact evidence, failure boundaries and limits](development/validation/mini-reference-topk-r1227-r1232-2026-11-19.json).
+
 ## 2026-11-18 — R1223–R1226: fixed SGEMM repeats; reference cause remains open
 
 An audit of the actual pinned ROCm10 libraries finds atomics mode initialized
