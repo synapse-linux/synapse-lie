@@ -1,3 +1,12 @@
+The [fixed-input SGEMM check](docs/development/validation/mini-reference-sgemm-r1223-r1226-2026-11-18.json)
+passes 112 synthetic executions across two processes, with exact repeatability
+and independent FP64 checks. The observed atomics mode is zero. This narrows
+the reference investigation without explaining its whole-model variation.
+A source audit identifies top-k boundary ties as a separately testable
+hypothesis; no actual membership change or production fix is yet demonstrated.
+The GPU scope is released and externally verified. **Original high/medium remain
+16/19; three anomalies closed / five open.**
+
 The [unmodified reference repeatability control](docs/development/validation/mini-reference-repeatability-r1218-r1222-2026-11-18.json)
 finds different final logits in two executions of the same saved F32 reference,
 input and runtime: centered RMS 1.414881, maximum absolute difference 7.298150.

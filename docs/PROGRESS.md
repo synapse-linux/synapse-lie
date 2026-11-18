@@ -1,3 +1,32 @@
+## 2026-11-18 — R1223–R1226: fixed SGEMM repeats; reference cause remains open
+
+An audit of the actual pinned ROCm10 libraries finds atomics mode initialized
+to zero unless overridden by `ROCBLAS_DEFAULT_ATOMICS_MODE`. Past process
+environments were not recorded, so this is not a retrospective runtime claim.
+R1225 observes mode zero directly on every handle under a clean BLAS environment.
+
+Two independent synthetic GPU processes execute 112 SGEMMs at reached HC-down
+geometry (M320/K10240, N2048/464/1) and a tiny known-answer case. All output
+arrays repeat bit-for-bit. Independent FP64 checks on 15,384 selected values
+pass; dyadic cases are exact, full-mantissa maximum absolute error is below
+0.0001 and within the declared local bound. No model or performance claim.
+Four normal/sanitized HOST CTests pass, including nine lifecycle cases per mode;
+the sandbox LSan/ptrace failure is preserved. Five wrong saved comparisons are
+rejected. All 195 collected hashes and local review match; external retirement
+passes after release at 22:31:58 UTC. No owned GPU work remains.
+
+The next source hypothesis is distinct from BLAS atomics: the reference HIP
+radix top-k chooses equal boundary keys using arrival-order counters. QSA
+replicates block scores to cells, selects top_k+ratio-1 IDs and converts them
+to a mask. A HOST synthetic witness shows two valid selected sets can differ;
+it does not prove the actual GPU chooses both or that original failures use
+such a tie. Compare selected membership, not raw ID order, before changing an
+algorithm or running another whole prefix. The completed SGEMM and first-block
+controls must not be repeated unchanged.
+
+Production and original Mini are unchanged: **high/medium 16/19, three anomalies
+closed / five open**. [Exact evidence and limits](development/validation/mini-reference-sgemm-r1223-r1226-2026-11-18.json).
+
 ## 2026-11-18 — R1218–R1222: F32 reference repeatability fails
 
 R1222 runs the exact saved R1172 frontend twice, with identical physical input,

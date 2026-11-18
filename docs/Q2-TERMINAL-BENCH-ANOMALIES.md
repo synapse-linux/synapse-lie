@@ -11,6 +11,23 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1225 narrows the repeatability investigation: 112 fixed-input synthetic SGEMMs
+on the exact target runtime are bit-identical within and across two processes.
+Independent FP64 comparisons pass; actual atomics mode is zero. This does not
+qualify the unstable whole-model reference or recover its past environment.
+All 195 collected hashes, local review and external retirement pass; no model
+or original task is run and no production fix is justified by this alone.
+
+R1226 identifies a source-supported alternative to test: reference radix top-k
+uses arrival order to select equal boundary keys, while QSA expands block scores
+and selects a fixed top_k+ratio-1 width. A synthetic HOST witness demonstrates
+permitted differing memberships, not an observed GPU race or an original-task
+cause. Verify actual cutoff ties/selected sets before any fix; changing only the
+order of the same IDs does not change the downstream attention mask. Do not
+repeat the completed unchanged SGEMM or first-block checks.
+**High/medium 16/19, three anomalies closed / five open remain unchanged.**
+[Source/runtime audit, actual numerical check and next hypothesis](development/validation/mini-reference-sgemm-r1223-r1226-2026-11-18.json).
+
 R1222 exposes a missing prerequisite in the reference comparison: two executions
 of the exact saved R1172 F32 frontend, input and runtime, without the new operand
 observer, do not reproduce each other or the historical row. All 248,320 values

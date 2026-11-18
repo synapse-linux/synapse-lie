@@ -1,3 +1,17 @@
+## 2026-11-18 — R1225 synthetic SGEMM scope released
+
+Plan `cb7c224d1a9f9b9c2c4ff38d0c9d2780157e6d2e74feccfb2704758214204449`
+admits at 22:31:52 UTC against the actual failed-review/clean-retirement R1222
+receipts. Two bounded synthetic GPU processes, no model payload or task retry.
+Preflight/workload/review and external verification exit 0; 195 collected hashes
+and local review verify. Strong receipt
+`185d535e1606f8a4dda787b138164f5e787b2f168ac311d8997b24ec2003503c`;
+release `24d8471bf0d0c2271a052ce52f67822e1f2e39940e8a24a3d5493ed16f1ca94c`
+at 22:31:58 UTC. Owned process/group scans, KFD, ports, model metadata and receipt
+checks pass. No owned workload remains. Any later window needs fresh admission.
+Owner-waived `leases=[]`, no peer ACK, reservation or future grant.
+[Numerical scope and limitations](development/validation/mini-reference-sgemm-r1223-r1226-2026-11-18.json).
+
 ## 2026-11-18 — R1221/R1222 released; failed numerical reviews preserved
 
 R1221 captures the fixed prompt-tail BLAS operands; R1222 runs two unmodified

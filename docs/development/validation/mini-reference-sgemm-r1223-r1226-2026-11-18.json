@@ -1,0 +1,240 @@
+{
+  "schema": "synapse-lie.mini-reference-repeatability-narrowing.v1",
+  "date": "2026-11-18",
+  "objective": "Resolve original Mini anomalies without modifying its harness, parser, tasks, verifier or rewards",
+  "original_results": {
+    "high_pass": 16,
+    "medium_pass": 16,
+    "total": 19,
+    "anomalies_closed": 3,
+    "anomalies_open": 5
+  },
+  "production_changed": false,
+  "original_task_retry": false,
+  "quality_cause_or_fix_proven": false,
+  "runtime_audit": {
+    "evidence": "evidence/mini-reference-repeatability-source-20261118-r1223",
+    "libraries": {
+      "librocblas.so.5": "d05939967b5f1bd184a4b8c1c77509c87a0abae3f0b3d079ba9d68ed1ddc50a5"
+    },
+    "findings": [
+      {
+        "symbol": "hipblasCreate",
+        "address": "0x57ff0",
+        "finding": "Forwards to rocblas_create_handle; no atomics setter call."
+      },
+      {
+        "symbol": "rocblas_get_atomics_mode",
+        "address": "0x14bfd80",
+        "finding": "Reads int at handle+0x18."
+      },
+      {
+        "symbol": "_ZN15_rocblas_handleC1Ev",
+        "address": "0x14b9ae8",
+        "finding": "Zero store at offset0xc covers offset0x18. Environment override is read at0x14b9b9a and nonzero numeric value writes1 at0x14b9bb8. ELF string0x1780b2 is ROCBLAS_DEFAULT_ATOMICS_MODE."
+      }
+    ],
+    "limits": [
+      "Default zero is a static fact for this exact binary, not an observed mode in past processes.",
+      "R1222 did not record inherited ROCBLAS/GGML override environment.",
+      "No root cause for the unmodified reference non-repeatability or original Mini failures is established."
+    ],
+    "method": "GNU objdump plus bounded ELF reads, not REA tool output"
+  },
+  "HOST": {
+    "focused_CTests": 4,
+    "lifecycle_cases_per_mode": 9,
+    "comparison_methods_per_mode": 4,
+    "ASan_UBSan_default_LSan": true,
+    "initial_LSan_ptrace_failure_preserved": true,
+    "new_GPU_compile": false,
+    "local_peak_cpu_C": 82.25
+  },
+  "GPU": {
+    "run": "halo-q2-blas-repeat-gpu-20261118-r1225",
+    "plan_sha256": "cb7c224d1a9f9b9c2c4ff38d0c9d2780157e6d2e74feccfb2704758214204449",
+    "admission": "2026-11-18T22:31:52.644505+00:00",
+    "released_at": "2026-11-18T22:31:58.255508+00:00",
+    "strong_sha256": "185d535e1606f8a4dda787b138164f5e787b2f168ac311d8997b24ec2003503c",
+    "release_sha256": "24d8471bf0d0c2271a052ce52f67822e1f2e39940e8a24a3d5493ed16f1ca94c",
+    "preflight_exit": 0,
+    "workload_exit": 0,
+    "review_exit": 0,
+    "external_exit": 0,
+    "processes": 2,
+    "SGEMM_calls": 112,
+    "all_outputs_bit_repeatable": true,
+    "cross_process_identical": true,
+    "actual_atomics_mode": 0,
+    "cases": [
+      {
+        "m": 3,
+        "n": 4,
+        "k": 5,
+        "pattern": 0,
+        "repeats": 8,
+        "all_outputs_repeatable": true,
+        "compared_FP64_values": 12,
+        "max_abs_error": 0.0,
+        "output_sha256": "f4869251fc23b3a0e07a298efc647a5de54736f8e70a7fa1d88b776aa4a9dd44",
+        "actual_atomics_mode": 0
+      },
+      {
+        "m": 320,
+        "n": 2048,
+        "k": 10240,
+        "pattern": 0,
+        "repeats": 8,
+        "all_outputs_repeatable": true,
+        "compared_FP64_values": 1280,
+        "max_abs_error": 0.0,
+        "output_sha256": "2b85316f0975d5156a02c0529adcf0b848efb2fd43fc39445c46ec49e16fe381",
+        "actual_atomics_mode": 0
+      },
+      {
+        "m": 320,
+        "n": 464,
+        "k": 10240,
+        "pattern": 0,
+        "repeats": 8,
+        "all_outputs_repeatable": true,
+        "compared_FP64_values": 1280,
+        "max_abs_error": 0.0,
+        "output_sha256": "bc685249e10e433354160e78794164332bbe6732284419e535b6c9351c5e2c70",
+        "actual_atomics_mode": 0
+      },
+      {
+        "m": 320,
+        "n": 1,
+        "k": 10240,
+        "pattern": 0,
+        "repeats": 8,
+        "all_outputs_repeatable": true,
+        "compared_FP64_values": 1280,
+        "max_abs_error": 0.0,
+        "output_sha256": "c680c64ff77124847b649ff4a5c41cd3902acd256e56acb9938e1e064193d61e",
+        "actual_atomics_mode": 0
+      },
+      {
+        "m": 320,
+        "n": 2048,
+        "k": 10240,
+        "pattern": 1,
+        "repeats": 8,
+        "all_outputs_repeatable": true,
+        "compared_FP64_values": 1280,
+        "max_abs_error": 8.819437392304508e-05,
+        "output_sha256": "bb6dd2b0b6d4952b8d8e341303be9d82cb2a84796ae7782827a7cff3fda4558e",
+        "actual_atomics_mode": 0
+      },
+      {
+        "m": 320,
+        "n": 464,
+        "k": 10240,
+        "pattern": 1,
+        "repeats": 8,
+        "all_outputs_repeatable": true,
+        "compared_FP64_values": 1280,
+        "max_abs_error": 9.988741026312198e-05,
+        "output_sha256": "4301f4a4adc9862e007d30dfe7ecd407af031ba43bd36c1f1e8fa008f8e6b03f",
+        "actual_atomics_mode": 0
+      },
+      {
+        "m": 320,
+        "n": 1,
+        "k": 10240,
+        "pattern": 1,
+        "repeats": 8,
+        "all_outputs_repeatable": true,
+        "compared_FP64_values": 1280,
+        "max_abs_error": 7.707870645035086e-05,
+        "output_sha256": "98f0aae85cb169b780fbaa7f45df149478e10f09641251d897fabc2af47c5316",
+        "actual_atomics_mode": 0
+      }
+    ],
+    "FP64_comparisons": 15384,
+    "collected_hashes": 195,
+    "local_review_matches_remote": true,
+    "negative_controls_rejected": [
+      "one-bit-repeat-mismatch",
+      "repeatable-wrong-math",
+      "unexpected-runtime-state",
+      "wrong-independent-oracle",
+      "missing-case"
+    ],
+    "limits": [
+      "Synthetic inputs; no proof of whole-model repeatability or accuracy.",
+      "No retrospective observation of R1222 runtime atomics/environment.",
+      "The fixed HC-down shapes are qualified; other shapes, graph edges and state remain outside scope."
+    ]
+  },
+  "next_source_hypothesis": {
+    "evidence": "evidence/mini-reference-topk-source-20261118-r1226",
+    "findings": [
+      {
+        "file": "ggml/src/ggml-cuda/top-k.cu",
+        "lines": [
+          171,
+          179,
+          274,
+          282
+        ],
+        "fact": "HIP no-CUB path chooses radix for ncols>1024; radix equal-key gather uses atomicAdd rank without an index tie-break."
+      },
+      {
+        "file": "src/models/qwen4exp.cpp",
+        "lines": [
+          1016,
+          1038,
+          1089,
+          1112
+        ],
+        "fact": "QSA expands pooled block scores to tokens, selects top_k+ratio-1 cells and converts selected IDs into an attention mask."
+      },
+      {
+        "file": "src/llama-memory-hybrid-idx.cpp",
+        "lines": [
+          765,
+          788
+        ],
+        "fact": "The always-visible incomplete tail begins at floor((q+1)/ratio)*ratio."
+      }
+    ],
+    "HOST_witness": {
+      "passed": true,
+      "classification": "HOST-SYNTHETIC-PERMITTED-ORDER-WITNESS",
+      "GPU_used": false,
+      "model_inference": false,
+      "valid_topk_sets": 2,
+      "sets_differ": true,
+      "symmetric_difference": 2,
+      "higher_count": 2048,
+      "boundary_tie_count": 4,
+      "rank": 3,
+      "actual_GPU_scheduling_observed": false
+    },
+    "limits": [
+      "A legal alternative ordering is not a measured GPU schedule.",
+      "Equal-score membership instability has not been observed in the original failed prefix.",
+      "Nonstable output order alone would not change the downstream mask. Only a changed selected set matters.",
+      "No reference or LIE algorithm has been patched and original suite score is unchanged."
+    ],
+    "next_required": "Bind the selected top-k implementation and boundary tie/membership at a fixed synthetic or retained input. Check sorted membership, not raw ID order. No new full-prefix replay without a discriminating check."
+  },
+  "lease_policy": "owner-waived-five-fds",
+  "leases": [],
+  "peer_ACK_claimed": false,
+  "future_grant": false,
+  "remaining": [
+    "The full reference F32 non-repeatability is unexplained; the completed fixed-input HC-down SGEMM check must not be repeated unchanged.",
+    "Bind actual top-k selection/ties and compare membership before modifying either engine or retrying the original prefix.",
+    "Original semantic/generation failures, source-budget real-server qualification and retained Docker/tmux wait attribution remain open."
+  ],
+  "evidence_sha256": {
+    "evidence/mini-blas-repeat-gpu-20261118-r1225/result.json": "7b75d77fb7ea04d3eb4eb1a957c3861136d3d1cc323f059fcdf7e9da3f0f24e5",
+    "evidence/mini-blas-repeat-gpu-20261118-r1225/local-independent-review.json": "d38c582d61856891af7069489ec9adf58f1aed1b8b0ea5bb78e19629c7d09c93",
+    "evidence/mini-reference-repeatability-source-20261118-r1223/result.json": "43e981221c796dcabe1a889b2e5f95eb2f4e28268e2542a97356322059a7fc16",
+    "evidence/mini-blas-repeat-kit-20261118-r1224/result.json": "10ee63ea39094e48c5d8e9828e7c13283f47a757ea6c6e3c35fd3eba5f0877cd",
+    "evidence/mini-reference-topk-source-20261118-r1226/result.json": "a613bf693e634787543524a106c2b29351e3af02aab22f680f072350b2117691"
+  }
+}
