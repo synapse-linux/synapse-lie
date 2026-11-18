@@ -1,3 +1,46 @@
+## 2026-11-18 — R1207–R1210 binds and checks the first router/shared inputs
+
+R1208 passively captures fifteen files (11,216,192 bytes) from the last sixteen
+rows of the first 2048-token prefill block. Actual calls confirm an F32 router
+projection (513 by 2560, ten expert IDs), the shared Q8 gate/up pair (640 by
+2560), and its F16-input down projection (2560 by 640). Producer/consumer
+pointers and bytes agree. The HC F32/F16/Q8 anchor matches R1204; all 248,320
+final logits remain identical to the retained original failure.
+
+R1210 independently evaluates captured operands in FP64 on the GPU, after a
+synthetic known-answer gate. All predefined local bounds pass, and twelve
+wrong-channel/row/scale/nonfinite comparisons are rejected.
+
+| Observed stage | Values | Relative L2 | Maximum absolute error |
+| --- | ---: | ---: | ---: |
+| F32 router projection | 8,208 | 7.28749e-7 | 2.11573e-5 |
+| Shared Q8 gate/up, including native F16 output | 10,240 | 1.94835e-4 | 9.03590e-4 |
+| Shared down on captured native F16 input | 40,960 | 1.86564e-6 | 2.50468e-6 |
+
+Separate representation axes vary only the shared input. Compared with F32,
+Q8 changes the unrounded shared pair by 0.09717% relative L2 and the down
+output by 0.07602%. F16 changes those values by 0.004991% and 0.008115%.
+Down-weight reconstruction and pair-output F16 rounding are fixed in these
+axes. These are local numerical differences, not a demonstrated cause of
+malformed generation, empty final answers or semantic loops. No precision
+change is promoted.
+
+Both scopes have preflight/workload/review exit 0, strong closure, release and
+external verification. All 105 capture and 53 reference files rehash locally;
+both local reviews agree. No owned GPU job remains. Six normal/sanitized
+CTests pass with ASan/UBSan/default LSan: 72 transport, 13 module-owner and ten
+input-reader cases per mode. Eleven synthetic review controls pass. The
+production numerical objects and default-off client body are unchanged.
+
+The router matrix is checked; selection/normalization of its captured top-ten
+IDs/weights is not independently qualified yet. Routed IQ2/Q2 operands and the
+final MoE combine remain outside this scope, as do later layers. Finish that
+coherent interval before proposing a causal whole-prefix precision experiment.
+Do not repeat the completed HC/GDN/router-projection/shared controls. Original
+Mini/Harbor and rewards remain unchanged: **high and medium 16/19; three closed
+and five open anomaly IDs**.
+[Actual inputs, independent equations, limits and receipts](development/validation/mini-moe-input-r1207-r1210-2026-11-18.json).
+
 ## 2026-11-18 — R1203–R1206 checks first FFN HC and its packed activation view
 
 The passive observer extends the qualified first-GDN/combine pointer chain to

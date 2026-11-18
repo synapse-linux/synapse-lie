@@ -15,6 +15,13 @@
 #endif
 static lie_qual_hc_trace *hc_combine;
 #endif
+#ifdef LIE_QUAL_MOE_INPUT
+#include "moe_input_trace.h"
+#if defined(LIE_QUAL_HC_FFN) || defined(LIE_QUAL_HC_COMBINE) || defined(LIE_QUAL_GDN_OUTPUT) || defined(LIE_QUAL_GDN_STATE) || defined(LIE_QUAL_SSM_PROJECTION) || defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
+#error "Use one independently qualified observation per client"
+#endif
+static lie_qual_mi_trace *moe_input;
+#endif
 #ifdef LIE_QUAL_HC_FFN
 #include "hc_ffn_trace.h"
 #if defined(LIE_QUAL_HC_COMBINE) || defined(LIE_QUAL_GDN_OUTPUT) || defined(LIE_QUAL_GDN_STATE) || defined(LIE_QUAL_SSM_PROJECTION) || defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
@@ -129,6 +136,13 @@ struct hc_output {int dir;json_object *inventory;};
 static bool hc_write(void *data,enum lie_qual_hc_role role,const void *values,size_t bytes) {
     struct hc_output *out=data;const char *name=lie_qual_hc_filename(role);
     return name&&bytes==lie_qual_hc_bytes(role)&&blob(out->dir,name,values,bytes,out->inventory);
+}
+#endif
+#ifdef LIE_QUAL_MOE_INPUT
+struct mi_output {int dir;json_object *inventory;};
+static bool mi_write(void *data,enum lie_qual_mi_role role,const void *values,size_t bytes) {
+    struct mi_output *out=data;const char *name=lie_qual_mi_filename(role);
+    return name&&blob(out->dir,name,values,bytes,out->inventory);
 }
 #endif
 #ifdef LIE_QUAL_HC_FFN
@@ -437,6 +451,17 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
             continue;
         }
 #endif
+#ifdef LIE_QUAL_MOE_INPUT
+        if(moe_input&&!moe_input->sealed&&at==chunk) {
+            if(chunk!=2048)return false;
+            lie_qual_mi_wrap_bind(moe_input);
+            bool good=!interrupted&&lie_sequence_prefill(sequence,prompt,at,error)==LIE_OK;
+            lie_qual_mi_wrap_bind(NULL);
+            bool retired=lie_qual_mi_retire(moe_input);
+            if(!good||!retired||moe_input->failed||!moe_input->sealed)return false;
+            continue;
+        }
+#endif
 #ifdef LIE_QUAL_HC_FFN
         if(hc_ffn&&!hc_ffn->sealed&&at==chunk) {
             if(chunk!=2048)return false;
@@ -626,6 +651,13 @@ int main(int argc, char **argv) {
     if(chunk!=2048||prompt_count<2048||!lie_qual_hc_init(&hc_sink,
         lie_qual_hc_hip_copy,lie_qual_hc_hip_drain,hc_write,&hc_artifacts))goto done;
     hc_combine=&hc_sink;
+#endif
+#ifdef LIE_QUAL_MOE_INPUT
+    lie_qual_mi_trace mi_sink={0};bool mi_retired=false;
+    struct mi_output mi_artifacts={dir,inventory};
+    if(chunk!=2048||prompt_count<2048||!lie_qual_mi_init(&mi_sink,
+        lie_qual_mi_hip_copy,lie_qual_mi_hip_drain,mi_write,&mi_artifacts))goto done;
+    moe_input=&mi_sink;
 #endif
 #ifdef LIE_QUAL_HC_FFN
     lie_qual_ffn_trace ffn_sink={0};bool ffn_retired=false;
@@ -869,6 +901,18 @@ done:
     json_object_object_add(report,"hc_combine",hc_report);
     if(!hc_retired||hc_sink.failed||!hc_sink.sealed)ok=false;
 #endif
+#ifdef LIE_QUAL_MOE_INPUT
+    moe_input=NULL;lie_qual_mi_wrap_bind(NULL);
+    mi_retired=lie_qual_mi_retire(&mi_sink);
+    json_object *mi_report=json_object_new_object();
+    number(mi_report,"records",mi_sink.records);number(mi_report,"bytes",mi_sink.bytes_written);
+    boolean(mi_report,"complete",mi_sink.sealed&&!mi_sink.failed&&mi_sink.records==LIE_QUAL_MI_COUNT);
+    number(mi_report,"router_storage",mi_sink.router_plan.storage);number(mi_report,"router_variant",mi_sink.router_plan.variant);
+    boolean(mi_report,"router_cached",mi_sink.router_plan.cached);number(mi_report,"experts_used",mi_sink.used);
+    boolean(mi_report,"pending_copy",mi_sink.pending);boolean(mi_report,"retired",mi_retired);
+    json_object_object_add(report,"moe_input",mi_report);
+    if(!mi_retired||mi_sink.failed||!mi_sink.sealed)ok=false;
+#endif
 #ifdef LIE_QUAL_HC_FFN
     hc_ffn=NULL;lie_qual_ffn_wrap_bind(NULL);
     ffn_retired=lie_qual_ffn_retire(&ffn_sink);
@@ -963,6 +1007,9 @@ done:
 #ifdef LIE_QUAL_HC_COMBINE
     if(hc_retired) {
 #endif
+#ifdef LIE_QUAL_MOE_INPUT
+    if(mi_retired) {
+#endif
 #ifdef LIE_QUAL_HC_FFN
     if(ffn_retired) {
 #endif
@@ -975,6 +1022,10 @@ done:
 #ifdef LIE_QUAL_HC_COMBINE
     }
     if(!lie_qual_hc_destroy(&hc_sink))ok=false;
+#endif
+#ifdef LIE_QUAL_MOE_INPUT
+    }
+    if(!lie_qual_mi_destroy(&mi_sink))ok=false;
 #endif
 #ifdef LIE_QUAL_HC_FFN
     }
