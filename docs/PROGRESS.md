@@ -1,3 +1,32 @@
+## 2026-11-19 — R1238: source-budget server integration complete
+
+The R1180 diagnostic correction now reaches the real original-weight HTTP
+server. A coherent C17 rebuild changes only four diagnostic source files;
+all six retained numerical archives and imported ELF interfaces are unchanged.
+Existing R1191 normal/ASan/UBSan/default-LSan results cover the same sources.
+The new masked build and link checks pass; HOST peak temperature is 93 C.
+
+Two sequential MTP-enabled requests (16 physical prompt tokens, eight output
+tokens each) produce identical physical IDs and finish state, with seven draft
+tokens each. Both server exits are zero. Selected capture forwards nine source
+callbacks while permitting just one stored record; this request selects no stop
+record. Its 16M source ceiling, one initial-target anchor, complete source
+coverage and final I/O all pass. This is integration evidence; the >4M callback
+boundary is covered by the earlier 4,687,635-callback HOST fixture, not this
+short GPU request. No original task or throughput claim is made.
+
+All 79 collected hashes and the independent local review agree; eight invalid
+saved controls are rejected. The immediate external checker returned exit1
+because both port binds failed, despite empty owned-process/group/KFD scans.
+The unchanged checker later returned exit0, with both ports free and exact
+registry/boot/model/receipt checks. Both receipts are retained separately; the
+initial port-failure cause was not captured. No original failed trace is repaired.
+
+This closes the pending diagnostic integration, not a generation-quality issue:
+**high/medium remain 16/19; three stable anomalies closed / five open**.
+No original Mini retry, harness patch, numerical policy or deployment change.
+[Exact qualification and limits](development/validation/mini-source-budget-server-r1237-r1238-2026-11-19.json).
+
 ## 2026-11-19 — R1234/R1236: actual QSA membership stays stable
 
 The actual failed-prefix QSA observation records 192 final query rows (12 layers

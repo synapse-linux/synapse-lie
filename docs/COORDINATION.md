@@ -20953,3 +20953,42 @@ This is not release or a new admission. Any actual use of the prototype needs
 separate lifecycle/HTTP qualification and a fresh frozen scope after full R1118
 retirement, plus actual writer exit and final physical/inventory bindings.
 [Qualified HOST source, exits, source-only statuses and remaining gates](development/validation/mini-initial-target-anchors-host-r1123-2026-11-15.json).
+
+
+## 2026-11-19 — R1238 source-budget server integration frozen
+
+Run `halo-q2-source-budget-server-20261119-r1238`, plan SHA256
+`8c23aafd02593a29403c86b6c7609ce818b19a75a61400929cf8a16c91f5be74`.
+R1236 strong/release and fresh external retirement, registry, boot, KFD,
+model metadata, CPU/RAM/disk and loopback ports passed read-only.
+Owner waiver: leases=[]/owner-waived-five-fds; no peer ACK or future grant.
+Same newly linked C17 server, six unchanged numerical archives, 59 coherent
+C17 archives; only the four R1180 diagnostic source files differ from R1125.
+Two masked preflights; two sequential owned HTTP servers, one request each,
+MTP on, C1, capacity262144/chunk2048, RAM0/liveOFF, temperature0/seed4242,
+eight output tokens maximum. One server has no sampling observer; the other
+selects the retained stop-token ID with one stored-record limit, 16M source
+callback limit and first-target anchors. Physical prompt/output/finish and
+actual diagnostic closure are independently checked; no Mini task or quality
+score, no throughput claim, no assertion of four million live GPU callbacks.
+The historical >4M callback boundary remains covered by R1180 HOST fixtures.
+Readiness300s/server, request60s, workload800s, whole1200s, CPU100C. Stop on
+first failure; keeper owns retirement, collection/review, strong closure,
+release and external verification. No remote build/install/tuning/cleanup.
+
+### R1238 FINE with separately reconciled external port check
+
+Preflight/workload/review0; both original-weight HTTP server exits0 and identical
+physical outputs. Strong `8a03a5c9d9d8a4becdf40bee1f9b40a6c53b0e5d65071d6d16a866b36c02cf3e`;
+release `3d80e053301660f5801f472c1b564bacec009277141d8205a05d394e002f6540`
+at `2026-11-18T23:46:33.996020+00:00`.
+Original external-check exit1 remains preserved: owned scans/KFD/receipt/boot/
+model checks pass but both immediate port binds fail. The unchanged checker
+passes later at `2026-11-18T23:48:07.396620+00:00`, stored separately in
+`external-check-delayed.json` and `external-check-delayed-exit.json`. No process
+was killed or new inference started for that check. Cause of the first failed
+bind was not observed; do not claim TIME_WAIT as established fact.
+79 artifacts rehash; independent local replay agrees and eight saved-invalid
+controls are rejected. No owned job, FD, lease or reservation remains. A later
+scope must preserve original exit1 and bind the delayed receipt explicitly,
+then repeat fresh runtime ownership/registry/ports checks. No future grant.

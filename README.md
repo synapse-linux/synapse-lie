@@ -1,3 +1,11 @@
+The [source-budget server integration](docs/development/validation/mini-source-budget-server-r1237-r1238-2026-11-19.json)
+is now qualified on two short original-weight MTP requests: traced and untraced
+physical outputs match and both servers close successfully. Six numerical
+archives remain unchanged. The first external port check failed; its separately
+retained later check passes. All 79 collected hashes and local review agree.
+This completes a diagnostic correction, not a quality fix: **high/medium remain
+16/19; three anomalies closed / five open**. No original task was retried.
+
 The [actual QSA top-k check](docs/development/validation/mini-reference-topk-actual-r1233-r1236-2026-11-19.json)
 captures 192 last-query rows from a retained failed prefix, then replays four
 real score vectors: all 4,096 checked selections keep the original membership.
