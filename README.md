@@ -1,7 +1,15 @@
+The [unmodified reference repeatability control](docs/development/validation/mini-reference-repeatability-r1218-r1222-2026-11-18.json)
+finds different final logits in two executions of the same saved F32 reference,
+input and runtime: centered RMS 1.414881, maximum absolute difference 7.298150.
+The earlier historical-row mismatch cannot be attributed solely to observation.
+Internal reference captures remain unqualified; failed reviews are preserved.
+Both diagnostic scopes are externally retired, with no production quality fix
+or original task retry. **High and medium remain 16/19; 3 closed / 5 open.**
+
 The [final-prompt observation check](docs/development/validation/mini-prompt-tail-r1215-r1217-2026-11-18.json)
 captures 96 LIE endpoints at token 31,183 and preserves the original failed
-prompt's complete logits exactly. The reference callback changes its own final
-row, so the paired comparison is rejected and its failed review is retained.
+prompt's complete logits exactly. The observed reference differs from its saved
+baseline, so the paired comparison is rejected and its failed review is retained.
 Both scopes are externally retired. No production quality fix or task retry:
 **original high and medium remain 16/19; three anomalies closed / five open**.
 

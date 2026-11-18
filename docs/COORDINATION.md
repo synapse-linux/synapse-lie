@@ -1,10 +1,28 @@
+## 2026-11-18 — R1221/R1222 released; failed numerical reviews preserved
+
+R1221 captures the fixed prompt-tail BLAS operands; R1222 runs two unmodified
+saved-reference forwards to check repeatability. Both scopes finish
+preflight/workload 0 and review 1. Local review replay and 228/44 artifact
+rehashes agree. Each external keeper check exits 0 with owned process/group
+retirement, KFD, ports, model metadata and receipt checks passed.
+
+Latest R1222 plan is `140dbd39d27fed0920988cb7330c402924d7f5f16fa19b13fd7f0eb23ca227d0`;
+strong receipt `a97eb4f6eb11fe41db2ace9ce89610e827f0136683893e3a33eb6a867492d3b2`;
+release `25156b2e60a02d149f56e242865c95a947ba784a2ba86bd8ec0df3a8603d7594`.
+Release is at 22:05:20 UTC. The receipt's `passed=false` preserves the failed
+numerical review (`unobserved_reference_not_repeatable`); external retirement
+passed. No owned GPU workload remains. Any later scope must pin these actual
+failed-review/clean-retirement receipts and pass fresh live checks.
+Owner-waived `leases=[]`, no peer ACK, reservation or future grant.
+[Exact records](development/validation/mini-reference-repeatability-r1218-r1222-2026-11-18.json).
+
 ## 2026-11-18 — R1216/R1217 released, failed review preserved
 
 R1216 fails masked preflight before model execution (reference Crypto4 loader
 mismatch). R1217 binds that exact failed but externally retired predecessor,
 then runs two bounded diagnostic prefill processes with the Crypto3 frontend.
-Preflight/workload exit 0; review exits 1 because the reference graph observer
-changes the retained final logits. LIE's final row is bit-identical. Both
+Preflight/workload exit 0; review exits 1 because the observed reference final
+logits differ from the retained baseline. LIE's final row is bit-identical. Both
 original failure verdicts remain unchanged. Two external owned-process/group
 scans, KFD/model/ports and receipt checks pass; no owned workload remains.
 

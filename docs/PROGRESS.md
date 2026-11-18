@@ -1,3 +1,35 @@
+## 2026-11-18 — R1218–R1222: F32 reference repeatability fails
+
+R1222 runs the exact saved R1172 frontend twice, with identical physical input,
+F32 setting and runtime/reference libraries, without the new operand observer.
+Both processes exit 0, but neither reproduces the historical row and they also
+differ from each other. All 248,320 final values differ; centered RMS is
+1.414881 and maximum absolute difference is 7.298150. This establishes failed
+bit-repeatability for this exact reference case, not its underlying cause.
+The earlier F32 baseline had only one execution of this target input.
+
+The earlier R1217/R1221 mismatches therefore cannot be assigned exclusively to
+the observers. Their frozen failure codes and reviews remain unchanged, and
+their reference operands remain unqualified for paired causal attribution.
+Do not relax the final-row gate or treat this reference as an accuracy oracle.
+The bounded LIE captures and independent fixed-input GPU checks retain their
+existing scope; they do not establish complete model accuracy or Mini quality.
+
+R1221 uses a private C17 BLAS row-copy client with original graph submission,
+95 full-tail HC calls and 190 copied rows. The final reference FFN/head gather
+uses singleton paths; the initial 96-call R1219 plan was withdrawn before stage.
+Four normal/sanitized HOST CTests pass with ASan/UBSan/default LSan. Initial
+ptrace/link failures remain recorded. No production numerical code changes.
+
+Both actual scopes finish preflight/workload 0 and review 1; local reviews
+match and 228/44 collected hashes verify. External retirement passes in both;
+R1222 releases at 22:05:20 UTC. No owned GPU work remains. Next local analysis
+must locate a source-supported repeatability defect or a deterministic reference
+path before any further paired capture; do not repeat unchanged full-prefix or
+completed first-block controls. **Original high/medium remain 16/19; three
+anomaly IDs closed / five open. No quality fix or original task retry.**
+[Exact identities, distances, failures and receipts](development/validation/mini-reference-repeatability-r1218-r1222-2026-11-18.json).
+
 ## 2026-11-18 — R1215–R1217: final-prompt capture, reference observer rejected
 
 The diagnostic now separates absolute token position from the current graph's
@@ -16,6 +48,10 @@ not** (centered RMS 0.7576903). The frozen reviewer therefore exits 1; local
 replay agrees and all 238 collected artifact hashes verify. External retirement
 passes for both scopes; no owned GPU workload remains. Workload completion is
 not a passed numerical comparison or a quality repair.
+
+Attribution limit added after R1222: the unmodified F32 reference itself is not
+bit-repeatable for this case; the historical mismatch alone does not prove
+observer causality. The frozen review failure remains valid.
 
 Source inspection shows that the reference graph callback submits graph views
 ending at observed tensors and synchronizes between them. This can alter fusion

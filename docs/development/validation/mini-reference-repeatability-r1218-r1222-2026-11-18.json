@@ -1,0 +1,182 @@
+{
+  "schema": "synapse-lie.reference-repeatability-qualification.v1",
+  "date": "2026-11-18",
+  "HOST_transport": {
+    "passed": true,
+    "GPU_used": false,
+    "original_model_forward": false,
+    "production_changed": false,
+    "focused_CTests": 4,
+    "ASan_UBSan_default_LSan": true,
+    "model_argument_used_only_for_pre_model_refusal": true,
+    "original_graph_execution_invariance_pending": true,
+    "binary_sha256": "45ee70fc5deb9be7a882c02c26ac002100a055cd40131ef3942b961b8f188354",
+    "source_sha256": {
+      "tools/qualification/reference_cpu_guard.c": "3b21003c6012c168eade2666dd6fc250ad8ce1fd743d6b9350fb93656cde0a69",
+      "tools/qualification/reference-blas-tail-logits.c": "69d0db4aaff3c6c4dbfc7b2bef5e6589854e274cbc23b89c7b0b14c9f3a37e61",
+      "tools/qualification/reference_blas_rows.c": "7c8dfc9e4552863aac6e134d4d41ebed5bbf9185a49fd5c67fc9be0c896fd5f7",
+      "tools/qualification/reference_blas_rows.h": "cbefc3efc059a39e0bdd0e59eea5df7a05325839ffbf0bd470443f2ea202083e",
+      "tools/qualification/reference-prefix-logits.c": "479919785b6ea7232c461e94d4e97f55b20347a486a2679d5d7cbfef1a2a75bb",
+      "tools/qualification/test-reference-blas-rows.c": "47b87ae0b27dcc8a543ee5913199cd635b551f67ce9a5fb6a1a9f7591befd40a"
+    },
+    "unchanged_reference_library_sha256": {
+      "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libllama.so": "675f0ccdfb08a0c4f92439b728f91b80ebc1c58c10ff6199de60bb843ee146a3",
+      "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libggml.so": "b53a5f9a4187a0287f664239f3970f9ebef4f8cfe9bc4a0742a3daf4dc8a5c39",
+      "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libggml-base.so": "c38a210e9638cb318a006d10451ce1ae1721f55da330d3a6b9d1e84a1c0bbecc"
+    }
+  },
+  "initial_HOST_ptrace_and_link_failures_preserved": true,
+  "unstarted_plan_withdrawal": {
+    "state": "WITHDRAWN_BEFORE_STAGE",
+    "plan_sha256": "1607c1b375b17cbc51599cb2af88cb57dfe84ca5b1326102f23a54690ad39145",
+    "reason": "Source graph gathers last-layer FFN to one row: 95 full-batch HC calls, not 96",
+    "GPU_used": false,
+    "admitted": false,
+    "stage_started": false,
+    "future_grant": false
+  },
+  "passive_BLAS_probe": {
+    "passed": false,
+    "plan_sha256": "c27ff7707604b27fe3844d41b634285c4c0b9e08b7df2caca344711ce351f969",
+    "local_review_exit_code": 1,
+    "local_review_matches": true,
+    "local_artifact_hashes_verified": 228,
+    "strong_sha256": "1253e3fe653bbb78be5c5916cae957a0f91d246f6f2d2213ff1e15c0d5d7cbab",
+    "release_sha256": "adae903c3ed090a7c74dbf3b9960a00993e50014ac50f2df5c9014539ff6a85d",
+    "external_sha256": "b617c0431d50921f144fb60ef7007ad3560fa242de93d9b0ae66c415688a9189",
+    "external_exit0": true,
+    "source_sha256": {
+      "evidence/mini-reference-blas-tail-original-20261118-r1221/review_capture.py": "4056c7c1c3b51c0d9c7be900fa5e1a9aee169b364e22a79af985d193a134ce30",
+      "evidence/mini-reference-blas-tail-original-20261118-r1221/scope_validation.py": "9583745a18682cfc8af94eb6ba1047aca7a6f29bd830c8c9dcd65317bbccbeef",
+      "evidence/mini-reference-blas-tail-original-20261118-r1221/capture_session.py": "5bf2eecbc03ec95301b62e5a7ddea5ffad2f099381e2be5dd7bc0aa8743ddb6e",
+      "evidence/mini-reference-blas-tail-original-20261118-r1221/preflight.py": "05fb2dfac4a0d1b3a2a67d22c58871655cc4cd3b007f349b9286f20e0cf308de",
+      "evidence/mini-reference-blas-tail-original-20261118-r1221/window-controller.py": "9bb5f023beb2b9c090b4565c5c93bc34e236ab3b0f358f432a001b2836ae4de6"
+    },
+    "production_numerics_changed": false,
+    "original_Mini_retry": false,
+    "quality_cause_proven": false,
+    "future_grant": false,
+    "error_category": "observer_changed_final_logits"
+  },
+  "passive_probe_final_distance": {
+    "compared_values": 248320,
+    "different": 248320,
+    "max_abs": 5.931236028671265,
+    "centered_RMS": 1.0361894686268904,
+    "observed_sha256": "ccbc2cc94fc999879ad3aef72a44412f6bd5b7d24d8608e3996e557e8a334185",
+    "baseline_sha256": "9b2be0bf708b0236cbcba480a54348c9999fa9fdcdfbd47b7755d87fb072698d",
+    "matches_rejected_graph_callback_row": false,
+    "quality_cause_proven": false
+  },
+  "original_reference_repeat_control": {
+    "passed": false,
+    "plan_sha256": "140dbd39d27fed0920988cb7330c402924d7f5f16fa19b13fd7f0eb23ca227d0",
+    "local_review_exit_code": 1,
+    "local_review_matches": true,
+    "local_artifact_hashes_verified": 44,
+    "strong_sha256": "a97eb4f6eb11fe41db2ace9ce89610e827f0136683893e3a33eb6a867492d3b2",
+    "release_sha256": "25156b2e60a02d149f56e242865c95a947ba784a2ba86bd8ec0df3a8603d7594",
+    "external_sha256": "263ccd4c0a1347304e4431fbf901df6f98ecf1649b71ef6244078760a9be91fc",
+    "external_exit0": true,
+    "source_sha256": {
+      "evidence/mini-reference-f32-repeat-original-20261118-r1222/review_capture.py": "557d3930ae0a5d0e5892b096fe0ebfb4d87fda74b95bfff9f6df4735e97a0b53",
+      "evidence/mini-reference-f32-repeat-original-20261118-r1222/scope_validation.py": "d4741cd5a6ef7752156a80bb7515f4b4c5d43b5533a39d1d95461c4250ca53ee",
+      "evidence/mini-reference-f32-repeat-original-20261118-r1222/capture_session.py": "e50e3964d730415eebfc2254070c573f5a9bdfe64f0788e1b44e38f4be6b1dbf",
+      "evidence/mini-reference-f32-repeat-original-20261118-r1222/preflight.py": "05fb2dfac4a0d1b3a2a67d22c58871655cc4cd3b007f349b9286f20e0cf308de",
+      "evidence/mini-reference-f32-repeat-original-20261118-r1222/window-controller.py": "99072c7b368ccb0230016b8ddad0ae5cbb8ce79b32ac2dacae0ccd2efb88cdd5"
+    },
+    "production_numerics_changed": false,
+    "original_Mini_retry": false,
+    "quality_cause_proven": false,
+    "future_grant": false,
+    "rows": [
+      {
+        "name": "reference-f32-repeat-a",
+        "sha256": "d1dccd696423b1509fd430e2f5b35892d97102681cb01aa139cc12711adf46c4",
+        "baseline_bit_identical": false,
+        "distance_to_baseline": {
+          "different_values": 248320,
+          "max_abs": 8.241909503936768,
+          "mean_offset": -0.033916977653519934,
+          "centered_RMS": 1.2707610085703382
+        }
+      },
+      {
+        "name": "reference-f32-repeat-b",
+        "sha256": "d304b8a1c900da39c47994791496e3e2814d007c73cd8f59099115cd9a3a9089",
+        "baseline_bit_identical": false,
+        "distance_to_baseline": {
+          "different_values": 248320,
+          "max_abs": 4.943909406661987,
+          "mean_offset": 0.11715099989702402,
+          "centered_RMS": 0.9323342086612463
+        }
+      }
+    ],
+    "pair_distance": {
+      "different_values": 248320,
+      "max_abs": 7.298150300979614,
+      "mean_offset": -0.15106797755054396,
+      "centered_RMS": 1.414881010042991
+    },
+    "repeats_equal": false,
+    "both_equal_baseline": false,
+    "error_category": "unobserved_reference_not_repeatable"
+  },
+  "baseline_identity_audit": {
+    "passed": true,
+    "original_frontend_byte_identical": true,
+    "original_input_sha256": "e0c050acbb821b38bca4efdf7f99af5ba1224499866a5303023b4cc45a1af52c",
+    "original_runtime_and_reference_binding_identical": true,
+    "old_target_F32_repetitions": 1,
+    "new_model_task_attempts": 0,
+    "new_diagnostic_forwards": 2,
+    "no_new_operand_observer": true,
+    "old_plan_sha256": "951fa1421e4caeae53357b1980afad173695d99895c63303aa0f9929e721b323",
+    "baseline_repeatability_previously_qualified": false
+  },
+  "original_Mini": {
+    "high": "16/19",
+    "medium": "16/19",
+    "new_task_attempts": 0,
+    "closed_issues": 3,
+    "open_issues": 5
+  },
+  "production_changed": false,
+  "production_numerical_objects_recompiled": false,
+  "new_model_or_sampler_policy": false,
+  "all_scopes_externally_retired": true,
+  "future_grant": false,
+  "peer_ACK_claimed": false,
+  "leases": [],
+  "lease_policy": "owner-waived-five-fds",
+  "conclusions": [
+    "R1221 preserves whole graph submission but fails the historical final-row invariant. Its captured operands remain unqualified for paired causal attribution.",
+    "R1219 was withdrawn before stage: the pinned reference gathers the last FFN to a singleton, leaving 95 full-batch HC calls rather than 96.",
+    "R1222 reuses the exact R1172 executable, physical input, precision setting and runtime/reference libraries; it adds no new operand observer.",
+    "The two unmodified F32 repeats disagree with each other: the reference output is not bit-repeatable in this exact case. The mismatch cannot be assigned exclusively to the new observer.",
+    "Do not attribute a historical-row mismatch solely to observation without examining the unmodified reference repeats.",
+    "This does not establish a LIE production defect, an accuracy oracle or a Mini quality fix. No EOS mask, task retry or original harness edit."
+  ],
+  "source_sha256": {
+    "tools/qualification/reference_blas_rows.c": "7c8dfc9e4552863aac6e134d4d41ebed5bbf9185a49fd5c67fc9be0c896fd5f7",
+    "tools/qualification/reference_blas_rows.h": "cbefc3efc059a39e0bdd0e59eea5df7a05325839ffbf0bd470443f2ea202083e",
+    "tools/qualification/reference-blas-tail-logits.c": "69d0db4aaff3c6c4dbfc7b2bef5e6589854e274cbc23b89c7b0b14c9f3a37e61",
+    "tools/qualification/test-reference-blas-rows.c": "47b87ae0b27dcc8a543ee5913199cd635b551f67ce9a5fb6a1a9f7591befd40a",
+    "tools/qualification/reference_blas_forward/CMakeLists.txt": "59749797fd9043ea173997d3f79ffff10e88b41b48a2ffc6452c6aa61c112182",
+    "tools/qualification/reference_blas_forward/README.md": "77abdbe43f47d3dddb9933fd8b268f63af440bba6cd053ab3d30cb211e24e71c"
+  },
+  "probe_command_exit_codes": [
+    0
+  ],
+  "probe_external_exit_code": 0,
+  "probe_admission": "2026-11-18T21:49:52.092430+00:00",
+  "probe_actual_frozen_review_exit": 1,
+  "repeat_command_exit_codes": [
+    0,
+    0
+  ],
+  "repeat_external_exit_code": 0,
+  "repeat_admission": "2026-11-18T21:58:51.865351+00:00",
+  "repeat_actual_frozen_review_exit": 1
+}

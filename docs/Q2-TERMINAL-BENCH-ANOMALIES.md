@@ -11,6 +11,26 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1222 exposes a missing prerequisite in the reference comparison: two executions
+of the exact saved R1172 F32 frontend, input and runtime, without the new operand
+observer, do not reproduce each other or the historical row. All 248,320 values
+differ between repeats (centered RMS 1.414881, maximum absolute difference
+7.298150). That historical target had only one F32 execution. Consequently the
+R1217/R1221 mismatch alone cannot prove observer interference. Their frozen
+failed reviews remain unchanged and their reference operands stay unqualified;
+no tolerance is relaxed and no LIE production defect is inferred.
+
+R1221's graph-preserving BLAS probe captures all 95 full-tail HC calls/190 rows;
+the source's last-layer gather excludes the singleton FFN/head calls. The
+96-call R1219 plan was withdrawn before stage. Four normal/sanitized HOST CTests
+pass. R1221/R1222 workload exits are 0, reviews are 1, local replays match,
+228/44 collected hashes verify, and both external retirement checks pass.
+The next analysis must identify a concrete reference repeatability defect or
+deterministic path before another paired capture. Do not repeat unchanged
+full-prefix or completed first-block checks. **No original task retry or quality
+fix: high/medium 16/19, three anomalies closed / five open.**
+[Reference control, probe limits and receipts](development/validation/mini-reference-repeatability-r1218-r1222-2026-11-18.json).
+
 The diagnostic now separates absolute token position from the current graph's
 row count. It captures the last prompt token (31,183) in the 464-row tail after
 fifteen canonical 2048-token chunks. Normal and ASan/UBSan/default-LSan CTests
@@ -2298,7 +2318,7 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-18, completed R1118 / R1214 first MoE / R1190 handoff / R1191 HTTP)
+## Current stable issue register (2026-11-18, R1118 / R1214 / R1190 / R1191 / R1222 repeatability)
 
 **Three closed / five open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
@@ -2315,6 +2335,13 @@ causally isolated comparison at a retained failed generation prefix, after
 auditing existing full-prefix variants. Local representation errors are not
 demonstrated generation causes. This adds no issue closure or task attempt,
 does not qualify later layers and must not reset completed gates to pending.
+
+R1222 limits every use below of the R1172 F32 whole-prefix divergence: the exact
+unmodified reference is not bit-repeatable for this input. Its historical row
+is retained evidence, not a deterministic oracle. Before using internal paired
+distances for A01/A02/A08 attribution, locate a source-supported repeatability
+defect or deterministic path. Do not count this methodological finding as an
+original Mini anomaly closure or change a failed reward.
 
 | Stable issue | Current status | Remaining work |
 | --- | --- | --- |
