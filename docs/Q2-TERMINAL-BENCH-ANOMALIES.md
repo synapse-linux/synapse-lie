@@ -11,6 +11,15 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+The named-thinking source check confirms that Qwen effort selects prompt
+instructions, separately from `reasoning_budget`. `minimal`/`low` and
+`high`/`xhigh` are aliases within their respective instruction groups;
+`medium` adds no effort instruction. No runtime/policy change or quality fix
+follows from this check. After R1189, the next unqualified numerical interval
+is the reached first GDN output projection, whose native caller consumes the
+F16 epilogue through `DenseF16Gemm`. Preserve the already qualified GDN controls
+and require matched projection operands before attributing a discrepancy.
+
 R1187/R1189 now checks the first complete2048-token GDN block: all12,582,912
 raw outputs,786,432 final-state entries,32,768 Q/K rows and6144 epilogue values
 pass predefined GPU-reference diagnostic thresholds. Native decay/beta and

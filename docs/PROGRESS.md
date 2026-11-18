@@ -1,3 +1,22 @@
+## 2026-11-18 — Thinking policy source check and next numerical boundary
+
+The current Qwen CLI/API path parses and forwards named reasoning effort to
+the template; it does not silently convert effort into a numerical token cap.
+`minimal`/`low` share the brief instruction and `high`/`xhigh` share the extended
+instruction; `medium` adds neither. The separate budget remains explicit.
+This is a source-contract check, not a new runtime or quality qualification;
+no generation policy is changed. A zero budget in the inspected original
+empty-final cases is not evidence that the named preset was ignored.
+
+R1186–R1191 is committed as `f95b0550e`. The next unmatched numerical boundary
+after the qualified first GDN is its output projection: the retained actual
+caller passes the F16 GDN output to `DenseF16Gemm(l.ssm_out.data, ...)`.
+The GDN checks do not qualify that matrix operation or the later expert/HC
+graph. Any new numerical comparison must bind those actual operands and
+distinguish fixed-input arithmetic error from different upstream activations;
+another unchanged first-GDN/cache/sampler run adds no coverage. The original
+suite remains16/19, with three stable issue IDs closed and five open.
+
 ## 2026-11-18 — R1186–R1191 GDN checked, headless gap reconciled, HTTP budget validation complete
 
 R1187 executes one new passive original-prefix diagnostic on November16, not a

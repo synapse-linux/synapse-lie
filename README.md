@@ -568,6 +568,11 @@ Named thinking presets are selectable at server startup with
 `--reasoning-effort none|minimal|low|medium|high|xhigh`, using the same C17
 level parser as the API. This selects model prompt policy, not a token cap;
 `--reasoning-budget` remains separate. Existing defaults are unchanged.
+For the current Qwen template, `minimal` and `low` select the same brief
+instruction, `medium` adds no effort instruction, and `high` and `xhigh`
+select the same extended instruction. These aliases are not six distinct
+compute budgets. `none` disables thinking; an explicit token budget is a
+separate control and was zero in the inspected original empty-final cases.
 Server-side numeric defaults can be configured with `--temperature`, `--top-k`
 and `--top-p`. The shared C17 core resolves only omitted request controls at
 admission; explicit values, including `temperature: 0`, take precedence.
