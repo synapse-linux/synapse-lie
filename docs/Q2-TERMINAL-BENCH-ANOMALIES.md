@@ -79,6 +79,35 @@ The repeat took 15 replies, with zero empty replies or detected token-loop
 episodes. The first-attempt suite counts still cover 17 distinct tasks.
 [Native timings, verifier evidence and date controls](development/validation/mini-regex-original-repeat-r1266-2026-11-19.json).
 
+An offline calendar check applied each saved expression to the same IPv4
+address with days 00–32 in each month of 2024. The task allows February
+29. Of 396 probes, 366 dates are valid.
+
+| Saved regex-log solution | Original verifier reward | Valid dates matched out of 366 | Invalid dates accepted out of 30 |
+|---|---:|---:|---:|
+| Earlier LIE medium, DRY length 8 | 1 | 366 | 0 |
+| Selected LIE medium, DRY length 11, first attempt | 1 | 358 | 0 |
+| Selected LIE medium, DRY length 11, repeat | 0 | 348 | 0 |
+| Published Gufo Q4 MTP-7 | 1 | 366 | 0 |
+
+The first selected solution used `[12][1-9]` for days 10–29 of 30-day
+months. It missed the 10th and 20th in April, June, September and November.
+In the repeat the agent applied February's 29-day limit to every month.
+The instruction survived all 20 original requests across these two trials.
+The independent tokenizer reproduced all 286,953 physical input IDs.
+Decoding the recorded output IDs and replaying Harbor's original parser
+reproduced all 23 terminal commands and both parser rejections.
+
+At the first selected solution's incorrect digit, both DRY settings
+deducted 9.37890625 from the logit for `0`. They left the emitted `1`
+unchanged. On a different prefix in the earlier medium run, the model
+emitted the correct `0` despite a smaller deduction of 1.75. In the repeat
+neither setting applied any deduction to any
+candidate across the 20 positions that wrote the day range. The original
+pre-penalty probabilities are unavailable. Across 15 paired first attempts
+that reached inference, the earlier profile passed 12 and the selected
+profile passed 13. [Token, parser, sampler and calendar checks](development/validation/mini-regex-command-and-calendar-2026-11-19.json).
+
 On all 15 tasks that reached inference in both medium profiles, the same binary and Q2 model produced different first replies. The first differing token occurred between positions 3 and 33 inclusive. The archived first inputs differed only in their terminal container identifiers after decoding the physical IDs. Neither run supplied a seed. Through the first different token, replay of both DRY settings on each accepted token history gave zero deductions for every possible target token. In `regex-log` the replies diverged at token 29. The R1264 plan targets a later repeat after 343 generated tokens on the selected trajectory. The original speculative draft histories and random draws are unavailable. [Per-task comparisons and timing definitions](development/validation/mini-paired-first-turns-2026-11-19.json).
 
 The proposed repetition control would extend DRY history to 256 tokens when a 16-token reasoning sequence repeats. That condition stayed false at all 297 recorded decision positions across the three empty replies, including the three stop decisions. The repetition issue and the empty-answer issue still need separate qualification. [Per-turn checks against the original token streams](development/validation/mini-empty-final-history-trigger-2026-11-19.json).

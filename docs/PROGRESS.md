@@ -1,3 +1,14 @@
+## 2026-11-19 — Calendar coverage of the saved Mini solutions
+
+Three original LIE runs used the same Q2 server binary. On an independent
+calendar grid the earlier medium solution matched all 366 valid dates.
+The two selected-medium solutions matched 358 and 348. The public Gufo
+solution matched 366. Across the two selected runs, the original model
+template, tokenizer and Harbor parser reproduced every prompt and command.
+The first selected solution incurred a repetition penalty on the correct
+digit at one position. The repeat wrote its incorrect day range with zero
+penalty on all 20 positions. [Inputs, command delivery and exact sampler deductions](development/validation/mini-regex-command-and-calendar-2026-11-19.json).
+
 ## 2026-11-19 — Original regex-log repeat
 
 The unseeded repeat with Q2, medium thinking, embedded MTP and ROCm 10
