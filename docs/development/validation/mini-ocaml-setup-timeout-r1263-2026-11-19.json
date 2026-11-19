@@ -1,0 +1,26 @@
+{
+  "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "task": "fix-ocaml-gc",
+  "native_result_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+  "passed": false,
+  "rewards": null,
+  "exception_type": "RuntimeError",
+  "exception_message": "Command timed out after 120 seconds",
+  "native_failure_site": "Harbor Terminus2 TmuxSession._install_recording_tools during agent setup",
+  "wall_seconds": 156.342396,
+  "native_phases": {
+    "environment_setup": 7.634716,
+    "agent_setup": 127.065004
+  },
+  "agent_execution_started": false,
+  "verifier_started": false,
+  "completed_model_requests": 0,
+  "MTP": {
+    "mtp_drafted_tokens": 0,
+    "mtp_accepted_tokens": 0
+  },
+  "before_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+  "after_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+  "collection_pending": true
+}
