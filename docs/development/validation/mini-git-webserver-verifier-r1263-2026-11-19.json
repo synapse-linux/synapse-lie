@@ -1,0 +1,70 @@
+{
+  "task": "configure-git-webserver",
+  "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "passed": false,
+  "exception": null,
+  "receipt_sha256": "eddffb530fc9944f23009e780db90b8d9c52013dabc77d24ff98c88a57df9a51",
+  "verifier_stdout_sha256": "059ed2ac0a4eb359d105b91b31db73d0f29a2cbdecdf57ea5a4e31675185174b",
+  "verifier_failure": "Required SSH account 'user' does not exist",
+  "seconds": 526.489068,
+  "reasoning_tokens": 1450,
+  "native": {
+    "agent_steps": 14,
+    "parser_rejections": 0,
+    "empty_rejected_finals": 0,
+    "empty_terminal_waits": 7,
+    "zero_usage_steps": 0,
+    "longest_action_run": 7,
+    "longest_observation_run": 7,
+    "longest_roundtrip_run": 1,
+    "trajectory_sha256": "d3390df7efe9699545424622a470d18216740a35391a5ceab709385ba2d1e7e2",
+    "warnings_only": 0,
+    "warnings_in_rejections": 0
+  },
+  "native_phase_seconds": {
+    "environment_setup": 7.538377,
+    "agent_setup": 63.756031,
+    "agent_execution": 416.924901,
+    "verifier": 16.42801
+  },
+  "targeted_input_checks": [
+    {
+      "physical_prompt_ids": 878,
+      "prompt_sha256": "239405f420f3f9183582fe253111f913912db379df333384dc4b52fbfcb949a2",
+      "request_sha256": "9691522f8b5fbd5ac6ad97671fb5825a1867745999da28c414a03f7ac280b2d1",
+      "decoded_sha256": "3604e528c77832e990636b6ff31934793566900e7aad9ca68c0b4589c542d7b5",
+      "unmodified_task_instruction_present": true
+    },
+    {
+      "physical_prompt_ids": 4960,
+      "prompt_sha256": "9afc81eb7bb614401b67b06c976e892b2d9888ce062b21dcba8ad567798119da",
+      "request_sha256": "9717bf2f8c668632a740610b052c7cbb5122c18f42f49c5e775a25a1fdffcb9d",
+      "decoded_sha256": "e4ad8865dbdbd62400b398109e9c763d2f843549601ed868ae672ac39a3891fb",
+      "unmodified_task_instruction_present": true
+    }
+  ],
+  "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "agent_self_check": "The agent tested a local clone and push. Its terminal calls contained no SSH clone as user. The verifier stopped at the missing account.",
+  "collection_pending": true,
+  "terminal_polls": {
+    "turns": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "requested_seconds_each": 30,
+    "total_requested_seconds": 210,
+    "elapsed_measured_per_poll": false
+  },
+  "timing_reference": {
+    "previous_medium_wall_seconds": 358.137279,
+    "gufo_seconds": 1473.76
+  },
+  "source_inspection_sha256": "9937d8b7e0a55db79be8edbb750eafe52fc81fbaca8c1f189dfcfc59259f05e5"
+}
