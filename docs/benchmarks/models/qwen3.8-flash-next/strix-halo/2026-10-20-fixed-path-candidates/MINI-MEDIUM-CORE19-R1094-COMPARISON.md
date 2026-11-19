@@ -37,6 +37,8 @@ Times are rounded to seconds after aggregation. Gufo passed all 19 tasks. The en
 
 Harbor recorded zero task exceptions. Across 401 native replies the parser rejected 32, including two empty final answers. The agent sent 44 terminal calls with an empty keystroke string. It also sent 32 single newlines during `headless-terminal`. The original LIE audit grouped both under 76 empty waits. One token repetition episode was recorded. [Corrected counts for each task](../../../../../development/validation/mini-native-terminal-waits-r1248-2026-11-19.json).
 
+The native parser returned warnings on 57 of the 401 replies. It accepted 26 of these replies and rejected 31. The `headless-terminal` task accounted for 47 of the 57 warning-bearing turns. [Verified native warning counts](../../../../../development/validation/mini-native-warning-feedback-2026-11-19.json).
+
 In `headless-terminal`, 26 of 29 rejected answers stopped just after opening
 another command object. Turns 47–54 spent 2 min 14 s in decode on eight
 consecutive rejected replies. Turn 55 produced an accepted reply. The 31

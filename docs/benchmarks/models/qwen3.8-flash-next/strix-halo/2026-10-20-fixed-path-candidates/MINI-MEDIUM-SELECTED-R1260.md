@@ -18,6 +18,8 @@
 
 The Cython, nginx and SQLite rejections each included a warning in the parser’s repair message. The warning-only column counts accepted replies with a warning. [Both warning counts per task](../../../../../development/validation/mini-sqlite-live-stop-r1262-2026-11-19.json).
 
+On these same ten tasks, the previous medium run passed 7/10 and the selected profile passed 10/10. Across 262 and 137 replies respectively, parser rejections fell from 31 to 3 and turns with warnings fell from 52 to 8. Headless alone accounted for 29 of the earlier rejections. Each run used unseeded generation. [Matched-task replay and trajectory hashes](../../../../../development/validation/mini-native-warning-feedback-2026-11-19.json).
+
 The server recorded 0 token-loop episodes across 137 scored agent replies. Wall time summed over these ten tasks was 2:33:11 for LIE and 5:36:14 for Gufo. Durations include environment setup, the agent and the verifier. An empty terminal input is a zero-length keystroke string.
 
 The published Gufo run used UD-Q4_K_XL, MTP-7 and a 133760-token context. Its published metadata omits thinking effort. LIE used Q2 and a 262144-token context. Both model and trajectory can affect elapsed time. [Gufo Core-19 results](https://kyuz0.github.io/terminal-bench-mini/).
