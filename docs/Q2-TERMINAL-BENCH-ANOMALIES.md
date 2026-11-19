@@ -3,6 +3,22 @@
 
 The selected Q2 profile has first-attempt receipts for 17 of the 19 original tasks. Across six sequential windows, 13 passed, 2 received reward zero and 2 stopped during agent setup. On the 13 tasks passed by both LIE and Gufo, summed wall time was 4:10:33 for LIE and 11:03:59 for Gufo. These times include the agent, setup and verifier. LIE used Q2 with embedded MTP, medium thinking and a 262,144-token context. The published Gufo trial used Q4 with MTP-7 and a 133,760-token context. [Per-task timings, native outcomes and parser counts](development/validation/mini-selected-medium-core19-2026-11-19.json).
 
+Gufo's published first prompt matched the `xhigh` template length on all
+17 tasks. On each task the `medium` rendering was 42 tokens shorter.
+The same CPU renderer and tokenizer reproduced all physical input IDs for
+49 captured LIE first requests with known effort settings. Gufo publishes
+the token counts. Its deployment arguments and physical IDs are unavailable.
+[Pinned renderer](https://github.com/gufo-org/gufo/blob/439a73a3bdd3b2cbb2ddbe75bec73260343b6af6/src/models/qwen/chat_template.cpp) · [Per-task counts and receipts](development/validation/mini-gufo-first-effort-and-parser-2026-11-19.json).
+
+On the 15 tasks where both systems reached inference, Gufo had seven
+intermediate parser rejections in 379 replies. Selected LIE medium had four
+in 230. Both recovered on the following turn in every case. On Cython both
+systems produced a zero-byte final answer and then a valid reply with two
+tool calls. Gufo also produced an empty answer on COBOL. LIE produced two
+others on nginx and SQLite. Neither selected-medium verifier failure (Git or
+MTEB) had a parser rejection. The original sampling cause of the empty LIE
+answers remains open. [Original feedback, recovery times and task outcomes](development/validation/mini-gufo-first-effort-and-parser-2026-11-19.json).
+
 The batching scheduler passed in 1 h 17 min 35 s. The previous medium attempt
 passed in 40 min 20 s and Gufo passed in 2 h 02 min 20 s. LIE generated
 134,563 tokens across 32 calls, up from 62,140 across 27. Its decode rate

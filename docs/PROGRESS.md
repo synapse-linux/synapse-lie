@@ -1,3 +1,12 @@
+## 2026-11-19 — Gufo thinking template and Mini parser recovery
+
+The published Gufo first-input counts matched the pinned `xhigh` template
+on 17 of 17 tasks. On the 15 tasks that reached inference in both runs,
+Gufo recovered from seven parser rejections and LIE medium recovered from
+four. Cython passed on both systems after an empty final answer. The Git and
+MTEB verifier failures on LIE occurred with zero parser rejections.
+[Matched tasks, template counts and native parser receipts](development/validation/mini-gufo-first-effort-and-parser-2026-11-19.json).
+
 ## 2026-11-19 — Terminal Bench Mini first-turn comparison
 
 The selected Q2 medium run has 13 passes, two failed verifier scores and two setup exceptions across 17 original tasks. On `regex-log` the first user-to-agent interval took 17:31 for LIE and 2:10 for Gufo. The first LIE answer used 43,201 tokens. Gufo used 4,824. On all 15 paired first requests that reached inference, the two LIE medium profiles diverged before either target repetition penalty changed a score. [Matched first turns and source receipts](development/validation/mini-paired-first-turns-2026-11-19.json).
