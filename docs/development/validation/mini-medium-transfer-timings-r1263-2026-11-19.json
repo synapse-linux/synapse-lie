@@ -11,7 +11,22 @@
         "agent_s": 367.40647,
         "api_s": 276.4177622795105,
         "other_agent_s": 90.98870772048951,
-        "outside_agent_s": 68.72666399999997
+        "outside_agent_s": 68.72666399999997,
+        "core": {
+          "prefill": {
+            "tokens": 24977,
+            "seconds": 21.362653241,
+            "tokens_per_second": 1169.1899745890746
+          },
+          "decode": {
+            "tokens": 9752,
+            "seconds": 251.690514074,
+            "tokens_per_second": 38.745997384441736
+          }
+        },
+        "reasoning_tokens": 5577,
+        "before_sha256": "37a25fd7e0fb196556b1dbddc8bb5fc330917dddc5716045676692d5df07efe4",
+        "after_sha256": "b58fd4487476b1bed31d77f40572b3b89f44d89b64cbc4aa3bc92cd662ebce77"
       },
       "selected_medium": {
         "native_receipt_sha256": "56c2acb57a5066942821aa5145689686d69dbc1fac1ff9dd33750d5b4fec4243",
@@ -21,7 +36,22 @@
         "agent_s": 619.117057,
         "api_s": 523.1468484401703,
         "other_agent_s": 95.97020855982976,
-        "outside_agent_s": 66.51676199999997
+        "outside_agent_s": 66.51676199999997,
+        "core": {
+          "prefill": {
+            "tokens": 26353,
+            "seconds": 22.188576545,
+            "tokens_per_second": 1187.6832182792014
+          },
+          "decode": {
+            "tokens": 18894,
+            "seconds": 497.254895863,
+            "tokens_per_second": 37.99660929875598
+          }
+        },
+        "reasoning_tokens": 13266,
+        "before_sha256": "4bf46b04e19299d77c67ec112eaf628786e0a147ac6dd2db5b7470be75634e43",
+        "after_sha256": "748187f7556b8b038b232eea54d6b7f5dc9efb37865d9f2abee4a1460960650e"
       },
       "delta_seconds": {
         "wall_s": 249.500685,
@@ -32,7 +62,9 @@
       "previous_passed": true,
       "selected_passed": true,
       "gufo_passed": true,
-      "gufo_s": 8722.055
+      "gufo_s": 8722.055,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 105893
     },
     {
       "task": "configure-git-webserver",
@@ -44,7 +76,22 @@
         "agent_s": 279.088305,
         "api_s": 140.64825892448425,
         "other_agent_s": 138.44004607551574,
-        "outside_agent_s": 79.04897399999999
+        "outside_agent_s": 79.04897399999999,
+        "core": {
+          "prefill": {
+            "tokens": 20342,
+            "seconds": 16.995694678,
+            "tokens_per_second": 1196.8913530984767
+          },
+          "decode": {
+            "tokens": 5110,
+            "seconds": 121.205347572,
+            "tokens_per_second": 42.15985599945984
+          }
+        },
+        "reasoning_tokens": 1597,
+        "before_sha256": "516fe7db6c60e257384edab41a0fb80ba1be9155dc3fd5c35ad9bdb038809354",
+        "after_sha256": "107d84644e0758ad47d7712610d09cac2a7348fe5b5742429a9347d7604244ce"
       },
       "selected_medium": {
         "native_receipt_sha256": "eddffb530fc9944f23009e780db90b8d9c52013dabc77d24ff98c88a57df9a51",
@@ -54,7 +101,22 @@
         "agent_s": 416.924901,
         "api_s": 105.44669961929321,
         "other_agent_s": 311.47820138070676,
-        "outside_agent_s": 109.564167
+        "outside_agent_s": 109.564167,
+        "core": {
+          "prefill": {
+            "tokens": 18548,
+            "seconds": 15.997785505,
+            "tokens_per_second": 1159.4104692929498
+          },
+          "decode": {
+            "tokens": 3596,
+            "seconds": 86.339852324,
+            "tokens_per_second": 41.64936472795443
+          }
+        },
+        "reasoning_tokens": 1450,
+        "before_sha256": "748187f7556b8b038b232eea54d6b7f5dc9efb37865d9f2abee4a1460960650e",
+        "after_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d"
       },
       "delta_seconds": {
         "wall_s": 168.351789,
@@ -65,7 +127,9 @@
       "previous_passed": true,
       "selected_passed": false,
       "gufo_passed": true,
-      "gufo_s": 1473.76
+      "gufo_s": 1473.76,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 30406
     },
     {
       "task": "fix-ocaml-gc",
@@ -77,7 +141,22 @@
         "agent_s": 906.789503,
         "api_s": 448.45475816726685,
         "other_agent_s": 458.3347448327331,
-        "outside_agent_s": 568.599986
+        "outside_agent_s": 568.599986,
+        "core": {
+          "prefill": {
+            "tokens": 52441,
+            "seconds": 44.450488678,
+            "tokens_per_second": 1179.7620579580887
+          },
+          "decode": {
+            "tokens": 14468,
+            "seconds": 397.395508682,
+            "tokens_per_second": 36.407054644337826
+          }
+        },
+        "reasoning_tokens": 10323,
+        "before_sha256": "db15a3399ea2a46d4244e76370fd79a677cfdc2be2ecea615f9b652fe097d28c",
+        "after_sha256": "cc97683d11c1a19f85d882e23beb791574417d550196ed0f4ba803305bb75c07"
       },
       "selected_medium": {
         "native_receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
@@ -87,7 +166,22 @@
         "agent_s": 0.0,
         "api_s": 0.0,
         "other_agent_s": 0.0,
-        "outside_agent_s": 156.342396
+        "outside_agent_s": 156.342396,
+        "core": {
+          "prefill": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          },
+          "decode": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          }
+        },
+        "reasoning_tokens": 0,
+        "before_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+        "after_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d"
       },
       "delta_seconds": {
         "wall_s": -1319.047093,
@@ -98,12 +192,16 @@
       "previous_passed": true,
       "selected_passed": false,
       "gufo_passed": true,
-      "gufo_s": 4073.976
+      "gufo_s": 4073.976,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 40858
     }
   ],
   "reference": "https://kyuz0.github.io/terminal-bench-mini/",
   "baseline_validation_sha256": "17848de0bc61f771b0170e5036a0675f316fea39ef980baacef7dad384da45cf",
   "method": "Wall and agent execution are native Harbor intervals. API time is the sum of the original agent-reported request durations. Other agent time is the difference between agent and API time and includes terminal operations. Outside agent time covers the rest of the trial. Task checksums match between LIE runs.",
   "limitations": "One attempt per task and profile. The 120-second OCaml setup timeout prevented any request or verifier execution. Failed attempts are included in the counts. Gufo used UD-Q4_K_XL, MTP-7 and context 133760. LIE used Q2, embedded MTP and context 262144.",
-  "collection_pending": true
+  "collection_pending": true,
+  "core_time_method": "Per-task changes in the shared-core counters give each phase’s token count and duration. The aggregate rate divides those tokens by that duration. A task with no model calls has zero tokens, zero phase duration and no throughput measurement.",
+  "gufo_summary_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/summary.json"
 }

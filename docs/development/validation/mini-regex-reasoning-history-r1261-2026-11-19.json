@@ -339,6 +339,18 @@
     "first_api_fraction_of_wall_delta": 0.7668314948195277,
     "first_inputs_identical": false,
     "first_shared_leading_ids": 979,
-    "method": "The native Harbor duration covers the whole trial. The LIE witness measures prefill and decode for the first model request. Output includes the visible reply and reasoning. The reasoning count excludes the closing token."
+    "method": "The native Harbor duration covers the whole trial. The LIE witness measures prefill and decode for the first model request. Output includes the visible reply and reasoning. The reasoning count excludes the closing token.",
+    "gufo_complete_task": {
+      "pass_at_1": true,
+      "attempts": 1,
+      "wall_s": 1003.946,
+      "reported_output_tokens": 18071,
+      "engine_commit": "439a73a3bdd3b2cbb2ddbe75bec73260343b6af6",
+      "quant": "UD-Q4_K_XL",
+      "profile": "mtp-7",
+      "context": 133760,
+      "dashboard_data_sha256": "576cbc9175ca08e2b531458d6da138d82a0c61a2727a23c3471106a4343f4761",
+      "url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/results-regex-log.json"
+    }
   }
 }
