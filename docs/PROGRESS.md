@@ -1,3 +1,11 @@
+## 2026-11-19 — Both original Mini transfer tasks passed
+
+Mailman passed in 47 min 28 s, including delivery to the subscribed mailbox.
+OpenSSL passed in 2 min 45 s. The two verifiers returned reward one and
+Harbor recorded zero exceptions. The same tasks in the earlier full medium
+run returned reward zero. The independent review passed and 492 artifact
+hashes verified. [Results and timing comparison](development/validation/mini-original-transfer-result-r1247-2026-11-19.json).
+
 ## 2026-11-19 — Corrected the Mini terminal wait count
 
 The LIE trajectory audit now counts an empty terminal payload separately

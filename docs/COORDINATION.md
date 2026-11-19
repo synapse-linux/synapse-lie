@@ -1,3 +1,10 @@
+## 2026-11-19 — OpenSSL and Mailman transfer window released
+
+R1247 released .157 at 02:45:42 UTC. The independent review passed for both
+original trials. The first external check found port 19880 unavailable. A
+later run of the same checker found both ports free and verified retirement.
+Both receipts are retained. [Closure, release and verified inventory](development/validation/mini-original-transfer-result-r1247-2026-11-19.json).
+
 ## 2026-11-19 — OpenSSL and Mailman transfer test admitted
 
 The .157 keeper admitted R1247 at 01:54:37 UTC under plan
