@@ -3370,6 +3370,14 @@ priorities, not confirmed product-defect severities.
   fabricating an answer or suppressing the original failure.
 
 - [ ] **TB-A03 — Recording-tool setup exceeds the command deadline before inference.**
+  During a live setup, sample the exact trial container from the Docker host with
+  `python3 tools/qualification/mini_container_stats.py FULL_CONTAINER_ID EXACT_NAME --interval 2`.
+  The tool checks container identity and reports changes in network bytes and CPU time.
+  In an isolated Overfull index update the last 1.11 s included just 425 received
+  bytes and 0.77 CPU seconds. Compare both series with the installer process
+  samples when investigating the original 120 s deadline.
+  [Counter validation and cleanup receipts](development/validation/mini-recording-setup-counters-2026-11-19.json).
+
   Of 41 archived preparations across three tasks, OCaml timed out twice in
   15 attempts and Overfull once in 13. All 13 ELF preparations reached the
   agent. In fresh CPU-only containers on November 19 at 21:18–21:23 UTC,
@@ -3432,6 +3440,17 @@ priorities, not confirmed product-defect severities.
   diagnostic or rerun must have a new identity.
 
 - [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
+  Sixteen archived MTEB trials used the same task and verifier. Eleven passed.
+  All five failures produced the same wrong fifth title, HumanEval. In the
+  selected medium run, both ranked lists reached all six subsequent model
+  inputs before the trial ended. In both Git trials, every input retained the
+  SSH URL and the instruction about login. An independent render and tokenizer
+  reproduced all 385,930 physical input IDs across these 69 requests. Both
+  repetition policies assigned zero deduction to every eligible token at the
+  22 sampled positions in the two tasks. Earlier decisions and the original
+  sampling draws remain unresolved.
+  [Input checks, sampled positions and 16 verifier receipts](development/validation/mini-task-decision-inputs-2026-11-19.json).
+
   On `mteb-retrieve` the agent ran a controlled comparison on turn 19. Both rankings used the
   same document embeddings and cosine computation. Encoding the query with `PromptType.query`
   put the expected MTEB document fifth. Omitting that argument put HumanEval fifth.

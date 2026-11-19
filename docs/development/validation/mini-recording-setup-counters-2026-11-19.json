@@ -1,0 +1,144 @@
+{
+  "qualification": "CPU-only disposable containers on .157 using the original Overfull image. No Harbor trial or package installation.",
+  "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+  "original_deadline_seconds": 120,
+  "archived_timeout_cause": "open",
+  "container_limits": {
+    "cpus": 1,
+    "memory": "1GiB for APT",
+    "network": "default bridge for APT, none for final CLI control"
+  },
+  "raw_sha256": {
+    "apt-stats.jsonl": "3d6c621f5b56e7873b9b40ef1cad65273e45efa0a3c9ba56311a2a75adfead48",
+    "apt-removal-retry.jsonl": "42f08670cfaceed9943c6e0549429b67c637a05125ff4fed9ef3622b967e05e1",
+    "quiet-check.jsonl": "64922757a531d4457e15d2a3ba82761acf17add3a942fe48e61f64b2ac515c6b"
+  },
+  "first_probe": {
+    "observer_sha256": "5ad3703a6a34025d28a90a4093c50b2e5b97578fa9ecb52f05144477cdd3bff9",
+    "idle": {
+      "elapsed_s": 1.305621702,
+      "rx_bytes": 1932,
+      "tx_bytes": 42,
+      "cpu_ns": 0,
+      "throttled_ns": 0
+    },
+    "sample_intervals": [
+      {
+        "elapsed_s": 1.103902274,
+        "rx_bytes": 4847362,
+        "tx_bytes": 117150,
+        "cpu_ns": 208975000,
+        "throttled_ns": 0
+      },
+      {
+        "elapsed_s": 1.103435159,
+        "rx_bytes": 8437163,
+        "tx_bytes": 31531,
+        "cpu_ns": 132480000,
+        "throttled_ns": 0
+      },
+      {
+        "elapsed_s": 1.102945659,
+        "rx_bytes": 8434853,
+        "tx_bytes": 142692,
+        "cpu_ns": 86799000,
+        "throttled_ns": 0
+      },
+      {
+        "elapsed_s": 1.103045484,
+        "rx_bytes": 8369547,
+        "tx_bytes": 165967,
+        "cpu_ns": 538627000,
+        "throttled_ns": 213501000
+      },
+      {
+        "elapsed_s": 1.103163119,
+        "rx_bytes": 5260351,
+        "tx_bytes": 103794,
+        "cpu_ns": 95670000,
+        "throttled_ns": 0
+      },
+      {
+        "elapsed_s": 1.105335745,
+        "rx_bytes": 425,
+        "tx_bytes": 198,
+        "cpu_ns": 768767000,
+        "throttled_ns": 163651000
+      }
+    ],
+    "apt_summary": {
+      "event": "apt_exit",
+      "return_code": 0,
+      "elapsed_s": 6.623,
+      "reported": [
+        "34.0 MB in 6s (5919 kB/s)"
+      ],
+      "measurement": {
+        "elapsed_s": 6.62348015,
+        "rx_bytes": 35349701,
+        "tx_bytes": 561332,
+        "cpu_ns": 1831318000,
+        "throttled_ns": 377152000
+      },
+      "after": {
+        "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+        "started_at": "2026-11-19T21:52:55.630553919Z",
+        "stats_read": "2026-11-19T21:53:03.691841983Z",
+        "monotonic_ns": 31699323699171,
+        "interfaces": {
+          "eth0": {
+            "rx_bytes": 35352020,
+            "tx_bytes": 561416
+          }
+        },
+        "cpu_ns": 1887781000,
+        "throttled_ns": 377152000
+      },
+      "output_sha256": "c9b5053310752d65bada4497489df959a6d586eb4a93fcba2a15bb2cf5efbd3c",
+      "unchanged_dpkg": true
+    },
+    "wrapper_exit": 1,
+    "reason": "The first wrapper checked automatic removal immediately after Docker stop. Later exact-ID checks confirmed removal.",
+    "retirement": [
+      {
+        "at": "2026-11-19T21:54:41.676118+00:00",
+        "scan": 1,
+        "id_sha256": "5d65189747c232aef847e48032a703e08f056a88e6ee1de7f414816377544960",
+        "owned_container_present": false
+      },
+      {
+        "at": "2026-11-19T21:54:42.687663+00:00",
+        "scan": 2,
+        "id_sha256": "5d65189747c232aef847e48032a703e08f056a88e6ee1de7f414816377544960",
+        "owned_container_present": false
+      }
+    ]
+  },
+  "final_cli": {
+    "path": "tools/qualification/mini_container_stats.py",
+    "observer_sha256": "b607b7aef8038adba81e789e06f4a3de9531ac02bf2c8f87d116a7337821a7d7",
+    "interval_seconds": 1.4,
+    "result": {
+      "event": "no_network_quiet_sample",
+      "reference_sha256": "80f339b3f6d12294b9360fd30224fe0d72d4fc194504e21a34fd5dddf6c464bf",
+      "measurement": {
+        "elapsed_s": 1.403350228,
+        "stats_elapsed_s": 1.403407,
+        "rx_bytes": null,
+        "tx_bytes": null,
+        "cpu_ns": 0,
+        "throttled_ns": 0
+      }
+    },
+    "removal": {
+      "event": "removed",
+      "removed": true
+    },
+    "wrapper_exit": 0
+  },
+  "interpretation": "Only 425 bytes arrived during the last measured 1.105 seconds while the container used 0.769 CPU seconds. Low receive traffic alone cannot identify a blocked installer.",
+  "mini_host_tests": {
+    "files": 12,
+    "passed": 62
+  }
+}

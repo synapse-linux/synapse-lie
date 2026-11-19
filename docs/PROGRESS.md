@@ -1,3 +1,16 @@
+## 2026-11-19 — Mini task decisions and installer diagnostics
+
+All five failed MTEB trials among 16 retained runs produced the same wrong
+fifth title. The selected trial received both rankings in each subsequent
+prompt. Across the passing and failing Git and MTEB trials, the original
+template and an independent tokenizer reproduced all 69 model inputs.
+[Task receipts and sampler checks](development/validation/mini-task-decision-inputs-2026-11-19.json).
+
+A read-only observer now records network and CPU counters for one live Mini
+container. During an isolated index update the final 1.11 s used 0.77 CPU
+seconds while receiving 425 bytes. The historical timeout still lacks these
+counters. [Observer validation](development/validation/mini-recording-setup-counters-2026-11-19.json).
+
 ## 2026-11-19 — Terminal Bench Mini response framing
 
 Gufo's published response parser and LIE produced identical Harbor parser
