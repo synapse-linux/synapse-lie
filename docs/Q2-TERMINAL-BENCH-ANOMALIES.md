@@ -3,6 +3,19 @@
 
 **November 19 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
+On the three selected-medium empty replies, both LIE and Gufo's published
+response parser returned zero visible bytes from the same saved LIE output.
+Cython turn 36, nginx turn 3 and SQLite turn 8 all ended with token 248046
+while the reasoning channel was still open. Gufo's tokenizer treats this ID
+as end-of-turn on the same Q2 metadata. Across 230 first-attempt replies,
+15 replies from the separate regex repeat and 81 earlier rejected replies,
+the two sets of visible answers produced identical results in Harbor's
+original parser, including commands, warnings and errors. Gufo removed leading
+line breaks from 307 answers. The six rejections on the selected first attempts
+and repeat persisted. This establishes how the recorded outputs were presented.
+The three original sampling decisions remain unresolved.
+[CPU replay of 326 replies and controls](development/validation/mini-http-answer-framing-2026-11-19.json).
+
 The selected Q2 profile has first-attempt receipts for 17 of the 19 original tasks. Across six sequential windows, 13 passed, 2 received reward zero and 2 stopped during agent setup. On the 13 tasks passed by both LIE and Gufo, summed wall time was 4:10:33 for LIE and 11:03:59 for Gufo. These times include the agent, setup and verifier. LIE used Q2 with embedded MTP, medium thinking and a 262,144-token context. The published Gufo trial used Q4 with MTP-7 and a 133,760-token context. [Per-task timings, native outcomes and parser counts](development/validation/mini-selected-medium-core19-2026-11-19.json).
 
 Gufo's published first prompt matched the `xhigh` template length on all

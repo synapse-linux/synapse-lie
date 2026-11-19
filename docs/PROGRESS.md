@@ -1,3 +1,12 @@
+## 2026-11-19 — Terminal Bench Mini response framing
+
+Gufo's published response parser and LIE produced identical Harbor parser
+results on 326 saved outputs. The three selected-medium replies that ended
+during reasoning yielded an empty visible answer in both implementations.
+The separate regex repeat retained both parser rejections. The evidence narrows
+A02 to the generation decision on these incidents.
+[Source revision, per-cohort counts and historical receipts](development/validation/mini-http-answer-framing-2026-11-19.json).
+
 ## 2026-11-19 — Mini terminal repetitions and recording-tool setup
 
 The LIE trajectory audit now identifies cycles of submitted input separately
