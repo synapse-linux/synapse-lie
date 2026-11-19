@@ -26,6 +26,8 @@ with nine accepted replies. Both tasks had zero token-loop episodes.
 
 The proposed repetition control would extend DRY history to 256 tokens when a 16-token reasoning sequence repeats. That condition stayed false at all 297 recorded decision positions across the three empty replies, including the three stop decisions. The repetition issue and the empty-answer issue still need separate qualification. [Per-turn checks against the original token streams](development/validation/mini-empty-final-history-trigger-2026-11-19.json).
 
+On the first selected-medium `regex-log` reply, the repetition trigger first changed a deduction after 343 generated reasoning tokens. It affected one of 248,320 possible next tokens. The token actually emitted would receive a deduction of 87.96 with the longer history. At the preceding position the trigger stayed off. Both C17 and the independent reference reproduced the deductions across the vocabulary. The model probabilities and effect on task duration at those positions remain unmeasured. [Exact input prefixes and deduction checks](development/validation/mini-regex-reasoning-history-r1261-2026-11-19.json).
+
 The SQLite reply also tests the completion-phrase hypothesis from Cython
 and nginx. None of the previously specified phrases occurred in its last
 512 reasoning characters. The selected and previous DRY profiles applied

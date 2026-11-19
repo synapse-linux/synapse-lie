@@ -252,5 +252,46 @@
     "changed_deduction_on_stop": 0
   },
   "additional_control": "Whole-history exposure counts match the independent R1256 report on each of the three first-reply token streams.",
-  "observed_trigger_tradeoff": "In the selected medium first regex reply, the prefix trigger retained 608 of 737 new deductions inside exact repeated spans, and 381 of 969 outside. Only 608 of 6000 repeated positions received an additional deduction with the trigger. These are counts on the observed output path."
+  "observed_trigger_tradeoff": "In the selected medium first regex reply, the prefix trigger retained 608 of 737 new deductions inside exact repeated spans, and 381 of 969 outside. Only 608 of 6000 repeated positions received an additional deduction with the trigger. These are counts on the observed output path.",
+  "first_effective_prefix": {
+    "schema": "lie.mini.first-effective-history-prefix.v1",
+    "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+    "plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+    "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+    "task": "regex-log",
+    "agent_reply": 1,
+    "prompt_ids": 999,
+    "restored_prompt_tokens": 0,
+    "source_witness_sha256": "e333ba4a5ded9b469d812678581d099a996c3c4bc2603bc65e237de4375c8102",
+    "selection": "First position before reasoning close where the disjoint 16-ID suffix gate is active and any next-token deduction changes. The observed next token and all later IDs are excluded from this choice.",
+    "gate_positive_positions_examined": 1,
+    "preceding_position": {
+      "prefix_generated_ids": 342,
+      "generated_prefix_sha256": "a83a056f871b64201e6f441cb33f09dba2c43eef50a4629ea65562e1d63ce1e5",
+      "trigger_active": false,
+      "checked_vocabulary": 248320,
+      "short_deductions_sha256": "895365e27ed4255bccdcabe85bebf7c22aaaeebab375264d8e90eae30dc28399",
+      "long_deductions_sha256": "1139e6176d288731503c8ceff446c358c818f7c3518c94d604f54c48802d49a6",
+      "raw_changed_deductions": 1,
+      "effective_changed_deductions": 0,
+      "original_next_token_deduction_at_64": -0.0,
+      "original_next_token_deduction_at_256": 50.26507568359375
+    },
+    "first_effective_position": {
+      "prefix_generated_ids": 343,
+      "generated_prefix_sha256": "fc6eda0b9ed3217ba080c2b38e00cd0852be71a5356fbe7e404d672880a51433",
+      "trigger_active": true,
+      "checked_vocabulary": 248320,
+      "short_deductions_sha256": "895365e27ed4255bccdcabe85bebf7c22aaaeebab375264d8e90eae30dc28399",
+      "long_deductions_sha256": "5a96286958ed466577744e34bc7b5a0e967a882b88cf7643806f4d4d401b5cce",
+      "raw_changed_deductions": 1,
+      "effective_changed_deductions": 1,
+      "original_next_token_deduction_at_64": -0.0,
+      "original_next_token_deduction_at_256": 87.96388244628906
+    },
+    "comparison": "All 248320 adjustments to a zero-logit row agree between the C17 implementation and the independent reference for each tested history. The zero logits isolate the deduction. The model probability at this position requires a neural row.",
+    "full_model_logits_measured": false,
+    "task_rerun": false,
+    "script_sha256": "f87844296699eba3e2dbbfd071a88ba69fda3d3fb9535c9d3fc277377e370c3b"
+  }
 }
