@@ -44,4 +44,22 @@ medium tasks, the 32 rejected replies accounted for 7 min 43 s of decode.
 These intervals are already included in the wall times above.
 [Recovery audit](../../../../../development/validation/mini-parser-recovery-inputs-r1244-2026-11-19.json).
 
+### November 19 follow-up on two original tasks
+
+R1246 used the same LIE server binary, original Q2 weights, medium thinking
+and embedded MTP. It moved the repetition penalty onset from 8 to 11 tokens
+and adjusted the multiplier from 1 to 5.359375. Each task ran once.
+
+| Task | LIE medium R1094 | LIE medium R1246 | Gufo published | R1246 core PP / TG (tok/s) |
+|---|---:|---:|---:|---:|
+| headless-terminal | FAIL · 1:05:12 | PASS · 0:04:39 | PASS · 1:23:50 | 1178.20 / 39.84 |
+| sparql-university | PASS · 0:08:55 | PASS · 0:08:21 | PASS · 0:20:56 | 1136.87 / 40.17 |
+
+Headless took 7 agent replies, down from 135. Parser rejections went from 29
+to zero and empty waits from 63 to zero. SPARQL took 9 replies, down from 10.
+It had zero parser rejections in both runs. Task order, container hostnames
+and unseeded generation limit causal timing comparisons. R1246 measured 2/2.
+The full-suite result above is 16/19.
+[Task and verifier evidence](../../../../../development/validation/mini-dry-onset11-original-result-r1246-2026-11-19.json).
+
 [Original LIE receipts and exact seconds](../../../../../development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) · [Anomaly register](../../../../../Q2-TERMINAL-BENCH-ANOMALIES.md) · [Published Gufo data at the compared revision](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/docs/data.json).

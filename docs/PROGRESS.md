@@ -1,3 +1,15 @@
+## 2026-11-19 — Medium Mini passed the headless and SPARQL checks
+
+On .157, the compensated DRY profile passed both original tasks in one
+attempt each with embedded MTP and ROCm 10. Headless completed in 4 min
+39 s with seven accepted agent replies. The full medium baseline failed
+the cancellation test in 1 h 05 min 12 s with 29 parser rejections.
+SPARQL passed in 8 min 21 s. Its three verifier checks passed with the same
+581 dependency warnings as the baseline. Both first replies began to differ
+before either repetition policy applied a target deduction. The full medium
+Core-19 score remains 16/19.
+[Original task results, timings and anomalies](development/validation/mini-dry-onset11-original-result-r1246-2026-11-19.json).
+
 ## 2026-11-19 — Reproduced a premature JSON stop in medium Terminal Bench Mini
 
 On the original Q2 model, the repetition penalty and top-p filter removed the

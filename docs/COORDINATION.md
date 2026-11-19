@@ -1,3 +1,21 @@
+## 2026-11-19 — Two-task medium Mini window released
+
+The keeper released .157 at 01:42:20 UTC after both original trials and the
+independent review passed. The initial external checker returned 1 when it
+could not bind ports 8000 and 19880. The first collection attempt reproduced
+that failure. A later read-only check using the same executable returned 0
+with both ports free, both owned-process scans empty, KFD empty and all owned
+containers retired. The registry still pointed at the same release. The
+collector verified 419 artifacts and preserved the original failure.
+
+| Receipt | SHA256 |
+|---|---|
+| Frozen plan | `4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1` |
+| Strong closure | `e877e26d2d65f7a217ca3827c3220c8d3b8adef75508a673a0d5e5960e070401` |
+| Release | `16e51598238d5394caf3626babe975cab9ce59400f752cb2eb23f59a8dba4490` |
+
+[Original verdicts and release verification](development/validation/mini-dry-onset11-original-result-r1246-2026-11-19.json).
+
 ## 2026-11-19 — Two original medium Mini tasks admitted
 
 R1246 acquired the .157 window at 01:28:26 UTC. It runs one
