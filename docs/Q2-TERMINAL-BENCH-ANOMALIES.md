@@ -15,6 +15,11 @@ exercised this path with the same seed. The original trial's randomness and
 checkpoint contents are unavailable. TB-A02 remains open.
 [Paired GPU rows, independent sampling replay and seven negative controls](development/validation/mini-nginx-restored-target-r1259-2026-11-19.json).
 
+For all five nginx turns and eleven Git turns, the original GGUF chat template
+reproduced the physical prompt bytes. The independent tokenizer reproduced
+all 84,811 input IDs, including the prefix of nginx turn 3.
+[Template, tokenizer and original request checks](development/validation/mini-git-nginx-input-parity-2026-11-19.json).
+
 The selected medium profile reproduced a reasoning-only stop on a second
 original task. On nginx turn 3, 40 reasoning tokens preceded end-of-turn.
 The model generated zero answer bytes. The physical input contained 5,843
@@ -61,6 +66,16 @@ lengths. Headless and OpenSSL gained only answer deductions on their recorded
 paths. The evidence supports testing a longer history selectively during
 reasoning before promoting a global setting.
 [Original timings, overlap measurements and independent sampler checks](development/validation/mini-regex-repeated-passages-r1256-2026-11-19.json).
+
+An offline test activated the longer history only when the previous 16
+reasoning tokens matched an earlier disjoint passage within 256 tokens.
+Across the eight original selected-medium tasks, it would add deductions to
+1,623 observed reasoning tokens. Of those, 978 fell in exact repeated passages
+of at least 32 tokens. The global extension would also add deductions to 393
+visible answer tokens. The selective rule left all recorded visible answers,
+reasoning closes and stop tokens at their original deduction on these fixed
+paths. Its effect on generated output, elapsed time and task scores is open.
+[Per-task coverage and exhaustive short-sequence controls](development/validation/mini-regex-reasoning-history-r1261-2026-11-19.json).
 
 On Cython turn 36 the reproduced Q2 target favored ending the turn while
 the reasoning channel was still open. At the last two observed positions,

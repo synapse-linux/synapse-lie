@@ -1,0 +1,256 @@
+{
+  "schema": "lie.regex-history-trigger.v1",
+  "method": "Evaluate expansion from 64 to 256 DRY history only during reasoning when the last 16 generated reasoning IDs exactly matched a disjoint sequence within the last 256 reasoning IDs. The current token and later tokens are unavailable to the trigger. Exact 32-token repeat coverage is a separate retrospective statistic.",
+  "exhaustive_trigger_controls": 3066,
+  "rows": [
+    {
+      "run": "halo-q2-mini-length8-full-20261114-r1094",
+      "physical_output_sha256": "4385562cdbe5a5b1f9a6822e76f92dd821eca277ddf232afcdcfc3babe379a5d",
+      "reasoning_tokens": 18701,
+      "repeated_reasoning_positions": 2130,
+      "counts": {
+        "independent_scalar_checks": 46,
+        "triggered_reasoning_positions": 598,
+        "global_new_deductions": 603,
+        "global_new_in_exact_span": 404,
+        "gated_new_deductions": 378,
+        "gated_new_in_exact_span": 334,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 38,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "physical_output_sha256": "aad19e5c1aca410e8b99c2eada97e6cdcd7275c3bbef8d786a1ed3f1b302f655",
+      "reasoning_tokens": 28907,
+      "repeated_reasoning_positions": 3307,
+      "counts": {
+        "independent_scalar_checks": 64,
+        "triggered_reasoning_positions": 984,
+        "global_new_deductions": 771,
+        "global_new_in_exact_span": 555,
+        "gated_new_deductions": 575,
+        "gated_new_in_exact_span": 503,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 0,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "physical_output_sha256": "82199e55016ab7f1b810116d15695cc96596c63723afa444108a4808e8482614",
+      "reasoning_tokens": 41878,
+      "repeated_reasoning_positions": 6000,
+      "counts": {
+        "independent_scalar_checks": 92,
+        "triggered_reasoning_positions": 1496,
+        "global_new_deductions": 1706,
+        "global_new_in_exact_span": 737,
+        "gated_new_deductions": 989,
+        "gated_new_in_exact_span": 608,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 6,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    }
+  ],
+  "selected_trials": [
+    {
+      "task": "headless-terminal",
+      "plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+      "replies": 7,
+      "reasoning_tokens": 2116,
+      "covered_reasoning_positions": 44,
+      "counts": {
+        "independent_scalar_checks": 48,
+        "triggered_reasoning_positions": 0,
+        "global_new_deductions": 0,
+        "global_new_in_exact_span": 0,
+        "gated_new_deductions": 0,
+        "gated_new_in_exact_span": 0,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 24,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "task": "sparql-university",
+      "plan_sha256": "4debb245b07faac084543be96b8bc071fc242ca7eaab7c51390de70ae5f094b1",
+      "replies": 9,
+      "reasoning_tokens": 8740,
+      "covered_reasoning_positions": 41,
+      "counts": {
+        "independent_scalar_checks": 74,
+        "triggered_reasoning_positions": 87,
+        "global_new_deductions": 156,
+        "global_new_in_exact_span": 30,
+        "gated_new_deductions": 72,
+        "gated_new_in_exact_span": 25,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 10,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "task": "openssl-selfsigned-cert",
+      "plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+      "replies": 4,
+      "reasoning_tokens": 728,
+      "covered_reasoning_positions": 0,
+      "counts": {
+        "independent_scalar_checks": 26,
+        "triggered_reasoning_positions": 0,
+        "global_new_deductions": 0,
+        "global_new_in_exact_span": 0,
+        "gated_new_deductions": 0,
+        "gated_new_in_exact_span": 0,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 15,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "task": "mailman",
+      "plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+      "replies": 30,
+      "reasoning_tokens": 62190,
+      "covered_reasoning_positions": 627,
+      "counts": {
+        "independent_scalar_checks": 298,
+        "triggered_reasoning_positions": 426,
+        "global_new_deductions": 218,
+        "global_new_in_exact_span": 23,
+        "gated_new_deductions": 106,
+        "gated_new_in_exact_span": 18,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 61,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "task": "regex-log",
+      "plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+      "replies": 5,
+      "reasoning_tokens": 50559,
+      "covered_reasoning_positions": 6818,
+      "counts": {
+        "independent_scalar_checks": 138,
+        "triggered_reasoning_positions": 1863,
+        "global_new_deductions": 2232,
+        "global_new_in_exact_span": 1053,
+        "gated_new_deductions": 1335,
+        "gated_new_in_exact_span": 897,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 83,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "task": "build-cython-ext",
+      "plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+      "replies": 40,
+      "reasoning_tokens": 39631,
+      "covered_reasoning_positions": 233,
+      "counts": {
+        "independent_scalar_checks": 310,
+        "triggered_reasoning_positions": 185,
+        "global_new_deductions": 389,
+        "global_new_in_exact_span": 52,
+        "gated_new_deductions": 110,
+        "gated_new_in_exact_span": 38,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 169,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "task": "fix-git",
+      "plan_sha256": "560b2c8afd1ccff14f4828e84308e8550e9f6467c4ad14840096cc988078f436",
+      "replies": 11,
+      "reasoning_tokens": 1377,
+      "covered_reasoning_positions": 0,
+      "counts": {
+        "independent_scalar_checks": 66,
+        "triggered_reasoning_positions": 0,
+        "global_new_deductions": 0,
+        "global_new_in_exact_span": 0,
+        "gated_new_deductions": 0,
+        "gated_new_in_exact_span": 0,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 27,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    },
+    {
+      "task": "nginx-request-logging",
+      "plan_sha256": "560b2c8afd1ccff14f4828e84308e8550e9f6467c4ad14840096cc988078f436",
+      "replies": 5,
+      "reasoning_tokens": 1591,
+      "covered_reasoning_positions": 0,
+      "counts": {
+        "independent_scalar_checks": 30,
+        "triggered_reasoning_positions": 0,
+        "global_new_deductions": 0,
+        "global_new_in_exact_span": 0,
+        "gated_new_deductions": 0,
+        "gated_new_in_exact_span": 0,
+        "trigger_at_reasoning_close": 0,
+        "changed_deduction_on_close": 0,
+        "global_new_after_close": 4,
+        "changed_after_close": 0,
+        "trigger_at_stop": 0,
+        "changed_deduction_on_stop": 0
+      }
+    }
+  ],
+  "source_sha256": "fd08bd64ffd09684d5d49ad26b8a54101c796a557a4422b1f9fd15735da2e9c9",
+  "scope": "Fixed observed token paths. Repetition may be useful task content. No new task attempts, alternative draws, measured speed change or deployment.",
+  "aggregate_8_selected_tasks": {
+    "replies": 111,
+    "independent_scalar_checks": 990,
+    "triggered_reasoning_positions": 2561,
+    "global_new_deductions": 2995,
+    "global_new_in_exact_span": 1158,
+    "gated_new_deductions": 1623,
+    "gated_new_in_exact_span": 978,
+    "trigger_at_reasoning_close": 0,
+    "changed_deduction_on_close": 0,
+    "global_new_after_close": 393,
+    "changed_after_close": 0,
+    "trigger_at_stop": 0,
+    "changed_deduction_on_stop": 0
+  },
+  "additional_control": "Whole-history exposure counts match the independent R1256 report on each of the three first-reply token streams.",
+  "observed_trigger_tradeoff": "In the selected medium first regex reply, the prefix trigger retained 608 of 737 new deductions inside exact repeated spans, and 381 of 969 outside. Only 608 of 6000 repeated positions received an additional deduction with the trigger. These are counts on the observed output path."
+}
