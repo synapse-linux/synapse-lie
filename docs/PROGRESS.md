@@ -1,3 +1,13 @@
+## 2026-11-19 — Reproduced the Cython reasoning-only stop
+
+On the original Cython turn-36 input, LIE assigned 87.41% probability to
+ending the turn after the last period. A single newline had 6.53%. Feeding
+that newline made the reasoning-close token the sole retained choice. Two
+newlines had 6.06% and led to more reasoning. The cold target row matched
+across ordinary and speculative verification, and the DRY controls gave the
+same distribution. Both GPU diagnostics passed independent review. The
+last complete medium suite remains 16/19. [Target probabilities, native receipts and original trial counts](development/validation/mini-cython-empty-conditional-r1253-r1254-2026-11-19.json).
+
 ## 2026-11-19 — Two medium regression tasks passed, with one empty final
 
 R1250 passed regex-log in 25 min 10 s and build-cython-ext in 43 min 20 s.

@@ -1,3 +1,12 @@
+## 2026-11-19 — Cython conditional diagnostics released
+
+R1253 captured the adjacent original target positions before and after the
+period. R1254 captured both possible non-stop continuations. Each window
+completed the masked preflight, two bounded GPU cases, independent review,
+owned-process retirement and external verification. The local collector
+verified 302 and 548 artifact hashes respectively. R1254 released .157 at
+04:41:23 UTC. [Target probabilities, native receipts and original trial counts](development/validation/mini-cython-empty-conditional-r1253-r1254-2026-11-19.json).
+
 ## 2026-11-19 — Regex and Cython window released
 
 R1250 released .157 at 04:20:28 UTC. Both original task verifiers returned

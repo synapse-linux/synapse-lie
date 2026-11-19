@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+On Cython turn 36 the reproduced Q2 target favored ending the turn while
+the reasoning channel was still open. At the last two observed positions,
+the prompt and all earlier output tokens came from the original request.
+
+| Cold target position | Tokens retained after top-k and top-p |
+| --- | --- |
+| Before the last period | Period 100% |
+| After the period | End of turn 87.41%, one newline 6.53%, two newlines 6.06% |
+| After the period and one newline | Reasoning close 100% |
+| After the period and two newlines | “Actually” 50.91%, “Wait” 40.99%, “Looking” 4.27%, “The” 3.83% |
+
+The last two rows are conditional continuations. The original trial stopped
+after the period. All 39 other Cython replies on this profile emitted the
+reasoning-close token and a nonblank answer. In 36 replies a period and up
+to three newline tokens immediately preceded the close marker.
+
+With the selected, previous and disabled DRY settings, all 248,320 scores on
+each of the first two rows were unaffected by DRY. Nine captured MTP
+verification paths reached the post-period row after emitting the period.
+Their target scores and 64-token histories matched the independent singleton
+replay bit for bit. The draft proposed two newlines. After rejection, all
+residual sampling probability was on the end-of-turn token.
+
+These measurements reproduce the symptom with a cold prompt. The live request
+restored 43,008 prompt tokens, and its terminal row and random draw were not
+saved. A comparison on the same weights and physical prefix with an independent
+backend can distinguish model behavior from LIE-specific numerical variation.
+TB-A02 remains open. [Target probabilities, native receipts and original trial counts](development/validation/mini-cython-empty-conditional-r1253-r1254-2026-11-19.json).
+
 The selected medium profile reproduced an empty final on Cython turn 36.
 The server recorded 62 reasoning tokens, a natural stop and zero answer
 bytes. Replaying the original parser on the physical output reproduced its
