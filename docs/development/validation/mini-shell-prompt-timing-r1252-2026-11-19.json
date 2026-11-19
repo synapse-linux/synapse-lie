@@ -1,0 +1,196 @@
+{
+  "schema": "lie.mini.observed-prompt-intervals.v1",
+  "runs": [
+    {
+      "run": "halo-q2-mini-length8-full-20261114-r1094",
+      "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "strong": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "release": "b222451c68eccf6148626665546403c87fbbd8cf0c5bf890c66241ca162d030d",
+      "tasks": {
+        "regex-log": {
+          "adjacent_long_command_pairs": 0,
+          "quiet_matched_pairs": 0,
+          "observed_quiet_seconds": 0.0,
+          "pairs": [],
+          "cast_sha256": "470ff39b2e07a6262f0933182dbcb100e7cf86db40c6558ddb49a2e41b652f2e",
+          "trajectory_sha256": "91952e30029d067107810578973650d9176dff13da469b066d765b005cd60907",
+          "receipt_sha256": "be68b1c2c85e63aaf562281eef0a80b8957932e340fc449da16ed0880dfcd745",
+          "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+          "reward": 1.0
+        },
+        "build-cython-ext": {
+          "adjacent_long_command_pairs": 6,
+          "quiet_matched_pairs": 4,
+          "observed_quiet_seconds": 95.382942,
+          "pairs": [
+            {
+              "turn": 10,
+              "pair": 3,
+              "nominal_first_seconds": 15.0,
+              "seconds_after_prompt": 14.059708
+            },
+            {
+              "turn": 17,
+              "pair": 1,
+              "nominal_first_seconds": 15.0,
+              "seconds_after_prompt": 13.901533
+            },
+            {
+              "turn": 19,
+              "pair": 1,
+              "nominal_first_seconds": 15.0,
+              "seconds_after_prompt": 12.563316
+            },
+            {
+              "turn": 30,
+              "pair": 1,
+              "nominal_first_seconds": 60.0,
+              "seconds_after_prompt": 54.858385
+            }
+          ],
+          "cast_sha256": "230088dc9d4453a6f31022ca8811906e9758bf843740f81f59913c0d05780048",
+          "trajectory_sha256": "157ff4328420f1399c06a013d47a8dc2ed36906bb2d2d07f53b552b71589b791",
+          "receipt_sha256": "794e33a84e45ade84920582a420d35c5356de69cc3ca7735e5fb9efd06067606",
+          "task_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+          "reward": 1.0
+        }
+      }
+    },
+    {
+      "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+      "strong": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "release": "6e8488d072daf8e5dd754b6ab9941577f5b69f28eb2f182d37f39c1aae1b2769",
+      "tasks": {
+        "regex-log": {
+          "adjacent_long_command_pairs": 0,
+          "quiet_matched_pairs": 0,
+          "observed_quiet_seconds": 0.0,
+          "pairs": [],
+          "cast_sha256": "cf4cd729a6d3c3f0aaba506dec750a7bea292293f5452dd7ad59f14808eb61be",
+          "trajectory_sha256": "5889a9b520be0f39ea97b5c3aa9a9c47a7cee8a85c5438cf47447ac72b18e473",
+          "receipt_sha256": "0953427ac6618a0dc4c752cc40fb8bf66a3a6afd35f1c1bac6bc94e59c563160",
+          "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+          "reward": 1.0
+        },
+        "build-cython-ext": {
+          "adjacent_long_command_pairs": 18,
+          "quiet_matched_pairs": 16,
+          "observed_quiet_seconds": 694.440518,
+          "pairs": [
+            {
+              "turn": 15,
+              "pair": 1,
+              "nominal_first_seconds": 60.0,
+              "seconds_after_prompt": 56.175924
+            },
+            {
+              "turn": 16,
+              "pair": 1,
+              "nominal_first_seconds": 60,
+              "seconds_after_prompt": 49.119165
+            },
+            {
+              "turn": 29,
+              "pair": 2,
+              "nominal_first_seconds": 15.0,
+              "seconds_after_prompt": 13.586813
+            },
+            {
+              "turn": 34,
+              "pair": 2,
+              "nominal_first_seconds": 45.0,
+              "seconds_after_prompt": 6.686065
+            },
+            {
+              "turn": 39,
+              "pair": 2,
+              "nominal_first_seconds": 60.0,
+              "seconds_after_prompt": 53.570841
+            },
+            {
+              "turn": 45,
+              "pair": 1,
+              "nominal_first_seconds": 15.0,
+              "seconds_after_prompt": 15.070712
+            },
+            {
+              "turn": 52,
+              "pair": 1,
+              "nominal_first_seconds": 60.0,
+              "seconds_after_prompt": 58.470008
+            },
+            {
+              "turn": 57,
+              "pair": 1,
+              "nominal_first_seconds": 60.0,
+              "seconds_after_prompt": 58.373337
+            },
+            {
+              "turn": 57,
+              "pair": 2,
+              "nominal_first_seconds": 60,
+              "seconds_after_prompt": 57.215507
+            },
+            {
+              "turn": 59,
+              "pair": 1,
+              "nominal_first_seconds": 20.0,
+              "seconds_after_prompt": 19.026756
+            },
+            {
+              "turn": 59,
+              "pair": 2,
+              "nominal_first_seconds": 60,
+              "seconds_after_prompt": 57.346153
+            },
+            {
+              "turn": 60,
+              "pair": 1,
+              "nominal_first_seconds": 60,
+              "seconds_after_prompt": 57.273094
+            },
+            {
+              "turn": 60,
+              "pair": 2,
+              "nominal_first_seconds": 20.0,
+              "seconds_after_prompt": 18.579854
+            },
+            {
+              "turn": 65,
+              "pair": 1,
+              "nominal_first_seconds": 60,
+              "seconds_after_prompt": 56.468276
+            },
+            {
+              "turn": 65,
+              "pair": 2,
+              "nominal_first_seconds": 60.0,
+              "seconds_after_prompt": 58.486854
+            },
+            {
+              "turn": 66,
+              "pair": 1,
+              "nominal_first_seconds": 60,
+              "seconds_after_prompt": 58.991159
+            }
+          ],
+          "cast_sha256": "bf6cef71225ef7a2c8f5578186a365af3ff4423e66396c11244beba8bee98a45",
+          "trajectory_sha256": "e026a9a78548d8d94d16b917c102e31900fd00e54775e49349cc17e6aa6c1c39",
+          "receipt_sha256": "365ecd2eddfd2f2a6371cd790fbb59c34a1f11a17a491f3ca665f34f7c6e5b6b",
+          "task_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+          "reward": 1.0
+        }
+      }
+    }
+  ],
+  "script_sha256": "21b53d60d78831e1e943016a98aec46b52c4bfbe276d14facd403264609d9a32",
+  "selection": "The first of two adjacent bash commands in one reply requests at least ten seconds. Both exact inputs occur consecutively in the recording, and the last output before the second input is an interactive shell prompt.",
+  "time_basis": "The quiet interval is measured on the monotonic cast clock from the final byte of the prompt to the next input. Reply boundaries exclude two seconds at either end.",
+  "limit": "This measures a quiet interactive terminal. Background activity and how much task time a shorter delay would save remain unknown.",
+  "qualification": {
+    "local_control_cases": 8,
+    "actual_exit": 0,
+    "control_sha256": "5082269c09d753141157a8e752e31965c8589decfc1a4dd2f5d3cfa97e2d315a"
+  }
+}

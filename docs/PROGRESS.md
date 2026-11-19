@@ -1,3 +1,10 @@
+## 2026-11-19 — Measured time between shell commands on the Cython task
+
+On matched command pairs inside the same reply, the original shell recordings
+showed 95.383 seconds after an interactive prompt on medium and 694.441 on
+high before the next input. The shell remained quiet throughout each interval.
+[Timing evidence](development/validation/mini-shell-prompt-timing-r1252-2026-11-19.json).
+
 ## 2026-11-19 — Isolated two high-thinking application errors
 
 The failed retrieval trial selected a different query encoding after seeing

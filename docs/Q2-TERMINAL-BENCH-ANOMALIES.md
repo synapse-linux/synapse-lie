@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+On the original `build-cython-ext` task, 11 min 34 s of the high run elapsed
+with the shell prompt visible and a quiet terminal before the next command
+in the same agent reply. This covered 16 of 18 adjacent pairs whose first
+command requested at least ten seconds. The earlier medium run accumulated
+1 min 35 s across four of six such pairs. Each interval ends at the next
+recorded input, so a subsequent model call cannot account for these seconds.
+Background processes could still be working. The recordings do not establish
+how much time shorter waits would save.
+[Original terminal intervals and inclusion rules](development/validation/mini-shell-prompt-timing-r1252-2026-11-19.json).
+
 In the original high `mteb-retrieve` run, changing the embedding API's query
 role changed the document at rank five. The agent received both ranked lists
 in the next physical model input. It selected the default role, read back the
