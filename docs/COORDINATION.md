@@ -1,3 +1,18 @@
+## 2026-11-19 — R1240 matched reference capture released
+
+`halo-q2-reference-blas-repeat-20261119-r1240`, plan
+`38bc721d198f6c3c2524729173770df46ed4abea0e9b3d44fe1bbc536f4ca325`,
+completed two fixed-prefix diagnostic processes, review and external check with
+exit0. Strong `841c363cc4a2bb00daa045af506c5a96cadddbd445bbc814c76c0e34a88262e4`;
+release `68dc959b4258dc4e702731195de530ae713ea09399dc90abe6293ad96f2f431b`
+at 00:16:46 UTC. Two owned scans and KFD are empty; ports are free and model
+metadata is unchanged. 425 collected hashes and local review verify.
+The R1238 original external exit1 and separate delayed exit0 were both bound
+without replacement; its unchanged checker passed freshly before staging.
+No current owned GPU workload. Any new scope must pin this release and repeat
+live checks. Owner-waived `leases=[]`; no peer ACK or future grant.
+[Scope and receipts](development/validation/mini-reference-blas-repeat-r1240-2026-11-19.json).
+
 ## 2026-11-19 — R1234/R1236 actual-row diagnostic scopes retired
 
 R1234 plan `8de78ed74db4b38ccde46fc8796b09bcfbf47488b69c46cce3cb9aaad13becb2`

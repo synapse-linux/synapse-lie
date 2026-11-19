@@ -11,6 +11,17 @@ close an anomaly. No item below is fixed by this documentation change.
 
 ## Checkpoint and scope
 
+R1240 completes two matched reference BLAS captures: the same saved binary,
+input, runtime and probe produce 18 identical leading saved endpoints. The
+first difference is HC-down normalized input for the FFN after layer 4 recurrent
+attention (relative L2 1.338e-7); the final logit centered RMS is 1.162888.
+All 425 hashes and local review agree, six malformed controls fail, and the
+external closure passes. No quality fix or original task rerun. Only one query
+position was sampled: earlier query rows and recurrent state may already differ.
+The next numerical check must use this bracket and include those missing rows
+or states. Do not repeat qualified first-block/SGEMM/top-k membership checks.
+[Evidence and exact limitations](development/validation/mini-reference-blas-repeat-r1240-2026-11-19.json).
+
 R1239 identifies a concrete close-order defect in the saved generated headless
 application: `close()` sets `_closed = True`, causing `terminate()` to return
 before signaling, then enters an unbounded `waitpid(pid, 0)`. Literal-only

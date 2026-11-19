@@ -1,3 +1,22 @@
+## 2026-11-19 — R1240: first saved reference divergence is after recurrent layer 4
+
+Two processes use the same retained reference capture binary, original weights,
+31,184 physical input IDs and chunk2048. All 18 initial saved HC input/output
+rows match bitwise. The first differing saved endpoint is the normalized FFN
+input after layer 4 attention (relative L2 1.338e-7). Layer 4 uses recurrent
+attention. The input difference reaches 0.1216% at layer 6 and 11.391% at layer
+24; final logits differ in all 248,320 encodings, centered RMS 1.162888.
+This localizes reference variability, not a proven LIE error. Other query rows
+and earlier recurrent states were not captured; do not call this the first
+faulty operation or promote a kernel fix from it. QSA top-k IDs feed a mask,
+so ordering alone does not change its membership mask.
+
+The 425 collected hashes and local review match; six malformed saved-capture
+controls fail. Actual workload/review and external closure pass. No build,
+production numerical change, original Mini retry or score change; high/medium
+remain 16/19, three stable issues closed / five open.
+[Exact scope, comparison and closure](development/validation/mini-reference-blas-repeat-r1240-2026-11-19.json).
+
 ## 2026-11-19 — R1239: headless generated-program close defect
 
 Literal reconstruction from the hash-bound original trajectory identifies a

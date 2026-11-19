@@ -1,3 +1,8 @@
+The [matched reference captures](docs/development/validation/mini-reference-blas-repeat-r1240-2026-11-19.json)
+localize the first saved numerical divergence after recurrent layer 4; the
+reference still cannot serve as a unique accuracy oracle. Both processes and
+external closure passed, with 425 hashes verified. No Mini score or runtime change.
+
 The [headless lifetime audit](docs/development/validation/mini-headless-generated-lifetime-r1239-2026-11-19.json)
 identifies a close-order defect in the model-generated task program. An isolated
 HOST witness confirms the defect, but the historical wait remains unattributed.
