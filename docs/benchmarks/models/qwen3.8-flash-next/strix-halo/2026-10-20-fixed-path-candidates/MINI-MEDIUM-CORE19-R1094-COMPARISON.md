@@ -62,4 +62,16 @@ and unseeded generation limit causal timing comparisons. R1246 measured 2/2.
 The full-suite result above is 16/19.
 [Task and verifier evidence](../../../../../development/validation/mini-dry-onset11-original-result-r1246-2026-11-19.json).
 
+### November 19 transfer to the other medium verifier failures
+
+R1247 uses the same compensated profile as R1246. The first original task
+has a retired Harbor receipt. Wall times include setup, agent and verifier.
+
+| Task | LIE medium R1094 | LIE medium R1247 | Gufo published | R1247 core PP / TG (tok/s) |
+|---|---:|---:|---:|---:|
+| openssl-selfsigned-cert | FAIL · 0:04:34 | PASS · 0:02:45 | PASS · 0:10:44 | 1167.65 / 43.57 |
+
+OpenSSL passed all six verifier checks. Its four replies had zero parser
+rejections and empty waits. [Original receipt and generation counters](../../../../../development/validation/mini-transfer-original-openssl-r1247-2026-11-19.json).
+
 [Original LIE receipts and exact seconds](../../../../../development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) · [Anomaly register](../../../../../Q2-TERMINAL-BENCH-ANOMALIES.md) · [Published Gufo data at the compared revision](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/docs/data.json).

@@ -1,3 +1,12 @@
+## 2026-11-19 — OpenSSL and Mailman transfer test admitted
+
+The .157 keeper admitted R1247 at 01:54:37 UTC under plan
+`69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c`.
+The prior R1246 release and original checker were verified again before
+staging. OpenSSL passed on its single attempt and handed over to Mailman.
+The plan covers one original attempt per task, independent review and
+verified retirement. [First receipt and plan identity](development/validation/mini-transfer-original-openssl-r1247-2026-11-19.json).
+
 ## 2026-11-19 — Two-task medium Mini window released
 
 The keeper released .157 at 01:42:20 UTC after both original trials and the

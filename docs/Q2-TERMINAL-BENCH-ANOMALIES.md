@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The R1094 medium Mailman agent ran the task's `eval.py` helper. The helper
+sends a join request and checks that the user becomes a subscriber. The
+original verifier also sends a post, opens the subscriber's mailbox and then
+tests leaving. After the helper reported a successful subscription, the
+agent marked the task complete twice as Harbor requires. The whole successful
+helper observation reached the next 37,383-token physical prompt. The
+verifier subsequently found zero announcement messages and expected one.
+In the passing high trial the agent independently posted a message and
+observed it in the subscriber mailbox. The failed trial's final mail queue
+and moderation state remain unknown.
+
+On the medium OpenSSL failure, LIE delivered both the initial missing-module
+error and the later successful shell self-check in full to the next model
+inputs. The generated certificate script ran with `python3` in the agent's
+shell. The verifier ran it with `python` and reported a missing
+`cryptography` module. R1247's first task passed all six original checks in
+165.070 seconds. Its generated script imported four standard-library modules
+and called OpenSSL. One trial establishes that this failure was avoided on
+this occasion. [Physical inputs and self-check coverage](development/validation/mini-application-feedback-openssl-mailman-r1247-2026-11-19.json).
+[Original OpenSSL outcome](development/validation/mini-transfer-original-openssl-r1247-2026-11-19.json).
+
 On November 19 the medium profile with DRY allowed length 11 and multiplier
 5.359375 passed the original headless and SPARQL tasks in one attempt each.
 Headless passed all seven checks, including cancellation. Across 16 replies

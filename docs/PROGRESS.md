@@ -1,3 +1,12 @@
+## 2026-11-19 — Original OpenSSL verifier passed with compensated medium profile
+
+OpenSSL passed all six checks in 2 min 45 s with four accepted replies. The
+earlier medium run failed the Python certificate check after its agent shell
+had reported success. The new generated script used the OpenSSL executable
+and standard-library Python imports. The Mailman follow-up entered execution
+under the same keeper.
+[Original task and historical Gufo timing](development/validation/mini-transfer-original-openssl-r1247-2026-11-19.json).
+
 ## 2026-11-19 — Medium Mini passed the headless and SPARQL checks
 
 On .157, the compensated DRY profile passed both original tasks in one

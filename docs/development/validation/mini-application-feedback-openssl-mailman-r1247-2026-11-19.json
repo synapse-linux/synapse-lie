@@ -1,0 +1,123 @@
+{
+  "schema": "lie.mini.application-self-check-coverage.v1",
+  "mailman": {
+    "original_sources": {
+      "local_helper_sends": [
+        "JOIN_LIST"
+      ],
+      "native_verifier_sends": [
+        "JOIN_LIST",
+        "MAILING_LIST",
+        "LEAVE_LIST"
+      ],
+      "local_helper_sha256": "4dcf044f28a5656d3bffb35f81f8de9b7ad3dd15327d8e5f3dde65586beca827",
+      "native_test_sha256": "86ff052aeb0634303e1a143fa92b8d85e87f9f888ff4c3fb63029829e748e84c"
+    },
+    "original_medium": {
+      "receipts": {
+        "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+        "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+        "result_sha256": "0f10fb5a00f648c74908090a69e9067c9a0fd119413d3ff03db71b9676948c8f",
+        "trajectory_sha256": "385904483f3a81aac8e8c0a8eddf43af47250bf376cd4664e8b52c27294f4270"
+      },
+      "feedback": {
+        "observed_on_turn": 25,
+        "checked_input_turn": 26,
+        "captured_prompt_tokens": 37383,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "8b86e2832dc36d6207c178a4d36a774d1d4b7bc8affe71190ec467ab104db39e",
+        "request_sha256": "dc423a65c6b66cbff01e42617dc1d013bdd739fe9b7f0abfebca06773bd6ed81"
+      },
+      "subsequent_completion_turns": [
+        26,
+        27
+      ],
+      "native_verifier": {
+        "checks": {
+          "test_simple_local_delivery": "passed",
+          "test_mlist_exists": "passed",
+          "test_join_announce_leave_flow": "failed"
+        },
+        "ctrf_sha256": "6739a96c5f8e56a8fb4a7dc919d07f2dfca3aa1aabe72a5cb78837b8495b0ab9"
+      },
+      "expected_announcements": 1,
+      "observed_announcements": 0
+    },
+    "original_high": {
+      "receipts": {
+        "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+        "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+        "result_sha256": "b686a4932c11416fc9139518b9a596f57f60413718caff388135688d7ad559b2",
+        "trajectory_sha256": "428c3c2407114a3ad3c5c2b359456af8844ea593716a665a80c9b1729a8801dd"
+      },
+      "manual_announcement_feedback": {
+        "observed_on_turn": 70,
+        "checked_input_turn": 71,
+        "captured_prompt_tokens": 80178,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "36efadfeb963730d158ddf7958e8404afd4d5ed0cff14ea14bba7067372e74f6",
+        "request_sha256": "1f783720ae93bc4e06f0fbfacddf347ab2eb18f299bbfb0fb7bda82d0f9582fd"
+      },
+      "native_verifier": {
+        "checks": {
+          "test_simple_local_delivery": "passed",
+          "test_mlist_exists": "passed",
+          "test_join_announce_leave_flow": "passed"
+        },
+        "ctrf_sha256": "bd0aa1445e9ff41e64f5cacbb92744e80426921d266bd0486f774ccd0c7bef2a"
+      }
+    },
+    "finding": "The task helper tests subscription. Only the original verifier also sends an announcement and a leave request. Medium declared completion immediately after the helper. The passing high run checked a real subscriber mailbox after sending a post.",
+    "remaining": "The failing medium process did not retain a final mail queue or moderation trace. The responsible configuration or delivery path remains unknown."
+  },
+  "openssl": {
+    "original_medium": {
+      "receipts": {
+        "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+        "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+        "result_sha256": "0ff1397b5328ee8f66db826b282e6e4952b20969733c494d40bb4c89fd81f8e3",
+        "trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa"
+      },
+      "missing_import_feedback": {
+        "observed_on_turn": 5,
+        "checked_input_turn": 6,
+        "captured_prompt_tokens": 5468,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "b4ea973ac5bc2cd18f56c1bafb3b136be81f9e24cb09b0bea0db2e6f558e7e3b",
+        "request_sha256": "c4adb989d5fdb0c442460179171d164cc562936e8f8f5db49f9d75e1f343a986"
+      },
+      "successful_agent_self_check_feedback": {
+        "observed_on_turn": 6,
+        "checked_input_turn": 7,
+        "captured_prompt_tokens": 6587,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "ab86c9a01ee7e275bae31d871b88e0bf6dbd1a66d1ef7a3b5a84abf5f2045393",
+        "request_sha256": "1a5fd2ddd5b19da8274a421088769fb7edf2df623b36c04cc726586ff7b76ecc"
+      },
+      "subsequent_completion_turns": [
+        7,
+        8
+      ],
+      "native_verifier": {
+        "checks": {
+          "test_directory_structure": "passed",
+          "test_key_file": "passed",
+          "test_certificate_file": "passed",
+          "test_combined_pem_file": "passed",
+          "test_verification_file": "passed",
+          "test_python_verification_script": "failed"
+        },
+        "ctrf_sha256": "449837f0c3d5ae68bfcdbb165357649b2ec7eb3e24df2aca047a13041cb98320"
+      },
+      "native_missing_module": "cryptography"
+    },
+    "finding": "The agent saw a missing import, then saw the same module import and its own certificate script succeed in the task shell before marking completion. The later verifier Python process could not import that dependency.",
+    "remaining": "The precise executable paths and module search paths of both processes were not captured."
+  },
+  "no_new_model_run_for_this_audit": true,
+  "task_or_harness_changed": false,
+  "scoring_changed": false,
+  "tokenizer_helper_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "original_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "audit_sha256": "90c8a02a2764a77ea3fd19f47caac87c924f6fa566959a008e86831418c7c531"
+}
