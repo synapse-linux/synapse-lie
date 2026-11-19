@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+On nginx turn 3 the replay assigned 41.91% to ending the turn after the last
+period and 58.09% to a newline. Following the newline made the reasoning-close
+token the sole retained choice. At both measured positions all 248,320 F32
+logits matched bit for bit between a freshly restored 4,096-token checkpoint
+and a full 5,843-token prefill. Both repetition settings and a disabled-DRY
+control gave the same distributions.
+
+After the period the MTP draft assigned 21.55% to stop. The verifier accepted
+a proposed stop with probability one. Accounting for rejected drafts gave
+the same overall 41.91% stop probability as ordinary decoding. Nine runs
+exercised this path with the same seed. The original trial's randomness and
+checkpoint contents are unavailable. TB-A02 remains open.
+[Paired GPU rows, independent sampling replay and seven negative controls](development/validation/mini-nginx-restored-target-r1259-2026-11-19.json).
+
 The selected medium profile reproduced a reasoning-only stop on a second
 original task. On nginx turn 3, 40 reasoning tokens preceded end-of-turn.
 The model generated zero answer bytes. The physical input contained 5,843

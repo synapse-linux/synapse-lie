@@ -420,6 +420,14 @@ finds all63observed verification rows bit-identical to their causal AR oracles;
 state or qualify width8. An [independent whole-prefix/first-forward oracle](docs/development/validation/mini-mtp-restore-forward-r952-2026-11-12.json)
 is CPU-qualified with19normal/sanitized synthetic contracts; its original-weight
 comparison is pending and the active suite is unchanged.
+With `independent_prefix_oracle` enabled, a private qualification case can
+set `restore_prompt_tokens` to a positive chunk boundary strictly inside
+the prompt. The client captures that prefix, opens a fresh sequence, restores
+the typed state and prefills the remaining IDs. A second sequence computes
+the same target from the full prompt. The report records both logit rows,
+the restored token count and the retained byte count.
+[Original nginx prefix comparison](docs/development/validation/mini-nginx-restored-target-r1259-2026-11-19.json).
+
 R943's original19-task medium/MTP suite tested the
 existing DRY sampler. It is now retired incomplete: three completed original
 tasks PASS, with56parser rejections and two empty finals. Its original operational

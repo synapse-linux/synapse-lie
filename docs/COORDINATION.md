@@ -1,3 +1,11 @@
+## 2026-11-19 — Nginx prompt-restore diagnostic released
+
+R1258 stopped at masked preflight with a libcrypto ABI mismatch. R1259 used
+the retained ROCm 10 ABI, completed both GPU cases and released .157 at
+05:30:13 UTC. The native external check passed with two empty owned-process
+and KFD scans. Local replay matched independent review and verified all 543
+strong-closure hashes. [Receipts for both attempts](development/validation/mini-nginx-restored-target-r1259-2026-11-19.json).
+
 ## 2026-11-19 — Original Git and nginx trials released
 
 R1257 released .157 at 05:14:24 UTC. Both task verifiers returned reward

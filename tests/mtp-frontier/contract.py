@@ -138,6 +138,21 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
     assert terminal['independent_prefix_oracle']['comparison_complete']
     assert not terminal['independent_prefix_oracle']['restored_state_first_forward_checked']
     assert 'after_confirmed_seed' not in terminal['independent_prefix_oracle']
+    restored = dict(value, chunk=2, independent_prefix_oracle=True, restore_prompt_tokens=2)
+    case.write_text(json.dumps(restored))
+    restore_pin = hashlib.sha256(case.read_bytes()).hexdigest()
+    run('restore-prompt-prefix', expected=0, sha=restore_pin)
+    capture = json.loads((root/'restore-prompt-prefix'/'capture.json').read_bytes())
+    assert capture['restored_prompt_tokens'] == 2 and capture['restored_prompt_state_bytes'] > 0
+    assert capture['independent_prefix_oracle']['before_warmup']['different_elements'] == 0
+    run('partial-restore-failure', fault='partial-restore', sha=restore_pin)
+    for why, change in [('no-oracle', dict(independent_prefix_oracle=False)),
+                        ('unaligned', dict(restore_prompt_tokens=1)),
+                        ('entire-prompt', dict(restore_prompt_tokens=3, chunk=1)),
+                        ('negative', dict(restore_prompt_tokens=-1)),
+                        ('boolean', dict(restore_prompt_tokens=True))]:
+        case.write_text(json.dumps(dict(restored, **change)))
+        run('invalid-restore-'+why, expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
     case.write_text(json.dumps(dict(value, independent_prefix_oracle=1)))
     run('reject-nonboolean-independent-mode', expected=2, sha=hashlib.sha256(case.read_bytes()).hexdigest())
     standard_dry=['--dry-multiplier','1','--dry-base','1.75',

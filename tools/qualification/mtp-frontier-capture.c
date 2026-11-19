@@ -449,9 +449,36 @@ static bool force_token(lie_sequence *sequence, int32_t token, size_t position,
         lie_sequence_decode(sequence,&out,error)==LIE_OK && out.emitted==1 && !out.stop &&
         out.token==token && out.position==position;
 }
-static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_count,
+/* Recreate a RAM hit at a prefill chunk boundary. Keep only one live sequence,
+ * as the serving core does when it restores the checkpoint for a new request. */
+static bool restore_prompt(lie_model *model, lie_sequence **sequence,
+    const lie_generation_options *generation, const int32_t *prompt, size_t count,
+    size_t chunk, uint64_t *bytes, lie_error *error) {
+    for (size_t at = chunk; at <= count; at += chunk) {
+        if (interrupted || lie_sequence_prefill(*sequence, prompt, at, error) != LIE_OK)
+            return false;
+    }
+    lie_state_layout layout;
+    lie_state *state = NULL;
+    uint64_t retained;
+    if (lie_state_plan(*sequence, &layout, &retained, error) != LIE_OK ||
+        layout.token_count != count || retained > STATE_LIMIT ||
+        lie_state_capture(*sequence, &layout, STATE_LIMIT, &state, error) != LIE_OK)
+        return false;
+    const int32_t *saved = lie_state_tokens(state);
+    bool ok = saved && !memcmp(saved, prompt, count * sizeof(*prompt)) &&
+        lie_sequence_close(sequence, error) == LIE_OK &&
+        lie_sequence_create(model, sequence, error) == LIE_OK &&
+        lie_sequence_configure(*sequence, generation, error) == LIE_OK &&
+        lie_state_restore(*sequence, state, error) == LIE_OK;
+    *bytes = lie_state_bytes(state);
+    lie_state_destroy(&state);
+    return ok;
+}
+
+static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_count, size_t restored,
     const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
-    for(size_t at=0;at<prompt_count;) {
+    for(size_t at=restored;at<prompt_count;) {
         at=prompt_count-at>chunk?at+chunk:prompt_count;
 #ifdef LIE_QUAL_HC_COMBINE
         if(hc_combine&&!hc_combine->sealed&&at==chunk) {
@@ -613,7 +640,7 @@ int main(int argc, char **argv) {
     umask(077); struct sigaction action = {.sa_handler=stop}; sigemptyset(&action.sa_mask);
     sigaction(SIGINT, &action, NULL); sigaction(SIGTERM, &action, NULL);
     json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
-    uint64_t context=0, chunk=0, seed=0, warmup_cycles=0; size_t prompt_count=0, prefix_count=0;
+    uint64_t context=0, chunk=0, seed=0, warmup_cycles=0, restore_tokens=0; size_t prompt_count=0, prefix_count=0;
     bool independent_prefix_oracle=false, continuation_only=false;
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
         .temperature=1,.top_k=20,.top_p=.95};
@@ -632,6 +659,12 @@ int main(int argc, char **argv) {
     if(input&&json_object_object_get_ex(input,"independent_prefix_oracle",&independent_value)) {
         valid=valid&&json_object_is_type(independent_value,json_type_boolean);
         independent_prefix_oracle=json_object_get_boolean(independent_value);
+    }
+    json_object *restore_value = NULL;
+    if (input && json_object_object_get_ex(input, "restore_prompt_tokens", &restore_value)) {
+        valid = valid && independent_prefix_oracle &&
+            scalar(input, "restore_prompt_tokens", 1, prompt_count - 1, &restore_tokens) &&
+            restore_tokens % chunk == 0;
     }
     json_object *continuation_value=NULL;
     if(input&&json_object_object_get_ex(input,"continuation_only",&continuation_value)) {
@@ -774,7 +807,14 @@ int main(int argc, char **argv) {
     if(!initial||!row||!first||!single_after||!repeat_rows[0]||!repeat_rows[1]||!repeat_rows[2]||
        (independent_prefix_oracle&&!forced_frontier)) goto done;
     if(lie_sequence_create(model,&sequence,&error)!=LIE_OK || lie_sequence_configure(sequence,&generation,&error)!=LIE_OK) goto done;
-    if(!prime(sequence,prompt,prompt_count,prefix,prefix_count,(size_t)chunk,&error)) goto done;
+    if (restore_tokens) {
+        uint64_t retained = 0;
+        if (!restore_prompt(model, &sequence, &generation, prompt, restore_tokens, chunk, &retained, &error))
+            goto done;
+        number(report, "restored_prompt_tokens", restore_tokens);
+        number(report, "restored_prompt_state_bytes", retained);
+    }
+    if(!prime(sequence,prompt,prompt_count,restore_tokens,prefix,prefix_count,(size_t)chunk,&error)) goto done;
     if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"forced-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
 #ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
     boolean(report,"prompt_tail_only",true);
@@ -878,7 +918,7 @@ int main(int argc, char **argv) {
             if(warm_count!=common_count-prompt_count-prefix_count ||
                lie_sequence_create(model,&sequence,&error)!=LIE_OK ||
                lie_sequence_configure(sequence,&generation,&error)!=LIE_OK ||
-               !prime(sequence,prompt,prompt_count,prefix,prefix_count,(size_t)chunk,&error) ||
+               !prime(sequence,prompt,prompt_count,0,prefix,prefix_count,(size_t)chunk,&error) ||
                !frontier(sequence,row,vocab,&error) ||
                !blob(dir,"independent-forced-frontier.f32",row,vocab*sizeof(float),inventory))goto done;
             json_object_object_add(oracle,"before_warmup",row_difference(row,forced_frontier,vocab));

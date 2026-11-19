@@ -56,6 +56,8 @@ lie_status __wrap_lie_sequence_create(lie_model *m,lie_sequence **s,lie_error *e
     return rc;
 }
 lie_status __wrap_lie_state_restore(lie_sequence *s,const lie_state *state,lie_error *e) {
+    if(fault("partial-restore") && lie_state_description(state)->token_count==2)
+        return LIE_BACKEND_FAILED;
     lie_status rc=__real_lie_state_restore(s,state,e);
     seen_restore=true;
     oracle_forcing=false;

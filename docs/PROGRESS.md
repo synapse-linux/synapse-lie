@@ -1,3 +1,13 @@
+## 2026-11-19 — Measured the nginx stop across cache and MTP paths
+
+The restored prompt and the cold prompt gave identical logits before and
+after the last period of nginx turn 3. The selected sampler retained two
+choices after that period. End-of-turn had 41.91% probability and a newline
+had 58.09%. Following the newline led to a reasoning close. The speculative
+verifier preserved the target stop probability. Both GPU processes and the
+independent review passed. The original scored nginx trial passed after Harbor
+requested a new reply. [Sampling and closure evidence](development/validation/mini-nginx-restored-target-r1259-2026-11-19.json).
+
 ## 2026-11-19 — Selected medium profile passed Git and nginx
 
 The original Git and nginx tasks passed on their first attempt in 4 min 04 s
