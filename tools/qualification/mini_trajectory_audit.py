@@ -24,6 +24,7 @@ def summarize(trajectory):
     agent, tools, messages, action_keys, feedback_keys, roundtrip_keys = [], [], [], [], [], []
     sources = collections.Counter()
     programs, markers = collections.Counter(), collections.Counter()
+    ctrl_c_key_requests = ctrl_c_with_newline_requests = 0
     patterns = {name: re.compile(pattern, re.I) for name, pattern in {
         'assertion_marker': r'AssertionError', 'traceback_marker': r'Traceback \(most recent call last\)',
         'syntax_error_marker': r'SyntaxError', 'JSON_error_marker': r'JSONDecodeError',
@@ -31,7 +32,7 @@ def summarize(trajectory):
         'connection_refused_marker': r'ConnectionRefusedError|connection refused',
         'timeout_marker': r'TimeoutError|timed out',
         'tmux_absent_marker': r'no server running on /tmp/tmux'}.items()}
-    observation_steps = 0
+    observation_steps = forwarded_parser_warning_turns = 0
     prompt_tokens = completion_tokens = zero_usage = 0
     for step in trajectory['steps']:
         if not isinstance(step, dict) or not isinstance(step.get('source'), str):
@@ -68,6 +69,9 @@ def summarize(trajectory):
                 text = args.get('keystrokes')
                 if not isinstance(text, str):
                     raise ValueError('Invalid native terminal keystrokes')
+                # tmux recognizes the key name only when it is a whole argument.
+                ctrl_c_key_requests += text == 'C-c'
+                ctrl_c_with_newline_requests += text == 'C-c\n'
                 # Harbor passes the original string to nonblocking send_keys.
                 # A newline can submit pending input even when it is the only key.
                 if text == '':
@@ -90,6 +94,11 @@ def summarize(trajectory):
                 if not isinstance(result, dict) or 'content' not in result:
                     raise ValueError('Native observation content missing')
                 contents.append(result['content'])
+            # Terminus wraps a forwarded parser warning before the terminal
+            # snapshot. Warnings printed by commands occur inside the snapshot.
+            forwarded_parser_warning_turns += any(
+                isinstance(value, str) and value.startswith('Previous response had warnings:\nWARNINGS: ')
+                for value in contents)
             text = json.dumps(contents, ensure_ascii=True)
             for name, pattern in patterns.items():
                 markers[name] += len(pattern.findall(text))
@@ -129,6 +138,9 @@ def summarize(trajectory):
                 completion_tokens_accounted=completion_tokens, zero_usage_agent_steps=zero_usage,
                 terminal_empty_wait_calls=programs['EMPTY_WAIT'],
                 terminal_nonempty_whitespace_calls=programs['WHITESPACE_INPUT'],
+                forwarded_parser_warning_turns=forwarded_parser_warning_turns,
+                terminal_ctrl_c_key_requests=ctrl_c_key_requests,
+                terminal_ctrl_c_with_newline_requests=ctrl_c_with_newline_requests,
                 exact_messages=repeated(messages),
                 exact_tool_calls=repeated(tools), exact_turn_action_lists=repeated(action_keys),
                 steps_with_observations=observation_steps,

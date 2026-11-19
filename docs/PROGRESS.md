@@ -1,3 +1,11 @@
+## 2026-11-19 — Traced the long headless-terminal interaction
+
+A recursive search and the next recorded prompt were 36 min 41 s apart.
+The terminal received 80 literal interrupt spellings and 13 actual Ctrl+C
+bytes. The LIE trajectory audit now counts parser warnings forwarded to the
+agent. Archived medium and high runs had 26 and nine such turns respectively.
+[Terminal recording and physical input checks](development/validation/mini-headless-terminal-polls-r1249-2026-11-19.json).
+
 ## 2026-11-19 — Both original Mini transfer tasks passed
 
 Mailman passed in 47 min 28 s, including delivery to the subscribed mailbox.

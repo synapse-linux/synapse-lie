@@ -48,6 +48,15 @@ medium tasks, the 32 rejected replies accounted for 7 min 43 s of decode.
 These intervals are already included in the wall times above.
 [Recovery audit](../../../../../development/validation/mini-parser-recovery-inputs-r1244-2026-11-19.json).
 
+The medium headless terminal recording shows a 36 min 41 s gap between a
+filesystem-wide search and the next shell prompt. During the gap the PTY
+received 80 literal `C-c` strings followed by Enter and 13 Ctrl+C bytes.
+Four parser messages advised the agent to add Enter to ten correctly encoded
+Ctrl+C inputs. After each message the next PTY input was the literal spelling.
+Twenty-five of the 31 poll turns had no terminal output. These intervals
+include model inference and overlap the times above.
+[Native input and output audit](../../../../../development/validation/mini-headless-terminal-polls-r1249-2026-11-19.json).
+
 ### November 19 follow-up on two original tasks
 
 R1246 used the same LIE server binary, original Q2 weights, medium thinking

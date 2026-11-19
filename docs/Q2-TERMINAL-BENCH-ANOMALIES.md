@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+On the failed medium `headless-terminal` trial, 36 min 41 s elapsed between
+the agent starting a recursive search at the filesystem root (turn 5) and the
+next recorded shell prompt (turn 83). The PTY received 80 literal `C-c` strings
+followed by Enter and 13 actual Ctrl+C bytes during that interval. The two
+subsequent source submissions reached the PTY before the shell displayed a
+fresh prompt. The recording cannot identify which process received a signal.
+Of 31 turns that requested only a poll, six contained terminal output. Harbor
+labelled all 25 silent intervals “New Terminal Output”.
+
+The original task instructions require a newline after every command and also
+list bare `C-c` as the Ctrl+C key. On turns 9, 30, 44 and 61 the parser told
+the agent to append a newline to ten commands that had already sent Ctrl+C.
+All four warnings appear in the next physical model input. In each case the
+next input submitted to the PTY was the four-byte literal `43 2d 63 0a`.
+Two of those submissions followed intervening rejected replies. The failed
+verifier separately reported that a file still existed after cancellation.
+
+Later in the same trial the model emitted the duration as a JSON string
+13 times. The original parser accepted each response, used its one-second
+fallback and forwarded a warning. All 13 warnings reached the next physical
+model input. The passing seven-reply follow-up had zero polls and zero
+forwarded warnings. The LIE audit now counts warning-bearing turns separately
+from rejected responses and warnings printed by task programs.
+[PTY and model-input evidence](development/validation/mini-headless-terminal-polls-r1249-2026-11-19.json).
+
 R1247 completed the original medium Mailman and OpenSSL tasks with two
 rewards in two attempts. Mailman's verifier confirmed subscription, mailbox
 delivery and unsubscription. The agent used 30 replies and one empty terminal
@@ -2559,7 +2584,7 @@ original Mini anomaly closure or change a failed reward.
 | TB-A05 | **Closed for phase attribution and measured external limits.** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within475.266903s native verifier phase. Final task clocks separately retain setup, agent and verifier work. | Preserve the historical installer gap under A03 and genuine failed rewards. Do not count verifier execution as generation latency or imply an environment fix. |
 | TB-A06 | **Closed for telemetry/lifecycle.** R918 focused core tests and all three full HTTP fixtures pass normally and with ASan/UBSan/defaultLSan. Final R1094records zero backend failed/cancel/output-validation events. | Keep historical warnings visible. This qualification does not establish model-generation loop freedom. |
 | TB-A07 | **Closed for diagnostic/native classification and inspected framing.** R1002reconciles519historical turns/40rejections/2889hashes; R1007has ten regression tests. Current146nginx/headless turns, eight OpenSSL turns and20MTEBturns have matching inspected physical/native boundaries. Final source/hash reconciliation is complete. | Retain malformed generated content under A01/A02. Boundary agreement is scoped to inspected records and is not universal numerical accuracy, command success or permission to patch the benchmark. |
-| TB-A08 | **Open semantic/action-cycle coverage.** Of 401 medium replies and 546 high replies, the trajectories contain 44 and 22 zero-length terminal calls respectively. The earlier counts included 32 and 15 newline inputs. Both complete their original 19 tasks, but passing tasks do not prove semantic progress. A repeated command can have different terminal effects. Historical Mailman period 22 remains retained. | R1244 identifies 20 medium and 33 high episodes of consecutive parser rejections, all followed by a parser-accepted answer. The longest had eight and seven rejections respectively. R1246 had zero empty waits and zero repeated message/action/observation round trips across 16 accepted replies. SPARQL repeated one turn action list with different feedback. Check actual commands and subsequent terminal state for repeated actions with no progress. R1248 corrects the first-party input counter across all 38 full-suite trajectories and the two R1246 trials. |
+| TB-A08 | **Open semantic/action-cycle coverage.** Of 401 medium replies and 546 high replies, the trajectories contain 44 and 22 zero-length terminal calls respectively. The earlier counts included 32 and 15 newline inputs. Both complete their original 19 tasks, but passing tasks do not prove semantic progress. A repeated command can have different terminal effects. Historical Mailman period 22 remains retained. | R1244 identifies 20 medium and 33 high episodes of consecutive parser rejections, all followed by a parser-accepted answer. The longest had eight and seven rejections respectively. R1246 had zero empty waits and zero repeated message/action/observation round trips across 16 accepted replies. SPARQL repeated one turn action list with different feedback. Check actual commands and subsequent terminal state for repeated actions with no progress. R1248 corrects the first-party input counter across all 38 full-suite trajectories and the two R1246 trials. R1249 traces 25 silent polls and 80 literal interrupt spellings on the medium headless trial to the original PTY. Signal delivery to individual children remains unknown. |
 
 [Final original suite and native audit](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) ·
 [Cold frontiers and initial MTP boundary](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json) ·

@@ -69,6 +69,22 @@ class Trajectory(unittest.TestCase):
         for private in ('private-message', 'private-script', 'private-output-A', 'private-output-B'):
             self.assertNotIn(private, json.dumps(record))
 
+    def test_forwarded_warning_turns_exclude_echoed_warnings_and_rejections(self):
+        warning = 'Previous response had warnings:\nWARNINGS: - Command 1: Invalid duration value, using default 1.0'
+        observations = ([warning, warning], ['New Terminal Output:\n' + warning],
+                        ['Previous response had parsing errors:\nERROR: invalid\nWARNINGS: x'],
+                        ['Current Terminal Screen:\nDeprecationWarning'], [None])
+        steps = [step('private', '') for _ in observations]
+        for item, values in zip(steps, observations):
+            item['observation'] = {'results': [{'content': value} for value in values]}
+        self.assertEqual(summarize({'steps': steps})['forwarded_parser_warning_turns'], 1)
+
+    def test_ctrl_c_counts_match_whole_keystroke_arguments(self):
+        keys = ['C-c', 'C-c\n', 'C-c\n', 'echo C-c\n', 'C-c\r\n', '\x03', ' C-c']
+        record = summarize({'steps': [step('private', key) for key in keys]})
+        self.assertEqual(record['terminal_ctrl_c_key_requests'], 1)
+        self.assertEqual(record['terminal_ctrl_c_with_newline_requests'], 2)
+
     def test_invalid_and_empty_data_cannot_report_zero_errors_as_success(self):
         for bad in ({}, dict(steps=[]), dict(steps=[dict(source='user')]),
                     dict(steps=[dict(source='agent')])):
