@@ -1,3 +1,11 @@
+## 2026-11-19 — Corrected the Mini terminal wait count
+
+The LIE trajectory audit now counts an empty terminal payload separately
+from an Enter key. Replaying 40 original trajectories gave 44 empty calls
+in the full medium run and 22 in high. The old totals included 32 and 15
+newline inputs respectively. Both original task scores were 16/19.
+[Per-task counts and original Harbor transport check](development/validation/mini-native-terminal-waits-r1248-2026-11-19.json).
+
 ## 2026-11-19 — Original OpenSSL verifier passed with compensated medium profile
 
 OpenSSL passed all six checks in 2 min 45 s with four accepted replies. The

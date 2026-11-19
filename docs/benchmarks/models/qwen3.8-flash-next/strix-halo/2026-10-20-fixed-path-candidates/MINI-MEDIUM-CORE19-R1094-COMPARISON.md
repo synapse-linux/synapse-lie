@@ -13,7 +13,7 @@ R1094 completed one original attempt on each of the 19 tasks. LIE used the origi
 | fix-git | PASS | 0:04:05 | 0:05:04 | 0 | 0 |
 | cobol-modernization | PASS | 0:07:16 | 2:25:22 | 0 | 0 |
 | regex-log | PASS | 0:13:23 | 0:16:44 | 0 | 0 |
-| headless-terminal | FAIL | 1:05:12 | 1:23:50 | 29 | 63 |
+| headless-terminal | FAIL | 1:05:12 | 1:23:50 | 29 | 31 |
 | mailman | FAIL | 1:09:02 | 1:06:24 | 0 | 0 |
 | sqlite-with-gcov | PASS | 0:06:36 | 0:15:38 | 0 | 2 |
 | sparql-university | PASS | 0:08:55 | 0:20:56 | 0 | 0 |
@@ -24,7 +24,7 @@ R1094 completed one original attempt on each of the 19 tasks. LIE used the origi
 | openssl-selfsigned-cert | FAIL | 0:04:34 | 0:10:44 | 1 | 0 |
 | overfull-hbox | PASS | 0:15:14 | 0:14:50 | 0 | 0 |
 | mteb-retrieve | PASS | 0:18:18 | 0:34:07 | 1 | 4 |
-| **All 19 tasks** | | **5:58:48** | **13:48:35** | | |
+| **All 19 tasks** | | **5:58:48** | **13:48:35** | **32** | **44** |
 | **16 tasks passed by both** | | **3:39:59** | **11:07:38** | | |
 
 Times are rounded to seconds after aggregation. Gufo passed all 19 tasks. The end-to-end times depend on the generated solutions and the two runs used different configurations.
@@ -35,11 +35,15 @@ Times are rounded to seconds after aggregation. Gufo passed all 19 tasks. The en
 - **mailman** failed to deliver the expected announcement in the join/announce/leave test.
 - **openssl-selfsigned-cert** generated a verification script whose Python process could not import cryptography.
 
-Harbor recorded zero task exceptions. Across 401 native replies the parser rejected 32, including two empty final answers. The 76 empty terminal waits count agent actions such as waiting for a command. One token repetition episode was recorded. Establishing a semantic loop requires its command and feedback history.
+Harbor recorded zero task exceptions. Across 401 native replies the parser rejected 32, including two empty final answers. The agent sent 44 terminal calls with an empty keystroke string. It also sent 32 single newlines during `headless-terminal`. The original LIE audit grouped both under 76 empty waits. One token repetition episode was recorded. [Corrected counts for each task](../../../../../development/validation/mini-native-terminal-waits-r1248-2026-11-19.json).
 
 In `headless-terminal`, 26 of 29 rejected answers stopped just after opening
 another command object. Turns 47–54 spent 2 min 14 s in decode on eight
-consecutive rejected replies. Turn 55 produced an accepted reply. Across all
+consecutive rejected replies. Turn 55 produced an accepted reply. The 31
+headless replies that requested only an empty terminal poll consumed 2 min
+55 s of model decode. Their terminal calls requested a total of 4 min 41 s
+of minimum waiting time. The actual time spent waiting at the terminal was
+not recorded per call. Across all
 medium tasks, the 32 rejected replies accounted for 7 min 43 s of decode.
 These intervals are already included in the wall times above.
 [Recovery audit](../../../../../development/validation/mini-parser-recovery-inputs-r1244-2026-11-19.json).
@@ -56,7 +60,7 @@ and adjusted the multiplier from 1 to 5.359375. Each task ran once.
 | sparql-university | PASS · 0:08:55 | PASS · 0:08:21 | PASS · 0:20:56 | 1136.87 / 40.17 |
 
 Headless took 7 agent replies, down from 135. Parser rejections went from 29
-to zero and empty waits from 63 to zero. SPARQL took 9 replies, down from 10.
+to zero and empty waits from 31 to zero. SPARQL took 9 replies, down from 10.
 It had zero parser rejections in both runs. Task order, container hostnames
 and unseeded generation limit causal timing comparisons. R1246 measured 2/2.
 The full-suite result above is 16/19.

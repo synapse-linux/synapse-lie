@@ -46,6 +46,16 @@ class Trajectory(unittest.TestCase):
         self.assertEqual(record['exact_tool_calls']['total'], 2)
         self.assertEqual(record['exact_turn_action_lists']['total'], 1)
 
+    def test_only_a_zero_length_payload_is_an_empty_wait(self):
+        keys = ['', '\n', '\r\n', '\t', ' ', '  ls\n', 'Enter', 'EMPTY_WAIT']
+        record = summarize(dict(steps=[step('private', key) for key in keys]))
+        self.assertEqual(record['schema'], 'lie.native-mini-trajectory-counts.v2')
+        self.assertEqual(record['terminal_empty_wait_calls'], 1)
+        self.assertEqual(record['terminal_nonempty_whitespace_calls'], 4)
+        self.assertEqual(record['terminal_program_categories'],
+                         {'EMPTY_WAIT': 1, 'WHITESPACE_INPUT': 4, 'ls': 1, 'OTHER': 2})
+        self.assertEqual(record['exact_tool_calls']['distinct'], len(keys))
+
     def test_same_actions_with_changing_feedback_are_not_the_same_roundtrip(self):
         items = [step('private-message', 'node private-script') for _ in range(3)]
         for item, text in zip(items, ('private-output-A', 'private-output-A', 'private-output-B')):

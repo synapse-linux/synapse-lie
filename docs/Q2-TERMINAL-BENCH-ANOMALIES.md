@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The original medium run issued 44 terminal calls with a zero-length payload.
+The original high run issued 22. LIE's earlier audit counted whitespace as
+empty, which added 32 Enter inputs on medium headless and 15 on high ELF.
+The nonblocking Harbor path preserves the newline when it constructs the
+tmux command. Inferring a stalled agent still requires the surrounding
+terminal output. [Recount of 40 original trajectories](development/validation/mini-native-terminal-waits-r1248-2026-11-19.json).
+
 The R1094 medium Mailman agent ran the task's `eval.py` helper. The helper
 sends a join request and checks that the user becomes a subscriber. The
 original verifier also sends a post, opens the subscriber's mailbox and then
@@ -2541,7 +2548,7 @@ original Mini anomaly closure or change a failed reward.
 | TB-A05 | **Closed for phase attribution and measured external limits.** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within475.266903s native verifier phase. Final task clocks separately retain setup, agent and verifier work. | Preserve the historical installer gap under A03 and genuine failed rewards. Do not count verifier execution as generation latency or imply an environment fix. |
 | TB-A06 | **Closed for telemetry/lifecycle.** R918 focused core tests and all three full HTTP fixtures pass normally and with ASan/UBSan/defaultLSan. Final R1094records zero backend failed/cancel/output-validation events. | Keep historical warnings visible. This qualification does not establish model-generation loop freedom. |
 | TB-A07 | **Closed for diagnostic/native classification and inspected framing.** R1002reconciles519historical turns/40rejections/2889hashes; R1007has ten regression tests. Current146nginx/headless turns, eight OpenSSL turns and20MTEBturns have matching inspected physical/native boundaries. Final source/hash reconciliation is complete. | Retain malformed generated content under A01/A02. Boundary agreement is scoped to inspected records and is not universal numerical accuracy, command success or permission to patch the benchmark. |
-| TB-A08 | **Open semantic/action-cycle coverage.** Final medium has 76 empty terminal waits; final high has 37 among 546 saved replies. Both complete their original 19 tasks, but passing tasks do not prove semantic progress. Current bounded nonempty command/feedback projections preserve original ordinals and do not establish semantic or unproductive-loop freedom. Historical Mailman period 22 remains retained. | R1244 identifies 20 medium and 33 high episodes of consecutive parser rejections, all followed by a parser-accepted answer. The longest had eight and seven rejections respectively. R1246 had zero empty waits and zero repeated message/action/observation round trips across 16 accepted replies. SPARQL repeated one turn action list with different feedback. Check actual commands and subsequent terminal state for repeated actions with no progress. No harness repair or automatic original-task retry. |
+| TB-A08 | **Open semantic/action-cycle coverage.** Of 401 medium replies and 546 high replies, the trajectories contain 44 and 22 zero-length terminal calls respectively. The earlier counts included 32 and 15 newline inputs. Both complete their original 19 tasks, but passing tasks do not prove semantic progress. A repeated command can have different terminal effects. Historical Mailman period 22 remains retained. | R1244 identifies 20 medium and 33 high episodes of consecutive parser rejections, all followed by a parser-accepted answer. The longest had eight and seven rejections respectively. R1246 had zero empty waits and zero repeated message/action/observation round trips across 16 accepted replies. SPARQL repeated one turn action list with different feedback. Check actual commands and subsequent terminal state for repeated actions with no progress. R1248 corrects the first-party input counter across all 38 full-suite trajectories and the two R1246 trials. |
 
 [Final original suite and native audit](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) ·
 [Cold frontiers and initial MTP boundary](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json) ·

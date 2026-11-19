@@ -32,7 +32,7 @@ def summarize(trajectory):
         'timeout_marker': r'TimeoutError|timed out',
         'tmux_absent_marker': r'no server running on /tmp/tmux'}.items()}
     observation_steps = 0
-    prompt_tokens = completion_tokens = zero_usage = waiting = 0
+    prompt_tokens = completion_tokens = zero_usage = 0
     for step in trajectory['steps']:
         if not isinstance(step, dict) or not isinstance(step.get('source'), str):
             raise ValueError('Invalid native step')
@@ -68,11 +68,17 @@ def summarize(trajectory):
                 text = args.get('keystrokes')
                 if not isinstance(text, str):
                     raise ValueError('Invalid native terminal keystrokes')
-                waiting += not text.strip()
-                first = text.lstrip().split(None, 1)[0] if text.strip() else 'EMPTY_WAIT'
-                programs[first if first in ('python', 'python3', 'node', 'cat', 'ls', 'pwd',
-                    'grep', 'sed', 'curl', 'echo', 'printf', 'bash', 'sh', 'pytest', 'npm',
-                    'git', 'find', 'head', 'tail', 'sleep', 'EMPTY_WAIT') else 'OTHER'] += 1
+                # Harbor passes the original string to nonblocking send_keys.
+                # A newline can submit pending input even when it is the only key.
+                if text == '':
+                    programs['EMPTY_WAIT'] += 1
+                elif text.isspace():
+                    programs['WHITESPACE_INPUT'] += 1
+                else:
+                    first = text.split(None, 1)[0]
+                    programs[first if first in ('python', 'python3', 'node', 'cat', 'ls', 'pwd',
+                        'grep', 'sed', 'curl', 'echo', 'printf', 'bash', 'sh', 'pytest', 'npm',
+                        'git', 'find', 'head', 'tail', 'sleep') else 'OTHER'] += 1
         action_keys.append(fingerprint(turn_actions))
         observation = step.get('observation')
         contents = []
@@ -117,11 +123,13 @@ def summarize(trajectory):
             raise ValueError('Invalid native timestamp')
         return datetime.datetime.fromisoformat(value).isoformat()
 
-    return dict(schema='lie.native-mini-trajectory-counts.v1',
+    return dict(schema='lie.native-mini-trajectory-counts.v2',
                 native_steps=len(trajectory['steps']), sources=dict(sources),
                 agent_steps=len(agent), prompt_tokens_accounted=prompt_tokens,
                 completion_tokens_accounted=completion_tokens, zero_usage_agent_steps=zero_usage,
-                terminal_empty_wait_calls=waiting, exact_messages=repeated(messages),
+                terminal_empty_wait_calls=programs['EMPTY_WAIT'],
+                terminal_nonempty_whitespace_calls=programs['WHITESPACE_INPUT'],
+                exact_messages=repeated(messages),
                 exact_tool_calls=repeated(tools), exact_turn_action_lists=repeated(action_keys),
                 steps_with_observations=observation_steps,
                 exact_observation_content_lists=repeated(feedback_keys),
