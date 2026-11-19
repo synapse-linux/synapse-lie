@@ -1,3 +1,12 @@
+## 2026-11-19 — Terminal Bench Mini recovery after a rejected reply
+
+All 81 follow-up requests in the two completed Core-19 runs carried the exact
+Harbor correction and rejected answer. In medium `headless-terminal`, 26 of 29
+rejected answers stopped at the opening of another JSON command object. On
+turn 52 the model continued once and stopped once after the same 30-token
+suffix. The two saved physical prefixes allow direct investigation of this
+decision. Both runs scored 16/19. [Recovery results](development/validation/mini-parser-recovery-inputs-r1244-2026-11-19.json).
+
 ## 2026-11-19 — First-token stop replay on the saved Cython prefix
 
 Two unmodified reference forwards of the same input give opposite stop decisions with the original draw. The LIE sampler reproduces both saved decisions on the original row. [Replay results](development/validation/mini-reference-stop-choices-r1243-2026-11-19.json) and [all 19 medium task timings against Gufo](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-CORE19-R1094-COMPARISON.md) are available.

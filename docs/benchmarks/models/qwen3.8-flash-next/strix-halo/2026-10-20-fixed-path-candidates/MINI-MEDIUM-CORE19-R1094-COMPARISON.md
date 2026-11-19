@@ -37,4 +37,11 @@ Times are rounded to seconds after aggregation. Gufo passed all 19 tasks. The en
 
 Harbor recorded zero task exceptions. Across 401 native replies the parser rejected 32, including two empty final answers. The 76 empty terminal waits count agent actions such as waiting for a command. One token repetition episode was recorded. Establishing a semantic loop requires its command and feedback history.
 
+In `headless-terminal`, 26 of 29 rejected answers stopped just after opening
+another command object. Turns 47–54 spent 2 min 14 s in decode on eight
+consecutive rejected replies. Turn 55 produced an accepted reply. Across all
+medium tasks, the 32 rejected replies accounted for 7 min 43 s of decode.
+These intervals are already included in the wall times above.
+[Recovery audit](../../../../../development/validation/mini-parser-recovery-inputs-r1244-2026-11-19.json).
+
 [Original LIE receipts and exact seconds](../../../../../development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) · [Anomaly register](../../../../../Q2-TERMINAL-BENCH-ANOMALIES.md) · [Published Gufo data at the compared revision](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/docs/data.json).

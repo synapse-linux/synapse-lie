@@ -1,0 +1,181 @@
+{
+  "schema": "lie.mini.parser-recovery-inputs.v1",
+  "scope": "CPU replay of completed original 19-task R1094 medium and R1118 high runs",
+  "suites": {
+    "1094": {
+      "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "original_task_count": 19,
+      "native_replies": 401,
+      "rejected_replies": 32,
+      "rejection_types": {
+        "NO_JSON_OBJECT": 29,
+        "EMPTY_FINAL": 2,
+        "INVALID_JSON": 1
+      },
+      "next_reply_accepted": 20,
+      "next_reply_rejected": 12,
+      "rejection_episodes": 20,
+      "episodes_with_multiple_rejections": 5,
+      "longest_episode": {
+        "task": "headless-terminal",
+        "first_ordinal": 47,
+        "last_ordinal": 54,
+        "count": 8
+      },
+      "rejection_decode_seconds": 463.247719,
+      "rejection_prefill_seconds": 42.489878,
+      "rejection_generated_tokens": 16128,
+      "rejection_reasoning_tokens": 11220,
+      "distinct_prompts_tested": 52,
+      "physical_prompt_tokens": 781894,
+      "exact_global_reference_id_sequences": 52,
+      "before_rejection_exact_reference_ids": 32,
+      "cache_recoveries_within_previous_physical_common_prefix": 32,
+      "native_replies_emitting_any_tool_delimiter": 0
+    },
+    "1118": {
+      "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "original_task_count": 19,
+      "native_replies": 546,
+      "rejected_replies": 49,
+      "rejection_types": {
+        "NO_JSON_OBJECT": 22,
+        "EMPTY_FINAL": 15,
+        "INVALID_JSON": 7,
+        "MISSING_FIELDS": 5
+      },
+      "next_reply_accepted": 33,
+      "next_reply_rejected": 16,
+      "rejection_episodes": 33,
+      "episodes_with_multiple_rejections": 8,
+      "longest_episode": {
+        "task": "llm-inference-batching-scheduler",
+        "first_ordinal": 20,
+        "last_ordinal": 26,
+        "count": 7
+      },
+      "rejection_decode_seconds": 6221.213761,
+      "rejection_prefill_seconds": 113.113413,
+      "rejection_generated_tokens": 224111,
+      "rejection_reasoning_tokens": 196579,
+      "distinct_prompts_tested": 82,
+      "physical_prompt_tokens": 3297446,
+      "exact_global_reference_id_sequences": 81,
+      "before_rejection_exact_reference_ids": 49,
+      "cache_recoveries_within_previous_physical_common_prefix": 49,
+      "native_replies_emitting_any_tool_delimiter": 1
+    }
+  },
+  "headless_medium": {
+    "task": "headless-terminal",
+    "run": 1094,
+    "native_parser_rejections": 29,
+    "rejections_ending_with_closed_object_comma_new_open_object": 26,
+    "consecutive_episode_ordinals": [
+      47,
+      54
+    ],
+    "all_eight_answers_distinct": true,
+    "all_eight_stopped_below_token_budget": true,
+    "strict_json_failure_counts": [
+      {
+        "error": "Expecting property name enclosed in double quotes",
+        "at_end": true,
+        "count": 7
+      },
+      {
+        "error": "Invalid \\escape",
+        "at_end": false,
+        "count": 1
+      }
+    ],
+    "episode_decode_seconds": 133.90723,
+    "episode_next_reply_accepted": true,
+    "preceding_prompt_max_suffix_lengths_before_same_terminal": [
+      17,
+      17,
+      16,
+      16,
+      17,
+      43,
+      30,
+      55
+    ],
+    "reconstructed_DRY_newline_eligible_ordinals": [
+      47,
+      48,
+      50,
+      52,
+      54
+    ],
+    "within_reply_max_matching_suffix_tokens": [
+      17,
+      17,
+      3,
+      17,
+      3,
+      30,
+      3,
+      16
+    ],
+    "paired_turn_52_control": {
+      "earlier_continuation_output_index_zero_based": 251,
+      "earlier_physical_prefix_sha256": "58d41d0a935859107866d1f4fba7fc68ee79f32d88891eeac43d4067fbb8b5a0",
+      "earlier_prefix_tokens": 16007,
+      "source_output_sha256": "29c421a0a45a2bc08ce81bb13db34698b8abfc3bba9bf7929d9d1ce1ac09f157",
+      "source_prompt_sha256": "3df222c8b41e325faa45d24f4780b1eb57e84980ed9f6ae60369ec73352c675c",
+      "source_witness_sha256": "7f61a2f47442b5dd328d952648c441842b9c03e8c131d39cc7006ee4fca8c711",
+      "suffix_tokens": 30,
+      "terminal_physical_prefix_sha256": "e715eab86d1fd4fc718e01a8ba21c279e7837a33348dace0240e09f3e9a8d942",
+      "terminal_prefix_tokens": 16034
+    },
+    "paired_control_scope": "The same physical reply earlier continued after the identical final 30 token IDs. The two full contexts and the draws can differ. Prefix digests use compact ASCII JSON with no terminal newline.",
+    "reconstructed_DRY_source_sha256": "1f7100cb7ef5552d2d174a2e3085213ec006a0fef60d1b8d4d09826c3f924cba"
+  },
+  "input_checks": [
+    "Canonical physical decoding and original parser reproduce every rejected assistant answer. Each subsequent HTTP request contains the exact rejected answer and native correction.",
+    "All 81 decoded follow-up prompts match the independently compiled embedded Jinja template. Changing only correction text breaks byte equality in every case.",
+    "No native tool definitions in the 947 recorded agent requests. Exactly one reply contains either generated tool delimiter: high fix-ocaml-gc turn 8 contains both in the answer.",
+    "All cached recovery spans end within the common prefix of the previous physical input plus its emitted IDs and the following input. None are live-cache hits."
+  ],
+  "protected_literal_control": {
+    "run": 1118,
+    "task": "fix-ocaml-gc",
+    "rejected_ordinal": 8,
+    "next_ordinal": 9,
+    "physical_tokens": 10066,
+    "reference_global_special_tokens": 10060,
+    "first_different_zero_based_index": 9931,
+    "protected_assistant_literal_reference_exact": true,
+    "tokens_per_open_or_close_delimiter_as_text": 4,
+    "tokens_per_open_or_close_delimiter_as_special": 1,
+    "previous_and_new_input_common_prefix": 9910,
+    "cached_tokens": 8192,
+    "newly_prefilled_tokens": 1874
+  },
+  "reference": {
+    "historical_gufo_tokenizer_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "metadata_encoder_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+    "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "original_harbor_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "canonical_decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f"
+  },
+  "private_evidence_directory": "evidence/mini-parser-recovery-prompts-20261119-r1244",
+  "private_receipt_sha256": {
+    "result.json": "3c13861524058bd9918c22ccf6c0139b0e41a25fc57b835d162de79823f19e19",
+    "token-id-result.json": "a633ce97936c55add0606f740546b5b170a19be2febf086266cf58104294ad70",
+    "literal-result.json": "482eadf64c28f940781cf6fe1d7c209399570e2aaeb9cb768af7c58372b89549",
+    "marker-cache-result.json": "400dbf2d08336c1d620a156bf858d9b3cb5aac30f76e6da37122ca08b54937ac",
+    "stop-suffix-result.json": "d5b9965a0770a1dfda7f53148abb40278000b511bb4bd301bf8dd1b6d3a2076b"
+  },
+  "new_model_requests": 0,
+  "new_original_task_attempts": 0,
+  "limitations": [
+    "The held-out changed-feedback controls only test prompt equality. Reward and the cause of a model stop cannot be inferred from them.",
+    "A repeated output suffix also preceding a turn terminator in history is an observed token match. It does not identify the producer, sampler choice, or causal effect of that history.",
+    "R1100 evaluates reconstructed DRY eligibility on a flat row. Actual original stop logits and entropy for turns 47 to 54 were not captured.",
+    "The cache bound cannot identify snapshot provenance or prove hidden-state identity. Backend decode durations are distinct from wall time or recoverable time."
+  ]
+}
