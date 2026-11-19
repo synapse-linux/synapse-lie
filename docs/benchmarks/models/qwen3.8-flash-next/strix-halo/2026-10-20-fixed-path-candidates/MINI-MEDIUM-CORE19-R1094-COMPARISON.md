@@ -127,4 +127,33 @@ selected two-task windows. The latest full medium score is 16/19. Attribution
 of time or quality differences to DRY remains open with unseeded runs.
 [Two-task measurements and linked verifier evidence](../../../../../development/validation/mini-heldout-medium-regression-r1250-2026-11-19.json).
 
+### Selected medium profile across six November 19 windows
+
+Each row reports the first original attempt for the selected profile. The time includes setup, model calls, terminal commands and verification. Gufo passed all 17 tasks shown.
+
+| Task | LIE outcome | LIE wall time | Gufo wall time |
+|---|---|---:|---:|
+| fix-ocaml-gc | Setup exception | 0:02:36 | 1:07:54 |
+| pypi-server | PASS | 0:04:44 | 0:16:32 |
+| nginx-request-logging | PASS | 0:03:23 | 0:06:16 |
+| fix-git | PASS | 0:04:04 | 0:05:04 |
+| cobol-modernization | PASS | 0:11:26 | 2:25:22 |
+| regex-log | PASS | 0:25:10 | 0:16:44 |
+| headless-terminal | PASS | 0:04:39 | 1:23:50 |
+| mailman | PASS | 0:47:28 | 1:06:24 |
+| sqlite-with-gcov | PASS | 0:09:15 | 0:15:38 |
+| sparql-university | PASS | 0:08:21 | 0:20:56 |
+| llm-inference-batching-scheduler | PASS | 1:17:35 | 2:02:20 |
+| configure-git-webserver | Verifier failed | 0:08:46 | 0:24:34 |
+| build-cython-ext | PASS | 0:43:20 | 1:34:07 |
+| extract-elf | PASS | 0:08:21 | 1:00:04 |
+| openssl-selfsigned-cert | PASS | 0:02:45 | 0:10:44 |
+| overfull-hbox | Setup exception | 0:02:36 | 0:14:50 |
+| mteb-retrieve | Verifier failed | 0:25:39 | 0:34:07 |
+| **Tasks both passed** | **13** | **4:10:33** | **11:03:59** |
+
+LIE completed 12 of the 13 shared passes faster. On `regex-log`, LIE took 25:10 and Gufo took 16:44. The two setup exceptions occurred before model inference. [Per-task receipts and exact durations](../../../../../development/validation/mini-selected-medium-core19-2026-11-19.json).
+
+The Gufo first-input count matched the pinned `xhigh` rendering for every task. Gufo did not publish its deployment arguments. On the 15 tasks with model replies in both runs, Harbor rejected four intermediate LIE replies and seven Gufo replies. Both systems recovered on the next turn in all eleven cases. [Per-task prompt and parser comparisons](../../../../../development/validation/mini-gufo-first-effort-and-parser-2026-11-19.json).
+
 [Original LIE receipts and exact seconds](../../../../../development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) · [Anomaly register](../../../../../Q2-TERMINAL-BENCH-ANOMALIES.md) · [Published Gufo data at the compared revision](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/docs/data.json).
