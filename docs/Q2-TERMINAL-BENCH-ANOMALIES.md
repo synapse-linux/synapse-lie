@@ -24,6 +24,8 @@ before closing the reasoning channel. The parser feedback reached turn 9,
 which produced an accepted reply. The task passed in 9 min 15 s. PyPI passed
 with nine accepted replies. Both tasks had zero token-loop episodes.
 
+The proposed repetition control would extend DRY history to 256 tokens when a 16-token reasoning sequence repeats. That condition stayed false at all 297 recorded decision positions across the three empty replies, including the three stop decisions. The repetition issue and the empty-answer issue still need separate qualification. [Per-turn checks against the original token streams](development/validation/mini-empty-final-history-trigger-2026-11-19.json).
+
 The SQLite reply also tests the completion-phrase hypothesis from Cython
 and nginx. None of the previously specified phrases occurred in its last
 512 reasoning characters. The selected and previous DRY profiles applied
