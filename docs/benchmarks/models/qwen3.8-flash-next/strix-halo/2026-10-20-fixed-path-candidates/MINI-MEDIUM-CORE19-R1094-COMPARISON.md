@@ -1,0 +1,40 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Core-19 with medium thinking, embedded MTP and ROCm 10
+
+R1094 completed one original attempt on each of the 19 tasks. LIE used the original antirez Q2 model with a 262144-token context. The published Gufo run used UD-Q4_K_XL with a 133760-token context and MTP-7. The Gufo record does not specify thinking effort. Durations include the agent, environment and verifier.
+
+| Task | LIE | LIE wall time | Gufo wall time | LIE parser rejections | LIE empty terminal waits |
+|---|---|---:|---:|---:|---:|
+| break-filter-js-from-html | PASS | 0:17:15 | 0:17:24 | 0 | 0 |
+| fix-ocaml-gc | PASS | 0:24:35 | 1:07:54 | 0 | 4 |
+| pypi-server | PASS | 0:05:55 | 0:16:32 | 0 | 0 |
+| nginx-request-logging | PASS | 0:05:24 | 0:06:16 | 1 | 0 |
+| git-leak-recovery | PASS | 0:03:01 | 0:05:47 | 0 | 0 |
+| fix-git | PASS | 0:04:05 | 0:05:04 | 0 | 0 |
+| cobol-modernization | PASS | 0:07:16 | 2:25:22 | 0 | 0 |
+| regex-log | PASS | 0:13:23 | 0:16:44 | 0 | 0 |
+| headless-terminal | FAIL | 1:05:12 | 1:23:50 | 29 | 63 |
+| mailman | FAIL | 1:09:02 | 1:06:24 | 0 | 0 |
+| sqlite-with-gcov | PASS | 0:06:36 | 0:15:38 | 0 | 2 |
+| sparql-university | PASS | 0:08:55 | 0:20:56 | 0 | 0 |
+| llm-inference-batching-scheduler | PASS | 0:40:20 | 2:02:20 | 0 | 3 |
+| configure-git-webserver | PASS | 0:05:58 | 0:24:34 | 0 | 0 |
+| build-cython-ext | PASS | 0:24:39 | 1:34:07 | 0 | 0 |
+| extract-elf | PASS | 0:19:06 | 1:00:04 | 0 | 0 |
+| openssl-selfsigned-cert | FAIL | 0:04:34 | 0:10:44 | 1 | 0 |
+| overfull-hbox | PASS | 0:15:14 | 0:14:50 | 0 | 0 |
+| mteb-retrieve | PASS | 0:18:18 | 0:34:07 | 1 | 4 |
+| **All 19 tasks** | | **5:58:48** | **13:48:35** | | |
+| **16 tasks passed by both** | | **3:39:59** | **11:07:38** | | |
+
+Times are rounded to seconds after aggregation. Gufo passed all 19 tasks. The end-to-end times depend on the generated solutions and the two runs used different configurations.
+
+### Failures and warnings
+
+- **headless-terminal** left the output file present after the cancellation test.
+- **mailman** failed to deliver the expected announcement in the join/announce/leave test.
+- **openssl-selfsigned-cert** generated a verification script whose Python process could not import cryptography.
+
+Harbor recorded zero task exceptions. Across 401 native replies the parser rejected 32, including two empty final answers. The 76 empty terminal waits count agent actions such as waiting for a command. One token repetition episode was recorded. Establishing a semantic loop requires its command and feedback history.
+
+[Original LIE receipts and exact seconds](../../../../../development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) · [Anomaly register](../../../../../Q2-TERMINAL-BENCH-ANOMALIES.md) · [Published Gufo data at the compared revision](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/docs/data.json).

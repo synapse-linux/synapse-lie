@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+On the saved 31,184-token Cython prefix, two unmodified F32 reference processes
+gave different first-token decisions with the original random draw. The first
+assigned 8.63% to the recorded end token and selected it. The second filtered
+it out. The LIE row assigned 11.97% and reproduced the recorded stop in both
+sampler implementations. With a separately recorded draw, the same LIE row
+continued. The three reference pairs all chose different token IDs within
+each pair under the original draw, but only the unmodified pair disagreed on
+whether to choose the recorded end token. This establishes reference
+variability at a decision that can produce an empty reply. TB-A02 remains
+open. [CPU replay and controls](development/validation/mini-reference-stop-choices-r1243-2026-11-19.json).
+
+The completed R1094 medium run and the published Gufo reference have a
+[19-task timing and anomaly comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-CORE19-R1094-COMPARISON.md).
+
 R1242 expands the reference comparison to every prefix row at the first five
 layers' HC-down boundaries: **623,680 row hashes match**, while final logits
 still differ (centered RMS 1.004285). The last observed boundary precedes the

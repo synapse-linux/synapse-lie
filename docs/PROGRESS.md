@@ -1,3 +1,7 @@
+## 2026-11-19 — First-token stop replay on the saved Cython prefix
+
+Two unmodified reference forwards of the same input give opposite stop decisions with the original draw. The LIE sampler reproduces both saved decisions on the original row. [Replay results](development/validation/mini-reference-stop-choices-r1243-2026-11-19.json) and [all 19 medium task timings against Gufo](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-CORE19-R1094-COMPARISON.md) are available.
+
 ## 2026-11-19 — R1241/R1242: all earlier rows match, final logits still vary
 
 The private C17 observer now captures bounded row/call ranges and retains
