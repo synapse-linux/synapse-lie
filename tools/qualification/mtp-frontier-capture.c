@@ -449,37 +449,10 @@ static bool force_token(lie_sequence *sequence, int32_t token, size_t position,
         lie_sequence_decode(sequence,&out,error)==LIE_OK && out.emitted==1 && !out.stop &&
         out.token==token && out.position==position;
 }
-/* Recreate a RAM hit at a prefill chunk boundary. Keep only one live sequence,
- * as the serving core does when it restores the checkpoint for a new request. */
-static bool restore_prompt(lie_model *model, lie_sequence **sequence,
-    const lie_generation_options *generation, const int32_t *prompt, size_t count,
-    size_t chunk, uint64_t *bytes, lie_error *error) {
-    for (size_t at = chunk; at <= count; at += chunk) {
-        if (interrupted || lie_sequence_prefill(*sequence, prompt, at, error) != LIE_OK)
-            return false;
-    }
-    lie_state_layout layout;
-    lie_state *state = NULL;
-    uint64_t retained;
-    if (lie_state_plan(*sequence, &layout, &retained, error) != LIE_OK ||
-        layout.token_count != count || retained > STATE_LIMIT ||
-        lie_state_capture(*sequence, &layout, STATE_LIMIT, &state, error) != LIE_OK)
-        return false;
-    const int32_t *saved = lie_state_tokens(state);
-    bool ok = saved && !memcmp(saved, prompt, count * sizeof(*prompt)) &&
-        lie_sequence_close(sequence, error) == LIE_OK &&
-        lie_sequence_create(model, sequence, error) == LIE_OK &&
-        lie_sequence_configure(*sequence, generation, error) == LIE_OK &&
-        lie_state_restore(*sequence, state, error) == LIE_OK;
-    *bytes = lie_state_bytes(state);
-    lie_state_destroy(&state);
-    return ok;
-}
-
-static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_count, size_t restored,
-    const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
-    for(size_t at=restored;at<prompt_count;) {
-        at=prompt_count-at>chunk?at+chunk:prompt_count;
+static bool prefill_range(lie_sequence *sequence, const int32_t *prompt, size_t begin,
+    size_t end, size_t chunk, lie_error *error) {
+    for(size_t at=begin;at<end;) {
+        at=end-at>chunk?at+chunk:end;
 #ifdef LIE_QUAL_HC_COMBINE
         if(hc_combine&&!hc_combine->sealed&&at==chunk) {
             if(chunk!=2048)return false;
@@ -585,6 +558,37 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
 #endif
         if(interrupted || lie_sequence_prefill(sequence,prompt,at,error)!=LIE_OK) return false;
     }
+    return true;
+}
+/* Recreate a RAM hit at a prefill chunk boundary. Keep only one live sequence,
+ * as the serving core does when it restores the checkpoint for a new request. */
+static bool restore_prompt(lie_model *model, lie_sequence **sequence,
+    const lie_generation_options *generation, const int32_t *prompt, size_t count,
+    size_t chunk, uint64_t *bytes, lie_error *error) {
+    if (!prefill_range(*sequence, prompt, 0, count, chunk, error))
+        return false;
+    lie_state_layout layout;
+    lie_state *state = NULL;
+    uint64_t retained;
+    if (lie_state_plan(*sequence, &layout, &retained, error) != LIE_OK ||
+        layout.token_count != count || retained > STATE_LIMIT ||
+        lie_state_capture(*sequence, &layout, STATE_LIMIT, &state, error) != LIE_OK)
+        return false;
+    const int32_t *saved = lie_state_tokens(state);
+    bool ok = saved && !memcmp(saved, prompt, count * sizeof(*prompt)) &&
+        lie_sequence_close(sequence, error) == LIE_OK &&
+        lie_sequence_create(model, sequence, error) == LIE_OK &&
+        lie_sequence_configure(*sequence, generation, error) == LIE_OK &&
+        lie_state_restore(*sequence, state, error) == LIE_OK;
+    *bytes = lie_state_bytes(state);
+    lie_state_destroy(&state);
+    return ok;
+}
+
+static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_count, size_t restored,
+    const int32_t *prefix, size_t prefix_count, size_t chunk, lie_error *error) {
+    if (!prefill_range(sequence, prompt, restored, prompt_count, chunk, error))
+        return false;
 #ifdef LIE_QUAL_PREFIX_SUPPORT
     for(size_t i=0;i<prefix_count;++i) {
         if(prefix_support && !prefix_support->sealed &&
