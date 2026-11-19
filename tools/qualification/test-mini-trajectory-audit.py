@@ -79,6 +79,27 @@ class Trajectory(unittest.TestCase):
             item['observation'] = {'results': [{'content': value} for value in values]}
         self.assertEqual(summarize({'steps': steps})['forwarded_parser_warning_turns'], 1)
 
+    def test_warning_in_native_repair_message(self):
+        prefix = 'Previous response had parsing errors:\nERROR: missing field'
+        trailer = '\n\nPlease fix these issues and provide a proper JSON response.'
+        warning = prefix + '\nWARNINGS: - empty output' + trailer
+        steps = []
+        for contents, has_call in [
+            ([warning, warning], False),
+            ([prefix + trailer], False),
+            (['New Terminal Output:\n' + warning], False),
+            ([warning], True),
+            ([prefix + trailer + '\nWARNINGS: echoed'], False),
+        ]:
+            item = step('private', 'private')
+            if not has_call:
+                item.pop('tool_calls')
+            item['observation'] = {'results': [{'content': text} for text in contents]}
+            steps.append(item)
+        counts = summarize({'steps': steps})
+        self.assertEqual(counts['rejected_turns_with_warnings'], 1)
+        self.assertEqual(counts['forwarded_parser_warning_turns'], 0)
+
     def test_ctrl_c_counts_match_whole_keystroke_arguments(self):
         keys = ['C-c', 'C-c\n', 'C-c\n', 'echo C-c\n', 'C-c\r\n', '\x03', ' C-c']
         record = summarize({'steps': [step('private', key) for key in keys]})

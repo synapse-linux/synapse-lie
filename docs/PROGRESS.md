@@ -1,3 +1,12 @@
+## 2026-11-19 — SQLite terminal decision replayed on ROCm 10
+
+Two ordinary HTTP requests used the exact saved inputs for SQLite turns 7
+and 8 with the scored binary, embedded MTP and medium thinking. Turn 8 again
+restored 2,048 of 5,176 tokens. It produced a visible answer and stopped
+after the MTP verifier accepted end-of-turn. Replaying the three recorded
+decisions on CPU reproduced each token and RNG state. The historical empty
+answer remains an open incident. [Requests, stop decisions and retired scope](development/validation/mini-sqlite-live-stop-r1262-2026-11-19.json).
+
 ## 2026-11-19 — Original PyPI and SQLite trials passed
 
 With medium thinking, embedded MTP and ROCm 10, PyPI passed in 4 min 44 s

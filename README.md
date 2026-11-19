@@ -1,3 +1,8 @@
+The [selected medium Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-SELECTED-R1260.md)
+reports task wall times against Gufo and separates standalone parser warnings
+from warnings delivered with rejected replies. The ten-task cohort passed all
+ten original verifiers.
+
 The [full-prefix row comparison](docs/development/validation/mini-reference-prefix-hashes-r1241-r1242-2026-11-19.json)
 finds 623,680 matching row hashes at the first five layers' HC-down boundaries,
 while final reference logits still vary. This limits the earlier layer-4 causal

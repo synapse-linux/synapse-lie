@@ -3,7 +3,7 @@
 
 10 of 10 distinct tasks passed on their first attempt across five runs. All five runs used the same Q2 weights, LIE binary, embedded MTP and ROCm 10. DRY used allowed length 11, multiplier 5.359375, base 1.75 and a 64-token history. The previous full medium campaign used different DRY settings and scored 16/19.
 
-| Original task | LIE | LIE wall | Gufo wall | LIE parser rejections | LIE turns with warnings | LIE empty terminal inputs |
+| Original task | LIE | LIE wall | Gufo wall | LIE parser rejections | LIE warning-only turns | LIE empty terminal inputs |
 |---|---|---:|---:|---:|---:|---:|
 | headless-terminal | PASS | 0:04:39 | 1:23:50 | 0 | 0 | 0 |
 | sparql-university | PASS | 0:08:21 | 0:20:56 | 0 | 0 | 0 |
@@ -15,6 +15,8 @@
 | nginx-request-logging | PASS | 0:03:23 | 0:06:16 | 1 | 0 | 0 |
 | pypi-server | PASS | 0:04:44 | 0:16:32 | 0 | 0 | 0 |
 | sqlite-with-gcov | PASS | 0:09:15 | 0:15:38 | 1 | 0 | 0 |
+
+The Cython, nginx and SQLite rejections each included a warning in the parser’s repair message. The warning-only column counts accepted replies with a warning. [Both warning counts per task](../../../../../development/validation/mini-sqlite-live-stop-r1262-2026-11-19.json).
 
 The server recorded 0 token-loop episodes across 137 scored agent replies. Wall time summed over these ten tasks was 2:33:11 for LIE and 5:36:14 for Gufo. Durations include environment setup, the agent and the verifier. An empty terminal input is a zero-length keystroke string.
 

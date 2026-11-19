@@ -16,6 +16,13 @@ def fingerprint(value):
     return hashlib.sha256(raw).hexdigest()
 
 
+def _rejection_includes_warning(value):
+    if not isinstance(value, str) or not value.startswith('Previous response had parsing errors:\nERROR: '):
+        return False
+    feedback, separator, _ = value.partition('\n\nPlease fix these issues and provide a proper ')
+    return bool(separator and '\nWARNINGS: ' in feedback)
+
+
 def summarize(trajectory):
     if not isinstance(trajectory, dict) or not isinstance(trajectory.get('steps'), list):
         raise ValueError('Native trajectory steps missing')
@@ -33,6 +40,7 @@ def summarize(trajectory):
         'timeout_marker': r'TimeoutError|timed out',
         'tmux_absent_marker': r'no server running on /tmp/tmux'}.items()}
     observation_steps = forwarded_parser_warning_turns = 0
+    rejected_turns_with_warnings = 0
     prompt_tokens = completion_tokens = zero_usage = 0
     for step in trajectory['steps']:
         if not isinstance(step, dict) or not isinstance(step.get('source'), str):
@@ -99,6 +107,10 @@ def summarize(trajectory):
             forwarded_parser_warning_turns += any(
                 isinstance(value, str) and value.startswith('Previous response had warnings:\nWARNINGS: ')
                 for value in contents)
+            # On rejection Terminus sends both sections in one repair message.
+            # A tool can print the same text, but rejected steps execute no calls.
+            if not calls:
+                rejected_turns_with_warnings += any(_rejection_includes_warning(value) for value in contents)
             text = json.dumps(contents, ensure_ascii=True)
             for name, pattern in patterns.items():
                 markers[name] += len(pattern.findall(text))
@@ -139,6 +151,7 @@ def summarize(trajectory):
                 terminal_empty_wait_calls=programs['EMPTY_WAIT'],
                 terminal_nonempty_whitespace_calls=programs['WHITESPACE_INPUT'],
                 forwarded_parser_warning_turns=forwarded_parser_warning_turns,
+                rejected_turns_with_warnings=rejected_turns_with_warnings,
                 terminal_ctrl_c_key_requests=ctrl_c_key_requests,
                 terminal_ctrl_c_with_newline_requests=ctrl_c_with_newline_requests,
                 exact_messages=repeated(messages),

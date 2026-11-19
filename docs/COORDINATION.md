@@ -1,3 +1,16 @@
+## 2026-11-19 — SQLite replay released and seven original Mini tasks admitted
+
+The SQLite HTTP diagnostic completed both requests and independent review.
+The initial external check found both service ports unavailable. The later
+check found both free and the same release at the registry tail. Local
+collection verified 73 artifacts. [R1262 receipts](development/validation/mini-sqlite-live-stop-r1262-2026-11-19.json).
+
+R1263 was admitted at 06:10:29 UTC with the existing selected-medium
+binary, embedded MTP and ROCm 10. It covers COBOL modernization, Git
+webserver configuration, OCaml GC, inference batching, ELF extraction,
+LaTeX typesetting and MTEB retrieval, with one original attempt per task.
+Frozen plan SHA256 `87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45`.
+
 ## 2026-11-19 — Original PyPI and SQLite trials released
 
 R1260 admitted the two original medium tasks at 05:37:43 UTC and released

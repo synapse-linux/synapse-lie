@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The original SQLite incident and its live replay used the same 5,176 input
+tokens and restored 2,048 tokens from RAM. They diverged on the first
+generated token. The original produced 192 reasoning tokens and an empty
+answer. The replay produced 108 reasoning tokens, closed the reasoning
+channel and returned 431 visible bytes. At this later endpoint the MTP
+proposal and target each assigned probability one to end-of-turn after
+sampling filters. CPU replay of the saved decisions reproduced the token,
+acceptance and RNG state. The original endpoint's logits and RNG are still
+unavailable. TB-A02 remains open.
+[Live stop decisions and source bindings](development/validation/mini-sqlite-live-stop-r1262-2026-11-19.json).
+
+The ten selected trajectories contain five warning-only turns and three
+parser rejections whose repair messages also carried warnings. The latter
+occurred on Cython, nginx and SQLite. Earlier counts of forwarded warnings
+included only the warning-only message format. [Per-task counts](development/validation/mini-sqlite-live-stop-r1262-2026-11-19.json).
+
 The selected medium profile has produced three empty final answers in 137
 agent replies across ten scored tasks. The latest occurred on SQLite turn
 8. The model emitted 192 reasoning tokens, ended with a period and stopped
