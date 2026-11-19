@@ -1,3 +1,18 @@
+## 2026-11-19 — R1239: headless generated-program close defect
+
+Literal reconstruction from the hash-bound original trajectory identifies a
+close-order defect in the generated `headless_terminal.py`: `_closed` is set
+before `terminate()`, so `is_alive` returns false and termination is skipped,
+then `waitpid(pid, 0)` can wait without a bound. Recorded line-count and verifier
+warning-line anchors match; the final on-disk source was not captured.
+An isolated owned-PTY-child witness confirms the branch and an order-only
+control retires its child. That child deliberately survives SIGHUP; this is
+not proof of the historical 879.219-second wait. The reader is a daemon, so
+non-daemon shutdown is not established. No generated task, Harbor, LIE runtime,
+score or GPU scope changes. TB-A04 remains open; high/medium remain 16/19 and
+three stable issues are closed / five open.
+[Evidence and limits](development/validation/mini-headless-generated-lifetime-r1239-2026-11-19.json).
+
 ## 2026-11-19 — R1238: source-budget server integration complete
 
 The R1180 diagnostic correction now reaches the real original-weight HTTP

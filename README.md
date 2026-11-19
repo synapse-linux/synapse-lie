@@ -1,3 +1,8 @@
+The [headless lifetime audit](docs/development/validation/mini-headless-generated-lifetime-r1239-2026-11-19.json)
+identifies a close-order defect in the model-generated task program. An isolated
+HOST witness confirms the defect, but the historical wait remains unattributed.
+No benchmark/runtime patch or score change: high/medium remain **16/19**.
+
 The [source-budget server integration](docs/development/validation/mini-source-budget-server-r1237-r1238-2026-11-19.json)
 is now qualified on two short original-weight MTP requests: traced and untraced
 physical outputs match and both servers close successfully. Six numerical
