@@ -60,7 +60,12 @@
     ],
     "requested_seconds_each": 30,
     "total_requested_seconds": 210,
-    "elapsed_measured_per_poll": false
+    "elapsed_measured_per_poll": false,
+    "first_six_observations_equal_to_package_submission": true,
+    "unchanged_observation_bytes": 141,
+    "seventh_observation_bytes": 383,
+    "seventh_observation_contains_package_setup_and_ready_prompt": true,
+    "empty_polls_after_ready_prompt_seen": 0
   },
   "timing_reference": {
     "previous_medium_wall_seconds": 358.137279,

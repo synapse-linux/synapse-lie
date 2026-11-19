@@ -293,5 +293,52 @@
     "full_model_logits_measured": false,
     "task_rerun": false,
     "script_sha256": "f87844296699eba3e2dbbfd071a88ba69fda3d3fb9535c9d3fc277377e370c3b"
+  },
+  "first_reply_time": {
+    "previous_medium": {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "original_task_sha256": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "receipt_sha256": "be68b1c2c85e63aaf562281eef0a80b8957932e340fc449da16ed0880dfcd745",
+      "trajectory_sha256": "91952e30029d067107810578973650d9176dff13da469b066d765b005cd60907",
+      "first_request_witness_sha256": "281d53adc803952d7c6b6f38055e0ee9521f0cae121dcd9f2a2c57e3a2f79832",
+      "passed": true,
+      "wall_s": 803.254708,
+      "api_calls": 4,
+      "total_api_s": 695.9978835582733,
+      "first_api_s": 501.5860197544098,
+      "first_prefill_s": 1.137368382,
+      "first_decode_s": 499.896711469,
+      "first_uncached_prompt_ids": 999,
+      "first_output_tokens": 20192,
+      "first_reasoning_ids_before_close": 18701,
+      "first_output_tokens_per_measured_decode_s": 40.39234413177803
+    },
+    "selected_medium": {
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "original_task_sha256": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+      "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+      "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+      "trajectory_sha256": "1191833a75b9b4d693b45b38850b60311a2b33ec0a54ffe0523ca2b9f287edd2",
+      "first_request_witness_sha256": "e333ba4a5ded9b469d812678581d099a996c3c4bc2603bc65e237de4375c8102",
+      "passed": true,
+      "wall_s": 1510.378665,
+      "api_calls": 5,
+      "total_api_s": 1363.765035867691,
+      "first_api_s": 1043.8309407234192,
+      "first_prefill_s": 1.064476927,
+      "first_decode_s": 1042.020886173,
+      "first_uncached_prompt_ids": 999,
+      "first_output_tokens": 43201,
+      "first_reasoning_ids_before_close": 41878,
+      "first_output_tokens_per_measured_decode_s": 41.458861883913926
+    },
+    "wall_delta_s": 707.1239569999999,
+    "first_api_delta_s": 542.2449209690094,
+    "remaining_wall_delta_s": 164.8790360309905,
+    "first_api_fraction_of_wall_delta": 0.7668314948195277,
+    "first_inputs_identical": false,
+    "first_shared_leading_ids": 979,
+    "method": "The native Harbor duration covers the whole trial. The LIE witness measures prefill and decode for the first model request. Output includes the visible reply and reasoning. The reasoning count excludes the closing token."
   }
 }
