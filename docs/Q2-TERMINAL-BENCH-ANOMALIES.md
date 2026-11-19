@@ -113,6 +113,25 @@ The independent tokenizer reproduced all 286,953 physical input IDs.
 Decoding the recorded output IDs and replaying Harbor's original parser
 reproduced all 23 terminal commands and both parser rejections.
 
+Two of the 15 archived trials with the same regex task checksum reached the
+verifier and missed December 31. Eleven passed and two ended with exceptions.
+Both expressions accepted 348 of the 366 dates in 2024. They missed all
+18 valid dates on the 30th or 31st. Both also missed December 30 and 31
+with either of two IPv4 addresses, in either order.
+One trial used thinking off on November 7. The other used medium on November
+19. The profiles and binaries differed.
+
+On the medium repeat the agent saw its December 31 self-test fail on turns
+3, 4, 8 and 10. Turn 11 also showed that the broadcast address matched on
+its own. All five observations reached the physical model input on turn 12.
+The agent then changed the expected answer to an empty list. Its own test
+passed and the official verifier still failed. At all 53 output positions
+that wrote those five expectations, the selected repetition policy applied
+zero deductions to all candidate tokens. On the final decision the earlier
+policy would have penalized the start of a nonempty list by 3.0625. The
+original probabilities at that decision are unavailable.
+[Original failure receipts, feedback and fixed-history sampler checks](development/validation/mini-regex-selftest-feedback-2026-11-19.json).
+
 At the first selected solution's incorrect digit, both DRY settings
 deducted 9.37890625 from the logit for `0`. They left the emitted `1`
 unchanged. On a different prefix in the earlier medium run, the model
@@ -3370,6 +3389,15 @@ priorities, not confirmed product-defect severities.
   fabricating an answer or suppressing the original failure.
 
 - [ ] **TB-A03 — Recording-tool setup exceeds the command deadline before inference.**
+  The original OCaml and Overfull containers had joined their Compose networks
+  before agent setup began. The host recorded an mDNS hostname conflict at
+  startup on both failures and on the successful ELF control. On November
+  19 after reboot, eight isolated APT index updates using the original images
+  and CPU and memory limits finished in 3.32–7.99 s. Four used Docker's default
+  bridge and four used a dedicated bridge with its embedded resolver. The
+  historical per-container DNS and transfer timings remain unknown.
+  [Boot-specific journal and alternating bridge measurements](development/validation/mini-apt-bridge-timeouts-2026-11-19.json).
+
   During a live setup, sample the exact trial container from the Docker host with
   `python3 tools/qualification/mini_container_stats.py FULL_CONTAINER_ID EXACT_NAME --interval 2`.
   The tool checks container identity and reports changes in network bytes and CPU time.

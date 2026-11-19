@@ -1,3 +1,16 @@
+## 2026-11-19 — Regex self-test feedback and APT timeouts
+
+Both scored `regex-log` failures in the retained archive used a 29-day limit
+in every month. In the medium repeat four explicit December 31 failure
+messages reached the model before the agent changed its own expected result.
+The selected repetition penalty was zero for every candidate at that choice.
+[Verifier receipts and token checks](development/validation/mini-regex-selftest-feedback-2026-11-19.json).
+
+Both failed package preparations had joined the trial network before setup.
+Eight CPU-only index updates on the two original images passed across two
+Docker network modes. The longest took 7.99 s. The original 120 s timeout
+remains open. [Journal and timing results](development/validation/mini-apt-bridge-timeouts-2026-11-19.json).
+
 ## 2026-11-19 — Mini task decisions and installer diagnostics
 
 All five failed MTEB trials among 16 retained runs produced the same wrong
