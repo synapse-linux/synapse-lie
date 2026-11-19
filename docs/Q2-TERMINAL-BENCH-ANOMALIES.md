@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The November 19 transfer run shows two different timing regressions. On COBOL the two medium profiles both passed. The newer run took 249.50 s longer, of which 246.73 s came from the model API calls. On the Git task the newer run took 168.35 s longer and its model calls took 35.20 s less. The SSH account check failed on this run. OCaml exhausted its setup deadline before its first call. [Wall time, agent time and model API time from the original receipts](development/validation/mini-medium-transfer-timings-r1263-2026-11-19.json).
+
 The original SQLite incident and its live replay used the same 5,176 input
 tokens and restored 2,048 tokens from RAM. They diverged on the first
 generated token. The original produced 192 reasoning tokens and an empty

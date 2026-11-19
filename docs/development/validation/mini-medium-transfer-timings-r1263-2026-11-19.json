@@ -1,0 +1,109 @@
+{
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "rows": [
+    {
+      "task": "cobol-modernization",
+      "previous_medium": {
+        "native_receipt_sha256": "854304e902d3985421ff597f9068f6beaf36d33320c7b370d5f5f3f5eabaa8e6",
+        "task_checksum": "1d068f63a7d36ec098b620a8b2062419c1a9a2eff6458bc3ff56eb325ebf5903",
+        "api_calls": 12,
+        "wall_s": 436.133134,
+        "agent_s": 367.40647,
+        "api_s": 276.4177622795105,
+        "other_agent_s": 90.98870772048951,
+        "outside_agent_s": 68.72666399999997
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "56c2acb57a5066942821aa5145689686d69dbc1fac1ff9dd33750d5b4fec4243",
+        "task_checksum": "1d068f63a7d36ec098b620a8b2062419c1a9a2eff6458bc3ff56eb325ebf5903",
+        "api_calls": 13,
+        "wall_s": 685.633819,
+        "agent_s": 619.117057,
+        "api_s": 523.1468484401703,
+        "other_agent_s": 95.97020855982976,
+        "outside_agent_s": 66.51676199999997
+      },
+      "delta_seconds": {
+        "wall_s": 249.500685,
+        "api_s": 246.729086,
+        "other_agent_s": 4.981501,
+        "outside_agent_s": -2.209902
+      },
+      "previous_passed": true,
+      "selected_passed": true,
+      "gufo_passed": true,
+      "gufo_s": 8722.055
+    },
+    {
+      "task": "configure-git-webserver",
+      "previous_medium": {
+        "native_receipt_sha256": "74e9b1b9174f83117d31008b828580342edcea5346fbdaa89e902663941f51a4",
+        "task_checksum": "b295a7e2f411021abddc04f1424b6eac9cf7e3791b700282ec0c82a2cd0f63c4",
+        "api_calls": 10,
+        "wall_s": 358.137279,
+        "agent_s": 279.088305,
+        "api_s": 140.64825892448425,
+        "other_agent_s": 138.44004607551574,
+        "outside_agent_s": 79.04897399999999
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "eddffb530fc9944f23009e780db90b8d9c52013dabc77d24ff98c88a57df9a51",
+        "task_checksum": "b295a7e2f411021abddc04f1424b6eac9cf7e3791b700282ec0c82a2cd0f63c4",
+        "api_calls": 14,
+        "wall_s": 526.489068,
+        "agent_s": 416.924901,
+        "api_s": 105.44669961929321,
+        "other_agent_s": 311.47820138070676,
+        "outside_agent_s": 109.564167
+      },
+      "delta_seconds": {
+        "wall_s": 168.351789,
+        "api_s": -35.201559,
+        "other_agent_s": 173.038155,
+        "outside_agent_s": 30.515193
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 1473.76
+    },
+    {
+      "task": "fix-ocaml-gc",
+      "previous_medium": {
+        "native_receipt_sha256": "3121c849dc9ae6b081478266970386f86b187b51dd5cbb801a8bc6820949c041",
+        "task_checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "api_calls": 22,
+        "wall_s": 1475.389489,
+        "agent_s": 906.789503,
+        "api_s": 448.45475816726685,
+        "other_agent_s": 458.3347448327331,
+        "outside_agent_s": 568.599986
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+        "task_checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+        "api_calls": 0,
+        "wall_s": 156.342396,
+        "agent_s": 0.0,
+        "api_s": 0.0,
+        "other_agent_s": 0.0,
+        "outside_agent_s": 156.342396
+      },
+      "delta_seconds": {
+        "wall_s": -1319.047093,
+        "api_s": -448.454758,
+        "other_agent_s": -458.334745,
+        "outside_agent_s": -412.25759
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 4073.976
+    }
+  ],
+  "reference": "https://kyuz0.github.io/terminal-bench-mini/",
+  "baseline_validation_sha256": "17848de0bc61f771b0170e5036a0675f316fea39ef980baacef7dad384da45cf",
+  "method": "Wall and agent execution are native Harbor intervals. API time is the sum of the original agent-reported request durations. Other agent time is the difference between agent and API time and includes terminal operations. Outside agent time covers the rest of the trial. Task checksums match between LIE runs.",
+  "limitations": "One attempt per task and profile. The 120-second OCaml setup timeout prevented any request or verifier execution. Failed attempts are included in the counts. Gufo used UD-Q4_K_XL, MTP-7 and context 133760. LIE used Q2, embedded MTP and context 262144.",
+  "collection_pending": true
+}
