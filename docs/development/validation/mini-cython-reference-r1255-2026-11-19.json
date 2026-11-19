@@ -1,0 +1,411 @@
+{
+  "schema": "lie.mini.cython-same-weights-reference.v1",
+  "scope": "halo-q2-cython-same-weights-reference-20261119-r1255",
+  "plan_sha256": "db3d65ff8aa71e3e7e0466b3166fb6dba008c438df9372828e211311ca37d7f3",
+  "original_task": "build-cython-ext",
+  "original_turn": 36,
+  "chronological_modes": [
+    "auto",
+    "f32",
+    "f32",
+    "auto"
+  ],
+  "geometry": {
+    "category": "cython",
+    "file": "cython.case.json",
+    "forced_prefix_count": 62,
+    "prompt_count": 44664,
+    "sha256": "ca7b70fff0d65a712f7cca07506c505d6ffad76d7866c1d80beb9944326ca477"
+  },
+  "physical_prefix_sha256": "b91796abc30a754375255c7224b2c6839647410a78553485a3da2cc29b1211b6",
+  "reference_source": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "reference_binary_sha256": "9d2625d9ba06eb8f3431328147f563bc942394c6233687c14ce139052daa8432",
+  "reference_runtime": "sha256:2ad84d2e8dab570675dd62cfeeef72106387f898a3840cbac0f2f58084010876",
+  "observed_independent_processes": 4,
+  "external_exit": 0,
+  "local_review_matches_remote": true,
+  "strong_sha256": "8507bb89f7ccfbc5cfd8401637268626fac0e7965a988f47d40dd444df848157",
+  "release_sha256": "4d375adaaa4ec2f95831c338557ded1450cc3b18c540602dd7a2ebe85d46b417",
+  "external_sha256": "44c1340271ae377f394f3481cba8d41930f88786aba4c90b8f8f450090468eef",
+  "admitted_at": "2026-11-19T04:47:45.465868+00:00",
+  "released_at": "2026-11-19T05:02:54.164809+00:00",
+  "artifact_hashes_verified": 59,
+  "reference_wall_seconds": {
+    "auto-a": 183.61085890594404,
+    "f32-a": 277.6758559780428,
+    "f32-b": 261.1555353689473,
+    "auto-b": 183.99425096798223
+  },
+  "complete_row_repeat_differences": {
+    "auto": {
+      "different_F32_elements": 248320,
+      "max_abs": 1.3784877955913544,
+      "RMS": 0.2643912187958917,
+      "mean_offset": 0.04281797185498944,
+      "centered_RMS": 0.26090101161667123
+    },
+    "f32": {
+      "different_F32_elements": 248320,
+      "max_abs": 1.6657520532608032,
+      "RMS": 0.2793478284975183,
+      "mean_offset": 0.05078901413557499,
+      "centered_RMS": 0.27469198264495326
+    }
+  },
+  "complete_row_LIE_differences": {
+    "auto-a": {
+      "different_F32_elements": 248320,
+      "max_abs": 3.1175575256347656,
+      "RMS": 0.405543103048167,
+      "mean_offset": -0.218455657583932,
+      "centered_RMS": 0.3416757733575912
+    },
+    "f32-a": {
+      "different_F32_elements": 248320,
+      "max_abs": 1.7302355766296387,
+      "RMS": 0.3443862973341299,
+      "mean_offset": -0.1028653396415637,
+      "centered_RMS": 0.3286649413794198
+    },
+    "f32-b": {
+      "different_F32_elements": 248320,
+      "max_abs": 0.925320029258728,
+      "RMS": 0.16180839508486367,
+      "mean_offset": -0.05207632550598871,
+      "centered_RMS": 0.15319925927279687
+    },
+    "auto-b": {
+      "different_F32_elements": 248320,
+      "max_abs": 3.241077423095703,
+      "RMS": 0.4213728715492087,
+      "mean_offset": -0.17563768572894256,
+      "centered_RMS": 0.3830228455711319
+    }
+  },
+  "controls": {
+    "argv": "actual_precision_or_input_argv_differs",
+    "duplicate-process": "four_distinct_owned_processes_required",
+    "arithmetic": "actual_BLAS_precision_not_observed",
+    "row": "scope_file_changed",
+    "prefix": "case identity"
+  },
+  "probabilities": {
+    "rows": {
+      "lie": {
+        "sha256": "870739f008aa36e92eaf05c10f04b9b3dfb30b6841082a1c2278a43e22847a3a",
+        "nonzero_dry_deductions": 0,
+        "stop": {
+          "id": 248046,
+          "raw_rank": 1,
+          "raw_probability": 0.8712643219359203,
+          "filtered_probability": 0.8740871254506588
+        },
+        "reasoning_close": {
+          "id": 248069,
+          "raw_rank": 21,
+          "raw_probability": 3.660991247733809e-06,
+          "filtered_probability": 0.0
+        },
+        "one_newline": {
+          "id": 198,
+          "raw_rank": 2,
+          "raw_probability": 0.06510074550915693,
+          "filtered_probability": 0.06531166498400358
+        },
+        "two_newlines": {
+          "id": 271,
+          "raw_rank": 3,
+          "raw_probability": 0.060405502178307646,
+          "filtered_probability": 0.06060120956533757
+        },
+        "seed42_token": 248046,
+        "seed42_rng_after": 1409286176,
+        "support": 3,
+        "retained": [
+          {
+            "token": 248046,
+            "piece": "<|im_end|>",
+            "probability": 0.8740871254506588
+          },
+          {
+            "token": 198,
+            "piece": "\u010a",
+            "probability": 0.06531166498400358
+          },
+          {
+            "token": 271,
+            "piece": "\u010a\u010a",
+            "probability": 0.06060120956533757
+          }
+        ]
+      },
+      "auto-a": {
+        "sha256": "a63b48a0766cceb87d8503f7d0003f5749b692360d2d87d46f2af7d7c95e3fb2",
+        "nonzero_dry_deductions": 0,
+        "stop": {
+          "id": 248046,
+          "raw_rank": 3,
+          "raw_probability": 0.18271386918243485,
+          "filtered_probability": 0.1873896074404946
+        },
+        "reasoning_close": {
+          "id": 248069,
+          "raw_rank": 26,
+          "raw_probability": 8.29527593705325e-06,
+          "filtered_probability": 0.0
+        },
+        "one_newline": {
+          "id": 198,
+          "raw_rank": 2,
+          "raw_probability": 0.3181057280584208,
+          "filtered_probability": 0.32624621093170286
+        },
+        "two_newlines": {
+          "id": 271,
+          "raw_rank": 1,
+          "raw_probability": 0.4742284413247595,
+          "filtered_probability": 0.4863641816278026
+        },
+        "seed42_token": 271,
+        "seed42_rng_after": 1409286176,
+        "support": 3,
+        "retained": [
+          {
+            "token": 271,
+            "piece": "\u010a\u010a",
+            "probability": 0.4863641816278026
+          },
+          {
+            "token": 198,
+            "piece": "\u010a",
+            "probability": 0.32624621093170286
+          },
+          {
+            "token": 248046,
+            "piece": "<|im_end|>",
+            "probability": 0.1873896074404946
+          }
+        ]
+      },
+      "f32-a": {
+        "sha256": "78f5b3cfc3858acde5d2246602dd17ba0a81af104df7f870904df649337f58cb",
+        "nonzero_dry_deductions": 0,
+        "stop": {
+          "id": 248046,
+          "raw_rank": 1,
+          "raw_probability": 0.6896180785663912,
+          "filtered_probability": 0.6988622829141912
+        },
+        "reasoning_close": {
+          "id": 248069,
+          "raw_rank": 22,
+          "raw_probability": 9.647258899520813e-06,
+          "filtered_probability": 0.0
+        },
+        "one_newline": {
+          "id": 198,
+          "raw_rank": 3,
+          "raw_probability": 0.13744408418374854,
+          "filtered_probability": 0.1392864970207671
+        },
+        "two_newlines": {
+          "id": 271,
+          "raw_rank": 2,
+          "raw_probability": 0.15971033224092993,
+          "filtered_probability": 0.16185122006504174
+        },
+        "seed42_token": 248046,
+        "seed42_rng_after": 1409286176,
+        "support": 3,
+        "retained": [
+          {
+            "token": 248046,
+            "piece": "<|im_end|>",
+            "probability": 0.6988622829141912
+          },
+          {
+            "token": 271,
+            "piece": "\u010a\u010a",
+            "probability": 0.16185122006504174
+          },
+          {
+            "token": 198,
+            "piece": "\u010a",
+            "probability": 0.1392864970207671
+          }
+        ]
+      },
+      "f32-b": {
+        "sha256": "befcee9e058c3ac6396860fe7e53d807db8b777a97876ef6f9b4625cfc9536fe",
+        "nonzero_dry_deductions": 0,
+        "stop": {
+          "id": 248046,
+          "raw_rank": 1,
+          "raw_probability": 0.7891680203055105,
+          "filtered_probability": 0.7943203746108046
+        },
+        "reasoning_close": {
+          "id": 248069,
+          "raw_rank": 21,
+          "raw_probability": 5.244570319987498e-06,
+          "filtered_probability": 0.0
+        },
+        "one_newline": {
+          "id": 198,
+          "raw_rank": 3,
+          "raw_probability": 0.0945712341816322,
+          "filtered_probability": 0.09518867494589946
+        },
+        "two_newlines": {
+          "id": 271,
+          "raw_rank": 2,
+          "raw_probability": 0.10977425156157393,
+          "filtered_probability": 0.11049095044329593
+        },
+        "seed42_token": 248046,
+        "seed42_rng_after": 1409286176,
+        "support": 3,
+        "retained": [
+          {
+            "token": 248046,
+            "piece": "<|im_end|>",
+            "probability": 0.7943203746108046
+          },
+          {
+            "token": 271,
+            "piece": "\u010a\u010a",
+            "probability": 0.11049095044329593
+          },
+          {
+            "token": 198,
+            "piece": "\u010a",
+            "probability": 0.09518867494589946
+          }
+        ]
+      },
+      "auto-b": {
+        "sha256": "71f51809bba5ec459f19a48c58071551e433459cb1f50c309aa0b0c10b2a25e2",
+        "nonzero_dry_deductions": 0,
+        "stop": {
+          "id": 248046,
+          "raw_rank": 3,
+          "raw_probability": 0.13866279693884054,
+          "filtered_probability": 0.14143514660370252
+        },
+        "reasoning_close": {
+          "id": 248069,
+          "raw_rank": 26,
+          "raw_probability": 7.647935443359834e-06,
+          "filtered_probability": 0.0
+        },
+        "one_newline": {
+          "id": 198,
+          "raw_rank": 2,
+          "raw_probability": 0.4048981233165641,
+          "filtered_probability": 0.41299343944504974
+        },
+        "two_newlines": {
+          "id": 271,
+          "raw_rank": 1,
+          "raw_probability": 0.4368375186656506,
+          "filtered_probability": 0.4455714139512478
+        },
+        "seed42_token": 271,
+        "seed42_rng_after": 1409286176,
+        "support": 3,
+        "retained": [
+          {
+            "token": 271,
+            "piece": "\u010a\u010a",
+            "probability": 0.4455714139512478
+          },
+          {
+            "token": 198,
+            "piece": "\u010a",
+            "probability": 0.41299343944504974
+          },
+          {
+            "token": 248046,
+            "piece": "<|im_end|>",
+            "probability": 0.14143514660370252
+          }
+        ]
+      }
+    },
+    "within_mode_total_variation": {
+      "auto": 0.08674722851334689,
+      "f32": 0.09545809169661346
+    },
+    "distance_from_LIE_total_variation": {
+      "auto-a": 0.6866975180101642,
+      "f32-a": 0.17522484253646767,
+      "f32-b": 0.07976675083985421,
+      "auto-b": 0.7326519788469563
+    },
+    "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d"
+  },
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "same_prompt_and_forced_prefix": true,
+  "original_live_rng_observed": false,
+  "original_live_target_observed": false,
+  "original_cache_restored": false,
+  "original_task_attempts_added": 0,
+  "input_parity": {
+    "task": "build-cython-ext",
+    "original_suite": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+    "original_plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+    "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+    "all_turns": 40,
+    "total_physical_tokens": 1193893,
+    "total_bytes": 3781983,
+    "negative_controls_changed_prompt_on_turns": [
+      1,
+      35,
+      36,
+      37,
+      40
+    ],
+    "original_template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "metadata_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "reference_tokenizer_binary_sha256": "492c105b81c1eea7e1a1767d49bb0b1cc9e30c23edb6c4865b2a2f76b92ce03f",
+    "upstream_compiler_function_sha256": "352b67f74754c9abfc5693c94e03a3f7771c07aa60f3503be6cc9f67c0f6f60f",
+    "reference_tokenizer_source": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+    "audit_sha256": "04b1b01a50867f0f7f984d45fd1ac4658d7c69f1384237dff2a792b79dc8cfd9",
+    "raw_original_content_exported": false,
+    "new_model_inference": false,
+    "description": "All 40 original medium Cython HTTP requests were rendered from the original GGUF Jinja template, then independently encoded using the Gufo tokenizer. All bytes and all physical token IDs matched. This compares inputs only."
+  },
+  "input_parity_record_sha256": "9668416925d4bf1219af73a0d49ba1511fadf64bc04b094c0dccf773688374ac",
+  "scripts_sha256": {
+    "verify-local.py": "327228806f680c08f66d009d237601a79f4ec284b7f17046a10d0dc4144c410a",
+    "review_capture.py": "1c35ae9c77e0bfe0e7a1aeb616b81f1b8f0fcf3e2667652eeb0625d4ae6ec8e6",
+    "check-inputs.py": "04b1b01a50867f0f7f984d45fd1ac4658d7c69f1384237dff2a792b79dc8cfd9",
+    "scope_validation.py": "3278f90d672418b67f2d7bcd1b2a2435a219fd2bebf20fbc077400b15efa53ab"
+  },
+  "original_live_cache_tokens": 43008,
+  "predecessor_LIE_measurement": "mini-cython-empty-conditional-r1253-r1254-2026-11-19.json",
+  "comparison": "Independent llama.cpp HIP frontend with the original LIE Q2 GGUF. The f32 setting changes the selected HC BLAS precision. Each process loaded the model afresh. All draws below are CPU replays on the recorded causal rows.",
+  "observed": "In both reference precision modes EOS is retained. Auto ranks EOS third in both runs. The F32 BLAS path ranks EOS first in both runs. All five distributions retain only the same three token IDs. No DRY deduction on any of the 248320 target scores.",
+  "limits": [
+    "The published Gufo task comparison uses Q4 and does not supply the same-weight numerical reference.",
+    "Reference rows differ across fresh processes even at fixed arithmetic. One position cannot establish whole-model accuracy or the source of the numerical deviations.",
+    "The original warm execution did not log its terminal logits or entropy. Seed 42 is a controlled example. The measured conditional probabilities are not task failure rates."
+  ]
+}

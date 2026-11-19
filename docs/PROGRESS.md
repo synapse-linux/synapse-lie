@@ -1,3 +1,22 @@
+## 2026-11-19 — Same-weight Cython stop and repeated passages in regex-log
+
+LIE assigned an 87.41% chance of stopping after the final period in the cold
+replay of Cython turn 36. On the same physical input and Q2 weights,
+the independent backend gave 14.14% and 18.74% in automatic BLAS mode,
+and 69.89% and 79.43% with the observed HC BLAS call in F32. All 40 inputs
+from the scored Cython trial matched the original template and the independent
+tokenizer. Four GPU processes exited successfully. Local review reproduced
+the remote result and verified 59 artifact hashes.
+[Input and numerical checks](development/validation/mini-cython-reference-r1255-2026-11-19.json).
+
+The selected medium regex trial passed in 25 min 10 s. In its first reply,
+6,000 reasoning tokens belonged to exact passages of at least 32 tokens that
+had appeared earlier. Replaying a 256-token repetition history across six
+original tasks would add deductions at 2,995 reasoning positions and 362
+visible answer positions. Headless and OpenSSL showed extra deductions
+exclusively in visible answers. The scored profile retains a 64-token history.
+[Timing and repetition evidence](development/validation/mini-regex-repeated-passages-r1256-2026-11-19.json).
+
 ## 2026-11-19 — Reproduced the Cython reasoning-only stop
 
 On the original Cython turn-36 input, LIE assigned 87.41% probability to

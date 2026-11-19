@@ -1,3 +1,12 @@
+## 2026-11-19 — Independent Cython comparison released
+
+R1255 completed four sequential GPU processes on the same original Q2 weights
+and physical prefix. The keeper released the scope at 05:02:54 UTC. The
+native external check exited successfully on its first invocation. Both scans
+found the owned groups absent and KFD empty. Both service ports were free.
+The local review verified all 59 artifact hashes and reproduced the remote
+review. [Scope, process receipts and release digests](development/validation/mini-cython-reference-r1255-2026-11-19.json).
+
 ## 2026-11-19 — Cython conditional diagnostics released
 
 R1253 captured the adjacent original target positions before and after the

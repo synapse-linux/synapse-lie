@@ -1,6 +1,37 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The independent HIP backend also gave the end-of-turn token positive
+probability on the Cython turn-36 input. The saved LIE cold target gave
+87.41%. Two fresh reference processes in automatic BLAS mode gave 18.74%
+and 14.14%. Two fresh processes using F32 for the observed HC BLAS call
+gave 69.89% and 79.43%. All five rows retained the same three choices
+after sampling filters. The close-reasoning token was outside the retained
+set at this position. The original live terminal draw remains unavailable.
+
+The original GGUF template reproduced all 3,781,983 prompt bytes from
+the 40 scored Cython requests. The independent tokenizer reproduced all
+1,193,893 input IDs. A template or tokenizer discrepancy cannot account
+for the empty answer on this trajectory. Numerical differences affect
+how likely the stop is, and the reference itself varies between processes.
+[Input audit, four process receipts and post-filter distributions](development/validation/mini-cython-reference-r1255-2026-11-19.json).
+
+In the first selected-medium `regex-log` reply, 6,000 of the 41,878 tokens
+before the reasoning close occurred in a passage of at least 32 tokens
+seen earlier. Only 79 had a matching passage starting within the previous
+64 positions. The same measure covered 2,130 of 18,701 tokens on the earlier
+medium run. A distant repeated passage can contain useful code. These
+counts cannot determine how many seconds a shorter answer would save.
+
+On the six scored trials of the selected profile, extending DRY history from
+64 to 256 would have penalized the observed token at 2,995 additional
+reasoning positions and 362 additional answer positions. All 95 observed
+stop decisions and all 94 reasoning-close tokens had zero deduction at both
+lengths. Headless and OpenSSL gained only answer deductions on their recorded
+paths. The evidence supports testing a longer history selectively during
+reasoning before promoting a global setting.
+[Original timings, overlap measurements and independent sampler checks](development/validation/mini-regex-repeated-passages-r1256-2026-11-19.json).
+
 On Cython turn 36 the reproduced Q2 target favored ending the turn while
 the reasoning channel was still open. At the last two observed positions,
 the prompt and all earlier output tokens came from the original request.
