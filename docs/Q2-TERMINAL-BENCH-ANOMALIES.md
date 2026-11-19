@@ -56,15 +56,28 @@ before closing the reasoning channel. The parser feedback reached turn 9,
 which produced an accepted reply. The task passed in 9 min 15 s. PyPI passed
 with nine accepted replies. Both tasks had zero token-loop episodes.
 
-All three runs passed `regex-log`. The first response accounts for the selected LIE run's time difference from Gufo.
+The selected LIE first attempt and its unseeded repeat used the same binary,
+model and generation settings on `regex-log`. Both reached the original
+verifier. Its first attempt passed in 25:10. The repeat failed in 23:33.
 
 | Original trial | Wall time | First user step to first agent step | First response tokens | Later turns and other trial time¹ |
 | --- | ---: | ---: | ---: | ---: |
 | Earlier LIE Q2 medium | 13:23 | 8:28 | 20,192 | 4:55 |
 | Selected LIE Q2 medium | 25:10 | 17:31 | 43,201 | 7:39 |
 | Published Gufo Q4 MTP-7 | 16:44 | 2:10 | 4,824 | 14:34 |
+| Selected LIE Q2 medium, repeat | 23:33 | 7:39 | 17,758 | 15:54 |
 
 ¹ The last column includes time before the first user step and after the final agent step. The first interval includes model and terminal work. LIE's measured first-call prefill took 1.06 s on the selected profile and 1.14 s previously. Gufo's published transcript gives step timestamps and token counts. Its initial terminal display adds a Podman banner, ANSI formatting and CRLF line endings. [Native LIE request timings](development/validation/mini-regex-reasoning-history-r1261-2026-11-19.json) · [Published Gufo trajectory](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-regex-log.json).
+
+The agent wrote a day range of 01–29 in five commands. Its own checks expected
+valid January 30 and December 31 dates to be rejected. The verifier found
+eight of nine expected dates across 25 log lines. It missed `2016-12-31`.
+Replaying the generated expression on CPU reproduced all eight matches.
+On the same broadcast IP, changing only the day to 29 yielded a match.
+Harbor also rejected turn 5 for invalid JSON and turn 7 for missing fields.
+The repeat took 15 replies, with zero empty replies or detected token-loop
+episodes. The first-attempt suite counts still cover 17 distinct tasks.
+[Native timings, verifier evidence and date controls](development/validation/mini-regex-original-repeat-r1266-2026-11-19.json).
 
 On all 15 tasks that reached inference in both medium profiles, the same binary and Q2 model produced different first replies. The first differing token occurred between positions 3 and 33 inclusive. The archived first inputs differed only in their terminal container identifiers after decoding the physical IDs. Neither run supplied a seed. Through the first different token, replay of both DRY settings on each accepted token history gave zero deductions for every possible target token. In `regex-log` the replies diverged at token 29. The R1264 plan targets a later repeat after 343 generated tokens on the selected trajectory. The original speculative draft histories and random draws are unavailable. [Per-task comparisons and timing definitions](development/validation/mini-paired-first-turns-2026-11-19.json).
 

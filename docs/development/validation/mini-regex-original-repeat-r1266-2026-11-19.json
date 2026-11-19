@@ -1,0 +1,230 @@
+{
+  "task": "regex-log",
+  "source_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "previous_selected": {
+    "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+    "plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+    "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+    "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+    "wall_seconds": 1510.378665,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "core_phases": {
+      "prefill": {
+        "calls": 10,
+        "tokens": 17224,
+        "duration_ns": 14013429935,
+        "failed_calls": 0,
+        "tokens_per_second": 1229.1066555362916
+      },
+      "decode": {
+        "calls": 18439,
+        "tokens": 56049,
+        "duration_ns": 1347895349124,
+        "failed_calls": 0,
+        "tokens_per_second": 41.58260508608948
+      }
+    },
+    "loop_episodes": 0,
+    "empty_replies": 0,
+    "proof": {
+      "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+      "release_sha256": "148678adae4384293c5cdb9ff796a6d93a8545cf46e29dec505d3e23f74c6285",
+      "artifact_hashes_verified": 536,
+      "original_review_passed": true,
+      "external_passed": true
+    },
+    "original_external_exit": 1,
+    "native_phase_seconds": {
+      "environment_setup": 7.555864,
+      "agent_setup": 33.658951,
+      "agent_execution": 1397.874781,
+      "verifier": 49.504658
+    },
+    "exact_repetitions": {
+      "exact_messages": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_turn_action_lists": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_message_action_observation_roundtrips": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      }
+    },
+    "agent_replies": 5,
+    "first_completion_tokens": 43201,
+    "first_interval_seconds": 1051.352069,
+    "output_tokens": 56049,
+    "native_rejections": 0,
+    "warnings_only": 2,
+    "rejected_with_warnings": 0,
+    "empty_terminal_polls": 0,
+    "first_core_call": {
+      "prompt_tokens": 999,
+      "cached_tokens": 0,
+      "output_tokens": 43201,
+      "reasoning_tokens": 41879,
+      "forced_reasoning_tokens": 0,
+      "prefill_ns": 1064476927,
+      "decode_ns": 1042020886173,
+      "finish": 1
+    }
+  },
+  "repeat": {
+    "scope": "halo-q2-mini-regex-repeat-20261119-r1266",
+    "plan_sha256": "8e67c075644e7f3af809f68e9ba88d92ffed20b0347628d264da624ffddf21a8",
+    "receipt_sha256": "1b94b832dcb68f45766edcc04dcb66f924024a11c229008492d4548fcf475809",
+    "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+    "wall_seconds": 1412.756453,
+    "rewards": {
+      "reward": 0.0
+    },
+    "exception": null,
+    "core_phases": {
+      "prefill": {
+        "calls": 28,
+        "tokens": 42401,
+        "duration_ns": 35582356563,
+        "failed_calls": 0,
+        "tokens_per_second": 1191.6299001986367
+      },
+      "decode": {
+        "calls": 16704,
+        "tokens": 48725,
+        "duration_ns": 1197095038084,
+        "failed_calls": 0,
+        "tokens_per_second": 40.702699827397474
+      }
+    },
+    "loop_episodes": 0,
+    "empty_replies": 0,
+    "proof": {
+      "strong_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "release_sha256": "c9e11bdc47a8505fd1d6f9962ac634df4fd5b3b670d3e6a53df6454a9e67ed57",
+      "artifact_hashes_verified": 388,
+      "original_review_passed": true,
+      "external_passed": true
+    },
+    "original_external_exit": 1,
+    "native_phase_seconds": {
+      "environment_setup": 7.536753,
+      "agent_setup": 34.482906,
+      "agent_execution": 1328.003955,
+      "verifier": 20.824187
+    },
+    "exact_repetitions": {
+      "exact_messages": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_turn_action_lists": {
+        "occurrences_beyond_first": 2,
+        "longest_consecutive": 2
+      },
+      "exact_message_action_observation_roundtrips": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      }
+    },
+    "agent_replies": 15,
+    "first_completion_tokens": 17758,
+    "first_interval_seconds": 458.63442,
+    "output_tokens": 48725,
+    "native_rejections": 2,
+    "warnings_only": 5,
+    "rejected_with_warnings": 1,
+    "empty_terminal_polls": 0,
+    "rejected_turns": {
+      "5": "INVALID_JSON",
+      "7": "MISSING_FIELDS"
+    },
+    "first_core_call": {
+      "prompt_tokens": 1000,
+      "cached_tokens": 0,
+      "output_tokens": 17758,
+      "reasoning_tokens": 16315,
+      "forced_reasoning_tokens": 0,
+      "prefill_ns": 1061284684,
+      "decode_ns": 452619791903,
+      "finish": 1
+    }
+  },
+  "gufo": {
+    "wall_seconds": 1003.946,
+    "passed": true,
+    "first_completion_tokens": 4824,
+    "public_transcript_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908",
+    "reference": "docs/development/validation/mini-gufo-first-effort-and-parser-2026-11-19.json"
+  },
+  "verifier_replay": {
+    "check": "test_outputs.py::test_regex_matches_dates",
+    "native_verifier_output_sha256": "d1fcf2fb7c39e7aefb897d48a0a8a51efe1c74a5b7b8fd46e5bed7baf07276fc",
+    "extracted_pattern_sha256": "d3eb47a3c0ddd788d9fc610d10c1d6121ebc6cc254f23dcdbf0ebf0ef4854500",
+    "original_cases": 25,
+    "expected_matches": 9,
+    "actual_matches": 8,
+    "missing_dates": [
+      "2016-12-31"
+    ],
+    "day_pattern": "(?:0[1-9]|[12][0-9])",
+    "native_output_reproduced": true,
+    "isolated_cpu_controls": {
+      "Broadcast 255.255.255.255 on 2016-12-29": [
+        "2016-12-29"
+      ],
+      "Broadcast 255.255.255.255 on 2016-12-30": [],
+      "Broadcast 255.255.255.255 on 2016-12-31": [],
+      "Broadcast 192.168.0.1 on 2016-12-29": [
+        "2016-12-29"
+      ],
+      "Broadcast 192.168.0.1 on 2016-12-30": [],
+      "Broadcast 192.168.0.1 on 2016-12-31": []
+    },
+    "generated_write_turns_with_day_01_to_29": [
+      2,
+      3,
+      4,
+      6,
+      10
+    ],
+    "agent_self_test_turn": 12,
+    "agent_expected_no_match_for": [
+      "2023-01-30",
+      "2024-12-31"
+    ]
+  },
+  "conditions": {
+    "gpu": "Strix Halo .157",
+    "runtime": "ROCm 10",
+    "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+    "profile": "Qwen Q2, embedded MTP, medium",
+    "attempts": 1,
+    "requested_seed": null,
+    "suite_first_attempt_counts_changed": false
+  },
+  "retirement": {
+    "first_check_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "fresh_external_exit": 0,
+    "original_external_exit": 1,
+    "comfyui_after_collection": {
+      "unit": "synapse-comfyui.service",
+      "checked_at": "2026-11-19T13:52:27.708264+00:00",
+      "state": "running",
+      "queued": 0
+    },
+    "fresh_check_ports_free": {
+      "19880": true,
+      "8000": true
+    }
+  },
+  "pre_admission_r1265": "Stopped before staging while comparing the abbreviated prior event to the full boot baseline. No original task started."
+}

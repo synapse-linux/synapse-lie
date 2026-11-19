@@ -1,3 +1,15 @@
+## 2026-11-19 — Original regex-log repeat
+
+The unseeded repeat with Q2, medium thinking, embedded MTP and ROCm 10
+scored zero in 23:33. The same profile previously passed in 25:10. The
+generated expression accepted days 01–29, which caused it to miss December
+31. CPU replay reproduced the original verifier's eight matches out of nine.
+The first reply took 7:39, compared with 17:31 previously, and the reply
+count increased from 5 to 15. All 388 collected hashes verified. The first
+post-release check found two ports unavailable. Both passed the subsequent
+check. ComfyUI resumed after collection.
+[Comparison and original receipts](development/validation/mini-regex-original-repeat-r1266-2026-11-19.json).
+
 ## 2026-11-19 — Regex repetition control and GPU restart
 
 On the first regex reply, a longer repetition history would penalize the
