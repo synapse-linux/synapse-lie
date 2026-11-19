@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "id": "mini-reference-prefix-hashes-r1241-r1242",
+  "date": "2026-11-19",
+  "scope": "Private C17 observation of all fixed-prefix rows at first five layers HC-down boundaries, followed by two matched reference GPU processes",
+  "original_Mini_retry": false,
+  "harness_changed": false,
+  "production_numerical_change": false,
+  "quality_fix_proven": false,
+  "original_suites": {
+    "high": "16/19",
+    "medium": "16/19"
+  },
+  "stable_issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "plan_sha256": "525faf1c3feca74825f89dcb8cc355071b4fc3cfae003de7cabf94b9d9129cde",
+  "geometry": {
+    "HC_calls_per_chunk": 95,
+    "chunks": 16,
+    "format": "sha256-per-F32-row-v1",
+    "full_chunk_rows": 2048,
+    "graph_callback": false,
+    "input_width": 10240,
+    "output_width": 320,
+    "physical_rows": 31184,
+    "records_per_chunk": 20,
+    "selected_call_count": 10,
+    "selected_call_start": 0,
+    "tail_rows": 464
+  },
+  "transport": {
+    "C17_only": true,
+    "row_and_ordinal_ranges_bounded": true,
+    "original_BLAS_arguments_and_status_preserved": true,
+    "same_stream_copy_and_drain": true,
+    "failed_pending_copy_buffer_not_freed": true,
+    "maximum_HOST_scratch_bytes": 83886080,
+    "copied_bytes_per_process": 13172121600,
+    "retained_hash_bytes_per_process": 40539200,
+    "row_hash_format": "64 lowercase hex SHA256 plus LF for each original F32 row; entire file SHA pinned in receipt"
+  },
+  "HOST_validation": {
+    "focused_CTests": 4,
+    "ASan_UBSan_default_LSan": true,
+    "initial_sandbox_ptrace_LSan_failure_retained": true,
+    "masked_input_preflight": true,
+    "wrong_input_hash_refused": true,
+    "wrong_precision_refused_before_model": true,
+    "row_format_negative_controls": 7,
+    "frozen_scope_negative_controls": 26,
+    "retained_capture_negative_controls": 9
+  },
+  "observed": {
+    "matched_row_pairs": 623680,
+    "matched_chunk_endpoint_pairs": 320,
+    "changed_endpoints": 0,
+    "first_different_saved_endpoint": null,
+    "final_logits": {
+      "bit_identical": false,
+      "different_f32_encodings": 248320,
+      "max_abs": 4.995846629142761,
+      "RMS": 1.0043373162024,
+      "relative_L2": 0.316559624228714,
+      "centered_RMS": 1.0042852839017087
+    },
+    "cross_capture_sanity": {
+      "same_typed_boundary_and_last_query_position": true,
+      "endpoint_comparison": [
+        {
+          "ordinal": 0,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 0,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 1,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 1,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 2,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 2,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 3,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 3,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 4,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 4,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 5,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 5,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 6,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 6,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 7,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 7,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 8,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 8,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": true
+        },
+        {
+          "ordinal": 9,
+          "role": "input",
+          "matches_R1240_a": true,
+          "matches_R1240_b": false
+        },
+        {
+          "ordinal": 9,
+          "role": "output",
+          "matches_R1240_a": true,
+          "matches_R1240_b": false
+        }
+      ],
+      "hash_diversity_sanity": {
+        "hc-00000-00-input.sha256rows": {
+          "rows": 2048,
+          "distinct_row_hashes": 600
+        },
+        "hc-30720-09-output.sha256rows": {
+          "rows": 464,
+          "distinct_row_hashes": 464
+        }
+      },
+      "quality_claimed": false,
+      "new_model_forward": false
+    }
+  },
+  "interpretation": {
+    "R1240_layer4_first_difference_not_stable_across_observation_modes": true,
+    "through_layer4_FFN_HC_down_equal_in_this_pair": true,
+    "layer4_FFN_body_and_later_layers_unobserved": true,
+    "hidden_state_identity_not_established": true,
+    "source_fused_GDN_route_checked_without_dynamic_kernel_trace": true,
+    "observer_changes_copy_and_synchronization_schedule": true,
+    "whole_reference_not_an_accuracy_oracle": true,
+    "no_generation_quality_or_throughput_conclusion": true
+  },
+  "closure": {
+    "strong_sha256": "a669b66a9ec09378d3e36148b6c91ca9b6adb2a4b46a0f1a42855229fff54369",
+    "release_sha256": "3aaf7d552b9cc70378f8c2710371ce0e85a1ff84aed59765709c7cff85a491a7",
+    "external_sha256": "8eb66ca3848ae9b96d25c63c6f6c4e708edfc5317a53c401b07c967375f2c5ad",
+    "released_at": "2026-11-19T00:38:37.635014+00:00",
+    "external_exit_code": 0,
+    "owned_process_groups_retired": true,
+    "KFD_empty": true,
+    "ports_free": true,
+    "model_metadata_unchanged": true,
+    "leases": [],
+    "peer_ACK_claimed": false,
+    "future_grant": false
+  },
+  "collection": {
+    "hashes_verified": 685,
+    "local_review_matches_remote": true,
+    "comparison_negative_controls": [
+      {
+        "case": "failed-process",
+        "rejected": true,
+        "reason": "process_binding"
+      },
+      {
+        "case": "same-process",
+        "rejected": true,
+        "reason": "not_two_processes"
+      },
+      {
+        "case": "incomplete-capture",
+        "rejected": true,
+        "reason": "batch_coverage"
+      },
+      {
+        "case": "unbound-runtime",
+        "rejected": true,
+        "reason": "reference_modules"
+      },
+      {
+        "case": "wrong-operand",
+        "rejected": true,
+        "reason": "operand_hash"
+      },
+      {
+        "case": "missing-final-row",
+        "rejected": true,
+        "reason": "missing-file"
+      },
+      {
+        "case": "wrong-row-coverage",
+        "rejected": true,
+        "reason": "batch_coverage"
+      },
+      {
+        "case": "missing-chunk",
+        "rejected": true,
+        "reason": "batch_coverage"
+      },
+      {
+        "case": "bad-row-encoding",
+        "rejected": true,
+        "reason": "hash_row_format"
+      }
+    ]
+  },
+  "next_evidence_required": [
+    "Locate the next differing boundary in the same paired execution, covering later layers coherently rather than assuming R1240 layer4 is always first.",
+    "Do not repeat SGEMM HC-down synthetic, first-block component or top-k last-query tests unchanged.",
+    "Any next GPU scope binds R1242 release and repeats fresh live gates. Original Mini scores remain unchanged."
+  ],
+  "source_sha256": {
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/result.json": "b1e1add8c2b3e58be77804df0f8bae0359f5b86e781363cc8326693517c4e464",
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/local-independent-review.json": "516a3b6fb687624694d1e4106ca048a8253e85068889119eeb9aacba79fbd369",
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/cross-capture-sanity.json": "c0e65b911ce5b71e14667e275e6b9015afaf8743a9da551e896b6013dd898696",
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/source-boundaries.json": "acd83cfdb0f79e39136944d5ada3e7cd3dbc9d1c19dbff34a525e0595ab83de2",
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/prepare.py": "b54e82e7ab28c788bc9b28fbccad94b3e82bb43e289b8ddb0bf3f3204cec5106",
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/review_capture.py": "1a74b3a67cbf1b4a795540d0a3c94b78125c665d481e19f32643c273a4b610ea",
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/verify-local.py": "fc653347a35b4d416c311a2283145509412bcd164fd4800234819c18a2392571",
+    "evidence/mini-reference-prefix-hashes-20261119-r1242/HOST-local-data-controls.json": "cc8734761e004f5043bedd2dbb1374bf2a2075574651bae77c9b4fd0edea7fca",
+    "evidence/mini-reference-prefix-hashes-kit-20261119-r1241/result.json": "72c309e532fc3ef07281ca9903228b11092987580ea0f980e23d430d4e78a212",
+    "evidence/mini-reference-prefix-hashes-kit-20261119-r1241/ctest-sanitized.stdout": "bd74bc3694f90ae56d1eec34e6384c913b6256c24469a753746f33d8499d2cb6",
+    "evidence/mini-reference-prefix-hashes-kit-20261119-r1241/initial-ptrace/ctest-normal.stdout": "ae94d3d84c3f868cc16e335453b2be4c94565cb72d91937531b2a04ad8774588",
+    "evidence/mini-reference-prefix-hashes-kit-20261119-r1241/initial-ptrace/result.json": "25bc69b1fa40dd7ff95be5a2d65ddc83b15492d0f2399c62839cd1aa0bbdd5c7"
+  },
+  "compiled_sources": {
+    "tools/qualification/reference_cpu_guard.c": "3b21003c6012c168eade2666dd6fc250ad8ce1fd743d6b9350fb93656cde0a69",
+    "tools/qualification/reference-blas-tail-logits.c": "5fbfcd2c53f350a6b7222812a888e28dbd4a44e863370c2f33a46cf457c0f935",
+    "tools/qualification/reference_blas_rows.c": "48dba3e52fd9bf68d5f6ce658d07ed742ed3d24002a33b0b8461f80eb38846bc",
+    "tools/qualification/reference_blas_rows.h": "39a41109e19ac538d7ab9b02f3942a15de99d898a77dd29761e91b728a87b0a3",
+    "tools/qualification/reference-prefix-logits.c": "479919785b6ea7232c461e94d4e97f55b20347a486a2679d5d7cbfef1a2a75bb",
+    "tools/qualification/test-reference-blas-rows.c": "24be6c845ba325f26026cee41841fa307bf7a6d6fc70ca8a57c2c0c5b3eb53f8"
+  },
+  "capture_binary_sha256": "e54740499b96bdd4f6d50f082bd64afe48955c243d810b91c9e0296dac57a222",
+  "unchanged_numerical_libraries": {
+    "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libllama.so": "675f0ccdfb08a0c4f92439b728f91b80ebc1c58c10ff6199de60bb843ee146a3",
+    "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libggml.so": "b53a5f9a4187a0287f664239f3970f9ebef4f8cfe9bc4a0742a3daf4dc8a5c39",
+    "evidence/mini-independent-reference-admission-20261113-r1009/build-metadata/bin/libggml-base.so": "c38a210e9638cb318a006d10451ce1ae1721f55da330d3a6b9d1e84a1c0bbecc"
+  }
+}

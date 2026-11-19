@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+R1242 expands the reference comparison to every prefix row at the first five
+layers' HC-down boundaries: **623,680 row hashes match**, while final logits
+still differ (centered RMS 1.004285). The last observed boundary precedes the
+layer-4 FFN body; later layers and hidden state remain unobserved. R1240's
+layer-4 divergence is therefore not a stable first-fault localization across
+these observation modes. No original task, harness or production numerics change;
+**high/medium 16/19, three closed / five open** remain. Both processes and
+external closure pass; 685 hashes, local replay and nine negative controls verify.
+[Exact evidence and limitations](development/validation/mini-reference-prefix-hashes-r1241-r1242-2026-11-19.json).
+
+
 Owner request, 2026-11-10: retain anomalies for subsequent investigation and
 correction while the original medium/MTP/ROCm10 Core-19 R913 continues unchanged.
 That original run subsequently completed; see the final reconciliation below.

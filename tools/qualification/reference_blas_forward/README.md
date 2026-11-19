@@ -63,3 +63,33 @@ unqualified, while its causal contribution to the mismatch is unresolved.
 Preserve both failed reviews. Establish reference repeatability before using
 these operands for paired numerical attribution; HOST transport passes do not
 waive that prerequisite.
+
+## Bounded prefix row hashes
+
+The same private client can be compiled with `LIE_QUAL_BLAS_PREFIX_HASHES`.
+It observes all 31,184 physical rows, over fifteen 2,048-row batches and the
+464-row tail. Each batch still requires all 95 HC-down calls; only ordinals
+0–9 (attention and FFN HC in layers 0–4) are copied. The reference requests
+one final output row per batch, so its last FFN/head singleton calls remain
+outside this full-batch contract.
+
+The shared C17 transport accepts bounded row and call ranges, preserves the
+original BLAS arguments and return codes, and drains the original stream before
+reading or freeing its copy buffer. Missing or malformed unselected HC calls
+also invalidate the record. Maximum HOST scratch is 83,886,080 bytes. Across
+one prefix it copies 13,172,121,600 bytes but retains only 40,539,200 bytes of
+row-hash text, plus metadata and the final logits. No GPU kernel is compiled
+or changed by this mode.
+
+Each `.sha256rows` file contains one lowercase SHA256 and LF per original row.
+The file name binds chunk start, call ordinal and input/output role; the receipt
+binds shape, coverage and a SHA256 of each complete file. Matched-process review
+checks all 623,680 row pairs. It reports the first differing sampled boundary
+in chunk/call order and the affected positions, not a first faulty GPU operation
+or error magnitude. Hashes cannot provide a numerical error bound.
+
+Two processes use the same probe, saved model input and loaded reference/runtime
+libraries. This diagnoses repeatability of the observed execution. Copy/drain
+operations can affect scheduling, and later layers are not sampled. Neither
+repeatable hashes nor differing final logits qualify model accuracy, Terminal
+Bench quality, or an unobserved execution. These qualifications remain separate.

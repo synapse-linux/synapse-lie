@@ -32,14 +32,19 @@ typedef struct {
     lie_qual_blas_rows_ops ops;
     unsigned char *scratch;
     void *pending_stream;
-    uint32_t batch_start, batch_rows, position;
-    unsigned expected, hits, records;
+    uint32_t batch_start, batch_rows, position, row_count;
+    unsigned expected, first_ordinal, ordinal_count, hits, records;
     int32_t original_status;
     bool armed, busy, pending, failed, complete;
 } lie_qual_blas_rows;
 
 bool lie_qual_blas_rows_begin(lie_qual_blas_rows *, uint32_t, uint32_t,
     uint32_t, unsigned, const lie_qual_blas_rows_ops *);
+/* Observe a contiguous row range and call-ordinal range. Still count and
+ * validate every HC call, including those outside the copied range. */
+bool lie_qual_blas_rows_begin_range(lie_qual_blas_rows *, uint32_t, uint32_t,
+    uint32_t, uint32_t, unsigned, unsigned, unsigned,
+    const lie_qual_blas_rows_ops *);
 /* Always preserve the actual original API return. Observer errors are sticky
  * and inspected by finish; they never substitute a successful model result. */
 int32_t lie_qual_blas_rows_sgemm(lie_qual_blas_rows *,
@@ -47,4 +52,8 @@ int32_t lie_qual_blas_rows_sgemm(lie_qual_blas_rows *,
 bool lie_qual_blas_rows_retire(lie_qual_blas_rows *);
 bool lie_qual_blas_rows_finish(lie_qual_blas_rows *);
 bool lie_qual_blas_rows_destroy(lie_qual_blas_rows *);
+/* HOST encoding only. Output is exactly rows * 65 bytes: lowercase SHA256
+ * followed by LF, in original row order. Never computes model activations. */
+bool lie_qual_blas_rows_hash(const void *, size_t, uint32_t, size_t, char *, size_t,
+    bool (*)(const void *, size_t, char [65]));
 #endif

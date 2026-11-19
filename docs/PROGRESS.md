@@ -1,3 +1,31 @@
+## 2026-11-19 — R1241/R1242: all earlier rows match, final logits still vary
+
+The private C17 observer now captures bounded row/call ranges and retains
+per-row SHA256 hashes instead of full activation matrices. Four normal and
+ASan/UBSan CTests pass with default LSan; the original sandbox-ptrace failure is
+retained. Original BLAS arguments, statuses and stream ownership are preserved.
+No production numerical kernel or original Mini task changes.
+
+Two matched reference processes cover every physical row in all 16 prefix
+chunks at HC-down inputs/outputs for layers 0–4. All **623,680 row pairs**
+match. The last-query hashes also match all 20 corresponding R1240 process-A
+operands; R1240 process B differs at the two layer-4 FFN endpoints. Nevertheless,
+the new final logits differ in all 248,320 encodings (centered RMS 1.004285,
+maximum absolute difference 4.995847).
+
+The matching boundary ends at layer-4 FFN HC-down, before that FFN body. Hidden
+state identity and later layers are not established. Copy/drain scheduling also
+changes with the observation mode. Thus R1240's first saved layer-4 difference
+is not a stable causal localization; neither a GDN defect nor a LIE quality fix
+is proved. The next investigation must cover later boundaries in the same paired
+execution, rather than repeating already-qualified early component tests.
+
+Workload/review/retirement and external checks pass; **685 hashes** and local
+replay verify, and nine malformed-capture controls reject. No owned GPU job
+remains. Original high/medium remain **16/19; three stable issues closed / five
+open**.
+[Source, scope and receipts](development/validation/mini-reference-prefix-hashes-r1241-r1242-2026-11-19.json).
+
 ## 2026-11-19 — R1240: first saved reference divergence is after recurrent layer 4
 
 Two processes use the same retained reference capture binary, original weights,

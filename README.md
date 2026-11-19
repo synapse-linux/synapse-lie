@@ -1,3 +1,9 @@
+The [full-prefix row comparison](docs/development/validation/mini-reference-prefix-hashes-r1241-r1242-2026-11-19.json)
+finds 623,680 matching row hashes at the first five layers' HC-down boundaries,
+while final reference logits still vary. This limits the earlier layer-4 causal
+hypothesis; it is not a quality fix. Both diagnostic processes are retired,
+685 collected hashes verify, and original high/medium remain **16/19**.
+
 The [matched reference captures](docs/development/validation/mini-reference-blas-repeat-r1240-2026-11-19.json)
 localize the first saved numerical divergence after recurrent layer 4; the
 reference still cannot serve as a unique accuracy oracle. Both processes and

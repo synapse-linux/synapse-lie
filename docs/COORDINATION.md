@@ -1,3 +1,17 @@
+## 2026-11-19 — R1242 all-row reference diagnostic released
+
+`halo-q2-reference-prefix-hashes-20261119-r1242`, frozen plan
+`525faf1c3feca74825f89dcb8cc355071b4fc3cfae003de7cabf94b9d9129cde`,
+completes two fixed-prefix processes and independent review with exit0.
+Strong `a669b66a9ec09378d3e36148b6c91ca9b6adb2a4b46a0f1a42855229fff54369`;
+release `3aaf7d552b9cc70378f8c2710371ce0e85a1ff84aed59765709c7cff85a491a7`
+at 00:38:37 UTC. External check exit0: two empty owned process/group scans,
+KFD empty, ports free, model metadata unchanged. 685 collected hashes and local
+review match. No current owned workload. A later scope must pin this actual
+release and repeat fresh live gates. Owner-waived `leases=[]`, no peer ACK or
+future grant. No original Mini retry or production quality fix.
+[Scope and receipts](development/validation/mini-reference-prefix-hashes-r1241-r1242-2026-11-19.json).
+
 ## 2026-11-19 — R1240 matched reference capture released
 
 `halo-q2-reference-blas-repeat-20261119-r1240`, plan
