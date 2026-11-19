@@ -1,3 +1,12 @@
+## 2026-11-19 — Original Git and nginx trials released
+
+R1257 released .157 at 05:14:24 UTC. Both task verifiers returned reward
+one and the independent review passed. The first post-release port check
+returned 1. A fresh check returned 0 with both service ports available,
+two empty owned-process and KFD scans, and unchanged model metadata.
+The collector verified 419 artifact hashes and preserved the initial result.
+[Closure and task receipts](development/validation/mini-heldout-medium-r1257-2026-11-19.json).
+
 ## 2026-11-19 — Independent Cython comparison released
 
 R1255 completed four sequential GPU processes on the same original Q2 weights

@@ -1,3 +1,20 @@
+## 2026-11-19 — Selected medium profile passed Git and nginx
+
+The original Git and nginx tasks passed on their first attempt in 4 min 04 s
+and 3 min 23 s. Gufo recorded 5 min 04 s and 6 min 16 s respectively.
+This brings the selected profile to eight distinct first-attempt passes.
+The server recorded zero token-loop episodes on 111 agent replies. Cython
+and nginx each produced one reasoning-only reply that Harbor rejected.
+The earlier full medium campaign scored 16/19.
+[Eight original task times and warnings](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-SELECTED-R1257.md).
+
+On nginx turn 3 the model emitted 40 reasoning tokens and then stopped
+with zero visible bytes. The original parser feedback reached the physical
+input of turn 4, which Harbor accepted. The original Git agent received two
+warnings about missing newlines between commands. The CPU review matched
+all 16 physical replies to their native trajectories.
+[Receipts and per-turn checks](development/validation/mini-heldout-medium-r1257-2026-11-19.json).
+
 ## 2026-11-19 — Same-weight Cython stop and repeated passages in regex-log
 
 LIE assigned an 87.41% chance of stopping after the final period in the cold

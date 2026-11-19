@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The selected medium profile reproduced a reasoning-only stop on a second
+original task. On nginx turn 3, 40 reasoning tokens preceded end-of-turn.
+The model generated zero answer bytes. The physical input contained 5,843
+tokens, including 4,096 restored from cache. Neither repetition setting
+applied a deduction on any of the 41 observed positions. The next request
+contained Harbor's complete parser feedback and produced an accepted reply.
+Live terminal logits and RNG were unavailable, so the reason for that draw
+remains open. Git turns 2 and 5 triggered a warning for missing newlines
+between commands. Both tasks passed on the first attempt.
+[Per-turn measurements and original scores](development/validation/mini-heldout-medium-r1257-2026-11-19.json).
+
+Eight distinct tasks now have results on this selected profile. The server
+recorded zero token-loop episodes across 111 replies. Two replies ended with
+an empty final and five accepted turns received parser warnings. Regex remains
+slower than the published Gufo trial. [Eight-task comparison](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-SELECTED-R1257.md).
+
 The independent HIP backend also gave the end-of-turn token positive
 probability on the Cython turn-36 input. The saved LIE cold target gave
 87.41%. Two fresh reference processes in automatic BLAS mode gave 18.74%
