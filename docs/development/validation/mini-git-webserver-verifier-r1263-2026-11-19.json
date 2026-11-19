@@ -66,5 +66,28 @@
     "previous_medium_wall_seconds": 358.137279,
     "gufo_seconds": 1473.76
   },
-  "source_inspection_sha256": "9937d8b7e0a55db79be8edbb750eafe52fc81fbaca8c1f189dfcfc59259f05e5"
+  "source_inspection_sha256": "9937d8b7e0a55db79be8edbb750eafe52fc81fbaca8c1f189dfcfc59259f05e5",
+  "terminal_recording": {
+    "clock": "Seconds relative to each original asciinema v2 recording. The shell prompt followed package setup output. No terminal input occurred between submission and return to the prompt.",
+    "current": {
+      "cast_sha256": "16d6c423cbe5e1f728617962bb33b02c40274afe06cd22dd952d3302d88b0aba",
+      "command": "apt-get update -qq && apt-get install -y git 2>&1 | tail -5",
+      "input_at_s": 34.686401,
+      "prompt_at_s": 289.755961,
+      "next_input_at_s": 341.329096,
+      "command_to_prompt_s": 255.06956,
+      "prompt_to_next_input_s": 51.573135
+    },
+    "previous_medium": {
+      "cast_sha256": "feafcb7b9f8e3883d46080ebcc92847cf3f9832af96a77ec9cb5716af50bd5ce",
+      "command": "apt-get update -qq && apt-get install -y git ssh openssh-server 2>&1 | tail -5",
+      "input_at_s": 42.106302,
+      "prompt_at_s": 61.081206,
+      "next_input_at_s": 91.513762,
+      "command_to_prompt_s": 18.974904,
+      "prompt_to_next_input_s": 30.432556
+    },
+    "previous_strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+    "interpretation": "The seven requested poll durations overlap the package operation. The original commands installed different package sets. These casts do not isolate package download time, LIE latency, or the separate OCaml setup failure."
+  }
 }

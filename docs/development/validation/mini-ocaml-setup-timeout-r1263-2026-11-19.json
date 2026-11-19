@@ -26,5 +26,14 @@
   "job_log_sha256": "a7ff629c0b9c815e0c11a622d3ef30dd293e65f99b1d392b3d0d355d734547ee",
   "original_setup_command": "DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema",
   "matching_historical_operation": true,
-  "package_operation_that_stalled": "Unidentified. The job log records the combined command and the timeout without package-manager output."
+  "package_operation_that_stalled": "Unidentified. The job log records the combined command and the timeout without package-manager output.",
+  "retained_trial_files": [
+    "artifacts/manifest.json",
+    "config.json",
+    "exception.txt",
+    "lock.json",
+    "result.json",
+    "trial.log"
+  ],
+  "trial_inventory_sha256": "e6c743de5eb509d4bda2c8624523d5443afeeddf85532993ec30fba7a146fb93"
 }
