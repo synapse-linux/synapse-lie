@@ -1,0 +1,411 @@
+{
+  "schema": "synapse-lie.mini.paired-stop-policy.v1",
+  "date": "2026-11-19",
+  "task": "headless-terminal",
+  "original_turn": 52,
+  "original_medium_run": "R1094",
+  "comparison": "Saved original physical prompt and two teacher-forced prefixes with the same last 30 output tokens. Fresh same-seed sampling with original weights, ROCm 10 and embedded MTP.",
+  "original_prompt_tokens": 15756,
+  "gpu_positions": [
+    {
+      "name": "earlier",
+      "prefix_count": 16007,
+      "row_sha256": "dbb01d19eb9a38ccc7b67063f826e5fd2870fb9ba947065ee978a5f10d885d4d",
+      "repeat_identical": true,
+      "arms": 11,
+      "all_first_decisions_before_proposal": true,
+      "seed42_selected_recorded_stop": true,
+      "seed42_selected_recorded_continuation": false,
+      "stop": {
+        "rank": 1,
+        "raw_probability": 0.720093040541976
+      },
+      "continuation": {
+        "rank": 2,
+        "raw_probability": 0.2797745228700413
+      },
+      "actual_original_outcome": "continue",
+      "artifact_count": 48
+    },
+    {
+      "name": "terminal",
+      "prefix_count": 16034,
+      "row_sha256": "1089e148b219b6006a326624229cba3e120e106de795ee7ec8fd1b506e3d1208",
+      "repeat_identical": true,
+      "arms": 11,
+      "all_first_decisions_before_proposal": true,
+      "seed42_selected_recorded_stop": true,
+      "seed42_selected_recorded_continuation": false,
+      "stop": {
+        "rank": 1,
+        "raw_probability": 0.9436543253824409
+      },
+      "continuation": {
+        "rank": 2,
+        "raw_probability": 0.05628638019653348
+      },
+      "actual_original_outcome": "stop",
+      "artifact_count": 48
+    }
+  ],
+  "same_row_exchanging_penalty_histories": [
+    {
+      "logit_position": "earlier",
+      "penalty_history": "earlier",
+      "retained_candidates": 2,
+      "stop_probability": 0.7201884198390042,
+      "recorded_continuation_probability": 0.2798115801609959,
+      "raw_logit_difference_stop_minus_continuation": 0.9453964233398438,
+      "stop_logit_penalty": 0.0,
+      "continuation_logit_penalty": 0.0,
+      "penalized_token_count": 0,
+      "seed42_selects_stop": true,
+      "seed42_selects_recorded_continuation": false
+    },
+    {
+      "logit_position": "earlier",
+      "penalty_history": "none",
+      "retained_candidates": 2,
+      "stop_probability": 0.7201884198390042,
+      "recorded_continuation_probability": 0.2798115801609959,
+      "raw_logit_difference_stop_minus_continuation": 0.9453964233398438,
+      "stop_logit_penalty": 0.0,
+      "continuation_logit_penalty": 0.0,
+      "penalized_token_count": 0,
+      "seed42_selects_stop": true,
+      "seed42_selects_recorded_continuation": false
+    },
+    {
+      "logit_position": "earlier",
+      "penalty_history": "terminal",
+      "retained_candidates": 1,
+      "stop_probability": 1.0,
+      "recorded_continuation_probability": 0,
+      "raw_logit_difference_stop_minus_continuation": 0.9453964233398438,
+      "stop_logit_penalty": 0.0,
+      "continuation_logit_penalty": 3.0625,
+      "penalized_token_count": 1,
+      "seed42_selects_stop": true,
+      "seed42_selects_recorded_continuation": false
+    },
+    {
+      "logit_position": "terminal",
+      "penalty_history": "terminal",
+      "retained_candidates": 1,
+      "stop_probability": 1.0,
+      "recorded_continuation_probability": 0,
+      "raw_logit_difference_stop_minus_continuation": 2.819307327270508,
+      "stop_logit_penalty": 0.0,
+      "continuation_logit_penalty": 3.0625,
+      "penalized_token_count": 1,
+      "seed42_selects_stop": true,
+      "seed42_selects_recorded_continuation": false
+    },
+    {
+      "logit_position": "terminal",
+      "penalty_history": "none",
+      "retained_candidates": 2,
+      "stop_probability": 0.9437102821372362,
+      "recorded_continuation_probability": 0.05628971786276385,
+      "raw_logit_difference_stop_minus_continuation": 2.819307327270508,
+      "stop_logit_penalty": 0.0,
+      "continuation_logit_penalty": 0.0,
+      "penalized_token_count": 0,
+      "seed42_selects_stop": true,
+      "seed42_selects_recorded_continuation": false
+    },
+    {
+      "logit_position": "terminal",
+      "penalty_history": "earlier",
+      "retained_candidates": 2,
+      "stop_probability": 0.9437102821372362,
+      "recorded_continuation_probability": 0.05628971786276385,
+      "raw_logit_difference_stop_minus_continuation": 2.819307327270508,
+      "stop_logit_penalty": 0.0,
+      "continuation_logit_penalty": 0.0,
+      "penalized_token_count": 0,
+      "seed42_selects_stop": true,
+      "seed42_selects_recorded_continuation": false
+    }
+  ],
+  "receipts": {
+    "plan_sha256": "2cabd036811df7dac1ad5f680d545a3a572e8887a3a547fcbe0b617c644cbd2b",
+    "strong_sha256": "584b8595957f68544df9f95b5fe6161788190c0a7ec58c8831ec9f475ddf5c53",
+    "release_sha256": "5ec5427b95545829e48e457f56ba5edeb5afa13f12ba44cf86e3f778151baeb1",
+    "external_sha256": "1f1f8aa4eca14037a24fbe64395405a54b0af46c882fd90a4bd78be44275f0a5",
+    "artifacts_verified": 136,
+    "review_exit": 0,
+    "external_exit_code": 0,
+    "local_review_matches_remote": true
+  },
+  "released_at": "2026-11-19T01:16:24.358921+00:00",
+  "penalty_screen": {
+    "profile": {
+      "base": 1.75,
+      "multiplier": 1.0,
+      "last_n": 64,
+      "top_k": 20,
+      "top_p": 0.95,
+      "temperature": 1.0,
+      "sequence_breakers": [
+        ":",
+        "*",
+        "\""
+      ]
+    },
+    "tested_allowed_length": [
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "16"
+    ],
+    "smallest_restoring_continuation": 11,
+    "candidate": {
+      "allowed_length": 11,
+      "multiplier": 5.359375
+    },
+    "paired_results": {
+      "earlier": {
+        "8": {
+          "retained": 2,
+          "stop_p": 0.7201884198390042,
+          "newline_p": 0.2798115801609959,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        },
+        "plain11": {
+          "retained": 2,
+          "stop_p": 0.7201884198390042,
+          "newline_p": 0.2798115801609959,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        },
+        "compensated11": {
+          "retained": 2,
+          "stop_p": 0.7201884198390042,
+          "newline_p": 0.2798115801609959,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        }
+      },
+      "terminal": {
+        "8": {
+          "retained": 1,
+          "stop_p": 1.0,
+          "newline_p": 0.0,
+          "newline_penalty": 3.0625,
+          "fixed_draw_is_stop": true
+        },
+        "plain11": {
+          "retained": 2,
+          "stop_p": 0.9437102821372362,
+          "newline_p": 0.05628971786276385,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        },
+        "compensated11": {
+          "retained": 2,
+          "stop_p": 0.9437102821372362,
+          "newline_p": 0.05628971786276385,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        }
+      }
+    },
+    "matched_other_headless_inputs": {
+      "lie-headless-empty-no-penalty": {
+        "8": {
+          "retained": 2,
+          "stop_p": 0.8611929164760227,
+          "newline_p": 0.13880708352397733,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        },
+        "plain11": {
+          "retained": 2,
+          "stop_p": 0.8611929164760227,
+          "newline_p": 0.13880708352397733,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        },
+        "compensated11": {
+          "retained": 2,
+          "stop_p": 0.8611929164760227,
+          "newline_p": 0.13880708352397733,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        }
+      },
+      "lie-headless-object-no-penalty": {
+        "8": {
+          "retained": 2,
+          "stop_p": 0.8214383613826926,
+          "newline_p": 0.1785616386173074,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        },
+        "plain11": {
+          "retained": 2,
+          "stop_p": 0.8214383613826926,
+          "newline_p": 0.1785616386173074,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        },
+        "compensated11": {
+          "retained": 2,
+          "stop_p": 0.8214383613826926,
+          "newline_p": 0.1785616386173074,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": true
+        }
+      },
+      "lie-headless-nested-whitespace": {
+        "8": {
+          "retained": 2,
+          "stop_p": 0.14015352963519923,
+          "newline_p": 0.0,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": false
+        },
+        "plain11": {
+          "retained": 1,
+          "stop_p": 0.0,
+          "newline_p": 0.0,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": false
+        },
+        "compensated11": {
+          "retained": 2,
+          "stop_p": 0.14015352963519923,
+          "newline_p": 0.0,
+          "newline_penalty": 0.0,
+          "fixed_draw_is_stop": false
+        }
+      }
+    },
+    "all_original_parser_rejection_histories": {
+      "1094": {
+        "8": {
+          "endpoints": 32,
+          "any_penalty": 15,
+          "newline_eligible": 10,
+          "stop_eligible": 0
+        },
+        "11": {
+          "endpoints": 32,
+          "any_penalty": 5,
+          "newline_eligible": 0,
+          "stop_eligible": 0
+        }
+      },
+      "1118": {
+        "8": {
+          "endpoints": 49,
+          "any_penalty": 4,
+          "newline_eligible": 0,
+          "stop_eligible": 0
+        },
+        "11": {
+          "endpoints": 49,
+          "any_penalty": 4,
+          "newline_eligible": 0,
+          "stop_eligible": 0
+        }
+      }
+    },
+    "original_scheduler_stop_targets": {
+      "actual_original_stop_rows": 18,
+      "entire_filtered_distribution_equal": {
+        "8": 18,
+        "plain11": 18,
+        "compensated11": 18
+      },
+      "maximum_absolute_stop_probability_change": {
+        "8": 0.0,
+        "plain11": 0.0,
+        "compensated11": 0.0
+      },
+      "selection": "18 original scheduler terminal target rows. Changed MTP proposal histories are not simulated.",
+      "prior_original_audit_sha256": "7b3b35c4cf05e56e785c8e56d748cab5659ec4805c39d310501ce9ea403624eb"
+    },
+    "covered_sparql_loop": {
+      "positions": 243842,
+      "common_positive_positions": 243817,
+      "lost_positive_positions": 6,
+      "maximum_relative_change_on_common": 0.0,
+      "mean_relative_change_on_common": 0.0,
+      "distributions": {
+        "8": {
+          "positive": 243823,
+          "median": 13540.8779296875,
+          "maximum": 3647769.0
+        },
+        "plain11": {
+          "positive": 243817,
+          "median": 2526.577880859375,
+          "maximum": 680633.25
+        },
+        "compensated11": {
+          "positive": 243817,
+          "median": 13540.8779296875,
+          "maximum": 3647769.0
+        }
+      }
+    },
+    "scope": "The history counts indicate potential deductions with an identical flat row. Coverage of a recorded loop measures the strength of each deduction conditional on that exact history."
+  },
+  "controls": [
+    {
+      "case": "wrong_process",
+      "reason": "process"
+    },
+    {
+      "case": "wrong_case",
+      "reason": "case_hash"
+    },
+    {
+      "case": "bad_history",
+      "reason": "first_history"
+    },
+    {
+      "case": "wrong_first_row",
+      "reason": "first_target"
+    },
+    {
+      "case": "missing_mapped_runtime",
+      "reason": "runtime"
+    }
+  ],
+  "limitations": [
+    "The original cache state, neural row, random draw and MTP role on this historical turn were not saved.",
+    "Each counterfactual changes only the repetition-penalty input of a fixed row. No generated continuation or task reward follows from this calculation.",
+    "The eleven capture arms share the frontier and seed. They check the capture paths and are not eleven independent stochastic task trials.",
+    "The counterfactual threshold was chosen using the terminal position on turn 52. Both settings select stop there with the diagnostic seed.",
+    "R1110 held-out cases are reconstructed LIE rows. R1092 scheduler controls are actual captured original terminal target rows. Neither estimates the frequency of early stopping in a new task.",
+    "The original suite scores, nine hundred forty-seven replies, and task durations refer to the existing runs. End-to-end testing of the candidate is a separate experiment."
+  ],
+  "score": {
+    "R1094_medium": "16/19",
+    "R1118_high": "16/19"
+  },
+  "issues": {
+    "closed": 3,
+    "open": 5
+  },
+  "new_original_task_attempts_in_this_diagnostic": 0,
+  "default_changed": false,
+  "private_evidence_directory": "evidence/mini-headless-paired-stop-20261119-r1245",
+  "source_sha256": {
+    "result.json": "1d190104a6b2efc1b22f3da003cc113b0b0bb0eab9413fd3dad9fa3a2176fa28",
+    "policy-screen.json": "f484025d0eaf30df9dcdf4717d43c3d4d7c3e4bf8d883de62e50ff9ac10c07d0",
+    "compensated.json": "253c74688cbcf87734e9c43370e41d5583afbbaa6360bc0e38e9d1c4054a3310",
+    "interpret.py": "d0be535bb5a6e55816c976b93fd358469eda1afd5b3246ae1f3968e4db32857e",
+    "screen-policy.py": "c102f188d07f8264f03af23fced3de39003081da249e1d28fc51af255067e0ad",
+    "compensated.py": "fe45499ef707b7ea0a99ffaa249e8ecbbad3aac4c961f14224e4306d461b62d2",
+    "HOST-review-controls.json": "4a95000be6e2c069d1328b3d8669cd7317131898af0e6d1e7528286622543bc3",
+    "thermal-policy-recheck/result.json": "aa430c233815c5acb95586bc318207c7c96bde1ef2c66eb955841da62dda94bf",
+    "thermal-compensated/result.json": "8231bc7b3f4194f184f490285d18515c3fd664471217c37d2f7822a3f15af19b"
+  }
+}

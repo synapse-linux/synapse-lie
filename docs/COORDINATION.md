@@ -1,3 +1,21 @@
+## 2026-11-19 — Paired headless stop diagnostic released
+
+The keeper for `halo-q2-headless-paired-stop-20261119-r1245` released .157
+at 01:16:24 UTC after both bounded original-weight replays. Independent review
+and external verification exited 0. Both owned scans and KFD were empty,
+both service ports were free and the model metadata matched. Local collection
+verified 136 artifacts. The owner waiver used `leases=[]`.
+
+| Receipt | SHA256 |
+|---|---|
+| Frozen plan | `2cabd036811df7dac1ad5f680d545a3a572e8887a3a547fcbe0b617c644cbd2b` |
+| Strong closure | `584b8595957f68544df9f95b5fe6161788190c0a7ec58c8831ec9f475ddf5c53` |
+| Release | `5ec5427b95545829e48e457f56ba5edeb5afa13f12ba44cf86e3f778151baeb1` |
+| External check | `1f1f8aa4eca14037a24fbe64395405a54b0af46c882fd90a4bd78be44275f0a5` |
+
+Any subsequent admission must use the current registry and live gates.
+[Original-weight measurements](development/validation/mini-headless-paired-stop-r1245-2026-11-19.json).
+
 ## 2026-11-19 — R1242 all-row reference diagnostic released
 
 `halo-q2-reference-prefix-hashes-20261119-r1242`, frozen plan

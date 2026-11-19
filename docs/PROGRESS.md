@@ -1,3 +1,13 @@
+## 2026-11-19 — Reproduced a premature JSON stop in medium Terminal Bench Mini
+
+On the original Q2 model, the repetition penalty and top-p filter removed the
+last continuation at the reproduced headless turn-52 endpoint. The shortest
+tested DRY threshold that restored it was 11 tokens. The resulting newline
+probability was 5.63%. Compensating the multiplier preserved all the original
+long-cycle penalty magnitudes on 243,817 shared SPARQL positions. Both replay
+profiles still stopped at this endpoint with seed 42. The task-level effect
+remains open. [Measurements and checks](development/validation/mini-headless-paired-stop-r1245-2026-11-19.json).
+
 ## 2026-11-19 — Terminal Bench Mini recovery after a rejected reply
 
 All 81 follow-up requests in the two completed Core-19 runs carried the exact
