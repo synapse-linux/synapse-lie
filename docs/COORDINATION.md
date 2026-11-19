@@ -1,3 +1,10 @@
+## 2026-11-19 — Medium regression on regex and Cython admitted
+
+The .157 keeper admitted R1250 at 03:11:05 UTC. It owns one original attempt
+each on `regex-log` and `build-cython-ext`, using the R1247 binary, medium
+thinking, embedded MTP and ROCm 10. The preceding R1247 release and the live
+device checks passed. [Admission and scope](development/validation/mini-medium-regression-r1250-admission-2026-11-19.json).
+
 ## 2026-11-19 — OpenSSL and Mailman transfer window released
 
 R1247 released .157 at 02:45:42 UTC. The independent review passed for both

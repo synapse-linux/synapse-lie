@@ -1,0 +1,143 @@
+{
+  "schema": "lie.original-mini.application-decisions.v1",
+  "retrieval": {
+    "task": "mteb-retrieve",
+    "sources": {
+      "high": {
+        "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+        "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+        "result_sha256": "5ae7096b8d3892f5eddc59662073460bc974b53376c0b27313613fd8be94e4e0",
+        "trajectory_sha256": "3f45f0c5def9dac2c6f66c9841cbdcb3c2ad77f3eb8f90fb428329b6d20d6dbd"
+      },
+      "medium": {
+        "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+        "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+        "result_sha256": "48128be5695e035194ef0dd04ae8ee61fbcd62b597f572009225c38018381eea",
+        "trajectory_sha256": "ca617bca991adc8507ce98cac34df85ca899e9aab1750843d2d01b60dc4b80ca"
+      },
+      "verifier_sha256": "e4e6b21fed6662adb4a42aba23d35609450392839a2282f3ba77c70c8d907c0b"
+    },
+    "high": {
+      "paired_rankings_delivered": {
+        "observed_on_turn": 18,
+        "checked_input_turn": 19,
+        "captured_prompt_tokens": 16232,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "18dbdec7fb54700864a59cfe7bbfcb3d7134a9897cb6351a98fa65227810f938",
+        "request_sha256": "3a54189e331763dbc0dd964051e57a88694671b9d7108177ac8684a352b875f3"
+      },
+      "query_role_rank_five_matches_verifier": true,
+      "default_role_rank_five_matches_verifier": false,
+      "written_default_selection_delivered": {
+        "observed_on_turn": 27,
+        "checked_input_turn": 28,
+        "captured_prompt_tokens": 28833,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "eeeda281d7a0ce45af84e12120fef6f2e2757820a873c6229b13b749066185dd",
+        "request_sha256": "cc52af7be2b43dd12fce7dcc77055eacb48919d6752015bb614554bfe73c8e06"
+      },
+      "completion_turns": [
+        28,
+        29
+      ],
+      "verifier": {
+        "checks": {
+          "test_result_exists": "passed",
+          "test_data_matches": "failed"
+        },
+        "ctrf_sha256": "15f5f5b4791a304785d7e862e63361a5bdb977238ec67045dc622975f80e9962"
+      }
+    },
+    "medium": {
+      "explicit_roles_delivered": {
+        "observed_on_turn": 17,
+        "checked_input_turn": 18,
+        "captured_prompt_tokens": 9920,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "195b6f32f57bdc9b3a77f391c54b2057e7b567d6590fff72534ec251e4f295ad",
+        "request_sha256": "3629181f776fa429a280800a78e76314e2824f70297beb8b32bdd501677cf21f"
+      },
+      "completion_turns": [
+        19,
+        20
+      ],
+      "verifier": {
+        "checks": {
+          "test_result_exists": "passed",
+          "test_data_matches": "passed"
+        },
+        "ctrf_sha256": "da427c9e7b71bc3e3510571405b5acf16f6f65978549ad7132f8033a00b2d413"
+      }
+    },
+    "limit": "The same high trial generated and viewed both rankings. The terminal task ran its own embedding model. This comparison does not measure LIE GPU retrieval numerics."
+  },
+  "elf": {
+    "task": "extract-elf",
+    "sources": {
+      "high": {
+        "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+        "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+        "result_sha256": "f6d365d3b74d70004dc179f8c34cc3b54cdf2ded8b945725c6f2b33be7daf357",
+        "trajectory_sha256": "1f02accb7496386d2cb8cd89a1b549d80ba262911e5ecc8afe5ac9833dd37f03"
+      },
+      "medium": {
+        "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+        "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+        "result_sha256": "df5f30de590d36922877eb1b5e4e7c9360923e24fc609f0be13437e0a9da6d56",
+        "trajectory_sha256": "952de7a27c7d6eaddf6d16c5f6c45d406261513a317eefdb97b0dd16842aa29c"
+      },
+      "verifier_sha256": "825569115217f1cea7b0f3c7547d60d21e6ea36f587d82cc9dfdd5dd98c04570"
+    },
+    "high": {
+      "self_check_delivered": {
+        "observed_on_turn": 45,
+        "checked_input_turn": 46,
+        "captured_prompt_tokens": 34380,
+        "complete_terminal_feedback_in_last_physical_user_message": true,
+        "prompt_ids_sha256": "2663080336afcc24b010d9dcd5180ec8779ecb4af842cb29bd8ce849ded206ef",
+        "request_sha256": "2ffac9ef2979e677f1aa11feb0c222db910f1f3e98abe692d1f937248a3db72c"
+      },
+      "self_check_entries": 698,
+      "native_coverage_percent": 0,
+      "minimum_required_percent": 75,
+      "verifier": {
+        "checks": {
+          "test_extract_js_exists": "passed",
+          "test_output_matches_reference": "failed"
+        },
+        "ctrf_sha256": "8aef1612bb64664dc766960c04579ad85eb32c4dca6252952fdd21a9cd71c1ca"
+      }
+    },
+    "medium": {
+      "verifier": {
+        "checks": {
+          "test_extract_js_exists": "passed",
+          "test_output_matches_reference": "passed"
+        },
+        "ctrf_sha256": "bda6bd5e61f57c011998a2a5714bf4459b32d63780d55a52b833eac6ed3011a9"
+      }
+    },
+    "host_fixture": {
+      "compiler_default": {
+        "elf_type": 3,
+        "reference_words": 119,
+        "matched_keys_with_submitted_bias": 0,
+        "matched_keys_using_file_addresses": 119,
+        "wrong_values_using_file_addresses": 0,
+        "binary_sha256": "7ed873441e92ab987630d57e58ead2dd9c2e4cf81436bc8435376dea223a63ec"
+      },
+      "fixed_address_control": {
+        "elf_type": 2,
+        "reference_words": 115,
+        "matched_keys_with_submitted_bias": 115,
+        "matched_keys_using_file_addresses": 115,
+        "wrong_values_using_file_addresses": 0,
+        "binary_sha256": "76da94e8ce6089ae9cd0e06279e649b9692f68df89059cda2d8bd38a164a6086"
+      }
+    },
+    "limit": "The fresh host build validates the effect of the submitted address convention. The original verifier ELF and raw address maps were not retained. The original failed coverage assertion remains the scored outcome."
+  },
+  "audit_sha256": "ec90bf3b143105b8422ba2c55ade0f3ce69f8875e5f453c89db496c3515caece",
+  "comparison_model_requests": 0,
+  "original_scores_changed": false
+}

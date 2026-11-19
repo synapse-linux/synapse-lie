@@ -1,3 +1,11 @@
+## 2026-11-19 — Isolated two high-thinking application errors
+
+The failed retrieval trial selected a different query encoding after seeing
+both rankings. The failed ELF trial shifted addresses, yielding zero coverage
+in the original verifier. A static check on a fresh host build reproduced the
+loss of coverage. Medium passed both original tasks.
+[Verifier and model-input evidence](development/validation/mini-high-verifier-decisions-r1251-2026-11-19.json).
+
 ## 2026-11-19 — Traced the long headless-terminal interaction
 
 A recursive search and the next recorded prompt were 36 min 41 s apart.
