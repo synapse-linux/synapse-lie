@@ -101,5 +101,7 @@
     "empty_rejected_finals": 0
   },
   "source_totals_sha256": "1a0789c9f207ce51330f7fd2f10c19394fac45200826f265bb06d5153b713dc5",
-  "collection_pending": true
+  "collection_pending": false,
+  "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+  "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf"
 }

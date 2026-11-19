@@ -47,7 +47,7 @@
   "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
   "catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
   "agent_self_check": "The agent tested a local clone and push. Its terminal calls contained no SSH clone as user. The verifier stopped at the missing account.",
-  "collection_pending": true,
+  "collection_pending": false,
   "terminal_polls": {
     "turns": [
       3,
@@ -183,5 +183,7 @@
       "trajectory_sha256": "008b9abbdaaf4aa15508545f46fb543333c6b2dd6852df2d741af35a77b2f760",
       "last_request_sha256": "e37ff25788016aed330aaed9cedc2d6781c8e08836246477dc2a176bb25c167b"
     }
-  }
+  },
+  "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+  "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf"
 }

@@ -22,7 +22,7 @@
   },
   "before_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
   "after_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
-  "collection_pending": true,
+  "collection_pending": false,
   "job_log_sha256": "a7ff629c0b9c815e0c11a622d3ef30dd293e65f99b1d392b3d0d355d734547ee",
   "original_setup_command": "DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema",
   "matching_historical_operation": true,
@@ -53,5 +53,7 @@
       }
     ],
     "finding": "Docker logged the container joining its network during environment setup. The retained records do not identify the APT subcommand or the reason for its timeout."
-  }
+  },
+  "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+  "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf"
 }

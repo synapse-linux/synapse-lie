@@ -1,0 +1,78 @@
+{
+  "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "same_task_checksum": "7dad786323e0e2126c79c62d9d72f4929e8cc79270643931e20884c7bdbed231",
+  "selected_receipts": {
+    "result.json": "368500e73208fcd89fdfce5d903772b3a06a5839fdb98fa5c88e8969f629c647",
+    "trajectory.json": "4e89e3d3519ffbb9d1d7a942c2ab1aa0a37998a5e22990cc6d58f73c82c090f5",
+    "test-stdout.txt": "e26fa7fcdd5b6c7eb7541040b4c9de27485cdc56d984d01e8867f26a76c2e0ee",
+    "test.sh": "404ce42339d0b4df9912282a16f7c875ebc2453d40a9312b671f356208238215"
+  },
+  "previous_receipts": {
+    "result.json": "48128be5695e035194ef0dd04ae8ee61fbcd62b597f572009225c38018381eea",
+    "trajectory.json": "ca617bca991adc8507ce98cac34df85ca899e9aab1750843d2d01b60dc4b80ca",
+    "test-stdout.txt": "c53dbd26b4199c455c761885cb29269de2eb176e7384ba5de0db36633add7a49",
+    "test.sh": "404ce42339d0b4df9912282a16f7c875ebc2453d40a9312b671f356208238215"
+  },
+  "matched_model_revision": "7999e1d3359715c523056ef9478215996d62a620",
+  "original_comparison_turn": 19,
+  "only_query_prompt_changed_in_turn_19": true,
+  "same_document_embeddings_in_turn_19": true,
+  "rank5_in_original_output": {
+    "default": {
+      "fifth_document": "HumanEval: Benchmarking Python code generation via functional examples",
+      "cosine_similarity": 0.54618
+    },
+    "query": {
+      "fifth_document": "MTEB: Massive Text Embedding Benchmark",
+      "cosine_similarity": 0.492463
+    }
+  },
+  "final_file_written_on_turn": 23,
+  "final_choice": "default",
+  "previous_medium_embedding_roles": {
+    "query": "PromptType.query",
+    "documents": "PromptType.passage"
+  },
+  "guarded_task_modified": false,
+  "verifier": {
+    "file_present": "PASS",
+    "data_matches": "FAIL",
+    "native_reward": 0,
+    "exception": null,
+    "pytest_reported_seconds": 0.03
+  },
+  "wall_seconds": 1538.528301,
+  "agent_seconds": 1026.157343,
+  "verifier_seconds": 470.673134,
+  "prior_verifier_seconds": 476.246497,
+  "verifier_dependency_evidence": {
+    "selected": {
+      "installed": 95,
+      "with_announced_size": 34,
+      "announced_MiB": 3072.5,
+      "largest_announced_MiB": {
+        "torch": 514.2,
+        "nvidia-cudnn-cu13": 495.1,
+        "nvidia-cublas": 386.1,
+        "triton": 272.4,
+        "nvidia-cusolver": 217.4,
+        "nvidia-cufft": 208.1
+      }
+    },
+    "previous_medium": {
+      "installed": 95,
+      "with_announced_size": 34,
+      "announced_MiB": 3073.4,
+      "largest_announced_MiB": {
+        "torch": 514.2,
+        "nvidia-cudnn-cu13": 495.1,
+        "nvidia-cublas": 386.1,
+        "triton": 272.4,
+        "nvidia-cusolver": 217.4,
+        "nvidia-cufft": 208.1
+      }
+    },
+    "scope": "Sizes announced in the native verifier log. Byte counts on the wire and download duration were not measured."
+  }
+}

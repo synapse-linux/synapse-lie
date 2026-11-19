@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The selected Q2 profile has first-attempt receipts for 17 of the 19 original tasks. Across six sequential windows, 13 passed, 2 received reward zero and 2 stopped during agent setup. On the 13 tasks passed by both LIE and Gufo, summed wall time was 4:10:33 for LIE and 11:03:59 for Gufo. These times include the agent, setup and verifier. LIE used Q2 with embedded MTP, medium thinking and a 262,144-token context. The published Gufo trial used Q4 with MTP-7 and a 133,760-token context. [Per-task timings, native outcomes and parser counts](development/validation/mini-selected-medium-core19-2026-11-19.json).
+
 The batching scheduler passed in 1 h 17 min 35 s. The previous medium attempt
 passed in 40 min 20 s and Gufo passed in 2 h 02 min 20 s. LIE generated
 134,563 tokens across 32 calls, up from 62,140 across 27. Its decode rate
@@ -3321,6 +3323,13 @@ priorities, not confirmed product-defect severities.
   diagnostic or rerun must have a new identity.
 
 - [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
+  On `mteb-retrieve` the agent ran a controlled comparison on turn 19. Both rankings used the
+  same document embeddings and cosine computation. Encoding the query with `PromptType.query`
+  put the expected MTEB document fifth. Omitting that argument put HumanEval fifth.
+  The final script on turn 23 used the latter result. The original verifier accepted the file
+  and rejected its contents. It took 7 min 51 s for verifier setup and execution combined.
+  Pytest reported 0.03 s for both assertions. The task took 25 min 39 s in total.
+  [Original rankings, final choice and verifier timing](development/validation/mini-mteb-ranking-r1263-2026-11-19.json).
   In the November 19 selected-medium run, `configure-git-webserver` failed the native verifier because the SSH account `user` was missing. The agent tested a clone and push against a local path. The complete original requirement, including the SSH URL, was present in the physical inputs at the first and final turns. The initial user messages from the two medium runs differed only in the shell hostname. Both used the same model file and server binary, with zero tokens restored for that request. Harbor accepted all 14 replies in the current run. The agent issued seven consecutive 30-second polls during the Git installation. The terminal recording measures 255.07 s from submitting the APT command to the return of the shell prompt, followed by 51.57 s before the next command. The first six polls returned the same terminal text. The seventh showed that Git had finished installing and returned to the shell prompt. The next agent turn issued commands. On the previous medium run the package command took 18.97 s with a different package list. Harbor recorded 8 min 46 s for the current task. The previous medium trial passed in 5 min 58 s and Gufo passed in 24 min 34 s. [Verifier receipt, physical input checks and waits](development/validation/mini-git-webserver-verifier-r1263-2026-11-19.json).
   Decoding the saved output IDs reproduced all 23 commands Harbor recorded
   across 14 turns. The last request retained the preceding 13 visible replies.

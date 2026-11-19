@@ -390,13 +390,80 @@
       "gufo_s": 890.271,
       "gufo_attempts": 1,
       "gufo_reported_output_tokens": 18931
+    },
+    {
+      "task": "mteb-retrieve",
+      "previous_medium": {
+        "native_receipt_sha256": "48128be5695e035194ef0dd04ae8ee61fbcd62b597f572009225c38018381eea",
+        "task_checksum": "7dad786323e0e2126c79c62d9d72f4929e8cc79270643931e20884c7bdbed231",
+        "api_calls": 20,
+        "wall_s": 1097.596658,
+        "agent_s": 580.040185,
+        "api_s": 262.4439413547516,
+        "other_agent_s": 317.59624364524836,
+        "outside_agent_s": 517.556473,
+        "core": {
+          "prefill": {
+            "tokens": 35069,
+            "seconds": 29.646198895,
+            "tokens_per_second": 1182.9172476446747
+          },
+          "decode": {
+            "tokens": 8589,
+            "seconds": 227.658142485,
+            "tokens_per_second": 37.72762048502576
+          }
+        },
+        "reasoning_tokens": 4209,
+        "before_sha256": "2eb4f0cd1620f9007d79f23b336c377bf1f8f897f5d20c14d8a7f8aa638a6872",
+        "after_sha256": "9cab02a152628fb0d35e4c197dfa60e3b30e43a4fb7185dca781d6e737a7322d"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "368500e73208fcd89fdfce5d903772b3a06a5839fdb98fa5c88e8969f629c647",
+        "task_checksum": "7dad786323e0e2126c79c62d9d72f4929e8cc79270643931e20884c7bdbed231",
+        "api_calls": 25,
+        "wall_s": 1538.528301,
+        "agent_s": 1026.157343,
+        "api_s": 507.55559372901917,
+        "other_agent_s": 518.6017492709809,
+        "outside_agent_s": 512.370958,
+        "core": {
+          "prefill": {
+            "tokens": 43683,
+            "seconds": 37.510067987,
+            "tokens_per_second": 1164.5673373649809
+          },
+          "decode": {
+            "tokens": 17123,
+            "seconds": 463.444276744,
+            "tokens_per_second": 36.94726822456479
+          }
+        },
+        "reasoning_tokens": 11076,
+        "before_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf",
+        "after_sha256": "f74ce3a0944533baa99996bd492c58052e2e2c1b64daa43b5d990c36074ebdf4"
+      },
+      "delta_seconds": {
+        "wall_s": 440.931643,
+        "api_s": 245.111652,
+        "other_agent_s": 201.005506,
+        "outside_agent_s": -5.185515
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 2046.749,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 22732
     }
   ],
   "reference": "https://kyuz0.github.io/terminal-bench-mini/",
   "baseline_validation_sha256": "17848de0bc61f771b0170e5036a0675f316fea39ef980baacef7dad384da45cf",
   "method": "Wall and agent execution are native Harbor intervals. API time is the sum of the original agent-reported request durations. Other agent time is the difference between agent and API time and includes terminal operations. Outside agent time covers the rest of the trial. Task checksums match between LIE runs.",
   "limitations": "One attempt per task and profile. The 120-second OCaml setup timeout prevented any request or verifier execution. Failed attempts are included in the counts. Gufo used UD-Q4_K_XL, MTP-7 and context 133760. LIE used Q2, embedded MTP and context 262144.",
-  "collection_pending": true,
+  "collection_pending": false,
   "core_time_method": "Per-task changes in the shared-core counters give each phase’s token count and duration. The aggregate rate divides those tokens by that duration. A task with no model calls has zero tokens, zero phase duration and no throughput measurement.",
-  "gufo_summary_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/summary.json"
+  "gufo_summary_url": "https://github.com/kyuz0/terminal-bench-mini/blob/main/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/summary.json",
+  "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+  "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf"
 }
