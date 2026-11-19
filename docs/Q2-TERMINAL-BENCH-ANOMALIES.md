@@ -3258,7 +3258,10 @@ priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A03 — P1: OCaml recording-tool installation times out before inference.**
   The November 19 selected-medium attempt reproduced the 120-second command timeout inside the original Harbor recording-tool installer. The owned job log records the same combined apt update and installation of tmux and asciinema as the earlier timeout. The six retained trial files contain no APT transcript or package-manager log that identifies the failing subcommand. The trial lasted 156.342 s, with 127.065 s in agent setup. The native receipt has no agent-execution or verifier phase. Server metrics before and after the trial are byte-identical. The first-attempt result counts as an infrastructure failure. [Native receipt and counters](development/validation/mini-ocaml-setup-timeout-r1263-2026-11-19.json).
-  The current candidate's OCaml task passes in1417.940597s with27.926042sagent
+  Docker logged this trial's container joining the network at 06:31:41 UTC,
+  before agent setup. The retired container and the retained Docker events
+  provided no package-manager output. The stalled subcommand remains unknown.
+  An earlier candidate's OCaml task passes in1417.940597s with27.926042sagent
   setup and no exception. This later success is not evidence of the original
   timeout's cause;R1037does not close this historical external-state gap.
   R913 `fix-ocaml-gc` ends after **156.152051 s**, with native **RuntimeError**,
@@ -3298,6 +3301,12 @@ priorities, not confirmed product-defect severities.
 
 - [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
   In the November 19 selected-medium run, `configure-git-webserver` failed the native verifier because the SSH account `user` was missing. The agent tested a clone and push against a local path. The complete original requirement, including the SSH URL, was present in the physical inputs at the first and final turns. The initial user messages from the two medium runs differed only in the shell hostname. Both used the same model file and server binary, with zero tokens restored for that request. Harbor accepted all 14 replies in the current run. The agent issued seven consecutive 30-second polls during the Git installation. The terminal recording measures 255.07 s from submitting the APT command to the return of the shell prompt, followed by 51.57 s before the next command. The first six polls returned the same terminal text. The seventh showed that Git had finished installing and returned to the shell prompt. The next agent turn issued commands. On the previous medium run the package command took 18.97 s with a different package list. Harbor recorded 8 min 46 s for the current task. The previous medium trial passed in 5 min 58 s and Gufo passed in 24 min 34 s. [Verifier receipt, physical input checks and waits](development/validation/mini-git-webserver-verifier-r1263-2026-11-19.json).
+  Decoding the saved output IDs reproduced all 23 commands Harbor recorded
+  across 14 turns. The last request retained the preceding 13 visible replies.
+  The model issued a local clone at turn 11 and omitted the SSH account setup.
+  On the previous successful attempt the same check reproduced all 50 commands.
+  At turn 3 the model requested account creation and at turn 7 it used the
+  target login. Both outcomes retain their original verifier results.
   R1040 preserves three nonempty malformed Cobol answers and a missing-newline
   warning in accepted fix-git output, despite both task rewards being 1. All 30
   physical/native boundaries match. No task repair or parser substitution is

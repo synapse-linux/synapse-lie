@@ -137,5 +137,51 @@
     "same_model_path_and_file_metadata": true,
     "same_runtime_prefix": true,
     "different_per_run_model_aliases": true
+  },
+  "physical_output_command_replay": {
+    "replay_sha256": "13bf24ffa719631ce560391bd8556435fa382190a099e8f88e8d4f4ddb9ba561",
+    "native_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "current": {
+      "accepted_turns": 14,
+      "all_physical_native_command_sequences_equal": true,
+      "exact_physical_visible_replies_in_last_request": 13,
+      "native_commands": 23,
+      "completion_markers": 2,
+      "marker_turns": {
+        "account_creation": [],
+        "target_login": [],
+        "ssh_server_package": [],
+        "local_clone": [
+          11
+        ]
+      },
+      "trajectory_sha256": "d3390df7efe9699545424622a470d18216740a35391a5ceab709385ba2d1e7e2",
+      "last_request_sha256": "9717bf2f8c668632a740610b052c7cbb5122c18f42f49c5e775a25a1fdffcb9d"
+    },
+    "previous": {
+      "accepted_turns": 10,
+      "all_physical_native_command_sequences_equal": true,
+      "exact_physical_visible_replies_in_last_request": 9,
+      "native_commands": 50,
+      "completion_markers": 2,
+      "marker_turns": {
+        "account_creation": [
+          3
+        ],
+        "target_login": [
+          7
+        ],
+        "ssh_server_package": [
+          2
+        ],
+        "local_clone": [
+          5,
+          6,
+          8
+        ]
+      },
+      "trajectory_sha256": "008b9abbdaaf4aa15508545f46fb543333c6b2dd6852df2d741af35a77b2f760",
+      "last_request_sha256": "e37ff25788016aed330aaed9cedc2d6781c8e08836246477dc2a176bb25c167b"
+    }
   }
 }
