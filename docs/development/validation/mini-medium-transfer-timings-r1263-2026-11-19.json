@@ -195,6 +195,71 @@
       "gufo_s": 4073.976,
       "gufo_attempts": 1,
       "gufo_reported_output_tokens": 40858
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "previous_medium": {
+        "native_receipt_sha256": "ec62b019b90fda4b8439cd2deff7de57d14c4634fd33d15c0dd4ab93d0ed1b66",
+        "task_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+        "api_calls": 27,
+        "wall_s": 2420.016974,
+        "agent_s": 2349.429076,
+        "api_s": 1727.065731048584,
+        "other_agent_s": 622.3633449514159,
+        "outside_agent_s": 70.58789800000022,
+        "core": {
+          "prefill": {
+            "tokens": 79764,
+            "seconds": 66.668765228,
+            "tokens_per_second": 1196.4223385151308
+          },
+          "decode": {
+            "tokens": 62140,
+            "seconds": 1649.715755452,
+            "tokens_per_second": 37.66709494932021
+          }
+        },
+        "reasoning_tokens": 42885,
+        "before_sha256": "12a08e944741ff595cb34006405e0fe7173f066151dd17faf1707ef55d3599bf",
+        "after_sha256": "516fe7db6c60e257384edab41a0fb80ba1be9155dc3fd5c35ad9bdb038809354"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+        "task_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+        "api_calls": 32,
+        "wall_s": 4655.499398,
+        "agent_s": 4584.950318,
+        "api_s": 3432.8141543865204,
+        "other_agent_s": 1152.1361636134798,
+        "outside_agent_s": 70.54907999999978,
+        "core": {
+          "prefill": {
+            "tokens": 134251,
+            "seconds": 112.48674886,
+            "tokens_per_second": 1193.4828000681894
+          },
+          "decode": {
+            "tokens": 134563,
+            "seconds": 3302.380815971,
+            "tokens_per_second": 40.747269166906904
+          }
+        },
+        "reasoning_tokens": 83032,
+        "before_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+        "after_sha256": "06ba88318c0ec18b354abf73cda471449622b27df1ce05ad61948793320e32db"
+      },
+      "delta_seconds": {
+        "wall_s": 2235.482424,
+        "api_s": 1705.748423,
+        "other_agent_s": 529.772819,
+        "outside_agent_s": -0.038818
+      },
+      "previous_passed": true,
+      "selected_passed": true,
+      "gufo_passed": true,
+      "gufo_s": 7339.84,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 101210
     }
   ],
   "reference": "https://kyuz0.github.io/terminal-bench-mini/",

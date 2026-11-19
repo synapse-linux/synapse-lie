@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The batching scheduler passed in 1 h 17 min 35 s. The previous medium attempt
+passed in 40 min 20 s and Gufo passed in 2 h 02 min 20 s. LIE generated
+134,563 tokens across 32 calls, up from 62,140 across 27. Its decode rate
+rose from 37.67 to 40.75 tokens/s. Model calls accounted for 28 min 26 s of
+the 37 min 15 s increase. Across the first 27 replies, 2,998 of 81,472
+reasoning tokens lay in repeated passages of at least 16 tokens within the
+same reply. None lay in a repeated passage of 64 tokens. On turn 29 the
+model emitted a literal tab inside the first command's JSON string. Harbor
+rejected that reply and accepted the following turn. The saved output IDs
+reproduce the tab. The trial also had three warning-only turns.
+[Scheduler receipts, token counts and parser evidence](development/validation/mini-scheduler-medium-r1263-2026-11-19.json).
+
 The November 19 transfer run shows two different timing regressions. On COBOL the two medium profiles both passed. The newer run took 249.50 s longer, of which 246.73 s came from the model API calls. On the Git task the newer run took 168.35 s longer and its model calls took 35.20 s less. The SSH account check failed on this run. OCaml exhausted its setup deadline before its first call. [Wall time, agent time and model API time from the original receipts](development/validation/mini-medium-transfer-timings-r1263-2026-11-19.json).
 
 The original SQLite incident and its live replay used the same 5,176 input

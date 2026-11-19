@@ -1,0 +1,105 @@
+{
+  "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "task": "llm-inference-batching-scheduler",
+  "native_receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+  "selected": {
+    "finished_calls": 32,
+    "output": 134563,
+    "reasoning": 83032,
+    "decode_s": 3302.3808159709997,
+    "prefill_s": 112.48674886,
+    "max_output": 17013,
+    "longest_call": 24
+  },
+  "previous": {
+    "finished_calls": 27,
+    "output": 62140,
+    "reasoning": 42885,
+    "decode_s": 1649.715755452,
+    "prefill_s": 66.668765228,
+    "max_output": 8586,
+    "longest_call": 10
+  },
+  "gufo_published": {
+    "elapsed_s": 7339.84,
+    "output_tokens": 101210
+  },
+  "duration_change_s": {
+    "wall_s": 2235.482424,
+    "api_s": 1705.748423,
+    "other_agent_s": 529.772819,
+    "outside_agent_s": -0.038818
+  },
+  "first_27_turns_each": {
+    "scope": "Each reply and each channel are counted separately. At widths 16 and 64 we count physical token positions covered by a later exact match to a disjoint earlier span. The reasoning close marker is excluded. Widths overlap. Reworded passages and repetitions between replies are outside this measure.",
+    "selected": {
+      "reasoning": {
+        "tokens": 81472,
+        "repeat16": 2998,
+        "repeat64": 0
+      },
+      "visible": {
+        "tokens": 48003,
+        "repeat16": 3947,
+        "repeat64": 559
+      }
+    },
+    "previous": {
+      "reasoning": {
+        "tokens": 42858,
+        "repeat16": 1388,
+        "repeat64": 85
+      },
+      "visible": {
+        "tokens": 19255,
+        "repeat16": 920,
+        "repeat64": 68
+      }
+    },
+    "source_sha256": "70a335f154cb15395a1e984eb160bfb404b39c0b4aa083df478ccbedf0b15fb7",
+    "counter_source_sha256": "5d496d970be5702eff130f412c3a56d0926f981dffa5d90b57da09c8bace387d"
+  },
+  "native_parser": {
+    "task": "llm-inference-batching-scheduler",
+    "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+    "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+    "trajectory_sha256": "4461a8ae3ddb09c0575df37946f76c97480b84ccc7162d206c2626875157030f",
+    "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "turn": 29,
+    "source_job": 60,
+    "output_sha256": "9bc06834d7450b33c0a410c2f45bb920e6b182a868310718cb172fe1e5931d4e",
+    "witness_sha256": "7dbe6f699947c1e05d33143b830f285d615cb6dba28a3578750918855e7a75c0",
+    "final_request_sha256": "787ab6c6ca180c55e4ef29ac99d255a125c57a2ff07474ee47016979ed033482",
+    "request_sha256": "cdc2db987e185429692979685054a8d3e7a423216b8c2855ed750f24298f78f3",
+    "declared_structured_or_tool_fields": [],
+    "original_error": {
+      "kind": "Invalid control character at",
+      "offset": 1597,
+      "line": 5,
+      "column": 986,
+      "code_point": 9
+    },
+    "literal_control_counts_in_json_strings": {
+      "9": 1
+    },
+    "affected_field": "commands[0].keystrokes",
+    "generated_answer_matches_harbor": true,
+    "physical_native_boundary_verified": true,
+    "rejected_turn_executed_commands": 0,
+    "next_turn_accepted": true,
+    "task_passed": true
+  },
+  "native_alerts": {
+    "warning_only_turns": [
+      4,
+      14,
+      15
+    ],
+    "parser_rejections": 1,
+    "literal_token_loop_episodes": 0,
+    "empty_rejected_finals": 0
+  },
+  "source_totals_sha256": "1a0789c9f207ce51330f7fd2f10c19394fac45200826f265bb06d5153b713dc5",
+  "collection_pending": true
+}
