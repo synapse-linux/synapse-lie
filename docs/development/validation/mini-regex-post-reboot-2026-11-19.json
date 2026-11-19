@@ -1,0 +1,39 @@
+{
+  "scope": "halo-q2-regex-conditional-targets-20261119-r1264",
+  "plan_sha256": "e7a1717df87dfd41f2e679bff491629b35ec9d874958912d54a3304e71720961",
+  "at_utc": "2026-11-19T13:07:00.415332+00:00",
+  "old_boot": "d44e57ce-8c7d-4277-bd79-2cd6a7ece5df",
+  "current_boot": "8986cb88-72fd-4f9d-b2ca-c2d60704fb9e",
+  "last_prior_boot_registry_event": {
+    "event": "window_admit",
+    "label": "halo-q2-regex-conditional-targets-20261119-r1264",
+    "boot_id": "d44e57ce-8c7d-4277-bd79-2cd6a7ece5df",
+    "at": "2026-11-19T08:31:15.172697+00:00",
+    "receipt_sha256": "8792f45f794c805800609566265df91f3414b35da16e323c69fe3cc79f42c647"
+  },
+  "prior_registry_sha256": "6e9a62b4bcba8da9820df2da57443665af4342999d022af4c5376ff1a01bf4c9",
+  "masked_preflight_saved": true,
+  "capture_session_bytes": 0,
+  "target_rows_recovered": 0,
+  "strong_receipt_recovered": false,
+  "release_receipt_recovered": false,
+  "new_boot_registry_present_at_check": false,
+  "new_boot_target_ports_listening": [],
+  "new_boot_kfd_clients": [
+    {
+      "pid": 1086,
+      "command": "python",
+      "exe": "/usr/bin/python3.14",
+      "account": "paperboy",
+      "state": "S (sleeping)",
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/synapse-comfyui.service",
+      "start_ticks": "968"
+    }
+  ],
+  "model_size_inode_and_timestamps_match": true,
+  "model_device_previous": 52,
+  "model_device_current": 35,
+  "inventory_sha256": "a0ee065be4c15efe732ba7b3cb38ab18251b004f7b2a9f2ec056e5e96bd2eacf",
+  "owner_check_sha256": "df4fcc2da3b5b31e8022c2b8178389bf66348459ee731013b4af8140a73bfa03",
+  "status": "Interrupted across boot. No numerical measurement or normal release can be certified."
+}

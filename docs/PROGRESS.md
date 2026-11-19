@@ -1,3 +1,12 @@
+## 2026-11-19 — Regex repetition control and GPU restart
+
+On the first regex reply, a longer repetition history would penalize the
+observed next token at similar rates for LIE and Gufo. A threshold of 8,192
+reasoning tokens retained 815 affected positions on LIE's long first reply
+and affected three subsequent replies on other LIE tasks. The GPU restarted
+before any usable target rows were recovered from the interrupted diagnostic.
+[Conditional penalty counts](development/validation/mini-regex-conditional-history-transfer-2026-11-19.json) · [Post-reboot inventory](development/validation/mini-regex-post-reboot-2026-11-19.json).
+
 ## 2026-11-19 — Gufo thinking template and Mini parser recovery
 
 The published Gufo first-input counts matched the pinned `xhigh` template

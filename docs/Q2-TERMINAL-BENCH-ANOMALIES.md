@@ -70,6 +70,22 @@ On all 15 tasks that reached inference in both medium profiles, the same binary 
 
 The proposed repetition control would extend DRY history to 256 tokens when a 16-token reasoning sequence repeats. That condition stayed false at all 297 recorded decision positions across the three empty replies, including the three stop decisions. The repetition issue and the empty-answer issue still need separate qualification. [Per-turn checks against the original token streams](development/validation/mini-empty-final-history-trigger-2026-11-19.json).
 
+For the first `regex-log` reply the longer history would increase the
+penalty on 991 of 41,622 eligible LIE tokens and 106 of 4,321 re-encoded
+Gufo tokens. The two rates are close despite the difference in duration.
+Restricting the change to reasoning after 8,192 tokens retained 815 of
+the LIE positions on that reply. It also affected 39 positions across three
+later LIE replies from other tasks and zero observed Gufo positions across
+the 379 matched replies. These counts use physical IDs for LIE and
+re-tokenized public text for Gufo. The effect on answers and latency needs
+an inference measurement. [First and later turn counts](development/validation/mini-regex-conditional-history-transfer-2026-11-19.json).
+
+The R1264 diagnostic was admitted on the previous boot. After the reboot
+the masked preflight receipt survived, the capture-session file had zero
+bytes, and neither numerical row survived. The previous registry ends at
+admission. At 13:07 UTC both service ports were free, and the new boot had
+a ComfyUI process registered with KFD. [Boot and capture inventory](development/validation/mini-regex-post-reboot-2026-11-19.json).
+
 On the first selected-medium `regex-log` reply, the repetition trigger first changed a deduction after 343 generated reasoning tokens. It affected one of 248,320 possible next tokens. The token actually emitted would receive a deduction of 87.96 with the longer history. At the preceding position the trigger stayed off. Both C17 and the independent reference reproduced the deductions across the vocabulary. The model probabilities and effect on task duration at those positions remain unmeasured. [Exact input prefixes and deduction checks](development/validation/mini-regex-reasoning-history-r1261-2026-11-19.json).
 
 The SQLite reply also tests the completion-phrase hypothesis from Cython
