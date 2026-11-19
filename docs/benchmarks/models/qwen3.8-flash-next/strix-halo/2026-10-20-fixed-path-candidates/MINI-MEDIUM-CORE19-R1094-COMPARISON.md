@@ -98,4 +98,31 @@ accepted token preceded any target repetition penalty. The observations support
 a shorter generated trajectory. Attribution to the profile requires replication.
 [Task receipts, timings, errors and closure](../../../../../development/validation/mini-original-transfer-result-r1247-2026-11-19.json).
 
+### November 19 regression on regex-log and build-cython-ext
+
+Both original tasks passed on the first attempt with embedded MTP and ROCm 10.
+The two Gufo trials also passed on their first attempt.
+
+| Task | Earlier LIE medium | Updated LIE medium | Gufo | Updated core PP / TG (tok/s) |
+|---|---:|---:|---:|---:|
+| regex-log | 0:13:23 | 0:25:10 | 0:16:44 | 1229.11 / 41.58 |
+| build-cython-ext | 0:24:39 | 0:43:20 | 1:34:07 | 1164.28 / 41.30 |
+
+Regex took 5 replies and generated 56,049 tokens. Gufo reported 7 replies
+and 18,071 output tokens. The first LIE reply alone used 41,879 reasoning
+tokens. Its additional decode time accounted for 9 min 02 s of the 11 min
+47 s difference from the earlier medium trial.
+
+Cython took 40 replies and generated 53,928 tokens. Gufo reported 58 replies
+and 60,642 output tokens. Harbor rejected one empty reply and accepted the
+next. The agent spent 23 min 18 s in model API calls. It requested 14 min
+50 s of terminal command intervals across 126 commands. A separate PTY check
+measured 2 min 53 s with a quiet prompt between consecutive commands in the
+same reply. Requested intervals can include useful background work.
+
+The updated configuration has six first-attempt passes across the three
+selected two-task windows. The latest full medium score is 16/19. Attribution
+of time or quality differences to DRY remains open with unseeded runs.
+[Two-task measurements and linked verifier evidence](../../../../../development/validation/mini-heldout-medium-regression-r1250-2026-11-19.json).
+
 [Original LIE receipts and exact seconds](../../../../../development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) · [Anomaly register](../../../../../Q2-TERMINAL-BENCH-ANOMALIES.md) · [Published Gufo data at the compared revision](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/docs/data.json).

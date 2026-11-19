@@ -1,3 +1,12 @@
+## 2026-11-19 — Regex and Cython window released
+
+R1250 released .157 at 04:20:28 UTC. Both original task verifiers returned
+reward one. The first external check returned 1 with ports 8000 and 19880
+unavailable for binding. A fresh read-only check returned 0 with both ports
+free, two empty owned process and GPU scans, and unchanged model metadata.
+The collector retained the original check and verified 536 artifact hashes.
+[Original receipts, timing and physical reply checks](development/validation/mini-heldout-medium-regression-r1250-2026-11-19.json).
+
 ## 2026-11-19 — Medium regression on regex and Cython admitted
 
 The .157 keeper admitted R1250 at 03:11:05 UTC. It owns one original attempt

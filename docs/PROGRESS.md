@@ -1,3 +1,15 @@
+## 2026-11-19 — Two medium regression tasks passed, with one empty final
+
+R1250 passed regex-log in 25 min 10 s and build-cython-ext in 43 min 20 s.
+Regex took longer than the published Gufo run (16 min 44 s). Cython finished
+sooner (Gufo took 1 h 34 min 07 s). Harbor accepted all five regex replies and
+forwarded two warnings about text before JSON. Cython turn 36 stopped after
+62 reasoning tokens and zero answer bytes. Harbor accepted the next reply.
+The two DRY settings applied zero deductions on all 63 recorded target
+positions of the rejected reply. The original review passed and 536 artifact
+hashes verified after release.
+[Original receipts, timing and physical reply checks](development/validation/mini-heldout-medium-regression-r1250-2026-11-19.json).
+
 ## 2026-11-19 — Measured time between shell commands on the Cython task
 
 On matched command pairs inside the same reply, the original shell recordings

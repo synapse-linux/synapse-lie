@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The selected medium profile reproduced an empty final on Cython turn 36.
+The server recorded 62 reasoning tokens, a natural stop and zero answer
+bytes. Replaying the original parser on the physical output reproduced its
+rejection. The corrective text reached the next 44,715-token physical input,
+and Harbor accepted turn 37. Both DRY settings applied zero deductions at
+every accepted target position and the stop. The original sampling draw and
+logits are unavailable. TB-A02 remains open.
+
+Regex passed with two forwarded warnings about extra text before JSON and zero
+rejected replies. Its first reply spent 17 min 22 s in decode at 41.46 tok/s.
+The earlier medium run spent 8 min 20 s at 40.39 tok/s. Reasoning token counts
+were 41,879 and 18,702 respectively. Both current tasks had zero repeated-token
+episodes, failed requests and empty terminal polls.
+[Original receipts, timing and physical reply checks](development/validation/mini-heldout-medium-regression-r1250-2026-11-19.json).
+
 On the original `build-cython-ext` task, 11 min 34 s of the high run elapsed
 with the shell prompt visible and a quiet terminal before the next command
 in the same agent reply. This covered 16 of 18 adjacent pairs whose first
