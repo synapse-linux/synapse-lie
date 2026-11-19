@@ -1,3 +1,19 @@
+## 2026-11-19 — Mini terminal repetitions and recording-tool setup
+
+The LIE trajectory audit now identifies cycles of submitted input separately
+from empty polls. Across the complete R959, earlier medium and high runs,
+the selected medium first attempts and the separate regex repeat, all 1,638
+checked terminal observations reached the next HTTP request. The historical
+no-thinking control detects three repeated command sequences, including four
+consecutive repetitions of Mailman's 22-turn sequence. The selected medium Git
+task polled six times with identical feedback during APT. This closes A08 for
+the observed behavior. [Command and feedback evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
+
+Three of 41 original task preparations examined timed out before model use.
+The current OCaml, Overfull and ELF images all fetched their recording-tool
+indexes and packages in under nine seconds in isolated CPU-only diagnostics.
+The original failure cause remains open under A03. [Image and setup receipts](development/validation/mini-recording-tools-image-network-2026-11-19.json).
+
 ## 2026-11-19 — Calendar coverage of the saved Mini solutions
 
 Three original LIE runs used the same Q2 server binary. On an independent

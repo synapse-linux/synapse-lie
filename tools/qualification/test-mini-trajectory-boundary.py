@@ -50,6 +50,52 @@ class Boundary(unittest.TestCase):
         with self.assertRaises(ValueError):
             boundary(dict(steps=[first]))
 
+    def test_periodic_terminal_input_retains_feedback_and_other_calls(self):
+        rows = [step(i, ('private-cmd', '\n')[i % 2], message=str(i)) for i in range(6)]
+        for i, row in enumerate(rows):
+            row['tool_calls'][0]['arguments']['duration'] = i
+        def cycles():
+            return boundary(dict(steps=rows))['terminal_input_feedback_cycles']
+        seen = cycles()
+        strongest = seen['periods']['strongest_observed_period']
+        self.assertEqual((strongest['period_turns'], strongest['complete_cycles']), (2, 3))
+        self.assertEqual(seen['eligible_turns'], 6)
+        self.assertNotIn('private', json.dumps(seen))
+        rows[2]['tool_calls'].append(dict(function_name='mark_task_complete', arguments={}))
+        self.assertIsNone(cycles()['periods']['strongest_observed_period'])
+        rows[2]['tool_calls'].pop()
+        rows[3]['observation']['results'][0]['content'] = 'changed'
+        self.assertIsNone(cycles()['periods']['strongest_observed_period'])
+        self.assertEqual(cycles()['action_only_periods']['strongest_observed_period']['period_turns'], 2)
+
+    def test_polls_missing_feedback_and_rejections_interrupt_periods(self):
+        rows = [step(i, 'cmd') for i in range(6)]
+        rows[2]['tool_calls'][0]['arguments']['keystrokes'] = ''
+        rows[3]['tool_calls'] = []
+        rows[4]['observation'] = None
+        seen = boundary(dict(steps=rows))['terminal_input_feedback_cycles']
+        self.assertEqual((seen['eligible_turns'], seen['barrier_turns']), (3, 3))
+        self.assertIsNone(seen['periods']['strongest_observed_period'])
+
+    def test_identical_empty_polls_have_a_separate_period(self):
+        rows = [step(i, '') for i in range(4)]
+        for row in rows:
+            row['tool_calls'][0]['arguments']['duration'] = 10
+        polls = boundary(dict(steps=rows))['terminal_poll_feedback_cycles']
+        self.assertEqual(polls['periods']['strongest_observed_period']['complete_cycles'], 4)
+        rows[1]['tool_calls'][0]['arguments']['duration'] = 2
+        self.assertIsNone(boundary(dict(steps=rows))['terminal_poll_feedback_cycles']
+                          ['periods']['strongest_observed_period'])
+
+    def test_missing_feedback_does_not_hide_submitted_inputs(self):
+        rows = [step(i, 'cmd') for i in range(3)]
+        for row in rows:
+            row['observation'] = None
+        seen = boundary(dict(steps=rows))['terminal_input_feedback_cycles']
+        self.assertEqual((seen['eligible_turns'],seen['action_only_eligible_turns']), (0, 3))
+        self.assertIsNone(seen['periods']['strongest_observed_period'])
+        self.assertEqual(seen['action_only_periods']['strongest_observed_period']['complete_cycles'], 3)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

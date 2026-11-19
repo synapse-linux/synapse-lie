@@ -292,8 +292,12 @@ startup-only long-response capture limits and passes24normal/sanitized HOST
 checks. It supersedes the unexecuted R1043 candidate for future qualification;
 target execution and causal generation correction remain open.
 
-The [stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md) has three closed
-items and five open items. Current short/long state and sampling checks narrow
+Four Mini investigations are closed and four remain open. Read a saved
+Harbor trial with `python3 tools/qualification/mini_trajectory_boundary.py TRAJECTORY.json`
+to distinguish repeated terminal input from empty polling. The reader reports
+the period, number of cycles and turn indices. [Stable anomaly checklist](docs/Q2-TERMINAL-BENCH-ANOMALIES.md).
+
+Current short/long state and sampling checks narrow
 the investigation without proving independent model arithmetic. A separately
 fetched HIP reference now loads the original weights under the verified ROCm10
 runtime, but full-context compute reservation fails before target decode.

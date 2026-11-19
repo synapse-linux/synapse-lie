@@ -1,6 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+**November 19 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
+
 The selected Q2 profile has first-attempt receipts for 17 of the 19 original tasks. Across six sequential windows, 13 passed, 2 received reward zero and 2 stopped during agent setup. On the 13 tasks passed by both LIE and Gufo, summed wall time was 4:10:33 for LIE and 11:03:59 for Gufo. These times include the agent, setup and verifier. LIE used Q2 with embedded MTP, medium thinking and a 262,144-token context. The published Gufo trial used Q4 with MTP-7 and a 133,760-token context. [Per-task timings, native outcomes and parser counts](development/validation/mini-selected-medium-core19-2026-11-19.json).
 
 Gufo's published first prompt matched the `xhigh` template length on all
@@ -2834,9 +2836,9 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Current stable issue register (2026-11-18, R1118 / R1214 / R1190 / R1191 / R1222 repeatability)
+## Stable issue register (updated 2026-11-19)
 
-**Three closed / five open.** R1094 is fully collected:19 original attempts,
+**Four closed / four open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
 all606early native files and the three exact prepared frontiers to final data.
 R1110/R1115 are retired numerical diagnostics, not new Mini task attempts.
@@ -2868,7 +2870,7 @@ original Mini anomaly closure or change a failed reward.
 | TB-A05 | **Closed for phase attribution and measured external limits.** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within475.266903s native verifier phase. Final task clocks separately retain setup, agent and verifier work. | Preserve the historical installer gap under A03 and genuine failed rewards. Do not count verifier execution as generation latency or imply an environment fix. |
 | TB-A06 | **Closed for telemetry/lifecycle.** R918 focused core tests and all three full HTTP fixtures pass normally and with ASan/UBSan/defaultLSan. Final R1094records zero backend failed/cancel/output-validation events. | Keep historical warnings visible. This qualification does not establish model-generation loop freedom. |
 | TB-A07 | **Closed for diagnostic/native classification and inspected framing.** R1002reconciles519historical turns/40rejections/2889hashes; R1007has ten regression tests. Current146nginx/headless turns, eight OpenSSL turns and20MTEBturns have matching inspected physical/native boundaries. Final source/hash reconciliation is complete. | Retain malformed generated content under A01/A02. Boundary agreement is scoped to inspected records and is not universal numerical accuracy, command success or permission to patch the benchmark. |
-| TB-A08 | **Open semantic/action-cycle coverage.** Of 401 medium replies and 546 high replies, the trajectories contain 44 and 22 zero-length terminal calls respectively. The earlier counts included 32 and 15 newline inputs. Both complete their original 19 tasks, but passing tasks do not prove semantic progress. A repeated command can have different terminal effects. Historical Mailman period 22 remains retained. | R1244 identifies 20 medium and 33 high episodes of consecutive parser rejections, all followed by a parser-accepted answer. The longest had eight and seven rejections respectively. R1246 had zero empty waits and zero repeated message/action/observation round trips across 16 accepted replies. SPARQL repeated one turn action list with different feedback. Check actual commands and subsequent terminal state for repeated actions with no progress. R1248 corrects the first-party input counter across all 38 full-suite trajectories and the two R1246 trials. R1249 traces 25 silent polls and 80 literal interrupt spellings on the medium headless trial to the original PTY. Signal delivery to individual children remains unknown. |
+| TB-A08 | **Closed for the recorded command and feedback cycles.** The selected medium profile produced six identical empty polls while the Git installation was running. Every intervening terminal observation reached the next LIE request. | Use the offline trajectory reader for future runs. Repetition with altered commands or semantic equivalence requires separate inspection. [Evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json). |
 
 [Final original suite and native audit](development/validation/mini-dry-length8-full-original-result-r1094-2026-11-15.json) ·
 [Cold frontiers and initial MTP boundary](development/validation/mini-headless-fresh-reference-r1110-2026-11-15.json) ·
@@ -3049,7 +3051,7 @@ Prior R926 stopped locally before SSH because of an observer CLI bound; no
 model/task ran under that plan. Its failure and the earlier relink failure
 remain retained. No new task score, production-default promotion or future grant.
 
-## Stable checklist (three closed, five open)
+## Stable checklist (four closed, four open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
 without changing native rewards or hiding warnings. These are investigation
@@ -3355,6 +3357,16 @@ priorities, not confirmed product-defect severities.
   fabricating an answer or suppressing the original failure.
 
 - [ ] **TB-A03 — Recording-tool setup exceeds the command deadline before inference.**
+  Of 41 archived preparations across three tasks, OCaml timed out twice in
+  15 attempts and Overfull once in 13. All 13 ELF preparations reached the
+  agent. In fresh CPU-only containers on November 19 at 21:18–21:23 UTC,
+  all three original image tags resolved locally. APT updated indexes and
+  downloaded the recording packages in 8.59 s (Overfull), 6.43 s (OCaml)
+  and 5.92 s (ELF). Package installation state remained byte-identical.
+  Overfull fetched 34.0 MB of indexes from an empty list directory. The
+  other two fetched 12.2 MB. This comparison uses Docker's default bridge.
+  The failed trial's transport conditions could not be recovered.
+  [Image IDs, measured phases and 41 native receipts](development/validation/mini-recording-tools-image-network-2026-11-19.json).
   On November 19 the `overfull-hbox` trial ended after 2 min 36 s.
   Harbor spent 127.08 s in agent setup. Across 25 process observations, the installer was running
   `apt-get update` with two HTTP helpers. The last sample before setup ended was at
@@ -3594,7 +3606,27 @@ priorities, not confirmed product-defect severities.
   whole-model arithmetic, change Harbor, rescore tasks or close TB-A01/TB-A02.
   [Actual closure and regression scope](development/validation/mini-parser-diagnostic-closed-r1007-2026-11-13.json).
 
-- [ ] **TB-A08 — P2: cross-turn repeated actions are not covered by token counters.**
+- [x] **TB-A08 — P2: cross-turn repeated terminal actions.**
+  The offline LIE trajectory reader reports cycles of nonempty terminal
+  input, input with identical feedback, and empty polls with identical
+  feedback. It preserves submitted newlines, tool order and polling duration.
+  Run `python3 tools/qualification/mini_trajectory_boundary.py TRAJECTORY.json`
+  to obtain the period and its native turn indices.
+
+  The three historical no-thinking positives cover 293, 3 and 88 distinct
+  successful server completions. Their output counts match the native turns.
+  The first invalid server jobs in the break-filter and Mailman trials came
+  after those spans. The full R959, earlier medium, high, selected medium
+  and separate regex repeat contain zero nonempty-input cycles at periods
+  1–32 with at least three complete repetitions. Across these five groups all
+  1,638 terminal feedback observations checked reached the next HTTP request.
+  The high headless run had one additional trailing request without a native
+  turn. The selected medium Git run polled the same terminal six times while
+  APT was working. These outcomes classify the recorded repeats at the agent
+  level. Exact fingerprints cannot establish whether reworded actions make
+  progress. [Retained evidence and positive controls](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
+
+  Historical checkpoints follow.
   R1037classifies OCaml's three identical actions as empty terminal polling,
   each requesting60s,with no nonempty command in that run. The21-turn native/
   nonempty command-feedback projections have no exact three-cycle. Requested
@@ -3649,13 +3681,9 @@ priorities, not confirmed product-defect severities.
   feedback and no nonempty command/feedback three-cycle. They occur before the
   later module error/installation attempt; neither their count nor requested
   duration proves semantic-loop cause or measured terminal wait time.
-  **Next:** reconcile the remaining original R959 native action/feedback
-  fingerprints, command failures and context-recovery behavior; distinguish useful
-  retries from invariant repeated actions. **Close when:** any identified
-  LIE-owned context/transport/termination defect has targeted coverage and
-  subsequent original-task evidence, or the remaining behavior is explicitly
-  classified as a model-policy limitation. Zero token-repeat counters alone
-  cannot close this item.
+  The November 19 reconciliation covers the complete 19-task R959 archive,
+  with 519 native turns, 500 subsequent feedback checks and zero scheduler
+  failures. The original failed task scores remain in their run records.
 
 ## Cross-platform reports awaiting independent confirmation
 
