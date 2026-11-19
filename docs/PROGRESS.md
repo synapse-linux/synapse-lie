@@ -1,3 +1,18 @@
+## 2026-11-19 — Original PyPI and SQLite trials passed
+
+With medium thinking, embedded MTP and ROCm 10, PyPI passed in 4 min 44 s
+and SQLite in 9 min 15 s. The published Gufo trials took 16 min 32 s and
+15 min 38 s respectively. The previous LIE medium SQLite trial took 6 min
+36 s. The current ten-task subset has ten first-attempt passes.
+[Task times and reference configuration](benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-SELECTED-R1260.md).
+
+SQLite turn 8 ended after 192 reasoning tokens with an empty answer.
+Turn 9 received the original parser feedback and produced an accepted
+response. The native trajectory and physical output agreed on all 26
+agent replies from these two tasks. The source template and an independent
+tokenizer reproduced all 125,913 prompt tokens.
+[Original trial and incident receipts](development/validation/mini-heldout-medium-r1260-2026-11-19.json).
+
 ## 2026-11-19 — Measured the nginx stop across cache and MTP paths
 
 The restored prompt and the cold prompt gave identical logits before and

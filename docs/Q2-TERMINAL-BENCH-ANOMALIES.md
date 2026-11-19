@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+The selected medium profile has produced three empty final answers in 137
+agent replies across ten scored tasks. The latest occurred on SQLite turn
+8. The model emitted 192 reasoning tokens, ended with a period and stopped
+before closing the reasoning channel. The parser feedback reached turn 9,
+which produced an accepted reply. The task passed in 9 min 15 s. PyPI passed
+with nine accepted replies. Both tasks had zero token-loop episodes.
+
+The SQLite reply also tests the completion-phrase hypothesis from Cython
+and nginx. None of the previously specified phrases occurred in its last
+512 reasoning characters. The selected and previous DRY profiles applied
+zero deductions at all 193 recorded positions on this turn. This reply spent
+4.11 s in model decode. The 159.17 s increase from the previous medium SQLite
+run included 49.90 s in model API calls, 52.80 s elsewhere in the agent phase
+and 56.47 s outside that phase. The original terminal logits and RNG were
+unavailable. [SQLite incident, parser feedback and measured timings](development/validation/mini-heldout-medium-r1260-2026-11-19.json).
+
 On nginx turn 3 the replay assigned 41.91% to ending the turn after the last
 period and 58.09% to a newline. Following the newline made the reasoning-close
 token the sole retained choice. At both measured positions all 248,320 F32

@@ -1,3 +1,11 @@
+## 2026-11-19 — Original PyPI and SQLite trials released
+
+R1260 admitted the two original medium tasks at 05:37:43 UTC and released
+.157 at 05:52:35 UTC. Both task verifiers returned reward one. The immediate
+external check returned 1 on port 19880. The fresh check returned 0 and
+found both service ports free. The collector verified 459 hashes and
+preserved the first check. [Original and fresh release checks](development/validation/mini-heldout-medium-r1260-2026-11-19.json).
+
 ## 2026-11-19 — Nginx prompt-restore diagnostic released
 
 R1258 stopped at masked preflight with a libcrypto ABI mismatch. R1259 used
