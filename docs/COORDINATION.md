@@ -1,3 +1,12 @@
+## 2026-11-19 — Two original medium Mini tasks admitted
+
+R1246 acquired the .157 window at 01:28:26 UTC. It runs one
+`headless-terminal` trial followed by one `sparql-university` trial with
+embedded MTP and ROCm 10. The original Mini doctor exited 0. The dedicated
+keeper records collection, review and release. The observer follows this
+specific keeper through external verification.
+[Admission and frozen options](development/validation/mini-dry-onset11-original-start-r1246-2026-11-19.json).
+
 ## 2026-11-19 — Paired headless stop diagnostic released
 
 The keeper for `halo-q2-headless-paired-stop-20261119-r1245` released .157
