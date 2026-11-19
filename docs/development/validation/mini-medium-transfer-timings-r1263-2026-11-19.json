@@ -260,6 +260,136 @@
       "gufo_s": 7339.84,
       "gufo_attempts": 1,
       "gufo_reported_output_tokens": 101210
+    },
+    {
+      "task": "extract-elf",
+      "previous_medium": {
+        "native_receipt_sha256": "df5f30de590d36922877eb1b5e4e7c9360923e24fc609f0be13437e0a9da6d56",
+        "task_checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "api_calls": 12,
+        "wall_s": 1146.447626,
+        "agent_s": 1073.26277,
+        "api_s": 984.8152358531952,
+        "other_agent_s": 88.44753414680486,
+        "outside_agent_s": 73.18485599999985,
+        "core": {
+          "prefill": {
+            "tokens": 29211,
+            "seconds": 24.628746671,
+            "tokens_per_second": 1186.0530456629178
+          },
+          "decode": {
+            "tokens": 38203,
+            "seconds": 956.509047119,
+            "tokens_per_second": 39.94002996110411
+          }
+        },
+        "reasoning_tokens": 32678,
+        "before_sha256": "b72e838fb0e60cc3e5630e004b5fa503bfc36e1789ffc6435b5d094ed0cf74f0",
+        "after_sha256": "cc29229d60d44ba70e70d76d853eefc68a7f4fd0ae2ae842e2432daa613ee5e0"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+        "task_checksum": "65c641b970013982a34de5906ceb121d3aa3723b6125131fafd7b6dfaae68cac",
+        "api_calls": 9,
+        "wall_s": 501.336872,
+        "agent_s": 363.21479,
+        "api_s": 315.29600620269775,
+        "other_agent_s": 47.91878379730224,
+        "outside_agent_s": 138.12208200000003,
+        "core": {
+          "prefill": {
+            "tokens": 18485,
+            "seconds": 15.607159441,
+            "tokens_per_second": 1184.3923341642756
+          },
+          "decode": {
+            "tokens": 11834,
+            "seconds": 297.218157888,
+            "tokens_per_second": 39.81587156077919
+          }
+        },
+        "reasoning_tokens": 9094,
+        "before_sha256": "06ba88318c0ec18b354abf73cda471449622b27df1ce05ad61948793320e32db",
+        "after_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf"
+      },
+      "delta_seconds": {
+        "wall_s": -645.110754,
+        "api_s": -669.51923,
+        "other_agent_s": -40.52875,
+        "outside_agent_s": 64.937226
+      },
+      "previous_passed": true,
+      "selected_passed": true,
+      "gufo_passed": true,
+      "gufo_s": 3603.616,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 70959
+    },
+    {
+      "task": "overfull-hbox",
+      "previous_medium": {
+        "native_receipt_sha256": "7c06618b950c302a4bfbe8304f3a38f321032336b474c3856ab317604d3e3347",
+        "task_checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "api_calls": 16,
+        "wall_s": 913.695918,
+        "agent_s": 809.010677,
+        "api_s": 637.2986726760864,
+        "other_agent_s": 171.71200432391356,
+        "outside_agent_s": 104.68524100000002,
+        "core": {
+          "prefill": {
+            "tokens": 29629,
+            "seconds": 25.972752897,
+            "tokens_per_second": 1140.772413209318
+          },
+          "decode": {
+            "tokens": 24433,
+            "seconds": 606.70875006,
+            "tokens_per_second": 40.27138226963715
+          }
+        },
+        "reasoning_tokens": 19594,
+        "before_sha256": "f2ee9d23afc0ddb9974f0c37421f3bdeb4d6b9aa12e7fde160e17396f74a6f09",
+        "after_sha256": "2eb4f0cd1620f9007d79f23b336c377bf1f8f897f5d20c14d8a7f8aa638a6872"
+      },
+      "selected_medium": {
+        "native_receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+        "task_checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+        "api_calls": 0,
+        "wall_s": 156.336485,
+        "agent_s": 0.0,
+        "api_s": 0.0,
+        "other_agent_s": 0.0,
+        "outside_agent_s": 156.336485,
+        "core": {
+          "prefill": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          },
+          "decode": {
+            "tokens": 0,
+            "seconds": 0.0,
+            "tokens_per_second": null
+          }
+        },
+        "reasoning_tokens": 0,
+        "before_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf",
+        "after_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf"
+      },
+      "delta_seconds": {
+        "wall_s": -757.359433,
+        "api_s": -637.298673,
+        "other_agent_s": -171.712004,
+        "outside_agent_s": 51.651244
+      },
+      "previous_passed": true,
+      "selected_passed": false,
+      "gufo_passed": true,
+      "gufo_s": 890.271,
+      "gufo_attempts": 1,
+      "gufo_reported_output_tokens": 18931
     }
   ],
   "reference": "https://kyuz0.github.io/terminal-bench-mini/",

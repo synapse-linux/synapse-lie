@@ -1,0 +1,104 @@
+{
+  "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+  "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+  "original_command": "DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema",
+  "sample_log_sha256": "d4bc060a2f5c156d7aeaac08ccfec75b39c6a0a4a775fa81d67d225c91bcc349",
+  "sampler_sha256": "42a159bca3cea431e8efca63d7c52fff51d77762da371c1765eaa8bd6e6af9ed",
+  "sampling_method": "Sample time precedes the read-only lookup and docker top call. Roles include only descendants of the original combined installer shell.",
+  "tasks": {
+    "fix-ocaml-gc": {
+      "trial": "fix-ocaml-gc__DSR8RfF",
+      "passed": false,
+      "wall_s": 156.342396,
+      "native_receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+      "job_log_sha256": "a7ff629c0b9c815e0c11a622d3ef30dd293e65f99b1d392b3d0d355d734547ee",
+      "setup": {
+        "started_at": "2026-11-19T06:31:42.945554Z",
+        "finished_at": "2026-11-19T06:33:50.010558Z"
+      },
+      "setup_seconds": 127.065004,
+      "agent_execution_started": false,
+      "verifier_started": false,
+      "error": "Command timed out after 120 seconds",
+      "before_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+      "after_sha256": "6978c4db6761d817bd0a677a1bbabab81adae6c597f245c012ccca936df6fb0d",
+      "apt_update_observations": 0,
+      "during_setup": 0,
+      "after_setup": 0,
+      "observed_install": 0,
+      "observed_dpkg": 0
+    },
+    "overfull-hbox": {
+      "trial": "overfull-hbox__psjECy7",
+      "passed": false,
+      "wall_s": 156.336485,
+      "native_receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+      "job_log_sha256": "b81e0f3ed8db54ba02bddd0c7230f310a6f31db5cc8bf3378c80ea86e4568e9c",
+      "setup": {
+        "started_at": "2026-11-19T08:00:30.848378Z",
+        "finished_at": "2026-11-19T08:02:37.925544Z"
+      },
+      "setup_seconds": 127.077166,
+      "agent_execution_started": false,
+      "verifier_started": false,
+      "error": "Command timed out after 120 seconds",
+      "before_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf",
+      "after_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf",
+      "apt_update_observations": 25,
+      "during_setup": 23,
+      "after_setup": 2,
+      "observed_install": 0,
+      "observed_dpkg": 0,
+      "first_update": "2026-11-19T08:00:39.642491+00:00",
+      "last_update": "2026-11-19T08:02:50.365316+00:00",
+      "observed_span_seconds": 130.722825,
+      "retirement": {
+        "native_runtime_events_sha256": "baaad140fd6d2f13f7a52a2b318a2f021aa93810afd2f82a5a97f16cc82bbdc2",
+        "installer_exec_id": "55cefd91064cb247a37b546724ffa70ebe4d33d39665a290ff9205e28bf5d598",
+        "installer_exec_start": "2026-11-19T08:00:39.255896+00:00",
+        "signals": [
+          [
+            "15",
+            "2026-11-19T08:02:49.331430+00:00"
+          ],
+          [
+            "9",
+            "2026-11-19T08:02:59.412986+00:00"
+          ]
+        ],
+        "installer_exec_end": "2026-11-19T08:02:59.413348+00:00",
+        "exit_code": 137,
+        "seconds_from_end_of_setup_to_exec_end": 21.487804
+      },
+      "last_update_before_setup_ended": "2026-11-19T08:02:37.547345+00:00",
+      "first_update_after_setup_ended": "2026-11-19T08:02:43.973085+00:00"
+    },
+    "extract-elf": {
+      "trial": "extract-elf__efJkack",
+      "passed": true,
+      "wall_s": 501.336872,
+      "native_receipt_sha256": "f9ee8cea210b43f4cae376983ccfebc3e9f71045922f9901978c869b834b8afc",
+      "job_log_sha256": "404c9ee7b66bdc009ae6b698e268f1b853155186ad02942bf2da0bb2f55ea4d5",
+      "setup": {
+        "started_at": "2026-11-19T07:52:04.733342Z",
+        "finished_at": "2026-11-19T07:52:59.111531Z"
+      },
+      "setup_seconds": 54.378189,
+      "agent_execution_started": true,
+      "verifier_started": true,
+      "error": null,
+      "before_sha256": "06ba88318c0ec18b354abf73cda471449622b27df1ce05ad61948793320e32db",
+      "after_sha256": "0af01c999a769306e93c1954463e39ca0efa3f1502fdb02d14e0d5bbcb1303cf",
+      "apt_update_observations": 5,
+      "during_setup": 5,
+      "after_setup": 0,
+      "observed_install": 0,
+      "observed_dpkg": 0,
+      "first_update": "2026-11-19T07:52:18.721787+00:00",
+      "last_update": "2026-11-19T07:52:44.601345+00:00",
+      "observed_span_seconds": 25.879558
+    }
+  },
+  "finding": "The overfull-hbox installer was still updating package indexes when Harbor expired the combined command. The exit 137 followed container termination. The OCaml trial identifies only the combined command. The extract-elf installer completed and the task passed.",
+  "remaining_uncertainty": "The process samples do not contain transferred bytes, repository responses, lock ownership, or DNS timings. They cannot distinguish the reason for the slow index update."
+}
