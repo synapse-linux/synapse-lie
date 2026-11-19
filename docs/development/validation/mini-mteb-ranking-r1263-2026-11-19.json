@@ -74,5 +74,16 @@
       }
     },
     "scope": "Sizes announced in the native verifier log. Byte counts on the wire and download duration were not measured."
+  },
+  "gufo_original_trial": {
+    "source": "https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-mteb-retrieve.json",
+    "source_sha256": "f073f94cc13aa9359592e6c632cbf953a2c9747af0408ad28e373addbd3ea394",
+    "agent_turns": 24,
+    "wall_s": 2046.749,
+    "passed": true,
+    "final_script_turn": 22,
+    "query_role": "PromptType.query",
+    "document_role": "PromptType.passage",
+    "task_name_used": "SciFact"
   }
 }
