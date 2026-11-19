@@ -1,3 +1,7 @@
+## 2026-11-19 — Terminal Bench Mini first-turn comparison
+
+The selected Q2 medium run has 13 passes, two failed verifier scores and two setup exceptions across 17 original tasks. On `regex-log` the first user-to-agent interval took 17:31 for LIE and 2:10 for Gufo. The first LIE answer used 43,201 tokens. Gufo used 4,824. On all 15 paired first requests that reached inference, the two LIE medium profiles diverged before either target repetition penalty changed a score. [Matched first turns and source receipts](development/validation/mini-paired-first-turns-2026-11-19.json).
+
 ## 2026-11-19 — SQLite terminal decision replayed on ROCm 10
 
 Two ordinary HTTP requests used the exact saved inputs for SQLite turns 7

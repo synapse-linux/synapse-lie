@@ -1,0 +1,401 @@
+{
+  "paired_first_requests": {
+    "schema": "lie.mini.paired-first-targets.v1",
+    "selected_report_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+    "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+    "audit_sha256": "53740430f38a3c53aeb60731a26df2144289febde46cda3847acd2c8d7223277",
+    "sampler_replay_sha256": "e90b7982a1bf49cf3db5e022bb3852fdad16c7769d65ebfe36441c66065c3043",
+    "controls": "The original C17 implementation and the independent reference returned the same deductions. Calibration reproduced -3.0625 on the earlier profile and zero on the selected profile for the retained positive-control token.",
+    "first_request_body_fields": [
+      "messages",
+      "model"
+    ],
+    "seed_supplied": false,
+    "cold_prompt_pairs": 15,
+    "first_turns_compared": 15,
+    "setup_without_model_request": [
+      "fix-ocaml-gc",
+      "overfull-hbox"
+    ],
+    "rows": [
+      {
+        "task": "pypi-server",
+        "earlier_witness_sha256": "20c3718111882f4e730c496650de04b09b86d97592e1d82a9705ab41673fa189",
+        "selected_witness_sha256": "61d7443cae47db7315b854678b8b72655e90e4c97ec63b3713e4a498365183cc",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 22,
+        "first_prompt_ids": [
+          958,
+          959
+        ],
+        "shared_prompt_prefix_ids": 937,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "nginx-request-logging",
+        "earlier_witness_sha256": "735dbb11b348e2090b23f44e3b43d6472fff53a1441cce8f61f6e32492909b32",
+        "selected_witness_sha256": "eb8ad288e609dc3085c63d2fda23b0c2a9de4cff53b2b43e55b6b0b5e8d2c74f",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 5,
+        "first_prompt_ids": [
+          1203,
+          1200
+        ],
+        "shared_prompt_prefix_ids": 1181,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "fix-git",
+        "earlier_witness_sha256": "3011a6f6ec5627db713851ae16ec417e889ba45c35bb90369431273930364f09",
+        "selected_witness_sha256": "faae53020660b5c90383734471a8047085196f7e0b33258d82cd06095ca3912f",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 5,
+        "first_prompt_ids": [
+          791,
+          793
+        ],
+        "shared_prompt_prefix_ids": 768,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "cobol-modernization",
+        "earlier_witness_sha256": "bf5bfe6df431a5a95f81e392ad5c0ff36d79b1d432811a5f94dd5542d44e3ee8",
+        "selected_witness_sha256": "19d9ddb28dae2475746b6dd37f56f98cf268ce21cd754079cc23e8029d59b6d9",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 22,
+        "first_prompt_ids": [
+          1075,
+          1077
+        ],
+        "shared_prompt_prefix_ids": 1056,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "regex-log",
+        "earlier_witness_sha256": "281d53adc803952d7c6b6f38055e0ee9521f0cae121dcd9f2a2c57e3a2f79832",
+        "selected_witness_sha256": "e333ba4a5ded9b469d812678581d099a996c3c4bc2603bc65e237de4375c8102",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 29,
+        "first_prompt_ids": [
+          999,
+          999
+        ],
+        "shared_prompt_prefix_ids": 979,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "headless-terminal",
+        "earlier_witness_sha256": "7cf87062d3779cc08b834cae8715910439c2edcd0f40a6061eb3254625aa11f5",
+        "selected_witness_sha256": "25584149c96ddc5ae44b7bfce065f705739cee93e43f5c3a770ff254ebc0d856",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 19,
+        "first_prompt_ids": [
+          911,
+          911
+        ],
+        "shared_prompt_prefix_ids": 890,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "mailman",
+        "earlier_witness_sha256": "ee8dc89ab8efd4f83241993dbbb8df280a6cc9a61dae4e3d2e4cacf6f7549f86",
+        "selected_witness_sha256": "f7170f9bb87a561171ac4397c7e4087226597ee290f112c52bf948a522c90138",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 33,
+        "first_prompt_ids": [
+          985,
+          984
+        ],
+        "shared_prompt_prefix_ids": 964,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "sqlite-with-gcov",
+        "earlier_witness_sha256": "f98d760fe1e148eb565be43fbb7ccb8791de0a26945bfc6c480b25e957dd6069",
+        "selected_witness_sha256": "8b3262916b4a521db6c7dc72ed303e389627ab27611d0982fbc081f615ecf239",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 6,
+        "first_prompt_ids": [
+          805,
+          804
+        ],
+        "shared_prompt_prefix_ids": 784,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "sparql-university",
+        "earlier_witness_sha256": "bc5beb13f1bee7972ab4b5c021cee89a2cc30e7b5159a354d963eeae829284ee",
+        "selected_witness_sha256": "57bf62ae84a09f214daa25cba35a8053608aa6be419775e9e8a0f92d1c8b87ef",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 16,
+        "first_prompt_ids": [
+          1060,
+          1057
+        ],
+        "shared_prompt_prefix_ids": 1038,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "earlier_witness_sha256": "a356ba7be81ecd1096c7d3b717b2236b366195cb3bbbadcb962b46a4b02d52ba",
+        "selected_witness_sha256": "a8e31bba3bbd628c62622a25c25c2b78c765f63e1032dc406c4043adff5e826e",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 18,
+        "first_prompt_ids": [
+          1993,
+          1993
+        ],
+        "shared_prompt_prefix_ids": 1974,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "configure-git-webserver",
+        "earlier_witness_sha256": "7c4d8f63152cb515a03cb05714c166c3f428d4d185117e77dea93e6eba2e6968",
+        "selected_witness_sha256": "7d6e6e42556d502bab66847422766fe163f3da98a1d666720cedf4e3f10cb3dc",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 14,
+        "first_prompt_ids": [
+          879,
+          878
+        ],
+        "shared_prompt_prefix_ids": 857,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "build-cython-ext",
+        "earlier_witness_sha256": "1887999078259ebd1bfa0980dc315d2194c4c0872686d1e536d491b82ab9d6b4",
+        "selected_witness_sha256": "fb22495947c0735e40e7056c459a89e139c4c07df4aed9a514e9866033ad0db1",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 10,
+        "first_prompt_ids": [
+          1161,
+          1161
+        ],
+        "shared_prompt_prefix_ids": 1141,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "extract-elf",
+        "earlier_witness_sha256": "82520c01f4cbfb505dc2e41be05cec9624e5eb13710a60292262c5637dc637e6",
+        "selected_witness_sha256": "4f17405aca1f0fd7402cb73422380b6dd687112e874e041ea15aa068a9c01cdd",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 4,
+        "first_prompt_ids": [
+          935,
+          936
+        ],
+        "shared_prompt_prefix_ids": 915,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "openssl-selfsigned-cert",
+        "earlier_witness_sha256": "d8deb000c297478a1a1721eb4219a9c3d4fcc7b50155d04f7d00b5089c6703c0",
+        "selected_witness_sha256": "c5e21f6266cebc8da9034990cfc26af56f0dab1f1ddd90091cc9e93fb12d4aa2",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 3,
+        "first_prompt_ids": [
+          1078,
+          1079
+        ],
+        "shared_prompt_prefix_ids": 1058,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      },
+      {
+        "task": "mteb-retrieve",
+        "earlier_witness_sha256": "a6fdf456f246060637c5d865f804f2d2082840f701be1da9e682b87cf0e3bb93",
+        "selected_witness_sha256": "20c05bc27d4e4111ea15839ee4965746af2dcc65d7c7e8de39d23b3d87de989a",
+        "native_user_message_diff": "container hostname only",
+        "physical_prompt_byte_difference": "same hostname field only",
+        "first_differing_output_position_one_based": 13,
+        "first_prompt_ids": [
+          883,
+          884
+        ],
+        "shared_prompt_prefix_ids": 862,
+        "earlier_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        },
+        "selected_history": {
+          "positions_with_any_deduction": [],
+          "positions_differing_between_policies": []
+        }
+      }
+    ],
+    "interpretation": "Each row includes the initial sampling position through the first different observed token on both physical histories. The histories of speculative drafts, original per-step target logits and original RNG draws are unavailable. This comparison cannot assign causality to the container identifier, randomness or later DRY deductions."
+  },
+  "regex_original_timings": {
+    "task": "regex-log",
+    "timing_definition": "Wall time comes from the native trial or published score. The first interval runs from the timestamp of the initial user step to the timestamp of the first agent step. It includes work outside model inference. The remainder also includes setup and verification.",
+    "attempts": {
+      "previous_medium": {
+        "wall_s": 803.254708,
+        "native_first_interval_s": 508.037755,
+        "wall_outside_first_interval_s": 295.21695300000005,
+        "calls": 4,
+        "first_completion_tokens": 20192,
+        "sum_completion_tokens": 28049,
+        "first_prompt_token_counter": 999,
+        "first_turn_tools": 2,
+        "first_model_api_s": 501.5860197544098,
+        "first_core_prefill_s": 1.137368382,
+        "first_core_decode_s": 499.896711469,
+        "trajectory_sha256": "91952e30029d067107810578973650d9176dff13da469b066d765b005cd60907"
+      },
+      "selected_medium": {
+        "wall_s": 1510.378665,
+        "native_first_interval_s": 1051.352069,
+        "wall_outside_first_interval_s": 459.0265959999999,
+        "calls": 5,
+        "first_completion_tokens": 43201,
+        "sum_completion_tokens": 56049,
+        "first_prompt_token_counter": 999,
+        "first_turn_tools": 2,
+        "first_model_api_s": 1043.8309407234192,
+        "first_core_prefill_s": 1.064476927,
+        "first_core_decode_s": 1042.020886173,
+        "trajectory_sha256": "1191833a75b9b4d693b45b38850b60311a2b33ec0a54ffe0523ca2b9f287edd2"
+      },
+      "gufo": {
+        "wall_s": 1003.946,
+        "native_first_interval_s": 129.682062,
+        "wall_outside_first_interval_s": 874.263938,
+        "calls": 7,
+        "first_completion_tokens": 4824,
+        "sum_completion_tokens": 18071,
+        "first_prompt_token_counter": 1100,
+        "first_turn_tools": 3,
+        "first_model_api_s": null,
+        "first_core_prefill_s": null,
+        "first_core_decode_s": null,
+        "transcript_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908",
+        "result_sha256": "d98fd7c3b4d656e8c7603da7b3ed756befbd3f3d2d722babe7dda8f3073df12e",
+        "source_url": "https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-regex-log.json"
+      }
+    },
+    "terminal_display_CRLF_counts": [
+      40,
+      0
+    ],
+    "public_prompt_comparison": "The initial native user messages agree except for the terminal startup display. Gufo includes the Podman and external Compose provider messages with ANSI formatting, CRLF terminal lines and a different container identifier. The comparison does not recover the physical Gufo input or sampling settings.",
+    "selected_minus_gufo": {
+      "wall_s": 506.43266499999993,
+      "first_interval_s": 921.670007,
+      "other_wall_s": -415.2373420000001
+    },
+    "crosscheck": "The dashboard attempt, the published result and the published native trajectory agree on the Gufo completion-token total and turn count.",
+    "script_sha256": "5dccd2f1a6374e088aff794d68aa8eab77c88eed5bcc9f7aac14013d220338ea"
+  }
+}

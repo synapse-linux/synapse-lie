@@ -40,7 +40,17 @@ before closing the reasoning channel. The parser feedback reached turn 9,
 which produced an accepted reply. The task passed in 9 min 15 s. PyPI passed
 with nine accepted replies. Both tasks had zero token-loop episodes.
 
-Both medium runs passed `regex-log`. The selected run took 25 min 10 s and the previous run took 13 min 23 s. The first model call accounts for 9 min 02 s of the 11 min 47 s increase. Its prefill took 1.06 s with the selected profile and 1.14 s previously. Its output grew from 20,192 to 43,201 tokens while decode rose from 40.39 to 41.46 tokens/s. The two inputs shared 979 of 999 leading tokens. Gufo reported 18,071 output tokens for its entire passing trial (16 min 44 s). [Native task receipts and first-request timings](development/validation/mini-regex-reasoning-history-r1261-2026-11-19.json).
+All three runs passed `regex-log`. The first response accounts for the selected LIE run's time difference from Gufo.
+
+| Original trial | Wall time | First user step to first agent step | First response tokens | Later turns and other trial time¹ |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier LIE Q2 medium | 13:23 | 8:28 | 20,192 | 4:55 |
+| Selected LIE Q2 medium | 25:10 | 17:31 | 43,201 | 7:39 |
+| Published Gufo Q4 MTP-7 | 16:44 | 2:10 | 4,824 | 14:34 |
+
+¹ The last column includes time before the first user step and after the final agent step. The first interval includes model and terminal work. LIE's measured first-call prefill took 1.06 s on the selected profile and 1.14 s previously. Gufo's published transcript gives step timestamps and token counts. Its initial terminal display adds a Podman banner, ANSI formatting and CRLF line endings. [Native LIE request timings](development/validation/mini-regex-reasoning-history-r1261-2026-11-19.json) · [Published Gufo trajectory](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-regex-log.json).
+
+On all 15 tasks that reached inference in both medium profiles, the same binary and Q2 model produced different first replies. The first differing token occurred between positions 3 and 33 inclusive. The archived first inputs differed only in their terminal container identifiers after decoding the physical IDs. Neither run supplied a seed. Through the first different token, replay of both DRY settings on each accepted token history gave zero deductions for every possible target token. In `regex-log` the replies diverged at token 29. The R1264 plan targets a later repeat after 343 generated tokens on the selected trajectory. The original speculative draft histories and random draws are unavailable. [Per-task comparisons and timing definitions](development/validation/mini-paired-first-turns-2026-11-19.json).
 
 The proposed repetition control would extend DRY history to 256 tokens when a 16-token reasoning sequence repeats. That condition stayed false at all 297 recorded decision positions across the three empty replies, including the three stop decisions. The repetition issue and the empty-answer issue still need separate qualification. [Per-turn checks against the original token streams](development/validation/mini-empty-final-history-trigger-2026-11-19.json).
 
