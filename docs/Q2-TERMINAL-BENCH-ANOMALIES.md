@@ -3251,7 +3251,7 @@ priorities, not confirmed product-defect severities.
   fabricating an answer or suppressing the original failure.
 
 - [ ] **TB-A03 — P1: OCaml recording-tool installation times out before inference.**
-  The November 19 selected-medium attempt reproduced the 120-second command timeout inside the original Harbor recording-tool installer. The trial lasted 156.342 s, with 127.065 s in agent setup. The native receipt has no agent-execution or verifier phase. Server metrics before and after the trial are byte-identical. The first-attempt result counts as an infrastructure failure. [Native receipt and counters](development/validation/mini-ocaml-setup-timeout-r1263-2026-11-19.json).
+  The November 19 selected-medium attempt reproduced the 120-second command timeout inside the original Harbor recording-tool installer. The owned job log records the same combined apt update and installation of tmux and asciinema as the earlier timeout. The failing subcommand is unknown. The trial lasted 156.342 s, with 127.065 s in agent setup. The native receipt has no agent-execution or verifier phase. Server metrics before and after the trial are byte-identical. The first-attempt result counts as an infrastructure failure. [Native receipt and counters](development/validation/mini-ocaml-setup-timeout-r1263-2026-11-19.json).
   The current candidate's OCaml task passes in1417.940597s with27.926042sagent
   setup and no exception. This later success is not evidence of the original
   timeout's cause;R1037does not close this historical external-state gap.
