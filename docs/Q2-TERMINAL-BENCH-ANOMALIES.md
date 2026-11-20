@@ -30,6 +30,20 @@ the computation before the output projection. The first divergent operation
 remains unknown, and A02 remains open.
 [Token probabilities, reference repeats and held-out checks](development/validation/mini-empty-reference-r1282-2026-11-20.json).
 
+At the SQLite stop, the main difference is the score of end of turn itself.
+A CPU replay reproduced all ten original SQLite and nginx distributions, then
+exchanged individual scores between backends. Scores were aligned against
+the total raw probability mass of the other 248,318 tokens. Replacing only
+the LIE end-of-turn score with either F32 reference value took its sampling
+probability from 12.02% to zero. Replacing only the score for “ Use” raised
+it to 15.63%. Transferring just the LIE end-of-turn score in the reverse
+direction raised the reference probability from zero to 15.63%. The same
+single-token transfer from reference to LIE on nginx gave 23.89% and zero
+across the two F32 processes, from a LIE baseline of 41.91%.
+These are interventions on saved scores at two fixed positions. The origin
+of the score change in model execution remains open.
+[Per-process probabilities and transfers in both directions](development/validation/mini-stop-score-transfer-2026-11-20.json).
+
 SQLite turn 8 also reproduces when the diagnostic reads the model’s retained target
 residual after the final period. All 248,320 logits matched the archived run at both
 adjacent positions. On the same four residual streams, an FP64 calculation of

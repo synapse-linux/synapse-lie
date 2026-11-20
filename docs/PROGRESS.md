@@ -1,3 +1,13 @@
+## 2026-11-20 — SQLite end-of-turn score isolated in the saved sampler input
+
+At the original SQLite empty reply, exchanging just the end-of-turn score
+between LIE and either F32 reference excluded that token from LIE's sampling
+distribution and admitted it in the reference distribution. The score for
+the competing continuation alone did not explain the stop. This narrows
+the numerical comparison without changing serving or Mini. The pending GPU
+readback targets the four residual streams immediately before the final mixer.
+[Saved-row comparisons, settings and hashes](development/validation/mini-stop-score-transfer-2026-11-20.json).
+
 ## 2026-11-20 — Reasoning history accounts for four prompt tokens per earlier Mini reply
 
 The 230 original selected-medium requests include 2,526 historical assistant
