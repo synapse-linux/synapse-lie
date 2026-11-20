@@ -64,6 +64,24 @@ Six of the 230 captured first-attempt medium replies produced more than 8,192 re
 
 The server’s DRY implementation replayed every recorded token in those tails with history lengths 64, 256 and 1,024. The independent sampler agreed on all 1,288 spot checks. Each of the six natural close markers received zero deduction at all three settings. Changing the history length primarily affected regex-log. In the scheduling task, only 71 of 12,326 tail tokens ended an exact repeated 32-token span anywhere in the available history. Verbal restatements may use different tokens. The scheduling task is the next native check of the 8,192-token limit because it crossed the threshold on three turns in one passing trial. Its task time and reward under the limit remain unmeasured. [Physical token joins, sampler controls and per-turn results](development/validation/mini-long-reasoning-tail-2026-11-20.json).
 
+Harbor returned visible assistant messages to LIE on the following turns.
+Across the 230 selected medium requests, the 2,526 historical assistant
+messages contained zero reasoning fields and zero literal thought delimiters.
+The model template still wrapped each of those messages in an empty four-token
+thought frame. Re-encoding with `preserve_thinking=false` removed those exact
+four tokens each time and preserved every other token ID, including the
+opening of the new reply.
+
+Of the 10,104 frame tokens in the recorded prompts, 8,552 fell in a prefix
+already covered by the cache and 1,552 fell among 525,415 tokens processed
+in prefill. For the scheduler, 140 fell among 134,251 prefill tokens. Its
+longest input would shrink from 100,391 to 100,267 tokens. The recorded
+32 requests took 112.49 s in prefill and 3,302.38 s in decode. Keep the
+existing prompt template and prioritize testing the per-reply generation
+budget on this task. Cache behavior, timing and quality with a different
+template still require a model run.
+[Exact token comparisons and task timings](development/validation/mini-reasoning-history-physical-cost-2026-11-20.json).
+
 The three empty replies in the selected first attempts ended after 40
 reasoning tokens on nginx, 192 on SQLite and 62 on Cython. The 8,192-token
 budget used in the regex repeat would never trigger on those observed replies.

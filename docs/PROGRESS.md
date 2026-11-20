@@ -1,3 +1,14 @@
+## 2026-11-20 — Reasoning history accounts for four prompt tokens per earlier Mini reply
+
+The 230 original selected-medium requests include 2,526 historical assistant
+messages. Harbor supplied no hidden reasoning field in those messages.
+Disabling history in a CPU replay of the original model template removed
+10,104 empty-frame tokens from 4,312,167 input tokens summed across requests.
+Only 1,552 fell outside the measured cache prefix. On the scheduling task,
+prefill took 112.49 s and decode took 3,302.38 s. The next timing comparison
+therefore keeps the original template and varies the reasoning budget.
+[Per-task inputs, token accounting and limits](development/validation/mini-reasoning-history-physical-cost-2026-11-20.json).
+
 ## 2026-11-20 — Original Mini recording tools installed from prepared per-image caches
 
 On the .155, the original installer completed in 6.64 s for overfull-hbox and
