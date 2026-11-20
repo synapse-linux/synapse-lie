@@ -1,3 +1,14 @@
+## 2026-11-20 — Original SQLite stop traced through all 48 decoder blocks
+
+Two GPU replays followed the original turn's 5,176 prompt IDs and 192 forced
+decode IDs. The two clients captured the attention output and the four residual
+streams after the feed-forward computation at position 5,367 for all 48 blocks.
+Both full vocabulary vectors and both final residuals matched their archived
+executions bit for bit. The relative residual difference rose from 0.20% at
+block 0 to 39.69% at block 36 and ended at 26.56%. Local review reproduced
+the remote result and verified 241 strong-closure artifacts. The original
+task reward and A02 status are unchanged. [All layer measurements](development/validation/mini-sqlite-decode-layers-r1289-2026-11-20.json).
+
 ## 2026-11-20 — SQLite stop-score difference present before the final mixer
 
 Four original-weight replays at SQLite turn 8 reproduced identical F32 reference

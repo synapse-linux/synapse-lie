@@ -1,11 +1,11 @@
 /* SPDX-License-Identifier: MIT */
-/* Observe the first forward's BLAS call. Only the optional final-head probe
- * installs a graph callback; its receipt records that distinction. */
+/* Observe the first forward's BLAS call. Record whether the selected
+ * diagnostic installs its final-head or decoder-layer callback. */
 #define _POSIX_C_SOURCE 200809L
 #include "llama.h"
 #include "reference_blas_forward.h"
-#if defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_REFERENCE_HC_PRECISION) || defined(LIE_QUAL_ACTIVATION_TRACE)
-#error "This observer must not install a graph callback"
+#if defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_REFERENCE_HC_PRECISION) || (defined(LIE_QUAL_ACTIVATION_TRACE) && !defined(LIE_QUAL_ACTIVATION_DECODE_TAIL))
+#error "Unsupported graph callback for the BLAS diagnostic"
 #endif
 static lie_qual_reference_blas_forward blas_forward;
 static bool graph_callback_absent;
@@ -37,6 +37,8 @@ static struct llama_context *observed_context(struct llama_model *model, struct 
     graph_callback_absent = params.cb_eval == NULL && params.cb_eval_user_data == NULL;
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
     expected_callback = params.cb_eval == lie_qual_reference_head_callback && params.cb_eval_user_data != NULL;
+#elif defined(LIE_QUAL_ACTIVATION_DECODE_TAIL)
+    expected_callback = params.cb_eval == lie_qual_reference_trace_callback && params.cb_eval_user_data != NULL;
 #else
     expected_callback = graph_callback_absent;
 #endif

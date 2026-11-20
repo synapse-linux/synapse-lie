@@ -75,6 +75,31 @@ for this position. The first divergent layer and its effect on task reward
 remain open. [Typed captures and local reviewer replay](development/validation/mini-sqlite-typed-head-r1287-2026-11-20.json).
 
 
+Replaying SQLite turn 8 through both engines at position 5,367 produced 96
+measured rows per engine. Each engine reproduced all 248,320 archived scores
+and its own final residual exactly. At the first attention output, the
+relative L2 difference was 0.31%. The table shows the difference across the
+four residual streams after each selected block. Percentages use the norm of
+the F32 reference row as denominator.
+
+| Decoder block (zero-based) | Relative residual difference |
+| ---: | ---: |
+| 0 | 0.20% |
+| 15 | 5.55% |
+| 31 | 19.98% |
+| 34 | 27.41% |
+| 35 | 34.40% |
+| 36 | 39.69% |
+| 47 | 26.56% |
+
+At block 47, fitting a separate scalar to each reference stream left 92.83%
+of the original squared difference. At block 0 the post-attention values
+already differ, so this comparison cannot assign the difference to a specific
+kernel. The later blocks also receive different inputs and state. R1272 had
+already reproduced the same native output scores both cold and with the
+2,048-token prompt restore. A02 remains open.
+[Per-layer measured values, scalar fits and GPU receipts](development/validation/mini-sqlite-decode-layers-r1289-2026-11-20.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in

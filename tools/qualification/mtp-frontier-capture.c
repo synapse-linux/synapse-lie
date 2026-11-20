@@ -63,8 +63,16 @@ static lie_qual_hcp *hc_precision;
 #error "Use one independently qualified diagnostic observation per client"
 #endif
 #endif
-#ifdef LIE_QUAL_ACTIVATION_TRACE
+#if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
 #include "lie/activation_observer.h"
+#endif
+#ifdef LIE_QUAL_DECODE_STAGES
+#if !defined(LIE_QUAL_FINAL_HEAD) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
+#error "Decode-stage capture uses the single final-head diagnostic"
+#endif
+#include "decode_stage_copy.h"
+#endif
+#if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
 #include "activation_frontier_trace.h"
 static lie_qual_activation_trace *activation_trace;
 #endif
@@ -248,7 +256,7 @@ static bool precision_write(void *data,enum lie_qual_hcp_row role,const float *v
 }
 #endif
 #endif
-#ifdef LIE_QUAL_ACTIVATION_TRACE
+#if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
 struct activation_output { int dir; json_object *inventory; };
 static bool activation_write(void *data,uint32_t layer,enum lie_qual_activation_component role,
     const float *values,size_t count) {
@@ -256,6 +264,8 @@ static bool activation_write(void *data,uint32_t layer,enum lie_qual_activation_
     return lie_qual_activation_filename(name,sizeof(name),layer,role) &&
         blob(out->dir,name,values,count*sizeof(float),out->inventory);
 }
+#endif
+#ifdef LIE_QUAL_ACTIVATION_TRACE
 static void activation_observe(void *data,const lie_activation_observation *row) {
     lie_qual_activation_trace *trace=data;
     if (!row || row->abi_version!=LIE_ACTIVATION_OBSERVER_ABI || row->struct_bytes!=sizeof(*row) ||
@@ -643,8 +653,16 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
     if(prefix_support && !prefix_support->sealed &&
         !lie_qual_prefix_support_finish(prefix_support))return false;
 #else
-    for(size_t i=0;i<prefix_count;++i)
+    for(size_t i=0;i<prefix_count;++i) {
+#ifdef LIE_QUAL_DECODE_STAGES
+        if(i+1==prefix_count) {
+            if(!lie_qual_decode_stages_begin(activation_trace)) return false;
+            bool forwarded=force_token(sequence,prefix[i],prompt_count+i+1,error);
+            return lie_qual_decode_stages_end() && forwarded;
+        }
+#endif
         if(!force_token(sequence,prefix[i],prompt_count+i+1,error)) return false;
+    }
 #endif
     return true;
 }
@@ -822,7 +840,7 @@ int main(int argc, char **argv) {
     prefix_support_rows=json_object_new_array();
     json_object_object_add(report,"prefix_support_rows",prefix_support_rows);
 #endif
-#ifdef LIE_QUAL_ACTIVATION_TRACE
+#if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
     lie_qual_activation_trace trace_sink={0};
     struct activation_output trace_output={.dir=dir,.inventory=inventory};
 #endif
@@ -838,12 +856,15 @@ int main(int argc, char **argv) {
     if(!prefix_support_logits)goto done;
     prefix_support=&support_sink;
 #endif
-#ifdef LIE_QUAL_ACTIVATION_TRACE
+#if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
     lie_activation_geometry geometry={.abi_version=LIE_ACTIVATION_OBSERVER_ABI,.struct_bytes=sizeof(geometry)};
     if(chunk!=2048 || prompt_count<chunk || lie_model_activation_geometry(model,&geometry,&error)!=LIE_OK)goto done;
     lie_qual_activation_geometry trace_geometry={geometry.layers,geometry.width,geometry.ffn_branches,chunk-1,8u*1024u*1024u};
 #ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
     trace_geometry.position=prompt_count-1;
+#elif defined(LIE_QUAL_DECODE_STAGES)
+    if(!prefix_count || warmup_cycles || continuation_only)goto done;
+    trace_geometry.position=prompt_count+prefix_count-1;
 #endif
     if(!lie_qual_activation_init(&trace_sink,&trace_geometry,activation_write,&trace_output))goto done;
     activation_trace=&trace_sink;
@@ -1135,7 +1156,7 @@ done:
     free(prefix_support_logits);prefix_support_logits=NULL;
     lie_qual_prefix_support_destroy(&support_sink);
 #endif
-#ifdef LIE_QUAL_ACTIVATION_TRACE
+#if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
     activation_trace=NULL;
     json_object *trace=json_object_new_object();
     number(trace,"rows",trace_sink.rows);number(trace,"position",trace_sink.geometry.position);

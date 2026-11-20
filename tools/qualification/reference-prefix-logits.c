@@ -21,6 +21,9 @@
 #if defined(LIE_QUAL_ACTIVATION_PROMPT_TAIL) && !defined(LIE_QUAL_ACTIVATION_TRACE)
 #error "Prompt-tail observation requires activation tracing"
 #endif
+#if defined(LIE_QUAL_ACTIVATION_DECODE_TAIL) && (!defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_ACTIVATION_PROMPT_TAIL))
+#error "Decode-tail observation requires a single activation-trace position"
+#endif
 #ifdef LIE_QUAL_LAYER0_TRACE
 #include "layer0_reference.h"
 static lie_qual_layer0_reference *layer0_reader;
@@ -291,7 +294,7 @@ int main(int argc, char **argv) {
     lie_qual_reference_trace_failure trace_failure={0};
     struct trace_output trace_output={.dir=-1,.artifacts=NULL};
 #endif
-#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+#if defined(LIE_QUAL_REFERENCE_HEAD_TRACE) || defined(LIE_QUAL_ACTIVATION_DECODE_TAIL)
     valid = valid && n_prefix > 0;
 #endif
     if (!valid) goto done;
@@ -340,6 +343,8 @@ int main(int argc, char **argv) {
     lie_qual_activation_geometry geometry={48,(uint32_t)llama_model_n_embd(model),4,CHUNK-1,8u*1024u*1024u};
 #ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
     geometry.position=n_prompt-1;
+#elif defined(LIE_QUAL_ACTIVATION_DECODE_TAIL)
+    geometry.position=n_prompt+n_prefix-1;
 #endif
     if (n_prompt < CHUNK || !trace_output.artifacts ||
         !lie_qual_activation_init(&trace_sink,&geometry,write_activation,&trace_output) ||
@@ -414,6 +419,9 @@ int main(int argc, char **argv) {
             status = "GPU_FORWARD_FAILED"; goto done;
         }
     }
+#ifdef LIE_QUAL_ACTIVATION_DECODE_TAIL
+    if (!lie_qual_activation_finish(&trace_sink)) { status="ACTIVATION_CAPTURE_INCOMPLETE"; goto done; }
+#endif
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
     head.active = false;
     if (head.failed || head.rows != 2 ||
