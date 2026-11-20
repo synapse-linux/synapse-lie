@@ -203,7 +203,9 @@ executed four and two tool calls respectively. The original external checker
 initially failed to bind port 19880 after release and passed on repeat.
 [Original timings, rejected-response hashes and external receipts](development/validation/mini-mailman-budget-r1290-2026-11-21.json).
 
-Turn 8 also omitted the comma between the plan and the commands. A CPU
+All 25 original requests carried the JSON instruction in the user message.
+Their two HTTP body fields were `model` and `messages`. None requested
+`response_format`. Turn 8 also omitted the comma between the plan and the commands. A CPU
 replay located the three syntax defects in the physical token sequences.
 Across all 20 token decisions covering the defects, the selected DRY policy
 applied zero deduction to every possible continuation. The older policy

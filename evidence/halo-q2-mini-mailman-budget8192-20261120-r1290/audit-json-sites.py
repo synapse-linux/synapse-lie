@@ -36,6 +36,14 @@ helper=e/'mini-native-capture-audit-20261112-r919'
 decoder,catalog=helper/'token-decode-utf8',helper/'original-catalog.bin'
 assert sha(decoder)==original['physical_decoder_sha256'] and sha(catalog)==original['physical_token_catalog_sha256']
 tests=[]
+format_counts={'explicit_json_requests':0,'requests_with_only_messages_and_model':0}
+for f,w,verified in turns:
+    request=checked(f.with_name(f.name.replace('.0.witness.json','.request.json')))
+    format_counts['requests_with_only_messages_and_model']+=set(request)=={'messages','model'}
+    fmt=request.get('response_format') or {}
+    format_counts['explicit_json_requests']+=fmt.get('type') in ('json_schema','json_object')
+    assert request['messages'][0]['role']=='user' and 'json' in request['messages'][0]['content'].lower()
+assert format_counts=={'explicit_json_requests':0,'requests_with_only_messages_and_model':25}
 for rejection in original['physical_rejections']:
     turn=rejection['turn']
     step=steps[turn-1]
@@ -110,7 +118,7 @@ for rejection in original['physical_rejections']:
             offline_json_structure_keys=sorted(parsed.keys()),offline_command_count=len(parsed['commands']),sites=out))
 report=dict(task='mailman',source_plan_sha256=sha(s/'plan.json'),strong_sha256=sha(s/'strong-closure.json'),
     method='Exact model token offsets from the original GGUF catalog. At each reported position all possible DRY continuations are in the last 64 tokens. The runtime incremental and independent implementations agreed on all of them.',
-    production_or_Harbor_changes=False,commands_executed_from_hypothetical_edits=0,model_forwards=0,original_attempts_added=0,tests=tests)
+    request_format_counts=format_counts,production_or_Harbor_changes=False,commands_executed_from_hypothetical_edits=0,model_forwards=0,original_attempts_added=0,tests=tests)
 destination=docs/'mini-mailman-json-decisions-r1290-2026-11-21.json'
 report['analysis_sha256']=sha(Path(__file__))
 destination.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
