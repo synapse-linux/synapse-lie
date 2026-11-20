@@ -1,0 +1,170 @@
+{
+  "host": ".155",
+  "runtime": "rootless Podman, CPU only",
+  "native_harbor_trial": false,
+  "original_installer": "DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y tmux asciinema",
+  "original_installer_sha256": "a094ce8c976aaa16ad758b71510d0cc29175ae8d6ad1c11d63badc6f28aa73e2",
+  "timeout_s": 120,
+  "apt_http_dl_limit_kib_s": 96,
+  "task_cache": "Separate index and archive volumes per task and per repetition; fresh container for each command.",
+  "archive_directory": "/var/cache/lie-mini-recording/archives",
+  "warm_seed_dl_limit_kib_s": 0,
+  "harness_wheel_sha256": "4b7e48223aea2384cdb8c9eff35eaebd482fc9b1ec09f8193a121c47356ff19a",
+  "tasks": {
+    "overfull-hbox": {
+      "oci_amd64_manifest": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+      "baseline_dpkg_sha256": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+      "runs": {
+        "preparation": {
+          "elapsed_s": 9.957970238,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "964d2baff8d7c01fb95360d019620036a19402de9bc4530b99580a65319b5e3b",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "prepared": {
+          "elapsed_s": 6.641204406,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "6e5a1c55486af2c13ebdef04981db82beab47c243716fee72144a0e9cfbcfbc3",
+            "stderr": "f77216c41aadf6c667ac1a602069951966cea350daab793ffe11ae0de1225ddc",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "cold": {
+          "elapsed_s": 120.001449114,
+          "exit": 124,
+          "logs_sha256": {
+            "stdout": "98707141a8036f9369f65c73299ed02afbd465e1194d820913a143337fac1cec",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+          }
+        },
+        "repeat_preparation": {
+          "elapsed_s": 8.383269243,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "ccf97c0067ba053297a26ab7029bc8416e2f18c856555f88e62f97d3091080d4",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "prepared_repeat": {
+          "elapsed_s": 4.781418998,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "7333583cfce463421865eaf104575c2b5fa04229deeb4c388d460ed27e01f0cb",
+            "stderr": "f77216c41aadf6c667ac1a602069951966cea350daab793ffe11ae0de1225ddc",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      },
+      "cold_timeout_phase": "index update",
+      "archive_count": 21,
+      "archived_versions": {
+        "tmux": "3.4-1ubuntu0.2 installed",
+        "asciinema": "2.4.0-1 installed"
+      },
+      "package_manifest_matches_prior_host": true,
+      "signed_manifest_matches_prior_host": false,
+      "package_manifest_sha256": "1e12b8399d74a8ef6e9499d3f8a768b06b3500d8f35ccd30a650b6e55a4d0afc",
+      "signed_manifest_sha256": "b4ddf1dd218a50cc6f41ddbf8c8163ed1cec3d8f468a531672b7872b721e1bae",
+      "prepared_inrelease_hits": 4,
+      "recorder_output_frames": 1,
+      "cast_sha256": "b4038c616b6903167497191b9c807bde8324adfb19ee690c0a0ab9d7ab322822",
+      "asciinema_version_exit_by_locale": {
+        "inherited": 0,
+        "C": 1,
+        "C.UTF-8": 0
+      }
+    },
+    "fix-ocaml-gc": {
+      "oci_amd64_manifest": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+      "baseline_dpkg_sha256": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+      "runs": {
+        "preparation": {
+          "elapsed_s": 5.538153684,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "4c44a939cf5b5478e9b39b280639662cce6f56ef6f27d62db44b6be3ab2849af",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "prepared": {
+          "elapsed_s": 6.416983355,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "2c658d9987dcda9c027efd0f130442e07f6a0f148fd06784103d2ced0fa2a416",
+            "stderr": "f77216c41aadf6c667ac1a602069951966cea350daab793ffe11ae0de1225ddc",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "cold": {
+          "elapsed_s": 120.002802457,
+          "exit": 124,
+          "logs_sha256": {
+            "stdout": "dd7d1a9804e09e287d90d1d6811b40ba016f520c61ade9465ec60715bbb385b3",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exit": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+          }
+        },
+        "repeat_preparation": {
+          "elapsed_s": 4.798766075,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "1ec11bc4565ec17cc82c2f4d82e5f9c06b67bf2a0c17fbc552ba2cc3856d37a5",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        },
+        "prepared_repeat": {
+          "elapsed_s": 4.360003703,
+          "exit": 0,
+          "logs_sha256": {
+            "stdout": "98e06bc3d705fc6aa7ece5a500b37984497a80a77d87c70491d85fbf85b34771",
+            "stderr": "f77216c41aadf6c667ac1a602069951966cea350daab793ffe11ae0de1225ddc",
+            "exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          }
+        }
+      },
+      "cold_timeout_phase": "package download",
+      "archive_count": 13,
+      "archived_versions": {
+        "tmux": "3.4-1ubuntu0.2 installed",
+        "asciinema": "2.4.0-1 installed"
+      },
+      "package_manifest_matches_prior_host": true,
+      "signed_manifest_matches_prior_host": false,
+      "package_manifest_sha256": "95eb9439d4c2e35b17e8c39bc077a50aaa84eb650c1ad17d681618197b81e066",
+      "signed_manifest_sha256": "b4ddf1dd218a50cc6f41ddbf8c8163ed1cec3d8f468a531672b7872b721e1bae",
+      "prepared_inrelease_hits": 4,
+      "recorder_output_frames": 1,
+      "cast_sha256": "54cd873ca8715aec45d5851afc4a3413bceb5712b0a05877634f27b1326368b8",
+      "asciinema_version_exit_by_locale": {
+        "inherited": 0,
+        "C": 1,
+        "C.UTF-8": 0
+      }
+    }
+  },
+  "fixture_initial_locale_error": "The first Overfull install exited 0. The probe then ran asciinema with LC_ALL=C and exited 1. This exploratory attempt is excluded from timings.",
+  "private_store_after": {
+    "images": [],
+    "containers": [],
+    "volumes": []
+  },
+  "retained_local_directory": "evidence/mini-recording-install-20261120-local",
+  "source_sha256": {
+    "run.py": "5cbbb8e7b63a4c6310431f02924d48e53e615e0d851b610625b696b3acf05917",
+    "confirm.py": "7ff8854f0dabb47b6fa160366151bbbea724beccccfe12beca2e1686ecef7dc3",
+    "images.py": "f2b0895e170d191bb4c9be9501d472b899d5e6cedb690517f87f73b4bf941a96"
+  },
+  "initial_probe_logs_sha256": {
+    "stdout": "09cc6d3f745cc313c75f6b2434a4ed7bee4dcbe7a3e9ab93156b1e0a2999e511",
+    "stderr": "c5c00f764a8e154259499cded6ac397fa9b89d317f2a9611c5afd09b76d5bdff",
+    "exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  }
+}

@@ -1,3 +1,13 @@
+## 2026-11-20 — Original Mini recording tools installed from prepared per-image caches
+
+On the .155, the original installer completed in 6.64 s for overfull-hbox and
+6.42 s for fix-ocaml-gc with prepared APT indexes and packages. Both cold
+controls reached the 120 s deadline under the same 96 KiB/s HTTP limit.
+Independent preparations also produced working tmux sessions and recorded
+terminal output on both original task images. These CPU measurements cover
+the installer. Qualification under native Harbor and the cause of the historical
+stalls remain open. [Timings and recorder checks](development/validation/mini-recording-install-cache-2026-11-20.json).
+
 ## 2026-11-20 — Long reasoning in the original Mini medium runs
 
 Six replies crossed 8,192 reasoning tokens. A CPU replay of the actual repetition penalty with a 1,024-token history affected 2,802 of the 33,686 later reasoning tokens on regex-log and 193 of 12,326 on the scheduling task. Harbor accepted all six replies. The scheduling task is the next original-task check for the 8,192-token budget. Completion time and quality under that budget still require a native run. [Per-turn evidence and independent checks](development/validation/mini-long-reasoning-tail-2026-11-20.json).
