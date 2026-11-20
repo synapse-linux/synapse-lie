@@ -1,3 +1,12 @@
+## 2026-11-20 — SQLite stop-score difference present before the final mixer
+
+Four original-weight replays at SQLite turn 8 reproduced identical F32 reference
+logits. Two typed GPU readbacks also reproduced identical copies of both named
+tensors. Comparing the four residual streams directly found 1,053 coordinates
+with opposite signs. The same final computation in FP64 retained the margin
+difference on the two inputs. Strong closure, external verification and an
+independent local replay passed. [SQLite component results](development/validation/mini-sqlite-typed-head-r1287-2026-11-20.json).
+
 ## 2026-11-20 — Original Mini scheduler passed in 25 min 19 s
 
 The 8,192-token reasoning limit activated once in 20 calls. The original verifier

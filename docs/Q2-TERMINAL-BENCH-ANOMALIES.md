@@ -62,6 +62,19 @@ and shadow projections based on those exports. This identifies a diagnostic
 failure. The original evidence about the sampled SQLite stop still stands.
 [Residual rejection and original receipts](development/validation/mini-sqlite-nextn-output-alias-r1286-2026-11-20.json).
 
+The corrected reader captured the reference GPU tensors at the same SQLite
+position. All four replays reproduced the same 248,320 scores. Both observed
+copies of the four residual streams and the normalized output row matched
+byte for byte. Reconstructing 34 logits from the normalized row gave a maximum
+absolute error of 0.000000668. Before the final mixer, 1,053 of 10,240
+coordinates had opposite signs between LIE and the reference. Applying the
+same FP64 final mixer and projection to the two saved inputs retained a
+3.9631-logit gap between their stop-versus-continuation margins. The measured
+native gap was 3.9586. This places a discrepancy upstream of the final mixer
+for this position. The first divergent layer and its effect on task reward
+remain open. [Typed captures and local reviewer replay](development/validation/mini-sqlite-typed-head-r1287-2026-11-20.json).
+
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in
@@ -103,7 +116,7 @@ Six of the 230 captured first-attempt medium replies produced more than 8,192 re
 | llm-inference-batching-scheduler | 3 | 12,326 | 71 | 20 | 193 |
 | build-cython-ext | 1 | 938 | 0 | 2 | 29 |
 
-The server’s DRY implementation replayed every recorded token in those tails with history lengths 64, 256 and 1,024. The independent sampler agreed on all 1,288 spot checks. Each of the six natural close markers received zero deduction at all three settings. Changing the history length primarily affected regex-log. In the scheduling task, only 71 of 12,326 tail tokens ended an exact repeated 32-token span anywhere in the available history. Verbal restatements may use different tokens. The scheduling task is the next native check of the 8,192-token limit because it crossed the threshold on three turns in one passing trial. Its task time and reward under the limit remain unmeasured. [Physical token joins, sampler controls and per-turn results](development/validation/mini-long-reasoning-tail-2026-11-20.json).
+The server’s DRY implementation replayed every recorded token in those tails with history lengths 64, 256 and 1,024. The independent sampler agreed on all 1,288 spot checks. Each of the six natural close markers received zero deduction at all three settings. Changing the history length primarily affected regex-log. In the scheduling task, only 71 of 12,326 tail tokens ended an exact repeated 32-token span anywhere in the available history. Verbal restatements may use different tokens. Those three turns motivated the original scheduler repeat reported above. [Physical token joins, sampler controls and per-turn results](development/validation/mini-long-reasoning-tail-2026-11-20.json).
 
 Harbor returned visible assistant messages to LIE on the following turns.
 Across the 230 selected medium requests, the 2,526 historical assistant
@@ -117,9 +130,7 @@ Of the 10,104 frame tokens in the recorded prompts, 8,552 fell in a prefix
 already covered by the cache and 1,552 fell among 525,415 tokens processed
 in prefill. For the scheduler, 140 fell among 134,251 prefill tokens. Its
 longest input would shrink from 100,391 to 100,267 tokens. The recorded
-32 requests took 112.49 s in prefill and 3,302.38 s in decode. Keep the
-existing prompt template and prioritize testing the per-reply generation
-budget on this task. Cache behavior, timing and quality with a different
+32 requests took 112.49 s in prefill and 3,302.38 s in decode. The budgeted scheduler repeat used the same prompt template. Cache behavior, timing and quality with a different
 template still require a model run.
 [Exact token comparisons and task timings](development/validation/mini-reasoning-history-physical-cost-2026-11-20.json).
 
