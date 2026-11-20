@@ -53,6 +53,17 @@ Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
 task and build-cython-ext. The effect of this limit on the other tasks is open.
 [Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
 
+Six of the 230 captured first-attempt medium replies produced more than 8,192 reasoning tokens. All six went on to produce an answer that Harbor accepted, with 19 tool calls in the native trajectories. The following counts cover only the reasoning after token 8,192 and exclude the natural close marker.
+
+| Original task | Long turns | Reasoning tokens beyond 8,192 | Tokens ending a previously seen 32-token span | Observed tokens penalized by DRY, history 64 | Same tokens, history 1,024 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| regex-log | 1 | 33,686 | 2,519 | 53 | 2,802 |
+| mailman | 1 | 3,502 | 6 | 0 | 51 |
+| llm-inference-batching-scheduler | 3 | 12,326 | 71 | 20 | 193 |
+| build-cython-ext | 1 | 938 | 0 | 2 | 29 |
+
+The server’s DRY implementation replayed every recorded token in those tails with history lengths 64, 256 and 1,024. The independent sampler agreed on all 1,288 spot checks. Each of the six natural close markers received zero deduction at all three settings. Changing the history length primarily affected regex-log. In the scheduling task, only 71 of 12,326 tail tokens ended an exact repeated 32-token span anywhere in the available history. Verbal restatements may use different tokens. The scheduling task is the next native check of the 8,192-token limit because it crossed the threshold on three turns in one passing trial. Its task time and reward under the limit remain unmeasured. [Physical token joins, sampler controls and per-turn results](development/validation/mini-long-reasoning-tail-2026-11-20.json).
+
 The three empty replies in the selected first attempts ended after 40
 reasoning tokens on nginx, 192 on SQLite and 62 on Cython. The 8,192-token
 budget used in the regex repeat would never trigger on those observed replies.

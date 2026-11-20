@@ -1,3 +1,7 @@
+## 2026-11-20 — Long reasoning in the original Mini medium runs
+
+Six replies crossed 8,192 reasoning tokens. A CPU replay of the actual repetition penalty with a 1,024-token history affected 2,802 of the 33,686 later reasoning tokens on regex-log and 193 of 12,326 on the scheduling task. Harbor accepted all six replies. The scheduling task is the next original-task check for the 8,192-token budget. Completion time and quality under that budget still require a native run. [Per-turn evidence and independent checks](development/validation/mini-long-reasoning-tail-2026-11-20.json).
+
 ## 2026-11-20 — SQLite final head reproduces the native stop margin
 
 SQLite turn 8 also reproduces when the diagnostic reads the model’s retained target

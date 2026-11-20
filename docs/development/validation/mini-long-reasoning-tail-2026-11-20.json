@@ -1,0 +1,383 @@
+{
+  "schema": "lie.mini.long-reasoning-replay.v1",
+  "cohort_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "audit_sha256": "89754aaf8f7623f51d26219162a3bb030d0edf596acdd97b34f420ed70b89c9b",
+  "receipt_reader_sha256": "ad45f9ccb37d8a1a0c822fcaf84a4216ea4084148e0e016581e4ed0dca01bba3",
+  "sampler_reader_sha256": "fdac803268a678df00fba299d03ec882e509009972777dc86a28dc88a92e63b9",
+  "original_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "requests_checked": 230,
+  "cutoff": 8192,
+  "recent_history_tokens": 64,
+  "widths": [
+    16,
+    32,
+    64
+  ],
+  "definition": "For each reasoning token after the first 8192, count whether it ends an exact repeated span. An earlier span may overlap and must have ended before this token. Prompt and earlier-reasoning counts can overlap. A prior span crossing their boundary counts toward matched. Recent requires the whole prior span to fit in the preceding 64 tokens.",
+  "limitations": "Fixed physical histories. Intent, usefulness, alternate sampling choices and saved wall time are unmeasured. decode_ns covers the entire request.",
+  "totals": {
+    "16": {
+      "tokens": 50452,
+      "matched": 6557,
+      "in_prompt": 244,
+      "in_prior_reasoning": 6387,
+      "in_recent_window": 74
+    },
+    "32": {
+      "tokens": 50452,
+      "matched": 2596,
+      "in_prompt": 23,
+      "in_prior_reasoning": 2573,
+      "in_recent_window": 0
+    },
+    "64": {
+      "tokens": 50452,
+      "matched": 788,
+      "in_prompt": 0,
+      "in_prior_reasoning": 788,
+      "in_recent_window": 0
+    }
+  },
+  "dry_defaults": {
+    "multiplier": 5.359375,
+    "base": 1.75,
+    "allowed_length": 11,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "dry_penalized_totals": {
+    "64": 75,
+    "256": 1595,
+    "1024": 3075
+  },
+  "rows": [
+    {
+      "task": "regex-log",
+      "turn": 1,
+      "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1",
+      "witness_sha256": "e333ba4a5ded9b469d812678581d099a996c3c4bc2603bc65e237de4375c8102",
+      "prompt_sha256": "4be91cfe812d200e21de16b1941ebdea7af1e09dd2bc9d56383cb5dcab5dfe39",
+      "output_sha256": "82199e55016ab7f1b810116d15695cc96596c63723afa444108a4808e8482614",
+      "prompt_tokens": 999,
+      "reasoning_before_close": 41878,
+      "passed": true,
+      "decode_ns": 1042020886173,
+      "native_parser_rejection": false,
+      "native_tool_calls": 2,
+      "tail": {
+        "16": {
+          "tokens": 33686,
+          "matched": 5861,
+          "in_prompt": 16,
+          "in_prior_reasoning": 5849,
+          "in_recent_window": 43
+        },
+        "32": {
+          "tokens": 33686,
+          "matched": 2519,
+          "in_prompt": 0,
+          "in_prior_reasoning": 2519,
+          "in_recent_window": 0
+        },
+        "64": {
+          "tokens": 33686,
+          "matched": 788,
+          "in_prompt": 0,
+          "in_prior_reasoning": 788,
+          "in_recent_window": 0
+        }
+      },
+      "dry": {
+        "64": {
+          "penalized_tail_tokens": 53,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 271
+        },
+        "256": {
+          "penalized_tail_tokens": 1433,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 270
+        },
+        "1024": {
+          "penalized_tail_tokens": 2802,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 270
+        }
+      }
+    },
+    {
+      "task": "mailman",
+      "turn": 11,
+      "receipt_sha256": "729e82ccf3b1a246581151eda48c0375e9db5790948e39654d9c848e2236e0aa",
+      "witness_sha256": "2bc282ff901e21fe5f27dad2d4855c58e3ae30d9359b0052c830b4c13de7814a",
+      "prompt_sha256": "82725f3a9acedc13136ea200d5c3638aa30138d4b16e14fbc3ca4e9b0a7d43d4",
+      "output_sha256": "e18e4cad7ab78b4fc5c425620d2025184b5ab99152c49832ed98e21b2d377a52",
+      "prompt_tokens": 19846,
+      "reasoning_before_close": 11694,
+      "passed": true,
+      "decode_ns": 321061254135,
+      "native_parser_rejection": false,
+      "native_tool_calls": 10,
+      "tail": {
+        "16": {
+          "tokens": 3502,
+          "matched": 74,
+          "in_prompt": 13,
+          "in_prior_reasoning": 74,
+          "in_recent_window": 0
+        },
+        "32": {
+          "tokens": 3502,
+          "matched": 6,
+          "in_prompt": 0,
+          "in_prior_reasoning": 6,
+          "in_recent_window": 0
+        },
+        "64": {
+          "tokens": 3502,
+          "matched": 0,
+          "in_prompt": 0,
+          "in_prior_reasoning": 0,
+          "in_recent_window": 0
+        }
+      },
+      "dry": {
+        "64": {
+          "penalized_tail_tokens": 0,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 30
+        },
+        "256": {
+          "penalized_tail_tokens": 29,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 34
+        },
+        "1024": {
+          "penalized_tail_tokens": 51,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 34
+        }
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 21,
+      "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+      "witness_sha256": "044b9353bbde2375e9989252ca35886472618d382d1e1e2e736bfc869f0f2ae7",
+      "prompt_sha256": "ee6264f9a2e305475c18c0f55125fef7c6aa1dadf988a5f69cab90099b45a08d",
+      "output_sha256": "cb73b92b808f566fc5232abee392424f3b5cc80ba692eaa426261ef951b0df6f",
+      "prompt_tokens": 68169,
+      "reasoning_before_close": 11093,
+      "passed": true,
+      "decode_ns": 335395003317,
+      "native_parser_rejection": false,
+      "native_tool_calls": 2,
+      "tail": {
+        "16": {
+          "tokens": 2901,
+          "matched": 171,
+          "in_prompt": 110,
+          "in_prior_reasoning": 81,
+          "in_recent_window": 0
+        },
+        "32": {
+          "tokens": 2901,
+          "matched": 14,
+          "in_prompt": 2,
+          "in_prior_reasoning": 12,
+          "in_recent_window": 0
+        },
+        "64": {
+          "tokens": 2901,
+          "matched": 0,
+          "in_prompt": 0,
+          "in_prior_reasoning": 0,
+          "in_recent_window": 0
+        }
+      },
+      "dry": {
+        "64": {
+          "penalized_tail_tokens": 1,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 26
+        },
+        "256": {
+          "penalized_tail_tokens": 8,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 29
+        },
+        "1024": {
+          "penalized_tail_tokens": 9,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 29
+        }
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 24,
+      "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+      "witness_sha256": "9f671088b350853a9d85768d6e7db72e936a8b4ddba85d42dd7f4001b0046f95",
+      "prompt_sha256": "78750d5bd0fdafa1fca4de253a8614d387a7a4c9bad80860f1f1596347db702c",
+      "output_sha256": "cbcce205f27da9d57fcf7021446221728b85a2473f425de905a55565e04fd8ce",
+      "prompt_tokens": 79821,
+      "reasoning_before_close": 14739,
+      "passed": true,
+      "decode_ns": 424720659239,
+      "native_parser_rejection": false,
+      "native_tool_calls": 2,
+      "tail": {
+        "16": {
+          "tokens": 6547,
+          "matched": 380,
+          "in_prompt": 87,
+          "in_prior_reasoning": 330,
+          "in_recent_window": 28
+        },
+        "32": {
+          "tokens": 6547,
+          "matched": 46,
+          "in_prompt": 21,
+          "in_prior_reasoning": 25,
+          "in_recent_window": 0
+        },
+        "64": {
+          "tokens": 6547,
+          "matched": 0,
+          "in_prompt": 0,
+          "in_prior_reasoning": 0,
+          "in_recent_window": 0
+        }
+      },
+      "dry": {
+        "64": {
+          "penalized_tail_tokens": 18,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 58
+        },
+        "256": {
+          "penalized_tail_tokens": 98,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 58
+        },
+        "1024": {
+          "penalized_tail_tokens": 170,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 58
+        }
+      }
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 25,
+      "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+      "witness_sha256": "d0ac02f2cb2b1ad83cb544b8812b2a9ca66011e30ea4f550a6e61655d731b80a",
+      "prompt_sha256": "73dda025509765cf165ed53a597d6a96df655017e2709ce8d86eee8827b22a01",
+      "output_sha256": "80a6b6ceec696a6090932502a3f4f1dd1aa82820cd40d96c576f61cd03e6a98d",
+      "prompt_tokens": 83329,
+      "reasoning_before_close": 11070,
+      "passed": true,
+      "decode_ns": 341930345327,
+      "native_parser_rejection": false,
+      "native_tool_calls": 2,
+      "tail": {
+        "16": {
+          "tokens": 2878,
+          "matched": 45,
+          "in_prompt": 18,
+          "in_prior_reasoning": 27,
+          "in_recent_window": 0
+        },
+        "32": {
+          "tokens": 2878,
+          "matched": 11,
+          "in_prompt": 0,
+          "in_prior_reasoning": 11,
+          "in_recent_window": 0
+        },
+        "64": {
+          "tokens": 2878,
+          "matched": 0,
+          "in_prompt": 0,
+          "in_prior_reasoning": 0,
+          "in_recent_window": 0
+        }
+      },
+      "dry": {
+        "64": {
+          "penalized_tail_tokens": 1,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 26
+        },
+        "256": {
+          "penalized_tail_tokens": 14,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 29
+        },
+        "1024": {
+          "penalized_tail_tokens": 14,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 29
+        }
+      }
+    },
+    {
+      "task": "build-cython-ext",
+      "turn": 8,
+      "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+      "witness_sha256": "0a096a1d56f05e3deff8e64d4f80d60a1d1d9135de9eba874e2820c8f38c2c44",
+      "prompt_sha256": "b386fbd1f2278e214a09395f1145682072c5146908677700d680652c9cd2e308",
+      "output_sha256": "98a5788b82926ca16e38b2cdac43fdad08bb58d177f1d80032451344820ba309",
+      "prompt_tokens": 17483,
+      "reasoning_before_close": 9130,
+      "passed": true,
+      "decode_ns": 246133385347,
+      "native_parser_rejection": false,
+      "native_tool_calls": 1,
+      "tail": {
+        "16": {
+          "tokens": 938,
+          "matched": 26,
+          "in_prompt": 0,
+          "in_prior_reasoning": 26,
+          "in_recent_window": 3
+        },
+        "32": {
+          "tokens": 938,
+          "matched": 0,
+          "in_prompt": 0,
+          "in_prior_reasoning": 0,
+          "in_recent_window": 0
+        },
+        "64": {
+          "tokens": 938,
+          "matched": 0,
+          "in_prompt": 0,
+          "in_prior_reasoning": 0,
+          "in_recent_window": 0
+        }
+      },
+      "dry": {
+        "64": {
+          "penalized_tail_tokens": 2,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 11
+        },
+        "256": {
+          "penalized_tail_tokens": 13,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 13
+        },
+        "1024": {
+          "penalized_tail_tokens": 29,
+          "natural_close_deduction": 0.0,
+          "independent_checks": 13
+        }
+      }
+    }
+  ]
+}
