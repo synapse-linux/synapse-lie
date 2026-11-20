@@ -113,6 +113,16 @@ JSON syntax rejections. Four invalid backslash escapes all occurred in
 On four further replies the parser reported that it expected a comma. The 52 captured client
 requests from the scheduler and both regex repeats contained only `model`
 and `messages`. Harbor had requested the JSON in its prompt.
+
+The model had already written five correctly escaped period examples in
+the analysis fields of turns 3 and 4 of the same regex trial. Both original
+JSON responses occurred verbatim in the HTTP messages and physical input
+for the rejected turn 5. In overfull-hbox, a correctly escaped example on
+turn 10 also reached the input for the later rejection on turn 21. At the
+eight physical decisions that started or continued the four invalid escapes,
+the earlier and selected repetition penalties changed zero candidate logits,
+including with the additional bracket breaker. The successful bracket regex
+retry had no such period escape in its five analysis fields.
 [Native parser, HTTP fields and sampler checks](development/validation/mini-regex-escape-support-2026-11-20.json).
 
 The November 19 transfer run shows two different timing regressions. On COBOL the two medium profiles both passed. The newer run took 249.50 s longer, of which 246.73 s came from the model API calls. On the Git task the newer run took 168.35 s longer and its model calls took 35.20 s less. The SSH account check failed on this run. OCaml exhausted its setup deadline before its first call. [Wall time, agent time and model API time from the original receipts](development/validation/mini-medium-transfer-timings-r1263-2026-11-19.json).

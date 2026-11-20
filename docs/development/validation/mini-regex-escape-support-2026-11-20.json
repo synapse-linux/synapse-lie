@@ -273,5 +273,276 @@
       "release_sha256": "2dd29c7aa811dfcd0a78b818e55a98afc5ace4fbab98ba5fbd9295bc360ba1d7"
     }
   },
-  "limits": "Conditional probabilities use the recorded prefix at temperature 1. Parser comparisons keep the rest of the recorded reply fixed. The upper bound assigns all probability outside the top 20 to legal initial escape bytes. Earlier medium, high, selected medium and retries are separate trials. No new generation or score is implied."
+  "limits": "Conditional probabilities use the recorded prefix at temperature 1. Parser comparisons keep the rest of the recorded reply fixed. The upper bound assigns all probability outside the top 20 to legal initial escape bytes. Earlier medium, high, selected medium and retries are separate trials. No new generation or score is implied.",
+  "physical_histories_and_controls": {
+    "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+    "source_sha256": {
+      "physical-decisions.json": "3fc4190baa1dbc7f82c5f15a99b341a08f450f507e66be0d89cd1530d33f8e66",
+      "escape-decisions.py": "543f59cd8beb03b9080559e411bbff2df7dba2b618801775730c5553fe61c17f",
+      "natural-controls.py": "8c2a12839e643fec9423d7695ee52645925ab03874a9c91b65cd244a48c1470c",
+      "natural-controls.json": "ec477f95695f3db7d41c31c2e358367a9a9f7e6090205239d58143e7b3bd2566",
+      "history-controls.py": "7d8401edc5da9b5c4eafc7dfc9555dff861c0aab9c1497515cd9065b64d32da9",
+      "history-controls.json": "d7a5248e399b5634b5b8bf7b55da3fc42d9c12fcb75c9c1a025e90d9b4858a96"
+    },
+    "decisions": [
+      {
+        "scope": "halo-q2-mini-regex-repeat-20261119-r1266",
+        "task": "regex-log",
+        "turn": 5,
+        "position": "escape_start",
+        "prompt_plus_generated_tokens": 13560,
+        "observed_token_id": 15313,
+        "first_token_in_one_legal_spelling": 6,
+        "original_output_sha256": "cc6a1ec92718976a62c3d9398d42c9b88cd379c74f480c07c7aea841eed70897",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      },
+      {
+        "scope": "halo-q2-mini-regex-repeat-20261119-r1266",
+        "task": "regex-log",
+        "turn": 5,
+        "position": "escape_continuation",
+        "prompt_plus_generated_tokens": 13561,
+        "observed_token_id": 13,
+        "first_token_in_one_legal_spelling": 18261,
+        "original_output_sha256": "cc6a1ec92718976a62c3d9398d42c9b88cd379c74f480c07c7aea841eed70897",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      },
+      {
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "task": "headless-terminal",
+        "turn": 127,
+        "position": "escape_start",
+        "prompt_plus_generated_tokens": 33103,
+        "observed_token_id": 19185,
+        "first_token_in_one_legal_spelling": 318,
+        "original_output_sha256": "16ebe4f563e8ca8ceb3207fa51c9d99ec7cda1e6f2a84ff91153c5c837363a3a",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      },
+      {
+        "scope": "halo-q2-mini-length8-full-20261114-r1094",
+        "task": "headless-terminal",
+        "turn": 127,
+        "position": "escape_continuation",
+        "prompt_plus_generated_tokens": 33104,
+        "observed_token_id": 87,
+        "first_token_in_one_legal_spelling": 3351,
+        "original_output_sha256": "16ebe4f563e8ca8ceb3207fa51c9d99ec7cda1e6f2a84ff91153c5c837363a3a",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "overfull-hbox",
+        "turn": 8,
+        "position": "escape_start",
+        "prompt_plus_generated_tokens": 15369,
+        "observed_token_id": 59,
+        "first_token_in_one_legal_spelling": 3312,
+        "original_output_sha256": "ce476825276babca79f2c225056bd069ca0f324eedc253337663b361fc5ef728",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "overfull-hbox",
+        "turn": 8,
+        "position": "escape_continuation",
+        "prompt_plus_generated_tokens": 15370,
+        "observed_token_id": 71,
+        "first_token_in_one_legal_spelling": 59,
+        "original_output_sha256": "ce476825276babca79f2c225056bd069ca0f324eedc253337663b361fc5ef728",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "overfull-hbox",
+        "turn": 21,
+        "position": "escape_start",
+        "prompt_plus_generated_tokens": 43641,
+        "observed_token_id": 1088,
+        "first_token_in_one_legal_spelling": 24193,
+        "original_output_sha256": "57e2cc88490a10c0014ed4c4906fc325290fa800a3e86c5db44c1e9d8653e972",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "overfull-hbox",
+        "turn": 21,
+        "position": "escape_continuation",
+        "prompt_plus_generated_tokens": 43642,
+        "observed_token_id": 43265,
+        "first_token_in_one_legal_spelling": 59,
+        "original_output_sha256": "57e2cc88490a10c0014ed4c4906fc325290fa800a3e86c5db44c1e9d8653e972",
+        "penalized_token_count": {
+          "earlier": 0,
+          "selected": 0,
+          "selected_add_bracket": 0
+        }
+      }
+    ],
+    "successful_examples_by_trial": {
+      "halo-q2-mini-regex-repeat-20261119-r1266/regex-log": {
+        "recorded_replies": 15,
+        "accepted_replies": 13,
+        "accepted_strict_json": 13,
+        "analysis_with_same_escape": 2,
+        "matching_occurrences": 5,
+        "backslash_pair_in_one_token": 5
+      },
+      "halo-q2-mini-regex-bracket-20261120-r1270/regex-log": {
+        "recorded_replies": 5,
+        "accepted_replies": 5,
+        "accepted_strict_json": 5,
+        "analysis_with_same_escape": 0,
+        "matching_occurrences": 0
+      },
+      "halo-q2-mini-high-selected-full-20261115-r1118/overfull-hbox": {
+        "recorded_replies": 26,
+        "accepted_replies": 21,
+        "accepted_strict_json": 21,
+        "analysis_with_same_escape": 5,
+        "matching_occurrences": 5,
+        "backslash_pair_in_one_token": 4
+      },
+      "halo-q2-mini-length8-full-20261114-r1094/overfull-hbox": {
+        "recorded_replies": 16,
+        "accepted_replies": 16,
+        "accepted_strict_json": 16,
+        "analysis_with_same_escape": 0,
+        "matching_occurrences": 0
+      }
+    },
+    "visible_history_matches": [
+      {
+        "scope": "halo-q2-mini-regex-repeat-20261119-r1266",
+        "task": "regex-log",
+        "turn": 5,
+        "request_sha256": "f1aaeee2fc616eee7a65c1200fe8c8f9186be0b6dc31fc7a71a73be3c53cab3f",
+        "physical_prompt_ids_sha256": "ed98bbfff659d3019e6dbd0b893db0992b1c67bbdec942b449b31da572d99657",
+        "checks": [
+          {
+            "previous_turn": 3,
+            "source_output_sha256": "f8f7b42e27fecac3e6ef3a8156c43d99e8266cbaf9f87f74957c845b77b38c69",
+            "correct_escaped_occurrences": 2,
+            "complete_visible_json_in_assistant_messages": 1,
+            "complete_visible_json_in_physical_prompt": 1
+          },
+          {
+            "previous_turn": 4,
+            "source_output_sha256": "5932bfa82386fc1fed10f6f2ee77d56fdad9d8e582f314b70a14cda98f9cb574",
+            "correct_escaped_occurrences": 3,
+            "complete_visible_json_in_assistant_messages": 1,
+            "complete_visible_json_in_physical_prompt": 1
+          }
+        ]
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "overfull-hbox",
+        "turn": 21,
+        "request_sha256": "44a176dad9c035f431b192dcfc5b3e070a812f72127588b6a0086024241d8f1d",
+        "physical_prompt_ids_sha256": "a089c94f6e87da628d852f6fa1b13532a7213bdcc6a31e0f914dc9a1c05c23c6",
+        "checks": [
+          {
+            "previous_turn": 10,
+            "source_output_sha256": "b7bedab3c4c90f37d9a3aa505ad4e08e6510a74ccace3d09d7b5edebdbfe0870",
+            "correct_escaped_occurrences": 1,
+            "complete_visible_json_in_assistant_messages": 1,
+            "complete_visible_json_in_physical_prompt": 1
+          }
+        ]
+      }
+    ],
+    "matched_pair": {
+      "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+      "preparation_only": true,
+      "records": [
+        {
+          "alternative_first_token": 6,
+          "cache_tokens": 8192,
+          "case_sha256": "bc861c071a22a65d71a41a71f1400cac4ccc763591376d5c974f3e5d7cb0c615",
+          "name": "observed_error",
+          "observed_token": 15313,
+          "output_sha256": "cc6a1ec92718976a62c3d9398d42c9b88cd379c74f480c07c7aea841eed70897",
+          "physical_prefix_sha256": "e4f246092815b7b6d7a4f42b30c6c74559ba78812351e016ded5362e75169b71",
+          "previous_output": 255,
+          "prompt_sha256": "ed98bbfff659d3019e6dbd0b893db0992b1c67bbdec942b449b31da572d99657",
+          "prompt_tokens": 13305,
+          "turn": 5,
+          "witness_sha256": "7af9271938ba57157143304ff3224bed2e86fb0ca77bacdab79d295a0ceac4e1"
+        },
+        {
+          "alternative_first_token": 59,
+          "cache_tokens": 4096,
+          "case_sha256": "a1a938d98d4058e0fad77c74c9918ef960a9015e218872137fc1f2a10ae6a538",
+          "name": "observed_correct",
+          "observed_token": 3312,
+          "output_sha256": "5932bfa82386fc1fed10f6f2ee77d56fdad9d8e582f314b70a14cda98f9cb574",
+          "physical_prefix_sha256": "6abb23ef8ec95f96726a90796c0a182e95dd575b9fb6f6187e61697e55d0b1de",
+          "previous_output": 312,
+          "prompt_sha256": "151bdfa2a5bf28d02b7d416010edd0a668529e35fae9d353b71c70a17ffaf5da",
+          "prompt_tokens": 9620,
+          "turn": 4,
+          "witness_sha256": "0627ae4f030515065f9ac20c0b478f2ac8907be84c4fb80f8b236dd2ce45db00"
+        }
+      ],
+      "selection": "Among previously accepted occurrences on the same original trial, maximize identical contiguous bytes before the first backslash. Break ties by nearest preceding turn and token position.",
+      "source_plan_sha256": "8e67c075644e7f3af809f68e9ba88d92ffed20b0347628d264da624ffddf21a8",
+      "source_strong_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "successful_candidates": [
+        {
+          "index": 3723,
+          "matching_bytes_before_slash": 0,
+          "turn": 3
+        },
+        {
+          "index": 3732,
+          "matching_bytes_before_slash": 0,
+          "turn": 3
+        },
+        {
+          "index": 290,
+          "matching_bytes_before_slash": 0,
+          "turn": 4
+        },
+        {
+          "index": 305,
+          "matching_bytes_before_slash": 3,
+          "turn": 4
+        },
+        {
+          "index": 312,
+          "matching_bytes_before_slash": 4,
+          "turn": 4
+        }
+      ],
+      "trajectory_sha256": "86600aaf4599d27d7ce7f8144b2326ebd2033427ce76b92a8f6428c2a0384710"
+    }
+  }
 }
