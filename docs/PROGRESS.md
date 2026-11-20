@@ -1,3 +1,12 @@
+## 2026-11-20 — Repetition penalty changed a calendar digit in regex-log replay
+
+At the first selected run's recorded digit, the Q2 model favored the correct
+`0` over `1` by 8.39 logit units. The selected repetition penalty reversed the
+ranking. Adding `[` as a sequence breaker raised the filtered probability of
+`0` from 6.72% to 100%. On the earlier medium prefix it stayed at 100%.
+Both GPU captures passed independent review. The separate failed Mini repeat
+used a 29-day limit and remains open. [Measurements and closure](development/validation/mini-regex-day-targets-r1268-2026-11-20.json).
+
 ## 2026-11-19 — Effect of a DRY sequence breaker on Mini output
 
 A CPU replay tested adding `[` to the selected repetition settings. It

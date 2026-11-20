@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
-**November 19 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
+**November 20 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
 On the three selected-medium empty replies, both LIE and Gufo's published
 response parser returned zero visible bytes from the same saved LIE output.
@@ -143,9 +143,20 @@ tokens. Every competitor kept its score at all 245 recorded stops, including
 the three empty finals. On six saved diagnostic model rows from Headless,
 Cython and nginx, all adjusted logits and filtered probabilities stayed
 identical. On the separate SPARQL reasoning cycle, both settings penalized
-243,817 of 243,842 emitted tokens. The missing measurement for the calendar
-case is the probability of zero versus one at the recorded prefix.
+243,817 of 243,842 emitted tokens.
 [Policy, per-task counts and full-row comparisons](development/validation/mini-dry-square-bracket-2026-11-19.json).
+
+R1268 reconstructed the two calendar prefixes on the GPU. On the first selected
+prefix, the raw score for `0` exceeded the score for `1` by 8.389. The DRY
+deduction of 9.379 reversed their order. After top-k and top-p filtering, the
+probabilities were 6.72% for `0` and 18.08% for `1`. Adding `[` to the
+breakers changed one score and left only `0` in the sampling distribution.
+On the earlier medium prefix, both breaker settings gave `0` a probability
+of 100%. In the saved first expression, editing that digit in the capturing
+group recovered all eight missing dates with zero false positives on the 396
+probes. The original verifier's 25 lines returned the same nine dates for both
+expressions. The original random draw is unavailable. A full task score with
+the extra breaker remains unmeasured. [Numerical results and calendar checks](development/validation/mini-regex-day-targets-r1268-2026-11-20.json).
 
 At the first selected solution's incorrect digit, both DRY settings
 deducted 9.37890625 from the logit for `0`. They left the emitted `1`
