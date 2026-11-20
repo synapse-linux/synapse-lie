@@ -3,6 +3,19 @@
 
 **November 20 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
+The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
+of 8,192 reasoning tokens per reply. With the same binary and settings apart
+from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in
+4 min 03 s versus 11 min 12 s. The new run generated 12,078 tokens in four
+replies. Only the first needed forced closure. All four had visible content.
+Harbor reported zero parser warnings or rejections. The first expression
+gave a wrong match on the original sample. The agent revised it on turn 2,
+and the final expression passed the original verifier and 396 calendar checks.
+Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
+8,192 reasoning tokens. They occurred in regex-log, mailman, the scheduling
+task and build-cython-ext. The effect of this limit on the other tasks is open.
+[Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
+
 The November 20 nginx repeat passed in 3 min 35 s. All four replies contained
 visible content and matched the original Harbor parser and command records.
 Each reply ended at a position where the target sampler retained only the

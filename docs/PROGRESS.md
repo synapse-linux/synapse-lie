@@ -1,3 +1,16 @@
+## 2026-11-20 — Original regex-log passed in 6 min 52 s with a per-reply budget
+
+The medium Q2 server with embedded MTP received an explicit reasoning budget
+of 8,192 tokens per reply. The same binary and original task previously passed
+in 16 min 32 s with the budget unset. Only the first reply reached the limit.
+Across the task the model generated 12,078 tokens, down from 35,767.
+The original verifier accepted the revised expression from turn 2. It also
+matched all 366 valid dates and excluded all 30 invalid dates in a separate
+calendar check. Both service ports passed the second post-release check.
+The first external check reported both ports unavailable. The repeat uses
+an experimental setting and leaves the selected first-attempt score unchanged.
+[Native receipts, token counts, timings and calendar checks](development/validation/mini-regex-budget-r1280-2026-11-20.json).
+
 ## 2026-11-20 — Reference repeats differ before the final residual mixer
 
 At the ambiguous escape in `regex-log` turn 5, four independent reference
