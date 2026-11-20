@@ -88,6 +88,21 @@ acceptance and RNG state. The original endpoint's logits and RNG are still
 unavailable. TB-A02 remains open.
 [Live stop decisions and source bindings](development/validation/mini-sqlite-live-stop-r1262-2026-11-19.json).
 
+For SQLite turn 8, a separate GPU diagnostic forced the recorded 5,176-token
+prompt and the original reasoning up to the last period. Before the period,
+the target assigned it probability one after filtering. After the period the
+two remaining choices were a space followed by “Use” (87.98%) and end of
+turn (12.02%). Turning the repetition penalty off produced identical logits
+and probabilities. Cold evaluation and a 2,048-token RAM restore matched bit
+for bit across all 248,320 logits at both positions.
+
+With seed 42 the MTP draft proposed a newline, which the target rejected.
+A residual draw then selected end of turn. Direct target sampling with the
+same initial seed selected “ Use”. On 1,048,576 CPU draws using the measured
+distributions and the production sampler, AR stopped 12.027% of the time and
+MTP stopped 12.041%. The original turn's random state remains unavailable.
+[GPU comparisons, sampled probabilities and CPU replay](development/validation/mini-sqlite-original-stop-r1272-2026-11-20.json).
+
 The ten selected trajectories contain five warning-only turns and three
 parser rejections whose repair messages also carried warnings. The latter
 occurred on Cython, nginx and SQLite. Earlier counts of forwarded warnings

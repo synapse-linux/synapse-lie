@@ -1,3 +1,12 @@
+## 2026-11-20 — SQLite empty reply traced to a two-token sampling decision
+
+Immediately after the recorded final period, the reconstructed Q2 target gave
+end of turn a 12.02% probability. The repetition penalty changed zero logits.
+The 2,048-token RAM restore and the cold execution produced identical rows.
+Across 1,048,576 CPU draws, AR and speculative verification reproduced the
+target stop frequency to within 0.02 percentage points on this position.
+[Release, rows and measured frequencies](development/validation/mini-sqlite-original-stop-r1272-2026-11-20.json).
+
 ## 2026-11-20 — OCaml and overfull-hbox pass with the original Mini setup
 
 Harbor awarded 1.0 to each of the two tasks that previously timed out before
