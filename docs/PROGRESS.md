@@ -1,3 +1,14 @@
+## 2026-11-20 — Premature end-of-turn probability at the original nginx and SQLite positions
+
+The same-weight reference assigned end of turn zero probability at the SQLite
+position in all four processes. LIE assigned it 12.02%. At the nginx position,
+the four reference values ranged from zero to 24.22%, compared with 41.91%
+in LIE. The GPU window closed with eight successful processes, matching local
+and remote reviews, and all 87 artifact hashes verified. The probability
+difference is already present before sampling. Q8 output-projection checks
+also locate a numerical difference at its input. The original tasks retain
+their scores. [Measurements and receipts](development/validation/mini-empty-reference-r1282-2026-11-20.json).
+
 ## 2026-11-20 — APT archive cleanup explains repeated downloads in Mini setup diagnostics
 
 Both affected task images removed all prepared archives during an index update.

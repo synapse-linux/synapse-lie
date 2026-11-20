@@ -3,6 +3,33 @@
 
 **November 20 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
+An independent backend replayed the exact inputs at the three selected medium
+replies that ended during reasoning. Each probability below is the chance of
+drawing the end-of-turn token at that single recorded position, with the same
+weights, physical input and sampler settings. Each reference column shows two
+fresh processes. The Cython measurements come from the earlier R1255 run.
+
+| Original empty reply | LIE | Reference, automatic BLAS precision | Reference, F32 BLAS |
+| --- | ---: | ---: | ---: |
+| nginx, turn 3 | 41.91% | 0% / 0% | 24.22% / 2.18% |
+| SQLite, turn 8 | 12.02% | 0% / 0% | 0% / 0% |
+| Cython, turn 36 | 87.41% | 18.74% / 14.14% | 69.89% / 79.43% |
+
+On SQLite, all four reference draws had a single eligible token, a space
+followed by “Use”. LIE retained both that token and end of turn. On nginx and
+SQLite, removing DRY left every probability identical across both backends.
+On each of these two cases, two independent reconstructions of the Q8 output
+projection recovered identical codes and scales for each observed row. The
+maximum error on held-out logits was below 0.000003. The input to the final
+projection already differed, across all 80 quantization blocks. Conservative
+rounding intervals give opposite signs for 238–284 of 2,560 coordinates on
+nginx and 259–303 on SQLite. A change in a positive scale factor alone cannot
+reverse those signs. SQLite's two F32 reference processes produced identical
+full-vocabulary rows, making that pair a repeatable control for inspecting
+the computation before the output projection. The first divergent operation
+remains unknown, and A02 remains open.
+[Token probabilities, reference repeats and held-out checks](development/validation/mini-empty-reference-r1282-2026-11-20.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in
