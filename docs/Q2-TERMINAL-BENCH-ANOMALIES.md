@@ -50,6 +50,18 @@ backend difference at the first draw. They leave the responsible operation
 and the reference's next-token probabilities unmeasured.
 [Four reference processes, logits and within-mode variation](development/validation/mini-regex-escape-reference-r1276-2026-11-20.json).
 
+For that same draw, a reconstruction from the logits puts the difference
+upstream of the final matrix multiplication. Two independent sets of 5,120
+output-weight rows recovered identical Q8 codes and scales for each backend
+run. The largest logit error on 2,071 held-out tokens was 0.00000207.
+Under the two backends' block quantization rule, between 1,993 and 2,079 of
+2,560 coordinates had disjoint ranges of possible input values when comparing
+LIE with the four reference runs. Repeats within the reference also differed.
+The first divergent operation remains unknown. The next comparison needs the
+input and output of the final residual mixer at token position 13,559, after
+the original 255 single-token steps.
+[Held-out predictions, controls and six comparisons](development/validation/mini-regex-output-head-2026-11-20.json).
+
 The two tasks that previously exceeded Harbor's 120-second recording-tool deadline
 both passed on November 20. The same original installer exited successfully in
 7.70 s on OCaml and 11.61 s on overfull-hbox. The retries used the original

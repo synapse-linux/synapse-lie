@@ -1,0 +1,126 @@
+{
+  "task": "regex-log",
+  "turn": 5,
+  "prompt_tokens": 13305,
+  "forced_single_token_steps": 255,
+  "physical_prefix_sha256": "e4f246092815b7b6d7a4f42b30c6c74559ba78812351e016ded5362e75169b71",
+  "token_ids_compared": [
+    6,
+    15313
+  ],
+  "source_reference": "mini-regex-escape-reference-r1276-2026-11-20.json",
+  "source_reference_sha256": "524d25212344a566464c1ad7a0221fc9db5426bf29e13e28c2aa9acb24a218b5",
+  "source_logits_sha256": {
+    "auto-a": "6841faf26891d1316d9bba4ad30c734f7644a81bbe28d340f9ab029c5b2daabd",
+    "auto-b": "83560dca5570e0d8240b6381e8d1d675abcc5962135aaf5ae926da259c3a9a8b",
+    "f32-a": "10a70ab4f0c4a76189a8378feb80e4eea1911420765847e089b5cd5f603f59bf",
+    "f32-b": "88d132ce358ba8ece10d90de4476e62031d21d18de62e4b02a265bb3d0f1bf81",
+    "lie": "c261cce112a4098e5577e92166ed29163dc851dd0cd3b69442bc98271a34da2c"
+  },
+  "method": {
+    "tensor": "output.weight",
+    "weight_type": "Q8_0",
+    "vocabulary": 248320,
+    "activation_width": 2560,
+    "block_width": 32,
+    "blocks": 80,
+    "seed": 1278,
+    "train_rows_per_independent_fit": [
+      5120,
+      5120
+    ],
+    "random_holdout_rows": 2048,
+    "additional_high_score_holdout_rows": 23,
+    "row_selection": "The four row sets are disjoint. Training excludes blocks containing the highest-scoring tokens.",
+    "reconstruction": "Fit a centered FP64 affine projection to original logits on each training set. Snap inferred activations to integer codes and binary16 scales, then predict held-out logits using the original weights without a fitted bias.",
+    "intervals": "Bound the original float scale by the two binary16 rounding midpoints and each integer code by its half-step rounding interval. Expand the resulting coordinate bounds by eight relative float32 epsilons before testing intersection.",
+    "source_quantizers": [
+      "kernels/hip/qwen_flash/vector.hip",
+      "ggml/src/ggml-cuda/quantize.cu"
+    ],
+    "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0"
+  },
+  "controls": {
+    "two_fits_identical_codes_and_scales_for_all_five_rows": true,
+    "permuted_random_holdout_r2_range": [
+      -1.1906154995993905,
+      -0.9337442828990195
+    ],
+    "injected_single_token_logit_shift_detected": 0.8,
+    "adjacent_rounding_intervals_overlap": true,
+    "two_step_intervals_disjoint": true,
+    "off_grid_synthetic_control_detected": true,
+    "training_condition_numbers": [
+      46.30921822629509,
+      43.25431730526504
+    ]
+  },
+  "max_absolute_heldout_logit_error": 2.0687457435997203e-06,
+  "max_absolute_two_token_margin_error": 2.857366780517623e-06,
+  "max_distance_from_integer_grid_in_quant_steps": 3.869391407818057e-05,
+  "pairwise_comparisons": [
+    {
+      "first": "lie",
+      "second": "auto-a",
+      "change_in_apostrophe_margin": 1.220602035522461,
+      "disjoint_coordinates": 2024,
+      "blocks_with_disjoint_coordinates": 80
+    },
+    {
+      "first": "lie",
+      "second": "f32-a",
+      "change_in_apostrophe_margin": 0.7510509490966797,
+      "disjoint_coordinates": 1993,
+      "blocks_with_disjoint_coordinates": 80
+    },
+    {
+      "first": "lie",
+      "second": "f32-b",
+      "change_in_apostrophe_margin": 1.2720623016357422,
+      "disjoint_coordinates": 2064,
+      "blocks_with_disjoint_coordinates": 80
+    },
+    {
+      "first": "lie",
+      "second": "auto-b",
+      "change_in_apostrophe_margin": 1.5248527526855469,
+      "disjoint_coordinates": 2079,
+      "blocks_with_disjoint_coordinates": 80
+    },
+    {
+      "first": "auto-a",
+      "second": "auto-b",
+      "change_in_apostrophe_margin": 0.30425071716308594,
+      "disjoint_coordinates": 1549,
+      "blocks_with_disjoint_coordinates": 80
+    },
+    {
+      "first": "f32-a",
+      "second": "f32-b",
+      "change_in_apostrophe_margin": 0.5210113525390625,
+      "disjoint_coordinates": 1900,
+      "blocks_with_disjoint_coordinates": 80
+    }
+  ],
+  "interpretation": "The prequantization input intervals already separate the backends for this prefix. The final matrix multiplication alone cannot explain the two-token margin difference under the recorded quantization rule. Reference repeats also disagree.",
+  "limitation": "Reconstruction from logits, without a direct activation capture. The first divergent operation and the cause of the original verifier failure remain undetermined.",
+  "follow_up": "Capture the residual streams at the final mixer and its output before Q8 packing on the last forced token, position 13559, using the recorded prefill and singleton decode schedule.",
+  "execution": {
+    "new_original_task_attempts": 0,
+    "gpu_used": false,
+    "bytes_sampled_from_output_weights": 33485920,
+    "quant_grid_cpu_run_elapsed_seconds": 25.831360242009396,
+    "peak_sampled_cpu_c": 75.75,
+    "sampled_weights_and_fitted_vectors_remained_on_model_host": true
+  },
+  "local_evidence": "evidence/mini-regex-output-projection-20261120",
+  "file_hashes": {
+    "sample-plan.json": "43905621b36a466f350ff2dfdd9a64f4f90ac1813f3928fe4d6812372872e28c",
+    "descriptor.json": "9e7babd4bb244f5ff725e425ff2413137c482d68ee44efa121de144cb23b6df3",
+    "on-host-affine.py": "04c8cd3d6b4896b01681d47aa63fbdeff9ed4c9c40fb7499938fc6320e140c63",
+    "on-host.py": "78102ab40ea13729ada5a224d23e892d81c96827eff1f5fbfcddcd5fee780bb0",
+    "grid.py": "5994c397a8811936715f50a5e6bc70b86d2a92bbdd99ba90966e9adb78e8fea9",
+    "fit-report.json": "826eb7c8253e4fca7ca6ddedf0c29032049520d460f88044aaa663208f3dc046",
+    "grid-report.json": "9e0df1f244af5b8f85c5cc55ec38a29c11623916f3d5d7e45fb53fd600290391"
+  }
+}

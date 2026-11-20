@@ -1,3 +1,13 @@
+## 2026-11-20 — Regex escape discrepancy traced to the output projection input
+
+The two possible escape tokens on regex-log turn 5 were withheld from a
+reconstruction of the output projection input. Across LIE and four reference
+processes, the reconstruction reproduced their logit margin within 0.000003.
+All 80 quantization blocks contained at least one input coordinate with disjoint
+value ranges in each LIE–reference comparison. This CPU analysis reused the
+recorded logits. The regex trial retains its original verifier outcome.
+[Quantization bounds, reference repeats and evidence hashes](development/validation/mini-regex-output-head-2026-11-20.json).
+
 ## 2026-11-20 — All four nginx end-of-turn decisions reproduced
 
 Original Mini awarded nginx-request-logging reward 1 in 214.91 s. All four
