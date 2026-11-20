@@ -1,3 +1,13 @@
+## 2026-11-21 — SQLite empty reply, largest decoder updates at blocks 44–46
+
+For the previously captured SQLite turn 8, subtracting each block's incoming
+residual singled out blocks 44, 45 and 46. Together their updates account for
+76.30% of the signed projection onto the final residual difference. At each
+of these blocks, less than 2% of the squared update difference falls outside
+the span of the two recorded attention outputs. Both engines received different
+block inputs. An experiment holding the inputs fixed is still needed to
+identify the source of the divergence. [Measurements and method](Q2-TERMINAL-BENCH-ANOMALIES.md#sqlite-turn-8-residual-updates).
+
 ## 2026-11-20 — Original SQLite stop traced through all 48 decoder blocks
 
 Two GPU replays followed the original turn's 5,176 prompt IDs and 192 forced

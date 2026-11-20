@@ -100,6 +100,33 @@ already reproduced the same native output scores both cold and with the
 2,048-token prompt restore. A02 remains open.
 [Per-layer measured values, scalar fits and GPU receipts](development/validation/mini-sqlite-decode-layers-r1289-2026-11-20.json).
 
+#### SQLite turn 8 residual updates
+
+Subtracting the incoming residual at each block removes the difference already
+present at its entrance. For the same decode position (5,367), the three
+largest absolute update differences occur at blocks 44–46. The signed
+projection measures the alignment of each update difference with the final
+residual difference, divided by the squared norm of that final difference.
+The projections across blocks 2–47 plus the block 1 starting state sum to 1.
+Block 1 has a separate PLE input and its update is excluded.
+
+| Block | RMS difference between updates | Signed projection | Squared difference outside both attention directions |
+| ---: | ---: | ---: | ---: |
+| 44 | 0.07136 | 12.66% | 1.72% |
+| 45 | 0.09092 | 21.19% | 1.45% |
+| 46 | 0.13315 | 42.45% | 1.88% |
+| 47 | 0.04460 | 5.29% | 64.60% |
+
+The direct attention update for each stream is a scalar multiple of its
+engine's recorded attention vector. A change outside the span of both vectors
+therefore requires a change in the feed-forward update, up to rounding.
+Changes inside the span can come from either branch. After removing each
+engine's own attention direction, the four stream updates agree with a single
+feed-forward direction to a relative residual below 0.000001 at every measured
+block. The attention outputs and their gates at blocks 44–46 are the next
+places to compare with identical inputs. The projection does not measure a
+kernel's causal effect on the stop score. [CPU analysis](../tools/qualification/decoder_residual_updates.py) · [Per-block results](development/validation/mini-sqlite-residual-updates-r1291-2026-11-21.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in
