@@ -1,3 +1,16 @@
+## 2026-11-20 — Post-reboot SQLite readback contained output logits
+
+On the new .157 boot, four SQLite F32 replays reproduced the complete reference
+logit vector. Both NextN exports contained the first 7,680 output logits in
+their last 7,680 coordinates. The archived review checked shape, finiteness and
+repeatability, and passed. The four-stream interpretation failed the subsequent
+byte comparison. The qualification client now rejects the untyped readback
+at build time. Its alternate export reads the two named graph tensors with
+shape checks and rejects the observed overlap. The CPU fixture, its sanitized
+build and the masked original-input check passed. The reference-to-LIE
+residual comparison still requires qualifying the typed export on the GPU.
+[Four replays, duplicate bytes and release](development/validation/mini-sqlite-nextn-output-alias-r1286-2026-11-20.json).
+
 ## 2026-11-20 — SQLite end-of-turn score isolated in the saved sampler input
 
 At the original SQLite empty reply, exchanging just the end-of-turn score

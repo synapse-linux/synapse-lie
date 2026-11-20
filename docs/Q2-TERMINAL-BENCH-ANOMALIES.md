@@ -54,6 +54,14 @@ margin was −5.948866. Increasing precision in the final mixer and projection
 therefore leaves the 3.96-logit discrepancy on this position. The investigation
 continues at the input to the final mixer. [Component check, reference controls and release](development/validation/mini-sqlite-final-head-r1283-2026-11-20.json).
 
+After the .157 reboot, all four SQLite control/readback replays reproduced the
+same 248,320 logits, including the −5.948866 reference margin. In both exports,
+coordinates 2,560 through 10,239 of the reported four-stream input were
+byte-identical to output logits 0 through 7,679. Exclude the stream differences
+and shadow projections based on those exports. This identifies a diagnostic
+failure. The original evidence about the sampled SQLite stop still stands.
+[Residual rejection and original receipts](development/validation/mini-sqlite-nextn-output-alias-r1286-2026-11-20.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in

@@ -16,5 +16,7 @@ typedef struct {
 } lie_qual_reference_head_trace;
 
 bool lie_qual_reference_head_callback(struct ggml_tensor *, bool ask, void *);
+bool lie_qual_reference_head_independent(const lie_qual_reference_head_trace *,
+                                        const float *logits, size_t logit_count);
 
 #endif

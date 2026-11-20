@@ -7,9 +7,10 @@
 #include "reference_prefix_input.h"
 #include "llama.h"
 #ifdef LIE_QUAL_REFERENCE_NEXTN
-#include <stdbool.h>
-extern bool lie_qual_reference_nextn_enable(struct llama_context *);
-extern const float *lie_qual_reference_nextn_row(struct llama_context *);
+#error "Untyped NextN readback cannot qualify four residual streams; use the typed head trace"
+#endif
+#if defined(LIE_QUAL_REFERENCE_HEAD_ROWS) && !defined(LIE_QUAL_REFERENCE_HEAD_TRACE)
+#error "Raw final-head capture requires the typed graph observer"
 #endif
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
 #include "reference_head_trace.h"
@@ -159,7 +160,7 @@ static bool decode(struct llama_context *ctx, struct llama_batch *batch,
     return ok;
 }
 
-#ifndef LIE_QUAL_REFERENCE_HEAD_TRACE
+#if !defined(LIE_QUAL_REFERENCE_HEAD_TRACE) || defined(LIE_QUAL_REFERENCE_HEAD_ROWS)
 static bool write_values(int dir, const char *name, const float *row, size_t count, char hash[65]) {
     if (!name || !row || !count || count > VOCAB) return false;
     size_t bytes = count * sizeof(float), at = 0;
@@ -183,9 +184,10 @@ static bool write_values(int dir, const char *name, const float *row, size_t cou
 static bool write_row(int dir, const float *row, char hash[65]) {
     return write_values(dir,"target-logits.f32",row,VOCAB,hash);
 }
-#else
+#endif
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
 /* Only these aggregates leave the model process. No element of either
- * activation row is saved, and the full logit vector is not serialized. */
+ * activation row is saved unless HEAD_ROWS is explicitly enabled. */
 static json_object *head_summary(const float *row, size_t count) {
     char hash[65];
     if (!digest(row, count*sizeof(*row), hash)) return NULL;
@@ -408,13 +410,6 @@ int main(int argc, char **argv) {
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
         head.active = i + 1 == n_prefix;
 #endif
-#ifdef LIE_QUAL_REFERENCE_NEXTN
-        /* Enable readback only for the final singleton. Prior physical tokens
-         * retain the standard reference graph and allocation schedule. */
-        if (i + 1 == n_prefix && !lie_qual_reference_nextn_enable(ctx)) {
-            status = "NEXTN_ROW_GEOMETRY_INVALID"; goto done;
-        }
-#endif
         if (!decode(ctx, &batch, prefix + i, 1, n_prompt + i)) {
             status = "GPU_FORWARD_FAILED"; goto done;
         }
@@ -443,11 +438,16 @@ int main(int argc, char **argv) {
         status = "LOGIT_EXPORT_FAILED"; goto done;
     }
 #endif
-#ifdef LIE_QUAL_REFERENCE_NEXTN
-    char nextn_hash[65];
-    const float *hidden = n_prefix ? lie_qual_reference_nextn_row(ctx) : NULL;
-    if (!hidden || !write_values(dir, "final-head-input.f32", hidden, 10240, nextn_hash)) {
-        status = "NEXTN_ROW_EXPORT_FAILED"; goto done;
+#ifdef LIE_QUAL_REFERENCE_HEAD_ROWS
+    char artifact_hash[65];
+    if (!lie_qual_reference_head_independent(&head, row, VOCAB)) {
+        status = "HEAD_TRACE_OVERLAPS_LOGITS"; goto done;
+    }
+    if (!write_values(dir, "final-head-input.f32", head.residual,
+                      LIE_QUAL_HEAD_STREAMS * LIE_QUAL_HEAD_WIDTH, artifact_hash) ||
+        !write_values(dir, "final-head-mixed.f32", head.mixed, LIE_QUAL_HEAD_WIDTH, artifact_hash) ||
+        !write_row(dir, row, row_hash)) {
+        status = "HEAD_TRACE_EXPORT_FAILED"; goto done;
     }
 #endif
     if (lstat(argv[1], &after) || before.st_dev != after.st_dev || before.st_ino != after.st_ino ||

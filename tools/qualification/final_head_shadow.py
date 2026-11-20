@@ -87,13 +87,23 @@ def dot(a,b):
     return math.fsum(i*j for i,j in zip(a,b,strict=True))
 
 
-def shadow(model, residual_file, logits_file, expected_stat):
+def shadow(model, residual_file, logits_file, expected_stat, *, mixed_file=None):
     if sys.byteorder != 'little':
         raise ValueError('native row endianness')
     residual = array.array('f',residual_file.read_bytes())
     logits = array.array('f',logits_file.read_bytes())
-    if len(logits)!=VOCAB or not all(map(math.isfinite,residual)):
+    if len(logits)!=VOCAB or len(residual)!=STREAMS*WIDTH or not all(map(math.isfinite,residual)):
         raise ValueError('invalid captured row')
+    mixed = None
+    if mixed_file is not None:
+        mixed = array.array('f', mixed_file.read_bytes())
+        if len(mixed) != WIDTH or not all(map(math.isfinite,mixed)):
+            raise ValueError('invalid mixed output')
+    prefix = logits[:WIDTH].tobytes()
+    if any(residual[i:i+WIDTH].tobytes() == prefix for i in range(0,len(residual),WIDTH)):
+        raise ValueError('residual stream duplicates the output logit prefix')
+    if mixed is not None and mixed.tobytes() == prefix:
+        raise ValueError('mixed row duplicates the output logit prefix')
     fd=os.open(model,os.O_RDONLY|os.O_CLOEXEC|os.O_NOFOLLOW|os.O_NOATIME)
     try:
         def identity():
@@ -110,6 +120,7 @@ def shadow(model, residual_file, logits_file, expected_stat):
         up=half_matrix(tensor('up',size*RANK*2))
         x=mix(residual,gamma,down,up,WIDTH,STREAMS,EPSILON)
         xq=q8_input(x)
+        observed_q8 = q8_input(mixed) if mixed is not None else None
         # Spread 32 other fixed token IDs across the vocabulary. Their agreement
         # checks the captured row independently of the two disputed logits.
         ids=[EOS,USE]+[29+7691*i for i in range(32)]
@@ -118,9 +129,16 @@ def shadow(model, residual_file, logits_file, expected_stat):
         for token in ids:
             w=output_row(read_exact(fd,row_bytes,DATA+TENSOR_OFFSETS['output']+token*row_bytes))
             rows[str(token)]=dict(native=logits[token], fp64=dot(w,x), fp64_then_q8=dot(w,xq))
+            if observed_q8 is not None:
+                rows[str(token)]['observed_mixed_then_q8'] = dot(w,observed_q8)
         if identity()!=expected_stat:
             raise ValueError('model changed during component check')
     finally:
         os.close(fd)
-    return dict(rows=rows,streams=STREAMS,width=WIDTH,rank=RANK,epsilon=EPSILON,
-                header_sha256=CATALOG_SHA,weight_bytes=size*4+size*RANK*4+len(ids)*row_bytes)
+    result = dict(rows=rows,streams=STREAMS,width=WIDTH,rank=RANK,epsilon=EPSILON,
+                  header_sha256=CATALOG_SHA,weight_bytes=size*4+size*RANK*4+len(ids)*row_bytes)
+    if mixed is not None:
+        differences = [a-b for a,b in zip(x,mixed,strict=True)]
+        result['mixer_rms_error'] = math.sqrt(dot(differences,differences)/WIDTH)
+        result['mixer_max_error'] = max(map(abs,differences))
+    return result

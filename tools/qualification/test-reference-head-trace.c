@@ -42,6 +42,18 @@ int main(void) {
     assert(lie_qual_reference_head_callback(&mixed, true, &t) && copies == 1);
     assert(lie_qual_reference_head_callback(&mixed, false, &t) && t.mixed[3] == -8);
     assert(t.rows == 2 && !t.failed && copies == 2);
+    float logits[LIE_QUAL_HEAD_WIDTH];
+    for (size_t i = 0; i < LIE_QUAL_HEAD_WIDTH; ++i) logits[i] = (float)i;
+    assert(lie_qual_reference_head_independent(&t, logits, LIE_QUAL_HEAD_WIDTH));
+    assert(!lie_qual_reference_head_independent(&t, logits, LIE_QUAL_HEAD_WIDTH - 1));
+    for (size_t s = 0; s < LIE_QUAL_HEAD_STREAMS; ++s) {
+        lie_qual_reference_head_trace overlap = t;
+        memcpy(overlap.residual + s * LIE_QUAL_HEAD_WIDTH, logits, sizeof(logits));
+        assert(!lie_qual_reference_head_independent(&overlap, logits, LIE_QUAL_HEAD_WIDTH));
+    }
+    lie_qual_reference_head_trace mixed_overlap = t;
+    memcpy(mixed_overlap.mixed, logits, sizeof(logits));
+    assert(!lie_qual_reference_head_independent(&mixed_overlap, logits, LIE_QUAL_HEAD_WIDTH));
     assert(!lie_qual_reference_head_callback(&mixed, false, &t) && t.failed);
 
     t = (lie_qual_reference_head_trace){.active=true};
