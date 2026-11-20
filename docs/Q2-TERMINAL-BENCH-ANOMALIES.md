@@ -203,6 +203,16 @@ executed four and two tool calls respectively. The original external checker
 initially failed to bind port 19880 after release and passed on repeat.
 [Original timings, rejected-response hashes and external receipts](development/validation/mini-mailman-budget-r1290-2026-11-21.json).
 
+Turn 8 also omitted the comma between the plan and the commands. A CPU
+replay located the three syntax defects in the physical token sequences.
+Across all 20 token decisions covering the defects, the selected DRY policy
+applied zero deduction to every possible continuation. The older policy
+penalized two tokens near the end of the duplicated field, after the invalid
+line had already begun. Neither policy penalized any continuation at the
+duplicate brace or missing separator. These checks apply only to the recorded
+histories. Both original replies retain their parser rejections.
+[Per-token runtime and independent replay](development/validation/mini-mailman-json-decisions-r1290-2026-11-21.json).
+
 Six of the 230 captured first-attempt medium replies produced more than 8,192 reasoning tokens. All six went on to produce an answer that Harbor accepted, with 19 tool calls in the native trajectories. The following counts cover only the reasoning after token 8,192 and exclude the natural close marker.
 
 | Original task | Long turns | Reasoning tokens beyond 8,192 | Tokens ending a previously seen 32-token span | Observed tokens penalized by DRY, history 64 | Same tokens, history 1,024 |

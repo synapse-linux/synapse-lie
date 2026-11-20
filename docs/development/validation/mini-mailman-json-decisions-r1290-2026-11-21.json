@@ -1,0 +1,347 @@
+{
+  "task": "mailman",
+  "source_plan_sha256": "b419a45a5cefdbe4682dcf117df791e4857fdb3f4646ecffb412ac305a95de7d",
+  "strong_sha256": "6fbfe1455022640e89aa7da44811b253d2413dcc7a7d73dc24b994350c773cec",
+  "method": "Exact model token offsets from the original GGUF catalog. At each reported position all possible DRY continuations are in the last 64 tokens. The runtime incremental and independent implementations agreed on all of them.",
+  "production_or_Harbor_changes": false,
+  "commands_executed_from_hypothetical_edits": 0,
+  "model_forwards": 0,
+  "original_attempts_added": 0,
+  "tests": [
+    {
+      "turn": 6,
+      "witness_sha256": "ea673912df0d1f84fb833b22035e0b2f31bbc17b97a259614f2798268e2e466c",
+      "prompt_sha256": "9d246df92418feeb90f59e95837aa997392bbcc3c267961444c37c6c4f15f2bd",
+      "output_sha256": "20ad4f94cba51d2f350b941e08648954ea1bb122d6da46c84785a20dc2d5516e",
+      "parser_received_sha256": "18034b7595bc3252109236f0f91e86edc9af4c4a8be9c8b62756aa91b0a48625",
+      "local_syntax_edits": [
+        "remove duplicated line 6"
+      ],
+      "offline_json_structure_keys": [
+        "analysis",
+        "commands",
+        "plan"
+      ],
+      "offline_command_count": 4,
+      "sites": [
+        {
+          "site": "duplicate-field-tail",
+          "first_visible_byte_zero_based": 592,
+          "last_visible_byte_exclusive": 634,
+          "policies": [
+            {
+              "allowed_length": 11,
+              "multiplier": 5.359375,
+              "draws": [
+                {
+                  "output_position_one_based": 1975,
+                  "emitted": 220,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1976,
+                  "emitted": 220,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1977,
+                  "emitted": 20,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1978,
+                  "emitted": 13,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1979,
+                  "emitted": 4980,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1980,
+                  "emitted": 7819,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1981,
+                  "emitted": 1461,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1982,
+                  "emitted": 321,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1983,
+                  "emitted": 1791,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1984,
+                  "emitted": 279,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1985,
+                  "emitted": 1103,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1986,
+                  "emitted": 10152,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1987,
+                  "emitted": 198,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                }
+              ]
+            },
+            {
+              "allowed_length": 8,
+              "multiplier": 1.0,
+              "draws": [
+                {
+                  "output_position_one_based": 1975,
+                  "emitted": 220,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1976,
+                  "emitted": 220,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1977,
+                  "emitted": 20,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1978,
+                  "emitted": 13,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1979,
+                  "emitted": 4980,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1980,
+                  "emitted": 7819,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1981,
+                  "emitted": 1461,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1982,
+                  "emitted": 321,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1983,
+                  "emitted": 1791,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1984,
+                  "emitted": 279,
+                  "emitted_deduction": 1.0,
+                  "affected_options": 1
+                },
+                {
+                  "output_position_one_based": 1985,
+                  "emitted": 1103,
+                  "emitted_deduction": 1.75,
+                  "affected_options": 1
+                },
+                {
+                  "output_position_one_based": 1986,
+                  "emitted": 10152,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 1987,
+                  "emitted": 198,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "turn": 8,
+      "witness_sha256": "071f9b0ec8f05a69eebccf331aaba5b946c0415bf24b833425e7ee30c50545c2",
+      "prompt_sha256": "dccc7e09f135c3971dea886b4f564d5c673dbd39e4bf8f934203a4453999279c",
+      "output_sha256": "cb1911aa67d589ed3a70a93a7a4335156ad7d742788d09f74961e4933d9a561c",
+      "parser_received_sha256": "5cd40e18b14009a9aa3a4cf7d81bb1c30f1bb6fea2334b29196e568bd14903ea",
+      "local_syntax_edits": [
+        "remove duplicated object opener at line 4",
+        "insert missing member separator after line 6"
+      ],
+      "offline_json_structure_keys": [
+        "analysis",
+        "commands",
+        "plan"
+      ],
+      "offline_command_count": 2,
+      "sites": [
+        {
+          "site": "duplicate-object-opener",
+          "first_visible_byte_zero_based": 4,
+          "last_visible_byte_exclusive": 8,
+          "policies": [
+            {
+              "allowed_length": 11,
+              "multiplier": 5.359375,
+              "draws": [
+                {
+                  "output_position_one_based": 2235,
+                  "emitted": 220,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2236,
+                  "emitted": 313,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2237,
+                  "emitted": 198,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                }
+              ]
+            },
+            {
+              "allowed_length": 8,
+              "multiplier": 1.0,
+              "draws": [
+                {
+                  "output_position_one_based": 2235,
+                  "emitted": 220,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2236,
+                  "emitted": 313,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2237,
+                  "emitted": 198,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "site": "absent-member-comma",
+          "first_visible_byte_zero_based": 566,
+          "last_visible_byte_exclusive": 573,
+          "policies": [
+            {
+              "allowed_length": 11,
+              "multiplier": 5.359375,
+              "draws": [
+                {
+                  "output_position_one_based": 2370,
+                  "emitted": 1149,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2371,
+                  "emitted": 198,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2372,
+                  "emitted": 262,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2373,
+                  "emitted": 328,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                }
+              ]
+            },
+            {
+              "allowed_length": 8,
+              "multiplier": 1.0,
+              "draws": [
+                {
+                  "output_position_one_based": 2370,
+                  "emitted": 1149,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2371,
+                  "emitted": 198,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2372,
+                  "emitted": 262,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                },
+                {
+                  "output_position_one_based": 2373,
+                  "emitted": 328,
+                  "emitted_deduction": -0.0,
+                  "affected_options": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "analysis_sha256": "a7a7d02611fc1f4302650fb3c32db505697e91c63bdd64871e601afef46d7379"
+}
