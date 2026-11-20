@@ -1,3 +1,13 @@
+## 2026-11-21 — SQLite turn 8, effect of three recurrent attention outputs
+
+At the point where LIE could emit an empty answer, its end-turn token had
+12.02% probability. The independent F32 reference filtered that token out.
+Replacing only block 45's projected attention output with the recorded LIE
+output moved the reference stop margin by +2.201 logits. The end-turn token
+still had zero probability. Blocks 44 and 46 produced smaller shifts in
+separate runs. All 448 artifacts passed hash checks.
+[Per-block results and control](Q2-TERMINAL-BENCH-ANOMALIES.md#sqlite-turn-8-residual-updates).
+
 ## 2026-11-21 — Original Mini mailman passed in 18 min 23 s
 
 All three mail delivery and mailing list checks passed. The selected-medium

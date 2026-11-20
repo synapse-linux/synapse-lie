@@ -127,6 +127,26 @@ block. The attention outputs and their gates at blocks 44–46 are the next
 places to compare with identical inputs. The projection does not measure a
 kernel's causal effect on the stop score. [CPU analysis](../tools/qualification/decoder_residual_updates.py) · [Per-block results](development/validation/mini-sqlite-residual-updates-r1291-2026-11-21.json).
 
+Four independent F32 GPU replays used the same physical token history. Each
+replaced one projected recurrent attention output at position 5,367. Writing
+the reference's own output back at block 46 reproduced all 96 archived rows
+and all 248,320 vocabulary scores bit for bit. The following rows give the
+end-turn score minus the score of the token ` Use`, before sampling.
+
+| Source of the replacement row | Stop margin | Change from reference | End-turn probability after filtering |
+| --- | ---: | ---: | ---: |
+| F32 reference, self-control | −5.949 | 0.000 | 0% |
+| LIE block 44 | −5.679 | +0.270 | 0% |
+| LIE block 45 | −3.748 | +2.201 | 0% |
+| LIE block 46 | −4.997 | +0.952 | 0% |
+| Original LIE execution | −1.990 | +3.959 | 12.02% |
+
+Block 45 had the largest individual effect on this decision. Its replacement
+recovered 55.6% of the measured score gap in the reference computation. Each
+replay retained its own upstream state and used the reference gates downstream.
+The joint effect and the origin of the block 45 difference remain open.
+[Full vocabulary hashes, sampler output and release](development/validation/mini-sqlite-gdn-row-transfer-r1292-2026-11-21.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in
