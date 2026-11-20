@@ -1,0 +1,236 @@
+{
+  "schema": "lie.mini.regex-bracket-trial.v1",
+  "run": "halo-q2-mini-regex-bracket-20261120-r1270",
+  "plan_sha256": "77aa333583c9be924f9ec41d1a43e74bf829c02238b2b083ac731befe7bbcd2c",
+  "task_checksum": "8e6fca84d707d9c8736d83027308f7b9be7cbb2013df8fb40f4343c1c58bac1f",
+  "profile": "original-Q2-ROCm10-medium-MTP-DRY-onset11-compensated",
+  "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "conditions": {
+    "allowed_length": 11,
+    "base": 1.75,
+    "multiplier": 5.359375,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\"",
+      "["
+    ]
+  },
+  "benchmark_lease_policy": "owner-waived-five-fds",
+  "actual": {
+    "wall_seconds": 991.696437,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "first_interval_seconds": 672.269462,
+    "first_completion_tokens": 27272,
+    "agent_replies": 5,
+    "output_tokens": 35767,
+    "empty_replies": 0,
+    "native_rejections": 0,
+    "warnings_only": 1,
+    "rejected_with_warnings": 0,
+    "loop_episodes": 0,
+    "core_phases": {
+      "prefill": {
+        "calls": 8,
+        "tokens": 11860,
+        "duration_ns": 9851066556,
+        "failed_calls": 0,
+        "tokens_per_second": 1203.9305523498283
+      },
+      "decode": {
+        "calls": 12079,
+        "tokens": 35767,
+        "duration_ns": 871089076406,
+        "failed_calls": 0,
+        "tokens_per_second": 41.06009473516759
+      }
+    },
+    "exact_repetitions": {
+      "exact_messages": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_turn_action_lists": {
+        "occurrences_beyond_first": 1,
+        "longest_consecutive": 2
+      },
+      "exact_message_action_observation_roundtrips": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      }
+    },
+    "receipt_sha256": "b53fc24a373d8b93eeadae406983bc7eed4f1b3264e5a0e9c0d1381ae4b56d7a"
+  },
+  "first_selected": {
+    "wall_seconds": 1510.378665,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "first_interval_seconds": 1051.352069,
+    "first_completion_tokens": 43201,
+    "agent_replies": 5,
+    "output_tokens": 56049,
+    "empty_replies": 0,
+    "native_rejections": 0,
+    "warnings_only": 2,
+    "rejected_with_warnings": 0,
+    "loop_episodes": 0,
+    "core_phases": {
+      "prefill": {
+        "calls": 10,
+        "tokens": 17224,
+        "duration_ns": 14013429935,
+        "failed_calls": 0,
+        "tokens_per_second": 1229.1066555362916
+      },
+      "decode": {
+        "calls": 18439,
+        "tokens": 56049,
+        "duration_ns": 1347895349124,
+        "failed_calls": 0,
+        "tokens_per_second": 41.58260508608948
+      }
+    },
+    "exact_repetitions": {
+      "exact_messages": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_turn_action_lists": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_message_action_observation_roundtrips": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      }
+    },
+    "receipt_sha256": "663f25c2af2f79792f08678335d97d3b5273fd7c5ec03bd0b512e6b20c77d4c1"
+  },
+  "previous_repeat": {
+    "wall_seconds": 1412.756453,
+    "rewards": {
+      "reward": 0.0
+    },
+    "exception": null,
+    "first_interval_seconds": 458.63442,
+    "first_completion_tokens": 17758,
+    "agent_replies": 15,
+    "output_tokens": 48725,
+    "empty_replies": 0,
+    "native_rejections": 2,
+    "warnings_only": 5,
+    "rejected_with_warnings": 1,
+    "loop_episodes": 0,
+    "core_phases": {
+      "prefill": {
+        "calls": 28,
+        "tokens": 42401,
+        "duration_ns": 35582356563,
+        "failed_calls": 0,
+        "tokens_per_second": 1191.6299001986367
+      },
+      "decode": {
+        "calls": 16704,
+        "tokens": 48725,
+        "duration_ns": 1197095038084,
+        "failed_calls": 0,
+        "tokens_per_second": 40.702699827397474
+      }
+    },
+    "exact_repetitions": {
+      "exact_messages": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      },
+      "exact_turn_action_lists": {
+        "occurrences_beyond_first": 2,
+        "longest_consecutive": 2
+      },
+      "exact_message_action_observation_roundtrips": {
+        "occurrences_beyond_first": 0,
+        "longest_consecutive": 1
+      }
+    },
+    "receipt_sha256": "1b94b832dcb68f45766edcc04dcb66f924024a11c229008492d4548fcf475809"
+  },
+  "earlier_medium_wall_seconds": 803.254708,
+  "published_gufo": {
+    "wall_seconds": 1003.946,
+    "passed": true,
+    "first_completion_tokens": 4824,
+    "public_transcript_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908",
+    "reference": "docs/development/validation/mini-gufo-first-effort-and-parser-2026-11-19.json"
+  },
+  "native_phase_seconds": {
+    "environment_setup": 7.489078,
+    "agent_setup": 32.088995,
+    "agent_execution": 910.100922,
+    "verifier": 20.38676
+  },
+  "proof": {
+    "strong_sha256": "0ad2fa4aad52d20de1fd9ea4e2d908d934318ec7f17de55f7b713aeab9143a29",
+    "release_sha256": "4316718982c21c52478f3104d385bded0f7b94335664a34ec5ecfb1d4bbe8494",
+    "artifact_hashes_verified": 348,
+    "original_review_passed": true,
+    "external_passed": true
+  },
+  "original_external_exit": 1,
+  "wall_delta_seconds": {
+    "vs_first_selected": -518.682228,
+    "vs_previous_repeat": -421.060016,
+    "vs_published_gufo": -12.24956300000008
+  },
+  "retirement": {
+    "released_at": "2026-11-20T14:39:52.809355+00:00",
+    "original_checker_exit": 1,
+    "original_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "fresh_checker_exit": 0,
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "owned_process_and_gpu_scans": 2,
+    "original_failure_preserved": true
+  },
+  "calendar_controls": {
+    "pattern_sha256": "926587fb23e0aae504586a862c5f40c8505256f52a5e9d664ba822f90f9f24af",
+    "original_log_lines": 25,
+    "original_matches": 9,
+    "matches_original_expectation": true,
+    "total_calendar_cases": 396,
+    "valid_dates_matched": 366,
+    "valid_dates": 366,
+    "invalid_dates": 30,
+    "false_negative_dates": [],
+    "false_positive_dates": [],
+    "source": "Native cat /app/regex.txt terminal output on turn 2. The following two Python checks opened the file for reading. The final two turns sent empty keystrokes.",
+    "trajectory_sha256": "65d9597f3e8447142691a5d1f5e0bb890b5e4a910de781cfe47ce97816e1f36a",
+    "pattern_bytes": 573
+  },
+  "native_warning": {
+    "turn": 1,
+    "message": "Extra text detected before JSON object",
+    "parser_accepted": true
+  },
+  "comparison_scope": "One unseeded original regex-log attempt per LIE row. Same selected binary, input model, benchmark checksum, and generation settings apart from adding [ as a DRY sequence breaker. Published Gufo uses Q4 and another runtime. Timing covers the entire task. These observations do not establish a general speed or quality gain.",
+  "first_attempt_suite_totals_changed": false,
+  "comfyui_observation": {
+    "host": ".157",
+    "unit": "synapse-comfyui.service",
+    "checked_at_utc": "2026-11-20T14:43:25Z",
+    "active_state": "inactive",
+    "sub_state": "dead",
+    "main_pid": 0,
+    "unit_file_state": "enabled",
+    "port_8188_listening": false
+  }
+}

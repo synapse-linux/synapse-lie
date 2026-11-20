@@ -1,3 +1,12 @@
+## 2026-11-20 — Original regex-log task passed with the additional DRY breaker
+
+Q2 with embedded MTP and medium thinking completed the original Mini task in
+16 min 32 s. Harbor awarded 1.0. The expression accepted 366 valid calendar
+dates and rejected all 30 invalid dates in separate CPU checks. The previous
+selected-medium repeat failed in 23 min 33 s. Gufo's published Q4 run passed
+in 16 min 44 s. One parser warning occurred on the new attempt. All five
+replies were accepted. [Native receipts and comparison](development/validation/mini-regex-bracket-r1270-2026-11-20.json).
+
 ## 2026-11-20 — Two invalid JSON replies on the original Mini benchmark
 
 The repetition penalty reduced the score of a valid continuation on scheduler

@@ -90,6 +90,7 @@ verifier. Its first attempt passed in 25:10. The repeat failed in 23:33.
 | Selected LIE Q2 medium | 25:10 | 17:31 | 43,201 | 7:39 |
 | Published Gufo Q4 MTP-7 | 16:44 | 2:10 | 4,824 | 14:34 |
 | Selected LIE Q2 medium, repeat | 23:33 | 7:39 | 17,758 | 15:54 |
+| LIE Q2 medium with additional `[` sequence breaker | 16:32 | 11:12 | 27,272 | 5:19 |
 
 ¹ The last column includes time before the first user step and after the final agent step. The first interval includes model and terminal work. LIE's measured first-call prefill took 1.06 s on the selected profile and 1.14 s previously. Gufo's published transcript gives step timestamps and token counts. Its initial terminal display adds a Podman banner, ANSI formatting and CRLF line endings. [Native LIE request timings](development/validation/mini-regex-reasoning-history-r1261-2026-11-19.json) · [Published Gufo trajectory](https://github.com/kyuz0/terminal-bench-mini/blob/60739af26cf4714792e215675a0e033eff042c12/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-regex-log.json).
 
@@ -112,7 +113,17 @@ address with days 00–32 in each month of 2024. The task allows February
 | Earlier LIE medium, DRY length 8 | 1 | 366 | 0 |
 | Selected LIE medium, DRY length 11, first attempt | 1 | 358 | 0 |
 | Selected LIE medium, DRY length 11, repeat | 0 | 348 | 0 |
+| LIE medium, DRY length 11 with additional `[` breaker | 1 | 366 | 0 |
 | Published Gufo Q4 MTP-7 | 1 | 366 | 0 |
+
+On November 20 the new attempt passed in 991.70 s, 12.25 s shorter than
+Gufo's published run. The agent sent five replies. Harbor accepted the
+first with a warning about text before the JSON object. There were zero
+parser rejections, empty replies or detected token-loop episodes. The
+saved expression reproduced the nine expected matches on the 25 original
+log lines. It also passed all 396 additional date probes. This single
+unseeded repeat leaves the first-attempt suite totals unchanged.
+[Original timings, calendar checks and release](development/validation/mini-regex-bracket-r1270-2026-11-20.json).
 
 The first selected solution used `[12][1-9]` for days 10–29 of 30-day
 months. It missed the 10th and 20th in April, June, September and November.
