@@ -6,6 +6,12 @@
 #include "reference_cpu_guard.h"
 #include "reference_prefix_input.h"
 #include "llama.h"
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+#include "reference_head_trace.h"
+#if defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE)
+#error "Only one graph observer can be installed"
+#endif
+#endif
 #if defined(LIE_QUAL_ACTIVATION_PROMPT_TAIL) && !defined(LIE_QUAL_ACTIVATION_TRACE)
 #error "Prompt-tail observation requires activation tracing"
 #endif
@@ -148,6 +154,7 @@ static bool decode(struct llama_context *ctx, struct llama_batch *batch,
     return ok;
 }
 
+#ifndef LIE_QUAL_REFERENCE_HEAD_TRACE
 static bool write_values(int dir, const char *name, const float *row, size_t count, char hash[65]) {
     if (!name || !row || !count || count > VOCAB) return false;
     size_t bytes = count * sizeof(float), at = 0;
@@ -171,6 +178,28 @@ static bool write_values(int dir, const char *name, const float *row, size_t cou
 static bool write_row(int dir, const float *row, char hash[65]) {
     return write_values(dir,"target-logits.f32",row,VOCAB,hash);
 }
+#else
+/* Only these aggregates leave the model process. No element of either
+ * activation row is saved, and the full logit vector is not serialized. */
+static json_object *head_summary(const float *row, size_t count) {
+    char hash[65];
+    if (!digest(row, count*sizeof(*row), hash)) return NULL;
+    double sum=0, squared=0;
+    for (size_t i=0; i<count; ++i) {
+        if (!isfinite(row[i])) return NULL;
+        const double x=row[i];
+        sum+=x;
+        squared+=x*x;
+    }
+    json_object *summary=json_object_new_object();
+    if (!summary) return NULL;
+    json_object_object_add(summary,"elements",json_object_new_uint64(count));
+    json_object_object_add(summary,"sha256",json_object_new_string(hash));
+    json_object_object_add(summary,"mean",json_object_new_double(sum/count));
+    json_object_object_add(summary,"rms",json_object_new_double(sqrt(squared/count)));
+    return summary;
+}
+#endif
 #ifdef LIE_QUAL_LAYER0_TRACE
 struct layer0_output {int dir;json_object *artifacts;};
 static bool write_layer0(void *data,enum lie_qual_layer0_role role,const float *values,size_t count) {
@@ -234,6 +263,12 @@ int main(int argc, char **argv) {
     struct llama_batch batch = {0};
     bool backend_started = false, batch_created = false;
     char row_hash[65] = "";
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+    lie_qual_reference_head_trace head = {0};
+    json_object *residual_summary = NULL, *mixed_summary = NULL;
+    double apostrophe_margin = 0;
+    unsigned apostrophe_rank = 1, combined_rank = 1;
+#endif
     struct stat before = {0}, after = {0};
 #ifdef LIE_QUAL_LAYER0_TRACE
     lie_qual_layer0_trace layer0_sink={0};
@@ -248,6 +283,9 @@ int main(int argc, char **argv) {
     lie_qual_reference_trace trace_reader={0};
     lie_qual_reference_trace_failure trace_failure={0};
     struct trace_output trace_output={.dir=-1,.artifacts=NULL};
+#endif
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+    valid = valid && n_prefix > 0;
 #endif
     if (!valid) goto done;
     if (check_only) { status = "INPUT_VALIDATED_ONLY"; code = 0; goto done; }
@@ -304,6 +342,13 @@ int main(int argc, char **argv) {
     activation_trace=&trace_reader;
 #endif
     struct llama_context_params cp = llama_context_default_params();
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+    if (llama_model_n_embd(model) != LIE_QUAL_HEAD_WIDTH) {
+        status = "HEAD_TRACE_GEOMETRY_INVALID"; goto done;
+    }
+    cp.cb_eval = lie_qual_reference_head_callback;
+    cp.cb_eval_user_data = &head;
+#endif
 #ifdef LIE_QUAL_LAYER0_TRACE
     layer0_output.dir=dir;layer0_output.artifacts=json_object_new_object();
     if(n_prompt<CHUNK||llama_model_n_embd(model)!=2560||!layer0_output.artifacts||
@@ -354,14 +399,38 @@ int main(int argc, char **argv) {
     }
     /* Match the existing LIE diagnostic: accepted history is teacher-forced
      * through singleton target forwards, not prefetched as a new bulk prompt. */
-    for (size_t i = 0; i < n_prefix; ++i)
+    for (size_t i = 0; i < n_prefix; ++i) {
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+        head.active = i + 1 == n_prefix;
+#endif
         if (!decode(ctx, &batch, prefix + i, 1, n_prompt + i)) {
             status = "GPU_FORWARD_FAILED"; goto done;
         }
+    }
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+    head.active = false;
+    if (head.failed || head.rows != 2 ||
+        !(residual_summary=head_summary(head.residual,LIE_QUAL_HEAD_WIDTH*LIE_QUAL_HEAD_STREAMS)) ||
+        !(mixed_summary=head_summary(head.mixed,LIE_QUAL_HEAD_WIDTH))) {
+        status = "HEAD_TRACE_INCOMPLETE"; goto done;
+    }
+#endif
     float *row = llama_get_logits_ith(ctx, -1);
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+    if (!row || !no_cpu_graphs() || !digest(row,VOCAB*sizeof(*row),row_hash)) {
+        status = "LOGIT_SUMMARY_FAILED"; goto done;
+    }
+    for (size_t i=0; i<VOCAB; ++i) {
+        if (!isfinite(row[i])) { status="LOGIT_SUMMARY_FAILED"; goto done; }
+        apostrophe_rank += row[i]>row[6];
+        combined_rank += row[i]>row[15313];
+    }
+    apostrophe_margin=(double)row[6]-row[15313];
+#else
     if (!row || !no_cpu_graphs() || !write_row(dir, row, row_hash)) {
         status = "LOGIT_EXPORT_FAILED"; goto done;
     }
+#endif
     if (lstat(argv[1], &after) || before.st_dev != after.st_dev || before.st_ino != after.st_ino ||
         before.st_size != after.st_size || before.st_mtim.tv_sec != after.st_mtim.tv_sec ||
         before.st_mtim.tv_nsec != after.st_mtim.tv_nsec || before.st_ctim.tv_sec != after.st_ctim.tv_sec ||
@@ -393,6 +462,20 @@ done:
     json_object_object_add(report, "CPU_backends_guarded", json_object_new_uint64(counts.backends_created));
     json_object_object_add(report, "CPU_graphs_refused", json_object_new_uint64(counts.direct_graphs_refused + counts.planned_graphs_refused));
     json_object_object_add(report, "logits_sha256", json_object_new_string(row_hash));
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+    json_object_object_add(report, "head_trace_rows", json_object_new_int(head.rows));
+    if (code == 0 && !check_only) {
+        json_object_object_add(report, "head_trace_position", json_object_new_uint64(n_prompt+n_prefix-1));
+        json_object_object_add(report, "head_residual", residual_summary);
+        json_object_object_add(report, "head_mixed", mixed_summary);
+        json_object_object_add(report, "apostrophe_margin", json_object_new_double(apostrophe_margin));
+        json_object_object_add(report, "apostrophe_rank", json_object_new_uint64(apostrophe_rank));
+        json_object_object_add(report, "combined_rank", json_object_new_uint64(combined_rank));
+    } else {
+        json_object_put(residual_summary);
+        json_object_put(mixed_summary);
+    }
+#endif
     json_object_object_add(report, "sampler_or_MTP_predictor_used", json_object_new_boolean(false));
 #ifdef LIE_QUAL_LAYER0_TRACE
     layer0_reader=NULL;

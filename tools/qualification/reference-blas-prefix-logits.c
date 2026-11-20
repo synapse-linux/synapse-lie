@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
-/* Observe an unchanged reference forward without installing a graph callback. */
+/* Observe the first forward's BLAS call. Only the optional final-head probe
+ * installs a graph callback; its receipt records that distinction. */
 #define _POSIX_C_SOURCE 200809L
 #include "llama.h"
 #include "reference_blas_forward.h"
@@ -8,6 +9,7 @@
 #endif
 static lie_qual_reference_blas_forward blas_forward;
 static bool graph_callback_absent;
+static bool expected_callback;
 static int32_t observed_decode(struct llama_context *, struct llama_batch);
 static struct llama_context *observed_context(struct llama_model *, struct llama_context_params);
 #define llama_decode observed_decode
@@ -33,7 +35,12 @@ static int32_t observed_decode(struct llama_context *context, struct llama_batch
 }
 static struct llama_context *observed_context(struct llama_model *model, struct llama_context_params params) {
     graph_callback_absent = params.cb_eval == NULL && params.cb_eval_user_data == NULL;
-    if (!graph_callback_absent) { blas_forward.failed = true; return NULL; }
+#ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
+    expected_callback = params.cb_eval == lie_qual_reference_head_callback && params.cb_eval_user_data != NULL;
+#else
+    expected_callback = graph_callback_absent;
+#endif
+    if (!expected_callback) { blas_forward.failed = true; return NULL; }
     return llama_init_from_model(model, params);
 }
 
@@ -75,5 +82,5 @@ int main(int argc, char **argv) {
      * that refusal without creating a receipt in a caller-supplied directory. */
     if (original != 0 || argc != 5 || !strcmp(argv[1], "--check-input")) return original;
     if (!write_blas_receipt(argv[4], original)) return original ? original : 1;
-    return original ? original : (blas_forward.complete && !blas_forward.failed && graph_callback_absent ? 0 : 1);
+    return blas_forward.complete && !blas_forward.failed && expected_callback ? 0 : 1;
 }

@@ -1,3 +1,12 @@
+## 2026-11-20 — Reference repeats differ before the final residual mixer
+
+At the ambiguous escape in `regex-log` turn 5, four independent reference
+processes replayed the original prompt and 255 singleton steps. Both pairs
+already differed at the input to the final mixer when repeating the same
+BLAS mode. The two candidate tokens kept their ranks in all four processes.
+The external release check passed, and local review reproduced the original
+review byte for byte. [Tensor summaries and native receipts](development/validation/mini-regex-final-mixer-r1279-2026-11-20.json).
+
 ## 2026-11-20 — Regex escape discrepancy traced to the output projection input
 
 The two possible escape tokens on regex-log turn 5 were withheld from a

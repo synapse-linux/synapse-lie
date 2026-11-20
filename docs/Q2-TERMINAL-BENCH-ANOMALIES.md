@@ -57,10 +57,18 @@ run. The largest logit error on 2,071 held-out tokens was 0.00000207.
 Under the two backends' block quantization rule, between 1,993 and 2,079 of
 2,560 coordinates had disjoint ranges of possible input values when comparing
 LIE with the four reference runs. Repeats within the reference also differed.
-The first divergent operation remains unknown. The next comparison needs the
-input and output of the final residual mixer at token position 13,559, after
-the original 255 single-token steps.
+The first divergent operation remains unknown.
 [Held-out predictions, controls and six comparisons](development/validation/mini-regex-output-head-2026-11-20.json).
+
+Four independent reference processes also measured the input and output of the
+final mixer directly at token position 13,559, after the original 255 singleton
+steps. Even with the same BLAS precision, the input differed between repeats.
+The summaries give lower bounds on the RMS difference across its 10,240
+values of 0.00464 for automatic precision and 0.00148 for F32 (rounded).
+All four processes ranked the same two
+tokens first and second. The variation therefore starts upstream of the final
+mixer in the reference. A direct measurement at the corresponding LIE input is
+still missing. [Reference tensor fingerprints and logit margins](development/validation/mini-regex-final-mixer-r1279-2026-11-20.json).
 
 The two tasks that previously exceeded Harbor's 120-second recording-tool deadline
 both passed on November 20. The same original installer exited successfully in
