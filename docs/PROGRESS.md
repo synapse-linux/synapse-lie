@@ -1,3 +1,15 @@
+## 2026-11-20 — SQLite final head reproduces the native stop margin
+
+SQLite turn 8 also reproduces when the diagnostic reads the model’s retained target
+residual after the final period. All 248,320 logits matched the archived run at both
+adjacent positions. On the same four residual streams, an FP64 calculation of
+the final mixer and output projection gave an end-of-turn minus “ Use” margin of
+−1.984010. LIE measured −1.990229. Applying the regular Q8 activation rounding
+to the FP64 mixer reproduced LIE’s margin within 0.000001. The F32 reference
+margin was −5.948866. Increasing precision in the final mixer and projection
+therefore leaves the 3.96-logit discrepancy on this position. The investigation
+continues at the input to the final mixer. [Component check, reference controls and release](development/validation/mini-sqlite-final-head-r1283-2026-11-20.json).
+
 ## 2026-11-20 — Premature end-of-turn probability at the original nginx and SQLite positions
 
 The same-weight reference assigned end of turn zero probability at the SQLite

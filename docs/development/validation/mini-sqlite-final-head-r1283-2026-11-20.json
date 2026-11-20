@@ -1,0 +1,109 @@
+{
+  "schema": "lie.mini.sqlite.final-head-same-input.v1",
+  "scope": "halo-q2-sqlite-final-head-20261120-r1283",
+  "plan_sha256": "f73e2a61eaf35b15fea4fb7346c22c01abd4d5ceba7f613de5440fc261efb331",
+  "producer_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "same_producer_archives": 64,
+  "strong_sha256": "776eb06e6647b69158c4a1ce15880dabff95094438f75372dd6a0457e6a8a9f0",
+  "release_sha256": "3067ea351d75b17812b306b8798e71fc7fe86545292b4cdc230339b096885d61",
+  "external_sha256": "854bf0a45ffbaaa5c836faf910b44cf0e6c4ff308414a4dcc27e4b4d6b05da7e",
+  "external_exit": 0,
+  "local_review_matches_remote": true,
+  "artifact_hashes_verified": 47,
+  "native_reference_plan_sha256": "ce401b7b9ca8ff5776b5875ba120f2bdab0a04ca50881f46fb203b0df3ea6fe1",
+  "windows": [
+    {
+      "case": "earlier",
+      "actual_exit": 0,
+      "wall_seconds": 22.916155375001836
+    },
+    {
+      "case": "terminal",
+      "actual_exit": 0,
+      "wall_seconds": 22.96361346800404
+    }
+  ],
+  "captured_geometry": {
+    "physical_input": 5176,
+    "forced_continuations": [
+      191,
+      192
+    ],
+    "restored_physical_prefix": 2048,
+    "Qwen_residual_streams": 4,
+    "width": 2560,
+    "rank": 320,
+    "vocab": 248320,
+    "EOS_id": 248046,
+    "continuation_id": 5272
+  },
+  "head_inputs_compared": {
+    "earlier": {
+      "logits_sha256": "c5c59cfec9178aa39c354f56f589f5b0df26bc4f8f771aee6244712b6ed84b21",
+      "residual_sha256": "f7578031d3bfc899478427241fe7e0efcadf99b9c149a8247d3da8df0369fbe2",
+      "archived_logits_all_equal": true,
+      "kept_rows": 1,
+      "stop_minus_use": {
+        "native": 5.189207077026367,
+        "fp64": 5.189901763204261,
+        "fp64_then_q8": 5.18920761458503
+      },
+      "max_error_other_32": {
+        "fp64": 0.03159765339777497,
+        "fp64_then_q8": 4.675348463933915e-07
+      }
+    },
+    "terminal": {
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "residual_sha256": "f481aed26ab71639f92d6da8f1aaac7550b7cb76dc04f02a0102f1de7c79c274",
+      "archived_logits_all_equal": true,
+      "kept_rows": 1,
+      "stop_minus_use": {
+        "native": -1.9902286529541016,
+        "fp64": -1.9840097905857625,
+        "fp64_then_q8": -1.9902280145543045
+      },
+      "max_error_other_32": {
+        "fp64": 0.03830011519164933,
+        "fp64_then_q8": 4.6347486204467714e-07
+      }
+    }
+  },
+  "same_weights_reference": {
+    "sqlite-auto-a": {
+      "sha256": "2ec290158aab0cf138ba268b5d041d96c426bdc193aae81361b1c0c55715db0e",
+      "stop_minus_use": -7.08546257019043
+    },
+    "sqlite-auto-b": {
+      "sha256": "817660aa0a8533a7d6b41a476f89461b298dacef49ee7d2ffc248eaaa791522f",
+      "stop_minus_use": -7.199889183044434
+    },
+    "sqlite-f32-a": {
+      "sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "stop_minus_use": -5.94886589050293
+    },
+    "sqlite-f32-b": {
+      "sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "stop_minus_use": -5.94886589050293
+    }
+  },
+  "terminal_native_to_reference_F32_margin_gap": 3.958637237548828,
+  "terminal_fp64_minus_native_margin": 0.006218862368339018,
+  "terminal_fp64_Q8_minus_native_margin": 6.38399797026068e-07,
+  "conditional_two_token_softmax": {
+    "native": 0.12023267419464705,
+    "fp64": 0.12089204053446821,
+    "interpretation": "Restricted to EOS and token 5272. The 34 projected rows do not specify the complete FP64 sampler support."
+  },
+  "tests": {
+    "native_capture_positive_and_five_refusals": "normal and ASan/UBSan/LeakSanitizer",
+    "python_arithmetic_fixtures": 3,
+    "ctest_passed": 3
+  },
+  "constraints": [
+    "same native weights, frontier and singleton schedule",
+    "component check on the actual LIE input only",
+    "no task rerun, product fix or suite score",
+    "comparison does not identify the first upstream divergent operation"
+  ]
+}

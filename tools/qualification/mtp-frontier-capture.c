@@ -8,6 +8,9 @@
 #include "lie/mtp.h"
 #include "lie/sampling_observer.h"
 #include "lie/state.h"
+#ifdef LIE_QUAL_FINAL_HEAD
+#include "lie/kvc_qwen_state.h"
+#endif
 #ifdef LIE_QUAL_HC_COMBINE
 #include "hc_combine_trace.h"
 #if defined(LIE_QUAL_GDN_OUTPUT) || defined(LIE_QUAL_GDN_STATE) || defined(LIE_QUAL_SSM_PROJECTION) || defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
@@ -138,6 +141,48 @@ static bool blob(int dir, const char *name, const void *data, size_t bytes, json
     json_object *entry = json_object_new_object(); number(entry, "bytes", bytes); text(entry, "sha256", hash);
     json_object_object_add(inventory, name, entry); return true;
 }
+#ifdef LIE_QUAL_FINAL_HEAD
+/* The retained MTP target row is the final trunk residual before the HC head.
+ * Read it only after the uninstrumented forward and check its physical history
+ * and logits in the same provider transfer. Discard the rest of the state. */
+static bool capture_head_input(lie_sequence *seq, const int32_t *prompt, size_t prompt_count,
+                               const int32_t *prefix, size_t prefix_count, const float *logits,
+                               size_t vocab, int dir, json_object *inventory, json_object *report,
+                               lie_error *error) {
+    lie_state_layout layout;
+    uint64_t retained, bytes;
+    if (lie_state_plan(seq, &layout, &retained, error) != LIE_OK ||
+        layout.format != LIE_STATE_KVC_AUX || layout.token_count != prompt_count + prefix_count ||
+        retained > STATE_LIMIT || !lie_state_validate(&layout, &bytes) || bytes > retained)
+        return false;
+    const lie_state_section *hidden = NULL, *tokens = NULL, *scores = NULL;
+    for (unsigned i = 0; i < layout.section_count; ++i) {
+        const lie_state_section *s = &layout.sections[i];
+        if (s->role == LIE_KVC_QWEN_MTP_HIDDEN) hidden = s;
+        if (s->role == LIE_STATE_TOKENS) tokens = s;
+        if (s->role == LIE_STATE_LOGITS) scores = s;
+    }
+    const size_t width = 4u * 2560u, row_bytes = width * sizeof(float);
+    if (!hidden || hidden->dtype != LIE_STATE_F32 || hidden->rank != 2 ||
+        hidden->shape[1] != width || !hidden->shape[0] ||
+        hidden->shape[0] != layout.model_data[3] ||
+        hidden->shape[0] > LIE_KVC_QWEN_MTP_DEPTHS + 1u ||
+        hidden->bytes != row_bytes * hidden->shape[0] ||
+        !tokens || tokens->dtype != LIE_STATE_I32 || tokens->bytes != layout.token_count * sizeof(int32_t) ||
+        !scores || scores->dtype != LIE_STATE_F32 || scores->bytes != vocab * sizeof(float))
+        return false;
+    unsigned char *payload = malloc((size_t)bytes);
+    if (!payload) return false;
+    bool ok = lie_sequence_state_read(seq, &layout, payload, (size_t)bytes, error) == LIE_OK &&
+        !memcmp(payload + tokens->offset, prompt, prompt_count * sizeof(int32_t)) &&
+        !memcmp(payload + tokens->offset + prompt_count * sizeof(int32_t), prefix, prefix_count * sizeof(int32_t)) &&
+        !memcmp(payload + scores->offset, logits, scores->bytes) &&
+        blob(dir, "final-head-input.f32", payload + hidden->offset + hidden->bytes - row_bytes, row_bytes, inventory);
+    free(payload);
+    number(report, "retained_hidden_rows", hidden->shape[0]);
+    return ok;
+}
+#endif
 #ifdef LIE_QUAL_HC_COMBINE
 struct hc_output {int dir;json_object *inventory;};
 static bool hc_write(void *data,enum lie_qual_hc_role role,const void *values,size_t bytes) {
@@ -820,6 +865,14 @@ int main(int argc, char **argv) {
     }
     if(!prime(sequence,prompt,prompt_count,restore_tokens,prefix,prefix_count,(size_t)chunk,&error)) goto done;
     if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"forced-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
+#ifdef LIE_QUAL_FINAL_HEAD
+    number(report, "common_frontier_tokens", prompt_count + prefix_count);
+    ok = capture_head_input(sequence, prompt, prompt_count, prefix, prefix_count, initial, vocab,
+                            dir, inventory, report, &error) &&
+         frontier(sequence, row, vocab, &error) && !memcmp(row, initial, vocab * sizeof(float));
+    boolean(report, "typed_state_and_frontier_match", ok);
+    goto done;
+#endif
 #ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
     boolean(report,"prompt_tail_only",true);
     ok=trace_sink.sealed&&!trace_sink.failed;
