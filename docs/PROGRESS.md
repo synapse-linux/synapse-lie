@@ -1,3 +1,12 @@
+## 2026-11-20 — Timing of the first 13 scheduler replies
+
+The new bracket-breaker run generated 68,115 tokens by step 13, compared
+with 39,724 in the selected medium run. Decode consumed 31 min 34 s in
+the new run and 16 min 12 s in the selected run. All six candidate plans
+reported by the agent at turn 9 still missed a task threshold. The
+checkpoint covers the first 13 turns of an ongoing trial.
+[Native step times, Gufo comparison and physical-token checks](development/validation/mini-scheduler-first13-r1274-2026-11-20.json).
+
 ## 2026-11-20 — Analysis of invalid JSON escapes and setup timeouts
 
 Four archived Mini replies contained invalid JSON backslash escapes in the

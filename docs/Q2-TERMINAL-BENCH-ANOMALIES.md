@@ -75,6 +75,22 @@ rejected that reply and accepted the following turn. The saved output IDs
 reproduce the tab. The trial also had three warning-only turns.
 [Scheduler receipts, token counts and parser evidence](development/validation/mini-scheduler-medium-r1263-2026-11-19.json).
 
+The scheduler repeat with the additional `[` breaker took 35 min 07 s from
+the initial user step to the thirteenth agent step. The selected medium run
+took 22 min 25 s to that step and the published Gufo Q4 run took 51 min 32 s.
+They generated 68,115, 39,724 and 30,963 tokens respectively. The agents
+can reach different stages of the task by the thirteenth step.
+
+In the repeat, turn 13 alone generated 21,340 tokens. Its prefill took
+3.68 s and its decode took 586.95 s. Of its 18,657 reasoning tokens, 361
+belonged to exact passages of at least 16 tokens already present in the
+physical input or earlier in that reasoning. No such passage reached 64
+tokens. This measure leaves paraphrases unclassified. At turn 9, all six
+candidate plans that the agent evaluated exceeded the task's sequential-time
+limit. Three also exceeded the cost limit. These figures describe the agent's
+own checks while the original verifier result was still pending.
+[Token coverage, terminal measurements and native timestamps](development/validation/mini-scheduler-first13-r1274-2026-11-20.json).
+
 At the scheduler's invalid tab, the repetition penalty deducted 16.413 logit
 units from a token that would have opened a parenthesis. Replacing the tab
 with that parenthesis made the original JSON parser accept the saved reply.

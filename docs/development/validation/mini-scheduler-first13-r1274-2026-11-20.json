@@ -1,0 +1,362 @@
+{
+  "task": "llm-inference-batching-scheduler",
+  "compared_first_agent_steps": 13,
+  "results": {
+    "earlier": {
+      "trajectory_sha256": "f8bc0eff1db0b8147bace71d34eff331378d240ad8bd7fc6feeee637c862bfb6",
+      "first_user_utc": "2026-11-14T22:48:30.905569+00:00",
+      "agent_step13_utc": "2026-11-14T23:07:58.370014+00:00",
+      "elapsed_user_to_step13_s": 1167.464445,
+      "completion_tokens": 35718,
+      "prefill_s": 36.94131346,
+      "decode_s": 985.6594948000001,
+      "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "physical_token_coverage": {
+        "reasoning": {
+          "tokens": 26170,
+          "in_input16": 204,
+          "repeated_within_channel16": 141,
+          "in_both16": 22,
+          "either16": 323,
+          "in_input64": 0,
+          "repeated_within_channel64": 0,
+          "in_both64": 0,
+          "either64": 0
+        },
+        "visible": {
+          "tokens": 9535,
+          "in_input16": 2182,
+          "repeated_within_channel16": 354,
+          "in_both16": 52,
+          "either16": 2484,
+          "in_input64": 593,
+          "repeated_within_channel64": 68,
+          "in_both64": 0,
+          "either64": 661
+        }
+      },
+      "longest": {
+        "turn": 10,
+        "input": 18109,
+        "output": 8586,
+        "prefill_ns": 1461900125,
+        "decode_ns": 244619702717,
+        "hashes": [
+          "631889c66f9659a2d63d2ae21717a464d771868479dd4014e867bf07250277e8",
+          "41809333be29db123fcb6ba9ab3e617f7dd05b331b1eaee88ea4011c0b2bd3d7",
+          "8df4d328b880e4e881398c40eccb6db1c67d124b035cf63bbe35f8cb5aab9b26"
+        ],
+        "channels": {
+          "reasoning": {
+            "tokens": 7012,
+            "in_input16": 25,
+            "repeated_within_channel16": 0,
+            "in_both16": 0,
+            "either16": 25,
+            "in_input64": 0,
+            "repeated_within_channel64": 0,
+            "in_both64": 0,
+            "either64": 0
+          },
+          "visible": {
+            "tokens": 1573,
+            "in_input16": 212,
+            "repeated_within_channel16": 0,
+            "in_both16": 0,
+            "either16": 212,
+            "in_input64": 0,
+            "repeated_within_channel64": 0,
+            "in_both64": 0,
+            "either64": 0
+          }
+        },
+        "hash_order": [
+          "original_witness",
+          "physical_prompt_ids",
+          "physical_output_ids"
+        ]
+      }
+    },
+    "selected": {
+      "trajectory_sha256": "4461a8ae3ddb09c0575df37946f76c97480b84ccc7162d206c2626875157030f",
+      "first_user_utc": "2026-11-19T06:34:54.390578+00:00",
+      "agent_step13_utc": "2026-11-19T06:57:18.903386+00:00",
+      "elapsed_user_to_step13_s": 1344.512808,
+      "completion_tokens": 39724,
+      "prefill_s": 44.658104912000006,
+      "decode_s": 972.4640317740001,
+      "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+      "physical_token_coverage": {
+        "reasoning": {
+          "tokens": 21994,
+          "in_input16": 706,
+          "repeated_within_channel16": 491,
+          "in_both16": 112,
+          "either16": 1085,
+          "in_input64": 0,
+          "repeated_within_channel64": 0,
+          "in_both64": 0,
+          "either64": 0
+        },
+        "visible": {
+          "tokens": 17717,
+          "in_input16": 3404,
+          "repeated_within_channel16": 2352,
+          "in_both16": 345,
+          "either16": 5411,
+          "in_input64": 523,
+          "repeated_within_channel64": 559,
+          "in_both64": 0,
+          "either64": 1082
+        }
+      },
+      "longest": {
+        "turn": 10,
+        "input": 30303,
+        "output": 6433,
+        "prefill_ns": 3031601993,
+        "decode_ns": 162584820092,
+        "hashes": [
+          "2cb6734343a762d3c34ab1157a78a9a020329a03351eac47de7e6c89bda2b3e5",
+          "b4af9eb3935e6988b98cd977a3fece0698b1aea3e8e594a3845b54b8da7b3737",
+          "4cf6335c94144321a874b68d52b4fd9899be78454b398a5545eba7d48d8b9918"
+        ],
+        "channels": {
+          "reasoning": {
+            "tokens": 4544,
+            "in_input16": 208,
+            "repeated_within_channel16": 131,
+            "in_both16": 72,
+            "either16": 267,
+            "in_input64": 0,
+            "repeated_within_channel64": 0,
+            "in_both64": 0,
+            "either64": 0
+          },
+          "visible": {
+            "tokens": 1888,
+            "in_input16": 441,
+            "repeated_within_channel16": 141,
+            "in_both16": 0,
+            "either16": 582,
+            "in_input64": 98,
+            "repeated_within_channel64": 0,
+            "in_both64": 0,
+            "either64": 98
+          }
+        },
+        "hash_order": [
+          "original_witness",
+          "physical_prompt_ids",
+          "physical_output_ids"
+        ]
+      }
+    },
+    "bracket": {
+      "trajectory_sha256": "20ba445ddac32095bad058787b3d6eca7da2f97e8f5100944fe8729de38d9f6e",
+      "first_user_utc": "2026-11-20T16:14:06.277391+00:00",
+      "agent_step13_utc": "2026-11-20T16:49:13.127591+00:00",
+      "elapsed_user_to_step13_s": 2106.8502,
+      "completion_tokens": 68115,
+      "terminal_self_checks": {
+        "turn": 9,
+        "source": "Terminal self-check for candidate plans; printed values are rounded; the original verifier has not yet scored this attempt.",
+        "metric_order": [
+          "cost",
+          "padding",
+          "p95",
+          "sequential_time"
+        ],
+        "limits": {
+          "1": [
+            300000000000.0,
+            0.055,
+            2100000.0,
+            270000000.0
+          ],
+          "2": [
+            48000000000.0,
+            0.15,
+            210000.0,
+            32000000.0
+          ]
+        },
+        "candidates": [
+          {
+            "bucket": "1",
+            "variant": "exact",
+            "batches": 561,
+            "observed": [
+              286700000000.0,
+              0.0489,
+              2018000.0,
+              320700000.0
+            ],
+            "above_limit": [
+              "sequential_time"
+            ]
+          },
+          {
+            "bucket": "1",
+            "variant": "smerge2",
+            "batches": 362,
+            "observed": [
+              299600000000.0,
+              0.0489,
+              2039000.0,
+              285700000.0
+            ],
+            "above_limit": [
+              "sequential_time"
+            ]
+          },
+          {
+            "bucket": "1",
+            "variant": "smerge3",
+            "batches": 283,
+            "observed": [
+              363900000000.0,
+              0.0489,
+              2081000.0,
+              277500000.0
+            ],
+            "above_limit": [
+              "cost",
+              "sequential_time"
+            ]
+          },
+          {
+            "bucket": "2",
+            "variant": "exact",
+            "batches": 326,
+            "observed": [
+              46050000000.0,
+              0.1328,
+              192400.0,
+              40080000.0
+            ],
+            "above_limit": [
+              "sequential_time"
+            ]
+          },
+          {
+            "bucket": "2",
+            "variant": "smerge2",
+            "batches": 186,
+            "observed": [
+              58250000000.0,
+              0.1328,
+              195300.0,
+              33880000.0
+            ],
+            "above_limit": [
+              "cost",
+              "sequential_time"
+            ]
+          },
+          {
+            "bucket": "2",
+            "variant": "smerge3",
+            "batches": 172,
+            "observed": [
+              59490000000.0,
+              0.1328,
+              208800.0,
+              33410000.0
+            ],
+            "above_limit": [
+              "cost",
+              "sequential_time"
+            ]
+          }
+        ]
+      },
+      "prefill_s": 36.389429731,
+      "decode_s": 1893.8839602080002,
+      "plan_sha256": "880b7f5294b488fce0b50d124628fac6a1c4d35ae75f3341705e3c9b1104f389",
+      "physical_token_coverage": {
+        "reasoning": {
+          "tokens": 56431,
+          "in_input16": 327,
+          "repeated_within_channel16": 565,
+          "in_both16": 34,
+          "either16": 858,
+          "in_input64": 0,
+          "repeated_within_channel64": 0,
+          "in_both64": 0,
+          "either64": 0
+        },
+        "visible": {
+          "tokens": 11671,
+          "in_input16": 2359,
+          "repeated_within_channel16": 247,
+          "in_both16": 29,
+          "either16": 2577,
+          "in_input64": 618,
+          "repeated_within_channel64": 0,
+          "in_both64": 0,
+          "either64": 618
+        }
+      },
+      "longest": {
+        "turn": 13,
+        "input": 29044,
+        "output": 21340,
+        "prefill_ns": 3682175666,
+        "decode_ns": 586948997188,
+        "hashes": [
+          "5d29e0b0f2fb6c92376fd0eb084b92885748cce139b212035c371e3d8277e034",
+          "e4c4d82e4bb606b053aa2397a489c2938d3063e8120e87d6a10efd27c949c11c",
+          "65499b959bdfa4159244c39c2ac27d5146319f0c5c597e9d3c45511b393b90ec"
+        ],
+        "channels": {
+          "reasoning": {
+            "tokens": 18657,
+            "in_input16": 48,
+            "repeated_within_channel16": 313,
+            "in_both16": 0,
+            "either16": 361,
+            "in_input64": 0,
+            "repeated_within_channel64": 0,
+            "in_both64": 0,
+            "either64": 0
+          },
+          "visible": {
+            "tokens": 2682,
+            "in_input16": 444,
+            "repeated_within_channel16": 65,
+            "in_both16": 0,
+            "either16": 509,
+            "in_input64": 99,
+            "repeated_within_channel64": 0,
+            "in_both64": 0,
+            "either64": 99
+          }
+        },
+        "hash_order": [
+          "original_witness",
+          "physical_prompt_ids",
+          "physical_output_ids"
+        ]
+      }
+    },
+    "gufo_q4": {
+      "git_commit": "60739af26cf4714792e215675a0e033eff042c12",
+      "trajectory_sha256": "b2e20bc4c62d68d6387f3ab66b60c588b1f37540002c6e91b3ce8ca61edbf4bc",
+      "first_user_utc": "2026-09-26T14:57:30.705627+00:00",
+      "agent_step13_utc": "2026-09-26T15:49:03.012677+00:00",
+      "elapsed_user_to_step13_s": 3092.30705,
+      "completion_tokens": 30963
+    }
+  },
+  "measured_token_reuse": "Union of physical token positions in exact contiguous windows of 16 or 64. Input matches can occur anywhere in the prompt for this turn. Within-channel matches require an earlier disjoint window in that channel. Counts measure literal reuse and do not classify its necessity or semantic repetition.",
+  "original_scheduler_still_open": true,
+  "first_attempt_suite_rescored": false,
+  "timing_definition": "First native user timestamp to the thirteenth agent timestamp. These timestamps can include model and terminal work. Individual runs can reach different stages of the task by turn 13.",
+  "control_count": 2883,
+  "measure_sha256": "53ca346b0c9d243ba6e2a73939cc0b0102678985b038f46025c444027de9eb68",
+  "methodology_sha256": {
+    "first13-report.py": "f5fc0ca1803b807fd12b868e26b953f481d4b7946e4ccfb828c30fe37c6bae97",
+    "prompt-reuse.py": "9a767e4e4303bcebc4f377d3020fd331db634cb1d6d925b82b2159d7b6ddbb0d"
+  }
+}
