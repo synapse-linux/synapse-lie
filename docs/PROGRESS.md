@@ -1,3 +1,13 @@
+## 2026-11-20 — Original Mini scheduler passed in 25 min 19 s
+
+The 8,192-token reasoning limit activated once in 20 calls. The original verifier
+passed all six checks. The previous medium trial passed in 1 h 17 min 35 s
+with 32 calls. Core decode measured 41.00 and 40.75 tok/s respectively.
+The two trajectories diverged before the limit activated. The first external
+check found both service ports unavailable after release. The same checker
+subsequently verified both ports free and the full 408-artifact inventory was
+verified locally. [Scheduler results](development/validation/mini-scheduler-budget-r1285-2026-11-20.json).
+
 ## 2026-11-20 — Post-reboot SQLite readback contained output logits
 
 On the new .157 boot, four SQLite F32 replays reproduced the complete reference

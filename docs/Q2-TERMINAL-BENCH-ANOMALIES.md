@@ -72,8 +72,27 @@ gave a wrong match on the original sample. The agent revised it on turn 2,
 and the final expression passed the original verifier and 396 calendar checks.
 Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
 8,192 reasoning tokens. They occurred in regex-log, mailman, the scheduling
-task and build-cython-ext. The effect of this limit on the other tasks is open.
+task and build-cython-ext. Mailman and build-cython-ext still need original-task tests of this limit.
 [Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
+
+On the original batching scheduler, the selected-medium control and the 8,192-token
+repeat both passed all six verifier checks and received reward 1.
+
+| Scheduler measurement | Medium control | Medium with 8,192 reasoning tokens per reply |
+| --- | ---: | ---: |
+| Wall time | 1 h 17 min 35 s | 25 min 19 s |
+| Model calls | 32 | 20 |
+| Generated tokens | 134,563 | 47,766 |
+| Core decode throughput | 40.75 tok/s | 41.00 tok/s |
+| Requested terminal waits | 1,014.3 s | 148.7 s |
+| Rejected JSON replies | 1 | 0 |
+
+The repeat reached the limit on turn 13. Harbor forwarded one warning about
+missing command-terminating newlines. All replies contained visible text.
+The first prompts differed and the outputs diverged on their eleventh token,
+so the shorter trajectory cannot be attributed entirely to the reasoning limit.
+Gufo’s published Q4 trial took 2 h 02 min 20 s with a different reasoning
+configuration. [Original receipts, physical replies and comparison](development/validation/mini-scheduler-budget-r1285-2026-11-20.json).
 
 Six of the 230 captured first-attempt medium replies produced more than 8,192 reasoning tokens. All six went on to produce an answer that Harbor accepted, with 19 tool calls in the native trajectories. The following counts cover only the reasoning after token 8,192 and exclude the natural close marker.
 
