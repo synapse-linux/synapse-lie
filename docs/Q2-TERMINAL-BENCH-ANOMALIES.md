@@ -3447,6 +3447,14 @@ priorities, not confirmed product-defect severities.
   During a live setup, sample the exact trial container from the Docker host with
   `python3 tools/qualification/mini_container_stats.py FULL_CONTAINER_ID EXACT_NAME --interval 2`.
   The tool checks container identity and reports changes in network bytes and CPU time.
+  To identify the installer stage, use
+  `python3 tools/qualification/mini_recording_install.py FULL_CONTAINER_ID FULL_EXEC_ID`
+  with the exec ID from Docker's start event for the original installer. The
+  observer checks the container, exact shell command and exec PID around each
+  process sample. It continues to identify APT if the shell hands its PID to
+  the final command. A missing root process is reported as a sample gap. The
+  daemon's matching `exec_die` event supplies the final elapsed time and exit
+  code even if no process was sampled at the transition.
   In an isolated Overfull index update the last 1.11 s included just 425 received
   bytes and 0.77 CPU seconds. Compare both series with the installer process
   samples when investigating the original 120 s deadline.
