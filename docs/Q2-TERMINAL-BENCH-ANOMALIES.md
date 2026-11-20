@@ -132,6 +132,21 @@ policy would have penalized the start of a nonempty list by 3.0625. The
 original probabilities at that decision are unavailable.
 [Original failure receipts, feedback and fixed-history sampler checks](development/validation/mini-regex-selftest-feedback-2026-11-19.json).
 
+Adding `[` to the three selected DRY sequence breakers removed the
+9.37890625 deduction on the correct zero in the first selected calendar
+expression. In the later failed repeat both configurations gave every
+candidate zero deduction when the agent ended the day range at 29.
+
+Across 230 first-attempt replies and the 15-reply repeat, the additional
+breaker removed deductions from 132 emitted reasoning tokens and 61 answer
+tokens. Every competitor kept its score at all 245 recorded stops, including
+the three empty finals. On six saved diagnostic model rows from Headless,
+Cython and nginx, all adjusted logits and filtered probabilities stayed
+identical. On the separate SPARQL reasoning cycle, both settings penalized
+243,817 of 243,842 emitted tokens. The missing measurement for the calendar
+case is the probability of zero versus one at the recorded prefix.
+[Policy, per-task counts and full-row comparisons](development/validation/mini-dry-square-bracket-2026-11-19.json).
+
 At the first selected solution's incorrect digit, both DRY settings
 deducted 9.37890625 from the logit for `0`. They left the emitted `1`
 unchanged. On a different prefix in the earlier medium run, the model

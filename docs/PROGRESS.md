@@ -1,3 +1,12 @@
+## 2026-11-19 — Effect of a DRY sequence breaker on Mini output
+
+A CPU replay tested adding `[` to the selected repetition settings. It
+removed the deduction on the correct digit in the first `regex-log` solution.
+It had no effect at the decision that limited every month to 29 days in
+the failed repeat. All alternative tokens also kept their scores at the
+three recorded reasoning-only stops. Task quality with this setting still
+requires a model measurement. [245 replies and six saved model rows](development/validation/mini-dry-square-bracket-2026-11-19.json).
+
 ## 2026-11-19 — Regex self-test feedback and APT timeouts
 
 Both scored `regex-log` failures in the retained archive used a 29-day limit
