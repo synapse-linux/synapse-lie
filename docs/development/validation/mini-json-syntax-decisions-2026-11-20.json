@@ -1,0 +1,125 @@
+{
+  "schema": "lie.mini.json-syntax-decisions.v1",
+  "source": "Saved original Mini replies. Validate hashes against the strong closure for each trial, locate native JSON errors in physical output IDs and decode an alternative that the same Harbor parser accepts. Evaluate additive DRY logit adjustments on the preceding 64 physical tokens with both the C implementation and a scalar reference.",
+  "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "profiles": {
+    "earlier": {
+      "multiplier": 1,
+      "allowed_length": 8
+    },
+    "selected": {
+      "multiplier": 5.359375,
+      "allowed_length": 11
+    },
+    "selected_add_bracket": {
+      "multiplier": 5.359375,
+      "allowed_length": 11,
+      "additional_breaker": "["
+    }
+  },
+  "common": {
+    "history_tokens": 64,
+    "base": 1.75,
+    "original_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "decisions": [
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 29,
+      "decision": "literal_tab",
+      "physical_prefix_tokens": 97940,
+      "prefix_generated_tokens": 1134,
+      "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+      "closure_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "output_sha256": "9bc06834d7450b33c0a410c2f45bb920e6b182a868310718cb172fe1e5931d4e",
+      "offset_in_emitted_token": 0,
+      "emitted_token": 8544,
+      "emitted_piece_hex": "096c",
+      "legal_first_token": 2257,
+      "legal_piece_hex": "286c",
+      "original_byte_decimal": 9,
+      "emitted_adjustments": {
+        "earlier": 0.0,
+        "selected": 0.0,
+        "selected_add_bracket": 0.0
+      },
+      "alternative_adjustments": {
+        "earlier": -16.4130859375,
+        "selected": -16.4130859375,
+        "selected_add_bracket": 0.0
+      },
+      "penalized_token_counts": {
+        "earlier": 1,
+        "selected": 1,
+        "selected_add_bracket": 0
+      }
+    },
+    {
+      "task": "regex-log",
+      "turn": 5,
+      "decision": "escape_start",
+      "physical_prefix_tokens": 13560,
+      "prefix_generated_tokens": 255,
+      "plan_sha256": "8e67c075644e7f3af809f68e9ba88d92ffed20b0347628d264da624ffddf21a8",
+      "closure_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "output_sha256": "cc6a1ec92718976a62c3d9398d42c9b88cd379c74f480c07c7aea841eed70897",
+      "offset_in_emitted_token": 1,
+      "emitted_token": 15313,
+      "emitted_piece_hex": "275c",
+      "legal_first_token": 6,
+      "legal_piece_hex": "27",
+      "original_byte_decimal": 92,
+      "emitted_adjustments": {
+        "earlier": 0.0,
+        "selected": 0.0,
+        "selected_add_bracket": 0.0
+      },
+      "alternative_adjustments": {
+        "earlier": 0.0,
+        "selected": 0.0,
+        "selected_add_bracket": 0.0
+      },
+      "penalized_token_counts": {
+        "earlier": 0,
+        "selected": 0,
+        "selected_add_bracket": 0
+      }
+    },
+    {
+      "task": "regex-log",
+      "turn": 5,
+      "decision": "escape_continuation",
+      "physical_prefix_tokens": 13561,
+      "prefix_generated_tokens": 256,
+      "plan_sha256": "8e67c075644e7f3af809f68e9ba88d92ffed20b0347628d264da624ffddf21a8",
+      "closure_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "output_sha256": "cc6a1ec92718976a62c3d9398d42c9b88cd379c74f480c07c7aea841eed70897",
+      "offset_in_emitted_token": 0,
+      "emitted_token": 13,
+      "emitted_piece_hex": "2e",
+      "legal_first_token": 18261,
+      "legal_piece_hex": "5c2e",
+      "original_byte_decimal": 46,
+      "emitted_adjustments": {
+        "earlier": 0.0,
+        "selected": 0.0,
+        "selected_add_bracket": 0.0
+      },
+      "alternative_adjustments": {
+        "earlier": 0.0,
+        "selected": 0.0,
+        "selected_add_bracket": 0.0
+      },
+      "penalized_token_counts": {
+        "earlier": 0,
+        "selected": 0,
+        "selected_add_bracket": 0
+      }
+    }
+  ],
+  "interpretation": "The corrected bytes are examples accepted by the original JSON parser. The deductions are deterministic given the recorded prefix. The probabilities and alternative generations at these syntax decisions were not measured."
+}

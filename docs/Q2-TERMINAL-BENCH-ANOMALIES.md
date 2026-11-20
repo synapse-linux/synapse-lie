@@ -46,6 +46,15 @@ rejected that reply and accepted the following turn. The saved output IDs
 reproduce the tab. The trial also had three warning-only turns.
 [Scheduler receipts, token counts and parser evidence](development/validation/mini-scheduler-medium-r1263-2026-11-19.json).
 
+At the scheduler's invalid tab, the repetition penalty deducted 16.413 logit
+units from a token that would have opened a parenthesis. Replacing the tab
+with that parenthesis made the original JSON parser accept the saved reply.
+Adding `[` as a sequence breaker removed the deduction. The original token
+probabilities at this position are unknown. On turn 5 of the failed regex
+repeat, a backslash followed by a period formed an invalid JSON escape.
+Both decisions had zero penalty on every eligible token in all three profiles.
+[Physical token IDs and independent CPU replay](development/validation/mini-json-syntax-decisions-2026-11-20.json).
+
 The November 19 transfer run shows two different timing regressions. On COBOL the two medium profiles both passed. The newer run took 249.50 s longer, of which 246.73 s came from the model API calls. On the Git task the newer run took 168.35 s longer and its model calls took 35.20 s less. The SSH account check failed on this run. OCaml exhausted its setup deadline before its first call. [Wall time, agent time and model API time from the original receipts](development/validation/mini-medium-transfer-timings-r1263-2026-11-19.json).
 
 The original SQLite incident and its live replay used the same 5,176 input

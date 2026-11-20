@@ -1,3 +1,11 @@
+## 2026-11-20 — Two invalid JSON replies on the original Mini benchmark
+
+The repetition penalty reduced the score of a valid continuation on scheduler
+turn 29 by 16.413 logit units. Adding `[` removed that deduction. On the regex
+repeat, the penalty was zero at both tokens that produced an invalid escape.
+Two CPU implementations agreed on all eligible tokens at each position.
+[Token-level measurements](development/validation/mini-json-syntax-decisions-2026-11-20.json).
+
 ## 2026-11-20 — Repetition penalty changed a calendar digit in regex-log replay
 
 At the first selected run's recorded digit, the Q2 model favored the correct
