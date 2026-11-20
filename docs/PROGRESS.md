@@ -1,3 +1,13 @@
+## 2026-11-20 — Original scheduler verifier passed
+
+The medium scheduler repeat completed in 51 min 27 s with reward 1. Harbor
+accepted 21 replies, including one with a mixed-content JSON warning. The
+initial release check found both ports busy. The first TCP sample after
+release showed one loopback connection in TIME_WAIT on each port and no
+listener. Both port tables cleared by 17:06:02 UTC. The same checker then
+passed and collection verified 412 artifact hashes.
+[Task comparison and release observations](development/validation/mini-scheduler-bracket-r1274-2026-11-20.json).
+
 ## 2026-11-20 — Timing of the first 13 scheduler replies
 
 The new bracket-breaker run generated 68,115 tokens by step 13, compared

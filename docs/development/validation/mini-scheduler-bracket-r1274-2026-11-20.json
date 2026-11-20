@@ -1,0 +1,150 @@
+{
+  "task": "llm-inference-batching-scheduler",
+  "task_checksum": "2635be7269a496a4edefb77c595bc3acf8782ee84b3dab2056dfb25ac9e317a1",
+  "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "shared_server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+  "retry": {
+    "scope": "halo-q2-mini-scheduler-bracket-20261120-r1274",
+    "receipt_sha256": "a122765d064a110e5f453fb5355214070773d51b8913a990c606e932a6ede054",
+    "wall_seconds": 3086.888989,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "native_phase_seconds": {
+      "environment_setup": 7.523209,
+      "agent_setup": 26.157889,
+      "agent_execution": 3017.949545,
+      "verifier": 13.661745
+    },
+    "agent_replies": 21,
+    "core_replies": 21,
+    "all_native_replies_linked": true,
+    "completion_tokens": 90624,
+    "reasoning_tokens": 73829,
+    "forced_reasoning_tokens": 0,
+    "rejected": [],
+    "warning_only": 1,
+    "empty_polls": 0,
+    "core_empty_replies": 0,
+    "core_loop_episodes": 0,
+    "core_phases": {
+      "prefill": {
+        "calls": 43,
+        "tokens": 68555,
+        "duration_ns": 56757518097,
+        "failed_calls": 0,
+        "tokens_per_second": 1207.857607213159
+      },
+      "decode": {
+        "calls": 39132,
+        "tokens": 90624,
+        "duration_ns": 2495939540267,
+        "failed_calls": 0,
+        "tokens_per_second": 36.308571797498594
+      }
+    },
+    "closure": {
+      "plan_sha256": "880b7f5294b488fce0b50d124628fac6a1c4d35ae75f3341705e3c9b1104f389",
+      "strong_sha256": "2f4c2bee5c0e00c18cd72614cd5f7693507b26867e87e914be123e91fd6eead7",
+      "release_sha256": "04aa3fc486d684301dd96e74fbb52f2f525fc3dbf0d53a80b52f61f73128af01",
+      "artifact_hashes_verified": 412,
+      "original_review_passed": true,
+      "external_passed": true
+    }
+  },
+  "selected_control": {
+    "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+    "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+    "wall_seconds": 4655.499398,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "native_phase_seconds": {
+      "environment_setup": 7.461654,
+      "agent_setup": 27.58526,
+      "agent_execution": 4584.950318,
+      "verifier": 13.760053
+    },
+    "agent_replies": 32,
+    "core_replies": 32,
+    "all_native_replies_linked": true,
+    "completion_tokens": 134563,
+    "reasoning_tokens": 83032,
+    "forced_reasoning_tokens": 0,
+    "rejected": [
+      {
+        "turn": 29,
+        "category": "INVALID_JSON",
+        "contains_literal_tab": true
+      }
+    ],
+    "warning_only": 3,
+    "empty_polls": 0,
+    "core_empty_replies": 0,
+    "core_loop_episodes": 0,
+    "core_phases": {
+      "prefill": {
+        "calls": 81,
+        "tokens": 134251,
+        "duration_ns": 112486748860,
+        "failed_calls": 0,
+        "tokens_per_second": 1193.4828000681894
+      },
+      "decode": {
+        "calls": 44860,
+        "tokens": 134563,
+        "duration_ns": 3302380815971,
+        "failed_calls": 0,
+        "tokens_per_second": 40.747269166906904
+      }
+    },
+    "closure": {
+      "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+      "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf",
+      "artifact_hashes_verified": 850,
+      "original_review_passed": true,
+      "external_passed": true
+    }
+  },
+  "earlier_medium_wall_s": 2420.016974,
+  "published_gufo_q4_wall_s": 7339.84,
+  "published_gufo_output_tokens": 101210,
+  "accepted_with_warning": [
+    {
+      "turn": 16,
+      "native_warning": "AUTO-CORRECTED: Extracted JSON from mixed content - please fix this in future responses"
+    }
+  ],
+  "retirement": {
+    "original_external_exit": 1,
+    "original_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "first_postrelease_tcp_sample": {
+      "at": "2026-11-20T17:05:05.999464+00:00",
+      "ports": {
+        "8000": {
+          "tcp_loopback_TIME_WAIT": 1
+        },
+        "19880": {
+          "tcp_loopback_TIME_WAIT": 1
+        }
+      }
+    },
+    "first_empty_postrelease_tcp_sample": {
+      "at": "2026-11-20T17:06:02.508728+00:00",
+      "ports": {
+        "8000": {},
+        "19880": {}
+      }
+    },
+    "fresh_external_exit": 0,
+    "original_receipts_rewritten": false,
+    "release_sha256": "04aa3fc486d684301dd96e74fbb52f2f525fc3dbf0d53a80b52f61f73128af01",
+    "hashes_verified": 412
+  }
+}

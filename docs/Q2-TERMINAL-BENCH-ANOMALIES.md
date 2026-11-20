@@ -3,6 +3,15 @@
 
 **November 20 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
+The original scheduling task passed with the additional `[` repetition-penalty
+breaker in 51 min 27 s. The selected medium control passed in 1 h 17 min
+35 s and an earlier medium trial passed in 40 min 20 s. Harbor accepted all
+21 replies in the new trial. On turn 16 it extracted JSON from mixed content
+and forwarded one warning. LIE recorded zero empty replies and zero token-loop
+episodes. The trial still spent 73,829 tokens on reasoning. This single
+repeat leaves the cause of long reasoning open.
+[Original receipts, native phases and Gufo timing](development/validation/mini-scheduler-bracket-r1274-2026-11-20.json).
+
 The two tasks that previously exceeded Harbor's 120-second recording-tool deadline
 both passed on November 20. The same original installer exited successfully in
 7.70 s on OCaml and 11.61 s on overfull-hbox. The retries used the original
