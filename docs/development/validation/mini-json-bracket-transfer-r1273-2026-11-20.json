@@ -1,0 +1,122 @@
+{
+  "schema": "lie.mini.bracket-parser-transfer.v1",
+  "scope": "halo-q2-json-bracket-targets-20261120-r1273",
+  "plan_sha256": "20d6e2d01a3711c5db61ad19336e322acc3d3a70a4a8fcdecfb6de345b60f7de",
+  "strong_sha256": "40889df0266d63cd9810341b723acd05d5a6c879b73c3c0f99aaadca258cd6db",
+  "release_sha256": "ac615af3482581a99f05f105a6719bce9497b149023a4fafd2b924246220b171",
+  "external_exit": 0,
+  "artifacts_verified": 583,
+  "independent_review_replayed": true,
+  "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "source_report_sha256": "b83be120b15503b1fcfc6a227c8d914ea033b547aa79a7c8fe724fef96c99043",
+  "sampling_reference_sha256": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+  "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "source_receipts": {
+    "regex": {
+      "output": "cc6a1ec92718976a62c3d9398d42c9b88cd379c74f480c07c7aea841eed70897",
+      "plan": "8e67c075644e7f3af809f68e9ba88d92ffed20b0347628d264da624ffddf21a8",
+      "prompt": "ed98bbfff659d3019e6dbd0b893db0992b1c67bbdec942b449b31da572d99657",
+      "strong": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "trajectory": "86600aaf4599d27d7ce7f8144b2326ebd2033427ce76b92a8f6428c2a0384710",
+      "turn": 5,
+      "witness": "7af9271938ba57157143304ff3224bed2e86fb0ca77bacdab79d295a0ceac4e1"
+    },
+    "scheduler": {
+      "output": "9bc06834d7450b33c0a410c2f45bb920e6b182a868310718cb172fe1e5931d4e",
+      "plan": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+      "prompt": "c8f5eaea118a42f8b8915029c1f2b6e60025a04874d628d4b0f180f860284c27",
+      "strong": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "trajectory": "4461a8ae3ddb09c0575df37946f76c97480b84ccc7162d206c2626875157030f",
+      "turn": 29,
+      "witness": "7dbe6f699947c1e05d33143b830f285d615cb6dba28a3578750918855e7a75c0"
+    }
+  },
+  "cases": {
+    "scheduler": {
+      "task": "llm-inference-batching-scheduler",
+      "original_turn": 29,
+      "prompt": 96806,
+      "prior_output": 1134,
+      "original_job_cache_tokens": 94208,
+      "original_token": 8544,
+      "alternative_token": 2257,
+      "changed_breaker": "[",
+      "forced_row_sha256": "752b8f37276687c8eab887132678582d6d6c1f5fc1aa1f862cc970e57ff6b51a",
+      "cold_row_sha256": "752b8f37276687c8eab887132678582d6d6c1f5fc1aa1f862cc970e57ff6b51a",
+      "cold_vs_restored": {
+        "different_elements": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "measurements": {
+        "selected": {
+          "raw_legal_minus_observed": 16.230712890625,
+          "adjusted_legal_minus_observed": -0.182373046875,
+          "p_observed": 0.056167609215542286,
+          "p_legal": 0.046803931012705795,
+          "ranked_support": 17,
+          "p_accepted_with_observed_suffix": 0.9438323907844577,
+          "sampled_seed42": 324,
+          "support_tokens_accepted_with_original_suffix": 16
+        },
+        "bracket": {
+          "raw_legal_minus_observed": 16.230712890625,
+          "adjusted_legal_minus_observed": 16.230712890625,
+          "p_observed": 0.0,
+          "p_legal": 1.0,
+          "ranked_support": 1,
+          "p_accepted_with_observed_suffix": 1.0,
+          "sampled_seed42": 2257,
+          "support_tokens_accepted_with_original_suffix": 1
+        }
+      }
+    },
+    "regex": {
+      "task": "regex-log",
+      "original_turn": 5,
+      "prompt": 13305,
+      "prior_output": 256,
+      "original_job_cache_tokens": 8192,
+      "original_token": 13,
+      "alternative_token": 18261,
+      "changed_breaker": "[",
+      "forced_row_sha256": "8318d278f4d9d80a7e3da3b53614c90975ff34a6433406bf8eb16f1c07d042dd",
+      "cold_row_sha256": "8318d278f4d9d80a7e3da3b53614c90975ff34a6433406bf8eb16f1c07d042dd",
+      "cold_vs_restored": {
+        "different_elements": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "measurements": {
+        "selected": {
+          "raw_legal_minus_observed": -9.047920227050781,
+          "adjusted_legal_minus_observed": -9.047920227050781,
+          "p_observed": 1.0,
+          "p_legal": 0.0,
+          "ranked_support": 1,
+          "p_accepted_with_observed_suffix": 0.0,
+          "sampled_seed42": 13,
+          "support_tokens_accepted_with_original_suffix": 0
+        },
+        "bracket": {
+          "raw_legal_minus_observed": -9.047920227050781,
+          "adjusted_legal_minus_observed": -9.047920227050781,
+          "p_observed": 1.0,
+          "p_legal": 0.0,
+          "ranked_support": 1,
+          "p_accepted_with_observed_suffix": 0.0,
+          "sampled_seed42": 13,
+          "support_tokens_accepted_with_original_suffix": 0
+        }
+      }
+    }
+  },
+  "original_trial_repeated": false,
+  "original_random_draw_available": false,
+  "interpretation": "Conditional target probabilities and original parser outcomes for substitutions at one token with all remaining bytes fixed. A changed token can lead to a different generated suffix. Neither whole-task accuracy nor end-to-end latency was measured.",
+  "closure_time": "2026-11-20T16:08:00.878521+00:00",
+  "basis": "Restored the recorded number of RAM-prefix tokens from the original input IDs and rebuilt an independent cold row. DRY was applied offline using the original 64-token history and each compiled breaker table. The two independent sampler implementations matched.",
+  "raw_rows_repeated": true,
+  "private_full_report_sha256": "a67fa0f43d31559601e9d007d7dfebe6de42d0107f38cb48e7ca23503cc41f66",
+  "analysis_source_sha256": "85e3570b26c6e9c69cd0fbc42019b8ba08523491414c337b86ec87e781dca46b"
+}

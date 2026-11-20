@@ -1,3 +1,16 @@
+## 2026-11-20 — Repetition penalty isolated at the scheduler JSON error
+
+The original scheduler reply contained a literal tab inside a JSON string.
+On the same 97,940-token prefix, adding `[` to the DRY sequence breakers
+raised the probability of the valid `(l` token from 4.68% to 100%.
+The original parser accepted the resulting one-token substitution. A
+separate invalid escape in `regex-log` persisted under both profiles.
+[Paired GPU rows and parser checks](development/validation/mini-json-bracket-transfer-r1273-2026-11-20.json).
+
+Lowering `top_p` to 0.85 removed an early stop on SQLite and made an
+early stop certain on Cython. The medium profile retains `top_p=0.95`.
+[Three incidents and 20 visible-answer controls](development/validation/mini-empty-nucleus-controls-2026-11-20.json).
+
 ## 2026-11-20 — SQLite empty reply traced to a two-token sampling decision
 
 Immediately after the recorded final period, the reconstructed Q2 target gave

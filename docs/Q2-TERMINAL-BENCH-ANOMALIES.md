@@ -75,6 +75,19 @@ repeat, a backslash followed by a period formed an invalid JSON escape.
 Both decisions had zero penalty on every eligible token in all three profiles.
 [Physical token IDs and independent CPU replay](development/validation/mini-json-syntax-decisions-2026-11-20.json).
 
+On the scheduler’s turn 29, the unpenalized model favored the legal token
+`(l` over the tab followed by `l` by 16.231 logit units. The selected
+repetition penalty reversed their order. Adding `[` as a sequence breaker
+restored the legal token to probability one. Replacing just that token in
+a copy of the saved reply made Harbor accept the JSON. On the regex repeat’s
+turn 5, the model favored the period that completed the invalid escape by
+9.048 logit units over the tested legal alternative. Both settings retained
+only that period. The bracket change addresses the scheduler error at the
+measured position. The regex escape needs a separate correction. The
+97,940-token scheduler prefix and 13,561-token regex prefix each gave
+bit-identical results with a rebuilt RAM prefix and with cold evaluation.
+[Model probabilities and original parser results](development/validation/mini-json-bracket-transfer-r1273-2026-11-20.json).
+
 The November 19 transfer run shows two different timing regressions. On COBOL the two medium profiles both passed. The newer run took 249.50 s longer, of which 246.73 s came from the model API calls. On the Git task the newer run took 168.35 s longer and its model calls took 35.20 s less. The SSH account check failed on this run. OCaml exhausted its setup deadline before its first call. [Wall time, agent time and model API time from the original receipts](development/validation/mini-medium-transfer-timings-r1263-2026-11-19.json).
 
 The original SQLite incident and its live replay used the same 5,176 input
@@ -102,6 +115,15 @@ same initial seed selected “ Use”. On 1,048,576 CPU draws using the measured
 distributions and the production sampler, AR stopped 12.027% of the time and
 MTP stopped 12.041%. The original turn's random state remains unavailable.
 [GPU comparisons, sampled probabilities and CPU replay](development/validation/mini-sqlite-original-stop-r1272-2026-11-20.json).
+
+Lowering the nucleus threshold from 0.95 to 0.85 removed the stop token
+after the final period on SQLite. On the corresponding Cython prefix the
+same change raised the probability of stopping from 87.41% to 100%.
+The nginx probability stayed at 41.91%. On 18 scored scheduler endings
+and two SQLite replay endings with visible answers, the stop token
+retained probability one in every case at both thresholds. The selected medium
+profile keeps `top_p=0.95`.
+[Eight thresholds on 26 saved positions](development/validation/mini-empty-nucleus-controls-2026-11-20.json).
 
 The ten selected trajectories contain five warning-only turns and three
 parser rejections whose repair messages also carried warnings. The latter
