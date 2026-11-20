@@ -1,0 +1,73 @@
+{
+  "task": "regex-log",
+  "original_turn": 5,
+  "same_trial_valid_control_turn": 4,
+  "plan_sha256": "13c248ecbaed8fe3d6cf81b764793f551222a0cf92c9851fb4618c1d1a1ee084",
+  "strong_sha256": "bc4892a80e25497c4d595164ba716a83d4d2474ff19078f3d9c66803b7b3177a",
+  "release_sha256": "d9a6e902ac478da05f99ae568e638f326785355943ca6561f4f5c5e9b7b098fc",
+  "hashes_verified": 543,
+  "positive_control": {
+    "piece_hex": "5c5c",
+    "selected_probability": 1,
+    "single_slash_raw_rank": 347
+  },
+  "first_row_sha256": "c261cce112a4098e5577e92166ed29163dc851dd0cd3b69442bc98271a34da2c",
+  "continuation_row_sha256": {
+    "6": "44f6b52599bc80c5e830c631891fe6bd7ff232fd69b3f3a3cf7cc0b18bc95dc9",
+    "15313": "8318d278f4d9d80a7e3da3b53614c90975ff34a6433406bf8eb16f1c07d042dd"
+  },
+  "other_plan_sha256": "20d6e2d01a3711c5db61ad19336e322acc3d3a70a4a8fcdecfb6de345b60f7de",
+  "other_strong_sha256": "40889df0266d63cd9810341b723acd05d5a6c879b73c3c0f99aaadca258cd6db",
+  "source_trajectory_sha256": "86600aaf4599d27d7ce7f8144b2326ebd2033427ce76b92a8f6428c2a0384710",
+  "source_output_sha256": "cc6a1ec92718976a62c3d9398d42c9b88cd379c74f480c07c7aea841eed70897",
+  "root_logit_margin_apostrophe_minus_combined": 0.07182693481445312,
+  "branches": [
+    {
+      "token_ids": [
+        6,
+        64889
+      ],
+      "piece_hex": "275c5c2e",
+      "first_draw_probability": 0.5179490176228447,
+      "second_draw_probability": 1,
+      "joint_probability": 0.5179490176228447,
+      "saved_suffix_json_accepted": true
+    },
+    {
+      "token_ids": [
+        15313,
+        13
+      ],
+      "piece_hex": "275c2e",
+      "first_draw_probability": 0.4820509823771552,
+      "second_draw_probability": 1,
+      "joint_probability": 0.4820509823771552,
+      "saved_suffix_json_accepted": false
+    }
+  ],
+  "restored_vs_cold_rows_identical": true,
+  "same_support_with_extra_bracket": true,
+  "seed42_after_apostrophe": {
+    "mtp_draft_id": 3312,
+    "draft_accepted": false,
+    "target_decision_id": 64889,
+    "observed_budget_arms": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ]
+  },
+  "commands_in_offline_corrected_json": 2,
+  "original_native_commands_executed": 0,
+  "corrected_answer_sha256": "15cd59f714a55d8b5547d2825ddd00967ad3cb1ffc1160f81ff2ae3cb2990600",
+  "original_answer_sha256": "f30d084e856ad2f3ad0234f7cdc69c8a7fca7dfa049040b81c609314ef8a7f31",
+  "original_rng_known": false,
+  "correction_executed": false,
+  "task_success_probability_measured": false
+}

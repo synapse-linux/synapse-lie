@@ -1,0 +1,130 @@
+{
+  "task": "regex-log",
+  "original_turn": 5,
+  "request_prompt_tokens": 13305,
+  "forced_generated_tokens": 255,
+  "original_task_attempts_added": 0,
+  "plan_sha256": "6fd069e6821baa7719fdb5697fe4cb535c064a65198dc62436bd7e5b4c8d2aa1",
+  "strong_sha256": "bad62e38bb9dc27c7ea639498de503823e5c499803b3525abd8440918e5c2666",
+  "release_sha256": "c4bff725433b8ede89bc066d33f71d6b3128450215ad2345cc473971522fc2dc",
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "reference_binary_sha256": "9d2625d9ba06eb8f3431328147f563bc942394c6233687c14ce139052daa8432",
+  "physical_prefix_sha256": "e4f246092815b7b6d7a4f42b30c6c74559ba78812351e016ded5362e75169b71",
+  "observed_precision_abba": [
+    "auto",
+    "f32",
+    "f32",
+    "auto"
+  ],
+  "independent_processes": 4,
+  "passed": true,
+  "independent_review_replayed": true,
+  "artifact_hashes_verified": 59,
+  "external_exit": 0,
+  "root_rows": {
+    "lie": {
+      "sha256": "c261cce112a4098e5577e92166ed29163dc851dd0cd3b69442bc98271a34da2c",
+      "raw_apostrophe_minus_combined": 0.07182693481445312,
+      "raw_rank_apostrophe": 1,
+      "raw_rank_combined": 2,
+      "p_apostrophe": 0.5179490176228447,
+      "p_combined": 0.4820509823771552,
+      "other_retained_tokens": []
+    },
+    "auto-a": {
+      "sha256": "6841faf26891d1316d9bba4ad30c734f7644a81bbe28d340f9ab029c5b2daabd",
+      "raw_apostrophe_minus_combined": 1.292428970336914,
+      "raw_rank_apostrophe": 1,
+      "raw_rank_combined": 2,
+      "p_apostrophe": 0.7845580338464286,
+      "p_combined": 0.21544196615357142,
+      "other_retained_tokens": []
+    },
+    "f32-a": {
+      "sha256": "10a70ab4f0c4a76189a8378feb80e4eea1911420765847e089b5cd5f603f59bf",
+      "raw_apostrophe_minus_combined": 0.8228778839111328,
+      "raw_rank_apostrophe": 1,
+      "raw_rank_combined": 2,
+      "p_apostrophe": 0.6948468932700548,
+      "p_combined": 0.3051531067299451,
+      "other_retained_tokens": []
+    },
+    "f32-b": {
+      "sha256": "88d132ce358ba8ece10d90de4476e62031d21d18de62e4b02a265bb3d0f1bf81",
+      "raw_apostrophe_minus_combined": 1.3438892364501953,
+      "raw_rank_apostrophe": 1,
+      "raw_rank_combined": 2,
+      "p_apostrophe": 0.7931287974078417,
+      "p_combined": 0.2068712025921583,
+      "other_retained_tokens": []
+    },
+    "auto-b": {
+      "sha256": "83560dca5570e0d8240b6381e8d1d675abcc5962135aaf5ae926da259c3a9a8b",
+      "raw_apostrophe_minus_combined": 1.5966796875,
+      "raw_rank_apostrophe": 1,
+      "raw_rank_combined": 2,
+      "p_apostrophe": 0.8315538139498254,
+      "p_combined": 0.16844618605017458,
+      "other_retained_tokens": []
+    }
+  },
+  "within_mode_total_variation": {
+    "auto": 0.046995780103396806,
+    "f32": 0.09828190413778687
+  },
+  "distance_from_LIE_total_variation": {
+    "auto-a": 0.26660901622358385,
+    "f32-a": 0.17689787564721007,
+    "f32-b": 0.27517977978499697,
+    "auto-b": 0.3136047963269807
+  },
+  "complete_rows_within_mode": {
+    "auto": {
+      "different_F32_elements": 248320,
+      "max_abs": 0.4305276870727539,
+      "RMS": 0.0627161390178779,
+      "mean_offset": 0.0217887341256221,
+      "centered_RMS": 0.05880956689614997
+    },
+    "f32": {
+      "different_F32_elements": 248320,
+      "max_abs": 0.5765352249145508,
+      "RMS": 0.09128341974914203,
+      "mean_offset": 0.004787814955016449,
+      "centered_RMS": 0.09115777283948184
+    }
+  },
+  "complete_rows_from_LIE": {
+    "auto-a": {
+      "different_F32_elements": 248320,
+      "max_abs": 1.1771690845489502,
+      "RMS": 0.11769467134470586,
+      "mean_offset": 0.0008181257834255973,
+      "centered_RMS": 0.11769182780949924
+    },
+    "f32-a": {
+      "different_F32_elements": 248320,
+      "max_abs": 1.0085856914520264,
+      "RMS": 0.11045628039140558,
+      "mean_offset": 0.0010357915786108165,
+      "centered_RMS": 0.11045142377403058
+    },
+    "f32-b": {
+      "different_F32_elements": 248320,
+      "max_abs": 1.3540537357330322,
+      "RMS": 0.1196854989468795,
+      "mean_offset": 0.005823606533627266,
+      "centered_RMS": 0.11954373369233952
+    },
+    "auto-b": {
+      "different_F32_elements": 248319,
+      "max_abs": 1.354053258895874,
+      "RMS": 0.1296561393435078,
+      "mean_offset": 0.022606859909047698,
+      "centered_RMS": 0.12767006052522967
+    }
+  },
+  "probability_definition": "Probability of first token at fixed input after the selected temperature, top-k and top-p filters.",
+  "reference_continuations_measured": false,
+  "original_rng_known": false
+}

@@ -12,6 +12,33 @@ episodes. The trial still spent 73,829 tokens on reasoning. This single
 repeat leaves the cause of long reasoning open.
 [Original receipts, native phases and Gufo timing](development/validation/mini-scheduler-bracket-r1274-2026-11-20.json).
 
+On turn 5 of the failed regex repeat, the first token determined whether the
+following period had a valid JSON escape. An apostrophe alone had 51.79%
+probability. After it, the target selected a token containing two backslashes
+and a period with probability one. An apostrophe and one backslash in a
+single token had 48.21% probability. After this token, the target selected
+a period with probability one. The original reply followed the second path.
+The first path adds exactly one backslash to the saved response when the
+subsequent bytes are held fixed. Harbor accepted that copy and parsed its
+two commands offline. The original rejection executed zero commands.
+
+The rebuilt RAM and cold target rows matched across the full vocabulary.
+The additional `[` breaker left both branches unchanged. The same trial's
+turn 4 provides a control in which the valid double backslash had probability
+one. These observations locate the ambiguity in the model's first draw at
+this specific prefix. The historical random state is unavailable.
+[Token probabilities, original parser check and GPU receipts](development/validation/mini-regex-two-token-paths-r1275-2026-11-20.json).
+
+An independent backend evaluated the same weights and 13,560 input tokens
+in four processes. Both backends ranked the apostrophe alone first and the
+apostrophe with a backslash second. Under the same sampler the second token
+had 48.21% probability in LIE. The reference assigned it 21.54% and 16.84%
+with automatic BLAS precision, and 30.52% and 20.69% with F32 BLAS. Repeats
+varied within each reference mode. These four measurements establish a
+backend difference at the first draw. They leave the responsible operation
+and the reference's next-token probabilities unmeasured.
+[Four reference processes, logits and within-mode variation](development/validation/mini-regex-escape-reference-r1276-2026-11-20.json).
+
 The two tasks that previously exceeded Harbor's 120-second recording-tool deadline
 both passed on November 20. The same original installer exited successfully in
 7.70 s on OCaml and 11.61 s on overfull-hbox. The retries used the original

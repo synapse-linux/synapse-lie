@@ -1,3 +1,20 @@
+## 2026-11-20 — Both continuations of the regex escape measured
+
+Two model diagnostics reconstruct the branching point in the failed
+regex-log reply. At the same physical prefix LIE assigns 51.79% probability
+to the two-token sequence that spells the valid escape and 48.21% to the
+sequence that Harbor rejected. After each first token a single continuation
+survives the selected sampling filters. Independent review and its local
+replay passed. Collection verified 543 hashes for R1275.
+[Trace and conditional probabilities](development/validation/mini-regex-two-token-paths-r1275-2026-11-20.json).
+
+The same-weight reference retained both first tokens in four independent
+evaluations. Its probability of the combined apostrophe and backslash
+ranged from 16.84% to 30.52%. LIE assigned it 48.21% on the same physical
+prefix and sampler. Both reference precision modes also varied across
+repeats. Collection verified all 59 reference hashes.
+[Per-process probabilities and native receipts](development/validation/mini-regex-escape-reference-r1276-2026-11-20.json).
+
 ## 2026-11-20 — Original scheduler verifier passed
 
 The medium scheduler repeat completed in 51 min 27 s with reward 1. Harbor
