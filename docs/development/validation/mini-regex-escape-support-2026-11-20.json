@@ -1,0 +1,277 @@
+{
+  "schema": "lie.mini.escape-support.v1",
+  "task": "regex-log",
+  "turn": 5,
+  "affected_json_field": "analysis",
+  "source_sha256": {
+    "check.py": "db56c257b8cbd4394a3471ed21ee0dec8e33d513b416d51eca7b8bc395358813",
+    "result.json": "c6d7a4b760ccba00d2b5001cdbbf6924e4268f7a9dba4ea1a3e9da3d6b714837",
+    "requests.py": "a0381023aa52022159d815211fdf162e8766e0448132c3802c7228ee5ad47c85",
+    "request-fields.json": "4cd9aa0b3cfb7d4e84f89f2db1c2773901e6e06c99ea696b0a662acb7807e7b2",
+    "fields.py": "c9407cba06d655f4896ebee52fc84b6779f31ba37e3672e5ff0c3065a40f4c32",
+    "fields.json": "0cab582807de1c2d4cfa7bf5da2bdcdc54e93062525012fa384a07e60abcdda8"
+  },
+  "strong_sha256": "40889df0266d63cd9810341b723acd05d5a6c879b73c3c0f99aaadca258cd6db",
+  "original_trial_strong_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+  "original_trajectory_sha256": "86600aaf4599d27d7ce7f8144b2326ebd2033427ce76b92a8f6428c2a0384710",
+  "logits_sha256": "8318d278f4d9d80a7e3da3b53614c90975ff34a6433406bf8eb16f1c07d042dd",
+  "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "sampling": {
+    "temperature": 1,
+    "top_k": 20,
+    "top20_fraction_unfiltered": 0.999781572620939,
+    "first_rank_starting_possible_escape": 4,
+    "minimal_repair_rank": 7,
+    "upper_bound_valid_first_byte_no_top_k_or_p": 0.0008760598411220319,
+    "top_p_checks": [
+      {
+        "top_p": 0.95,
+        "support": 1,
+        "p_original_dot": 1.0,
+        "begins_possible_escape": 0.0,
+        "accepts_original_suffix": 0.0,
+        "same_commands_as_minimal_repair": 0.0,
+        "identical_parsed_result": 0.0
+      },
+      {
+        "top_p": 0.99,
+        "support": 1,
+        "p_original_dot": 1.0,
+        "begins_possible_escape": 0.0,
+        "accepts_original_suffix": 0.0,
+        "same_commands_as_minimal_repair": 0.0,
+        "identical_parsed_result": 0.0
+      },
+      {
+        "top_p": 0.999,
+        "support": 4,
+        "p_original_dot": 0.9981001258821778,
+        "begins_possible_escape": 0.00042952174493002796,
+        "accepts_original_suffix": 0.00042952174493002796,
+        "same_commands_as_minimal_repair": 0.00042952174493002796,
+        "identical_parsed_result": 0.0
+      },
+      {
+        "top_p": 0.9999,
+        "support": 12,
+        "p_original_dot": 0.9974664597954341,
+        "begins_possible_escape": 0.0006259507863061943,
+        "accepts_original_suffix": 0.0005465864570596174,
+        "same_commands_as_minimal_repair": 0.0005465864570596174,
+        "identical_parsed_result": 0.00011733740357228474
+      },
+      {
+        "top_p": 1.0,
+        "support": 20,
+        "p_original_dot": 0.9973898821870687,
+        "begins_possible_escape": 0.0006577761383789766,
+        "accepts_original_suffix": 0.0005681014927803102,
+        "same_commands_as_minimal_repair": 0.0005681014927803102,
+        "identical_parsed_result": 0.00011732839533180795
+      }
+    ]
+  },
+  "http_request_field_counts": [
+    {
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "task": "llm-inference-batching-scheduler",
+      "closure_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "model_replies": 32,
+      "body_field_counts": {
+        "messages": 32,
+        "model": 32
+      },
+      "ordered_request_hashes_sha256": "907c0ae52df5002c55796c2385f9154b5bc01bd2bdc0c76ff8b9a45cb8ed203d"
+    },
+    {
+      "scope": "halo-q2-mini-regex-repeat-20261119-r1266",
+      "task": "regex-log",
+      "closure_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "model_replies": 15,
+      "body_field_counts": {
+        "messages": 15,
+        "model": 15
+      },
+      "ordered_request_hashes_sha256": "dfa92c0470431981c5ca7670213ee040feeae0936fa6762c63239fbe298c4af2"
+    },
+    {
+      "scope": "halo-q2-mini-regex-bracket-20261120-r1270",
+      "task": "regex-log",
+      "closure_sha256": "0ad2fa4aad52d20de1fd9ea4e2d908d934318ec7f17de55f7b713aeab9143a29",
+      "model_replies": 5,
+      "body_field_counts": {
+        "messages": 5,
+        "model": 5
+      },
+      "ordered_request_hashes_sha256": "3ad6757ed6d51903e2025ee12b83969f4684564cd0a01e5621a88dad733a40c7"
+    }
+  ],
+  "archived_trials_with_trajectory": 57,
+  "archived_agent_replies": 1235,
+  "all_rejections": {
+    "EMPTY_FINAL": 20,
+    "INVALID_JSON": 10,
+    "MISSING_FIELDS": 6,
+    "NO_JSON_OBJECT": 51
+  },
+  "native_json_errors": [
+    {
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "task": "llm-inference-batching-scheduler",
+      "turn": 29,
+      "trajectory_sha256": "4461a8ae3ddb09c0575df37946f76c97480b84ccc7162d206c2626875157030f",
+      "message_sha256": "f7cbeeca07e7f011836804a427a21e1d76615175771935f807d2bb0175bc93e7",
+      "error": "Invalid control character at",
+      "character_offset": 1597,
+      "field": "commands.[].keystrokes",
+      "character_hex": "09"
+    },
+    {
+      "scope": "halo-q2-mini-regex-repeat-20261119-r1266",
+      "task": "regex-log",
+      "turn": 5,
+      "trajectory_sha256": "86600aaf4599d27d7ce7f8144b2326ebd2033427ce76b92a8f6428c2a0384710",
+      "message_sha256": "f30d084e856ad2f3ad0234f7cdc69c8a7fca7dfa049040b81c609314ef8a7f31",
+      "error": "Invalid \\escape",
+      "character_offset": 67,
+      "field": "analysis",
+      "character_hex": "5c2e"
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "task": "headless-terminal",
+      "turn": 127,
+      "trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393",
+      "message_sha256": "c11c6c614dd423c1670171c950be87301c4ad935c65e80ef5e3fa1a265a4d40f",
+      "error": "Invalid \\escape",
+      "character_offset": 265,
+      "field": "analysis",
+      "character_hex": "5c78"
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "task": "regex-log",
+      "turn": 2,
+      "trajectory_sha256": "5889a9b520be0f39ea97b5c3aa9a9c47a7cee8a85c5438cf47447ac72b18e473",
+      "message_sha256": "dcfa2233a2c53e206ac8d546553447cf177c9b2cd4298ffefbbf2e6fa20eb086",
+      "error": "Expecting ',' delimiter",
+      "character_offset": 2722,
+      "field": null,
+      "character_hex": "50"
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "task": "headless-terminal",
+      "turn": 13,
+      "trajectory_sha256": "6f07f1041c55564c8c9acabf6fa9c7f48d2f5952fb3fb9232447f9423dba7df9",
+      "message_sha256": "49ff1a276e5478cac3f13ac3c56c26bcdc062c290bf0abcbe021217584595900",
+      "error": "Expecting ',' delimiter",
+      "character_offset": 20888,
+      "field": null,
+      "character_hex": "5c"
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "task": "headless-terminal",
+      "turn": 60,
+      "trajectory_sha256": "6f07f1041c55564c8c9acabf6fa9c7f48d2f5952fb3fb9232447f9423dba7df9",
+      "message_sha256": "e1246396e058a4d5b36af17c634b6c2c9ac9c8b507531dc990fd94c264940304",
+      "error": "Invalid control character at",
+      "character_offset": 999,
+      "field": "commands.[].keystrokes",
+      "character_hex": "0a"
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "task": "sparql-university",
+      "turn": 11,
+      "trajectory_sha256": "00e2e3e84ee7729762dd8f6926cf25e01d5d54709bd390b6219d8df497b1bf41",
+      "message_sha256": "0a95f48e519d1917ac03d71fa33bd7959dc080e888b9929481331e96f5f479e0",
+      "error": "Expecting ',' delimiter",
+      "character_offset": 576,
+      "field": null,
+      "character_hex": "22"
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "task": "overfull-hbox",
+      "turn": 8,
+      "trajectory_sha256": "7d7517c2f13e72de264463e9fb2a487a6b170ddae831364ff9f3a4acb75a5eb6",
+      "message_sha256": "ab053b117d4b2f6c122aaa8fdfef440d4a18ea47d3a6c55ceab1573e4e8585b2",
+      "error": "Invalid \\escape",
+      "character_offset": 68,
+      "field": "analysis",
+      "character_hex": "5c68"
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "task": "overfull-hbox",
+      "turn": 19,
+      "trajectory_sha256": "7d7517c2f13e72de264463e9fb2a487a6b170ddae831364ff9f3a4acb75a5eb6",
+      "message_sha256": "c353248f4dce0a866ac22ada1240d56896ce9121526c1f551ede2a1f30ce3261",
+      "error": "Expecting ',' delimiter",
+      "character_offset": 3944,
+      "field": null,
+      "character_hex": "7d"
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "task": "overfull-hbox",
+      "turn": 21,
+      "trajectory_sha256": "7d7517c2f13e72de264463e9fb2a487a6b170ddae831364ff9f3a4acb75a5eb6",
+      "message_sha256": "8f0d197e679a0bd5597ce32d251b4d48b53ed3efb3c0bfca544ddad153dfcf9e",
+      "error": "Invalid \\escape",
+      "character_offset": 284,
+      "field": "analysis",
+      "character_hex": "5c68"
+    }
+  ],
+  "source_runs": {
+    "halo-q2-mini-dry-onset11-20261119-r1246": {
+      "strong_sha256": "e877e26d2d65f7a217ca3827c3220c8d3b8adef75508a673a0d5e5960e070401",
+      "release_sha256": "16e51598238d5394caf3626babe975cab9ce59400f752cb2eb23f59a8dba4490"
+    },
+    "halo-q2-mini-dry-onset11-transfer-20261119-r1247": {
+      "strong_sha256": "9a52aafb9689187e2d6b4a1e7a71fab168e3ce2077f5d1f67528331110c891a5",
+      "release_sha256": "372919387b0f80d2b29bc78d548eee91f6d08c9f1a45310bbe16bb5af9df5eaf"
+    },
+    "halo-q2-mini-dry-onset11-transfer-20261119-r1250": {
+      "strong_sha256": "cddb0954d87202622c9df6afaee6b9015f3a80b2699a07156899a13da51ff24b",
+      "release_sha256": "148678adae4384293c5cdb9ff796a6d93a8545cf46e29dec505d3e23f74c6285"
+    },
+    "halo-q2-mini-dry-onset11-transfer-20261119-r1257": {
+      "strong_sha256": "945407e83f1b2bc6261161374b7dbec7dce0a2960150070773ba22dc1cd837eb",
+      "release_sha256": "a9e0ff87053d37d65242517ce38b52e45d49b80608da4981c13443e09bf443c4"
+    },
+    "halo-q2-mini-dry-onset11-transfer-20261119-r1260": {
+      "strong_sha256": "55a4955f43eaee19c56b09793fb280565727980fdaa14224c7a352942c5a2442",
+      "release_sha256": "56c41a751d43ff3e9f79f6c226e79c6efc7c4dd82a44cf836f3f567f65353ee1"
+    },
+    "halo-q2-mini-dry-onset11-transfer-20261119-r1263": {
+      "strong_sha256": "542c62ce653b9dfb6bf607594fd5241436823f0a0221f0fc0dd3cdaa381e3227",
+      "release_sha256": "7f7076727c864bef92c7967ae30db3d48d865c218c2387295d5d82af8469f1bf"
+    },
+    "halo-q2-mini-regex-repeat-20261119-r1266": {
+      "strong_sha256": "5bb5b3772beb5ce78d8eb1e00df878a4110fe68b5bca452d7b6a6647fb428ca4",
+      "release_sha256": "c9e11bdc47a8505fd1d6f9962ac634df4fd5b3b670d3e6a53df6454a9e67ed57"
+    },
+    "halo-q2-mini-length8-full-20261114-r1094": {
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "release_sha256": "b222451c68eccf6148626665546403c87fbbd8cf0c5bf890c66241ca162d030d"
+    },
+    "halo-q2-mini-high-selected-full-20261115-r1118": {
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "release_sha256": "6e8488d072daf8e5dd754b6ab9941577f5b69f28eb2f182d37f39c1aae1b2769"
+    },
+    "halo-q2-mini-regex-bracket-20261120-r1270": {
+      "strong_sha256": "0ad2fa4aad52d20de1fd9ea4e2d908d934318ec7f17de55f7b713aeab9143a29",
+      "release_sha256": "4316718982c21c52478f3104d385bded0f7b94335664a34ec5ecfb1d4bbe8494"
+    },
+    "halo-q2-mini-recording-setup-20261120-r1271": {
+      "strong_sha256": "32c2be5c2c65393633228b5862da1d6ab2cd8f181163eae2efd86e3a274ec470",
+      "release_sha256": "2dd29c7aa811dfcd0a78b818e55a98afc5ace4fbab98ba5fbd9295bc360ba1d7"
+    }
+  },
+  "limits": "Conditional probabilities use the recorded prefix at temperature 1. Parser comparisons keep the rest of the recorded reply fixed. The upper bound assigns all probability outside the top 20 to legal initial escape bytes. Earlier medium, high, selected medium and retries are separate trials. No new generation or score is implied."
+}

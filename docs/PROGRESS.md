@@ -1,3 +1,16 @@
+## 2026-11-20 — Analysis of invalid JSON escapes and setup timeouts
+
+Four archived Mini replies contained invalid JSON backslash escapes in the
+agent's `analysis` field. The original parser rejected each response. On
+the measured regex prefix, the invalid period retained 99.74% probability
+even with the nucleus filter fully open. The selected medium profile keeps
+its original sampling settings.
+[Conditional probabilities and parser evidence](development/validation/mini-regex-escape-support-2026-11-20.json).
+
+No host network link failure was recorded during the two original package
+installation timeouts. The APT transport delay remains unresolved.
+[Five setup intervals from the original host journals](development/validation/mini-setup-host-journal-2026-11-20.json).
+
 ## 2026-11-20 — Repetition penalty isolated at the scheduler JSON error
 
 The original scheduler reply contained a literal tab inside a JSON string.

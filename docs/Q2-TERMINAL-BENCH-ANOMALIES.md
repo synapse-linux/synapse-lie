@@ -10,6 +10,15 @@ task checksums, server binary, medium generation settings and embedded MTP.
 The November 19 failures still count in the first-attempt score. The cause of
 the earlier intermittent stall remains open (A03).
 
+The host journal covers both failed setup intervals on their original boot.
+It contains 62 entries during OCaml setup and 321 during overfull-hbox setup.
+The only kernel or network-service entry during either failure was a blocked
+UDP packet on port 5355 during OCaml setup. The successful ELF setup on the
+same boot also recorded such a packet. On the next boot OCaml setup succeeded
+through a WLAN disconnect and reconnect. The host journal does not identify
+a mirror, DNS lookup or transfer that consumed the 120 s timeout.
+[Boot IDs, native setup timestamps and journal counts](development/validation/mini-setup-host-journal-2026-11-20.json).
+
 | Original Mini task | LIE Q2 retry | Published Gufo Q4 | LIE agent setup | LIE agent execution | LIE verifier |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | fix-ocaml-gc | 27:20 | 1:07:54 | 25.86 s | 17:44 | 8:40 |
@@ -87,6 +96,24 @@ measured position. The regex escape needs a separate correction. The
 97,940-token scheduler prefix and 13,561-token regex prefix each gave
 bit-identical results with a rebuilt RAM prefix and with cold evaluation.
 [Model probabilities and original parser results](development/validation/mini-json-bracket-transfer-r1273-2026-11-20.json).
+
+The invalid escape on regex turn 5 was inside the JSON `analysis` string.
+Harbor rejected the whole response before executing its commands. At the
+recorded prefix, increasing `top_p` from 0.95 to 0.99 still selected the
+invalid period with probability one. At `top_p=1` the period retained
+99.739% probability. With the recorded suffix, 0.057% of draws produced a
+response Harbor accepted. Even with both filters removed, the probability of
+a token whose first byte could continue a JSON escape was at most 0.088%
+at temperature 1. This makes the preceding choice of a backslash the next
+decision to examine.
+
+Across 1,235 replies from 57 archived trajectories there were ten native
+JSON syntax rejections. Four invalid backslash escapes all occurred in
+`analysis`. Two literal control characters occurred in command strings.
+On four further replies the parser reported that it expected a comma. The 52 captured client
+requests from the scheduler and both regex repeats contained only `model`
+and `messages`. Harbor had requested the JSON in its prompt.
+[Native parser, HTTP fields and sampler checks](development/validation/mini-regex-escape-support-2026-11-20.json).
 
 The November 19 transfer run shows two different timing regressions. On COBOL the two medium profiles both passed. The newer run took 249.50 s longer, of which 246.73 s came from the model API calls. On the Git task the newer run took 168.35 s longer and its model calls took 35.20 s less. The SSH account check failed on this run. OCaml exhausted its setup deadline before its first call. [Wall time, agent time and model API time from the original receipts](development/validation/mini-medium-transfer-timings-r1263-2026-11-19.json).
 
