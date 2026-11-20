@@ -10,6 +10,13 @@ margin was −5.948866. Increasing precision in the final mixer and projection
 therefore leaves the 3.96-logit discrepancy on this position. The investigation
 continues at the input to the final mixer. [Component check, reference controls and release](development/validation/mini-sqlite-final-head-r1283-2026-11-20.json).
 
+The reference client can request the target’s four residual streams on the final
+singleton via the pinned NextN interface. Its CPU geometry and row-selection
+tests passed normally and under ASan, UBSan and LeakSanitizer. R1284 passed its
+read-only host checks. The subsequent SSH launch timed out before connection,
+and later SSH probes returned “No route to host”. R1284 has no GPU measurement.
+[Scope and transport receipt](development/validation/mini-sqlite-nextn-readback-r1284-2026-11-20.json).
+
 ## 2026-11-20 — Premature end-of-turn probability at the original nginx and SQLite positions
 
 The same-weight reference assigned end of turn zero probability at the SQLite

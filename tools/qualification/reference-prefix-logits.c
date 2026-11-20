@@ -6,6 +6,11 @@
 #include "reference_cpu_guard.h"
 #include "reference_prefix_input.h"
 #include "llama.h"
+#ifdef LIE_QUAL_REFERENCE_NEXTN
+#include <stdbool.h>
+extern bool lie_qual_reference_nextn_enable(struct llama_context *);
+extern const float *lie_qual_reference_nextn_row(struct llama_context *);
+#endif
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
 #include "reference_head_trace.h"
 #if defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE)
@@ -403,6 +408,13 @@ int main(int argc, char **argv) {
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
         head.active = i + 1 == n_prefix;
 #endif
+#ifdef LIE_QUAL_REFERENCE_NEXTN
+        /* Enable readback only for the final singleton. Prior physical tokens
+         * retain the standard reference graph and allocation schedule. */
+        if (i + 1 == n_prefix && !lie_qual_reference_nextn_enable(ctx)) {
+            status = "NEXTN_ROW_GEOMETRY_INVALID"; goto done;
+        }
+#endif
         if (!decode(ctx, &batch, prefix + i, 1, n_prompt + i)) {
             status = "GPU_FORWARD_FAILED"; goto done;
         }
@@ -429,6 +441,13 @@ int main(int argc, char **argv) {
 #else
     if (!row || !no_cpu_graphs() || !write_row(dir, row, row_hash)) {
         status = "LOGIT_EXPORT_FAILED"; goto done;
+    }
+#endif
+#ifdef LIE_QUAL_REFERENCE_NEXTN
+    char nextn_hash[65];
+    const float *hidden = n_prefix ? lie_qual_reference_nextn_row(ctx) : NULL;
+    if (!hidden || !write_values(dir, "final-head-input.f32", hidden, 10240, nextn_hash)) {
+        status = "NEXTN_ROW_EXPORT_FAILED"; goto done;
     }
 #endif
     if (lstat(argv[1], &after) || before.st_dev != after.st_dev || before.st_ino != after.st_ino ||
