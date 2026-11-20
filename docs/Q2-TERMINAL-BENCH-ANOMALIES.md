@@ -137,7 +137,7 @@ gave a wrong match on the original sample. The agent revised it on turn 2,
 and the final expression passed the original verifier and 396 calendar checks.
 Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
 8,192 reasoning tokens. They occurred in regex-log, mailman, the scheduling
-task and build-cython-ext. Mailman and build-cython-ext still need original-task tests of this limit.
+task and build-cython-ext. Of these four tasks, build-cython-ext still needs an original-task test of this limit.
 [Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
 
 On the original batching scheduler, the selected-medium control and the 8,192-token
@@ -158,6 +158,30 @@ The first prompts differed and the outputs diverged on their eleventh token,
 so the shorter trajectory cannot be attributed entirely to the reasoning limit.
 Gufo’s published Q4 trial took 2 h 02 min 20 s with a different reasoning
 configuration. [Original receipts, physical replies and comparison](development/validation/mini-scheduler-budget-r1285-2026-11-20.json).
+
+Both original mailman attempts passed local mail delivery, list creation and
+the join/announce/leave flow. Gufo's published first attempt took 1 h 06 min
+24 s on its separate Q4 configuration.
+
+| Mailman measurement | Medium control | Medium with an 8,192-token limit |
+| --- | ---: | ---: |
+| Wall time | 47 min 28 s | 18 min 23 s |
+| Verifier time | 45.14 s | 36.44 s |
+| Model replies | 30 | 25 |
+| Generated tokens | 71,965 | 24,050 |
+| Requested terminal waits | 602.2 s | 209.5 s |
+| Rejected JSON replies | 0 | 2 |
+| Empty replies / repeated command cycles | 0 / 0 | 0 / 0 |
+
+The first prompts differed, and the repeat never hit the reasoning limit.
+The shorter time therefore cannot be attributed to forced reasoning closure.
+At turn 6 the generated JSON repeated the end of the previous field outside
+its string. At turn 8 it contained a second opening brace where the object
+needed a property name. Reconstructing the visible text from the physical
+tokens reproduced Harbor's input byte for byte in both cases. The next turns
+executed four and two tool calls respectively. The original external checker
+initially failed to bind port 19880 after release and passed on repeat.
+[Original timings, rejected-response hashes and external receipts](development/validation/mini-mailman-budget-r1290-2026-11-21.json).
 
 Six of the 230 captured first-attempt medium replies produced more than 8,192 reasoning tokens. All six went on to produce an answer that Harbor accepted, with 19 tool calls in the native trajectories. The following counts cover only the reasoning after token 8,192 and exclude the natural close marker.
 

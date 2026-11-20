@@ -1,3 +1,13 @@
+## 2026-11-21 — Original Mini mailman passed in 18 min 23 s
+
+All three mail delivery and mailing list checks passed. The selected-medium
+control had taken 47 min 28 s. The repeat generated 24,050 tokens in 25
+replies and never reached the 8,192-token reasoning limit. Two replies
+contained malformed JSON already present in the generated tokens. Both
+recovered on the next turn. The checker initially found port 19880 occupied.
+Its repeat passed and collection verified 428 artifacts.
+[Task times, physical token checks and closure](development/validation/mini-mailman-budget-r1290-2026-11-21.json).
+
 ## 2026-11-21 — SQLite empty reply, largest decoder updates at blocks 44–46
 
 For the previously captured SQLite turn 8, subtracting each block's incoming
