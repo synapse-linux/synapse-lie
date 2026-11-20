@@ -1,3 +1,14 @@
+## 2026-11-20 — APT archive cleanup explains repeated downloads in Mini setup diagnostics
+
+Both affected task images removed all prepared archives during an index update.
+On a constrained link, fetching them again took most of the 120 s budget.
+An image-specific prepared cache using a separate APT archive directory reduced
+acquisition from 104.44 to 1.69 s for Overfull and from 86.13 to 1.83 s for OCaml.
+All package hashes matched the unrestricted controls. The original benchmark,
+host configuration and historical scores were unchanged. The precise cause of
+the two historical timeouts remains open.
+[Cold controls, cache preparation costs and verification](development/validation/mini-apt-acquisition-cache-r1281-2026-11-20.json).
+
 ## 2026-11-20 — Original regex-log passed in 6 min 52 s with a per-reply budget
 
 The medium Q2 server with embedded MTP received an explicit reasoning budget

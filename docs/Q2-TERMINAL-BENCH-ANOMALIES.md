@@ -16,6 +16,14 @@ Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
 task and build-cython-ext. The effect of this limit on the other tasks is open.
 [Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
 
+The three empty replies in the selected first attempts ended after 40
+reasoning tokens on nginx, 192 on SQLite and 62 on Cython. The 8,192-token
+budget used in the regex repeat would never trigger on those observed replies.
+Earlier replies in the same nginx and SQLite trials also stayed below the
+threshold. Cython exceeded it on turn 8, before its empty reply on turn 36.
+Changing that earlier turn would require a new task run to measure the
+subsequent behavior. [Physical request counts and original parser results](development/validation/mini-native-rejections-budget-2026-11-20.json).
+
 The November 20 nginx repeat passed in 3 min 35 s. All four replies contained
 visible content and matched the original Harbor parser and command records.
 Each reply ended at a position where the target sampler retained only the
@@ -89,6 +97,29 @@ both passed on November 20. The same original installer exited successfully in
 task checksums, server binary, medium generation settings and embedded MTP.
 The November 19 failures still count in the first-attempt score. The cause of
 the earlier intermittent stall remains open (A03).
+
+In a CPU diagnostic on the two original images, both cold APT acquisitions
+hit the 120 s deadline with the HTTP downloader limited to 96 KiB/s.
+Overfull was still retrieving indexes. OCaml had completed the index update
+and was downloading packages. Each image runs a post-update hook that clears
+`/var/cache/apt/archives/*.deb`. With freshly prepared indexes and the stock
+archive directory, both clients contacted their repositories and downloaded
+their recording packages again.
+
+| Image | Cold acquisition | Prepared stock cache | Prepared cache in a dedicated archive directory |
+| --- | ---: | ---: | ---: |
+| overfull-hbox | Timeout at 120 s | 104.44 s | 1.69 s |
+| fix-ocaml-gc | Timeout at 120 s | 86.13 s | 1.83 s |
+
+The last column used a fresh container, indexes prepared for that exact image
+and `Dir::Cache::archives "/var/cache/lie-mini-recording/archives";`. All four
+signed release records were rechecked. All 21 Overfull and 13 OCaml archive
+hashes matched the unrestricted downloads. Preparing the dedicated caches
+took 9.52 and 5.79 seconds respectively at unrestricted speed.
+The measurements cover acquisition only. Installation and performance under
+native Harbor remain unmeasured for this configuration. The failing historical
+containers have no measurements of their link speed.
+[Per-phase outcomes, received bytes and package hashes](development/validation/mini-apt-acquisition-cache-r1281-2026-11-20.json).
 
 The host journal covers both failed setup intervals on their original boot.
 It contains 62 entries during OCaml setup and 321 during overfull-hbox setup.
@@ -3141,7 +3172,7 @@ original Mini anomaly closure or change a failed reward.
 | --- | --- | --- |
 | TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. R1174 joins all 49 original high rejections to exact physical answer/reasoning bytes and final inventory. Every rejection finishes naturally; no byte/channel corruption or output-limit termination is observed. | Original collection and the actual R1165 cold/RAM first-target comparison are complete. The retained OCaml cold/partial/exact rows agree bit for bit. R1167 now finds bit-identical matched-prefix state after eight generated tokens and nine first-verification rows, with accepted chains up to two. R1169reproduces the actual original Cython zero-token row exactly across cold/partial/exact RAM; R1172compares it with the independent backend and exposes substantial precision-sensitive row differences. R1177/R1179 also qualify the retained actual later accepted verifier rows against causal AR. R1214 completes the observed first-block routed interval, including exact slot/tile maps, top-ten selection and packing, and independent IQ2/Q2/combine comparisons. R1244 verifies delivery of all 81 corrections and binds the two turn-52 contexts where the same 30-token suffix preceded different outcomes. R1245 isolates a newline penalty that makes stop certain at the reproduced final prefix. R1246 completed the first two original length-11 trials with two rewards and zero parser rejections in 16 replies. Test transfer to other failure cases before drawing a suite-wide conclusion. Later layers and other original terminal states remain unqualified. Preserve all original diagnostic/reviewer failures. No blind cap, EOS mask, output repair or high-profile promotion. |
 | TB-A02 | **Open.** Final high has 15 EMPTY_FINAL rejections: 14 exactly zero answer bytes and one whitespace-only. The actual Cython zero-token reply stops on its ordinary first target with raw terminal rank 3/probability 0.10552, filtered 0.11968; the retained regex stop after 646 thought tokens has raw stop probability 0.9998875/filtered 1. Independent fixed-row sampling agrees, not proof of the preceding neural/cache state. | R1165/R1167/R1169 now complete the bounded OCaml first-row, matched-prefix and Cython31K comparisons. The actual original Cython empty row equals cold/restored rows, and both saved choices independently replay with only entropy differing. No cache/state/sampler discrepancy is found in this subcase. R1172completes that independent GPU/runtime comparison: the retained old baseline is bit-identical before Cython auto/F32. EOS raw probability becomes0.000226488/0.461687 versus LIE0.105520; centered full-row RMS against LIE is1.711624/1.151158. Both independent rows draw non-stop under original entropy, while F32 raises filtered EOS mass to0.487197. R1243 then finds opposite stop choices in two unmodified F32 reference processes with the same original draw. The earlier single reference row cannot establish which kernel caused the stop. R1173reconciles current archives with the earlier accurate native HC fixed-input control; do not repeat it to match lower-precision reference auto. R1179also reproduces the actual regex EMPTY_FINAL later accepted verifier row exactly through causal AR, with EOSraw0.999887538. Next investigate the remaining generation/termination causes and demonstrable numerical-contract defects; do not repeat these unchanged cache/sampler/actual-verifier controls. The original selected source cap failed at 4194304 callbacks and must not be relabeled complete. No EOS mask, invented original entropy or harness edit. |
-| TB-A03 | **Open.** The original recording-tool installer exceeded its 120 s command limit in two tasks on November 19. Live process samples identify the package-index update in `overfull-hbox`. The combined command is the most specific evidence for `fix-ocaml-gc`. Both trials stopped before inference. | Investigate the time spent retrieving and processing package indexes. Record repository or transport timings when available. Retain each infrastructure failure in the first-attempt score. |
+| TB-A03 | **Open.** The original recording-tool installer exceeded its 120 s command limit in two tasks on November 19. Live process samples identify the package-index update in `overfull-hbox`. The combined command is the most specific evidence for `fix-ocaml-gc`. Both trials stopped before inference. | A dedicated APT archive cache passed acquisition checks on both original image IDs under a constrained link. If the original setup stalls again, record the failing request and transfer timings. A native Harbor trial with the proposed infrastructure cache has not been qualified. Retain the original failures. |
 | TB-A04 | **Open generated-application correctness and command-lifetime cause.** High fails headless (agent 10800.013 s timeout in tmux/Docker sending; verifier 900.087 s with seven passing assertions but no reward), ELF (output differs from reference) and MTEB (`test_data_matches`). Final high score remains 16/19. High Mailman/OpenSSL pass; the retained OpenSSL script has no direct cryptography import, unlike the failed medium program. Different generated programs do not establish a LIE correction. | Keep all failed rewards. R1190reconciles the headless74/73count gap with exact physical replies and deferred native step recording; it does not establish the blocked command/pipe cause. Headless final generated source was deleted before capture. R1239 reconstructs the offered source and identifies premature `_closed` state, skipped termination and unbounded `waitpid`; an isolated owned-child witness confirms the mechanism. Matching line anchors support the source lineage, but do not prove final disk identity or child survival. The exact 879.219 s after pytest remains unattributed. Actual MTEB process census stops at task transition without inspecting another container. In R1246 the original headless cancellation check passed with six other checks. Baseline and candidate headless responses first diverged before either target repetition policy applied a deduction. The original failure remains recorded. R1247 passed both the original Mailman delivery and OpenSSL Python checks at medium, using different generated configurations and programs. R1251 attributes the high MTEB mismatch to the selected query role and identifies the address bias behind the high ELF coverage failure in a separate host build. The historical headless command-lifetime question remains open. |
 | TB-A05 | **Closed for phase attribution and measured external limits.** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within475.266903s native verifier phase. Final task clocks separately retain setup, agent and verifier work. | Preserve the historical installer gap under A03 and genuine failed rewards. Do not count verifier execution as generation latency or imply an environment fix. |
 | TB-A06 | **Closed for telemetry/lifecycle.** R918 focused core tests and all three full HTTP fixtures pass normally and with ASan/UBSan/defaultLSan. Final R1094records zero backend failed/cancel/output-validation events. | Keep historical warnings visible. This qualification does not establish model-generation loop freedom. |

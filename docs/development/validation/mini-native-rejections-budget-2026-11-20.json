@@ -1,0 +1,54 @@
+{
+  "original_cohort_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "original_harbor_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "threshold": 8192,
+  "cases": [
+    {
+      "task": "nginx-request-logging",
+      "turn": 3,
+      "parser_error": "EMPTY_FINAL",
+      "reasoning_tokens": 40,
+      "output_tokens": 40,
+      "earlier_turns_above_8192": [],
+      "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900",
+      "witness_sha256": "1caac70c0c9535bcfc81c3a53298b95bba9db23ae5404be68bbaad50c3767573"
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "turn": 8,
+      "parser_error": "EMPTY_FINAL",
+      "reasoning_tokens": 192,
+      "output_tokens": 192,
+      "earlier_turns_above_8192": [],
+      "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f",
+      "witness_sha256": "75bad7f53dea46f33764edd1a0e6d4d4346826eabe1e1671f13bf51ef6eddaf6"
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 29,
+      "parser_error": "INVALID_JSON",
+      "reasoning_tokens": 573,
+      "output_tokens": 2111,
+      "earlier_turns_above_8192": [
+        21,
+        24,
+        25
+      ],
+      "trajectory_sha256": "4461a8ae3ddb09c0575df37946f76c97480b84ccc7162d206c2626875157030f",
+      "witness_sha256": "7dbe6f699947c1e05d33143b830f285d615cb6dba28a3578750918855e7a75c0"
+    },
+    {
+      "task": "build-cython-ext",
+      "turn": 36,
+      "parser_error": "EMPTY_FINAL",
+      "reasoning_tokens": 62,
+      "output_tokens": 62,
+      "earlier_turns_above_8192": [
+        8
+      ],
+      "trajectory_sha256": "a7b292e569d040cbe6b86a3886ed5f61a9f37abe0f175e2b4a2ff9e22bf40e5c",
+      "witness_sha256": "74a52dfecafb0dbec78eb96dd7766e8eb95a3ee360a84d338e8d20836881f9de"
+    }
+  ],
+  "scope": "First-attempt selected medium. Crossings use original request counts. Changing an earlier reply can change the later conversation. These are historical observations, not task results under a cap."
+}

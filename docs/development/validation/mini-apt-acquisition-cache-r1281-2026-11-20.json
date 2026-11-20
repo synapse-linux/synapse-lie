@@ -1,0 +1,297 @@
+{
+  "scope": "CPU-only, dependency acquisition in disposable copies of the pinned images",
+  "limit_kib_per_s": 96,
+  "acquisition_timeout_seconds": 120,
+  "order": [
+    [
+      "overfull-hbox",
+      "seed"
+    ],
+    [
+      "overfull-hbox",
+      "cold"
+    ],
+    [
+      "overfull-hbox",
+      "warm"
+    ],
+    [
+      "fix-ocaml-gc",
+      "seed"
+    ],
+    [
+      "fix-ocaml-gc",
+      "warm"
+    ],
+    [
+      "fix-ocaml-gc",
+      "cold"
+    ]
+  ],
+  "tasks": {
+    "overfull-hbox": {
+      "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+      "task_checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+      "native_failure_receipt_sha256": "25f3433b142f8198002d7d4813406e885420d10a57b8dee8d3b1c32294e1ccfc",
+      "native_failure_agent_setup_s": 127.077166,
+      "native_successful_installer_s": 11.608357928,
+      "probes": {
+        "seed": {
+          "seconds": 8.969981829999597,
+          "exit": 0,
+          "rx_bytes": 46816338,
+          "tx_bytes": 648414,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 0,
+          "release_hits": 0,
+          "fetched": [
+            "Fetched 34.0 MB in 5s (6252 kB/s)",
+            "Fetched 11.1 MB in 2s (4950 kB/s)"
+          ],
+          "errors": [],
+          "output_digest": "ad0cf384ee20d9ca10f7c1d13ec3993c5c8af046e83d8e974a19d06b3a87f543",
+          "dpkg_status_sha256": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+          "initial_debs": 0,
+          "final_debs": 21,
+          "final_archive_manifest_sha256": "1e12b8399d74a8ef6e9499d3f8a768b06b3500d8f35ccd30a650b6e55a4d0afc",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        },
+        "cold": {
+          "seconds": 120.16988233399752,
+          "exit": 124,
+          "rx_bytes": 19708585,
+          "tx_bytes": 150597,
+          "index_completed": false,
+          "archives_completed": false,
+          "after_update_debs": null,
+          "release_hits": 0,
+          "fetched": [],
+          "errors": [],
+          "output_digest": "615cc3f80214701493469d61b7dec70dc414c9f8a1c311aa73979212e12b2bf8",
+          "dpkg_status_sha256": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+          "initial_debs": 0,
+          "final_debs": 0,
+          "final_archive_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "final_signed_release_manifest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "warm": {
+          "seconds": 104.44227409899759,
+          "exit": 0,
+          "rx_bytes": 11422002,
+          "tx_bytes": 90423,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 0,
+          "release_hits": 4,
+          "fetched": [
+            "Fetched 11.1 MB in 1min 43s (108 kB/s)"
+          ],
+          "errors": [],
+          "output_digest": "1b6289431b0dd4f93934c1243aadc3ce5c8e533a6d33779939b64c26fd5169c8",
+          "dpkg_status_sha256": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+          "initial_debs": 21,
+          "final_debs": 21,
+          "final_archive_manifest_sha256": "1e12b8399d74a8ef6e9499d3f8a768b06b3500d8f35ccd30a650b6e55a4d0afc",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        },
+        "seed_protected": {
+          "seconds": 9.521831641992321,
+          "exit": 0,
+          "rx_bytes": 46824080,
+          "tx_bytes": 545560,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 0,
+          "release_hits": 0,
+          "fetched": [
+            "Fetched 34.0 MB in 6s (5790 kB/s)",
+            "Fetched 11.1 MB in 2s (4661 kB/s)"
+          ],
+          "errors": [],
+          "output_digest": "0db11401898c5af6284446e464fc6f2d2e780c1bb04dc0178f2478f4de619fde",
+          "dpkg_status_sha256": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+          "initial_debs": 0,
+          "final_debs": 21,
+          "final_archive_manifest_sha256": "1e12b8399d74a8ef6e9499d3f8a768b06b3500d8f35ccd30a650b6e55a4d0afc",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        },
+        "warm_protected": {
+          "seconds": 1.6880401279922808,
+          "exit": 0,
+          "rx_bytes": 5503,
+          "tx_bytes": 1872,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 21,
+          "release_hits": 4,
+          "fetched": [],
+          "errors": [],
+          "output_digest": "ff9dc66bf3645f45b48ad594ba9c84046f7a65fa49030f79e7fbdd0dd92d6743",
+          "dpkg_status_sha256": "e884e18d8f0c67a135b0f4fdb9b4b58e0529148cf8f64f5c20cb5285a167d3d2",
+          "initial_debs": 21,
+          "final_debs": 21,
+          "final_archive_manifest_sha256": "1e12b8399d74a8ef6e9499d3f8a768b06b3500d8f35ccd30a650b6e55a4d0afc",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        }
+      },
+      "cold_minus_warm_received_bytes": 8286583,
+      "protected_warm_vs_stock_warm": {
+        "received_bytes_saved": 11416499,
+        "elapsed_delta_seconds": -102.7542339710053,
+        "standard_deadline_censored": false
+      }
+    },
+    "fix-ocaml-gc": {
+      "image": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+      "task_checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+      "native_failure_receipt_sha256": "ec144c866eb889fc45d7581a07d9dae6b387ee7c4a0b9e3b216345f72ee0d9c3",
+      "native_failure_agent_setup_s": 127.065004,
+      "native_successful_installer_s": 7.700325544,
+      "probes": {
+        "seed": {
+          "seconds": 5.302312747997348,
+          "exit": 0,
+          "rx_bytes": 22144283,
+          "tx_bytes": 448397,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 0,
+          "release_hits": 1,
+          "fetched": [
+            "Fetched 12.2 MB in 2s (6187 kB/s)",
+            "Fetched 9118 kB in 1s (7032 kB/s)"
+          ],
+          "errors": [],
+          "output_digest": "96f8236dd7bcdf8ce7e53c29214f9356b94f7eb57a3040f7a0cd0257e58ff8ca",
+          "dpkg_status_sha256": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+          "initial_debs": 0,
+          "final_debs": 13,
+          "final_archive_manifest_sha256": "95eb9439d4c2e35b17e8c39bc077a50aaa84eb650c1ad17d681618197b81e066",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        },
+        "warm": {
+          "seconds": 86.12748439099232,
+          "exit": 0,
+          "rx_bytes": 9415002,
+          "tx_bytes": 65716,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 0,
+          "release_hits": 4,
+          "fetched": [
+            "Fetched 9118 kB in 1min 24s (108 kB/s)"
+          ],
+          "errors": [],
+          "output_digest": "18678fe44f4f901f1e2cb6ff4aa6a0b5071040f9cefdb006d3e7bb0fce35a15d",
+          "dpkg_status_sha256": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+          "initial_debs": 13,
+          "final_debs": 13,
+          "final_archive_manifest_sha256": "95eb9439d4c2e35b17e8c39bc077a50aaa84eb650c1ad17d681618197b81e066",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        },
+        "cold": {
+          "seconds": 120.24649657899863,
+          "exit": 124,
+          "rx_bytes": 19306720,
+          "tx_bytes": 166793,
+          "index_completed": true,
+          "archives_completed": false,
+          "after_update_debs": 0,
+          "release_hits": 1,
+          "fetched": [
+            "Fetched 12.2 MB in 1min 2s (196 kB/s)"
+          ],
+          "errors": [],
+          "output_digest": "52a155a5a50f2e95bb8633d74668ee82b49417a87229c21b455c30e030a1b50a",
+          "dpkg_status_sha256": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+          "initial_debs": 0,
+          "final_debs": 3,
+          "final_archive_manifest_sha256": "34b2921804a18af162e577b67328ba01037c157eb04e5a42ee7090d52cb748ba",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        },
+        "seed_protected": {
+          "seconds": 5.793304379010806,
+          "exit": 0,
+          "rx_bytes": 22155786,
+          "tx_bytes": 486415,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 0,
+          "release_hits": 1,
+          "fetched": [
+            "Fetched 12.2 MB in 2s (5517 kB/s)",
+            "Fetched 9118 kB in 2s (5817 kB/s)"
+          ],
+          "errors": [],
+          "output_digest": "ed5793eaf7951218ee16525a7130cb5e1d7806e640bb924fbfb1679f8e82f0b6",
+          "dpkg_status_sha256": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+          "initial_debs": 0,
+          "final_debs": 13,
+          "final_archive_manifest_sha256": "95eb9439d4c2e35b17e8c39bc077a50aaa84eb650c1ad17d681618197b81e066",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        },
+        "warm_protected": {
+          "seconds": 1.832243805998587,
+          "exit": 0,
+          "rx_bytes": 6730,
+          "tx_bytes": 1872,
+          "index_completed": true,
+          "archives_completed": true,
+          "after_update_debs": 13,
+          "release_hits": 4,
+          "fetched": [],
+          "errors": [],
+          "output_digest": "1bac051ca4ede127444e4e835c9ba14208259536bebd6431e0e037dd77c17004",
+          "dpkg_status_sha256": "aee39918c54bb3914db4d97fe00456090191253c7c50415a7c5e7f87506b0163",
+          "initial_debs": 13,
+          "final_debs": 13,
+          "final_archive_manifest_sha256": "95eb9439d4c2e35b17e8c39bc077a50aaa84eb650c1ad17d681618197b81e066",
+          "final_signed_release_manifest_sha256": "146ef3009139c9c3396539aa74523ee10014c6851ec5b131637a7ea37c97202b"
+        }
+      },
+      "cold_minus_warm_received_bytes": 9891718,
+      "protected_warm_vs_stock_warm": {
+        "received_bytes_saved": 9408272,
+        "elapsed_delta_seconds": -84.29524058499373,
+        "standard_deadline_censored": false
+      }
+    }
+  },
+  "source_sha256": {
+    "measure.py": "092d24d3289cbaedeb8d6c6ec586ff2d45abe0ae23957787e58a0e13fe08bdaf",
+    "review.py": "c5bfacbd6fa17780a399764e4a1ee47175a7dd71d80ffe0560fb3a76416a8b07",
+    "samples-retry.jsonl": "4dd5ebb2a8978ca00a5fa6c09d6dff42454972b0696a73152ecc91f28011fe0e",
+    "mini-recording-tools-apt-r1263-2026-11-19.json": "6e9e8f605d5704a13696518a89558806a69cd54423265e007e5e4c7ef84937e8",
+    "mini-recording-setup-r1271-2026-11-20.json": "cbae2dc51a021987d551c903f799c4b09794aacd316a4916549d9a5a015217df",
+    "protected.py": "eeafda0229c169b4797890ff301f1ce2d39afb6382707655d89a7cd0e3e1ed29",
+    "protected-transport.py": "c32ce6328951e2a33d5ce4ee843249705014386fc97b950aa46cdb228aa37e96",
+    "hooks.json": "49fe208f6527559ea345646b4df60b2edc9a9ff600ae29dfdb636b00aab20f4b",
+    "protected-samples.jsonl": "5a2464e8ae2dff4d416f7713e670642eef15813fadbfcd561a938e6c041f9177",
+    "compare-protected.py": "13baa822543c6264ce3089874530cc68cebb67a47c6bc7374e24a393390e4080"
+  },
+  "original_trial_retried": false,
+  "historical_cause_recovered": false,
+  "installed_packages": 0,
+  "cleanup": {
+    "containers_removed": 10,
+    "temporary_named_volumes_remaining": 0,
+    "private_networks_removed": 2
+  },
+  "method": [
+    "APT updates its normal image sources and downloads tmux and asciinema with --download-only. In each image a separate initial run prepares the list and archive volumes at unrestricted speed.",
+    "An independent cold container starts with the stock image state. The warm container starts with the volumes from its own image. Both use the same private bridge, original package trust configuration and a 96 KiB/s APT HTTP limit. Update errors are fatal in the diagnostic.",
+    "The 120-second timeout covers both acquisition commands. Measured wall time includes container start, digest checks and exit. A timeout censors that sample. Counts cover the container interface. No GPU, model, scored task, installer override on the host, or change to the original task image.",
+    "The second independent seed changes only the APT archive directory to /var/cache/lie-mini-recording/archives. APT_CONFIG lives in the disposable container. The image's normal post-update hooks and repository revalidation remain active. The protected pair must retain the exact per-file SHA256 manifest and get successful InRelease hits.",
+    "These runs compare acquisition only. The first failed SSH connection started no remote container; subsequent transport completed. Neither the historical throughput nor a native task outcome with a prepared cache was measured."
+  ],
+  "protected_archive_apt_config": "Dir::Cache::archives \"/var/cache/lie-mini-recording/archives\";",
+  "original_apt_settings": [
+    "APT::Update::Post-Invoke:: \"rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true\";",
+    "Dir::Cache::archives \"archives/\";",
+    "Acquire::AllowInsecureRepositories \"0\";",
+    "DPkg::Post-Invoke:: \"rm -f /var/cache/apt/archives/*.deb /var/cache/apt/archives/partial/*.deb /var/cache/apt/*.bin || true\";"
+  ],
+  "full_review_sha256": "48dbd87d0f7c25d021fca72ecfabde3c2eb44304bf5edf1a6dc742eda965a094",
+  "conclusion": "Both cold cases expired at 120 seconds under the client-only bandwidth limit. Overfull was updating indexes and OCaml was acquiring archives. With prepared indexes, the stock post-update hook removed the prepared archives in both images. Moving the APT archive cache outside that path preserved all 21 or 13 archives across a fresh signed index check in a separate container. The prior failed original trials have no measured link rate or repository timings."
+}
