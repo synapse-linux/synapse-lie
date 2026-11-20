@@ -3,6 +3,26 @@
 
 **November 20 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
+The two tasks that previously exceeded Harbor's 120-second recording-tool deadline
+both passed on November 20. The same original installer exited successfully in
+7.70 s on OCaml and 11.61 s on overfull-hbox. The retries used the original
+task checksums, server binary, medium generation settings and embedded MTP.
+The November 19 failures still count in the first-attempt score. The cause of
+the earlier intermittent stall remains open (A03).
+
+| Original Mini task | LIE Q2 retry | Published Gufo Q4 | LIE agent setup | LIE agent execution | LIE verifier |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| fix-ocaml-gc | 27:20 | 1:07:54 | 25.86 s | 17:44 | 8:40 |
+| overfull-hbox | 13:15 | 14:50 | 29.87 s | 11:38 | 0:38 |
+
+Wall time also includes environment preparation and retirement. All 38 model
+replies reached the original parser. OCaml had one accepted reply with extra
+text before its JSON object and four empty terminal polls. Neither task
+recorded an empty final answer, a parser rejection or a token-loop episode.
+The initial external check found port 19880 busy. After it became available,
+the same checker passed and collection verified 508 artifact hashes.
+[Native receipts, setup evidence and phase timings](development/validation/mini-recording-setup-r1271-2026-11-20.json).
+
 On the three selected-medium empty replies, both LIE and Gufo's published
 response parser returned zero visible bytes from the same saved LIE output.
 Cython turn 36, nginx turn 3 and SQLite turn 8 all ended with token 248046

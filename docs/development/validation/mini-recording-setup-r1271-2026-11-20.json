@@ -1,0 +1,261 @@
+{
+  "plan_sha256": "a1b09e975714398ac9b9cc68d34f6d57c2d18d8241c3879cff6d4ea78a40e645",
+  "strong_sha256": "32c2be5c2c65393633228b5862da1d6ab2cd8f181163eae2efd86e3a274ec470",
+  "release_sha256": "2dd29c7aa811dfcd0a78b818e55a98afc5ace4fbab98ba5fbd9295bc360ba1d7",
+  "checked_files": 508,
+  "profile_comparison": {
+    "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+    "identical_generation_arguments": true,
+    "original_harbor_sources_identical": true,
+    "native_task_checksums_identical": true,
+    "config_differences": [
+      "model_id and capture directory contain the run ID",
+      "filesystem device number after reboot"
+    ],
+    "model_device_before": 52,
+    "model_device_after": 35,
+    "model_stat_other_fields_identical": true
+  },
+  "trials": {
+    "fix-ocaml-gc": {
+      "trial": "fix-ocaml-gc__zQ7nQcd",
+      "result_sha256": "42c9a2f1c98a63f3b77c2468a9f2d3528c6d8c562392d1dcf7ce11e946b86102",
+      "task_checksum": "b6d57afd1632658546bfd5eab8b6c90568850a4c0c4a153dfaf3e1c0aed0ae9b",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 1639.907898,
+      "start": "2026-11-20T14:50:02.935414Z",
+      "end": "2026-11-20T15:17:22.843312Z",
+      "phase_seconds": {
+        "environment_setup": 7.575399,
+        "agent_setup": 25.864789,
+        "agent_execution": 1064.277092,
+        "verifier": 520.222838
+      },
+      "agent_setup": {
+        "started_at": "2026-11-20T14:50:10.519065Z",
+        "finished_at": "2026-11-20T14:50:36.383854Z"
+      },
+      "core_phases": {
+        "prefill": {
+          "calls": 35,
+          "tokens": 43792,
+          "duration_ns": 38558194432,
+          "failed_calls": 0,
+          "tokens_per_second": 1135.7378281088907
+        },
+        "decode": {
+          "calls": 6754,
+          "tokens": 19233,
+          "duration_ns": 487438633529,
+          "failed_calls": 0,
+          "tokens_per_second": 39.45727457168358
+        }
+      },
+      "model_replies": 23,
+      "empty_replies": 0,
+      "token_loop_episodes": 0,
+      "trajectory_replies": 23,
+      "native_parser_rejections": 0,
+      "warning_only": 1,
+      "empty_terminal_polls": 4,
+      "rejections_with_warnings": 0,
+      "comparison": {
+        "previous_setup_seconds": 127.065004,
+        "original_selected_wall_seconds": 156.342396,
+        "original_selected_exception": "RuntimeError",
+        "original_selected_pass": false,
+        "earlier_medium_wall_seconds": 1475.389489,
+        "published_gufo_wall_seconds": 4073.976
+      },
+      "recording_tool_installer": {
+        "trial": "fix-ocaml-gc__zQ7nQcd",
+        "image": "sha256:66a1e2293076c9ef27a118611b3089a6284fdf467fd4675592d0cce7d11e5b0b",
+        "container_id_sha256": "1ad409c202b1b02cb35b77dde71b016e7b5c16e7151b5b60eff0004ba18b2add",
+        "exec_id_sha256": "c734a3b9f611e2f442d64ac90193499454fbfea4c3fa0c696baf4c0b16a5ed6f",
+        "apt_history_sha256": "fe80b1920b528ac4f0a7e1e9b25a37f1a482fd337193c9dc7bbc7a2c90156b07",
+        "matching_installs": [
+          {
+            "start": "2026-11-20  14:50:23",
+            "end": "2026-11-20  14:50:26",
+            "packages": [
+              "asciinema",
+              "tmux"
+            ],
+            "error": false
+          }
+        ],
+        "installer_duration_s": 7.700325544,
+        "installer_exit": 0,
+        "exec_start_unix_ns": 1795186218882555787,
+        "exec_die_unix_ns": 1795186226582881331,
+        "original_install_observation_sha256": "411a0ba36b0651ff21058f30f1b3cd9a65cb107baf53dc3c129050bd196b9ca2",
+        "whole_container_sampled_inside_installer": {
+          "samples": 5,
+          "intervals": 4,
+          "sampled_s": 6.07263,
+          "rx_bytes": 19811447,
+          "tx_bytes": 434864,
+          "cpu_ns": 3210844000
+        },
+        "shell_process_role_samples": {
+          "installer_shell": 2,
+          "apt_update": 2,
+          "apt_http": 2,
+          "gpgv": 2,
+          "store": 1
+        }
+      },
+      "lie_minus_published_gufo_wall_s": -2434.068102,
+      "warning_detail": {
+        "native_step_id": 4,
+        "message": "Extra text detected before JSON object"
+      }
+    },
+    "overfull-hbox": {
+      "trial": "overfull-hbox__mAkTXdg",
+      "result_sha256": "e2f0c43f9b244a2330c3203785f287d183280e0991c0940b2a7c86602cf08999",
+      "task_checksum": "e129822df8bf0b99903093294ed361f1af5487f61406092778195eb099c13aab",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 794.722614,
+      "start": "2026-11-20T15:17:28.124181Z",
+      "end": "2026-11-20T15:30:42.846795Z",
+      "phase_seconds": {
+        "environment_setup": 7.705508,
+        "agent_setup": 29.869338,
+        "agent_execution": 697.720855,
+        "verifier": 37.742563
+      },
+      "agent_setup": {
+        "started_at": "2026-11-20T15:17:35.836663Z",
+        "finished_at": "2026-11-20T15:18:05.706001Z"
+      },
+      "core_phases": {
+        "prefill": {
+          "calls": 22,
+          "tokens": 30054,
+          "duration_ns": 26310274271,
+          "failed_calls": 0,
+          "tokens_per_second": 1142.2913988063763
+        },
+        "decode": {
+          "calls": 7635,
+          "tokens": 21943,
+          "duration_ns": 541307136475,
+          "failed_calls": 0,
+          "tokens_per_second": 40.53706024068542
+        }
+      },
+      "model_replies": 15,
+      "empty_replies": 0,
+      "token_loop_episodes": 0,
+      "trajectory_replies": 15,
+      "native_parser_rejections": 0,
+      "warning_only": 0,
+      "empty_terminal_polls": 0,
+      "rejections_with_warnings": 0,
+      "comparison": {
+        "previous_setup_seconds": 127.077166,
+        "original_selected_wall_seconds": 156.336485,
+        "original_selected_exception": "RuntimeError",
+        "original_selected_pass": false,
+        "earlier_medium_wall_seconds": 913.695918,
+        "published_gufo_wall_seconds": 890.271
+      },
+      "recording_tool_installer": {
+        "trial": "overfull-hbox__mAkTXdg",
+        "image": "sha256:7dca952bb6736194a736b5110945f48842eafa8551e24468f1dddeed0daee799",
+        "container_id_sha256": "553a187cc66e31ff18c16f36d1e71b68580b8eb3f9db9f55b9d5f81f49f87101",
+        "exec_id_sha256": "b962f2b3c91fd25f1a25854be0ae1d35cd97ca3ddb346444b8316feace1567bc",
+        "apt_history_sha256": "88f7412f9ca547fbacb56992a35dd32a7207bc84a183fa82483ea6737b3ed668",
+        "matching_installs": [
+          {
+            "start": "2026-11-20  15:17:53",
+            "end": "2026-11-20  15:17:55",
+            "packages": [
+              "asciinema",
+              "tmux"
+            ],
+            "error": false
+          }
+        ],
+        "installer_duration_s": 11.608357928,
+        "installer_exit": 0,
+        "exec_start_unix_ns": 1795187864228413239,
+        "exec_die_unix_ns": 1795187875836771167,
+        "original_install_observation_sha256": "349fe963f10541418d8095eb607a2696d999534cca8b06de3c4867e0f2079b32",
+        "whole_container_sampled_inside_installer": {
+          "samples": 8,
+          "intervals": 7,
+          "sampled_s": 10.63059,
+          "rx_bytes": 46798787,
+          "tx_bytes": 934124,
+          "cpu_ns": 4189015000
+        },
+        "exec_process_role_samples": {
+          "installer_shell": 1,
+          "apt_update": 1,
+          "apt_http": 1
+        },
+        "exec_process_stream_sha256": "7132a4b9a01c892f66ef5a8db077bbc2e4e5ed7e38286521203f9c3d3a6f9a22",
+        "shell_process_role_samples": {
+          "installer_shell": 5,
+          "apt_update": 5,
+          "apt_http": 5,
+          "gpgv": 4,
+          "store": 4
+        }
+      },
+      "lie_minus_published_gufo_wall_s": -95.548386
+    }
+  },
+  "scope": "halo-q2-mini-recording-setup-20261120-r1271",
+  "first_attempt_accounting": {
+    "tasks_with_native_receipts": 17,
+    "passed": 13,
+    "verifier_failed": 2,
+    "setup_exceptions": 2,
+    "suite_size": 19,
+    "current_attempts": "Two separate repeats; first-attempt counts retained."
+  },
+  "method": [
+    "Original Mini task definitions, Harbor setup and verifier. One sequential trial per task, medium thinking, embedded MTP, ROCm 10.",
+    "Wall time includes environment preparation, agent setup, execution, verification and remaining trial time. GPU prefill and decode rates measure only the corresponding server phase.",
+    "Docker exec start/die are daemon event timestamps for the exact recording-tool installer. APT history was read from the same trial container. Counter deltas cover sampled whole-container intervals lying inside the exec interval.",
+    "The overfull-hbox exec-specific observer stopped after its first sample because its timestamp parser saw the wrong Python datetime binding. The independent setup observer continued. Original Docker exit and APT history were collected while the same container was still alive. A CPU regression check on the isolated imports passed.",
+    "A successful installer repeat establishes recovery on this boot. The old attempts have no corresponding byte counts, repository responses or DNS timings to explain the original stall."
+  ],
+  "observations_sha256": {
+    "setup-observations.jsonl": "c34812c22a702551cd5b8615beb9632a4404134c4a9c993a305e88d443cafcf0",
+    "overfull-exec.jsonl": "7132a4b9a01c892f66ef5a8db077bbc2e4e5ed7e38286521203f9c3d3a6f9a22",
+    "overfull-exec.stderr": "3b6e180a5b99c263afbe56b4111bc3e665ebc770162e77f980ff80b5990b0148",
+    "watch-exec.original.py": "b0389c06c01ecfcdf4646894a83b96e5aa6265a2a787c63394c4066350eebcd1",
+    "watch-exec.py": "d97db3b044e5c66271dca092dc4172859ab6b2a60deb8122cf37362843e1ff31",
+    "first-installer.jsonl": "411a0ba36b0651ff21058f30f1b3cd9a65cb107baf53dc3c129050bd196b9ca2",
+    "second-installer.jsonl": "349fe963f10541418d8095eb607a2696d999534cca8b06de3c4867e0f2079b32"
+  },
+  "original_trials_comparison": "mini-selected-medium-core19-2026-11-19.json",
+  "prior_installer_evidence": "mini-recording-tools-apt-r1263-2026-11-19.json",
+  "closure": {
+    "independent_review_passed": true,
+    "original_external_exit_code": 1,
+    "final_external_passed": true,
+    "reconciled": true,
+    "future_grant": false,
+    "initial_ports_free": {
+      "19880": false,
+      "8000": true
+    },
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "fresh_checker_exit": 0,
+    "receipts_rewritten": false
+  }
+}

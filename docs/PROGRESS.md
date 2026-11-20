@@ -1,3 +1,12 @@
+## 2026-11-20 — OCaml and overfull-hbox pass with the original Mini setup
+
+Harbor awarded 1.0 to each of the two tasks that previously timed out before
+inference. OCaml took 27 min 20 s and overfull-hbox took 13 min 15 s. Their
+recording-tool installations completed in 7.70 s and 11.61 s, respectively.
+Both trials used the unchanged selected medium Q2 profile. OCaml had one
+parser warning. The first-attempt suite score retains the two setup exceptions.
+[Native results and comparison with Gufo](development/validation/mini-recording-setup-r1271-2026-11-20.json).
+
 ## 2026-11-20 — Original regex-log task passed with the additional DRY breaker
 
 Q2 with embedded MTP and medium thinking completed the original Mini task in
