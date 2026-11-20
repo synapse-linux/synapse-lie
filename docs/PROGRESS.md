@@ -1,3 +1,13 @@
+## 2026-11-20 — All four nginx end-of-turn decisions reproduced
+
+Original Mini awarded nginx-request-logging reward 1 in 214.91 s. All four
+replies had visible content. Harbor accepted every reply and LIE recorded
+zero token-loop episodes. The trace and CPU replay agreed on the token and
+next random state at each actual stop. The earlier empty nginx reply did
+not recur. The first release check failed its port checks for 8000 and 19880.
+Both passed on the subsequent check. Collection verified 350 artifacts.
+[Original result and decision replay](development/validation/mini-nginx-stop-capture-r1277-2026-11-20.json).
+
 ## 2026-11-20 — Both continuations of the regex escape measured
 
 Two model diagnostics reconstruct the branching point in the failed

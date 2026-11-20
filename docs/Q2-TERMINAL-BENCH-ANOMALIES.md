@@ -3,6 +3,17 @@
 
 **November 20 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
+The November 20 nginx repeat passed in 3 min 35 s. All four replies contained
+visible content and matched the original Harbor parser and command records.
+Each reply ended at a position where the target sampler retained only the
+end-of-turn token. One used a direct target draw and three accepted an MTP
+proposal. The CPU replay reproduced all four recorded token choices, acceptance
+decisions and subsequent random states. Harbor recorded zero parser warnings
+or rejections. LIE recorded zero token-loop episodes. The earlier nginx pass
+in 3 min 23 s included an empty third reply. That historical decision still
+lacks a live sampling trace, so A02 remains open.
+[Four native replies and end-of-turn decisions](development/validation/mini-nginx-stop-capture-r1277-2026-11-20.json).
+
 The original scheduling task passed with the additional `[` repetition-penalty
 breaker in 51 min 27 s. The selected medium control passed in 1 h 17 min
 35 s and an earlier medium trial passed in 40 min 20 s. Harbor accepted all
