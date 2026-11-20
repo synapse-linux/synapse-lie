@@ -125,6 +125,14 @@ log lines. It also passed all 396 additional date probes. This single
 unseeded repeat leaves the first-attempt suite totals unchanged.
 [Original timings, calendar checks and release](development/validation/mini-regex-bracket-r1270-2026-11-20.json).
 
+In the expression written by the passing run, the extra breaker changed
+at least one score at four of 87 token positions. Three emitted tokens
+lost a deduction. The `3` that starts the `30` alternative would have
+lost 16.413 logit units under the previous settings. The correct `0` in
+the 30-day months' `[12][0-9]` range had zero deduction with either
+setting on this run's history. The original model probabilities at these
+positions are unknown.
+
 The first selected solution used `[12][1-9]` for days 10–29 of 30-day
 months. It missed the 10th and 20th in April, June, September and November.
 In the repeat the agent applied February's 29-day limit to every month.

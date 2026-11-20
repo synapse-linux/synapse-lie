@@ -232,5 +232,81 @@
     "main_pid": 0,
     "unit_file_state": "enabled",
     "port_8188_listening": false
+  },
+  "calendar_generation": {
+    "output_sha256": "7c56fccfb49ae7d2f23744e74868ce0cb462eea5d51c5bb26f2adcf9518e920e",
+    "witness_sha256": "dec617d755d9c0cb1ac6b16e4cbdcf018bcbccda5567e4eaa165c10e4509c016",
+    "command_turn": 1,
+    "observed_positions": 87,
+    "positions_with_any_changed_score": 4,
+    "emitted_deductions_reduced": [
+      {
+        "physical_prefix_tokens": 27455,
+        "offset": 80,
+        "piece": "9",
+        "emitted_id": 24,
+        "old": 5.359375,
+        "new": -0.0,
+        "changed_competitors": 1
+      },
+      {
+        "physical_prefix_tokens": 27456,
+        "offset": 81,
+        "piece": "]|",
+        "emitted_id": 28715,
+        "old": 9.37890625,
+        "new": -0.0,
+        "changed_competitors": 1
+      },
+      {
+        "physical_prefix_tokens": 27457,
+        "offset": 83,
+        "piece": "3",
+        "emitted_id": 18,
+        "old": 16.4130859375,
+        "new": -0.0,
+        "changed_competitors": 1
+      }
+    ],
+    "critical_positions": {
+      "days31_tens": {
+        "physical_prefix_tokens": 27423,
+        "offset": 37,
+        "piece": "0",
+        "emitted_id": 15,
+        "old": -0.0,
+        "new": -0.0,
+        "changed_competitors": 0
+      },
+      "days30_tens": {
+        "physical_prefix_tokens": 27453,
+        "offset": 78,
+        "piece": "0",
+        "emitted_id": 15,
+        "old": -0.0,
+        "new": -0.0,
+        "changed_competitors": 0
+      },
+      "days30_last": {
+        "physical_prefix_tokens": 27457,
+        "offset": 83,
+        "piece": "3",
+        "emitted_id": 18,
+        "old": 16.4130859375,
+        "new": -0.0,
+        "changed_competitors": 1
+      },
+      "feb_tens": {
+        "physical_prefix_tokens": 27472,
+        "offset": 102,
+        "piece": "0",
+        "emitted_id": 15,
+        "old": -0.0,
+        "new": -0.0,
+        "changed_competitors": 0
+      }
+    },
+    "method": "Locate the exact ASCII calendar expression in the native first command and in the decoded visible answer. Test every token present in the preceding 64 physical IDs and the emitted token with two independent DRY implementations. Positive values are logit deductions. Other tokens cannot receive a DRY deduction on these histories.",
+    "scope": "Fixed physical history of the passing run. Unadjusted model logits and the stochastic result of a generation without the added breaker are unknown at these positions."
   }
 }
