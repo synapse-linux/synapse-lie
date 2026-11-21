@@ -292,8 +292,7 @@ routed weight respectively.
 The router inputs already differed by 3.28% in relative L2. Recomputing
 just those two dot products on the CPU, using the same original F32 weights
 and each engine’s recorded input, reproduced both orderings. The incoming
-difference suffices to change this pair’s ranking. The contribution of the
-expert switch to the empty answer is still unknown.
+difference suffices to change this pair’s ranking.
 
 Requesting extra intermediate tensors from the reference changed 61 of the
 96 recorded activation rows. The replacement probe observed the backend’s
@@ -301,6 +300,28 @@ ordinary fused top-k operation. It reproduced all 96 baseline rows and all
 248,320 vocabulary scores bit for bit. This replay and the native passive
 trace provide the comparison above. [Routing scores, observer controls and
 receipts](development/validation/mini-sqlite-router-2026-11-21.json).
+
+Four reference replays tested the effect of switching the tenth expert on
+the final prompt token. The probe wrote either the original ID (471) or
+the ID selected by LIE (386). Both runs used the same ten routing weights.
+The two controls reproduced all 96 archived activation rows and the full
+vocabulary scores at their respective checkpoints.
+
+With expert 386, the L2 distance to LIE at the output of block 17 fell from
+0.06210 to 0.02696. By the last block the reduction was only 3.1%.
+The probability of the recorded first reasoning token fell from 3.70% to
+2.38%, further from LIE’s 36.49%. After the same 192 recorded tokens, the
+reference sampler allowed only “ Use” in both runs. LIE assigned 12.02%
+to end of turn there. This single expert change did not reproduce the
+observed empty reply on the recorded history. Free generation and original
+task completion were outside this replay.
+
+The keeper rejected the review receipt because it reported the last tensor’s
+hash in the plan field. The offline audit verified all 469 collected hashes,
+reproduced the faulty receipt, and replayed the review with only the plan
+field corrected. All numerical results agreed. The original failed receipt
+is retained, and the independent release check passed.
+[Measurements, sampler probabilities and receipt hashes](development/validation/mini-sqlite-router-transfer-2026-11-21.json).
 
 On the archived first recurrent block, independent evaluation of the saved
 gate inputs found maximum absolute errors of `1.86e-7` for decay and `1.04e-7`

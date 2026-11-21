@@ -34,7 +34,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def check_window(folder, plan_hash, success):
+def verified_receipts(folder, plan_hash, *, strong_passed, workload_passed):
     root, = (EV / folder).glob("collected-*")
     plan, strong, release, external, session = [read(root / n) for n in (
         "plan.json", "strong-closure.json", "release.json", "external-check.json", "capture-session.json")]
@@ -42,13 +42,22 @@ def check_window(folder, plan_hash, success):
         require(sha(root/"strong-closure.json") == "750804016e85380d709a131e01af8ef76e391a4a1a0f67c81e8b7360cf2f448e", "historical control")
         plan_hash = strong["plan_sha256"]
     require(sha(root/"plan.json") == plan_hash == strong["plan_sha256"] == session["plan_sha256"] == release["plan_sha256"], "plan binding")
-    require(strong["passed"] is success and release["passed"] is success and session["passed"] is success, "original outcome")
+    require(strong["passed"] is strong_passed and release["passed"] is strong_passed and session["passed"] is workload_passed, "original outcome")
     require(external["passed"] and external["release_sha256"] == sha(root/"release.json") and
             external["registry_tail"]["strong_closure_sha256"] == release["strong_closure_sha256"] == sha(root/"strong-closure.json") and
             read(root/"external-check-exit.json")["actual_exit_code"] == 0 and len(external["scans"]) == 2 and
             all(not s["kfd"] and not s["owned_pids"] and not any(s["groups"].values()) for s in external["scans"]), "retirement")
     for name, expected in strong["artifact_hashes"].items():
         require(sha(root/name) == expected, name)
+    return root, plan, session, dict(scope=plan["label"], plan_sha256=plan_hash, strong_sha256=sha(root/"strong-closure.json"),
+                                    release_sha256=sha(root/"release.json"),
+                                    verified_artifacts=len(strong["artifact_hashes"]), external_exit=0)
+
+
+def check_window(folder, plan_hash, success):
+    root, plan, session, receipt = verified_receipts(folder, plan_hash, strong_passed=success, workload_passed=success)
+    plan_hash = receipt["plan_sha256"]
+    strong = read(root/"strong-closure.json")
     review = read(root/"independent-review.json")
     require(review["passed"] is success, "original review")
     if success:
@@ -61,9 +70,9 @@ def check_window(folder, plan_hash, success):
         require(strong["commands"] == [{"role":"preflight","actual_exit_code":0},{"role":"workload","actual_exit_code":1}]
                 and strong["failure_review_actual_exit_code"] == 1 and
                 "ValueError: GPU client remains between cases" in (root/"workload.log.stderr").read_text(), "preserved failed attempt")
-    return root, plan, session, dict(scope=plan["label"], plan_sha256=plan_hash, strong_sha256=sha(root/"strong-closure.json"),
-                                    release_sha256=sha(root/"release.json"), original_review_passed=success,
-                                    verified_artifacts=len(strong["artifact_hashes"]), external_exit=0)
+    return root, plan, session, dict(scope=receipt["scope"], plan_sha256=plan_hash, strong_sha256=receipt["strong_sha256"],
+                                    release_sha256=receipt["release_sha256"], original_review_passed=success,
+                                    verified_artifacts=receipt["verified_artifacts"], external_exit=receipt["external_exit"])
 
 
 def main():

@@ -1,3 +1,14 @@
+## 2026-11-21 — SQLite expert substitution on the recorded turn
+
+Replacing the reference’s tenth expert with LIE’s choice reduced the block
+17 residual difference by 56.6% on the last prompt token. After 192 recorded
+reasoning tokens, the reference sampler still allowed only “ Use” in both
+runs. LIE gave end of turn a 12.02% probability. The four diagnostic replays
+leave the cause of the empty answer open. The keeper rejected a mislabeled
+plan hash in the review receipt. A local replay verified the numerical
+results against 469 collected hashes, and the external release check passed.
+[Experiment and receipts](development/validation/mini-sqlite-router-transfer-2026-11-21.json).
+
 ## 2026-11-21 — SQLite block 17 expert selection
 
 On the last token of the original SQLite turn 8 prompt, LIE placed expert 386
