@@ -180,16 +180,28 @@ diagnostic clients can now capture block 46's recurrent state and three convolut
 history rows immediately before and after that token. The convolution history is
 lag-major in LIE and channel-major in the reference. Comparing adjacent snapshots
 requires transposing the reference history and checking that the two overlapping
-lags are bit-identical within each engine. Original-weight state capture remains
-pending. [Scalar fits, source rows and host tests](development/validation/mini-sqlite-gdn-boundary-r1295-2026-11-21.json).
+lags are bit-identical within each engine. [Scalar fits, source rows and host tests](development/validation/mini-sqlite-gdn-boundary-r1295-2026-11-21.json).
 
 The state comparison reproduced the archived layer 0 RMS error of `7.31e-8`
 against the independent fixed-input FP64 calculation. Swapping the two 128-wide
 matrix axes raised RMS to `0.06548` and increased the error in every one of the
 48 heads. A separate synthetic check detected a single changed value in the V
 history and rejected a misaligned pair of snapshots. These checks qualify the
-reader. The original SQLite layer 46 state at positions 5,366 and 5,367 still
-requires measurement. [Host results and physical token hashes](development/validation/mini-sqlite-gdn-history-r1296-2026-11-21.json).
+reader. [Host results and physical token hashes](development/validation/mini-sqlite-gdn-history-r1296-2026-11-21.json).
+
+Four original-weight captures at positions 5,366 and 5,367 verified the overlapping convolution history byte for byte in both engines. The block 46 recurrent states differed before the final period. RMS decreased from 0.001338 to 0.001330 after the period. The two state updates differed by 0.000432 RMS. The cross term between the existing difference and the update difference was negative. Head 21 contributed about 24% of the squared state error at both positions. [Four captures, per-head measurements and 264 verified artifacts](development/validation/mini-sqlite-gdn-history-capture-r1296-2026-11-21.json).
+
+A controlled replay copied the previous token’s two block 46 history buffers into a fresh reference process before evaluating the final period. Each replay compared the original device bytes to the captured reference data before writing and verified the replacement bytes on the device. The self-control reproduced all 96 activations and 248,320 scores. Exactly four activation rows changed in each intervention, all at blocks 46 and 47.
+
+| Prior-token block 46 history supplied to the reference | Block 46 attention RMS difference from LIE | End-turn minus continuation score | End-turn probability after filtering |
+| --- | ---: | ---: | ---: |
+| Reference control | 0.13423 | −5.949 | 0% |
+| LIE recurrent state only | 0.10636 | −5.516 | 0% |
+| LIE convolution history only | 0.10510 | −5.545 | 0% |
+| Both LIE histories | 0.07846 | −5.089 | 0% |
+| Original LIE | 0 | −1.990 | 12.02% |
+
+Both transfers together moved the stop margin by 0.8603 of the 3.9586-logit gap, or 21.73%. The interaction on that margin was +0.0243 logits. Both histories contributed at this position. The reference still selected only the continuation token after filtering. This leaves a measured residual difference to investigate across the current input and other blocks. All 446 collected artifacts matched and the independent review reproduced locally. [Per-arm scores, sampler results, activations and closure](development/validation/mini-sqlite-gdn-state-transfer-r1298-2026-11-21.json).
 
 On the archived first recurrent block, independent evaluation of the saved
 gate inputs found maximum absolute errors of `1.86e-7` for decay and `1.04e-7`

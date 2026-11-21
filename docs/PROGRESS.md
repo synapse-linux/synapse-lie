@@ -1,10 +1,12 @@
 ## 2026-11-21 — SQLite block 46 attention and recurrent history
 
+Four frozen replays of SQLite turn 8 measured how the prior-token state in block 46 affects the decision to end the reply. Transferring both LIE history buffers to the independent reference narrowed the stop margin gap by 21.73%. The reference still assigned end of turn 0% after sampling filters, compared with 12.02% in LIE. The reference self-control reproduced all 248,320 scores and 96 activation rows exactly. [Measurements and closure](development/validation/mini-sqlite-gdn-state-transfer-r1298-2026-11-21.json).
+
 Independent scalar checks on the archived first recurrent block measured a maximum absolute gate error below `1.9e-7`. The fixed-input derivative of the final query showed that three heads could carry more than half their initial-state sensitivity across the complete 2,048-token block. [Gate and history measurements](development/validation/mini-gdn-independent-gates-r1297-2026-11-21.json).
 
-The host comparison recovered the archived layer 0 RMS of `7.31e-8` on 786,432 state values. All 48 heads detected a deliberate axis swap, and the convolution fixture detected an incorrect time shift. Four SQLite replays are prepared for positions 5,366 and 5,367. [Control measurements and pending captures](development/validation/mini-sqlite-gdn-history-r1296-2026-11-21.json).
+The host comparison recovered the archived layer 0 RMS of `7.31e-8` on 786,432 state values. All 48 heads detected a deliberate axis swap, and the convolution fixture detected an incorrect time shift. The subsequent four SQLite replays measured the block 46 state difference immediately before and after the final period. RMS moved from 0.001338 to 0.001330. All 264 collected artifacts matched and the local review reproduced the remote result. [Original-weight capture](development/validation/mini-sqlite-gdn-history-capture-r1296-2026-11-21.json). [Host control measurements](development/validation/mini-sqlite-gdn-history-r1296-2026-11-21.json).
 
-On the original turn 8 token, a single scale factor explained 3.70% of the squared attention difference after matching the four current residual streams. Local tests covered both clients' state capture and both saved input lengths. Measurement of the original recurrent state before and after the token remains pending. [SQLite measurements and capture status](development/validation/mini-sqlite-gdn-boundary-r1295-2026-11-21.json).
+On the original turn 8 token, a single scale factor explained 3.70% of the squared attention difference after matching the four current residual streams. Local tests covered both clients' state capture and both saved input lengths. [SQLite measurements and capture status](development/validation/mini-sqlite-gdn-boundary-r1295-2026-11-21.json).
 
 ## 2026-11-21 — SQLite end-turn token becomes eligible after a block 45 residual transfer
 
