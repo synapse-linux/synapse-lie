@@ -68,7 +68,8 @@ def check_cython_action(answer, parser, turn):
                 warning=result.warning, action_prefix=action, requested_seconds=command.duration)
 
 
-def audit(scope, pin, parser, pool):
+def joined_scope(scope, pin):
+    """Bind native turns to hash-verified, retired physical requests in order."""
     stage = EVIDENCE / scope / scope
     proof = read(stage.parent / "collection-verification.json")
     require(proof["inventory_verified"] and proof["external_passed"] and
@@ -90,9 +91,34 @@ def audit(scope, pin, parser, pool):
         require(w["job_id"] not in witnesses, "duplicate witness")
         witnesses[w["job_id"]] = (w, f)
 
+    work, extra = [], []
+    for entry in plan["evaluation"]["jobs"]:
+        task = entry["task"]
+        traj, = (q / "benchmark/jobs" / entry["job_name"]).glob("*__*/agent/trajectory.json")
+        steps = [s for s in checked(traj)["steps"] if s["source"] == "agent"]
+        lo, hi = [checked(q / f"{task}-{side}.json")["completions"]["last"]["job_id"] for side in ("before", "after")]
+        cursor = lo
+        joined = set()
+        for turn, step in enumerate(steps, 1):
+            usage = step["metrics"]
+            candidates = [j for j in range(cursor + 1, hi + 1) if
+                          (witnesses[j][0]["prompt_tokens"], witnesses[j][0]["output_tokens"]) ==
+                          (usage["prompt_tokens"], usage["completion_tokens"])]
+            if len(candidates) > 1 and hi - lo == len(steps):
+                candidates = [j for j in candidates if j == lo + turn]
+            require(len(candidates) == 1, "ambiguous recorded turn")
+            cursor, = candidates
+            joined.add(cursor)
+            work.append((task, turn, step, cursor, *witnesses[cursor]))
+        extra.extend(sorted(set(range(lo + 1, hi + 1)) - joined))
+    return model_bytes, checked, work, extra
+
+
+def audit(scope, pin, parser, pool):
+    model_bytes, checked, work, extra = joined_scope(scope, pin)
+
     def score(work):
-        task, turn, step, job = work
-        w, path = witnesses[job]
+        task, turn, step, job, w, path = work
         request = checked(path.with_name(path.name.replace(".0.witness.json", ".request.json")))
         require(set(request) == {"messages", "model"}, "unexpected stock request fields")
         output = checked(path.with_name(path.name.replace(".witness.json", ".output.json")))
@@ -114,26 +140,6 @@ def audit(scope, pin, parser, pool):
             row["command_check"] = check_cython_action(answer.decode(), parser, turn)
         return row
 
-    work, extra = [], []
-    for entry in plan["evaluation"]["jobs"]:
-        task = entry["task"]
-        traj, = (q / "benchmark/jobs" / entry["job_name"]).glob("*__*/agent/trajectory.json")
-        steps = [s for s in checked(traj)["steps"] if s["source"] == "agent"]
-        lo, hi = [checked(q / f"{task}-{side}.json")["completions"]["last"]["job_id"] for side in ("before", "after")]
-        cursor = lo
-        joined = set()
-        for turn, step in enumerate(steps, 1):
-            usage = step["metrics"]
-            candidates = [j for j in range(cursor + 1, hi + 1) if
-                          (witnesses[j][0]["prompt_tokens"], witnesses[j][0]["output_tokens"]) ==
-                          (usage["prompt_tokens"], usage["completion_tokens"])]
-            if len(candidates) > 1 and hi - lo == len(steps):
-                candidates = [j for j in candidates if j == lo + turn]
-            require(len(candidates) == 1, "ambiguous recorded turn")
-            cursor, = candidates
-            joined.add(cursor)
-            work.append((task, turn, step, cursor))
-        extra.extend(sorted(set(range(lo + 1, hi + 1)) - joined))
     groups, evidence_rows = {}, []
     for row in pool.map(score, work):
         c = groups.setdefault(row["category"], Counter())

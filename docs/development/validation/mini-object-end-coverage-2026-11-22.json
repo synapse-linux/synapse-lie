@@ -1,0 +1,100 @@
+{
+  "scopes": [
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "native_replies": 546,
+      "unjoined_physical_requests": [
+        225
+      ],
+      "by_parser_result": {
+        "accepted": {
+          "only_whitespace_or_end": 497
+        },
+        "NO_JSON_OBJECT": {
+          "no_complete_first_object": 22
+        },
+        "EMPTY_FINAL": {
+          "no_complete_first_object": 15
+        },
+        "INVALID_JSON": {
+          "no_complete_first_object": 7
+        },
+        "MISSING_FIELDS": {
+          "only_whitespace_or_end": 5
+        }
+      },
+      "trailing_cases": []
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "native_replies": 401,
+      "unjoined_physical_requests": [],
+      "by_parser_result": {
+        "accepted": {
+          "only_whitespace_or_end": 368,
+          "content_after_object": 1
+        },
+        "NO_JSON_OBJECT": {
+          "no_complete_first_object": 29
+        },
+        "EMPTY_FINAL": {
+          "no_complete_first_object": 2
+        },
+        "INVALID_JSON": {
+          "no_complete_first_object": 1
+        }
+      },
+      "trailing_cases": [
+        {
+          "task": "cobol-modernization",
+          "turn": 1,
+          "job": 78,
+          "category": "accepted",
+          "tokens_after_first_complete": 2,
+          "prefix_text_present": true,
+          "trimmed_preserves_action": true,
+          "whole_token_preserves_action": true,
+          "trailing_content_in_closing_token": false,
+          "trailing_warning_before": true,
+          "trailing_warning_after": false,
+          "any_warning_after": true
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-headless-object-20261121-r1353",
+      "strong_sha256": "747c26dd3458519e38c8d2e08995dcb15716bc6d2317c20a21a2cc3bbe11efe3",
+      "native_replies": 9,
+      "unjoined_physical_requests": [],
+      "by_parser_result": {
+        "accepted": {
+          "only_whitespace_or_end": 8,
+          "content_after_object": 1
+        }
+      },
+      "trailing_cases": [
+        {
+          "task": "headless-terminal",
+          "turn": 3,
+          "job": 7,
+          "category": "accepted",
+          "tokens_after_first_complete": 5,
+          "prefix_text_present": false,
+          "trimmed_preserves_action": true,
+          "whole_token_preserves_action": true,
+          "trailing_content_in_closing_token": false,
+          "trailing_warning_before": true,
+          "trailing_warning_after": false,
+          "any_warning_after": false
+        }
+      ]
+    }
+  ],
+  "parser_projection": "Exact commands, durations, task completion, analysis, plan and error.",
+  "stopping_point": "First physical token whose visible decoded bytes include the complete first object.",
+  "new_requests": 0,
+  "commands_executed": 0,
+  "scored_tasks": 0
+}

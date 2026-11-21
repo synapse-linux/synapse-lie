@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Does text after the first JSON object explain the rejections?
+
+The original Harbor parser rejected 32 of 401 recorded medium replies and 49
+of 546 recorded high replies. None of those 81 rejected replies had extra text
+after a complete first JSON object. One accepted medium reply had a suffix.
+The latest single headless-terminal pass had one more such warning in nine
+replies. At the first whole token containing the closing brace, the parser
+recovered the same action, command durations and completion flag in both
+examples. The two suffixes occupied two and five additional tokens.
+
+Stopping after the first object would have removed those two warnings in this
+replay. It would have recovered zero rejected turns. One additional physical
+high request had no corresponding native reply and is excluded. The more
+frequent problem was failure to produce a complete object in the first place.
+[Coverage and token boundaries](development/validation/mini-object-end-coverage-2026-11-22.json).
+
 ## November 21 — Original headless-terminal passed with the medium JSON-object policy
 
 | Original headless-terminal trial | Wall time | Agent turns | Parser rejections | Task reward |
