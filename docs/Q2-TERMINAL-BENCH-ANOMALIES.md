@@ -171,6 +171,23 @@ reasoning-loop episodes and zero answer-loop episodes at this point. The
 selected DRY history covers 64 tokens and the loop detector only reports.
 The original verifier had yet to return a score at the time of this reading.
 
+The request subsequently exhausted its 262,144-token context. The prompt
+used 15,712 tokens. All 246,432 generated tokens went into reasoning. Core
+prefill took 2.84 s and decode took 5,395.24 s. The saved output IDs contain
+1,631 complete copies of the final 130-token sequence, followed by the first
+101 tokens of another copy. The next HTTP request carried an empty assistant
+message and stock Terminus's output-length warning. That retry generated 693
+tokens and became agent turn seven in Harbor's trajectory. The preceding
+246,432-token request has no separate trajectory step. Counting only recorded
+agent steps misses almost 90 minutes of model work in this trial.
+
+On a full cycle well inside that run, the selected 64-token DRY history
+penalized zero of 130 positions. Increasing the history to 256 tokens
+penalized 16 positions. A 1,024-token history penalized those same positions
+with the same range of logit deductions, from 5.36 to 87.96. The independent
+sampler reproduced all 390 deductions on the fixed physical history.
+Generating a different continuation requires a fresh sample.
+
 Some previously accepted replies exceeded an 8,192-token reasoning cap.
 Ten of 401 turns in the archived medium suite exceeded it. Harbor accepted all
 ten. In the high-effort suite, 54 of 546 exceeded it and Harbor accepted 46
