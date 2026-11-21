@@ -15,6 +15,12 @@ responses. The scheduler's malformed JSON reply still had an eligible stop.
 Original-weight regeneration is pending.
 [Per-category counts and affected turns](development/validation/mini-reasoning-answer-cohort-2026-11-21.json).
 
+A host replay of the three saved GPU score vectors matched every seed-42
+first draw. The Cython baseline drew the end-of-turn token. The opt-in drew
+a newline from the same RNG state. In six injected MTP proposals the
+verifier rejected the premature stop and delivered the saved replacement.
+[Per-turn probabilities and scope](development/validation/mini-reasoning-frontiers-2026-11-21.json).
+
 ## 2026-11-21 — plain-text answer after reasoning
 
 The Qwen sampler supports an opt-in stop policy for ordinary thinking chat.

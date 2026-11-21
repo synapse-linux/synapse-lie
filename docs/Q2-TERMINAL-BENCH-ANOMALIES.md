@@ -30,6 +30,17 @@ establish which token choices remain possible at recorded prefixes. A fresh
 draw can take a different path when a stop token is removed.
 [Archived cohort replay](development/validation/mini-reasoning-answer-cohort-2026-11-21.json).
 
+On the three original empty reasoning histories, the selected production
+sampler also reproduced the first draw from each seed-42 GPU continuation.
+Before the fix, the conditional probabilities of an immediate end of turn
+were 41.91% for nginx, 12.02% for SQLite and 87.41% for Cython. The opt-in
+reduced these probabilities to zero at those positions. With the same seed,
+nginx and SQLite kept their first token. Cython continued with a newline.
+For each history the MTP verifier rejected both deliberately proposed stop
+tokens and retained a valid replacement. These host checks cover one token
+decision. Generation through a visible answer still requires a model run.
+[Per-turn sampler results](development/validation/mini-reasoning-frontiers-2026-11-21.json).
+
 ### JSON syntax and command fidelity
 
 Across the same 230 original replies, LIE’s existing JSON-object grammar
