@@ -1,3 +1,21 @@
+## 2026-11-21 — Qwen thinking presets on the original Mini regex feedback
+
+The original terminal showed that the solution matched April 31. On two
+fixed-seed replays of that feedback, low proposed a valid correction twice,
+medium once, and xhigh zero times. All three proposed corrections passed
+396 calendar cases and 2,498 ASCII inputs. The full feedback was present in
+each preset's tokenized input. Xhigh reached the 4,096-token diagnostic
+ceiling on one seed. The six replays executed zero terminal commands.
+[Original inputs, per-seed outputs and receipts](development/validation/mini-regex-feedback-effort-2026-11-21.json).
+
+On the subsequent original run, low passed `regex-log` in 549.08s with zero
+empty replies, token loops or parser rejections. The regex recovered from the
+terminal matched the independently reconstructed expression and passed all
+396 calendar and 2,498 ASCII cases. The model's own first check printed nine
+false failure marks. It spent a further 162.88s of core decode on its second
+turn and left its submitted expression unchanged. The two previous medium
+runs took 401.40s and 412.15s. [Trial and timings](development/validation/mini-regex-low-original-2026-11-21.json).
+
 ## 2026-11-21 — Replaying empty Mini turns with private first-draw records
 
 The original nginx, SQLite and Cython empty turns consumed 2.73, 6.82 and

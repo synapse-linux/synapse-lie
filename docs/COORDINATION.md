@@ -1,3 +1,17 @@
+## 2026-11-21 — Mini regex feedback and original low-effort trial released
+
+R1319 and R1320 completed six original-model single-turn replays. Their
+collectors verified 60 and 46 hashes, respectively, and each external check
+found two empty retirement scans. R1320 released .157 at 08:17:24 UTC.
+[Diagnostic plans and receipts](development/validation/mini-regex-feedback-effort-2026-11-21.json).
+
+R1321 admitted one original regex-log task at 08:22:17 UTC. The trial earned
+reward 1, and independent review and strong closure passed. The first
+external check found the workload and GPU retired, but could not bind either
+service port. The first recheck also exited 1. A later run of the same checker
+passed on both ports and collection verified all 344 hashes. Both failed
+checks were retained. [Original trial and release receipts](development/validation/mini-regex-low-original-2026-11-21.json).
+
 ## 2026-11-21 — Original Mini regex-log repeat released
 
 R1317 admitted one original task on .157 at 07:25:32 UTC and released the five

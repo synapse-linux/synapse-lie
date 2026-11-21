@@ -369,9 +369,10 @@ including the model's answer separator after `</think>`. Qwen uses the same
 `\n</think>\n\n` text as its chat renderer. Post-close separator tokens count
 as output, not reasoning, so reasoning usage can finish below the cap.
 This does not guarantee a complete/valid answer or prevent an
-earlier natural EOS. CPU contracts are checked; model quality/performance with
-this option still needs GPU qualification. `reasoning_effort` remains a separate
-template control, not a numeric cap.
+earlier natural EOS. Four original Mini tasks have matched Q2 runs with this cap
+set to 8,192 and with the cap disabled. Both settings passed all four tasks.
+Elapsed time and the number of rejected replies varied by task.
+[Measured outcomes](../Q2-TERMINAL-BENCH-ANOMALIES.md#medium-reasoning-on-the-four-original-tasks-with-long-replies).
 
 Chat accepts `reasoning_effort` (`none`, `minimal`, `low`, `medium`, `high`,
 `xhigh`) and boolean `chat_template_kwargs.enable_thinking` and
@@ -382,6 +383,11 @@ publishes `delta.reasoning_content`. Both the server and core bench inherit
 this option. An explicit Chat `chat_template_kwargs.preserve_thinking` or
 Responses `reasoning.preserve_thinking` overrides the profile even when the
 request inherits its thinking mode.
+
+Qwen3.8-Flash-Next has three distinct thinking prompts. LIE maps `minimal`
+and `low` to the low prompt, `medium` to the medium prompt, and `high` and
+`xhigh` to the xhigh prompt. Use low, medium and xhigh when comparing all
+three. The reasoning token budget is a separate setting.
 
 ```sh
 curl --fail http://127.0.0.1:8000/v1/chat/completions \

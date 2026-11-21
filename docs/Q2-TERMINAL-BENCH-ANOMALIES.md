@@ -107,6 +107,45 @@ therefore does not justify a global change to history handling. The four
 diagnostic replies received no verifier score.
 [Physical outputs, static edit comparison and release](development/validation/mini-cython-fresh-turn-2026-11-21.json).
 
+### When regex-log shows an invalid date to the agent
+
+In the 6m41s medium trial, the terminal showed that the submitted expression
+matched April 31. The subsequent request contained that line in the model's
+physical input. A replay of this turn on the original Q2 weights used two
+seeds per Qwen thinking preset. All three presets included the full feedback.
+The native tokenizer reproduced the reference input exactly at each preset.
+
+| Thinking preset | Corrected expressions | Outcome with seed 42 | Outcome with seed 43 |
+| --- | ---: | --- | --- |
+| Low | 2/2 | Corrected | Corrected |
+| Medium | 1/2 | Corrected | Accepted the invalid date |
+| Xhigh | 0/2 | Misread the terminal output | Reached the 4,096-token diagnostic ceiling before a visible reply |
+
+All three corrections passed 396 calendar cases and 2,498 labelled ASCII
+inputs. Harbor parsed five of the six replies. The token-loop detector found
+zero episodes. The two previous full medium trials already described their
+different month rules before reaching the 8,192-token reasoning limit.
+These replays measure the response to one piece of feedback. Each was a
+single model turn and executed zero generated commands.
+[Per-seed results, physical inputs and closure receipts](development/validation/mini-regex-feedback-effort-2026-11-21.json).
+
+The subsequent full low-effort trial passed the original verifier in 9m09s.
+The submitted file rejected April 31 and passed all the same independent
+inputs as Gufo's published expression. The two matched medium trials took
+6m52s and 6m41s. The latter accepted April 31. Gufo's published trial took
+16m44s on its own configuration. All four received the official reward of 1.
+
+The low trial recorded four replies, zero token loops, zero empty replies
+and zero Harbor parser rejections. Its first self-check printed nine failure
+marks. Six came from comparing an empty match list with `None`. Three
+expected results contradicted the task's ASCII address-boundary or date
+rules. The command also emitted a Python warning for a backslash in a
+non-raw string. The agent read the same file back and wrote a new check,
+which passed. That second turn took 162.88s of core decode for 6,853
+tokens. Across the trial, low generated 17,628 tokens versus 11,775 for
+the 6m41s medium run. Time per generated token was slightly lower with low.
+[Original receipt, read-back and per-turn timing](development/validation/mini-regex-low-original-2026-11-21.json).
+
 ### Medium reasoning on the four original tasks with long replies
 
 All four original tasks passed with and without the 8,192-token reasoning limit. Within each LIE pair the server binary, model, MTP and sampling configuration matched. Elapsed times below come from the original task receipts. Gufo used a different quantization and its published first prompt counts match the `xhigh` template. Each cell represents one attempt.
