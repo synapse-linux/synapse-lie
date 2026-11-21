@@ -1,3 +1,12 @@
+## 2026-11-21 — Reserve visible-answer space at the actual output limit
+
+The shared core can reserve output tokens after the model's reasoning-close
+sequence. Both frontends expose the option, which defaults to zero. Across
+six original Mini archives a 512-token reserve reached ten physical requests.
+All ten had exhausted their output limit in reasoning. The two full medium
+and high suites contained 948 requests, all below the intervention point.
+[Archive counts and token offsets](development/validation/mini-answer-reserve-exposure-2026-11-21.json).
+
 ## 2026-11-21 — Original SQLite task passed with the reasoning guards
 
 The medium ROCm 10 trial with embedded MTP passed the SQLite version,

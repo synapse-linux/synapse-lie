@@ -128,6 +128,22 @@ mismatch:
   return LIE_UNSUPPORTED;
 }
 
+/* The provider's complete suffix counts against the reasoning budget. Use the
+ * effective output limit after tokenization, including the remaining context. */
+static unsigned inherited_reasoning_cap(unsigned budget, unsigned reserve,
+                                       unsigned output_limit, unsigned close_count) {
+  if (output_limit <= close_count)
+    return 0;
+  if (!reserve)
+    reserve = 1;
+  if (reserve > output_limit - close_count)
+    reserve = output_limit - close_count;
+  unsigned cap = output_limit - reserve;
+  if (budget && budget < cap)
+    cap = budget;
+  return cap >= close_count ? cap : 0;
+}
+
 /* Construct and validate the prompt before a provider sequence is published.
  * The prepared vision prompt transfers to admission only on success. */
 lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
@@ -259,7 +275,7 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
     j->output_limit = (unsigned)(w->options.context - j->tokens);
   j->prompt_budget.output_limit = j->output_limit;
   j->prompt_budget.fits_context_budget = true;
-  if (j->reasoning.active && (r->chat.reasoning.budget_tokens ||
+  if (j->reasoning.active && (r->chat.reasoning.budget_tokens || j->reasoning_answer_reserve ||
                               j->loop_options.mode == LIE_LOOP_CLOSE_REASONING)) {
     unsigned budget = r->chat.reasoning.budget_tokens;
     rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
@@ -272,12 +288,8 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
     if (rc == LIE_OK && j->reasoning_close_count &&
         j->reasoning_close_count <= LIE_REASONING_CLOSE_MAX &&
         j->reasoning_budget_inherited) {
-      if (budget >= j->output_limit)
-        budget = j->output_limit - 1;
-      if (budget < j->reasoning_close_count) {
-        budget = 0;
-        j->reasoning_close_count = 0;
-      }
+      budget = inherited_reasoning_cap(budget, j->reasoning_answer_reserve,
+                                       j->output_limit, (unsigned)j->reasoning_close_count);
       j->request.chat.reasoning.budget_tokens = budget;
     }
     if (rc != LIE_OK || (budget && !j->reasoning_close_count) ||

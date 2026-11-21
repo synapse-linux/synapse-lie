@@ -11,7 +11,7 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         sizeof(*p),
         LIE_CORE_DEFAULT_OUTPUT,
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
-         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0, 0, 1, 0, false, false};
+         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0, 0, 1, 0, false, false, 0};
 }
 lie_reasoning_options lie_core_resolve_reasoning(const lie_core_request *request,
                                                  const lie_generation_policy *policy,
@@ -28,7 +28,7 @@ lie_reasoning_options lie_core_resolve_reasoning(const lie_core_request *request
   if (inherit)
     result.budget_tokens = policy->reasoning.budget_tokens;
   if (budget_inherited)
-    *budget_inherited = inherit && result.budget_tokens != 0;
+    *budget_inherited = inherit && (result.budget_tokens || policy->reasoning_answer_reserve);
   result.budget_set = 1;
   return result;
 }
@@ -113,6 +113,7 @@ lie_status lie_core_set_generation_policy(lie_core *w,
       p->reasoning.effort > LIE_REASONING_XHIGH ||
       p->reasoning.discard_history > 1 || p->reasoning.budget_set > 1 ||
       p->reasoning.budget_tokens >= p->max_output_tokens ||
+      p->reasoning_answer_reserve > LIE_CORE_MAX_OUTPUT ||
       (p->reasoning.mode == LIE_THINKING_OFF && p->reasoning.budget_tokens)) {
     if (e)
       snprintf(e->message, sizeof(e->message), "invalid generation policy");

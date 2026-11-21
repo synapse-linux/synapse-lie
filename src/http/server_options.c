@@ -109,7 +109,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--temperature 0..2] [--top-k N] [--top-p 0..1] [--thinking on|off] "
           "[--reasoning-effort none|minimal|low|medium|high|xhigh] "
-          "[--reasoning-budget N] [--require-reasoning-answer] [--require-reasoning-object] [--request-timeout-ms "
+          "[--reasoning-budget N] [--reasoning-answer-reserve N] [--require-reasoning-answer] [--require-reasoning-object] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
           "[--debug-request-dir PRIVATE-DIRECTORY] [--debug-sampling-dir PRIVATE-DIRECTORY] "
           "[--debug-sampling-max-mb 1..65536] [--debug-sampling-max-events 1..4194304] "
@@ -281,6 +281,9 @@ int lie_http_server_options_parse(int argc, char **argv,
         return 2;
     } else if (!strcmp(key, "--reasoning-budget")) {
       if (!lie_cli_set_reasoning_budget(&generation_policy.reasoning, argv[++i])) return 2;
+    } else if (!strcmp(key, "--reasoning-answer-reserve")) {
+      if (!lie_cli_uint(argv[++i], 0, LIE_CORE_MAX_OUTPUT, &generation_policy.reasoning_answer_reserve))
+        return 2;
     } else if (!strcmp(key, "--thinking")) {
       if (!lie_cli_set_thinking(&generation_policy.reasoning, argv[++i])) return 2;
     } else if (!strcmp(key, "--model"))

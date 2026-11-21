@@ -47,6 +47,7 @@ struct lie_job {
   int32_t reasoning_close[LIE_REASONING_CLOSE_MAX];
   size_t reasoning_close_count, reasoning_close_offset;
   bool forcing_reasoning, has_answer, answer_non_whitespace, reasoning_budget_inherited;
+  uint32_t reasoning_answer_reserve;
   bool require_reasoning_answer, require_reasoning_object;
   lie_flow *flow;
   lie_event_stream *events;

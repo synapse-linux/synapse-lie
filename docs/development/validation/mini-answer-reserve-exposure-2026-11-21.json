@@ -1,0 +1,185 @@
+{
+  "answer_reserve": 512,
+  "model_close_ids": [
+    198,
+    248069,
+    271
+  ],
+  "original_scores_added": 0,
+  "scopes": [
+    {
+      "scope": "halo-q2-mini-request-capture-rocm10-20261111-r917",
+      "plan_sha256": "080e5dee00f53819a168c501c225b12fa0ce94c54072cc0643a6c06df04f6d47",
+      "strong_sha256": "aff6b33350215b1ca74a0842fd6b3e2fe6c35be6e81a4bbcebeb5ab991a4140d",
+      "requests": 29,
+      "outcomes": {
+        "different_ids": 9,
+        "not_reached": 20
+      },
+      "affected": [
+        {
+          "task": "break-filter-js-from-html",
+          "job": 10,
+          "prompt": 2388,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 11,
+          "prompt": 2467,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 12,
+          "prompt": 2546,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 13,
+          "prompt": 2625,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 14,
+          "prompt": 2704,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 17,
+          "prompt": 2885,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 6,
+          "prompt": 2100,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 8,
+          "prompt": 2230,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        },
+        {
+          "task": "break-filter-js-from-html",
+          "job": 9,
+          "prompt": 2309,
+          "reasoning": 16384,
+          "generated": 16384,
+          "output_limit": 16384,
+          "first_forced_offset": 15869,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "requests": 401,
+      "outcomes": {
+        "not_reached": 401
+      },
+      "affected": []
+    },
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "requests": 547,
+      "outcomes": {
+        "not_reached": 547
+      },
+      "affected": []
+    },
+    {
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "plan_sha256": "ecfd371382af72ac526b8c4516ca0033fa50b2be2a399860dbe8d18098c458e4",
+      "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+      "requests": 31,
+      "outcomes": {
+        "different_ids": 1,
+        "not_reached": 30
+      },
+      "affected": [
+        {
+          "task": "build-cython-ext",
+          "job": 11,
+          "prompt": 15712,
+          "reasoning": 246432,
+          "generated": 246432,
+          "output_limit": 246432,
+          "first_forced_offset": 245917,
+          "historical_finish": 2,
+          "outcome": "different_ids"
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-cython-loop-close-20261121-r1336",
+      "plan_sha256": "594fe5b609b782e4de539bf63ffb8436f07f5de045c7fba974afc4e266e9b6e3",
+      "strong_sha256": "6d621b5eb0f854d35de99cba6f8e07e8dbb7256a3545d52f8ae8b5e96a928f10",
+      "requests": 25,
+      "outcomes": {
+        "not_reached": 25
+      },
+      "affected": []
+    },
+    {
+      "scope": "halo-q2-mini-sqlite-object-20261121-r1337",
+      "plan_sha256": "26b73c35951691d6b6fa81c7a5a77012a00c38a5ba6cd80d40820ec8306b392e",
+      "strong_sha256": "f245f93a4bd9d1959b1a768a047c35ff08b1781f845d0ed2c4b513a1a8759934",
+      "requests": 10,
+      "outcomes": {
+        "not_reached": 10
+      },
+      "affected": []
+    }
+  ]
+}

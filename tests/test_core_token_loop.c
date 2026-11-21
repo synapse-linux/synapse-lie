@@ -160,6 +160,18 @@ static void close_reasoning(lie_core *c) {
   i = consume(j);
   assert(i.finish == LIE_FINISH_STOP && i.output_tokens == 8 && !i.forced_reasoning_tokens);
   lie_job_release(j);
+
+  /* An unusably short inherited budget does not invalidate the separate loop policy. */
+  lie_generation_policy defaults;
+  lie_generation_policy_init(&defaults);
+  defaults.reasoning.mode = LIE_THINKING_ON;
+  defaults.reasoning.budget_tokens = close_tokens - 1;
+  assert(lie_core_set_generation_policy(c, &defaults, NULL) == LIE_OK);
+  j = submit(c, "TOKEN-LOOP");
+  i = consume(j);
+  assert(i.finish == LIE_FINISH_STOP && !i.reasoning_token_limit);
+  assert(i.forced_reasoning_tokens == close_tokens);
+  lie_job_release(j);
 }
 static void run(bool mtp) {
   lie_core_options o;

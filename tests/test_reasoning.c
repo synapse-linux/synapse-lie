@@ -334,6 +334,40 @@ static void inherited_budget_limits(lie_core *core, unsigned close_count){
   }
   }
 }
+static void answer_reserve(lie_core *core) {
+  lie_generation_policy p;
+  lie_generation_policy_init(&p);
+  p.reasoning.mode = LIE_THINKING_ON;
+  p.reasoning_answer_reserve = 20;
+  assert(lie_core_set_generation_policy(core, &p, NULL) == LIE_OK);
+  lie_job_info i = budget_result(core, 0, 32, true, false, "{\"ok\":true}");
+  assert(i.reasoning_token_limit == 12 && i.forced_reasoning_tokens == 8);
+
+  i = budget_result(core, 0, 0, true, false, "{\"ok\":true}");
+  assert(i.output_token_limit == 4096 - i.prompt_tokens);
+  assert(i.reasoning_token_limit == i.output_token_limit - 20 && !i.forced_reasoning_tokens);
+  p.reasoning_answer_reserve = i.output_token_limit - 12;
+  assert(lie_core_set_generation_policy(core, &p, NULL) == LIE_OK);
+  i = budget_result(core, 0, 0, true, false, "{\"ok\":true}");
+  assert(i.reasoning_token_limit == 12 && i.forced_reasoning_tokens == 8);
+
+  /* Oversized reserves can still leave room for the close on a short request. */
+  i = budget_result(core, 0, 32, true, false, "{\"ok\":true}");
+  assert(i.reasoning_token_limit == 8 && i.forced_reasoning_tokens == 8);
+
+  /* A caller can set a different cap or explicitly request unlimited reasoning. */
+  i = budget_result(core, 8, 32, true, true, "{\"ok\":true}");
+  assert(i.reasoning_token_limit == 8);
+  i = budget_result(core, 0, 128, false, true, "Final answer.");
+  assert(!i.reasoning_token_limit && !i.forced_reasoning_tokens);
+
+  p.reasoning.budget_tokens = 10;
+  p.reasoning_answer_reserve = 20;
+  assert(lie_core_set_generation_policy(core, &p, NULL) == LIE_OK);
+  i = budget_result(core, 0, 32, true, false, "{\"ok\":true}");
+  assert(i.reasoning_token_limit == 10);
+}
+
 static void budget_lifetimes(lie_core *core) {
   lie_chat_message message;
   lie_core_request r = request("REASONING", &message, 128);
@@ -543,6 +577,7 @@ int main(void) {
     collected(core, mtp != 0);
     budgets(core);
     inherited_budget_limits(core, 8);
+    answer_reserve(core);
     budget_lifetimes(core);
     lie_core_stop(core);
     wait_state(core, LIE_STOPPED);

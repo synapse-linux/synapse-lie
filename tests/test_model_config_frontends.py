@@ -128,6 +128,7 @@ def main(bench, server):
         assert initial_bench["preserve_thinking"] is True
         assert initial_bench["require_reasoning_answer"] is False
         assert initial_bench["require_reasoning_object"] is False
+        assert initial_bench["reasoning_answer_reserve"] == 0
 
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             unlimited = resolved(binary, [*base, *common, "--thinking", "on",
@@ -399,6 +400,11 @@ def main(bench, server):
         effort_file.write_text(effort_base + "  require_reasoning_object: true\n")
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert resolved(binary, [*base, *effort_args])["require_reasoning_object"] is True
+        effort_file.write_text(effort_base + "  reasoning_answer_reserve: 512\n")
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            assert resolved(binary, [*base, *effort_args])["reasoning_answer_reserve"] == 512
+            assert resolved(binary, [*base, *effort_args, "--reasoning-answer-reserve", "0"])["reasoning_answer_reserve"] == 0
+            assert run(binary, *base, *effort_args, "--reasoning-answer-reserve", "-1").returncode == 2
         for level, name in enumerate(("none", "minimal", "low", "medium", "high", "xhigh")):
             effort_file.write_text(effort_base + f"  reasoning_effort: {name}\n")
             for binary, base in ((bench, ["--suite", "core"]), (server, [])):

@@ -86,6 +86,18 @@ task measures success on a new trajectory. Output-limit exhaustion and
 the correctness of generated commands remain separate open questions.
 [Native phase timings, verifier checks, per-turn audit and receipts](development/validation/mini-sqlite-scored-guard-r1337-2026-11-21.json).
 
+**Output length while thinking.** An offline check compared a 512-token
+answer reserve to all 1,043 physical task requests in six recorded runs,
+including requests absent from the agent trajectory. It reached nine
+16,384-token replies in R917 and one 246,432-token Cython reply in R1332.
+Each had ended at its length limit with every output token in reasoning.
+The first differing token would occur at offsets 15,869 and 245,917
+respectively. The other 1,033 requests stopped or closed reasoning earlier.
+These include every request in the R1094 medium and R1118 high suites.
+The replay measures which original generations would change. A new
+generation is required to measure the answer, task result and elapsed time.
+[Physical counts, affected requests and receipt hashes](development/validation/mini-answer-reserve-exposure-2026-11-21.json).
+
 Stock Terminus asks the model to confirm its first completion declaration.
 Across the 15 selected-medium trials with an agent trajectory, each follow-up
 request contained the same terminal observation Harbor recorded. Its physical

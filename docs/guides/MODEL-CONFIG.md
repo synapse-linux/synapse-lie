@@ -57,6 +57,16 @@ separate limit on reasoning tokens per reply and leaves the remaining output
 budget available for the answer. Use `--reasoning-budget 0` to clear an
 inherited reasoning limit. The request can override the profile.
 
+Set `generation.reasoning_answer_reserve: 512` or pass
+`--reasoning-answer-reserve 512` to the server or core bench. LIE first
+tokenizes the prompt and resolves the request's output limit. If thinking
+is still open near that limit, it emits the model's complete closing
+sequence with up to 512 output slots left. A smaller inherited reasoning
+budget closes earlier. A request that supplies its own `reasoning_budget`,
+including zero, overrides both inherited settings. If the entire suffix
+and one answer slot cannot fit, the ordinary output limit applies.
+The default reserve is zero.
+
 Set `generation.require_reasoning_answer: true` or pass
 `--require-reasoning-answer` to enable the Qwen C17 sampler's plain-text
 answer policy. It defaults to false. For a thinking chat with no declared

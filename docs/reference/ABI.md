@@ -1,3 +1,13 @@
+## 2026-11-21 — Generation policy ABI 7
+
+`lie_generation_policy.reasoning_answer_reserve` sets the requested number
+of generation slots after the provider's complete reasoning-close sequence.
+`lie_model_profile` stores the reserve and its presence flag. Rebuild users
+of these structures. Each thinking chat without an explicit reasoning budget
+uses the policy captured at admission. After prompt preparation,
+`lie_job_info.reasoning_token_limit` reports the effective cap. The request
+ABI and provider's forced-token interface are unchanged.
+
 ## 2026-11-21 — JSON object in a plain thinking answer
 
 Generation policy ABI 6 adds `require_reasoning_object`, initialized to false.
