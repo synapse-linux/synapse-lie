@@ -1,3 +1,7 @@
+## 2026-11-21 — Timing and correctness of the two slow regex-log replies
+
+The first two replies took 22:33 of core decode in the original 25:59 trial. Across twelve matched continuations, all six controls were still reasoning at 2,048 tokens. All six interrupted replies yielded parser-accepted actions. At both the 8,192-token budget and the retrospective boundary after a complete correct draft, the proposed commands failed to deliver a complete correct regex. The archived repetition penalty was inactive at all four examined spelling errors in the native commands. The 16/19 full-suite score and five closed investigations are unchanged. [8,192-token budget](development/validation/mini-regex-matched-budget-r1347-2026-11-21.json) · [Correct-draft boundary](development/validation/mini-regex-correct-draft-r1348-2026-11-21.json).
+
 ## 2026-11-21 — Qwen MTP target sampling with a vocabulary constraint
 
 The target sampler reuses its request history and vocabulary mask. Three archived turns reproduced the physical first draw and the reference probabilities. The CPU time for dense ranking fell on nginx and Cython and rose on SQLite. Four focused tests passed in normal and sanitizer builds. The last scored Cython run predates this change. [CPU replay, timings and source hashes](development/validation/mini-constrained-ranking-r1346-2026-11-21.json).

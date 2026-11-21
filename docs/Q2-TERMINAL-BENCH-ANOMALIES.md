@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Closing reasoning after a correct regex draft
+
+The first complete passing pattern identified in the second recorded reply ended at output token 18,091. Two original-weight continuations from that exact prefix consumed 2,048 more tokens each with reasoning still open. Asking the model to finish its reasoning at that same point produced two visible replies, in 974 and 449 tokens. Stock Harbor accepted both. Both proposed working on day-of-month fragments. Neither action delivered the complete pattern to the requested file. In both replies at least one 30-day expression omitted days 10, 11, 19, 20, 21 and 29.
+
+The prefix was selected retrospectively using the verified original log and held-out inputs. Finding a correct solution inside recorded reasoning therefore does not establish when the server should stop reasoning, or whether the next action will deliver the solution. Twelve continuations across R1347 and R1348 produced six parser-accepted replies when closed and six still-thinking controls. These are single-reply diagnostics. The original full task passed in 25:59. [Per-seed commands, component checks and receipts](development/validation/mini-regex-correct-draft-r1348-2026-11-21.json).
+
+## November 21 — An 8,192-token reasoning budget on the two slow regex-log replies
+
+The first two responses used 22 min 33 s of core decode in the 25 min 59 s original trial. The second response already contained a pattern passing the original log, all 396 calendar checks and all 2,498 ASCII checks in a fenced draft at token 18,091. The exact expression eventually written in turn three was also present in turn two by token 27,461. The expression actually sent in turn two acquired one extra space at byte 187. It missed all 366 valid calendar cases and failed the original log.
+
+In the first visible reply, three references used `OCLET` for `OCTET`. The archived repetition penalty applied zero adjustment to every candidate at each of those three draws and at the draw that inserted the space in turn two. The independent sampler replay agreed on all four rows. These checks isolate the four spelling decisions only.
+
+On the original Q2 weights, two fresh seeds resumed each captured turn after exactly 8,189 generated reasoning tokens. In four control continuations, reasoning was still open after another 2,048 tokens. Supplying the three Qwen close tokens yielded four replies that stock Harbor accepted, after 211 to 800 new tokens. One proposed writing an uncompilable expression. One printed another uncompilable expression. Two proposed inspecting the filesystem or printing an IPv4 component. This gives direct evidence of earlier answers on matched prefixes and leaves end-to-end task correctness open. [Per-seed outcomes, original patterns and verified release](development/validation/mini-regex-matched-budget-r1347-2026-11-21.json).
+
 ## November 21 — Constrained MTP target sampling on three archived turns
 
 The Qwen target sampler can read the vocabulary mask and the current penalty history directly while ranking a constrained distribution. This removes a request-state clone per call and a 993,280-byte float row from each dense call on this vocabulary. The speculative draft still has its own sampler. The local replay matched ordered probabilities bit for bit, reproduced each archived first draw and rejected the two prohibited end tokens in the simulated proposals.

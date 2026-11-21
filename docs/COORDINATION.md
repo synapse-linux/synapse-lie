@@ -1,3 +1,7 @@
+## 2026-11-21 — R1347 and R1348 regex-log continuation windows released
+
+R1347 ran eight bounded continuations under the owner's five-FD waiver and released at 21:32:23 UTC. R1348 admitted four more at 21:35:13 UTC and released at 21:39:36 UTC. An earlier R1348 pre-admission check omitted the predecessor plan digest required by its verifier. The corrected check passed before stage. The local reviews matched the remote reviews. Both external checkers passed with two empty owned-process and KFD scans, free ports and unchanged model metadata. Local collections verified 86 and 58 hashes respectively. [R1347 receipts](development/validation/mini-regex-matched-budget-r1347-2026-11-21.json) · [R1348 receipts](development/validation/mini-regex-correct-draft-r1348-2026-11-21.json).
+
 ## 2026-11-21 — Original Cython R1345 released
 
 The .157 supervisor admitted one original Mini task at 20:18:17 UTC under the owner's five-FD waiver. The independent review passed. The keeper released the scope at 20:42:15 UTC. The original external checker could not bind ports 8000 and 19880 immediately after release. Two repeats still returned exit 1. The unchanged checker passed at 20:43:55 UTC with both ports available and two empty owned-process and KFD scans. Collection verified 432 artifact hashes. [Native receipt and closure records](development/validation/mini-cython-draft-scored-r1345-2026-11-21.json).
