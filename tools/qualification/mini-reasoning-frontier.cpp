@@ -13,6 +13,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 #include <vector>
 
 using Sampler = lie_gufo::SelectedRequestSampler;
@@ -31,7 +32,9 @@ static std::vector<Id> input_ids(uint32_t vocab) {
 }
 
 int main(int argc, char **argv) try {
-    check(argc == 4 && std::endian::native == std::endian::little, "usage: probe header logical-size target.f32");
+    const bool object = argc == 5 && std::string_view(argv[4]) == "--object-dry8";
+    check((argc == 4 || object) && std::endian::native == std::endian::little,
+          "usage: probe header logical-size target.f32 [--object-dry8]");
     std::ifstream header(argv[1], std::ios::binary | std::ios::ate);
     const auto length = header.tellg();
     check(length > 0 && length <= LIE_GGUF_HEADER_LIMIT, "metadata length");
@@ -62,7 +65,7 @@ int main(int argc, char **argv) try {
     const Id eos = stops.back();
     lie_generation_constraints opts{};
     opts.thinking = true;
-    opts.format = LIE_FORMAT_TEXT;
+    opts.format = object ? LIE_FORMAT_JSON_OBJECT : LIE_FORMAT_TEXT;
     opts.required_answer_close = lie_qwen_reasoning_format()->close_marker;
     constraint->grammar = lie_gufo::generation_grammar(opts, lie_qwen_tool_syntax());
     std::vector<float> logits(vocab);
@@ -74,6 +77,10 @@ int main(int argc, char **argv) try {
     for (auto head : input_ids(vocab)) breakers->push_back({head, 0, {}});
     auto dry = std::make_shared<lie_gufo::DryConfig>();
     dry->options = {LIE_DRY_ABI, sizeof(lie_dry_options), 5.359375f, 1.75f, 11, 64};
+    if (object) {
+        dry->options.multiplier = 1;
+        dry->options.allowed_length = 8;
+    }
     dry->vocabulary = vocab;
     dry->breakers = breakers;
     const auto prompt = input_ids(vocab), prefix = input_ids(vocab);
@@ -89,10 +96,16 @@ int main(int argc, char **argv) try {
     const auto mask = on.SamplingObservationAllowed();
     check(mask && mask->size() == vocab, "missing target mask");
     for (auto stop : stops) check(!mask->at(stop) && q.probability(stop) == 0, "premature stop");
-    // A second ordinary sampler with both stop logits excluded must agree on
-    // every ID, its ordered probability and RNG trajectory.
+    // Apply the grammar mask to a copy of the row, then independently run
+    // the ordinary sampler. An unfinished JSON string can exclude ordinary
+    // tokens as well as the two model stop IDs.
     auto oracle_logits = logits;
-    for (auto stop : stops) oracle_logits[stop] = -std::numeric_limits<float>::infinity();
+    for (Id id = 0; id < vocab; ++id) {
+        if (!mask->at(id)) {
+            check(object || id == stops.front() || id == eos, "unexpected text mask");
+            oracle_logits[id] = -std::numeric_limits<float>::infinity();
+        }
+    }
     const auto oracle = off.Distribution(oracle_logits);
     check(q.entries().size() == oracle.entries().size(), "target support");
     for (size_t i = 0; i < q.entries().size(); ++i) {
@@ -133,7 +146,9 @@ int main(int argc, char **argv) try {
         check(a.token == b.token && a.value == b.value, "unconstrained draft probability");
     }
     std::cout << std::setprecision(17) << p.probability(eos) << ' ' << q.entries().size()
-              << ' ' << first_off << ' ' << first_on << ' ' << seed << ' ' << expected << '\n';
+              << ' ' << first_off << ' ' << first_on << ' ' << seed << ' ' << expected;
+    if (object) std::cout << ' ' << q.probability(first_on);
+    std::cout << '\n';
     return 0;
 } catch (const std::exception &error) {
     std::cerr << error.what() << '\n';

@@ -1,3 +1,11 @@
+## November 21 — Medium headless-terminal parser failures
+
+Joining each of 135 native replies to its recorded model call attributes
+8 minutes 8 seconds of core time to the 29 rejected replies. With the
+JSON-object option enabled, the production sampler avoided four reconstructed
+premature stops and preserved the legal fifth selection. The legacy three-row
+reasoning test reproduced its archived results. [Headless sampler replay and historical timings](development/validation/mini-headless-json-frontiers-2026-11-21.json).
+
 ## 2026-11-21 — Qwen hidden-draft recovery preserved the real GPU frontier
 
 Three untreated controls reproduced an empty end-of-turn response. All three

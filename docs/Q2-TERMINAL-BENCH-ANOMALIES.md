@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Premature stops in headless-terminal at medium thinking
+
+Stock Harbor rejected 29 of 135 replies on the failed medium run. Those replies
+accounted for 488.219 seconds of measured core prefill and decode during a
+3,912.160-second task. There were also 19 warnings on accepted replies and 31
+terminal wait calls with empty keystrokes.
+
+Five saved GPU target rows were replayed with their physical prompt and prefix
+at the original sampling settings. At seed 42 the unconstrained sampler
+reproduced all five archived draws. The JSON object constraint selected a
+newline at four premature ends and preserved the originally selected token in
+the fifth case. The MTP target verifier rejected both injected stop IDs at
+each position. This checks a single decision per position. The outcome of an
+original scored attempt must be measured separately.
+[Per-position decisions and native task costs](development/validation/mini-headless-json-frontiers-2026-11-21.json).
+
 ## November 21 — Recovering on the GPU after the model actually selects end of turn
 
 Three high-thinking histories were reconstructed on .157 with the original model
