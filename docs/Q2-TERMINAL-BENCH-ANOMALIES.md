@@ -4303,6 +4303,17 @@ priorities, not confirmed product-defect severities.
   of failure in one of the five unsuccessful trials.
   [Per-trial trajectory hashes and confirmation counts](development/validation/mini-mteb-final-confirmation-2026-11-21.json).
 
+  R1316 replayed turn 23 of R1263 with two fresh paired seeds. The reference
+  tokenizer reproduced all 14,690 original input IDs for `medium`. The
+  `xhigh` preset added 42 leading IDs and preserved both rankings and all
+  45 messages. Both `medium` responses and one `xhigh` response proposed
+  writing the fifth result from the default query encoding. The other
+  `xhigh` response proposed inspecting both top-ten lists before deciding.
+  All four stopped naturally and Harbor parsed them without warnings.
+  The review classified the proposals without executing commands. An effort
+  change at this turn leaves the earlier choice of query encoding unresolved.
+  [Per-seed proposals, timings and release](development/validation/mini-mteb-ranking-effort-2026-11-21.json).
+
   Sixteen archived MTEB trials used the same task and verifier. Eleven passed.
   All five failures produced the same wrong fifth title, HumanEval. In the
   selected medium run, both ranked lists reached all six subsequent model

@@ -1,3 +1,13 @@
+## 2026-11-21 — Reasoning effort at the MTEB ranking decision
+
+Four cold responses used the 45 messages from turn 23 of the original
+`mteb-retrieve` trial. Both `medium` responses proposed saving the default
+ranking, which had placed HumanEval fifth. At `xhigh`, one response proposed
+saving the same ranking and one requested another comparison. The verifier
+expects MTEB in fifth place. The diagnostic measured a single decision per
+response. The official task score still comes from the original trial.
+[Per-seed decisions, timings and input verification](development/validation/mini-mteb-ranking-effort-2026-11-21.json).
+
 ## 2026-11-21 — Final confirmation in 16 MTEB trials
 
 Harbor recorded 18 completion prompts. The agent issued shell commands on
