@@ -1,0 +1,126 @@
+{
+  "exposure_method_sha256": "fdfd42c0bcf279f59bf686cb65d2b000762b50a2abc6cacb05ce3a0b91b13992",
+  "historical_budget_exposure": {
+    "definition": "Recorded reasoning tokens strictly above each cap. Counts are exposures, not predicted outcomes or time saved.",
+    "new_trials": 0,
+    "source_sha256": "b961a09cb109b9969feae815074fd3446f519cd7fd8e04f656bda0615ac30ba4",
+    "suites": [
+      {
+        "counts": {
+          "parser_accepted": 497,
+          "parser_rejected": 49
+        },
+        "observed_above_reasoning_tokens": {
+          "16384": {
+            "observed_tokens_beyond_cap": 143410,
+            "parser_accepted": 14,
+            "parser_rejected": 2
+          },
+          "32768": {
+            "observed_tokens_beyond_cap": 31193,
+            "parser_accepted": 1,
+            "parser_rejected": 1
+          },
+          "4096": {
+            "observed_tokens_beyond_cap": 664574,
+            "parser_accepted": 85,
+            "parser_rejected": 10
+          },
+          "8192": {
+            "observed_tokens_beyond_cap": 378840,
+            "parser_accepted": 46,
+            "parser_rejected": 8
+          }
+        },
+        "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118"
+      },
+      {
+        "counts": {
+          "parser_accepted": 369,
+          "parser_rejected": 32
+        },
+        "observed_above_reasoning_tokens": {
+          "16384": {
+            "observed_tokens_beyond_cap": 20376,
+            "parser_accepted": 4
+          },
+          "32768": {},
+          "4096": {
+            "observed_tokens_beyond_cap": 130219,
+            "parser_accepted": 21
+          },
+          "8192": {
+            "observed_tokens_beyond_cap": 64700,
+            "parser_accepted": 10
+          }
+        },
+        "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+        "scope": "halo-q2-mini-length8-full-20261114-r1094"
+      }
+    ]
+  },
+  "model_context": 262144,
+  "observed_span_tokens": 146039,
+  "original_observation_line_sha256": "b51ef81eff6dbd3d7898fd1fb285131c7ce791d0e3d0146a3e80339d388fdbb1",
+  "plan_sha256": "ecfd371382af72ac526b8c4516ca0033fa50b2be2a399860dbe8d18098c458e4",
+  "previous_six_output_tokens": 7975,
+  "previous_task_result_reference": "mini-cython-answer-r1330-2026-11-21.json",
+  "scope": "halo-q2-mini-cython-object-20261121-r1332",
+  "scope_at_snapshot": "One ongoing original trial; six accepted turns and one still generating. No native reward available at this timestamp.",
+  "selected_dry": {
+    "allowed_length": 11,
+    "base": 1.75,
+    "multiplier": 5.359375,
+    "penalty_last_n": 64,
+    "sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ]
+  },
+  "server_sha256": "4c342f3aee5867dc0819882707f5d861af9d6e69a01aa974072d77502365d171",
+  "snapshot": {
+    "active_sequences": 1,
+    "at": "2026-11-21T14:04:29.648969+00:00",
+    "cancelled": 0,
+    "failed": 0,
+    "generated_tokens": 188315,
+    "last_loop": {
+      "active_suffix": true,
+      "detected_at": 34821,
+      "end_offset": 180340,
+      "job_id": 11,
+      "job_retired": false,
+      "live_active_suffix": true,
+      "mode": "report",
+      "period_tokens": 130,
+      "phase": "reasoning",
+      "repetitions": 1123,
+      "start_offset": 34301,
+      "stopped": false
+    },
+    "loop_policy": "report",
+    "model_http_sockets_by_state": {
+      "ESTAB": 1
+    },
+    "observations_with_warning_prefix": 0,
+    "output_blocked": 0,
+    "output_validation_errors": 0,
+    "parser_rejections": 0,
+    "queued_sequences": 0,
+    "reasoning_tokens": 185894,
+    "recorded_turns": 6,
+    "retired_empty_answers": 0,
+    "terminal_commands": 22,
+    "token_loop_answer_episodes": 0,
+    "token_loop_detected_jobs": 1,
+    "token_loop_episodes": 4,
+    "token_loop_reasoning_episodes": 4,
+    "token_loop_stopped_jobs": 0,
+    "turn7_http_token_limit": null,
+    "turn7_last_prefill_end": 15712,
+    "turn7_received_pattern_error": true
+  },
+  "task": "build-cython-ext"
+}

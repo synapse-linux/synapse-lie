@@ -161,6 +161,23 @@ replay establishes compatibility for these recorded paths. Timing and task
 quality with both controls enabled require fresh model generation.
 [Original reply hashes and replay outcomes](development/validation/mini-object-budget-compatibility-2026-11-21.json).
 
+In an original medium Cython trial with the embedded-object policy, the
+seventh request received a Python regular-expression error from the sixth
+turn. At 14:04 UTC the server had generated 180,340 tokens on this request.
+An exact 130-token sequence had repeated 1,123 times in reasoning and was
+still repeating. There was one active request, one established HTTP connection
+and zero queued requests or blocked outputs. The server reported four
+reasoning-loop episodes and zero answer-loop episodes at this point. The
+selected DRY history covers 64 tokens and the loop detector only reports.
+The original verifier had yet to return a score at the time of this reading.
+
+Some previously accepted replies exceeded an 8,192-token reasoning cap.
+Ten of 401 turns in the archived medium suite exceeded it. Harbor accepted all
+ten. In the high-effort suite, 54 of 546 exceeded it and Harbor accepted 46
+of those. These counts measure exposure to an earlier close. Task outcomes
+under that change require fresh generation.
+[Original loop offsets, server counters and archived threshold counts](development/validation/mini-cython-reasoning-loop-2026-11-21.json).
+
 For a new first-draw capture, build the reader entries from
 `python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.
 The command imports the two selected files together in an isolated interpreter
