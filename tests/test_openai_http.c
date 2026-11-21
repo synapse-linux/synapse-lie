@@ -194,11 +194,11 @@ static void automatic_output_http(const char *api) {
 /* An EOS-only thought remains a successful text response, never a fabricated
  * answer. Exercise both facades/transports, including a held delimiter prefix.
  */
-static void thought_only_http(const char *api) {
+static void thought_only_http(const char *api, bool optional_chat_tool) {
   const char *prompts[] = {"REASONING-UNCLOSED", "REASONING-PARTIAL"};
   const char *expected[] = {"Unclosed thought 🙂.", "🙂</thi"};
   for (unsigned k = 0; k < 2; ++k)
-    for (unsigned responses = 0; responses < 2; ++responses)
+    for (unsigned responses = 0; responses < (optional_chat_tool ? 1u : 2u); ++responses)
       for (unsigned stream = 0; stream < 2; ++stream) {
         char body[768];
         snprintf(body, sizeof(body),
@@ -211,6 +211,10 @@ static void thought_only_http(const char *api) {
                        "effort\":\"medium\",\"max_tokens\":128,\"stream\":%s}",
                  prompts[k], stream ? "true" : "false");
         json_object *request = json_tokener_parse(body);
+        if (optional_chat_tool)
+          json_object_object_add(request, "tools", json_tokener_parse(
+              "[{\"type\":\"function\",\"function\":{\"name\":\"read\","
+              "\"parameters\":{\"type\":\"object\",\"properties\":{}}}}]"));
         if (stream && !responses) {
           json_object *options = json_object_new_object();
           json_object_object_add(options, "include_usage",
@@ -1090,7 +1094,8 @@ int main(int argc, char **argv) {
   request_witness_http(api);
   budget_http(api, management);
   reasoning_http(api);
-  thought_only_http(api);
+  thought_only_http(api, false);
+  thought_only_http(api, true);
   automatic_output_http(api);
   sampling_filters_http(api);
   json_object *j =

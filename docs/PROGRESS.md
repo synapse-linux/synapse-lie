@@ -1,3 +1,12 @@
+## 2026-11-21 — Reasoning delivery on a streamed Chat turn
+
+LIE now sends each reasoning fragment once when a Chat client declares an
+optional tool and generation ends before the first visible answer. The
+regression test reproduced the duplicate on the previous server. Four
+focused tests passed in both the normal and ASan/UBSan builds, including
+the MTP HTTP fixture. All 230 original selected-medium Mini requests used
+non-streaming responses. [Mini attribution and original empty turns](Q2-TERMINAL-BENCH-ANOMALIES.md).
+
 ## 2026-11-21 — Reasoning effort at the MTEB ranking decision
 
 Four cold responses used the 45 messages from turn 23 of the original

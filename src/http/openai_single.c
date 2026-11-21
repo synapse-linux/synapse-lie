@@ -38,9 +38,11 @@ static void finish_single(connection *c, lie_http_pump_view view,
     return;
   }
   if (r->buffer_tool_turn) {
+    /* Every reasoning delta has already been sent on a streaming turn.
+     * The fallback message can still carry buffered answer text or calls. */
     json_object *message = lie_http_assistant_message(
         r->output.text, r->output.text_bytes, r->output.reasoning,
-        r->output.reasoning_bytes, r->output.calls);
+        r->streaming ? 0 : r->output.reasoning_bytes, r->output.calls);
     if (!message) {
       lie_http_close_connection(c);
       return;
