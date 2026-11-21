@@ -1,0 +1,154 @@
+{
+  "plan_sha256": "a06db8455ad7e2fcc0ba8faa1fd776b6341e39b75f414750c7500d6ddd3d3261",
+  "task": "nginx-request-logging",
+  "turn": 3,
+  "next_original_turn": 4,
+  "cases": [
+    {
+      "case": "off-42",
+      "job": 1,
+      "output_tokens": 230,
+      "answer_bytes": 722,
+      "reasoning_tokens": 44,
+      "forced": 0,
+      "terminal_id": 248046,
+      "finish": "stop",
+      "MTP_drafted": 217,
+      "seconds": 10.625412331006373,
+      "reasoning_open": false,
+      "answer_whitespace_only": false,
+      "stop_string": false,
+      "loop_episodes": 0,
+      "prefill": {
+        "tokens": 5843,
+        "nanoseconds": 4487218357,
+        "tokens_per_second": 1302.143006008388
+      },
+      "decode": {
+        "tokens": 230,
+        "nanoseconds": 5931827316,
+        "tokens_per_second": 38.773886653715934
+      },
+      "outcome": "accepted",
+      "action_types": [
+        "mark_task_complete"
+      ],
+      "matches_next_original_action": true
+    },
+    {
+      "case": "off-43",
+      "job": 2,
+      "output_tokens": 93,
+      "answer_bytes": 0,
+      "reasoning_tokens": 93,
+      "forced": 0,
+      "terminal_id": 248046,
+      "finish": "stop",
+      "MTP_drafted": 76,
+      "seconds": 7.330345608002972,
+      "reasoning_open": true,
+      "answer_whitespace_only": false,
+      "stop_string": false,
+      "loop_episodes": 0,
+      "prefill": {
+        "tokens": 5843,
+        "nanoseconds": 4442270393,
+        "tokens_per_second": 1315.3184032217464
+      },
+      "decode": {
+        "tokens": 93,
+        "nanoseconds": 2650061824,
+        "tokens_per_second": 35.09352089742039
+      },
+      "outcome": "empty",
+      "action_types": null,
+      "matches_next_original_action": null
+    },
+    {
+      "case": "on-43",
+      "job": 1,
+      "output_tokens": 241,
+      "answer_bytes": 553,
+      "reasoning_tokens": 98,
+      "forced": 0,
+      "terminal_id": 248046,
+      "finish": "stop",
+      "MTP_drafted": 176,
+      "seconds": 11.375879963001353,
+      "reasoning_open": false,
+      "answer_whitespace_only": false,
+      "stop_string": false,
+      "loop_episodes": 0,
+      "prefill": {
+        "tokens": 5843,
+        "nanoseconds": 4477378896,
+        "tokens_per_second": 1305.0045876662389
+      },
+      "decode": {
+        "tokens": 241,
+        "nanoseconds": 6531755770,
+        "tokens_per_second": 36.89666430990882
+      },
+      "outcome": "accepted",
+      "action_types": [
+        "mark_task_complete"
+      ],
+      "matches_next_original_action": true
+    },
+    {
+      "case": "on-42",
+      "job": 2,
+      "output_tokens": 230,
+      "answer_bytes": 722,
+      "reasoning_tokens": 44,
+      "forced": 0,
+      "terminal_id": 248046,
+      "finish": "stop",
+      "MTP_drafted": 217,
+      "seconds": 10.673498342999665,
+      "reasoning_open": false,
+      "answer_whitespace_only": false,
+      "stop_string": false,
+      "loop_episodes": 0,
+      "prefill": {
+        "tokens": 5843,
+        "nanoseconds": 4443693115,
+        "tokens_per_second": 1314.8972822350268
+      },
+      "decode": {
+        "tokens": 230,
+        "nanoseconds": 6062670689,
+        "tokens_per_second": 37.937076215818195
+      },
+      "outcome": "accepted",
+      "action_types": [
+        "mark_task_complete"
+      ],
+      "matches_next_original_action": true
+    }
+  ],
+  "pairs": [
+    {
+      "seed": 42,
+      "common_output_prefix_tokens": 230,
+      "identical_physical_output": true,
+      "baseline_reproduced_prior_output": true
+    },
+    {
+      "seed": 43,
+      "common_output_prefix_tokens": 93,
+      "identical_physical_output": false,
+      "baseline_reproduced_prior_output": true
+    }
+  ],
+  "scored_tasks": 0,
+  "generated_commands_executed": 0,
+  "receipts": {
+    "strong_sha256": "624c3c90a4768a92b0b9952eaf3ac08bf8c07a4bbd37a5592a8b7dc3793d2171",
+    "release_sha256": "c4a80c58683fc302d90ad4ad57acf129a7626b75c1321ca2a76020959802bd67",
+    "released_at": "2026-11-21T11:01:21.224922+00:00",
+    "hashes": 79,
+    "review_sha256": "ad02ba66b1158dde1c3b6a240dd88f5f751bbc6846c33d1cf847ab7f042c93c1",
+    "empty_external_scans": 2
+  }
+}

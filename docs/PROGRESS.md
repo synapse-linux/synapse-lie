@@ -12,7 +12,11 @@ changed those arguments when the original suffix was retained.
 On the 230 hash-verified original replies, the opt-in allowed all recorded
 nonterminal tokens and held the final stop only in the three recorded empty
 responses. The scheduler's malformed JSON reply still had an eligible stop.
-Original-weight regeneration is pending.
+Original-weight regeneration subsequently reproduced both nginx controls.
+With the new option, the empty seed-43 request generated the same 93-token
+prefix and continued to a 553-byte answer accepted by the original parser.
+The successful seed-42 request retained its entire 230-token output.
+[Four-request GPU comparison](development/validation/mini-nginx-stop-policy-r1327-2026-11-21.json).
 [Per-category counts and affected turns](development/validation/mini-reasoning-answer-cohort-2026-11-21.json).
 
 A host replay of the three saved GPU score vectors matched every seed-42

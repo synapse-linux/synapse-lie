@@ -13,8 +13,17 @@ passed in normal and ASan/UBSan builds. A byte replay of the four retained
 GPU outputs held the stop at token 93 for the empty seed-43 text but allowed
 the stop at all three observed nonempty endpoints.
 [Archived endpoint results](development/validation/mini-nginx-reasoning-answer-host-2026-11-21.json).
-The option is off by default. The
-original-weight plain-chat replay and original-task outcome are pending.
+The option is off by default. Four original-weight plain-chat requests
+subsequently tested it on the exact 5,843-token nginx input. Both controls
+reproduced the physical output of the earlier server build. At seed 43
+both arms generated the same first 93 reasoning tokens. The control then
+stopped with an empty answer in 7.33 s. The guarded request finished in
+11.38 s with 241 tokens and 553 visible bytes. Harbor's original parser
+accepted the completion declaration, matching the next action from the
+archived trial. At seed 42 all 230 tokens matched between arms and the
+two replies took 10.63 and 10.67 s. All four used embedded MTP, recorded
+zero cache hits and had zero detected token loops.
+[Per-request counts, timings, parser outcomes and receipts](development/validation/mini-nginx-stop-policy-r1327-2026-11-21.json).
 Long reasoning and incorrect actions remain separate open issues.
 
 ### Stop eligibility across the 19-task medium cohort
