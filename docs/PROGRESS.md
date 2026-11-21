@@ -1,3 +1,12 @@
+## November 22 — Original MTEB task passed in 17 min 30 s
+
+The Q2 medium trial used embedded MTP on ROCm 10. All 17 replies contained
+visible answers and Harbor accepted them without parser warnings. The original
+verifier passed both checks. The agent took 8 min 40 s and verification took
+8 min 08 s. The server recorded zero forced reasoning tokens. This trial
+measures normal service with the recovery option enabled. Its effect on an
+actual empty medium reply still requires a matched replay. [Original receipt, counters and phase times](development/validation/mini-mteb-open-eos-r1356-2026-11-22.json).
+
 ## November 22 — Attributing Mini parser rejections to model time
 
 The offline audit joined original Harbor replies to completed model calls.

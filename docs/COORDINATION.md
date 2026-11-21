@@ -1,3 +1,11 @@
+## November 22 — Original MTEB trial released
+
+The keeper released .157 at 23:49:10 UTC on November 21. Workload, operational
+review and strong closure passed. The first external check found port 19880
+unavailable. A later TCP observation showed the port in TIME-WAIT. Repeating
+the original external checker confirmed both ports free and two empty retirement
+scans. Local collection verified all 400 inventory hashes. [Original receipt, counters and phase times](development/validation/mini-mteb-open-eos-r1356-2026-11-22.json).
+
 ## 2026-11-22 (Europe/Rome) — R1354 released after the original OpenSSL task
 
 The keeper recorded release at 23:14:31 UTC on November 21. The native

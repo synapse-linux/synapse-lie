@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — MTEB passed without invoking empty-reply recovery
+
+All 17 physical outputs matched the 17 original Harbor turns. The stored
+result existed and its contents passed the native ranking check. LIE reported
+zero empty completions and zero token-repeat episodes. Harbor accepted every
+reply without warnings. Two terminal wait commands had empty keystrokes.
+No complete message, action and observation combination repeated. The earlier
+full medium trial also passed (18 min 18 s), and a separate medium attempt
+failed the ranking check (25 min 39 s). The current single trial took
+17 min 30 s. The published Gufo Q4 trial took 34 min 07 s. [Original receipt, counters and phase times](development/validation/mini-mteb-open-eos-r1356-2026-11-22.json).
+
 ## November 22 — Core time spent on rejected replies
 
 On the full medium run, the two empty replies eligible for recovery consumed
