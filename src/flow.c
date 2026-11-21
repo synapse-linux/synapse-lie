@@ -23,6 +23,7 @@ struct lie_flow {
     size_t storage, cursor, head, queued, in_flight, borrowed;
     uint64_t demand, generation, published;
     uint64_t device_generation;
+    bool can_flush_suffix;
     int device_held;
     lie_flow_end end;
     int error, terminal_observed;
@@ -172,7 +173,8 @@ lie_flow_status lie_flow_commit(lie_flow *f, lie_flow_ticket ticket, size_t byte
     if (!matches(f, ticket, f->in_flight, SLOT_RUNNING)) goto done;
     size_t i = f->in_flight; slot *s = &f->slots[i];
     if (bytes > f->options.chunk_bytes || tokens > s->grant ||
-        (!tokens && !finish) || tokens > UINT64_MAX - f->published ||
+        (!tokens && !finish && (!bytes || !f->can_flush_suffix)) ||
+        tokens > UINT64_MAX - f->published ||
         (finish != 0 && finish != 1))
       goto done;
     f->in_flight = NO_SLOT;
@@ -181,6 +183,7 @@ lie_flow_status lie_flow_commit(lie_flow *f, lie_flow_ticket ticket, size_t byte
     } else {
         if (f->demand != UINT64_MAX) f->demand = add_demand(f->demand, s->grant - tokens);
         if (tokens || bytes) {
+          f->can_flush_suffix = tokens != 0;
           s->tokens = tokens;
           s->bytes = bytes;
           s->offset = f->published;

@@ -1,3 +1,7 @@
+## 2026-11-21 — Preserve deferred response text at end of generation
+
+The core now delivers buffered bytes that only partially match a stop string when the model ends on a later step. Seven CPU tests passed in both normal and sanitizer builds. None of the 314 archived Mini requests specified a stop string. Three original replies ended during reasoning and remain under investigation. [Tests and request audit](development/validation/mini-stop-prefix-delivery-2026-11-21.json).
+
 ## 2026-11-21 — SQLite expert substitution on the recorded turn
 
 Replacing the reference’s tenth expert with LIE’s choice reduced the block

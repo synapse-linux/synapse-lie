@@ -74,6 +74,16 @@ static void limits_and_credits(void) {
     CHECK(lie_flow_next(f, &(lie_flow_event){0}) == LIE_FLOW_BUSY);
     CHECK(lie_flow_release(f, e.ticket) == LIE_FLOW_OK);
     CHECK(lie_flow_release(f, e.ticket) == LIE_FLOW_INVALID);
+    r = reserve(f, 1);
+    publish(f, r, "tail", 0, 0);
+    CHECK(state(f).demand == 1 && state(f).published_tokens == 2);
+    CHECK(lie_flow_next(f, &e) == LIE_FLOW_OK && e.end == LIE_FLOW_ACTIVE);
+    CHECK(e.token_offset == 2 && e.tokens == 0 && e.bytes == 4 && !memcmp(e.data, "tail", 4));
+    CHECK(lie_flow_release(f, e.ticket) == LIE_FLOW_OK);
+    r = reserve(f, 1);
+    CHECK(lie_flow_begin(f, r.ticket) == LIE_FLOW_OK);
+    CHECK(lie_flow_commit(f, r.ticket, 1, 0, 0) == LIE_FLOW_INVALID);
+    CHECK(lie_flow_return_empty(f, r.ticket) == LIE_FLOW_OK);
     CHECK(lie_flow_request(f, UINT64_MAX - 1) == LIE_FLOW_OK);
     CHECK(lie_flow_request(f, 10) == LIE_FLOW_OK && state(f).demand == UINT64_MAX);
     r = reserve(f, 4); publish(f, r, "c", 1, 0);
@@ -146,6 +156,7 @@ static void cancellation_and_error(void) {
     CHECK(lie_flow_commit(f, a.ticket, a.capacity + 1, 1, 0) == LIE_FLOW_INVALID);
     CHECK(lie_flow_commit(f, a.ticket, 1, a.tokens + 1, 0) == LIE_FLOW_INVALID);
     CHECK(lie_flow_commit(f, a.ticket, 0, 0, 0) == LIE_FLOW_INVALID);
+    CHECK(lie_flow_commit(f, a.ticket, 1, 0, 0) == LIE_FLOW_INVALID); /* No prior tokens. */
     CHECK(state(f).in_flight == 1); /* Validation did not mutate or abandon the loan. */
     CHECK(lie_flow_fail(f, 42) == LIE_FLOW_OK && lie_flow_cancel(f) == LIE_FLOW_OK);
     CHECK(lie_flow_abort(f, a.ticket, 99) == LIE_FLOW_OK);

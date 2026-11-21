@@ -254,6 +254,18 @@ int main(void) {
   assert(info.finish == LIE_FINISH_STOP && !strcmp(text, "fixture: ") &&
          info.output_tokens == 5);
   lie_job_release(job);
+  /* The whole visible answer is a proper prefix of the stop string.
+   * The provider selects EOS on a separate step without emitting a token. */
+  r = request("REASONING-WHITESPACE-TEXT", &m);
+  r.chat.reasoning.mode = LIE_THINKING_ON;
+  r.stop[0] = " \nFinal!";
+  r.stop_count = 1;
+  job = NULL;
+  assert(!lie_core_submit(core, &r, &job));
+  info = consume(job, text, sizeof(text));
+  assert(info.finish == LIE_FINISH_STOP && !strcmp(text, " \nFinal") &&
+         info.output_tokens == strlen("Done.</think> \nFinal"));
+  lie_job_release(job);
   r = request("ok", &m);
   r.stop[0] = "🙂";
   r.stop_count = 1;

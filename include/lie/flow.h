@@ -70,6 +70,8 @@ lie_flow_status lie_flow_begin(lie_flow *, lie_flow_ticket);
 lie_flow_status lie_flow_hold(lie_flow *, lie_flow_ticket);
 lie_flow_status lie_flow_unhold(lie_flow *, lie_flow_ticket);
 /* Producer asserts these tokens are confirmed. Data already lives in the loan.
+ * After publishing tokens, the producer can flush one nonempty byte suffix
+ * with zero new tokens. This refunds the full grant and preserves the ordinal.
  * Validation refusal keeps the reservation; abort it after work is finished.
  * Cancel/fail do not unpin a reservation. Matching commit/abort does, and a
  * late completion after cancel/fail is discarded, never delivered as data. */

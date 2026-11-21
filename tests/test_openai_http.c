@@ -354,7 +354,7 @@ static void reasoning_http(const char *api) {
                 "128,\"stream\":%s}"
               : "{\"model\":\"cpu-test-fixture\",\"messages\":[{\"role\":"
                 "\"user\",\"content\":\"REASONING\"}],\"reasoning_effort\":"
-                "\"xhigh\",\"stop\":\"STOP\",\"max_completion_tokens\":128,"
+                "\"xhigh\",\"stop\":[\"STOP\",\"Final answer.!\"],\"max_completion_tokens\":128,"
                 "\"stream_options\":{\"include_usage\":true},\"stream\":%s}",
           stream ? "true" : "false");
       json_object *request = json_tokener_parse(body);
