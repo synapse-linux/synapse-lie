@@ -14,12 +14,12 @@ enum ggml_backend_buffer_usage ggml_backend_buffer_get_usage(ggml_backend_buffer
     return b == (void *)&weights ? GGML_BACKEND_BUFFER_USAGE_WEIGHTS : GGML_BACKEND_BUFFER_USAGE_COMPUTE;
 }
 void ggml_backend_tensor_set(struct ggml_tensor *t, const void *bytes, size_t offset, size_t size) {
-    assert(!offset && size == row_values()*sizeof(float));
+    assert(!offset && size == ((size_t)t->ne[0]*(size_t)t->ne[1])*sizeof(float));
     memcpy(t->data, bytes, size);
     ++writes;
 }
 void ggml_backend_tensor_get(const struct ggml_tensor *t, void *out, size_t offset, size_t size) {
-    assert(!offset && size == row_values()*sizeof(float));
+    assert(!offset && size == ((size_t)t->ne[0]*(size_t)t->ne[1])*sizeof(float));
     memcpy(out, t->data, size);
     if (bad_readback) ((float *)out)[0] += 1.0f;
 }
@@ -27,8 +27,8 @@ bool __real_lie_qual_reference_trace_callback(struct ggml_tensor *t, bool ask, v
     lie_qual_reference_trace *r = opaque;
     if (!r || r->failed) return false;
     if (!r->active) return !ask;
-    if (!ask && r->row_bytes >= row_values()*sizeof(float))
-        memcpy(r->row, t->data, row_values()*sizeof(float));
+    if (!ask && r->row_bytes >= ((size_t)t->ne[0]*(size_t)t->ne[1])*sizeof(float))
+        memcpy(r->row, t->data, ((size_t)t->ne[0]*(size_t)t->ne[1])*sizeof(float));
     return true;
 }
 
@@ -79,24 +79,59 @@ static void test_residual(void) {
     char path[]="/tmp/lie-residual-row-XXXXXX";
     int fd=mkstemp(path);
     assert(fd>=0 && write(fd,actual,WIDTH*sizeof(float))==(ssize_t)(WIDTH*sizeof(float)));
-    assert(!read_row(path,recorded));
+    assert(!read_row(path,recorded,transfer.kind));
     assert(pwrite(fd,actual,sizeof(actual),0)==(ssize_t)sizeof(actual));
-    assert(read_row(path,recorded) && recorded[last]==actual[last]);
+    assert(read_row(path,recorded,transfer.kind) && recorded[last]==actual[last]);
     assert(!close(fd) && !unlink(path));
+}
+
+static void test_final_attention_pair(void) {
+    float actual[WIDTH*STREAMS]={0}, recorded[WIDTH*STREAMS];
+    lie_qual_activation_trace sink={.geometry.position=FOCUS_POSITION};
+    lie_qual_reference_trace trace={.row=recorded, .row_bytes=sizeof(recorded),
+                                    .sink=&sink, .active=true, .batch_rows=1};
+    struct ggml_tensor t={.type=GGML_TYPE_F32,.op=GGML_OP_MUL_MAT,.name="attn_output-47",
+        .ne={WIDTH,1,1,1},.nb={sizeof(float),WIDTH*sizeof(float)},.buffer=(void *)&compute,.data=actual};
+    memset(&transfer,0,sizeof transfer);
+    memset(&attention47,0,sizeof attention47);
+    strcpy(transfer.name,"l_last-46");
+    transfer.kind=POST_FFN_RESIDUAL;
+    strcpy(attention47.name,t.name);
+    include_attention47=true;
+    bad_readback=false;
+    writes=0;
+    assert(__wrap_lie_qual_reference_trace_callback(&t,true,&trace));
+    assert(!__wrap_lie_qual_reference_trace_callback(&t,false,&trace) && !writes && trace.failed);
+    trace.failed=attention47.failed=false;
+    t.ne[1]=STREAMS;
+    t.op=GGML_OP_DSV4_HC_POST;
+    strcpy(t.name,transfer.name);
+    transfer.replacement[WIDTH*STREAMS-1]=2.0f;
+    assert(__wrap_lie_qual_reference_trace_callback(&t,false,&trace) && writes==1);
+    assert(actual[WIDTH*STREAMS-1]==2.0f && recorded[WIDTH*STREAMS-1]==0.0f);
+    assert(lie_qual_row_transfer_result(0)==1);
+    t.ne[1]=1; t.op=GGML_OP_MUL_MAT;
+    strcpy(t.name,attention47.name);
+    attention47.replacement[WIDTH-1]=3.0f;
+    assert(__wrap_lie_qual_reference_trace_callback(&t,false,&trace) && writes==2);
+    assert(recorded[WIDTH-1]==0.0f && actual[WIDTH-1]==3.0f && actual[WIDTH*STREAMS-1]==2.0f);
+    assert(!lie_qual_row_transfer_result(0) && lie_qual_row_transfer_result(7)==7);
+    assert(!__wrap_lie_qual_reference_trace_callback(&t,false,&trace) && writes==2 && trace.failed);
+    assert(lie_qual_row_transfer_result(0)==1);
 }
 
 int main(void) {
     float actual[WIDTH] = {1}, recorded[WIDTH];
     char path[]="/tmp/lie-gdn-row-XXXXXX";
     int fd=mkstemp(path);
-    assert(fd>=0 && !read_row(path,recorded));
+    assert(fd>=0 && !read_row(path,recorded,transfer.kind));
     assert(write(fd,actual,sizeof(actual))==(ssize_t)sizeof(actual));
-    assert(read_row(path,recorded) && !memcmp(actual,recorded,sizeof(actual)));
-    assert(write(fd,"x",1)==1 && !read_row(path,recorded));
+    assert(read_row(path,recorded,transfer.kind) && !memcmp(actual,recorded,sizeof(actual)));
+    assert(write(fd,"x",1)==1 && !read_row(path,recorded,transfer.kind));
     assert(!ftruncate(fd,sizeof(actual)));
     float invalid=NAN;
     assert(pwrite(fd,&invalid,sizeof(invalid),0)==(ssize_t)sizeof(invalid));
-    assert(!read_row(path,recorded));
+    assert(!read_row(path,recorded,transfer.kind));
     assert(!close(fd) && !unlink(path));
     lie_qual_activation_trace sink = {.geometry.position=FOCUS_POSITION};
     lie_qual_reference_trace r = {.row=recorded,.row_bytes=sizeof(recorded),
@@ -136,5 +171,6 @@ int main(void) {
     transfer.applied=false; transfer.failed=false; r.failed=false; actual[0]=1; bad_readback=true;
     assert(!__wrap_lie_qual_reference_trace_callback(&t,false,&r) && transfer.failed && !transfer.applied);
     test_residual();
+    test_final_attention_pair();
     return 0;
 }

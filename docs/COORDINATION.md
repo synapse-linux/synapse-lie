@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite final-block diagnostic released
+
+Four fixed-prefix replays and independent review completed on .157 under plan `84c2708ca33e0b1dfa7adfc0cfb386d6724d010d20cf08f91ad16c7bcb8205e0`. The external checker verified retirement and release. Local replay and all 447 collected hashes passed. [Final-block receipts](development/validation/mini-sqlite-last-block-r1302-2026-11-21.json).
+
 ## 2026-11-21 — SQLite matched-input diagnostic released
 
 Four bounded reference replays on .157 and independent review exited zero under plan `010624a43c8bc642cb392c70c05d56a0d5a5496501c7ea870796a7a5beedae73`. The external checker verified two empty retirement scans and the release. The first collection started before the closure receipt existed. The second verified all 448 inventory hashes and the review reproduced locally. [Closure and release receipts](development/validation/mini-sqlite-matched-input-r1301-2026-11-21.json).

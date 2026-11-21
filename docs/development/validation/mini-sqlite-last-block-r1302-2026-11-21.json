@@ -1,0 +1,265 @@
+{
+  "scope": "halo-q2-sqlite-last-block-20261121-r1302",
+  "plan_sha256": "84c2708ca33e0b1dfa7adfc0cfb386d6724d010d20cf08f91ad16c7bcb8205e0",
+  "strong_sha256": "971829cf128410cc3d4447823f943828a785bcda3f6ad657ad5408c62b04a55a",
+  "release_sha256": "242445fa6669f7091318266676032c77ad405c0704659e7290df17bca498da01",
+  "source_strong_sha256": "e835fe2849f28a3b57bb11a65d8c3406b2da1de7f9eb4d1db802bbc99a750f42",
+  "external_verification_exit": 0,
+  "collected_artifacts_verified": 447,
+  "collection_attempts": [
+    {
+      "receipt": "collection-20261121T013345739278Z.json",
+      "passed": true,
+      "transport_exit": 0
+    }
+  ],
+  "standalone_controls": {
+    "entry-only": {
+      "matched_activation_rows": 96,
+      "matched_vocabulary_scores": 248320,
+      "logits_sha256": "e3d4e4dc127995091565ae5cf9ecd1c0592a585733fb8af0caca126be0e076d9"
+    },
+    "reference-self": {
+      "matched_activation_rows": 96,
+      "matched_vocabulary_scores": 248320,
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc"
+    }
+  },
+  "local_independent_replay_matches": true,
+  "source_controls_normal_ASan_UBSan_LSan": true,
+  "physical_prefix_sha256": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909",
+  "position": 5367,
+  "prompt_tokens": 5176,
+  "forced_tokens": 192,
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "runs": {
+    "native-original": {
+      "stop_minus_use": -1.9902286529541016,
+      "end_turn_probability": 0.12023267419464705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "p": 0.12023267419464705
+        }
+      ],
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 3.958637237548828,
+      "fraction_of_native_reference_margin_gap": 1.0
+    },
+    "reference-original": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "reference-self": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "entry-only": {
+      "stop_minus_use": -2.6283416748046875,
+      "end_turn_probability": 0.06733652255446311,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9326634774455368
+        },
+        {
+          "id": 248046,
+          "p": 0.06733652255446311
+        }
+      ],
+      "logits_sha256": "e3d4e4dc127995091565ae5cf9ecd1c0592a585733fb8af0caca126be0e076d9",
+      "changed_downstream_rows": 2,
+      "change_in_stop_margin": 3.320524215698242,
+      "fraction_of_native_reference_margin_gap": 0.8388048756279313
+    },
+    "attention-only": {
+      "stop_minus_use": -5.138584136962891,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "2176f4b88b747a3611d8e31a01ea49a590f58d8c648772885a60709d5108e97c",
+      "changed_downstream_rows": 1,
+      "change_in_stop_margin": 0.8102817535400391,
+      "fraction_of_native_reference_margin_gap": 0.20468704377715655
+    },
+    "entry-and-attention": {
+      "stop_minus_use": -1.9947872161865234,
+      "end_turn_probability": 0.11975131821631489,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8802486817836851
+        },
+        {
+          "id": 248046,
+          "p": 0.11975131821631489
+        }
+      ],
+      "logits_sha256": "9c263e3fdbafe462b5fb4954fe886350915c48d3317a37e11546a039c541af5c",
+      "changed_downstream_rows": 2,
+      "change_in_stop_margin": 3.9540786743164062,
+      "fraction_of_native_reference_margin_gap": 0.9988484513839302
+    }
+  },
+  "source_model_rerun": false,
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "block47_effective_inputs_and_output": {
+    "reference-self": {
+      "effective_input_rms_to_native": 0.20900145135359782,
+      "attention_before_write_rms_to_native": 0.03161256259924967,
+      "effective_attention_rms_to_native": 0.03161256259924967,
+      "final_residual_rms_to_native": 0.21592647105437404,
+      "final_residual_max_abs_to_native": 1.5718234777450562,
+      "final_residual_rms_by_stream": [
+        0.23079311029334224,
+        0.3499536010403408,
+        0.05386007316219285,
+        0.08867397299641037
+      ],
+      "residual_increment": {
+        "update_rms": 0.04460420147480315,
+        "orthogonal_update_rms": 0.03584979633010116,
+        "orthogonal_squared_fraction": 0.6459841284923703,
+        "attention_span_dimension": 2,
+        "single_engine_rank_one_relative_residual": [
+          1.8058220689434464e-07,
+          1.9650465278931655e-07
+        ],
+        "signed_projection_onto_final_error": 0.052892754153975374
+      }
+    },
+    "entry-only": {
+      "effective_input_rms_to_native": 0.0,
+      "attention_before_write_rms_to_native": 0.021867974127615295,
+      "effective_attention_rms_to_native": 0.021867974127615295,
+      "final_residual_rms_to_native": 0.018135770300979445,
+      "final_residual_max_abs_to_native": 0.12190473079681396,
+      "final_residual_rms_by_stream": [
+        0.008784160660461695,
+        0.027361947826448855,
+        0.016790009624183297,
+        0.014418133273529988
+      ],
+      "residual_increment": {
+        "update_rms": 0.018135770300979445,
+        "orthogonal_update_rms": 0.007606107490183487,
+        "orthogonal_squared_fraction": 0.17589476091463027,
+        "attention_span_dimension": 2,
+        "single_engine_rank_one_relative_residual": [
+          1.8058220689434464e-07,
+          1.8616595667729662e-07
+        ],
+        "signed_projection_onto_final_error": 0.010479360364278637
+      }
+    },
+    "attention-only": {
+      "effective_input_rms_to_native": 0.20900145135359782,
+      "attention_before_write_rms_to_native": 0.03161256259924967,
+      "effective_attention_rms_to_native": 0.0,
+      "final_residual_rms_to_native": 0.21425691387292092,
+      "final_residual_max_abs_to_native": 1.5512399673461914,
+      "final_residual_rms_by_stream": [
+        0.23154663799202796,
+        0.3472425191626005,
+        0.04679314462705569,
+        0.08510751732663945
+      ],
+      "residual_increment": {
+        "update_rms": 0.032236631336061444,
+        "orthogonal_update_rms": 0.03173735627823041,
+        "orthogonal_squared_fraction": 0.9692642378034411,
+        "attention_span_dimension": 1,
+        "single_engine_rank_one_relative_residual": [
+          1.8058220689434464e-07,
+          1.988160102207361e-07
+        ],
+        "signed_projection_onto_final_error": 0.036336954116499565
+      }
+    },
+    "entry-and-attention": {
+      "effective_input_rms_to_native": 0.0,
+      "attention_before_write_rms_to_native": 0.021867974127615295,
+      "effective_attention_rms_to_native": 0.0,
+      "final_residual_rms_to_native": 0.00043784081943695654,
+      "final_residual_max_abs_to_native": 0.0035903453826904297,
+      "final_residual_rms_by_stream": [
+        0.0003343756059439079,
+        0.0005794137372666795,
+        0.0002999524387825898,
+        0.00047887320069678444
+      ],
+      "residual_increment": {
+        "update_rms": 0.00043784081943695654,
+        "orthogonal_update_rms": 0.0004356698540510913,
+        "orthogonal_squared_fraction": 0.9901078972395148,
+        "attention_span_dimension": 1,
+        "single_engine_rank_one_relative_residual": [
+          1.8058220689434464e-07,
+          1.8615355831367218e-07
+        ],
+        "signed_projection_onto_final_error": 4.4521653175073344e-05
+      }
+    }
+  },
+  "final_residual_interaction": {
+    "rms_interaction": 0.021731191997706283,
+    "remaining_rms_fraction": 0.0020277310942885766
+  },
+  "interaction_stop_margin": -0.176727294921875,
+  "transferred_payloads": {
+    "entry-lie-attention.f32": "3601d0df941fb29b6c07be5f5fb64805cbb4e43d2d4802c867055a89c0db0f57",
+    "lie-attention.f32": "5b5ed30747aa4d00fd15c63095e9c2f55e47775c7ad1113e6f6f435a79cd38b6",
+    "lie-entry.f32": "d5d6163db911b0e974b32a86362646d1fc21cdf06922b8419b36d0fde53118e6",
+    "reference-attention.f32": "be25f176003673555c82cc815fc7339bcc477ad11f6244531eac4b6ff414f101",
+    "reference-entry.f32": "bc2ff6647f754593cf7a496c92672f78c3d3967220a905756047645f0f069300"
+  },
+  "interpretation": "Four fixed-input replays at SQLite turn 8. Device writes set the final block entry and/or projected attention. The attention observer records before the write. The effective attention and effective incoming residual in the joint arm match LIE. All later operations, including both residual gates, expert routing, feed-forward computation and the output head use the reference engine. The orthogonal squared fraction concerns the measured increment outside the supplied attention direction. Task reward and throughput were not measured."
+}
