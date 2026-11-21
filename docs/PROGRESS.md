@@ -1,3 +1,7 @@
+## 2026-11-21 — Qwen MTP target sampling with a vocabulary constraint
+
+The target sampler reuses its request history and vocabulary mask. Three archived turns reproduced the physical first draw and the reference probabilities. The CPU time for dense ranking fell on nginx and Cython and rose on SQLite. Four focused tests passed in normal and sanitizer builds. The last scored Cython run predates this change. [CPU replay, timings and source hashes](development/validation/mini-constrained-ranking-r1346-2026-11-21.json).
+
 ## 2026-11-21 — Terminal Mini response format and the Cython retry
 
 The original parser accepted 952 of 1,034 archived replies. Checking recurring field types would have detected the Cython command object. Requiring recurring fields would also have rejected a valid reply. Wrapping the Cython object in brackets would have admitted an uninstall command. The actual retry requested an installation. The replay ran locally on CPU. [Verified cohorts and outcomes](development/validation/mini-history-shapes-2026-11-21.json).

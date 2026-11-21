@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Constrained MTP target sampling on three archived turns
+
+The Qwen target sampler can read the vocabulary mask and the current penalty history directly while ranking a constrained distribution. This removes a request-state clone per call and a 993,280-byte float row from each dense call on this vocabulary. The speculative draft still has its own sampler. The local replay matched ordered probabilities bit for bit, reproduced each archived first draw and rejected the two prohibited end tokens in the simulated proposals.
+
+| Saved turn | Baseline dense ranking (ms/call) | Updated dense ranking (ms/call) |
+| --- | ---: | ---: |
+| SQLite 8 | 1.945 | 2.010 |
+| nginx 3 | 1.915 | 1.505 |
+| Cython 36 | 3.216 | 2.176 |
+
+Each entry is the median of four batches of 96 CPU calls on one core. SQLite took longer in this comparison. Four focused tests passed in both normal and sanitizer builds. The effect on a full Mini task and the frequency of empty replies remain unmeasured. [CPU replay, timings and source hashes](development/validation/mini-constrained-ranking-r1346-2026-11-21.json).
+
 ## November 21 — Can two previous replies predict the required JSON fields?
 
 The local replay matched 1,034 physical model replies to their original Harbor turns in five runs. Harbor accepted 952. Of the 82 rejected replies, 51 lacked a JSON object, 17 had an empty visible answer, eight had invalid JSON, five lacked required fields and one used an object where an array was required. Two additional model calls had no corresponding agent turn and are outside these counts.
