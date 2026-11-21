@@ -1,0 +1,43 @@
+{
+  "block": 46,
+  "position_zero_based": 5367,
+  "shape": [
+    48,
+    128,
+    128
+  ],
+  "original_task": "sqlite-with-gcov",
+  "source_strong_sha256": "750804016e85380d709a131e01af8ef76e391a4a1a0f67c81e8b7360cf2f448e",
+  "engines": {
+    "lie": {
+      "heads_with_all_expected_nearest_peers": 48,
+      "min_cosine_among_expected_peers": 0.9999999998412237,
+      "max_cosine_among_other_heads": 0.3094950942341232,
+      "max_held_out_relative_update_residual": 0.00011939767956484839,
+      "max_decay_difference_between_fit_halves": 1.6873051178478704e-08,
+      "min_key_alignment_between_fit_halves": 0.9999999995429136
+    },
+    "reference": {
+      "heads_with_all_expected_nearest_peers": 48,
+      "min_cosine_among_expected_peers": 0.9999999998912038,
+      "max_cosine_among_other_heads": 0.3183961052342534,
+      "max_held_out_relative_update_residual": 9.681706433021191e-05,
+      "max_decay_difference_between_fit_halves": 6.487660852982913e-09,
+      "min_key_alignment_between_fit_halves": 0.9999999997785157
+    }
+  },
+  "native_to_reference_grouping": {
+    "heads_with_matching_reference_group": 48,
+    "min_expected_group_cosine": 0.9836671987412049,
+    "min_margin_over_other_groups": 0.6789855676866148
+  },
+  "signed_fraction_of_post_state_difference": {
+    "incoming_state": 0.9374127179896812,
+    "decay_difference": 0.0002413784049771851,
+    "key_direction": 0.026260815214451144,
+    "value_update_amplitude": 0.03608509066149603,
+    "fit_residual": -2.270605655796412e-09
+  },
+  "method": "Fit next state = decay * prior state + outer(value update, unit key) on even matrix rows. Validate the key axis on odd rows and independently fit on odd rows. Use absolute key cosines for within-engine grouping. For decomposition align key signs between engines, split products symmetrically and project each term onto the observed state difference.",
+  "limit": "This compares two original-weight state transitions on one recorded token with different incoming states. The fractions refer to the recurrent state after that token. They do not measure the model's end-turn probability or identify the first source of history drift."
+}

@@ -215,6 +215,10 @@ A controlled replay copied the previous token’s two block 46 history buffers i
 
 Both transfers together moved the stop margin by 0.8603 of the 3.9586-logit gap, or 21.73%. The interaction on that margin was +0.0243 logits. Both histories contributed at this position. The reference still selected only the continuation token after filtering. This leaves a measured residual difference to investigate across the current input and other blocks. All 446 collected artifacts matched and the independent review reproduced locally. [Per-arm scores, sampler results, activations and closure](development/validation/mini-sqlite-gdn-state-transfer-r1298-2026-11-21.json).
 
+The four state captures also identify which heads shared a key at the final period. We estimated a key direction from even rows and tested it on odd rows. In each engine, all 48 value heads grouped with their two expected peers. Each native head matched the same physical group in the reference, with a minimum absolute cosine of 0.984 against that group. The worst held-out relative update error was 0.012%. This checks the grouping at block 46 on that token.
+
+Projecting the recurrent-state difference after the period onto its contributing terms attributed 93.74% to the incoming states, 2.63% to the key direction, 3.61% to the value update amplitude and 0.024% to decay. These are signed shares of the state difference. The corresponding change in stop probability requires a controlled model replay. To locate when the difference appears, compare states immediately after the original 5,176-token prefill and during the 192 recorded reasoning tokens. [Head matches, held-out fits and signed decomposition](development/validation/mini-sqlite-gdn-head-groups-2026-11-21.json).
+
 On the archived first recurrent block, independent evaluation of the saved
 gate inputs found maximum absolute errors of `1.86e-7` for decay and `1.04e-7`
 for beta across 98,304 token/head pairs. Of the 6,144 last-token outputs,
@@ -331,6 +335,19 @@ Earlier replies in the same nginx and SQLite trials also stayed below the
 threshold. Cython exceeded it on turn 8, before its empty reply on turn 36.
 Changing that earlier turn would require a new task run to measure the
 subsequent behavior. [Physical request counts and original parser results](development/validation/mini-native-rejections-budget-2026-11-20.json).
+
+A lower reasoning limit would also change many replies that Harbor accepted. The medium cohort has 226 accepted replies, three empty finals and one other parser rejection. The Qwen close sequence occupies three tokens. The table compares its IDs with the next recorded tokens at the point where the core would begin closing. Each row assumes the preceding physical history stays fixed.
+
+| Reasoning budget | Empty replies reached strictly before their stop (of 3) | Accepted replies with different token IDs at the forced close (of 226) |
+| ---: | ---: | ---: |
+| 42 | 3 | 195 |
+| 64 | 2 | 181 |
+| 194 | 1 | 121 |
+| 8,192 | 0 | 6 |
+
+The accepted replies at risk at 42 tokens had genuine visible output. Whether a lower cap would preserve their answers or task rewards requires generation. The four existing 8,192-token repeats recorded the full three-token forced suffix on three of 84 replies. Keep this cap as a measured option for long reasoning. [Physical comparisons and original capped trials](development/validation/mini-early-reasoning-budget-2026-11-21.json).
+
+Gufo and LIE also agree on how a parser rejection enters the next prompt in the observed recoveries. For each of seven published Gufo recoveries, only the encoding with an empty historical thought frame matched the next prompt’s token-count increase. Dropping the frame predicted four fewer tokens every time. Resending the recorded reasoning predicted 68 to 4,620 added tokens on the two empty Gufo replies, both of which actually added 51. All four LIE recovery inputs were reproduced in full, ID for ID, with the empty frame. Gufo publishes token counts, so its result is limited to distinguishing the three tested encodings. Keep the existing history behavior for comparisons with these runs. [Per-turn counts and LIE physical-input checks](development/validation/mini-rejection-history-gufo-lie-2026-11-21.json).
 
 The November 20 nginx repeat passed in 3 min 35 s. All four replies contained
 visible content and matched the original Harbor parser and command records.

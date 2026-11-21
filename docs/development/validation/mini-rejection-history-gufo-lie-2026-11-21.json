@@ -1,0 +1,199 @@
+{
+  "template_sha256": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+  "public_transcript_index_sha256": "55701c57b4dfdbcc0a2ac81f7640191cde0e459f93875f8923a1c480e33b7b8e",
+  "encoder_sha256": "76ed09cbddc0a3b5b66b527336e7825f45230aa89834442d84e76afb05cc36cb",
+  "metadata_sha256": "0c986b4366fc12a179170f3d4ac64f93b13da884f6f6d968a4619b885404e50d",
+  "groups": {
+    "gufo": {
+      "pairs": 7,
+      "compatible": {
+        "empty_frame": 7
+      }
+    },
+    "lie": {
+      "pairs": 4,
+      "compatible": {
+        "empty_frame": 4
+      }
+    }
+  },
+  "pairs": [
+    {
+      "engine": "gufo",
+      "task": "build-cython-ext",
+      "rejected_turn": 21,
+      "trajectory_sha256": "aeba3ef0a7c4bbca9277d4bd75d3849152ddd7181a5f481703c842b0c89a3b21",
+      "observed_delta": 51,
+      "template_token_deltas": {
+        "discard": 47,
+        "empty_frame": 51,
+        "with_reasoning": 4620
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": false
+    },
+    {
+      "engine": "gufo",
+      "task": "cobol-modernization",
+      "rejected_turn": 25,
+      "trajectory_sha256": "05afae546a071b9fc870196062d5b277bc375df44815cadcce00ad275864fe87",
+      "observed_delta": 51,
+      "template_token_deltas": {
+        "discard": 47,
+        "empty_frame": 51,
+        "with_reasoning": 68
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": false
+    },
+    {
+      "engine": "gufo",
+      "task": "mailman",
+      "rejected_turn": 24,
+      "trajectory_sha256": "6c721cef90e9cea7ed1fce847a9cdabc859c682f47e7e5fe8f3b9541f5e8aceb",
+      "observed_delta": 58,
+      "template_token_deltas": {
+        "discard": 54,
+        "empty_frame": 58,
+        "with_reasoning": 104
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": false
+    },
+    {
+      "engine": "gufo",
+      "task": "mailman",
+      "rejected_turn": 30,
+      "trajectory_sha256": "6c721cef90e9cea7ed1fce847a9cdabc859c682f47e7e5fe8f3b9541f5e8aceb",
+      "observed_delta": 56,
+      "template_token_deltas": {
+        "discard": 52,
+        "empty_frame": 56,
+        "with_reasoning": 71
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": false
+    },
+    {
+      "engine": "gufo",
+      "task": "mailman",
+      "rejected_turn": 45,
+      "trajectory_sha256": "6c721cef90e9cea7ed1fce847a9cdabc859c682f47e7e5fe8f3b9541f5e8aceb",
+      "observed_delta": 66,
+      "template_token_deltas": {
+        "discard": 62,
+        "empty_frame": 66,
+        "with_reasoning": 78
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": false
+    },
+    {
+      "engine": "gufo",
+      "task": "mailman",
+      "rejected_turn": 47,
+      "trajectory_sha256": "6c721cef90e9cea7ed1fce847a9cdabc859c682f47e7e5fe8f3b9541f5e8aceb",
+      "observed_delta": 58,
+      "template_token_deltas": {
+        "discard": 54,
+        "empty_frame": 58,
+        "with_reasoning": 126
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": false
+    },
+    {
+      "engine": "gufo",
+      "task": "pypi-server",
+      "rejected_turn": 11,
+      "trajectory_sha256": "e021f6e58e9ade57776fb62ca004b5aba25deca12cc01c58cec3749ad3780a43",
+      "observed_delta": 499,
+      "template_token_deltas": {
+        "discard": 495,
+        "empty_frame": 499,
+        "with_reasoning": 798
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": false
+    },
+    {
+      "engine": "lie",
+      "task": "nginx-request-logging",
+      "rejected_turn": 3,
+      "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900",
+      "observed_delta": 51,
+      "template_token_deltas": {
+        "discard": 47,
+        "empty_frame": 51,
+        "with_reasoning": 92
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": true
+    },
+    {
+      "engine": "lie",
+      "task": "sqlite-with-gcov",
+      "rejected_turn": 8,
+      "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f",
+      "observed_delta": 51,
+      "template_token_deltas": {
+        "discard": 47,
+        "empty_frame": 51,
+        "with_reasoning": 243
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": true
+    },
+    {
+      "engine": "lie",
+      "task": "llm-inference-batching-scheduler",
+      "rejected_turn": 29,
+      "trajectory_sha256": "4461a8ae3ddb09c0575df37946f76c97480b84ccc7162d206c2626875157030f",
+      "observed_delta": 1640,
+      "template_token_deltas": {
+        "discard": 1636,
+        "empty_frame": 1640,
+        "with_reasoning": 2212
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": true
+    },
+    {
+      "engine": "lie",
+      "task": "build-cython-ext",
+      "rejected_turn": 36,
+      "trajectory_sha256": "a7b292e569d040cbe6b86a3886ed5f61a9f37abe0f175e2b4a2ff9e22bf40e5c",
+      "observed_delta": 51,
+      "template_token_deltas": {
+        "discard": 47,
+        "empty_frame": 51,
+        "with_reasoning": 114
+      },
+      "compatible": [
+        "empty_frame"
+      ],
+      "complete_next_prompt_id_check": true
+    }
+  ],
+  "scope": "Only consecutive recoveries with the rejected raw assistant message and exact next user feedback. Published Gufo physical IDs and CLI are unavailable. Compare token counts for Gufo and verify complete input IDs for LIE."
+}

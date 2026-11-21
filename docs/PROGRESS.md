@@ -1,3 +1,9 @@
+## 2026-11-21 — Checked original Mini recovery prompts and short reasoning limits
+
+Seven published Gufo and four LIE parser recoveries were consistent with the same empty historical thought frame. The complete next LIE input matched in all four cases. On the selected medium profile, a cap of 42 tokens would intervene before all three early stops and change the recorded continuation of 195 of 226 accepted replies. These comparisons support retaining the current history format and treating the 8,192-token cap as an option for long replies. [Recovery prompt comparisons](development/validation/mini-rejection-history-gufo-lie-2026-11-21.json). [Reasoning limit comparisons](development/validation/mini-early-reasoning-budget-2026-11-21.json).
+
+At SQLite turn 8, block 46, all 48 value heads matched the reference key groups at the final period. The incoming recurrent states accounted for 93.74% of the signed projection of the state difference after this token. The origin of the earlier state difference remains open. [Recorded states and held-out checks](development/validation/mini-sqlite-gdn-head-groups-2026-11-21.json).
+
 ## 2026-11-21 — Effect of native key selection on the SQLite empty reply
 
 At SQLite turn 8, the last attention block saw the same current LIE input in both reference replays. Replacing 18 of its 512 selected blocks with the LIE selections increased the end-of-turn probability from 6.829% to 7.389%. LIE produced 12.023% at the same token. The swap explains 13.62% of the remaining difference in the stop-minus-continuation logit margin. The projected-attention RMS distance to LIE barely moved, from 0.02188 to 0.02185. This result covers one query in one layer. [Matched replays, sampler and receipts](development/validation/mini-sqlite-native-mask-r1305-2026-11-21.json).
