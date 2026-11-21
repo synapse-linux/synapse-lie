@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Synthetic executor lifetimes/accounting; NOT GPU inference or quality. */
 #include "lie/core.h"
+#include "fake_executor.h"
 #include <assert.h>
 #include <poll.h>
 #include <stdio.h>
@@ -54,7 +55,9 @@ static lie_job_info consume(lie_job *j) {
       }
     } else {
       assert(rc == LIE_FLOW_WOULD_BLOCK);
-      pause_short();
+      struct pollfd fd = {lie_flow_fd(flow, LIE_FLOW_OUTPUT_READY), POLLIN, 0};
+      assert(poll(&fd, 1, 1000) >= 0);
+      assert(lie_flow_drain(flow, LIE_FLOW_OUTPUT_READY) == LIE_FLOW_OK);
     }
   }
   assert(done);
@@ -177,7 +180,7 @@ static void run(bool mtp) {
   lie_core_options o;
   lie_core_options_init(&o);
   o.model_path = ":fixture-reasoning-suffix:";
-  o.context = 2048;
+  o.context = 4096;
   o.chunk = 4;
   o.max_active = 2;
   o.prefix_cache_bytes = 0;
@@ -251,11 +254,36 @@ static void run(bool mtp) {
   live_retirement(c);
   live_retirement(c); /* A new hit resets a previous retirement. */
   close_reasoning(c);
+  /* A long cycle from Mini's measured range, through the normal decode owner.
+   * Earlier short-budget tests changed the core defaults. Restore them here. */
+  lie_generation_policy defaults;
+  lie_generation_policy_init(&defaults);
+  assert(lie_core_set_generation_policy(c, &defaults, NULL) == LIE_OK);
+  for (unsigned cap = 512; cap <= 1024; cap *= 2) {
+    lie_loop_options policy;
+    lie_loop_options_init(&policy);
+    policy.mode = LIE_LOOP_CLOSE_REASONING;
+    policy.max_period = cap;
+    assert(lie_core_set_loop_policy(c, &policy, NULL) == LIE_OK);
+    lie_job *j = submit_with(c, "LONG-TOKEN-LOOP", true, 3400, 0);
+    lie_job_info info = consume(j);
+    lie_loop_report report;
+    lie_loop_report_init(&report);
+    assert(lie_job_loop_snapshot(j, &report, NULL) == LIE_OK && info.finish == LIE_FINISH_STOP);
+    if (cap == 512) {
+      assert(!report.episodes && !info.forced_reasoning_tokens && info.reasoning_tokens == info.output_tokens);
+    } else {
+      assert(report.episodes == 1 && report.period_tokens == 817 && report.detected_at == 4*817);
+      assert(info.forced_reasoning_tokens == strlen("\n</think>\n\n") && info.output_tokens > info.reasoning_tokens);
+    }
+    lie_job_release(j);
+  }
   lie_core_stop(c);
   wait_state(c, LIE_STOPPED);
   lie_core_destroy(c);
 }
 int main(void) {
+  fake_decode_delay_ns(0);
   run(false);
   if (LIE_MTP)
     run(true);

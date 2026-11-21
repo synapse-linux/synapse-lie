@@ -4481,6 +4481,8 @@ period and extent of exact token repetitions. Detection reports by default;
 automatic cancellation requires explicit `--loop-detection stop`.
 With `--loop-detection close-reasoning`, the core can close a repeating
 reasoning segment and let the same request continue into its visible answer.
+Set `--loop-max-period` to the longest exact cycle to check, up to 2,048
+tokens. The default is 256.
 
 Use `--debug-pipeline` for prefill call sizes, cache work and waits, or
 `--diagnostics` for API counters without additional stdout logging.

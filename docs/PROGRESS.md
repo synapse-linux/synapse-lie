@@ -1,3 +1,17 @@
+## 2026-11-21 — Earlier intervention on all ten archived empty length-limited replies
+
+LIE can now check exact cycles up to 2,048 tokens. A maximum period of
+1,024 identified an actionable reasoning cycle in all ten replies that
+used their entire output budget without answering. At 512, seven were
+detectable. The three previously missed requests still had at least
+9,494 output positions left at the first eligible MTP burst boundary,
+even allowing for the full eight-token burst. Both complete medium/high
+suites retained the same alerts. Increasing the maximum period to 2,048
+also exposed an episode in a request that went on to answer naturally.
+The default remains report-only at 256. The effect of activating the wider
+intervention on original-model answers and task outcomes remains open.
+[Per-request results](development/validation/mini-long-loop-periods-2026-11-21.json).
+
 ## 2026-11-21 — Long reasoning cycles in length-exhausted Mini requests
 
 Increasing the detector's maximum period from 256 to 512 on 1,043 archived

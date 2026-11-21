@@ -5,7 +5,7 @@
 #include <stdint.h>
 #define LIE_TOKEN_LOOP_ABI 1u
 #define LIE_TOKEN_LOOP_INFO_ABI 2u
-#define LIE_TOKEN_LOOP_MAX_PERIOD 512u
+#define LIE_TOKEN_LOOP_MAX_PERIOD 2048u
 typedef enum {
   LIE_LOOP_OFF, LIE_LOOP_REPORT, LIE_LOOP_STOP, LIE_LOOP_CLOSE_REASONING
 } lie_loop_mode;

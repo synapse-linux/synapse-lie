@@ -1345,7 +1345,8 @@ Policies are copied during admission; changing one never mutates queued jobs.
 
 The device owner feeds accepted output IDs after a completed decode operation.
 Prompts, restored prefixes and rejected MTP drafts are excluded. One fixed
-allocation at job admission holds two arrays of 512 entries plus metadata;
+allocation at job admission holds one token and one match count per configured
+period, up to 2,048 entries, plus metadata;
 feeding needs at most the configured period's exact comparisons per token.
 No model-specific type, provider call, token-time allocation or extra thread
 is introduced. Metadata snapshots use existing gates without nesting them.

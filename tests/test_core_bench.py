@@ -557,14 +557,15 @@ class CoreBench(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'reasoning policy mismatch'):
                 REPORT['compare'](custom,changed_reasoning)
             rows=[json.loads(line) for line in path.read_text().splitlines()]
-            rows[0]['loop_max_period']=513
+            rows[0]['loop_max_period']=2049
             bad=root/'invalid.jsonl';bad.write_text('\n'.join(json.dumps(row) for row in rows)+'\n')
             with self.assertRaisesRegex(ValueError,'invalid core loop policy'):
                 REPORT['read_result'](bad)
             close=root/'close';close.mkdir()
-            p,path=self.run_case(close,'--loop-detection','close-reasoning')
+            p,path=self.run_case(close,'--loop-detection','close-reasoning','--loop-max-period','2048')
             self.assertEqual(p.returncode,0,p.stderr)
             active=REPORT['read_result'](path)
+            self.assertEqual(active['configurations'][0]['loop_policy']['loop_max_period'],2048)
             self.assertEqual(active['configurations'][0]['loop_policy']['loop_detection'],
                              'close-reasoning')
             with self.assertRaisesRegex(ValueError,'loop policy mismatch'):

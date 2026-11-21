@@ -140,6 +140,34 @@ The other three still warrant the output reserve. The replay establishes
 the trigger position. Answer quality and time saved require generation.
 [Physical requests and both detector settings](development/validation/mini-loop-256-512-2026-11-21.json).
 
+A subsequent replay used the same archived requests to check longer
+exact cycles. Of the ten length-exhausted reasoning replies, the core
+could have intervened before the 512-token answer reserve in four at
+maximum period 256, seven at 512, and all ten at 1,024. The three
+previously missed requests entered cycles of different lengths.
+
+| R917 job | Exact period | Tokens at first alert | Output positions left after allowing a full MTP burst |
+| --- | ---: | ---: | ---: |
+| 6 | 817 | 6,320 | 10,057 |
+| 10 | 695 | 6,883 | 9,494 |
+| 11 | 646 | 4,165 | 12,212 |
+
+At 1,024 there was also an earlier alert on job 8. Every extra alert at
+this setting occurred on a reply that exhausted its budget. At 2,048
+the detector also identified a later 1,594-token cycle in job 6 and a
+1,209-token cycle in job 30, which eventually closed reasoning and
+generated a visible answer. Neither wider setting added any alerts to
+the 948 requests in the full medium/high suites. All repeated spans were
+independently checked against the captured physical IDs.
+
+The shared C core supports the wider periods via `--loop-max-period`.
+For the next original-model comparison the candidate is 1,024 with
+`--loop-detection close-reasoning`. A synthetic 817-token cycle triggered
+the provider's complete close sequence and continued into a visible answer
+through the ordinary AR and MTP core paths. Original-model answer quality
+and seconds saved remain unmeasured at this setting.
+[Archived comparisons and committed-burst bounds](development/validation/mini-long-loop-periods-2026-11-21.json).
+
 The separate Cython late-boundary replay now fits the original context
 exactly. R1332 used 15,712 prompt tokens and 246,432 reasoning tokens.
 At output offset 245,917 there are 515 positions left. Forcing the three

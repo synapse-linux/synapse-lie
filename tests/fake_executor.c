@@ -304,6 +304,7 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     if(!strcmp(text,"TOOL-JSON"))mode=109;
     if(!strcmp(text,"TOOL-ABSENT"))mode=121;
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
+    if(!strcmp(text,"LONG-TOKEN-LOOP"))mode=122;
     if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
     if(!strcmp(text,"REASONING-WHITESPACE"))mode=116;
     if(!strcmp(text,"REASONING-WHITESPACE-TEXT"))mode=117;
@@ -503,11 +504,18 @@ static lie_status fixture_decode(lie_sequence *s, lie_decode_result *out, lie_er
       }
       return LIE_OK;
     }
-    if(s->mode==114){
-      bool done=s->step==256;
+    if(s->mode==114 || s->mode==122){
+      bool done=s->step==(s->mode==122 ? 4*817+16 : 256);
       *out=(lie_decode_result){.stop=done,.position=s->position};
       if(!done){
-        out->token=128+(unsigned char)"abc "[s->step++%4];
+        if (s->mode == 122) {
+          /* One 817-token period, written as interleaved upper/lower digits. */
+          unsigned k = s->step % 817;
+          out->token = 128 + (k % 2 ? 'a' + (k / 2) % 26 : 'A' + k / 52);
+        } else {
+          out->token = 128 + (unsigned char)"abc "[s->step % 4];
+        }
+        ++s->step;
         s->prompt[s->position]=out->token;out->emitted=1;out->position=++s->position;
       }
       return LIE_OK;

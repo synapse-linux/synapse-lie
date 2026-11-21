@@ -153,7 +153,8 @@ sampling, emitting extra tokens or stopping a request. Add these server options:
 
 These are the default thresholds: a period of 1–256 tokens, at least four
 copies and at least 128 consecutive tokens in the repeated span. The maximum
-configurable period is 512. A log line shows job ID, reasoning/answer phase,
+configurable period is 2,048. Each detector allocates eight bytes of history
+per configured period at admission. A log line shows job ID, reasoning/answer phase,
 period, repetitions, span, output offsets and action. `--debug-pipeline` also
 prints these observations. `/actuator/llm.token_loops` and Prometheus use the
 same core data. Output offsets are zero-based; end/detection positions are

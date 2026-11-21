@@ -39,7 +39,7 @@ static void periodic(unsigned period) {
   lie_loop_detector_destroy(d);
 }
 int main(void) {
-  unsigned periods[] = {1, 2, 3, 17, 128, 256, 512};
+  unsigned periods[] = {1, 2, 3, 17, 128, 256, 512, 646, 695, 1594, 2048};
   for (unsigned i = 0; i < sizeof(periods) / sizeof(*periods); ++i)
     periodic(periods[i]);
   lie_loop_options o;
@@ -53,7 +53,8 @@ int main(void) {
   assert(lie_loop_option_set(&o, "--loop-min-repeats", "2") == 1 && o.min_repetitions == 2);
   assert(lie_loop_option_set(&o, "--loop-min-tokens", "2") == 1 && o.min_tokens == 2);
   assert(lie_loop_option_set(&o, "--loop-detection", "invalid") == -1);
-  assert(lie_loop_option_set(&o, "--loop-max-period", "513") == -1);
+  assert(lie_loop_option_set(&o, "--loop-max-period", "2048") == 1 && o.max_period == 2048);
+  assert(lie_loop_option_set(&o, "--loop-max-period", "2049") == -1);
   assert(lie_loop_option_set(&o, "--loop-min-repeats", "1") == -1);
   assert(lie_loop_option_set(&o, "--loop-min-tokens", "-1") == -1);
   assert(lie_loop_options_valid(&o));
@@ -62,7 +63,7 @@ int main(void) {
   bad.max_period = 0;
   assert(!lie_loop_detector_create(&bad));
   bad = o;
-  bad.max_period = 513;
+  bad.max_period = LIE_TOKEN_LOOP_MAX_PERIOD + 1;
   assert(!lie_loop_options_valid(&bad));
   bad = o;
   bad.min_repetitions = 1;
