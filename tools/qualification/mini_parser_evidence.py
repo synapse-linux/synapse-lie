@@ -52,6 +52,7 @@ def response_evidence(step, original_parser):
                          ('Missing required fields:', 'MISSING_FIELDS'),
                          ('Response must be a JSON object', 'NOT_OBJECT'),
                          ('Commands must be a list', 'COMMAND_SCHEMA'),
+                         ("Field 'commands' must be an array", 'COMMAND_SCHEMA'),
                          ('Command ', 'COMMAND_SCHEMA')]:
         if error.startswith(prefix):
             category = name

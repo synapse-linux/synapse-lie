@@ -198,9 +198,25 @@ at least 128 tokens (periods 1–512). All four reached the 1,024-token
 limit with reasoning still open. The original KV state and RNG were not
 restored. A separate replay found that the wider history also increased the
 deduction on 151 of 9,085 emitted answer tokens across 17 of 30 parser-accepted
-Cython turns. These are changes to token scores on saved replies. The effect
-on an original task needs an end-to-end run.
+Cython turns. These counts describe changes to token scores on saved replies.
 [Paired continuations, original-turn exposure and release receipts](development/validation/mini-cython-dry-cycle-r1333-2026-11-21.json).
+
+The original Cython trial with a 256-token DRY history passed all 11 checks in
+27 min 19 s. All 32 model requests matched recorded agent turns. LIE counted
+zero token loops, empty replies or requests that exhausted the output budget.
+The previous trial on the same binary with 64-token history passed in
+1 h 56 min and spent almost 90 minutes decoding one repeating request. These
+were independent, unseeded trials. The earlier answer-guard configuration
+also passed in 24 min 25 s. The published Gufo Q4 trial took 1 h 34 min 07 s.
+
+Harbor rejected turn 18. The prompt showed `commands` as an array. The model
+returned one command as an object. Its JSON syntax was valid. On turn 19 the
+agent sent a valid array and executed one command. Harbor and the benchmark
+remained unmodified. LIE's offline audit now identifies this original parser
+error as a command-schema rejection. During the task the agent saw 17 tests
+pass and one fail on turn 24, then all 18 pass on turn 29. The independent
+verifier subsequently awarded the task its full reward.
+[Trial timings, parser replay and closure receipts](development/validation/mini-cython-dry256-r1334-2026-11-21.json).
 
 Replaying the current report-only detector on all 547 physical requests in
 the high suite and 401 in the medium suite found zero reasoning-loop alerts.

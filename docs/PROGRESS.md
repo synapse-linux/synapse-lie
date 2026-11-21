@@ -1,3 +1,16 @@
+## 2026-11-21 — Original Mini Cython trial with 256-token DRY history
+
+The ROCm 10 Q2 server with medium thinking and embedded MTP passed all 11
+verifier checks in 27 min 19 s. The prior 64-token trial on the same binary
+took 1 h 56 min. The wider-history trial produced 27,345 tokens across 32
+requests with zero detected loops and zero empty answers. Harbor rejected one
+syntactically valid reply because `commands` contained an object where the
+client requested an array. The next turn recovered. The original trial and
+review passed and all 460 artifact hashes matched. The first release check
+found both ports unavailable for binding. The independent recheck found both
+free. These are single scored attempts with different trajectories.
+[Timings, verifier result and command-schema diagnosis](development/validation/mini-cython-dry256-r1334-2026-11-21.json).
+
 ## 2026-11-21 — Wider DRY history broke the captured Cython loop on two seeds
 
 At the same reconstructed prefix, the 64-token controls repeated all 1,024
@@ -15,8 +28,8 @@ spent 89 min 55 s in core decode and exhausted the context entirely in
 reasoning. Harbor retried the request and recorded 30 agent turns for
 31 model requests. During the long request an exact 130-token sequence repeated
 1,631 times. CPU replay showed zero penalized positions with the selected
-64-token DRY history and 16 with a 256-token history. A live score for the
-longer history remains open. The earlier answer-guard Cython pass took 24 min
+64-token DRY history and 16 with a 256-token history. The earlier
+answer-guard Cython pass took 24 min
 25 s. Collection verified 456 hashes and both service ports passed the
 post-release recheck.
 [Original verifier and per-request evidence](development/validation/mini-cython-object-r1332-2026-11-21.json).

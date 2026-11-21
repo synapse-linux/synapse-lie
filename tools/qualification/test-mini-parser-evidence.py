@@ -43,6 +43,12 @@ class Evidence(unittest.TestCase):
         self.assertEqual(value, original)
         self.assertNotIn('private-', json.dumps(record))
 
+    def test_object_in_commands_field_is_a_command_schema_rejection(self):
+        value = step('{"analysis":"","plan":"","commands":{}}')
+        value['observation']['results'][0]['content'] = ERROR_FEEDBACK
+        record = response_evidence(value, Parser("Field 'commands' must be an array"))
+        self.assertEqual(record['parser_error_category'], 'COMMAND_SCHEMA')
+
     def test_empty_final_remains_distinct_from_missing_trajectory(self):
         value = step('')
         value['observation']['results'][0]['content'] = ERROR_FEEDBACK
