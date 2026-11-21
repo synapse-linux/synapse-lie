@@ -317,6 +317,33 @@ static void run(bool mtp) {
     assert(info.finish == LIE_FINISH_STOP && !info.forced_reasoning_tokens);
     lie_job_release(job);
   }
+  /* Both text-only medium failures stopped in prose. The wider policy must
+   * also accept an ordinary final answer and respect the request boundary. */
+  defaults.recover_reasoning_draft_eos = false;
+  for (unsigned enabled = 0; enabled < 2; ++enabled) {
+    defaults.recover_reasoning_eos = enabled != 0;
+    assert(lie_core_set_generation_policy(c, &defaults, NULL) == LIE_OK);
+    lie_job *job = submit_with(c, "REASONING-UNCLOSED", true, 96, 0);
+    lie_job_info info = consume(job);
+    unsigned prose = strlen("Unclosed thought 🙂.");
+    assert(info.finish == LIE_FINISH_STOP);
+    assert(info.forced_reasoning_tokens == (enabled ? strlen("\n</think>\n\n") : 0));
+    assert(info.output_tokens == prose + (enabled ? strlen("\n</think>\n\nBudget answer.") : 0));
+    lie_job_release(job);
+  }
+  const struct { const char *prompt; bool thinking; unsigned limit; } leave_stop[] = {
+    {"REASONING-CLOSED-EMPTY", true, 96},
+    {"REASONING-PARTIAL", true, 96},
+    {"EMPTY", true, 96},
+    {"REASONING-UNCLOSED", true, strlen("Unclosed thought 🙂.\n</think>\n\n")},
+    {"REASONING-UNCLOSED", false, 96},
+  };
+  for (size_t i = 0; i < sizeof(leave_stop) / sizeof(leave_stop[0]); ++i) {
+    lie_job *job = submit_with(c, leave_stop[i].prompt, leave_stop[i].thinking, leave_stop[i].limit, 0);
+    lie_job_info info = consume(job);
+    assert(info.finish == LIE_FINISH_STOP && !info.forced_reasoning_tokens);
+    lie_job_release(job);
+  }
   lie_core_stop(c);
   wait_state(c, LIE_STOPPED);
   lie_core_destroy(c);

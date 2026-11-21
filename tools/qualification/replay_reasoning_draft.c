@@ -11,15 +11,17 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int replay(lie_qwen_tokenizer *tok, const char *path, bool terminal_boundary) {
+enum replay_mode { ADJACENT_OBJECTS, DRAFT_AT_TERMINAL, OPEN_AT_TERMINAL };
+
+static int replay(lie_qwen_tokenizer *tok, const char *path, enum replay_mode mode) {
     struct json_object *ids = json_object_from_file(path);
     if (!ids || !json_object_is_type(ids, json_type_array)) return 1;
     lie_reasoning_format fmt = {.abi_version = LIE_REASONING_FORMAT_ABI, .struct_bytes = sizeof(fmt),
         .supported = 1, .open_text = "<think>\n", .close_marker = "</think>", .close_text = "\n</think>\n\n"};
     lie_reasoning_decoder dec;
     if (!lie_reasoning_decoder_init_format(&dec, true, &fmt)) return 1;
-    lie_reasoning_draft *draft = lie_reasoning_draft_create();
-    if (!draft) return 1;
+    lie_reasoning_draft *draft = mode == OPEN_AT_TERMINAL ? NULL : lie_reasoning_draft_create();
+    if (mode != OPEN_AT_TERMINAL && !draft) return 1;
     /* Vary the alignment of the first eight-token burst. After that each
      * simulated dispatch uses the core's one-token intervention rule. */
     unsigned left[8];
@@ -38,6 +40,7 @@ static int replay(lie_qwen_tokenizer *tok, const char *path, bool terminal_bound
             !lie_reasoning_feed(&dec, piece, n, false, thought, NULL, n + LIE_REASONING_MARKER_BYTES, &nt, &na))
             return 1;
         if (!dec.active) break;
+        if (mode == OPEN_AT_TERMINAL) continue;
         lie_reasoning_draft_token(draft, thought, nt);
         for (unsigned phase = 0; phase < 8; ++phase) {
             if (hit[phase] || --left[phase]) continue;
@@ -48,10 +51,11 @@ static int replay(lie_qwen_tokenizer *tok, const char *path, bool terminal_bound
             } else left[phase] = 8;
         }
     }
-    bool ended = dec.active && !dec.pending_bytes && lie_reasoning_draft_ended(draft);
+    bool open = count > 0 && dec.active && !dec.pending_bytes;
+    bool ended = open && (mode == OPEN_AT_TERMINAL || lie_reasoning_draft_ended(draft));
     free(draft);
     json_object_put(ids);
-    if (terminal_boundary) {
+    if (mode != ADJACENT_OBJECTS) {
         puts(ended ? "1" : "0");
         return 0;
     }
@@ -79,10 +83,13 @@ int main(int argc, char **argv) {
     free(bytes);
     if (lie_qwen_tokenizer_open(cat, &tok, &err) != LIE_OK) return 2;
     lie_gguf_catalog_close(&cat);
-    bool terminal_boundary = !strcmp(argv[3], "--terminal-boundary");
-    if (terminal_boundary && argc < 5) return 2;
-    for (int i = terminal_boundary ? 4 : 3; i < argc; ++i)
-        if (replay(tok, argv[i], terminal_boundary)) return 1;
+    enum replay_mode mode = ADJACENT_OBJECTS;
+    if (!strcmp(argv[3], "--terminal-boundary")) mode = DRAFT_AT_TERMINAL;
+    if (!strcmp(argv[3], "--open-at-terminal")) mode = OPEN_AT_TERMINAL;
+    int first = mode == ADJACENT_OBJECTS ? 3 : 4;
+    if (argc <= first) return 2;
+    for (int i = first; i < argc; ++i)
+        if (replay(tok, argv[i], mode)) return 1;
     lie_qwen_tokenizer_close(&tok);
     return 0;
 }

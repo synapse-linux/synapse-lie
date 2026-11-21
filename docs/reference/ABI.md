@@ -1,3 +1,15 @@
+## 2026-11-22 — Generation policy ABI 10
+
+`lie_generation_policy.recover_reasoning_eos` enables recovery after a natural
+stop with at least one reasoning token in an open frame. The core requires
+a complete token boundary outside any partial closing marker, a validated
+separator and room for at least one answer token. It resumes the same provider
+sequence once. Client stop matches, output exhaustion, already closed frames,
+and required-answer or explicit tool/format policies retain their own handling.
+When both recovery flags are set the wider policy applies. Only the narrower
+policy needs a hidden-object scanner. Rebuild callers allocating the generation
+policy and model profile.
+
 ## 2026-11-21 — Generation policy ABI 9
 
 `lie_generation_policy.recover_reasoning_draft_eos` enables per-job recovery

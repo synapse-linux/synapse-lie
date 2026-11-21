@@ -276,6 +276,7 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
   j->prompt_budget.output_limit = j->output_limit;
   j->prompt_budget.fits_context_budget = true;
   if (j->reasoning.active && (r->chat.reasoning.budget_tokens || j->reasoning_answer_reserve || j->reasoning_draft ||
+                              j->recover_reasoning_eos ||
                               j->loop_options.mode == LIE_LOOP_CLOSE_REASONING)) {
     unsigned budget = r->chat.reasoning.budget_tokens;
     rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,

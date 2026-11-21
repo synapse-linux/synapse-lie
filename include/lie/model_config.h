@@ -55,6 +55,7 @@ typedef struct {
     bool close_repeated_reasoning_object, close_repeated_reasoning_object_set;
     bool require_reasoning_object, require_reasoning_object_set;
     bool recover_reasoning_draft_eos, recover_reasoning_draft_eos_set;
+    bool recover_reasoning_eos, recover_reasoning_eos_set;
     uint32_t reasoning_answer_reserve;
     bool reasoning_answer_reserve_set;
 } lie_model_profile;

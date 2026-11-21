@@ -102,11 +102,12 @@ lie_status lie_core_validate_decode_batch(lie_core *w, lie_inference_row *rows,
       output->answer_bytes[i] = visible;
       if (j->stop.matched)
         d->stop = 1;
-      else if (rc == LIE_OK && d->stop && j->recover_reasoning_draft_eos &&
+      else if (rc == LIE_OK && d->stop && j->recover_reasoning_eos &&
+               (j->info.reasoning_tokens || output->reasoning_tokens[i]) &&
                j->reasoning.active && !j->reasoning.pending_bytes && !j->forcing_reasoning &&
                !j->reasoning_close_offset && j->reasoning_close_count &&
                j->output_limit - j->info.output_tokens - d->emitted > j->reasoning_close_count &&
-               lie_reasoning_draft_ended(j->reasoning_draft)) {
+               (!j->reasoning_draft || lie_reasoning_draft_ended(j->reasoning_draft))) {
         int32_t terminal = -1;
         lie_status resume = lie_sequence_terminal_token(j->sequence, &terminal, error);
         if (resume == LIE_OK && terminal >= 0) {

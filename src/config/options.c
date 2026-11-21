@@ -60,6 +60,8 @@ void lie_model_config_apply(const lie_model_config *config,
         core->cache_policy.enabled = false;
     if (profile->max_output_tokens_set && generation)
         generation->max_output_tokens = profile->max_output_tokens;
+    if (profile->recover_reasoning_eos_set && generation)
+        generation->recover_reasoning_eos = profile->recover_reasoning_eos;
     if (profile->recover_reasoning_draft_eos_set && generation)
         generation->recover_reasoning_draft_eos = profile->recover_reasoning_draft_eos;
     if (profile->close_repeated_reasoning_object_set && generation)

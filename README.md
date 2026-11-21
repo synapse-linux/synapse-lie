@@ -1,8 +1,10 @@
-The shared core offers an experimental Qwen thinking-chat option,
-`--recover-reasoning-draft-eos`, in both server and bench. When the model selects
-end of turn immediately after completing a JSON object in reasoning, the core
-can emit the model's reasoning separator and let it sample a visible answer.
-The option defaults to off. [Scope and focused checks](docs/development/validation/mini-terminal-draft-recovery-r1351-2026-11-21.json).
+For plain thinking chat, the server and bench can recover when the model
+selects end of turn during reasoning. Use `--recover-reasoning-eos` to try
+recovery after nonempty reasoning, including prose. Use
+`--recover-reasoning-draft-eos` to restrict it to a complete hidden JSON
+object. Both default to off. The core commits the model's separator and
+lets it sample the answer within the original token limit.
+[Coverage on original Mini responses](docs/development/validation/mini-open-reasoning-eos-r1355-2026-11-22.json).
 
 The [selected medium Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-SELECTED-R1260.md)
 reports task wall times against Gufo and separates standalone parser warnings

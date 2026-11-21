@@ -1,3 +1,11 @@
+## November 22 — Recovering after end of turn during prose reasoning
+
+The shared core can resume at a sampled end of turn after ordinary reasoning
+in an eligible chat request. The normal and ASan/UBSan builds passed the
+AR/MTP lifecycle and configuration checks. On both full historical Mini
+traces, the condition matched 15 empty replies and zero accepted replies.
+[Original histories and host qualification](development/validation/mini-open-reasoning-eos-r1355-2026-11-22.json).
+
 ## November 22 — Original OpenSSL task passed all six verifier checks
 
 On .157, Qwen Q2 with ROCm 10, embedded MTP and medium thinking completed

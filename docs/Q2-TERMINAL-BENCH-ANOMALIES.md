@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Empty replies after ordinary reasoning at medium effort
+
+The two medium replies ended after 31 reasoning tokens on headless-terminal
+and 67 on mteb-retrieve. Both sampled end of turn before the answer separator.
+The draft-only recovery matched neither reply. Replaying the wider open-frame
+condition on 401 medium and 547 high physical requests selected both medium
+replies and 13 of 15 empty high replies. Every selected turn was an original
+Harbor rejection. The two other empty high replies had different endings.
+One had already closed reasoning and delivered two whitespace bytes. One
+sampled end of turn before emitting any token.
+
+The server and bench share the opt-in recovery. The CPU replay measures which
+requests would reach it. Task reward and reply quality require model runs.
+[Per-turn coverage, build and sanitizer checks](development/validation/mini-open-reasoning-eos-r1355-2026-11-22.json).
+
 ## November 22 — Original OpenSSL task passed with one recoverable field-name error
 
 The original verifier passed all six checks in 5 min 41 s. The Python

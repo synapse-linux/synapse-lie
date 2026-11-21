@@ -117,18 +117,18 @@ static int submit(lie_core *w, const lie_core_request *request,
     if (j->reasoning_budget_inherited)
       j->reasoning_answer_reserve = policy.reasoning_answer_reserve;
     bool object = policy.require_reasoning_object || policy.close_repeated_reasoning_object;
-    j->require_reasoning_answer = (policy.require_reasoning_answer || object) &&
-        j->request.chat.reasoning.mode == LIE_THINKING_ON &&
+    bool plain_thinking = j->request.chat.reasoning.mode == LIE_THINKING_ON &&
         j->request.format == LIE_FORMAT_TEXT && !j->request.chat.tool_count &&
         j->request.eos_policy == LIE_EOS_STOP;
+    j->require_reasoning_answer = plain_thinking && (policy.require_reasoning_answer || object);
     j->require_reasoning_object = j->require_reasoning_answer && object;
     j->close_repeated_reasoning_object = j->require_reasoning_object && policy.close_repeated_reasoning_object;
     /* A required answer masks EOS in reasoning. Recovery observes a naturally
      * selected terminal only on plain unconstrained thinking requests. */
-    j->recover_reasoning_draft_eos = policy.recover_reasoning_draft_eos && !j->require_reasoning_answer &&
-        j->request.chat.reasoning.mode == LIE_THINKING_ON && j->request.format == LIE_FORMAT_TEXT &&
-        !j->request.chat.tool_count && j->request.eos_policy == LIE_EOS_STOP;
-    if (j->close_repeated_reasoning_object || j->recover_reasoning_draft_eos) {
+    j->recover_reasoning_eos = plain_thinking && !j->require_reasoning_answer &&
+        (policy.recover_reasoning_eos || policy.recover_reasoning_draft_eos);
+    bool needs_terminal_draft = j->recover_reasoning_eos && !policy.recover_reasoning_eos;
+    if (j->close_repeated_reasoning_object || needs_terminal_draft) {
       j->reasoning_draft = lie_reasoning_draft_create();
       if (!j->reasoning_draft) goto prepare_failed;
     }
