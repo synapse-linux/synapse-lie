@@ -1,0 +1,202 @@
+{
+  "source_report": "mini-reference-topk-actual-r1233-r1236-2026-11-19.json",
+  "source_sha256": {
+    "adapters/gufo-state/qwen-attention-host-dispatch-owned-edits.json": "08aad843eb2f89dd79dd5808bd5c5ef8e43450fba516039f599175e751f25983",
+    "kernels/hip/qwen_flash/indexer.hpp": "5531ed6b8f06da9b4f6cd7afbf545e93a0b3f5126ea21038aa7b30128e9e7a8e",
+    "kernels/hip/qwen_flash/attention.hpp": "3feae76e02dd9030656e19ace4ede7bcde7d4da690dae4cce589225c1a953405",
+    "evidence/mini-independent-reference-admission-20261113-r1009/full-source/src/models/qwen4exp.cpp": "79611227b58b983b94ff8ef596ea4d88369847339e7c75a45c88542b97e85d72"
+  },
+  "plan_sha256": "8de78ed74db4b38ccde46fc8796b09bcfbf47488b69c46cce3cb9aaad13becb2",
+  "strong_sha256": "c40e70f3621099d4b93c5d1b07f1fee6bbb67f3350d919e15e07b5dbca4daf6a",
+  "original_prefix": "Cython",
+  "matched_scores": true,
+  "rows": 192,
+  "counts": [
+    {
+      "reference_only": 0,
+      "whole_blocks_only": 0,
+      "rows": 12
+    },
+    {
+      "reference_only": 3,
+      "whole_blocks_only": 0,
+      "rows": 180
+    }
+  ],
+  "last_layer_rows": [
+    {
+      "active_cells": 2048,
+      "reference_visible": 2048,
+      "whole_blocks_visible": 2048,
+      "reference_only": [],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 4096,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        2844,
+        2845,
+        2846
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 6144,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        2048,
+        2049,
+        2050
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 8192,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        7792,
+        7793,
+        7794
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 10240,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        9032,
+        9033,
+        9034
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 12288,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        3036,
+        3037,
+        3038
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 14336,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        10760,
+        10761,
+        10762
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 16384,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        11452,
+        11453,
+        11454
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 18432,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        17868,
+        17869,
+        17870
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 20480,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        4340,
+        4341,
+        4342
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 22528,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        12860,
+        12861,
+        12862
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 24576,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        13300,
+        13301,
+        13302
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 26624,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        18196,
+        18197,
+        18198
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 28672,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        17928,
+        17929,
+        17930
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 30720,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        7704,
+        7705,
+        7706
+      ],
+      "whole_blocks_only": []
+    },
+    {
+      "active_cells": 31184,
+      "reference_visible": 2051,
+      "whole_blocks_visible": 2048,
+      "reference_only": [
+        30832,
+        30833,
+        30834
+      ],
+      "whole_blocks_only": []
+    }
+  ],
+  "actual_native_selected_ids_observed": false,
+  "description": "Each reference ID set came from a GPU capture. The whole-block set was computed on CPU using the same expanded scores, groups of four and lowest-index ties. All captured queries had complete tails. No original task was rerun."
+}

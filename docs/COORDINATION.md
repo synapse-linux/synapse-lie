@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite final-query key-mask diagnostic released
+
+All four fixed-prefix replays completed on .157 under plan `bb5b3893b4dbe09965314fa81089197ed670a9757a9cf44ce9e4329e15be1472`. The independent review and external release verification passed. The collector verified all 456 artifacts, and the local review matched the remote review. [Masks, measurements and release receipts](development/validation/mini-sqlite-qsa-budget-r1303-2026-11-21.json).
+
 ## 2026-11-21 — SQLite final-block diagnostic released
 
 Four fixed-prefix replays and independent review completed on .157 under plan `84c2708ca33e0b1dfa7adfc0cfb386d6724d010d20cf08f91ad16c7bcb8205e0`. The external checker verified retirement and release. Local replay and all 447 collected hashes passed. [Final-block receipts](development/validation/mini-sqlite-last-block-r1302-2026-11-21.json).

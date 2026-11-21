@@ -1,3 +1,7 @@
+## 2026-11-21 — Effect of sparse attention key selection on SQLite
+
+Four original-weight replays measured the effect of removing three reference-only keys from the last attention query at SQLite turn 8. End-of-turn probability stayed at 0% on the reference input and moved from 6.734% to 6.829% on the LIE input. The original LIE probability was 12.023%. This local mask change accounts for little of the observed gap. Earlier attention history and the identities of keys chosen on native scores still need investigation. Both controls reproduced all 96 activation rows and 248,320 logits from previous runs. [Measurements and scope](development/validation/mini-sqlite-qsa-budget-r1303-2026-11-21.json).
+
 ## 2026-11-21 — SQLite end-turn decision across the last block
 
 Matching both the entry to block 47 and its projected attention on the original turn 8 prefix reproduced 99.885% of the measured stop-margin difference between LIE and the independent reference. The reference assigned end of turn 11.98% at that position after both substitutions, compared with 12.02% in LIE. The self-control and entry-only replay reproduced all 96 captured rows and the full vocabulary from their respective prior runs. All 447 artifact hashes and the local review matched after release. The original SQLite task score and production policies are unchanged. [Activation measurements, actual scores and closure](development/validation/mini-sqlite-last-block-r1302-2026-11-21.json).
