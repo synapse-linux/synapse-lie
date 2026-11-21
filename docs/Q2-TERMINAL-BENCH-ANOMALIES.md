@@ -62,6 +62,51 @@ task-correctness error. These four diagnostic continuations executed zero
 generated commands and added zero scored trials. All four had zero detected
 token loops. [Physical inputs, timings and reviewed outputs](development/validation/mini-answer-continuations-r1329-2026-11-21.json).
 
+Stock Terminus asks the model to confirm its first completion declaration.
+Across the 15 selected-medium trials with an agent trajectory, each follow-up
+request contained the same terminal observation Harbor recorded. Its physical
+prompt contained the confirmation question in the final user turn. All 15
+agents confirmed. The verifier awarded one to 13 and zero to two.
+Those 15 follow-ups used 6,819 output tokens and 172.33 seconds of core decode
+in total. Two follow-ups also issued commands. A repeated completion mark alone
+therefore cannot identify an agent loop or predict the score.
+[Original receipt hashes and per-task confirmation turns](development/validation/mini-completion-confirmations-2026-11-21.json).
+
+An original `build-cython-ext` trial then used the answer guard, medium
+thinking, embedded MTP and ROCm 10. The agent continued after pytest
+reported one failure. Pytest showed 18 passes at turn 30. The model
+declared completion at turn 32 and confirmed at turn 33. Harbor independently
+passed all 11 verifier checks, including the repository tests.
+
+| Cython profile, one original trial each | Wall time | Agent turns | Empty replies | Parser rejections |
+| --- | ---: | ---: | ---: | ---: |
+| Selected LIE medium | 43 min 20 s | 40 | 1 | 1 |
+| LIE medium, 8,192 reasoning tokens | 34 min 32 s | 35 | 0 | 2 |
+| LIE medium, answer guard | 24 min 25 s | 33 | 0 | 1 |
+
+The guarded trial generated 25,248 tokens. Core prefill and decode measured
+1,179.64 and 40.29 tokens/s. Harbor recorded 79 commands requesting 533.4 s
+of terminal waits. The selected medium trial generated 53,928 tokens and
+requested 889.7 s of waits. Fresh sampling and different agent trajectories
+limit attribution of the wall-time difference. Published Gufo Q4 passed
+the same task in 94 min 7 s.
+
+At turn 27 the 627 visible bytes decoded from the GPU output matched the
+text Harbor rejected. A string contained a literal newline at byte 594.
+Generation also stopped before closing the commands array and outer object.
+In an offline copy, escaping the newline and adding `]}`
+preserved the two command arguments and gave the stock
+parser a valid object. Harbor executed zero commands on the rejected turn
+and accepted two newly generated commands at turn 28. The task recorded
+zero token-loop episodes, zero scheduler failures and zero repeated
+message/action/observation sequences.
+
+The original workload review passed. The initial external check exited 1
+when neither service port could be bound. The same check later exited 0,
+with both ports available, the keeper absent and two empty process-group
+and KFD scans. All 464 artifact hashes verified.
+[Original receipts, verifier checks and physical parser diagnosis](development/validation/mini-cython-answer-r1330-2026-11-21.json).
+
 For a new first-draw capture, build the reader entries from
 `python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.
 The command imports the two selected files together in an isolated interpreter

@@ -1,3 +1,14 @@
+## 2026-11-21 — Original Cython Mini task with the answer guard
+
+The stock verifier passed 11/11 checks in 24 min 25 s with medium thinking,
+embedded MTP and ROCm 10. In 33 agent turns LIE counted zero empty replies
+and zero token loops. Harbor rejected one malformed JSON response and
+accepted the following turn. Decoding the saved tokens reproduced the
+literal newline inside a string and the missing closing delimiters.
+The independent workload review passed and the external check passed on
+repeat after both service ports became bindable. All 464 hashes verified.
+[Trial, historical times and parser evidence](development/validation/mini-cython-answer-r1330-2026-11-21.json).
+
 ## 2026-11-21 — SQLite and Cython empty-answer replays
 
 Both original reasoning prefixes reproduced an immediate stop with embedded
