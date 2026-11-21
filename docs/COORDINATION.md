@@ -1,3 +1,14 @@
+## 2026-11-21 — Original Mini nginx task released
+
+R1323 was admitted at 09:02:08 UTC and released at 09:06:06 UTC. Harbor
+returned reward 1. The frozen reviewer exited 1 on an incompatible Python
+import, and the original closure and release retain that failure. The initial
+external check also found both service ports unavailable. A later execution
+of the same checker confirmed both ports free, two empty retirement scans
+and the matching release in the registry. Local collection verified 343
+hashes. A CPU review with the matching reader passed on the collected data.
+[Original and offline receipts](development/validation/mini-nginx-first-draw-r1323-2026-11-21.json).
+
 ## 2026-11-21 — Mini regex feedback and original low-effort trial released
 
 R1319 and R1320 completed six original-model single-turn replays. Their

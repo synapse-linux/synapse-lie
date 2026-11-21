@@ -1,6 +1,21 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+On November 21 the original `nginx-request-logging` task passed all eight
+verifier checks in 189.54 seconds with medium thinking and embedded MTP.
+Harbor accepted all three model replies. LIE recorded zero empty replies and
+zero token-loop episodes. The two consecutive completion declarations included
+Harbor’s confirmation step. Three first-draw records matched the first physical
+output token and prompt length of their respective task requests.
+
+The earlier medium runs on this task took 203.16 seconds (one empty final)
+and 214.91 seconds (zero empty finals). In all three runs the first user
+message differed only in the container hostname in the shell prompt.
+Neither repeat reached the exact 5,843-token input of the original empty reply.
+The result qualifies the capture on the original workload. The frequency of
+empty replies on that historical input remains unknown.
+[Original trial, input comparisons and review receipts](development/validation/mini-nginx-first-draw-r1323-2026-11-21.json).
+
 **November 21 status. Five of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers) and A04 (incorrect task output) remain open. A03 has a verified infrastructure correction for the two affected task images. [Native setup results](#recording-tool-setup-on-the-original-task-images). A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
 With an optional tool declared, LIE could repeat all reasoning in the last Chat streaming event when the turn ended before producing an answer or a tool call. The server now emits those bytes once. All 230 archived requests in the selected-medium cohort used non-streaming responses and omitted tools, so this defect cannot explain its three empty answers. The model spent all 40 generated tokens on reasoning in nginx turn 3, all 192 in SQLite turn 8 and all 62 in Cython turn 36. [Original cohort](development/validation/mini-selected-medium-core19-2026-11-19.json). [Per-request hashes and stop tokens](development/validation/mini-stop-prefix-delivery-2026-11-21.json).

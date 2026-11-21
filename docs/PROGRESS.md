@@ -1,3 +1,14 @@
+## 2026-11-21 — First-draw capture on original nginx task
+
+The Qwen Q2 run with medium thinking and embedded MTP completed three task
+requests. It captured the first physical output token of every request.
+The task passed all eight assertions in 189.54 seconds, at 1,222.39 prefill
+and 44.46 decode tokens per second. The frozen review bundled an older
+dependency and failed during import after inference completed. The corrected
+CPU review passed using the same collection. A local preflight now checks
+the exact reader pair and module hashes before transfer.
+[Per-turn results and failure receipts](development/validation/mini-nginx-first-draw-r1323-2026-11-21.json).
+
 ## 2026-11-21 — First-draw diagnostics in the shared decode path
 
 Standalone first-draw capture now observes the opening batch of each job.
