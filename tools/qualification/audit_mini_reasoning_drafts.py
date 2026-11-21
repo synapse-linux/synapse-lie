@@ -46,7 +46,7 @@ def check_recognizer(parser):
         require(tuple(v is not None for v in first_drafts(text, parser)) == expected, "draft fixture")
 
 
-def measure(scope, parser):
+def measure(scope, parser, recognize=first_drafts):
     stage = EVIDENCE / scope["scope"] / scope["scope"]
     closure = stage / "strong-closure.json"
     require(sha(closure) == scope["strong_sha256"], "original closure")
@@ -89,7 +89,7 @@ def measure(scope, parser):
                 outcome = "empty_length" if record["finish"] == 2 and len(ids) == record["output_token_limit"] else "other_empty"
             counts = outcomes.setdefault(outcome, Counter())
             counts["requests"] += 1
-            first, second = first_drafts(thought, parser)
+            first, second = recognize(thought, parser)
             counts["one_or_more"] += first is not None
             counts["adjacent_pair"] += second is not None
             if first is not None:

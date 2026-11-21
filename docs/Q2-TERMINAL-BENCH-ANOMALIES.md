@@ -12,6 +12,8 @@ The original Cython request contained the terminal's Python error and printed a 
 
 Both close arms proposed rewriting and running the repair script. Each proposed script parsed as Python and contained 12 compilable NumPy alias substitutions. All 12 intended aliases mapped to the expected spelling in each arm. Seed 42 also changed four legal names, including `np.floating` to `np.float64ing`. Seed 19 preserved all 12 legal control names. The commands were inspected as data. Their effect on the actual project and its verifier remains unmeasured. The earlier sampled closures at token 28,838 returned a search or a working-directory query.
 
+A CPU replay across 1,048 hash-verified requests also tested a rule independent of Harbor field names. It looked for two complete JSON objects starting on separate lines, separated only by JSON whitespace, with the same keys and value types. The only hit was this Cython request at tokens 808 and 1,551. It hit none of the 1,016 requests with a visible response and missed the other nine that exhausted their output without an answer. This measures the frequency of the pattern in these requests. A serving implementation would also need to act at an actual committed MTP burst boundary. [Replay and per-scope counts](development/validation/mini-adjacent-objects-2026-11-21.json).
+
 [Four continuations, original parser results, literal substitutions and closure](development/validation/mini-cython-second-draft-r1342-2026-11-21.json).
 
 ## November 21 — Repeat of regex-log with medium thinking and a 1,024-token loop period
