@@ -191,6 +191,20 @@ history and rejected a misaligned pair of snapshots. These checks qualify the
 reader. The original SQLite layer 46 state at positions 5,366 and 5,367 still
 requires measurement. [Host results and physical token hashes](development/validation/mini-sqlite-gdn-history-r1296-2026-11-21.json).
 
+On the archived first recurrent block, independent evaluation of the saved
+gate inputs found maximum absolute errors of `1.86e-7` for decay and `1.04e-7`
+for beta across 98,304 token/head pairs. Of the 6,144 last-token outputs,
+6,143 matched the independently calculated F16 bits. The remaining value was
+one F16 step away, near a rounding midpoint.
+
+The final query in three of the 48 heads retained more than half its
+sensitivity to the incoming state across all 2,048 tokens. The maximum was
+96.40% in head 3. This calculation holds the recorded keys, gates and query
+fixed and propagates a perturbation backwards. The recorded initial state was
+zero. For the SQLite comparison the relevant quantity is the actual state
+difference at layer 46 and its effect on the last token.
+[Gate errors, rounding discrepancy and sensitivity by context length](development/validation/mini-gdn-independent-gates-r1297-2026-11-21.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in

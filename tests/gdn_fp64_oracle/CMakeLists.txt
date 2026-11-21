@@ -19,4 +19,7 @@ if(LIE_SANITIZERS)
 endif()
 include(CTest)
 add_test(NAME gdn-fp64-owner COMMAND gdn-fp64-owner)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME gdn-gate-review
+  COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_SOURCE_DIR}/gate_review.py")
 set_tests_properties(gdn-fp64-owner PROPERTIES TIMEOUT 60)
