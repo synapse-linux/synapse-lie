@@ -282,6 +282,26 @@ same physical row. It does not establish that the router is faulty or assign a
 cause to the later end-of-turn draw. [Observer controls, per-block values,
 projected differences and source receipts](development/validation/mini-sqlite-cold-prefill-2026-11-21.json).
 
+At block 17 on this prompt, both engines chose the same first nine experts.
+LIE ranked expert 386 tenth and expert 471 eleventh, with a score difference
+of +0.021124 for 386 minus 471. The F32 reference reversed them, with a
+difference of −0.004846. Each engine selected the ten highest scores that it
+actually computed. The selected tenth expert carried 5.24% and 5.19% of the
+routed weight respectively.
+
+The router inputs already differed by 3.28% in relative L2. Recomputing
+just those two dot products on the CPU, using the same original F32 weights
+and each engine’s recorded input, reproduced both orderings. The incoming
+difference suffices to change this pair’s ranking. The contribution of the
+expert switch to the empty answer is still unknown.
+
+Requesting extra intermediate tensors from the reference changed 61 of the
+96 recorded activation rows. The replacement probe observed the backend’s
+ordinary fused top-k operation. It reproduced all 96 baseline rows and all
+248,320 vocabulary scores bit for bit. This replay and the native passive
+trace provide the comparison above. [Routing scores, observer controls and
+receipts](development/validation/mini-sqlite-router-2026-11-21.json).
+
 On the archived first recurrent block, independent evaluation of the saved
 gate inputs found maximum absolute errors of `1.86e-7` for decay and `1.04e-7`
 for beta across 98,304 token/head pairs. Of the 6,144 last-token outputs,

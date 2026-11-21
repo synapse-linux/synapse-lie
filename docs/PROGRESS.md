@@ -1,3 +1,15 @@
+## 2026-11-21 — SQLite block 17 expert selection
+
+On the last token of the original SQLite turn 8 prompt, LIE placed expert 386
+tenth and the reference placed expert 471 tenth. Both selected their own ten
+highest scores. Two CPU dot products per input with identical original
+weights reproduced the switch. The native trace and the fused reference probe
+each preserved all 96 baseline activation rows and all vocabulary scores.
+The earlier graph-node probe changed the reference output and is retained as
+an instrumentation control. The last GPU window released at 03:35:45 UTC.
+The effect of the switch on task completion remains open.
+[Measurements and release receipts](development/validation/mini-sqlite-router-2026-11-21.json).
+
 ## 2026-11-21 — SQLite prompt replay with and without a cached prefix
 
 Processing all 5,176 prompt tokens from scratch reproduced every saved output
