@@ -218,6 +218,15 @@ pass and one fail on turn 24, then all 18 pass on turn 29. The independent
 verifier subsequently awarded the task its full reward.
 [Trial timings, parser replay and closure receipts](development/validation/mini-cython-dry256-r1334-2026-11-21.json).
 
+On the rejected turn, both 64-token and 256-token DRY histories assigned
+zero penalties to every candidate at all 184 draws up to and including the
+`{` that opened the command object. On the following accepted turn the
+same check covered all 168 draws through the opening `[`, also with zero
+penalties. Changing DRY history therefore gives identical adjustments on
+both recorded prefixes. Harbor received the same field type as the
+physical model output on each turn.
+[Physical token boundaries and replay counts](development/validation/mini-cython-commands-array-2026-11-21.json).
+
 At the first Cython reasoning-loop alert, after 28,838 output tokens, six
 original-weight GPU continuations compared three actions at two seeds.
 Each replay used the same 44,030 prompt tokens and four periods of 130

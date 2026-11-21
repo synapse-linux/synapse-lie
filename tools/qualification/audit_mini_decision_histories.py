@@ -39,26 +39,31 @@ def sampler():
     return runpy.run_path(str(reader))
 
 
-def compare_draws(api, prompt, draws):
+def compare_draws(api, prompt, draws, *, policies=None):
     """Yield penalties before accepting each draw. Every possible continuation with
     a positive deduction must already occur within the current history window.
     """
     ns, breakers = api["ns"], api["breakers"]
-    history = prompt[-CAPACITY:]
+    if policies is None:
+        policies = [(length, multiplier, CAPACITY) for _, _, length, multiplier in COHORTS.values()]
+    require(len(policies) == 2 and all(window > 0 for _, _, window in policies), "two DRY policies")
+    capacity = max(window for _, _, window in policies)
+    history = list(prompt[-capacity:])
     with ExitStack() as cleanup:
         states = []
-        for _, _, length, multiplier in COHORTS.values():
-            options = ns["opts"](allowed=length, mult=multiplier, window=CAPACITY)
+        for length, multiplier, window in policies:
+            options = ns["opts"](allowed=length, mult=multiplier, window=window)
             state = api["P"]()
             require(api["create"](ctypes.byref(options), 248320, breakers, len(breakers),
                                   16 * 1024 * 1024, ctypes.byref(state)) == 0, "create history")
             cleanup.callback(api["destroy"], state)
-            require(api["accept"](state, ns["u32"](history), len(history)) == 0, "accept prompt")
-            states.append((options, state))
+            initial = history[-window:]
+            require(api["accept"](state, ns["u32"](initial), len(initial)) == 0, "accept prompt")
+            states.append((options, state, window))
         for i, token in enumerate(draws):
             support = sorted(set(history) | {token})
             scores = []
-            for options, state in states:
+            for options, state, window in states:
                 api["prepare"](state)
                 row = [api["adjust"](state, t, 0.0) for t in support]
                 scores.append(row)
@@ -67,15 +72,16 @@ def compare_draws(api, prompt, draws):
                 if any(row) or i % 1024 == 0 or i == len(draws) - 1:
                     zero = (api["F"] * len(support))()
                     reference = (api["F"] * len(support))()
-                    require(ns["ref_dry"](zero, len(support), ns["u32"](support), ns["u32"](history),
-                                          len(history), ctypes.byref(options), breakers, len(breakers),
+                    current = history[-window:]
+                    require(ns["ref_dry"](zero, len(support), ns["u32"](support), ns["u32"](current),
+                                          len(current), ctypes.byref(options), breakers, len(breakers),
                                           reference) == 0 and list(reference) == row, "upstream replay")
             j = support.index(token)
             yield scores[0] != scores[1], any(scores[0]), any(scores[1]), scores[0][j], scores[1][j]
             unit = api["U"](token)
-            for _, state in states:
+            for _, state, _ in states:
                 require(api["accept"](state, ctypes.byref(unit), 1) == 0, "accept draw")
-            history = (history + [token])[-CAPACITY:]
+            history = (history + [token])[-capacity:]
 
 
 def audit_task(api, stage, inventory, task, expected_turns, spans):
