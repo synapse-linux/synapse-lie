@@ -1,3 +1,11 @@
+## November 22 — Original OpenSSL task passed all six verifier checks
+
+On .157, Qwen Q2 with ROCm 10, embedded MTP and medium thinking completed
+the original task in 340.913 s. Harbor accepted ten of eleven replies.
+The fifth reply misspelled the required command field and used 22.37 s of
+decode before the parser rejected it. The next reply recovered. Prefill
+measured 1,203.30 tokens/s and decode 43.19 tokens/s. [Task result and comparison](development/validation/mini-openssl-object-r1354-2026-11-22.json).
+
 ## November 21 — Original medium headless-terminal passed all seven checks
 
 The JSON-object trial took 458.084 s and completed nine agent turns with zero

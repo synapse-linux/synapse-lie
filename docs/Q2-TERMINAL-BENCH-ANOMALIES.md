@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Original OpenSSL task passed with one recoverable field-name error
+
+The original verifier passed all six checks in 5 min 41 s. The Python
+verification script passed in the verifier environment, where the full medium
+run had failed to import a dependency. On turn five the model produced valid
+JSON with a `commands>` field. Harbor required `commands`, rejected the
+reply, and accepted the following turn. That rejected reply used 22.37 s of
+core decode. All eleven replies had visible output. The counters recorded
+zero token loops and zero empty terminal waits.
+
+The named-field error remains possible when the caller requests a JSON object
+without a schema. This unseeded trial tests task recovery. The full medium
+suite score is still 16/19. [Native verdict, rejected reply and timings](development/validation/mini-openssl-object-r1354-2026-11-22.json).
+
 ## November 22 — Does text after the first JSON object explain the rejections?
 
 The original Harbor parser rejected 32 of 401 recorded medium replies and 49

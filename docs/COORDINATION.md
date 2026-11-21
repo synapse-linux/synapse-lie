@@ -1,3 +1,11 @@
+## 2026-11-22 (Europe/Rome) — R1354 released after the original OpenSSL task
+
+The keeper recorded release at 23:14:31 UTC on November 21. The native
+workload, independent review and strong closure passed. The first external
+check found ports 8000 and 19880 occupied. A repeat of the same checker on
+the same boot and registry release verified both ports free and all owned
+processes retired. Local collection verified 376 artifact hashes. [Receipts and checks](development/validation/mini-openssl-object-r1354-2026-11-22.json).
+
 ## 2026-11-21 — R1353 released after the original headless-terminal task
 
 The keeper recorded release on .157 at 22:58:34 UTC. The original task exited

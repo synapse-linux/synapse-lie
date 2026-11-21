@@ -1,0 +1,139 @@
+{
+  "scope": "halo-q2-mini-openssl-object-20261122-r1354",
+  "configuration": "Original Qwen Q2 with embedded MTP, ROCm 10, medium, DRY multiplier 1 and allowed length 8, required visible JSON object. One unseeded trial.",
+  "native": {
+    "label": "halo-q2-mini-openssl-object-20261122-r1354",
+    "task": "openssl-selfsigned-cert",
+    "native_receipts": 1,
+    "plan_sha256": "3e4ac7a37effc3081f088336d6a36438f4683f9881cccd02798203011628ef63",
+    "strong_sha256": "38014116a297f8cb52057c3e42aeb832ce8cbc57bee094870f2bee7b54ff4b34",
+    "release_sha256": "08968e979af501c21e0e7b208a6cf344e3863cba529e536d251c5894397f2ab7",
+    "inventory_verified": 376,
+    "receipt_sha256": "39e82963f980aeb7acc444876c0847e9214d9c73cce368044dc3423639fbab3d",
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "wall_seconds": 340.913463,
+    "checks": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "recorded_agent_turns": 11,
+    "scheduler_deltas": {
+      "generated_tokens": 7092,
+      "reasoning_tokens": 1660,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0,
+      "forced_reasoning_tokens": 0
+    },
+    "natural_empty_ends": {
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0
+    },
+    "token_loop_deltas": {
+      "episodes": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0,
+      "stopped_jobs": 0
+    },
+    "saved_witnesses": 11,
+    "longest_witness": {
+      "job_id": 10,
+      "output_tokens": 1125,
+      "reasoning_tokens": 157,
+      "finish": 1,
+      "reasoning_token_limit": 0,
+      "forced_reasoning_tokens": 0,
+      "physical_ids_complete": true,
+      "retired": true
+    }
+  },
+  "scored_task": {
+    "task": "openssl-selfsigned-cert",
+    "passed": true,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception_info": null,
+    "runner_exit": 0,
+    "original_task_seconds": 340.913463,
+    "command_seconds": 346.0926031550043,
+    "prefill_tps": 1203.304667882023,
+    "decode_tps": 43.19217671574288,
+    "reasoning_tokens": 1660,
+    "mtp_drafted_tokens": 5889,
+    "mtp_accepted_tokens": 4987,
+    "result_sha256": "39e82963f980aeb7acc444876c0847e9214d9c73cce368044dc3423639fbab3d"
+  },
+  "verifier_checks": {
+    "test_outputs.py::test_directory_structure": "passed",
+    "test_outputs.py::test_key_file": "passed",
+    "test_outputs.py::test_certificate_file": "passed",
+    "test_outputs.py::test_combined_pem_file": "passed",
+    "test_outputs.py::test_verification_file": "passed",
+    "test_outputs.py::test_python_verification_script": "passed"
+  },
+  "parser_rejections": {
+    "MISSING_FIELDS": 1
+  },
+  "accepted_warning_turns": 0,
+  "empty_wait_calls": 0,
+  "matched_turns": 11,
+  "unaligned_requests": [],
+  "comparison": {
+    "full_medium_reward": 0,
+    "full_medium_seconds": 274.411448,
+    "full_medium_failed_checks": [
+      "test_python_verification_script"
+    ],
+    "earlier_selected_medium_seconds": 165.06957,
+    "earlier_selected_medium_passed": true,
+    "published_gufo_q4_seconds": 643.87
+  },
+  "operational": {
+    "review_passed": true,
+    "strong_passed": true,
+    "release_passed": true,
+    "released_at": "2026-11-21T23:14:31.100598+00:00",
+    "original_external_exit": 1,
+    "original_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "fresh_external_exit": 0,
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "keeper_absent": true,
+    "scan_count": 2,
+    "inventory_count": 376
+  },
+  "full_suite_scores": {
+    "medium": "16/19",
+    "high": "16/19"
+  },
+  "rejected_reply": {
+    "turn": 5,
+    "returned_fields": [
+      "analysis",
+      "plan",
+      "commands>",
+      "task_complete"
+    ],
+    "stock_error": "ERROR: Missing required fields: commands",
+    "core_decode_seconds": 22.373076519,
+    "terminal_calls": 0,
+    "following_turn_accepted": true
+  }
+}
