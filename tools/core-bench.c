@@ -1039,12 +1039,13 @@ int lie_core_bench_main(int argc,char **argv) {
     text(identity,"loop_detection",loop_options.mode==LIE_LOOP_OFF?"off":loop_options.mode==LIE_LOOP_STOP?"stop":"report");
     number(identity,"loop_max_period",loop_options.max_period);number(identity,"loop_min_repeats",loop_options.min_repetitions);
     number(identity,"loop_min_tokens",loop_options.min_tokens);
-    const lie_reasoning_options *reasoning=chat_owned&&request.chat.reasoning.mode!=LIE_THINKING_DEFAULT?
-        &request.chat.reasoning:&generation_policy.reasoning;
-    text(identity,"reasoning_mode",reasoning->mode==LIE_THINKING_ON?"on":"off");
-    number(identity,"reasoning_effort",reasoning->effort);
-    number(identity,"reasoning_budget_tokens",reasoning->budget_tokens);
-    json_object_object_add(identity,"reasoning_discard_history",json_object_new_boolean(reasoning->discard_history));
+    lie_reasoning_options reasoning = chat_owned
+        ? lie_core_resolve_reasoning(&request, &generation_policy, NULL)
+        : generation_policy.reasoning;
+    text(identity,"reasoning_mode",reasoning.mode==LIE_THINKING_ON?"on":"off");
+    number(identity,"reasoning_effort",reasoning.effort);
+    number(identity,"reasoning_budget_tokens",reasoning.budget_tokens);
+    json_object_object_add(identity,"reasoning_discard_history",json_object_new_boolean(reasoning.discard_history));
     text(identity,"eos_policy",request.eos_policy==LIE_EOS_IGNORE?"ignore":"stop");
     json_object *generation=json_object_new_object();
     nb_real(generation,"temperature",request.generation.temperature);nb_real(generation,"top_p",request.generation.top_p);

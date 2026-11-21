@@ -112,21 +112,8 @@ static int submit(lie_core *w, const lie_core_request *request,
     }
   }
   if (j->request.kind == LIE_INPUT_MESSAGES) {
-    if (j->request.chat.reasoning.mode == LIE_THINKING_DEFAULT) {
-      j->request.chat.reasoning.mode = policy.reasoning.mode;
-      if (!j->request.chat.reasoning.discard_history)
-        j->request.chat.reasoning.discard_history =
-            policy.reasoning.discard_history;
-    }
-    if (j->request.chat.reasoning.effort == LIE_REASONING_DEFAULT)
-      j->request.chat.reasoning.effort = policy.reasoning.effort;
-    if (j->request.chat.reasoning.mode == LIE_THINKING_ON &&
-        !j->request.chat.reasoning.budget_set &&
-        !j->request.chat.reasoning.budget_tokens) {
-      j->request.chat.reasoning.budget_tokens = policy.reasoning.budget_tokens;
-      j->reasoning_budget_inherited=policy.reasoning.budget_tokens!=0;
-    }
-    j->request.chat.reasoning.budget_set = 1;
+    j->request.chat.reasoning = lie_core_resolve_reasoning(
+        &j->request, &policy, &j->reasoning_budget_inherited);
     if (j->request.chat.reasoning.budget_tokens &&
         j->request.chat.reasoning.mode != LIE_THINKING_ON)
       goto prepare_failed;

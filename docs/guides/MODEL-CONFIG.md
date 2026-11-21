@@ -30,7 +30,13 @@ serving:
   max_active: 1
 generation:
   max_output_tokens: 128
+  preserve_thinking: true
 ```
+
+For Qwen chats, `generation.preserve_thinking` defaults to true. Set it to
+false to omit assistant reasoning frames from turns before the latest user
+message. Chat and Responses can override this setting per request. The
+reasoning effort and token budget are resolved independently.
 
 The model path is resolved relative to the configuration directory, then from
 configured role-specific roots. Recursive basename search is bounded and

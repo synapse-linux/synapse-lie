@@ -328,6 +328,18 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
 }
 lie_status lie_model_chat_tokens_ex(lie_model *m, const lie_chat_template *t, int32_t *out, size_t cap, size_t *needed, lie_error *e) {
     owner(m); assert(t && t->count && t->count<=LIE_CHAT_MAX_MESSAGES && t->tool_count<=LIE_CHAT_MAX_TOOLS);
+    if (t->messages[0].role == LIE_CHAT_SYSTEM &&
+        !strcmp(t->messages[0].content, "REASONING-HISTORY-FIXTURE")) {
+        assert(t->count == 4 && t->messages[2].role == LIE_CHAT_ASSISTANT);
+        const char *previous = t->details[2].reasoning_content;
+        assert(previous && !strcmp(previous, "prior"));
+        size_t bytes = t->reasoning.discard_history ? 0 : strlen(previous);
+        *needed = 4 + bytes;
+        if (*needed > cap) return error(e, LIE_BUFFER_SMALL, "fixture_history_bound");
+        for (size_t i = 0; i < 4; ++i) out[i] = i ? 10 : 0;
+        for (size_t i = 0; i < bytes; ++i) out[4 + i] = 128 + (unsigned char)previous[i];
+        return LIE_OK;
+    }
     if(t->messages[0].role==LIE_CHAT_SYSTEM&&!strcmp(t->messages[0].content,"TRUNCATION-FIXTURE")){
         *needed=4;for(size_t i=1;i<t->count;++i)*needed+=t->messages[i].bytes;
         if(*needed>cap)return error(e,LIE_BUFFER_SMALL,"fixture_history_bound");

@@ -62,6 +62,8 @@ void lie_model_config_apply(const lie_model_config *config,
         generation->max_output_tokens = profile->max_output_tokens;
     if (profile->thinking_mode_set && generation)
         generation->reasoning.mode = (lie_thinking_mode)profile->thinking_mode;
+    if (profile->preserve_thinking_set && generation)
+        generation->reasoning.discard_history = !profile->preserve_thinking;
     if (profile->reasoning_budget_set && generation) {
         generation->reasoning.budget_tokens = (uint32_t)profile->reasoning_budget;
         generation->reasoning.budget_set = true;

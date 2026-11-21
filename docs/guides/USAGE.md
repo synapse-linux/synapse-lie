@@ -368,7 +368,11 @@ Chat accepts `reasoning_effort` (`none`, `minimal`, `low`, `medium`, `high`,
 `xhigh`) and boolean `chat_template_kwargs.enable_thinking` and
 `.preserve_thinking`. `none` selects OFF. Include returned assistant
 `reasoning_content` beside content/tool calls in subsequent history. Streaming
-publishes `delta.reasoning_content`.
+publishes `delta.reasoning_content`. Both the server and core bench inherit
+`generation.preserve_thinking` from the model profile when the request omits
+this option. An explicit Chat `chat_template_kwargs.preserve_thinking` or
+Responses `reasoning.preserve_thinking` overrides the profile even when the
+request inherits its thinking mode.
 
 ```sh
 curl --fail http://127.0.0.1:8000/v1/chat/completions \

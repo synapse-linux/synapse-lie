@@ -329,7 +329,7 @@ static void reasoning_requests(void) {
                  : lie_chat_parse(request, strlen(request), "m", &r, error));
       assert(r.reasoning.effort == (lie_reasoning_effort)i);
       assert(r.reasoning.mode == (i ? LIE_THINKING_ON : LIE_THINKING_OFF));
-      assert(r.reasoning.budget_tokens == 0);
+      assert(r.reasoning.budget_tokens == 0 && !r.reasoning_history_set);
       lie_chat_free(&r);
     }
   }
@@ -354,13 +354,14 @@ static void reasoning_requests(void) {
   assert(lie_chat_parse(body, strlen(body), "m", &r, error));
   assert(r.reasoning.mode == LIE_THINKING_ON &&
          r.reasoning.effort == LIE_REASONING_XHIGH &&
-         !r.reasoning.discard_history);
+         r.reasoning_history_set && !r.reasoning.discard_history);
   assert(r.generation.temperature == 0 && r.generation.top_p == 1);
   lie_core_request input, owned;
   void *storage = NULL;
   lie_chat_core_request(&r, &input);
   assert(lie_core_input_copy(&input, &owned, &storage));
   lie_chat_free(&r);
+  assert(owned.reasoning_history_set && !owned.chat.reasoning.discard_history);
   assert(!strcmp(owned.chat.details[1].reasoning_content, "check 🙂"));
   free(storage);
   const char *responses =
@@ -372,9 +373,13 @@ static void reasoning_requests(void) {
       "text\",\"text\":\"Answer.\"}]},{\"role\":\"user\",\"content\":"
       "\"continue\"}]}";
   assert(lie_responses_parse(responses, strlen(responses), "m", &r, error));
-  assert(r.reasoning.mode == LIE_THINKING_ON && r.reasoning.discard_history &&
-         r.count == 3 && !strcmp(r.details[1].reasoning_content, "Check."));
+  assert(r.reasoning.mode == LIE_THINKING_ON && r.reasoning_history_set &&
+         r.reasoning.discard_history && r.count == 3 &&
+         !strcmp(r.details[1].reasoning_content, "Check."));
   lie_chat_free(&r);
+  const char *null_history =
+      "{\"model\":\"m\",\"input\":\"continue\",\"reasoning\":{\"preserve_thinking\":null}}";
+  assert(!lie_responses_parse(null_history, strlen(null_history), "m", &r, error));
   rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\","
           "\"reasoning_content\":\"bad role\"}]}");
   rejects("{\"model\":\"m\",\"messages\":[{\"role\":\"user\",\"content\":\"x\"}"

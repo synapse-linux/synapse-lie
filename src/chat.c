@@ -368,8 +368,10 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
         goto fail;
       out->reasoning.mode = mode;
     }
-    if (json_object_object_get_ex(v, "preserve_thinking", &flag))
+    if (json_object_object_get_ex(v, "preserve_thinking", &flag)) {
       out->reasoning.discard_history = !json_object_get_boolean(flag);
+      out->reasoning_history_set = true;
+    }
   }
   why = "invalid_reasoning_budget";
   if (json_object_object_get_ex(root, "reasoning_budget", &v)) {

@@ -34,6 +34,8 @@ Two reference replays then isolated those 18 blocks on the final SQLite query. E
 
 All 18 native-only and all 18 reference-only pooled keys belonged to the 5,176-token prompt when the reference received LIE’s current input. The first 2,048 tokens accounted for 14 native-only and seven reference-only keys. The second chunk accounted for four and five, and the final chunk for zero and six. Both engines selected the same 45 of the 48 groups covering the 192 reasoning tokens. This identifies which keys changed membership at the final query. A difference in the query can also change the rank of an older key. [Counts, score errors and physical token ranges](development/validation/mini-sqlite-indexer-key-age-2026-11-21.json).
 
+Two forced-close replays generated visible replies that Harbor rejected. SQLite seed 45 closes the JSON string for `analysis` at character offset 98 and emits a letter at offset 99, where the parser expects a delimiter. Cython seed 43 produces valid JSON with `analysis`, `commands` and `task_complete` but omits `plan`. Both errors occur in decoded model output. The independent fix to profile/request precedence for reasoning history is qualified on CPU. Its effect on original tasks remains unmeasured. [Paired replay evidence](development/validation/mini-original-empty-close-2026-11-21.json).
+
 ### Medium reasoning on the four original tasks with long replies
 
 All four original tasks passed with and without the 8,192-token reasoning limit. Within each LIE pair the server binary, model, MTP and sampling configuration matched. Elapsed times below come from the original task receipts. Gufo used a different quantization and its published first prompt counts match the `xhigh` template. Each cell represents one attempt.

@@ -47,6 +47,8 @@ typedef struct {
     bool reasoning_budget_set;
     int thinking_mode;
     bool thinking_mode_set;
+    bool preserve_thinking;
+    bool preserve_thinking_set;
 } lie_model_profile;
 
 typedef struct {

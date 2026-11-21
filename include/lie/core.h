@@ -25,7 +25,7 @@
 #define LIE_CORE_DEFAULT_OUTPUT 16384u
 #define LIE_CORE_TOKEN_BYTES 256u
 #define LIE_CORE_INPUT_BYTES (32u * 1024u * 1024u)
-#define LIE_CORE_REQUEST_ABI 14u
+#define LIE_CORE_REQUEST_ABI 15u
 #define LIE_SAMPLING_INHERIT_TEMPERATURE 1u
 #define LIE_SAMPLING_INHERIT_TOP_K 2u
 #define LIE_SAMPLING_INHERIT_TOP_P 4u
@@ -70,6 +70,7 @@ typedef struct {
     const char *schema_json;
     bool strict;
     bool truncate_oldest; /* Preserve system messages and the latest user turn. */
+    bool reasoning_history_set; /* Explicit chat history choice, including preserve. */
     const char *stop[LIE_STOP_MAX];
     size_t stop_count;
     lie_cache_metadata cache; /* Optional client-owned visible key / extension bytes. */
@@ -162,6 +163,12 @@ typedef struct {
     int32_t top_k;
 } lie_generation_policy;
 void lie_generation_policy_init(lie_generation_policy *);
+/* Resolve a chat request against its captured policy before prompt sizing.
+ * budget_inherited may be NULL. A nonzero result budget can still be clipped
+ * to the available output space when inherited. */
+lie_reasoning_options lie_core_resolve_reasoning(const lie_core_request *,
+                                                 const lie_generation_policy *,
+                                                 bool *budget_inherited);
 /* Captured for subsequently admitted jobs, including queued jobs. No provider
  * work, allocation or added thread. Explicit request limits exceeding policy
  * are refused; AUTO is bounded again after actual prompt preparation. */

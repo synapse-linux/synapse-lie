@@ -1,3 +1,7 @@
+## 2026-11-21 — Reasoning history in the shared chat path
+
+The core resolves the history setting independently of thinking mode, effort and budget. Bench and server accept the model profile setting `generation.preserve_thinking`. The regression test checks the actual prompt IDs from both clients for four combinations of inherited and explicit settings. This is a CPU contract test. The effect on original Mini replies remains open. [Model profile settings](guides/MODEL-CONFIG.md).
+
 ## 2026-11-21 — Visible answers after closing Qwen reasoning
 
 On three original empty turns, free continuation produced visible text in 3 of 8 paired replays. Adding the model's closing sequence at the recorded boundary produced visible text in all 8. Harbor accepted 6 replies, including three that marked the task complete. The other two had invalid JSON or missing fields. These diagnostics have no verifier reward. The production setting and original task scores are unchanged. [Counts by task, seed and parser outcome](development/validation/mini-original-empty-close-2026-11-21.json).

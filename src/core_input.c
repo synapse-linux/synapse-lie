@@ -253,7 +253,8 @@ bool lie_core_input_copy_sized(const lie_core_request *r, lie_core_request *out,
         r->chat.tool_count || r->chat.require_tool_call ||
         r->chat.reasoning.mode || r->chat.reasoning.effort ||
         r->chat.reasoning.discard_history || r->chat.reasoning.budget_tokens ||
-        r->chat.reasoning.budget_set || r->tool_choice != LIE_TOOLS_AUTO ||
+        r->chat.reasoning.budget_set || r->reasoning_history_set ||
+        r->tool_choice != LIE_TOOLS_AUTO ||
         r->named_tool)
       return false;
     if (r->kind == LIE_INPUT_TOKENS &&

@@ -27,6 +27,7 @@ typedef struct {
     const char *schema_json;
     bool strict;
     bool truncate_oldest;
+    bool reasoning_history_set;
     const char *stop[LIE_STOP_MAX];
     size_t stop_count;
     unsigned choices;

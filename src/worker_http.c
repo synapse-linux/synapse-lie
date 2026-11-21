@@ -11,6 +11,7 @@ void lie_chat_core_request(const lie_chat_request *r, lie_core_request *input) {
                           0,
                           {LIE_THINKING_DEFAULT, LIE_REASONING_DEFAULT, 0, 0, 0}};
   input->chat.reasoning = r->reasoning;
+  input->reasoning_history_set = r->reasoning_history_set;
   input->images = r->image_count ? r->images : NULL;
   input->image_count = r->image_count;
   input->max_tokens = r->max_tokens;

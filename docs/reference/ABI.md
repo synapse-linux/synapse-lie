@@ -834,7 +834,7 @@ these controls disables the active sequence's attention KV. The options
 structure changed and all static callers/providers must rebuild together; no
 numerical state format changed.
 
-The current source uses executor ABI 6, core request ABI 14 and Qwen chat
+The current source uses executor ABI 6, core request ABI 15 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
 and string values; zero requests bounded legacy C-string input. Non-string
@@ -846,6 +846,12 @@ The legacy Gufo-backed vision renderer accepts only arguments safe in its
 native XML-like tool frame; it refuses embedded NUL and frame delimiters until
 that media path uses the common C17 renderer. Ordinary text rendering uses the
 common renderer and its JSON fallback for those spans.
+
+Core request ABI 15 adds `reasoning_history_set` for message inputs. Set it
+when specifying `chat.reasoning.discard_history` explicitly, including zero
+for preserve. An initialized request inherits the policy when this flag and
+`discard_history` are both zero. Existing C callers that set `discard_history`
+to one continue to select discard. Rebuild callers with the matching header.
 
 Core request ABI14 adds `sampling_inherit`: a closed three-bit mask for omitted
 temperature/top-k/top-p. `lie_core_request_init` leaves zero, preserving direct

@@ -250,14 +250,14 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
     const char *const keys2[] = {"effort", "summary", "preserve_thinking"};
     if (!fields(v, keys2, 3))
       goto fail;
-    json_object *effort = get(v, "effort"), *summary = get(v, "summary"),
-                *preserve = get(v, "preserve_thinking");
+    json_object *effort = get(v, "effort"), *summary = get(v, "summary");
+    json_object *preserve = NULL;
     if (effort)
       json_object_object_add(chat, "reasoning_effort", json_object_get(effort));
     if (summary && !literal(summary, "auto") && !literal(summary, "concise") &&
         !literal(summary, "detailed"))
       goto fail;
-    if (preserve) {
+    if (json_object_object_get_ex(v, "preserve_thinking", &preserve)) {
       if (!json_object_is_type(preserve, json_type_boolean))
         goto fail;
       json_object *kwargs = get(chat, "chat_template_kwargs");
@@ -266,7 +266,7 @@ bool lie_responses_parse_history_detailed(const char *body, size_t bytes,
         json_object_object_add(chat, "chat_template_kwargs", kwargs);
       }
       if (!json_object_is_type(kwargs, json_type_object) ||
-          get(kwargs, "preserve_thinking"))
+          json_object_object_get_ex(kwargs, "preserve_thinking", NULL))
         goto fail;
       json_object_object_add(kwargs, "preserve_thinking",
                              json_object_get(preserve));

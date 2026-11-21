@@ -13,6 +13,26 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
          LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0, 0, 1, 0};
 }
+lie_reasoning_options lie_core_resolve_reasoning(const lie_core_request *request,
+                                                 const lie_generation_policy *policy,
+                                                 bool *budget_inherited) {
+  lie_reasoning_options result = request->chat.reasoning;
+  if (result.mode == LIE_THINKING_DEFAULT)
+    result.mode = policy->reasoning.mode;
+  if (result.effort == LIE_REASONING_DEFAULT)
+    result.effort = policy->reasoning.effort;
+  if (!request->reasoning_history_set && !result.discard_history)
+    result.discard_history = policy->reasoning.discard_history;
+  bool inherit = result.mode == LIE_THINKING_ON &&
+                 !result.budget_set && !result.budget_tokens;
+  if (inherit)
+    result.budget_tokens = policy->reasoning.budget_tokens;
+  if (budget_inherited)
+    *budget_inherited = inherit && result.budget_tokens != 0;
+  result.budget_set = 1;
+  return result;
+}
+
 void lie_job_completion_info_init(lie_job_completion_info *i){
   if(i)*i=(lie_job_completion_info){.abi_version=LIE_COMPLETION_ABI,
     .struct_bytes=sizeof(*i),.terminal_token=-1};
