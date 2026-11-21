@@ -1,0 +1,257 @@
+{
+  "answer_reserve": 480,
+  "shared_first_prompt_tokens": 7347,
+  "first_probe_common_output_tokens": 29,
+  "first_probe_seed": 42,
+  "later_probes_use_each_servers_own_history": true,
+  "original_task_per_arm": 1,
+  "original_task_seed_unspecified": true,
+  "control": {
+    "unscored_application_requests": [
+      {
+        "job": 1,
+        "cached_tokens": 0,
+        "limit": 512,
+        "reasoning_cap": 0,
+        "forced": 0,
+        "forced_offset": null,
+        "generated": 512,
+        "reasoning_tokens": 33,
+        "answer_bytes": 740,
+        "decode_seconds": 11.982864594,
+        "finish": 2
+      },
+      {
+        "job": 2,
+        "cached_tokens": 6144,
+        "limit": 512,
+        "reasoning_cap": 0,
+        "forced": 0,
+        "forced_offset": null,
+        "generated": 512,
+        "reasoning_tokens": 52,
+        "answer_bytes": 464,
+        "decode_seconds": 10.998812401,
+        "finish": 2
+      },
+      {
+        "job": 3,
+        "cached_tokens": 6144,
+        "limit": 512,
+        "reasoning_cap": 0,
+        "forced": 0,
+        "forced_offset": null,
+        "generated": 512,
+        "reasoning_tokens": 46,
+        "answer_bytes": 469,
+        "decode_seconds": 11.176218391,
+        "finish": 2
+      },
+      {
+        "job": 4,
+        "cached_tokens": 7316,
+        "limit": 512,
+        "reasoning_cap": 0,
+        "forced": 0,
+        "forced_offset": null,
+        "generated": 512,
+        "reasoning_tokens": 32,
+        "answer_bytes": 482,
+        "decode_seconds": 10.621173938,
+        "finish": 2
+      }
+    ],
+    "scored": {
+      "scope": "halo-q2-mini-sqlite-object-20261121-r1337",
+      "attempts": 1,
+      "plan_sha256": "26b73c35951691d6b6fa81c7a5a77012a00c38a5ba6cd80d40820ec8306b392e",
+      "task_checksum": "9c751950f646a92c680821c70eb8d0337214e043f77d5b4c2b232f76e41c4e9e",
+      "server_sha256": "5a6f4b484c0f8fadcbd8d65ec352283a2c07dda5ab7e19382ae70775bd3ad48d",
+      "receipt_sha256": "a37d89bf643b1061ca21e5f8bf5792245b7ef5672eb980d40e9e95373a99eb73",
+      "trajectory_sha256": "1369054f9874a0405ad73eff373f31d0f2d79a9e35e84077800b2af73546d0ae",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "verifier": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "checks": {
+        "test_outputs.py::test_sqlite_compiled": "passed",
+        "test_outputs.py::test_sqlite_in_path": "passed",
+        "test_outputs.py::test_gcov_enabled": "passed"
+      },
+      "wall_seconds": 338.213475,
+      "phase_seconds": {
+        "environment_setup": 7.559915,
+        "agent_setup": 33.411691,
+        "agent_execution": 255.143013,
+        "verifier": 20.094272
+      },
+      "model_requests": 10,
+      "physically_matched_turns": 10,
+      "terminal_commands": 20,
+      "parser_warnings": 0,
+      "turns_with_empty_or_parser_feedback": [],
+      "generated_tokens": 2835,
+      "reasoning_tokens": 792,
+      "forced_reasoning_tokens": 0,
+      "exact_loops": 0,
+      "core_rates": {
+        "prefill": 1126.5442829309934,
+        "decode": 38.187427981848856
+      },
+      "object_guard": true,
+      "loop_policy": "close-reasoning",
+      "requested_effort": "medium",
+      "mtp": true,
+      "dry_history_tokens": 64,
+      "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+      "source_archive_sha256": "9c84cbb90c2ad76361b6826b60b006a7f033729185fd29e1cfb326e2453699cb",
+      "lease_policy": "owner-waived-five-fds",
+      "verified_hashes": 372,
+      "initial_external_exit": 1,
+      "recheck_exit": 0,
+      "initial_ports_free": {
+        "19880": false,
+        "8000": false
+      },
+      "recheck_ports_free": {
+        "19880": true,
+        "8000": true
+      },
+      "strong_sha256": "f245f93a4bd9d1959b1a768a047c35ff08b1781f845d0ed2c4b513a1a8759934",
+      "release_sha256": "921a6c7eb1d37e068ec7f0306e07e2bbdf0054a762071fd7cf1fe97667e95dd0"
+    },
+    "scored_requests_with_forced_tokens": []
+  },
+  "candidate": {
+    "unscored_application_requests": [
+      {
+        "job": 1,
+        "cached_tokens": 0,
+        "limit": 512,
+        "reasoning_cap": 32,
+        "forced": 3,
+        "forced_offset": 29,
+        "generated": 512,
+        "reasoning_tokens": 31,
+        "answer_bytes": 757,
+        "decode_seconds": 12.320458711,
+        "finish": 2
+      },
+      {
+        "job": 2,
+        "cached_tokens": 6144,
+        "limit": 512,
+        "reasoning_cap": 32,
+        "forced": 3,
+        "forced_offset": 29,
+        "generated": 512,
+        "reasoning_tokens": 31,
+        "answer_bytes": 658,
+        "decode_seconds": 11.872877765,
+        "finish": 2
+      },
+      {
+        "job": 3,
+        "cached_tokens": 6144,
+        "limit": 512,
+        "reasoning_cap": 32,
+        "forced": 3,
+        "forced_offset": 29,
+        "generated": 512,
+        "reasoning_tokens": 31,
+        "answer_bytes": 679,
+        "decode_seconds": 11.371497106,
+        "finish": 2
+      },
+      {
+        "job": 4,
+        "cached_tokens": 7316,
+        "limit": 512,
+        "reasoning_cap": 32,
+        "forced": 3,
+        "forced_offset": 29,
+        "generated": 512,
+        "reasoning_tokens": 31,
+        "answer_bytes": 666,
+        "decode_seconds": 11.19904448,
+        "finish": 2
+      }
+    ],
+    "scored": {
+      "scope": "halo-q2-mini-sqlite-reserve-20261121-r1338",
+      "attempts": 1,
+      "plan_sha256": "fe7705199a784747ec38326c5609a2af25013d428b9053efc53ab1803ddcb4e3",
+      "task_checksum": "9c751950f646a92c680821c70eb8d0337214e043f77d5b4c2b232f76e41c4e9e",
+      "server_sha256": "33c1f258ea042c7e15596dd2e21618ee20424fdb678c083472c6996c7cd90b14",
+      "receipt_sha256": "12de2b16f4d57bcd0b5a6d63699623c97e2ce752272ab05609ac6f29ca977fbf",
+      "trajectory_sha256": "eb68d1bfe45c687902460e502b97077063b2d3e8b9aa979d1e04e7a807972ae6",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "verifier": {
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0
+      },
+      "checks": {
+        "test_outputs.py::test_sqlite_compiled": "passed",
+        "test_outputs.py::test_sqlite_in_path": "passed",
+        "test_outputs.py::test_gcov_enabled": "passed"
+      },
+      "wall_seconds": 436.727597,
+      "phase_seconds": {
+        "environment_setup": 7.568315,
+        "agent_setup": 33.493142,
+        "agent_execution": 352.457804,
+        "verifier": 20.997729
+      },
+      "model_requests": 11,
+      "physically_matched_turns": 11,
+      "terminal_commands": 24,
+      "parser_warnings": 0,
+      "turns_with_empty_or_parser_feedback": [],
+      "generated_tokens": 4482,
+      "reasoning_tokens": 2320,
+      "forced_reasoning_tokens": 0,
+      "exact_loops": 0,
+      "core_rates": {
+        "prefill": 1207.1134841129815,
+        "decode": 36.194369714617146
+      },
+      "object_guard": true,
+      "loop_policy": "close-reasoning",
+      "requested_effort": "medium",
+      "mtp": true,
+      "dry_history_tokens": 64,
+      "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+      "source_archive_sha256": "9c84cbb90c2ad76361b6826b60b006a7f033729185fd29e1cfb326e2453699cb",
+      "lease_policy": "owner-waived-five-fds",
+      "verified_hashes": 376,
+      "initial_external_exit": 1,
+      "recheck_exit": 0,
+      "initial_ports_free": {
+        "19880": false,
+        "8000": false
+      },
+      "recheck_ports_free": {
+        "19880": true,
+        "8000": true
+      },
+      "strong_sha256": "f6d38743aa8caa36196aee2ce06575b594e1ad6c02cac0558f0e2327af10b113",
+      "release_sha256": "2d1ba67a30bfe891e118136d075a017b4280fe449d9192ced47614950d8c77ae"
+    },
+    "scored_requests_with_forced_tokens": []
+  }
+}

@@ -1,3 +1,17 @@
+## 2026-11-21 — Original SQLite with a visible-answer reserve
+
+SQLite passed its three stock checks in 7 min 17 s. The server produced
+11 agent turns with zero blank replies, parser warnings or exact loops.
+The 480-token reserve never triggered in the scored task. The previous
+medium run passed in 5 min 38 s with 10 turns. The current trajectory
+generated 4,482 tokens, including 2,320 reasoning tokens.
+
+Four separate 512-token application requests exercised the reserve. On
+the matched cold request, both servers generated the same first 29 tokens
+at seed 42. The candidate then emitted the three configured closing tokens.
+Both servers filled the output limit and returned visible content.
+[Paired probe and original task results](development/validation/mini-sqlite-answer-reserve-r1338-2026-11-21.json).
+
 ## 2026-11-21 — Reserve visible-answer space at the actual output limit
 
 The shared core can reserve output tokens after the model's reasoning-close

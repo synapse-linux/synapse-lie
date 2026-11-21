@@ -99,9 +99,17 @@ def inspect(folder, reader, parser, receipt_pin=None):
             == sum(x["blank"] for x in turns), "physical and server empty-answer count")
     command_args = plan["server_arguments"]
     initial_check = stage / "external-check.json"
-    reconciliation = proof["postrelease_reconciliation"]
-    require(sha(initial_check) == reconciliation["original_external_sha256"], "original external check")
-    external = reconciliation["fresh_external"]
+    reconciliation = proof.get("postrelease_reconciliation")
+    initial_exit = read(stage / "external-check-exit.json")["actual_exit_code"]
+    external = read(initial_check)
+    recheck_exit = None
+    if reconciliation:
+        require(sha(initial_check) == reconciliation["original_external_sha256"] and
+                reconciliation["actual_fresh_exit_code"] == 0, "reconciled external check")
+        external = reconciliation["fresh_external"]
+        recheck_exit = 0
+    else:
+        require(initial_exit == 0, "failed external check requires independent reconciliation")
     require(external["passed"] and external["registry_tail"]["receipt_sha256"] == proof["release_sha256"],
             "external checker release identity")
     return dict(scope=folder.name, attempts=plan["evaluation"]["attempts"], plan_sha256=proof["plan_sha256"],
@@ -123,8 +131,7 @@ def inspect(folder, reader, parser, receipt_pin=None):
                 parser_sha256=plan["harbor_original_sources"][PARSER],
                 source_archive_sha256=plan["benchmark_source_manifest"]["archive_sha256"],
                 lease_policy=plan["lease_policy"], verified_hashes=proof["artifact_hashes_verified"],
-                initial_external_exit=read(stage/"external-check-exit.json")["actual_exit_code"],
-                recheck_exit=reconciliation["actual_fresh_exit_code"],
+                initial_external_exit=initial_exit, recheck_exit=recheck_exit,
                 initial_ports_free=read(initial_check)["ports_free"], recheck_ports_free=external["ports_free"],
                 strong_sha256=proof["strong_sha256"], release_sha256=proof["release_sha256"])
 

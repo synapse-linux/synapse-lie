@@ -94,9 +94,30 @@ Each had ended at its length limit with every output token in reasoning.
 The first differing token would occur at offsets 15,869 and 245,917
 respectively. The other 1,033 requests stopped or closed reasoning earlier.
 These include every request in the R1094 medium and R1118 high suites.
+In those two suites, 179 of the 932 naturally stopped replies with both
+channels used more than 512 tokens after reasoning. A reserve guarantees
+room to start the answer. The space needed to finish it varies by turn.
 The replay measures which original generations would change. A new
 generation is required to measure the answer, task result and elapsed time.
 [Physical counts, affected requests and receipt hashes](development/validation/mini-answer-reserve-exposure-2026-11-21.json).
+
+R1338 exercised the reserve on original weights with ROCm 10, medium
+thinking and embedded MTP. Four application probes used a 512-token output
+limit with 480 tokens reserved. Each generated the full three-token
+reasoning close at offset 29. The cold request matched the control's
+7,347 input tokens and first 29 output tokens with seed 42 and zero cache
+hits. The candidate returned 757 visible bytes and the control returned
+740. Both reached the output limit. Each server's subsequent probes used
+its own conversation history.
+
+In the separate stock SQLite task the reserve triggered on zero of 11
+requests. Harbor accepted all 11 replies and the three verifier checks
+passed. The task took 436.73 s, compared with 338.21 s for R1337. The
+current run generated 1,647 more tokens, including 1,528 more reasoning
+tokens. The two independent trajectories do not isolate a speed effect.
+Whether the reserve produces a usable answer on an originally empty
+length-limited request remains open.
+[Both scopes, verifier outcomes, timings and physical probe results](development/validation/mini-sqlite-answer-reserve-r1338-2026-11-21.json).
 
 Stock Terminus asks the model to confirm its first completion declaration.
 Across the 15 selected-medium trials with an agent trajectory, each follow-up

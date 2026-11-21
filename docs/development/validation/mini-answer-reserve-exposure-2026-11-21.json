@@ -116,7 +116,14 @@
           "historical_finish": 2,
           "outcome": "different_ids"
         }
-      ]
+      ],
+      "post_reasoning_tokens_on_stop_with_both_channels": {
+        "requests": 15,
+        "over_reserve": 0,
+        "p50": 196,
+        "p95": 486,
+        "maximum": 486
+      }
     },
     {
       "scope": "halo-q2-mini-length8-full-20261114-r1094",
@@ -126,7 +133,14 @@
       "outcomes": {
         "not_reached": 401
       },
-      "affected": []
+      "affected": [],
+      "post_reasoning_tokens_on_stop_with_both_channels": {
+        "requests": 399,
+        "over_reserve": 39,
+        "p50": 204,
+        "p95": 892,
+        "maximum": 3124
+      }
     },
     {
       "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
@@ -136,7 +150,14 @@
       "outcomes": {
         "not_reached": 547
       },
-      "affected": []
+      "affected": [],
+      "post_reasoning_tokens_on_stop_with_both_channels": {
+        "requests": 533,
+        "over_reserve": 140,
+        "p50": 312,
+        "p95": 1804,
+        "maximum": 8269
+      }
     },
     {
       "scope": "halo-q2-mini-cython-object-20261121-r1332",
@@ -159,7 +180,14 @@
           "historical_finish": 2,
           "outcome": "different_ids"
         }
-      ]
+      ],
+      "post_reasoning_tokens_on_stop_with_both_channels": {
+        "requests": 30,
+        "over_reserve": 2,
+        "p50": 261,
+        "p95": 631,
+        "maximum": 749
+      }
     },
     {
       "scope": "halo-q2-mini-cython-loop-close-20261121-r1336",
@@ -169,7 +197,14 @@
       "outcomes": {
         "not_reached": 25
       },
-      "affected": []
+      "affected": [],
+      "post_reasoning_tokens_on_stop_with_both_channels": {
+        "requests": 25,
+        "over_reserve": 3,
+        "p50": 310,
+        "p95": 526,
+        "maximum": 595
+      }
     },
     {
       "scope": "halo-q2-mini-sqlite-object-20261121-r1337",
@@ -179,7 +214,14 @@
       "outcomes": {
         "not_reached": 10
       },
-      "affected": []
+      "affected": [],
+      "post_reasoning_tokens_on_stop_with_both_channels": {
+        "requests": 10,
+        "over_reserve": 0,
+        "p50": 210,
+        "p95": 295,
+        "maximum": 295
+      }
     }
   ]
 }

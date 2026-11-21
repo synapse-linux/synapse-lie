@@ -38,6 +38,7 @@ def audit(folder, reserve):
     seen = set()
     affected = []
     outcomes = Counter()
+    post_reasoning = []
     for path in sorted((q / "request-witness").glob("*.0.witness.json")):
         witness = checked(path)
         job = witness["job_id"]
@@ -50,6 +51,8 @@ def audit(folder, reserve):
         require(set(request) <= {"model", "messages"} and request.get("messages"), "stock chat request")
         require(witness["reasoning_token_limit"] == 0, "effective pre-existing cap")
         capacity = witness["output_token_limit"]
+        if witness["finish"] == 1 and 0 < witness["reasoning_tokens"] < witness["output_tokens"]:
+            post_reasoning.append(witness["output_tokens"] - witness["reasoning_tokens"])
         require(capacity > reserve + len(SUFFIX), "reserve does not fit historical reply")
         budget = capacity - reserve
         start = budget - len(SUFFIX)
@@ -68,8 +71,15 @@ def audit(folder, reserve):
                                  output_limit=capacity, first_forced_offset=start,
                                  historical_finish=witness["finish"], outcome=outcome))
     require(seen == set(tasks), "missing original physical requests")
+    post_reasoning.sort()
+    tail = dict(requests=len(post_reasoning), over_reserve=sum(n > reserve for n in post_reasoning))
+    if post_reasoning:
+        tail["p50"] = post_reasoning[(len(post_reasoning) - 1) // 2]
+        tail["p95"] = post_reasoning[(95 * len(post_reasoning) - 1) // 100]
+        tail["maximum"] = post_reasoning[-1]
     return dict(scope=folder.name, plan_sha256=proof["plan_sha256"], strong_sha256=proof["strong_sha256"],
-                requests=len(seen), outcomes=dict(sorted(outcomes.items())), affected=affected)
+                requests=len(seen), outcomes=dict(sorted(outcomes.items())), affected=affected,
+                post_reasoning_tokens_on_stop_with_both_channels=tail)
 
 
 if __name__ == "__main__":

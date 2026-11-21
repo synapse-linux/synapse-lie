@@ -1,3 +1,13 @@
+## 2026-11-21 — SQLite answer-reserve trial released
+
+The R1338 supervisor acquired the window at 18:00:28 UTC under the owner's
+five-FD waiver and recorded release at 18:09:06 UTC. The initial external
+check reported that ports 8000 and 19880 were unavailable for binding.
+The first recheck also exited 1. At 18:10:45 UTC the original checker
+passed with both ports available and the matching registry receipt.
+Local collection verified 376 artifact hashes.
+[Strong closure, release and check results](development/validation/mini-sqlite-answer-reserve-r1338-2026-11-21.json).
+
 ## 2026-11-21 — Original Mini SQLite task released
 
 R1337 recorded release at 17:36:41 UTC under the owner's five-FD waiver.
