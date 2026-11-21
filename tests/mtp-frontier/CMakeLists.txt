@@ -32,6 +32,8 @@ if(LIE_SANITIZERS)
 endif()
 enable_testing()
 add_test(NAME mtp-frontier-gdn-boundary COMMAND frontier-gdn-boundary)
+add_test(NAME mtp-frontier-gdn-boundary-review
+  COMMAND "${Python3_EXECUTABLE}" -B "${CMAKE_CURRENT_LIST_DIR}/gdn-boundary-review.py")
 add_test(NAME mtp-frontier-capture-contract
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/contract.py" $<TARGET_FILE:frontier-fixture>)
 set_tests_properties(mtp-frontier-capture-contract PROPERTIES TIMEOUT 60)

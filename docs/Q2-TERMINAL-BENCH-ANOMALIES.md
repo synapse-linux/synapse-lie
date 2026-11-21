@@ -183,6 +183,14 @@ requires transposing the reference history and checking that the two overlapping
 lags are bit-identical within each engine. Original-weight state capture remains
 pending. [Scalar fits, source rows and host tests](development/validation/mini-sqlite-gdn-boundary-r1295-2026-11-21.json).
 
+The state comparison reproduced the archived layer 0 RMS error of `7.31e-8`
+against the independent fixed-input FP64 calculation. Swapping the two 128-wide
+matrix axes raised RMS to `0.06548` and increased the error in every one of the
+48 heads. A separate synthetic check detected a single changed value in the V
+history and rejected a misaligned pair of snapshots. These checks qualify the
+reader. The original SQLite layer 46 state at positions 5,366 and 5,367 still
+requires measurement. [Host results and physical token hashes](development/validation/mini-sqlite-gdn-history-r1296-2026-11-21.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in
