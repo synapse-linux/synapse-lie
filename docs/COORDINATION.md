@@ -1,3 +1,7 @@
+## 2026-11-21 — Cython exact-context continuation window R1349 released
+
+The .157 keeper admitted four bounded original-weight continuations at 21:44:45 UTC under the owner's five-FD waiver. All four exited zero and the independent reviewer passed. Release was recorded at 22:01:14 UTC. The external checker found no owned process or KFD client in two scans, verified both ports and confirmed unchanged model metadata. Local collection verified 58 artifact hashes and replayed the original reviewer. [Plan, review, strong closure and release hashes](development/validation/mini-cython-late-reserve-r1349-2026-11-21.json).
+
 ## 2026-11-21 — R1347 and R1348 regex-log continuation windows released
 
 R1347 ran eight bounded continuations under the owner's five-FD waiver and released at 21:32:23 UTC. R1348 admitted four more at 21:35:13 UTC and released at 21:39:36 UTC. An earlier R1348 pre-admission check omitted the predecessor plan digest required by its verifier. The corrected check passed before stage. The local reviews matched the remote reviews. Both external checkers passed with two empty owned-process and KFD scans, free ports and unchanged model metadata. Local collections verified 86 and 58 hashes respectively. [R1347 receipts](development/validation/mini-regex-matched-budget-r1347-2026-11-21.json) · [R1348 receipts](development/validation/mini-regex-correct-draft-r1348-2026-11-21.json).

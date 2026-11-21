@@ -1,6 +1,27 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Reserving the last 512 tokens at the Cython context limit
+
+The original Cython request consumed all 246,432 output tokens in reasoning, with 89 min 55 s of core decode. Its next request recovered by editing the NumPy compatibility script. That accepted repair occupied 630 physical tokens after the answer separator. Replaying its first 512 answer tokens yielded a parser rejection.
+
+Four original-weight continuations resumed the first request at reasoning token 245,917 with the same earlier physical prompt and history. The two controls spent all 515 remaining positions in reasoning and produced zero visible bytes. Closing reasoning with the model's three-token separator left 512 positions for a new answer.
+
+| Seed | Newly sampled answer tokens | Stock Harbor result | Proposed action |
+| --- | ---: | --- | --- |
+| 42 | 127 | Accepted | Print a status marker |
+| 19 | 281 | Accepted with warnings | Send two interrupts, a newline, then print a marker and the working directory |
+
+Neither response proposed a source edit or claimed task completion. The late reserve recovered a visible action in both samples. It did not recover the time already spent in reasoning or demonstrate a successful repair. The archived early close at token 1,551 produced source edits for both of these seeds. The original task passed with the native retry. No command from the four continuations was executed or scored.
+
+Across the two historical full suites, 893 of 948 physical replies closed reasoning after emitting at least one reasoning token. Of these, 891 used exactly the three token IDs supplied by the intervention. Another 39 replies closed immediately and 16 never emitted the close token. This checks the separator against spontaneous output. The position of an intervention remains a separate choice. [Physical replay, source retry, cohort counts and verified release](development/validation/mini-cython-late-reserve-r1349-2026-11-21.json).
+
+## November 21 — Commands in six hidden drafts and their native retries
+
+Six high-thinking replies ended naturally after a complete JSON draft in the reasoning channel. Each delivered zero visible bytes. Stock Harbor rejected all six and executed zero commands on those turns. The offline comparison joined each draft and its next parser-accepted response to the original physical tokens and native trajectory. Only one draft matched the later command inputs, order, durations and completion flag. Ignoring durations gave the same one match. It occurred in `extract-elf`, whose final verifier awarded zero.
+
+In all six cases the next HTTP request carried an empty assistant message and the same 176 bytes of native parser feedback. None of the six requests included the complete hidden draft. The six recovery sequences generated 7,260 additional tokens and spent 191.865 seconds in core decode, including one intervening rejected reply. The original task verifier did not evaluate any hidden draft. Forwarding hidden reasoning to the agent would change five of these six observed actions. [Per-turn counts, action digests and original outcomes](development/validation/mini-hidden-draft-retries-2026-11-21.json).
+
 ## November 21 — Closing reasoning after a correct regex draft
 
 The first complete passing pattern identified in the second recorded reply ended at output token 18,091. Two original-weight continuations from that exact prefix consumed 2,048 more tokens each with reasoning still open. Asking the model to finish its reasoning at that same point produced two visible replies, in 974 and 449 tokens. Stock Harbor accepted both. Both proposed working on day-of-month fragments. Neither action delivered the complete pattern to the requested file. In both replies at least one 30-day expression omitted days 10, 11, 19, 20, 21 and 29.
