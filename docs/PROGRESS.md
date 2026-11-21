@@ -1,3 +1,13 @@
+## 2026-11-21 — Independent repeat of the original Mini regex-log task
+
+The second Q2 medium trial with an 8,192-token reasoning limit passed in
+6 min 41 s. The previous trial took 6 min 52 s and the matched unlimited
+control took 16 min 32 s. The repeat generated 11,775 tokens and received
+four visible replies. Its saved expression accepted the 31st of April, June,
+September and November. The original verifier awarded full credit. The
+third physical prompt included the failing April example and its match.
+The agent marked the task complete. [Original receipts and independent checks](development/validation/mini-regex-budget-repeat-r1317-2026-11-21.json).
+
 ## 2026-11-21 — Quality of the faster regex-log solution
 
 The 6 min 52 s LIE trial first wrote a pattern that returned the first of

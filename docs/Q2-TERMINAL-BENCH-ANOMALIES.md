@@ -434,6 +434,19 @@ Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
 task and build-cython-ext. The four matched comparisons appear above.
 [Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
 
+On November 21 a second original trial with the same binary, model and 8,192-token
+limit passed in 6 min 41 s. All four replies had visible content and the parser
+accepted them without warnings. The first turn wrote the final expression. It
+matched all 366 valid dates in the calendar probe and also accepted four impossible
+ones. It selected November 31 over an earlier valid date on three of the 2,498 ASCII
+checks. The agent's own terminal check matched April 31. The CPU decoder recovered
+the 851 bytes of user feedback, including the match, from the 3,203 physical input
+IDs of turn 3. The comparison excludes eight trailing linefeeds. On turn 3 the
+agent accepted the result and requested completion, which it confirmed on turn 4.
+A04 stays open. These two unseeded trials cannot attribute the difference in the
+saved expressions to the reasoning limit.
+[Trial, captured feedback and independent checks](development/validation/mini-regex-budget-repeat-r1317-2026-11-21.json).
+
 An offline check also exercised decimal octets 0–300 in each position,
 leading zeros, ASCII boundaries, the last valid date and isolation between
 log lines. On 2,498 inputs the first saved R1280 expression failed 12

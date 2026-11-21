@@ -35,3 +35,28 @@ Each record gives the native result, wall time and parser diagnostics for its tw
 - [PyPI and SQLite](../../../../../development/validation/mini-heldout-medium-r1260-2026-11-19.json).
 
 [Previous full medium run and all 19 reference times](MINI-MEDIUM-CORE19-R1094-COMPARISON.md).
+
+## Independent regex-log repeats
+
+Both capped trials used the same LIE binary, Q2 weights, embedded MTP, ROCm 10,
+medium effort and sampling settings. The 8,192-token reasoning limit applied
+per reply. Only the first reply reached it on either trial. Times include the
+original Harbor setup, agent and verifier.
+
+| Original regex-log trial | Wall time | Generated tokens | Core decode (tok/s) | Reward | Impossible dates accepted in 30 probes |
+|---|---:|---:|---:|---:|---:|
+| LIE, matched unlimited control | 16:32 | 35,767 | 41.06 | 1 | 0 |
+| LIE, 8,192 limit, November 20 | 6:52 | 12,078 | 40.86 | 1 | 0 |
+| LIE, 8,192 limit, November 21 | 6:41 | 11,775 | 39.99 | 1 | 4 |
+| Gufo, published Q4 MTP-7 | 16:44 | — | — | 1 | 0 |
+
+The repeat saved 9 min 50 s against the matched unlimited control. Most of
+the time saving came from generating fewer tokens. All four replies were
+visible and Harbor recorded zero parser warnings or rejections. The token-loop
+detector recorded zero episodes. Core prefill was 1,174.06 tok/s on this task.
+The independent checks found that the saved expression accepted the 31st of
+April, June, September and November. The 25 original verifier input lines
+still yielded all nine expected matches. The retained archive now contains
+18 distinct original regex-log receipts across profiles, with 14 passes,
+two reward-zero failures and two exceptions.
+[Timings, task receipts, feedback, calendar probes and release](../../../../../development/validation/mini-regex-budget-repeat-r1317-2026-11-21.json).

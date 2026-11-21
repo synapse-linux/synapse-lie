@@ -1,3 +1,11 @@
+## 2026-11-21 — Original Mini regex-log repeat released
+
+R1317 admitted one original task on .157 at 07:25:32 UTC and released the five
+FDs at 07:33:00 UTC. The first external check exited 1 on port availability.
+The same checker subsequently exited 0 with both ports free and two empty
+process-group and KFD scans. Collection verified all 344 hashes. The original
+failed receipt is retained. [Plan, task and release receipts](development/validation/mini-regex-budget-repeat-r1317-2026-11-21.json).
+
 ## 2026-11-21 — Cold history replay released
 
 R1314 used the existing boot that started at 21:48:39 UTC on November 20.
