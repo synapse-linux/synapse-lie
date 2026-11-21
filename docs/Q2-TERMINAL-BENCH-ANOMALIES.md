@@ -30,6 +30,26 @@ establish which token choices remain possible at recorded prefixes. A fresh
 draw can take a different path when a stop token is removed.
 [Archived cohort replay](development/validation/mini-reasoning-answer-cohort-2026-11-21.json).
 
+### JSON syntax and command fidelity
+
+Across the same 230 original replies, LIE’s existing JSON-object grammar
+accepted 223 of the 226 replies Harbor accepted. It rejected the first
+prose before the object in regex-log turns 1 and 3 and Cython turn 39.
+Its stop remained unavailable on the three empty answers. This replay
+used the captured output bytes, including reasoning, up to the first
+refused byte or the original end.
+
+On scheduler turn 29 the grammar first refused the literal tab at offset
+1601 in the visible answer (counting from zero). In an offline copy, encoding that tab as `\t`
+preserved every decoded JSON field. The original Harbor parser then
+accepted both commands. In the measured next-token distribution at that
+position, 94.38% of the probability yielded parseable JSON when the
+recorded suffix was kept fixed. Every such substitution changed the
+decoded command arguments. Whether those changes would solve the task
+is unknown. The original trial, including its recovery turn and passing
+verifier, keeps its recorded outcome.
+[First refused bytes and conditional probabilities](development/validation/mini-json-prefix-cohort-2026-11-21.json).
+
 ### JSON mode on the reproduced empty nginx reply
 
 The LIE HTTP server received the exact 5,843-token input from nginx turn 3

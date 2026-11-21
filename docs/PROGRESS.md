@@ -1,3 +1,12 @@
+## 2026-11-21 — JSON syntax on the original medium Mini replies
+
+LIE’s JSON-object grammar located the scheduler’s literal tab and would
+also have changed three replies Harbor accepted with leading prose.
+Escaping the tab in a read-only replay preserved both command arguments.
+The measured single-token alternatives that parsed successfully all
+changed those arguments when the original suffix was retained.
+[Cohort and limits of the comparison](Q2-TERMINAL-BENCH-ANOMALIES.md#json-syntax-and-command-fidelity).
+
 ## 2026-11-21 — Qwen stop policy checked against the medium Mini cohort
 
 On the 230 hash-verified original replies, the opt-in allowed all recorded
