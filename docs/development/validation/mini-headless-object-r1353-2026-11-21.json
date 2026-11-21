@@ -1,0 +1,141 @@
+{
+  "scope": "halo-q2-mini-headless-object-20261121-r1353",
+  "plan_sha256": "bd1f38211a4e8b75b741a8737106b68ba7196883874d888b1cf8c9bd1fbad34b",
+  "server_source": "e849ddbf0",
+  "configuration": "Original Q2 Mini, ROCm 10, medium, embedded MTP, 262144 physical context, auto RAM KV, DRY multiplier 1, allowed length 8, last 64, --require-reasoning-object. One unseeded original trial.",
+  "native": {
+    "label": "halo-q2-mini-headless-object-20261121-r1353",
+    "task": "headless-terminal",
+    "native_receipts": 1,
+    "plan_sha256": "bd1f38211a4e8b75b741a8737106b68ba7196883874d888b1cf8c9bd1fbad34b",
+    "strong_sha256": "747c26dd3458519e38c8d2e08995dcb15716bc6d2317c20a21a2cc3bbe11efe3",
+    "release_sha256": "ac1db2ae8c279b11dc98dba75ab53cde10dcb059208dd9211781cfe7f0613ee9",
+    "inventory_verified": 365,
+    "receipt_sha256": "afa726aaed9c7d072a52bfc56fcfd96387bbd624216dc72d265618f4eafb540f",
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "wall_seconds": 458.084258,
+    "checks": [
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed",
+      "passed"
+    ],
+    "recorded_agent_turns": 9,
+    "scheduler_deltas": {
+      "generated_tokens": 9295,
+      "reasoning_tokens": 3925,
+      "failed": 0,
+      "cancelled": 0,
+      "output_validation_errors": 0,
+      "reasoning_only_stops": 0,
+      "length_in_reasoning": 0,
+      "length_in_answer": 0,
+      "forced_reasoning_tokens": 0
+    },
+    "natural_empty_ends": {
+      "empty_open": 0,
+      "empty_closed": 0,
+      "empty_no_reasoning": 0
+    },
+    "token_loop_deltas": {
+      "episodes": 0,
+      "reasoning_episodes": 0,
+      "answer_episodes": 0,
+      "stopped_jobs": 0
+    },
+    "saved_witnesses": 9,
+    "longest_witness": {
+      "job_id": 9,
+      "output_tokens": 3851,
+      "reasoning_tokens": 275,
+      "finish": 1,
+      "reasoning_token_limit": 0,
+      "forced_reasoning_tokens": 0,
+      "physical_ids_complete": true,
+      "retired": true
+    }
+  },
+  "task_checksum": "2780a403d561b00752bb52c27a6150bafc35b126d96a716af20d696fca8b55a2",
+  "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "trajectory_sha256": "96874379c68c718e348ed94505f32972e59ea9df2df219ba0e17f474e3ed71c0",
+  "scored_task": {
+    "task": "headless-terminal",
+    "passed": true,
+    "rewards": {
+      "reward": 1.0
+    },
+    "exception_info": null,
+    "runner_exit": 0,
+    "original_task_seconds": 458.084258,
+    "command_seconds": 463.16184060199885,
+    "prefill_tps": 1211.1863249677867,
+    "decode_tps": 35.843265113402175,
+    "reasoning_tokens": 3925,
+    "mtp_drafted_tokens": 7282,
+    "mtp_accepted_tokens": 5287,
+    "result_sha256": "afa726aaed9c7d072a52bfc56fcfd96387bbd624216dc72d265618f4eafb540f"
+  },
+  "task_parser_rejections": {},
+  "executed_terminal_calls": 12,
+  "empty_waits": 0,
+  "accepted_warning_turns": [
+    3
+  ],
+  "warning": "Turn 3 closed a valid object, then emitted a closing square bracket and closing brace separated by whitespace. The relaxed object policy permits trailing bytes. Harbor accepted the reply with one warning.",
+  "historical_same_task": {
+    "medium_baseline_s": 3912.159976,
+    "medium_baseline_reward": 0,
+    "medium_baseline_turns": 135,
+    "medium_baseline_parser_rejections": 29,
+    "earlier_selected_medium_s": 279.453714,
+    "earlier_selected_medium_reward": 1,
+    "earlier_selected_medium_turns": 7,
+    "earlier_selected_medium_parser_rejections": 0,
+    "published_gufo_Q4_s": 5029.657
+  },
+  "operational": {
+    "original_review_exit": 1,
+    "original_review_sha256": "2d3d50b3022b76ad2751ec4592897eaaa22ac5b0ed735895ed3b9653d1466dab",
+    "original_review_mismatches": {
+      "dry_allowed_length": {
+        "expected_by_reader": 11,
+        "frozen_and_executed": 8
+      },
+      "dry_multiplier": {
+        "expected_by_reader": 5.359375,
+        "frozen_and_executed": 1
+      }
+    },
+    "local_replay_passed": true,
+    "issued_strong_passed": false,
+    "original_release_passed": false,
+    "released_at": "2026-11-21T22:58:34.638634+00:00",
+    "original_external_exit": 1,
+    "original_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "fresh_external_exit": 0,
+    "fresh_external_passed": true,
+    "fresh_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "owned_scans": 2,
+    "registry_release_sha256": "ac1db2ae8c279b11dc98dba75ab53cde10dcb059208dd9211781cfe7f0613ee9",
+    "original_receipts_preserved": true,
+    "collection_hashes_verified": 365
+  },
+  "suite_scores": {
+    "last_full_medium": 16,
+    "last_full_high": 16,
+    "tasks_per_full_suite": 19
+  },
+  "conclusion": "The native verifier passed all seven checks. The two stochastic trials used different server builds and terminal sessions. This comparison alone cannot assign the wall-time or score difference to the JSON policy."
+}

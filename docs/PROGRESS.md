@@ -1,3 +1,11 @@
+## November 21 — Original medium headless-terminal passed all seven checks
+
+The JSON-object trial took 458.084 s and completed nine agent turns with zero
+rejections and one parser warning. Core rates were 1,211.19 prefill and 35.84
+decode tokens/s. The full medium run had taken 3,912.160 s and failed command
+cancellation. The native task score and the separate plan review failure are
+retained. [Original receipt and offline review](development/validation/mini-headless-object-r1353-2026-11-21.json).
+
 ## November 21 — Medium headless-terminal parser failures
 
 Joining each of 135 native replies to its recorded model call attributes

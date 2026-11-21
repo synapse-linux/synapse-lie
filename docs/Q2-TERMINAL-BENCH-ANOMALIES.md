@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Original headless-terminal passed with the medium JSON-object policy
+
+| Original headless-terminal trial | Wall time | Agent turns | Parser rejections | Task reward |
+|---|---:|---:|---:|---:|
+| Full medium suite, DRY length 8 | 1:05:12 | 135 | 29 | 0 |
+| Earlier single task, DRY length 11 | 4:39 | 7 | 0 | 1 |
+| New single task, DRY length 8 and visible JSON-object constraint | 7:38 | 9 | 0 | 1 |
+
+The new trial passed all seven verifier checks, including command cancellation,
+which had failed in the full suite. The nine replies had no empty answer or
+detected token loop. Harbor issued one warning on the third reply. After the
+complete JSON object, the model emitted another closing bracket and brace.
+The relaxed object grammar allows this suffix. The original parser accepted
+the action. The full-suite scores remain 16/19 at both medium and high.
+
+The plan reviewer had inherited the earlier trial's DRY settings and exited
+one. A local replay against the frozen settings passed after verifying the
+365 collected hashes. A fresh external check verified release. The native
+verifier result, failed review and first external check remain in the evidence.
+One unseeded trial does not isolate the effect of the constraint on wall time
+or task reward. [Task receipt, timings and independent checks](development/validation/mini-headless-object-r1353-2026-11-21.json).
+
 ## November 21 — Premature stops in headless-terminal at medium thinking
 
 Stock Harbor rejected 29 of 135 replies on the failed medium run. Those replies

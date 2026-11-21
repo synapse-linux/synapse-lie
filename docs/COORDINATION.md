@@ -1,3 +1,13 @@
+## 2026-11-21 — R1353 released after the original headless-terminal task
+
+The keeper recorded release on .157 at 22:58:34 UTC. The original task exited
+zero. The operational review exited one because its expected DRY settings were
+stale. The original strong and release receipts preserve that failure. The first
+external check also reported both ports occupied. The unchanged checker later
+passed on the same boot and registry release, with both ports free, empty
+owned process and KFD scans, and no owned containers. Local collection
+verified 365 hashes. [Release lineage and post-release checks](development/validation/mini-headless-object-r1353-2026-11-21.json).
+
 ## 2026-11-21 — R1352 released after six numerical replays
 
 The .157 keeper admitted the six original-weight replays at 22:39:15 UTC under
