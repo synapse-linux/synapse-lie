@@ -75,6 +75,12 @@ static lie_qual_hcp *hc_precision;
 #endif
 #include "decode_stage_copy.h"
 #endif
+#ifdef LIE_QUAL_SQLITE_NATIVE_INDEXER
+#ifndef LIE_QUAL_DECODE_STAGES
+#error "SQLite indexer capture requires the decode-stage layer anchor"
+#endif
+#include "sqlite_native_indexer.h"
+#endif
 #if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
 #include "activation_frontier_trace.h"
 static lie_qual_activation_trace *activation_trace;
@@ -287,6 +293,12 @@ static bool precision_write(void *data,enum lie_qual_hcp_row role,const float *v
 #endif
 #if defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_DECODE_STAGES)
 struct activation_output { int dir; json_object *inventory; };
+#ifdef LIE_QUAL_SQLITE_NATIVE_INDEXER
+static bool indexer_write(void *context, const char *name, const void *data, size_t bytes) {
+    struct activation_output *out = context;
+    return blob(out->dir, name, data, bytes, out->inventory);
+}
+#endif
 static bool activation_write(void *data,uint32_t layer,enum lie_qual_activation_component role,
     const float *values,size_t count) {
     struct activation_output *out=data;char name[64];
@@ -686,8 +698,18 @@ static bool prime(lie_sequence *sequence, const int32_t *prompt, size_t prompt_c
 #ifdef LIE_QUAL_DECODE_STAGES
         if(i+1==prefix_count) {
             if(!lie_qual_decode_stages_begin(activation_trace)) return false;
+#ifdef LIE_QUAL_SQLITE_NATIVE_INDEXER
+            if (!lie_qual_sqlite_indexer_begin(activation_trace, indexer_write, activation_trace->context)) {
+                (void)lie_qual_decode_stages_end();
+                return false;
+            }
+#endif
             bool forwarded=force_token(sequence,prefix[i],prompt_count+i+1,error);
-            return lie_qual_decode_stages_end() && forwarded;
+            bool captured = lie_qual_decode_stages_end();
+#ifdef LIE_QUAL_SQLITE_NATIVE_INDEXER
+            captured = lie_qual_sqlite_indexer_end() && captured;
+#endif
+            return captured && forwarded;
         }
 #endif
         if(!force_token(sequence,prefix[i],prompt_count+i+1,error)) return false;
