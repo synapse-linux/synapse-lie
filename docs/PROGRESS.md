@@ -1,3 +1,14 @@
+## 2026-11-21 — Verified command boundaries in the Mini terminal recordings
+
+The two Cython diagnostic replies produced three newline warnings. All three
+identified the tmux key `C-c`. A separate scored Cython recording confirms
+that the original harness delivered that key as a single interrupt byte.
+Across 1,009 scored agent turns, 23 warnings included two cases of adjacent
+shell commands. In both, the model closed its JSON string before supplying a
+line feed. The parser, agent and terminal preserved the original input.
+Both tasks eventually passed. The Cython loop intervention still needs a
+scored run. [Counts, token checks and terminal recording hashes](development/validation/mini-command-boundaries-2026-11-21.json).
+
 ## 2026-11-21 — Close an exact loop during reasoning
 
 An opt-in shared-core policy accepts the model's closing tokens when an

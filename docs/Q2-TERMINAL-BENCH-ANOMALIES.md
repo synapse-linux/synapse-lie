@@ -241,6 +241,23 @@ One supplied a command object where the client expected an array. Five of
 these six were followed immediately by an accepted turn. The counts cover
 four selected cohorts. [Per-seed results, parser counts and release receipts](development/validation/mini-cython-loop-action-r1335-2026-11-21.json).
 
+All three missing-newline warnings in those two diagnostic replies applied
+to `C-c`. In turn 59 of a separate scored Cython run, the terminal recorded
+the expected interrupt byte and returned a shell prompt before the next input.
+The diagnostic replies themselves were never executed.
+
+In the four scored cohorts, Harbor forwarded 23 command-level newline
+warnings across 16 of 1,009 agent turns. Eighteen identified Ctrl+C, one
+identified Ctrl+Z and two identified a literal `q` followed by a shell prompt.
+The other two were adjacent shell commands in turn 9 of `pypi-server` and
+`break-filter-js-from-html`. Both scored tasks eventually passed. In each
+case the physical output IDs decoded to a closed JSON string without a line
+feed. The accepted calls matched the full recorded terminal input and the
+terminal echoed the two pieces together. At these two token decisions the
+DRY repetition penalty changed neither the sampled closing-quote score nor
+any token that could begin the JSON spelling of a line feed. In `pypi-server`
+it lowered the score of one other token. [Per-turn audit and checksums](development/validation/mini-command-boundaries-2026-11-21.json).
+
 Replaying the current report-only detector on all 547 physical requests in
 the high suite and 401 in the medium suite found zero reasoning-loop alerts.
 One medium request triggered an alert in the visible answer. In the 31-request
