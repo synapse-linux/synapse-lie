@@ -1,3 +1,14 @@
+## 2026-11-21 — Original Mini Cython task released
+
+The Nov 20 .157 reboot at 21:48:39 UTC preceded the R1336 window. R1336
+acquired five original FDs on Nov 21 at 16:56:12 UTC and released them
+at 17:22:38 UTC. The native reward was 1 and independent review passed.
+The first post-release check found ports 8000 and 19880 unavailable for
+binding. The first recheck also exited 1. The same checker passed at
+17:24:01 UTC, including both ports and two empty retirement scans.
+Collection verified 432 hashes and retained the initial failed receipts.
+[Scope and release hashes](development/validation/mini-cython-loop-close-r1336-2026-11-21.json).
+
 ## 2026-11-21 — HTTP format comparison on the original nginx input released
 
 R1325 was admitted at 09:38:34 UTC and released at 09:40:31 UTC. Four

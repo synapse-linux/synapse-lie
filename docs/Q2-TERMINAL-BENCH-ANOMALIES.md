@@ -286,6 +286,17 @@ replacement answer takes, and whether it passes the verifier, depend on a
 fresh trial. The audit checks every physical request, including retries
 absent from the native agent trajectory. It distinguishes a trial in which
 the intervention fired from a pass in which no loop occurred.
+
+The original Cython task then ran once with `--loop-detection close-reasoning`,
+medium thinking, embedded MTP and the original 64-token DRY history. It
+passed 11 of 11 verifier checks in 25 min 08 s. All 25 physical model
+requests matched Harbor turns. There were zero empty answers, parser
+rejections, parser warnings, exact token loops or forced closing tokens.
+The intervention remained idle throughout this scored trial. The earlier
+64-token report-only trial took 1 h 56 min, the 256-token report-only trial
+took 27 min 19 s, and the published Gufo Q4 trial took 1 h 34 min 07 s.
+The three LIE runs had independent agent trajectories and unspecified seeds.
+[Scored trial, physical request counts and core timings](development/validation/mini-cython-loop-close-r1336-2026-11-21.json).
 [Scored controls and two forced-prefix diagnostic controls](development/validation/mini-cython-loop-burst-boundaries-2026-11-21.json).
 
 Some previously accepted replies exceeded an 8,192-token reasoning cap.

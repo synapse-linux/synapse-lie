@@ -1,3 +1,14 @@
+## 2026-11-21 — Original Cython score with the reasoning-loop policy
+
+Stock Mini/Harbor passed all 11 verifier checks in 25 min 08 s on .157.
+The run used ROCm 10, medium thinking, embedded MTP and a 64-token DRY
+history. All 25 model requests matched recorded agent turns. The detector
+observed zero exact loops and issued zero forced reasoning tokens.
+The 70 terminal commands requested a total of 705.8 s in capped waits.
+Core prefill and decode measured 1,191.66 and 40.46 tokens/s, respectively.
+The active intervention has separate evidence from two fixed-prefix replays.
+[Native timings, comparison and release receipts](development/validation/mini-cython-loop-close-r1336-2026-11-21.json).
+
 ## 2026-11-21 — Verified command boundaries in the Mini terminal recordings
 
 The two Cython diagnostic replies produced three newline warnings. All three
