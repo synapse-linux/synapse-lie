@@ -1,3 +1,7 @@
+## 2026-11-21 — R1343 Cython burst-offset continuations released
+
+An initial local freeze check omitted the predecessor plan digest argument required by its external verifier. It stopped before admission. The corrected check passed before admission at 19:49:27 UTC. All 16 bounded continuations and the independent reviewer exited 0. The keeper released at 20:01:30 UTC under the five-FD waiver. The external verifier passed both owned-process scans, the KFD, port, model metadata and registry checks. The local replay matched the remote review and verified 142 artifact hashes. [Scope and receipts](development/validation/mini-cython-draft-burst-r1343-2026-11-21.json).
+
 ## 2026-11-21 — Four Cython continuations released
 
 R1342 was admitted at 19:30:03 UTC after the R1341 port recheck passed. All four continuations and the independent reviewer exited 0. The keeper released at 19:33:37 UTC. The first external check exited 0 with two empty owned scans. Local collection verified 58 artifact hashes.

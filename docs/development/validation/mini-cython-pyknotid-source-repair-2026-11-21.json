@@ -1,0 +1,121 @@
+{
+  "tag": "0.5.3",
+  "original_commit": "441c807dbec2ee32e1da572e24e58d52a4eb7afa",
+  "observed_trajectory_sha256": "23ccb63a660f1492fccef00450b5853589de79ac32630a08e3e39aa0a52d3e57",
+  "numerical_plan_sha256": "a6e650a96aa3f5a2aa16074d399164192a9ae7603229499fc2481aa73278608e",
+  "source_url": "https://github.com/SPOCKnots/pyknotid/tree/441c807dbec2ee32e1da572e24e58d52a4eb7afa",
+  "package_sources": 47,
+  "input_manifest_sha256": "5681e6ce64762b9a4e7b286ab44874fd51e09ac2ec353ea61e045aa640eb78af",
+  "original_repair": {
+    "changed_files": {
+      "pyknotid/invariants.py": "2364d265669b3a5537373773edbee5dd761aa638b316fbbeac86e6558ac6ea30",
+      "pyknotid/make/periodic_knot.py": "936a49d9f07ca6fa36829dd7eccbaeddb0b30f3c05cd4ff7aa20e9b0bd8694fc",
+      "pyknotid/representations/dtnotation.py": "f3189ad89c894d03c671c6f323a52ec24424a96b9b655352e5b1f9457d7ed6e7",
+      "pyknotid/representations/gausscode.py": "cb0579e5c29930558388b40f1dea23860a2b51f177fe5ddba609af3f46167c24",
+      "pyknotid/representations/representation.py": "20a280b37ae9c20220171fc8b4f577e56567cf0076e490272a3780ed27b7dfff",
+      "pyknotid/simplify/octree.py": "ebd178e3770bd2c485da50547d9b622b6d6b5475561970a319457e5aeb11cb63",
+      "pyknotid/spacecurves/ccomplexity.pyx": "a40abc199d8ff17a55fdf8f11266a4d5c9e8ade4245b87c937919a9ed223cc93",
+      "pyknotid/spacecurves/knot.py": "a9dcde2dd684c8682cf4603cbbb3ec14b91e4ece09a1dc980bd40fd34b280ce1",
+      "pyknotid/spacecurves/openknot.py": "0e93757a05b76494a87a9e4222dbdce7d3ecabf0709c8670374c7d3aab6a0698",
+      "pyknotid/spacecurves/periodiccell.py": "d4020834fa0edc204e03e415c59e623e6035f19cc6a835d82fba3bd45c915489",
+      "pyknotid/spacecurves/spacecurve.py": "fa04abca737686850c478e8cac8a90deaff08259a1b6383cc15bcb282af66ad2"
+    },
+    "changed_lines": 30,
+    "target_spellings_before": {
+      "bool": 7,
+      "complex": 3,
+      "float": 6,
+      "int": 16
+    },
+    "target_spellings_after": {},
+    "other_member_occurrences_lost": {}
+  },
+  "candidates": [
+    {
+      "differences_from_native_repair": {
+        "pyknotid/representations/representation.py": {
+          "different_lines": [
+            500,
+            501
+          ],
+          "same_python_ast": false
+        },
+        "pyknotid/spacecurves/openknot.py": {
+          "different_lines": [
+            1241
+          ],
+          "same_python_ast": true
+        }
+      },
+      "seed": 42,
+      "output_sha256": "de636ccf6c6a40a03fd10ff3373e3e4638357a37313d18ac960da95b862cdbd5",
+      "changed_files": {
+        "pyknotid/invariants.py": "2364d265669b3a5537373773edbee5dd761aa638b316fbbeac86e6558ac6ea30",
+        "pyknotid/make/periodic_knot.py": "936a49d9f07ca6fa36829dd7eccbaeddb0b30f3c05cd4ff7aa20e9b0bd8694fc",
+        "pyknotid/representations/dtnotation.py": "f3189ad89c894d03c671c6f323a52ec24424a96b9b655352e5b1f9457d7ed6e7",
+        "pyknotid/representations/gausscode.py": "cb0579e5c29930558388b40f1dea23860a2b51f177fe5ddba609af3f46167c24",
+        "pyknotid/representations/representation.py": "2a02c25f24598a7f0a3f7739336e7d60458ea155ee9ddfea669f308059e55906",
+        "pyknotid/simplify/octree.py": "ebd178e3770bd2c485da50547d9b622b6d6b5475561970a319457e5aeb11cb63",
+        "pyknotid/spacecurves/ccomplexity.pyx": "a40abc199d8ff17a55fdf8f11266a4d5c9e8ade4245b87c937919a9ed223cc93",
+        "pyknotid/spacecurves/knot.py": "a9dcde2dd684c8682cf4603cbbb3ec14b91e4ece09a1dc980bd40fd34b280ce1",
+        "pyknotid/spacecurves/openknot.py": "e0982f938294f512a2ae0d852144163651e5d1993120de593544b29d0809aa46",
+        "pyknotid/spacecurves/periodiccell.py": "d4020834fa0edc204e03e415c59e623e6035f19cc6a835d82fba3bd45c915489",
+        "pyknotid/spacecurves/spacecurve.py": "fa04abca737686850c478e8cac8a90deaff08259a1b6383cc15bcb282af66ad2"
+      },
+      "changed_lines": 30,
+      "target_spellings_before": {
+        "bool": 7,
+        "complex": 3,
+        "float": 6,
+        "int": 16
+      },
+      "target_spellings_after": {},
+      "other_member_occurrences_lost": {}
+    },
+    {
+      "differences_from_native_repair": {
+        "pyknotid/representations/representation.py": {
+          "different_lines": [
+            500,
+            501
+          ],
+          "same_python_ast": false
+        },
+        "pyknotid/spacecurves/openknot.py": {
+          "different_lines": [
+            1241
+          ],
+          "same_python_ast": true
+        }
+      },
+      "seed": 19,
+      "output_sha256": "ab47c68398cdbc11e3b0cfe3ae5fabaecea5c800fe3aba9f52c03b7553a9fb97",
+      "changed_files": {
+        "pyknotid/invariants.py": "2364d265669b3a5537373773edbee5dd761aa638b316fbbeac86e6558ac6ea30",
+        "pyknotid/make/periodic_knot.py": "936a49d9f07ca6fa36829dd7eccbaeddb0b30f3c05cd4ff7aa20e9b0bd8694fc",
+        "pyknotid/representations/dtnotation.py": "f3189ad89c894d03c671c6f323a52ec24424a96b9b655352e5b1f9457d7ed6e7",
+        "pyknotid/representations/gausscode.py": "cb0579e5c29930558388b40f1dea23860a2b51f177fe5ddba609af3f46167c24",
+        "pyknotid/representations/representation.py": "2a02c25f24598a7f0a3f7739336e7d60458ea155ee9ddfea669f308059e55906",
+        "pyknotid/simplify/octree.py": "ebd178e3770bd2c485da50547d9b622b6d6b5475561970a319457e5aeb11cb63",
+        "pyknotid/spacecurves/ccomplexity.pyx": "a40abc199d8ff17a55fdf8f11266a4d5c9e8ade4245b87c937919a9ed223cc93",
+        "pyknotid/spacecurves/knot.py": "a9dcde2dd684c8682cf4603cbbb3ec14b91e4ece09a1dc980bd40fd34b280ce1",
+        "pyknotid/spacecurves/openknot.py": "e0982f938294f512a2ae0d852144163651e5d1993120de593544b29d0809aa46",
+        "pyknotid/spacecurves/periodiccell.py": "d4020834fa0edc204e03e415c59e623e6035f19cc6a835d82fba3bd45c915489",
+        "pyknotid/spacecurves/spacecurve.py": "fa04abca737686850c478e8cac8a90deaff08259a1b6383cc15bcb282af66ad2"
+      },
+      "changed_lines": 30,
+      "target_spellings_before": {
+        "bool": 7,
+        "complex": 3,
+        "float": 6,
+        "int": 16
+      },
+      "target_spellings_after": {},
+      "other_member_occurrences_lost": {}
+    }
+  ],
+  "new_model_requests": 0,
+  "candidate_commands_executed": 0,
+  "candidate_installations": 0,
+  "new_task_receipts": 0
+}

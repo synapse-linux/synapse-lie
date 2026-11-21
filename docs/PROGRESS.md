@@ -1,6 +1,10 @@
+## 2026-11-21 — Cython repair through a full MTP commit interval
+
+The two controls with open reasoning produced zero answer bytes at the 2,048-token limit. In the 14 closed samples at offsets one through seven, Harbor parsed every answer. Eleven reproduced the full early source edit on the 47 pinned package sources. Three commands had incorrect substitutions or a missing Python function. The final task reward and the exact commit boundary in the historical request are unknown for these counterfactuals. The next-burst close remains experimental. [Per-seed and per-offset results](development/validation/mini-cython-draft-burst-r1343-2026-11-21.json).
+
 ## 2026-11-21 — Cython repair action sampled at the second draft
 
-Both original-weight continuations with an early reasoning close produced a repair command. Both controls consumed the entire 2,048-token allowance inside reasoning. One candidate introduced a separate alias error in four of 12 legal-name probes. The experiment measured generated actions and left the task score unchanged.
+Both original-weight continuations with an early reasoning close produced a repair command. Both controls consumed the entire 2,048-token allowance inside reasoning. One candidate introduced a separate alias error in four of 12 legal-name probes. A static replay on the 47 upstream package sources from the scored task found byte-identical results for both sampled repairs and removal of 32 obsolete NumPy name occurrences in 11 files. [Source replay](development/validation/mini-cython-pyknotid-source-repair-2026-11-21.json). The experiment measured generated actions and left the task score unchanged.
 [Results and release receipts](development/validation/mini-cython-second-draft-r1342-2026-11-21.json).
 
 ## 2026-11-21 — Original regex-log repeat

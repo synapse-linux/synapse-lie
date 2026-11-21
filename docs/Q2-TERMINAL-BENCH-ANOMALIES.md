@@ -1,6 +1,25 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Effect of the MTP commit position on Cython repair
+
+LIE can first request a reasoning close at the next committed decode boundary. An eight-token MTP burst can extend seven tokens past the end of the draft. The original trial retained the physical IDs but omitted individual burst boundaries. R1343 therefore sampled each possible delay using the same model, original prompt, original continuation prefix and two seeds. The previous R1342 experiment covers the zero-token delay. At delay seven the open controls each exhausted 2,048 generated tokens with zero answer bytes.
+
+| Additional original tokens before closure | Seed 42 | Seed 19 |
+| ---: | --- | --- |
+| 0 (R1342) | Full source edit | Full source edit |
+| 1 | Changed zero files | Full source edit |
+| 2 | Full source edit | Left six integer aliases |
+| 3 | Full source edit | Full source edit |
+| 4 | Full source edit | Called undefined `re.seb` before the first write |
+| 5 | Full source edit | Full source edit |
+| 6 | Full source edit | Full source edit |
+| 7 | Full source edit | Full source edit |
+
+“Full source edit” means the literal substitutions reproduce the same bytes as both zero-delay samples on all 47 package sources of the observed pyknotid 0.5.3 commit. The edit removes 32 obsolete NumPy names on 30 lines in 11 files. The literal replacements in the two historical reasoning drafts at tokens 808 and 1,551 also produce these exact bytes. The original request spent 5,395 s in decode and returned no visible reply. The two expressions that differ from the native retry are discussed below. All 14 delayed close samples stopped naturally within 494–843 new tokens and produced a response that the original Harbor parser accepted. One response contained text outside its JSON. Eleven of the 14 proposed the full source edit. At delay one the seed-42 expression over-escaped its pattern and matched no targeted name.
+
+Accepting an answer at the next available MTP boundary fixed the empty output in these samples. The source comparison exposed three incomplete or invalid repairs among those accepted responses. The study covers one historical request, reconstructed penalty history and fresh seeds. It did not execute generated commands, exercise production burst scheduling or produce a new task reward. The late-close behavior remains unpromoted. [Per-position outputs, upstream-source replay and release receipts](development/validation/mini-cython-draft-burst-r1343-2026-11-21.json).
+
 ## November 21 — Cython continuations at the second structured draft
 
 The original Cython request contained the terminal's Python error and printed a second complete repair draft inside reasoning by output token 1,551. Its first exact-cycle alert occurred at 28,838. R1342 compared four original-weight continuations at the earlier boundary. Every arm shared the original 15,712-token prompt and 1,551 output IDs. The close arms supplied the three existing reasoning-close IDs before sampling. Each arm had 2,048 new output tokens available.
@@ -10,7 +29,7 @@ The original Cython request contained the terminal's Python error and printed a 
 | 42 | 2,048 tokens, no visible answer | 650 tokens, one accepted command |
 | 19 | 2,048 tokens, no visible answer | 696 tokens, one accepted command |
 
-Both close arms proposed rewriting and running the repair script. Each proposed script parsed as Python and contained 12 compilable NumPy alias substitutions. All 12 intended aliases mapped to the expected spelling in each arm. Seed 42 also changed four legal names, including `np.floating` to `np.float64ing`. Seed 19 preserved all 12 legal control names. The commands were inspected as data. Their effect on the actual project and its verifier remains unmeasured. The earlier sampled closures at token 28,838 returned a search or a working-directory query.
+Both close arms proposed rewriting and running the repair script. Each proposed script parsed as Python and contained 12 compilable NumPy alias substitutions. All 12 intended aliases mapped to the expected spelling in each arm. Seed 42 also changed four legal names, including `np.floating` to `np.float64ing`. Seed 19 preserved all 12 legal control names. A static replay then applied their literal replacements to the 47 Python and Cython sources at the exact upstream commit recorded in the trial. Both samples produced byte-identical edits on this source. They changed 30 lines across the same 11 files as the original agent retry, removed all 32 targeted legacy names, and preserved the other observed NumPy member names. Compared with the native retry, two expressions in the samples use NumPy integer conversion for rounded node indices where the retry uses Python integer conversion. Another line differs only in spacing. The candidates have no build or task-verifier result. [Pinned source comparison](development/validation/mini-cython-pyknotid-source-repair-2026-11-21.json). The earlier sampled closures at token 28,838 returned a search or a working-directory query.
 
 A CPU replay across 1,048 hash-verified requests also tested a rule independent of Harbor field names. It looked for two complete JSON objects starting on separate lines, separated only by JSON whitespace, with the same keys and value types. The only hit was this Cython request at tokens 808 and 1,551. It hit none of the 1,016 requests with a visible response and missed the other nine that exhausted their output without an answer. This measures the frequency of the pattern in these requests. A serving implementation would also need to act at an actual committed MTP burst boundary. [Replay and per-scope counts](development/validation/mini-adjacent-objects-2026-11-21.json).
 
