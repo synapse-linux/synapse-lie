@@ -1,3 +1,8 @@
+## 2026-11-21 — Original regex-log repeat
+
+The Q2 medium MTP trial passed in 25 min 59 s. Core decode used 23 min 49 s across five responses. The first two accounted for 22 min 33 s. The final regular expression passed all 396 calendar and 2,498 ASCII probes. Stock Harbor accepted five replies and warned on three. The published Gufo trial passed in 16 min 44 s. The faster previous LIE trial passed in 6 min 41 s and accepted four invalid dates in the separate calendar checks.
+[Original reward, physical turns, timings and calendar checks](development/validation/mini-regex-loop1024-r1341-2026-11-21.json).
+
 ## 2026-11-21 — Cython loop and the visible recovery action
 
 The terminal traceback and ready shell prompt reached the model. Two complete

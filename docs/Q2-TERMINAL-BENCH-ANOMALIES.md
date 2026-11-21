@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Repeat of regex-log with medium thinking and a 1,024-token loop period
+
+Stock Harbor awarded 1.0 in 25 min 59 s. All five physical responses matched the native trajectory. Harbor accepted all five and warned on three about text before the JSON object. It also warned about a missing command newline in turn one. The model twice wrote a script with an undefined `OCLET` name and sent two interrupts at a ready shell. The next physical prompt contained the complete 1,110-byte native feedback including the misspelling. The model replaced the script and completed the task.
+
+The first two responses took 8 min 19 s and 14 min 15 s of core decode. The five responses used 55,015 reasoning tokens among 58,722 generated tokens. No exact loop, forced closure, empty reply, failed inference or parser rejection was recorded. Exact-loop detection had no trigger on this long trajectory.
+
+| Original regex-log trial | Native time | Reward | Invalid dates accepted in 396 separate calendar checks |
+| --- | ---: | ---: | ---: |
+| LIE Q2, medium, R1341 | 25:59 | 1 | 0 |
+| LIE Q2, medium, 8,192 reasoning tokens and additional DRY breaker, R1317 | 6:41 | 1 | 4 |
+| Published Gufo Q4 MTP7 | 16:44 | 1 | 0 |
+
+The final R1341 pattern also passed all 2,498 existing ASCII probes. R1317 accepted the 31st of April, June, September and November. The three profiles and sampled trajectories differ. This single task supports the observed time and quality differences. Their cause remains open.
+
+[Original reward, physical turns, timings and calendar checks](development/validation/mini-regex-loop1024-r1341-2026-11-21.json).
+
 ### A02 — stop before a plain-text answer
 
 Seed 43 exposed a natural stop while reasoning was open in the original

@@ -1,3 +1,8 @@
+## 2026-11-21 — Original regex-log repeat released
+
+R1341 was admitted at 19:00:45 UTC and released at 19:28:05 UTC under the five-FD waiver. The original external checker found both ports unavailable to bind. Its first repeat exited 1 and its second exited 0 at 19:29:12 UTC. The second repeat verified both ports, model metadata, retirement and the registry release. Collection verified 352 artifact hashes.
+[Original reward, physical turns, timings and calendar checks](development/validation/mini-regex-loop1024-r1341-2026-11-21.json).
+
 ## 2026-11-21 — SQLite answer-reserve trial released
 
 The R1338 supervisor acquired the window at 18:00:28 UTC under the owner's
