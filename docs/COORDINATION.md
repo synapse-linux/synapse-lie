@@ -1,3 +1,7 @@
+## 2026-11-21 — Native SQLite indexer replay released
+
+One original-weight fixed-prefix replay ran under plan `65f828bc04b1f34b228e9b97bc30d8be6d95e680f70ef4634518a7169aa3dd6f`. The keeper released .157 at 02:01:54 UTC. External verification passed, the independent review reproduced locally and all 150 collected hashes matched. [Receipts](development/validation/mini-sqlite-native-indexer-r1304-2026-11-21.json).
+
 ## 2026-11-21 — SQLite final-query key-mask diagnostic released
 
 All four fixed-prefix replays completed on .157 under plan `bb5b3893b4dbe09965314fa81089197ed670a9757a9cf44ce9e4329e15be1472`. The independent review and external release verification passed. The collector verified all 456 artifacts, and the local review matched the remote review. [Masks, measurements and release receipts](development/validation/mini-sqlite-qsa-budget-r1303-2026-11-21.json).

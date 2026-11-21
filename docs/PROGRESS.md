@@ -1,3 +1,7 @@
+## 2026-11-21 — Actual SQLite decode indexer scores match the host reconstruction
+
+At layer 47, a replay of the original SQLite prefix reproduced all 1,342 native scores from the query and F16 pooled keys. LIE selected the expected 512 blocks on those scores. With LIE's current input, the reference chose 18 different blocks. The local independent review verified all 150 collected artifact hashes after release. [Native operands, selected blocks and release](development/validation/mini-sqlite-native-indexer-r1304-2026-11-21.json).
+
 ## 2026-11-21 — SQLite indexer membership at the last token
 
 Giving the reference engine the native block 47 input changed 52 of its 2,051 visible keys. With both masks limited to 512 complete blocks, 499 blocks were common to the two runs. The native diagnostic client now captures the selected bit mask, the scores used to form it and the operands needed for an independent score check. The client links to the same model archives as the earlier SQLite decode replay. Four host checks passed. The native mask comparison awaits execution. [Evidence and host checks](development/validation/mini-sqlite-indexer-membership-r1304-host-2026-11-21.json).
