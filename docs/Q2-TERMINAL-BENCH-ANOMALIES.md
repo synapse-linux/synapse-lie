@@ -3,6 +3,8 @@
 
 **November 21 status. Five of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers) and A04 (incorrect task output) remain open. A03 has a verified infrastructure correction for the two affected task images. [Native setup results](#recording-tool-setup-on-the-original-task-images). A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
+For the SQLite empty reply, a CPU check compared the existing activations from three retired windows. At block 46, the sum of the two separate history-buffer changes differed from their measured joint change by 5.40% RMS relative to that joint change. This rose to 42.25% at block 47 attention. A follow-up diagnostic can match both history buffers and all four current residual streams in one replay. Fifteen host checks passed. The effect on the end-of-turn score still requires the combined original-weight replay. [Archived measurements and host checks](development/validation/mini-sqlite-matched-input-host-r1301-2026-11-21.json).
+
 ### Medium reasoning on the four original tasks with long replies
 
 All four original tasks passed with and without the 8,192-token reasoning limit. Within each LIE pair the server binary, model, MTP and sampling configuration matched. Elapsed times below come from the original task receipts. Gufo used a different quantization and its published first prompt counts match the `xhigh` template. Each cell represents one attempt.

@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite stop diagnostic with matched inputs
+
+At the last recorded SQLite turn 8 position, the four archived block 46 attention rows show an interaction between the previous recurrent state and convolution history. The RMS interaction was 5.40% of the joint activation change at block 46 and 42.25% at block 47 attention. The two isolated substitutions at block 46, current input alone and history alone, moved the attention row in different directions (cosine −0.208). These values come from archived single-position replays. A CPU fixture now verifies a combined transfer, including the byte comparison on all four current residual streams, the order of the cache and residual writes, and propagation of an original executor error. All 15 host checks passed. The joint original-weight GPU replay remains pending. [Measurements and host qualification](development/validation/mini-sqlite-matched-input-host-r1301-2026-11-21.json).
+
 ## 2026-11-21 — Original Mini recording-tool setup qualified on both affected images
 
 Harbor timed out at its 120-second installer deadline in both empty-cache trials at 96 KiB/s. With a private image-bound APT cache it started the recorder in 5.65–7.55 s across four trials. The LIE helper took 8.91–10.92 s to prepare a fresh cache outside each repeat. All six original Harbor setups retired their containers. Five of eight anomaly investigations are closed. [Receipts, original failures and correction scope](Q2-TERMINAL-BENCH-ANOMALIES.md#recording-tool-setup-on-the-original-task-images).

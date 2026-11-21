@@ -5,6 +5,9 @@
 #define _POSIX_C_SOURCE 200809L
 #include "reference_activation_trace.h"
 #include "reference_gdn_boundary.h"
+#ifdef LIE_QUAL_MATCH_CURRENT_INPUT
+#include "reference_row_transfer.h"
+#endif
 #include <errno.h>
 #include <fcntl.h>
 #include <math.h>
@@ -36,8 +39,13 @@ bool __wrap_lie_qual_reference_trace_batch(lie_qual_reference_trace *t, uint64_t
 }
 
 bool __wrap_lie_qual_reference_trace_callback(struct ggml_tensor *tensor, bool ask, void *opaque) {
-    if (!transfer.in_previous)
+    if (!transfer.in_previous) {
+#ifdef LIE_QUAL_MATCH_CURRENT_INPUT
+        return lie_qual_row_transfer_observe(tensor, ask, opaque);
+#else
         return __real_lie_qual_reference_trace_callback(tensor, ask, opaque);
+#endif
+    }
     lie_qual_reference_trace *trace = opaque;
     float *old_state = transfer.before.state;
     bool selected;
@@ -88,7 +96,11 @@ static float *read_values(const char *path, size_t count) {
 
 int __wrap_main(int argc, char **argv) {
     if (argc == 4 && !strcmp(argv[1], "--check-input")) return __real_main(argc, argv);
+#ifdef LIE_QUAL_MATCH_CURRENT_INPUT
+    if (argc != 11 || !lie_qual_row_transfer_load("residual-45", argv[9], argv[10])) return 2;
+#else
     if (argc != 9) return 2;
+#endif
     transfer.state.count = GDN46_STATE_VALUES;
     transfer.conv.count = GDN46_CONV_VALUES;
     transfer.state.expected = read_values(argv[5], transfer.state.count);
@@ -103,5 +115,8 @@ int __wrap_main(int argc, char **argv) {
             PREVIOUS, transfer.state.applied, transfer.conv.applied, transfer.failed, status);
     free(transfer.state.expected); free(transfer.state.replacement); free(transfer.before.state);
     free(transfer.conv.expected); free(transfer.conv.replacement); free(transfer.before.conv);
+#ifdef LIE_QUAL_MATCH_CURRENT_INPUT
+    status = lie_qual_row_transfer_result(status);
+#endif
     return status ? status : (transfer.state.applied && transfer.conv.applied && !transfer.failed ? 0 : 1);
 }

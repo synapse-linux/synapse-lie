@@ -1,0 +1,75 @@
+{
+  "classification": "host-only comparison of previously measured activations",
+  "strong_sha256": [
+    "8a42c736982e17513cb2a7c3359dba9f33fd12efe8d7a717c132c7d380777714",
+    "81fb7b7328cb42d8a3a4ea2f16bc5c68fc8e87c821aef406bcc2f18a849393c1",
+    "81af8cc0ca63128cc091bb4bc477e0331b63106be69407c667f7bc18795b136c"
+  ],
+  "per_row": {
+    "46-attention": {
+      "actual_source_gap_rms": 0.13422787128743344,
+      "actual_prior_buffers_interaction_rms": 0.0070247386279142275,
+      "actual_prior_buffers_joint_change_rms": 0.13015384366746052,
+      "actual_prior_buffers_interaction_relative_to_joint_change": 0.0539725791415138,
+      "actual_direction_cosine_between_separate_current_and_history_changes": -0.20786588918597
+    },
+    "46-ffn": {
+      "actual_source_gap_rms": 0.20900145135359782,
+      "actual_prior_buffers_interaction_rms": 0.008866986016138223,
+      "actual_prior_buffers_joint_change_rms": 0.12795954578751842,
+      "actual_prior_buffers_interaction_relative_to_joint_change": 0.06929522890665916,
+      "actual_direction_cosine_between_separate_current_and_history_changes": 0.1051081557261734
+    },
+    "47-attention": {
+      "actual_source_gap_rms": 0.03161256259924967,
+      "actual_prior_buffers_interaction_rms": 0.0048582299580272005,
+      "actual_prior_buffers_joint_change_rms": 0.011498340990800292,
+      "actual_prior_buffers_interaction_relative_to_joint_change": 0.42251573178376095,
+      "actual_direction_cosine_between_separate_current_and_history_changes": 0.28588816840721604
+    },
+    "47-ffn": {
+      "actual_source_gap_rms": 0.21592647105437404,
+      "actual_prior_buffers_interaction_rms": 0.010762540077817219,
+      "actual_prior_buffers_joint_change_rms": 0.1299399475298329,
+      "actual_prior_buffers_interaction_relative_to_joint_change": 0.08282703112025075,
+      "actual_direction_cosine_between_separate_current_and_history_changes": 0.11924143698440218
+    }
+  },
+  "new_gpu_replay": false,
+  "joint_current_history_effect_measured": false,
+  "scope": "halo-q2-sqlite-gdn-matched-input-20261121-r1301",
+  "host_ctest": {
+    "passed": 15,
+    "failed": 0,
+    "includes": [
+      "original physical prompt and continuation IDs",
+      "standalone cache and residual transfer fixtures",
+      "composed transfer with positive, missing history, missing row, wrong bytes and original failure cases",
+      "normal and ASan/UBSan builds"
+    ],
+    "log_sha256": "6634ce3d57d021a4b9dd458211467f93a8b0abea2c6ad5cec679291bf0eb4cb0"
+  },
+  "controls": {
+    "current-only": {
+      "activation_rows": 96,
+      "vocabulary_size": 248320,
+      "vocabulary_sha256": "b23db2fd90c894cc07091374eed7d26b15a56f5051f6aa2f242d7ee8bb6fd65b"
+    },
+    "history-only": {
+      "activation_rows": 96,
+      "vocabulary_size": 248320,
+      "vocabulary_sha256": "410bd072e86c062f69027a159988de1554925dd2f7d781c18849b3a8eaf29759"
+    },
+    "reference-self": {
+      "activation_rows": 96,
+      "vocabulary_size": 248320,
+      "vocabulary_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc"
+    }
+  },
+  "measurement_definition": {
+    "prior_buffers_interaction": "For each coordinate take joint minus state only minus convolution only plus baseline. Divide its RMS by the RMS of joint minus baseline.",
+    "direction_cosine": "Cosine between (current only minus baseline) and (both history buffers only minus baseline). All captured rows are from the same physical SQLite turn 8 prefix."
+  },
+  "new_original_task_attempts": 0,
+  "quality_fix_demonstrated": false
+}
