@@ -1,3 +1,7 @@
+## 2026-11-21 — Original Cython task on the draft-aware core
+
+The medium MTP trial passed 11/11 verifier checks in 22 min 38 s. Harbor accepted all 25 turns without parser errors or warnings. The core emitted 19,513 tokens, including 10,960 reasoning tokens, and recorded zero forced closes. The historical repeated draft did not recur in this trial. Core rates were 1,177.00 prefill and 40.36 decode tokens/s. [Scored task and physical-turn audit](development/validation/mini-cython-draft-scored-r1345-2026-11-21.json).
+
 ## 2026-11-21 — Opt-in adjacent-draft close in the shared core
 
 Server and bench can close thinking on a repeated structured draft at its exact committed physical token. The C17 detector verified the original Cython boundary (1,551) in eight CPU simulations of MTP dispatch. The other 1,047 archived requests had zero triggers. Three focused tests passed in both normal and sanitizer builds. Original task scores still belong to the binary and policy that produced them. [Physical cohort replay](development/validation/mini-native-draft-boundary-r1344-2026-11-21.json).

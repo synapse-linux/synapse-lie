@@ -1,3 +1,7 @@
+## 2026-11-21 — Original Cython R1345 released
+
+The .157 supervisor admitted one original Mini task at 20:18:17 UTC under the owner's five-FD waiver. The independent review passed. The keeper released the scope at 20:42:15 UTC. The original external checker could not bind ports 8000 and 19880 immediately after release. Two repeats still returned exit 1. The unchanged checker passed at 20:43:55 UTC with both ports available and two empty owned-process and KFD scans. Collection verified 432 artifact hashes. [Native receipt and closure records](development/validation/mini-cython-draft-scored-r1345-2026-11-21.json).
+
 ## 2026-11-21 — R1343 Cython burst-offset continuations released
 
 An initial local freeze check omitted the predecessor plan digest argument required by its external verifier. It stopped before admission. The corrected check passed before admission at 19:49:27 UTC. All 16 bounded continuations and the independent reviewer exited 0. The keeper released at 20:01:30 UTC under the five-FD waiver. The external verifier passed both owned-process scans, the KFD, port, model metadata and registry checks. The local replay matched the remote review and verified 142 artifact hashes. [Scope and receipts](development/validation/mini-cython-draft-burst-r1343-2026-11-21.json).

@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Original Cython task with the repeated-draft policy
+
+The original `build-cython-ext` verifier passed all 11 checks in one attempt on Strix Halo. Harbor recorded 22 min 38 s from trial start to finish with medium thinking, embedded MTP and ROCm 10. All 25 agent turns matched the saved physical model outputs. The parser accepted all 25 without warnings. There were zero empty replies, detected token loops or repeated terminal input/feedback cycles.
+
+The runtime forced zero reasoning-close tokens. A replay of this trial's 25 outputs found zero adjacent drafts at every tested MTP alignment. The trial therefore demonstrates ordinary execution with the option enabled. Direct evidence about the intervention on the historical stalled request is in the preceding CPU replay and original-weight continuations.
+
+| Same original task | Wall time | Core decode time | Terminal waits requested |
+| --- | ---: | ---: | ---: |
+| LIE Q2 with repeated-draft policy, R1345 | 22:38 | 8:03 | 616.6 s |
+| Earlier LIE Q2, R1336 | 25:08 | 9:08 | 705.8 s |
+| Published Gufo Q4 | 1:34:07 | — | — |
+
+The two LIE trials followed different sampled trajectories. R1345 generated 19,513 tokens versus 22,166 in R1336. Requested terminal waits describe the arguments that Harbor received. The actual trial time comes from the native task receipt. [Per-turn checks, core rates, historical references and release verification](development/validation/mini-cython-draft-scored-r1345-2026-11-21.json).
+
 ## November 21 — Native close at the second reasoning draft
 
 The optional shared-core policy found the Cython job 11 boundary at exactly output token 1,551 in all eight replayed alignments. It found zero matches in the other 1,047 original requests. The matching request needed 736–743 one-token steps in the second draft. Across all the other requests together the detector requested at most five extra single steps for a given alignment. These are replayed dispatch widths. New sampled trajectories and real MTP wall time require separate measurements.
