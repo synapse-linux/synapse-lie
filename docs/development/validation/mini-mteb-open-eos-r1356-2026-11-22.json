@@ -192,5 +192,9 @@
     "costs_sha256": "c037c7d0919b94649254145bdc50db4b4d618e9036330484bcc729f146703498",
     "trajectory_sha256": "500735bb32619ff9081dffb9f0ab96bac4cf38b40cbf61c67979972a4c1c344f",
     "external_sha256": "1e9194635d7c59f9bca0e04a6b0b0ec7f43c53308e391fe48ff11ab09650e54e"
-  }
+  },
+  "completion_only_turns_at_end": [
+    16,
+    17
+  ]
 }

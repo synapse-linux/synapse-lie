@@ -1,12 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Matched recovery on both archived empty medium turns
+
+For headless-terminal turn 10 and MTEB turn 4, seed 42 reproduced an
+immediate end of turn with an empty answer. The paired runs had identical
+initial target logits. Accepting the model's three separator tokens and
+resuming yielded 160 and 209 generated tokens respectively. The original
+parser accepted three proposed commands per answer, without warnings. Both
+command sequences differed from the next accepted reply in the original
+trials. No command was executed in this numerical experiment. At seed 19
+MTEB answered naturally. Headless generated two additional reasoning tokens
+and then stopped with an empty answer. The matched protocol only intervened
+at the initial position. Recovery at that later position remains unmeasured. [Matched inputs, outputs and receipts](development/validation/mini-medium-eos-resume-r1357-2026-11-22.json).
+
 ## November 22 — MTEB passed without invoking empty-reply recovery
 
 All 17 physical outputs matched the 17 original Harbor turns. The stored
 result existed and its contents passed the native ranking check. LIE reported
 zero empty completions and zero token-repeat episodes. Harbor accepted every
 reply without warnings. Two terminal wait commands had empty keystrokes.
+The only repeated action list was the completion marker on turns 16 and 17.
 No complete message, action and observation combination repeated. The earlier
 full medium trial also passed (18 min 18 s), and a separate medium attempt
 failed the ranking check (25 min 39 s). The current single trial took
@@ -16,7 +30,9 @@ failed the ranking check (25 min 39 s). The current single trial took
 
 On the full medium run, the two empty replies eligible for recovery consumed
 7.17 s of prefill and decode. Harbor rejected another 29 replies without a
-JSON object (477.52 s) and one with invalid JSON (21.05 s). On high, the 13
+JSON object (477.52 s) and one with invalid JSON (21.05 s). Headless-terminal
+accounted for 27 of those 29 missing objects and 464.63 s of core work.
+The other two occurred once each on nginx and OpenSSL. On high, the 13
 eligible empty replies consumed 930.73 s. Eleven separate sequences contained
 those 13 replies. These timings count each recorded model call once. The
 time saved by a successful recovery depends on the replacement answer and

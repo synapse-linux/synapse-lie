@@ -45,6 +45,172 @@
           "decode_ns": 1825528857118
         }
       },
+      "rejected_by_task": {
+        "break-filter-js-from-html": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 10964,
+            "prefill_ns": 1637709102,
+            "decode_ns": 329268680345
+          }
+        },
+        "fix-ocaml-gc": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 3111,
+            "prefill_ns": 3143058993,
+            "decode_ns": 79980551168
+          }
+        },
+        "cobol-modernization": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 9385,
+            "prefill_ns": 2601698776,
+            "decode_ns": 234051577200
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 2,
+            "output_tokens": 13643,
+            "prefill_ns": 2403379698,
+            "decode_ns": 350290149628
+          }
+        },
+        "regex-log": {
+          "INVALID_JSON": {
+            "replies": 1,
+            "output_tokens": 5086,
+            "prefill_ns": 2143923860,
+            "decode_ns": 130617543641
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 2,
+            "output_tokens": 4461,
+            "prefill_ns": 3330831921,
+            "decode_ns": 122573004327
+          },
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 646,
+            "prefill_ns": 1647662923,
+            "decode_ns": 15458558209
+          }
+        },
+        "headless-terminal": {
+          "MISSING_FIELDS": {
+            "replies": 2,
+            "output_tokens": 38840,
+            "prefill_ns": 4922961005,
+            "decode_ns": 1173394605544
+          },
+          "INVALID_JSON": {
+            "replies": 2,
+            "output_tokens": 62882,
+            "prefill_ns": 5024776118,
+            "decode_ns": 1700462054890
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 5,
+            "output_tokens": 16264,
+            "prefill_ns": 16908470244,
+            "decode_ns": 437616765001
+          },
+          "EMPTY_FINAL": {
+            "replies": 2,
+            "output_tokens": 2319,
+            "prefill_ns": 4412052258,
+            "decode_ns": 53588316163
+          }
+        },
+        "mailman": {
+          "NO_JSON_OBJECT": {
+            "replies": 3,
+            "output_tokens": 9160,
+            "prefill_ns": 6414429835,
+            "decode_ns": 273282286209
+          }
+        },
+        "sparql-university": {
+          "INVALID_JSON": {
+            "replies": 1,
+            "output_tokens": 369,
+            "prefill_ns": 2079837341,
+            "decode_ns": 10232934588
+          }
+        },
+        "llm-inference-batching-scheduler": {
+          "EMPTY_FINAL": {
+            "replies": 6,
+            "output_tokens": 18905,
+            "prefill_ns": 20698918951,
+            "decode_ns": 518138364594
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 7,
+            "output_tokens": 4360,
+            "prefill_ns": 9679690321,
+            "decode_ns": 109229788933
+          }
+        },
+        "configure-git-webserver": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 2379,
+            "prefill_ns": 2437751564,
+            "decode_ns": 63788614671
+          }
+        },
+        "build-cython-ext": {
+          "EMPTY_FINAL": {
+            "replies": 3,
+            "output_tokens": 562,
+            "prefill_ns": 4805419189,
+            "decode_ns": 14970699001
+          }
+        },
+        "extract-elf": {
+          "MISSING_FIELDS": {
+            "replies": 1,
+            "output_tokens": 654,
+            "prefill_ns": 1065316947,
+            "decode_ns": 19743932543
+          },
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 63,
+            "prefill_ns": 2117884259,
+            "decode_ns": 1599814446
+          }
+        },
+        "overfull-hbox": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 4068,
+            "prefill_ns": 3393674012,
+            "decode_ns": 123287631507
+          },
+          "MISSING_FIELDS": {
+            "replies": 1,
+            "output_tokens": 240,
+            "prefill_ns": 667411533,
+            "decode_ns": 6008230299
+          },
+          "INVALID_JSON": {
+            "replies": 3,
+            "output_tokens": 8311,
+            "prefill_ns": 10573045922,
+            "decode_ns": 232697772238
+          }
+        },
+        "mteb-retrieve": {
+          "MISSING_FIELDS": {
+            "replies": 1,
+            "output_tokens": 7439,
+            "prefill_ns": 1003507778,
+            "decode_ns": 220931885497
+          }
+        }
+      },
       "eligible_empty_replies": {
         "replies": 13,
         "output_tokens": 34217,
@@ -425,6 +591,52 @@
           "output_tokens": 15392,
           "prefill_ns": 37169405456,
           "decode_ns": 440350390106
+        }
+      },
+      "rejected_by_task": {
+        "nginx-request-logging": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 156,
+            "prefill_ns": 1001427878,
+            "decode_ns": 4262541286
+          }
+        },
+        "headless-terminal": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 31,
+            "prefill_ns": 1222910550,
+            "decode_ns": 1323236835
+          },
+          "NO_JSON_OBJECT": {
+            "replies": 27,
+            "output_tokens": 15003,
+            "prefill_ns": 34956418471,
+            "decode_ns": 429671017310
+          },
+          "INVALID_JSON": {
+            "replies": 1,
+            "output_tokens": 638,
+            "prefill_ns": 1605256472,
+            "decode_ns": 19440090199
+          }
+        },
+        "openssl-selfsigned-cert": {
+          "NO_JSON_OBJECT": {
+            "replies": 1,
+            "output_tokens": 233,
+            "prefill_ns": 1211559107,
+            "decode_ns": 6416831510
+          }
+        },
+        "mteb-retrieve": {
+          "EMPTY_FINAL": {
+            "replies": 1,
+            "output_tokens": 67,
+            "prefill_ns": 2492305977,
+            "decode_ns": 2134001991
+          }
         }
       },
       "eligible_empty_replies": {

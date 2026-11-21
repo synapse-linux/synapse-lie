@@ -1,3 +1,12 @@
+## November 22 — Two original empty medium replies reproduced and recovered
+
+At seed 42 both archived inputs stopped immediately. Continuing after the
+sampled end of turn produced 501 visible bytes for headless-terminal and
+603 for mteb-retrieve. The stock parser accepted both, without warnings.
+Each reply proposed three commands. The replay executed none of them.
+At seed 19 the headless input emitted two more reasoning tokens before an
+empty stop, and MTEB produced a valid answer without intervention. [Matched inputs, outputs and receipts](development/validation/mini-medium-eos-resume-r1357-2026-11-22.json).
+
 ## November 22 — Original MTEB task passed in 17 min 30 s
 
 The Q2 medium trial used embedded MTP on ROCm 10. All 17 replies contained

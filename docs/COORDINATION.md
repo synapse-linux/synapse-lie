@@ -1,3 +1,11 @@
+## November 22 — Paired medium EOS replays released
+
+On .157 the keeper admitted four control continuations and up to four matching
+recovery arms at 23:51:12 UTC on November 21. Two controls triggered recovery.
+Six processes ran to completion, the independent review passed and the keeper
+released the window at 23:53:12 UTC. Two external scans were clean and the
+local review reproduced the remote receipt. Collection verified 76 hashes. [Matched inputs, outputs and receipts](development/validation/mini-medium-eos-resume-r1357-2026-11-22.json).
+
 ## November 22 — Original MTEB trial released
 
 The keeper released .157 at 23:49:10 UTC on November 21. Workload, operational

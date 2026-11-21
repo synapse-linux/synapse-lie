@@ -34,7 +34,14 @@ def audit(scope, parser):
             **{key: witness[key] for key in ("prefill_ns", "decode_ns", "output_tokens")}))
 
     episodes = []
+    rejected_by_task = {}
     for task, rows in tasks.items():
+        by_category = {}
+        for row in rows:
+            if row["error"]:
+                by_category.setdefault(row["error"], []).append(row)
+        if by_category:
+            rejected_by_task[task] = {error: costs(group) for error, group in by_category.items()}
         entry, = (stage / "q2/benchmark/jobs").glob("*-" + task + "/*__*/result.json")
         native = checked(entry)
         reward = (native.get("verifier_result") or {}).get("rewards")
@@ -62,6 +69,7 @@ def audit(scope, parser):
                   for error in sorted({r["error"] for r in rejected})}
     return dict(scope=name, strong_sha256=scope["strong_sha256"], unjoined_jobs=unjoined,
                 all_scored_turns=costs(all_rows), all_parser_rejections=costs(rejected), categories=categories,
+                rejected_by_task=rejected_by_task,
                 eligible_empty_replies=costs([r for r in all_rows if r["job"] in eligible]),
                 retry_episodes=episodes, next_accepted_total=costs([e["next_accepted"] for e in episodes
                                                                   if e["next_accepted"] is not None]))

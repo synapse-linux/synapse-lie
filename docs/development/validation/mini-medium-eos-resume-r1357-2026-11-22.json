@@ -1,0 +1,158 @@
+{
+  "plan_sha256": "a43f5c28941178d0c55403cdf79fde65b18d85e9b6471842cb5f29d8aa339e17",
+  "source_full_medium": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "closure": {
+    "strong_sha256": "e170ffa1d96d958b4606c8b7ce316cde4a2bd679358d09d59f9162a33e0426c1",
+    "release_sha256": "27e762860d7cdec35e36524cb9a85e3d213b1085ff941db955f5f35908a96019",
+    "released_at": "2026-11-21T23:53:12.965399+00:00",
+    "hashes": 76,
+    "review_sha256": "1f7df756c2574db79f3d86ad60c84f627210cb1eda17669bdf0c69083533ffa0",
+    "empty_external_scans": 2
+  },
+  "matched_control_cases": 4,
+  "skipped_recovery_arms": [
+    "headless10-19-resume",
+    "mteb4-19-resume"
+  ],
+  "rows": [
+    {
+      "task": "headless-terminal",
+      "turn": 10,
+      "action": "continue",
+      "seed": 42,
+      "cached_tokens": 4096,
+      "full_target_sha256": "842cd7d0c3e9bbfbbeab34fbeea6051e9ab6c77b12fc9b5a12d6c09fb0064290",
+      "observed_original_stop": 248046,
+      "separator_ids": [],
+      "generation_tokens": 0,
+      "sampled_visible_bytes": 0,
+      "natural_stop": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "same_as_next_native_action": null
+    },
+    {
+      "task": "headless-terminal",
+      "turn": 10,
+      "action": "resume",
+      "seed": 42,
+      "cached_tokens": 4096,
+      "full_target_sha256": "842cd7d0c3e9bbfbbeab34fbeea6051e9ab6c77b12fc9b5a12d6c09fb0064290",
+      "observed_original_stop": 248046,
+      "separator_ids": [
+        198,
+        248069,
+        271
+      ],
+      "generation_tokens": 160,
+      "sampled_visible_bytes": 501,
+      "natural_stop": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 3,
+      "same_as_next_native_action": false
+    },
+    {
+      "task": "headless-terminal",
+      "turn": 10,
+      "action": "continue",
+      "seed": 19,
+      "cached_tokens": 4096,
+      "full_target_sha256": "842cd7d0c3e9bbfbbeab34fbeea6051e9ab6c77b12fc9b5a12d6c09fb0064290",
+      "observed_original_stop": 248046,
+      "separator_ids": [],
+      "generation_tokens": 2,
+      "sampled_visible_bytes": 0,
+      "natural_stop": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "same_as_next_native_action": null
+    },
+    {
+      "task": "mteb-retrieve",
+      "turn": 4,
+      "action": "continue",
+      "seed": 42,
+      "cached_tokens": 0,
+      "full_target_sha256": "a7bfdf9a26428db4d5cddea480f92d2d100fe6200198d043015b9d01a6a3e57e",
+      "observed_original_stop": 248046,
+      "separator_ids": [],
+      "generation_tokens": 0,
+      "sampled_visible_bytes": 0,
+      "natural_stop": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "same_as_next_native_action": null
+    },
+    {
+      "task": "mteb-retrieve",
+      "turn": 4,
+      "action": "resume",
+      "seed": 42,
+      "cached_tokens": 0,
+      "full_target_sha256": "a7bfdf9a26428db4d5cddea480f92d2d100fe6200198d043015b9d01a6a3e57e",
+      "observed_original_stop": 248046,
+      "separator_ids": [
+        198,
+        248069,
+        271
+      ],
+      "generation_tokens": 209,
+      "sampled_visible_bytes": 603,
+      "natural_stop": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 3,
+      "same_as_next_native_action": false
+    },
+    {
+      "task": "mteb-retrieve",
+      "turn": 4,
+      "action": "continue",
+      "seed": 19,
+      "cached_tokens": 0,
+      "full_target_sha256": "a7bfdf9a26428db4d5cddea480f92d2d100fe6200198d043015b9d01a6a3e57e",
+      "observed_original_stop": 248046,
+      "separator_ids": [],
+      "generation_tokens": 207,
+      "sampled_visible_bytes": 630,
+      "natural_stop": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 3,
+      "same_as_next_native_action": false
+    }
+  ],
+  "native_next_accepted": {
+    "headless10": {
+      "turn": 11,
+      "job": 104,
+      "actions_sha256": "e6a0b26483286e1c7ea42efd865bfc6017266c0d1af4fba29a76a231f0435117",
+      "commands": 2
+    },
+    "mteb4": {
+      "turn": 5,
+      "job": 390,
+      "actions_sha256": "f0ff06f30f9806c37009b0dc8d13a18d02877f6a9a6cd75c96e3f5e8506e05f2",
+      "commands": 3
+    }
+  },
+  "local_review_matches": true,
+  "executed_generated_commands": 0,
+  "scored_tasks": 0,
+  "classification": "Numerical replays of two archived medium turns with two seeds. Recovery runs only when the control selects end of turn immediately.",
+  "delayed_stop": {
+    "task": "headless-terminal",
+    "seed": 19,
+    "new_reasoning_ids": [
+      198,
+      1
+    ],
+    "visible_bytes": 0,
+    "reasoning_still_open": true,
+    "immediate_boundary_test_triggered": false
+  }
+}
