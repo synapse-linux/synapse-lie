@@ -13,6 +13,13 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_executable(frontier-fixture
   "${LIE_ROOT}/tools/qualification/mtp-frontier-capture.c"
   "${LIE_ROOT}/tests/fake_executor.c" observer.c)
+add_executable(frontier-gdn-boundary gdn-boundary.c "${LIE_ROOT}/src/state_layout.c")
+target_include_directories(frontier-gdn-boundary PRIVATE "${LIE_ROOT}/include")
+target_compile_features(frontier-gdn-boundary PRIVATE c_std_17)
+target_compile_options(frontier-gdn-boundary PRIVATE -Wall -Wextra -Werror
+  -Wno-misleading-indentation -ffunction-sections -fdata-sections)
+target_link_libraries(frontier-gdn-boundary PRIVATE PkgConfig::FRONTIER_JSON OpenSSL::Crypto m)
+target_link_options(frontier-gdn-boundary PRIVATE -Wl,--gc-sections)
 target_compile_features(frontier-fixture PRIVATE c_std_17)
 target_compile_options(frontier-fixture PRIVATE -Wall -Wextra -Werror -Wno-misleading-indentation)
 target_link_libraries(frontier-fixture PRIVATE lie_core PkgConfig::FRONTIER_JSON OpenSSL::Crypto m)
@@ -20,8 +27,11 @@ target_link_options(frontier-fixture PRIVATE -Wl,--wrap=lie_sequence_logits -Wl,
 if(LIE_SANITIZERS)
   target_compile_options(frontier-fixture PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
   target_link_options(frontier-fixture PRIVATE -fsanitize=address,undefined)
+  target_compile_options(frontier-gdn-boundary PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all)
+  target_link_options(frontier-gdn-boundary PRIVATE -fsanitize=address,undefined)
 endif()
 enable_testing()
+add_test(NAME mtp-frontier-gdn-boundary COMMAND frontier-gdn-boundary)
 add_test(NAME mtp-frontier-capture-contract
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/contract.py" $<TARGET_FILE:frontier-fixture>)
 set_tests_properties(mtp-frontier-capture-contract PROPERTIES TIMEOUT 60)

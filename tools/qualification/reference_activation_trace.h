@@ -3,6 +3,9 @@
 #define LIE_QUAL_REFERENCE_ACTIVATION_TRACE_H
 #include "activation_frontier_trace.h"
 #include "ggml-backend.h"
+#ifdef LIE_QUAL_GDN_BOUNDARY
+#include "reference_gdn_boundary.h"
+#endif
 
 /* Bound to the independently fetched qwen4exp graph at 3691444dfbfe3e18.
  * Selected endpoints: ordinary projected attention and completed HC residual.
@@ -32,6 +35,9 @@ typedef struct {
     uint64_t batch_rows;
     bool active, failed;
     lie_qual_reference_trace_failure failure;
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    lie_qual_gdn_boundary boundary;
+#endif
 } lie_qual_reference_trace;
 bool lie_qual_reference_trace_init(lie_qual_reference_trace *, lie_qual_activation_trace *);
 /* Absolute token position and current graph row count are separate. The

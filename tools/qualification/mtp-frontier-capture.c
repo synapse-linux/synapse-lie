@@ -11,6 +11,9 @@
 #ifdef LIE_QUAL_FINAL_HEAD
 #include "lie/kvc_qwen_state.h"
 #endif
+#if defined(LIE_QUAL_GDN_BOUNDARY) && !defined(LIE_QUAL_FINAL_HEAD)
+#error "The GDN boundary must be read from the validated final-head checkpoint"
+#endif
 #ifdef LIE_QUAL_HC_COMBINE
 #include "hc_combine_trace.h"
 #if defined(LIE_QUAL_GDN_OUTPUT) || defined(LIE_QUAL_GDN_STATE) || defined(LIE_QUAL_SSM_PROJECTION) || defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
@@ -152,7 +155,7 @@ static bool blob(int dir, const char *name, const void *data, size_t bytes, json
 #ifdef LIE_QUAL_FINAL_HEAD
 /* The retained MTP target row is the final trunk residual before the HC head.
  * Read it only after the uninstrumented forward and check its physical history
- * and logits in the same provider transfer. Discard the rest of the state. */
+ * and logits in the same provider transfer. */
 static bool capture_head_input(lie_sequence *seq, const int32_t *prompt, size_t prompt_count,
                                const int32_t *prefix, size_t prefix_count, const float *logits,
                                size_t vocab, int dir, json_object *inventory, json_object *report,
@@ -164,12 +167,32 @@ static bool capture_head_input(lie_sequence *seq, const int32_t *prompt, size_t 
         retained > STATE_LIMIT || !lie_state_validate(&layout, &bytes) || bytes > retained)
         return false;
     const lie_state_section *hidden = NULL, *tokens = NULL, *scores = NULL;
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    const lie_state_section *state = NULL, *conv = NULL;
+#endif
     for (unsigned i = 0; i < layout.section_count; ++i) {
         const lie_state_section *s = &layout.sections[i];
         if (s->role == LIE_KVC_QWEN_MTP_HIDDEN) hidden = s;
         if (s->role == LIE_STATE_TOKENS) tokens = s;
         if (s->role == LIE_STATE_LOGITS) scores = s;
+#ifdef LIE_QUAL_GDN_BOUNDARY
+        if (s->layer == 46 && s->role == LIE_STATE_RECURRENT) state = s;
+        if (s->layer == 46 && s->role == LIE_STATE_CONV) conv = s;
+#endif
     }
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    /* lie_state_validate already checked section bounds, byte counts and
+     * uniqueness. Both snapshots bracket the last forced token in SQLite. */
+    if (layout.model_id != 5 || layout.quant_bits != 2 ||
+        layout.context_tokens != 262144 || layout.prefill_chunk != 2048 ||
+        prompt_count != 5176 || (prefix_count != 191 && prefix_count != 192) ||
+        vocab != 248320 || !state || !conv ||
+        state->dtype != LIE_STATE_F32 || state->rank != 3 ||
+        state->shape[0] != 48 || state->shape[1] != 128 || state->shape[2] != 128 ||
+        conv->dtype != LIE_STATE_F32 || conv->rank != 2 ||
+        conv->shape[0] != 3 || conv->shape[1] != 10240)
+        return false;
+#endif
     const size_t width = 4u * 2560u, row_bytes = width * sizeof(float);
     if (!hidden || hidden->dtype != LIE_STATE_F32 || hidden->rank != 2 ||
         hidden->shape[1] != width || !hidden->shape[0] ||
@@ -186,6 +209,12 @@ static bool capture_head_input(lie_sequence *seq, const int32_t *prompt, size_t 
         !memcmp(payload + tokens->offset + prompt_count * sizeof(int32_t), prefix, prefix_count * sizeof(int32_t)) &&
         !memcmp(payload + scores->offset, logits, scores->bytes) &&
         blob(dir, "final-head-input.f32", payload + hidden->offset + hidden->bytes - row_bytes, row_bytes, inventory);
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    if (ok) {
+        ok = blob(dir, "gdn46-state.f32", payload + state->offset, state->bytes, inventory) &&
+             blob(dir, "gdn46-conv.f32", payload + conv->offset, conv->bytes, inventory);
+    }
+#endif
     free(payload);
     number(report, "retained_hidden_rows", hidden->shape[0]);
     return ok;

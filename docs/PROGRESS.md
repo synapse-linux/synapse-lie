@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite block 46 attention and recurrent history
+
+On the original turn 8 token, a single scale factor explained 3.70% of the squared attention difference after matching the four current residual streams. Local tests covered both clients' state capture and both saved input lengths. Measurement of the original recurrent state before and after the token remains pending. [SQLite measurements and capture status](development/validation/mini-sqlite-gdn-boundary-r1295-2026-11-21.json).
+
 ## 2026-11-21 — SQLite end-turn token becomes eligible after a block 45 residual transfer
 
 The previously ineligible end-turn token had a 5.68% sampling probability when the independent reference received LIE’s four residual streams after block 45 at the original SQLite turn 8 position. It reached 6.73% after a separate block 46 transfer. LIE measured 12.02%. Matching the current input to block 46 left 95.2% of the attention output RMS difference. The self-control reproduced all 96 reference rows and the complete vocabulary. External verification passed and all 448 artifacts matched. [Measured transfers and remaining state comparison](Q2-TERMINAL-BENCH-ANOMALIES.md#sqlite-turn-8-residual-updates).

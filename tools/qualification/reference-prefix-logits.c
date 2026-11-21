@@ -24,6 +24,9 @@
 #if defined(LIE_QUAL_ACTIVATION_DECODE_TAIL) && (!defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_ACTIVATION_PROMPT_TAIL))
 #error "Decode-tail observation requires a single activation-trace position"
 #endif
+#if defined(LIE_QUAL_GDN_BOUNDARY) && !defined(LIE_QUAL_ACTIVATION_DECODE_TAIL)
+#error "The GDN state read requires the final singleton activation trace"
+#endif
 #ifdef LIE_QUAL_LAYER0_TRACE
 #include "layer0_reference.h"
 static lie_qual_layer0_reference *layer0_reader;
@@ -164,8 +167,9 @@ static bool decode(struct llama_context *ctx, struct llama_batch *batch,
 }
 
 #if !defined(LIE_QUAL_REFERENCE_HEAD_TRACE) || defined(LIE_QUAL_REFERENCE_HEAD_ROWS)
-static bool write_values(int dir, const char *name, const float *row, size_t count, char hash[65]) {
-    if (!name || !row || !count || count > VOCAB) return false;
+static bool write_bounded_values(int dir, const char *name, const float *row, size_t count,
+                                 size_t limit, char hash[65]) {
+    if (!name || !row || !count || count > limit) return false;
     size_t bytes = count * sizeof(float), at = 0;
     for (size_t i = 0; i < count; ++i) if (!isfinite(row[i])) return false;
     if (!digest(row, bytes, hash)) return false;
@@ -182,6 +186,10 @@ static bool write_values(int dir, const char *name, const float *row, size_t cou
     bool ok = at == bytes && !fsync(fd);
     if (close(fd)) ok = false;
     return ok;
+}
+
+static bool write_values(int dir, const char *name, const float *row, size_t count, char hash[65]) {
+    return write_bounded_values(dir, name, row, count, VOCAB, hash);
 }
 
 static bool write_row(int dir, const float *row, char hash[65]) {
@@ -273,6 +281,10 @@ int main(int argc, char **argv) {
     struct llama_batch batch = {0};
     bool backend_started = false, batch_created = false;
     char row_hash[65] = "";
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    char state_hash[65] = "", conv_hash[65] = "";
+    valid = valid && n_prompt == 5176 && (n_prefix == 191 || n_prefix == 192);
+#endif
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
     lie_qual_reference_head_trace head = {0};
     json_object *residual_summary = NULL, *mixed_summary = NULL;
@@ -422,6 +434,13 @@ int main(int argc, char **argv) {
 #ifdef LIE_QUAL_ACTIVATION_DECODE_TAIL
     if (!lie_qual_activation_finish(&trace_sink)) { status="ACTIVATION_CAPTURE_INCOMPLETE"; goto done; }
 #endif
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    if (!write_bounded_values(dir, "gdn46-state.f32", trace_reader.boundary.state,
+                              GDN46_STATE_VALUES, GDN46_STATE_VALUES, state_hash) ||
+        !write_values(dir, "gdn46-conv.f32", trace_reader.boundary.conv, GDN46_CONV_VALUES, conv_hash)) {
+        status = "GDN_BOUNDARY_INCOMPLETE"; goto done;
+    }
+#endif
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
     head.active = false;
     if (head.failed || head.rows != 2 ||
@@ -483,6 +502,10 @@ done:
 #endif
     json_object *report = json_object_new_object();
     json_object_object_add(report, "status", json_object_new_string(status));
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    json_object_object_add(report, "gdn46_state_sha256", json_object_new_string(state_hash));
+    json_object_object_add(report, "gdn46_conv_sha256", json_object_new_string(conv_hash));
+#endif
     json_object_object_add(report, "actual_exit_code", json_object_new_int(code));
     json_object_object_add(report, "prompt_count", json_object_new_uint64(n_prompt));
     json_object_object_add(report, "forced_prefix_count", json_object_new_uint64(n_prefix));

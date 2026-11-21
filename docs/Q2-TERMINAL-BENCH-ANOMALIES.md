@@ -173,6 +173,16 @@ In a second set of independent replays, the reference received all four LIE resi
 
 The full block 45 boundary made end of turn eligible in the reference sampler at this position. The earlier experiment that supplied only block 45’s projected attention output left it ineligible. At the input to block 46, matching the four streams for the current token left 95.2% of the original RMS difference in that block’s projected attention output. A comparison of recurrent state entering block 46 and its computation on identical state can distinguish prior-token effects from arithmetic on the current token. The experiment did not change production inference or rerun the original SQLite task. [Independent review, sampler probabilities, activation differences and release](development/validation/mini-sqlite-residual-transfer-r1294-2026-11-21.json).
 
+For the same SQLite token, fitting one multiplier to all 2,560 coordinates of the
+reference block 46 attention output explains only 3.70% of the squared difference
+after matching the current input. The best multiplier is 0.94846. The two
+diagnostic clients can now capture block 46's recurrent state and three convolution
+history rows immediately before and after that token. The convolution history is
+lag-major in LIE and channel-major in the reference. Comparing adjacent snapshots
+requires transposing the reference history and checking that the two overlapping
+lags are bit-identical within each engine. Original-weight state capture remains
+pending. [Scalar fits, source rows and host tests](development/validation/mini-sqlite-gdn-boundary-r1295-2026-11-21.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in

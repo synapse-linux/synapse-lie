@@ -1,0 +1,87 @@
+{
+  "case": "SQLite turn 8, token position 5367 (zero based)",
+  "measure": "Least-squares multiplier of the independent reference projected attention vector relative to LIE. All 2560 coordinates. Fitted on one archived token.",
+  "formula": "g = dot(native, reference) / dot(reference, reference); explained = 1 - sum((native - g*reference)^2) / sum((native-reference)^2)",
+  "fit": {
+    "45": {
+      "original": {
+        "native_sha256": "470f043a27f927d0c603b0330b0cbee7998f55b268d134c6c93079792728cf2c",
+        "reference_sha256": "a302f558e9dd8f045b9bbf136cc851cf56462950e583d98bd5fe6f23c25dd415",
+        "rms_before_scalar_fit": 0.08724353681594457,
+        "fitted_scale": 0.9711965281764982,
+        "fraction_squared_difference_explained": 0.011527501464701828
+      },
+      "matched_current_input": {
+        "native_sha256": "470f043a27f927d0c603b0330b0cbee7998f55b268d134c6c93079792728cf2c",
+        "reference_sha256": "d75bcbf61a3b537231b4e3b7f52efe2dab87ff480dc5e2e201eacbf08b7a38e1",
+        "rms_before_scalar_fit": 0.06414885392607253,
+        "fitted_scale": 1.0021362395730413,
+        "fraction_squared_difference_explained": 0.00011391711976960206
+      }
+    },
+    "46": {
+      "original": {
+        "native_sha256": "86887955c691542e9df28a9159cd3757b9e18839a51966ff84fb6ef48ed36c4a",
+        "reference_sha256": "08560f20d31d2905f663a976391262363f59ffea8e358786fafeacd790ef494b",
+        "rms_before_scalar_fit": 0.13422787128743344,
+        "fitted_scale": 0.9341181765003423,
+        "fraction_squared_difference_explained": 0.05615178235845508
+      },
+      "matched_current_input": {
+        "native_sha256": "86887955c691542e9df28a9159cd3757b9e18839a51966ff84fb6ef48ed36c4a",
+        "reference_sha256": "14a0fd6c0e298655c7311421f6436e46fd6b80799f37e1b78eea9698a17c034b",
+        "rms_before_scalar_fit": 0.12772212931815236,
+        "fitted_scale": 0.9484637631497513,
+        "fraction_squared_difference_explained": 0.03704531529773847
+      }
+    },
+    "47": {
+      "original": {
+        "native_sha256": "5b5ed30747aa4d00fd15c63095e9c2f55e47775c7ad1113e6f6f435a79cd38b6",
+        "reference_sha256": "be25f176003673555c82cc815fc7339bcc477ad11f6244531eac4b6ff414f101",
+        "rms_before_scalar_fit": 0.03161256259924967,
+        "fitted_scale": 0.982442627567548,
+        "fraction_squared_difference_explained": 0.008870373174352242
+      },
+      "matched_current_input": {
+        "native_sha256": "5b5ed30747aa4d00fd15c63095e9c2f55e47775c7ad1113e6f6f435a79cd38b6",
+        "reference_sha256": "3601d0df941fb29b6c07be5f5fb64805cbb4e43d2d4802c867055a89c0db0f57",
+        "rms_before_scalar_fit": 0.021867974127615295,
+        "fitted_scale": 0.9950260433308051,
+        "fraction_squared_difference_explained": 0.0014771616535014243
+      }
+    }
+  },
+  "prepared_read_only_capture": {
+    "layer": 46,
+    "prompt_tokens": 5176,
+    "forced_tokens": [
+      191,
+      192
+    ],
+    "recurrent_f32_bytes": 3145728,
+    "convolution_history_f32_bytes": 122880,
+    "native_layout": "lag, channel",
+    "reference_layout": "channel, lag",
+    "native_typed_transfers_per_frontier": 1,
+    "host_tests": {
+      "LIE_debug": 3,
+      "LIE_sanitized": 3,
+      "reference_fixture_normal_and_sanitized": 2,
+      "reference_original_input_checks": 2
+    },
+    "linked_native_archives_sha_verified": 64,
+    "linked_clients_sha256": {
+      "lie-mtp-frontier-capture": "aa9fbd2b351f0c1568721b228514e208ed748ac215fb1800d9a6be16efccee6c",
+      "reference-normal": "ff4a262f6058d576da798a4465389eeb30abfda7431ce965045b5c7cd928c095",
+      "reference-sanitized": "7b4883b19162ea05ac35f41250bdace93631edc7ae7bfa5a69537c4c72f847e1"
+    },
+    "original_weight_boundary_captures_completed": 0,
+    "ctest_log_sha256": {
+      "LIE_debug": "b4784ee1a467626a69abf2257eb30de0192afa478cba3a4fae926f6d2436d227",
+      "LIE_ASan_UBSan_LSan": "df8737bf928f203fb123a76b7a9e29f12776fdddc2c9a2807b3fcf207b0a9ccc",
+      "reference_and_saved_inputs": "f5abdffae9e478b26513594d96956b30e8981a61dc069a0994820e18c3244151"
+    },
+    "sanitizer_retry": "Explicit LeakSanitizer under sandbox ptrace failed to initialize (CTest exit 8). Replayed the same four host tests with leak detection enabled outside ptrace, exit 0."
+  }
+}

@@ -98,6 +98,10 @@ bool lie_qual_reference_trace_batch(lie_qual_reference_trace *t, uint64_t start,
 
 void lie_qual_reference_trace_destroy(lie_qual_reference_trace *t) {
     if (!t) return;
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    free(t->boundary.state);
+    free(t->boundary.conv);
+#endif
     free(t->row); *t=(lie_qual_reference_trace){0};
 }
 
@@ -128,6 +132,15 @@ bool lie_qual_reference_trace_callback(struct ggml_tensor *tensor, bool ask, voi
     lie_qual_reference_trace *t=data;
     if (!t || !t->sink || t->failed) return false;
     if (!t->active) return !ask;
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    bool selected = false;
+    if (t->batch_rows != 1 || (t->sink->geometry.position != 5366 && t->sink->geometry.position != 5367) ||
+        !lie_qual_observe_gdn_boundary(&t->boundary, tensor, ask, &selected)) {
+        record_failure(t,tensor,LIE_QUAL_TRACE_BAD_BUFFER);
+        return false;
+    }
+    if (selected) return true;
+#endif
     lie_qual_reference_slice row;
     enum lie_qual_reference_selection selection=lie_qual_reference_activation_slice(tensor,&t->sink->geometry,t->batch_rows,&row);
     if (selection==LIE_QUAL_IGNORE) return !ask;
