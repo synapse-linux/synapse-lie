@@ -1,0 +1,232 @@
+{
+  "reference": "mini-task-decision-inputs-2026-11-19.json",
+  "reference_sha256": "c7da00cb8424d4ab2385c004bab6b885958693ac09f3d5fb3686af95ec018670",
+  "task_checksum": "7dad786323e0e2126c79c62d9d72f4929e8cc79270643931e20884c7bdbed231",
+  "trials": 16,
+  "confirmation_prompts": 18,
+  "next_turn_confirmation_only": 15,
+  "next_turn_includes_shell": 3,
+  "trials_with_shell_on_final_confirmation": [
+    "halo-q2-mini-thinking-mtp-original-f32-20261109-r908"
+  ],
+  "cases": [
+    {
+      "run": "halo-q2-mini-dry-no-quote-20261113-r1035",
+      "trajectory_sha256": "d021f6a5050e5c8ba4e120d4e31da043632e55b63c5cbf1bafe5473699d45514",
+      "reward": 1.0,
+      "agent_turns": 25,
+      "confirmations": [
+        {
+          "turn": 24,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-dry-onset11-transfer-20261119-r1263",
+      "trajectory_sha256": "4e89e3d3519ffbb9d1d7a942c2ab1aa0a37998a5e22990cc6d58f73c82c090f5",
+      "reward": 0.0,
+      "agent_turns": 25,
+      "confirmations": [
+        {
+          "turn": 24,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "trajectory_sha256": "3f45f0c5def9dac2c6f66c9841cbdcb3c2ad77f3eb8f90fb428329b6d20d6dbd",
+      "reward": 0.0,
+      "agent_turns": 29,
+      "confirmations": [
+        {
+          "turn": 28,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-high-thinking-rocm10-20261110-r912",
+      "trajectory_sha256": "e041950a71eaa3bc866728f2d7f710bf3b77ca8f584db06e98508a0c9c38e28a",
+      "reward": 1.0,
+      "agent_turns": 18,
+      "confirmations": [
+        {
+          "turn": 17,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-length8-full-20261114-r1094",
+      "trajectory_sha256": "ca617bca991adc8507ce98cac34df85ca899e9aab1750843d2d01b60dc4b80ca",
+      "reward": 1.0,
+      "agent_turns": 20,
+      "confirmations": [
+        {
+          "turn": 19,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-low-thinking-rocm10-20261110-r910",
+      "trajectory_sha256": "b12b117b8d164df029b6541249d97225c18bfc7433e6d5daab5967d333080b66",
+      "reward": 0.0,
+      "agent_turns": 9,
+      "confirmations": [
+        {
+          "turn": 6,
+          "shell_calls_next_turn": 1,
+          "confirmed_next_turn": false
+        },
+        {
+          "turn": 8,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-medium-full-rocm10-20261110-r913",
+      "trajectory_sha256": "2fb24523b1d19fba4228df31343fef1d624080f1285c3733468fd76f53362547",
+      "reward": 1.0,
+      "agent_turns": 17,
+      "confirmations": [
+        {
+          "turn": 16,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-medium-thinking-rocm10-20261110-r911",
+      "trajectory_sha256": "e604f55c0b2f56c4b3f152018d6ab27f218441c0da513b73fda966cb7c1ac8a1",
+      "reward": 1.0,
+      "agent_turns": 13,
+      "confirmations": [
+        {
+          "turn": 12,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-native-rope-20261112-r959",
+      "trajectory_sha256": "d622b20cef4c78349f69b7aad9b08bbe6d082b285674ee19956bc507bc3b0f9d",
+      "reward": 1.0,
+      "agent_turns": 30,
+      "confirmations": [
+        {
+          "turn": 26,
+          "shell_calls_next_turn": 2,
+          "confirmed_next_turn": false
+        },
+        {
+          "turn": 29,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261106-r792",
+      "trajectory_sha256": "684caf6ebdb4caf3489bc1653d47fc8ba7ef3edc2d78863ed2ffdc1b8e7697af",
+      "reward": 1.0,
+      "agent_turns": 17,
+      "confirmations": [
+        {
+          "turn": 16,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261107-r848",
+      "trajectory_sha256": "e3ba56808f6f695ef2dbec7f2493396dedee7b9281741405435232deec56c0d8",
+      "reward": 0.0,
+      "agent_turns": 10,
+      "confirmations": [
+        {
+          "turn": 9,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261107-r867",
+      "trajectory_sha256": "e0acbb95047aec9b40f84b252e9611c44bd2e75f5fbc97407f36d78cae358bc5",
+      "reward": 1.0,
+      "agent_turns": 21,
+      "confirmations": [
+        {
+          "turn": 20,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261107-r871",
+      "trajectory_sha256": "7db9a75ff7c6500304cfbf683add2d20906b673b3023a23739e664aa050d7268",
+      "reward": 1.0,
+      "agent_turns": 17,
+      "confirmations": [
+        {
+          "turn": 16,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-nothink-mtp-20261108-r893",
+      "trajectory_sha256": "d719cdea8a517be8931e911e486caf5c47cf4cf140120b75c3141ebe2419fe35",
+      "reward": 1.0,
+      "agent_turns": 33,
+      "confirmations": [
+        {
+          "turn": 32,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-thinking-mtp-20261108-r895",
+      "trajectory_sha256": "cabe8a47d59f453397c64f4f653753b632b88cd07a73efc8e0fc584310e532bc",
+      "reward": 1.0,
+      "agent_turns": 31,
+      "confirmations": [
+        {
+          "turn": 30,
+          "shell_calls_next_turn": 0,
+          "confirmed_next_turn": true
+        }
+      ]
+    },
+    {
+      "run": "halo-q2-mini-thinking-mtp-original-f32-20261109-r908",
+      "trajectory_sha256": "e8aa2f1e65fcb39089d3e4a911549674b4464fde28f887cd7a6699fb6c629ea1",
+      "reward": 0.0,
+      "agent_turns": 16,
+      "confirmations": [
+        {
+          "turn": 15,
+          "shell_calls_next_turn": 3,
+          "confirmed_next_turn": true
+        }
+      ]
+    }
+  ]
+}

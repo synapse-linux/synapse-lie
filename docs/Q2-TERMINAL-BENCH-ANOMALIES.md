@@ -4292,6 +4292,17 @@ priorities, not confirmed product-defect severities.
   diagnostic or rerun must have a new identity.
 
 - [ ] **TB-A04 — P1: task-content correctness is not guaranteed by healthy serving.**
+  The 16 original MTEB trajectories contain 18 completion prompts. Fifteen
+  received just a completion marker on the next turn. In R910 and R959 the
+  agent issued more commands and confirmed on a later turn. In the historical
+  F32 run R908, the agent both issued commands and confirmed on turn 16.
+  Turns 14 and 15 had displayed the expected title from `/app/result.txt`.
+  Turn 16 omitted the query and passage roles from the embedding calls,
+  recomputed the ranking and overwrote the file with the HumanEval title.
+  The original verifier then rejected the file. This identifies the point
+  of failure in one of the five unsuccessful trials.
+  [Per-trial trajectory hashes and confirmation counts](development/validation/mini-mteb-final-confirmation-2026-11-21.json).
+
   Sixteen archived MTEB trials used the same task and verifier. Eleven passed.
   All five failures produced the same wrong fifth title, HumanEval. In the
   selected medium run, both ranked lists reached all six subsequent model

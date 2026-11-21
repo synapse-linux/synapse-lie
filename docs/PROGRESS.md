@@ -1,3 +1,12 @@
+## 2026-11-21 — Final confirmation in 16 MTEB trials
+
+Harbor recorded 18 completion prompts. The agent issued shell commands on
+the following turn three times. Only R908 included commands on the final
+confirmation. Its preceding terminal output showed the expected title.
+The agent then recomputed the ranking without the query role, overwrote
+the result file and received reward zero.
+[Archived trajectories and per-turn counts](development/validation/mini-mteb-final-confirmation-2026-11-21.json).
+
 ## 2026-11-21 — Cython recovery from the start of the failing turn
 
 Four original-weight runs began at the first response token of Cython turn
