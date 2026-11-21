@@ -1,8 +1,9 @@
 ## 2026-11-21 — Original Mini Cython task released
 
 The Nov 20 .157 reboot at 21:48:39 UTC preceded the R1336 window. R1336
-acquired five original FDs on Nov 21 at 16:56:12 UTC and released them
-at 17:22:38 UTC. The native reward was 1 and independent review passed.
+was admitted on Nov 21 at 16:56:12 UTC and recorded release at 17:22:38 UTC.
+The frozen plan, admission and release receipts use `owner-waived-five-fds`
+with an empty lease list in the plan. The native reward was 1 and independent review passed.
 The first post-release check found ports 8000 and 19880 unavailable for
 binding. The first recheck also exited 1. The same checker passed at
 17:24:01 UTC, including both ports and two empty retirement scans.

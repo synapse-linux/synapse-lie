@@ -2,6 +2,8 @@
   "scope": "halo-q2-mini-cython-loop-close-20261121-r1336",
   "task": "build-cython-ext",
   "native_attempts": 1,
+  "lease_policy": "owner-waived-five-fds",
+  "planned_leases": [],
   "plan_sha256": "594fe5b609b782e4de539bf63ffb8436f07f5de045c7fba974afc4e266e9b6e3",
   "server_sha256": "5a6f4b484c0f8fadcbd8d65ec352283a2c07dda5ab7e19382ae70775bd3ad48d",
   "server_commit": "a1add785bf2fe91c47e99353ddf721f95f7480cb",
