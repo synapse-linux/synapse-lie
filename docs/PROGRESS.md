@@ -1,3 +1,7 @@
+## 2026-11-21 — Four original Mini repeats passed with an 8,192-token reasoning limit
+
+`build-cython-ext` passed all 11 checks in 34 min 32 s. The same medium configuration without the limit took 43 min 20 s. Across Cython, regex-log, mailman and the scheduler, total elapsed time fell from 3 h 04 min 55 s to 1 h 25 min 06 s. Harbor rejected four replies in the repeats and two in the controls. Cython recovered from an unescaped newline and a missing `commands` field. Each comparison has one original attempt per setting. [Matched times, published Gufo comparisons and anomaly counts](Q2-TERMINAL-BENCH-ANOMALIES.md#medium-reasoning-on-the-four-original-tasks-with-long-replies).
+
 ## 2026-11-21 — SQLite turn 8, effect of three recurrent attention outputs
 
 At the point where LIE could emit an empty answer, its end-turn token had

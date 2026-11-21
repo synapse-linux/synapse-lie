@@ -1,7 +1,23 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
-**November 20 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
+**November 21 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
+
+### Medium reasoning on the four original tasks with long replies
+
+All four original tasks passed with and without the 8,192-token reasoning limit. Within each LIE pair the server binary, model, MTP and sampling configuration matched. Elapsed times below come from the original task receipts. Gufo used a different quantization and its published first prompt counts match the `xhigh` template. Each cell represents one attempt.
+
+| Original task | LIE medium | LIE medium, limit 8,192 | Published Gufo | Harbor rejections with limit |
+| --- | ---: | ---: | ---: | ---: |
+| regex-log | 0:16:32 | 0:06:52 | 0:16:44 | 0 |
+| llm-inference-batching-scheduler | 1:17:35 | 0:25:19 | 2:02:20 | 0 |
+| mailman | 0:47:28 | 0:18:23 | 1:06:24 | 2 |
+| build-cython-ext | 0:43:20 | 0:34:32 | 1:34:07 | 2 |
+| **Total** | **3:04:55** | **1:25:06** | **4:59:35** | **4** |
+
+The LIE runs generated 296,223 and 120,061 tokens respectively. Core decode time fell from 7,374 s to 2,961 s. Both sets recorded zero token-loop episodes. Empty replies fell from one to zero, while native parser rejections rose from two to four. Generating the rejected replies took 54 s of core time in the controls and 204 s in the repeats. The limit forced reasoning to close on three of the 84 replies in the repeats. `mailman` never reached it. Sampling was unseeded and each rerun followed its own trajectory. The original medium first-attempt score remains 13 passes in 17 attempted tasks. [Original receipt checks, elapsed times and parser counts](development/validation/mini-budget-four-original-tasks-2026-11-21.json).
+
+`build-cython-ext` passed all 11 verifier checks. Both rejected messages matched the visible text decoded directly from LIE’s output IDs. Turn 8 contained an unescaped newline inside a JSON string. Turn 17 returned a valid JSON object that omitted `commands`. Each following turn executed four commands. The limit applied only to turn 6. The initial post-release check found both service ports unavailable for binding. The same checker later verified both ports and retirement, and all 468 collected artifacts passed their hash checks. [Per-turn measurements, native errors and release verification](development/validation/mini-cython-budget-r1293-2026-11-21.json).
 
 An independent backend replayed the exact inputs at the three selected medium
 replies that ended during reasoning. Each probability below is the chance of
@@ -157,7 +173,7 @@ gave a wrong match on the original sample. The agent revised it on turn 2,
 and the final expression passed the original verifier and 396 calendar checks.
 Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
 8,192 reasoning tokens. They occurred in regex-log, mailman, the scheduling
-task and build-cython-ext. Of these four tasks, build-cython-ext still needs an original-task test of this limit.
+task and build-cython-ext. The four matched comparisons appear above.
 [Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
 
 On the original batching scheduler, the selected-medium control and the 8,192-token
