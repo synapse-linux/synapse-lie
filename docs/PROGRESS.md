@@ -1,3 +1,11 @@
+## 2026-11-21 — Qwen hidden-draft recovery preserved the real GPU frontier
+
+Three untreated controls reproduced an empty end-of-turn response. All three
+MTP continuations reopened the sampled terminal at the same target logits and
+produced parser-accepted answers without warnings. A CPU replay of both full
+suites identified six eligible high requests and zero medium requests. The last
+full score remains 16/19 for both profiles. [Results](development/validation/mini-draft-eos-resume-r1352-2026-11-21.json).
+
 ## 2026-11-21 — Recovery after a hidden JSON draft at end of turn
 
 The shared core can commit the model's reasoning separator after a sampled end

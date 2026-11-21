@@ -1,6 +1,30 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Recovering on the GPU after the model actually selects end of turn
+
+Three high-thinking histories were reconstructed on .157 with the original model
+and input tokens. Each untreated control sampled end of turn and returned zero
+bytes. Each treated arm sampled the same stop, reopened the committed sequence,
+and reproduced the starting target logits byte for byte for all 248,320 tokens.
+It then consumed the three model-defined separator tokens and sampled an answer.
+Stock Harbor accepted all three answers without a parser warning.
+
+| Source turn | New answer tokens | Visible answer bytes |
+|---|---:|---:|
+| regex-log 10 | 648 | 1,722 |
+| build-cython-ext 19 | 201 | 649 |
+| build-cython-ext 25 | 214 | 693 |
+
+Each continuation matched the sampled IDs of the earlier same-seed experiment
+that closed reasoning before the stop. None reproduced the subsequent native
+retry's complete action. The test ran zero generated commands.
+
+Across the two complete scored suites, a CPU replay found the production trigger
+eligible on six of 547 high requests and zero of 401 medium requests. Medium's
+two empty replies occurred on headless-terminal and mteb-retrieve. The historical
+medium and high scores both remain 16/19. [Replays and receipts](development/validation/mini-draft-eos-resume-r1352-2026-11-21.json).
+
 ## 2026-11-21 — Recovery after a hidden JSON draft at end of turn
 
 The shared core can commit the model's reasoning separator after a sampled end

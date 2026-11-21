@@ -1,3 +1,11 @@
+## 2026-11-21 — R1352 released after six numerical replays
+
+The .157 keeper admitted the six original-weight replays at 22:39:15 UTC under
+the owner's five-FD waiver and released them at 22:44:34 UTC. All six exited
+zero. The external verifier passed two retirement scans. Local collection
+verified 75 artifact hashes and reproduced the independent review.
+[Closure and release](development/validation/mini-draft-eos-resume-r1352-2026-11-21.json).
+
 ## 2026-11-21 — R1350 three-turn diagnostic released
 
 The .157 keeper admitted twelve bounded original-Q2 continuations at 22:12:19 UTC under the owner’s five-FD waiver. All twelve exited zero and the independent review passed. Release was recorded at 22:23:16 UTC. The external check exited zero with two empty owned-process and KFD scans, free ports and unchanged model metadata. Local collection verified all 114 inventory hashes. [Matched continuations and release receipt](development/validation/mini-hidden-eot-continuations-r1350-2026-11-21.json).
