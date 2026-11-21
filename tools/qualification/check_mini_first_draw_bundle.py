@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Check that the first-draw readers selected by a Mini plan work in isolation."""
+"""Select a matching pair of first-draw readers or check an existing Mini plan."""
 import argparse
 import hashlib
 import json
@@ -9,13 +9,15 @@ import sys
 import tempfile
 
 
-def check(plan_path):
-    repo = Path(__file__).resolve().parents[2]
-    plan = json.loads(plan_path.read_bytes())
+REPO = Path(__file__).resolve().parents[2]
+READERS = ("sampling_initial_anchor_reader.py", "sampling_trace_reader.py")
+
+
+def check_inputs(plan):
     with tempfile.TemporaryDirectory() as tmp:
-        for name in ("sampling_initial_anchor_reader.py", "sampling_trace_reader.py"):
-            source = (repo / plan["local_inputs"][name]).resolve()
-            source.relative_to(repo)
+        for name in READERS:
+            source = (REPO / plan["local_inputs"][name]).resolve()
+            source.relative_to(REPO)
             data = source.read_bytes()
             if hashlib.sha256(data).hexdigest() != plan["staged_sha256"][name]:
                 raise ValueError(f"Planned module hash mismatch for {name}")
@@ -29,7 +31,29 @@ def check(plan_path):
         )
 
 
+def check(plan_path):
+    check_inputs(json.loads(plan_path.read_bytes()))
+
+
+def current_inputs():
+    local = {name: str(Path(__file__).with_name(name).resolve().relative_to(REPO)) for name in READERS}
+    bundle = {
+        "local_inputs": local,
+        "staged_sha256": {name: hashlib.sha256((REPO / path).read_bytes()).hexdigest()
+                          for name, path in local.items()},
+    }
+    check_inputs(bundle)
+    return bundle
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", type=Path)
-    check(parser.parse_args().plan)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("plan", type=Path, nargs="?")
+    source.add_argument("--current-inputs", action="store_true",
+                        help="Print both verified reader paths and hashes for a new plan")
+    args = parser.parse_args()
+    if args.current_inputs:
+        print(json.dumps(current_inputs(), indent=2, sort_keys=True))
+    else:
+        check(args.plan)

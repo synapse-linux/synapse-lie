@@ -42,6 +42,13 @@ unavailable for binding. Both were bindable on recheck, the original
 external checker passed and all 351 artifact hashes verified. The two
 initial failures remain in the receipts.
 [Original reward, checks, turns, rates and review records](development/validation/mini-nginx-answer-r1328-2026-11-21.json).
+
+For a new first-draw capture, build the reader entries from
+`python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.
+The command imports the two selected files together in an isolated interpreter
+and outputs their paths and hashes. Run the same tool with the assembled plan
+path to check the files that will actually be staged. The reader pair from the
+failed nginx review reproduces the import error in this check.
 Long reasoning and incorrect actions remain separate open issues.
 
 ### Stop eligibility across the 19-task medium cohort
