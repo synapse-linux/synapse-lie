@@ -268,6 +268,17 @@ longer penalty history to every answer. It does not predict the answer or
 score after an intervention.
 [Historical episode offsets and source hashes](development/validation/mini-cython-loop-trigger-exposure-2026-11-21.json).
 
+The Cython server could commit at most eight tokens per MTP step. On the
+recorded request the 130-token cycle was still active at all eight possible
+step boundaries from output token 28,838 through 28,845. The original
+request went on to produce another 217,587 tokens after the last of those
+positions. This count measures the original continuation. How long a
+replacement answer takes, and whether it passes the verifier, depend on a
+fresh trial. The audit checks every physical request, including retries
+absent from the native agent trajectory. It distinguishes a trial in which
+the intervention fired from a pass in which no loop occurred.
+[Scored controls and two forced-prefix diagnostic controls](development/validation/mini-cython-loop-burst-boundaries-2026-11-21.json).
+
 Some previously accepted replies exceeded an 8,192-token reasoning cap.
 Ten of 401 turns in the archived medium suite exceeded it. Harbor accepted all
 ten. In the high-effort suite, 54 of 546 exceeded it and Harbor accepted 46
