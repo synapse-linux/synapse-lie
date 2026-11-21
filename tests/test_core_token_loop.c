@@ -278,6 +278,22 @@ static void run(bool mtp) {
     }
     lie_job_release(j);
   }
+  /* Plain thinking chat. Check the exact physical boundary under AR and MTP. */
+  const unsigned pair = strlen("{\"answer\":1}\n{\"answer\":2}");
+  for (unsigned enabled = 0; enabled < 2; ++enabled) {
+    defaults.close_repeated_reasoning_object = enabled != 0;
+    assert(lie_core_set_generation_policy(c, &defaults, NULL) == LIE_OK);
+    lie_job *job = submit_with(c, "REPEATED-OBJECT", true, 96, 0);
+    lie_job_info result = consume(job);
+    assert(result.finish == LIE_FINISH_STOP);
+    assert(result.forced_reasoning_tokens == (enabled ? strlen("\n</think>\n\n") : 0));
+    assert(result.reasoning_tokens == pair + (enabled ? strlen("\n</think>") : strlen("more words</think>")));
+    lie_job_release(job);
+  }
+  lie_job *short_job = submit_with(c, "REPEATED-OBJECT", true, pair + strlen("\n</think>\n\n"), 0);
+  lie_job_info short_result = consume(short_job);
+  assert(short_result.finish == LIE_FINISH_LENGTH && !short_result.forced_reasoning_tokens);
+  lie_job_release(short_job);
   lie_core_stop(c);
   wait_state(c, LIE_STOPPED);
   lie_core_destroy(c);

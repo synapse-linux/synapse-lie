@@ -88,6 +88,23 @@ too. Tool calls and explicitly requested response formats use their own rules.
 Client cancellation, stop strings and output-token limits can end the response
 early. Use a schema when the client needs specific fields.
 
+For an experimental plain-text client that expects an object response, set
+`generation.close_repeated_reasoning_object: true` or pass
+`--close-repeated-reasoning-object` on the server or core bench. This includes
+the object-answer guard. During reasoning, the core checks complete JSON
+objects at the start of a line. A second adjacent object with the same
+top-level field names and types can trigger the model's reasoning-close
+sequence. Values, nested structure and field order can differ. The core then
+generates a fresh answer. The option defaults to false.
+
+The detector accepts up to 16 fields with 64-byte names, 16 KiB per object
+and 256 intervening whitespace bytes. Malformed or oversized objects clear the
+candidate. The core requests one token per step while looking for the end of
+an adjacent object. A match must fall on the last committed token and leave
+room for the full close sequence and an answer. The next step can still be
+limited by an explicit reasoning budget. Task-specific accuracy and throughput
+require an original-weight trial.
+
 The model path is resolved relative to the configuration directory, then from
 configured role-specific roots. Recursive basename search is bounded and
 rejects ambiguous matches. `--profile NAME` selects a different file and

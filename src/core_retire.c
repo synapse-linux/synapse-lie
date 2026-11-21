@@ -35,6 +35,7 @@ void lie_core_job_drop(lie_job *j) {
   lie_loop_detector_destroy(j->loop_detector);
   if (j->flow && lie_flow_destroy(&j->flow) != LIE_FLOW_OK)
     abort();
+  free(j->reasoning_draft);
   free(j->request_storage);
   free(j->output_ids);
   free(j->scores);

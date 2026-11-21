@@ -1,3 +1,7 @@
+## 2026-11-21 — Opt-in adjacent-draft close in the shared core
+
+Server and bench can close thinking on a repeated structured draft at its exact committed physical token. The C17 detector verified the original Cython boundary (1,551) in eight CPU simulations of MTP dispatch. The other 1,047 archived requests had zero triggers. Three focused tests passed in both normal and sanitizer builds. Original task scores still belong to the binary and policy that produced them. [Physical cohort replay](development/validation/mini-native-draft-boundary-r1344-2026-11-21.json).
+
 ## 2026-11-21 — Cython repair through a full MTP commit interval
 
 The two controls with open reasoning produced zero answer bytes at the 2,048-token limit. In the 14 closed samples at offsets one through seven, Harbor parsed every answer. Eleven reproduced the full early source edit on the 47 pinned package sources. Three commands had incorrect substitutions or a missing Python function. The final task reward and the exact commit boundary in the historical request are unknown for these counterfactuals. The next-burst close remains experimental. [Per-seed and per-offset results](development/validation/mini-cython-draft-burst-r1343-2026-11-21.json).

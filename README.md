@@ -1502,6 +1502,8 @@ Global32 PP1389.756590to1388.141454tok/s(-0.116217%);orders-0.391283/+0.160000%.
 normalR627selected,MTPpaused. Native PP2K1702.329,128K1381.970,256K1283.190;
 the old800collapse does not recur. All warmup/order/negative data remain.
 
+The shared server and benchmark support an optional reasoning-close policy for clients expecting JSON object answers. [Generation configuration](docs/guides/MODEL-CONFIG.md).
+
 ## 2026-10-30 — R635 original-Q2 global32 model test complete
 
 Eight actual model commands/two masked preflights/review/driver0;147hashes,

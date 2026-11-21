@@ -101,6 +101,8 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("reasoning_effort", generation->reasoning.effort);
     NUMBER("reasoning_budget", generation->reasoning.budget_tokens);
     NUMBER("reasoning_answer_reserve", generation->reasoning_answer_reserve);
+    json_object_object_add(root, "close_repeated_reasoning_object",
+                           json_object_new_boolean(generation->close_repeated_reasoning_object));
     json_object_object_add(root, "require_reasoning_object",
                            json_object_new_boolean(generation->require_reasoning_object));
     json_object_object_add(root, "require_reasoning_answer",

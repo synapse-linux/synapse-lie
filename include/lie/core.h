@@ -153,7 +153,7 @@ typedef enum {
 lie_core_options_problem lie_core_options_check(const lie_core_options *,
                                                 const lie_prefill_options *,
                                                 bool model_optional);
-#define LIE_GENERATION_POLICY_ABI 7u
+#define LIE_GENERATION_POLICY_ABI 8u
 typedef struct {
   uint32_t abi_version, struct_bytes, max_output_tokens;
   lie_reasoning_options reasoning;
@@ -165,6 +165,7 @@ typedef struct {
     bool require_reasoning_object; /* Stronger policy for the same eligible requests. */
     uint32_t reasoning_answer_reserve; /* Slots after the forced close for thinking chat
                                        * with no explicit request budget. Zero disables. */
+    bool close_repeated_reasoning_object; /* Opt-in plain thinking chat with an object answer. */
 } lie_generation_policy;
 void lie_generation_policy_init(lie_generation_policy *);
 /* Resolve a chat request against its captured policy before prompt sizing.

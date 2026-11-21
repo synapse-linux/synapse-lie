@@ -127,6 +127,7 @@ def main(bench, server):
         assert initial_bench["live_session_cache"] is True
         assert initial_bench["preserve_thinking"] is True
         assert initial_bench["require_reasoning_answer"] is False
+        assert initial_bench["close_repeated_reasoning_object"] is False
         assert initial_bench["require_reasoning_object"] is False
         assert initial_bench["reasoning_answer_reserve"] == 0
 
@@ -400,6 +401,11 @@ def main(bench, server):
         effort_file.write_text(effort_base + "  require_reasoning_object: true\n")
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert resolved(binary, [*base, *effort_args])["require_reasoning_object"] is True
+        for setting in ("true", "false"):
+            effort_file.write_text(effort_base + f"  close_repeated_reasoning_object: {setting}\n")
+            for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                assert resolved(binary, [*base, *effort_args])["close_repeated_reasoning_object"] == (setting == "true")
+                assert resolved(binary, [*base, *effort_args, "--close-repeated-reasoning-object"])["close_repeated_reasoning_object"] is True
         effort_file.write_text(effort_base + "  reasoning_answer_reserve: 512\n")
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert resolved(binary, [*base, *effort_args])["reasoning_answer_reserve"] == 512

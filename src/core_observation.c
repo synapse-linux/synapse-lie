@@ -38,6 +38,7 @@ size_t lie_job_retention_bytes(lie_job *j) {
              (size_t)info.model.context_tokens * sizeof(int32_t) +
              j->request.max_tokens * sizeof(int32_t);
   if(j->schedule)n+=sizeof(*j->schedule);
+  if (j->reasoning_draft) n += lie_reasoning_draft_bytes();
   if (j->request.generation.logprobs)
     n += j->request.max_tokens * (sizeof(lie_token_logprobs) + sizeof(size_t));
   n += (size_t)j->request.max_tokens * LIE_CORE_TOKEN_BYTES * 12;

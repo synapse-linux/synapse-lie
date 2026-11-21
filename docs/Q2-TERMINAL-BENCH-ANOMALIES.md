@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Native close at the second reasoning draft
+
+The optional shared-core policy found the Cython job 11 boundary at exactly output token 1,551 in all eight replayed alignments. It found zero matches in the other 1,047 original requests. The matching request needed 736–743 one-token steps in the second draft. Across all the other requests together the detector requested at most five extra single steps for a given alignment. These are replayed dispatch widths. New sampled trajectories and real MTP wall time require separate measurements.
+
+Normal and ASan/UBSan CTest covered strict parsing, malformed and out-of-bounds drafts, the stale-match guard, AR and MTP life cycles, room for a complete close and answer, and configuration parity between the server and bench. The policy defaults off. [Per-scope requests and physical trigger positions](development/validation/mini-native-draft-boundary-r1344-2026-11-21.json).
+
 ## November 21 — Effect of the MTP commit position on Cython repair
 
 LIE can first request a reasoning close at the next committed decode boundary. An eight-token MTP burst can extend seven tokens past the end of the draft. The original trial retained the physical IDs but omitted individual burst boundaries. R1343 therefore sampled each possible delay using the same model, original prompt, original continuation prefix and two seeds. The previous R1342 experiment covers the zero-token delay. At delay seven the open controls each exhausted 2,048 generated tokens with zero answer bytes.

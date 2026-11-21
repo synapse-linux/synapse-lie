@@ -305,6 +305,7 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     if(!strcmp(text,"TOOL-ABSENT"))mode=121;
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
     if(!strcmp(text,"LONG-TOKEN-LOOP"))mode=122;
+    if(!strcmp(text,"REPEATED-OBJECT"))mode=123;
     if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
     if(!strcmp(text,"REASONING-WHITESPACE"))mode=116;
     if(!strcmp(text,"REASONING-WHITESPACE-TEXT"))mode=117;
@@ -458,6 +459,8 @@ static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t
      * so the core's final required-tool/schema checks are exercised. */
     if (s->mode == 112 || s->mode == 113 || s->mode == 121)
       s->constrained_output = NULL;
+    if (s->mode == 123)
+      s->constrained_output = "{\"answer\":1}\n{\"answer\":2}more words</think>{\"ok\":true}";
     if (s->mode == 121) s->mode = 0; /* Explicit faulty provider: plain output despite required tool. */
     if (s->mode==8) { struct timespec t={0,500000000}; nanosleep(&t,NULL); }
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;

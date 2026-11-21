@@ -1,3 +1,7 @@
+## 2026-11-21 — Generation policy ABI 8
+
+`lie_generation_policy.close_repeated_reasoning_object` opts plain thinking chat into the existing object-answer constraint and the adjacent-draft close. The server captures the setting on admission to the shared core. Each eligible job owns a bounded scanner until retirement. Raw completions, requests with tools, explicit response formats, and chat with thinking off bypass it. Rebuild callers that allocate the generation policy or model profile. Forced close tokens use the existing provider and accounting contracts.
+
 ## 2026-11-21 — Generation policy ABI 7
 
 `lie_generation_policy.reasoning_answer_reserve` sets the requested number

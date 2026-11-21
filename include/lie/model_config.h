@@ -52,6 +52,7 @@ typedef struct {
     lie_reasoning_effort reasoning_effort;
     bool reasoning_effort_set;
     bool require_reasoning_answer, require_reasoning_answer_set;
+    bool close_repeated_reasoning_object, close_repeated_reasoning_object_set;
     bool require_reasoning_object, require_reasoning_object_set;
     uint32_t reasoning_answer_reserve;
     bool reasoning_answer_reserve_set;

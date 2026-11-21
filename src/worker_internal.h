@@ -5,6 +5,7 @@
 /* Private owner state shared by the worker and its direct C17 modules. */
 #include "core_events.h"
 #include "core_input.h"
+#include "reasoning_draft.h"
 #include "generation.h"
 #include "lie/core.h"
 #include "lie/core_checkpoint.h"
@@ -39,6 +40,7 @@ struct lie_job {
   lie_stop_state stop;
   lie_reasoning_decoder reasoning;
   lie_reasoning_format reasoning_format; /* Immutable admission copy. */
+  lie_reasoning_draft *reasoning_draft;
   bool thinking_started;
   lie_job_completion_info completion; /* Job gate; final physical observation. */
   lie_loop_options loop_options;
