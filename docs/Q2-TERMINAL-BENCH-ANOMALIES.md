@@ -434,6 +434,17 @@ Across the separate first-attempt medium cohort, 6 of 230 replies exceeded
 task and build-cython-ext. The four matched comparisons appear above.
 [Receipts, physical close-token check and historical counts](development/validation/mini-regex-budget-r1280-2026-11-20.json).
 
+An offline check also exercised decimal octets 0–300 in each position,
+leading zeros, ASCII boundaries, the last valid date and isolation between
+log lines. On 2,498 inputs the first saved R1280 expression failed 12
+checks involving multiple dates. For example, it returned `2023-02-29`
+from `192.0.2.255 2023-02-29 2100-11-30`. The task allows February 29
+in every year and asks for the last date. The expression written on turn
+2 returned `2100-11-30` and passed all 2,498 checks. The final R1270
+and published Gufo expressions also passed every check. These are checks
+of the saved answers. The three original Harbor rewards remain one each.
+[Source hashes and results by input family](development/validation/mini-regex-input-boundaries-2026-11-21.json).
+
 On the original batching scheduler, the selected-medium control and the 8,192-token
 repeat both passed all six verifier checks and received reward 1.
 

@@ -1,0 +1,132 @@
+{
+  "task": "regex-log",
+  "original_task_runs_added": 0,
+  "first_user_instructions_sha256": "f60949f380e40f16f577113ed7470e530012fd13d1295ece7f87be2e6c642169",
+  "first_user_instructions_scope": "Exact UTF-8 bytes before the initial terminal screen in both LIE trials and the published Gufo trial.",
+  "method": "ASCII inputs constructed with known expected output. Each saved expression runs with Python re.findall and re.MULTILINE. February 29 is valid every year under this task.",
+  "inputs_per_pattern": 2498,
+  "results": {
+    "medium": {
+      "pattern_sha256": "926587fb23e0aae504586a862c5f40c8505256f52a5e9d664ba822f90f9f24af",
+      "trajectory_sha256": "65d9597f3e8447142691a5d1f5e0bb890b5e4a910de781cfe47ce97816e1f36a",
+      "groups": {
+        "ipv4_octets": {
+          "tested": 2408,
+          "failed": 0
+        },
+        "address_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "date_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "last_valid_date": {
+          "tested": 15,
+          "failed": 0
+        },
+        "line_isolation": {
+          "tested": 25,
+          "failed": 0
+        }
+      }
+    },
+    "medium_8192_first": {
+      "pattern_sha256": "aea38abaddd31125342e2970fff1475de4e1e437c97f66dca7506f2d3f3cc4be",
+      "trajectory_sha256": "f370b8bedad56ac4a4847939e95dcc5d89481cd817ae8b5cf96409bf82667023",
+      "groups": {
+        "ipv4_octets": {
+          "tested": 2408,
+          "failed": 0
+        },
+        "address_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "date_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "last_valid_date": {
+          "tested": 15,
+          "failed": 3,
+          "first_difference": {
+            "input": "192.0.2.255 2023-02-29 2100-11-30",
+            "expected": [
+              "2100-11-30"
+            ],
+            "actual": [
+              "2023-02-29"
+            ]
+          }
+        },
+        "line_isolation": {
+          "tested": 25,
+          "failed": 9,
+          "first_difference": {
+            "input": "192.0.2.255\n192.0.2.255 2023-02-29 2100-11-30",
+            "expected": [
+              "2100-11-30"
+            ],
+            "actual": [
+              "2023-02-29"
+            ]
+          }
+        }
+      }
+    },
+    "medium_8192_final": {
+      "pattern_sha256": "269af4b200bc4de03d32d5bc93aea90e93ed445b086bf796685b05f3fa6251cf",
+      "trajectory_sha256": "f370b8bedad56ac4a4847939e95dcc5d89481cd817ae8b5cf96409bf82667023",
+      "groups": {
+        "ipv4_octets": {
+          "tested": 2408,
+          "failed": 0
+        },
+        "address_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "date_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "last_valid_date": {
+          "tested": 15,
+          "failed": 0
+        },
+        "line_isolation": {
+          "tested": 25,
+          "failed": 0
+        }
+      }
+    },
+    "gufo_published": {
+      "pattern_sha256": "eb0ea014dbe00dd0e8c041df9b78b4aa5551d067558d40eae1941c55f83a509e",
+      "trajectory_sha256": "58d1ef1afb6c93f550e8aed0e297d6dc2b929bcaaeb2204fccf44bc3d5e00908",
+      "groups": {
+        "ipv4_octets": {
+          "tested": 2408,
+          "failed": 0
+        },
+        "address_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "date_boundary": {
+          "tested": 25,
+          "failed": 0
+        },
+        "last_valid_date": {
+          "tested": 15,
+          "failed": 0
+        },
+        "line_isolation": {
+          "tested": 25,
+          "failed": 0
+        }
+      }
+    }
+  }
+}

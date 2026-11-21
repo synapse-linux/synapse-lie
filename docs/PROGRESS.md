@@ -1,3 +1,13 @@
+## 2026-11-21 — Quality of the faster regex-log solution
+
+The 6 min 52 s LIE trial first wrote a pattern that returned the first of
+two valid dates. Its second write corrected all 12 mismatches on 2,498
+independent ASCII inputs. The final expressions from the 16 min 32 s LIE
+control and the 16 min 44 s published Gufo trial also matched every expected
+result. The first user instructions were byte-identical through the start
+of the terminal screen in all three trials.
+[Per-expression results and source hashes](development/validation/mini-regex-input-boundaries-2026-11-21.json).
+
 ## 2026-11-21 — Reasoning delivery on a streamed Chat turn
 
 LIE now sends each reasoning fragment once when a Chat client declares an
