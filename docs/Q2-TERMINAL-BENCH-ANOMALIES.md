@@ -7,6 +7,15 @@ LIE could discard the last visible bytes when they matched the start of a reques
 
 On SQLite turn 8, the LIE sampler assigned 12.02% to ending the turn and 87.98% to continuing with ` Use`. On the continuation branch, the next two saved LIE distributions allowed only ` --` and then `init`. The archive ends before a final answer on that branch. [CPU checks, request counts and conditional probabilities](development/validation/mini-stop-prefix-delivery-2026-11-21.json).
 
+Immediately before the final period, end of turn ranked second in both engines.
+Its score was 4.06 logits below the sampling cutoff in LIE and 3.69 below in the
+reference. After the same period it ranked second in LIE, 1.16 logits above
+the cutoff, and fourth in the reference, 2.72 below. On each of ten archived
+score vectors the LIE and reference samplers agreed on the two adjacent float32
+values where end of turn became eligible. This localizes the difference in
+eligibility to the scores supplied to the samplers. Its upstream cause remains
+open. [Scores and cutoffs at five positions](development/validation/mini-sqlite-stop-margin-2026-11-21.json).
+
 On SQLite turn 8, matching the four current residual streams and both previous-token history buffers reduced the block 46 projected-attention RMS difference from 0.13423 to 0.00188 (98.60%). At the next block the attention RMS difference was 0.02239, or 70.83% of its original value. The end-of-turn sampling probability was 0% in the reference control, 5.68% with only the current input replaced, 0% with only the histories replaced, and 5.53% with both replaced. Original LIE gave 12.02%. The earlier inputs account for most of the block 46 discrepancy at this token. The remaining stop-score difference is still under investigation. Three controls reproduced all 96 saved activations and 248,320 logits each. [Four original-weight replays and closure](development/validation/mini-sqlite-matched-input-r1301-2026-11-21.json). [Host qualification](development/validation/mini-sqlite-matched-input-host-r1301-2026-11-21.json).
 
 At the last block (47), supplying LIE’s four input streams to the reference gave end of turn a 6.73% probability. Replacing only the projected attention kept it at 0%. Supplying both gave 11.98%, versus 12.02% in original LIE. The stop-minus-continuation score differed by 0.00456 logits with both inputs matched, down from 3.95864. The final four-stream RMS difference fell from 0.21593 to 0.00044. This confines almost all of the measured score difference on this token to the inputs and projected attention at or before the last block. It does not establish which engine is more accurate. [Final-block factorial and GPU receipts](development/validation/mini-sqlite-last-block-r1302-2026-11-21.json).

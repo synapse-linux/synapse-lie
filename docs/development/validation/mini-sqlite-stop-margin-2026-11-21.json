@@ -1,0 +1,105 @@
+{
+  "task": "sqlite-with-gcov",
+  "turn": 8,
+  "source_frontiers_sha256": "ed0fa8be2d0b363d6e394cc38afcdbd5d3c27cd1e9a6674bde93f656c2dc1299",
+  "score_unit": "natural logit; change only end of turn with all competing scores held fixed",
+  "threshold_check": "adjacent finite binary32 scores, both implementations",
+  "new_model_calls": 0,
+  "rows": [
+    {
+      "generated_tokens": 0,
+      "engines": {
+        "lie": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 478,
+          "end_score": 6.910109996795654,
+          "lowest_eligible_end_score": 14.846464157104492,
+          "margin_above_cutoff": -7.936354160308838
+        },
+        "reference": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 5204,
+          "end_score": 3.724930763244629,
+          "lowest_eligible_end_score": 16.31678581237793,
+          "margin_above_cutoff": -12.5918550491333
+        }
+      }
+    },
+    {
+      "generated_tokens": 1,
+      "engines": {
+        "lie": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 631,
+          "end_score": 6.997598648071289,
+          "lowest_eligible_end_score": 12.217647552490234,
+          "margin_above_cutoff": -5.220048904418945
+        },
+        "reference": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 4590,
+          "end_score": 4.6157755851745605,
+          "lowest_eligible_end_score": 12.592883110046387,
+          "margin_above_cutoff": -7.977107524871826
+        }
+      }
+    },
+    {
+      "generated_tokens": 64,
+      "engines": {
+        "lie": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 6,
+          "end_score": 11.600221633911133,
+          "lowest_eligible_end_score": 19.089113235473633,
+          "margin_above_cutoff": -7.4888916015625
+        },
+        "reference": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 7,
+          "end_score": 11.51246166229248,
+          "lowest_eligible_end_score": 19.179122924804688,
+          "margin_above_cutoff": -7.666661262512207
+        }
+      }
+    },
+    {
+      "generated_tokens": 191,
+      "engines": {
+        "lie": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 2,
+          "end_score": 15.937467575073242,
+          "lowest_eligible_end_score": 19.9991397857666,
+          "margin_above_cutoff": -4.061672210693359
+        },
+        "reference": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 2,
+          "end_score": 16.1849365234375,
+          "lowest_eligible_end_score": 19.877147674560547,
+          "margin_above_cutoff": -3.692211151123047
+        }
+      }
+    },
+    {
+      "generated_tokens": 192,
+      "engines": {
+        "lie": {
+          "end_turn_probability": 0.12023267419464705,
+          "best_rank_including_ties": 2,
+          "end_score": 20.94809341430664,
+          "lowest_eligible_end_score": 19.792024612426758,
+          "margin_above_cutoff": 1.1560688018798828
+        },
+        "reference": {
+          "end_turn_probability": 0,
+          "best_rank_including_ties": 4,
+          "end_score": 17.236209869384766,
+          "lowest_eligible_end_score": 19.952560424804688,
+          "margin_above_cutoff": -2.716350555419922
+        }
+      }
+    }
+  ]
+}
