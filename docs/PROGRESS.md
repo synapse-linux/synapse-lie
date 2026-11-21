@@ -1,3 +1,11 @@
+## 2026-11-21 — SQLite and Cython empty-answer replays
+
+Both original reasoning prefixes reproduced an immediate stop with embedded
+MTP. Enabling the plain-chat answer guard produced a reply accepted by the
+original Harbor parser in both replays. SQLite proposed a command. Cython
+declared completion while its physical prompt still showed a failing test.
+The default remains opt-in. [Four GPU continuations and original test observations](development/validation/mini-answer-continuations-r1329-2026-11-21.json).
+
 ## 2026-11-21 — Original nginx Mini task with the plain-chat answer guard
 
 The stock task passed 8/8 checks in 219.79 s with ROCm 10, medium thinking

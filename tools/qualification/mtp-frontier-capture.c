@@ -767,6 +767,7 @@ int main(int argc, char **argv) {
     uint64_t context=0, chunk=0, seed=0, warmup_cycles=0, restore_tokens=0, continuation_max_tokens=0;
     size_t prompt_count=0, prefix_count=0;
     bool independent_prefix_oracle=false, continuation_only=false;
+    bool require_reasoning_answer = false;
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
         .temperature=1,.top_k=20,.top_p=.95};
     int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
@@ -793,10 +794,17 @@ int main(int argc, char **argv) {
     if(input && json_object_object_get_ex(input,"continuation_max_tokens",&continuation_value))
         valid = valid && continuation_only && !warmup_cycles &&
             scalar(input,"continuation_max_tokens",1,4096,&continuation_max_tokens);
+    json_object *answer_policy = NULL;
+    if (input && json_object_object_get_ex(input, "require_reasoning_answer", &answer_policy)) {
+        valid = valid && json_object_is_type(answer_policy, json_type_boolean);
+        require_reasoning_answer = json_object_get_boolean(answer_policy);
+        valid = valid && (!require_reasoning_answer || continuation_max_tokens > 0);
+    }
     valid=valid&&(!continuation_only||((warmup_cycles||continuation_max_tokens)&&!independent_prefix_oracle));
     json_object *restore_value = NULL;
     if (input && json_object_object_get_ex(input, "restore_prompt_tokens", &restore_value)) {
         valid = valid && (independent_prefix_oracle || continuation_only) &&
+            !require_reasoning_answer &&
             scalar(input, "restore_prompt_tokens", 1, prompt_count - 1, &restore_tokens) &&
             restore_tokens % chunk == 0;
     }
@@ -838,6 +846,7 @@ int main(int argc, char **argv) {
     number(report,"warmup_cycles_limit",warmup_cycles);
     if(continuation_max_tokens) number(report,"continuation_max_tokens",continuation_max_tokens);
     boolean(report,"continuation_only",continuation_only);
+    if (answer_policy) boolean(report, "require_reasoning_answer", require_reasoning_answer);
     boolean(report,"independent_prefix_oracle_requested",independent_prefix_oracle);
     json_object_object_add(report,"generation_controls",generation_report(&generation));
     json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);json_object_object_add(report,"warmup",warmup);
@@ -963,6 +972,16 @@ int main(int argc, char **argv) {
             goto done;
         number(report, "restored_prompt_tokens", restore_tokens);
         number(report, "restored_prompt_state_bytes", retained);
+    }
+    if (require_reasoning_answer) {
+        lie_reasoning_format format;
+        lie_reasoning_format_init(&format);
+        if (lie_model_get_reasoning_format(model, &format, &error) != LIE_OK ||
+            !format.supported || !format.close_marker[0]) goto done;
+        const lie_generation_constraints constraints = {
+            .format = LIE_FORMAT_TEXT, .thinking = true, .required_answer_close = format.close_marker
+        };
+        if (lie_sequence_constrain(sequence, &constraints, &error) != LIE_OK) goto done;
     }
     if(!prime(sequence,prompt,prompt_count,restore_tokens,prefix,prefix_count,(size_t)chunk,&error)) goto done;
     if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"forced-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;

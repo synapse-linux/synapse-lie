@@ -43,6 +43,25 @@ external checker passed and all 351 artifact hashes verified. The two
 initial failures remain in the receipts.
 [Original reward, checks, turns, rates and review records](development/validation/mini-nginx-answer-r1328-2026-11-21.json).
 
+Two more original empty turns were reproduced on the GPU with embedded
+MTP. Each pair started from the same physical prompt, generated reasoning
+prefix and fresh sampling seed. The raw next-token scores matched the
+previous capture bit for bit. Switching on the answer guard changed the
+result in both cases.
+
+| Original turn | Guard off | Guard on | What Harbor could do next |
+| --- | --- | --- | --- |
+| SQLite with gcov, turn 8, seed 19 | Immediate stop, empty answer | 1,680 new tokens, 430 answer bytes | Parsed one command. It differed from the command in the original recovery. |
+| Build Cython extension, turn 36, seed 42 | Immediate stop, empty answer | 79 new tokens, 333 answer bytes | Parsed a completion declaration. The original trial still needed a source edit. |
+
+The physical Cython prompt contained the pytest summary of one failure
+and 17 passes, including the `KeyError` for `pos`. The original trial
+reached 18 passes at turn 38 after the edit at turn 37. The guard fixed
+the premature stop at these two sampled positions. Cython still shows a
+task-correctness error. These four diagnostic continuations executed zero
+generated commands and added zero scored trials. All four had zero detected
+token loops. [Physical inputs, timings and reviewed outputs](development/validation/mini-answer-continuations-r1329-2026-11-21.json).
+
 For a new first-draw capture, build the reader entries from
 `python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.
 The command imports the two selected files together in an isolated interpreter
