@@ -74,6 +74,29 @@ def decompose(prev, curr, attention, terminal, width):
                 signed_projection_onto_final_error=dot(flat, terminal)/last_sq if last_sq else None)
 
 
+def unexplained_by_scalar_mixing(before, after, attention, width):
+    """Fit independent scalar weights per stream, granting both engines' attention directions.
+
+    The reference residual increment supplies a third direction that includes its
+    FFN contribution. Any native increment outside this span requires a different
+    output direction, up to floating-point accumulation and the block's topology.
+    """
+    if (width <= 0 or len(before) != 2 or len(after) != 2 or len(attention) != 2
+            or not after[0] or len(after[0]) % width or any(len(x) != len(after[0]) for x in (*before, *after))
+            or any(len(x) != width for x in attention)):
+        raise ValueError('Expected two complete residual streams and attention rows')
+    discrepancy, outside = [], []
+    for offset in range(0, len(after[0]), width):
+        stream = slice(offset, offset+width)
+        native, reference = [subtract(y[stream], x[stream]) for x, y in zip(before, after, strict=True)]
+        difference = subtract(native, reference)
+        orthogonal = without(difference, basis([*attention, reference]))
+        discrepancy.append(dot(difference, difference))
+        outside.append(dot(orthogonal, orthogonal))
+    total = math.fsum(discrepancy)
+    return math.fsum(outside)/total if total else None
+
+
 def analyze(root):
     qualification = (Path(__file__).resolve().parents[2] / 'docs/development/validation'
                      / 'mini-sqlite-decode-layers-r1289-2026-11-20.json')

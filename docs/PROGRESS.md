@@ -1,3 +1,15 @@
+## 2026-11-21 — SQLite prompt replay with and without a cached prefix
+
+Processing all 5,176 prompt tokens from scratch reproduced every saved output
+score, final head input and block 46 history value from the replay that restored
+2,048 tokens. Both engines also reproduced their own output scores with layer
+tracing enabled. On the last prompt token, the relative difference between the
+engines’ residual streams rose from 1.73% at block 16 to 4.42% at block 17.
+This narrows the investigation of the empty SQLite answer to operations that
+can change the feed-forward output direction, including changes in its input.
+Three diagnostic calls passed. The external checker verified release at
+03:15 UTC. [Layer measurements and all four cache comparisons](development/validation/mini-sqlite-cold-prefill-2026-11-21.json).
+
 ## 2026-11-21 — SQLite divergence is present during prompt processing
 
 At the end of the original 5,176-token SQLite prompt, block 46's recurrent state

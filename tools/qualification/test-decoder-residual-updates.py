@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
-from decoder_residual_updates import decompose
+from decoder_residual_updates import decompose, unexplained_by_scalar_mixing
 
 
 class ResidualUpdateTests(unittest.TestCase):
@@ -38,6 +38,20 @@ class ResidualUpdateTests(unittest.TestCase):
         self.assertEqual(same['orthogonal_update_rms'], 0)
         self.assertIsNone(same['orthogonal_squared_fraction'])
         self.assertIsNone(same['signed_projection_onto_final_error'])
+
+    def test_scalar_mixing_and_new_output_direction(self):
+        before = [[2] * 8, [-4] * 8]
+        attention = [[1,0,0,0], [0,1,0,0]]
+        ref = [0,0,1,0, 0,0,3,0]
+        native = [2,0,3,0, 0,2,-4,0]
+        after = [[x+y for x,y in zip(p,d)] for p,d in zip(before,(native,ref))]
+        self.assertAlmostEqual(unexplained_by_scalar_mixing(before, after, attention, 4), 0)
+        # Only a fourth, independent direction survives the three-vector fit.
+        after[0][3] += 3
+        self.assertAlmostEqual(unexplained_by_scalar_mixing(before, after, attention, 4), 9/70)
+        self.assertIsNone(unexplained_by_scalar_mixing(before, before, attention, 4))
+        with self.assertRaises(ValueError):
+            unexplained_by_scalar_mixing(before, after, attention, 3)
 
     def test_close_but_distinct_attention_directions(self):
         zero = [[0]*3, [0]*3]

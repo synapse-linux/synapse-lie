@@ -254,6 +254,34 @@ verified the original and reference samplers and the two overlapping convolution
 history rows across each adjacent pair. [State and sampling measurements, run
 hashes and outcomes](development/validation/mini-sqlite-recurrent-frontiers-2026-11-21.json).
 
+**Restoring the first 2,048 tokens reproduced the cold prefill on this SQLite
+turn.** At physical position 5,175 the same native executable produced identical
+bits for all 248,320 logits, 10,240 final head inputs, 786,432 recurrent-state
+values and 30,720 convolution-history values. The native trace reproduced the
+cold final residual and logits. The F32 reference also reproduced its traced
+logits in a separate process with the graph callback disabled.
+
+| Block | Output residual difference relative to the reference norm |
+| ---: | ---: |
+| 0 | 0.70% |
+| 4 | 1.50% |
+| 16 | 1.73% |
+| 17 | 4.42% |
+| 46 | 71.85% |
+| 47 | 74.60% |
+
+At block 17, subtracting each engine’s incoming residual isolates the increment
+it adds at this token. For each of its four streams, a fit allowed independent
+scalar weights on both measured attention output vectors and the reference
+increment. Even this fit left 99.69% of the squared difference between the two
+increments unexplained. The per-engine check of the two-branch combine held
+within 0.000002 relative error across the tested blocks. Block 1 contains PLE
+and was excluded from the fit. The result motivates comparing the block 17
+feed-forward inputs, selected expert IDs, routing weights and outputs on the
+same physical row. It does not establish that the router is faulty or assign a
+cause to the later end-of-turn draw. [Observer controls, per-block values,
+projected differences and source receipts](development/validation/mini-sqlite-cold-prefill-2026-11-21.json).
+
 On the archived first recurrent block, independent evaluation of the saved
 gate inputs found maximum absolute errors of `1.86e-7` for decay and `1.04e-7`
 for beta across 98,304 token/head pairs. Of the 6,144 last-token outputs,
