@@ -7,6 +7,7 @@ two MTP fixture requests finished in one burst, so its callback count stayed
 the same. The mixed-batch test exercised both row orders and a blocked new
 row. All three focused CTests passed in normal and ASan/UBSan builds.
 These counts measure the diagnostic workload on synthetic inputs.
+[Per-mode event counts and server build](development/validation/mini-first-dispatch-capture-2026-11-21.json).
 
 ## 2026-11-21 — Qwen thinking presets on the original Mini regex feedback
 
