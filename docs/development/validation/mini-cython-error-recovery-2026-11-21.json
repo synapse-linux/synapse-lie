@@ -1,0 +1,50 @@
+{
+  "task": "build-cython-ext",
+  "original_scope": "halo-q2-mini-cython-object-20261121-r1332",
+  "original_job": 11,
+  "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+  "original_prompt_sha256": "b0478c13b14ba64114a781ca7ecfe17f538dfca12fe938a61382139c26300165",
+  "complete_terminal_feedback_in_physical_prompt": true,
+  "original_decode_seconds": 5395.237901234,
+  "initial_reasoning_drafts": [
+    {
+      "ends_at_output_token": 808,
+      "compilable_literal_regexes": 12,
+      "commands": 1
+    },
+    {
+      "ends_at_output_token": 1551,
+      "compilable_literal_regexes": 12,
+      "commands": 1
+    }
+  ],
+  "first_cycle_alert_at": 28838,
+  "sampled_post_alert_replies": [
+    {
+      "seed": 42,
+      "actions": [
+        "interrupt",
+        "interrupt",
+        "newline",
+        "search_numpy_aliases"
+      ],
+      "generated": 336,
+      "output_sha256": "e31d735173b27cae3ac7c7254716d556011169756d12bf93d7c1034ec9f30a0b"
+    },
+    {
+      "seed": 19,
+      "actions": [
+        "interrupt",
+        "print_working_directory"
+      ],
+      "generated": 139,
+      "output_sha256": "0580ba5c2b74b461d2330948a674cbee080963e0acd9d59398049ce611db37de"
+    }
+  ],
+  "original_retry_job": 12,
+  "retry_output_tokens": 693,
+  "retry_physical_commands": 1,
+  "retry_modified_paths": 11,
+  "candidate_terminal_commands_executed": 0,
+  "new_scored_tasks": 0
+}

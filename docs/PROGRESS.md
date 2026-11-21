@@ -1,3 +1,12 @@
+## 2026-11-21 — Cython loop and the visible recovery action
+
+The terminal traceback and ready shell prompt reached the model. Two complete
+repair drafts appeared by token 1,551 in reasoning. The model then consumed
+its context without producing a visible reply. Two sampled closures at the
+first cycle alert produced valid diagnostic commands, neither of which
+repaired the script. The original client's next request did repair it.
+[Physical turn and command audit](development/validation/mini-cython-error-recovery-2026-11-21.json).
+
 ## 2026-11-21 — Earlier intervention on all ten archived empty length-limited replies
 
 LIE can now check exact cycles up to 2,048 tokens. A maximum period of

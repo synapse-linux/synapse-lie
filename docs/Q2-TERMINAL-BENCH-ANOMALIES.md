@@ -362,6 +362,20 @@ The diagnostic executed zero commands. It reconstructed the physical prefix
 and resampled the continuation. The original live cache and RNG state were
 unavailable.
 
+In the original request, the physical final user turn contained the full Python
+traceback and the returned shell prompt. The model identified the unescaped
+parenthesis and produced two complete repair drafts inside reasoning, ending
+at output tokens 808 and 1,551. Each draft proposed rewriting and running
+the script and contained 12 compilable literal regular expressions. Neither
+reached the client. When the two diagnostic continuations closed reasoning at
+token 28,838, seed 42 proposed interrupting and searching the source for
+NumPy aliases. Seed 19 proposed interrupting and printing the working
+directory. Neither proposed a repair in that reply. The original client
+retry generated 693 tokens, rewrote the script and reported 11 modified
+source paths. Whether an earlier close preserves the proposed repair in a
+visible response remains untested. [Token boundaries, sampled actions and
+observed retry](development/validation/mini-cython-error-recovery-2026-11-21.json).
+
 A separate replay with the stock parser found six rejections of syntactically
 valid objects across 1,009 recorded agent turns. Five lacked required fields.
 One supplied a command object where the client expected an array. Five of
