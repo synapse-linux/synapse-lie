@@ -1,3 +1,8 @@
+## 2026-11-21 — Cython repair action sampled at the second draft
+
+Both original-weight continuations with an early reasoning close produced a repair command. Both controls consumed the entire 2,048-token allowance inside reasoning. One candidate introduced a separate alias error in four of 12 legal-name probes. The experiment measured generated actions and left the task score unchanged.
+[Results and release receipts](development/validation/mini-cython-second-draft-r1342-2026-11-21.json).
+
 ## 2026-11-21 — Original regex-log repeat
 
 The Q2 medium MTP trial passed in 25 min 59 s. Core decode used 23 min 49 s across five responses. The first two accounted for 22 min 33 s. The final regular expression passed all 396 calendar and 2,498 ASCII probes. Stock Harbor accepted five replies and warned on three. The published Gufo trial passed in 16 min 44 s. The faster previous LIE trial passed in 6 min 41 s and accepted four invalid dates in the separate calendar checks.

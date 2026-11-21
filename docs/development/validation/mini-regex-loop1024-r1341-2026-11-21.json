@@ -269,5 +269,19 @@
     ],
     "gufo_invalid_dates_accepted": [],
     "gufo_valid_dates_missed": []
-  }
+  },
+  "ipv4_repair": [
+    {
+      "turn": 2,
+      "third_ipv4_separator_contains_literal_space": true,
+      "native_self_test_ok": 7,
+      "native_self_test_fail": 4
+    },
+    {
+      "turn": 3,
+      "third_ipv4_separator_contains_literal_space": false,
+      "native_self_test_ok": 16,
+      "native_self_test_fail": 0
+    }
+  ]
 }

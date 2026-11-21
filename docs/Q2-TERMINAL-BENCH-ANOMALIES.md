@@ -1,9 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Cython continuations at the second structured draft
+
+The original Cython request contained the terminal's Python error and printed a second complete repair draft inside reasoning by output token 1,551. Its first exact-cycle alert occurred at 28,838. R1342 compared four original-weight continuations at the earlier boundary. Every arm shared the original 15,712-token prompt and 1,551 output IDs. The close arms supplied the three existing reasoning-close IDs before sampling. Each arm had 2,048 new output tokens available.
+
+| Seed | Continue reasoning | Close at the draft |
+| --- | --- | --- |
+| 42 | 2,048 tokens, no visible answer | 650 tokens, one accepted command |
+| 19 | 2,048 tokens, no visible answer | 696 tokens, one accepted command |
+
+Both close arms proposed rewriting and running the repair script. Each proposed script parsed as Python and contained 12 compilable NumPy alias substitutions. All 12 intended aliases mapped to the expected spelling in each arm. Seed 42 also changed four legal names, including `np.floating` to `np.float64ing`. Seed 19 preserved all 12 legal control names. The commands were inspected as data. Their effect on the actual project and its verifier remains unmeasured. The earlier sampled closures at token 28,838 returned a search or a working-directory query.
+
+[Four continuations, original parser results, literal substitutions and closure](development/validation/mini-cython-second-draft-r1342-2026-11-21.json).
+
 ## November 21 — Repeat of regex-log with medium thinking and a 1,024-token loop period
 
-Stock Harbor awarded 1.0 in 25 min 59 s. All five physical responses matched the native trajectory. Harbor accepted all five and warned on three about text before the JSON object. It also warned about a missing command newline in turn one. The model twice wrote a script with an undefined `OCLET` name and sent two interrupts at a ready shell. The next physical prompt contained the complete 1,110-byte native feedback including the misspelling. The model replaced the script and completed the task.
+Stock Harbor awarded 1.0 in 25 min 59 s. All five physical responses matched the native trajectory. Harbor accepted all five and warned on three about text before the JSON object. It also warned about a missing command newline in turn one. The model twice wrote a script with an undefined `OCLET` name and sent two interrupts at a ready shell. The next physical prompt contained the complete 1,110-byte native feedback including the misspelling. The replacement script in turn two required an unintended space between the last two IPv4 octets. Its own terminal checks printed four failures. In turn three the model corrected the separator and all 16 of its printed checks passed.
 
 The first two responses took 8 min 19 s and 14 min 15 s of core decode. The five responses used 55,015 reasoning tokens among 58,722 generated tokens. No exact loop, forced closure, empty reply, failed inference or parser rejection was recorded. Exact-loop detection had no trigger on this long trajectory.
 
