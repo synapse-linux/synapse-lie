@@ -187,6 +187,21 @@ with the same range of logit deductions, from 5.36 to 87.96. The independent
 sampler reproduced all 390 deductions on the fixed physical history.
 Generating a different continuation requires a fresh sample.
 
+Changing only DRY history from 64 to 256 broke the observed 130-token
+cycle on both tested seeds. Four cold GPU continuations used exactly the
+same 51,053 physical IDs. The first 50,013 were processed as prefill and
+the final 1,040 as forced decode. The paired raw next-token logits matched.
+At 64 both seeds reproduced the next 1,024 original tokens exactly.
+At 256 the first difference came after 34 tokens for seed 42 and 35 for
+seed 19. Neither new sequence contained four exact repetitions spanning
+at least 128 tokens (periods 1–512). All four reached the 1,024-token
+limit with reasoning still open. The original KV state and RNG were not
+restored. A separate replay found that the wider history also increased the
+deduction on 151 of 9,085 emitted answer tokens across 17 of 30 parser-accepted
+Cython turns. These are changes to token scores on saved replies. The effect
+on an original task needs an end-to-end run.
+[Paired continuations, original-turn exposure and release receipts](development/validation/mini-cython-dry-cycle-r1333-2026-11-21.json).
+
 Some previously accepted replies exceeded an 8,192-token reasoning cap.
 Ten of 401 turns in the archived medium suite exceeded it. Harbor accepted all
 ten. In the high-effort suite, 54 of 546 exceeded it and Harbor accepted 46

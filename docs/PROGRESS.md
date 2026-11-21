@@ -1,3 +1,12 @@
+## 2026-11-21 — Wider DRY history broke the captured Cython loop on two seeds
+
+At the same reconstructed prefix, the 64-token controls repeated all 1,024
+original tokens. The 256-token candidates diverged after 34 and 35 tokens.
+Both candidates stayed in reasoning through the test limit. No task was
+scored. The keeper released .157, both retirement scans passed, and the
+local review verified all 58 hashes. [Controlled results and exposure on
+accepted answers](development/validation/mini-cython-dry-cycle-r1333-2026-11-21.json).
+
 ## 2026-11-21 — Cython pass with a 90-minute reasoning loop
 
 The original medium Mini task passed all 11 checks with embedded MTP and the

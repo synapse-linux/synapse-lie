@@ -767,7 +767,7 @@ int main(int argc, char **argv) {
     uint64_t context=0, chunk=0, seed=0, warmup_cycles=0, restore_tokens=0, continuation_max_tokens=0;
     size_t prompt_count=0, prefix_count=0;
     bool independent_prefix_oracle=false, continuation_only=false;
-    bool require_reasoning_answer = false;
+    bool require_reasoning_answer = false, require_reasoning_object = false;
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
         .temperature=1,.top_k=20,.top_p=.95};
     int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
@@ -799,6 +799,12 @@ int main(int argc, char **argv) {
         valid = valid && json_object_is_type(answer_policy, json_type_boolean);
         require_reasoning_answer = json_object_get_boolean(answer_policy);
         valid = valid && (!require_reasoning_answer || continuation_max_tokens > 0);
+    }
+    json_object *object_policy = NULL;
+    if (input && json_object_object_get_ex(input, "require_reasoning_object", &object_policy)) {
+        valid = valid && json_object_is_type(object_policy, json_type_boolean);
+        require_reasoning_object = json_object_get_boolean(object_policy);
+        valid = valid && (!require_reasoning_object || require_reasoning_answer);
     }
     valid=valid&&(!continuation_only||((warmup_cycles||continuation_max_tokens)&&!independent_prefix_oracle));
     json_object *restore_value = NULL;
@@ -847,6 +853,7 @@ int main(int argc, char **argv) {
     if(continuation_max_tokens) number(report,"continuation_max_tokens",continuation_max_tokens);
     boolean(report,"continuation_only",continuation_only);
     if (answer_policy) boolean(report, "require_reasoning_answer", require_reasoning_answer);
+    if (object_policy) boolean(report, "require_reasoning_object", require_reasoning_object);
     boolean(report,"independent_prefix_oracle_requested",independent_prefix_oracle);
     json_object_object_add(report,"generation_controls",generation_report(&generation));
     json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);json_object_object_add(report,"warmup",warmup);
@@ -979,7 +986,8 @@ int main(int argc, char **argv) {
         if (lie_model_get_reasoning_format(model, &format, &error) != LIE_OK ||
             !format.supported || !format.close_marker[0]) goto done;
         const lie_generation_constraints constraints = {
-            .format = LIE_FORMAT_TEXT, .thinking = true, .required_answer_close = format.close_marker
+            .format = require_reasoning_object ? LIE_FORMAT_JSON_OBJECT : LIE_FORMAT_TEXT,
+            .thinking = true, .required_answer_close = format.close_marker
         };
         if (lie_sequence_constrain(sequence, &constraints, &error) != LIE_OK) goto done;
     }
