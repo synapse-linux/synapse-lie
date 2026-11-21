@@ -1,3 +1,7 @@
+## 2026-11-21 — Exact reproduction of three empty Terminal Mini turns
+
+On three selected high-thinking regex-log and Cython turns, the rebuilt full target rows matched the originals byte for byte. All six untreated samples stopped immediately. Closing reasoning at the same point produced six replies accepted by stock Harbor, including one warning. Only one matched the hidden draft’s action and none matched the next accepted native retry. No generated command was executed. The full-suite score remains 16/19 at medium and high. [Matched continuations and release receipt](development/validation/mini-hidden-eot-continuations-r1350-2026-11-21.json).
+
 ## 2026-11-21 — Empty Terminal Mini responses at the context limit and at a natural stop
 
 On the Cython context-exhausted reply, both untreated continuations again produced zero visible bytes. A late 512-token answer reserve produced two accepted diagnostic actions and zero source edits. The next native repair in the original trial needed 630 answer tokens after the separator. Six separate high-thinking replies ended with an unsubmitted JSON object. Only one contained the same commands and completion state as the next accepted native reply. The retry requests carried empty assistant content and the original parser feedback. The full-suite scores remain 16/19. [Cython paired replay](development/validation/mini-cython-late-reserve-r1349-2026-11-21.json) · [Six native retries](development/validation/mini-hidden-draft-retries-2026-11-21.json).

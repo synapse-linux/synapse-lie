@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Reproducing empty replies after a complete hidden draft
+
+Three original high-thinking turns ended with the end-of-turn token while their final JSON drafts were still in reasoning. On Strix Halo, a replay of each exact physical history reproduced the archived full target vocabulary row byte for byte. It rebuilt a checkpoint at the recorded cache boundary, using the original physical prompt. The raw end-of-turn probabilities below precede penalties and sampling filters.
+
+| Original turn | Raw end-of-turn probability | Unchanged history, seeds 42 and 19 | Three-token reasoning close, seeds 42 and 19 |
+| --- | ---: | --- | --- |
+| regex-log 10 | 99.9888% | Two immediate stops, zero bytes | Two accepted replies, one parser warning |
+| build-cython-ext 19 | 99.9488% | Two immediate stops, zero bytes | Two accepted replies |
+| build-cython-ext 25 | 99.9960% | Two immediate stops, zero bytes | Two accepted replies |
+
+Only the three-token separator differed within a pair. No JSON grammar constrained either arm. Each treated continuation sampled a fresh answer of 200–648 tokens. One of six reproduced the command sequence, durations and completion flag in the hidden draft. All six differed from the next accepted action in the original trajectory. Those original retry requests also had a different input, including Harbor’s parser feedback. The experiment ran zero generated commands and added zero scored tasks.
+
+This localizes the empty response to the model’s end-of-turn decision on these three histories. The evidence supports testing recovery at that boundary. Its effect on task correctness remains open. The last complete runs scored 16/19 at both medium and high thinking. [Matched continuations and release receipt](development/validation/mini-hidden-eot-continuations-r1350-2026-11-21.json).
+
 ## November 21 — Reserving the last 512 tokens at the Cython context limit
 
 The original Cython request consumed all 246,432 output tokens in reasoning, with 89 min 55 s of core decode. Its next request recovered by editing the NumPy compatibility script. That accepted repair occupied 630 physical tokens after the answer separator. Replaying its first 512 answer tokens yielded a parser rejection.

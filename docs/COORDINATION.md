@@ -1,3 +1,7 @@
+## 2026-11-21 — R1350 three-turn diagnostic released
+
+The .157 keeper admitted twelve bounded original-Q2 continuations at 22:12:19 UTC under the owner’s five-FD waiver. All twelve exited zero and the independent review passed. Release was recorded at 22:23:16 UTC. The external check exited zero with two empty owned-process and KFD scans, free ports and unchanged model metadata. Local collection verified all 114 inventory hashes. [Matched continuations and release receipt](development/validation/mini-hidden-eot-continuations-r1350-2026-11-21.json).
+
 ## 2026-11-21 — Cython exact-context continuation window R1349 released
 
 The .157 keeper admitted four bounded original-weight continuations at 21:44:45 UTC under the owner's five-FD waiver. All four exited zero and the independent reviewer passed. Release was recorded at 22:01:14 UTC. The external checker found no owned process or KFD client in two scans, verified both ports and confirmed unchanged model metadata. Local collection verified 58 artifact hashes and replayed the original reviewer. [Plan, review, strong closure and release hashes](development/validation/mini-cython-late-reserve-r1349-2026-11-21.json).
