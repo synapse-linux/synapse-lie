@@ -32,10 +32,19 @@ void lie_loop_info_init(lie_loop_info *i) {
 bool lie_loop_options_valid(const lie_loop_options *o) {
   return o && o->abi_version == LIE_TOKEN_LOOP_ABI &&
          o->struct_bytes == sizeof(*o) && o->mode >= LIE_LOOP_OFF &&
-         o->mode <= LIE_LOOP_STOP && o->max_period >= 1 &&
+         o->mode <= LIE_LOOP_CLOSE_REASONING && o->max_period >= 1 &&
          o->max_period <= LIE_TOKEN_LOOP_MAX_PERIOD &&
          o->min_repetitions >= 2 && o->min_repetitions <= 65536 &&
          o->min_tokens >= 2 && o->min_tokens <= 1048576;
+}
+const char *lie_loop_mode_name(lie_loop_mode mode) {
+  switch (mode) {
+    case LIE_LOOP_OFF: return "off";
+    case LIE_LOOP_REPORT: return "report";
+    case LIE_LOOP_STOP: return "stop";
+    case LIE_LOOP_CLOSE_REASONING: return "close-reasoning";
+  }
+  return "unknown";
 }
 int lie_loop_option_set(lie_loop_options *o, const char *name, const char *value) {
   if (!name) return 0;
@@ -44,6 +53,7 @@ int lie_loop_option_set(lie_loop_options *o, const char *name, const char *value
     if (!strcmp(value, "off")) o->mode = LIE_LOOP_OFF;
     else if (!strcmp(value, "report")) o->mode = LIE_LOOP_REPORT;
     else if (!strcmp(value, "stop")) o->mode = LIE_LOOP_STOP;
+    else if (!strcmp(value, "close-reasoning")) o->mode = LIE_LOOP_CLOSE_REASONING;
     else return -1;
     return 1;
   }

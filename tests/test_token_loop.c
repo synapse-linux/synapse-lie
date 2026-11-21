@@ -47,6 +47,8 @@ int main(void) {
   assert(lie_loop_options_valid(&o));
   assert(lie_loop_option_set(&o, "--unrelated", "1") == 0);
   assert(lie_loop_option_set(&o, "--loop-detection", "stop") == 1 && o.mode == LIE_LOOP_STOP);
+  assert(lie_loop_option_set(&o, "--loop-detection", "close-reasoning") == 1 &&
+         o.mode == LIE_LOOP_CLOSE_REASONING && !strcmp(lie_loop_mode_name(o.mode),"close-reasoning"));
   assert(lie_loop_option_set(&o, "--loop-max-period", "512") == 1 && o.max_period == 512);
   assert(lie_loop_option_set(&o, "--loop-min-repeats", "2") == 1 && o.min_repetitions == 2);
   assert(lie_loop_option_set(&o, "--loop-min-tokens", "2") == 1 && o.min_tokens == 2);

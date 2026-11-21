@@ -4477,6 +4477,8 @@ management API exposes those same shared-core measurements.
 Use [`--debug-loops`](docs/guides/USAGE.md#token-loop-diagnostics) to show the
 period and extent of exact token repetitions. Detection reports by default;
 automatic cancellation requires explicit `--loop-detection stop`.
+With `--loop-detection close-reasoning`, the core can close a repeating
+reasoning segment and let the same request continue into its visible answer.
 
 Use `--debug-pipeline` for prefill call sizes, cache work and waits, or
 `--diagnostics` for API counters without additional stdout logging.

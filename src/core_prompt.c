@@ -259,8 +259,8 @@ lie_prepare_result lie_core_prepare_prompt(lie_core *w, size_t index,
     j->output_limit = (unsigned)(w->options.context - j->tokens);
   j->prompt_budget.output_limit = j->output_limit;
   j->prompt_budget.fits_context_budget = true;
-  if (r->chat.reasoning.budget_tokens &&
-      r->chat.reasoning.mode == LIE_THINKING_ON) {
+  if (j->reasoning.active && (r->chat.reasoning.budget_tokens ||
+                              j->loop_options.mode == LIE_LOOP_CLOSE_REASONING)) {
     unsigned budget = r->chat.reasoning.budget_tokens;
     rc = lie_model_reasoning_close_tokens(w->model, j->reasoning_close,
         LIE_REASONING_CLOSE_MAX, &j->reasoning_close_count, &error);

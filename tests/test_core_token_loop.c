@@ -20,17 +20,22 @@ static void wait_state(lie_core *c, lie_core_state state) {
   }
   assert(!"state deadline");
 }
-static lie_job *submit(lie_core *c, const char *text) {
+static lie_job *submit_with(lie_core *c, const char *text, bool thinking,
+                            unsigned limit, unsigned budget) {
   lie_core_request r;
   lie_core_request_init(&r);
   lie_chat_message m = {LIE_CHAT_USER, text, strlen(text)};
   r.chat.messages = &m;
   r.chat.count = 1;
-  r.chat.reasoning.mode = LIE_THINKING_ON;
-  r.max_tokens = 320;
+  r.chat.reasoning.mode = thinking ? LIE_THINKING_ON : LIE_THINKING_OFF;
+  r.chat.reasoning.budget_tokens = budget;
+  r.max_tokens = limit;
   lie_job *j = NULL;
   assert(!lie_core_submit(c, &r, &j));
   return j;
+}
+static lie_job *submit(lie_core *c, const char *text) {
+  return submit_with(c, text, true, 320, 0);
 }
 static lie_job_info consume(lie_job *j) {
   lie_flow *flow = lie_job_flow(j);
@@ -117,10 +122,49 @@ static void live_retirement(lie_core *c) {
   assert(later.last_job_retired && later.last_job_id == done.last_job_id &&
          !memcmp(&later.last, &done.last, sizeof(done.last)));
 }
+static void close_reasoning(lie_core *c) {
+  lie_loop_options policy;
+  lie_loop_options_init(&policy);
+  policy.mode = LIE_LOOP_CLOSE_REASONING;
+  assert(lie_core_set_loop_policy(c, &policy, NULL) == LIE_OK);
+  const unsigned close_tokens = strlen("\n</think>\n\n");
+  for (unsigned budget = 0; budget <= 240; budget += 240) {
+    lie_job *j = submit_with(c, "TOKEN-LOOP", true, 320, budget);
+    lie_job_info i = consume(j);
+    assert(i.finish == LIE_FINISH_STOP && !i.error[0]);
+    assert(i.forced_reasoning_tokens == close_tokens && i.reasoning_token_limit == budget);
+    assert(i.reasoning_tokens >= 128 && i.reasoning_tokens < 160);
+    assert(i.output_tokens > i.reasoning_tokens + 2);
+    lie_job_release(j);
+  }
+  /* An early explicit request budget still closes before the detector can fire. */
+  lie_job *j = submit_with(c, "TOKEN-LOOP", true, 320, 24);
+  lie_job_info i = consume(j);
+  assert(i.finish == LIE_FINISH_STOP && i.forced_reasoning_tokens == close_tokens);
+  assert(i.reasoning_tokens <= 24);
+  lie_loop_report r;
+  lie_loop_report_init(&r);
+  assert(lie_job_loop_snapshot(j,&r,NULL)==LIE_OK && !r.episodes);
+  lie_job_release(j);
+  j = submit_with(c, "TOKEN-LOOP", true, 132, 0);
+  i = consume(j);
+  assert(i.finish == LIE_FINISH_LENGTH && !i.forced_reasoning_tokens);
+  lie_job_release(j);
+  j = submit_with(c, "TOKEN-LOOP", false, 320, 0);
+  i = consume(j);
+  assert(i.finish == LIE_FINISH_STOP && i.output_tokens == 256 &&
+         !i.reasoning_tokens && !i.forced_reasoning_tokens);
+  assert(lie_job_loop_snapshot(j,&r,NULL)==LIE_OK && r.episodes==1 && !r.reasoning);
+  lie_job_release(j);
+  j = submit(c, "normal");
+  i = consume(j);
+  assert(i.finish == LIE_FINISH_STOP && i.output_tokens == 8 && !i.forced_reasoning_tokens);
+  lie_job_release(j);
+}
 static void run(bool mtp) {
   lie_core_options o;
   lie_core_options_init(&o);
-  o.model_path = ":fixture:";
+  o.model_path = ":fixture-reasoning-suffix:";
   o.context = 2048;
   o.chunk = 4;
   o.max_active = 2;
@@ -194,6 +238,7 @@ static void run(bool mtp) {
          !memcmp(&bad, &saved, sizeof(bad)));
   live_retirement(c);
   live_retirement(c); /* A new hit resets a previous retirement. */
+  close_reasoning(c);
   lie_core_stop(c);
   wait_state(c, LIE_STOPPED);
   lie_core_destroy(c);

@@ -561,6 +561,14 @@ class CoreBench(unittest.TestCase):
             bad=root/'invalid.jsonl';bad.write_text('\n'.join(json.dumps(row) for row in rows)+'\n')
             with self.assertRaisesRegex(ValueError,'invalid core loop policy'):
                 REPORT['read_result'](bad)
+            close=root/'close';close.mkdir()
+            p,path=self.run_case(close,'--loop-detection','close-reasoning')
+            self.assertEqual(p.returncode,0,p.stderr)
+            active=REPORT['read_result'](path)
+            self.assertEqual(active['configurations'][0]['loop_policy']['loop_detection'],
+                             'close-reasoning')
+            with self.assertRaisesRegex(ValueError,'loop policy mismatch'):
+                REPORT['compare'](standard,active)
             refused=root/'refused';refused.mkdir()
             p,_=self.run_case(refused,'--loop-min-repeats','1')
             self.assertEqual(p.returncode,2)

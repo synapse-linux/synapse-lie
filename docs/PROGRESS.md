@@ -1,3 +1,17 @@
+## 2026-11-21 — Close an exact loop during reasoning
+
+An opt-in shared-core policy accepts the model's closing tokens when an
+exact reasoning loop persists to the end of a decode burst. The same Chat
+request continues into its answer. AR, embedded MTP, the HTTP response,
+visible-answer repetitions and insufficient output space have fixture
+coverage. Reporting remains the default.
+
+At the first captured Cython loop, two original-weight diagnostic
+continuations produced replies accepted by stock Harbor after 336 and 139
+new tokens. Both carried a command-newline warning. The four controls
+reached 2,048 tokens with empty visible answers. These six replays added
+zero scored Mini tasks. [Measurements, parser audit and candidate binary identity](development/validation/mini-cython-loop-action-r1335-2026-11-21.json).
+
 ## 2026-11-21 — Original Mini Cython trial with 256-token DRY history
 
 The ROCm 10 Q2 server with medium thinking and embedded MTP passed all 11

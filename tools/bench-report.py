@@ -291,7 +291,7 @@ def read_core_result(path,rows):
         'loop_min_repeats':identity.get('loop_min_repeats',4),
         'loop_min_tokens':identity.get('loop_min_tokens',128),
     }
-    if loop_policy['loop_detection'] not in ('off','report','stop') or any(
+    if loop_policy['loop_detection'] not in ('off','report','stop','close-reasoning') or any(
         type(loop_policy[key]) is not int or not lower<=loop_policy[key]<=upper
         for key,lower,upper in (('loop_max_period',1,512),('loop_min_repeats',2,65536),('loop_min_tokens',2,1048576))
     ):raise ValueError('invalid core loop policy')

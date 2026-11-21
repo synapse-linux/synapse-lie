@@ -149,7 +149,8 @@ static void publish_loops(lie_http_telemetry_view *s,const lie_loop_info *i){
             (unsigned long long)i->last_job_id,i->last.reasoning?"reasoning":"answer",
             i->last.period_tokens,i->last.repetitions,(unsigned long long)last[2],
             (unsigned long long)i->last.start_offset,(unsigned long long)i->last.end_offset,
-            (unsigned long long)i->last.detected_at,i->last.stopped?"cancelled":lie_http_loop_mode_name(i->last_mode),
+            (unsigned long long)i->last.detected_at,i->last.stopped?"cancelled":
+                i->last_mode==LIE_LOOP_CLOSE_REASONING?"observed":lie_loop_mode_name(i->last_mode),
             (unsigned long long)i->episodes);
         fflush(stdout);
     }

@@ -218,6 +218,29 @@ pass and one fail on turn 24, then all 18 pass on turn 29. The independent
 verifier subsequently awarded the task its full reward.
 [Trial timings, parser replay and closure receipts](development/validation/mini-cython-dry256-r1334-2026-11-21.json).
 
+At the first Cython reasoning-loop alert, after 28,838 output tokens, six
+original-weight GPU continuations compared three actions at two seeds.
+Each replay used the same 44,030 prompt tokens and four periods of 130
+accepted reasoning tokens. The model's close sequence was three tokens.
+
+| Action at the alert | Seed 42 | Seed 19 |
+| --- | --- | --- |
+| Continue with DRY history 64 | 2,048 tokens, no visible answer, 1,870-token exact cycle | 2,048 tokens, no visible answer, 1,203-token exact cycle |
+| Use DRY history 256 | 2,048 tokens, no visible answer or detected cycle | 2,048 tokens, no visible answer or detected cycle |
+| Close reasoning with history 64 | Natural stop after 336 new tokens, four commands accepted | Natural stop after 139 new tokens, two commands accepted |
+
+Both accepted replies triggered Harbor's missing-newline warning. Neither
+declared task completion or reproduced the original recovery command list.
+The diagnostic executed zero commands. It reconstructed the physical prefix
+and resampled the continuation. The original live cache and RNG state were
+unavailable.
+
+A separate replay with the stock parser found six rejections of syntactically
+valid objects across 1,009 recorded agent turns. Five lacked required fields.
+One supplied a command object where the client expected an array. Five of
+these six were followed immediately by an accepted turn. The counts cover
+four selected cohorts. [Per-seed results, parser counts and release receipts](development/validation/mini-cython-loop-action-r1335-2026-11-21.json).
+
 Replaying the current report-only detector on all 547 physical requests in
 the high suite and 401 in the medium suite found zero reasoning-loop alerts.
 One medium request triggered an alert in the visible answer. In the 31-request

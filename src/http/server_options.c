@@ -114,7 +114,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "[--debug-request-dir PRIVATE-DIRECTORY] [--debug-sampling-dir PRIVATE-DIRECTORY] "
           "[--debug-sampling-max-mb 1..65536] [--debug-sampling-max-events 1..4194304] "
           "[--debug-sampling-initial-targets | --debug-sampling-initial-only] "
-          "[--loop-detection off|report|stop] [--loop-max-period 256] "
+          "[--loop-detection off|report|stop|close-reasoning] [--loop-max-period 256] "
           "[--loop-min-repeats 4] [--loop-min-tokens 128] [--response-store-ram-mb 256] "
           "[--response-store-records 128] [--response-store-ttl-seconds 3600] "
           "[--kv-live-session-cache on|off] [--kv-cache-ram-mb auto|N] "

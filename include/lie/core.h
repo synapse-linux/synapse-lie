@@ -286,8 +286,9 @@ lie_status lie_core_diagnostics_enable(lie_core *, bool, lie_error *);
 lie_status lie_core_diagnostics_snapshot(lie_core *, lie_diagnostics_info *, lie_error *);
 /* Admission-copied loop policy. Default REPORT observes exact output IDs only;
  * STOP explicitly cancels that job after its completed decode burst, preserving
- * physical usage and normal cancellation semantics. It never changes sampling,
- * fabricates EOS/answers or poisons peer jobs. OFF performs no token scan.
+ * physical usage and normal cancellation semantics. CLOSE_REASONING accepts
+ * the complete model-declared close after a committed reasoning loop if the
+ * output budget leaves room for an answer token. OFF performs no token scan.
  * Snapshots use existing metadata gates and make no provider calls. Existing
  * request/options/info layouts and ABI remain unchanged. */
 lie_status lie_core_set_loop_policy(lie_core *, const lie_loop_options *, lie_error *);

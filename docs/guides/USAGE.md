@@ -170,6 +170,14 @@ Repetitive code/data can be legitimate, so automatic stop is opt-in. This
 detector does not recognize paraphrases, changing loops or periods above its
 configured bound. GPU observation cost and behavior remain unqualified.
 
+For a thinking request,
+`--loop-detection close-reasoning` lets the model continue into its answer
+when an exact token loop is still active at the end of a committed reasoning
+burst. The core accepts the model's complete closing sequence one token at a
+time if the output budget also leaves room for at least one answer token.
+Visible-answer repetitions are reported. An explicit reasoning budget can
+close reasoning earlier. Server and core bench share this policy.
+
 Direct core clients use `lie_core_set_loop_policy`, `lie_core_loop_snapshot`
 and `lie_job_loop_snapshot`; admitted jobs retain their copied policy. No HTTP
 dependency, background thread or per-token allocation is required.
