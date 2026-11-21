@@ -1,3 +1,7 @@
+## 2026-11-21 — Three-task empty-answer replay released
+
+R1313 admitted 12 bounded continuations on .157 at 04:57:38 UTC and released the machine at 05:04:57 UTC. Both retirement scans were empty. All 113 collection hashes matched and the independent review reproduced locally. The analysis reused four control captures from R1312. [Plan and release hashes](development/validation/mini-original-empty-close-2026-11-21.json).
+
 ## 2026-11-21 — SQLite continuation diagnostic released
 
 R1312 admitted four sequential bounded replays on .157 at 04:46:49 UTC and
