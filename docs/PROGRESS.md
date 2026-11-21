@@ -1,3 +1,12 @@
+## 2026-11-21 — Cython recovery from the start of the failing turn
+
+Four original-weight runs began at the first response token of Cython turn
+36 with MTP, two seeds and both history settings. All four proposed changes
+to the affected source file. Harbor parsed each response and none declared
+completion. Three listed all 11 line and field pairs observed in the passing
+trial. The fourth found the fields by loop type. These are proposed edits.
+[Replays, timings and release](development/validation/mini-cython-fresh-turn-2026-11-21.json).
+
 ## 2026-11-21 — Empty reasoning frames in three original Mini histories
 
 The six paired, cold-prefill continuations reproduced the complete historical
@@ -7,6 +16,13 @@ original failure position. Harbor accepted two of three responses with either
 setting. SQLite lost its valid command and Cython declared completion while
 one test was still failing. The default continues to preserve history.
 [Per-task outcomes, sampler probabilities and release receipts](development/validation/mini-history-cold-continuation-2026-11-21.json).
+
+The original Cython task and verifier both cover the failing repository test.
+Both cold prompts retained its name, the exception and the pytest summary.
+The 62 response tokens supplied to both arms already proposed completion.
+The passing LIE and Gufo trials encountered the same exception and recovered
+by different changes. On SQLite the offending quote pair was already present
+in the generated analysis field. [Physical prompt, verifier and parser evidence](development/validation/mini-history-failure-controls-2026-11-21.json).
 
 ## 2026-11-21 — Replaying Mini with the original reasoning effort
 

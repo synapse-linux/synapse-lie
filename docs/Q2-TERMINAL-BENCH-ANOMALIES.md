@@ -60,6 +60,43 @@ edited the program on the following turn, then observed all 18 tests pass.
 Keep the default history policy. This comparison supplied no task rewards.
 [Physical outputs, per-case probabilities and closure](development/validation/mini-history-cold-continuation-2026-11-21.json).
 
+Both physical Cython prompts contained the failing test name, `KeyError: 'pos'`
+and the last pytest summary of one failure and 17 passes. The original task
+requires the repository tests to pass with two named exclusions. The failed
+test, `test_reconstructed_space_curve`, is in the included set. Both arms
+were given the same 62 recorded reasoning tokens, which already proposed
+marking the task complete. The discard replay then claimed that the planarity
+API was fixed and proposed zero commands.
+The original LIE trial changed the field access and observed all 18 tests pass.
+Gufo encountered the same failure on turn 29, installed planarity 0.6 on turn
+34 and observed 18 passes on turn 35. Both original tasks passed. LIE Q2
+took 43 min 20 s and the published Gufo Q4 trial took 1 h 34 min 7 s.
+
+In the SQLite replay, two literal quotes around the configure help text
+terminated the JSON analysis string early. On a private copy of the decoded
+reply, escaping just those two quotes let the original parser read one command.
+The recorded reply remains a rejection. The diagnostic executed zero commands
+and supplied no new scores. [Physical prompt, verifier and parser evidence](development/validation/mini-history-failure-controls-2026-11-21.json).
+
+A second comparison started Cython turn 36 at its first response token. All
+four replies ended naturally, passed the original parser and proposed changes
+to `representation.py`. None declared completion or triggered the loop
+detector. The two settings produced the following command counts.
+
+| Sampling seed | Preserve history | Discard empty frames |
+| --- | ---: | ---: |
+| 42 | 4 | 4 |
+| 43 | 3 | 12 |
+
+Both preserve replies and the discard reply with seed 43 specified all 11
+line and field pairs observed in the original repair. The fourth located
+fields by loop type, so its exact edits depend on the file. Each fresh
+response diverged from the 62 recorded reasoning tokens at the first or
+second token. The early completion seen when those tokens were supplied
+therefore does not justify a global change to history handling. The four
+diagnostic replies received no verifier score.
+[Physical outputs, static edit comparison and release](development/validation/mini-cython-fresh-turn-2026-11-21.json).
+
 ### Medium reasoning on the four original tasks with long replies
 
 All four original tasks passed with and without the 8,192-token reasoning limit. Within each LIE pair the server binary, model, MTP and sampling configuration matched. Elapsed times below come from the original task receipts. Gufo used a different quantization and its published first prompt counts match the `xhigh` template. Each cell represents one attempt.
