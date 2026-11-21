@@ -51,6 +51,49 @@ def state_difference(lie_before, ref_before, lie_after, ref_after):
                 update_difference_squared_l2=energies[2], twice_before_dot_update=2 * cross)
 
 
+def review_checkpoints(capture, frames):
+    """Compare physical checkpoints in order. Adjacent captures must overlap by two convolution rows."""
+    def squared_distance(left, right):
+        return math.fsum((a-b)**2 for a, b in zip(left, right, strict=True))
+
+    checkpoints = []
+    previous = None
+    for prefix, pins in frames:
+        if prefix < 0 or (previous and prefix <= previous[0]):
+            raise ValueError("Expected increasing generated-token counts")
+        state, history = {}, {}
+        for engine in ("lie", "reference"):
+            name, files = pins[engine]
+            state[engine] = read_f32(capture/name/"gdn46-state.f32", HEADS * WIDTH**2,
+                                     files["gdn46-state.f32"])
+            conv = read_f32(capture/name/"gdn46-conv.f32", LAGS * CHANNELS,
+                            files["gdn46-conv.f32"])
+            history[engine] = convolution_lags(conv, CHANNELS, reference=engine == "reference")
+        adjacent = previous is not None and prefix == previous[0] + 1
+        if adjacent:
+            for engine in ("lie", "reference"):
+                check_shift(previous[1][engine], history[engine])
+
+        squared = []
+        for h in range(HEADS):
+            span = slice(h * WIDTH**2, (h + 1) * WIDTH**2)
+            squared.append(squared_distance(state["lie"][span], state["reference"][span]))
+        energy = math.fsum(squared)
+        reference_energy = math.fsum(v*v for v in state["reference"])
+        checkpoints.append(dict(generated_tokens=prefix,
+                                state_rms=math.sqrt(energy / (HEADS * WIDTH**2)),
+                                relative_to_reference_l2=math.sqrt(energy / reference_energy)
+                                    if reference_energy else None,
+                                per_head_rms=[math.sqrt(e / WIDTH**2) for e in squared],
+                                convolution_lag_rms=[math.sqrt(squared_distance(a,b) / CHANNELS)
+                                    for a,b in zip(history["lie"], history["reference"], strict=True)],
+                                overlapping_lags_checked=adjacent))
+        previous = prefix, history
+    if not checkpoints:
+        raise ValueError("Expected at least one checkpoint")
+    return checkpoints
+
+
 def review_boundary(capture, pins):
     """The caller verifies input IDs and output logits before comparing states."""
     states, histories = {}, {}

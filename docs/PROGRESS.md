@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite prompt keys and earlier recurrent-state checkpoints
+
+At the final query the native and matched-input reference masks exchanged 18 groups each. Every exchanged group belonged to the prompt. Both engines chose the same 45 groups from the generated reasoning. The two diagnostic clients now accept the complete prompt and its first and 64th recorded output token. Eighteen host tests passed. GPU state measurements at those three positions remain pending. [Score ranges](development/validation/mini-sqlite-indexer-key-age-2026-11-21.json). [Host checks and historical state replay](development/validation/mini-sqlite-gdn-frontiers-host-2026-11-21.json).
+
 ## 2026-11-21 — Checked original Mini recovery prompts and short reasoning limits
 
 Seven published Gufo and four LIE parser recoveries were consistent with the same empty historical thought frame. The complete next LIE input matched in all four cases. On the selected medium profile, a cap of 42 tokens would intervene before all three early stops and change the recorded continuation of 195 of 226 accepted replies. These comparisons support retaining the current history format and treating the 8,192-token cap as an option for long replies. [Recovery prompt comparisons](development/validation/mini-rejection-history-gufo-lie-2026-11-21.json). [Reasoning limit comparisons](development/validation/mini-early-reasoning-budget-2026-11-21.json).

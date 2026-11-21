@@ -14,6 +14,9 @@
 #if defined(LIE_QUAL_GDN_BOUNDARY) && !defined(LIE_QUAL_FINAL_HEAD)
 #error "The GDN boundary must be read from the validated final-head checkpoint"
 #endif
+#ifdef LIE_QUAL_GDN_BOUNDARY
+#include "sqlite_gdn_frontier.h"
+#endif
 #ifdef LIE_QUAL_HC_COMBINE
 #include "hc_combine_trace.h"
 #if defined(LIE_QUAL_GDN_OUTPUT) || defined(LIE_QUAL_GDN_STATE) || defined(LIE_QUAL_SSM_PROJECTION) || defined(LIE_QUAL_LAYER0_TRACE) || defined(LIE_QUAL_ACTIVATION_TRACE) || defined(LIE_QUAL_PREFIX_SUPPORT)
@@ -187,11 +190,10 @@ static bool capture_head_input(lie_sequence *seq, const int32_t *prompt, size_t 
 #endif
     }
 #ifdef LIE_QUAL_GDN_BOUNDARY
-    /* lie_state_validate already checked section bounds, byte counts and
-     * uniqueness. Both snapshots bracket the last forced token in SQLite. */
+    /* lie_state_validate checked section bounds, byte counts and uniqueness. */
     if (layout.model_id != 5 || layout.quant_bits != 2 ||
         layout.context_tokens != 262144 || layout.prefill_chunk != 2048 ||
-        prompt_count != 5176 || (prefix_count != 191 && prefix_count != 192) ||
+        !lie_qual_sqlite_gdn_case(prompt_count, prefix_count) ||
         vocab != 248320 || !state || !conv ||
         state->dtype != LIE_STATE_F32 || state->rank != 3 ||
         state->shape[0] != 48 || state->shape[1] != 128 || state->shape[2] != 128 ||
@@ -754,7 +756,11 @@ static bool same_events(json_object *a, json_object *b, json_object *inventory) 
     return true;
 }
 int main(int argc, char **argv) {
-    if (argc != 6) { fputs("Usage: lie-mtp-frontier-capture MODEL CASE.json CASE-SHA256 NEW-DIRECTORY PREDICTOR\n", stderr); return 2; }
+    bool check_only = false;
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    check_only = argc == 4 && !strcmp(argv[1], "--check-input");
+#endif
+    if (!check_only && argc != 6) { fputs("Usage: lie-mtp-frontier-capture MODEL CASE.json CASE-SHA256 NEW-DIRECTORY PREDICTOR\n", stderr); return 2; }
     umask(077); struct sigaction action = {.sa_handler=stop}; sigemptyset(&action.sa_mask);
     sigaction(SIGINT, &action, NULL); sigaction(SIGTERM, &action, NULL);
     json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
@@ -791,11 +797,24 @@ int main(int argc, char **argv) {
     }
     valid=valid&&(!continuation_only||(warmup_cycles>0&&!independent_prefix_oracle));
     valid=valid&&prompt_count+prefix_count+warmup_cycles*8+16<context;
+#ifdef LIE_QUAL_GDN_BOUNDARY
+    valid = valid && lie_qual_sqlite_gdn_case(prompt_count, prefix_count) &&
+            chunk == SQLITE_GDN_CHUNK && context == 262144 && !warmup_cycles &&
+            !continuation_only;
+    for (size_t i = 0; valid && i < prompt_count; ++i) valid = prompt[i] < 248320;
+    for (size_t i = 0; valid && i < prefix_count; ++i) valid = prefix[i] < 248320;
+#endif
 #ifdef LIE_QUAL_ACTIVATION_PROMPT_TAIL
     /* This client stops at the first target row: no draft, sampler or retry. */
     valid=valid&&prefix_count==0&&warmup_cycles==0&&!continuation_only&&!independent_prefix_oracle;
 #endif
     if (!valid) { json_object_put(input); free(prompt); free(prefix); fputs("Invalid or mismatched private case.\n",stderr); return 2; }
+    if (check_only) {
+        json_object_put(input);
+        free(prompt);
+        free(prefix);
+        return 0;
+    }
     generation.seed=(int64_t)seed;
     if (mkdir(argv[4],0700)) { json_object_put(input); free(prompt); free(prefix); return 2; }
     int dir=open(argv[4],O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);

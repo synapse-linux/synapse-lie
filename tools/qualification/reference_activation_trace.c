@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #include "reference_activation_trace.h"
+#ifdef LIE_QUAL_GDN_BOUNDARY
+#include "sqlite_gdn_frontier.h"
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -134,7 +137,7 @@ bool lie_qual_reference_trace_callback(struct ggml_tensor *tensor, bool ask, voi
     if (!t->active) return !ask;
 #ifdef LIE_QUAL_GDN_BOUNDARY
     bool selected = false;
-    if (t->batch_rows != 1 || (t->sink->geometry.position != 5366 && t->sink->geometry.position != 5367) ||
+    if (!lie_qual_sqlite_gdn_batch(t->sink->geometry.position, t->batch_rows) ||
         !lie_qual_observe_gdn_boundary(&t->boundary, tensor, ask, &selected)) {
         record_failure(t,tensor,LIE_QUAL_TRACE_BAD_BUFFER);
         return false;

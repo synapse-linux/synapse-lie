@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "reference_gdn_boundary.h"
+#include "sqlite_gdn_frontier.h"
 #undef NDEBUG
 #include <assert.h>
 #include <stdlib.h>
@@ -69,6 +70,18 @@ static void check_cache(bool state) {
 }
 
 int main(void) {
+    assert(lie_qual_sqlite_gdn_batch(5175, 1080));
+    assert(!lie_qual_sqlite_gdn_batch(5175, 1));
+    assert(!lie_qual_sqlite_gdn_batch(5175, 1079));
+    assert(!lie_qual_sqlite_gdn_batch(5174, 1080));
+    assert(lie_qual_sqlite_gdn_batch(5176, 1));
+    assert(lie_qual_sqlite_gdn_batch(5239, 1));
+    assert(lie_qual_sqlite_gdn_batch(5366, 1));
+    assert(lie_qual_sqlite_gdn_batch(5367, 1));
+    assert(!lie_qual_sqlite_gdn_batch(5239, 64));
+    assert(!lie_qual_sqlite_gdn_batch(5368, 1));
+    assert(!lie_qual_sqlite_gdn_batch(UINT64_MAX, 1));
+    assert(!lie_qual_sqlite_gdn_case(5175, 1));
     check_cache(false);
     check_cache(true);
     return 0;

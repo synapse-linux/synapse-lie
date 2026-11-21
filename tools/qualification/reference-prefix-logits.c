@@ -25,7 +25,10 @@
 #error "Decode-tail observation requires a single activation-trace position"
 #endif
 #if defined(LIE_QUAL_GDN_BOUNDARY) && !defined(LIE_QUAL_ACTIVATION_DECODE_TAIL)
-#error "The GDN state read requires the final singleton activation trace"
+#error "The GDN state read requires tracing the last physical token"
+#endif
+#ifdef LIE_QUAL_GDN_BOUNDARY
+#include "sqlite_gdn_frontier.h"
 #endif
 #ifdef LIE_QUAL_LAYER0_TRACE
 #include "layer0_reference.h"
@@ -283,7 +286,7 @@ int main(int argc, char **argv) {
     char row_hash[65] = "";
 #ifdef LIE_QUAL_GDN_BOUNDARY
     char state_hash[65] = "", conv_hash[65] = "";
-    valid = valid && n_prompt == 5176 && (n_prefix == 191 || n_prefix == 192);
+    valid = valid && lie_qual_sqlite_gdn_case(n_prompt, n_prefix);
 #endif
 #ifdef LIE_QUAL_REFERENCE_HEAD_TRACE
     lie_qual_reference_head_trace head = {0};
@@ -306,7 +309,7 @@ int main(int argc, char **argv) {
     lie_qual_reference_trace_failure trace_failure={0};
     struct trace_output trace_output={.dir=-1,.artifacts=NULL};
 #endif
-#if defined(LIE_QUAL_REFERENCE_HEAD_TRACE) || defined(LIE_QUAL_ACTIVATION_DECODE_TAIL)
+#if defined(LIE_QUAL_REFERENCE_HEAD_TRACE) || (defined(LIE_QUAL_ACTIVATION_DECODE_TAIL) && !defined(LIE_QUAL_GDN_BOUNDARY))
     valid = valid && n_prefix > 0;
 #endif
     if (!valid) goto done;
@@ -432,7 +435,10 @@ int main(int argc, char **argv) {
         }
     }
 #ifdef LIE_QUAL_ACTIVATION_DECODE_TAIL
-    if (!lie_qual_activation_finish(&trace_sink)) { status="ACTIVATION_CAPTURE_INCOMPLETE"; goto done; }
+    /* With an empty prefix the last prefill batch already sealed the trace. */
+    if ((n_prefix && !lie_qual_activation_finish(&trace_sink)) || !trace_sink.sealed || trace_sink.failed) {
+        status="ACTIVATION_CAPTURE_INCOMPLETE"; goto done;
+    }
 #endif
 #ifdef LIE_QUAL_GDN_BOUNDARY
     if (!write_bounded_values(dir, "gdn46-state.f32", trace_reader.boundary.state,

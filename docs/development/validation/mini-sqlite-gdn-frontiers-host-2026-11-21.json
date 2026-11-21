@@ -1,0 +1,76 @@
+{
+  "classification": "HOST_ONLY",
+  "tests": 18,
+  "case_source_sha256": "ace2d2c5e9df52cafc6ba0b9739ee4a12f0b5b187c0975a47df300115d3aac5a",
+  "checkpoints": {
+    "prefill": {
+      "input": "prefill.case.json",
+      "generated": 0,
+      "sha256": "da1a5e6f28933f8a905ec3ebe79f1b58232ba16802d264f71d107615e6355c36"
+    },
+    "first": {
+      "input": "first.case.json",
+      "generated": 1,
+      "sha256": "67136ea2fa377ce1dc1eb850ab1a1908383a8d4bccf9f7937fb1588be7c6c5d5"
+    },
+    "after64": {
+      "input": "after64.case.json",
+      "generated": 64,
+      "sha256": "4a352a805a18bee50342abc951b2846b75722006a491cc1e6c5426474587efc5"
+    },
+    "earlier": {
+      "input": "earlier.case.json",
+      "generated": 191,
+      "sha256": "b6835777d80d759b71dd902f8dd15ac78f8dc5419fef13f2809fe0b255824aff"
+    },
+    "terminal": {
+      "input": "terminal.case.json",
+      "generated": 192,
+      "sha256": "ace2d2c5e9df52cafc6ba0b9739ee4a12f0b5b187c0975a47df300115d3aac5a"
+    }
+  },
+  "clients": {
+    "lie-mtp-frontier-capture": "3f3d44f74402307879667ac305ed652cc4c2ed19b89ec2e83d7c3de88cc42fe7",
+    "reference-normal": "381d4c32196352b8ddedf8a06a58223c1b15d93e1b0f34766a77583c52c8b596"
+  },
+  "source_hashes": {
+    "sqlite_gdn_frontier.h": "33c077893d6e186bbe969e0add513b1bd90580e5a630748b0337281ea784d12c",
+    "mtp-frontier-capture.c": "68b14752bd772a0c08604b72e9fd79cbe800b91a2a8795f584c57c10a15e288c",
+    "reference-prefix-logits.c": "d6932e7f603388a3e879b3def124497598e7b9da7046d794e98cd82573b3cb9c",
+    "reference_activation_trace.c": "5328be08fb8aa1da45dba2de67bb777da8fee0803f109101899953a5d1d7c5c2",
+    "reference_gdn_boundary.c": "fcbf95fe9cb00a5db9bd4360d3ea5a0e76f06b724f228496690d5dc114382612",
+    "test-reference-gdn-boundary.c": "a17e1235adea55eb013166a8c2673965e1fb08f1ed6ad19a410c3d1b0a32c06a"
+  },
+  "model_opened": false,
+  "GPU_used": false,
+  "ctest_exit": 0,
+  "reader_source_sha256": "52c867af2d520419831525ae8166e2adc01b29620c3e1bed30809c290d5b27c6",
+  "historical_replay": {
+    "previous_strong_sha256": "750804016e85380d709a131e01af8ef76e391a4a1a0f67c81e8b7360cf2f448e",
+    "review_sha256": "21be1ddfa34c60c2df0d85dd4e525f3a86d18e32ce12e45bbb13b9db8c0b112f",
+    "all_96_head_RMS_match_independent_review": true,
+    "wrong_order_refused": true,
+    "wrong_adjacent_convolution_refused": true,
+    "state_rms": [
+      {
+        "generated_tokens": 191,
+        "state_rms": 0.0013378924341431414
+      },
+      {
+        "generated_tokens": 192,
+        "state_rms": 0.0013304304830007592
+      }
+    ]
+  },
+  "model_observations_available": [
+    191,
+    192
+  ],
+  "additional_model_observations_pending": [
+    0,
+    1,
+    64
+  ],
+  "scope": "Both linked clients validated the frozen inputs on CPU. The native case restores the 2,048-token prefix. The reference reconstructs it. At the end of the full prompt the last model batch has 1,080 tokens. The two prior model observations come from the earlier released R1296 run.",
+  "sanitizers": "ASan/UBSan with leak detection passed on the native host after LeakSanitizer could not enumerate threads inside the sandbox."
+}
