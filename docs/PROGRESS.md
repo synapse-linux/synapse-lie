@@ -1,3 +1,7 @@
+## 2026-11-21 — Actions after an empty Mini reply
+
+Six of eight forced-close replays produced a response accepted by Harbor. Both nginx seeds reproduced the original completion action. One Cython replay declared completion after the last observed pytest run had reported one failure in 18 tests. In the original passing trial, the agent corrected a source file on the next turn and then observed all 18 tests pass. [Per-turn comparison](development/validation/mini-native-recovery-actions-2026-11-21.json).
+
 ## 2026-11-21 — Original Mini prompts with both reasoning-history settings
 
 The native C17 path reproduced all 4,312,167 input IDs across 230 recorded requests with the default profile. Omitting empty thought frames changed 215 prompts. On the three turns with empty final answers, the longest common prefix between profiles was 1,198 tokens. None of the pairs shares a complete 2,048-token cache block. All six inputs passed the masked diagnostic reader. The effect on generated answers remains unmeasured. [Prompt counts, cache boundaries and binary identities](development/validation/mini-native-reasoning-history-2026-11-21.json).

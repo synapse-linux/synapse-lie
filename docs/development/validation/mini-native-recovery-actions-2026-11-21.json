@@ -1,0 +1,234 @@
+{
+  "historical_controls": {
+    "sqlite": {
+      "task": "sqlite-with-gcov",
+      "empty_turn": 8,
+      "next_accepted_turn": 9,
+      "next_bash_calls": 1,
+      "next_marks_complete": false,
+      "subsequent_bash_calls": 11,
+      "subsequent_completion_markers": 2,
+      "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f",
+      "receipt_sha256": "71887278c8d95b2feae313e508c64cc5455db075cf44ee8ab67350a463ae6a35"
+    },
+    "nginx": {
+      "task": "nginx-request-logging",
+      "empty_turn": 3,
+      "next_accepted_turn": 4,
+      "next_bash_calls": 0,
+      "next_marks_complete": true,
+      "subsequent_bash_calls": 0,
+      "subsequent_completion_markers": 2,
+      "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900",
+      "receipt_sha256": "11f88c8f8a74089388c8d33d56766f4ee601c1caeba8edabc445986b4ef6c5b4"
+    },
+    "cython": {
+      "task": "build-cython-ext",
+      "empty_turn": 36,
+      "next_accepted_turn": 37,
+      "next_bash_calls": 2,
+      "next_marks_complete": false,
+      "subsequent_bash_calls": 5,
+      "subsequent_completion_markers": 2,
+      "trajectory_sha256": "a7b292e569d040cbe6b86a3886ed5f61a9f37abe0f175e2b4a2ff9e22bf40e5c",
+      "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+      "agent_pytest_observations": {
+        "last_report_before": {
+          "turn": 28,
+          "failed": 1,
+          "passed": 17
+        },
+        "source_edit_turn": 37,
+        "first_report_after": {
+          "turn": 38,
+          "failed": 0,
+          "passed": 18
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "task": "sqlite",
+      "arm": "free",
+      "seed": 42,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": false,
+      "same_native_actions": false,
+      "completion_only": false
+    },
+    {
+      "task": "sqlite",
+      "arm": "free",
+      "seed": 43,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": false,
+      "same_native_actions": false,
+      "completion_only": false
+    },
+    {
+      "task": "sqlite",
+      "arm": "free",
+      "seed": 44,
+      "outcome": "empty",
+      "same_action_kinds": null,
+      "same_actions_ignoring_duration": null,
+      "same_native_actions": null,
+      "completion_only": null
+    },
+    {
+      "task": "sqlite",
+      "arm": "free",
+      "seed": 45,
+      "outcome": "empty",
+      "same_action_kinds": null,
+      "same_actions_ignoring_duration": null,
+      "same_native_actions": null,
+      "completion_only": null
+    },
+    {
+      "task": "sqlite",
+      "arm": "close",
+      "seed": 42,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": true,
+      "same_native_actions": false,
+      "completion_only": false
+    },
+    {
+      "task": "sqlite",
+      "arm": "close",
+      "seed": 43,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": false,
+      "same_native_actions": false,
+      "completion_only": false
+    },
+    {
+      "task": "sqlite",
+      "arm": "close",
+      "seed": 44,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": false,
+      "same_native_actions": false,
+      "completion_only": false
+    },
+    {
+      "task": "sqlite",
+      "arm": "close",
+      "seed": 45,
+      "outcome": "parser_error",
+      "same_action_kinds": null,
+      "same_actions_ignoring_duration": null,
+      "same_native_actions": null,
+      "completion_only": null
+    },
+    {
+      "task": "nginx",
+      "arm": "free",
+      "seed": 42,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": true,
+      "same_native_actions": true,
+      "completion_only": true
+    },
+    {
+      "task": "nginx",
+      "arm": "close",
+      "seed": 42,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": true,
+      "same_native_actions": true,
+      "completion_only": true
+    },
+    {
+      "task": "nginx",
+      "arm": "close",
+      "seed": 43,
+      "outcome": "accepted",
+      "same_action_kinds": true,
+      "same_actions_ignoring_duration": true,
+      "same_native_actions": true,
+      "completion_only": true
+    },
+    {
+      "task": "nginx",
+      "arm": "free",
+      "seed": 43,
+      "outcome": "empty",
+      "same_action_kinds": null,
+      "same_actions_ignoring_duration": null,
+      "same_native_actions": null,
+      "completion_only": null
+    },
+    {
+      "task": "cython",
+      "arm": "free",
+      "seed": 42,
+      "outcome": "empty",
+      "same_action_kinds": null,
+      "same_actions_ignoring_duration": null,
+      "same_native_actions": null,
+      "completion_only": null
+    },
+    {
+      "task": "cython",
+      "arm": "close",
+      "seed": 42,
+      "outcome": "accepted",
+      "same_action_kinds": false,
+      "same_actions_ignoring_duration": false,
+      "same_native_actions": false,
+      "completion_only": true
+    },
+    {
+      "task": "cython",
+      "arm": "close",
+      "seed": 43,
+      "outcome": "parser_error",
+      "same_action_kinds": null,
+      "same_actions_ignoring_duration": null,
+      "same_native_actions": null,
+      "completion_only": null
+    },
+    {
+      "task": "cython",
+      "arm": "free",
+      "seed": 43,
+      "outcome": "empty",
+      "same_action_kinds": null,
+      "same_actions_ignoring_duration": null,
+      "same_native_actions": null,
+      "completion_only": null
+    }
+  ],
+  "receipts": {
+    "1e46e47c8ea5852c28e238c229b273bfac18a1e655364863441584fc88816e7d": {
+      "strong_sha256": "f3677012c83bb9476e4f0bbf263bc9776c7f279569929bffd6aeeae58054dbfe",
+      "release_sha256": "e1fd67f473fab58f387693f2a5017a2689856e6246964044546cd7e5d94075e2",
+      "released_at": "2026-11-21T04:49:15.018683+00:00",
+      "hashes": 57,
+      "review_sha256": "90fd42730c711ad7bad61341164a4728384bf2d86048e000a68449f349d3e606",
+      "empty_external_scans": 2
+    },
+    "c08029412fc42e866879db44046c05835595ca343b63d45d7bc3b37f8a1f57ca": {
+      "strong_sha256": "c820370c0ddb291e3d2d92722e4f8f20dc984f2742c140590ca24e5727082ae6",
+      "release_sha256": "c1e99adc5ee9780dc19b5a14bd7d934df4aac366932d163b7e494e854fa79295",
+      "released_at": "2026-11-21T05:04:57.767398+00:00",
+      "hashes": 113,
+      "review_sha256": "175038ced64e80befb9415205766553b86b317d5124101f986630ec14eb617b9",
+      "empty_external_scans": 2
+    }
+  },
+  "comparisons_include_order_keystrokes_and_capped_duration": true,
+  "generated_commands_executed": false,
+  "new_scored_tasks": 0,
+  "replay_task_reward": null
+}
