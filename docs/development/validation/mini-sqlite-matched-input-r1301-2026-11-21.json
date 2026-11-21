@@ -1,0 +1,374 @@
+{
+  "scope": "halo-q2-sqlite-gdn-matched-input-20261121-r1301",
+  "plan_sha256": "010624a43c8bc642cb392c70c05d56a0d5a5496501c7ea870796a7a5beedae73",
+  "strong_sha256": "e835fe2849f28a3b57bb11a65d8c3406b2da1de7f9eb4d1db802bbc99a750f42",
+  "release_sha256": "8e3805ab47b6e7dc1b497f2d12875bb80b5444121cadf4bfd14599557f22d939",
+  "source_strong_sha256": "81af8cc0ca63128cc091bb4bc477e0331b63106be69407c667f7bc18795b136c",
+  "external_verification_exit": 0,
+  "collected_artifacts_verified": 448,
+  "collection_attempts": [
+    {
+      "receipt": "collection-20261121T012524584237Z.json",
+      "passed": false,
+      "transport_exit": 1
+    },
+    {
+      "receipt": "collection-20261121T012606582514Z.json",
+      "passed": true,
+      "transport_exit": 0
+    }
+  ],
+  "standalone_controls": {
+    "current-only": {
+      "matched_activation_rows": 96,
+      "matched_vocabulary_scores": 248320,
+      "logits_sha256": "b23db2fd90c894cc07091374eed7d26b15a56f5051f6aa2f242d7ee8bb6fd65b"
+    },
+    "history-only": {
+      "matched_activation_rows": 96,
+      "matched_vocabulary_scores": 248320,
+      "logits_sha256": "410bd072e86c062f69027a159988de1554925dd2f7d781c18849b3a8eaf29759"
+    },
+    "reference-self": {
+      "matched_activation_rows": 96,
+      "matched_vocabulary_scores": 248320,
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc"
+    }
+  },
+  "local_independent_replay_matches": true,
+  "source_controls_normal_ASan_UBSan_LSan": true,
+  "physical_prefix_sha256": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909",
+  "position": 5367,
+  "prompt_tokens": 5176,
+  "forced_tokens": 192,
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "runs": {
+    "native-original": {
+      "stop_minus_use": -1.9902286529541016,
+      "end_turn_probability": 0.12023267419464705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "p": 0.12023267419464705
+        }
+      ],
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 3.958637237548828,
+      "fraction_of_native_reference_margin_gap": 1.0
+    },
+    "reference-original": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "reference-self": {
+      "stop_minus_use": -5.94886589050293,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc",
+      "changed_downstream_rows": 0,
+      "change_in_stop_margin": 0.0,
+      "fraction_of_native_reference_margin_gap": 0.0
+    },
+    "current-only": {
+      "stop_minus_use": -2.809173583984375,
+      "end_turn_probability": 0.05683046111529469,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9431695388847053
+        },
+        {
+          "id": 248046,
+          "p": 0.05683046111529469
+        }
+      ],
+      "logits_sha256": "b23db2fd90c894cc07091374eed7d26b15a56f5051f6aa2f242d7ee8bb6fd65b",
+      "changed_downstream_rows": 4,
+      "change_in_stop_margin": 3.1396923065185547,
+      "fraction_of_native_reference_margin_gap": 0.7931245320328061
+    },
+    "history-only": {
+      "stop_minus_use": -5.088521957397461,
+      "end_turn_probability": 0.0,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 1.0
+        }
+      ],
+      "logits_sha256": "410bd072e86c062f69027a159988de1554925dd2f7d781c18849b3a8eaf29759",
+      "changed_downstream_rows": 4,
+      "change_in_stop_margin": 0.8603439331054688,
+      "fraction_of_native_reference_margin_gap": 0.2173333603152256
+    },
+    "current-and-history": {
+      "stop_minus_use": -2.8385009765625,
+      "end_turn_probability": 0.055278769156737705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9447212308432623
+        },
+        {
+          "id": 248046,
+          "p": 0.055278769156737705
+        }
+      ],
+      "logits_sha256": "cf63bf0fb8275dee3c6c35743ccd461bc373978d150ec1ae92701a966fa31a73",
+      "changed_downstream_rows": 4,
+      "change_in_stop_margin": 3.1103649139404297,
+      "fraction_of_native_reference_margin_gap": 0.7857160753295886
+    }
+  },
+  "source_model_rerun": false,
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "original_task_attempts_added": 0,
+  "quality_fix_proven": false,
+  "block46_and_47_differences": {
+    "reference-self": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.13422787128743344,
+        "signed_projection_on_native_difference": 0.0
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.20900145135359782,
+        "signed_projection_on_native_difference": 0.0,
+        "input_rms_to_native": 0.1503536414738024,
+        "residual_increment_rms_to_native": 0.13314760420903138,
+        "residual_increment_rms_by_stream": [
+          0.024610941916541108,
+          0.2610252019461835,
+          0.029241941352437833,
+          0.036306919165564576
+        ]
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.03161256259924967,
+        "signed_projection_on_native_difference": 0.0
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.21592647105437404,
+        "signed_projection_on_native_difference": 0.0,
+        "input_rms_to_native": 0.20900145135359782,
+        "residual_increment_rms_to_native": 0.04460420147480315,
+        "residual_increment_rms_by_stream": [
+          0.027641260541004634,
+          0.06162279216208878,
+          0.03436902733849504,
+          0.04706911214881172
+        ]
+      }
+    },
+    "current-only": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.12772212931815236,
+        "signed_projection_on_native_difference": 0.20653406005679087
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.12445871946765366,
+        "signed_projection_on_native_difference": 0.6043428061507095,
+        "input_rms_to_native": 0.0,
+        "residual_increment_rms_to_native": 0.12445871946765366,
+        "residual_increment_rms_by_stream": [
+          0.023940857524199572,
+          0.24614430228751458,
+          0.015927807596145264,
+          0.023366945536189457
+        ]
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.02399636613446076,
+        "signed_projection_on_native_difference": 0.39131395128772584
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.12912460048376992,
+        "signed_projection_on_native_difference": 0.5944015084956156,
+        "input_rms_to_native": 0.12445871946765366,
+        "residual_increment_rms_to_native": 0.03105342830754221,
+        "residual_increment_rms_by_stream": [
+          0.019604197061076568,
+          0.04363107662958958,
+          0.025160304394830087,
+          0.030597799448645137
+        ]
+      }
+    },
+    "history-only": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.07845833212038524,
+        "signed_projection_on_native_difference": 0.7992795820349899
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.15601444259472438,
+        "signed_projection_on_native_difference": 0.4088076017834849,
+        "input_rms_to_native": 0.1503536414738024,
+        "residual_increment_rms_to_native": 0.07902285062349958,
+        "residual_increment_rms_by_stream": [
+          0.015465131566301938,
+          0.1533485839913834,
+          0.0221924012937516,
+          0.027036688054334686
+        ]
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.028163514995423432,
+        "signed_projection_on_native_difference": 0.1693005402005988
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.16170655953508736,
+        "signed_projection_on_native_difference": 0.40064587376239175,
+        "input_rms_to_native": 0.15601444259472438,
+        "residual_increment_rms_to_native": 0.039098295430650354,
+        "residual_increment_rms_by_stream": [
+          0.02404429799454372,
+          0.05384895637603718,
+          0.02990962571995398,
+          0.04174066054560169
+        ]
+      }
+    },
+    "current-and-history": {
+      "46-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.13422787128743344,
+        "transferred_rms_to_native": 0.0018784066899623331,
+        "signed_projection_on_native_difference": 1.0003085368055737
+      },
+      "46-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.20900145135359782,
+        "transferred_rms_to_native": 0.008434832417481114,
+        "signed_projection_on_native_difference": 0.9994120392609015,
+        "input_rms_to_native": 0.0,
+        "residual_increment_rms_to_native": 0.008434832417481114,
+        "residual_increment_rms_by_stream": [
+          0.00035987872881679283,
+          0.007344678668039634,
+          0.012184551270275528,
+          0.009058061853938563
+        ]
+      },
+      "47-attention": {
+        "values": 2560,
+        "original_rms_to_native": 0.03161256259924967,
+        "transferred_rms_to_native": 0.02239036583448604,
+        "signed_projection_on_native_difference": 0.5023952660111237
+      },
+      "47-ffn": {
+        "values": 10240,
+        "original_rms_to_native": 0.21592647105437404,
+        "transferred_rms_to_native": 0.028122856218551952,
+        "signed_projection_on_native_difference": 0.9830331225753982,
+        "input_rms_to_native": 0.008434832417481114,
+        "residual_increment_rms_to_native": 0.02695604998011268,
+        "residual_increment_rms_by_stream": [
+          0.01785634141670463,
+          0.03805719437884897,
+          0.021715675196262423,
+          0.02584076237482845
+        ]
+      }
+    }
+  },
+  "interactions_and_remaining_error": {
+    "46-attention": {
+      "rms_interaction": 0.018886718169366726,
+      "rms_joint_change": 0.13428241780751565,
+      "remaining_fraction_of_original_rms": 0.013994162851170774,
+      "remaining_fraction_of_original_squared_gap": 0.00019583659390508813,
+      "joint_max_absolute_difference": 0.0076163411140441895
+    },
+    "46-ffn": {
+      "rms_interaction": 0.020941009671682224,
+      "rms_joint_change": 0.2090487668615588,
+      "remaining_fraction_of_original_rms": 0.04035776958893311,
+      "remaining_fraction_of_original_squared_gap": 0.0016287495661934143,
+      "joint_max_absolute_difference": 0.04668605327606201
+    },
+    "47-attention": {
+      "rms_interaction": 0.008440353811953455,
+      "rms_joint_change": 0.02249702024907387,
+      "remaining_fraction_of_original_rms": 0.7082743059563757,
+      "remaining_fraction_of_original_squared_gap": 0.5016524924779857,
+      "joint_max_absolute_difference": 0.09930755943059921
+    },
+    "47-ffn": {
+      "rms_interaction": 0.024115553198772424,
+      "rms_joint_change": 0.21408643203875918,
+      "remaining_fraction_of_original_rms": 0.13024274458442905,
+      "remaining_fraction_of_original_squared_gap": 0.016963172516884825,
+      "joint_max_absolute_difference": 0.32471704483032227
+    }
+  },
+  "interaction_stop_margin": -0.8896713256835938,
+  "transferred_payloads": {
+    "lie-conv.f32": "23c278c430b88485b3cba4a40d22ad6015aa762344419738e78ceedf68f9c88a",
+    "lie-residual.f32": "bd519e8406e4d3b7b37b6eb418d677afb8176da192a4e6cace4ed18e017e0bff",
+    "lie-state.f32": "03fdb0be0018d9a6aee9378b0dbad9d9640b7aec6916f1d8c4110137d334145b",
+    "reference-conv.f32": "b89fa41140430e57712ae0360e3cb001fa86d36aa3df2b3bbe2b9a5d29c6f795",
+    "reference-residual.f32": "07a5ed65b435a25267c6c49a6de1b7e11fc52d2190cec9bf87e7ae87111d8669",
+    "reference-state.f32": "0d4e2bba07f228cde6778fd842258cab894164a4b05b2fc03624eadeba26c889"
+  },
+  "interpretation": "One fixed SQLite turn 8 position. Four independent replays applied verified substitutions of recurrent and convolution state after token 5366 and of the four-stream current input to block 46 at token 5367. Three arms repeated the activation and logit rows of previously retired independent controls. The end-turn probability is calculated with the original physical history and sampling settings."
+}

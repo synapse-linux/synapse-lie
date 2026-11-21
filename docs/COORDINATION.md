@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite matched-input diagnostic released
+
+Four bounded reference replays on .157 and independent review exited zero under plan `010624a43c8bc642cb392c70c05d56a0d5a5496501c7ea870796a7a5beedae73`. The external checker verified two empty retirement scans and the release. The first collection started before the closure receipt existed. The second verified all 448 inventory hashes and the review reproduced locally. [Closure and release receipts](development/validation/mini-sqlite-matched-input-r1301-2026-11-21.json).
+
 ## 2026-11-19 — SQLite replay released and seven original Mini tasks admitted
 
 The SQLite HTTP diagnostic completed both requests and independent review.
