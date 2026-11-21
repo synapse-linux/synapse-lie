@@ -1,0 +1,174 @@
+{
+  "original_task": "sqlite-with-gcov",
+  "original_turn": 8,
+  "prompt_tokens": 5176,
+  "block": 46,
+  "checkpoints": [
+    {
+      "generated_tokens": 0,
+      "engines": {
+        "lie": {
+          "eligible": 10,
+          "recorded_next_probability": 0.36492215460848576,
+          "end_turn_probability": 0,
+          "logits_sha256": "d25f38bfccf5d468ff70c5c2d9df01dc9654eef20578c8246f0fd48a8118abbf"
+        },
+        "reference": {
+          "eligible": 9,
+          "recorded_next_probability": 0.037018117560942206,
+          "end_turn_probability": 0,
+          "logits_sha256": "fe936947be3c721a0a64dcbf326dce37cc3a4b92ddd099c72a0daa23e12d0773"
+        }
+      },
+      "recorded_next_is_eot": false,
+      "total_variation": 0.6497443087661194,
+      "state_rms": 0.001754393978482662,
+      "state_relative_l2": 0.2714302927617088,
+      "convolution_lag_rms": [
+        0.14905880622476647,
+        0.43277509848373014,
+        0.6089508692575014
+      ],
+      "overlapping_lags_verified": false
+    },
+    {
+      "generated_tokens": 1,
+      "engines": {
+        "lie": {
+          "eligible": 14,
+          "recorded_next_probability": 0.44842023239012446,
+          "end_turn_probability": 0,
+          "logits_sha256": "10d840f03113daf12f33ef14e916c8860df7e225bca7f206dc4e149e7c680bd2"
+        },
+        "reference": {
+          "eligible": 16,
+          "recorded_next_probability": 0.421691064301523,
+          "end_turn_probability": 0,
+          "logits_sha256": "dfe4afe273af76e2f122ec9e99a7548b93514980aa8552fb514ee62b04578889"
+        }
+      },
+      "recorded_next_is_eot": false,
+      "total_variation": 0.3019324933154132,
+      "state_rms": 0.001696924624074924,
+      "state_relative_l2": 0.2591923045799346,
+      "convolution_lag_rms": [
+        0.43277509848373014,
+        0.6089508692575014,
+        0.4076463704229842
+      ],
+      "overlapping_lags_verified": true
+    },
+    {
+      "generated_tokens": 64,
+      "engines": {
+        "lie": {
+          "eligible": 1,
+          "recorded_next_probability": 1.0,
+          "end_turn_probability": 0,
+          "logits_sha256": "fcf57e1d700b1411eff3a396e50024b9a8e3bc7eddfc556d6ebee7ccee4b2cff"
+        },
+        "reference": {
+          "eligible": 1,
+          "recorded_next_probability": 1.0,
+          "end_turn_probability": 0,
+          "logits_sha256": "059aa72660afcd48ef48c97a27f62c8d44237de9f8f84105ffb57a569fd62a6f"
+        }
+      },
+      "recorded_next_is_eot": false,
+      "total_variation": 0.0,
+      "state_rms": 0.0014824768188450865,
+      "state_relative_l2": 0.22654889014378865,
+      "convolution_lag_rms": [
+        0.2908648779075019,
+        0.16101642245651487,
+        0.2956334475833077
+      ],
+      "overlapping_lags_verified": false
+    },
+    {
+      "generated_tokens": 191,
+      "engines": {
+        "lie": {
+          "eligible": 1,
+          "recorded_next_probability": 1.0,
+          "end_turn_probability": 0,
+          "logits_sha256": "c5c59cfec9178aa39c354f56f589f5b0df26bc4f8f771aee6244712b6ed84b21"
+        },
+        "reference": {
+          "eligible": 1,
+          "recorded_next_probability": 1.0,
+          "end_turn_probability": 0,
+          "logits_sha256": "55213c7d46a5607f0435485616ab682fd3b1f2406a8e78ccf5f4a2dfded9bef4"
+        }
+      },
+      "recorded_next_is_eot": false,
+      "total_variation": 0.0,
+      "state_rms": 0.0013378924341431414,
+      "state_relative_l2": 0.20508592505788956,
+      "convolution_lag_rms": [
+        0.1927254075082618,
+        0.2217403234479234,
+        0.19281095437476725
+      ],
+      "overlapping_lags_verified": false
+    },
+    {
+      "generated_tokens": 192,
+      "engines": {
+        "lie": {
+          "eligible": 2,
+          "recorded_next_probability": 0.12023267419464705,
+          "end_turn_probability": 0.12023267419464705,
+          "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16"
+        },
+        "reference": {
+          "eligible": 1,
+          "recorded_next_probability": 0,
+          "end_turn_probability": 0,
+          "logits_sha256": "e201577ce486fe8b22ff89b6570665e26ae1b16eac983e379b9d9bf47f9823cc"
+        }
+      },
+      "recorded_next_is_eot": true,
+      "total_variation": 0.12023267419464709,
+      "state_rms": 0.0013304304830007592,
+      "state_relative_l2": 0.20311451216044563,
+      "convolution_lag_rms": [
+        0.2217403234479234,
+        0.19281095437476725,
+        0.2011445029373004
+      ],
+      "overlapping_lags_verified": true
+    }
+  ],
+  "windows": [
+    {
+      "scope": "halo-q2-sqlite-gdn-frontiers-20261121-r1306",
+      "plan_sha256": "1b3dde259531646f0fd9ae479d4659e2e82a4a92d60042a26533d200a09804b3",
+      "strong_sha256": "a3aa57f588c2636bd93faff90849a3fad1033f4be978ddf8a0a0139534e451d0",
+      "release_sha256": "f0c41b52cfc29858e1ac77484601957e476644149685561c694514971beb2fde",
+      "original_review_passed": false,
+      "verified_artifacts": 155,
+      "external_exit": 0
+    },
+    {
+      "scope": "halo-q2-sqlite-gdn-frontiers-20261121-r1307",
+      "plan_sha256": "14652f469ad47f787b6a8c572b35c38b7da739f74efbfe91dad158ac1f4eb428",
+      "strong_sha256": "1a61f9cabe57954700b4f5eea7cd94f2034931bec42db60ba7a725273ee5912a",
+      "release_sha256": "db57956bd41c37c5d325884f161492e2b36952db2ccd107153ea515380d6a286",
+      "original_review_passed": true,
+      "verified_artifacts": 265,
+      "external_exit": 0
+    },
+    {
+      "scope": "halo-q2-sqlite-gdn-history-20261121-r1296",
+      "plan_sha256": "1cc2fa8de61c0669963762e0dcbe9b83fc590368ed077a2057e996870897ba79",
+      "strong_sha256": "750804016e85380d709a131e01af8ef76e391a4a1a0f67c81e8b7360cf2f448e",
+      "release_sha256": "d671733bd6480ea86e6b8317c5482c97d4722fc60df93bb584acf956b8518238",
+      "original_review_passed": true,
+      "verified_artifacts": 264,
+      "external_exit": 0
+    }
+  ],
+  "original_task_attempts_added": 0,
+  "causal_effect_of_state_on_next_draw_measured": false
+}

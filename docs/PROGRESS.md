@@ -1,3 +1,18 @@
+## 2026-11-21 — SQLite divergence is present during prompt processing
+
+At the end of the original 5,176-token SQLite prompt, block 46's recurrent state
+differed by 27.14% relative to the reference norm. For the recorded first
+reasoning token, LIE assigned 36.49% probability and the reference assigned
+3.70%. The difference in the recurrent state fell to 20.31% after 192 recorded
+tokens. At that position LIE assigned 12.02% probability to end of turn and
+the reference excluded it from sampling. These five observations localize an
+earlier discrepancy without attributing the eventual stop to a single kernel.
+
+R1306 completed the prefill pair. Its workload failed while checking retirement.
+A PID-specific KFD wait passed six local tests. R1307 completed the remaining
+four calls, the independent review and external retirement. [GPU measurements
+and receipts](development/validation/mini-sqlite-recurrent-frontiers-2026-11-21.json).
+
 ## 2026-11-21 — Repetition penalties at the original Git and retrieval failures
 
 Replayed all 34,487 sampling positions in the four original medium Git and MTEB
@@ -9,7 +24,7 @@ decisions. [Replay report](development/validation/mini-decision-histories-2026-1
 
 ## 2026-11-21 — SQLite prompt keys and earlier recurrent-state checkpoints
 
-At the final query the native and matched-input reference masks exchanged 18 groups each. Every exchanged group belonged to the prompt. Both engines chose the same 45 groups from the generated reasoning. The two diagnostic clients now accept the complete prompt and its first and 64th recorded output token. Eighteen host tests passed. GPU state measurements at those three positions remain pending. [Score ranges](development/validation/mini-sqlite-indexer-key-age-2026-11-21.json). [Host checks and historical state replay](development/validation/mini-sqlite-gdn-frontiers-host-2026-11-21.json).
+At the final query the native and matched-input reference masks exchanged 18 groups each. Every exchanged group belonged to the prompt. Both engines chose the same 45 groups from the generated reasoning. The two diagnostic clients now accept the complete prompt and its first and 64th recorded output token. Eighteen host tests passed. The later GPU measurements are recorded above. [Score ranges](development/validation/mini-sqlite-indexer-key-age-2026-11-21.json). [Host checks and historical state replay](development/validation/mini-sqlite-gdn-frontiers-host-2026-11-21.json).
 
 ## 2026-11-21 — Checked original Mini recovery prompts and short reasoning limits
 

@@ -221,7 +221,38 @@ The four state captures also identify which heads shared a key at the final peri
 
 Projecting the recurrent-state difference after the period onto its contributing terms attributed 93.74% to the incoming states, 2.63% to the key direction, 3.61% to the value update amplitude and 0.024% to decay. These are signed shares of the state difference. The corresponding change in stop probability requires a controlled model replay. To locate when the difference appears, compare states immediately after the original 5,176-token prefill and during the 192 recorded reasoning tokens. [Head matches, held-out fits and signed decomposition](development/validation/mini-sqlite-gdn-head-groups-2026-11-21.json).
 
-Both diagnostic clients now accept the original prompt with zero, one or 64 recorded output tokens in addition to the existing 191- and 192-token checkpoints. The reference observer requires the full 1,080-row final prefill batch at position 5,175. Eighteen CPU checks passed, including rejection of a shortened prompt that reached the same total length by decoding its last token separately. Replaying the archived GPU data reproduced all 96 per-head RMS measurements at the two existing checkpoints. The three earlier measurements await a model run. [Host checks, input identities and archived replay](development/validation/mini-sqlite-gdn-frontiers-host-2026-11-21.json).
+Both diagnostic clients now accept the original prompt with zero, one or 64 recorded output tokens in addition to the existing 191- and 192-token checkpoints. The reference observer requires the full 1,080-row final prefill batch at position 5,175. Eighteen CPU checks passed, including rejection of a shortened prompt that reached the same total length by decoding its last token separately. Replaying the archived GPU data reproduced all 96 per-head RMS measurements at the two existing checkpoints. The subsequent GPU measurements are recorded below. [Host checks, input identities and archived replay](development/validation/mini-sqlite-gdn-frontiers-host-2026-11-21.json).
+
+**SQLite turn 8 already diverges at the end of its 5,176-token prompt.** The
+following measurements use the same original prompt and the specified number
+of recorded reasoning tokens on both engines. State difference is the L2 norm
+of the difference across block 46's 48 recurrent heads, divided by the
+reference state's L2 norm. Probabilities use the original sampler settings and
+the next token recorded in the original task.
+
+| Recorded reasoning tokens consumed | State difference | Recorded next token, LIE | Recorded next token, F32 reference | End of turn, LIE / reference |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 27.14% | 36.49% | 3.70% | 0% / 0% |
+| 1 | 25.92% | 44.84% | 42.17% | 0% / 0% |
+| 64 | 22.66% | 100% | 100% | 0% / 0% |
+| 191 | 20.51% | 100% | 100% | 0% / 0% |
+| 192 | 20.31% | 12.02% | 0% | 12.02% / 0% |
+
+The final row's recorded token is end of turn. The recurrent-state difference
+was largest at the earliest sampled position. An investigation confined to the
+192nd decode step would miss it. The measurements leave the first affected
+prefill operation and the causal effect on the empty reply open.
+
+R1306 completed both prefill calls, then failed between processes when its
+driver-retirement check raised an exception outside the retry handler.
+The failure receipt and failed six-call review are preserved. R1307 executed
+only the four missing calls, with the original numerical clients and input
+hashes. Its runner waits up to ten seconds for the reaped PID's driver entry
+and rejects another registered PID immediately. All four calls and independent
+review passed. Both windows passed external retirement. The combined CPU replay
+verified the original and reference samplers and the two overlapping convolution
+history rows across each adjacent pair. [State and sampling measurements, run
+hashes and outcomes](development/validation/mini-sqlite-recurrent-frontiers-2026-11-21.json).
 
 On the archived first recurrent block, independent evaluation of the saved
 gate inputs found maximum absolute errors of `1.86e-7` for decay and `1.04e-7`
