@@ -332,6 +332,7 @@ def main(bench, server):
         reasoning = {"model": "demo", "max_tokens": 64,
                      "messages": [{"role": "user", "content": "REASONING"}],
                      "chat_template_kwargs": {"enable_thinking": True}}
+        thinking_tools = {**tool_history, "chat_template_kwargs": {"enable_thinking": True}}
         image_url = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMQUDAAAACkAGE0Zn1yAAAAAElFTkSuQmCC"
         vision = {"model": "demo", "max_tokens": 16, "messages": [
             {"role": "user", "content": [{"type": "text", "text": "look"},
@@ -350,6 +351,12 @@ def main(bench, server):
                                      ("object-off", {**chat_request, "n": 1}, ["--require-reasoning-object"]),
                                      ("object-explicit", {**reasoning, "response_format": {"type": "json_object"}},
                                       ["--require-reasoning-object"]),
+                                     ("draft-answer", reasoning, ["--close-repeated-reasoning-object"]),
+                                     ("thinking-tools", thinking_tools, []),
+                                     ("draft-tools", thinking_tools, ["--close-repeated-reasoning-object"]),
+                                     ("draft-off", {**chat_request, "n": 1}, ["--close-repeated-reasoning-object"]),
+                                     ("draft-explicit", {**reasoning, "response_format": {"type": "json_object"}},
+                                      ["--close-repeated-reasoning-object"]),
                                      ("vision", vision, ["--model-vision", ":vision-a:"])):
             source, output = root / (name + ".json"), root / (name + ".jsonl")
             source.write_text(json.dumps(request), encoding="utf-8")
@@ -363,19 +370,24 @@ def main(bench, server):
             message = body["choices"][0]["message"]
             assert events[0]["require_reasoning_answer"] is ("--require-reasoning-answer" in extra)
             assert events[0]["require_reasoning_object"] is ("--require-reasoning-object" in extra)
+            assert events[0]["close_repeated_reasoning_object"] is ("--close-repeated-reasoning-object" in extra)
             if name in ("tool-history", "tools-opt-in", "object-tools"):
                 assert message["content"] == "Tool result received.", message
+            elif name == "thinking-tools":
+                thinking_tool_output = next(row["output_ids"] for row in events if row["event"] == "job")
+            elif name == "draft-tools":
+                assert next(row["output_ids"] for row in events if row["event"] == "job") == thinking_tool_output
             elif name == "reasoning":
                 assert message["reasoning_content"], message
-            elif name in ("off-opt-in", "object-off"):
+            elif name in ("off-opt-in", "object-off", "draft-off"):
                 assert body["choices"][0]["message"] == served["choices"][0]["message"], message
             elif name == "length-opt-in":
                 assert body["choices"][0]["finish_reason"] == "length" and not message.get("content"), body
-            elif name in ("object-answer", "bounded-object-answer"):
+            elif name in ("object-answer", "bounded-object-answer", "draft-answer"):
                 assert message["reasoning_content"] == "Check." and message["content"] == "Result: {}", message
                 if name == "bounded-object-answer":
                     assert events[0]["reasoning_effort"] == 3 and events[0]["reasoning_budget_tokens"] == 32
-            elif name == "object-explicit":
+            elif name in ("object-explicit", "draft-explicit"):
                 assert json.loads(message["content"]) == {"ok": True}, message
             elif name == "plain-answer":
                 assert message["reasoning_content"] == "Check." and message["content"] == "Free text.", message
