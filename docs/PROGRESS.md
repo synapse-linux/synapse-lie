@@ -1,3 +1,13 @@
+## 2026-11-21 — Original SQLite task passed with the reasoning guards
+
+The medium ROCm 10 trial with embedded MTP passed the SQLite version,
+executable path and gcov coverage checks in 5 min 38 s. All ten model
+requests matched stock Harbor turns. The parser reported zero warnings
+and the server recorded zero empty answers and exact loops. The earlier
+medium pass took 9 min 15 s and included one empty answer. Core decode
+measured 38.19 and 38.26 tokens/s respectively. The new trajectory used
+1,595 fewer output tokens. [Physical outputs, native timings and published comparison](development/validation/mini-sqlite-scored-guard-r1337-2026-11-21.json).
+
 ## 2026-11-21 — Original Cython score with the reasoning-loop policy
 
 Stock Mini/Harbor passed all 11 verifier checks in 25 min 08 s on .157.

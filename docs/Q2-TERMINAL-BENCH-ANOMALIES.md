@@ -62,6 +62,30 @@ task-correctness error. These four diagnostic continuations executed zero
 generated commands and added zero scored trials. All four had zero detected
 token loops. [Physical inputs, timings and reviewed outputs](development/validation/mini-answer-continuations-r1329-2026-11-21.json).
 
+The stock SQLite task then passed all three verifier checks on the same
+server binary as the R1336 Cython trial. Both SQLite runs used medium
+thinking, embedded MTP and a 64-token DRY history.
+
+| SQLite measurement | Earlier medium (R1260) | Object and loop guards (R1337) |
+| --- | ---: | ---: |
+| Native trial time | 9 min 15 s | 5 min 38 s |
+| Agent execution | 412.12 s | 255.14 s |
+| Turns matched to physical generation | 17 | 10 |
+| Terminal commands | 25 | 20 |
+| Empty answers rejected by Harbor | 1 | 0 |
+| Generated tokens | 4,430 | 2,835 |
+| Core prefill / decode (tokens/s) | 1,126.57 / 38.26 | 1,126.54 / 38.19 |
+
+The old turn 8 stopped after 192 tokens with reasoning open and zero
+visible bytes. R1337 recorded zero parser warnings, exact loops and
+forced reasoning tokens. Fewer turns and generated tokens account for
+part of the shorter wall time. The runs followed independently sampled
+trajectories. The published Gufo Q4 SQLite trial took 15 min 38 s.
+The fixed-prefix replays isolate the early-stop behavior. The stock
+task measures success on a new trajectory. Output-limit exhaustion and
+the correctness of generated commands remain separate open questions.
+[Native phase timings, verifier checks, per-turn audit and receipts](development/validation/mini-sqlite-scored-guard-r1337-2026-11-21.json).
+
 Stock Terminus asks the model to confirm its first completion declaration.
 Across the 15 selected-medium trials with an agent trajectory, each follow-up
 request contained the same terminal observation Harbor recorded. Its physical
@@ -286,6 +310,7 @@ replacement answer takes, and whether it passes the verifier, depend on a
 fresh trial. The audit checks every physical request, including retries
 absent from the native agent trajectory. It distinguishes a trial in which
 the intervention fired from a pass in which no loop occurred.
+[Scored controls and two forced-prefix diagnostic controls](development/validation/mini-cython-loop-burst-boundaries-2026-11-21.json).
 
 The original Cython task then ran once with `--loop-detection close-reasoning`,
 medium thinking, embedded MTP and the original 64-token DRY history. It
@@ -297,7 +322,6 @@ The intervention remained idle throughout this scored trial. The earlier
 took 27 min 19 s, and the published Gufo Q4 trial took 1 h 34 min 07 s.
 The three LIE runs had independent agent trajectories and unspecified seeds.
 [Scored trial, physical request counts and core timings](development/validation/mini-cython-loop-close-r1336-2026-11-21.json).
-[Scored controls and two forced-prefix diagnostic controls](development/validation/mini-cython-loop-burst-boundaries-2026-11-21.json).
 
 Some previously accepted replies exceeded an 8,192-token reasoning cap.
 Ten of 401 turns in the archived medium suite exceeded it. Harbor accepted all

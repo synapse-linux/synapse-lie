@@ -1,0 +1,192 @@
+{
+  "task": "sqlite-with-gcov",
+  "historical_medium": {
+    "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1260",
+    "attempts": 1,
+    "plan_sha256": "be53e7bed743142dd41c5fcfb71b7dc6d93d0249f8229500408a9cd4200291de",
+    "task_checksum": "9c751950f646a92c680821c70eb8d0337214e043f77d5b4c2b232f76e41c4e9e",
+    "server_sha256": "49e8053bd3a3c98dd334d1a481d32500cbc24e024eb092c592f8f7215dafedf4",
+    "receipt_sha256": "71887278c8d95b2feae313e508c64cc5455db075cf44ee8ab67350a463ae6a35",
+    "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f",
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "verifier": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0
+    },
+    "checks": {
+      "test_outputs.py::test_sqlite_compiled": "passed",
+      "test_outputs.py::test_sqlite_in_path": "passed",
+      "test_outputs.py::test_gcov_enabled": "passed"
+    },
+    "wall_seconds": 555.260733,
+    "phase_seconds": {
+      "environment_setup": 7.541374,
+      "agent_setup": 62.800081,
+      "agent_execution": 412.120549,
+      "verifier": 50.681414
+    },
+    "model_requests": 17,
+    "physically_matched_turns": 17,
+    "terminal_commands": 25,
+    "parser_warnings": 1,
+    "turns_with_empty_or_parser_feedback": [
+      {
+        "turn": 8,
+        "physical_job": 21,
+        "visible_bytes": 0,
+        "blank": true,
+        "reasoning_open": true,
+        "output_tokens": 192,
+        "category": "EMPTY_FINAL",
+        "warning": true,
+        "commands": 0,
+        "finish": 1
+      }
+    ],
+    "generated_tokens": 4430,
+    "reasoning_tokens": 1820,
+    "forced_reasoning_tokens": 0,
+    "exact_loops": 0,
+    "core_rates": {
+      "prefill": 1126.5669112448443,
+      "decode": 38.259801265290946
+    },
+    "object_guard": false,
+    "loop_policy": "report",
+    "requested_effort": "medium",
+    "mtp": true,
+    "dry_history_tokens": 64,
+    "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "source_archive_sha256": "9c84cbb90c2ad76361b6826b60b006a7f033729185fd29e1cfb326e2453699cb",
+    "lease_policy": "owner-waived-five-fds",
+    "verified_hashes": 459,
+    "initial_external_exit": 1,
+    "recheck_exit": 0,
+    "initial_ports_free": {
+      "19880": false,
+      "8000": true
+    },
+    "recheck_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "strong_sha256": "55a4955f43eaee19c56b09793fb280565727980fdaa14224c7a352942c5a2442",
+    "release_sha256": "56c41a751d43ff3e9f79f6c226e79c6efc7c4dd82a44cf836f3f567f65353ee1"
+  },
+  "published_gufo_q4_seconds": 938.278,
+  "trajectories_independently_sampled": true,
+  "current_medium": {
+    "scope": "halo-q2-mini-sqlite-object-20261121-r1337",
+    "attempts": 1,
+    "plan_sha256": "26b73c35951691d6b6fa81c7a5a77012a00c38a5ba6cd80d40820ec8306b392e",
+    "task_checksum": "9c751950f646a92c680821c70eb8d0337214e043f77d5b4c2b232f76e41c4e9e",
+    "server_sha256": "5a6f4b484c0f8fadcbd8d65ec352283a2c07dda5ab7e19382ae70775bd3ad48d",
+    "receipt_sha256": "a37d89bf643b1061ca21e5f8bf5792245b7ef5672eb980d40e9e95373a99eb73",
+    "trajectory_sha256": "1369054f9874a0405ad73eff373f31d0f2d79a9e35e84077800b2af73546d0ae",
+    "reward": {
+      "reward": 1.0
+    },
+    "exception": null,
+    "verifier": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "pending": 0,
+      "other": 0
+    },
+    "checks": {
+      "test_outputs.py::test_sqlite_compiled": "passed",
+      "test_outputs.py::test_sqlite_in_path": "passed",
+      "test_outputs.py::test_gcov_enabled": "passed"
+    },
+    "wall_seconds": 338.213475,
+    "phase_seconds": {
+      "environment_setup": 7.559915,
+      "agent_setup": 33.411691,
+      "agent_execution": 255.143013,
+      "verifier": 20.094272
+    },
+    "model_requests": 10,
+    "physically_matched_turns": 10,
+    "terminal_commands": 20,
+    "parser_warnings": 0,
+    "turns_with_empty_or_parser_feedback": [],
+    "generated_tokens": 2835,
+    "reasoning_tokens": 792,
+    "forced_reasoning_tokens": 0,
+    "exact_loops": 0,
+    "core_rates": {
+      "prefill": 1126.5442829309934,
+      "decode": 38.187427981848856
+    },
+    "object_guard": true,
+    "loop_policy": "close-reasoning",
+    "requested_effort": "medium",
+    "mtp": true,
+    "dry_history_tokens": 64,
+    "parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "source_archive_sha256": "9c84cbb90c2ad76361b6826b60b006a7f033729185fd29e1cfb326e2453699cb",
+    "lease_policy": "owner-waived-five-fds",
+    "verified_hashes": 372,
+    "initial_external_exit": 1,
+    "recheck_exit": 0,
+    "initial_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "recheck_ports_free": {
+      "19880": true,
+      "8000": true
+    },
+    "strong_sha256": "f245f93a4bd9d1959b1a768a047c35ff08b1781f845d0ed2c4b513a1a8759934",
+    "release_sha256": "921a6c7eb1d37e068ec7f0306e07e2bbdf0054a762071fd7cf1fe97667e95dd0"
+  },
+  "postrelease_tcp_observations": {
+    "observation_sha256": "efcdd2ce09d83692a9d8c1bbe23fd9ea5dbe38683d8f381d5179b5a0abcd1555",
+    "after_release": {
+      "8000": [
+        {
+          "seconds_after_release": 1.795,
+          "linux_tcp_state_counts": {
+            "tcp/06": 2
+          }
+        },
+        {
+          "seconds_after_release": 2.797,
+          "linux_tcp_state_counts": {
+            "tcp/06": 1
+          }
+        },
+        {
+          "seconds_after_release": 14.834,
+          "linux_tcp_state_counts": {}
+        }
+      ],
+      "19880": [
+        {
+          "seconds_after_release": 1.795,
+          "linux_tcp_state_counts": {
+            "tcp/06": 1
+          }
+        },
+        {
+          "seconds_after_release": 59.967,
+          "linux_tcp_state_counts": {}
+        }
+      ]
+    },
+    "linux_states": {
+      "01": "ESTABLISHED",
+      "06": "TIME_WAIT",
+      "0A": "LISTEN"
+    }
+  }
+}

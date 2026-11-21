@@ -1,3 +1,14 @@
+## 2026-11-21 — Original Mini SQLite task released
+
+R1337 recorded release at 17:36:41 UTC under the owner's five-FD waiver.
+Independent task review passed and collection verified 372 hashes. The
+first external check and two rechecks reported a port binding failure.
+Passive Linux socket samples after release showed only `TIME_WAIT` on
+the two ports. The first empty samples occurred 14.834 s after release
+for port 8000 and 59.967 s for port 19880. The unchanged checker passed
+at 17:38:15 UTC, with both ports free and the matching registry release.
+[Port samples and closure receipts](development/validation/mini-sqlite-scored-guard-r1337-2026-11-21.json).
+
 ## 2026-11-21 — Original Mini Cython task released
 
 The Nov 20 .157 reboot at 21:48:39 UTC preceded the R1336 window. R1336
