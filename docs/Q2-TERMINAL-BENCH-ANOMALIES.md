@@ -453,6 +453,8 @@ longest input would shrink from 100,391 to 100,267 tokens. The recorded
 template still require a model run.
 [Exact token comparisons and task timings](development/validation/mini-reasoning-history-physical-cost-2026-11-20.json).
 
+The native C17 renderer and tokenizer reproduced every ID in all 230 original inputs with the default profile. For the three empty finals, the two history settings share 1,198 leading tokens on nginx, 802 on SQLite and 1,159 on Cython. Each common prefix ends inside the first 2,048-token cache block. The prepared comparison therefore starts both arms cold and keeps the same recorded reasoning prefix within each pair. Whether either policy changes the final reply remains open. [Per-turn measurements and input hashes](development/validation/mini-native-reasoning-history-2026-11-21.json).
+
 The three empty replies in the selected first attempts ended after 40
 reasoning tokens on nginx, 192 on SQLite and 62 on Cython. The 8,192-token
 budget used in the regex repeat would never trigger on those observed replies.

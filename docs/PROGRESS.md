@@ -1,3 +1,7 @@
+## 2026-11-21 — Original Mini prompts with both reasoning-history settings
+
+The native C17 path reproduced all 4,312,167 input IDs across 230 recorded requests with the default profile. Omitting empty thought frames changed 215 prompts. On the three turns with empty final answers, the longest common prefix between profiles was 1,198 tokens. None of the pairs shares a complete 2,048-token cache block. All six inputs passed the masked diagnostic reader. The effect on generated answers remains unmeasured. [Prompt counts, cache boundaries and binary identities](development/validation/mini-native-reasoning-history-2026-11-21.json).
+
 ## 2026-11-21 — Reasoning history in the shared chat path
 
 The core resolves the history setting independently of thinking mode, effort and budget. Bench and server accept the model profile setting `generation.preserve_thinking`. The regression test checks the actual prompt IDs from both clients for four combinations of inherited and explicit settings. This is a CPU contract test. The effect on original Mini replies remains open. [Model profile settings](guides/MODEL-CONFIG.md).
