@@ -1,3 +1,11 @@
+## 2026-11-21 — Cold history replay released
+
+R1314 used the existing boot that started at 21:48:39 UTC on November 20.
+The November 21 admission verified R1313's release, the model metadata and
+the idle device. Six continuations completed. The keeper released the GPU
+at 06:11:07 UTC. Two external retirement scans, local replay of the independent
+review and all 72 collected hashes passed. [Plan and receipts](development/validation/mini-history-cold-continuation-2026-11-21.json).
+
 ## 2026-11-21 — Three-task empty-answer replay released
 
 R1313 admitted 12 bounded continuations on .157 at 04:57:38 UTC and released the machine at 05:04:57 UTC. Both retirement scans were empty. All 113 collection hashes matched and the independent review reproduced locally. The analysis reused four control captures from R1312. [Plan and release hashes](development/validation/mini-original-empty-close-2026-11-21.json).

@@ -1,3 +1,13 @@
+## 2026-11-21 — Empty reasoning frames in three original Mini histories
+
+The six paired, cold-prefill continuations reproduced the complete historical
+vocabulary scores and seed-42 outputs for all three controls. Removing the
+old empty reasoning frames made the end-of-turn token ineligible at each
+original failure position. Harbor accepted two of three responses with either
+setting. SQLite lost its valid command and Cython declared completion while
+one test was still failing. The default continues to preserve history.
+[Per-task outcomes, sampler probabilities and release receipts](development/validation/mini-history-cold-continuation-2026-11-21.json).
+
 ## 2026-11-21 — Replaying Mini with the original reasoning effort
 
 The core bench and HTTP server now accept the same named reasoning presets

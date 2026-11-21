@@ -38,6 +38,28 @@ All 18 native-only and all 18 reference-only pooled keys belonged to the 5,176-t
 
 Two forced-close replays generated visible replies that Harbor rejected. SQLite seed 45 closes the JSON string for `analysis` at character offset 98 and emits a letter at offset 99, where the parser expects a delimiter. Cython seed 43 produces valid JSON with `analysis`, `commands` and `task_complete` but omits `plan`. Both errors occur in decoded model output. The independent fix to profile/request precedence for reasoning history is qualified on CPU. Its effect on original tasks remains unmeasured. [Paired replay evidence](development/validation/mini-original-empty-close-2026-11-21.json).
 
+### Effect of empty reasoning frames on the original failure positions
+
+Six original-weight continuations used cold prefill and seed 42. Each pair
+used the same completed reasoning tokens and sampler. The three controls
+preserving history exactly reproduced the vocabulary scores and generated
+token IDs from the previous seed-42 runs that had restored KV. Removing
+only the historical empty frames gave the following outcomes.
+
+| Task and original turn | Stop probability, preserve → discard | Preserve | Discard |
+| --- | ---: | --- | --- |
+| nginx, 3 | 41.91% → 0% | Completion accepted | Same completion accepted |
+| SQLite, 8 | 12.02% → 0% | One command accepted | Invalid JSON after 1,759 new tokens |
+| Cython, 36 | 87.41% → 0% | Empty | Completion accepted while one test was failing |
+
+These probabilities apply to the first draw following the original reasoning
+prefix. All six continuations ultimately stopped naturally, with zero recorded
+token-loop episodes. In SQLite's rejected response the JSON decoder expected
+a comma at line 2, column 72. In the original Cython trajectory the agent
+edited the program on the following turn, then observed all 18 tests pass.
+Keep the default history policy. This comparison supplied no task rewards.
+[Physical outputs, per-case probabilities and closure](development/validation/mini-history-cold-continuation-2026-11-21.json).
+
 ### Medium reasoning on the four original tasks with long replies
 
 All four original tasks passed with and without the 8,192-token reasoning limit. Within each LIE pair the server binary, model, MTP and sampling configuration matched. Elapsed times below come from the original task receipts. Gufo used a different quantization and its published first prompt counts match the `xhigh` template. Each cell represents one attempt.
