@@ -666,10 +666,11 @@ agent times are5:30/7:10/12:33. Both new scopes independently retire with310
 verified hashes each. This does not replace the complete R908 score or change
 the default xhigh preset; one attempt per level does not qualify a general best.
 
-Named thinking presets are selectable at server startup with
+The HTTP server and `synapse-lie-bench --suite core --chat-file` accept
 `--reasoning-effort none|minimal|low|medium|high|xhigh`, using the same C17
-level parser as the API. This selects model prompt policy, not a token cap;
-`--reasoning-budget` remains separate. Existing defaults are unchanged.
+level parser as the API. Use `generation.reasoning_effort` in a shared
+profile to select the prompt policy. The server's `--reasoning-budget` sets
+the token cap independently. [Model profiles](docs/guides/MODEL-CONFIG.md).
 For the current Qwen template, `minimal` and `low` select the same brief
 instruction, `medium` adds no effort instruction, and `high` and `xhigh`
 select the same extended instruction. These aliases are not six distinct

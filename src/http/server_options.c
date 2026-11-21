@@ -259,12 +259,8 @@ int lie_http_server_options_parse(int argc, char **argv,
       if (!lie_cli_uint(argv[++i], 0, INT32_MAX, &value)) return 2;
       generation_policy.top_k = (int32_t)value;
     } else if (!strcmp(key, "--reasoning-effort")) {
-      if (lie_reasoning_effort_parse(argv[++i],
-                                     &generation_policy.reasoning.effort) != LIE_OK)
+      if (lie_reasoning_set_effort(&generation_policy.reasoning, argv[++i]) != LIE_OK)
         return 2;
-      generation_policy.reasoning.mode = generation_policy.reasoning.effort
-                                            ? LIE_THINKING_ON
-                                            : LIE_THINKING_OFF;
     } else if (!strcmp(key, "--reasoning-budget")) {
       const char *value = argv[++i];
       int budget = !strcmp(value, "0") ? 0 : number(value, LIE_CORE_MAX_OUTPUT);

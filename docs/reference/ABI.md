@@ -1,3 +1,12 @@
+## 2026-11-21 — named effort in startup profiles
+
+`lie_reasoning_set_effort` sets the mode and effort together on a
+`lie_reasoning_options` value. An invalid name returns `LIE_INVALID` and
+preserves the destination. The startup configuration structure
+`lie_model_profile` gained two trailing fields, `reasoning_effort` and
+`reasoning_effort_set`. Native consumers that embed or allocate the profile
+or its enclosing configuration must rebuild with the updated header.
+
 ## 2026-11-14 — additive cache-anchor store entry, unchanged layouts
 
 `lie_store_write_anchors` adds capture-local protection of stable and exact

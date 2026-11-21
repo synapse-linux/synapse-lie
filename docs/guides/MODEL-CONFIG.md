@@ -30,6 +30,7 @@ serving:
   max_active: 1
 generation:
   max_output_tokens: 128
+  reasoning_effort: medium
   preserve_thinking: true
 ```
 
@@ -37,6 +38,17 @@ For Qwen chats, `generation.preserve_thinking` defaults to true. Set it to
 false to omit assistant reasoning frames from turns before the latest user
 message. Chat and Responses can override this setting per request. The
 reasoning effort and token budget are resolved independently.
+
+Both frontends accept `generation.reasoning_effort` in YAML and
+`--reasoning-effort` at startup. Valid values are `none`, `minimal`,
+`low`, `medium`, `high` and `xhigh`. The first turns thinking off and the
+others turn it on. If the profile specifies `generation.thinking`, the
+two fields must agree. A CLI preset overrides the profile. A Chat request's
+`reasoning_effort` overrides the startup preset in both HTTP and
+`synapse-lie-bench --suite core --chat-file`. In `--config-check` the
+numeric effort is 0 through 5 in the order listed above. An effort of 0
+can also represent the model default. Check `thinking_mode` to see whether
+thinking is explicitly disabled.
 
 The model path is resolved relative to the configuration directory, then from
 configured role-specific roots. Recursive basename search is bounded and

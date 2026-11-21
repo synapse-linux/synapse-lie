@@ -16,3 +16,10 @@ lie_status lie_reasoning_effort_parse(const char *text,
   }
   return LIE_INVALID;
 }
+
+lie_status lie_reasoning_set_effort(lie_reasoning_options *options, const char *text) {
+  if (!options || lie_reasoning_effort_parse(text, &options->effort) != LIE_OK)
+    return LIE_INVALID;
+  options->mode = options->effort == LIE_REASONING_DEFAULT ? LIE_THINKING_OFF : LIE_THINKING_ON;
+  return LIE_OK;
+}

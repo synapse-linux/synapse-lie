@@ -4303,7 +4303,7 @@ add_library(lie_model_config STATIC
   src/config/cli.c
   src/config/cli_options.c)
 target_include_directories(lie_model_config PUBLIC include)
-target_link_libraries(lie_model_config PUBLIC PkgConfig::YAML PkgConfig::JSON lie_retention lie_rope)
+target_link_libraries(lie_model_config PUBLIC PkgConfig::YAML PkgConfig::JSON lie_retention lie_rope PRIVATE lie_reasoning)
 if(BUILD_TESTING)
   add_executable(test-model-config tests/test_model_config.c)
   target_compile_options(test-model-config PRIVATE -UNDEBUG)

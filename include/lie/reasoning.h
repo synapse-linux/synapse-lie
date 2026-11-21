@@ -9,6 +9,8 @@
 /* Parse the protocol's named effort levels. "none" returns DEFAULT effort;
  * the caller also selects THINKING_OFF. Invalid input preserves the output. */
 lie_status lie_reasoning_effort_parse(const char *, lie_reasoning_effort *);
+/* Set mode and effort together. History and token budget keep their values. */
+lie_status lie_reasoning_set_effort(lie_reasoning_options *, const char *);
 /* The model renderer opens reasoning in the prepared prompt. Only the first
  * declared marker closes it; subsequent literal markers belong to the answer.
  * Input bytes may split anywhere, including within a UTF-8 closing marker. */

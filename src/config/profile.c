@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #define _XOPEN_SOURCE 700
 #include "internal.h"
+#include "lie/reasoning.h"
 
 static int parse_cache_policy(yaml_document_t *document, yaml_node_t *node,
                               lie_model_profile *profile, char *error,
@@ -252,9 +253,9 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
 
     yaml_node_t *generation = lie_config_mapping_value(document, root, "generation");
     if (generation) {
-        static const char *const keys[] = {"max_output_tokens", "thinking",
+        static const char *const keys[] = {"max_output_tokens", "thinking", "reasoning_effort",
                                            "reasoning_budget", "preserve_thinking"};
-        if (lie_config_validate_mapping(document, generation, keys, 4, "generation", error,
+        if (lie_config_validate_mapping(document, generation, keys, sizeof(keys) / sizeof(keys[0]), "generation", error,
                              error_capacity)) return -1;
         uint64_t value = 0;
         int present = lie_config_scalar_uint(document, generation, "max_output_tokens",
@@ -290,6 +291,26 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
             }
             out->profile.thinking_mode_set = true;
             free(thinking);
+        }
+        char *effort = NULL;
+        if (lie_config_scalar_string(document, generation, "reasoning_effort", "generation",
+                                     &effort, false, error, error_capacity) < 0) return -1;
+        if (effort) {
+            lie_reasoning_options options = {0};
+            lie_status rc = lie_reasoning_set_effort(&options, effort);
+            free(effort);
+            if (rc != LIE_OK) {
+                lie_config_set_error(error, error_capacity, "invalid generation.reasoning_effort");
+                return -1;
+            }
+            if (out->profile.thinking_mode_set && (lie_thinking_mode)out->profile.thinking_mode != options.mode) {
+                lie_config_set_error(error, error_capacity, "generation.thinking conflicts with generation.reasoning_effort");
+                return -1;
+            }
+            out->profile.thinking_mode = options.mode;
+            out->profile.thinking_mode_set = true;
+            out->profile.reasoning_effort = options.effort;
+            out->profile.reasoning_effort_set = true;
         }
     }
 

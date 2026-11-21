@@ -344,11 +344,8 @@ bool lie_chat_parse_detailed(const char *body, size_t bytes, const char *model_i
     if (!json_object_is_type(v, json_type_string) ||
         (size_t)json_object_get_string_len(v) !=
             strlen(json_object_get_string(v)) ||
-        lie_reasoning_effort_parse(json_object_get_string(v),
-                                   &out->reasoning.effort) != LIE_OK)
+        lie_reasoning_set_effort(&out->reasoning, json_object_get_string(v)) != LIE_OK)
       goto fail;
-    out->reasoning.mode = out->reasoning.effort ? LIE_THINKING_ON
-                                               : LIE_THINKING_OFF;
   }
   why = "invalid_chat_template_kwargs";
   if (json_object_object_get_ex(root, "chat_template_kwargs", &v)) {

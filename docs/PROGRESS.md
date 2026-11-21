@@ -1,3 +1,12 @@
+## 2026-11-21 — Replaying Mini with the original reasoning effort
+
+The core bench and HTTP server now accept the same named reasoning presets
+from the CLI and YAML. A CPU replay with the `medium` profile reproduced all
+42,297 prompt token IDs across nine archived requests from two original
+`regex-log` trials. Selecting `xhigh` added 42 input tokens to each request.
+The two original launches had explicitly selected `medium`.
+[Per-request comparison](development/validation/mini-effort-profile-parity-2026-11-21.json).
+
 ## 2026-11-21 — Actions after an empty Mini reply
 
 Six of eight forced-close replays produced a response accepted by Harbor. Both nginx seeds reproduced the original completion action. One Cython replay declared completion after the last observed pytest run had reported one failure in 18 tests. In the original passing trial, the agent corrected a source file on the next turn and then observed all 18 tests pass. [Per-turn comparison](development/validation/mini-native-recovery-actions-2026-11-21.json).

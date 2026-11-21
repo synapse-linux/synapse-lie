@@ -354,26 +354,44 @@ def main(bench, server):
             assert bad.returncode == 2 and "preserve_thinking" in bad.stderr, bad.stderr
 
         profile = root / "profiles" / "demo.yaml"
+        effort_file = root / "profiles" / "effort.yaml"
+        effort_base = "version: 1\nid: effort\nmodel:\n  path: model.gguf\ngeneration:\n"
+        effort_args = ["--config-dir", str(root), "--profile", "effort", "--config-check"]
+        for level, name in enumerate(("none", "minimal", "low", "medium", "high", "xhigh")):
+            effort_file.write_text(effort_base + f"  reasoning_effort: {name}\n")
+            for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                actual = resolved(binary, [*base, *effort_args])
+                assert (actual["thinking_mode"], actual["reasoning_effort"]) == (2 if level else 1, level)
+                override = "none" if level else "medium"
+                cli = resolved(binary, [*base, *effort_args, "--reasoning-effort", override])
+                assert (cli["thinking_mode"], cli["reasoning_effort"]) == ((1, 0) if level else (2, 3))
+        for fields in ("  reasoning_effort: unknown\n", "  thinking: off\n  reasoning_effort: medium\n",
+                       "  reasoning_effort: none\n  thinking: on\n"):
+            effort_file.write_text(effort_base + fields)
+            for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                bad = run(binary, *base, *effort_args)
+                assert bad.returncode == 2 and "reasoning_effort" in bad.stderr, bad.stderr
         profile.write_text(profile.read_text().replace("thinking: off", "thinking: on")
-                           + "  preserve_thinking: false\n  reasoning_budget: 32\n")
+                           + "  preserve_thinking: false\n  reasoning_budget: 32\n  reasoning_effort: medium\n")
         assert resolved(server, common)["preserve_thinking"] is False
         history = [{"role": "system", "content": "REASONING-HISTORY-FIXTURE"},
                    {"role": "user", "content": "start"},
                    {"role": "assistant", "content": "answer", "reasoning_content": "prior"},
                    {"role": "user", "content": "continue"}]
-        for name, overrides, preserve, effort, budget in (
-                ("inherit", {}, False, 5, 32),
-                ("effort", {"reasoning_effort": "medium"}, False, 3, 32),
-                ("preserve", {"chat_template_kwargs": {"preserve_thinking": True}}, True, 5, 32),
+        for name, overrides, cli, preserve, effort, budget in (
+                ("inherit", {}, [], False, 3, 32),
+                ("cli", {}, ["--reasoning-effort", "low"], False, 2, 32),
+                ("effort", {"reasoning_effort": "high"}, ["--reasoning-effort", "low"], False, 4, 32),
+                ("preserve", {"chat_template_kwargs": {"preserve_thinking": True}}, [], True, 3, 32),
                 ("discard", {"chat_template_kwargs": {"preserve_thinking": False},
-                             "reasoning_budget": 0}, False, 5, 0)):
+                             "reasoning_budget": 0}, [], False, 3, 0)):
             request = {"model": "demo", "max_tokens": 64, "messages": history, **overrides}
             source = root / "history.json"
             output = root / ("history-" + name + ".jsonl")
             source.write_text(json.dumps(request))
             sample = run(bench, "--suite", "core", "--config-dir", str(root),
                          "--model", ":fixture:", "--chat-file", str(source),
-                         "--output", str(output), "--repetitions", "1", "--warmups", "0")
+                         "--output", str(output), "--repetitions", "1", "--warmups", "0", *cli)
             assert sample.returncode == 0, (name, sample.stderr)
             events = [json.loads(line) for line in output.read_text().splitlines()]
             identity = events[0]
@@ -382,7 +400,7 @@ def main(bench, server):
             assert identity["reasoning_budget_tokens"] == budget, identity
             prompt = next(row["physical_ids"] for row in events if row["event"] == "input")
             assert prompt == [0, 10, 10, 10] + ([128 + b for b in b"prior"] if preserve else [])
-            serve_profile(server, root, request, bench_events=events)
+            serve_profile(server, root, request, bench_events=events, extra=cli)
 
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert run(binary, *base, "--config-check").returncode == 2
