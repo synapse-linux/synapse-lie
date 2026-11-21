@@ -1,6 +1,18 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Preparing the recording packages for a Mini trial
+
+The original Harbor terminal agent installs `tmux` and `asciinema` during setup. The download is inside its 120-second command limit. When testing the prepared-cache configuration with `fix-ocaml-gc` or `overfull-hbox`, prepare a private directory on the Docker host before starting the trial. Read the expected image digest from the frozen trial plan. The command reads the image tag from the original task’s `task.toml`.
+
+```sh
+python3 tools/qualification/prepare_mini_recording_cache.py "$task_dir" "$image_digest" "$new_trial_cache_dir" > recording-mounts.json
+```
+
+Append the three returned entries to the trial’s native `environment.mounts` array. Use one prepared directory per trial. The package lists and archives are writable during installation. The APT configuration file is mounted read-only. The dedicated archive directory keeps the image’s APT post-update hook from discarding the prepared packages. Harbor checks the repositories and runs its original installer under the usual deadline.
+
+The preparation command uses an already present image with the specified repository digest. It downloads the packages in a temporary CPU container and records package hashes and signed index hashes in `receipt.json`. Keep the receipt, preparation time and Harbor setup time with the run. Label runs using this infrastructure configuration when comparing elapsed times. [Setup measurements and original failure records](Q2-TERMINAL-BENCH-ANOMALIES.md#recording-tool-setup-on-the-original-task-images).
+
 ## GDN state and original headless handoff — 2026-11-18 (R1186–R1191)
 
 The first complete2048-token GDN block now passes independent GPU recurrence,

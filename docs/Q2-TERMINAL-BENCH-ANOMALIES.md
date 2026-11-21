@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
-**November 21 status. Four of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers), A03 (recording-tool setup) and A04 (incorrect task output) remain open. A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
+**November 21 status. Five of eight investigations are closed.** A01 (long reasoning), A02 (empty final answers) and A04 (incorrect task output) remain open. A03 has a verified infrastructure correction for the two affected task images. [Native setup results](#recording-tool-setup-on-the-original-task-images). A08 closes the investigation of repeated terminal actions on the retained traces. The remaining observed repetitions are agent behavior: three historical action cycles and, under selected medium, repeated polling while Git installed. [Command and poll evidence](development/validation/mini-native-command-and-poll-cycles-2026-11-19.json).
 
 ### Medium reasoning on the four original tasks with long replies
 
@@ -387,12 +387,24 @@ tokens first and second. The variation therefore starts upstream of the final
 mixer in the reference. A direct measurement at the corresponding LIE input is
 still missing. [Reference tensor fingerprints and logit margins](development/validation/mini-regex-final-mixer-r1279-2026-11-20.json).
 
+### Recording-tool setup on the original task images
+
+Harbor’s original `install_only` mode reproduced the 120-second recording-tool timeout in both images with empty APT caches. Preparing the package indexes and archives before the trial let the same native installer and recorder complete in all four prepared runs. Each trial used a fresh CPU container and the same 96 KiB/s APT HTTP limit. Cache preparation used an unrestricted download in a separate container.
+
+| Original task | Empty cache, setup | Prepared cache, setup | New cache from LIE helper, setup | Helper preparation outside trial |
+| --- | ---: | ---: | ---: | ---: |
+| overfull-hbox | 120.32 s, timeout | 7.32 s | 7.55 s | 10.92 s |
+| fix-ocaml-gc | 120.32 s, timeout | 7.20 s | 5.65 s | 8.91 s |
+
+The helper verifies the local image against its repository digest and prepares separate writable lists and archives for each trial. A read-only APT configuration selects the dedicated archive directory. Harbor receives the paths via its public environment mounts. The first version of the helper specified `read_only: false` on writable mounts. Harbor rejected that configuration before creating a trial. The corrected helper omits that field and both repeat trials passed setup.
+
+All six receipts record zero agent and verifier phases. Docker recorded installer exit 0 and recorder startup on each prepared trial. Both cold trials reached the native timeout and produced no recording. The package hashes matched between independent downloads of each image. The verifier checked the six trial receipts, recording files, original task checksums, ten Harbor source hashes and retirement of the six containers. The original failures still count. Their historical link speeds remain unknown. [Per-trial receipts and image digests](development/validation/mini-recording-native-cache-r1300-2026-11-21.json). [Using the prepared cache](Q2-TERMINAL-BENCH.md#preparing-the-recording-packages-for-a-mini-trial).
+
 The two tasks that previously exceeded Harbor's 120-second recording-tool deadline
 both passed on November 20. The same original installer exited successfully in
 7.70 s on OCaml and 11.61 s on overfull-hbox. The retries used the original
 task checksums, server binary, medium generation settings and embedded MTP.
-The November 19 failures still count in the first-attempt score. The cause of
-the earlier intermittent stall remains open (A03).
+The November 19 failures still count in the first-attempt score. The historical link speed remains unknown. The prepared-cache correction was qualified separately above.
 
 In a CPU diagnostic on the two original images, both cold APT acquisitions
 hit the 120 s deadline with the HTTP downloader limited to 96 KiB/s.
@@ -430,8 +442,7 @@ containers created a tmux session and recorded the expected output in an
 asciinema event. An exploratory probe had forced the C locale and failed after
 a successful installation. The recorder started with each image's inherited
 locale. All package hashes matched the earlier .157 acquisition. The signed
-repository metadata changed between the host experiments. A run of the original
-Mini with this infrastructure configuration is still pending.
+repository metadata changed between the host experiments. The subsequent native Harbor setup comparison appears above.
 [Command timings, recorder checks and package hashes](development/validation/mini-recording-install-cache-2026-11-20.json).
 
 The host journal covers both failed setup intervals on their original boot.
@@ -3485,7 +3496,7 @@ original Mini anomaly closure or change a failed reward.
 | --- | --- | --- |
 | TB-A01 | **Open.** Final high R1118 retains 49 parser rejections among 546 saved native replies; medium retains 32 among 401. Both pass 16/19 on identical task checksums. High changes which tasks pass and spends 61934.888 s versus medium 21528.157 s in distinct stochastic trajectories; it is not promoted. R1174 joins all 49 original high rejections to exact physical answer/reasoning bytes and final inventory. Every rejection finishes naturally; no byte/channel corruption or output-limit termination is observed. | Original collection and the actual R1165 cold/RAM first-target comparison are complete. The retained OCaml cold/partial/exact rows agree bit for bit. R1167 now finds bit-identical matched-prefix state after eight generated tokens and nine first-verification rows, with accepted chains up to two. R1169reproduces the actual original Cython zero-token row exactly across cold/partial/exact RAM; R1172compares it with the independent backend and exposes substantial precision-sensitive row differences. R1177/R1179 also qualify the retained actual later accepted verifier rows against causal AR. R1214 completes the observed first-block routed interval, including exact slot/tile maps, top-ten selection and packing, and independent IQ2/Q2/combine comparisons. R1244 verifies delivery of all 81 corrections and binds the two turn-52 contexts where the same 30-token suffix preceded different outcomes. R1245 isolates a newline penalty that makes stop certain at the reproduced final prefix. R1246 completed the first two original length-11 trials with two rewards and zero parser rejections in 16 replies. Test transfer to other failure cases before drawing a suite-wide conclusion. Later layers and other original terminal states remain unqualified. Preserve all original diagnostic/reviewer failures. No blind cap, EOS mask, output repair or high-profile promotion. |
 | TB-A02 | **Open.** Final high has 15 EMPTY_FINAL rejections: 14 exactly zero answer bytes and one whitespace-only. The actual Cython zero-token reply stops on its ordinary first target with raw terminal rank 3/probability 0.10552, filtered 0.11968; the retained regex stop after 646 thought tokens has raw stop probability 0.9998875/filtered 1. Independent fixed-row sampling agrees, not proof of the preceding neural/cache state. | R1165/R1167/R1169 now complete the bounded OCaml first-row, matched-prefix and Cython31K comparisons. The actual original Cython empty row equals cold/restored rows, and both saved choices independently replay with only entropy differing. No cache/state/sampler discrepancy is found in this subcase. R1172completes that independent GPU/runtime comparison: the retained old baseline is bit-identical before Cython auto/F32. EOS raw probability becomes0.000226488/0.461687 versus LIE0.105520; centered full-row RMS against LIE is1.711624/1.151158. Both independent rows draw non-stop under original entropy, while F32 raises filtered EOS mass to0.487197. R1243 then finds opposite stop choices in two unmodified F32 reference processes with the same original draw. The earlier single reference row cannot establish which kernel caused the stop. R1173reconciles current archives with the earlier accurate native HC fixed-input control; do not repeat it to match lower-precision reference auto. R1179also reproduces the actual regex EMPTY_FINAL later accepted verifier row exactly through causal AR, with EOSraw0.999887538. Next investigate the remaining generation/termination causes and demonstrable numerical-contract defects; do not repeat these unchanged cache/sampler/actual-verifier controls. The original selected source cap failed at 4194304 callbacks and must not be relabeled complete. No EOS mask, invented original entropy or harness edit. |
-| TB-A03 | **Open.** The original recording-tool installer exceeded its 120 s command limit in two tasks on November 19. Live process samples identify the package-index update in `overfull-hbox`. The combined command is the most specific evidence for `fix-ocaml-gc`. Both trials stopped before inference. | A prepared per-image APT cache completed both original installer commands in less than 7 s on a constrained link. Both cold controls timed out. If the original setup stalls again, record the failing request and transfer timings. A native Harbor trial with the proposed infrastructure cache has not been qualified. Retain the original failures. |
+| TB-A03 | **Closed for the original installer on the two affected images using the prepared cache.** Both cold controls hit 120 s. Four prepared native setups finished in 5.65–7.55 s and started recording. | Preserve the original setup failures. Use per-trial, image-bound mounts for this infrastructure configuration and record preparation time. The original OCaml subcommand and historical network speeds remain unknown. [Six receipts](development/validation/mini-recording-native-cache-r1300-2026-11-21.json). |
 | TB-A04 | **Open generated-application correctness and command-lifetime cause.** High fails headless (agent 10800.013 s timeout in tmux/Docker sending; verifier 900.087 s with seven passing assertions but no reward), ELF (output differs from reference) and MTEB (`test_data_matches`). Final high score remains 16/19. High Mailman/OpenSSL pass; the retained OpenSSL script has no direct cryptography import, unlike the failed medium program. Different generated programs do not establish a LIE correction. | Keep all failed rewards. R1190reconciles the headless74/73count gap with exact physical replies and deferred native step recording; it does not establish the blocked command/pipe cause. Headless final generated source was deleted before capture. R1239 reconstructs the offered source and identifies premature `_closed` state, skipped termination and unbounded `waitpid`; an isolated owned-child witness confirms the mechanism. Matching line anchors support the source lineage, but do not prove final disk identity or child survival. The exact 879.219 s after pytest remains unattributed. Actual MTEB process census stops at task transition without inspecting another container. In R1246 the original headless cancellation check passed with six other checks. Baseline and candidate headless responses first diverged before either target repetition policy applied a deduction. The original failure remains recorded. R1247 passed both the original Mailman delivery and OpenSSL Python checks at medium, using different generated configurations and programs. R1251 attributes the high MTEB mismatch to the selected query role and identifies the address bias behind the high ELF coverage failure in a separate host build. The historical headless command-lifetime question remains open. |
 | TB-A05 | **Closed for phase attribution and measured external limits.** R1011 pairs all120observed execs;471.069112s of original verifier-script execution lies within475.266903s native verifier phase. Final task clocks separately retain setup, agent and verifier work. | Preserve the historical installer gap under A03 and genuine failed rewards. Do not count verifier execution as generation latency or imply an environment fix. |
 | TB-A06 | **Closed for telemetry/lifecycle.** R918 focused core tests and all three full HTTP fixtures pass normally and with ASan/UBSan/defaultLSan. Final R1094records zero backend failed/cancel/output-validation events. | Keep historical warnings visible. This qualification does not establish model-generation loop freedom. |
@@ -3976,7 +3987,7 @@ priorities, not confirmed product-defect severities.
   and focused empty-final/STOP/LENGTH/MTP regression checks pass without
   fabricating an answer or suppressing the original failure.
 
-- [ ] **TB-A03 — Recording-tool setup exceeds the command deadline before inference.**
+- [x] **TB-A03 — Recording-tool setup exceeds the command deadline before inference.** The prepared-cache path passed native setup twice per affected image under the constrained-link control. [Qualified correction](#recording-tool-setup-on-the-original-task-images).
   The original OCaml and Overfull containers had joined their Compose networks
   before agent setup began. The host recorded an mDNS hostname conflict at
   startup on both failures and on the successful ELF control. On November
@@ -4052,7 +4063,7 @@ priorities, not confirmed product-defect severities.
   **Later original outcomes:** OCaml passes in R943/R945; passive original
   recording installs exit0 in9.16s/9.59s. These observations establish successful
   installs, not the cause of the original timeout.
-  **Next:** retain the original failing operation/logs and distinguish any
+  **Before the native cache qualification:** retain the original failing operation/logs and distinguish any
   supported installer/container/network cause. Do not schedule another OCaml
   attempt merely to demonstrate that a later install can succeed; that evidence
   already exists. Historical missing network/process detail stays an explicit

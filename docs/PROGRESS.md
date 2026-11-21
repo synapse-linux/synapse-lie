@@ -1,3 +1,7 @@
+## 2026-11-21 — Original Mini recording-tool setup qualified on both affected images
+
+Harbor timed out at its 120-second installer deadline in both empty-cache trials at 96 KiB/s. With a private image-bound APT cache it started the recorder in 5.65–7.55 s across four trials. The LIE helper took 8.91–10.92 s to prepare a fresh cache outside each repeat. All six original Harbor setups retired their containers. Five of eight anomaly investigations are closed. [Receipts, original failures and correction scope](Q2-TERMINAL-BENCH-ANOMALIES.md#recording-tool-setup-on-the-original-task-images).
+
 ## 2026-11-21 — SQLite block 46 attention and recurrent history
 
 Four frozen replays of SQLite turn 8 measured how the prior-token state in block 46 affects the decision to end the reply. Transferring both LIE history buffers to the independent reference narrowed the stop margin gap by 21.73%. The reference still assigned end of turn 0% after sampling filters, compared with 12.02% in LIE. The reference self-control reproduced all 248,320 scores and 96 activation rows exactly. [Measurements and closure](development/validation/mini-sqlite-gdn-state-transfer-r1298-2026-11-21.json).
