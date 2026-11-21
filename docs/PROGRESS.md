@@ -1,3 +1,12 @@
+## 2026-11-21 — Repetition penalties at the original Git and retrieval failures
+
+Replayed all 34,487 sampling positions in the four original medium Git and MTEB
+trials on the CPU. Both DRY configurations left every candidate score untouched
+throughout the two turns that produced the SSH assumption and the submitted
+retrieval program. Their deductions differed at 92 positions elsewhere. These
+results narrow TB-A04 to causes outside a direct penalty on those two recorded
+decisions. [Replay report](development/validation/mini-decision-histories-2026-11-21.json).
+
 ## 2026-11-21 — SQLite prompt keys and earlier recurrent-state checkpoints
 
 At the final query the native and matched-input reference masks exchanged 18 groups each. Every exchanged group belonged to the prompt. Both engines chose the same 45 groups from the generated reasoning. The two diagnostic clients now accept the complete prompt and its first and 64th recorded output token. Eighteen host tests passed. GPU state measurements at those three positions remain pending. [Score ranges](development/validation/mini-sqlite-indexer-key-age-2026-11-21.json). [Host checks and historical state replay](development/validation/mini-sqlite-gdn-frontiers-host-2026-11-21.json).

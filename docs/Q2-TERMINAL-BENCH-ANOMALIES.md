@@ -4119,6 +4119,20 @@ priorities, not confirmed product-defect severities.
   sampling draws remain unresolved.
   [Input checks, sampled positions and 16 verifier receipts](development/validation/mini-task-decision-inputs-2026-11-19.json).
 
+  **Full-history replay, November 21.** The CPU replay covered 34,418 emitted tokens
+  and 69 terminal draws across the passing and failing Git and MTEB trials.
+  On those histories, switching DRY configurations changed a candidate deduction
+  at 92 positions, including 78 where the emitted token's deduction differed.
+  The failed Git trial's first turn had zero deductions on all 561 draws, including
+  the agent's assumption that SSH access was already set up. The failed MTEB
+  trial's turn 23 had zero deductions on all 1,938 draws, including the complete
+  final script that omitted the query role. On turn 19 the first change came at
+  position 552, after both query variants had been written. The passing trial's
+  query role on turn 16 also preceded the first deduction. This rules out a direct
+  DRY penalty on those choices given the saved histories. Earlier turns could have
+  altered later inputs. The replay does not reconstruct alternative trajectories.
+  [Per-turn counts, channel totals and original run hashes](development/validation/mini-decision-histories-2026-11-21.json).
+
   On `mteb-retrieve` the agent ran a controlled comparison on turn 19. Both rankings used the
   same document embeddings and cosine computation. Encoding the query with `PromptType.query`
   put the expected MTEB document fifth. Omitting that argument put HumanEval fifth.
