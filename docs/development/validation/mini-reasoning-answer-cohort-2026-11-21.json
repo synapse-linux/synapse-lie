@@ -1,0 +1,51 @@
+{
+  "source_cohort_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "probe_source_sha256": "b31e96d7ce56d3117987eb8515eba8f8a09e4154c9fa45e347fbbf515213efc6",
+  "logical_model_bytes": 147207127040,
+  "tokenizer_catalog_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+  "replies": 230,
+  "physical_output_tokens": 400561,
+  "vocabulary_ids": 248320,
+  "model_stop_ids": [
+    248044,
+    248046
+  ],
+  "empty_nonstop_pieces": 0,
+  "mask_snapshots_checked_across_the_entire_vocabulary": 4,
+  "original_nonterminal_ids_all_allowed": true,
+  "stop_at_original_end_by_parser": {
+    "accepted": {
+      "eligible": 226
+    },
+    "EMPTY_FINAL": {
+      "held": 3
+    },
+    "INVALID_JSON": {
+      "eligible": 1
+    }
+  },
+  "held": [
+    {
+      "task": "nginx-request-logging",
+      "agent_turn": 3,
+      "output_tokens": 40,
+      "original_parser": "EMPTY_FINAL"
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "agent_turn": 8,
+      "output_tokens": 192,
+      "original_parser": "EMPTY_FINAL"
+    },
+    {
+      "task": "build-cython-ext",
+      "agent_turn": 36,
+      "output_tokens": 62,
+      "original_parser": "EMPTY_FINAL"
+    }
+  ],
+  "classification": "HOST_REPLAY_OF_RECORDED_TOKEN_IDS",
+  "new_generation": false,
+  "measures_task_reward": false,
+  "measures_GPU_performance": false
+}

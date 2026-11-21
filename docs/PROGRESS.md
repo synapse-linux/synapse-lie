@@ -1,3 +1,11 @@
+## 2026-11-21 — Qwen stop policy checked against the medium Mini cohort
+
+On the 230 hash-verified original replies, the opt-in allowed all recorded
+nonterminal tokens and held the final stop only in the three recorded empty
+responses. The scheduler's malformed JSON reply still had an eligible stop.
+Original-weight regeneration is pending.
+[Per-category counts and affected turns](development/validation/mini-reasoning-answer-cohort-2026-11-21.json).
+
 ## 2026-11-21 — plain-text answer after reasoning
 
 The Qwen sampler supports an opt-in stop policy for ordinary thinking chat.

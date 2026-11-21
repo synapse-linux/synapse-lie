@@ -17,6 +17,19 @@ The option is off by default. The
 original-weight plain-chat replay and original-task outcome are pending.
 Long reasoning and incorrect actions remain separate open issues.
 
+### Stop eligibility across the 19-task medium cohort
+
+The selected Qwen sampler accepted all 400,561 recorded nonterminal tokens
+in 230 replies. At the original stop position both Qwen stop IDs remained
+eligible in 226 replies accepted by Harbor. The rule held both stop IDs in
+the three empty finals. These occurred at nginx turn 3 (40 tokens), SQLite
+turn 8 (192) and Cython turn 36 (62). It also allowed the stop in the one
+nonempty reply that Harbor rejected for invalid JSON. Each of the four mask
+snapshots was checked against all 248,320 vocabulary IDs. These results
+establish which token choices remain possible at recorded prefixes. A fresh
+draw can take a different path when a stop token is removed.
+[Archived cohort replay](development/validation/mini-reasoning-answer-cohort-2026-11-21.json).
+
 ### JSON mode on the reproduced empty nginx reply
 
 The LIE HTTP server received the exact 5,843-token input from nginx turn 3
