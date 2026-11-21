@@ -1,0 +1,533 @@
+{
+  "attempts_per_profile": 1,
+  "baseline_record_sha256": "d298f1df634308c020591a7afe1ca07be8ec59d1d99b93237638df0b8a9fe24a",
+  "candidate_arguments_changed": [
+    "--require-reasoning-answer to --require-reasoning-object"
+  ],
+  "candidate_backend_requests_without_agent_step": [
+    {
+      "decode_ns": 5395237901234,
+      "finish": 2,
+      "job_id": 11,
+      "output_tokens": 246432,
+      "prompt_tokens": 15712,
+      "reasoning_tokens": 246432,
+      "retired": true
+    }
+  ],
+  "candidate_length_in_reasoning": 1,
+  "collection_proof_sha256": "9c15fc74ad379adbc44e1188a7b5ec083b4086f1c53e57cd2fab92ab971624b4",
+  "external_recheck_exit": 0,
+  "external_verified": true,
+  "final_ports_free": {
+    "19880": true,
+    "8000": true
+  },
+  "first_prompt": {
+    "candidate_sha256": "362be0d4f0767c53ea32afa634e6556497c4ca3dbd9979a3b4d5fa15e0e6ad12",
+    "candidate_tokens": 1159,
+    "common_prefix_tokens": 1141,
+    "control_sha256": "33ba63a9d7a7d8b0372552801cd34cc82e65340901e40da0b539b0f0968803ae",
+    "control_tokens": 1159,
+    "equal_physical_ids": false
+  },
+  "independent_review_passed": true,
+  "initial_ports_free": {
+    "19880": false,
+    "8000": false
+  },
+  "intervals": {
+    "medium": {
+      "agent_calls": 40,
+      "core_rates": {
+        "decode": 41.301782283857825,
+        "prefill": 1164.2764879976585
+      },
+      "core_seconds": {
+        "decode": 1305.706364664,
+        "prefill": 77.319263017
+      },
+      "empty_replies": 1,
+      "exception": null,
+      "generated_tokens": 53928,
+      "native_rejections": {
+        "EMPTY_FINAL": 1
+      },
+      "native_warnings": 0,
+      "original_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+      "original_phase_seconds": {
+        "agent_execution": 2527.844023,
+        "agent_setup": 28.996085,
+        "environment_setup": 7.621386,
+        "verifier": 13.685407
+      },
+      "reasoning_tokens": 39670,
+      "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+      "recorded_terminal_commands": 126,
+      "repeat_episodes": 0,
+      "reward": {
+        "reward": 1.0
+      },
+      "scope": "halo-q2-mini-dry-onset11-transfer-20261119-r1250",
+      "terminal_wait_seconds_requested": 889.7,
+      "verifier_count_by_result": {
+        "passed": 11
+      },
+      "wall_seconds": 2600.083839
+    },
+    "medium_budget8192": {
+      "agent_calls": 35,
+      "core_rates": {
+        "decode": 41.45129163595913,
+        "prefill": 1171.067475702166
+      },
+      "core_seconds": {
+        "decode": 872.518046425,
+        "prefill": 74.085397981
+      },
+      "empty_replies": 0,
+      "exception": null,
+      "generated_tokens": 36167,
+      "native_rejections": {
+        "MISSING_FIELDS": 1,
+        "NO_JSON_OBJECT": 1
+      },
+      "native_warnings": 0,
+      "original_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+      "original_phase_seconds": {
+        "agent_execution": 2002.776131,
+        "agent_setup": 27.101788,
+        "environment_setup": 7.592864,
+        "verifier": 13.053424
+      },
+      "reasoning_tokens": 22125,
+      "receipt_sha256": "3232db63d23edd324897064e14f7142f0eccf1c79a8ac273d6e34b2ee247386c",
+      "recorded_terminal_commands": 79,
+      "repeat_episodes": 0,
+      "reward": {
+        "reward": 1.0
+      },
+      "scope": "halo-q2-mini-cython-budget8192-20261121-r1293",
+      "terminal_wait_seconds_requested": 884.2,
+      "verifier_count_by_result": {
+        "passed": 11
+      },
+      "wall_seconds": 2072.355467
+    },
+    "medium_embedded_object_guard": {
+      "agent_calls": 30,
+      "core_rates": {
+        "decode": 45.31169803907801,
+        "prefill": 1169.528942386814
+      },
+      "core_seconds": {
+        "decode": 5836.859165417,
+        "prefill": 62.300296606
+      },
+      "empty_replies": 0,
+      "exception": null,
+      "generated_tokens": 264478,
+      "native_rejections": {},
+      "native_warnings": 0,
+      "original_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+      "original_phase_seconds": {
+        "agent_execution": 6891.628788,
+        "agent_setup": 26.009592,
+        "environment_setup": 7.571114,
+        "verifier": 12.043471
+      },
+      "physical_turn_sizes": {
+        "generated_tokens": 264478,
+        "longest_output_tokens": 246432,
+        "longest_reasoning_tokens": 246432,
+        "longest_turn": {
+          "agent_turn": null,
+          "model_request_number": 7,
+          "output_sha256": "7a2d98197dc5ea911e91bac39811353412a6e419f9816d12b78079b9d549cbd7",
+          "output_tokens": 246432,
+          "reasoning_tokens": 246432,
+          "tokens_in_later_exact_repeats": {
+            "128": 224678,
+            "32": 233573
+          }
+        },
+        "reasoning_tokens": 255393,
+        "turns": 31,
+        "turns_above_8192_reasoning": 1
+      },
+      "reasoning_tokens": 255393,
+      "receipt_sha256": "731c78acc208e7fb074995f42f3657d1f282edc70f914ecc375eac5fd5a707a7",
+      "recorded_terminal_commands": 81,
+      "repeat_episodes": 4,
+      "reward": {
+        "reward": 1.0
+      },
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "terminal_wait_seconds_requested": 827.1,
+      "verifier_count_by_result": {
+        "passed": 11
+      },
+      "wall_seconds": 6959.553482
+    },
+    "medium_nonempty_guard": {
+      "agent_calls": 33,
+      "core_rates": {
+        "decode": 40.29440396695194,
+        "prefill": 1179.6415712064945
+      },
+      "core_seconds": {
+        "decode": 626.588248351,
+        "prefill": 61.918808037
+      },
+      "empty_replies": 0,
+      "exception": null,
+      "generated_tokens": 25248,
+      "native_rejections": {
+        "NO_JSON_OBJECT": 1
+      },
+      "native_warnings": 0,
+      "original_checksum": "73d894b2d49e5f9f8feb08488f0d52d4818372c775039cc3e1b1815b77256065",
+      "original_phase_seconds": {
+        "agent_execution": 1399.186879,
+        "agent_setup": 24.715004,
+        "environment_setup": 7.506406,
+        "verifier": 12.376687
+      },
+      "physical_turn_sizes": {
+        "generated_tokens": 25248,
+        "longest_output_tokens": 7214,
+        "longest_reasoning_tokens": 6637,
+        "longest_turn": {
+          "agent_turn": 6,
+          "model_request_number": 6,
+          "output_sha256": "6021cfb53f8a66f248b3e4f3a25fbd74c0d79549be54e6dc24fb768f9bd0035a",
+          "output_tokens": 7214,
+          "reasoning_tokens": 6637,
+          "tokens_in_later_exact_repeats": {
+            "128": 0,
+            "32": 36
+          }
+        },
+        "reasoning_tokens": 15681,
+        "turns": 33,
+        "turns_above_8192_reasoning": 0
+      },
+      "reasoning_tokens": 15681,
+      "receipt_sha256": "346b9b4bd531e1487deaf575e75a12a46f1e4be3290c0d87b0a069fd1fc3a0e7",
+      "recorded_terminal_commands": 79,
+      "repeat_episodes": 0,
+      "reward": {
+        "reward": 1.0
+      },
+      "scope": "halo-q2-mini-cython-answer-20261121-r1330",
+      "terminal_wait_seconds_requested": 533.4,
+      "verifier_count_by_result": {
+        "passed": 11
+      },
+      "wall_seconds": 1465.420374
+    }
+  },
+  "inventory_hashes_verified": 456,
+  "limitations": [
+    "One independently sampled trial per profile.",
+    "Terminal wait durations are requested durations. They can overlap execution.",
+    "The timer includes environment and agent setup, commands and verification.",
+    "A fixed-history DRY penalty does not establish a new generated answer, wall time or task score with that setting."
+  ],
+  "live_mtp": {
+    "accepted": 193702,
+    "drafted": 209175
+  },
+  "native_agent_turns": 30,
+  "native_completion_counts": {
+    "cancelled": 0,
+    "failed": 0,
+    "forced_reasoning_tokens": 0,
+    "generated_tokens": 264478,
+    "length_in_answer": 0,
+    "length_in_reasoning": 1,
+    "output_validation_errors": 0,
+    "reasoning_only_stops": 0,
+    "reasoning_tokens": 255393
+  },
+  "native_empty_end_reason": "The empty seventh physical response ended on the output/context length limit. The natural-stop empty-reply counters therefore stayed at zero.",
+  "native_exception": null,
+  "native_reward": {
+    "reward": 1.0
+  },
+  "original_external_exit": 1,
+  "original_sources": {
+    "agents/terminus_2/terminus_2.py": "c6b72b8c6289809b2ff3a3009b8f118fa1edb1da205f48d0b56c6938a49cb12f",
+    "agents/terminus_2/terminus_json_plain_parser.py": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+    "agents/terminus_2/tmux_session.py": "38642b794c3358809dabddfb36ea53d57fadf3e1e6fd736d82b39da8f3ce7976",
+    "environments/docker/docker.py": "8afcb733fac3ff9d0df0d7e4c6c0583a59ae6c0df0be196094157af36c8ee22d",
+    "llms/chat.py": "cb986e957a8d0239d7a1d0b7d700efbba249684d56bda9f908d5cb3d6f580ed1",
+    "llms/lite_llm.py": "8faa5941aee862bdb9c020874ec721e348165a9b907c5a3509381a2ab50ec5a8"
+  },
+  "original_task_checksums": {
+    "instruction.md": "7e52874e45f88505bd21540229719de6639a401477557d814489981d472f0e34",
+    "tests/test.sh": "0156c9c4085258b696ce424cf1ce96cba44d1263c5d73bdf54083fd80237f915",
+    "tests/test_outputs.py": "6549f1a8e04b6163ec08877e6f6b9868bf94563f3a3c72ac1fba9c512c31689e"
+  },
+  "original_trajectory_summary": {
+    "agent_steps": 30,
+    "exact_message_action_observation_roundtrips": {
+      "distinct": 30,
+      "longest_consecutive": 1,
+      "maximum_count": 1,
+      "most_frequent": [
+        {
+          "count": 1,
+          "sha256": "6e780364c0224c0a6d5712253cb5dfb57c8f69b3767a6072a9a5e29f3a395636"
+        },
+        {
+          "count": 1,
+          "sha256": "71b633ff1ba081d2d6c9d5fb8111013ad0d719f36a049897832cfa558c537855"
+        },
+        {
+          "count": 1,
+          "sha256": "33d044e916681a6edafb325b5bdba7dc930ba381db8fbaf84a56b191ef5e7ebd"
+        },
+        {
+          "count": 1,
+          "sha256": "e6fb269d6bfd291796860b516aa47d41330c1e7847de0fdf59a3f2415ce28ae4"
+        },
+        {
+          "count": 1,
+          "sha256": "126aec87038bdbdaeb9ca0567bcc5a7c15e02aa8c882eba67747dc203e4eff59"
+        }
+      ],
+      "occurrences_beyond_first": 0,
+      "total": 30
+    },
+    "forwarded_parser_warning_turns": 0,
+    "rejected_turns_with_warnings": 0,
+    "terminal_empty_wait_calls": 0
+  },
+  "original_verifier": {
+    "test_outputs.py::test_ccomplexity": "passed",
+    "test_outputs.py::test_ccomplexity_cython_extension": "passed",
+    "test_outputs.py::test_chelpers": "passed",
+    "test_outputs.py::test_chelpers_cython_extension": "passed",
+    "test_outputs.py::test_cinvariants_cython_extension": "passed",
+    "test_outputs.py::test_cinvariants_python_vs_cython": "passed",
+    "test_outputs.py::test_example_usage": "passed",
+    "test_outputs.py::test_numpy_version": "passed",
+    "test_outputs.py::test_pyknotid_core_import": "passed",
+    "test_outputs.py::test_pyknotid_repository_tests": "passed",
+    "test_outputs.py::test_repo_cloned": "passed"
+  },
+  "original_workload_passed": true,
+  "plan_sha256": "ecfd371382af72ac526b8c4516ca0033fa50b2be2a399860dbe8d18098c458e4",
+  "post_release_cpu_replays": {
+    "loop_period": {
+      "compiled_breakers_sha256": "67be573db39c85b74705d8cc72cf16f1fcbbbd75cc4f0eee02063a0039adcd3c",
+      "cycle_deductions": {
+        "1024": {
+          "max_finite_penalty": 87.96388244628906,
+          "min_finite_penalty": 5.359375,
+          "negative_infinity": 0,
+          "penalized_positions": 16,
+          "reference_sampler_checks": 130,
+          "scores_float32_big_endian_sha256": "1bedbfcb5a9cfe830a3f5617146af4eb7b29ee885ab1ad118b0087a70ffdef1b"
+        },
+        "256": {
+          "max_finite_penalty": 87.96388244628906,
+          "min_finite_penalty": 5.359375,
+          "negative_infinity": 0,
+          "penalized_positions": 16,
+          "reference_sampler_checks": 130,
+          "scores_float32_big_endian_sha256": "1bedbfcb5a9cfe830a3f5617146af4eb7b29ee885ab1ad118b0087a70ffdef1b"
+        },
+        "64": {
+          "max_finite_penalty": null,
+          "min_finite_penalty": null,
+          "negative_infinity": 0,
+          "penalized_positions": 0,
+          "reference_sampler_checks": 130,
+          "scores_float32_big_endian_sha256": "20aa497d9bd4c19e851e3df6e386700faada213db38acf7679f6365832830b3d"
+        }
+      },
+      "first_offset": 34301,
+      "interpretation": "All histories are fixed. Penalties on the observed token do not predict the resampled token or native task reward.",
+      "job_id": 11,
+      "observed_period": 130,
+      "output_ids_sha256": "7a2d98197dc5ea911e91bac39811353412a6e419f9816d12b78079b9d549cbd7",
+      "reference_sha256": "2b4d5c21ae486759d82c16764a52fe7cd31973b79123c9b270204e1bc4e29872",
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "scored_cycle_start": 35341,
+      "selected_dry": {
+        "allowed_length": 11,
+        "base": 1.75,
+        "multiplier": 5.359375,
+        "penalty_last_n": 64,
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ]
+      },
+      "source_dry_sha256": "7ab8dd6a5582483b4c1338987823f213b4f571efcce5bdb68bd876d2406fda75",
+      "synthetic_control": {
+        "1024": {
+          "max_finite_penalty": null,
+          "min_finite_penalty": null,
+          "negative_infinity": 130,
+          "penalized_positions": 130,
+          "reference_sampler_checks": 130,
+          "scores_float32_big_endian_sha256": "35aec8fbacea5c202ae87104ddad1ecac2d467353e00d539dcd2cb7c4f14b1b4"
+        },
+        "256": {
+          "max_finite_penalty": 4.769685539501296e+28,
+          "min_finite_penalty": 4.769685539501296e+28,
+          "negative_infinity": 0,
+          "penalized_positions": 130,
+          "reference_sampler_checks": 130,
+          "scores_float32_big_endian_sha256": "efd1a819575828b945c0a0fda74b588bec94638f72cef46c9a68d675d049b50f"
+        },
+        "64": {
+          "max_finite_penalty": null,
+          "min_finite_penalty": null,
+          "negative_infinity": 0,
+          "penalized_positions": 0,
+          "reference_sampler_checks": 130,
+          "scores_float32_big_endian_sha256": "20aa497d9bd4c19e851e3df6e386700faada213db38acf7679f6365832830b3d"
+        }
+      },
+      "verified_end_exclusive": 246432,
+      "verified_full_repetitions": 1631,
+      "verified_partial_tokens": 101
+    },
+    "pytest_progress": {
+      "interpretation": "Terminal text can repeat across turns. The separate verifier receipt determines the task score.",
+      "observations": [
+        {
+          "observed_pytest_summaries": [],
+          "turn": 6,
+          "unique_exception_types": [
+            "re.PatternError"
+          ]
+        },
+        {
+          "observed_pytest_summaries": [],
+          "turn": 12,
+          "unique_exception_types": [
+            "ImportError"
+          ]
+        },
+        {
+          "observed_pytest_summaries": [],
+          "turn": 16,
+          "unique_exception_types": [
+            "ModuleNotFoundError"
+          ]
+        },
+        {
+          "observed_pytest_summaries": [],
+          "turn": 18,
+          "unique_exception_types": [
+            "ImportError"
+          ]
+        },
+        {
+          "observed_pytest_summaries": [
+            {
+              "failed": 1,
+              "passed": 17
+            }
+          ],
+          "turn": 21,
+          "unique_exception_types": [
+            "KeyError"
+          ]
+        },
+        {
+          "observed_pytest_summaries": [
+            {
+              "failed": 1,
+              "passed": 17
+            }
+          ],
+          "turn": 23,
+          "unique_exception_types": [
+            "KeyError"
+          ]
+        },
+        {
+          "observed_pytest_summaries": [
+            {
+              "failed": 1,
+              "passed": 17
+            }
+          ],
+          "turn": 25,
+          "unique_exception_types": [
+            "KeyError"
+          ]
+        },
+        {
+          "observed_pytest_summaries": [
+            {
+              "passed": 18
+            }
+          ],
+          "turn": 27,
+          "unique_exception_types": []
+        }
+      ],
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "trajectory_sha256": "23ccb63a660f1492fccef00450b5853589de79ac32630a08e3e39aa0a52d3e57"
+    },
+    "reasoning_masks": {
+      "differences_for_stop_ids": 0,
+      "distinct_mask_pairs": 3,
+      "full_receipt_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+      "host_probe_sha256": "19658cadff356d56855457260bfda025d3432a21c447fee5bef9cc5dfc6570ed",
+      "max_differing_ids": 0,
+      "physical_output_sha256": "7a2d98197dc5ea911e91bac39811353412a6e419f9816d12b78079b9d549cbd7",
+      "physical_steps": 246432,
+      "positions_allowing_reason_close_in_both": 246432,
+      "reasoning_tokens": 246432,
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "standalone_close_observed": false,
+      "steps_with_different_support": 0,
+      "turn": 7,
+      "vocabulary_ids": 248320
+    },
+    "tool_feedback": {
+      "exception_type": "re.PatternError",
+      "next_turn": 7,
+      "physical_contains_line": true,
+      "physical_input_sha256": "b0478c13b14ba64114a781ca7ecfe17f538dfca12fe938a61382139c26300165",
+      "physical_tokens": 15712,
+      "previous_turn": 6,
+      "request_sha256": "187a0db1df3c1591e31f8c4efe9069a4aadb2148cd2f789d3a2a07fd21311540",
+      "submitted_roles_containing_line": [
+        [
+          "user",
+          12
+        ]
+      ],
+      "terminal_line_bytes": 65,
+      "trajectory_sha256": "23ccb63a660f1492fccef00450b5853589de79ac32630a08e3e39aa0a52d3e57"
+    }
+  },
+  "published_gufo_q4_seconds": 5646.987,
+  "release_sha256": "7d6451a4d413ce9a3b1335f5d83b1059fe8f0598a2eecbdf6cee853ea6151a70",
+  "repeat_span_method_sha256": "34b47a38dc632c1974a7913365ec69386f911b12d19879b7e18c3c4566e09517",
+  "replay_exit_codes": {
+    "candidate-reasoning-masks": 0,
+    "loop-period": 0,
+    "native-outcome": 0,
+    "native-turn-alignment": 0,
+    "pytest-progress": 0,
+    "regex-feedback-proof": 0,
+    "trial-summary": 0,
+    "turn-alignment-audit": 0
+  },
+  "runtime": "ROCm 10, original Qwen Q2, embedded MTP, medium thinking, C1",
+  "saved_model_requests": 31,
+  "server_sha256": "4c342f3aee5867dc0819882707f5d861af9d6e69a01aa974072d77502365d171",
+  "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+  "task": "build-cython-ext"
+}

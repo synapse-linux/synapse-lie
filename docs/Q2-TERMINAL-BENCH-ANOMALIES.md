@@ -169,7 +169,6 @@ still repeating. There was one active request, one established HTTP connection
 and zero queued requests or blocked outputs. The server reported four
 reasoning-loop episodes and zero answer-loop episodes at this point. The
 selected DRY history covers 64 tokens and the loop detector only reports.
-The original verifier had yet to return a score at the time of this reading.
 
 The request subsequently exhausted its 262,144-token context. The prompt
 used 15,712 tokens. All 246,432 generated tokens went into reasoning. Core
@@ -194,6 +193,24 @@ ten. In the high-effort suite, 54 of 546 exceeded it and Harbor accepted 46
 of those. These counts measure exposure to an earlier close. Task outcomes
 under that change require fresh generation.
 [Original loop offsets, server counters and archived threshold counts](development/validation/mini-cython-reasoning-loop-2026-11-21.json).
+
+The original Cython verifier passed all 11 checks in a trial lasting
+1 h 55 min 59.55 s. The previous answer-guard trial took 24 min 25 s.
+The long request accounted for 77.52% of the new trial's wall time in core
+decode alone. Harbor accepted all 30 recorded agent turns. LIE completed
+31 model requests, including the one that exhausted the context. Terminal
+pytest reported one failure and 17 passes at agent turn 25, then 18 passes
+at turn 27. The original task recorded reward 1.0 and zero exceptions.
+
+Across all 246,432 reasoning steps in that request, the answer guard and
+the embedded-object guard allowed the same token IDs over the full 248,320-ID
+vocabulary. Both allowed the reasoning-close token at every step. This replay
+identifies no mask difference inside reasoning. Average core prefill and
+decode throughput were 1,169.53 and 45.31 tokens/s, respectively.
+The initial external port check exited 1. The same checker later exited 0
+with both ports free and the owned processes and GPU clients gone. The
+collection verified all 456 hashes.
+[Task receipts, model and agent counts, phases and sampler replays](development/validation/mini-cython-object-r1332-2026-11-21.json).
 
 For a new first-draw capture, build the reader entries from
 `python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.

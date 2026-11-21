@@ -1,3 +1,17 @@
+## 2026-11-21 — Cython pass with a 90-minute reasoning loop
+
+The original medium Mini task passed all 11 checks with embedded MTP and the
+LIE embedded-object policy on ROCm 10. It took 1 h 56 min. A single request
+spent 89 min 55 s in core decode and exhausted the context entirely in
+reasoning. Harbor retried the request and recorded 30 agent turns for
+31 model requests. During the long request an exact 130-token sequence repeated
+1,631 times. CPU replay showed zero penalized positions with the selected
+64-token DRY history and 16 with a 256-token history. A live score for the
+longer history remains open. The earlier answer-guard Cython pass took 24 min
+25 s. Collection verified 456 hashes and both service ports passed the
+post-release recheck.
+[Original verifier and per-request evidence](development/validation/mini-cython-object-r1332-2026-11-21.json).
+
 ## 2026-11-21 — Matching reasoning settings in lie-bench and the server
 
 The core benchmark rejected the server’s `--reasoning-budget` and
