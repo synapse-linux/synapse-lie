@@ -280,19 +280,9 @@ int lie_http_server_options_parse(int argc, char **argv,
       if (lie_reasoning_set_effort(&generation_policy.reasoning, argv[++i]) != LIE_OK)
         return 2;
     } else if (!strcmp(key, "--reasoning-budget")) {
-      const char *value = argv[++i];
-      int budget = !strcmp(value, "0") ? 0 : number(value, LIE_CORE_MAX_OUTPUT);
-      if (budget < 0) return 2;
-      generation_policy.reasoning.budget_tokens = (uint32_t)budget;
-      generation_policy.reasoning.budget_set = 1;
+      if (!lie_cli_set_reasoning_budget(&generation_policy.reasoning, argv[++i])) return 2;
     } else if (!strcmp(key, "--thinking")) {
-      const char *value = argv[++i];
-      if (!strcmp(value, "on"))
-        generation_policy.reasoning.mode = LIE_THINKING_ON;
-      else if (!strcmp(value, "off"))
-        generation_policy.reasoning.mode = LIE_THINKING_OFF;
-      else
-        return 2;
+      if (!lie_cli_set_thinking(&generation_policy.reasoning, argv[++i])) return 2;
     } else if (!strcmp(key, "--model"))
       options.model_path = argv[++i];
     else if (!strcmp(key, "--model-vision"))

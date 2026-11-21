@@ -129,6 +129,14 @@ def main(bench, server):
         assert initial_bench["require_reasoning_answer"] is False
         assert initial_bench["require_reasoning_object"] is False
 
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            unlimited = resolved(binary, [*base, *common, "--thinking", "on",
+                                          "--reasoning-budget", "0"])
+            assert unlimited["thinking_mode"] == 2 and unlimited["reasoning_budget"] == 0
+            for key, value in (("--reasoning-budget", "-1"), ("--reasoning-budget", "1048577"),
+                               ("--thinking", "sometimes")):
+                assert run(binary, *base, *common, key, value).returncode == 2
+
         # YAML and both CLIs must preserve the zero thresholds already accepted
         # by the core, including disabled alignment and continued capture.
         (root / "profiles" / "zero.yaml").write_text(
@@ -333,6 +341,9 @@ def main(bench, server):
                                      ("reasoning", reasoning, []),
                                      ("plain-answer", reasoning, ["--require-reasoning-answer"]),
                                      ("object-answer", reasoning, ["--require-reasoning-object"]),
+                                     ("bounded-object-answer", reasoning,
+                                      ["--thinking", "on", "--reasoning-effort", "medium",
+                                       "--reasoning-budget", "32", "--require-reasoning-object"]),
                                      ("object-tools", tool_history, ["--require-reasoning-object"]),
                                      ("object-off", {**chat_request, "n": 1}, ["--require-reasoning-object"]),
                                      ("object-explicit", {**reasoning, "response_format": {"type": "json_object"}},
@@ -358,8 +369,10 @@ def main(bench, server):
                 assert body["choices"][0]["message"] == served["choices"][0]["message"], message
             elif name == "length-opt-in":
                 assert body["choices"][0]["finish_reason"] == "length" and not message.get("content"), body
-            elif name == "object-answer":
+            elif name in ("object-answer", "bounded-object-answer"):
                 assert message["reasoning_content"] == "Check." and message["content"] == "Result: {}", message
+                if name == "bounded-object-answer":
+                    assert events[0]["reasoning_effort"] == 3 and events[0]["reasoning_budget_tokens"] == 32
             elif name == "object-explicit":
                 assert json.loads(message["content"]) == {"ok": True}, message
             elif name == "plain-answer":

@@ -1,3 +1,14 @@
+## 2026-11-21 — Matching reasoning settings in lie-bench and the server
+
+The core benchmark rejected the server’s `--reasoning-budget` and
+`--thinking` command-line options. Its YAML profile already accepted both
+settings. Both executables now use the same C17 setters for these options.
+The frontend parity test sends a thinking chat with medium effort, a 32-token
+reasoning budget and the embedded-object policy through both executables. It
+also checks the zero override and invalid values. The CPU fixture passed in
+normal and ASan/UBSan builds. This change concerns startup configuration.
+[Shared profile and CLI settings](guides/MODEL-CONFIG.md).
+
 ## 2026-11-21 — Offline replay of JSON objects in thinking answers
 
 The optional LIE sampler policy accepted all 291 replies that the stock Mini

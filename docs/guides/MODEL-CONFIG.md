@@ -50,6 +50,13 @@ numeric effort is 0 through 5 in the order listed above. An effort of 0
 can also represent the model default. Check `thinking_mode` to see whether
 thinking is explicitly disabled.
 
+For a thinking chat, the server and `synapse-lie-bench --suite core` accept
+`--thinking on --reasoning-effort medium --reasoning-budget 8192`.
+The effort selects the model's thinking instruction. The budget sets a
+separate limit on reasoning tokens per reply and leaves the remaining output
+budget available for the answer. Use `--reasoning-budget 0` to clear an
+inherited reasoning limit. The request can override the profile.
+
 Set `generation.require_reasoning_answer: true` or pass
 `--require-reasoning-answer` to enable the Qwen C17 sampler's plain-text
 answer policy. It defaults to false. For a thinking chat with no declared
