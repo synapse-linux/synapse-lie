@@ -13,6 +13,11 @@ in a private bounded file independent of the full sampling trace. The CPU
 HTTP fixture exercises a reasoning-only stop in this mode. A02 remains open.
 [Per-request timings and hashes](development/validation/mini-empty-turn-core-times-2026-11-21.json).
 
+First-draw capture now skips continuing-only decode batches. The synthetic
+two-request AR test recorded six source callbacks for the same first draws
+and output IDs that previously required 24. The original three empty turns
+still lack their initial RNG state.
+
 LIE could discard the last visible bytes when they matched the start of a requested stop string and the model ended on a separate step. The core now delivers those bytes before closing the stream. Seven CPU tests passed in both the normal and sanitizer builds. All 314 archived Mini requests omitted the stop field. In the three empty replies the model ended the turn with reasoning still open.
 
 On SQLite turn 8, the LIE sampler assigned 12.02% to ending the turn and 87.98% to continuing with ` Use`. On the continuation branch, the next two saved LIE distributions allowed only ` --` and then `init`. The archive ends before a final answer on that branch. [CPU checks, request counts and conditional probabilities](development/validation/mini-stop-prefix-delivery-2026-11-21.json).

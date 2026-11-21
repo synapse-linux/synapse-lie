@@ -150,6 +150,7 @@ struct lie_core {
   lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
   lie_core_sampling_observer sampling_observer; /* Immutable while jobs exist. */
+  bool sampling_first_dispatch_only;
   lie_core_sampling_info sampling_observation; /* Counters under core gate. */
   uint64_t diagnostics_revision;
   lie_preparation_api preparation; /* Owner-only immutable capability. */

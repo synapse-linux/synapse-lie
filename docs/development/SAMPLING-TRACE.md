@@ -142,8 +142,11 @@ For first-target capture alone, use `--debug-sampling-initial-only` with
 `--debug-sampling-dir DIR`. Only the private JSONL file is created by the
 sampling observer. It uses the standalone writer bounds of 32 MiB, 65,536
 jobs and 16,777,216 source callbacks. The CLI rejects trace-only token filters
-and trace size/event options in this mode. Each callback still reaches the
-observer so that the final counts can detect incomplete capture. Use the
+and trace size/event options in this mode. The core observes a decode batch
+when a selected job has yet to publish its first output. All selected rows
+in that batch keep their original order and sampling callbacks. Continuing
+jobs alone use ordinary decode. Source counters in this mode cover only the
+observed batches. Use the
 separate request witnesses to associate the first draw with physical IDs.
 
 In combined mode the wrapper forwards all callbacks to the existing writer, even on its own

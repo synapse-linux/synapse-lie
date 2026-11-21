@@ -133,7 +133,8 @@ and timing observations.
 To capture how an unseeded request started, add
 `--debug-sampling-dir /absolute/path/request-debug --debug-sampling-initial-only`.
 The server writes one first-target record per observed job into
-`sampling-initial-targets.jsonl`. Join its job ID to the request witness to
+`sampling-initial-targets.jsonl`. With one active job, only its first decode
+batch runs under the sampling observer. Join its job ID to the request witness to
 locate the physical input. Check the server's exit code and final capture status
 before using the file. The initial draw alone cannot reproduce later draws
 without matching the model, sampler settings and generation path.

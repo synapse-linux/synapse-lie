@@ -104,12 +104,15 @@ static void configuration_checks(lie_core *w) {
     assert(lie_core_sampling_observer_configure(w,&cfg,&e)==LIE_RESOURCE_LIMIT);
     w->sampling_observation.revision=1;
 }
-static void exercise(lie_core *w,enum scope_mode requested,unsigned width,
-                     unsigned rows_count,uint64_t cap,bool cancelled,bool failed) {
+static void exercise_dispatch(lie_core *w,enum scope_mode requested,unsigned width,
+                     unsigned rows_count,uint64_t cap,bool cancelled,bool failed,
+                     bool first_only,unsigned new_selected_rows) {
     mode=requested;operations=0;delivered=0;
     memset(events,0,sizeof(events));memset(identities,0,sizeof(identities));
     lie_error e={0};lie_core_sampling_observer cfg=configuration(cap);
-    assert(lie_core_sampling_observer_configure(w,&cfg,&e)==LIE_OK);
+    lie_status configured = first_only ? lie_core_sampling_observer_configure_initial(w,&cfg,&e)
+                                       : lie_core_sampling_observer_configure(w,&cfg,&e);
+    assert(configured==LIE_OK);
     lie_model *model=NULL;lie_model_options opts={LIE_EXECUTOR_ABI,sizeof(opts),128,4,LIE_ROPE_NATIVE};
     assert(lie_backend_open_mtp(":fixture:",&opts,2,":fixture:",3,&model,&e)==LIE_OK);
     lie_sequence *seq[3]={0};lie_flow *flow[3]={0};lie_job jobs[3]={0};
@@ -123,6 +126,9 @@ static void exercise(lie_core *w,enum scope_mode requested,unsigned width,
         rows[i]=(lie_inference_row){.sequence=seq[i],.flow=flow[i],.position=4,
             .context=128,.vocab=2048,.step_tokens=width};
         jobs[i].trace_id=100+i;jobs[i].reasoning.active=i==1;
+        /* Row 0 is always new and blocked. Bits 0 and 1 identify the
+         * first and second selected row independently of their job slots. */
+        if (i && !(new_selected_rows & (1u << (i-1)))) jobs[i].info.output_tokens=1;
         snprintf(jobs[i].output_identity,sizeof(jobs[i].output_identity),"fixture-%u",i);
         w->jobs[indices[i]]=&jobs[i];
         if(i && i<=rows_count)assert(lie_flow_request(flow[i],width)==LIE_FLOW_OK);
@@ -135,7 +141,8 @@ static void exercise(lie_core *w,enum scope_mode requested,unsigned width,
     fake_calls_reset();e=(lie_error){0};
     lie_status rc=lie_core_run_sampling_observed(w,rows,indices,3,&batch,forced,&e);
     assert(rc==(failed?LIE_BACKEND_FAILED:LIE_OK));
-    assert(operations==(requested==UNSUPPORTED?0:1));
+    bool observed = !first_only || new_selected_rows != 0;
+    assert(operations==(unsigned)(observed && requested!=UNSUPPORTED));
     assert(fake_calls_snapshot().decode==width*rows_count);
     if(failed)assert(strstr(e.message,"invalid_decode_frontier")==e.message);
     else {
@@ -145,15 +152,16 @@ static void exercise(lie_core *w,enum scope_mode requested,unsigned width,
         if(rows_count==2)assert(rows[2].burst.emitted==width && rows[2].burst.position==4+width);
     }
     lie_core_sampling_info info=snapshot(w);
-    assert(info.scopes==1 && info.delivered_events==delivered);
-    bool incomplete=requested!=SUPPORTED || cap<3*rows_count;
+    assert(info.scopes==(unsigned)observed && info.delivered_events==delivered);
+    if (!observed) assert(!delivered && !info.missed_events);
+    bool incomplete=observed && (requested!=SUPPORTED || cap<3*rows_count);
     assert(info.incomplete_scopes==(uint64_t)incomplete && info.capture_failed==incomplete);
-    if(cap>=3*rows_count+1) {
+    if(observed && cap>=3*rows_count+1) {
         assert(events[LIE_CORE_SAMPLING_BEGIN]==rows_count && events[LIE_CORE_SAMPLING_END]==rows_count);
         assert(events[LIE_CORE_SAMPLING_DECISION]==(requested==UNSUPPORTED?0:rows_count));
         assert(events[LIE_CORE_SAMPLING_MISSED]==(requested==MISSED || requested==UNKNOWN_ROW));
     }
-    assert(info.last_operation_status==rc);
+    if(observed) assert(info.last_operation_status==rc);
     if(requested==UNSUPPORTED)assert(info.last_scope_status==LIE_UNSUPPORTED);
     if(requested==POST_FAILURE)assert(info.last_scope_status==LIE_RESOURCE_LIMIT);
     for(unsigned i=0;i<3;++i) {
@@ -169,6 +177,10 @@ static void exercise(lie_core *w,enum scope_mode requested,unsigned width,
            disabled.delivered_events==info.delivered_events &&
            disabled.missed_events==info.missed_events && disabled.scopes==info.scopes &&
            disabled.incomplete_scopes==info.incomplete_scopes);
+}
+static void exercise(lie_core *w,enum scope_mode requested,unsigned width,
+                     unsigned rows_count,uint64_t cap,bool cancelled,bool failed) {
+    exercise_dispatch(w,requested,width,rows_count,cap,cancelled,failed,false,0);
 }
 int main(void) {
     lie_core *w=calloc(1,sizeof(*w));assert(w);
@@ -186,6 +198,9 @@ int main(void) {
     /* A source budget above the old 4M ceiling is accepted by the actual core
      * and preserves exactly-once dispatch and ordinary fixture output. */
     exercise(w,SUPPORTED,1,2,4u*1024u*1024u+493331u,false,false);
+    for(unsigned new_rows=0;new_rows<4;++new_rows)
+        exercise_dispatch(w,SUPPORTED,3,2,100,false,false,true,new_rows);
+    exercise_dispatch(w,SUPPORTED,1,1,100,false,true,true,0);
     assert(!pthread_mutex_destroy(&w->gate));free(w);
     puts("Core passive observation, mapping, caps, refusal, cancellation and exactly-once dispatch: PASS (NOT-INFERENCE)");
 }

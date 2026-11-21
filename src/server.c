@@ -251,7 +251,9 @@ int main(int argc, char **argv) {
     if(sampling_status==LIE_OK)
       s.worker = lie_core_create_prefill(&options,&prefill,steering.file?&steering:NULL);
     if(s.worker && capture.observe) {
-      sampling_status=lie_core_sampling_observer_configure(s.worker,&capture,NULL);
+      sampling_status = parsed.sampling_anchors == LIE_SAMPLING_ANCHORS_ONLY
+          ? lie_core_sampling_observer_configure_initial(s.worker,&capture,NULL)
+          : lie_core_sampling_observer_configure(s.worker,&capture,NULL);
       if(sampling_status!=LIE_OK)lie_worker_stop(s.worker);
     }
     if(s.worker&&lie_core_set_loop_policy(s.worker,&loop_options,NULL)!=LIE_OK)lie_worker_stop(s.worker);

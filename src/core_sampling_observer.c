@@ -8,8 +8,8 @@ static lie_status refuse(lie_error *e, lie_status status, const char *text) {
   return status;
 }
 static void add(uint64_t *counter) { if (*counter != UINT64_MAX) ++*counter; }
-lie_status lie_core_sampling_observer_configure(lie_core *w,
-    const lie_core_sampling_observer *observer, lie_error *e) {
+static lie_status configure(lie_core *w, const lie_core_sampling_observer *observer,
+                            bool first_dispatch_only, lie_error *e) {
   if (!w || (observer && (observer->abi_version != LIE_CORE_SAMPLING_OBSERVER_ABI ||
       observer->struct_bytes != sizeof(*observer) || !observer->observe ||
       !observer->max_events || observer->max_events > LIE_CORE_SAMPLING_MAX_EVENTS)))
@@ -23,6 +23,7 @@ lie_status lie_core_sampling_observer_configure(lie_core *w,
   if (rc == LIE_OK && observer && w->sampling_observation.revision == UINT64_MAX)
     rc = LIE_RESOURCE_LIMIT;
   if (rc == LIE_OK) {
+    w->sampling_first_dispatch_only = observer && first_dispatch_only;
     if (observer) {
       uint64_t next = w->sampling_observation.revision + 1;
       w->sampling_observer = *observer;
@@ -36,6 +37,14 @@ lie_status lie_core_sampling_observer_configure(lie_core *w,
   }
   pthread_mutex_unlock(&w->gate);
   return rc == LIE_OK ? rc : refuse(e, rc, "sampling observer requires no admitted jobs");
+}
+lie_status lie_core_sampling_observer_configure(lie_core *w,
+    const lie_core_sampling_observer *observer, lie_error *e) {
+  return configure(w, observer, false, e);
+}
+lie_status lie_core_sampling_observer_configure_initial(lie_core *w,
+    const lie_core_sampling_observer *observer, lie_error *e) {
+  return configure(w, observer, true, e);
 }
 lie_status lie_core_sampling_observer_snapshot(lie_core *w,
     lie_core_sampling_info *out, lie_error *e) {
@@ -117,9 +126,13 @@ lie_status lie_core_run_sampling_observed(lie_core *w, lie_inference_row *rows,
   observation_run run = {.core=w, .rows=rows, .indices=indices, .forced=forced,
       .batch=batch, .operation_error=error, .operation_status=LIE_BACKEND_FAILED};
   lie_sequence *sequences[LIE_DECODE_MAX_ROWS];
+  bool observe_batch = !w->sampling_first_dispatch_only;
   for (size_t i = 0; i < n; ++i) if (rows[i].selected) {
+    if (!observe_batch && w->jobs[indices[i]]->info.output_tokens == 0)
+      observe_batch = true;
     run.map[run.count] = i; sequences[run.count++] = rows[i].sequence;
   }
+  if (!observe_batch) return lie_inference_run(batch, error);
   for (size_t i = 0; i < run.count; ++i)
     emit(&run, i, LIE_CORE_SAMPLING_BEGIN, LIE_OK, NULL, NULL);
   lie_sampling_scope_observer observer = {LIE_SAMPLING_SCOPE_ABI,

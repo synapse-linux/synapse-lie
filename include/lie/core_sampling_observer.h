@@ -53,6 +53,11 @@ typedef struct {
  * Timings include diagnostic overhead and cannot qualify throughput. */
 lie_status lie_core_sampling_observer_configure(lie_core *,
     const lie_core_sampling_observer *, lie_error *);
+/* Observe only batches containing a selected job with no published output.
+ * Mixed batches are observed intact, including their continuing rows. Source
+ * counters cover observed batches only. Configuration lifetime is as above. */
+lie_status lie_core_sampling_observer_configure_initial(lie_core *,
+    const lie_core_sampling_observer *, lie_error *);
 lie_status lie_core_sampling_observer_snapshot(lie_core *,
     lie_core_sampling_info *, lie_error *);
 #ifdef __cplusplus

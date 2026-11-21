@@ -1744,7 +1744,11 @@ exit, prompt binding, full entropy coverage or model correctness.
 
 The server enables this writer with an owner-private `--debug-sampling-dir`.
 Select `--debug-sampling-initial-targets` to include a trace or
-`--debug-sampling-initial-only` to use its existing standalone observer contract.
+`--debug-sampling-initial-only` to configure first-dispatch capture with
+`lie_core_sampling_observer_configure_initial`. This additive API takes the
+existing observer structure. It observes the whole selected batch when at
+least one selected job has no published output. Snapshot counters cover those
+batches. The existing configure function still observes every decode batch.
 The default is off. HTTP request fields cannot
 enable it. It preserves the existing selected/full trace schema and closes the
 wrapper before its downstream writer. Failed owner retirement retains both

@@ -286,6 +286,11 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
         assert not report['final_io_receipt_checked'] and not report['qualified_inference']
         if source_ok:
             assert len(rows) == footer['jobs'] == 2
+            if anchors_only:
+                # The synthetic provider emits one target per observed row.
+                # Both requests must finish through the ordinary decode path.
+                assert footer['source_events'] == 3 * len(rows), footer
+
             assert report['source_coverage_valid']
             decisions = [] if anchors_only else [e for e in (selection.frames(root/'sampling.trace', root/'sampling-selection.json')
                 if tokens is not None else reader.frames(root/'sampling.trace')) if e['kind'] == 2]
@@ -353,7 +358,8 @@ def main():
             assert run(server, folder, True, anchors_only=True, mtp=mtp) == baseline
             _, observed, footer, _ = initial.read(folder/'sampling-initial-targets.jsonl')
             _, paired, paired_footer, _ = initial.read(root/traced_pair/'sampling-initial-targets.jsonl')
-            assert footer['source_events'] == paired_footer['source_events']
+            # Four tokens take four AR cycles or one synthetic MTP burst.
+            assert paired_footer['source_events'] == footer['source_events'] * (1 if mtp else 4)
             assert physical_tokens(folder) == physical_tokens(root/traced_pair)
             # The two servers have different request IDs, hence different identity fingerprints.
             for job, row in observed.items():

@@ -1,3 +1,13 @@
+## 2026-11-21 — First-draw diagnostics in the shared decode path
+
+Standalone first-draw capture now observes the opening batch of each job.
+Two four-token AR requests in the HTTP fixture produced six source callbacks,
+down from 24, with the same first draws and physical output IDs. Each of the
+two MTP fixture requests finished in one burst, so its callback count stayed
+the same. The mixed-batch test exercised both row orders and a blocked new
+row. All three focused CTests passed in normal and ASan/UBSan builds.
+These counts measure the diagnostic workload on synthetic inputs.
+
 ## 2026-11-21 — Qwen thinking presets on the original Mini regex feedback
 
 The original terminal showed that the solution matched April 31. On two
