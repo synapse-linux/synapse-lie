@@ -1,0 +1,46 @@
+{
+  "kind": "host replay of collected nginx output bytes at the original stop boundary",
+  "original_gpu_plan": "71554e895a6ff4c7af5216fc5bceb86fa0000a2307974f74eb201307ebb19052",
+  "default_enabled": false,
+  "server_sha256": "26f7c5156d7bc0f398bec437ae52513b82143d5961c87dd0578f66b08a7d4823",
+  "cpu_ctest_counts": {
+    "normal": 5,
+    "asan_ubsan": 5
+  },
+  "cases": [
+    {
+      "capture": "text-42",
+      "physical_output_sha256": "69a7f85c97f19cbd29e9788be663b27ca80455a186b794778ef81f2c3edf4f64",
+      "physical_output_tokens": 230,
+      "answer_bytes": 722,
+      "captured_terminal_id": 248046,
+      "stop_eligible_after_captured_output": true
+    },
+    {
+      "capture": "json-42",
+      "physical_output_sha256": "69a7f85c97f19cbd29e9788be663b27ca80455a186b794778ef81f2c3edf4f64",
+      "physical_output_tokens": 230,
+      "answer_bytes": 722,
+      "captured_terminal_id": 248046,
+      "stop_eligible_after_captured_output": true
+    },
+    {
+      "capture": "json-43",
+      "physical_output_sha256": "7318c722ec1f46ca6e5c7a5d43806ae775bb6a408ebf228d9293499f28f727a8",
+      "physical_output_tokens": 241,
+      "answer_bytes": 553,
+      "captured_terminal_id": 248046,
+      "stop_eligible_after_captured_output": true
+    },
+    {
+      "capture": "text-43",
+      "physical_output_sha256": "176d585fd6a03d5abbef396e2ae69e5f499a8d6fb27a82d83f85e1c7eeb3a645",
+      "physical_output_tokens": 93,
+      "answer_bytes": 0,
+      "captured_terminal_id": 248046,
+      "stop_eligible_after_captured_output": false
+    }
+  ],
+  "fresh_generation": false,
+  "original_task_result": null
+}

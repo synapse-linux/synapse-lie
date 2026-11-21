@@ -676,6 +676,11 @@ instruction, `medium` adds no effort instruction, and `high` and `xhigh`
 select the same extended instruction. These aliases are not six distinct
 compute budgets. `none` disables thinking; an explicit token budget is a
 separate control and was zero in the inspected original empty-final cases.
+Pass `--require-reasoning-answer` to the Qwen server or the core bench to
+hold the sampled stop token until a thinking chat produces some answer text.
+This opt-in accepts ordinary prose and applies to text chat without tools.
+The output-token limit still applies. [Model profiles](docs/guides/MODEL-CONFIG.md).
+
 Server-side numeric defaults can be configured with `--temperature`, `--top-k`
 and `--top-p`. The shared C17 core resolves only omitted request controls at
 admission; explicit values, including `temperature: 0`, take precedence.

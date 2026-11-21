@@ -11,7 +11,7 @@ void lie_generation_policy_init(lie_generation_policy *p) {
         sizeof(*p),
         LIE_CORE_DEFAULT_OUTPUT,
         {lie_backend_is_synthetic() ? LIE_THINKING_OFF : LIE_THINKING_ON,
-         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0, 0, 1, 0};
+         LIE_REASONING_XHIGH, 0, 0, 0}, {0}, 0, 0, 0, 1, 0, false};
 }
 lie_reasoning_options lie_core_resolve_reasoning(const lie_core_request *request,
                                                  const lie_generation_policy *policy,

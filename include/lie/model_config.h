@@ -51,6 +51,7 @@ typedef struct {
     bool preserve_thinking_set;
     lie_reasoning_effort reasoning_effort;
     bool reasoning_effort_set;
+    bool require_reasoning_answer, require_reasoning_answer_set;
 } lie_model_profile;
 
 typedef struct {

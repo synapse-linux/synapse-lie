@@ -114,6 +114,10 @@ static int submit(lie_core *w, const lie_core_request *request,
   if (j->request.kind == LIE_INPUT_MESSAGES) {
     j->request.chat.reasoning = lie_core_resolve_reasoning(
         &j->request, &policy, &j->reasoning_budget_inherited);
+    j->require_reasoning_answer = policy.require_reasoning_answer &&
+        j->request.chat.reasoning.mode == LIE_THINKING_ON &&
+        j->request.format == LIE_FORMAT_TEXT && !j->request.chat.tool_count &&
+        j->request.eos_policy == LIE_EOS_STOP;
     if (j->request.chat.reasoning.budget_tokens &&
         j->request.chat.reasoning.mode != LIE_THINKING_ON)
       goto prepare_failed;

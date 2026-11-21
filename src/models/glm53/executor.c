@@ -823,7 +823,7 @@ lie_status lie_sequence_configure(lie_sequence *s,const lie_generation_options *
 lie_status lie_sequence_constrain(lie_sequence *s,const lie_generation_constraints *o,lie_error *e) {
     lie_status status=active(s,e);if(status!=LIE_OK)return status;
     if(!o || s->tokens)return fail(e,LIE_INVALID,"Invalid GLM constraints configuration");
-    if(o->format!=LIE_FORMAT_TEXT || o->schema_json || o->strict || o->tools || o->tool_count || o->required)
+    if(o->format!=LIE_FORMAT_TEXT || o->schema_json || o->strict || o->tools || o->tool_count || o->required || o->required_answer_close)
         return fail(e,LIE_UNSUPPORTED,"GLM constrained generation is not yet implemented");
     return LIE_OK;
 }

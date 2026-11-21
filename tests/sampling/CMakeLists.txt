@@ -66,6 +66,7 @@ foreach(arm IN ITEMS reference candidate fallback)
     add_executable(${arm}-tool-format "${REPO}/tests/sampling/tool_format.cpp"
       "${REPO}/src/models/qwen_chat.c" "${REPO}/src/models/qwen_output.c"
       "${REPO}/src/chat_history.c" "${REPO}/src/prompt.c"
+      "${REPO}/src/tool_arguments.c" "${REPO}/src/vision.c"
       "${REPO}/src/output_json.c" "${REPO}/src/output_schema.c" "${REPO}/src/text.c")
     target_compile_definitions(${arm}-tool-format PRIVATE _POSIX_C_SOURCE=200809L)
     target_link_libraries(${arm}-tool-format PRIVATE ${arm})

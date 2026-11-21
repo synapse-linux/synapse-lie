@@ -1,6 +1,22 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+### A02 — stop before a plain-text answer
+
+Seed 43 exposed a natural stop while reasoning was open in the original
+nginx turn. LIE now has an opt-in that withholds model stop tokens until the
+reasoning marker closes and answer text begins. Harbor can send the same
+request body. Local tests cover a split close marker, whitespace, two stop
+IDs, speculative state copies, an exhausted output budget, text without
+thinking and an existing tool request. The native sampler and core fixtures
+passed in normal and ASan/UBSan builds. A byte replay of the four retained
+GPU outputs held the stop at token 93 for the empty seed-43 text but allowed
+the stop at all three observed nonempty endpoints.
+[Archived endpoint results](development/validation/mini-nginx-reasoning-answer-host-2026-11-21.json).
+The option is off by default. The
+original-weight plain-chat replay and original-task outcome are pending.
+Long reasoning and incorrect actions remain separate open issues.
+
 ### JSON mode on the reproduced empty nginx reply
 
 The LIE HTTP server received the exact 5,843-token input from nginx turn 3

@@ -109,6 +109,10 @@ int main(void) {
   assert(lie_composition_reasoning_marker(&d, base, true, "", 0, &c) == LIE_COMPOSITION_INVALID);
   assert(lie_composition_reasoning_marker(&d, base, true, "x", 65, &c) == LIE_COMPOSITION_INVALID);
   assert(c == (lie_grammar_composition *)&d); refusals += 3;
+  assert(lie_composition_reasoning_text(&d, NULL, 1, &c) == LIE_COMPOSITION_INVALID);
+  assert(lie_composition_reasoning_text(&d, "", 0, &c) == LIE_COMPOSITION_INVALID);
+  assert(lie_composition_reasoning_text(&d, "x", LIE_COMPOSITION_MARKER_BYTES + 1, &c) == LIE_COMPOSITION_INVALID);
+  assert(c == (lie_grammar_composition *)&d); refusals += 3;
   /* A bounded-work refusal after partial construction must retire all owned
    * storage without publishing a grammar, including maximum-length markers. */
   {
@@ -160,13 +164,15 @@ int main(void) {
     char value[128]; (void)snprintf(value, sizeof(value), "<tool_call>{\"name\":\"%s\",\"arguments\":B}</tool_call>", quoted);
     assert(text(p, value)); ++oracles; lie_grammar_program_release(p);
   }
-  for (unsigned kind = 0; kind < 2; ++kind) {
+  for (unsigned kind = 0; kind < 3; ++kind) {
     size_t calls = 0;
     for (size_t n = 0; !n || n <= calls; ++n) {
       memory m = {.fail_at = n}; d.allocator = (lie_grammar_allocator){&m, allocate, release};
       lie_grammar_composition *sentinel = (lie_grammar_composition *)&m; c = sentinel;
-      lie_composition_status rc = kind ? lie_composition_tools(&d, base, true, tools, 2, true, false, &c)
-                                      : lie_composition_reasoning(&d, base, false, &c);
+      lie_composition_status rc;
+      if (kind == 0) rc = lie_composition_reasoning(&d, base, false, &c);
+      else if (kind == 1) rc = lie_composition_tools(&d, base, true, tools, 2, true, false, &c);
+      else rc = lie_composition_reasoning_text(&d, "</think>", 8, &c);
       if (!n) {
         assert(rc == LIE_COMPOSITION_OK); calls = m.calls;
         p = runtime(c, &m); lie_grammar_program_release(p); lie_composition_release(c);

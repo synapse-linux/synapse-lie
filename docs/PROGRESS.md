@@ -1,3 +1,12 @@
+## 2026-11-21 — plain-text answer after reasoning
+
+The Qwen sampler supports an opt-in stop policy for ordinary thinking chat.
+Server and core bench capture the setting from the same generation policy.
+Five focused host tests passed in normal and ASan/UBSan builds, including
+physical prompt/output parity across the HTTP and bench fixtures.
+Qualification on the original nginx prompt with the unmodified client body
+is pending. [Mini anomaly checklist](Q2-TERMINAL-BENCH-ANOMALIES.md).
+
 ## 2026-11-21 — JSON response mode preserves the complete failing nginx prefix
 
 With seed 43, the default HTTP request ended after 93 reasoning tokens.

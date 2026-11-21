@@ -276,7 +276,8 @@ static lie_composition_status seal(lie_grammar_composition *c, uint32_t root,
     lie_composition_status rc = c->status; lie_composition_release(c); return rc;
   }
   lie_grammar_description d;
-  (void)lie_grammar_program_describe(base, &d);
+  if (base) (void)lie_grammar_program_describe(base, &d);
+  else lie_grammar_description_init(&d);
   d.root = root; d.predicates = (lie_grammar_predicates){0}; d.allocator = (lie_grammar_allocator){0};
   uint8_t *at = c->tables;
   d.rules = (lie_grammar_range *)at; at += counts[0] * widths[0]; d.rule_count = counts[0];
@@ -317,6 +318,31 @@ lie_composition_status lie_composition_reasoning_marker(const lie_composition_de
     lie_composition_status rc = c->status; lie_composition_release(c); return rc;
   }
   return seal(c, root, stop, base, out);
+}
+lie_composition_status lie_composition_reasoning_text(const lie_composition_description *d,
+    const char *close, size_t bytes, lie_grammar_composition **out) {
+  if (!valid(d) || !out || !close || !bytes || bytes > LIE_COMPOSITION_MARKER_BYTES)
+    return LIE_COMPOSITION_INVALID;
+  lie_grammar_composition *c = create(d);
+  if (!c) return LIE_COMPOSITION_RESOURCE;
+  uint8_t space[32] = {0}, nonspace[32], any[32];
+  const char whitespace[] = " \t\n\r\f\v";
+  for (size_t i = 0; i < sizeof(whitespace) - 1; ++i) {
+    unsigned byte = (unsigned char)whitespace[i];
+    space[byte / 8] |= (uint8_t)(1u << (byte % 8));
+  }
+  for (size_t i = 0; i < sizeof(space); ++i) nonspace[i] = (uint8_t)~space[i];
+  memset(any, 0xff, sizeof(any));
+  uint32_t waiting = new_rule(c), visible = new_rule(c), root;
+  uint32_t skip_space[] = {0, waiting}, first_visible[] = {0, visible}, rest[] = {0, visible};
+  if (waiting == NONE || visible == NONE ||
+      !class_bits(c, space, &skip_space[0]) || !class_bits(c, nonspace, &first_visible[0]) ||
+      !class_bits(c, any, &rest[0]) || !append(c, waiting, skip_space, 2) ||
+      !append(c, waiting, first_visible, 2) || !append(c, visible, NULL, 0) ||
+      !append(c, visible, rest, 2) || !marker(c, close, bytes, waiting, false, &root)) {
+    lie_composition_status rc = c->status; lie_composition_release(c); return rc;
+  }
+  return seal(c, root, false, NULL, out);
 }
 static bool native_name_literal(lie_grammar_composition *c,
     const lie_composition_tool *tool, const lie_tool_syntax *syntax, uint32_t *out) {

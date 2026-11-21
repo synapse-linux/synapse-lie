@@ -15,7 +15,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_EXECUTOR_ABI 6u
+#define LIE_EXECUTOR_ABI 7u
 typedef struct lie_model lie_model;
 typedef struct lie_sequence lie_sequence;
 typedef struct {
@@ -156,6 +156,8 @@ typedef struct {
   uint32_t required, parallel;
   uint32_t
       thinking; /* Answer grammar follows the model reasoning close marker. */
+  const char *required_answer_close; /* Optional model marker for otherwise
+      unconstrained thinking text. Borrowed only while compiling the grammar. */
 } lie_generation_constraints;
 lie_status lie_sequence_constrain(lie_sequence *,
                                   const lie_generation_constraints *,

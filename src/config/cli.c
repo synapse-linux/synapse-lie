@@ -100,6 +100,8 @@ int lie_model_config_print_resolved(FILE *out, const lie_model_config *config,
     NUMBER("thinking_mode", generation->reasoning.mode);
     NUMBER("reasoning_effort", generation->reasoning.effort);
     NUMBER("reasoning_budget", generation->reasoning.budget_tokens);
+    json_object_object_add(root, "require_reasoning_answer",
+                           json_object_new_boolean(generation->require_reasoning_answer));
     json_object_object_add(root, "preserve_thinking",
                            json_object_new_boolean(!generation->reasoning.discard_history));
     json_object_object_add(root, "cache_enabled",

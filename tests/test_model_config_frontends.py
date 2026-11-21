@@ -126,6 +126,7 @@ def main(bench, server):
         assert initial_bench["prefill_capacity_tokens"] == 2048
         assert initial_bench["live_session_cache"] is True
         assert initial_bench["preserve_thinking"] is True
+        assert initial_bench["require_reasoning_answer"] is False
 
         # YAML and both CLIs must preserve the zero thresholds already accepted
         # by the core, including disabled alignment and continued capture.
@@ -325,7 +326,11 @@ def main(bench, server):
             {"role": "user", "content": [{"type": "text", "text": "look"},
                 {"type": "image_url", "image_url": {"url": image_url}}]}]}
         for name, request, extra in (("tool-history", tool_history, []),
+                                     ("tools-opt-in", tool_history, ["--require-reasoning-answer"]),
+                                     ("off-opt-in", {**chat_request, "n": 1}, ["--require-reasoning-answer"]),
+                                     ("length-opt-in", {**reasoning, "max_tokens": 2}, ["--require-reasoning-answer"]),
                                      ("reasoning", reasoning, []),
+                                     ("plain-answer", reasoning, ["--require-reasoning-answer"]),
                                      ("vision", vision, ["--model-vision", ":vision-a:"])):
             source, output = root / (name + ".json"), root / (name + ".jsonl")
             source.write_text(json.dumps(request), encoding="utf-8")
@@ -337,10 +342,17 @@ def main(bench, server):
             events = [json.loads(line) for line in output.read_text().splitlines()]
             body = serve_profile(server, root, request, bench_events=events, extra=extra)
             message = body["choices"][0]["message"]
-            if name == "tool-history":
+            assert events[0]["require_reasoning_answer"] is ("--require-reasoning-answer" in extra)
+            if name in ("tool-history", "tools-opt-in"):
                 assert message["content"] == "Tool result received.", message
             elif name == "reasoning":
                 assert message["reasoning_content"], message
+            elif name == "off-opt-in":
+                assert body["choices"][0]["message"] == served["choices"][0]["message"], message
+            elif name == "length-opt-in":
+                assert body["choices"][0]["finish_reason"] == "length" and not message.get("content"), body
+            elif name == "plain-answer":
+                assert message["reasoning_content"] == "Check." and message["content"] == "Free text.", message
             else:
                 assert events[0]["input_kind"] == "chat-messages-with-image"
                 assert events[0]["image_inputs"][0]["text_offset"] == 4
@@ -357,6 +369,9 @@ def main(bench, server):
         effort_file = root / "profiles" / "effort.yaml"
         effort_base = "version: 1\nid: effort\nmodel:\n  path: model.gguf\ngeneration:\n"
         effort_args = ["--config-dir", str(root), "--profile", "effort", "--config-check"]
+        effort_file.write_text(effort_base + "  require_reasoning_answer: true\n")
+        for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+            assert resolved(binary, [*base, *effort_args])["require_reasoning_answer"] is True
         for level, name in enumerate(("none", "minimal", "low", "medium", "high", "xhigh")):
             effort_file.write_text(effort_base + f"  reasoning_effort: {name}\n")
             for binary, base in ((bench, ["--suite", "core"]), (server, [])):

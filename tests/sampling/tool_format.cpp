@@ -64,7 +64,41 @@ static void roundtrip(lie_chat_tool tool, bool required, const std::string& nati
   }
   assert(prior==arguments);++cases;
 }
+static void plain_reasoning_answer() {
+  lie_generation_constraints c{};
+  c.thinking = 1;
+  assert(!lie_gufo::generation_grammar(c, lie_qwen_tool_syntax()));
+  c.required_answer_close = "[[/reason]]";
+#if LIE_C17_SAMPLING
+  auto constraint = std::make_shared<TokenConstraint>();
+  constraint->grammar = lie_gufo::generation_grammar(c, lie_qwen_tool_syntax());
+  const std::vector<ConstraintVocabulary::Piece> pieces = {
+      {"thought</think>[[",false},{"/reason]]\n",false},{" \t\r\v\f",false},
+      {"risposta",false},{"{}",false},{"\xc3\xa8",false},{"",true},{"<stop>",true}};
+  constraint->vocabulary = std::make_shared<ConstraintVocabulary>(pieces.size(),
+      [&](uint32_t id) { return pieces.at(id); });
+  SamplingConfig config; config.seed=43; config.constraint=constraint; SamplerState sampler(config);
+  for (unsigned token : {0u, 1u, 2u}) {
+    auto mask = sampler.SamplingObservationAllowed();
+    assert((*mask)[token] && !(*mask)[6] && !(*mask)[7]);
+    sampler.Accept(token);
+  }
+  for (unsigned token : {3u, 4u, 5u}) {
+    auto draft = sampler;
+    draft.Accept(token);
+    auto mask = draft.SamplingObservationAllowed();
+    assert((*mask)[6] && (*mask)[7] && (*mask)[3] && (*mask)[5]);
+    assert(!(*sampler.SamplingObservationAllowed())[6]);
+  }
+#else
+  bool refused = false;
+  try { (void)lie_gufo::generation_grammar(c, lie_qwen_tool_syntax()); }
+  catch (const std::invalid_argument&) { refused = true; }
+  assert(refused);
+#endif
+}
 int main(){
+  plain_reasoning_answer();
   const std::string native="<tool_call>\n<function=read>\n<parameter=path>\nfixture.txt\n</parameter>\n</function>\n</tool_call>";
   const std::string json=R"(<tool_call>{"name":"read","arguments":{"path":"fixture.txt"}}</tool_call>)";
   const std::string args=R"({"path":"fixture.txt"})";

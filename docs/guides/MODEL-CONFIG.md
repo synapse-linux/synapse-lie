@@ -50,6 +50,16 @@ numeric effort is 0 through 5 in the order listed above. An effort of 0
 can also represent the model default. Check `thinking_mode` to see whether
 thinking is explicitly disabled.
 
+Set `generation.require_reasoning_answer: true` or pass
+`--require-reasoning-answer` to enable the Qwen C17 sampler's plain-text
+answer policy. It defaults to false. For a thinking chat with no declared
+tools and the text response format, the sampler allows a natural stop only
+after the model's reasoning close marker and a byte other than ASCII whitespace.
+Streaming and non-streaming requests use the same sequence policy. The client
+can still cancel the request, specify a stop string or exhaust its token budget.
+JSON/schema and tool requests keep their own grammars. The option accepts
+both prose and JSON text and does not validate the meaning of the response.
+
 The model path is resolved relative to the configuration directory, then from
 configured role-specific roots. Recursive basename search is bounded and
 rejects ambiguous matches. `--profile NAME` selects a different file and

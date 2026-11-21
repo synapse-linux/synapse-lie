@@ -254,7 +254,7 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
     yaml_node_t *generation = lie_config_mapping_value(document, root, "generation");
     if (generation) {
         static const char *const keys[] = {"max_output_tokens", "thinking", "reasoning_effort",
-                                           "reasoning_budget", "preserve_thinking"};
+                                           "reasoning_budget", "preserve_thinking", "require_reasoning_answer"};
         if (lie_config_validate_mapping(document, generation, keys, sizeof(keys) / sizeof(keys[0]), "generation", error,
                              error_capacity)) return -1;
         uint64_t value = 0;
@@ -274,6 +274,10 @@ int lie_config_parse_profile(yaml_document_t *document, yaml_node_t *root,
                               error_capacity);
         if (present < 0) return -1;
         if (present) out->profile.reasoning_budget = (int32_t)value;
+        if (lie_config_scalar_bool(document, generation, "require_reasoning_answer",
+                    "generation", &out->profile.require_reasoning_answer,
+                    &out->profile.require_reasoning_answer_set, error, error_capacity) < 0)
+            return -1;
         if (lie_config_scalar_bool(document, generation, "preserve_thinking",
                     "generation", &out->profile.preserve_thinking,
                     &out->profile.preserve_thinking_set, error, error_capacity) < 0)

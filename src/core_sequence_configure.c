@@ -64,6 +64,7 @@ lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
         .required =
             r->tool_choice >= LIE_TOOLS_REQUIRED || r->chat.require_tool_call,
         .parallel = r->parallel_tool_calls,
+        .required_answer_close = j->require_reasoning_answer ? j->reasoning_format.close_marker : NULL,
         .thinking = r->kind == LIE_INPUT_MESSAGES &&
                     r->chat.reasoning.mode == LIE_THINKING_ON};
     lie_tool_format_plan plan;
@@ -75,7 +76,7 @@ lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
       constraints.tool_count = tool_count;
     }
     if (rc == LIE_OK &&
-        (r->format != LIE_FORMAT_TEXT || plan.constrained))
+        (r->format != LIE_FORMAT_TEXT || plan.constrained || j->require_reasoning_answer))
       rc = lie_sequence_constrain(sequence, &constraints, error);
   }
   if (rc == LIE_OK && r->generation.logprobs) {

@@ -1,3 +1,13 @@
+## 2026-11-21 — plain thinking answer policy
+
+Generation policy ABI 5 adds `require_reasoning_answer`, initialized to false.
+Executor ABI 7 adds a trailing borrowed `required_answer_close` pointer to
+`lie_generation_constraints`. The provider compiles the model-specific
+marker during sequence configuration. The profile has two new trailing
+boolean fields for this setting and its presence. Rebuild native providers
+and callers together. The shared core validates the executor ABI at model
+admission. The persisted KV representation and HTTP request schema are unchanged.
+
 ## 2026-11-21 — named effort in startup profiles
 
 `lie_reasoning_set_effort` sets the mode and effort together on a
@@ -739,7 +749,7 @@ versions are unchanged; callers must keep a record reference while reading
 visibility and must not use these calls from another thread.
 
 At model admission, the shared owner requires `lie_model_get_info` to report
-executor ABI 6, at least the requested context, a nonzero vocabulary and
+the current executor ABI, at least the requested context, a nonzero vocabulary and
 native batch capacity, and `speculative_supported` as zero or one. A provider
 that violates these conditions enters FAILED before accepting a job. The
 `lie_model_info` layout and ABI version are unchanged; both product clients
@@ -843,7 +853,7 @@ these controls disables the active sequence's attention KV. The options
 structure changed and all static callers/providers must rebuild together; no
 numerical state format changed.
 
-The current source uses executor ABI 6, core request ABI 15 and Qwen chat
+This revision introduced executor ABI 6 with core request ABI 15 and Qwen chat
 rendering ABI 2. `lie_tool_argument` adds `name_bytes` and `value_bytes`:
 nonzero lengths describe exact borrowed spans, including decoded NUL in names
 and string values; zero requests bounded legacy C-string input. Non-string

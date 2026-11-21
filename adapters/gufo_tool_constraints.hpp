@@ -5,6 +5,7 @@
 #include "lie/tool_format.h"
 #include "src/core/json.hpp"
 #include "src/core/json_constraint.hpp"
+#include <cstring>
 #include <stdexcept>
 namespace lie_gufo {
 inline lie_status select_tool_format(const lie_chat_tool *tools, size_t count,
@@ -20,6 +21,15 @@ inline lie_status select_tool_format(const lie_chat_tool *tools, size_t count,
 inline std::shared_ptr<const gufo::sampling::JsonConstraint> generation_grammar(
     const lie_generation_constraints &o, const lie_tool_syntax *syntax) {
   using gufo::sampling::JsonConstraint;
+  if (o.required_answer_close) {
+    if (!o.thinking || o.format != LIE_FORMAT_TEXT || o.schema_json || o.tool_count || o.required)
+      throw std::invalid_argument("plain thinking answer required for this constraint");
+#if LIE_C17_SAMPLING
+    return JsonConstraint::ReasoningText(o.required_answer_close, std::strlen(o.required_answer_close));
+#else
+    throw std::invalid_argument("plain thinking answer constraint requires the C17 sampler");
+#endif
+  }
   lie_tool_format_plan plan; lie_tool_format_plan_init(&plan); lie_error error{};
   if (select_tool_format(o.tools, o.tool_count, o.required, syntax, &plan, &error) != LIE_OK)
     throw std::invalid_argument(error.message);

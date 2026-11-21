@@ -1306,6 +1306,10 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
   const auto state=setup_state(s);
   rc=lie_sequence_check_constraint_setup(&state,s->control.stop_at_eos,e);
   if(rc!=LIE_OK)return rc;
+#if !LIE_C17_SAMPLING
+  if (o->required_answer_close)
+    return error(e, LIE_UNSUPPORTED, "plain thinking answer constraint requires the C17 sampler");
+#endif
   try {
     auto grammar = lie_gufo::generation_grammar(*o, lie_qwen_tool_syntax());
     if (!grammar) return LIE_OK;
