@@ -163,6 +163,16 @@ replay retained its own upstream state and used the reference gates downstream.
 The joint effect and the origin of the block 45 difference remain open.
 [Full vocabulary hashes, sampler output and release](development/validation/mini-sqlite-gdn-row-transfer-r1292-2026-11-21.json).
 
+In a second set of independent replays, the reference received all four LIE residual streams after a single block, on the final token only. Its own state from preceding tokens stayed intact. Writing back its own block 46 streams reproduced all 96 reference activation rows and all 248,320 logits exactly. Each subsequent run replaced the streams at one boundary.
+
+| Block after which LIE streams were supplied | Stop margin | End-turn probability | Next block’s attention RMS difference from LIE, before → after |
+| --- | ---: | ---: | ---: |
+| 44 | −4.622 | 0% | 0.08724 → 0.06415 |
+| 45 | −2.809 | 5.68% | 0.13423 → 0.12772 |
+| 46 | −2.628 | 6.73% | 0.03161 → 0.02187 |
+
+The full block 45 boundary made end of turn eligible in the reference sampler at this position. The earlier experiment that supplied only block 45’s projected attention output left it ineligible. At the input to block 46, matching the four streams for the current token left 95.2% of the original RMS difference in that block’s projected attention output. A comparison of recurrent state entering block 46 and its computation on identical state can distinguish prior-token effects from arithmetic on the current token. The experiment did not change production inference or rerun the original SQLite task. [Independent review, sampler probabilities, activation differences and release](development/validation/mini-sqlite-residual-transfer-r1294-2026-11-21.json).
+
 The November 20 regex-log repeat passed in 6 min 52 s with a server-side limit
 of 8,192 reasoning tokens per reply. With the same binary and settings apart
 from this limit, R1270 passed in 16 min 32 s. The first agent step arrived in

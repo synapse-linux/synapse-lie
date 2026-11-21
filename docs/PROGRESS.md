@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite end-turn token becomes eligible after a block 45 residual transfer
+
+The previously ineligible end-turn token had a 5.68% sampling probability when the independent reference received LIE’s four residual streams after block 45 at the original SQLite turn 8 position. It reached 6.73% after a separate block 46 transfer. LIE measured 12.02%. Matching the current input to block 46 left 95.2% of the attention output RMS difference. The self-control reproduced all 96 reference rows and the complete vocabulary. External verification passed and all 448 artifacts matched. [Measured transfers and remaining state comparison](Q2-TERMINAL-BENCH-ANOMALIES.md#sqlite-turn-8-residual-updates).
+
 ## 2026-11-21 — Four original Mini repeats passed with an 8,192-token reasoning limit
 
 `build-cython-ext` passed all 11 checks in 34 min 32 s. The same medium configuration without the limit took 43 min 20 s. Across Cython, regex-log, mailman and the scheduler, total elapsed time fell from 3 h 04 min 55 s to 1 h 25 min 06 s. Harbor rejected four replies in the repeats and two in the controls. Cython recovered from an unescaped newline and a missing `commands` field. Each comparison has one original attempt per setting. [Matched times, published Gufo comparisons and anomaly counts](Q2-TERMINAL-BENCH-ANOMALIES.md#medium-reasoning-on-the-four-original-tasks-with-long-replies).
