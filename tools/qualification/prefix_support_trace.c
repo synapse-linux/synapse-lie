@@ -12,20 +12,14 @@ void lie_qual_prefix_support_destroy(lie_qual_prefix_support *s) {
 }
 
 bool lie_qual_prefix_support_init(lie_qual_prefix_support *s, size_t vocabulary,
-    uint32_t stop, const lie_dry_breaker *breakers, size_t breaker_count,
+    uint32_t stop, const lie_dry_options *options, const lie_dry_breaker *breakers, size_t breaker_count,
     const uint32_t *prompt, size_t prompt_count, size_t expected) {
     if (!s) return false;
     *s = (lie_qual_prefix_support){.failed = true};
     if (vocabulary < 2 || vocabulary > 1048576 || stop >= vocabulary ||
         !prompt || !prompt_count || prompt_count > 1048576 ||
         !expected || expected > 1048576) return false;
-    lie_dry_options options;
-    lie_dry_options_init(&options);
-    options.multiplier = 1;
-    options.base = 1.75f;
-    options.allowed_length = 2;
-    options.penalty_last_n = 64;
-    if (lie_dry_create(&options, (uint32_t)vocabulary, breakers, breaker_count,
+    if (lie_dry_create(options, (uint32_t)vocabulary, breakers, breaker_count,
         32u * 1024u * 1024u, &s->dry) != LIE_DRY_OK) return false;
     if (lie_dry_reset(s->dry, prompt, prompt_count) != LIE_DRY_OK) return false;
     s->entries.entries = calloc(vocabulary, sizeof(*s->entries.entries));

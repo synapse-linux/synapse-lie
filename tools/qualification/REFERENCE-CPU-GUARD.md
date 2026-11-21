@@ -197,7 +197,11 @@ logit-invariance checks, rather than inferred from these synthetic tests.
 `mtp-frontier-capture.c`. Before each teacher-forced accepted token, it reads the
 existing target logits and evaluates the **dense full-vocabulary** sampling law:
 T1/top-k20/top-p.95, neutral repeat/frequency/presence penalties, and
-DRY1/base1.75/allowed2/window64 with the original default sequence breakers.
+the resolved DRY multiplier, base, allowed length, history window and sequence
+breakers from the private case. The reported generation controls identify the
+profile. For the selected Mini profile the multiplier is 5.359375 and the
+allowed length is 11. The bracket comparison adds one sequence breaker, `[`.
+A disabled DRY penalty skips breaker compilation.
 `prefix_support_trace.c` owns only CPU sampling/history bookkeeping. It never
 runs a CPU neural graph, draws RNG, changes logits, masks EOS or selects a new
 answer. The supplied token updates its private DRY history after evaluation.

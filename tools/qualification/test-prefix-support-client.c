@@ -25,7 +25,7 @@ lie_status lie_model_token_text(lie_model *model,int32_t token,char *out,size_t 
     size_t *needed,lie_error *e) {
     (void)e;
     if(model->mode==4)return LIE_BUFFER_SMALL;
-    const char *pieces[]={"x","<|im_end|>","<|endoftext|>","\"","a",":"};
+    const char *pieces[]={"x","<|im_end|>","<|endoftext|>","\"","[",":"};
     assert(token>=0 && token<6);
     *needed=strlen(pieces[token]);assert(cap>=*needed);memcpy(out,pieces[token],*needed);
     return LIE_OK;
@@ -50,6 +50,37 @@ int main(void) {
     }
     lie_model model={0};lie_qual_prefix_support s={0};generation.temperature=.7;
     assert(!support_init(&s,&model,6,&generation,prompt,1,1));
+    lie_qual_prefix_support_destroy(&s);
+    generation.temperature = 1;
+    generation.min_p = .05;
+    assert(!support_init(&s,&model,6,&generation,prompt,1,1));
+    generation.min_p = 0;
+    generation.penalties.dry.multiplier = 5.359375f;
+    generation.penalties.dry.allowed_length = 11;
+    const char *breakers[] = {":", "*", "\"", "["};
+    int32_t repeated[16];
+    for(size_t i=0;i<16;++i) repeated[i]=4;
+    for(size_t i=0;i<4;++i) {
+        assert(lie_penalty_cli(&generation.penalties,&generation.frequency_penalty,
+            &generation.presence_penalty,"--dry-sequence-breaker",breakers[i])==1);
+        if(i<2)continue;
+        float logits[6]={0};
+        lie_qual_prefix_support_row row;
+        /* Short repetition stays below the configured allowance. With a long
+         * repetition the bracket is penalized only in the three-breaker run. */
+        for(size_t n=4;n<=16;n+=12) {
+            assert(support_init(&s,&model,6,&generation,repeated,n,1));
+            assert(lie_qual_prefix_support_add(&s,0,logits,6,4,&row));
+            if(n==16 && i==2)assert(row.dry_changed && row.accepted_probability==0);
+            else assert(!row.dry_changed && fabs(row.accepted_probability-1.0/6)<1e-6);
+            assert(lie_qual_prefix_support_finish(&s));
+            lie_qual_prefix_support_destroy(&s);
+        }
+    }
+    generation.penalties.dry.multiplier = 0;
+    model.mode = 4; /* The model cannot return token pieces in this control. */
+    assert(support_init(&s,&model,6,&generation,repeated,16,1));
+    assert(!s.dry && !prefix_support_breaker_count);
     lie_qual_prefix_support_destroy(&s);
     puts("Synthetic prefix-support client checks passed; NOT-INFERENCE.");return 0;
 }

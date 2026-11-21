@@ -1,6 +1,12 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q2 arithmetic: real task qualification
 
+## Bounding medium reasoning during a Mini run
+
+For the measured Qwen Q2 configuration, the reasoning and decode arguments to the LIE server were `--mtp --thinking on --reasoning-effort medium --reasoning-budget 8192`. The budget applies to each reply. At the limit LIE generates the model’s closing sequence and can continue with visible answer tokens. Keep the original task, client and parser for comparisons.
+
+Four original tasks passed with these settings and with uncapped medium reasoning. Total elapsed time was 1 h 25 min 06 s with the limit and 3 h 04 min 55 s in the controls. Harbor rejected four intermediate replies in the capped runs and two in the controls. The three replies on which LIE actually forced the close were accepted. Each pair was unseeded. For a reproducible configuration use the actual command line in the corresponding frozen plan. Only the regex pair added `[` to the DRY breakers. [Per-task timings and limits of the comparison](Q2-TERMINAL-BENCH-ANOMALIES.md#medium-reasoning-on-the-four-original-tasks-with-long-replies).
+
 ## Preparing the recording packages for a Mini trial
 
 The original Harbor terminal agent installs `tmux` and `asciinema` during setup. The download is inside its 120-second command limit. When testing the prepared-cache configuration with `fix-ocaml-gc` or `overfull-hbox`, prepare a private directory on the Docker host before starting the trial. Read the expected image digest from the frozen trial plan. The command reads the image tag from the original task’s `task.toml`.

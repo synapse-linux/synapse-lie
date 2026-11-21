@@ -495,10 +495,8 @@ static bool support_init(lie_qual_prefix_support *s,lie_model *model,size_t voca
     if(!lie_penalty_options_resolve(NULL,&generation->penalties,&p) ||
         generation->temperature!=1 || generation->top_k!=20 || (float)generation->top_p!=.95f ||
         generation->frequency_penalty!=0 || generation->presence_penalty!=0 ||
-        p.repeat_penalty!=1 || p.repeat_last_n!=64 || p.dry.multiplier!=1 ||
-        p.dry.base!=1.75f || p.dry.allowed_length!=2 || p.dry.penalty_last_n!=64 ||
-        p.breaker_count!=4 || strcmp(p.breakers[0],"\n") || strcmp(p.breakers[1],":") ||
-        strcmp(p.breakers[2],"\"") || strcmp(p.breakers[3],"*"))return false;
+        generation->min_p!=0 || generation->logit_bias_count ||
+        p.repeat_penalty!=1 || p.breaker_count>LIE_DRY_BREAKERS_MAX)return false;
     for(size_t i=0;i<vocab;++i) {
         uint32_t yes=0;
         if(lie_model_token_is_stop(model,(int32_t)i,&yes,&error)!=LIE_OK || yes>1)return false;
@@ -513,14 +511,19 @@ static bool support_init(lie_qual_prefix_support *s,lie_model *model,size_t voca
         &stop_token,1,&needed,&error)!=LIE_OK || needed!=1 || stop_token<0 ||
         lie_model_token_is_stop(model,stop_token,&yes,&error)!=LIE_OK || yes!=1)return false;
     prefix_support_stop_count=stops;
+    prefix_support_breaker_count=0;
+    if(!lie_dry_enabled(&p.dry) || !p.breaker_count)
+        return lie_qual_prefix_support_init(s,vocab,(uint32_t)stop_token,&p.dry,
+            NULL,0,(const uint32_t *)prompt,prompt_count,prefix_count);
     struct support_tokenizer tokenizer={model,NULL,1024u*1024u};
     tokenizer.text=malloc(tokenizer.capacity);
     if(!tokenizer.text)return false;
-    const char *strings[4]={p.breakers[0],p.breakers[1],p.breakers[2],p.breakers[3]};
+    const char *strings[LIE_DRY_BREAKERS_MAX];
+    for(size_t i=0;i<p.breaker_count;++i)strings[i]=p.breakers[i];
     lie_dry_breaker *breakers=NULL;size_t count=0;
-    bool good=lie_dry_compile_breakers((uint32_t)vocab,strings,4,support_piece,support_tail,
-        &tokenizer,32u*1024u*1024u,&breakers,&count)==LIE_DRY_OK && count &&
-        lie_qual_prefix_support_init(s,vocab,(uint32_t)stop_token,breakers,count,(const uint32_t *)prompt,
+    bool good=lie_dry_compile_breakers((uint32_t)vocab,strings,p.breaker_count,support_piece,support_tail,
+        &tokenizer,32u*1024u*1024u,&breakers,&count)==LIE_DRY_OK &&
+        lie_qual_prefix_support_init(s,vocab,(uint32_t)stop_token,&p.dry,breakers,count,(const uint32_t *)prompt,
                                     prompt_count,prefix_count);
     if(good)prefix_support_breaker_count=count;
     lie_dry_breakers_free(breakers);free(tokenizer.text);return good;

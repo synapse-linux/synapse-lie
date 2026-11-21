@@ -21,12 +21,12 @@ typedef struct {
 } lie_qual_prefix_support;
 
 /* Exact diagnostic law: T1/top-k20/top-p.95, neutral repeat/frequency/presence,
- * DRY1/base1.75/allowed2/window64. Breakers are compiled by the caller from the
+ * request-resolved DRY settings. Breakers are compiled by the caller from the
  * same tokenizer. No RNG draw; membership cannot prove original entropy/state.
  * All borrowed arguments are consumed synchronously; only owned state remains.
  * A refusal is sticky; complete means exactly expected distinct transitions. */
 bool lie_qual_prefix_support_init(lie_qual_prefix_support *, size_t vocabulary,
-    uint32_t stop, const lie_dry_breaker *, size_t breaker_count,
+    uint32_t stop, const lie_dry_options *, const lie_dry_breaker *, size_t breaker_count,
     const uint32_t *prompt, size_t prompt_count, size_t expected);
 bool lie_qual_prefix_support_add(lie_qual_prefix_support *, size_t ordinal,
     const float *logits, size_t count, uint32_t accepted,

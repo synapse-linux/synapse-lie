@@ -33,6 +33,8 @@ All four original tasks passed with and without the 8,192-token reasoning limit.
 | build-cython-ext | 0:43:20 | 0:34:32 | 1:34:07 | 2 |
 | **Total** | **3:04:55** | **1:25:06** | **4:59:35** | **4** |
 
+The eight frozen server argument lists identify `regex-log` as the only pair that used the additional `[` sequence breaker. The scheduler used the standard three breakers in both runs. This corrects the selection note in the archived aggregate. In the capped runs the closing sequence triggered on regex turn 1, scheduler turn 13 and Cython turn 6. Each reply produced a visible answer that Harbor accepted, with 3, 1 and 4 recorded tool calls respectively. All four pairs first differed in their generated tokens within the first 29 positions, before a forced close was possible. The container hostname in each first prompt also differed. Six control replies exceeded the 8,191 reasoning tokens recorded on a forced close, by 34,523 tokens in total. The overall reduction was 136,992 reasoning tokens across different trajectories. [First prompts, forced turns and effective arguments](development/validation/mini-budget-exposure-2026-11-21.json).
+
 The LIE runs generated 296,223 and 120,061 tokens respectively. Core decode time fell from 7,374 s to 2,961 s. Both sets recorded zero token-loop episodes. Empty replies fell from one to zero, while native parser rejections rose from two to four. Generating the rejected replies took 54 s of core time in the controls and 204 s in the repeats. The limit forced reasoning to close on three of the 84 replies in the repeats. `mailman` never reached it. Sampling was unseeded and each rerun followed its own trajectory. The original medium first-attempt score remains 13 passes in 17 attempted tasks. [Original receipt checks, elapsed times and parser counts](development/validation/mini-budget-four-original-tasks-2026-11-21.json).
 
 `build-cython-ext` passed all 11 verifier checks. Both rejected messages matched the visible text decoded directly from LIE’s output IDs. Turn 8 contained an unescaped newline inside a JSON string. Turn 17 returned a valid JSON object that omitted `commands`. Each following turn executed four commands. The limit applied only to turn 6. The initial post-release check found both service ports unavailable for binding. The same checker later verified both ports and retirement, and all 468 collected artifacts passed their hash checks. [Per-turn measurements, native errors and release verification](development/validation/mini-cython-budget-r1293-2026-11-21.json).
@@ -3604,9 +3606,9 @@ in the next task; its verdict and the earlier timeout's cause remain pending.
 [Bound observations and limits](development/validation/mini-dry-qualified-r943-first-task-2026-11-12.json).
 Seven issue IDs remain open; no historical failure is overwritten.
 
-## Stable issue register (updated 2026-11-19)
+## Stable issue register (updated 2026-11-21)
 
-**Four closed / four open.** R1094 is fully collected:19 original attempts,
+**Five closed / three open.** R1094 is fully collected:19 original attempts,
 16PASS/three genuineFAIL/zero exceptions,2419verified hashes. R1100 reconciles
 all606early native files and the three exact prepared frontiers to final data.
 R1110/R1115 are retired numerical diagnostics, not new Mini task attempts.
@@ -3819,7 +3821,7 @@ Prior R926 stopped locally before SSH because of an observer CLI bound; no
 model/task ran under that plan. Its failure and the earlier relink failure
 remain retained. No new task score, production-default promotion or future grant.
 
-## Stable checklist (four closed, four open)
+## Stable checklist (five closed, three open)
 
 P1 means investigate first after collection; P2 is a separate investigation,
 without changing native rewards or hiding warnings. These are investigation

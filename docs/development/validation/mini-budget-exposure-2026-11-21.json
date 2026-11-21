@@ -1,0 +1,185 @@
+{
+  "paired_report_sha256": "c2380e893eb3ef7ce1a90ba13037b7cf48bf5273b61aa90b0e1aeddbc94777d6",
+  "tasks": [
+    {
+      "task": "regex-log",
+      "control": {
+        "plan_sha256": "77aa333583c9be924f9ec41d1a43e74bf829c02238b2b083ac731befe7bbcd2c",
+        "receipt_sha256": "b53fc24a373d8b93eeadae406983bc7eed4f1b3264e5a0e9c0d1381ae4b56d7a",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\"",
+          "["
+        ],
+        "replies": 5,
+        "reasoning_tokens": 32877,
+        "replies_above_8191": 1,
+        "reasoning_tokens_above_8191": 17747,
+        "forced": [],
+        "first_prompt_tokens": 1000,
+        "first_output_tokens": 27272
+      },
+      "budget8192": {
+        "plan_sha256": "a2ef9f88c7ec2971ff76ce1b8549603f68bff70e522ba673a504d5ad918d8a87",
+        "receipt_sha256": "87cafc6811f5581564686045d128b569780f05700b8582b7e1b784021732bc65",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\"",
+          "["
+        ],
+        "replies": 4,
+        "reasoning_tokens": 9524,
+        "replies_above_8191": 0,
+        "reasoning_tokens_above_8191": 0,
+        "forced": [
+          {
+            "turn": 1,
+            "output_tokens": 9271,
+            "tokens_after_suffix": 1079,
+            "native_rejection": false,
+            "recorded_tool_calls": 3
+          }
+        ],
+        "first_prompt_tokens": 1000,
+        "first_output_tokens": 9271
+      },
+      "first_prompt_shared_prefix": 980,
+      "first_output_shared_prefix": 28
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "control": {
+        "plan_sha256": "87ba250205071647721f01028c26bfb4d39ab2743ce0808b51e5e8798c09ad45",
+        "receipt_sha256": "7300ee62e19b558363c36afba79cfc71c7a6d5baa7d605015fd3a1c6a5e0443d",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ],
+        "replies": 32,
+        "reasoning_tokens": 83032,
+        "replies_above_8191": 3,
+        "reasoning_tokens_above_8191": 12332,
+        "forced": [],
+        "first_prompt_tokens": 1993,
+        "first_output_tokens": 346
+      },
+      "budget8192": {
+        "plan_sha256": "da8d89f58125eaef7cd8ab8c959efb5976565ef2d8d125bb76ec40ef08000258",
+        "receipt_sha256": "857ee5097eae42ef83142448ecaf1e6eed06ed2998d535fc8c46f10def2ec3e6",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ],
+        "replies": 20,
+        "reasoning_tokens": 32947,
+        "replies_above_8191": 0,
+        "reasoning_tokens_above_8191": 0,
+        "forced": [
+          {
+            "turn": 13,
+            "output_tokens": 9552,
+            "tokens_after_suffix": 1360,
+            "native_rejection": false,
+            "recorded_tool_calls": 1
+          }
+        ],
+        "first_prompt_tokens": 1996,
+        "first_output_tokens": 339
+      },
+      "first_prompt_shared_prefix": 1975,
+      "first_output_shared_prefix": 10
+    },
+    {
+      "task": "mailman",
+      "control": {
+        "plan_sha256": "69ee22f5307123fe9eb286aea04b5bdb0c97be77a526b70422b57d5eca67135c",
+        "receipt_sha256": "729e82ccf3b1a246581151eda48c0375e9db5790948e39654d9c848e2236e0aa",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ],
+        "replies": 30,
+        "reasoning_tokens": 62220,
+        "replies_above_8191": 1,
+        "reasoning_tokens_above_8191": 3504,
+        "forced": [],
+        "first_prompt_tokens": 984,
+        "first_output_tokens": 486
+      },
+      "budget8192": {
+        "plan_sha256": "b419a45a5cefdbe4682dcf117df791e4857fdb3f4646ecffb412ac305a95de7d",
+        "receipt_sha256": "609d869c91b3adc3383577f783d1bb5e6cf763bd3b54db2b5b40f2ffe15baf45",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ],
+        "replies": 25,
+        "reasoning_tokens": 16211,
+        "replies_above_8191": 0,
+        "reasoning_tokens_above_8191": 0,
+        "forced": [],
+        "first_prompt_tokens": 986,
+        "first_output_tokens": 341
+      },
+      "first_prompt_shared_prefix": 964,
+      "first_output_shared_prefix": 3
+    },
+    {
+      "task": "build-cython-ext",
+      "control": {
+        "plan_sha256": "eaa804cd99a6fe5c587e7eee89c80f49634c81911760216be67cb2e7a370cd9d",
+        "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ],
+        "replies": 40,
+        "reasoning_tokens": 39670,
+        "replies_above_8191": 1,
+        "reasoning_tokens_above_8191": 940,
+        "forced": [],
+        "first_prompt_tokens": 1161,
+        "first_output_tokens": 468
+      },
+      "budget8192": {
+        "plan_sha256": "14d659f470ab47c16ad2535e121a87c0fde6629e75a935c0df5f37981123349f",
+        "receipt_sha256": "3232db63d23edd324897064e14f7142f0eccf1c79a8ac273d6e34b2ee247386c",
+        "sequence_breakers": [
+          ":",
+          "*",
+          "\""
+        ],
+        "replies": 35,
+        "reasoning_tokens": 22125,
+        "replies_above_8191": 0,
+        "reasoning_tokens_above_8191": 0,
+        "forced": [
+          {
+            "turn": 6,
+            "output_tokens": 8814,
+            "tokens_after_suffix": 622,
+            "native_rejection": false,
+            "recorded_tool_calls": 4
+          }
+        ],
+        "first_prompt_tokens": 1161,
+        "first_output_tokens": 551
+      },
+      "first_prompt_shared_prefix": 1141,
+      "first_output_shared_prefix": 9
+    }
+  ],
+  "bracket_breaker_pairs": [
+    "regex-log"
+  ],
+  "total_control_excess": 34523,
+  "total_reasoning_difference": 136992,
+  "scope": "Matched task and model settings within each pair. The original first message differs only by the container hostname. These unseeded trials have different physical inputs and subsequent trajectories."
+}

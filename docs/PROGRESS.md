@@ -1,3 +1,7 @@
+## 2026-11-21 — Mini reasoning-budget exposure and sampler replay
+
+The eight frozen commands show that only the regex pair used the additional bracket breaker. Harbor accepted all three replies on which LIE forced the reasoning close. The diagnostic for measuring token probabilities on a saved history now uses the request’s actual DRY settings. Its CPU replay reproduced the scheduler, regex and SQLite probabilities on original captured rows. [Trial evidence](development/validation/mini-budget-exposure-2026-11-21.json). [Diagnostic checks](development/validation/mini-prefix-support-profiles-2026-11-21.json).
+
 ## 2026-11-21 — Preserve deferred response text at end of generation
 
 The core now delivers buffered bytes that only partially match a stop string when the model ends on a later step. Seven CPU tests passed in both normal and sanitizer builds. None of the 314 archived Mini requests specified a stop string. Three original replies ended during reasoning and remain under investigation. [Tests and request audit](development/validation/mini-stop-prefix-delivery-2026-11-21.json).
