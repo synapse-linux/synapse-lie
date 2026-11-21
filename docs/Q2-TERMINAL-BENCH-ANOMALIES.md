@@ -116,6 +116,32 @@ omitted task fields. The replay measures the original bytes and cannot predict
 which replacement token the model will sample.
 [Replay counts and offsets](development/validation/mini-prefixed-object-cohort-r1331-2026-11-21.json).
 
+Two earlier full Mini runs supplied 947 additional original agent turns for a
+compatibility check. Each turn was matched to the physical prompt and output
+token counts, then its decoded answer and reasoning were checked against the
+native trajectory. The high-effort run also recorded one backend request
+without a corresponding native turn, which is excluded below.
+
+| Archived run | Stock replies | Accepted by Harbor and grammar | Rejected byte | Stop held on incomplete reply | Complete JSON missing fields |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R1094 medium | 401 | 369 | 4 | 28 | 0 |
+| R1118 high | 546 | 497 | 14 | 30 | 5 |
+
+The stock parser rejected 81 replies. The new grammar blocked a recorded byte
+in 18 replies and withheld natural stop at the saved endpoint in another 58.
+All 866 stock-parser successes remained possible. Checking the full Qwen
+vocabulary at the three control-character errors from the separate 298-reply
+replay confirmed that the literal tab or newline token was masked and a token
+for its JSON escape remained eligible.
+
+All five high-effort objects with missing fields and the separate Cython
+budget-8192 example received the original instructions for `analysis`, `plan`
+and `commands` in the physical prompt. The first user message matched the HTTP
+body after trimming its 41 trailing whitespace bytes in each case. These six
+omissions occurred despite the field instructions reaching the model. An
+original GPU trial is needed to measure what the model generates after a token
+is blocked. [Results and original receipt hashes](development/validation/mini-object-grammar-stock-suites-2026-11-21.json).
+
 For a new first-draw capture, build the reader entries from
 `python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.
 The command imports the two selected files together in an isolated interpreter

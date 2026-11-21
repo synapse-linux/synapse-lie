@@ -9,6 +9,13 @@ fields. These results measure grammar decisions on saved bytes. Fresh generation
 and original-task wall time with this option still require a GPU trial.
 [Cohort and divergence offsets](development/validation/mini-prefixed-object-cohort-r1331-2026-11-21.json).
 
+The same grammar accepted all 866 historical stock-parser successes in the full
+R1094 medium and R1118 high runs. Of their 81 parser failures, 18 included a
+refused byte, 58 ended before the grammar permitted a natural stop, and five
+were well-formed objects missing required fields. For all five, the physical
+input contained the original field instructions.
+[Full-suite replay and real vocabulary checks](development/validation/mini-object-grammar-stock-suites-2026-11-21.json).
+
 ## 2026-11-21 — Original Cython Mini task with the answer guard
 
 The stock verifier passed 11/11 checks in 24 min 25 s with medium thinking,

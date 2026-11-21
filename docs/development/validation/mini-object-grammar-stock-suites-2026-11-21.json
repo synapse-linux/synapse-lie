@@ -1,0 +1,447 @@
+{
+  "classification": "Offline sampler audit of physical output and original Harbor trajectories",
+  "result_basis": {
+    "scored_trials_added": 0,
+    "replacement_generation_executed": false,
+    "commands_executed": false,
+    "unit": "one native agent reply",
+    "stock_agent_replies": 947
+  },
+  "totals": {
+    "stock_accept_complete": 866,
+    "stock_reject_byte": 18,
+    "stock_reject_incomplete": 58,
+    "stock_reject_complete": 5
+  },
+  "suites": [
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "original_turns": 546,
+      "native_rejections": 49,
+      "by_native_outcome": {
+        "accepted": {
+          "complete": 497
+        },
+        "NO_JSON_OBJECT": {
+          "byte": 7,
+          "incomplete": 15
+        },
+        "EMPTY_FINAL": {
+          "incomplete": 15
+        },
+        "INVALID_JSON": {
+          "byte": 7
+        },
+        "MISSING_FIELDS": {
+          "complete": 5
+        }
+      },
+      "accepted_but_excluded": [],
+      "backend_requests_without_native_turn": 1
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "plan_sha256": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "original_turns": 401,
+      "native_rejections": 32,
+      "by_native_outcome": {
+        "accepted": {
+          "complete": 369
+        },
+        "NO_JSON_OBJECT": {
+          "byte": 3,
+          "incomplete": 26
+        },
+        "EMPTY_FINAL": {
+          "incomplete": 2
+        },
+        "INVALID_JSON": {
+          "byte": 1
+        }
+      },
+      "accepted_but_excluded": [],
+      "backend_requests_without_native_turn": 0
+    }
+  ],
+  "model_vocabulary_mask_probe": {
+    "probe_sha256": "b53cefd224c22a71b588faa73647fe917c506741d9b1ee2db975023f9b08c2a3",
+    "source_sha256": "54bd2597b8099253a665111b35d590ea4c53bd602502dde1488e5db9df912d70",
+    "tokenizer_sha256": "2c1fe3665e20b93beeaffe73bb6329ec010eee5882a1a84f768392d0787f434d",
+    "vocabulary_ids": 248320,
+    "physical_stop_ids": [
+      248044,
+      248046
+    ],
+    "rows": [
+      {
+        "group": "selected_medium",
+        "task": "nginx-request-logging",
+        "turn": 3,
+        "physical_ids": 40,
+        "native_parser": "EMPTY_FINAL",
+        "expected": "incomplete",
+        "exit": 0,
+        "accepted_physical_prefix": 40,
+        "first_refused_id": -1,
+        "raw_offset": 172,
+        "refused_byte": -1,
+        "both_stops_allowed": false,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248318,
+        "distinct_cached_masks": 1,
+        "host_replay_seconds": 0.208613
+      },
+      {
+        "group": "selected_medium",
+        "task": "regex-log",
+        "turn": 1,
+        "physical_ids": 43201,
+        "native_parser": "accepted",
+        "expected": "complete",
+        "exit": 0,
+        "accepted_physical_prefix": 43201,
+        "first_refused_id": -1,
+        "raw_offset": 103482,
+        "refused_byte": -1,
+        "both_stops_allowed": true,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248320,
+        "distinct_cached_masks": 44,
+        "host_replay_seconds": 1.9308
+      },
+      {
+        "group": "selected_medium",
+        "task": "regex-log",
+        "turn": 3,
+        "physical_ids": 3719,
+        "native_parser": "accepted",
+        "expected": "complete",
+        "exit": 0,
+        "accepted_physical_prefix": 3719,
+        "first_refused_id": -1,
+        "raw_offset": 9337,
+        "refused_byte": -1,
+        "both_stops_allowed": true,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248320,
+        "distinct_cached_masks": 42,
+        "host_replay_seconds": 1.94566
+      },
+      {
+        "group": "selected_medium",
+        "task": "sqlite-with-gcov",
+        "turn": 8,
+        "physical_ids": 192,
+        "native_parser": "EMPTY_FINAL",
+        "expected": "incomplete",
+        "exit": 0,
+        "accepted_physical_prefix": 192,
+        "first_refused_id": -1,
+        "raw_offset": 817,
+        "refused_byte": -1,
+        "both_stops_allowed": false,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248318,
+        "distinct_cached_masks": 1,
+        "host_replay_seconds": 0.147553
+      },
+      {
+        "group": "selected_medium",
+        "task": "llm-inference-batching-scheduler",
+        "turn": 29,
+        "physical_ids": 2111,
+        "native_parser": "INVALID_JSON",
+        "expected": "byte 2966",
+        "exit": 0,
+        "accepted_physical_prefix": 1134,
+        "first_refused_id": 8544,
+        "raw_offset": 2966,
+        "refused_byte": 9,
+        "both_stops_allowed": false,
+        "escaped_piece_allowed": true,
+        "next_token_support": 245715,
+        "distinct_cached_masks": 21,
+        "host_replay_seconds": 2.15989
+      },
+      {
+        "group": "selected_medium",
+        "task": "build-cython-ext",
+        "turn": 36,
+        "physical_ids": 62,
+        "native_parser": "EMPTY_FINAL",
+        "expected": "incomplete",
+        "exit": 0,
+        "accepted_physical_prefix": 62,
+        "first_refused_id": -1,
+        "raw_offset": 306,
+        "refused_byte": -1,
+        "both_stops_allowed": false,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248318,
+        "distinct_cached_masks": 1,
+        "host_replay_seconds": 0.216359
+      },
+      {
+        "group": "selected_medium",
+        "task": "build-cython-ext",
+        "turn": 39,
+        "physical_ids": 675,
+        "native_parser": "accepted",
+        "expected": "complete",
+        "exit": 0,
+        "accepted_physical_prefix": 675,
+        "first_refused_id": -1,
+        "raw_offset": 2324,
+        "refused_byte": -1,
+        "both_stops_allowed": true,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248320,
+        "distinct_cached_masks": 42,
+        "host_replay_seconds": 5.28013
+      },
+      {
+        "group": "budget8192",
+        "task": "build-cython-ext",
+        "turn": 8,
+        "physical_ids": 2725,
+        "native_parser": "NO_JSON_OBJECT",
+        "expected": "byte 1529",
+        "exit": 0,
+        "accepted_physical_prefix": 395,
+        "first_refused_id": 198,
+        "raw_offset": 1529,
+        "refused_byte": 10,
+        "both_stops_allowed": false,
+        "escaped_piece_allowed": true,
+        "next_token_support": 245674,
+        "distinct_cached_masks": 12,
+        "host_replay_seconds": 1.77392
+      },
+      {
+        "group": "budget8192",
+        "task": "build-cython-ext",
+        "turn": 17,
+        "physical_ids": 114,
+        "native_parser": "MISSING_FIELDS",
+        "expected": "complete",
+        "exit": 0,
+        "accepted_physical_prefix": 114,
+        "first_refused_id": -1,
+        "raw_offset": 413,
+        "refused_byte": -1,
+        "both_stops_allowed": true,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248320,
+        "distinct_cached_masks": 7,
+        "host_replay_seconds": 2.20192
+      },
+      {
+        "group": "answer_guard",
+        "task": "build-cython-ext",
+        "turn": 27,
+        "physical_ids": 300,
+        "native_parser": "NO_JSON_OBJECT",
+        "expected": "byte 977",
+        "exit": 0,
+        "accepted_physical_prefix": 285,
+        "first_refused_id": 198,
+        "raw_offset": 977,
+        "refused_byte": 10,
+        "both_stops_allowed": false,
+        "escaped_piece_allowed": true,
+        "next_token_support": 245715,
+        "distinct_cached_masks": 33,
+        "host_replay_seconds": 3.28271
+      },
+      {
+        "group": "answer_guard",
+        "task": "build-cython-ext",
+        "turn": 28,
+        "physical_ids": 231,
+        "native_parser": "accepted",
+        "expected": "complete",
+        "exit": 0,
+        "accepted_physical_prefix": 231,
+        "first_refused_id": -1,
+        "raw_offset": 692,
+        "refused_byte": -1,
+        "both_stops_allowed": true,
+        "escaped_piece_allowed": false,
+        "next_token_support": 248320,
+        "distinct_cached_masks": 39,
+        "host_replay_seconds": 2.21263
+      }
+    ],
+    "classification": "CPU physical-vocabulary sampler masks, offline recorded output, no model generation",
+    "passed": true
+  },
+  "missing_fields_input_check": {
+    "scope": "Archived missing-field turns, native syntax replay and physical input verification",
+    "cases": [
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "headless-terminal",
+        "turn": 12,
+        "missing": [
+          "commands"
+        ],
+        "request_sha256": "82393424a151b872cfb5759e618271df4d23812d958c60a93a90fb23e8e630b1",
+        "physical_prompt_sha256": "bfd5f4a21f131d26b0df9a9b456c66fa704ce7e1bd56eff539ae6d0dafe5828f",
+        "physical_reply_sha256": "a960cf868b669904d11d242f3cd9ccebf3440ef1c24cafa51bc892133d00e849",
+        "input_ids": 10533,
+        "instruction_byte_offsets": {
+          "analysis": 1070,
+          "plan": 1123,
+          "commands": 1162
+        },
+        "rendered_first_user_bytes": 3886,
+        "original_first_user_bytes": 3927,
+        "matches_renderer_strip": true,
+        "leading_trimmed": 0,
+        "trailing_trimmed": 41,
+        "first_user_message_fully_present": false,
+        "all_field_instructions_present": true
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "headless-terminal",
+        "turn": 16,
+        "missing": [
+          "commands"
+        ],
+        "request_sha256": "587eee20721a54a0652de4638587b25bd5cbd57fcacb51122d33311379e32973",
+        "physical_prompt_sha256": "8e81345f8e6193c9fd241b972d8b4a0cc45679b6cf36faf25e228ae50269a0f5",
+        "physical_reply_sha256": "2ac5920c8f9693ec9012a6497969c8ac52283d07c89f97db1dc911b5a0b0e5ec",
+        "input_ids": 32233,
+        "instruction_byte_offsets": {
+          "analysis": 1070,
+          "plan": 1123,
+          "commands": 1162
+        },
+        "rendered_first_user_bytes": 3886,
+        "original_first_user_bytes": 3927,
+        "matches_renderer_strip": true,
+        "leading_trimmed": 0,
+        "trailing_trimmed": 41,
+        "first_user_message_fully_present": false,
+        "all_field_instructions_present": true
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "extract-elf",
+        "turn": 13,
+        "missing": [
+          "plan"
+        ],
+        "request_sha256": "d853c224bab8ccb60a0b22ea8212c5c9d71637925b956478a8e351e02b3b3f97",
+        "physical_prompt_sha256": "e1cc458767f856f758356b5ce5d12daf27e6ade4f142358ca9b5d88f5d1eadfd",
+        "physical_reply_sha256": "2281723dbbcaeb89adff6553171741109a5c8a961e0362303ed431a52de9207f",
+        "input_ids": 23687,
+        "instruction_byte_offsets": {
+          "analysis": 1070,
+          "plan": 1123,
+          "commands": 1162
+        },
+        "rendered_first_user_bytes": 3811,
+        "original_first_user_bytes": 3852,
+        "matches_renderer_strip": true,
+        "leading_trimmed": 0,
+        "trailing_trimmed": 41,
+        "first_user_message_fully_present": false,
+        "all_field_instructions_present": true
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "overfull-hbox",
+        "turn": 5,
+        "missing": [
+          "commands"
+        ],
+        "request_sha256": "bac6f30532b0f27027c251dc63ac9c98588cac214eaf6e68b6242f032637d007",
+        "physical_prompt_sha256": "35debd07dbbc058112ad80cd9d93ad4b198eaa47c5ef46d1583f398459b8b81b",
+        "physical_reply_sha256": "708f6d3dc67f9a8046bc678e80db3f176eb039c3d580702b76ee7ec3518c48fa",
+        "input_ids": 6694,
+        "instruction_byte_offsets": {
+          "analysis": 1070,
+          "plan": 1123,
+          "commands": 1162
+        },
+        "rendered_first_user_bytes": 3497,
+        "original_first_user_bytes": 3538,
+        "matches_renderer_strip": true,
+        "leading_trimmed": 0,
+        "trailing_trimmed": 41,
+        "first_user_message_fully_present": false,
+        "all_field_instructions_present": true
+      },
+      {
+        "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+        "task": "mteb-retrieve",
+        "turn": 25,
+        "missing": [
+          "analysis",
+          "plan",
+          "commands"
+        ],
+        "request_sha256": "a4cf3ea8187826249428899879a6016ee159df04fc1c3f18b75938aec386c5bc",
+        "physical_prompt_sha256": "b53c90eeaf84463fdadb193cee7c9040f50ab46612b97450dcefe0338cfa0caf",
+        "physical_reply_sha256": "17448ee473ab481bcd31dbf22f65a87c749d87563457a256045f409abdb8f000",
+        "input_ids": 25599,
+        "instruction_byte_offsets": {
+          "analysis": 1070,
+          "plan": 1123,
+          "commands": 1162
+        },
+        "rendered_first_user_bytes": 3529,
+        "original_first_user_bytes": 3570,
+        "matches_renderer_strip": true,
+        "leading_trimmed": 0,
+        "trailing_trimmed": 41,
+        "first_user_message_fully_present": false,
+        "all_field_instructions_present": true
+      },
+      {
+        "scope": "halo-q2-mini-cython-budget8192-20261121-r1293",
+        "task": "build-cython-ext",
+        "turn": 17,
+        "missing": [
+          "commands"
+        ],
+        "request_sha256": "3ad7ad24892ee6757a2888002a2d7f1e220bc20964d90c212a1520b07cf08c1b",
+        "physical_prompt_sha256": "bcadcc10875fc2e229c6bf7a6b8fdbebce54b316c2b7584f1e81923e82ed02f0",
+        "physical_reply_sha256": "8d4b507352c248199cd363768541340ae79f8bf8dad9d55814d3169a5e8a4512",
+        "input_ids": 31627,
+        "instruction_byte_offsets": {
+          "analysis": 833,
+          "plan": 886,
+          "commands": 925
+        },
+        "rendered_first_user_bytes": 4745,
+        "original_first_user_bytes": 4786,
+        "matches_renderer_strip": true,
+        "leading_trimmed": 0,
+        "trailing_trimmed": 41,
+        "first_user_message_fully_present": false,
+        "all_field_instructions_present": true
+      }
+    ],
+    "all_original_required_field_instructions_present": true,
+    "new_inference": false,
+    "commands_executed": false
+  },
+  "method_sha256": {
+    "suite-grammar.py": "0b3c7eab9739afd5797c6398be902d11bab54ebd7b30a39d1f40f693b2a02a55",
+    "check-masks.py": "56c2b9e7a4d35882fb4baf22bb4dc0ecb15713b1b8395a8d915c46385f352bc5",
+    "mask-probe.cpp": "54bd2597b8099253a665111b35d590ea4c53bd602502dde1488e5db9df912d70",
+    "field-input.py": "4ba250f8a3d8de63b69c2dff03f2ad3f92e77fbacee687749d81db831c47e0ee"
+  },
+  "stock_parser_sha256": "ba7eeaeb28e2f72ecdc5850617c77cc571692c68698306637cc2cfed41130688",
+  "decoder_sha256": "2a6fd488b60d204f1a4c80c0ed0ef2f42f24c5870298c424b1961f0accaca34f",
+  "limitations": [
+    "Grammar decisions describe the archived outputs and their endpoints. Replacement tokens and task outcomes require new original runs.",
+    "The input comparison covers five high-effort missing-field turns and one Cython budget-8192 turn."
+  ]
+}
