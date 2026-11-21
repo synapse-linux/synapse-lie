@@ -1,0 +1,213 @@
+{
+  "scope": "Read-only CPU replay of previously scored native Mini replies",
+  "new_model_requests": 0,
+  "commands_executed": 0,
+  "prompt_validation_sha256": "eefc49ddac63e80c1819ace9c5a4cc9c4982605dceb278b6569d467473c807f1",
+  "source_sha256": {
+    "field-shape.py": "47fffb63db67fd52c894a36ea1511cab91b318b757f67523fa938f2acc455423",
+    "forced-marker.py": "f80a92eab5e31c56b202fd81783d50f7703d445fcc7b34101cacac424a7a2600",
+    "mask-difference.cpp": "662debd3f322a6171092660e1f74200c4c369c30e275a213f66b50daa00996d6",
+    "reasoning-masks.py": "a1896012a248fbc210501e47374a336785c6a12a5cec7ee9b2190d2d9767e3b7"
+  },
+  "object_grammar_reader_sha256": "13994d91dc1663931612f30e38d9017e64aeb5a5593dcb4dd86d4971105288f6",
+  "prior_input_artifacts": [
+    {
+      "task": "headless-terminal",
+      "turn": 12,
+      "physical_prompt_sha256": "bfd5f4a21f131d26b0df9a9b456c66fa704ce7e1bd56eff539ae6d0dafe5828f",
+      "physical_reply_sha256": "a960cf868b669904d11d242f3cd9ccebf3440ef1c24cafa51bc892133d00e849"
+    },
+    {
+      "task": "headless-terminal",
+      "turn": 16,
+      "physical_prompt_sha256": "8e81345f8e6193c9fd241b972d8b4a0cc45679b6cf36faf25e228ae50269a0f5",
+      "physical_reply_sha256": "2ac5920c8f9693ec9012a6497969c8ac52283d07c89f97db1dc911b5a0b0e5ec"
+    },
+    {
+      "task": "extract-elf",
+      "turn": 13,
+      "physical_prompt_sha256": "e1cc458767f856f758356b5ce5d12daf27e6ade4f142358ca9b5d88f5d1eadfd",
+      "physical_reply_sha256": "2281723dbbcaeb89adff6553171741109a5c8a961e0362303ed431a52de9207f"
+    },
+    {
+      "task": "overfull-hbox",
+      "turn": 5,
+      "physical_prompt_sha256": "35debd07dbbc058112ad80cd9d93ad4b198eaa47c5ef46d1583f398459b8b81b",
+      "physical_reply_sha256": "708f6d3dc67f9a8046bc678e80db3f176eb039c3d580702b76ee7ec3518c48fa"
+    },
+    {
+      "task": "mteb-retrieve",
+      "turn": 25,
+      "physical_prompt_sha256": "b53c90eeaf84463fdadb193cee7c9040f50ab46612b97450dcefe0338cfa0caf",
+      "physical_reply_sha256": "17448ee473ab481bcd31dbf22f65a87c749d87563457a256045f409abdb8f000"
+    },
+    {
+      "task": "build-cython-ext",
+      "turn": 17,
+      "physical_prompt_sha256": "bcadcc10875fc2e229c6bf7a6b8fdbebce54b316c2b7584f1e81923e82ed02f0",
+      "physical_reply_sha256": "8d4b507352c248199cd363768541340ae79f8bf8dad9d55814d3169a5e8a4512"
+    }
+  ],
+  "field_omissions": [
+    {
+      "task": "headless-terminal",
+      "turn": 12,
+      "trajectory_sha256": "6f07f1041c55564c8c9acabf6fa9c7f48d2f5952fb3fb9232447f9423dba7df9",
+      "missing": [
+        "commands"
+      ],
+      "outer_field_count": 3,
+      "missing_keys_nested_elsewhere": [],
+      "case_only_key_changes": [],
+      "extra_object_count": 0,
+      "later_stock_accepted_objects": 0,
+      "nested_stock_accepted_objects": 0,
+      "rejected_with_recorded_actions": false,
+      "next_turn_accepted": false
+    },
+    {
+      "task": "headless-terminal",
+      "turn": 16,
+      "trajectory_sha256": "6f07f1041c55564c8c9acabf6fa9c7f48d2f5952fb3fb9232447f9423dba7df9",
+      "missing": [
+        "commands"
+      ],
+      "outer_field_count": 4,
+      "missing_keys_nested_elsewhere": [],
+      "case_only_key_changes": [],
+      "extra_object_count": 0,
+      "later_stock_accepted_objects": 0,
+      "nested_stock_accepted_objects": 0,
+      "rejected_with_recorded_actions": false,
+      "next_turn_accepted": true
+    },
+    {
+      "task": "extract-elf",
+      "turn": 13,
+      "trajectory_sha256": "1f02accb7496386d2cb8cd89a1b549d80ba262911e5ecc8afe5ac9833dd37f03",
+      "missing": [
+        "plan"
+      ],
+      "outer_field_count": 2,
+      "missing_keys_nested_elsewhere": [],
+      "case_only_key_changes": [],
+      "extra_object_count": 0,
+      "later_stock_accepted_objects": 0,
+      "nested_stock_accepted_objects": 0,
+      "rejected_with_recorded_actions": false,
+      "next_turn_accepted": true
+    },
+    {
+      "task": "overfull-hbox",
+      "turn": 5,
+      "trajectory_sha256": "7d7517c2f13e72de264463e9fb2a487a6b170ddae831364ff9f3a4acb75a5eb6",
+      "missing": [
+        "commands"
+      ],
+      "outer_field_count": 2,
+      "missing_keys_nested_elsewhere": [],
+      "case_only_key_changes": [],
+      "extra_object_count": 0,
+      "later_stock_accepted_objects": 0,
+      "nested_stock_accepted_objects": 0,
+      "rejected_with_recorded_actions": false,
+      "next_turn_accepted": true
+    },
+    {
+      "task": "mteb-retrieve",
+      "turn": 25,
+      "trajectory_sha256": "3f45f0c5def9dac2c6f66c9841cbdcb3c2ad77f3eb8f90fb428329b6d20d6dbd",
+      "missing": [
+        "analysis",
+        "commands",
+        "plan"
+      ],
+      "outer_field_count": 0,
+      "missing_keys_nested_elsewhere": [],
+      "case_only_key_changes": [],
+      "extra_object_count": 0,
+      "later_stock_accepted_objects": 0,
+      "nested_stock_accepted_objects": 0,
+      "rejected_with_recorded_actions": false,
+      "next_turn_accepted": true
+    },
+    {
+      "task": "build-cython-ext",
+      "turn": 17,
+      "trajectory_sha256": "93c570b3c84494d39e29c8b31af33115d17c7622947402c2dc97f209870a6f37",
+      "missing": [
+        "commands"
+      ],
+      "outer_field_count": 2,
+      "missing_keys_nested_elsewhere": [],
+      "case_only_key_changes": [],
+      "extra_object_count": 0,
+      "later_stock_accepted_objects": 0,
+      "nested_stock_accepted_objects": 0,
+      "rejected_with_recorded_actions": false,
+      "next_turn_accepted": true
+    }
+  ],
+  "forced_8192": {
+    "rows": [
+      {
+        "task": "build-cython-ext",
+        "turn": 6,
+        "physical_sha256": "4078533433e1f49f08671857da1c8b91071e7ce97f824fb65d06807af06cbea1",
+        "forced_close_accepted": true,
+        "stop_permitted_immediately_after_close": false,
+        "object_permitted_after_close": true,
+        "recorded_full_reply_state": "complete",
+        "stock_parser_accepted": true
+      },
+      {
+        "task": "regex-log",
+        "turn": 1,
+        "physical_sha256": "cd493aec9aaa9572adbcc3990f79542becebc10b6baa9c252cff29847a39dfb9",
+        "forced_close_accepted": true,
+        "stop_permitted_immediately_after_close": false,
+        "object_permitted_after_close": true,
+        "recorded_full_reply_state": "complete",
+        "stock_parser_accepted": true
+      },
+      {
+        "task": "llm-inference-batching-scheduler",
+        "turn": 13,
+        "physical_sha256": "759e016a9d5cef7c8f5bec4b1e125968846b175dd429513c1804092803a82a84",
+        "forced_close_accepted": true,
+        "stop_permitted_immediately_after_close": false,
+        "object_permitted_after_close": true,
+        "recorded_full_reply_state": "complete",
+        "stock_parser_accepted": true
+      }
+    ],
+    "physical_close_ids": [
+      198,
+      248069,
+      271
+    ],
+    "new_generation": false,
+    "stock_scored_trials_added": 0
+  },
+  "limitations": [
+    "No continuation was resampled.",
+    "A syntactically complete object can omit required fields.",
+    "The original parser accepted the three recorded full replies after the forced reasoning close."
+  ],
+  "matched_nonempty_control_reasoning_masks": {
+    "scope": "halo-q2-mini-cython-answer-20261121-r1330",
+    "turn": 6,
+    "physical_output_sha256": "6021cfb53f8a66f248b3e4f3a25fbd74c0d79549be54e6dc24fb768f9bd0035a",
+    "reasoning_tokens": 6637,
+    "physical_steps": 6637,
+    "vocabulary_ids": 248320,
+    "distinct_mask_pairs": 2,
+    "steps_with_different_support": 0,
+    "max_differing_ids": 0,
+    "differences_for_stop_ids": 0,
+    "positions_allowing_reason_close_in_both": 6637,
+    "standalone_close_observed": true,
+    "host_probe_sha256": "19658cadff356d56855457260bfda025d3432a21c447fee5bef9cc5dfc6570ed",
+    "full_receipt_sha256": "1785d789e38e91bf829b712d366cdf533f5aafb36b97e5302ddf3f3539e66fe2"
+  }
+}

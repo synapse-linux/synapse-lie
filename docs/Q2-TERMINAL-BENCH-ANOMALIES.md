@@ -142,6 +142,25 @@ omissions occurred despite the field instructions reaching the model. An
 original GPU trial is needed to measure what the model generates after a token
 is blocked. [Results and original receipt hashes](development/validation/mini-object-grammar-stock-suites-2026-11-21.json).
 
+In six archived missing-field failures, the omitted keys also remained absent
+from nested objects and from alternative capitalizations of the top-level keys.
+The replies contained no subsequent complete object that Harbor could select.
+Harbor executed zero commands on these six turns and accepted the immediately
+following reply in five cases.
+
+Three recorded requests reached LIE’s 8,192-token reasoning budget, one each
+in Cython, regex-log and the batching scheduler. At each forced-close boundary,
+the object grammar accepted the physical close-marker IDs, withheld natural
+stop and allowed the answer to start with an object. It also accepted all
+three complete answers that the stock Harbor parser had accepted. In the
+longest reasoning turn of the previous Cython trial, the nonempty and object
+policies allowed exactly the same vocabulary IDs at all 6,637 positions
+through the close marker. Both allowed the standalone close at every position.
+This CPU
+replay establishes compatibility for these recorded paths. Timing and task
+quality with both controls enabled require fresh model generation.
+[Original reply hashes and replay outcomes](development/validation/mini-object-budget-compatibility-2026-11-21.json).
+
 For a new first-draw capture, build the reader entries from
 `python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.
 The command imports the two selected files together in an isolated interpreter
