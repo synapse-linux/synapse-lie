@@ -202,6 +202,16 @@ Cython turns. These are changes to token scores on saved replies. The effect
 on an original task needs an end-to-end run.
 [Paired continuations, original-turn exposure and release receipts](development/validation/mini-cython-dry-cycle-r1333-2026-11-21.json).
 
+Replaying the current report-only detector on all 547 physical requests in
+the high suite and 401 in the medium suite found zero reasoning-loop alerts.
+One medium request triggered an alert in the visible answer. In the 31-request
+Cython trial, all four alerts occurred in reasoning on the same request.
+The first fired at output token 28,838. The final sustained cycle fired at
+34,821. This gives a narrower point at which to intervene than applying a
+longer penalty history to every answer. It does not predict the answer or
+score after an intervention.
+[Historical episode offsets and source hashes](development/validation/mini-cython-loop-trigger-exposure-2026-11-21.json).
+
 Some previously accepted replies exceeded an 8,192-token reasoning cap.
 Ten of 401 turns in the archived medium suite exceeded it. Harbor accepted all
 ten. In the high-effort suite, 54 of 546 exceeded it and Harbor accepted 46
