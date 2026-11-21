@@ -1,3 +1,18 @@
+## 2026-11-21 — Generation policy ABI 9
+
+`lie_generation_policy.recover_reasoning_draft_eos` enables per-job recovery
+for ordinary text chat with thinking and native end-of-turn stopping. Rebuild
+callers that allocate the generation policy or model profile. Explicit required
+answer policies take precedence. A bounded JSON object must finish on the last
+committed reasoning token. The budget must accommodate the model's full
+separator and at least one answer token.
+
+The additive owner-only `lie_sequence_resume_after_terminal(sequence, position, error)`
+requires a sampled stop excluded from the physical history. The Qwen HIP adapter
+checks the committed position before clearing the stop. The sampler, KV and
+physical token history carry forward. Providers without the capability return
+`LIE_UNSUPPORTED`. The core then publishes their ordinary stop.
+
 ## 2026-11-21 — Generation policy ABI 8
 
 `lie_generation_policy.close_repeated_reasoning_object` opts plain thinking chat into the existing object-answer constraint and the adjacent-draft close. The server captures the setting on admission to the shared core. Each eligible job owns a bounded scanner until retirement. Raw completions, requests with tools, explicit response formats, and chat with thinking off bypass it. Rebuild callers that allocate the generation policy or model profile. Forced close tokens use the existing provider and accounting contracts.

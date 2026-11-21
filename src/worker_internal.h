@@ -41,6 +41,7 @@ struct lie_job {
   lie_reasoning_decoder reasoning;
   lie_reasoning_format reasoning_format; /* Immutable admission copy. */
   lie_reasoning_draft *reasoning_draft;
+  bool close_repeated_reasoning_object, recover_reasoning_draft_eos;
   bool thinking_started;
   lie_job_completion_info completion; /* Job gate; final physical observation. */
   lie_loop_options loop_options;

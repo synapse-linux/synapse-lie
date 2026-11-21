@@ -11,7 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int replay(lie_qwen_tokenizer *tok, const char *path) {
+static int replay(lie_qwen_tokenizer *tok, const char *path, bool terminal_boundary) {
     struct json_object *ids = json_object_from_file(path);
     if (!ids || !json_object_is_type(ids, json_type_array)) return 1;
     lie_reasoning_format fmt = {.abi_version = LIE_REASONING_FORMAT_ABI, .struct_bytes = sizeof(fmt),
@@ -48,8 +48,13 @@ static int replay(lie_qwen_tokenizer *tok, const char *path) {
             } else left[phase] = 8;
         }
     }
+    bool ended = dec.active && !dec.pending_bytes && lie_reasoning_draft_ended(draft);
     free(draft);
     json_object_put(ids);
+    if (terminal_boundary) {
+        puts(ended ? "1" : "0");
+        return 0;
+    }
     for (unsigned i = 0; i < 8; ++i)
         printf("%zu %zu%c", hit[i], scalar[i], i == 7 ? '\n' : ' ');
     return 0;
@@ -74,7 +79,10 @@ int main(int argc, char **argv) {
     free(bytes);
     if (lie_qwen_tokenizer_open(cat, &tok, &err) != LIE_OK) return 2;
     lie_gguf_catalog_close(&cat);
-    for (int i = 3; i < argc; ++i) if (replay(tok, argv[i])) return 1;
+    bool terminal_boundary = !strcmp(argv[3], "--terminal-boundary");
+    if (terminal_boundary && argc < 5) return 2;
+    for (int i = terminal_boundary ? 4 : 3; i < argc; ++i)
+        if (replay(tok, argv[i], terminal_boundary)) return 1;
     lie_qwen_tokenizer_close(&tok);
     return 0;
 }

@@ -33,11 +33,12 @@ int main(void) {
     const char first[] = "{\"a\":1}";
     lie_reasoning_draft_token(s, first, sizeof(first) - 1);
     assert(lie_reasoning_draft_single_step(s));
+    assert(lie_reasoning_draft_ended(s) && !lie_reasoning_draft_matched(s));
     const char second[] = "\n{\"a\":2}\n";
     lie_reasoning_draft_token(s, second, sizeof(second) - 1);
     assert(lie_reasoning_draft_matched(s)); /* Same token includes whitespace. */
     lie_reasoning_draft_token(s, "", 0);
-    assert(!lie_reasoning_draft_matched(s));
+    assert(!lie_reasoning_draft_matched(s) && !lie_reasoning_draft_ended(s));
     for (unsigned i = 0; i < 257; ++i) lie_reasoning_draft_token(s, " ", 1);
     assert(!lie_reasoning_draft_single_step(s));
     const char open[] = "\n{\"a\":\"";
@@ -45,5 +46,6 @@ int main(void) {
     for (unsigned i = 0; i < 17000; ++i) lie_reasoning_draft_token(s, "a", 1);
     lie_reasoning_draft_token(s, "\"}", 2);
     assert(!lie_reasoning_draft_single_step(s) && !lie_reasoning_draft_matched(s));
+    assert(!lie_reasoning_draft_ended(s));
     free(s);
 }

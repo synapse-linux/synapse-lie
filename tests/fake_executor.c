@@ -306,6 +306,8 @@ lie_status lie_model_chat_tokens(lie_model *m, const lie_chat_message *messages,
     if(!strcmp(text,"TOKEN-LOOP"))mode=114;
     if(!strcmp(text,"LONG-TOKEN-LOOP"))mode=122;
     if(!strcmp(text,"REPEATED-OBJECT"))mode=123;
+    if(!strcmp(text,"HIDDEN-OBJECT-EOS"))mode=124;
+    if(!strcmp(text,"STALE-HIDDEN-OBJECT"))mode=125;
     if(!strcmp(text,"REASONING-CLOSED-EMPTY"))mode=115;
     if(!strcmp(text,"REASONING-WHITESPACE"))mode=116;
     if(!strcmp(text,"REASONING-WHITESPACE-TEXT"))mode=117;
@@ -459,6 +461,8 @@ static lie_status fixture_prefill(lie_sequence *s, const int32_t *tokens, size_t
      * so the core's final required-tool/schema checks are exercised. */
     if (s->mode == 112 || s->mode == 113 || s->mode == 121)
       s->constrained_output = NULL;
+    if (s->mode == 124) s->constrained_output = "{\"action\":1}";
+    if (s->mode == 125) s->constrained_output = "{\"action\":1}more";
     if (s->mode == 123)
       s->constrained_output = "{\"answer\":1}\n{\"answer\":2}more words</think>{\"ok\":true}";
     if (s->mode == 121) s->mode = 0; /* Explicit faulty provider: plain output despite required tool. */
@@ -713,6 +717,14 @@ lie_status lie_model_reasoning_close_tokens(lie_model *m, int32_t *p,
   if (capacity < *required) return error(e, LIE_BUFFER_SMALL, "fixture close capacity");
   for (size_t i = 0; i < *required; ++i) p[i] = 128 + close[i];
   return LIE_OK;
+}
+lie_status lie_sequence_resume_after_terminal(lie_sequence *s, uint32_t position, lie_error *e) {
+    owner(s->model);
+    if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
+    if (!s->terminal_selected || s->position != position || s->forced)
+        return error(e, LIE_INVALID, "invalid synthetic terminal frontier");
+    s->terminal_selected = false;
+    return LIE_OK;
 }
 lie_status lie_sequence_force_next_token(lie_sequence *s, int32_t token, lie_error *e) {
   owner(s->model);

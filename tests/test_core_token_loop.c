@@ -294,6 +294,29 @@ static void run(bool mtp) {
   lie_job_info short_result = consume(short_job);
   assert(short_result.finish == LIE_FINISH_LENGTH && !short_result.forced_reasoning_tokens);
   lie_job_release(short_job);
+  defaults.close_repeated_reasoning_object = false;
+  for (unsigned enabled = 0; enabled < 2; ++enabled) {
+    defaults.recover_reasoning_draft_eos = enabled != 0;
+    assert(lie_core_set_generation_policy(c, &defaults, NULL) == LIE_OK);
+    lie_job *job = submit_with(c, "HIDDEN-OBJECT-EOS", true, 96, 0);
+    lie_job_info info = consume(job);
+    unsigned draft = strlen("{\"action\":1}");
+    unsigned suffix = strlen("\n</think>\n\n");
+    assert(info.finish == LIE_FINISH_STOP && info.forced_reasoning_tokens == (enabled ? suffix : 0));
+    assert(info.output_tokens == draft + (enabled ? suffix + strlen("Budget answer.") : 0));
+    assert(info.reasoning_tokens == draft + (enabled ? strlen("\n</think>") : 0));
+    lie_job_release(job);
+  }
+  /* The separator must leave at least one answer slot. Keep later text and
+   * ordinary natural stops, including when they share an MTP burst. */
+  const char *texts[] = { "HIDDEN-OBJECT-EOS", "STALE-HIDDEN-OBJECT", "REPEATED-OBJECT" };
+  unsigned limits[] = { strlen("{\"action\":1}\n</think>\n\n"), 96, 96 };
+  for (size_t i = 0; i < 3; ++i) {
+    lie_job *job = submit_with(c, texts[i], true, limits[i], 0);
+    lie_job_info info = consume(job);
+    assert(info.finish == LIE_FINISH_STOP && !info.forced_reasoning_tokens);
+    lie_job_release(job);
+  }
   lie_core_stop(c);
   wait_state(c, LIE_STOPPED);
   lie_core_destroy(c);

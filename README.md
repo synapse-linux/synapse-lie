@@ -1,3 +1,9 @@
+The shared core offers an experimental Qwen thinking-chat option,
+`--recover-reasoning-draft-eos`, in both server and bench. When the model selects
+end of turn immediately after completing a JSON object in reasoning, the core
+can emit the model's reasoning separator and let it sample a visible answer.
+The option defaults to off. [Scope and focused checks](docs/development/validation/mini-terminal-draft-recovery-r1351-2026-11-21.json).
+
 The [selected medium Mini comparison](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/MINI-MEDIUM-SELECTED-R1260.md)
 reports task wall times against Gufo and separates standalone parser warnings
 from warnings delivered with rejected replies. The ten-task cohort passed all

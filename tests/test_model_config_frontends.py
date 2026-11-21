@@ -418,6 +418,11 @@ def main(bench, server):
             for binary, base in ((bench, ["--suite", "core"]), (server, [])):
                 assert resolved(binary, [*base, *effort_args])["close_repeated_reasoning_object"] == (setting == "true")
                 assert resolved(binary, [*base, *effort_args, "--close-repeated-reasoning-object"])["close_repeated_reasoning_object"] is True
+        for setting in ("true", "false"):
+            effort_file.write_text(effort_base + f"  recover_reasoning_draft_eos: {setting}\n")
+            for binary, base in ((bench, ["--suite", "core"]), (server, [])):
+                assert resolved(binary, [*base, *effort_args])["recover_reasoning_draft_eos"] == (setting == "true")
+                assert resolved(binary, [*base, *effort_args, "--recover-reasoning-draft-eos"])["recover_reasoning_draft_eos"] is True
         effort_file.write_text(effort_base + "  reasoning_answer_reserve: 512\n")
         for binary, base in ((bench, ["--suite", "core"]), (server, [])):
             assert resolved(binary, [*base, *effort_args])["reasoning_answer_reserve"] == 512

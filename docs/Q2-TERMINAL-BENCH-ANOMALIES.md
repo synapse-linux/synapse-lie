@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## 2026-11-21 — Recovery after a hidden JSON draft at end of turn
+
+The shared core can commit the model's reasoning separator after a sampled end
+of turn on a complete hidden JSON draft. The model generates the visible reply.
+A CPU replay of six archived empty high-thinking turns recognized all six
+boundaries from their original token IDs. Four focused tests passed in normal
+and sanitizer builds, including AR and MTP lifecycle coverage. The Qwen HIP
+server compiled with GPU visibility masked. The option defaults to off. The
+last full Mini runs scored 16/19 each at medium and high.
+[Native boundary and build evidence](development/validation/mini-terminal-draft-recovery-r1351-2026-11-21.json).
+
 ## November 21 — Reproducing empty replies after a complete hidden draft
 
 Three original high-thinking turns ended with the end-of-turn token while their final JSON drafts were still in reasoning. On Strix Halo, a replay of each exact physical history reproduced the archived full target vocabulary row byte for byte. It rebuilt a checkpoint at the recorded cache boundary, using the original physical prompt. The raw end-of-turn probabilities below precede penalties and sampling filters.

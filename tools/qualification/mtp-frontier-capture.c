@@ -768,6 +768,8 @@ int main(int argc, char **argv) {
     size_t prompt_count=0, prefix_count=0;
     bool independent_prefix_oracle=false, continuation_only=false;
     bool require_reasoning_answer = false, require_reasoning_object = false;
+    uint64_t expected_terminal = 0;
+    json_object *resume_value = NULL;
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
         .temperature=1,.top_k=20,.top_p=.95};
     int32_t *prompt=input?tokens(input,"prompt_ids",&prompt_count):NULL;
@@ -807,6 +809,9 @@ int main(int argc, char **argv) {
         valid = valid && (!require_reasoning_object || require_reasoning_answer);
     }
     valid=valid&&(!continuation_only||((warmup_cycles||continuation_max_tokens)&&!independent_prefix_oracle));
+    if (input && json_object_object_get_ex(input, "resume_terminal_id", &resume_value))
+        valid = valid && continuation_only && continuation_max_tokens && !require_reasoning_answer &&
+            scalar(input, "resume_terminal_id", 0, INT32_MAX, &expected_terminal);
     json_object *restore_value = NULL;
     if (input && json_object_object_get_ex(input, "restore_prompt_tokens", &restore_value)) {
         valid = valid && (independent_prefix_oracle || continuation_only) &&
@@ -818,6 +823,7 @@ int main(int argc, char **argv) {
     /* A continuation returns immediately after its last bounded decode.
      * The other modes run additional verification arms from that position. */
     size_t end_position = prompt_count + prefix_count + warm_capacity;
+    if (resume_value) valid = valid && end_position < context;
     valid = valid && (continuation_only ? end_position <= context : end_position + 16 < context);
 #ifdef LIE_QUAL_FINAL_HEAD
     valid=valid&&!continuation_only; /* This mode exits at the observed frontier. */
@@ -1010,6 +1016,31 @@ int main(int argc, char **argv) {
     goto done;
 #endif
     if(independent_prefix_oracle)memcpy(forced_frontier,initial,vocab*sizeof(float));
+    if (resume_value) {
+        int32_t observed = -1, close[LIE_REASONING_CLOSE_MAX];
+        size_t count = 0;
+        uint32_t declared = 0, limit = 8;
+        lie_mtp_outcome stop = {0};
+        if (interrupted || lie_model_reasoning_close_tokens(model,close,LIE_REASONING_CLOSE_MAX,&count,&error)!=LIE_OK ||
+            !count || count>LIE_REASONING_CLOSE_MAX || count>context-end_position ||
+            lie_sequences_decode_mtp(&sequence,&limit,1,&stop,&error)!=LIE_OK || stop.status!=LIE_OK ||
+            stop.stop!=1 || stop.emitted || stop.position!=common_count ||
+            lie_sequence_terminal_token(sequence,&observed,&error)!=LIE_OK || observed!=(int32_t)expected_terminal ||
+            lie_model_token_is_stop(model,observed,&declared,&error)!=LIE_OK || declared!=1) goto done;
+        number(report,"sampled_terminal_before_resume",(uint32_t)observed);
+        number(report,"resume_position",stop.position);
+        if (lie_sequence_resume_after_terminal(sequence,stop.position,&error)!=LIE_OK ||
+            lie_sequence_terminal_token(sequence,&observed,&error)!=LIE_OK || observed!=-1 ||
+            !frontier(sequence,row,vocab,&error) || !blob(dir,"resumed-frontier.f32",row,vocab*sizeof(float),inventory) ||
+            memcmp(row,initial,vocab*sizeof(float))) goto done;
+        json_object *separator = json_object_new_array();
+        json_object_object_add(report,"committed_reasoning_close_ids",separator);
+        for (size_t i=0; i<count; ++i) {
+            if (!force_token(sequence,close[i],common_count+1,&error)) goto done;
+            ++common_count;
+            json_object_array_add(separator,json_object_new_int(close[i]));
+        }
+    }
     /* An optional bounded real MTP warmup lets the unchanged adaptive policy
      * explore deeper chains. Save every new token; never call this the exact
      * original frontier, force acceptance, or infer width from the reservation. */
@@ -1042,7 +1073,7 @@ int main(int argc, char **argv) {
         }
         if(!continuation_only&&out.drafted==7&&out.accepted==7)break;
     }
-    number(report,"common_frontier_tokens",common_count);number(report,"new_warmup_tokens",common_count-prompt_count-prefix_count);
+    number(report,"common_frontier_tokens",common_count);number(report,"new_warmup_tokens",warm_count);
     if(continuation_only) {
         boolean(report,"continuation_natural_stop",continuation_stop);
         number(report,"continuation_cycles",json_object_array_length(warmup));

@@ -18,7 +18,7 @@ typedef struct {
 struct lie_reasoning_draft {
     char frame[FRAME_BYTES];
     size_t used, depth, gap;
-    bool oversize, quoted, escape, line_start, matched;
+    bool oversize, quoted, escape, line_start, matched, ended;
     signature previous;
 };
 
@@ -29,6 +29,7 @@ lie_reasoning_draft *lie_reasoning_draft_create(void) {
 }
 size_t lie_reasoning_draft_bytes(void) { return sizeof(lie_reasoning_draft); }
 bool lie_reasoning_draft_single_step(const lie_reasoning_draft *s) { return s->previous.count != 0; }
+bool lie_reasoning_draft_ended(const lie_reasoning_draft *s) { return s->ended; }
 bool lie_reasoning_draft_matched(const lie_reasoning_draft *s) { return s->matched; }
 
 static bool collect_field(void *ctx, const lie_json_event *ev) {
@@ -80,6 +81,7 @@ static void finish(lie_reasoning_draft *s) {
     } else {
         s->matched = same_fields(&s->previous, &next);
         s->previous = next;
+        s->ended = next.count != 0;
     }
     s->gap = 0;
 }
@@ -87,7 +89,7 @@ static void finish(lie_reasoning_draft *s) {
 void lie_reasoning_draft_token(lie_reasoning_draft *s, const char *bytes, size_t n) {
     /* A match on an earlier token of an already committed burst is stale,
      * even when the next token contains only whitespace. */
-    s->matched = false;
+    s->ended = s->matched = false;
     for (size_t i = 0; i < n; ++i) {
         char c = bytes[i];
         bool at_start = s->line_start;
@@ -99,7 +101,7 @@ void lie_reasoning_draft_token(lie_reasoning_draft *s, const char *bytes, size_t
                 if (s->previous.count && ++s->gap > GAP_BYTES) s->previous.count = 0;
                 continue;
             }
-            s->matched = false;
+            s->ended = s->matched = false;
             if (!at_start || c != '{') {
                 s->previous.count = 0;
                 continue;

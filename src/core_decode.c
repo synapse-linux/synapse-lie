@@ -17,7 +17,7 @@ static uint32_t decode_step_budget(lie_job *j,
           : 1;
   if (boundary - j->position < steps)
     steps = (uint32_t)(boundary - j->position);
-  if (j->reasoning_draft && j->reasoning.active && j->reasoning_close_count &&
+  if (j->close_repeated_reasoning_object && j->reasoning.active && j->reasoning_close_count &&
       !j->reasoning_close_offset && !j->forcing_reasoning &&
       j->output_limit - j->info.output_tokens > j->reasoning_close_count) {
     if (!j->reasoning.pending_bytes && lie_reasoning_draft_matched(j->reasoning_draft))

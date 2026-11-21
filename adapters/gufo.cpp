@@ -1599,6 +1599,29 @@ extern "C" lie_status lie_sequence_terminal_token(lie_sequence *s,int32_t *out,l
     return error(e,LIE_UNSUPPORTED,"terminal observation requires verified source variant");
 #endif
 }
+extern "C" lie_status lie_sequence_resume_after_terminal(lie_sequence *s, uint32_t position, lie_error *e) {
+    if (!s) return error(e, LIE_INVALID, "invalid terminal frontier");
+#ifdef LIE_GUFO_STATE_ACCESS
+    return guarded(s->runtime, e, [&] {
+        const auto view = frontier(s);
+        if (view.cancelled) return LIE_CANCELLED;
+        if (!view.stopped || !view.valid || !position || position != view.position ||
+            position >= view.context || view.forced_token >= 0 || !s->control.stop_at_eos ||
+            lie_sequence_control_terminal(&s->control) < 0)
+            return error(e, LIE_INVALID, "no sampled terminal at the requested frontier");
+        /* The provider excludes the stop ID from Session::Tokens(). A verified
+         * burst has already committed/rewound the cache to its emitted prefix. */
+        if (s->session->Tokens().size() != position)
+            return error(e, LIE_BACKEND_FAILED, "terminal token history differs from frontier");
+        s->control.stopped = false;
+        s->control.terminal_token = -1;
+        return LIE_OK;
+    });
+#else
+    (void)position;
+    return error(e, LIE_UNSUPPORTED, "terminal recovery requires observed stop tokens");
+#endif
+}
 extern "C" lie_status lie_sequence_decode(lie_sequence *s, lie_decode_result *out, lie_error *e) {
     if (!s || !out) return error(e, LIE_INVALID, "invalid decode output");
     *out = {};

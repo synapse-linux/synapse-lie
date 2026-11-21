@@ -122,7 +122,13 @@ static int submit(lie_core *w, const lie_core_request *request,
         j->request.format == LIE_FORMAT_TEXT && !j->request.chat.tool_count &&
         j->request.eos_policy == LIE_EOS_STOP;
     j->require_reasoning_object = j->require_reasoning_answer && object;
-    if (j->require_reasoning_object && policy.close_repeated_reasoning_object) {
+    j->close_repeated_reasoning_object = j->require_reasoning_object && policy.close_repeated_reasoning_object;
+    /* A required answer masks EOS in reasoning. Recovery observes a naturally
+     * selected terminal only on plain unconstrained thinking requests. */
+    j->recover_reasoning_draft_eos = policy.recover_reasoning_draft_eos && !j->require_reasoning_answer &&
+        j->request.chat.reasoning.mode == LIE_THINKING_ON && j->request.format == LIE_FORMAT_TEXT &&
+        !j->request.chat.tool_count && j->request.eos_policy == LIE_EOS_STOP;
+    if (j->close_repeated_reasoning_object || j->recover_reasoning_draft_eos) {
       j->reasoning_draft = lie_reasoning_draft_create();
       if (!j->reasoning_draft) goto prepare_failed;
     }

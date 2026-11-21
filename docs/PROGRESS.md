@@ -1,3 +1,14 @@
+## 2026-11-21 — Recovery after a hidden JSON draft at end of turn
+
+The shared core can commit the model's reasoning separator after a sampled end
+of turn on a complete hidden JSON draft. The model generates the visible reply.
+A CPU replay of six archived empty high-thinking turns recognized all six
+boundaries from their original token IDs. Four focused tests passed in normal
+and sanitizer builds, including AR and MTP lifecycle coverage. The Qwen HIP
+server compiled with GPU visibility masked. The option defaults to off. The
+last full Mini runs scored 16/19 each at medium and high.
+[Native boundary and build evidence](development/validation/mini-terminal-draft-recovery-r1351-2026-11-21.json).
+
 ## 2026-11-21 — Exact reproduction of three empty Terminal Mini turns
 
 On three selected high-thinking regex-log and Cython turns, the rebuilt full target rows matched the originals byte for byte. All six untreated samples stopped immediately. Closing reasoning at the same point produced six replies accepted by stock Harbor, including one warning. Only one matched the hidden draft’s action and none matched the next accepted native retry. No generated command was executed. The full-suite score remains 16/19 at medium and high. [Matched continuations and release receipt](development/validation/mini-hidden-eot-continuations-r1350-2026-11-21.json).
