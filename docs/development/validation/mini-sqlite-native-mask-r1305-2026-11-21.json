@@ -1,0 +1,115 @@
+{
+  "scope": "halo-q2-sqlite-native-mask-20261121-r1305",
+  "plan_sha256": "3a322fbd0404eea40d6f3d72ddf3295f8a60d18bac8aee0f7d0413904adfb94f",
+  "source_strong_sha256": "3747a67ccfbaab2a8a6173b31c7bd9925445dfcf8c99df8179993ec18910b484",
+  "physical_prefix_sha256": "587ef804fca9c0d483776752aad1f49ebb69ce40136217f99f827fde84b92909",
+  "prompt_tokens": 5176,
+  "imposed_tokens": 192,
+  "position_zero_based": 5367,
+  "block": 47,
+  "reference_commit": "3691444dfbfe3e18c3e483ef8188068c30f905a0",
+  "key_budget": 2048,
+  "block_budget": 512,
+  "common_blocks": 494,
+  "keys_replaced_each_direction": 72,
+  "settings": {
+    "dry_allowed_length": 11,
+    "dry_base": 1.75,
+    "dry_multiplier": 5.359375,
+    "dry_penalty_last_n": 64,
+    "dry_sequence_breakers": [
+      ":",
+      "*",
+      "\""
+    ],
+    "frequency_penalty": 0.0,
+    "presence_penalty": 0.0,
+    "repeat_last_n": 64,
+    "repeat_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "sampling": {
+    "reference-mask": {
+      "stop_minus_use": -2.613262176513672,
+      "end_turn_probability": 0.06828975109241833,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9317102489075817
+        },
+        {
+          "id": 248046,
+          "p": 0.06828975109241833
+        }
+      ],
+      "logits_sha256": "ea24cb155694ef996bceaab1e4e0ccee16f42d350ded2c609507330edffbe203"
+    },
+    "native-mask": {
+      "stop_minus_use": -2.528400421142578,
+      "end_turn_probability": 0.07389103303987621,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.9261089669601238
+        },
+        {
+          "id": 248046,
+          "p": 0.07389103303987621
+        }
+      ],
+      "logits_sha256": "ed251430744e4c0d03cc42ca8f6995949254693cfd066c154184d6162a1cc224"
+    },
+    "native-original": {
+      "stop_minus_use": -1.9902286529541016,
+      "end_turn_probability": 0.12023267419464705,
+      "retained": [
+        {
+          "id": 5272,
+          "p": 0.8797673258053529
+        },
+        {
+          "id": 248046,
+          "p": 0.12023267419464705
+        }
+      ],
+      "logits_sha256": "4a0701a61df8b8c25f024ee0d7c245f963147c6c64a40cdee45c9f5463a91f16"
+    }
+  },
+  "activation_rms_to_native": {
+    "attention": {
+      "reference-mask": 0.021879381034519238,
+      "native-mask": 0.021849877473535867,
+      "between_masks": 0.001957503748420177
+    },
+    "ffn": {
+      "reference-mask": 0.01817825081821253,
+      "native-mask": 0.018056365588204098,
+      "between_masks": 0.002316376549642868
+    }
+  },
+  "score_margin_change": 0.08486175537109375,
+  "control_to_native_margin_gap": 0.6230335235595703,
+  "fraction_of_remaining_score_margin_gap_closed": 0.1362073663167498,
+  "end_turn_change_percentage_points": 0.5601281947457876,
+  "source_control_matching_activation_rows": 96,
+  "source_control_matching_vocabulary_scores": 248320,
+  "changed_activation_rows": [
+    "activation-47-attention.f32",
+    "activation-47-ffn.f32"
+  ],
+  "model_command_exits": [
+    0,
+    0
+  ],
+  "collected_hashes_verified": 248,
+  "independent_review_replayed": true,
+  "strong_sha256": "e0252eab669856b0ded25784d13b41d77dcbcbad160b2d1a5d1a897701499522",
+  "release_sha256": "c8180a69e025c5c57dab6a49d787c37d81a983fde3297eab27c9104fa68cf979",
+  "released_at": "2026-11-21T02:07:14.329558+00:00",
+  "external_exit": 0,
+  "lease_policy": "owner-waived-five-fds",
+  "original_task_attempts_added": 0,
+  "production_quality_fix_proven": false
+}

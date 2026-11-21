@@ -1,3 +1,7 @@
+## 2026-11-21 — SQLite key-mask comparison released
+
+Both fixed-prefix GPU replays completed under plan `3a322fbd0404eea40d6f3d72ddf3295f8a60d18bac8aee0f7d0413904adfb94f`. The keeper released .157 at 02:07:14 UTC. External retirement checks passed, all 248 inventory hashes matched and the independent review reproduced locally. [Release and review](development/validation/mini-sqlite-native-mask-r1305-2026-11-21.json).
+
 ## 2026-11-21 — Native SQLite indexer replay released
 
 One original-weight fixed-prefix replay ran under plan `65f828bc04b1f34b228e9b97bc30d8be6d95e680f70ef4634518a7169aa3dd6f`. The keeper released .157 at 02:01:54 UTC. External verification passed, the independent review reproduced locally and all 150 collected hashes matched. [Receipts](development/validation/mini-sqlite-native-indexer-r1304-2026-11-21.json).

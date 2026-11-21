@@ -1,3 +1,7 @@
+## 2026-11-21 — Effect of native key selection on the SQLite empty reply
+
+At SQLite turn 8, the last attention block saw the same current LIE input in both reference replays. Replacing 18 of its 512 selected blocks with the LIE selections increased the end-of-turn probability from 6.829% to 7.389%. LIE produced 12.023% at the same token. The swap explains 13.62% of the remaining difference in the stop-minus-continuation logit margin. The projected-attention RMS distance to LIE barely moved, from 0.02188 to 0.02185. This result covers one query in one layer. [Matched replays, sampler and receipts](development/validation/mini-sqlite-native-mask-r1305-2026-11-21.json).
+
 ## 2026-11-21 — Actual SQLite decode indexer scores match the host reconstruction
 
 At layer 47, a replay of the original SQLite prefix reproduced all 1,342 native scores from the query and F16 pooled keys. LIE selected the expected 512 blocks on those scores. With LIE's current input, the reference chose 18 different blocks. The local independent review verified all 150 collected artifact hashes after release. [Native operands, selected blocks and release](development/validation/mini-sqlite-native-indexer-r1304-2026-11-21.json).

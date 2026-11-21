@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <unistd.h>
 
 enum { N = 5368, RATIO = 4, BUDGET = 2048, REF_KEYS = 2051, MAX_COLS = 8192 };
@@ -18,9 +19,36 @@ static struct {
     unsigned char raw[MAX_COLS*sizeof(float)], readback[MAX_COLS*sizeof(float)];
     unsigned cols, extra[REF_KEYS-BUDGET];
     bool have_scores, applied, failed, remove_extra;
+    bool use_captured_mask;
+    unsigned char block_mask[((N/RATIO+31)/32)*4];
 } probe;
 
 int __real_main(int, char **);
+
+static bool chosen_block(unsigned block) {
+    return (probe.block_mask[block/8] & (1u << (block%8))) != 0;
+}
+
+/* The saved little-endian mask addresses one bit per block of four cells. */
+static bool load_block_mask(const char *path) {
+    int fd = open(path, O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC);
+    if (fd < 0) return false;
+    struct stat st;
+    bool ok = fstat(fd, &st) == 0 && S_ISREG(st.st_mode) &&
+              st.st_size == (off_t)sizeof(probe.block_mask);
+    FILE *f = fdopen(fd, "rb");
+    if (!f) { close(fd); return false; }
+    ok = ok && fread(probe.block_mask, 1, sizeof(probe.block_mask), f) == sizeof(probe.block_mask)
+            && fgetc(f) == EOF && !ferror(f);
+    if (fclose(f) || !ok) return false;
+    unsigned count = 0;
+    for (unsigned b = 0; b < sizeof(probe.block_mask)*8u; ++b) {
+        if (!chosen_block(b)) continue;
+        if (b >= N/RATIO) return false;
+        ++count;
+    }
+    return count == BUDGET/RATIO;
+}
 
 static int order(const void *a, const void *b) {
     const struct block *x=a, *y=b;
@@ -85,7 +113,8 @@ static bool apply_mask(struct ggml_tensor *t) {
         bool visible=bits==0, wanted=i<N && probe.full[i];
         if ((visible && i>=N) || (wanted && !visible)) return false;
         probe.before[i]=visible;
-        probe.after[i]=probe.remove_extra ? wanted : visible;
+        probe.after[i]=probe.use_captured_mask ? (i<N && chosen_block(i/RATIO)) :
+                       probe.remove_extra ? wanted : visible;
         selected+=visible;
         if (visible && !wanted) {
             if (extra==REF_KEYS-BUDGET) return false;
@@ -93,10 +122,18 @@ static bool apply_mask(struct ggml_tensor *t) {
         }
     }
     if (selected!=REF_KEYS || extra!=REF_KEYS-BUDGET) return false;
-    for (unsigned j=0; j<extra; ++j) {
-        size_t offset=probe.extra[j]*word;
-        if (probe.remove_extra) memcpy(probe.raw+offset,&minus_inf,word);
-        ggml_backend_tensor_set(t,probe.raw+offset,offset,word);
+    if (probe.use_captured_mask) {
+        for (unsigned i = 0; i < probe.cols; ++i) {
+            uint32_t bits = probe.after[i] ? 0 : minus_inf;
+            memcpy(probe.raw+i*word,&bits,word);
+        }
+        ggml_backend_tensor_set(t,probe.raw,0,bytes);
+    } else {
+        for (unsigned j=0; j<extra; ++j) {
+            size_t offset=probe.extra[j]*word;
+            if (probe.remove_extra) memcpy(probe.raw+offset,&minus_inf,word);
+            ggml_backend_tensor_set(t,probe.raw+offset,offset,word);
+        }
     }
     ggml_backend_tensor_get(t,probe.readback,0,bytes);
     probe.applied=!memcmp(probe.readback,probe.raw,bytes);
@@ -131,13 +168,17 @@ static bool save(int dir, const char *name, const void *data, size_t bytes) {
 
 int __wrap_main(int argc, char **argv) {
     if (argc==4 && !strcmp(argv[1],"--check-input")) return __real_main(argc,argv);
-    if (argc!=8 || (strcmp(argv[7],"self") && strcmp(argv[7],"whole-blocks")) ||
-        !lie_qual_row_transfer_load("residual-46",argv[5],argv[6])) return 2;
-    probe.remove_extra=!strcmp(argv[7],"whole-blocks");
+    if (argc==9 && !strcmp(argv[7],"captured-blocks")) {
+        if (!load_block_mask(argv[8])) return 2;
+        probe.use_captured_mask=true;
+    } else if (argc==8 && (!strcmp(argv[7],"self") || !strcmp(argv[7],"whole-blocks"))) {
+        probe.remove_extra=!strcmp(argv[7],"whole-blocks");
+    } else return 2;
+    if (!lie_qual_row_transfer_load("residual-46",argv[5],argv[6])) return 2;
     char *base[]={argv[0],argv[1],argv[2],argv[3],argv[4],NULL};
     int status=lie_qual_row_transfer_result(__real_main(5,base));
     fprintf(stderr,"QSA budget scores=%d applied=%d failed=%d visible=%d\n",
-            probe.have_scores,probe.applied,probe.failed,probe.remove_extra ? BUDGET : REF_KEYS);
+            probe.have_scores,probe.applied,probe.failed,(probe.remove_extra || probe.use_captured_mask) ? BUDGET : REF_KEYS);
     if (status || !probe.applied || probe.failed) return status ? status : 1;
     int dir=open(argv[4],O_RDONLY|O_DIRECTORY|O_CLOEXEC|O_NOFOLLOW);
     if (dir<0) return 1;
