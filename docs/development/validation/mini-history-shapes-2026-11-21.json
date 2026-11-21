@@ -1,0 +1,273 @@
+{
+  "scopes": [
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "stock_turns": 546,
+      "unjoined_model_calls": [
+        225
+      ],
+      "by_stock_result": {
+        "accepted": {
+          "turns": 497,
+          "no_reusable_fields": 95,
+          "compared": 402,
+          "would_block_presence_or_type": 1,
+          "would_block_type_only": 0
+        },
+        "NO_JSON_OBJECT": {
+          "turns": 22,
+          "without_complete_object": 22
+        },
+        "EMPTY_FINAL": {
+          "turns": 15,
+          "without_complete_object": 15
+        },
+        "INVALID_JSON": {
+          "turns": 7,
+          "without_complete_object": 7
+        },
+        "MISSING_FIELDS": {
+          "turns": 5,
+          "compared": 4,
+          "would_block_presence_or_type": 4,
+          "would_block_type_only": 0,
+          "no_reusable_fields": 1
+        }
+      },
+      "cases": [
+        {
+          "task": "headless-terminal",
+          "turn": 12,
+          "job": 163,
+          "category": "MISSING_FIELDS",
+          "predicted": 3,
+          "complete_object": true,
+          "absent": 1,
+          "different_type": 0
+        },
+        {
+          "task": "headless-terminal",
+          "turn": 16,
+          "job": 167,
+          "category": "MISSING_FIELDS",
+          "predicted": 3,
+          "complete_object": true,
+          "absent": 1,
+          "different_type": 0
+        },
+        {
+          "task": "headless-terminal",
+          "turn": 17,
+          "job": 168,
+          "category": "accepted",
+          "predicted": 3,
+          "complete_object": true,
+          "absent": 1,
+          "different_type": 0,
+          "absent_fields_in_accepted_object": [
+            "task_complete"
+          ]
+        },
+        {
+          "task": "extract-elf",
+          "turn": 13,
+          "job": 453,
+          "category": "MISSING_FIELDS",
+          "predicted": 3,
+          "complete_object": true,
+          "absent": 1,
+          "different_type": 0
+        },
+        {
+          "task": "overfull-hbox",
+          "turn": 5,
+          "job": 501,
+          "category": "MISSING_FIELDS",
+          "predicted": 0,
+          "complete_object": true,
+          "absent": 0,
+          "different_type": 0
+        },
+        {
+          "task": "mteb-retrieve",
+          "turn": 25,
+          "job": 547,
+          "category": "MISSING_FIELDS",
+          "predicted": 3,
+          "complete_object": true,
+          "absent": 3,
+          "different_type": 0
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "stock_turns": 401,
+      "unjoined_model_calls": [],
+      "by_stock_result": {
+        "accepted": {
+          "turns": 369,
+          "no_reusable_fields": 78,
+          "compared": 291,
+          "would_block_presence_or_type": 0,
+          "would_block_type_only": 0
+        },
+        "NO_JSON_OBJECT": {
+          "turns": 29,
+          "without_complete_object": 29
+        },
+        "EMPTY_FINAL": {
+          "turns": 2,
+          "without_complete_object": 2
+        },
+        "INVALID_JSON": {
+          "turns": 1,
+          "without_complete_object": 1
+        }
+      },
+      "cases": []
+    },
+    {
+      "scope": "halo-q2-mini-cython-object-20261121-r1332",
+      "strong_sha256": "adbc075c4f77b8fae4ab2b40931fd0749d4a7c486ef8a309331421bf82972ba0",
+      "stock_turns": 30,
+      "unjoined_model_calls": [
+        11
+      ],
+      "by_stock_result": {
+        "accepted": {
+          "turns": 30,
+          "no_reusable_fields": 4,
+          "compared": 26,
+          "would_block_presence_or_type": 0,
+          "would_block_type_only": 0
+        }
+      },
+      "cases": []
+    },
+    {
+      "scope": "halo-q2-mini-cython-dry256-20261121-r1334",
+      "strong_sha256": "1fb2087a5926c8e4e4e3a0fc8b0847747e558a6c485245c57c96ca2ae0a673ad",
+      "stock_turns": 32,
+      "unjoined_model_calls": [],
+      "by_stock_result": {
+        "accepted": {
+          "turns": 31,
+          "no_reusable_fields": 4,
+          "compared": 27,
+          "would_block_presence_or_type": 0,
+          "would_block_type_only": 0
+        },
+        "COMMAND_SCHEMA": {
+          "turns": 1,
+          "compared": 1,
+          "would_block_presence_or_type": 1,
+          "would_block_type_only": 1
+        }
+      },
+      "cases": [
+        {
+          "task": "build-cython-ext",
+          "turn": 18,
+          "job": 22,
+          "category": "COMMAND_SCHEMA",
+          "predicted": 3,
+          "complete_object": true,
+          "absent": 0,
+          "different_type": 1,
+          "command_check": {
+            "inserted_brackets": 2,
+            "original_parser_accepts": true,
+            "warning": "- Extra text detected after JSON object",
+            "action_prefix": [
+              "pip",
+              "uninstall",
+              "pyknotid"
+            ],
+            "requested_seconds": 3.0
+          }
+        },
+        {
+          "task": "build-cython-ext",
+          "turn": 19,
+          "job": 23,
+          "category": "accepted",
+          "predicted": 0,
+          "complete_object": true,
+          "absent": 0,
+          "different_type": 0,
+          "command_check": {
+            "inserted_brackets": 0,
+            "original_parser_accepts": true,
+            "warning": "",
+            "action_prefix": [
+              "pip",
+              "install",
+              "-e"
+            ],
+            "requested_seconds": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-cython-draft-20261121-r1345",
+      "strong_sha256": "ced1bdbcbe0706fc33838dbe99293a96e380366bc89f443eda06fd839965671e",
+      "stock_turns": 25,
+      "unjoined_model_calls": [],
+      "by_stock_result": {
+        "accepted": {
+          "turns": 25,
+          "no_reusable_fields": 2,
+          "compared": 23,
+          "would_block_presence_or_type": 0,
+          "would_block_type_only": 0
+        }
+      },
+      "cases": []
+    }
+  ],
+  "by_stock_result": {
+    "accepted": {
+      "turns": 952,
+      "no_reusable_fields": 183,
+      "compared": 769,
+      "would_block_presence_or_type": 1,
+      "would_block_type_only": 0
+    },
+    "NO_JSON_OBJECT": {
+      "turns": 51,
+      "without_complete_object": 51
+    },
+    "EMPTY_FINAL": {
+      "turns": 17,
+      "without_complete_object": 17
+    },
+    "INVALID_JSON": {
+      "turns": 8,
+      "without_complete_object": 8
+    },
+    "MISSING_FIELDS": {
+      "turns": 5,
+      "compared": 4,
+      "would_block_presence_or_type": 4,
+      "would_block_type_only": 0,
+      "no_reusable_fields": 1
+    },
+    "COMMAND_SCHEMA": {
+      "turns": 1,
+      "compared": 1,
+      "would_block_presence_or_type": 1,
+      "would_block_type_only": 1
+    }
+  },
+  "verified_request_fields": [
+    "messages",
+    "model"
+  ],
+  "tasks_rerun": 0,
+  "commands_executed": 0,
+  "scope_of_comparison": "Top-level fields of complete objects only. R1345 is a separate observation. Outcomes after hypothetical constraints are unknown."
+}

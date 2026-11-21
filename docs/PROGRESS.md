@@ -1,3 +1,7 @@
+## 2026-11-21 — Terminal Mini response format and the Cython retry
+
+The original parser accepted 952 of 1,034 archived replies. Checking recurring field types would have detected the Cython command object. Requiring recurring fields would also have rejected a valid reply. Wrapping the Cython object in brackets would have admitted an uninstall command. The actual retry requested an installation. The replay ran locally on CPU. [Verified cohorts and outcomes](development/validation/mini-history-shapes-2026-11-21.json).
+
 ## 2026-11-21 — Original Cython task on the draft-aware core
 
 The medium MTP trial passed 11/11 verifier checks in 22 min 38 s. Harbor accepted all 25 turns without parser errors or warnings. The core emitted 19,513 tokens, including 10,960 reasoning tokens, and recorded zero forced closes. The historical repeated draft did not recur in this trial. Core rates were 1,177.00 prefill and 40.36 decode tokens/s. [Scored task and physical-turn audit](development/validation/mini-cython-draft-scored-r1345-2026-11-21.json).

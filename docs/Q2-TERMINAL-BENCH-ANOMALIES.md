@@ -1,6 +1,14 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 21 — Can two previous replies predict the required JSON fields?
+
+The local replay matched 1,034 physical model replies to their original Harbor turns in five runs. Harbor accepted 952. Of the 82 rejected replies, 51 lacked a JSON object, 17 had an empty visible answer, eight had invalid JSON, five lacked required fields and one used an object where an array was required. Two additional model calls had no corresponding agent turn and are outside these counts.
+
+All 1,034 native HTTP requests supplied only `model` and `messages`. The replay used only the last two assistant messages in each incoming HTTP request to predict field names and types. Of 952 accepted replies, 769 had earlier fields available for comparison. Requiring every recurring field would have flagged five of the six field errors. It would also have rejected a valid `headless-terminal` reply because the two previous replies had included optional `task_complete`. Checking only the types of fields present would have flagged the one wrong-type reply and zero accepted replies. These counts describe the saved bytes. They do not measure the answers a constrained model would generate.
+
+For Cython turn 18, inserting two brackets around the original command object made Harbor accept a request to uninstall pyknotid with a warning about trailing text. On turn 19 the actual retry instead requested an editable installation. The audit executed zero commands. Keep the original rejection visible and leave historical field inference and automatic object wrapping out of the serving path. [Per-cohort counts and native command comparison](development/validation/mini-history-shapes-2026-11-21.json).
+
 ## November 21 — Original Cython task with the repeated-draft policy
 
 The original `build-cython-ext` verifier passed all 11 checks in one attempt on Strix Halo. Harbor recorded 22 min 38 s from trial start to finish with medium thinking, embedded MTP and ROCm 10. All 25 agent turns matched the saved physical model outputs. The parser accepted all 25 without warnings. There were zero empty replies, detected token loops or repeated terminal input/feedback cycles.
