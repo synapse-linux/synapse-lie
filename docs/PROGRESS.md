@@ -1,3 +1,14 @@
+## 2026-11-21 — JSON response mode preserves the complete failing nginx prefix
+
+With seed 43, the default HTTP request ended after 93 reasoning tokens.
+The JSON-mode request generated those exact 93 tokens and continued to a
+553-byte answer accepted by the original Harbor parser. Seed 42 produced
+the same 230 physical output tokens in both modes. All three accepted
+replies matched the next action in the original trace. This qualifies the
+existing explicit JSON mode on one input. The original client omitted that
+option, and its empty-answer issue remains open.
+[HTTP results and timings](development/validation/mini-nginx-http-format-r1325-2026-11-21.json).
+
 ## 2026-11-21 — Empty nginx reply reproduced with a known seed
 
 The exact 5,843-token input from the earlier Mini failure produced a valid

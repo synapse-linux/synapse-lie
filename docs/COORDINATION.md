@@ -1,3 +1,11 @@
+## 2026-11-21 — HTTP format comparison on the original nginx input released
+
+R1325 was admitted at 09:38:34 UTC and released at 09:40:31 UTC. Four
+requests completed on one server. Local collection verified 72 hashes,
+the frozen review replayed identically, and both external retirement scans
+passed. The diagnostic ran zero benchmark tasks.
+[Plan and release receipts](development/validation/mini-nginx-http-format-r1325-2026-11-21.json).
+
 ## 2026-11-21 — Mini fresh-turn diagnostic released
 
 R1324 was admitted at 09:22:24 UTC and released at 09:23:49 UTC. All four

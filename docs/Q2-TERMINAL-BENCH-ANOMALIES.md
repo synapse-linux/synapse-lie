@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+### JSON mode on the reproduced empty nginx reply
+
+The LIE HTTP server received the exact 5,843-token input from nginx turn 3
+four times. Each same-seed pair used the same messages, medium thinking and
+embedded MTP. Only one request in each pair specified `response_format`
+as `json_object`. All four had zero cache hits.
+
+| Seed | Default chat | JSON object | Original Harbor parser |
+| ---: | --- | --- | --- |
+| 42 | 230 tokens, 722 visible bytes | 230 tokens, 722 visible bytes | Both declared completion. Every output token matched. |
+| 43 | 93 reasoning tokens, empty answer | 241 tokens, 553 visible bytes | JSON mode declared completion. The first 93 output tokens matched the default reply exactly. |
+
+The three accepted replies proposed the same action as turn 4 of the
+original passing task. Both JSON requests ended naturally. Token-loop
+detection found zero episodes across the four replies. The original Harbor
+client omitted the response format, so its default path can still produce
+this empty reply. This diagnostic isolated the stop on a known seed. It
+executed no proposed action and scored no task.
+[Per-request times, physical output comparisons and receipts](development/validation/mini-nginx-http-format-r1325-2026-11-21.json).
+
 ### Empty nginx answer on the exact historical input
 
 Four fresh Q2 generations started from the physical prompts of nginx turn 3
