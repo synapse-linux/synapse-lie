@@ -404,7 +404,8 @@ public metric or throughput claim is added.
 [Executed HOST checks and qualification limits](../development/validation/mini-sampling-source-budget-r1180-2026-11-16.json).
 
 `--debug-sampling-initial-targets` is off by default and requires a private
-sampling directory. Its close line exports only anchor/job counts, source
+sampling directory. `--debug-sampling-initial-only` selects the same records
+as a standalone capture. In both modes the close line reports anchor/job counts, source
 coverage, final-close status and numeric status. IDs, seeds, RNG words, row
 fingerprints and prompt content stay in owner-only artifacts; no Actuator,
 Prometheus or HTTP download projection is added. Capture source/cap/I/O failure

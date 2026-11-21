@@ -1,0 +1,57 @@
+{
+  "cohort_sha256": "1eb6c6c10a4f520dea9050e01776eda43ce5cfb3d92807b1c7acbab456a32b1b",
+  "rows": [
+    {
+      "task": "nginx-request-logging",
+      "turn": 3,
+      "receipt_sha256": "11f88c8f8a74089388c8d33d56766f4ee601c1caeba8edabc445986b4ef6c5b4",
+      "original_request_sha256": "523b4f70ef2cb5b9cbb0347cbe94eda3b32266c858a09bca9f224627b503f077",
+      "witness_sha256": "1caac70c0c9535bcfc81c3a53298b95bba9db23ae5404be68bbaad50c3767573",
+      "reasoning_tokens": 40,
+      "stop_token": 248046,
+      "prefill_ns": 1448587620,
+      "decode_ns": 1284297955,
+      "cache_restore_ns": 4462243,
+      "task_wall_seconds": 203.155804,
+      "trajectory_sha256": "3c01fe3ba62aeb61a9472af10bcb099ec0b1d773675378217a044af4557c0900",
+      "previous_to_empty_step_seconds": 4.344801,
+      "empty_to_next_command_step_seconds": 16.552249
+    },
+    {
+      "task": "sqlite-with-gcov",
+      "turn": 8,
+      "receipt_sha256": "71887278c8d95b2feae313e508c64cc5455db075cf44ee8ab67350a463ae6a35",
+      "original_request_sha256": "aebc2ccfac319b321e5588fa99c2197a475de14939fc603449bb353f3aeee8bb",
+      "witness_sha256": "75bad7f53dea46f33764edd1a0e6d4d4346826eabe1e1671f13bf51ef6eddaf6",
+      "reasoning_tokens": 192,
+      "stop_token": 248046,
+      "prefill_ns": 2712437636,
+      "decode_ns": 4106044237,
+      "cache_restore_ns": 3704250,
+      "task_wall_seconds": 555.260733,
+      "trajectory_sha256": "e5cc3e5a49dc3a73b0a37b54a00ddf4d77549846daf5567a23f2119dc1a14c9f",
+      "previous_to_empty_step_seconds": 8.468849,
+      "empty_to_next_command_step_seconds": 27.86008
+    },
+    {
+      "task": "build-cython-ext",
+      "turn": 36,
+      "receipt_sha256": "b86a5c3d9796e79aec421998b55e84c505153151a030bd03588286605980657b",
+      "original_request_sha256": "20cf758c110ead27d75e1fcc386f6c5950da3ce7b130a30f9e8583cd77b4bc6a",
+      "witness_sha256": "74a52dfecafb0dbec78eb96dd7766e8eb95a3ee360a84d338e8d20836881f9de",
+      "reasoning_tokens": 62,
+      "stop_token": 248046,
+      "prefill_ns": 1433560388,
+      "decode_ns": 1909819435,
+      "cache_restore_ns": 21155698,
+      "task_wall_seconds": 2600.083839,
+      "trajectory_sha256": "a7b292e569d040cbe6b86a3886ed5f61a9f37abe0f175e2b4a2ff9e22bf40e5c",
+      "previous_to_empty_step_seconds": 5.121453,
+      "empty_to_next_command_step_seconds": 26.067685
+    }
+  ],
+  "total_empty_turn_prefill_decode_ns": 12894747271,
+  "original_requests_with_explicit_seed": 0,
+  "original_first_draw_captures": 0,
+  "scope": "Core times cover only the rejected reply. The two separate wall intervals use consecutive native Harbor agent step timestamps. All three next steps contained commands. Neither measure estimates the time a fix would save."
+}

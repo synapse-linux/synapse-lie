@@ -228,17 +228,19 @@ int main(int argc, char **argv) {
     lie_core_sampling_observer capture={0};
     if(parsed.debug_sampling_dir) {
       int dir=open(parsed.debug_sampling_dir,O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
-      sampling_status=parsed.sampling_token_count?
-          lie_sampling_trace_open_selectedat(dir,&parsed.sampling_trace,
-              parsed.sampling_tokens,parsed.sampling_token_count,&sampling_trace,NULL):
-          lie_sampling_trace_openat(dir,&parsed.sampling_trace,&sampling_trace,NULL);
-      if(sampling_status==LIE_OK)
-        sampling_status=lie_sampling_trace_observer(sampling_trace,&capture,NULL);
-      if(sampling_status==LIE_OK && parsed.debug_sampling_initial_targets) {
+      if (parsed.sampling_anchors != LIE_SAMPLING_ANCHORS_ONLY) {
+        sampling_status=parsed.sampling_token_count?
+            lie_sampling_trace_open_selectedat(dir,&parsed.sampling_trace,
+                parsed.sampling_tokens,parsed.sampling_token_count,&sampling_trace,NULL):
+            lie_sampling_trace_openat(dir,&parsed.sampling_trace,&sampling_trace,NULL);
+        if(sampling_status==LIE_OK)
+          sampling_status=lie_sampling_trace_observer(sampling_trace,&capture,NULL);
+      }
+      if(sampling_status==LIE_OK && parsed.sampling_anchors != LIE_SAMPLING_ANCHORS_OFF) {
         lie_sampling_initial_anchor_options anchor_options;
         lie_sampling_initial_anchor_options_init(&anchor_options);
         sampling_status=lie_sampling_initial_anchors_openat(dir,&anchor_options,
-            &capture,&sampling_anchors,NULL);
+            sampling_trace ? &capture : NULL,&sampling_anchors,NULL);
         if(sampling_status==LIE_OK)
           sampling_status=lie_sampling_initial_anchors_observer(sampling_anchors,&capture,NULL);
       }
@@ -248,7 +250,7 @@ int main(int argc, char **argv) {
     s.steering_enabled=steering.file!=NULL;
     if(sampling_status==LIE_OK)
       s.worker = lie_core_create_prefill(&options,&prefill,steering.file?&steering:NULL);
-    if(s.worker && sampling_trace) {
+    if(s.worker && capture.observe) {
       sampling_status=lie_core_sampling_observer_configure(s.worker,&capture,NULL);
       if(sampling_status!=LIE_OK)lie_worker_stop(s.worker);
     }

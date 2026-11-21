@@ -4472,6 +4472,8 @@ Use `--debug-pipeline` for prefill call sizes, cache work and waits, or
 For reproducible empty-answer investigations, the optional
 [`--debug-request-dir`](docs/guides/USAGE.md#request-replay-diagnostics) retains
 request bodies and the core's physical token IDs in a private directory.
+Add `--debug-sampling-dir DIR --debug-sampling-initial-only` to record the
+first target draw for each observed job. [Sampling diagnostic modes](docs/development/SAMPLING-TRACE.md#optional-first-target-anchors).
 
 `--prefill-chunk N` selects up to 32,768 prompt tokens per call. Reserve a larger
 `--prefill-capacity N` at startup to change the chunk live through the shared

@@ -5,6 +5,14 @@
 
 With an optional tool declared, LIE could repeat all reasoning in the last Chat streaming event when the turn ended before producing an answer or a tool call. The server now emits those bytes once. All 230 archived requests in the selected-medium cohort used non-streaming responses and omitted tools, so this defect cannot explain its three empty answers. The model spent all 40 generated tokens on reasoning in nginx turn 3, all 192 in SQLite turn 8 and all 62 in Cython turn 36. [Original cohort](development/validation/mini-selected-medium-core19-2026-11-19.json). [Per-request hashes and stop tokens](development/validation/mini-stop-prefix-delivery-2026-11-21.json).
 
+The original empty turns consumed 2.73 seconds of core prefill and decode in
+nginx, 6.82 seconds in SQLite and 3.34 seconds in Cython. This measures the
+rejected replies only. All three requests used provider entropy and their
+runs omitted first-draw capture. The server can now save each initial draw
+in a private bounded file independent of the full sampling trace. The CPU
+HTTP fixture exercises a reasoning-only stop in this mode. A02 remains open.
+[Per-request timings and hashes](development/validation/mini-empty-turn-core-times-2026-11-21.json).
+
 LIE could discard the last visible bytes when they matched the start of a requested stop string and the model ended on a separate step. The core now delivers those bytes before closing the stream. Seven CPU tests passed in both the normal and sanitizer builds. All 314 archived Mini requests omitted the stop field. In the three empty replies the model ended the turn with reasoning still open.
 
 On SQLite turn 8, the LIE sampler assigned 12.02% to ending the turn and 87.98% to continuing with ` Use`. On the continuation branch, the next two saved LIE distributions allowed only ` --` and then `init`. The archive ends before a final answer on that branch. [CPU checks, request counts and conditional probabilities](development/validation/mini-stop-prefix-delivery-2026-11-21.json).

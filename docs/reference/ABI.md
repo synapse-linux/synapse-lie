@@ -1742,8 +1742,10 @@ Invalid close arguments preserve handle/output; a valid close frees the writer
 even on final I/O failure. Neither a footer nor source coverage proves producer
 exit, prompt binding, full entropy coverage or model correctness.
 
-The server enables it only with `--debug-sampling-initial-targets` and an
-owner-private `--debug-sampling-dir`. Default is off; HTTP request fields cannot
+The server enables this writer with an owner-private `--debug-sampling-dir`.
+Select `--debug-sampling-initial-targets` to include a trace or
+`--debug-sampling-initial-only` to use its existing standalone observer contract.
+The default is off. HTTP request fields cannot
 enable it. It preserves the existing selected/full trace schema and closes the
 wrapper before its downstream writer. Failed owner retirement retains both
 contexts and emits no false terminal footer. This adds no core/request/executor

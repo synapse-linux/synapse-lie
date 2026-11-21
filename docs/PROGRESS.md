@@ -1,3 +1,15 @@
+## 2026-11-21 — Replaying empty Mini turns with private first-draw records
+
+The original nginx, SQLite and Cython empty turns consumed 2.73, 6.82 and
+3.34 seconds of core prefill plus decode. Their request bodies omitted the
+seed and the runs did not record the initial draw. LIE can now save that draw
+per observed job using its existing sampler observer without writing every
+sampling distribution. The CPU HTTP fixture compares the physical prompt and
+output token IDs for a reasoning-only stop with and without this observer.
+In the original trajectories, the next steps issued commands 16.55, 27.86
+and 26.07 seconds after the respective empty steps. [Original turn timings](development/validation/mini-empty-turn-core-times-2026-11-21.json).
+[Server option](guides/USAGE.md#request-replay-diagnostics).
+
 ## 2026-11-21 — Independent repeat of the original Mini regex-log task
 
 The second Q2 medium trial with an 8,192-token reasoning limit passed in

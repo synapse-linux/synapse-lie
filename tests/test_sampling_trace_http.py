@@ -87,6 +87,18 @@ def bind_actual_witnesses(root, server, actual_exit_code, stderr):
     assert not result['GPU_used'] and not result['stop_token_semantics_checked']
 
 
+def physical_tokens(root):
+    jobs = {}
+    for witness in root.glob('*.witness.json'):
+        prefix = witness.name.removesuffix('.witness.json')
+        job = json.loads(witness.read_bytes())['job_id']
+        assert job not in jobs
+        jobs[job] = tuple(json.loads((root / (prefix + suffix)).read_bytes())
+                          for suffix in ('.prompt.json', '.output.json'))
+    assert len(jobs) == 2
+    return jobs
+
+
 def port():
     with socket.socket() as s:
         s.bind(('127.0.0.1', 0))
@@ -106,25 +118,30 @@ def transfer(port_number, method, path, body=None):
 
 def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
         limits=None, capped=False, tokens=None, anchors=False, anchor_io=None,
-        retained_owner=False):
+        retained_owner=False, anchors_only=False, thought_only=False):
     api, management = port(), port()
     while management == api:
         management = port()
     model = ':fixture-model-retained-close-failure:' if retained_owner else ':fixture:'
-    args = [server, '--model', model, '--context', '128', '--prefill-chunk', '4',
+    args = [server, '--model', model, '--context', '256' if thought_only else '128', '--prefill-chunk', '4',
             '--port', str(api), '--management-port', str(management)]
     if mtp:
         args += ['--mtp']
     if traced:
-        args += ['--debug-sampling-dir', str(root), '--debug-request-dir', str(root)]
+        args += ['--debug-sampling-dir', str(root)]
+    if traced or thought_only:
+        args += ['--debug-request-dir', str(root)]
     if limits is not None:
         args += ['--debug-sampling-max-mb', str(limits[0]),
                  '--debug-sampling-max-events', str(limits[1])]
     if tokens is not None:
         for token in tokens:
             args += ['--debug-sampling-token', str(token)]
-    if anchors:
+    if anchors_only:
+        args += ['--debug-sampling-initial-only']
+    elif anchors:
         args += ['--debug-sampling-initial-targets']
+    has_anchors = anchors or anchors_only
     env = dict(os.environ)
     if unsupported:
         env['LIE_TEST_SAMPLING_SCOPE_UNSUPPORTED'] = '1'
@@ -153,18 +170,25 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
             payload = {'model': 'cpu-test-fixture',
                        'messages': [{'role': 'user', 'content': 'fixture'}],
                        'max_tokens': 4, 'temperature': 0}
+            if thought_only:
+                payload['messages'][0]['content'] = 'REASONING-UNCLOSED'
+                payload.update(reasoning_effort='medium', max_tokens=128)
             for key, value in [('debug_sampling_dir', '/untrusted-client-field'),
                                ('debug_sampling_max_mb', 1),
                                ('debug_sampling_max_events', 1),
                                ('debug_sampling_token', 1),
                                ('debug_sampling_tokens', [1]),
-                               ('debug_sampling_initial_targets', True)]:
+                               ('debug_sampling_initial_targets', True), ('debug_sampling_initial_only', True)]:
                 status, _ = transfer(api, 'POST', '/v1/chat/completions',
                                      dict(payload, **{key: value}))
                 assert status == 400
             for _ in range(2):
                 status, body = transfer(api, 'POST', '/v1/chat/completions', payload)
                 assert status == 200
+                if thought_only:
+                    choice, = body['choices']
+                    assert choice['finish_reason'] == 'stop' and choice['message']['content'] == ''
+                    assert choice['message']['reasoning_content'] == 'Unclosed thought 🙂.'
                 replies.append((body['choices'][0]['message']['content'],
                     {key: body['usage'][key] for key in ('prompt_tokens', 'completion_tokens', 'total_tokens')}))
     finally:
@@ -177,13 +201,17 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
             raise AssertionError('owned synthetic server shutdown timeout')
     assert p.returncode == (1 if unsupported or poll_fault or capped or anchor_io or retained_owner else 0), stderr
     if retained_owner:
-        assert anchors and traced
+        assert has_anchors and traced
         assert 'synthetic_retained_model_close_failure' in stderr
         assert 'Sampling trace:' not in stderr and 'Initial sampling anchors:' not in stderr
-        for read, args in [(initial.read, [root/'sampling-initial-targets.jsonl']),
-                           (selection.summary if tokens is not None else reader.summary,
-                            [root/'sampling.trace', root/'sampling-selection.json'] if tokens is not None
-                            else [root/'sampling.trace'])]:
+        readers = [(initial.read, [root/'sampling-initial-targets.jsonl'])]
+        if anchors_only:
+            assert not (root/'sampling.trace').exists()
+        elif tokens is not None:
+            readers.append((selection.summary, [root/'sampling.trace', root/'sampling-selection.json']))
+        else:
+            readers.append((reader.summary, [root/'sampling.trace']))
+        for read, args in readers:
             try:
                 read(*args)
             except reader.InvalidTrace:
@@ -191,7 +219,7 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
             else:
                 raise AssertionError('retained owner received a false final capture')
         return replies
-    if traced:
+    if traced and not anchors_only:
         assert 'Sampling trace:' in stderr
         result = reader.summary(root / 'sampling.trace')
         assert result['footer_complete_claim'] == (
@@ -239,15 +267,16 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
         elif not unsupported and not poll_fault and not capped and not anchor_io:
             bind_actual_witnesses(root, server, p.returncode, stderr)
     else:
-        assert not (root / 'sampling.trace').exists()
+        assert 'Sampling trace:' not in stderr
+        assert not (root / 'sampling.trace').exists() and not (root / 'sampling-selection.json').exists()
     sidecar = root/'sampling-initial-targets.jsonl'
-    assert sidecar.exists() == anchors
-    assert ('Initial sampling anchors:' in stderr) == anchors
-    if anchors:
+    assert sidecar.exists() == has_anchors
+    assert ('Initial sampling anchors:' in stderr) == has_anchors
+    if has_anchors:
         header, rows, footer, _ = initial.read(sidecar)
         source_ok = not unsupported and not poll_fault and not capped
         assert bool(footer['source_coverage']) == source_ok
-        assert header['max_source_events'] == (initial.MAX_SOURCE_EVENTS if tokens is not None else
+        assert header['max_source_events'] == (initial.MAX_SOURCE_EVENTS if anchors_only or tokens is not None else
             int(limits[1]) if limits else 4096)
         success = source_ok and not anchor_io
         assert ('source_complete=yes final_io=ok status=0' in stderr) == success
@@ -258,14 +287,14 @@ def run(server, root, traced, unsupported=False, mtp=False, poll_fault=False,
         if source_ok:
             assert len(rows) == footer['jobs'] == 2
             assert report['source_coverage_valid']
-            decisions = [e for e in (selection.frames(root/'sampling.trace', root/'sampling-selection.json')
+            decisions = [] if anchors_only else [e for e in (selection.frames(root/'sampling.trace', root/'sampling-selection.json')
                 if tokens is not None else reader.frames(root/'sampling.trace')) if e['kind'] == 2]
             # Selected terminal capture can omit the first draw. Use the real
             # synthetic job witness identity, not an invented request ID.
             witnesses = [json.loads(p.read_bytes()) for p in root.glob('*.witness.json')]
             assert len(witnesses) == 2
             assert {w['job_id'] for w in witnesses} == set(rows)
-            if tokens is None or tokens == [1]:
+            if not anchors_only and (tokens is None or tokens == [1]):
                 first = {}
                 for event in decisions:
                     first.setdefault(event['job_id'], event['decision'])
@@ -319,6 +348,23 @@ def main():
         assert run(server, child('anchors-retained-owner'), True, anchors=True, retained_owner=True) == baseline
         assert run(server, child('anchors-selected-retained-owner'), True, anchors=True,
                    retained_owner=True, tokens=[1]) == baseline
+        for mode, mtp, traced_pair in [('ar', False, 'anchors-full'), ('mtp', True, 'anchors-mtp')]:
+            folder = child('initial-only-'+mode)
+            assert run(server, folder, True, anchors_only=True, mtp=mtp) == baseline
+            _, observed, footer, _ = initial.read(folder/'sampling-initial-targets.jsonl')
+            _, paired, paired_footer, _ = initial.read(root/traced_pair/'sampling-initial-targets.jsonl')
+            assert footer['source_events'] == paired_footer['source_events']
+            assert physical_tokens(folder) == physical_tokens(root/traced_pair)
+            # The two servers have different request IDs, hence different identity fingerprints.
+            for job, row in observed.items():
+                assert {k: v for k, v in row.items() if k != 'identity_fnv64'} == {
+                    k: v for k, v in paired[job].items() if k != 'identity_fnv64'}
+        empty_control = run(server, child('empty-plain'), False, thought_only=True)
+        assert run(server, child('empty-initial-only'), True, anchors_only=True, thought_only=True) == empty_control
+        assert physical_tokens(root/'empty-initial-only') == physical_tokens(root/'empty-plain')
+        assert run(server, child('initial-only-unsupported'), True, anchors_only=True, unsupported=True) == baseline
+        assert run(server, child('initial-only-close-fault'), True, anchors_only=True, anchor_io='close') == baseline
+        assert run(server, child('initial-only-retained-owner'), True, anchors_only=True, retained_owner=True) == baseline
         same_observations(root/'enabled', root/'anchors-full')
         same_observations(root/'selected', root/'anchors-selected', selected=True)
         assert (root/'selected/sampling-selection.json').read_bytes() == (root/'anchors-selected/sampling-selection.json').read_bytes()
@@ -334,6 +380,12 @@ def main():
             q = subprocess.run([server, *args], capture_output=True, timeout=10)
             assert q.returncode == 2
         prefix = [server, '--model', ':fixture:', '--debug-sampling-dir', str(root)]
+        for other in [['--debug-sampling-initial-targets'], ['--debug-sampling-token', '1'],
+                      ['--debug-sampling-max-events', '10'], ['--debug-sampling-max-mb', '1']]:
+            q = subprocess.run([*prefix, '--debug-sampling-initial-only', *other], capture_output=True, timeout=10)
+            assert q.returncode == 2
+        q = subprocess.run([server, '--model', ':fixture:', '--debug-sampling-initial-only'], capture_output=True, timeout=10)
+        assert q.returncode == 2
         for invalid in ['', '-1', '1 ', '1x', '1.0', str(2**32), '18446744073709551616']:
             q = subprocess.run([*prefix, '--debug-sampling-token', invalid], capture_output=True, timeout=10)
             assert q.returncode == 2
@@ -389,6 +441,7 @@ def main():
             assert q.returncode == 2
         (root/'fixture-summary.json').write_text(json.dumps(dict(passed=True,
             baseline_HTTP_cases=14,additional_anchor_HTTP_cases=11,anchor_startup_refusals=5,
+            standalone_HTTP_cases=6,standalone_empty_stop_matches_plain_HTTP=True,
             anchor_final_IO_failures=2,all_sampler_fields_and_source_counters_unchanged=True,
             retained_owner_refuses_both_writer_closures=True,
             per_core_output_namespaces_checked_separately=True,

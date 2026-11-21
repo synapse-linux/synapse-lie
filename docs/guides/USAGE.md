@@ -130,6 +130,15 @@ IDs rather than presenting a partial capture as complete. The files are replay
 evidence, not an exact-session checkpoint. The shared core still owns all token
 and timing observations.
 
+To capture how an unseeded request started, add
+`--debug-sampling-dir /absolute/path/request-debug --debug-sampling-initial-only`.
+The server writes one first-target record per observed job into
+`sampling-initial-targets.jsonl`. Join its job ID to the request witness to
+locate the physical input. Check the server's exit code and final capture status
+before using the file. The initial draw alone cannot reproduce later draws
+without matching the model, sampler settings and generation path.
+[Capture fields and bounds](../development/SAMPLING-TRACE.md#optional-first-target-anchors).
+
 ## Token-loop diagnostics
 
 The shared core checks consecutive **generated token IDs** for exact periodic
