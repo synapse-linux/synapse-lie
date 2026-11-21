@@ -139,6 +139,18 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert ids[:len(expected_ids)] == expected_ids[:len(ids)]
     assert (root/'physical-continuation-cold/continuation-output.i32').read_bytes() == (
         root/'physical-continuation-restored/continuation-output.i32').read_bytes()
+    for remaining in (1, 8, 17, 26):
+        data = dict(value, context=32, prompt_ids=[3] * (32-len(value['prefix_ids'])-remaining),
+                    continuation_only=True, continuation_max_tokens=remaining)
+        case.write_text(json.dumps(data))
+        name = f'continuation-at-capacity-{remaining}'
+        run(name, expected=0, sha=hashlib.sha256(case.read_bytes()).hexdigest(), continuation=True)
+        capture = json.loads((root/name/'capture.json').read_bytes())
+        assert capture['common_frontier_tokens'] == 32 and capture['new_warmup_tokens'] == remaining
+    case.write_text(json.dumps(dict(value, context=32, prompt_ids=[3]*13, warmup_cycles=2,
+                                    continuation_only=True)))
+    run('cycles-at-capacity', expected=0, sha=hashlib.sha256(case.read_bytes()).hexdigest(), continuation=True)
+    assert json.loads((root/'cycles-at-capacity/capture.json').read_bytes())['common_frontier_tokens'] == 32
     for name,change in {
         'nonboolean':dict(warmup_cycles=2,continuation_only=1),
         'no-budget':dict(continuation_only=True),
@@ -149,7 +161,9 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
         'tokens-without-continuation':dict(continuation_max_tokens=2),
         'tokens-zero':dict(continuation_only=True,continuation_max_tokens=0),
         'tokens-oversize':dict(continuation_only=True,continuation_max_tokens=4097,context=8192),
-        'tokens-outside-context':dict(continuation_only=True,continuation_max_tokens=500),
+        'tokens-outside-context':dict(continuation_only=True,continuation_max_tokens=507),
+        'prefix-fills-context':dict(context=32,prompt_ids=[3]*29,continuation_only=True,continuation_max_tokens=1),
+        'frontier-arms-without-room':dict(context=32,prompt_ids=[3]*13),
         'tokens-fraction':dict(continuation_only=True,continuation_max_tokens=1.5),
     }.items():
         case.write_text(json.dumps(dict(value,**change)))

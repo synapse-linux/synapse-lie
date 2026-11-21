@@ -1,3 +1,20 @@
+## 2026-11-21 — Long reasoning cycles in length-exhausted Mini requests
+
+Increasing the detector's maximum period from 256 to 512 on 1,043 archived
+requests exposed three additional reasoning cycles. Each alert occurred
+on a reply that eventually exhausted its 16,384-token output limit. The
+cycles had periods of 321, 387 and 471 tokens. Both complete suites gave
+the same detector results at both settings. Seven of ten archived
+length-exhausted replies now have an earlier eligible loop intervention.
+[Detector comparison](development/validation/mini-loop-256-512-2026-11-21.json).
+
+The original Cython endpoint also exposed a qualification-client bug.
+A bounded continuation can now use the final position in the 262,144-token
+context. All four exact-fit input checks passed and all four one-token
+overruns were refused. The normal and sanitized fixture builds each passed
+four CTests. Model generation at the endpoint remains to be measured.
+[Original endpoint and host controls](development/validation/mini-cython-length-boundary-2026-11-21.json).
+
 ## 2026-11-21 — Original SQLite with a visible-answer reserve
 
 SQLite passed its three stock checks in 7 min 17 s. The server produced

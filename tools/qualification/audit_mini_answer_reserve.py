@@ -4,8 +4,24 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
+from audit_mini_close_replays import LOOP
 from audit_mini_early_reasoning_budget import SUFFIX, intercept, read, require, sha
+from audit_mini_loop_intervention import detector
+
+
+def compare_loop_boundary(ids, reasoning_tokens, boundary):
+    """Replay the production detector at the reserve boundary on the recorded path."""
+    with TemporaryDirectory() as root:
+        sample = Path(root) / "tokens.json"
+        before = detector(ids[:boundary], min(reasoning_tokens, boundary), sample)
+        end = detector(ids, reasoning_tokens, sample)
+    return dict(episodes_by_reserve=before["episodes"],
+                active_at_reserve=before["last_suffix_active"],
+                period_at_reserve=before["last_period_tokens"] if before["last_suffix_active"] else None,
+                episodes_at_end=end["episodes"], final_period=end["last_period_tokens"] if end["last_suffix_active"] else None,
+                final_period_start=end["last_start"] if end["last_suffix_active"] else None)
 
 
 def audit(folder, reserve):
@@ -69,7 +85,8 @@ def audit(folder, reserve):
             affected.append(dict(task=tasks[job], job=job, prompt=witness["prompt_tokens"],
                                  reasoning=witness["reasoning_tokens"], generated=len(ids),
                                  output_limit=capacity, first_forced_offset=start,
-                                 historical_finish=witness["finish"], outcome=outcome))
+                                 historical_finish=witness["finish"], outcome=outcome,
+                                 exact_loop=compare_loop_boundary(ids, witness["reasoning_tokens"], start)))
     require(seen == set(tasks), "missing original physical requests")
     post_reasoning.sort()
     tail = dict(requests=len(post_reasoning), over_reserve=sum(n > reserve for n in post_reasoning))
@@ -88,5 +105,9 @@ if __name__ == "__main__":
     cli.add_argument("trials", nargs="+", type=Path)
     args = cli.parse_args()
     require(args.reserve > 0, "positive reserve required")
+    detector_sha = sha(LOOP)
+    require(detector_sha == "88b4f0bc090152b7e84c8cbe24a3cb4f486889244d83baa34ed8ae7bad66abb2",
+            "original physical token-loop detector")
     print(json.dumps(dict(answer_reserve=args.reserve, model_close_ids=SUFFIX,
-                          original_scores_added=0, scopes=[audit(p, args.reserve) for p in args.trials]), indent=2))
+                          loop_detector_sha256=detector_sha, original_scores_added=0,
+                          scopes=[audit(p, args.reserve) for p in args.trials]), indent=2))

@@ -777,7 +777,7 @@ int main(int argc, char **argv) {
         scalar(input,"context",32,LIE_CONTEXT_LIMIT,&context) && scalar(input,"chunk",1,32768,&chunk) &&
         scalar(input,"seed",0,INT64_MAX,&seed) && rope &&
         lie_rope_profile_parse(json_object_get_string(rope),&profile) &&
-        prompt_count + prefix_count + 16 < context && chunk <= context && penalties(input,&generation);
+        chunk <= context && penalties(input,&generation);
     json_object *warmup_value=NULL;
     if(input&&json_object_object_get_ex(input,"warmup_cycles",&warmup_value))
         valid=valid&&scalar(input,"warmup_cycles",0,32,&warmup_cycles);
@@ -815,7 +815,10 @@ int main(int argc, char **argv) {
             restore_tokens % chunk == 0;
     }
     size_t warm_capacity = (size_t)(continuation_max_tokens ? continuation_max_tokens : warmup_cycles * 8);
-    valid=valid&&prompt_count+prefix_count+warm_capacity+16<context;
+    /* A continuation returns immediately after its last bounded decode.
+     * The other modes run additional verification arms from that position. */
+    size_t end_position = prompt_count + prefix_count + warm_capacity;
+    valid = valid && (continuation_only ? end_position <= context : end_position + 16 < context);
 #ifdef LIE_QUAL_FINAL_HEAD
     valid=valid&&!continuation_only; /* This mode exits at the observed frontier. */
 #endif

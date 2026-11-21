@@ -119,6 +119,39 @@ Whether the reserve produces a usable answer on an originally empty
 length-limited request remains open.
 [Both scopes, verifier outcomes, timings and physical probe results](development/validation/mini-sqlite-answer-reserve-r1338-2026-11-21.json).
 
+The production loop detector identified an exact reasoning cycle in four
+of the ten length-exhausted replies before the 512-token reserve boundary.
+Replaying the same 1,043 physical requests (2,605,517 tokens) with the
+supported maximum period of 512 added three alerts. All three occurred in
+reasoning on R917 requests that exhausted the output limit. The 948 requests
+in the complete medium and high suites produced the same alerts at both
+settings. Each new cycle persisted through every possible end of the next
+eight-token MTP burst.
+
+| R917 job | Exact period | Tokens emitted at first alert | Output positions left at latest burst boundary |
+| --- | ---: | ---: | ---: |
+| 8 | 321 | 10,983 | 5,394 |
+| 9 | 387 | 3,091 | 13,286 |
+| 14 | 471 | 3,967 | 12,410 |
+
+This makes `--loop-detection close-reasoning --loop-max-period 512` a
+candidate for earlier intervention in seven of the ten recorded failures.
+The other three still warrant the output reserve. The replay establishes
+the trigger position. Answer quality and time saved require generation.
+[Physical requests and both detector settings](development/validation/mini-loop-256-512-2026-11-21.json).
+
+The separate Cython late-boundary replay now fits the original context
+exactly. R1332 used 15,712 prompt tokens and 246,432 reasoning tokens.
+At output offset 245,917 there are 515 positions left. Forcing the three
+closing IDs leaves 512 positions for the answer. The continuation client
+previously required 17 spare positions for follow-up measurements that a
+continuation never runs. The corrected client accepted both arms at two
+seeds in GPU-masked input checks and rejected all four one-token overruns.
+The replay cold-prefills earlier reasoning and forces the last 64 history
+tokens. The original request had 12,288 cached prompt tokens and its RNG
+state is unavailable. Generation at this late boundary remains pending.
+[Case identities, positions and validation outcomes](development/validation/mini-cython-length-boundary-2026-11-21.json).
+
 Stock Terminus asks the model to confirm its first completion declaration.
 Across the 15 selected-medium trials with an agent trajectory, each follow-up
 request contained the same terminal observation Harbor recorded. Its physical

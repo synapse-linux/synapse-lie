@@ -5,6 +5,7 @@
     248069,
     271
   ],
+  "loop_detector_sha256": "88b4f0bc090152b7e84c8cbe24a3cb4f486889244d83baa34ed8ae7bad66abb2",
   "original_scores_added": 0,
   "scopes": [
     {
@@ -26,7 +27,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 0,
+            "active_at_reserve": false,
+            "period_at_reserve": null,
+            "episodes_at_end": 0,
+            "final_period": null,
+            "final_period_start": null
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -37,7 +46,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 0,
+            "active_at_reserve": false,
+            "period_at_reserve": null,
+            "episodes_at_end": 0,
+            "final_period": null,
+            "final_period_start": null
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -48,7 +65,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 1,
+            "active_at_reserve": true,
+            "period_at_reserve": 52,
+            "episodes_at_end": 1,
+            "final_period": 52,
+            "final_period_start": 5108
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -59,7 +84,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 1,
+            "active_at_reserve": true,
+            "period_at_reserve": 98,
+            "episodes_at_end": 1,
+            "final_period": 98,
+            "final_period_start": 2796
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -70,7 +103,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 0,
+            "active_at_reserve": false,
+            "period_at_reserve": null,
+            "episodes_at_end": 0,
+            "final_period": null,
+            "final_period_start": null
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -81,7 +122,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 1,
+            "active_at_reserve": true,
+            "period_at_reserve": 99,
+            "episodes_at_end": 1,
+            "final_period": 99,
+            "final_period_start": 1495
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -92,7 +141,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 0,
+            "active_at_reserve": false,
+            "period_at_reserve": null,
+            "episodes_at_end": 0,
+            "final_period": null,
+            "final_period_start": null
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -103,7 +160,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 0,
+            "active_at_reserve": false,
+            "period_at_reserve": null,
+            "episodes_at_end": 0,
+            "final_period": null,
+            "final_period_start": null
+          }
         },
         {
           "task": "break-filter-js-from-html",
@@ -114,7 +179,15 @@
           "output_limit": 16384,
           "first_forced_offset": 15869,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 0,
+            "active_at_reserve": false,
+            "period_at_reserve": null,
+            "episodes_at_end": 0,
+            "final_period": null,
+            "final_period_start": null
+          }
         }
       ],
       "post_reasoning_tokens_on_stop_with_both_channels": {
@@ -178,7 +251,15 @@
           "output_limit": 246432,
           "first_forced_offset": 245917,
           "historical_finish": 2,
-          "outcome": "different_ids"
+          "outcome": "different_ids",
+          "exact_loop": {
+            "episodes_by_reserve": 4,
+            "active_at_reserve": true,
+            "period_at_reserve": 130,
+            "episodes_at_end": 4,
+            "final_period": 130,
+            "final_period_start": 34301
+          }
         }
       ],
       "post_reasoning_tokens_on_stop_with_both_channels": {
