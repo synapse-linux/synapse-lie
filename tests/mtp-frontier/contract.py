@@ -105,12 +105,52 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
         sha=hashlib.sha256(case.read_bytes()).hexdigest())
     capture=json.loads((root/'natural-continuation-stop/capture.json').read_text())
     assert capture['continuation_cycles']==1 and capture['new_warmup_tokens']==0
+    legacy = root / 'natural-continuation-32'
+    expected_ids = b''.join((legacy / item['output']).read_bytes()
+                            for item in json.loads((legacy/'capture.json').read_text())['warmup'])
+    for name, first, budget, restore, stopped in [
+            ('cold', 3, 253, False, False), ('restored', 3, 253, True, False),
+            ('beyond-legacy-bound', 3, 257, True, False),
+            ('immediate-stop', 6, 33, True, True), ('after-output-stop', 0, 33, False, True)]:
+        data = dict(value, prompt_ids=[first, 10, 5], chunk=2, continuation_only=True,
+                    continuation_max_tokens=budget)
+        if restore:
+            data['restore_prompt_tokens'] = 2
+        case.write_text(json.dumps(data))
+        pin_for_case = hashlib.sha256(case.read_bytes()).hexdigest()
+        name = 'physical-continuation-' + name
+        run(name, expected=0, sha=pin_for_case, continuation=True, natural_stop=stopped)
+        dst = root/name
+        capture = json.loads((dst/'capture.json').read_text())
+        assert capture.get('restored_prompt_tokens') == data.get('restore_prompt_tokens')
+        ids = (dst/'continuation-output.i32').read_bytes()
+        assert len(ids) == 4 * capture['new_warmup_tokens']
+        assert capture.get('continuation_terminal_token') == (2047 if stopped else None)
+        offset = 0
+        for item in capture['warmup']:
+            assert item['output_offset_tokens'] == offset
+            assert item['requested_tokens'] == min(8, budget-offset)
+            assert item['emitted'] <= item['requested_tokens']
+            offset += item['emitted']
+        if stopped:
+            assert offset == 0 if first == 6 else 0 < offset < budget
+        else:
+            assert offset == budget
+            assert ids[:len(expected_ids)] == expected_ids[:len(ids)]
+    assert (root/'physical-continuation-cold/continuation-output.i32').read_bytes() == (
+        root/'physical-continuation-restored/continuation-output.i32').read_bytes()
     for name,change in {
         'nonboolean':dict(warmup_cycles=2,continuation_only=1),
         'no-budget':dict(continuation_only=True),
         'zero-budget':dict(warmup_cycles=0,continuation_only=True),
         'over-budget':dict(warmup_cycles=33,continuation_only=True),
         'oracle-conflict':dict(warmup_cycles=2,continuation_only=True,independent_prefix_oracle=True),
+        'tokens-and-cycles':dict(continuation_only=True,warmup_cycles=1,continuation_max_tokens=2),
+        'tokens-without-continuation':dict(continuation_max_tokens=2),
+        'tokens-zero':dict(continuation_only=True,continuation_max_tokens=0),
+        'tokens-oversize':dict(continuation_only=True,continuation_max_tokens=4097,context=8192),
+        'tokens-outside-context':dict(continuation_only=True,continuation_max_tokens=500),
+        'tokens-fraction':dict(continuation_only=True,continuation_max_tokens=1.5),
     }.items():
         case.write_text(json.dumps(dict(value,**change)))
         run('reject-continuation-'+name,expected=2,sha=hashlib.sha256(case.read_bytes()).hexdigest())

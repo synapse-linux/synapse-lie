@@ -759,15 +759,13 @@ static bool same_events(json_object *a, json_object *b, json_object *inventory) 
     return true;
 }
 int main(int argc, char **argv) {
-    bool check_only = false;
-#ifdef LIE_QUAL_GDN_BOUNDARY
-    check_only = argc == 4 && !strcmp(argv[1], "--check-input");
-#endif
+    bool check_only = argc == 4 && !strcmp(argv[1], "--check-input");
     if (!check_only && argc != 6) { fputs("Usage: lie-mtp-frontier-capture MODEL CASE.json CASE-SHA256 NEW-DIRECTORY PREDICTOR\n", stderr); return 2; }
     umask(077); struct sigaction action = {.sa_handler=stop}; sigemptyset(&action.sa_mask);
     sigaction(SIGINT, &action, NULL); sigaction(SIGTERM, &action, NULL);
     json_object *input = strlen(argv[3])==64 ? read_case(argv[2], argv[3]) : NULL;
-    uint64_t context=0, chunk=0, seed=0, warmup_cycles=0, restore_tokens=0; size_t prompt_count=0, prefix_count=0;
+    uint64_t context=0, chunk=0, seed=0, warmup_cycles=0, restore_tokens=0, continuation_max_tokens=0;
+    size_t prompt_count=0, prefix_count=0;
     bool independent_prefix_oracle=false, continuation_only=false;
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
         .temperature=1,.top_k=20,.top_p=.95};
@@ -787,19 +785,26 @@ int main(int argc, char **argv) {
         valid=valid&&json_object_is_type(independent_value,json_type_boolean);
         independent_prefix_oracle=json_object_get_boolean(independent_value);
     }
-    json_object *restore_value = NULL;
-    if (input && json_object_object_get_ex(input, "restore_prompt_tokens", &restore_value)) {
-        valid = valid && independent_prefix_oracle &&
-            scalar(input, "restore_prompt_tokens", 1, prompt_count - 1, &restore_tokens) &&
-            restore_tokens % chunk == 0;
-    }
     json_object *continuation_value=NULL;
     if(input&&json_object_object_get_ex(input,"continuation_only",&continuation_value)) {
         valid=valid&&json_object_is_type(continuation_value,json_type_boolean);
         continuation_only=json_object_get_boolean(continuation_value);
     }
-    valid=valid&&(!continuation_only||(warmup_cycles>0&&!independent_prefix_oracle));
-    valid=valid&&prompt_count+prefix_count+warmup_cycles*8+16<context;
+    if(input && json_object_object_get_ex(input,"continuation_max_tokens",&continuation_value))
+        valid = valid && continuation_only && !warmup_cycles &&
+            scalar(input,"continuation_max_tokens",1,4096,&continuation_max_tokens);
+    valid=valid&&(!continuation_only||((warmup_cycles||continuation_max_tokens)&&!independent_prefix_oracle));
+    json_object *restore_value = NULL;
+    if (input && json_object_object_get_ex(input, "restore_prompt_tokens", &restore_value)) {
+        valid = valid && (independent_prefix_oracle || continuation_only) &&
+            scalar(input, "restore_prompt_tokens", 1, prompt_count - 1, &restore_tokens) &&
+            restore_tokens % chunk == 0;
+    }
+    size_t warm_capacity = (size_t)(continuation_max_tokens ? continuation_max_tokens : warmup_cycles * 8);
+    valid=valid&&prompt_count+prefix_count+warm_capacity+16<context;
+#ifdef LIE_QUAL_FINAL_HEAD
+    valid=valid&&!continuation_only; /* This mode exits at the observed frontier. */
+#endif
 #ifdef LIE_QUAL_GDN_BOUNDARY
     valid = valid && lie_qual_sqlite_gdn_case(prompt_count, prefix_count) &&
             chunk == SQLITE_GDN_CHUNK && context == 262144 && !warmup_cycles &&
@@ -831,13 +836,14 @@ int main(int argc, char **argv) {
     number(report,"context",context); number(report,"chunk",chunk); number(report,"seed",seed);
     number(report,"prompt_count",prompt_count); number(report,"forced_prefix_count",prefix_count);
     number(report,"warmup_cycles_limit",warmup_cycles);
+    if(continuation_max_tokens) number(report,"continuation_max_tokens",continuation_max_tokens);
     boolean(report,"continuation_only",continuation_only);
     boolean(report,"independent_prefix_oracle_requested",independent_prefix_oracle);
     json_object_object_add(report,"generation_controls",generation_report(&generation));
     json_object_object_add(report,"artifacts",inventory); json_object_object_add(report,"arms",arms);json_object_object_add(report,"warmup",warmup);
     lie_model *model=NULL; lie_sequence *sequence=NULL; lie_state *state=NULL; lie_error error={0};
     float *initial=NULL, *row=NULL, *first=NULL, *single_after=NULL, *forced_frontier=NULL;
-    int32_t warm_tokens[32u*8u]; size_t warm_count=0;
+    int32_t *warm_tokens=NULL; size_t warm_count=0;
     float *repeat_rows[3]={0}; lie_mtp_outcome repeat_outcomes[3]={{0}};
     json_object *repeat_events[3]={0};
     unsigned repeat_widths[3]={1,7,8}; bool repeat_saved[3]={false,false,false};
@@ -919,6 +925,7 @@ int main(int argc, char **argv) {
 #endif
     lie_model_options options={.abi_version=LIE_EXECUTOR_ABI,.struct_bytes=sizeof(options),
         .context_tokens=(uint32_t)context,.prefill_chunk_tokens=(uint32_t)chunk,.rope_profile=profile};
+    if(warm_capacity && !(warm_tokens=calloc(warm_capacity,sizeof(*warm_tokens)))) goto done;
     if (lie_backend_open_mtp(argv[1],&options,1,argv[5],7,&model,&error)!=LIE_OK) goto done;
     lie_model_info info={0};
     if (lie_model_get_info(model,&info,&error)!=LIE_OK || info.vocab_tokens<2 || info.vocab_tokens>1048576) goto done;
@@ -976,19 +983,27 @@ int main(int argc, char **argv) {
     /* An optional bounded real MTP warmup lets the unchanged adaptive policy
      * explore deeper chains. Save every new token; never call this the exact
      * original frontier, force acceptance, or infer width from the reservation. */
-    for(unsigned i=0;i<warmup_cycles;++i) {
-        lie_sequence *rows[]={sequence};uint32_t limit=8;lie_mtp_outcome out={0};
+    for(unsigned i=0;warm_count<warm_capacity && (continuation_max_tokens || i<warmup_cycles);++i) {
+        size_t remaining=warm_capacity-warm_count;
+        lie_sequence *rows[]={sequence};uint32_t limit=remaining<8?(uint32_t)remaining:8;
+        lie_mtp_outcome out={0};
         if(interrupted||lie_sequences_decode_mtp(rows,&limit,1,&out,&error)!=LIE_OK||out.status!=LIE_OK||
-            out.stop>1||out.emitted>8||(!out.stop&&!out.emitted)||out.drafted>=8||out.accepted>out.drafted||
+            out.stop>1||out.emitted>limit||(!out.stop&&!out.emitted)||out.drafted>=8||out.accepted>out.drafted||
             out.position!=common_count+out.emitted) goto done;
         for(unsigned k=0;k<out.emitted;++k)if(out.tokens[k]<0||(size_t)out.tokens[k]>=vocab)goto done;
-        if(warm_count>sizeof(warm_tokens)/sizeof(warm_tokens[0])-out.emitted)goto done;
-        memcpy(warm_tokens+warm_count,out.tokens,out.emitted*sizeof(int32_t));warm_count+=out.emitted;
-        common_count+=out.emitted;char name[80];snprintf(name,sizeof(name),"warmup-%02u-output.i32",i);
-        if(!blob(dir,name,out.tokens,out.emitted*sizeof(int32_t),inventory))goto done;
         json_object *item=json_object_new_object();number(item,"cycle",i);number(item,"emitted",out.emitted);
-        number(item,"drafted",out.drafted);number(item,"accepted",out.accepted);number(item,"stop",out.stop);text(item,"output",name);
+        number(item,"drafted",out.drafted);number(item,"accepted",out.accepted);number(item,"stop",out.stop);
         json_object_array_add(warmup,item);
+        if(continuation_max_tokens) {
+            number(item,"output_offset_tokens",warm_count);
+            number(item,"requested_tokens",limit);
+        } else {
+            char name[80];snprintf(name,sizeof(name),"warmup-%02u-output.i32",i);
+            if(!blob(dir,name,out.tokens,out.emitted*sizeof(int32_t),inventory))goto done;
+            text(item,"output",name);
+        }
+        memcpy(warm_tokens+warm_count,out.tokens,out.emitted*sizeof(int32_t));warm_count+=out.emitted;
+        common_count+=out.emitted;
         if(out.stop) {
             /* The bounded continuation ends successfully at a natural terminal.
              * Existing frontier/oracle mode still refuses this warmup state. */
@@ -1001,8 +1016,19 @@ int main(int argc, char **argv) {
     if(continuation_only) {
         boolean(report,"continuation_natural_stop",continuation_stop);
         number(report,"continuation_cycles",json_object_array_length(warmup));
-        boolean(report,"continuation_complete",continuation_stop||json_object_array_length(warmup)==warmup_cycles);
-        ok=continuation_stop||json_object_array_length(warmup)==warmup_cycles;
+        if(continuation_max_tokens) {
+            if(!blob(dir,"continuation-output.i32",warm_tokens,warm_count*sizeof(*warm_tokens),inventory))goto done;
+            if(continuation_stop) {
+                int32_t token=-1; uint32_t declared=0;
+                if(lie_sequence_terminal_token(sequence,&token,&error)!=LIE_OK || token<0 ||
+                   (size_t)token>=vocab || lie_model_token_is_stop(model,token,&declared,&error)!=LIE_OK || declared!=1)goto done;
+                number(report,"continuation_terminal_token",(uint32_t)token);
+            }
+            ok=continuation_stop||warm_count==continuation_max_tokens;
+        } else {
+            ok=continuation_stop||json_object_array_length(warmup)==warmup_cycles;
+        }
+        boolean(report,"continuation_complete",ok);
         goto done;
     }
     if(!frontier(sequence,initial,vocab,&error)||!blob(dir,"common-frontier.f32",initial,vocab*sizeof(float),inventory))goto done;
@@ -1313,7 +1339,7 @@ done:
     int fd=openat(dir,"capture.json",O_CREAT|O_EXCL|O_WRONLY|O_CLOEXEC|O_NOFOLLOW,0600);
     if(fd<0) ok=false; else { if(!write_all(fd,json,strlen(json))) ok=false; if(close(fd)) ok=false; }
     close(dir); json_object_put(report); json_object_put(input); free(prompt); free(prefix);
-    free(initial); free(row); free(first); free(single_after); free(forced_frontier);
+    free(initial); free(row); free(first); free(single_after); free(forced_frontier); free(warm_tokens);
     for(unsigned i=0;i<3;++i) free(repeat_rows[i]);
     /* No physical tokens, prompts, model text, RNG or provider errors on stdout. */
     printf("{\"capture_valid\":%s,\"completed_arms\":%u,\"quality_qualified\":false,\"performance_qualified\":false}\n",ok?"true":"false",completed);

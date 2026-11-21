@@ -1,3 +1,11 @@
+## 2026-11-21 — SQLite replies after the original early stop
+
+Four original-weight MTP replays resumed the exact history of SQLite turn 8.
+Two produced visible replies accepted by the original parser. Two ended with
+only reasoning despite generating another 320 and 1,445 tokens. All four
+reproduced the initial vocabulary scores and finished before the token limit.
+The empty-answer investigation remains open. [Measurements and release](development/validation/mini-sqlite-continuation-2026-11-21.json).
+
 ## 2026-11-21 — Mini reasoning-budget exposure and sampler replay
 
 The eight frozen commands show that only the regex pair used the additional bracket breaker. Harbor accepted all three replies on which LIE forced the reasoning close. The diagnostic for measuring token probabilities on a saved history now uses the request’s actual DRY settings. Its CPU replay reproduced the scheduler, regex and SQLite probabilities on original captured rows. [Trial evidence](development/validation/mini-budget-exposure-2026-11-21.json). [Diagnostic checks](development/validation/mini-prefix-support-profiles-2026-11-21.json).

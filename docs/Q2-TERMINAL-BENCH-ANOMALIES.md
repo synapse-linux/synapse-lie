@@ -7,6 +7,8 @@ LIE could discard the last visible bytes when they matched the start of a reques
 
 On SQLite turn 8, the LIE sampler assigned 12.02% to ending the turn and 87.98% to continuing with ` Use`. On the continuation branch, the next two saved LIE distributions allowed only ` --` and then `init`. The archive ends before a final answer on that branch. [CPU checks, request counts and conditional probabilities](development/validation/mini-stop-prefix-delivery-2026-11-21.json).
 
+Four GPU replays resumed SQLite turn 8 after the same 5,176 input tokens and 192 recorded reasoning tokens. All four reproduced the original vocabulary scores, chose “ Use” and generated the same next 18 tokens. Two later closed reasoning and produced visible replies that the original Harbor parser accepted, with one command each. The other two stopped after 320 and 1,445 additional tokens with reasoning still open and zero visible bytes. All four stopped naturally before the 4,096-token limit. The token-loop detector reported zero episodes. Continuing past the first period therefore still allows the same empty-answer failure later in this turn. These four fixed seeds do not estimate its frequency in the suite. [Per-seed outcomes, controls and release receipts](development/validation/mini-sqlite-continuation-2026-11-21.json).
+
 Immediately before the final period, end of turn ranked second in both engines.
 Its score was 4.06 logits below the sampling cutoff in LIE and 3.69 below in the
 reference. After the same period it ranked second in LIE, 1.16 logits above
