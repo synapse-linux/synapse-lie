@@ -1,6 +1,16 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Core time spent on rejected replies
+
+On the full medium run, the two empty replies eligible for recovery consumed
+7.17 s of prefill and decode. Harbor rejected another 29 replies without a
+JSON object (477.52 s) and one with invalid JSON (21.05 s). On high, the 13
+eligible empty replies consumed 930.73 s. Eleven separate sequences contained
+those 13 replies. These timings count each recorded model call once. The
+time saved by a successful recovery depends on the replacement answer and
+subsequent turns. [Per-category times and native retry sequences](development/validation/mini-empty-retry-cost-2026-11-22.json).
+
 ## November 22 — Empty replies after ordinary reasoning at medium effort
 
 The two medium replies ended after 31 reasoning tokens on headless-terminal

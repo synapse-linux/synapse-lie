@@ -1,3 +1,11 @@
+## November 22 — Attributing Mini parser rejections to model time
+
+The offline audit joined original Harbor replies to completed model calls.
+Missing JSON objects accounted for 477.52 of the 505.74 seconds of rejected
+core work on medium. The two eligible empty replies accounted for 7.17 s,
+compared with 930.73 s for 13 such replies on high.
+[Original request timings](development/validation/mini-empty-retry-cost-2026-11-22.json).
+
 ## November 22 — Recovering after end of turn during prose reasoning
 
 The shared core can resume at a sampled end of turn after ordinary reasoning
