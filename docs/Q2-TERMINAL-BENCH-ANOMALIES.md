@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+### Empty nginx answer on the exact historical input
+
+Four fresh Q2 generations started from the physical prompts of nginx turn 3
+and SQLite turn 8. Each seed pair had identical initial vocabulary scores.
+The historical turns used provider entropy. Their original seeds are unknown.
+
+| Task and input size | Seed | Output tokens | Visible bytes | Original Harbor parser and next action |
+| --- | ---: | ---: | ---: | --- |
+| nginx, 5,843 tokens | 42 | 235 | 697 | Accepted. Declared completion, matching the next original action. |
+| nginx, 5,843 tokens | 43 | 93 | 0 | Empty. The model sampled end of turn with reasoning still open. |
+| SQLite, 5,176 tokens | 42 | 149 | 462 | Accepted. Proposed inspecting the coverage setting in the build configuration. |
+| SQLite, 5,176 tokens | 43 | 247 | 470 | Accepted. Proposed the same coverage configuration command and duration as the next original turn. |
+
+All four stopped naturally, with zero detected token loops. The empty nginx
+reply shared the first token with the historical 40-token reply and diverged
+at the second. This reproduces the failure on the same prompt with a known
+seed. Regenerating the entire turn can still return an empty answer.
+These diagnostic proposals received no task reward. A02 remains open.
+[Input and output hashes, timings and review](development/validation/mini-empty-fresh-turn-r1324-2026-11-21.json).
+
 On November 21 the original `nginx-request-logging` task passed all eight
 verifier checks in 189.54 seconds with medium thinking and embedded MTP.
 Harbor accepted all three model replies. LIE recorded zero empty replies and

@@ -1,3 +1,10 @@
+## 2026-11-21 — Mini fresh-turn diagnostic released
+
+R1324 was admitted at 09:22:24 UTC and released at 09:23:49 UTC. All four
+model processes exited zero. The original review and its CPU replay agreed.
+Local collection verified 58 hashes. Both external retirement scans passed.
+[Plan, case hashes and release receipts](development/validation/mini-empty-fresh-turn-r1324-2026-11-21.json).
+
 ## 2026-11-21 — Original Mini nginx task released
 
 R1323 was admitted at 09:02:08 UTC and released at 09:06:06 UTC. Harbor

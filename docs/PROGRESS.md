@@ -1,3 +1,13 @@
+## 2026-11-21 — Empty nginx reply reproduced with a known seed
+
+The exact 5,843-token input from the earlier Mini failure produced a valid
+completion declaration with seed 42. With seed 43 the model stopped after
+93 reasoning tokens with zero visible bytes. Both SQLite replies passed the
+original parser. One proposed the exact next action from the passing trial.
+The four model-only generations had zero detected token loops. These cases
+give a negative and a positive control for work on empty answers in LIE.
+[Results and receipts](development/validation/mini-empty-fresh-turn-r1324-2026-11-21.json).
+
 ## 2026-11-21 — First-draw capture on original nginx task
 
 The Qwen Q2 run with medium thinking and embedded MTP completed three task
