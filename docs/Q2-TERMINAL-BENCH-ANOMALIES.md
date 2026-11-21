@@ -24,6 +24,24 @@ archived trial. At seed 42 all 230 tokens matched between arms and the
 two replies took 10.63 and 10.67 s. All four used embedded MTP, recorded
 zero cache hits and had zero detected token loops.
 [Per-request counts, timings, parser outcomes and receipts](development/validation/mini-nginx-stop-policy-r1327-2026-11-21.json).
+
+One original Mini `nginx-request-logging` trial then ran with the option,
+medium thinking and embedded MTP on ROCm 10. It passed all eight verifier
+checks in 219.79 s. Harbor accepted five agent turns with zero parser
+warnings. LIE counted zero empty answers and zero token loops. The last
+two turns declared completion as part of Harbor's confirmation exchange.
+Core rates were 1,204.99 prefill and 43.88 decode tokens/s.
+The previous unguarded medium trial took 189.54 s over three turns. The
+published Gufo Q4 trial took 375.86 s. The trials followed different
+trajectories and their wall times include commands and verification.
+
+The frozen LIE reviewer failed to import a trace-reader dependency. A
+local replay using the matching reader passed on the collected artifacts.
+The initial external check found ports 8000 and 19880 temporarily
+unavailable for binding. Both were bindable on recheck, the original
+external checker passed and all 351 artifact hashes verified. The two
+initial failures remain in the receipts.
+[Original reward, checks, turns, rates and review records](development/validation/mini-nginx-answer-r1328-2026-11-21.json).
 Long reasoning and incorrect actions remain separate open issues.
 
 ### Stop eligibility across the 19-task medium cohort

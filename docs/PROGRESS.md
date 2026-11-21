@@ -1,3 +1,12 @@
+## 2026-11-21 — Original nginx Mini task with the plain-chat answer guard
+
+The stock task passed 8/8 checks in 219.79 s with ROCm 10, medium thinking
+and embedded MTP. All five replies parsed, with zero empty answers or token
+loops. The LIE evidence reviewer encountered an import error and passed
+when replayed locally with the matching trace reader. The external check
+passed on repeat after both ports became available. All 351 artifact hashes
+verified. [Task receipt and timings](development/validation/mini-nginx-answer-r1328-2026-11-21.json).
+
 ## 2026-11-21 — JSON syntax on the original medium Mini replies
 
 LIE’s JSON-object grammar located the scheduler’s literal tab and would
