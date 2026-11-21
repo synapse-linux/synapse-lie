@@ -376,6 +376,20 @@ source paths. Whether an earlier close preserves the proposed repair in a
 visible response remains untested. [Token boundaries, sampled actions and
 observed retry](development/validation/mini-cython-error-recovery-2026-11-21.json).
 
+Across 1,043 archived requests from six scopes, seven contained a
+line-start JSON object in reasoning with the three required stock fields
+and commands accepted by the original parser when examined separately.
+Six were high-effort turns that sampled the end-of-turn token immediately
+after the object's final physical token. Each delivered an empty answer.
+The seventh was the Cython loop above. It alone emitted a second complete
+draft immediately after the first. The same test found no complete draft
+in the reasoning of the 1,011 requests that delivered visible text,
+including 65 whose final response the parser rejected. The other nine
+length-exhausted requests had no qualifying draft. This distinguishes two
+intervention points for original-model tests: the first draft followed by
+an actual stop, and a second adjacent draft during sustained reasoning.
+[Per-scope counts, physical offsets and stop IDs](development/validation/mini-reasoning-draft-boundaries-2026-11-21.json).
+
 A separate replay with the stock parser found six rejections of syntactically
 valid objects across 1,009 recorded agent turns. Five lacked required fields.
 One supplied a command object where the client expected an array. Five of
