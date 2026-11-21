@@ -344,6 +344,34 @@ lie_composition_status lie_composition_reasoning_text(const lie_composition_desc
   }
   return seal(c, root, false, NULL, out);
 }
+lie_composition_status lie_composition_reasoning_object(const lie_composition_description *d,
+    const lie_grammar_program *object, const char *close, size_t bytes,
+    lie_grammar_composition **out) {
+  if (!valid(d) || !object || !out || !close || !bytes || bytes > LIE_COMPOSITION_MARKER_BYTES)
+    return LIE_COMPOSITION_INVALID;
+  lie_grammar_composition *c = create(d);
+  if (!c) return LIE_COMPOSITION_RESOURCE;
+  uint32_t body, root, before = new_rule(c), after = new_rule(c);
+  uint8_t allowed[32];
+  memset(allowed, 0xff, sizeof(allowed));
+  uint32_t trailing[] = {0, after}, leading[] = {0, before};
+  bool ok = before != NONE && after != NONE && import(c, object, &body) &&
+            class_bits(c, allowed, &trailing[0]);
+  allowed['{' / 8] &= (uint8_t)~(1u << ('{' % 8));
+  if (ok) {
+    const uint32_t framed[] = {body, after};
+    ok = class_bits(c, allowed, &leading[0]) &&
+         append(c, before, leading, 2) && append(c, before, framed, 2) &&
+         append(c, after, NULL, 0) && append(c, after, trailing, 2) &&
+         marker(c, close, bytes, before, false, &root);
+  }
+  if (!ok) {
+    lie_composition_status rc = c->status;
+    lie_composition_release(c);
+    return rc;
+  }
+  return seal(c, root, false, object, out);
+}
 static bool native_name_literal(lie_grammar_composition *c,
     const lie_composition_tool *tool, const lie_tool_syntax *syntax, uint32_t *out) {
   uint8_t bytes[LIE_TOOL_NAME_BYTES + 2 * LIE_TOOL_SYNTAX_BYTES];

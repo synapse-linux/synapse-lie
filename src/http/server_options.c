@@ -109,7 +109,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
           "[--max-output-tokens N] [--temperature 0..2] [--top-k N] [--top-p 0..1] [--thinking on|off] "
           "[--reasoning-effort none|minimal|low|medium|high|xhigh] "
-          "[--reasoning-budget N] [--require-reasoning-answer] [--request-timeout-ms "
+          "[--reasoning-budget N] [--require-reasoning-answer] [--require-reasoning-object] [--request-timeout-ms "
           "N] [--debug-timings] [--diagnostics] [--debug-pipeline] [--debug-loops] [--debug-completions] "
           "[--debug-request-dir PRIVATE-DIRECTORY] [--debug-sampling-dir PRIVATE-DIRECTORY] "
           "[--debug-sampling-max-mb 1..65536] [--debug-sampling-max-events 1..4194304] "
@@ -126,7 +126,8 @@ int lie_http_server_options_parse(int argc, char **argv,
           "on|off] [--kv-cache-capture-finish on|off]\n  [--kv-disk-dir "
           "ABSOLUTE-DIRECTORY --kv-disk-space-mb N --kv-disk-staging-mb "
           "N]\n  [--dir-steering-file LAYER-MAJOR.f32 "
-          "--dir-steering-ffn -100..100 --dir-steering-attn -100..100]\n"
+          "--dir-steering-ffn -100..100 --dir-steering-attn -100..100]");
+      puts(
           "Steering uses fixed initial model-wide scales (defaults FFN 1, "
           "attention 0), "
           "a bounded 16 MiB vector bank and shared RAM/SSD semantic identity. "
@@ -192,6 +193,10 @@ int lie_http_server_options_parse(int argc, char **argv,
       continue;
     }
     if(!strcmp(key,"--debug-timings")){debug_timings=true;continue;}
+    if (!strcmp(key, "--require-reasoning-object")) {
+      generation_policy.require_reasoning_object = true;
+      continue;
+    }
     if (!strcmp(key, "--require-reasoning-answer")) {
       generation_policy.require_reasoning_answer = true;
       continue;

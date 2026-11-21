@@ -1,3 +1,13 @@
+## 2026-11-21 — JSON object in a plain thinking answer
+
+Generation policy ABI 6 adds `require_reasoning_object`, initialized to false.
+The startup profile stores the value and a presence flag. Rebuild clients that
+allocate either structure. In executor ABI 7, a nonnull `required_answer_close`
+with `LIE_FORMAT_JSON_OBJECT` asks the provider to recognize the first object
+after that marker and permits surrounding prose. The C17 composition imports
+the provider's existing object grammar. Explicit JSON response formats have a
+null marker pointer in this field and keep the existing response-format grammar.
+
 ## 2026-11-21 — plain thinking answer policy
 
 Generation policy ABI 5 adds `require_reasoning_answer`, initialized to false.

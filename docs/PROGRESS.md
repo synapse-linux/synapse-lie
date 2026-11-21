@@ -1,3 +1,14 @@
+## 2026-11-21 — Offline replay of JSON objects in thinking answers
+
+The optional LIE sampler policy accepted all 291 replies that the stock Mini
+parser accepted in a replay of 298 archived replies. Three of the 291 had
+introductory text rejected by the stricter whole-answer JSON grammar. The new
+policy rejected the three malformed byte sequences and withheld natural stop at
+three empty endpoints. One syntactically complete object omitted required task
+fields. These results measure grammar decisions on saved bytes. Fresh generation
+and original-task wall time with this option still require a GPU trial.
+[Cohort and divergence offsets](development/validation/mini-prefixed-object-cohort-r1331-2026-11-21.json).
+
 ## 2026-11-21 — Original Cython Mini task with the answer guard
 
 The stock verifier passed 11/11 checks in 24 min 25 s with medium thinking,

@@ -653,11 +653,15 @@ lie_status lie_sequence_constrain(lie_sequence *s,
       o->tool_count ? o->tools[0].name : "");
   pthread_mutex_unlock(&gate);
   if (o->required_answer_close) {
-    if (!o->thinking || o->format != LIE_FORMAT_TEXT || o->tool_count ||
+    if (!o->thinking || (o->format != LIE_FORMAT_TEXT && o->format != LIE_FORMAT_JSON_OBJECT) || o->tool_count ||
         strcmp(o->required_answer_close, s->model->reasoning_format.close_marker))
       return error(e, LIE_INVALID, "invalid plain thinking answer constraint");
-    s->constrained_output = s->model->reasoning_alternative
-        ? "Check.[[/reason]]Free text." : "Check.</think>Free text.";
+    if (o->format == LIE_FORMAT_JSON_OBJECT)
+      s->constrained_output = s->model->reasoning_alternative
+          ? "Check.[[/reason]]Result: {}" : "Check.</think>Result: {}";
+    else
+      s->constrained_output = s->model->reasoning_alternative
+          ? "Check.[[/reason]]Free text." : "Check.</think>Free text.";
     return LIE_OK;
   }
   if (o->format != LIE_FORMAT_TEXT)

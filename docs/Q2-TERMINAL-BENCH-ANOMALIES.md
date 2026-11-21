@@ -107,6 +107,15 @@ with both ports available, the keeper absent and two empty process-group
 and KFD scans. All 464 artifact hashes verified.
 [Original receipts, verifier checks and physical parser diagnosis](development/validation/mini-cython-answer-r1330-2026-11-21.json).
 
+With the optional embedded-object policy, the LIE sampler rejected the literal
+newline at answer byte 594 in a host replay of Cython turn 27. Across the
+298 archived replies the grammar accepted all 291 stock-parser successes,
+including three with prefatory text. The other six syntax or empty-answer
+cases were rejected or incomplete. A seventh reply passed JSON syntax but
+omitted task fields. The replay measures the original bytes and cannot predict
+which replacement token the model will sample.
+[Replay counts and offsets](development/validation/mini-prefixed-object-cohort-r1331-2026-11-21.json).
+
 For a new first-draw capture, build the reader entries from
 `python3 -B tools/qualification/check_mini_first_draw_bundle.py --current-inputs`.
 The command imports the two selected files together in an isolated interpreter

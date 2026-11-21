@@ -164,7 +164,7 @@ int main(void) {
     char value[128]; (void)snprintf(value, sizeof(value), "<tool_call>{\"name\":\"%s\",\"arguments\":B}</tool_call>", quoted);
     assert(text(p, value)); ++oracles; lie_grammar_program_release(p);
   }
-  for (unsigned kind = 0; kind < 3; ++kind) {
+  for (unsigned kind = 0; kind < 4; ++kind) {
     size_t calls = 0;
     for (size_t n = 0; !n || n <= calls; ++n) {
       memory m = {.fail_at = n}; d.allocator = (lie_grammar_allocator){&m, allocate, release};
@@ -172,7 +172,8 @@ int main(void) {
       lie_composition_status rc;
       if (kind == 0) rc = lie_composition_reasoning(&d, base, false, &c);
       else if (kind == 1) rc = lie_composition_tools(&d, base, true, tools, 2, true, false, &c);
-      else rc = lie_composition_reasoning_text(&d, "</think>", 8, &c);
+      else if (kind == 2) rc = lie_composition_reasoning_text(&d, "</think>", 8, &c);
+      else rc = lie_composition_reasoning_object(&d, base, "</think>", 8, &c);
       if (!n) {
         assert(rc == LIE_COMPOSITION_OK); calls = m.calls;
         p = runtime(c, &m); lie_grammar_program_release(p); lie_composition_release(c);

@@ -156,8 +156,9 @@ typedef struct {
   uint32_t required, parallel;
   uint32_t
       thinking; /* Answer grammar follows the model reasoning close marker. */
-  const char *required_answer_close; /* Optional model marker for otherwise
-      unconstrained thinking text. Borrowed only while compiling the grammar. */
+  const char *required_answer_close; /* Model marker for a thinking-chat answer policy.
+      TEXT requires visible text. JSON_OBJECT permits prose around the first object.
+      Borrowed only during compilation. NULL retains the request format semantics. */
 } lie_generation_constraints;
 lie_status lie_sequence_constrain(lie_sequence *,
                                   const lie_generation_constraints *,

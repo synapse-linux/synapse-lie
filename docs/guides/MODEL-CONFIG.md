@@ -60,6 +60,17 @@ can still cancel the request, specify a stop string or exhaust its token budget.
 JSON/schema and tool requests keep their own grammars. The option accepts
 both prose and JSON text and does not validate the meaning of the response.
 
+Set `generation.require_reasoning_object: true` or pass
+`--require-reasoning-object` for a text client that expects an embedded JSON
+object. It defaults to false and takes precedence over `require_reasoning_answer`
+when both are enabled. After the reasoning close marker, the first opening brace
+starts the object. The sampler validates its JSON syntax and withholds natural
+stop until the matching closing brace. It permits introductory and trailing
+text. A literal opening brace in introductory text therefore starts the object
+too. Tool calls and explicitly requested response formats use their own rules.
+Client cancellation, stop strings and output-token limits can end the response
+early. Use a schema when the client needs specific fields.
+
 The model path is resolved relative to the configuration directory, then from
 configured role-specific roots. Recursive basename search is bounded and
 rejects ambiguous matches. `--profile NAME` selects a different file and

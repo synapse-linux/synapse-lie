@@ -681,6 +681,12 @@ hold the sampled stop token until a thinking chat produces some answer text.
 This opt-in accepts ordinary prose and applies to text chat without tools.
 The output-token limit still applies. [Model profiles](docs/guides/MODEL-CONFIG.md).
 
+For a thinking chat client that extracts a JSON object from ordinary text,
+the server and core bench also accept `--require-reasoning-object`. The first
+`{` after the reasoning close marker starts the object. Natural stop becomes
+available once the object is complete. The client can receive prose or Markdown
+around it. Use the existing response format for clients that parse the whole reply as JSON.
+
 Server-side numeric defaults can be configured with `--temperature`, `--top-k`
 and `--top-p`. The shared C17 core resolves only omitted request controls at
 admission; explicit values, including `temperature: 0`, take precedence.

@@ -60,6 +60,8 @@ void lie_model_config_apply(const lie_model_config *config,
         core->cache_policy.enabled = false;
     if (profile->max_output_tokens_set && generation)
         generation->max_output_tokens = profile->max_output_tokens;
+    if (profile->require_reasoning_object_set && generation)
+        generation->require_reasoning_object = profile->require_reasoning_object;
     if (profile->require_reasoning_answer_set && generation)
         generation->require_reasoning_answer = profile->require_reasoning_answer;
     if (profile->thinking_mode_set && generation)

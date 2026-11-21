@@ -25,9 +25,9 @@ def decoded(ids, model_bytes):
         return raw, answer
 
 
-def replay(probe, frames):
+def replay(probe, frames, *options):
     data = b"".join(str(len(b)).encode("ascii") + b"\n" + b + b"\n" for b in frames)
-    result = subprocess.run([probe], input=data, capture_output=True, check=True, timeout=180)
+    result = subprocess.run([probe, *options], input=data, capture_output=True, check=True, timeout=180)
     return result.stdout.decode("ascii").splitlines()
 
 

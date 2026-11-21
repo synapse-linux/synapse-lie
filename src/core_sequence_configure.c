@@ -58,7 +58,7 @@ lie_status lie_core_configure_sequence(lie_core *w, lie_job *j,
     rc = lie_sequence_set_eos_policy(sequence, r->eos_policy, error);
   if (rc == LIE_OK) {
     lie_generation_constraints constraints = {
-        .format = r->format,
+        .format = j->require_reasoning_object ? LIE_FORMAT_JSON_OBJECT : r->format,
         .schema_json = r->schema_json,
         .strict = r->strict,
         .required =

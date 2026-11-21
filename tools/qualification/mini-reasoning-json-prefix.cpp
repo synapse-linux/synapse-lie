@@ -8,10 +8,14 @@
 #include <stdexcept>
 #include <string>
 
-int main() try {
+int main(int argc, char **argv) try {
     lie_generation_constraints request{};
     request.thinking = true;
     request.format = LIE_FORMAT_JSON_OBJECT;
+    if (argc == 2 && std::string(argv[1]) == "--require-reasoning-object")
+        request.required_answer_close = lie_qwen_reasoning_format()->close_marker;
+    else if (argc != 1)
+        throw std::invalid_argument("usage: probe [--require-reasoning-object]");
     const auto grammar = lie_gufo::generation_grammar(request, lie_qwen_tool_syntax());
     if (!grammar) throw std::runtime_error("missing JSON-object grammar");
     size_t length;

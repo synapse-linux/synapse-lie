@@ -22,9 +22,12 @@ inline std::shared_ptr<const gufo::sampling::JsonConstraint> generation_grammar(
     const lie_generation_constraints &o, const lie_tool_syntax *syntax) {
   using gufo::sampling::JsonConstraint;
   if (o.required_answer_close) {
-    if (!o.thinking || o.format != LIE_FORMAT_TEXT || o.schema_json || o.tool_count || o.required)
+    if (!o.thinking || (o.format != LIE_FORMAT_TEXT && o.format != LIE_FORMAT_JSON_OBJECT) ||
+        o.schema_json || o.tool_count || o.required)
       throw std::invalid_argument("plain thinking answer required for this constraint");
 #if LIE_C17_SAMPLING
+    if (o.format == LIE_FORMAT_JSON_OBJECT)
+      return JsonConstraint::ReasoningObject(o.required_answer_close, std::strlen(o.required_answer_close));
     return JsonConstraint::ReasoningText(o.required_answer_close, std::strlen(o.required_answer_close));
 #else
     throw std::invalid_argument("plain thinking answer constraint requires the C17 sampler");
