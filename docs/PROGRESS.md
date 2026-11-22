@@ -1,3 +1,11 @@
+## November 22 — OpenSSL passed again with the regex sampler
+
+The original verifier passed all six checks in 3 min 30 s. Harbor accepted
+four replies without warnings. The control took 5 min 41 s and needed one
+retry for a misspelled command field. On the archived token that introduced
+the typo, the repetition penalty was zero under both configurations.
+[Trial comparison and verifier evidence](development/validation/mini-openssl-object-bracket-r1362-2026-11-22.json).
+
 ## November 22 — Original regex-log completed in three replies
 
 With one additional DRY sequence breaker the first submitted regex passed

@@ -1,3 +1,11 @@
+## November 22 — OpenSSL bracket repeat released
+
+R1362 ran one original task and released the server after independent review
+and strong closure. The first external check found both ports unavailable
+for binding. The unchanged checker verified both ports free at 01:26:13 UTC.
+Local collection verified 348 artifact hashes.
+[Recorded closure and task receipt](development/validation/mini-openssl-object-bracket-r1362-2026-11-22.json).
+
 ## November 22 — Regex bracket repeat released
 
 R1361 completed its single original task with reward 1. Independent review

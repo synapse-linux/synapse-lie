@@ -1,6 +1,38 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — The OpenSSL repeat passed all six verifier checks in four replies
+
+The same ROCm 10 Q2 medium MTP profile used for the latest regex trial
+completed `openssl-selfsigned-cert` in 3 min 30 s. The control without the
+additional square-bracket DRY breaker passed in 5 min 41 s. Gufo Q4 MTP7
+recorded 10 min 44 s. The two LIE trials used the same saved executable and
+original task. Fresh sampling in each trial limits attribution of the time
+difference.
+
+| Original OpenSSL measurement | Control | With the additional breaker |
+|---|---:|---:|
+| Verifier checks passed | 6/6 | 6/6 |
+| Agent replies | 11 | 4 |
+| Replies rejected by Harbor | 1 | 0 |
+| Output tokens, including reasoning | 7,092 | 3,703 |
+| Core decode time | 164.20 s | 86.22 s |
+
+In the control, turn five spelled the required key `commands>`. A replay
+of its 884 visible draws found identical DRY deductions under both policies.
+At the physical token that emitted `>`, every candidate had zero deduction.
+The new trial's four replies matched the original trajectory. Harbor
+accepted all four without warnings. The server recorded zero empty endings,
+exact token loops or executor failures.
+
+The earlier full-medium OpenSSL failure had a different cause. The agent
+tested its `cryptography` import successfully with `python3`. The original
+verifier invoked `python` on the submitted script, which raised
+`ModuleNotFoundError` on that import. Five checks passed and only the Python
+script check failed. Both subsequent trials submitted scripts that used the
+standard library and invoked OpenSSL. The full-suite score remains 16/19.
+[Original receipts, verifier failure and fixed-token replay](development/validation/mini-openssl-object-bracket-r1362-2026-11-22.json).
+
 ## November 22 — The first submitted regex passed the original and supplemental cases
 
 The Q2 medium repeat with `[` added to the DRY sequence breakers passed in

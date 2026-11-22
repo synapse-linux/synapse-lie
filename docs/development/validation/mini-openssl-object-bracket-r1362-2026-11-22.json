@@ -1,0 +1,434 @@
+{
+  "full_medium_original": {
+    "task_checksum": "59d39baeb1d2c13995195cd5c9acf2118b527c96025af86bcd219543599e9a00",
+    "receipt_sha256": "0ff1397b5328ee8f66db826b282e6e4952b20969733c494d40bb4c89fd81f8e3",
+    "trajectory_sha256": "efe36fe5d147101cea4f0dfe1e0aee068238e50aac1ecd256c9580254d1cf8fa",
+    "verifier_stdout_sha256": "85226b92d327bbdd13254c3821b92302ee439c66560f93eced4aae6a9c49181e",
+    "checks": {
+      "test_outputs.py::test_directory_structure": "passed",
+      "test_outputs.py::test_key_file": "passed",
+      "test_outputs.py::test_certificate_file": "passed",
+      "test_outputs.py::test_combined_pem_file": "passed",
+      "test_outputs.py::test_verification_file": "passed",
+      "test_outputs.py::test_python_verification_script": "failed"
+    },
+    "agent_interpreter": "python3",
+    "agent_import_succeeded_on_turn": 6,
+    "verifier_interpreter": "python",
+    "verifier_exception": "ModuleNotFoundError: No module named 'cryptography'",
+    "note": "Interpreter prefixes and sys.path were not captured in the original verifier failure."
+  },
+  "control": {
+    "native": {
+      "label": "halo-q2-mini-openssl-object-20261122-r1354",
+      "task": "openssl-selfsigned-cert",
+      "native_receipts": 1,
+      "plan_sha256": "3e4ac7a37effc3081f088336d6a36438f4683f9881cccd02798203011628ef63",
+      "strong_sha256": "38014116a297f8cb52057c3e42aeb832ce8cbc57bee094870f2bee7b54ff4b34",
+      "release_sha256": "08968e979af501c21e0e7b208a6cf344e3863cba529e536d251c5894397f2ab7",
+      "inventory_verified": 376,
+      "receipt_sha256": "39e82963f980aeb7acc444876c0847e9214d9c73cce368044dc3423639fbab3d",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 340.913463,
+      "checks": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "recorded_agent_turns": 11,
+      "scheduler_deltas": {
+        "generated_tokens": 7092,
+        "reasoning_tokens": 1660,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0,
+        "forced_reasoning_tokens": 0
+      },
+      "natural_empty_ends": {
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0
+      },
+      "token_loop_deltas": {
+        "episodes": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "stopped_jobs": 0
+      },
+      "saved_witnesses": 11,
+      "longest_witness": {
+        "job_id": 10,
+        "output_tokens": 1125,
+        "reasoning_tokens": 157,
+        "finish": 1,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "physical_ids_complete": true,
+        "retired": true
+      }
+    },
+    "task_checksum": "59d39baeb1d2c13995195cd5c9acf2118b527c96025af86bcd219543599e9a00",
+    "aligned": [
+      {
+        "turn": 1,
+        "job": 5,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 550,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      },
+      {
+        "turn": 2,
+        "job": 6,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 457,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      },
+      {
+        "turn": 3,
+        "job": 7,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 473,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      },
+      {
+        "turn": 4,
+        "job": 8,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 309,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      },
+      {
+        "turn": 5,
+        "job": 9,
+        "parser_error": "MISSING_FIELDS",
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 884,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3,
+        "misspelled_commands_field": true,
+        "misspelled_field_draw": {
+          "output_ordinal": 141,
+          "emitted_id": 29,
+          "decoded_piece": ">",
+          "negative_deductions_before_and_after": [
+            {},
+            {}
+          ]
+        }
+      },
+      {
+        "turn": 6,
+        "job": 10,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "submitted_script_imports": [
+          "datetime",
+          "os",
+          "re",
+          "subprocess",
+          "sys"
+        ],
+        "visible_draws": 968,
+        "changed_visible_rows": 1,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 4
+      },
+      {
+        "turn": 7,
+        "job": 11,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 205,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      },
+      {
+        "turn": 8,
+        "job": 12,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 232,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      },
+      {
+        "turn": 9,
+        "job": 13,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "submitted_script_imports": [
+          "datetime",
+          "os",
+          "re",
+          "subprocess",
+          "sys"
+        ],
+        "visible_draws": 952,
+        "changed_visible_rows": 1,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 4
+      },
+      {
+        "turn": 10,
+        "job": 14,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 206,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      },
+      {
+        "turn": 11,
+        "job": 15,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "visible_draws": 196,
+        "changed_visible_rows": 0,
+        "changed_emitted_deductions": 0,
+        "independent_checks": 3
+      }
+    ],
+    "unassigned": [],
+    "parser_groups": {
+      "accepted": {
+        "output_tokens": 6154,
+        "reasoning_tokens": 1606,
+        "prefill_ns": 17156894403,
+        "decode_ns": 141823325220,
+        "turns": 10
+      },
+      "MISSING_FIELDS": {
+        "output_tokens": 938,
+        "reasoning_tokens": 54,
+        "prefill_ns": 2066832237,
+        "decode_ns": 22373076519,
+        "turns": 1
+      }
+    },
+    "accepted_warnings": 0,
+    "checks": {
+      "test_outputs.py::test_directory_structure": "passed",
+      "test_outputs.py::test_key_file": "passed",
+      "test_outputs.py::test_certificate_file": "passed",
+      "test_outputs.py::test_combined_pem_file": "passed",
+      "test_outputs.py::test_verification_file": "passed",
+      "test_outputs.py::test_python_verification_script": "passed"
+    },
+    "core": {
+      "prefill": {
+        "calls": 17,
+        "tokens": 23132,
+        "duration_ns": 19223726640,
+        "failed_calls": 0,
+        "tokens_per_second": 1203.304667882023
+      },
+      "decode": {
+        "calls": 2106,
+        "tokens": 7092,
+        "duration_ns": 164196401739,
+        "failed_calls": 0,
+        "tokens_per_second": 43.19217671574288
+      }
+    },
+    "original_pytest_warnings": 0,
+    "first_external_exit": 1,
+    "externally_verified": true
+  },
+  "published_gufo_q4_seconds": 643.87,
+  "candidate": {
+    "native": {
+      "label": "halo-q2-mini-openssl-object-bracket-20261122-r1362",
+      "task": "openssl-selfsigned-cert",
+      "native_receipts": 1,
+      "plan_sha256": "38ce95f4872456c61c2040e1f489472c8fb75316acefed984710888236dae416",
+      "strong_sha256": "625868b6cba97fc938d6444e248afa60f68bae11f22c000bc386eae0f0a38283",
+      "release_sha256": "56111708ed97de0c7a4374c8b2bbcfac3689c7645c730eccef7e7cad55ed0f2f",
+      "inventory_verified": 348,
+      "receipt_sha256": "352bc2e8a857d8a44c6fa327b6e19dfc071a70dfd73f13c39005797b33f2f2ce",
+      "reward": {
+        "reward": 1.0
+      },
+      "exception": null,
+      "wall_seconds": 209.51033,
+      "checks": [
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed",
+        "passed"
+      ],
+      "recorded_agent_turns": 4,
+      "scheduler_deltas": {
+        "generated_tokens": 3703,
+        "reasoning_tokens": 960,
+        "failed": 0,
+        "cancelled": 0,
+        "output_validation_errors": 0,
+        "reasoning_only_stops": 0,
+        "length_in_reasoning": 0,
+        "length_in_answer": 0,
+        "forced_reasoning_tokens": 0
+      },
+      "natural_empty_ends": {
+        "empty_open": 0,
+        "empty_closed": 0,
+        "empty_no_reasoning": 0
+      },
+      "token_loop_deltas": {
+        "episodes": 0,
+        "reasoning_episodes": 0,
+        "answer_episodes": 0,
+        "stopped_jobs": 0
+      },
+      "saved_witnesses": 4,
+      "longest_witness": {
+        "job_id": 6,
+        "output_tokens": 1488,
+        "reasoning_tokens": 476,
+        "finish": 1,
+        "reasoning_token_limit": 0,
+        "forced_reasoning_tokens": 0,
+        "physical_ids_complete": true,
+        "retired": true
+      }
+    },
+    "task_checksum": "59d39baeb1d2c13995195cd5c9acf2118b527c96025af86bcd219543599e9a00",
+    "aligned": [
+      {
+        "turn": 1,
+        "job": 5,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "submitted_script_imports": [
+          "datetime",
+          "os",
+          "socket",
+          "ssl",
+          "subprocess"
+        ]
+      },
+      {
+        "turn": 2,
+        "job": 6,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true,
+        "submitted_script_imports": [
+          "datetime",
+          "os",
+          "re",
+          "ssl",
+          "subprocess"
+        ]
+      },
+      {
+        "turn": 3,
+        "job": 7,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true
+      },
+      {
+        "turn": 4,
+        "job": 8,
+        "parser_error": null,
+        "forwarded_warning": "",
+        "matched_to_physical": true
+      }
+    ],
+    "unassigned": [],
+    "parser_groups": {
+      "accepted": {
+        "output_tokens": 3703,
+        "reasoning_tokens": 960,
+        "prefill_ns": 8850802348,
+        "decode_ns": 86215272458,
+        "turns": 4
+      }
+    },
+    "accepted_warnings": 0,
+    "checks": {
+      "test_outputs.py::test_directory_structure": "passed",
+      "test_outputs.py::test_key_file": "passed",
+      "test_outputs.py::test_certificate_file": "passed",
+      "test_outputs.py::test_combined_pem_file": "passed",
+      "test_outputs.py::test_verification_file": "passed",
+      "test_outputs.py::test_python_verification_script": "passed"
+    },
+    "core": {
+      "prefill": {
+        "calls": 7,
+        "tokens": 11020,
+        "duration_ns": 8850802348,
+        "failed_calls": 0,
+        "tokens_per_second": 1245.0848597347979
+      },
+      "decode": {
+        "calls": 1109,
+        "tokens": 3703,
+        "duration_ns": 86215272458,
+        "failed_calls": 0,
+        "tokens_per_second": 42.950626895065795
+      }
+    },
+    "original_pytest_warnings": 0,
+    "first_external_exit": 1,
+    "externally_verified": true
+  },
+  "server_sha256": "36b59ed65fec22f4aae59d6ec0a145bf581e1d57249eb6e8958006a0c34018c2",
+  "extra_sampler_arguments": [
+    "--dry-sequence-breaker",
+    "["
+  ],
+  "external_check": {
+    "initial_exit": 1,
+    "initial_ports_free": {
+      "19880": false,
+      "8000": false
+    },
+    "last_recheck_utc": "2026-11-22T01:26:13.534272+00:00",
+    "last_exit": 0,
+    "final_ports_free": {
+      "19880": true,
+      "8000": true
+    }
+  }
+}
