@@ -1,0 +1,84 @@
+{
+  "plan_sha256": "062d51200d3f3f8886aed4f2dbf9a8d1e780632da4eee34391511dcfab1bbdbb",
+  "source_full_medium": "2de8987fba815efc5773cb2b90dd818b3addb65d2fa3437d282f78700ddc05a3",
+  "closure": {
+    "strong_sha256": "2441339b032476911808f017e1538362a26ea29d9fd78eff7c60a1114669d915",
+    "release_sha256": "d9b5b0d5721761ca8bef04d6cd72018841795f5167bbd50fd0f650eb09738446",
+    "released_at": "2026-11-22T00:00:22.863991+00:00",
+    "hashes": 47,
+    "review_sha256": "6e2f5cf41c08d607772bb31be21f0586abf7dff00f906247c9a1454beeae4526",
+    "empty_external_scans": 2
+  },
+  "matched_control_cases": 1,
+  "skipped_recovery_arms": [],
+  "rows": [
+    {
+      "task": "headless-terminal",
+      "turn": 10,
+      "action": "continue",
+      "seed": 19,
+      "cached_tokens": 4096,
+      "full_target_sha256": "842cd7d0c3e9bbfbbeab34fbeea6051e9ab6c77b12fc9b5a12d6c09fb0064290",
+      "observed_original_stop": 248046,
+      "pre_resume_ids": [],
+      "separator_ids": [],
+      "open_reasoning_at_terminal": true,
+      "draft_at_terminal": false,
+      "terminal_logits_before_after_sha256": null,
+      "generation_tokens": 2,
+      "sampled_visible_bytes": 0,
+      "natural_stop": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "same_as_next_native_action": null
+    },
+    {
+      "task": "headless-terminal",
+      "turn": 10,
+      "action": "resume",
+      "seed": 19,
+      "cached_tokens": 4096,
+      "full_target_sha256": "842cd7d0c3e9bbfbbeab34fbeea6051e9ab6c77b12fc9b5a12d6c09fb0064290",
+      "observed_original_stop": 248046,
+      "pre_resume_ids": [
+        198,
+        1
+      ],
+      "separator_ids": [
+        198,
+        248069,
+        271
+      ],
+      "open_reasoning_at_terminal": false,
+      "draft_at_terminal": false,
+      "terminal_logits_before_after_sha256": "ab9eec4d1a835371e7a45f4eb5b63f4a0bcccc27e8d39f3e88095cb65fab1147",
+      "generation_tokens": 149,
+      "sampled_visible_bytes": 450,
+      "natural_stop": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 3,
+      "same_as_next_native_action": false
+    }
+  ],
+  "native_next_accepted": {
+    "headless10": {
+      "turn": 11,
+      "job": 104,
+      "actions_sha256": "e6a0b26483286e1c7ea42efd865bfc6017266c0d1af4fba29a76a231f0435117",
+      "commands": 2
+    }
+  },
+  "local_review_matches": true,
+  "executed_generated_commands": 0,
+  "scored_tasks": 0,
+  "model_capture": {
+    "prompt_tokens": 5517,
+    "imposed_reasoning_tokens": 31,
+    "resume_position": 5550,
+    "terminal_target_logits": 248320,
+    "model_command_max_generated": 2048,
+    "source_replay_scope": "Teacher-forced singleton GPU prefix, optional recorded adaptive MTP warmup, fresh deterministic RNG per restored arm; not an exact HTTP/cache resume."
+  }
+}

@@ -1,3 +1,9 @@
+## November 22 — Delayed headless-terminal EOS replay released
+
+The two GPU continuations and independent review completed. The keeper
+released .157 at 00:00:22 UTC. Two external process and GPU scans were
+clean. The local replay reproduced the review and verified 47 artifact hashes. [GPU capture, native parser and closure receipts](development/validation/mini-medium-delayed-eos-r1358-2026-11-22.json).
+
 ## November 22 — Paired medium EOS replays released
 
 On .157 the keeper admitted four control continuations and up to four matching

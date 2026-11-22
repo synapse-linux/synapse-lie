@@ -55,7 +55,9 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
                 assert 'common-frontier.f32' not in capture['artifacts']
                 assert 'snapshot_retained_bytes' not in capture
                 assert sum(x['emitted'] for x in capture['warmup'])==capture['new_warmup_tokens']
-                assert capture['common_frontier_tokens']==capture['prompt_count']+capture['forced_prefix_count']+capture['new_warmup_tokens']
+                assert capture['common_frontier_tokens'] == (capture['prompt_count'] +
+                    capture['forced_prefix_count'] + capture['new_warmup_tokens'] +
+                    capture.get('pre_resume_tokens', 0) + len(capture.get('committed_reasoning_close_ids', [])))
                 return
             assert capture['completed_arms'] == 11
             assert capture['same_geometry_repeats_equal'] is True
@@ -139,6 +141,24 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert ids[:len(expected_ids)] == expected_ids[:len(ids)]
     assert (root/'physical-continuation-cold/continuation-output.i32').read_bytes() == (
         root/'physical-continuation-restored/continuation-output.i32').read_bytes()
+    delayed = root / 'physical-continuation-after-output-stop'
+    before = json.loads((delayed / 'capture.json').read_bytes())
+    arrived = before['new_warmup_tokens']
+    data = dict(value, prompt_ids=[0, 10, 5], chunk=2, continuation_only=True,
+                continuation_max_tokens=33, resume_terminal_id=2047, resume_after_tokens=arrived)
+    for name, boundary, expected in [('resume-after-stop', arrived, 0),
+                                     ('wrong-stop-position', arrived - 1, 1),
+                                     ('late-stop-position', arrived + 1, 1)]:
+        case.write_text(json.dumps(dict(data, resume_after_tokens=boundary)))
+        run(name, expected=expected, sha=hashlib.sha256(case.read_bytes()).hexdigest(),
+            continuation=True, natural_stop=True)
+    resumed = root / 'resume-after-stop'
+    after = json.loads((resumed / 'capture.json').read_bytes())
+    assert after['pre_resume_tokens'] == arrived
+    assert after['sampled_terminal_before_resume'] == before['continuation_terminal_token']
+    assert after['resume_position'] == before['common_frontier_tokens']
+    assert (resumed / 'pre-resume-output.i32').read_bytes() == (delayed / 'continuation-output.i32').read_bytes()
+    assert (resumed / 'terminal-frontier.f32').read_bytes() == (resumed / 'resumed-frontier.f32').read_bytes()
     for remaining in (1, 8, 17, 26):
         data = dict(value, context=32, prompt_ids=[3] * (32-len(value['prefix_ids'])-remaining),
                     continuation_only=True, continuation_max_tokens=remaining)
@@ -159,6 +179,9 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
         'oracle-conflict':dict(warmup_cycles=2,continuation_only=True,independent_prefix_oracle=True),
         'tokens-and-cycles':dict(continuation_only=True,warmup_cycles=1,continuation_max_tokens=2),
         'tokens-without-continuation':dict(continuation_max_tokens=2),
+        'resume-count-without-stop':dict(continuation_only=True,continuation_max_tokens=8,resume_after_tokens=1),
+        'resume-outside-budget':dict(continuation_only=True,continuation_max_tokens=8,resume_terminal_id=1,resume_after_tokens=8),
+        'resume-after-negative':dict(continuation_only=True,continuation_max_tokens=8,resume_terminal_id=1,resume_after_tokens=-1),
         'tokens-zero':dict(continuation_only=True,continuation_max_tokens=0),
         'tokens-oversize':dict(continuation_only=True,continuation_max_tokens=4097,context=8192),
         'tokens-outside-context':dict(continuation_only=True,continuation_max_tokens=507),

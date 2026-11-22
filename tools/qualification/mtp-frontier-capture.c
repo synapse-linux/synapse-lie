@@ -550,6 +550,30 @@ static bool force_token(lie_sequence *sequence, int32_t token, size_t position,
         lie_sequence_decode(sequence,&out,error)==LIE_OK && out.emitted==1 && !out.stop &&
         out.token==token && out.position==position;
 }
+/* Replay the same bounded MTP bursts as the untreated continuation. An EOS
+ * may share its last burst with committed tokens. Preserve those tokens and
+ * the advanced RNG in the live sequence when reopening the terminal. */
+static bool sample_until_terminal(lie_sequence *sequence, size_t position,
+                                  size_t expected, uint32_t budget, size_t vocab,
+                                  int32_t *ids, lie_error *error) {
+    size_t emitted = 0;
+    for (;;) {
+        uint32_t left = budget - (uint32_t)emitted;
+        uint32_t limit = left < 8 ? left : 8;
+        lie_mtp_outcome burst = {0};
+        if (interrupted || !limit ||
+            lie_sequences_decode_mtp(&sequence, &limit, 1, &burst, error) != LIE_OK ||
+            burst.status != LIE_OK || burst.stop > 1 || burst.emitted > limit ||
+            burst.emitted > expected - emitted || burst.position != position + emitted + burst.emitted ||
+            burst.drafted >= 8 || burst.accepted > burst.drafted) return false;
+        for (unsigned t = 0; t < burst.emitted; ++t) {
+            if (burst.tokens[t] < 0 || (size_t)burst.tokens[t] >= vocab) return false;
+            ids[emitted++] = burst.tokens[t];
+        }
+        if (burst.stop) return emitted == expected;
+        if (!burst.emitted) return false;
+    }
+}
 static bool prefill_range(lie_sequence *sequence, const int32_t *prompt, size_t begin,
     size_t end, size_t chunk, lie_error *error) {
     for(size_t at=begin;at<end;) {
@@ -768,7 +792,7 @@ int main(int argc, char **argv) {
     size_t prompt_count=0, prefix_count=0;
     bool independent_prefix_oracle=false, continuation_only=false;
     bool require_reasoning_answer = false, require_reasoning_object = false;
-    uint64_t expected_terminal = 0;
+    uint64_t expected_terminal = 0, resume_after = 0;
     json_object *resume_value = NULL;
     lie_generation_options generation={.abi_version=LIE_GENERATION_ABI,.struct_bytes=sizeof(generation),
         .temperature=1,.top_k=20,.top_p=.95};
@@ -812,6 +836,10 @@ int main(int argc, char **argv) {
     if (input && json_object_object_get_ex(input, "resume_terminal_id", &resume_value))
         valid = valid && continuation_only && continuation_max_tokens && !require_reasoning_answer &&
             scalar(input, "resume_terminal_id", 0, INT32_MAX, &expected_terminal);
+    json_object *after_value = NULL;
+    if (input && json_object_object_get_ex(input, "resume_after_tokens", &after_value))
+        valid = valid && resume_value && continuation_max_tokens &&
+            scalar(input, "resume_after_tokens", 0, continuation_max_tokens - 1, &resume_after);
     json_object *restore_value = NULL;
     if (input && json_object_object_get_ex(input, "restore_prompt_tokens", &restore_value)) {
         valid = valid && (independent_prefix_oracle || continuation_only) &&
@@ -822,7 +850,7 @@ int main(int argc, char **argv) {
     size_t warm_capacity = (size_t)(continuation_max_tokens ? continuation_max_tokens : warmup_cycles * 8);
     /* A continuation returns immediately after its last bounded decode.
      * The other modes run additional verification arms from that position. */
-    size_t end_position = prompt_count + prefix_count + warm_capacity;
+    size_t end_position = prompt_count + prefix_count + warm_capacity + (size_t)resume_after;
     if (resume_value) valid = valid && end_position < context;
     valid = valid && (continuation_only ? end_position <= context : end_position + 16 < context);
 #ifdef LIE_QUAL_FINAL_HEAD
@@ -1019,17 +1047,23 @@ int main(int argc, char **argv) {
     if (resume_value) {
         int32_t observed = -1, close[LIE_REASONING_CLOSE_MAX];
         size_t count = 0;
-        uint32_t declared = 0, limit = 8;
-        lie_mtp_outcome stop = {0};
+        uint32_t declared = 0;
         if (interrupted || lie_model_reasoning_close_tokens(model,close,LIE_REASONING_CLOSE_MAX,&count,&error)!=LIE_OK ||
             !count || count>LIE_REASONING_CLOSE_MAX || count>context-end_position ||
-            lie_sequences_decode_mtp(&sequence,&limit,1,&stop,&error)!=LIE_OK || stop.status!=LIE_OK ||
-            stop.stop!=1 || stop.emitted || stop.position!=common_count ||
+            !sample_until_terminal(sequence,common_count,(size_t)resume_after,(uint32_t)warm_capacity,
+                                   vocab,warm_tokens,&error) ||
             lie_sequence_terminal_token(sequence,&observed,&error)!=LIE_OK || observed!=(int32_t)expected_terminal ||
             lie_model_token_is_stop(model,observed,&declared,&error)!=LIE_OK || declared!=1) goto done;
+        if (resume_after) {
+            if (!blob(dir,"pre-resume-output.i32",warm_tokens,(size_t)resume_after*sizeof(*warm_tokens),inventory) ||
+                !frontier(sequence,initial,vocab,&error) ||
+                !blob(dir,"terminal-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;
+            common_count += (size_t)resume_after;
+            number(report,"pre_resume_tokens",resume_after);
+        }
         number(report,"sampled_terminal_before_resume",(uint32_t)observed);
-        number(report,"resume_position",stop.position);
-        if (lie_sequence_resume_after_terminal(sequence,stop.position,&error)!=LIE_OK ||
+        number(report,"resume_position",common_count);
+        if (lie_sequence_resume_after_terminal(sequence,(uint32_t)common_count,&error)!=LIE_OK ||
             lie_sequence_terminal_token(sequence,&observed,&error)!=LIE_OK || observed!=-1 ||
             !frontier(sequence,row,vocab,&error) || !blob(dir,"resumed-frontier.f32",row,vocab*sizeof(float),inventory) ||
             memcmp(row,initial,vocab*sizeof(float))) goto done;

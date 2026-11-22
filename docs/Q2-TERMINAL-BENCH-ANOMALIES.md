@@ -1,6 +1,17 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Recovery after two more reasoning tokens on headless-terminal
+
+On the retained input for turn 10, both GPU runs generated the same two tokens
+before sampling end of turn. Without recovery the answer was empty. Reopening
+at position 5,550 preserved all 248,320 target logits. After the model's
+reasoning separator, it generated 149 tokens and 450 visible bytes. The stock
+parser accepted three proposed commands without warnings. The actual next
+turn of the original trial proposed two different commands. This replay
+executed zero commands and earned no task score. The separate C17 policy
+replay selected the empty stop and left the completed reply alone. [GPU capture, native parser and closure receipts](development/validation/mini-medium-delayed-eos-r1358-2026-11-22.json).
+
 ## November 22 — Matched recovery on both archived empty medium turns
 
 For headless-terminal turn 10 and MTEB turn 4, seed 42 reproduced an

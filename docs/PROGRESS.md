@@ -1,3 +1,10 @@
+## November 22 — Recovered a delayed empty stop in a GPU replay
+
+At medium effort, the headless-terminal control emitted two more reasoning
+tokens before ending with zero visible bytes. At the same stop, recovery
+produced a 450-byte answer accepted by the original Harbor parser.
+The replay evaluated response format. Task-level correctness remains open. [GPU capture, native parser and closure receipts](development/validation/mini-medium-delayed-eos-r1358-2026-11-22.json).
+
 ## November 22 — Two original empty medium replies reproduced and recovered
 
 At seed 42 both archived inputs stopped immediately. Continuing after the
