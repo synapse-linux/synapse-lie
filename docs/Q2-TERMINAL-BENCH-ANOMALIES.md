@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Warning sources in the native verifiers
+
+The 19 pytest summaries recorded 591 warnings on medium and 596 on high.
+In each suite, 581 came from RDFLib/pyparsing on the passing SPARQL task,
+nine from dependencies used by Mailman and one from an escape sequence in
+the Git verifier. All five additional high warnings came from the generated
+headless application forking in a multithreaded process. The passing headless
+repeat also emitted five warnings of this kind. Their presence alone cannot
+explain the historical timeout.
+
+The passing Mailman repeat had nine dependency warnings in pytest and zero
+parser warnings in its 26 agent replies. OpenSSL had zero pytest warnings
+and one rejected agent reply. [Verified stdout and task receipts for 41 trials](development/validation/mini-verifier-warnings-2026-11-22.json).
+
 ## November 22 — Three failed medium tasks passed in separate trials on the same LIE profile
 
 Each repeat used the same saved Q2 server, ROCm 10, embedded MTP, medium

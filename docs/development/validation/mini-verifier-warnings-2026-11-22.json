@@ -1,0 +1,298 @@
+{
+  "count_source": "pytest final summary in the original verifier stdout",
+  "parser_warnings_included": false,
+  "native_scores_changed": false,
+  "scopes": [
+    {
+      "scope": "halo-q2-mini-high-selected-full-20261115-r1118",
+      "strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+      "verified_footers": {
+        "break-filter-js-from-html": "f49b43a525feeb33684a132d2d70b186e3aeb48c1434c57b686f2061b274b2d4",
+        "fix-ocaml-gc": "bfb5ea3a43afdc706f249057f2a134bd375d1ce243ed77670715643e40d2ba17",
+        "pypi-server": "d5a1c9d125e0b73b5e75544163322df6b7836b860f4eeb0a5246a79a58641d4e",
+        "nginx-request-logging": "2ed10c9bc104fe9a27c6449badfd552bed4aee3a6db3ff721f56c75012ed294a",
+        "git-leak-recovery": "4fa932d568cb4a55d2d70568eda420bf1d62bde785a7152b84da41407d391abe",
+        "fix-git": "e97e25c14eceafc714d0f7ddf44744b650f4927de57ff8f52adc7a16661d92f6",
+        "cobol-modernization": "bccd5c34be7c6aa2887b83ce88ffc472067ec35975363f2b74b60f6d18269bb9",
+        "regex-log": "45f6bfe12cf81aa1552319f60b4df1f7907ef4ed15d039869a6a209110b657d7",
+        "headless-terminal": "e2a065462956aa5c3017a56c1841e99905a80236baf7194068327231bf4857b5",
+        "mailman": "b0ea919303a89a3c345164cb4d78e426d60fa90b195736ab65a26643f304826d",
+        "sqlite-with-gcov": "34150e4f501a82f0e3b63dfcd671ee1e82d5df9fec57eb2293c98d4d6c0d8a7f",
+        "sparql-university": "a690ddfe93eb3dbbbbd3acee10de77227230e7b444e868844fb671c1dfbbc684",
+        "llm-inference-batching-scheduler": "55721184cf220f1720ca05f5029092ff6e91c66193fb1ad2c7a5f0103b3f02e6",
+        "configure-git-webserver": "5c184ce8829c16a07de5b8f5576cc7d56d9a6525120f38829b052f74fed96c68",
+        "build-cython-ext": "e4227ebe7bad5823cd346dac87b5b441e0c95b6824208795afe5497bb2381860",
+        "extract-elf": "88dda4eb4ade17172720d53337112bf1aeb8db7a061ae23e6a084e3ce2fbc288",
+        "openssl-selfsigned-cert": "8308dfb31ded3f41c8e3e726b573c5d4d48348d53b3a69bca0af42aa5fa75017",
+        "overfull-hbox": "fa88a0bd4a25858bfb8618b97e03d0838387e1557b2f557cebdecfdfb180ddb8",
+        "mteb-retrieve": "f1b8ac463a6c63ead76cb539768437912158223ed9c562b2c7bbf5a75dfda013"
+      },
+      "reported_warnings": 596,
+      "affected": [
+        {
+          "task": "git-leak-recovery",
+          "count": 1,
+          "pytest": "5 passed, 1 warning",
+          "sites": [
+            [
+              "SyntaxWarning",
+              "original verifier",
+              "/tests/test_outputs.py"
+            ]
+          ],
+          "receipt_sha256": "ab6e2ce429b3dc527d14290693a0f9310ed17e86710e65fd4b5c7f6dcd9acf43",
+          "reward": {
+            "reward": 1.0
+          },
+          "exception": null
+        },
+        {
+          "task": "headless-terminal",
+          "count": 5,
+          "pytest": "7 passed, 5 warnings",
+          "sites": [
+            [
+              "DeprecationWarning",
+              "generated task file",
+              "/app/headless_terminal.py"
+            ]
+          ],
+          "receipt_sha256": "4ada00bb2e16e5fd80340da5d7c9f8531db927ab53eaaa55d8e343f635e2fc1a",
+          "reward": null,
+          "exception": "AgentTimeoutError"
+        },
+        {
+          "task": "mailman",
+          "count": 9,
+          "pytest": "3 passed, 9 warnings",
+          "sites": [
+            [
+              "DeprecationWarning",
+              "installed package",
+              "importlib_resources"
+            ],
+            [
+              "DeprecationWarning",
+              "installed package",
+              "mailman"
+            ],
+            [
+              "DeprecationWarning",
+              "installed package",
+              "passlib"
+            ],
+            [
+              "MovedIn20Warning",
+              "installed package",
+              "mailman"
+            ]
+          ],
+          "receipt_sha256": "b686a4932c11416fc9139518b9a596f57f60413718caff388135688d7ad559b2",
+          "reward": {
+            "reward": 1.0
+          },
+          "exception": null
+        },
+        {
+          "task": "sparql-university",
+          "count": 581,
+          "pytest": "3 passed, 581 warnings",
+          "sites": [
+            [
+              "PyparsingDeprecationWarning",
+              "installed package",
+              "pyparsing"
+            ],
+            [
+              "PyparsingDeprecationWarning",
+              "installed package",
+              "rdflib"
+            ]
+          ],
+          "receipt_sha256": "9ea44e0077e3f4b0f3222acd8d57ae5af25d9d8a93ca9f0f98a181ce0bd63b71",
+          "reward": {
+            "reward": 1.0
+          },
+          "exception": null
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-length8-full-20261114-r1094",
+      "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+      "verified_footers": {
+        "break-filter-js-from-html": "170460a3a453128f0c0d649dd7d770d59477917b553b3125fb9738cae07db6e2",
+        "fix-ocaml-gc": "ef90445ee921be8f99bffa43da9f9a2db8e923f30a03182e6690dc50781f6425",
+        "pypi-server": "8fa7395724e06ca2e33aa6158ca350aa2f594fc790809bf5b65aff0055292ae6",
+        "nginx-request-logging": "0d46da9eece49df2f02829f45159f99891352c58e53a40decd6c2d0f3a4153aa",
+        "git-leak-recovery": "786bba180146a33f359890bb83460948f7c531d372864497a7478dfa37b91d87",
+        "fix-git": "5175d957c85d8bb3f514542c5636470e1959c0bdaad811d52d83b0417facfc6e",
+        "cobol-modernization": "7007762ad80612f82f601f89617c0203008827d08baf38e2dfbb50d1c4bf523d",
+        "regex-log": "801216cbcb705978ba8167faad937ccb19fe486f2b4a25603438ff66bf01e223",
+        "headless-terminal": "4790e5cbf10bab50e9305bfeedc68b45f4b153232c4d68fc27e8a061a477bcc3",
+        "mailman": "abd4256f82c7d845db695ccd9656bf2590010d8ace6b143affa174438a7a0e9a",
+        "sqlite-with-gcov": "e1033ab5c92eb9cf4592b1f7860a689b839b9de5d2b331e92d7b846dec6b62a9",
+        "sparql-university": "2e4bf8a577cb7817ce7612c365737143201c3de38178e9ff439b29479fca959d",
+        "llm-inference-batching-scheduler": "1f15110ddf67a08fea549999da60f118fd3d06439cfabbb6be521176d4a7a6a1",
+        "configure-git-webserver": "889c0a05c8ee2ba75009169497242b565ac264b357f22b02bec524421f383573",
+        "build-cython-ext": "d5d517b5600870074da33d7a0fae95fa5fccd7be82c7193484f24a61aa6e9a28",
+        "extract-elf": "0fa59db8d213ca6144d6d1ce4a7cb480488b55602bf67288f4ab982caab2bccb",
+        "openssl-selfsigned-cert": "85226b92d327bbdd13254c3821b92302ee439c66560f93eced4aae6a9c49181e",
+        "overfull-hbox": "d6c355b0ec340035c2d3f2d96e1dbec58b11ca3616bb7f7cc4a3c2cea3d0c82b",
+        "mteb-retrieve": "c53dbd26b4199c455c761885cb29269de2eb176e7384ba5de0db36633add7a49"
+      },
+      "reported_warnings": 591,
+      "affected": [
+        {
+          "task": "git-leak-recovery",
+          "count": 1,
+          "pytest": "5 passed, 1 warning",
+          "sites": [
+            [
+              "SyntaxWarning",
+              "original verifier",
+              "/tests/test_outputs.py"
+            ]
+          ],
+          "receipt_sha256": "67c9570b290923a1a2686f6580b77331cea6e2c25f9b70592ac0b61bbb792fd7",
+          "reward": {
+            "reward": 1.0
+          },
+          "exception": null
+        },
+        {
+          "task": "mailman",
+          "count": 9,
+          "pytest": "1 failed, 2 passed, 9 warnings",
+          "sites": [
+            [
+              "DeprecationWarning",
+              "installed package",
+              "importlib_resources"
+            ],
+            [
+              "DeprecationWarning",
+              "installed package",
+              "mailman"
+            ],
+            [
+              "DeprecationWarning",
+              "installed package",
+              "passlib"
+            ],
+            [
+              "MovedIn20Warning",
+              "installed package",
+              "mailman"
+            ]
+          ],
+          "receipt_sha256": "0f10fb5a00f648c74908090a69e9067c9a0fd119413d3ff03db71b9676948c8f",
+          "reward": {
+            "reward": 0.0
+          },
+          "exception": null
+        },
+        {
+          "task": "sparql-university",
+          "count": 581,
+          "pytest": "3 passed, 581 warnings",
+          "sites": [
+            [
+              "PyparsingDeprecationWarning",
+              "installed package",
+              "pyparsing"
+            ],
+            [
+              "PyparsingDeprecationWarning",
+              "installed package",
+              "rdflib"
+            ]
+          ],
+          "receipt_sha256": "fa31bd21e954032b2c44e84f2d55cb68a21cbad095bbd8b20c695ff533238b61",
+          "reward": {
+            "reward": 1.0
+          },
+          "exception": null
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-headless-object-20261121-r1353",
+      "strong_sha256": "747c26dd3458519e38c8d2e08995dcb15716bc6d2317c20a21a2cc3bbe11efe3",
+      "verified_footers": {
+        "headless-terminal": "f2d526bc49b233a46b85f79c314cfb64703f2a7d746638b839b2f6518a8b0b2c"
+      },
+      "reported_warnings": 5,
+      "affected": [
+        {
+          "task": "headless-terminal",
+          "count": 5,
+          "pytest": "7 passed, 5 warnings",
+          "sites": [
+            [
+              "DeprecationWarning",
+              "generated task file",
+              "/app/headless_terminal.py"
+            ]
+          ],
+          "receipt_sha256": "afa726aaed9c7d072a52bfc56fcfd96387bbd624216dc72d265618f4eafb540f",
+          "reward": {
+            "reward": 1.0
+          },
+          "exception": null
+        }
+      ]
+    },
+    {
+      "scope": "halo-q2-mini-openssl-object-20261122-r1354",
+      "strong_sha256": "38014116a297f8cb52057c3e42aeb832ce8cbc57bee094870f2bee7b54ff4b34",
+      "verified_footers": {
+        "openssl-selfsigned-cert": "2af2fddcb8cbe710fd5fae9d4bc7ac7186f356a926788c133d25b3b8898fcf66"
+      },
+      "reported_warnings": 0,
+      "affected": []
+    },
+    {
+      "scope": "halo-q2-mini-mailman-object-20261122-r1359",
+      "strong_sha256": "60079454f1067c645e9492172d0d0ce258344990125907adcd4c62192b8e8a39",
+      "verified_footers": {
+        "mailman": "2166a5570b0682de57c2e734d6076597cdf5f4965ff813481862c4c6d7dec878"
+      },
+      "reported_warnings": 9,
+      "affected": [
+        {
+          "task": "mailman",
+          "count": 9,
+          "pytest": "3 passed, 9 warnings",
+          "sites": [
+            [
+              "DeprecationWarning",
+              "installed package",
+              "importlib_resources"
+            ],
+            [
+              "DeprecationWarning",
+              "installed package",
+              "mailman"
+            ],
+            [
+              "DeprecationWarning",
+              "installed package",
+              "passlib"
+            ],
+            [
+              "MovedIn20Warning",
+              "installed package",
+              "mailman"
+            ]
+          ],
+          "receipt_sha256": "29ea2a16fd9b601eff6e4b1eb58cd8fd3f20a8b614df7336429b408319f1cb45",
+          "reward": {
+            "reward": 1.0
+          },
+          "exception": null
+        }
+      ]
+    }
+  ]
+}
