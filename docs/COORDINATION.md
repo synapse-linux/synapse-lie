@@ -1,3 +1,14 @@
+## November 22 — Original regex control released; bracket comparison admitted
+
+The R1360 keeper released the Q2 control at 00:57:55 UTC. Review, strong
+retirement and local verification of 372 artifact hashes passed. The first
+external check found neither port available for binding. The unchanged checker
+passed at 00:59:00 UTC with both ports free. R1361 was independently admitted
+at 00:59:56 UTC for one original regex-log trial. Its only generation-setting
+change is the additional square-bracket DRY breaker. Frozen plan SHA256
+`45ed35e08bde32e4546c5b6d5d3d2299f1e5e7be167cd968cccecf303bed2dd4`.
+[Control receipts](development/validation/mini-regex-object-r1360-2026-11-22.json).
+
 ## November 22 — Original Mailman trial released
 
 The keeper released the Mailman window at 00:24:19 UTC. The original review

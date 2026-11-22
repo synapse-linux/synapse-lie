@@ -1,6 +1,43 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Correct regex after ten turns and a measured penalty on seven copy errors
+
+The original `regex-log` verifier awarded 1 in 28 min 11 s on the same Q2
+medium MTP profile as the three recovered medium tasks. Published Gufo Q4
+MTP7 took 16 min 44 s. LIE spent 21.02 s on prefill and 24 min 46 s on
+decode, generating 55,510 reasoning tokens out of 61,864 output tokens. All
+ten physical replies matched the Harbor trajectory. Harbor accepted each
+without a parser warning. The server recorded zero exact token loops and zero
+empty endings.
+
+The first response took 7 min 41 s of decode. Its literal here-document and
+the subsequent terminal readback matched byte for byte. That expression missed
+148 IPv4 cases and 80 calendar cases in the existing independent controls.
+At seven malformed range spellings, the deployed DRY history penalized the
+token used earlier in a correct copy by 3.0625 to 9.3789 logit units. The
+emitted token at each of those draws had zero deduction. Adding the square
+bracket to the breaker list removed all seven deductions on the original
+histories. This replay did not capture neural probabilities or an alternative
+sample.
+
+The next two proposed patterns had an invalid character range and unbalanced
+parentheses. Bash subsequently reported five history-expansion errors. The
+full terminal feedback reached the next physical model prompt in each checked
+case. On turn seven the agent disabled history expansion, wrote and printed the
+expression, then compiled it. The agent's 15 checks read the final file. Its
+pattern independently passed the original log, all 396 calendar dates and
+all 2,498 ASCII inputs. [Original receipt, timings, physical errors and final solution](development/validation/mini-regex-object-r1360-2026-11-22.json).
+
+A CPU comparison using the same saved server found changed candidate scores
+at 1,624 reasoning positions and 70 visible-answer positions on regex-log.
+On the three passed repeats of the previously failed tasks, two visible-answer
+positions on OpenSSL changed, and none on headless-terminal or Mailman. The
+deduction on the actually emitted token stayed identical at both OpenSSL
+positions. These counts measure exposure on fixed histories. The native task
+run with the extra breaker uses a separate window.
+[Four-task comparison by phase](development/validation/mini-bracket-phases-2026-11-22.json).
+
 ## November 22 — Warning sources in the native verifiers
 
 The 19 pytest summaries recorded 591 warnings on medium and 596 on high.

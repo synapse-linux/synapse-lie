@@ -1,3 +1,14 @@
+## November 22 — Located a repetition penalty on seven incorrect regex copies
+
+The original `regex-log` task passed in 28 min 11 s on Q2 medium MTP. The
+first pattern's terminal readback matched its source but missed 228 of 2,894
+supplemental inputs. On seven copy errors the stock repetition penalty
+reduced scores for the token used in a correct copy. One extra square-bracket
+breaker removed those deductions on the same prefixes. The final submitted
+expression passed all supplemental inputs. The ten native replies had zero
+parser warnings and the server recorded no exact loop.
+[Task, physical replies and phase times](development/validation/mini-regex-object-r1360-2026-11-22.json).
+
 ## November 22 — Mailman passed the original subscription, delivery and removal checks
 
 The original verifier awarded 1.0 in 17 min 04 s. A recipient error and a later
