@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — Three failed medium tasks passed in separate trials on the same LIE profile
+
+Each repeat used the same saved Q2 server, ROCm 10, embedded MTP, medium
+thinking and the visible JSON object option. The model alias and observation
+directories were specific to each trial. Task checksums and the original
+Harbor files matched. Each task had one unseeded attempt.
+
+| Original task | Full LIE medium trial | LIE repeat | Verifier checks | Published Gufo Q4 MTP7 |
+| --- | ---: | ---: | ---: | ---: |
+| headless-terminal | Fail · 1:05:12 | Pass · 7:38 | 7/7 | Pass · 1:23:50 |
+| openssl-selfsigned-cert | Fail · 4:34 | Pass · 5:41 | 6/6 | Pass · 10:44 |
+| mailman | Fail · 1:09:02 | Pass · 17:04 | 3/3 | Pass · 1:06:24 |
+
+On Mailman turn 23, Postfix rejected the subscription address. The complete
+SMTP error reached the next physical GPU input. On turn 24 the agent updated
+the recipient map, reloaded Postfix and reran the task's subscription helper.
+The confirmation reached turn 25. The independent verifier then checked local
+delivery, list creation and the join–announcement–leave sequence that had
+failed in the full medium trial. Harbor accepted all 26 replies without
+warnings. The core recorded 48.61 s of prefill and 573.21 s of decode.
+
+The latest complete suites each scored 16/19. These repeats measure recovery
+on the three failed medium tasks. Task timing also depends on the sampled
+actions and the different quantizations used by LIE and Gufo. [Task receipts, matched settings, physical feedback and timings](development/validation/mini-three-medium-reruns-r1359-2026-11-22.json).
+
 ## November 22 — The shell prompt disappeared for 36 min 41 s in the failed medium headless trial
 
 On turn five the model ran a recursive content search from the filesystem root,

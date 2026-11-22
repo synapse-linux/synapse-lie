@@ -1,3 +1,11 @@
+## November 22 — Mailman passed the original subscription, delivery and removal checks
+
+The original verifier awarded 1.0 in 17 min 04 s. A recipient error and a later
+subscription confirmation both reached the next model input. Harbor accepted
+all 26 replies without warnings. All three tasks that failed the full medium
+suite have now passed separate attempts on the same Q2 medium server profile.
+The complete-suite score remains 16/19. [Receipts and timings](development/validation/mini-three-medium-reruns-r1359-2026-11-22.json).
+
 ## November 22 — Localized a 36-minute terminal wait on headless-terminal
 
 The failed medium trial generated 77 complete replies before the next primary

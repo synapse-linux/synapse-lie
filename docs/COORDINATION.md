@@ -1,3 +1,12 @@
+## November 22 — Original Mailman trial released
+
+The keeper released the Mailman window at 00:24:19 UTC. The original review
+and strong closure passed. The first external checker could not bind ports
+8000 and 19880. At 00:25:58 the same checker passed both port checks and two
+process and KFD scans. The model metadata matched admission and all owned
+containers had retired. Local collection verified 436 artifact hashes and
+preserved the first checker's exit code 1. [Release and checks](development/validation/mini-three-medium-reruns-r1359-2026-11-22.json).
+
 ## November 22 — Delayed headless-terminal EOS replay released
 
 The two GPU continuations and independent review completed. The keeper
