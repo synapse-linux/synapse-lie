@@ -1,3 +1,11 @@
+## November 22 — Localized a 36-minute terminal wait on headless-terminal
+
+The failed medium trial generated 77 complete replies before the next primary
+shell prompt returned after a search from the filesystem root. Two successful
+empty-answer interventions on the captured turn still proposed typing literal
+text for an interrupt. The original PTY and physical inputs distinguish that
+action error from a parser rejection or lost HTTP feedback. [Terminal timeline](development/validation/mini-headless-terminal-input-2026-11-22.json).
+
 ## November 22 — Recovered a delayed empty stop in a GPU replay
 
 At medium effort, the headless-terminal control emitted two more reasoning

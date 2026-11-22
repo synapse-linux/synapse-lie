@@ -1,0 +1,90 @@
+{
+  "original_failure": {
+    "scope": "halo-q2-mini-length8-full-20261114-r1094",
+    "strong_sha256": "b9e8edd730baa7b4777dfeecefff7beba53a254224a0ae113e1e38de6333ffc7",
+    "trajectory_sha256": "ef3fca3de3002335e0b88c282fbe14c7aaa87ae1a9091c9a4777d3bb77971393",
+    "recording_sha256": "3b74337bad455e0766b6a250f1c44e839b6df96c3861ca3e3cc07d02890f9fee",
+    "agent_turns": 135,
+    "reward": 0.0,
+    "search_turns": [
+      5
+    ],
+    "input_delivery": [
+      {
+        "turn": 10,
+        "prompt_tokens": 5517,
+        "prompt_ids_sha256": "4ce175696f44f565edd76159c744f7f841708caa712478cfac4e9069901c7058",
+        "request_sha256": "3f8b556f3598c63cc2c12826fc703c6fcbf9c6588151922843952813f167ae7b",
+        "original_key_instructions_present": true,
+        "complete_last_user_message_matches": true
+      },
+      {
+        "turn": 11,
+        "prompt_tokens": 5568,
+        "prompt_ids_sha256": "7287be243612a148047cae01a6c8d5c160a97371276d4cc2c8317338dc434379",
+        "request_sha256": "03e1f3f1c1c2598c3cdb25326e6f0632ce0ea9a52f79740a86457b82b95f8edd",
+        "original_key_instructions_present": true,
+        "complete_last_user_message_matches": true
+      }
+    ],
+    "search_echo_s": 116.347703,
+    "first_returned_prompt_s": 2317.33477,
+    "prompt_gap_s": 2200.987067,
+    "silence_after_truncated_test_echo_s": 1796.237306,
+    "proc_path_output_offsets_s": [
+      1978.156038,
+      2063.405008
+    ],
+    "fully_enclosed_turns": [
+      6,
+      82
+    ],
+    "fully_enclosed_count": 77,
+    "enclosed_physical_tokens": 51412,
+    "enclosed_reasoning_tokens": 37265,
+    "enclosed_prefill_s": 91.539566138,
+    "enclosed_decode_s": 1465.898627861,
+    "enclosed_native_parser_rejections": 24,
+    "pty_interrupt_bytes": 13,
+    "literal_interrupt_with_lf_occurrences": 80,
+    "shell_command_not_found_on_return": 10
+  },
+  "original_pass": {
+    "scope": "halo-q2-mini-headless-object-20261121-r1353",
+    "strong_sha256": "747c26dd3458519e38c8d2e08995dcb15716bc6d2317c20a21a2cc3bbe11efe3",
+    "trajectory_sha256": "96874379c68c718e348ed94505f32972e59ea9df2df219ba0e17f474e3ed71c0",
+    "recording_sha256": "fcb3e5dfcc57ca0225cce348623bf88be38f8a8f4651f60625a02fe5f7c45d24",
+    "agent_turns": 9,
+    "reward": 1.0,
+    "search_turns": []
+  },
+  "gufo_q4_mtp7": {
+    "source": "https://raw.githubusercontent.com/kyuz0/terminal-bench-mini/60739af26cf4714792e215675a0e033eff042c12/results/suites/core19-8db507125de192b10b0930110efe9e014696fa30c274dc8e76c8337a84e23cf7/strix-halo/Qwen3.8-Flash-Next-UD-Q4_K_XL-2b5b4e93-Gufo-rocm-UD-Q4_K_XL-mtp-7-terminus-2-041be57b1df36c2202e6a7f69423c7c391b6f9e42882228a13ea3046888f67c8_results/transcript-headless-terminal.json",
+    "transcript_sha256": "fee1727a386aebc14314c514d1ade8067f515cfe260aa5da44b416bb2f61a0ce",
+    "passed": true,
+    "wall_s": 5029.657,
+    "agent_turns": 46,
+    "exact_root_search_commands": 0,
+    "literal_interrupt_with_lf_commands": 0
+  },
+  "recovered": [
+    {
+      "seed": 42,
+      "action_count": 3,
+      "first_key_matches_native_literal": true,
+      "following_keys_match_turn_nine": true,
+      "output_sha256": "32808b458777c7ac4fe93bd58f0b6a2e6c6a65832ca7869423244876c3db432c",
+      "executed_recovered_commands": 0
+    },
+    {
+      "seed": 19,
+      "action_count": 3,
+      "first_key_matches_native_literal": true,
+      "following_keys_match_turn_nine": true,
+      "output_sha256": "cae13945c4af28734c2fd70fb307857abd52a53a32751054d361649e11a0270b",
+      "executed_recovered_commands": 0
+    }
+  ],
+  "new_model_requests": 0,
+  "new_task_rewards": 0
+}

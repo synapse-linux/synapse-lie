@@ -1,6 +1,31 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — The shell prompt disappeared for 36 min 41 s in the failed medium headless trial
+
+On turn five the model ran a recursive content search from the filesystem root,
+followed by a filename search from the same root. The recorded shell echoed
+the command at 116.348 s. Its next primary prompt appeared at 2,317.335 s.
+The terminal echoed subsequent input, went silent for 29 min 56 s, then printed
+two paths under /proc and three matching log paths. The recording does not
+identify the running process at every instant. The 77 complete agent turns
+inside the interval used 51,412 output tokens, 91.54 s of prefill and
+1,465.90 s of decode. Those model times overlap the prompt gap.
+
+The PTY recorded 13 actual interrupt bytes and 80 occurrences of the literal
+characters `C-c` followed by a newline during the gap. On returning to the
+prompt Bash reported ten literal `C-c` commands as unknown in that turn.
+The original instructions described the special key and the newline convention.
+The actual physical model inputs for turns 10 and 11 retained those instructions
+and the complete preceding warning or parser feedback.
+
+The two matched numerical recoveries for turn 10 both proposed the same three
+key strings. The first included a newline after `C-c`, exactly as in the
+original turn 11 where the PTY recorded literal text. Harbor accepted both
+recovered replies. Their proposed commands were never executed. The passing
+nine-turn LIE trial and Gufo's published 46-turn trial both avoided the
+specific root search. [Turn timings, physical inputs, PTY recording and reference](development/validation/mini-headless-terminal-input-2026-11-22.json).
+
 ## November 22 — Recovery after two more reasoning tokens on headless-terminal
 
 On the retained input for turn 10, both GPU runs generated the same two tokens
