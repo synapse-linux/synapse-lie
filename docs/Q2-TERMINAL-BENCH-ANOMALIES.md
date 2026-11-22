@@ -1,6 +1,43 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## November 22 — The first submitted regex passed the original and supplemental cases
+
+The Q2 medium repeat with `[` added to the DRY sequence breakers passed in
+10 min 08 s. The preceding control took 28 min 11 s. Gufo Q4 MTP7 recorded
+16 min 44 s. The largest difference came after the first reply.
+
+| Measured on the original task | Control | With the additional breaker |
+|---|---:|---:|
+| First reply, core decode | 461.37 s | 464.43 s |
+| Later replies, core decode combined | 1,024.98 s | 43.09 s |
+| Output tokens, including reasoning | 61,864 | 20,141 |
+| Reasoning tokens | 55,510 | 18,593 |
+| Replies | 10 | 3 |
+| Mismatches on 2,894 supplemental inputs for the first submitted expression | 228 | 0 |
+
+The repeat wrote one literal expression. Its next command read the file and
+printed three expected dates. Turns two and three confirmed completion. The
+original verifier passed. The independent checks used the literal argument
+of the only write. Harbor accepted all three replies and forwarded one
+warning about prose before the JSON object. The opt-in object grammar permits
+leading prose. No empty finish or exact token loop was recorded.
+
+Both runs used the same saved server and original task. The rendered initial
+prompts differed in the shell hostname (1,000 versus 998 tokens). The initial
+target score fingerprints and random states also differed. The 18 min 04 s
+gap is an observed task-time difference across two unseeded attempts.
+[Native receipts, phase timings and first-submission checks](development/validation/mini-regex-object-bracket-r1361-2026-11-22.json).
+
+Replaying four earlier GPU score rows with the current length-eight DRY
+settings isolates the effect of the breaker on individual decisions. On one
+date digit the correct zero went from 6.72% to 100% after filtering. In a JSON
+syntax case the legal parenthesis went from 4.68% to 100%. A second date digit
+already had 100% probability in both settings. The incorrect period after a
+JSON escape also retained 100% in both. These four histories are distinct
+from the seven copy errors in the preceding trial.
+[Fixed-row sampler comparison](development/validation/mini-bracket-target-scores-2026-11-22.json).
+
 ## November 22 — Correct regex after ten turns and a measured penalty on seven copy errors
 
 The original `regex-log` verifier awarded 1 in 28 min 11 s on the same Q2

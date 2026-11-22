@@ -1,3 +1,15 @@
+## November 22 — Original regex-log completed in three replies
+
+With one additional DRY sequence breaker the first submitted regex passed
+the native log and 2,894 supplemental inputs. The task passed in 10 min 08 s,
+compared with 28 min 11 s in the preceding control. First-reply decode took
+464 s versus 461 s. The repeat avoided seven subsequent replies and recorded
+one accepted parser warning. The native attempts used separate entropy and
+container hostnames. On two historical full-vocabulary rows the breaker
+restored viable date and JSON syntax tokens in an offline paired comparison.
+[Task comparison](development/validation/mini-regex-object-bracket-r1361-2026-11-22.json).
+[Numerical replay](development/validation/mini-bracket-target-scores-2026-11-22.json).
+
 ## November 22 — Located a repetition penalty on seven incorrect regex copies
 
 The original `regex-log` task passed in 28 min 11 s on Q2 medium MTP. The

@@ -1,3 +1,11 @@
+## November 22 — Regex bracket repeat released
+
+R1361 completed its single original task with reward 1. Independent review
+and strong closure passed. The first external checker could not bind either
+service port. A read-only observation at 01:11:54 UTC found the management
+port in TCP TIME-WAIT. The unchanged checker passed at 01:13:05 UTC.
+Local collection verified 344 artifact hashes. [Receipt and checks](development/validation/mini-regex-object-bracket-r1361-2026-11-22.json).
+
 ## November 22 — Original regex control released; bracket comparison admitted
 
 The R1360 keeper released the Q2 control at 00:57:55 UTC. Review, strong
