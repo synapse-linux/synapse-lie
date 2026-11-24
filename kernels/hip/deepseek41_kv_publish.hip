@@ -4,63 +4,12 @@
 // Copyright (c) 2026 The ds4.c authors. See third_party/ds4-spark-top5/LICENSE.
 #include "lie/deepseek41_activation.h"
 #include "lie/deepseek41_kv_publish.h"
-#include "deepseek41_bf16.hpp"
-#include "deepseek41_wave.hpp"
-#include <hip/hip_fp16.h>
+#include "lie/deepseek41_dense.h"
+#include <hip/hip_runtime.h>
 
 namespace {
 constexpr uint32_t latent_width = LIE_DEEPSEEK41_HEAD_WIDTH;
 constexpr uint32_t index_width = LIE_DEEPSEEK41_INDEX_WIDTH;
-using lie::deepseek41_hip::bf16;
-using lie::deepseek41_hip::wave_sum;
-
-template<uint32_t width>
-__global__ void rms_norm(float *data, const float *weights) {
-    __shared__ float partial[256];
-    const uint32_t lane = threadIdx.x;
-    float *row = data + (size_t)blockIdx.x * width;
-    float sum = 0.0f;
-    for (uint32_t i = lane; i < width; i += blockDim.x) {
-        const float x = row[i];
-        sum += x * x;
-    }
-    partial[lane] = sum;
-    __syncthreads();
-    for (uint32_t step = blockDim.x / 2u; step; step /= 2u) {
-        if (lane < step)
-            partial[lane] += partial[lane + step];
-        __syncthreads();
-    }
-    const float scale = rsqrtf(partial[0] / (float)width + LIE_DEEPSEEK41_RMS_EPSILON);
-    for (uint32_t i = lane; i < width; i += blockDim.x)
-        row[i] = bf16(row[i] * scale * weights[i]);
-}
-
-// DS4 reuses each token's F32 input across 32 F16 projection rows. Grid
-// y batches the same independent singleton reductions without changing
-// the F32 accumulation tree or narrowing the shared input.
-__global__ void project_index(float *output, const __half *weights, const float *input) {
-    __shared__ float staged[latent_width];
-    const uint32_t lane = threadIdx.x & 31u;
-    const uint32_t unit = blockIdx.x * 32u + threadIdx.x / 32u;
-    const float *x = input + (size_t)blockIdx.y * latent_width;
-    for (uint32_t i = threadIdx.x; i < latent_width; i += blockDim.x)
-        staged[i] = x[i];
-    __syncthreads();
-    const __half *w = weights + (size_t)unit * latent_width;
-    float sum = 0.0f;
-    for (uint32_t block = 0; block < latent_width; block += 256u) {
-#pragma unroll
-        for (uint32_t i = 0; i < 8u; ++i) {
-            const uint32_t column = block + i * 32u + lane;
-            sum += __half2float(w[column]) * staged[column];
-        }
-    }
-    sum = wave_sum(sum);
-    if (!lane)
-        output[(size_t)blockIdx.y * index_width + unit] = bf16(sum);
-}
-
 bool copy_to(lie_deepseek41_device_span destination, size_t offset,
              lie_deepseek41_device_span source, size_t bytes, hipStream_t stream) {
     auto *out = static_cast<unsigned char *>(destination.data) + offset;
@@ -101,19 +50,17 @@ extern "C" bool lie_hip_deepseek41_kv_publish(const lie_deepseek41_kv_publish_re
             return false;
     }
 
-    auto *latent = static_cast<float *>(b->latent.data);
-    auto *index = static_cast<float *>(b->index_keys.data);
-    hipLaunchKernelGGL(rms_norm<latent_width>, dim3(plan.rows), dim3(256), 0, stream,
-        latent, static_cast<const float *>(b->latent_norm.data));
-    if (hipGetLastError() != hipSuccess)
-        return false;
-    hipLaunchKernelGGL(project_index, dim3(index_width / 32u, plan.rows), dim3(1024), 0, stream,
-        index, static_cast<const __half *>(b->index_projection.data), latent);
-    if (hipGetLastError() != hipSuccess)
-        return false;
-    hipLaunchKernelGGL(rms_norm<index_width>, dim3(plan.rows), dim3(256), 0, stream,
-        index, static_cast<const float *>(b->index_norm.data));
-    if (hipGetLastError() != hipSuccess)
+    const lie_deepseek41_rms_request normalize_latent = {latent_width, plan.rows, true, true};
+    const lie_deepseek41_rms_request normalize_index = {index_width, plan.rows, true, true};
+    const lie_deepseek41_dense_request project = {
+        latent_width, index_width, plan.rows, 1, LIE_GGUF_F16, true
+    };
+    const lie_deepseek41_dense_buffers latent_norm = {b->latent, b->latent_norm, b->latent};
+    const lie_deepseek41_dense_buffers projected_index = {b->latent, b->index_projection, b->index_keys};
+    const lie_deepseek41_dense_buffers index_norm = {b->index_keys, b->index_norm, b->index_keys};
+    if (!lie_hip_deepseek41_rms(&normalize_latent, &latent_norm, opaque) ||
+        !lie_hip_deepseek41_dense(&project, &projected_index, opaque) ||
+        !lie_hip_deepseek41_rms(&normalize_index, &index_norm, opaque))
         return false;
     return finish_key(b->index_keys, index_width, plan, r->ratio, LIE_DEEPSEEK41_FP4_E8M0, opaque) &&
            copy_to(b->index_cache, plan.index_offset, b->index_keys, plan.index_bytes, stream) &&

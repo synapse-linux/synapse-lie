@@ -135,8 +135,22 @@ It binds shared buffers once at the layer boundary and checks all active
 spans for overlap before enqueue. A CPU launch recorder checks order for
 owner, index-source and borrowing layers and refusal on a failed
 substage or cross-stage alias. The device code compiled for gfx1151.
-Tensor projection into the layer, output projection, routed execution,
-and session ownership remain provider work.
+
+The full-width attention entry point now binds the resident GGUF
+tensors for input RMS, the Q8 query A/B and raw KV projections, F16
+compression and index projections, and both Q8 output projections.
+The first output projection keeps eight independent groups and rounds
+each low-rank slice at the BF16 input boundary of the second projection.
+The shared HIP projection and RMS primitives also serve compressed
+publication. The baseline retains F32 input reductions and the native
+F16 or Q8_0 weight bytes. Tuned prefill variants and numeric GPU
+qualification remain open. The bounded original 1017 header admitted
+395 active attention tensors across all 40 layers. The host recorder
+checked the projection order, optional layer roles and refusal before
+enqueue. The layer accepts the flat residual after hyper-connection
+collapse. Routed execution and session ownership remain provider work.
+[Pinned DS4 attention projections](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42839).
+[Pinned DS4 Q8 F32 projection](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_q8.cuh#L345).
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

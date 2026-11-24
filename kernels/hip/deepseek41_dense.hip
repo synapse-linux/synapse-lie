@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: MIT
+// F32 and encoded-weight projections from antirez/ds4 b3f50180
+// (rocm/ds4_rocm_common.cuh, ds4_rocm_q8.cuh and ds4_rocm_norm_rope.cuh).
+// Copyright (c) 2026 The ds4.c authors. See third_party/ds4-spark-top5/LICENSE.
+#include "lie/deepseek41_dense.h"
+#include "deepseek41_bf16.hpp"
+#include "deepseek41_wave.hpp"
+#include <hip/hip_fp16.h>
+
+namespace {
+using lie::deepseek41_hip::bf16;
+using lie::deepseek41_hip::wave_sum;
+
+template<uint32_t type>
+__device__ float dot(const unsigned char *weights, const float *input, uint32_t width, uint32_t lane) {
+    float result = 0.0f;
+    if constexpr (type == LIE_GGUF_Q8_0) {
+        for (uint32_t i = 0; i < width / 32u; ++i) {
+            const unsigned char *block = weights + (size_t)i * 34u;
+            const float local = lane == 0u
+                ? __half2float(__ushort_as_half(*reinterpret_cast<const uint16_t *>(block))) : 0.0f;
+            const float scale = __shfl(local, 0, 32);
+            const int value = reinterpret_cast<const int8_t *>(block + 2u)[lane];
+            result += scale * (float)value * input[i * 32u + lane];
+        }
+    } else if constexpr (type == LIE_GGUF_F16) {
+        const auto *row = reinterpret_cast<const __half *>(weights);
+        uint32_t i = lane;
+        for (; i + 224u < width; i += 256u) {
+#pragma unroll
+            for (uint32_t j = 0; j < 8u; ++j)
+                result += __half2float(row[i + j * 32u]) * input[i + j * 32u];
+        }
+        for (; i < width; i += 32u)
+            result += __half2float(row[i]) * input[i];
+    } else {
+        const auto *row = reinterpret_cast<const float *>(weights);
+        for (uint32_t i = lane; i < width; i += 32u)
+            result += row[i] * input[i];
+    }
+    return wave_sum(result);
+}
+
+template<uint32_t type, bool shared_input>
+__global__ void projection(float *output, const unsigned char *weights, const float *input,
+                           lie_deepseek41_dense_request r, size_t weight_row_bytes) {
+    extern __shared__ float staged[];
+    const uint32_t token = blockIdx.y, group = blockIdx.z;
+    const uint32_t column = blockIdx.x * (blockDim.x / 32u) + threadIdx.x / 32u;
+    const uint32_t lane = threadIdx.x & 31u;
+    const float *x = input + ((size_t)token * r.groups + group) * r.inputs;
+    if constexpr (shared_input) {
+        for (uint32_t i = threadIdx.x; i < r.inputs; i += blockDim.x)
+            staged[i] = x[i];
+        __syncthreads();
+        x = staged;
+    }
+    if (column >= r.outputs)
+        return;
+    const unsigned char *w = weights + ((size_t)group * r.outputs + column) * weight_row_bytes;
+    float sum = dot<type>(w, x, r.inputs, lane);
+    if (lane == 0)
+        output[((size_t)token * r.groups + group) * r.outputs + column] = r.round_bf16 ? bf16(sum) : sum;
+}
+
+__global__ void rms_norm(float *output, const float *input, const float *weights,
+                          lie_deepseek41_rms_request r) {
+    __shared__ float sum[256];
+    const uint32_t lane = threadIdx.x;
+    output += (size_t)blockIdx.x * r.width;
+    input += (size_t)blockIdx.x * r.width;
+    float local = 0.0f;
+    for (uint32_t i = lane; i < r.width; i += blockDim.x) {
+        const float value = input[i];
+        local += value * value;
+    }
+    sum[lane] = local;
+    __syncthreads();
+    for (uint32_t step = blockDim.x / 2u; step; step /= 2u) {
+        if (lane < step)
+            sum[lane] += sum[lane + step];
+        __syncthreads();
+    }
+    const float scale = rsqrtf(sum[0] / (float)r.width + LIE_DEEPSEEK41_RMS_EPSILON);
+    for (uint32_t i = lane; i < r.width; i += blockDim.x) {
+        float value = input[i] * scale;
+        if (r.weighted)
+            value *= weights[i];
+        output[i] = r.round_bf16 ? bf16(value) : value;
+    }
+}
+}
+
+extern "C" bool lie_hip_deepseek41_dense(const lie_deepseek41_dense_request *r,
+    const lie_deepseek41_dense_buffers *b, void *opaque) {
+    lie_deepseek41_dense_plan plan;
+    if (!lie_deepseek41_dense_bind(r, b, &plan))
+        return false;
+    using submission = decltype(&projection<LIE_GGUF_F32, true>);
+    submission kernel;
+    switch (r->type) {
+    case LIE_GGUF_F32: kernel = plan.shared_bytes ? projection<LIE_GGUF_F32, true> : projection<LIE_GGUF_F32, false>; break;
+    case LIE_GGUF_F16: kernel = plan.shared_bytes ? projection<LIE_GGUF_F16, true> : projection<LIE_GGUF_F16, false>; break;
+    case LIE_GGUF_Q8_0: kernel = plan.shared_bytes ? projection<LIE_GGUF_Q8_0, true> : projection<LIE_GGUF_Q8_0, false>; break;
+    default: return false;
+    }
+    hipLaunchKernelGGL(kernel, dim3(plan.grid.x, plan.grid.y, plan.grid.z), dim3(plan.grid.threads),
+        plan.shared_bytes, static_cast<hipStream_t>(opaque), static_cast<float *>(b->output.data),
+        static_cast<const unsigned char *>(b->weights.data), static_cast<const float *>(b->input.data),
+        *r, plan.weight_row_bytes);
+    return hipGetLastError() == hipSuccess;
+}
+
+extern "C" bool lie_hip_deepseek41_rms(const lie_deepseek41_rms_request *r,
+    const lie_deepseek41_dense_buffers *b, void *opaque) {
+    lie_deepseek41_rms_plan plan;
+    if (!lie_deepseek41_rms_bind(r, b, &plan))
+        return false;
+    hipLaunchKernelGGL(rms_norm, dim3(plan.grid.x), dim3(plan.grid.threads),
+        0, static_cast<hipStream_t>(opaque), static_cast<float *>(b->output.data),
+        static_cast<const float *>(b->input.data), static_cast<const float *>(b->weights.data), *r);
+    return hipGetLastError() == hipSuccess;
+}

@@ -1,3 +1,17 @@
+## November 24 — DeepSeek V4.1 original attention weight binding
+
+The attention layer now accepts the collapsed model residual and binds
+its Q8_0, F16 and F32 tensors directly from the admitted GGUF catalogue.
+The projected query, raw KV, compressor and index outputs feed the
+existing device-stream attention. The grouped low-rank and final Q8
+output projections return one BF16-rounded hidden vector per token.
+The official 1017 header admitted 395 active attention tensors in
+40 layers. AMD Clang emitted wave32 kernels with zero private segment
+for dense projections and RMS. The baseline still needs original-weight
+GPU parity and timing. Hyper-connections, routed MoE and the full
+session remain open.
+[Original model device stages](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 staged attention layer
 
 The projected-input layer entry point now runs the raw ring, compressed

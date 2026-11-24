@@ -2461,6 +2461,8 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_index_batch.c
                                       src/models/deepseek41_attention.c
                                       src/models/deepseek41_attention_layer.c
+                                      src/models/deepseek41_dense.c
+                                      src/models/deepseek41_attention_project.c
                                       src/models/deepseek41_activation.c
                                       src/models/deepseek41_kv.c
                                       src/models/deepseek41_kv_publish.c)
@@ -2484,7 +2486,9 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
                                       kernels/hip/deepseek41_index_select.hip
                                       kernels/hip/deepseek41_index_batch.hip
                                       kernels/hip/deepseek41_attention.hip
+                                      kernels/hip/deepseek41_dense.hip
                                       src/models/deepseek41_attention_layer_hip.c
+                                      src/models/deepseek41_attention_project_hip.c
                                       kernels/hip/deepseek41_activation.hip
                                       kernels/hip/deepseek41_kv.hip
                                       kernels/hip/deepseek41_kv_publish.hip)
@@ -2552,6 +2556,12 @@ if(BUILD_TESTING)
   target_link_libraries(test-deepseek41-attention-layer PRIVATE lie_deepseek41_model)
   add_test(NAME c17-deepseek41-attention-layer COMMAND test-deepseek41-attention-layer)
   set_tests_properties(c17-deepseek41-attention-layer PROPERTIES TIMEOUT 20)
+  add_executable(test-deepseek41-attention-project tests/test_deepseek41_attention_project.c
+                                                 src/models/deepseek41_attention_project_hip.c)
+  target_compile_options(test-deepseek41-attention-project PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+  target_link_libraries(test-deepseek41-attention-project PRIVATE lie_deepseek41_model)
+  add_test(NAME c17-deepseek41-attention-project COMMAND test-deepseek41-attention-project)
+  set_tests_properties(c17-deepseek41-attention-project PROPERTIES TIMEOUT 20)
   add_executable(test-deepseek41-kv tests/test_deepseek41_kv.c)
   target_compile_options(test-deepseek41-kv PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
   target_link_libraries(test-deepseek41-kv PRIVATE lie_deepseek41_model)
