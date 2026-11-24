@@ -8,7 +8,7 @@ extern "C" {
 #define LIE_REGION_EXECUTION_ABI 2u
 #define LIE_MODEL_LOAD_ABI 1u
 /* Additive, versioned load envelope. model MUST be the first member. Existing
- * resident callers keep sizeof(lie_model_options) and executor ABI6 unchanged.
+ * resident callers keep sizeof(lie_model_options) and the current executor ABI.
  * A capable normal backend_open_batch accepts this exact larger extent and
  * opens metadata/source owners only: no streamed weight payload may be read or
  * resident expert arena allocated. Core validates/prices resources before admit.

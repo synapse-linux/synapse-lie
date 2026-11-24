@@ -9,6 +9,7 @@
 #include "lie/deepseek41_resident.h"
 #include "lie/deepseek41_session_layout.h"
 #include "deepseek41_expert_sources_internal.h"
+#include "deepseek41_runtime.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -682,12 +683,30 @@ static void test_fixed_resident(const lie_deepseek41_model_metadata *owner,
     assert(!plan);
 }
 
+#if LIE_DS41_DEVICE_FIXTURE
+void test_deepseek41_device_transport(const lie_deepseek41_model_metadata *,
+    const lie_deepseek41_model_metadata_info *);
+#endif
+
 static void test_session_layout(const lie_deepseek41_model_metadata *owner,
     const lie_deepseek41_gguf_catalog *c, bool original) {
     lie_error error = {0};
     lie_deepseek41_resident_plan *fixed = NULL;
     assert(lie_deepseek41_resident_plan_open(owner, &fixed, &error) == LIE_OK);
     const size_t fixed_bytes = lie_deepseek41_resident_plan_sizes(fixed).arena_bytes;
+    lie_deepseek41_runtime_plan runtime;
+    assert(lie_deepseek41_runtime_plan_make(&c->config, fixed, 1048576u, 2048u, &runtime, &error) == LIE_OK);
+    assert(runtime.fixed_bytes == fixed_bytes && runtime.session.max_rows == 2048u &&
+           runtime.session.routed_capacity == 96u && runtime.engram.max_rows == 2048u * 24u &&
+           runtime.engram.max_output_bytes == 2048u * 24u * 256u * sizeof(float) &&
+           runtime.transfer_bytes >= 2u * runtime.engram.max_output_bytes &&
+           runtime.reserved_bytes >= runtime.fixed_bytes + runtime.transfer_bytes +
+               runtime.session.kv_bytes + runtime.session.scratch_bytes + runtime.blas_workspace_bytes);
+    if (original)
+        printf("Original header: runtime 1M/chunk2048 reserved %ju bytes, transfer %zu bytes.\n",
+               (uintmax_t)runtime.reserved_bytes, runtime.transfer_bytes);
+    assert(lie_deepseek41_runtime_plan_make(&c->config, fixed, 16384u, 8193u, &runtime, &error) == LIE_UNSUPPORTED);
+    assert(runtime.session.max_rows == 2048u && runtime.session.routed_capacity == 96u);
     static const struct { uint32_t context, rows, routes; } cases[] = {
         {1u, 1u, 0u}, {511u, 7u, 3u}, {1025u, 33u, 13u}, {16385u, 33u, 1u},
         {32769u, 65u, 13u}, {1048576u, 2048u, 96u}
@@ -953,6 +972,9 @@ static void test_model_metadata_owner(void){
     assert(layout.engram[1].offset >= layout.engram[0].offset + layout.engram[0].bytes);
     test_fixed_resident(owner, &info, &layout);
     test_session_layout(owner, info.catalog, false);
+#if LIE_DS41_DEVICE_FIXTURE
+    test_deepseek41_device_transport(owner, &info);
+#endif
     lie_row_reader_options row_options;
     lie_row_reader_options_init(&row_options);
     row_options.readers = 1;

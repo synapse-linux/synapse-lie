@@ -1,3 +1,18 @@
+## November 24 — DeepSeek V4.1 HIP device owner
+
+The device owner exposes the original expert arenas through the
+shared cache transport. It witnesses gfx1151 UMA capacity and prices
+the fixed tensors, one sequence's KV, numerical scratch, rocBLAS
+workspace and host transfer arenas. After the core admits the cache,
+the device owner opens the streams and Engram readers and loads the
+fixed tensors. One readiness descriptor multiplexes HIP completion
+and both readers. A failed fence retains buffers for checked retirement.
+The C17 HIP host code compiled. The host-only simulated transport
+passed its allocation, wake, event reuse and failed-drain checks.
+The public model and sequence wrappers still need to bind this owner
+to the region callbacks and complete original-weight GPU qualification.
+[Runtime resources](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — Shared executor for streamed weight regions
 
 The core again owns metadata-only admission, the SSD expert cache and
@@ -265,8 +280,9 @@ MXFP4. The Q5_1 code load uses byte-safe copying for the alternating
 AMD Clang generated both device variants at wave32 with WMMA, lane exchange,
 17,408 bytes of LDS and zero spills. Register counts were 164 VGPR for Q5_1
 and 155 for Q8_0. The shared source composition and host launch recorder
-passed. Device parity and a matched timing run are pending. Antirez Q4 uses
-its existing MXFP4 vector path pending a format-specific tiled kernel.
+passed. Device parity and a matched timing run are pending. The separate
+Antirez MXFP4 prefill candidate has its own fixture and retains the
+existing vector path as its default pending qualification.
 
 ## November 24 — DeepSeek V4.1 Engram lookup and SSD readers
 

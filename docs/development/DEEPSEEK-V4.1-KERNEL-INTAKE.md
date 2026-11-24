@@ -305,10 +305,29 @@ windows and retirement for bench and server. It copies the declared
 keys, bounds each window by cache capacity and provider scratch, and
 holds the loan through the device's final consumer event. Tests use a
 host transport with actual private file reads to exercise the contract.
-The DeepSeek provider still needs to bind model and sequence lifetimes,
-publish the reader and device readiness FD, and price and allocate the
-host and device arenas. The chunk driver provides a single text path.
-Original-weight inference and GPU numerical qualification remain open.
+
+The HIP device owner provides the core's allocation, encoded-copy and
+consumer-event operations. Capacity uses the observed gfx1151 device
+and host memory with the common host reserve. The plan includes a
+single sequence, a route window of up to 96 entries, fixed weights,
+scratch, pinned transfer buffers, the rocBLAS workspace and Engram
+reader budgets. At 1M/chunk2048 the original header plans
+19,927,759,104 bytes before core reservations and the expert cache,
+including 101,682,432 bytes of pinned transfer storage. After the core
+allocates the expert cache, admission
+creates an upload stream and a compute stream, opens both readers
+and loads the resident arena. An epoll descriptor combines GPU
+notifications and the two row-reader descriptors. The actual core
+cache allocations determine the expert plane extents passed to each
+forward operation. Checked close retains a resource when its fence
+or release fails. ASan, UBSan and LeakSanitizer exercised this host
+lifecycle with simulated HIP and rocBLAS calls and private sparse
+Engram fixture files. The host object also compiled against ROCm.
+
+The public model and sequence wrappers still need to connect admission,
+tokenization, generated-token state and the region callbacks.
+The current allocation plan covers one text sequence. Original-weight
+inference and GPU numerical qualification remain open.
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

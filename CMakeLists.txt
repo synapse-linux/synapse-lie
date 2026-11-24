@@ -2482,6 +2482,7 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_session_layout.c
                                       src/models/deepseek41_session_bind.c
                                       src/models/deepseek41_forward.c
+                                      src/models/deepseek41_runtime_plan.c
                                       src/models/deepseek41_attention_project.c
                                       src/models/deepseek41_activation.c
                                       src/models/deepseek41_kv.c
@@ -2519,12 +2520,14 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
                                       src/models/deepseek41_readout_hip.c
                                       src/models/deepseek41_resident_hip.c
                                       src/models/deepseek41_forward_hip.c
+                                      src/models/deepseek41_device_hip.c
                                       kernels/hip/deepseek41_activation.hip
                                       kernels/hip/deepseek41_kv.hip
                                       kernels/hip/deepseek41_kv_publish.hip)
   set_target_properties(lie_deepseek41_hip PROPERTIES HIP_STANDARD 20 HIP_STANDARD_REQUIRED ON)
   target_include_directories(lie_deepseek41_hip PRIVATE src/models)
-  target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model PRIVATE hip::host roc::rocblas lie_wake)
+  target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model
+    PRIVATE hip::host roc::rocblas lie_wake lie_memory_live lie_memory_live_linux)
 endif()
 add_executable(deepseek41-gguf-inspect EXCLUDE_FROM_ALL tools/deepseek41-gguf-inspect.c)
 target_compile_features(deepseek41-gguf-inspect PRIVATE c_std_17)
@@ -2542,6 +2545,16 @@ if(BUILD_TESTING)
   target_link_libraries(test-deepseek41-gguf PRIVATE lie_deepseek41_expert_sources lie_deepseek41_model)
   add_test(NAME c17-deepseek41-gguf-metadata COMMAND test-deepseek41-gguf)
   set_tests_properties(c17-deepseek41-gguf-metadata PROPERTIES TIMEOUT 20)
+  if(LIE_DEEPSEEK41_HIP_KERNELS)
+    add_executable(test-deepseek41-device tests/test_deepseek41_gguf.c
+      tests/deepseek41_device_fake_hip.c src/models/deepseek41_device_hip.c)
+    target_compile_definitions(test-deepseek41-device PRIVATE LIE_DS41_DEVICE_FIXTURE=1)
+    target_compile_options(test-deepseek41-device PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+    target_include_directories(test-deepseek41-device PRIVATE src src/models)
+    target_link_libraries(test-deepseek41-device PRIVATE lie_deepseek41_model lie_wake lie_memory_live hip::host roc::rocblas)
+    add_test(NAME c17-deepseek41-device-owner COMMAND test-deepseek41-device)
+    set_tests_properties(c17-deepseek41-device-owner PROPERTIES TIMEOUT 20 LABELS "host;not-inference")
+  endif()
   add_executable(test-deepseek41-tokenizer tests/test_deepseek41_tokenizer.c)
   target_compile_options(test-deepseek41-tokenizer PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
   target_link_libraries(test-deepseek41-tokenizer PRIVATE lie_deepseek41_tokenizer)
