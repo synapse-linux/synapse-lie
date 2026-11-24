@@ -1,3 +1,17 @@
+## November 24 — DeepSeek V4.1 session buffer layout
+
+One C17 layout binds the original resident tensors and builds device
+views for embedding, Engram, the 40 attention/FFN layers and readout.
+Each sequence has its own raw rings and four compressed owner caches.
+The operation retains residuals, split weights and attention selection
+between layers. Engram, attention, FFN and readout reuse the same
+scratch tail in stream order. The original 1017 header passed dry
+binding through the 1M context. At chunk 2048 with 96 cache routes per
+window, the plan prices 6,721,384,448 KV bytes and 2,552,567,808 scratch
+bytes. Model state, event retirement and device qualification remain
+open.
+[Session storage contract](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 fixed weight arena
 
 The metadata owner now prices the language graph's resident weights

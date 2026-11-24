@@ -268,9 +268,25 @@ reads from the pinned inode through a caller-owned staging buffer
 of at most 16 MiB. Representation stays unchanged. HIP uses
 synchronous upload so the same staging buffer can be reused. The
 result is published after all transfers and a final inode check.
-The provider must still price the scratch, KV and routed cache and
-own the model and session lifecycle.
+The provider combines these weights with the session layout and
+the independently priced routed cache.
 [AMD HIP transfer semantics](https://rocm.docs.amd.com/projects/HIP/en/docs-10.1.0/how-to/hip_runtime_api/asynchronous.html#synchronous-calls).
+
+The session layout allocates one raw ring per layer and one compressed
+latent/index pair per owner group. Ratio-two carry belongs to its
+owner. A single operation arena retains two residual blocks, the
+attention and FFN splits, and the selected IDs and block mask that
+survive across layers. Its tail is reused by Engram, attention, routed
+and shared FFN, and final readout. The layer binder resolves each
+weight against the fixed device arena by GGUF index and validates
+actual live views. Readout can bind only the final row for prefill.
+The 1017 header dry run checked all 40 layers at the beginning and
+end of prefill and at single-token decode across six context
+configurations. The 1M/chunk2048/96-route plan uses 6,721,384,448 bytes
+of KV per sequence and 2,552,567,808 bytes of scratch per operation.
+These are layout extents. The host check did not allocate device
+memory. The model provider must allocate the arenas and drive the
+layer, cache-loan and operation state transitions.
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

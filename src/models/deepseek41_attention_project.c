@@ -69,6 +69,7 @@ static bool weight_view(const lie_deepseek41_gguf_catalog *catalog,
             t->data_bytes != (uint64_t)(e.inputs / block) * bytes * (e.outputs ? e.outputs : 1u))
             return false;
         view.tensor[i] = t;
+        view.index[i] = tensor->index;
     }
     *out = view;
     return true;

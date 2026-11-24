@@ -6,6 +6,7 @@
 #include "lie/deepseek41_expert_sources.h"
 #include "lie/deepseek41_model.h"
 #include "lie/deepseek41_resident.h"
+#include "lie/deepseek41_session_layout.h"
 #include "deepseek41_expert_sources_internal.h"
 #include <assert.h>
 #include <errno.h>
@@ -146,23 +147,25 @@ static void add_tensor(const char *name,uint32_t type,uint32_t rank,uint64_t d0,
 static void add_layer_tensor(uint32_t layer,const char *suffix,uint32_t type,uint32_t rank,uint64_t d0,uint64_t d1,uint64_t d2){
     char name[64];int n=snprintf(name,sizeof(name),"blk.%u.%s",layer,suffix);assert(n>0&&(size_t)n<sizeof(name));add_tensor(name,type,rank,d0,d1,d2);
 }
-static void make_tensor_inventory(mutation m,int omit_optional){
+static void make_tensor_inventory_formats(mutation m,int omit_optional,bool native){
     tensor_count=0;synthetic_data_cursor=32;skip_tensor=m==1?"blk.39.ffn_down_shexp.weight":NULL;tensor_mutation=m;
+    const uint32_t dense0 = native ? LIE_GGUF_Q8_0 : LIE_GGUF_Q4_0;
+    const uint32_t dense1 = native ? LIE_GGUF_Q8_0 : LIE_GGUF_Q4_K;
     add_tensor("token_embd.weight",LIE_GGUF_F16,2,5120,129280,0);
     add_tensor("output_norm.weight",LIE_GGUF_F32,1,5120,0,0);
-    add_tensor("output.weight",LIE_GGUF_Q4_0,2,5120,129280,0);
+    add_tensor("output.weight",dense0,2,5120,129280,0);
     uint64_t hc_dim=5120u*4u,hc_mix=24u,q_dim=64u*512u,out_low=8u*1024u;
     for(uint32_t i=0;i<40;++i){
 #define ADD(suffix,type,rank,d0,d1,d2) add_layer_tensor(i,suffix,type,rank,d0,d1,d2)
         ADD("hc_attn_fn.weight",LIE_GGUF_F16,2,hc_dim,hc_mix,0);ADD("hc_attn_scale.weight",LIE_GGUF_F32,1,3,0,0);ADD("hc_attn_base.weight",LIE_GGUF_F32,1,hc_mix,0,0);
-        ADD("attn_norm.weight",LIE_GGUF_F32,1,5120,0,0);ADD("attn_q_a.weight",LIE_GGUF_Q4_0,2,5120,1280,0);ADD("attn_q_a_norm.weight",LIE_GGUF_F32,1,1280,0,0);
-        ADD("attn_q_b.weight",LIE_GGUF_Q4_K,2,1280,q_dim,0);ADD("attn_kv.weight",LIE_GGUF_Q8_0,2,5120,512,0);ADD("attn_kv_a_norm.weight",LIE_GGUF_F32,1,512,0,0);
+        ADD("attn_norm.weight",LIE_GGUF_F32,1,5120,0,0);ADD("attn_q_a.weight",dense0,2,5120,1280,0);ADD("attn_q_a_norm.weight",LIE_GGUF_F32,1,1280,0,0);
+        ADD("attn_q_b.weight",dense1,2,1280,q_dim,0);ADD("attn_kv.weight",LIE_GGUF_Q8_0,2,5120,512,0);ADD("attn_kv_a_norm.weight",LIE_GGUF_F32,1,512,0,0);
         ADD("attn_sinks.weight",LIE_GGUF_F32,1,64,0,0);ADD("attn_output_a.weight",LIE_GGUF_Q8_0,2,4096,out_low,0);ADD("attn_output_b.weight",LIE_GGUF_Q8_0,2,out_low,5120,0);
         ADD("hc_ffn_fn.weight",LIE_GGUF_F16,2,hc_dim,hc_mix,0);ADD("hc_ffn_scale.weight",LIE_GGUF_F32,1,3,0,0);ADD("hc_ffn_base.weight",LIE_GGUF_F32,1,hc_mix,0,0);
         ADD("ffn_norm.weight",LIE_GGUF_F32,1,5120,0,0);ADD("ffn_gate_inp.weight",LIE_GGUF_F32,2,5120,384,0);ADD("exp_probs_b.bias",LIE_GGUF_F32,1,384,0,0);
         if(!omit_optional&&i==0)ADD("exp_probs_b_vl.bias",LIE_GGUF_F32,1,384,0,0);
         ADD("ffn_gate_exps.weight",LIE_GGUF_IQ2_XXS,3,5120,2304,384);ADD("ffn_up_exps.weight",LIE_GGUF_IQ2_XXS,3,5120,2304,384);ADD("ffn_down_exps.weight",LIE_GGUF_Q2_K,3,2304,5120,384);
-        ADD("ffn_gate_shexp.weight",LIE_GGUF_Q4_0,2,5120,2304,0);ADD("ffn_up_shexp.weight",LIE_GGUF_Q4_K,2,5120,2304,0);ADD("ffn_down_shexp.weight",LIE_GGUF_Q8_0,2,2304,5120,0);
+        ADD("ffn_gate_shexp.weight",dense0,2,5120,2304,0);ADD("ffn_up_shexp.weight",dense1,2,5120,2304,0);ADD("ffn_down_shexp.weight",LIE_GGUF_Q8_0,2,2304,5120,0);
         if(i==2||i==8||i==14||i==20){
             ADD("attn_compressor_kv.weight",LIE_GGUF_F16,2,5120,512,0);ADD("attn_compressor_norm.weight",LIE_GGUF_F32,1,512,0,0);
             if(i<20)ADD("attn_compressor_gate.weight",LIE_GGUF_F16,2,5120,512,0);
@@ -177,8 +180,11 @@ static void make_tensor_inventory(mutation m,int omit_optional){
     if(m==2){for(size_t i=0;i<tensor_count;++i)if(!strcmp(tensors[i].name,"blk.0.attn_output_a.weight"))tensors[i].info.type=LIE_GGUF_F16;}
     if(m==3){for(size_t i=0;i<tensor_count;++i)if(!strcmp(tensors[i].name,"blk.0.attn_q_b.weight"))tensors[i].info.dimensions[1]++;}
 }
+static void make_tensor_inventory(mutation m,int omit_optional){
+    make_tensor_inventory_formats(m,omit_optional,false);
+}
 static void build_sparse_catalog_fixture(fixture *f, bool misalign){
-    build_model_metadata(f);f->length=f->tensor_start;make_tensor_inventory(VALID,0);
+    build_model_metadata(f);f->length=f->tensor_start;make_tensor_inventory_formats(VALID,0,true);
     assert(tensor_count==1007u);
     for(unsigned i=0;i<8;++i)f->bytes[8+i]=(unsigned char)((uint64_t)tensor_count>>(8*i));
     size_t directory_end = f->length;
@@ -675,6 +681,73 @@ static void test_fixed_resident(const lie_deepseek41_model_metadata *owner,
     assert(!plan);
 }
 
+static void test_session_layout(const lie_deepseek41_model_metadata *owner,
+    const lie_deepseek41_gguf_catalog *c, bool original) {
+    lie_error error = {0};
+    lie_deepseek41_resident_plan *fixed = NULL;
+    assert(lie_deepseek41_resident_plan_open(owner, &fixed, &error) == LIE_OK);
+    const size_t fixed_bytes = lie_deepseek41_resident_plan_sizes(fixed).arena_bytes;
+    static const struct { uint32_t context, rows, routes; } cases[] = {
+        {1u, 1u, 0u}, {511u, 7u, 3u}, {1025u, 33u, 13u}, {16385u, 33u, 1u},
+        {32769u, 65u, 13u}, {1048576u, 2048u, 96u}
+    };
+    for (size_t i = 0; i < sizeof(cases) / sizeof(*cases); ++i) {
+        const uint32_t context = cases[i].context, rows = cases[i].rows, routes = cases[i].routes;
+        lie_deepseek41_session_layout p;
+        assert(lie_deepseek41_session_layout_make(&c->config, context, rows, 1u, routes, &p));
+        const size_t compressed = 3u * (context / 2u) + context;
+        const size_t kv_bytes = 40u * 128u * 2048u + compressed * 2560u + 3u * 2u * 2048u;
+        assert(p.kv_bytes == kv_bytes);
+        assert(p.attention.query_rank.offset == p.ffn.logits.offset &&
+               p.attention.query_rank.offset == p.engram.rows.offset &&
+               p.attention.query_rank.offset == p.logits.offset);
+        /* The calculations are address-only; they perform no payload load,
+         * allocation, device or kernel work. */
+        lie_deepseek41_session_arenas a = {
+            .kv = {(void *)(uintptr_t)UINT64_C(0x10000000000), p.kv_bytes},
+            .scratch = {(void *)(uintptr_t)UINT64_C(0x20000000000), p.scratch_bytes},
+            .fixed = {fixed, {(void *)(uintptr_t)UINT64_C(0x30000000000), fixed_bytes}}
+        };
+        lie_deepseek41_embed_buffers embed;
+        lie_deepseek41_readout_buffers readout;
+        assert(lie_deepseek41_session_embed_bind(c, &p, &a, rows, &embed));
+        assert(lie_deepseek41_session_readout_bind(c, &p, &a, rows - 1u, 1u, &readout));
+        assert((uintptr_t)readout.hc.residual.data ==
+               (uintptr_t)embed.residual.data + (size_t)(rows - 1u) * 20480u * sizeof(float));
+        for (uint32_t layer = 0; layer < LIE_DEEPSEEK41_LAYERS; ++layer) {
+            uint32_t starts[] = {0u, context - rows, context - 1u};
+            for (uint32_t phase = 0; phase < sizeof(starts) / sizeof(*starts); ++phase) {
+                const lie_deepseek41_attention_layer_request r = {
+                    layer, context, starts[phase], phase == 2u ? 1u : rows, 64u, phase != 2u
+                };
+                lie_deepseek41_session_layer_buffers b;
+                if (!lie_deepseek41_session_layer_bind(c, &p, &a, &r, false, &b)) {
+                    fprintf(stderr, "DeepSeek layer binding failed: context %u rows %u layer %u start %u prefill %u\n",
+                            context, r.rows, layer, r.start, (unsigned)r.prefill);
+                    assert(false);
+                }
+                assert(b.attention.hc.residual.data == embed.residual.data);
+                assert(b.attention.output_residual.data == b.ffn.hc.residual.data);
+                assert(b.attention.hc.split.data == b.ffn.hc.prior.data);
+                assert(b.ffn.output_residual.data == embed.residual.data);
+                assert(b.add_engram == (layer == 1u || layer == 14u));
+                if (layer == 3u)
+                    assert((uintptr_t)b.attention.attention.layer.publish.compressed_cache.data ==
+                           (p.kv[0].latent.bytes ? (uintptr_t)a.kv.data + p.kv[0].latent.offset : 0u));
+            }
+        }
+        a.scratch.bytes -= 1u;
+        assert(!lie_deepseek41_session_embed_bind(c, &p, &a, rows, &embed));
+        a.scratch.bytes += 1u;
+        a.kv.data = a.scratch.data;
+        assert(!lie_deepseek41_session_readout_bind(c, &p, &a, 0u, 1u, &readout));
+        if (original)
+            printf("Original header: context %u block %u routes %u, KV %zu bytes, scratch %zu bytes.\n",
+                   context, rows, routes, p.kv_bytes, p.scratch_bytes);
+    }
+    lie_deepseek41_resident_plan_close(&fixed);
+}
+
 static void test_model_metadata_owner(void){
     char path[64];write_sparse_catalog_fixture(path, false);lie_error error={{0}};
     lie_deepseek41_model_metadata *owner=NULL;
@@ -709,6 +782,7 @@ static void test_model_metadata_owner(void){
            layout.engram[1].rows == info.config.engram_rows[1]);
     assert(layout.engram[1].offset >= layout.engram[0].offset + layout.engram[0].bytes);
     test_fixed_resident(owner, &info, &layout);
+    test_session_layout(owner, info.catalog, false);
     lie_row_reader_options row_options;
     lie_row_reader_options_init(&row_options);
     row_options.readers = 1;
@@ -802,4 +876,24 @@ static void run_metadata(mutation m){
     }else{assert(status==LIE_INVALID&&memcmp(&config,&original,sizeof(config))==0&&error.message[0]);}
     lie_gguf_close(&file);assert(unlink(path)==0);
 }
-int main(void){run_metadata(VALID);run_metadata(WRONG_ARCH);run_metadata(WRONG_SHAPE);run_metadata(NEGATIVE_ARRAY);test_model_metadata_owner();puts("DeepSeek V4.1 metadata owner, routed catalogue and shared cache sizing: ok; no real model payload or inference.");return 0;}
+int main(int argc, char **argv) {
+    assert(argc <= 2);
+    if (argc == 2) {
+        lie_error error = {0};
+        lie_deepseek41_model_metadata *owner = NULL;
+        assert(lie_deepseek41_model_metadata_open(argv[1], 1u, UINT64_C(64) * 1024u * 1024u, &owner, &error) == LIE_OK);
+        lie_deepseek41_model_metadata_info info;
+        lie_deepseek41_model_metadata_info_init(&info);
+        assert(lie_deepseek41_model_metadata_snapshot(owner, &info, &error) == LIE_OK);
+        test_session_layout(owner, info.catalog, true);
+        lie_deepseek41_model_metadata_close(&owner);
+    } else {
+        run_metadata(VALID);
+        run_metadata(WRONG_ARCH);
+        run_metadata(WRONG_SHAPE);
+        run_metadata(NEGATIVE_ARRAY);
+        test_model_metadata_owner();
+        puts("DeepSeek V4.1 metadata owner and session layout passed host checks");
+    }
+    return 0;
+}

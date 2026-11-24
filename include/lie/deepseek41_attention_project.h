@@ -20,6 +20,7 @@ typedef enum {
 
 typedef struct {
     const lie_gguf_tensor_info *tensor[LIE_DEEPSEEK41_ATTN_WEIGHT_COUNT];
+    size_t index[LIE_DEEPSEEK41_ATTN_WEIGHT_COUNT];
 } lie_deepseek41_attention_weight_view;
 
 typedef struct {

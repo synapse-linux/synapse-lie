@@ -2469,6 +2469,8 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_ffn.c
                                       src/models/deepseek41_token_io.c
                                       src/models/deepseek41_resident.c
+                                      src/models/deepseek41_session_layout.c
+                                      src/models/deepseek41_session_bind.c
                                       src/models/deepseek41_attention_project.c
                                       src/models/deepseek41_activation.c
                                       src/models/deepseek41_kv.c
