@@ -6,9 +6,11 @@ pairs at the upstream BF16 boundary and keeps the last even row and its
 scores for the next chunk. Pooling and carry update are ordered on the
 caller stream. The C17 binding checks buffer sizes, alignment and overlap.
 The Engram, pool and sparse index sources compile for gfx1151.
-The indexer calculates the original F32 scores and applies the causal
-block mask. Ten DeepSeek host tests passed with sanitizers. The full session graph
-and original-weight GPU qualification are still open.
+The indexer calculates the original F32 scores. The selection stage
+prepares the source block mask, filters later scores and selects up to
+512 compressed positions for attention. Eleven DeepSeek host tests
+passed with sanitizers. The full session graph and original-weight GPU
+qualification are still open.
 [Stage contract and pinned upstream](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
 
 The Qwen Antirez Q4 MXFP4 GPU fixture covers both prefill tile widths,

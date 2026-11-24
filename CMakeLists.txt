@@ -2455,7 +2455,9 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_engram.c
                                       src/models/deepseek41_engram_stage.c
                                       src/models/deepseek41_pool2.c
-                                      src/models/deepseek41_candidates.c)
+                                      src/models/deepseek41_candidates.c
+                                      src/models/deepseek41_topk.c
+                                      src/models/deepseek41_index_select.c)
 target_include_directories(lie_deepseek41_model PUBLIC include)
 target_compile_features(lie_deepseek41_model PUBLIC c_std_17)
 target_compile_options(lie_deepseek41_model PRIVATE -Wall -Wextra -Wpedantic -Werror)
@@ -2471,7 +2473,9 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
   find_package(rocblas REQUIRED)
   add_library(lie_deepseek41_hip STATIC kernels/hip/deepseek41_engram.hip
                                       kernels/hip/deepseek41_pool2.hip
-                                      kernels/hip/deepseek41_candidates.hip)
+                                      kernels/hip/deepseek41_candidates.hip
+                                      kernels/hip/deepseek41_topk.hip
+                                      kernels/hip/deepseek41_index_select.hip)
   set_target_properties(lie_deepseek41_hip PROPERTIES HIP_STANDARD 20 HIP_STANDARD_REQUIRED ON)
   target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model PRIVATE hip::host roc::rocblas)
 endif()
@@ -2515,6 +2519,11 @@ if(BUILD_TESTING)
   target_link_libraries(test-deepseek41-candidates PRIVATE lie_deepseek41_model)
   add_test(NAME c17-deepseek41-candidate-spans COMMAND test-deepseek41-candidates)
   set_tests_properties(c17-deepseek41-candidate-spans PROPERTIES TIMEOUT 20)
+  add_executable(test-deepseek41-topk tests/test_deepseek41_topk.c)
+  target_compile_options(test-deepseek41-topk PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+  target_link_libraries(test-deepseek41-topk PRIVATE lie_deepseek41_model)
+  add_test(NAME c17-deepseek41-causal-topk COMMAND test-deepseek41-topk)
+  set_tests_properties(c17-deepseek41-causal-topk PROPERTIES TIMEOUT 20)
   add_executable(test-deepseek41-moe tests/test_deepseek41_moe.c tests/deepseek41_moe_reference.c)
   target_include_directories(test-deepseek41-moe PRIVATE tests include)
   target_compile_features(test-deepseek41-moe PRIVATE c_std_17)

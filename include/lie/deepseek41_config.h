@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #ifndef LIE_DEEPSEEK41_CONFIG_H
 #define LIE_DEEPSEEK41_CONFIG_H
+#include "lie/deepseek41_layout.h"
 #include "lie/model_metadata.h"
 #include "lie/executor.h"
 #ifdef __cplusplus
@@ -8,7 +9,6 @@ extern "C" {
 #endif
 
 #define LIE_DEEPSEEK41_CONFIG_ABI 1u
-#define LIE_DEEPSEEK41_LAYERS 40u
 #define LIE_DEEPSEEK41_KV_SOURCE_COUNT 4u
 #define LIE_DEEPSEEK41_INDEX_SOURCE_COUNT 8u
 #define LIE_DEEPSEEK41_ENGRAM_COUNT 2u

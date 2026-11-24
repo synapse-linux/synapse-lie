@@ -53,8 +53,6 @@ Invisible positions and masked groups receive negative infinity, and
 the binding supports packed and padded mask rows. The gfx1151 source
 compiled locally. The C17 contract passed sanitizer tests for partial
 groups, mask stride, span aliasing and the model context boundary.
-The indexer graph must still perform block top-k, build the resulting
-mask and select the final compressed positions.
 [Pinned DS4 candidate scoring and filtering](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L454).
 
 The index score producer covers a causal batch and the block-masked
@@ -65,6 +63,21 @@ the original exponent range. The C17 binding passes tests for the
 last visible key, mask bounds and masked batch rejection. The AMD
 code compiled for gfx1151.
 [Pinned DS4 index scores](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L599).
+
+The index selection stage combines block scoring, top-k and mask
+publication on layer 20. Later indexed layers apply the block mask
+before selecting the final compressed positions. The AMD sorter uses
+the upstream 4,096-entry merge tree and the smaller direct bitonic tiles.
+Equal scores prefer the lower position. Prefill writes the visible IDs
+directly for rows with at most 512 keys and sorts the remaining rows.
+Decode writes the score-ordered IDs. The mask path switches on when a
+row sees more than 2,048 blocks. Plans and buffer spans are checked before
+enqueue. Block and position sorts reuse caller-owned scratch in stream
+order. The GPU source compiled for gfx1151. Host tests cover the two
+thresholds, the 1M context boundary and compare planned merge output to
+an independent full sort.
+[Pinned DS4 top-k](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_indexer.cuh#L969).
+[Pinned DS4 prefill index sequence](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42972).
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
