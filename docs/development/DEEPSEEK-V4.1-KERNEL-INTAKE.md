@@ -44,6 +44,10 @@ carry after pooling on the same stream. The caller advances the physical
 frontier after completion. Host tests cover odd and even frontiers,
 chunk partitions and invalid device spans. Both HIP stages compiled
 locally for gfx1151.
+The opt-in `lie-deepseek41-pool2-qualify` target compares the production
+HIP stage with the scalar test oracle on synthetic operands. The gfx1151
+run matched output and carry bit for bit for a single chunk and a split
+that crosses odd frontiers. See the [qualification record](../PROGRESS.md#november-24--deepseek-v41-pair-pooling-on-strix-halo).
 [Pinned DS4 pair pooling](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L417).
 
 The sparse index stage now scores groups of eight visible positions and

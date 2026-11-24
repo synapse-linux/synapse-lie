@@ -1,3 +1,21 @@
+## November 24 — DeepSeek V4.1 pair pooling on Strix Halo
+
+The C17 qualification tool linked the production HIP archive and called
+the pair-pooling stage on the local gfx1151. One eight-token chunk and the
+partition `1/2/1/3/1` each matched the scalar reference bit for bit for all
+2,048 pooled values and 1,024 carry values. The 512-value guard row and
+the input arrays stayed intact. The fixture includes a BF16 tie that
+rounds to even. Masked preflight and the device command exited zero.
+Peak CPU/GPU temperatures were 43.875/43 °C under the 95 °C guard.
+The independent retirement check found no owned groups or KFD clients.
+
+Plan SHA256 `71d86048641c6a467107c289e6331eca91d66efc749651cc233ec6c229701849`.
+Closure SHA256 `da29553a7c73212b57111ba242c9d5646f22e20be5c2cb0b1e70f322830fc650`.
+All 22 focused host CTests also passed with the staged rocBLAS library on
+the loader path. The first CTest invocation omitted that path, and the
+device-owner host test failed at dynamic loading. The device run used
+synthetic arrays and did not exercise original-weight inference.
+
 ## November 24 — Qwen Q4 numerical comparison on Strix Halo
 
 The qualification executable linked to the production HIP archive ran two

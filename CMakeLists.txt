@@ -2544,6 +2544,13 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
   target_include_directories(lie_deepseek41_hip PRIVATE src/models)
   target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model
     PRIVATE hip::host roc::rocblas lie_wake lie_memory_live lie_memory_live_linux)
+  add_executable(lie-deepseek41-pool2-qualify EXCLUDE_FROM_ALL
+    tools/qualification/deepseek41-pool2.c tests/deepseek41_pool2_reference.c)
+  target_compile_features(lie-deepseek41-pool2-qualify PRIVATE c_std_17)
+  target_compile_options(lie-deepseek41-pool2-qualify PRIVATE -Wall -Wextra -Wpedantic -Werror
+    -fno-fast-math -ffp-contract=off)
+  target_include_directories(lie-deepseek41-pool2-qualify PRIVATE tests)
+  target_link_libraries(lie-deepseek41-pool2-qualify PRIVATE lie_deepseek41_hip hip::host m)
 endif()
 add_executable(deepseek41-gguf-inspect EXCLUDE_FROM_ALL tools/deepseek41-gguf-inspect.c)
 target_compile_features(deepseek41-gguf-inspect PRIVATE c_std_17)
