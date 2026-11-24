@@ -1,3 +1,24 @@
+## November 24 — Real HIP link and Qwen Q4 numerical fixture
+
+The native DeepSeek V4.1 build enables the C++ linker for the two C17
+clients. The normal Release CMake targets linked the full HIP archive
+with embedded gfx1151 code. Both GPU-masked build-info checks identify
+the pinned Antirez provider. The real-link build uses OpenSSL 3 to match
+the .157 ABI. The host transport fixture also passed in this build.
+The original text GGUF was absent from the .157 model directories
+checked. A GPU run with the original weights remains open.
+[DeepSeek V4.1 integration](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
+The Qwen Q4 fixture can compare the 128-row Gufo wide-down path with
+the existing 64-row path through the same production dispatcher. It
+uses exact K640/M2560 Q5_1 and Q8_0 operands, two nonempty expert buckets,
+an empty bucket, partial tiles and remapped input/output rows. An
+independent dyadic dot product supplies the binary16 expectations and
+checks the untouched guard row. The masked CPU oracle passed under
+ASan/UBSan for both formats, as did the host launch recorder. GPU bit
+comparison and timings remain open. The MXFP4 fixture retains its
+separate run mode and F32 output.
+
 ## November 24 — DeepSeek V4.1 in the public provider ABI
 
 `LIE_DEEPSEEK41_RUNTIME=ON` selects the native provider for both

@@ -340,7 +340,12 @@ EOS, forced tokens and the RNG. Prefill or one accepted decode token
 commits its sequence after numerical work and all weight loans retire. The host fixture drove the public core with actual private
 sparse-file I/O and simulated HIP/rocBLAS and logits. A separate check
 verified the tokenizer and thinking prompt on only the original header.
-The complete ROCm link and inference with original weights remain open.
+Both Release executables now link against ROCm with embedded gfx1151
+code. Their GPU-masked build-info reports the same provider and pin.
+The real HIP build also runs the simulated owner fixture through CTest.
+Original-weight inference remains open. The read-only .157 inventory of
+the model directories found the vision sidecar and no original 1017
+text GGUF.
 The first provider supports one text sequence. Speculative generation,
 vision, DSML tools, DRY and serialized KV reuse are outside this path.
 [Pinned DS4 server renderer](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_server.c#L3384).
