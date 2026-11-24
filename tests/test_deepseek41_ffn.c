@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <stdio.h>
 
-typedef enum { HC, ROUTE, SHARED_GATE, SHARED_UP, SWIGLU, SHARED_DOWN, ROUTED, EXPAND } stage;
+typedef enum { HC, ROUTE, SHARED_GATE, SHARED_UP, SWIGLU, SHARED_DOWN, ROUTED, EXPAND, ROUTED_WINDOW } stage;
 typedef struct {
     const lie_deepseek41_ffn_buffers *b;
     uint32_t rows, calls, fail_at;
@@ -67,6 +67,16 @@ bool lie_hip_deepseek41_routed(uint32_t rows, const lie_deepseek41_routed_buffer
     return record(r, ROUTED);
 }
 
+bool lie_hip_deepseek41_routed_window(uint32_t rows, uint32_t first, uint32_t count,
+    const lie_deepseek41_routed_buffers *b, void *stream) {
+    recorder *r = stream;
+    lie_deepseek41_routed_plan bound;
+    assert(rows == r->rows && lie_deepseek41_routed_window_bind(rows, first, count, b, &bound));
+    assert(b->slots.data == r->b->routed.slots.data && b->normalized.data == r->b->router.normalized.data);
+    assert(b->lane_carry.data == r->b->routed.lane_carry.data && b->output.data == r->b->routed.output.data);
+    return record(r, ROUTED_WINDOW);
+}
+
 bool lie_hip_deepseek41_hc_expand(const lie_deepseek41_hc_expand_request *p,
     const lie_deepseek41_hc_expand_buffers *b, void *stream) {
     recorder *r = stream;
@@ -115,12 +125,13 @@ static lie_deepseek41_device_span span(uintptr_t *cursor, size_t bytes) {
     return s;
 }
 
-static lie_deepseek41_ffn_buffers buffers(uint32_t rows, const lie_gguf_tensor_info tensors[9]) {
+static lie_deepseek41_ffn_buffers buffers(uint32_t rows, uint32_t capacity, const lie_gguf_tensor_info tensors[9]) {
     uintptr_t p = 0x100000u;
     const size_t flat = (size_t)rows * 5120u * sizeof(float), residual = 4u * flat;
     const size_t split = (size_t)rows * 24u * sizeof(float), middle = (size_t)rows * 2304u * sizeof(float);
     lie_deepseek41_routed_plan route;
-    assert(lie_deepseek41_routed_plan_make(rows, &route));
+    assert(capacity ? lie_deepseek41_routed_window_storage(rows, capacity, &route)
+                    : lie_deepseek41_routed_plan_make(rows, &route));
     return (lie_deepseek41_ffn_buffers){
         .hc = {
             .residual = span(&p, residual), .prior = span(&p, split), .flat_norm = span(&p, residual),
@@ -139,8 +150,10 @@ static lie_deepseek41_ffn_buffers buffers(uint32_t rows, const lie_gguf_tensor_i
         .shared_middle = span(&p, middle), .shared_output = span(&p, flat),
         .routed = {
             .slots = span(&p, route.slot_bytes), .input_q8 = span(&p, route.input_q8_bytes),
-            .middle = span(&p, route.middle_bytes), .output = span(&p, route.output_bytes)
+            .middle = span(&p, route.middle_bytes), .output = span(&p, route.output_bytes),
+            .lane_carry = route.carry_bytes ? span(&p, route.carry_bytes) : (lie_deepseek41_device_span){0}
         },
+        .routed_capacity = capacity,
         .output_residual = span(&p, residual)
     };
 }
@@ -149,7 +162,7 @@ static void test_layer(uint32_t rows) {
     lie_deepseek41_gguf_catalog c;
     lie_gguf_tensor_info tensors[9];
     fixture(&c, tensors);
-    lie_deepseek41_ffn_buffers b = buffers(rows, tensors);
+    lie_deepseek41_ffn_buffers b = buffers(rows, 0u, tensors);
     const lie_deepseek41_router_request request = {.rows = rows};
     recorder r = {.b = &b, .rows = rows};
     assert(lie_hip_deepseek41_ffn_prepare(&c, &request, &b, &r));
@@ -167,12 +180,22 @@ static void test_layer(uint32_t rows) {
     r.calls = 0u;
     b.shared_middle = b.routed.middle;
     assert(!lie_hip_deepseek41_ffn_prepare(&c, &request, &b, &r) && r.calls == 0u);
-    b = buffers(rows, tensors);
+    b = buffers(rows, 0u, tensors);
     b.routed.slots.bytes -= 1u;
     assert(!lie_hip_deepseek41_ffn_routed(&c, &request, &b, &r) && r.calls == 0u);
-    b = buffers(rows, tensors);
+    b = buffers(rows, 0u, tensors);
     b.output_residual = b.hc.prior;
     assert(!lie_hip_deepseek41_ffn_expand(&c, &request, &b, &r) && r.calls == 0u);
+
+    b = buffers(rows, 4u, tensors);
+    r.fail_at = 0u;
+    assert(lie_hip_deepseek41_ffn_prepare(&c, &request, &b, &r) && r.calls == 2u);
+    assert(!lie_hip_deepseek41_ffn_routed(&c, &request, &b, &r) && r.calls == 2u);
+    assert(!lie_hip_deepseek41_ffn_routed_window(&c, &request, &b, 0u, 5u, &r) && r.calls == 2u);
+    assert(lie_hip_deepseek41_ffn_routed_window(&c, &request, &b, 0u, 4u, &r) && r.order[2] == ROUTED_WINDOW);
+    assert(lie_hip_deepseek41_ffn_routed_window(&c, &request, &b, 4u, 2u, &r) && r.order[3] == ROUTED_WINDOW);
+    b.routed.lane_carry = b.hc.split;
+    assert(!lie_hip_deepseek41_ffn_routed_window(&c, &request, &b, 4u, 2u, &r) && r.calls == 4u);
 }
 
 static void original_header(const char *path) {

@@ -97,10 +97,15 @@ __device__ float sum8(float value) {
     return value;
 }
 
+template<bool partial>
 __global__ void gate_up(float *middle, const lie_deepseek41_routed_slot *slots,
-                        const block_q8_K *input, const float *weights) {
+                        const block_q8_K *input, const float *weights, uint32_t skip, uint32_t count) {
     const uint32_t lane = threadIdx.x & 7u;
-    const size_t pair = (size_t)blockIdx.y * experts_per_row + blockIdx.z;
+    const uint32_t pair = blockIdx.y * experts_per_row + blockIdx.z - (partial ? skip : 0u);
+    if constexpr (partial) {
+        if (pair >= count)
+            return;
+    }
     const auto *gate = static_cast<const block_iq2_xxs *>(slots[pair].gate);
     const auto *up = static_cast<const block_iq2_xxs *>(slots[pair].up);
     input += (size_t)blockIdx.y * input_blocks;
@@ -118,20 +123,26 @@ __global__ void gate_up(float *middle, const lie_deepseek41_routed_slot *slots,
             if (g > limit) g = limit;
             if (u > limit) u = limit;
             if (u < -limit) u = -limit;
-            middle[pair * middle_width + row] = (g / (1.0f + expf(-g))) * u * weights[pair];
+            middle[(size_t)pair * middle_width + row] = (g / (1.0f + expf(-g))) * u * weights[pair];
         }
     }
 }
 
-__global__ void down(float *output, const lie_deepseek41_routed_slot *slots, const float *middle) {
+template<bool partial>
+__global__ void down(float *output, const lie_deepseek41_routed_slot *slots, const float *middle,
+                     float *carry, uint32_t skip, uint32_t count, uint32_t row_offset) {
     const uint32_t lane = threadIdx.x % 32u;
     const uint32_t row = blockIdx.x * down_rows + threadIdx.x / 32u;
-    const size_t base = (size_t)blockIdx.y * experts_per_row;
-    float sum = 0.0f;
+    const uint32_t token = blockIdx.y + (partial ? row_offset : 0u);
+    const uint32_t base = token * experts_per_row;
+    const lie_deepseek41_routed_slice slice = partial ? lie_deepseek41_routed_row_slice(token, skip, count)
+        : lie_deepseek41_routed_slice{base, base + experts_per_row, false, false};
+    const uint32_t carry_at = row * 32u + lane;
+    float sum = slice.resume ? carry[carry_at] : 0.0f;
 #pragma unroll 1
-    for (uint32_t slot = 0; slot < experts_per_row; ++slot) {
-        const auto *weights = static_cast<const block_q2_K *>(slots[base + slot].down) + row * middle_blocks;
-        const float *x = middle + (base + slot) * middle_width;
+    for (size_t slot = slice.first; slot < slice.end; ++slot) {
+        const auto *weights = static_cast<const block_q2_K *>(slots[slot].down) + row * middle_blocks;
+        const float *x = middle + slot * middle_width;
         for (uint32_t b = 0; b < middle_blocks; ++b) {
             const block_q2_K &w = weights[b];
             const float d = __shfl(lane == 0u ? __low2float(w.dm) : 0.0f, 0, 32u);
@@ -143,31 +154,64 @@ __global__ void down(float *output, const lie_deepseek41_routed_slot *slots, con
             }
         }
     }
+    if constexpr (partial) {
+        if (slice.save) {
+            carry[carry_at] = sum;
+            return;
+        }
+    }
     sum = lie::deepseek41_hip::wave_sum(sum);
     if (lane == 0u)
-        output[(size_t)blockIdx.y * width + row] = sum;
+        output[(size_t)token * width + row] = sum;
 }
 
 dim3 blocks(lie_gpu_launch_grid grid) { return dim3(grid.x, grid.y, grid.z); }
-}
 
-extern "C" bool lie_hip_deepseek41_routed(uint32_t rows, const lie_deepseek41_routed_buffers *b, void *opaque) {
+template<bool partial>
+bool enqueue(uint32_t rows, uint32_t first, uint32_t count,
+             const lie_deepseek41_routed_buffers *b, void *opaque) {
     lie_deepseek41_routed_plan p;
-    if (!lie_deepseek41_routed_bind(rows, b, &p))
+    if (!lie_deepseek41_routed_window_bind(rows, first, count, b, &p))
         return false;
     const auto stream = static_cast<hipStream_t>(opaque);
     const auto *slots = static_cast<const lie_deepseek41_routed_slot *>(b->slots.data);
     auto *q8 = static_cast<block_q8_K *>(b->input_q8.data);
     auto *middle = static_cast<float *>(b->middle.data);
+    auto *carry = static_cast<float *>(b->lane_carry.data);
+    auto *out = static_cast<float *>(b->output.data) + (size_t)p.first_row * width;
+    const auto *normalized = static_cast<const float *>(b->normalized.data) + (size_t)p.first_row * width;
+    const auto *weights = static_cast<const float *>(b->weights.data) + first;
+    const uint32_t skip = first % experts_per_row;
     hipLaunchKernelGGL(quantize_input, blocks(p.quantize), dim3(p.quantize.threads), 0, stream,
-        q8, static_cast<const float *>(b->normalized.data));
+        q8, normalized);
     if (hipGetLastError() != hipSuccess)
         return false;
-    hipLaunchKernelGGL(gate_up, blocks(p.gate_up), dim3(p.gate_up.threads), 0, stream,
-        middle, slots, q8, static_cast<const float *>(b->weights.data));
+    hipLaunchKernelGGL(gate_up<partial>, blocks(p.gate_up), dim3(p.gate_up.threads), 0, stream,
+        middle, slots, q8, weights, skip, count);
     if (hipGetLastError() != hipSuccess)
         return false;
-    hipLaunchKernelGGL(down, blocks(p.down), dim3(p.down.threads), 0, stream,
-        static_cast<float *>(b->output.data), slots, middle);
-    return hipGetLastError() == hipSuccess;
+    hipLaunchKernelGGL(down<partial>, blocks(p.down), dim3(p.down.threads), 0, stream,
+        out, slots, middle, carry, skip, count, 0u);
+    if (hipGetLastError() != hipSuccess)
+        return false;
+    // The same carry row cannot be read for the first token and written
+    // for another token in one unordered grid. Run the tail afterwards.
+    if (p.down_tail.y != 0u) {
+        hipLaunchKernelGGL(down<partial>, blocks(p.down_tail), dim3(p.down_tail.threads), 0, stream,
+            out, slots, middle, carry, skip, count, p.down.y);
+        return hipGetLastError() == hipSuccess;
+    }
+    return true;
+}
+}
+
+extern "C" bool lie_hip_deepseek41_routed(uint32_t rows, const lie_deepseek41_routed_buffers *b, void *opaque) {
+    return enqueue<false>(rows, 0u, rows * experts_per_row, b, opaque);
+}
+
+extern "C" bool lie_hip_deepseek41_routed_window(uint32_t rows, uint32_t first, uint32_t count,
+    const lie_deepseek41_routed_buffers *b, void *opaque) {
+    if (first == 0u && count == rows * experts_per_row)
+        return lie_hip_deepseek41_routed(rows, b, opaque);
+    return enqueue<true>(rows, first, count, b, opaque);
 }

@@ -1,3 +1,18 @@
+## November 24 — DeepSeek V4.1 partial expert windows
+
+The FFN can now consume ordered, compact cache-loan windows that
+split the six routes of a token. The host projects each loan view to
+an upload table in the core's key order. GPU down keeps a single row
+of lane accumulators and reduces only when the last route arrives.
+If one window both finishes and starts a partial row, two ordered
+down launches avoid simultaneous access to the carry. The complete
+table still has dedicated launch variants. Host tests cover all
+window positions and capacities in a seven-row fixture and match
+F32 carry arithmetic across several partitions. Both HIP variants
+compiled for gfx1151. The model operation and device results remain
+to be qualified.
+[Cache loan and execution boundaries](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 feed-forward graph
 
 The feed-forward graph now binds the original hyper-connection,

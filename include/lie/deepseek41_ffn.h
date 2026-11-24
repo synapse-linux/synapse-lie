@@ -22,6 +22,9 @@ typedef struct {
     lie_deepseek41_device_span shared_gate_result, shared_up_result, shared_middle, shared_output;
     /* normalized and weights are derived from router.normalized and router.weights. */
     lie_deepseek41_routed_buffers routed;
+    /* Zero selects the complete table. Otherwise sizes the scratch for
+     * consecutive windows of at most this many individual expert routes. */
+    uint32_t routed_capacity;
     lie_deepseek41_device_span output_residual;
 } lie_deepseek41_ffn_buffers;
 
@@ -53,6 +56,11 @@ bool lie_hip_deepseek41_ffn_shared(const lie_deepseek41_gguf_catalog *,
  * stay valid through retirement of this call. */
 bool lie_hip_deepseek41_ffn_routed(const lie_deepseek41_gguf_catalog *,
     const lie_deepseek41_router_request *, const lie_deepseek41_ffn_buffers *, void *stream);
+/* The cache supplies a compact, ordered table of count checked slots.
+ * Submit gap-free windows on the same stream before expanding. */
+bool lie_hip_deepseek41_ffn_routed_window(const lie_deepseek41_gguf_catalog *,
+    const lie_deepseek41_router_request *, const lie_deepseek41_ffn_buffers *,
+    uint32_t first, uint32_t count, void *stream);
 /* Finish uses completed shared and routed outputs and retains the FFN split
  * for the next layer. The caller owns enqueue failure and retirement. */
 bool lie_hip_deepseek41_ffn_expand(const lie_deepseek41_gguf_catalog *,

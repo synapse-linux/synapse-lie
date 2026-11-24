@@ -220,8 +220,19 @@ sum boundary in the ROCm fallback. The 1017 header admitted
 all 120 shared Q8_0 tensors. The host recorder checks one and seven
 rows, early failure and cross-stage alias rejection. The HIP pointwise
 stage compiled for gfx1151 in wave32 with zero private segment.
-Current routing submission takes a complete borrowed route table.
-The session must support partial cache windows before full-model use.
+An FFN can submit the complete table or a sequence of compact cache
+windows. Each window only borrows the routes it uses. Gate/up uses
+compact activation scratch and derives the logical token and weight
+offset from the window start. Q2_K down resumes the partially
+completed token from a single row of 32 F32 lane sums per hidden
+dimension. The wave reduction occurs once when a token completes.
+If a window consumes carry for one token and saves it for another,
+the tail executes after the first down launch on the same stream.
+The host tests cover all contiguous windows and arena capacities for
+seven rows and compare cancellation-sensitive lane sums to the unsplit
+order. The device compile emits separate complete and window variants
+in wave32 with zero private segment. The model operation must own the
+ordered uploads and retire each loan before the next window.
 [Pinned DS4 shared expert and batch path](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L43201).
 [Pinned DS4 BF16 expansion fallback](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L981).
 

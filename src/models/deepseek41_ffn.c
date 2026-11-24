@@ -64,7 +64,8 @@ bool lie_deepseek41_ffn_bind(const lie_deepseek41_gguf_catalog *catalog,
     lie_deepseek41_dense_plan pair;
     if (!lie_deepseek41_hc_prepare_bind(&p.prepare, &b->hc, &prepare) ||
         !lie_deepseek41_router_bind(catalog, r, &p.router, &router) ||
-        !lie_deepseek41_routed_bind(r->rows, &p.routed, &routed) ||
+        !(b->routed_capacity ? lie_deepseek41_routed_window_storage(r->rows, b->routed_capacity, &routed)
+                             : lie_deepseek41_routed_plan_make(r->rows, &routed)) ||
         !lie_deepseek41_dense_plan_make(&p.shared_pair, &pair))
         return false;
 
@@ -77,7 +78,8 @@ bool lie_deepseek41_ffn_bind(const lie_deepseek41_gguf_catalog *catalog,
         b->router.logits, b->router.selected, b->router.weights,
         b->shared_gate, b->shared_up, b->shared_down,
         b->shared_gate_result, b->shared_up_result, b->shared_middle, b->shared_output,
-        b->routed.slots, b->routed.input_q8, b->routed.middle, b->routed.output, b->output_residual
+        b->routed.slots, b->routed.input_q8, b->routed.middle, b->routed.output,
+        b->routed.lane_carry, b->output_residual
     };
     const size_t need[] = {
         prepare.residual_bytes, prepare.previous_bytes, prepare.residual_bytes,
@@ -88,14 +90,15 @@ bool lie_deepseek41_ffn_bind(const lie_deepseek41_gguf_catalog *catalog,
         (size_t)r->rows * LIE_DEEPSEEK41_EXPERTS_PER_TOKEN * sizeof(int32_t), routed.weight_bytes,
         (size_t)v.shared_gate->data_bytes, (size_t)v.shared_up->data_bytes, (size_t)v.shared_down->data_bytes,
         pair.output_bytes, pair.output_bytes, pair.output_bytes, routed.output_bytes,
-        routed.slot_bytes, routed.input_q8_bytes, routed.middle_bytes, routed.output_bytes, prepare.residual_bytes
+        routed.slot_bytes, routed.input_q8_bytes, routed.middle_bytes, routed.output_bytes,
+        routed.carry_bytes, prepare.residual_bytes
     };
     const size_t f32 = _Alignof(float), q8 = _Alignof(uint16_t);
     const size_t align[] = {
         f32, f32, f32, f32, f32, f32, q8, f32, f32,
         f32, f32, f32, f32, f32, _Alignof(int32_t), f32,
         q8, q8, q8, f32, f32, f32, f32,
-        _Alignof(lie_deepseek41_routed_slot), f32, f32, f32, f32
+        _Alignof(lie_deepseek41_routed_slot), f32, f32, f32, f32, f32
     };
     _Static_assert(sizeof(spans) / sizeof(*spans) == sizeof(need) / sizeof(*need), "FFN span sizes");
     _Static_assert(sizeof(spans) / sizeof(*spans) == sizeof(align) / sizeof(*align), "FFN span alignment");

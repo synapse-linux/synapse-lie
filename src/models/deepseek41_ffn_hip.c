@@ -27,7 +27,16 @@ bool lie_hip_deepseek41_ffn_routed(const lie_deepseek41_gguf_catalog *catalog,
     const lie_deepseek41_router_request *r, const lie_deepseek41_ffn_buffers *b, void *stream) {
     lie_deepseek41_ffn_binding p;
     return lie_deepseek41_ffn_bind(catalog, r, b, &p) &&
+           (!b->routed_capacity || b->routed_capacity == r->rows * LIE_DEEPSEEK41_EXPERTS_PER_TOKEN) &&
            lie_hip_deepseek41_routed(r->rows, &p.routed, stream);
+}
+
+bool lie_hip_deepseek41_ffn_routed_window(const lie_deepseek41_gguf_catalog *catalog,
+    const lie_deepseek41_router_request *r, const lie_deepseek41_ffn_buffers *b,
+    uint32_t first, uint32_t count, void *stream) {
+    lie_deepseek41_ffn_binding p;
+    return lie_deepseek41_ffn_bind(catalog, r, b, &p) && b->routed_capacity && count <= b->routed_capacity &&
+           lie_hip_deepseek41_routed_window(r->rows, first, count, &p.routed, stream);
 }
 
 bool lie_hip_deepseek41_ffn_expand(const lie_deepseek41_gguf_catalog *catalog,
