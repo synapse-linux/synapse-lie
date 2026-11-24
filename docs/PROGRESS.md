@@ -1,3 +1,29 @@
+## November 24 — Qwen Q4 Gufo wide-down port
+
+The shared HIP executor can select `RoutedDownF16Kernel` for the Unsloth
+Q5_1/Q8_0 projection at K640/M2560 on gfx1151. The internal comparison
+`LIE_QWEN_Q4_WIDE_DOWN=1` reuses an already selected 128-token gate/up tile
+map on prefill. The C17 launch contract requires F16 output and rejects
+MXFP4. The Q5_1 code load uses byte-safe copying for the alternating
+8-byte alignment. [Pinned Gufo reference](https://github.com/gufo-org/gufo/blob/c887222caf6c2e1eeeae8363d763d13dc4852399/src/models/qwen38_flash_next/kernels/rocm/kernels.hip.cpp#L5953).
+
+AMD Clang generated both device variants at wave32 with WMMA, lane exchange,
+17,408 bytes of LDS and zero spills. Register counts were 164 VGPR for Q5_1
+and 155 for Q8_0. The shared source composition and host launch recorder
+passed. Device parity and a matched timing run are pending. Antirez Q4 uses
+its existing MXFP4 vector path pending a format-specific tiled kernel.
+
+## November 24 — DeepSeek V4.1 Engram lookup and SSD readers
+
+The model owner validates the official Engram hash tables and connects them
+to the shared asynchronous row readers. Each reader owns the pinned GGUF
+inode independently of the metadata owner. E4M3/E8M0 rows preserve the
+upstream BF16 rounding and reject invalid codes without caching them.
+48,768 row indices using the official header and all 65,536 synthetic
+code/scale combinations matched upstream DS4. Eighteen focused host tests
+passed with ASan and UBSan. Device projection and gating remain open.
+[Model intake and source pins](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — Gufo reference for Qwen Q4 routed prefill
 
 Gufo's official `main` was inspected at

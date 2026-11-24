@@ -86,6 +86,10 @@ lie_qwen_moe_host_admission lie_qwen_moe_host_admit(
 lie_qwen_moe_host_dispatch lie_qwen_moe_host_dispatch_select(
     const lie_qwen_moe_host_request *, lie_qwen_moe_host_admission,
     uint32_t tile_rows, uint32_t tiles64, uint32_t down_tiles);
+/* Allow a controlled down-only comparison when the block already uses the
+ * paired gate/up map at BN128. Decode and MXFP4 keep their original routes. */
+bool lie_qwen_moe_q4_wide_down_eligible(const lie_qwen_moe_host_request *,
+    lie_qwen_moe_host_dispatch, uint32_t pair_rows, uint32_t pair_tiles);
 typedef enum {
     LIE_QWEN_MOE_VECTOR,
     LIE_QWEN_MOE_GROUP_SLOTS,

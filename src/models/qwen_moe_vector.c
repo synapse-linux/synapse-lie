@@ -112,6 +112,16 @@ lie_qwen_moe_host_dispatch lie_qwen_moe_host_dispatch_select(
         d.epilogue = LIE_QWEN_MOE_EPILOGUE_VEC4;
     return d;
 }
+bool lie_qwen_moe_q4_wide_down_eligible(const lie_qwen_moe_host_request *r,
+    lie_qwen_moe_host_dispatch dispatch, uint32_t pair_rows, uint32_t pair_tiles) {
+    return r && r->prefill && r->tokens >= 1024 && r->hidden_size == 2560 &&
+        r->expert_ff == 640 && r->used == 10 && dispatch.wmma_experts &&
+        dispatch.pair_map && pair_rows == 128 && pair_tiles != 0 &&
+        r->gate.k == 2560 && r->gate.m == 640 && r->gate.experts == 512 &&
+        r->up.k == 2560 && r->up.m == 640 && r->up.experts == 512 &&
+        r->down.k == 640 && r->down.m == 2560 && r->down.experts == 512 &&
+        (r->down.storage_type == LIE_GGUF_Q5_1 || r->down.storage_type == LIE_GGUF_Q8_0);
+}
 static uint32_t block(uint32_t t) {
     switch (t) {
     case LIE_GGUF_Q5_1:

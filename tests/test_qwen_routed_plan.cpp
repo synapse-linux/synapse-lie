@@ -9,6 +9,8 @@
 // Compile the actual C ABI dispatcher with host launch tags; numerical HIP
 // bodies are excluded. This executes no GPU operation and compares arguments.
 #define LIE_QWEN_ROUTED_HPP
+#define LIE_HIP_QWEN_ROUTED_WIDE_DOWN_HPP
+#define LIE_QWEN_Q4_WIDE_DOWN_GFX1151 1
 namespace lie::qwen_hip::routed {
 using namespace lie::routed_reference;
 }
@@ -85,6 +87,7 @@ static bool original(const lie_qwen_routed_request &r, bool half = false) {
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF_STAGE4:
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE:
     case LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS:
+    case LIE_QWEN_ROUTED_F16_WIDE_DOWN:
         return false; // New diagnostic has a separate explicit dispatch test.
     }
     return false;
@@ -160,6 +163,27 @@ int main() {
         for (uint32_t type : {7u, 8u, 12u, 13u})
             for (uint32_t bn : {16u, 48u, 64u})
                 compare({LIE_QWEN_ROUTED_F16, type, bn, 3, 129, 256, false}, true);
+        for (const uint32_t type : {LIE_GGUF_Q5_1, LIE_GGUF_Q8_0}) {
+            lie_qwen_routed_request r{LIE_QWEN_ROUTED_F16_WIDE_DOWN, type, 128, 17, 2560, 640, false};
+            auto b = views(r, true);
+            ref::launches.clear();
+            ref::last_error_queries = 0;
+            require(lie_hip_qwen_routed(&r, &b, nullptr), "Q4 wide down launch refused");
+            require(ref::launches.size() == 1 && ref::last_error_queries == 1,
+                    "Q4 wide down cardinality");
+            const auto expected = ref::Launch{"RoutedDownF16Kernel",
+                {"RoutedDownF16Kernel",type,128,128,2,false,false,false}, {20,17,1}, {256,1,1},
+                {ref::arg(b.weights),ref::arg(b.input),ref::arg(b.tiles),ref::arg(b.bounds),
+                 ref::arg(b.rows_in),ref::arg(b.rows_out),ref::arg(b.output_half),2560,640}};
+            same(expected, ref::launches.front());
+            ref::launches.clear();
+            b.output = b.output_half; b.output_half = nullptr;
+            require(!lie_hip_qwen_routed(&r, &b, nullptr), "Q4 wide down requires F16 output");
+            b.output_half = b.output; b.output = nullptr;
+            r.storage_type = LIE_GGUF_MXFP4;
+            require(!lie_hip_qwen_routed(&r, &b, nullptr) && ref::launches.empty(),
+                    "MXFP4 entered the Gufo Q5_1/Q8_0 kernel");
+        }
         for (uint32_t rows : {1u, 8u, 9u, 2048u, 8192u})
             for (uint32_t used : {1u, 8u})
                 for (uint32_t experts : {1u, 256u, 1024u}) {

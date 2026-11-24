@@ -11,7 +11,7 @@ lie_variant_files(ON ON selected changed)
 set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 string(JSON code GET "${changed}" "${executor}")
 foreach(call IN ITEMS lie_qwen_experts_route_select lie_qwen_gated_experts_route_select
-    lie_qwen_moe_host_admit lie_qwen_moe_host_dispatch_select)
+    lie_qwen_moe_host_admit lie_qwen_moe_host_dispatch_select lie_qwen_moe_q4_wide_down_eligible)
   string(FIND "${code}" "${call}(" found)
   if(found LESS 0)
     message(FATAL_ERROR "Selected expert host route is not bound to C17: ${call}")

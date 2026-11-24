@@ -3921,6 +3921,11 @@ reactive prefetch, upstream improvements and the remaining qualification.
 
 **Development status:** text inference is tested with Qwen3.8 Flash Next
 (Unsloth UD-Q4_K_XL) on AMD Strix Halo (`gfx1151`) and Strix Point (`gfx1150`).
+The Strix Halo Q4 wide-down port and the Antirez Q4 export have separate
+[qualification status](docs/PROGRESS.md#november-24--qwen-q4-gufo-wide-down-port).
+[DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
+has host integration for model metadata, tokenizer, expert sources and Engram.
+Its device executor is in development.
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.

@@ -106,6 +106,21 @@ int main() {
   CHECK(!mixed_admission.iq2_wmma && !mixed_admission.compact_down);
   CHECK(!mixed_dispatch.wmma_experts && !mixed_dispatch.generic_q2_down);
   CHECK(mixed_dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_VEC4);
+  auto ud_q4 = mixed_q4;
+  ud_q4.tokens = 2048;
+  for (auto down_type : {LIE_GGUF_Q5_1, LIE_GGUF_Q8_0}) {
+    ud_q4.down.storage_type = down_type;
+    const auto ud_dispatch = lie_qwen_moe_host_dispatch_select(&ud_q4, {}, 48, 12, 20);
+    CHECK(lie_qwen_moe_q4_wide_down_eligible(&ud_q4, ud_dispatch, 128, 10));
+    CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, ud_dispatch, 64, 10));
+    CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, ud_dispatch, 128, 0));
+    ud_q4.prefill = false;
+    CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, ud_dispatch, 128, 10));
+    ud_q4.prefill = true;
+  }
+  ud_q4.down.storage_type = LIE_GGUF_MXFP4;
+  CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, {true,true,false,false,
+        LIE_QWEN_MOE_EPILOGUE_F16}, 128, 10));
   unsigned cases = 0;
   for (unsigned tokens : {1u, 8u, 9u, 32u, 33u, 64u})
     for (unsigned rows : {1u, 10u, 32u, 33u, 80u})

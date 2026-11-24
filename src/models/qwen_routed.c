@@ -34,6 +34,12 @@ bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *r, lie_qwen_routed
         if (query && r->packed)
             return false;
         break;
+    case LIE_QWEN_ROUTED_F16_WIDE_DOWN:
+        if (bn != 128 || r->packed || r->m != 2560 || r->k != 640 ||
+            (r->storage_type != LIE_GGUF_Q5_1 && r->storage_type != LIE_GGUF_Q8_0))
+            return false;
+        query = true;
+        break;
     case LIE_QWEN_ROUTED_F16: {
         size_t elems =
             r->storage_type == LIE_GGUF_Q4_K || r->storage_type == LIE_GGUF_Q5_K ? 256 : 64;
@@ -117,6 +123,8 @@ bool lie_qwen_routed_bindings_valid(const lie_qwen_routed_request *r,
         return b->inverse && b->output_half;
     case LIE_QWEN_ROUTED_F16:
         return (b->output == NULL) != (b->output_half == NULL);
+    case LIE_QWEN_ROUTED_F16_WIDE_DOWN:
+        return !b->swiglu_gate && !b->output && b->output_half;
     case LIE_QWEN_ROUTED_F16_PAIR:
         return b->up && b->output_half;
     default:

@@ -3,6 +3,9 @@
 // Original selected numerical bodies and arguments; C17 owns eligibility/grid.
 #include "lie/hip_qwen_routed.h"
 #include "routed.hpp"
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+#include "routed_wide_down.hpp"
+#endif
 namespace {
 using namespace lie::qwen_hip::routed;
 template <WeightType Type, int BN, bool Pair = false>
@@ -101,6 +104,24 @@ bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b
                 nullptr, reinterpret_cast<float *>(out_half), nullptr, r.m, r.k, b.inverse);
             return true;
         }
+        return false;
+    case LIE_QWEN_ROUTED_F16_WIDE_DOWN:
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+        if constexpr (BN == 128) {
+            switch (r.storage_type) {
+            case LIE_GGUF_Q5_1:
+                hipLaunchKernelGGL((RoutedDownF16Kernel<WeightType::kQ5_1>), grid, threads,
+                    0, stream, b.weights, x, b.tiles, b.bounds, b.rows_in, b.rows_out,
+                    out_half, r.m, r.k);
+                return true;
+            case LIE_GGUF_Q8_0:
+                hipLaunchKernelGGL((RoutedDownF16Kernel<WeightType::kQ8_0>), grid, threads,
+                    0, stream, b.weights, x, b.tiles, b.bounds, b.rows_in, b.rows_out,
+                    out_half, r.m, r.k);
+                return true;
+            }
+        }
+#endif
         return false;
     case LIE_QWEN_ROUTED_F16:
         if constexpr (BN != 128) {
