@@ -1,3 +1,13 @@
+## November 24 — Verified the two remaining high-thinking empty-reply cases
+
+The numerical diagnostic now applies the destination request’s output constraint
+before restoring a cached prompt, matching the server’s setup order. In the
+November 22 .157 comparison the controls stopped immediately at
+both saved positions. With the existing JSON object option both produced
+visible replies accepted by the original Harbor parser. The 2,048-token limit
+applied equally to all four continuations. Each full suite still scores 16/19.
+[Paired outputs, parser checks and release receipts](development/validation/mini-high-empty-object-r1363-2026-11-22.json).
+
 ## November 22 — OpenSSL passed again with the regex sampler
 
 The original verifier passed all six checks in 3 min 30 s. Harbor accepted

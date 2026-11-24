@@ -688,8 +688,8 @@ static bool prefill_range(lie_sequence *sequence, const int32_t *prompt, size_t 
 /* Recreate a RAM hit at a prefill chunk boundary. Keep only one live sequence,
  * as the serving core does when it restores the checkpoint for a new request. */
 static bool restore_prompt(lie_model *model, lie_sequence **sequence,
-    const lie_generation_options *generation, const int32_t *prompt, size_t count,
-    size_t chunk, uint64_t *bytes, lie_error *error) {
+    const lie_generation_options *generation, const lie_generation_constraints *constraints,
+    const int32_t *prompt, size_t count, size_t chunk, uint64_t *bytes, lie_error *error) {
     if (!prefill_range(*sequence, prompt, 0, count, chunk, error))
         return false;
     lie_state_layout layout;
@@ -704,6 +704,7 @@ static bool restore_prompt(lie_model *model, lie_sequence **sequence,
         lie_sequence_close(sequence, error) == LIE_OK &&
         lie_sequence_create(model, sequence, error) == LIE_OK &&
         lie_sequence_configure(*sequence, generation, error) == LIE_OK &&
+        (!constraints || lie_sequence_constrain(*sequence, constraints, error) == LIE_OK) &&
         lie_state_restore(*sequence, state, error) == LIE_OK;
     *bytes = lie_state_bytes(state);
     lie_state_destroy(&state);
@@ -843,7 +844,6 @@ int main(int argc, char **argv) {
     json_object *restore_value = NULL;
     if (input && json_object_object_get_ex(input, "restore_prompt_tokens", &restore_value)) {
         valid = valid && (independent_prefix_oracle || continuation_only) &&
-            !require_reasoning_answer &&
             scalar(input, "restore_prompt_tokens", 1, prompt_count - 1, &restore_tokens) &&
             restore_tokens % chunk == 0;
     }
@@ -1010,23 +1010,25 @@ int main(int argc, char **argv) {
     if(!initial||!row||!first||!single_after||!repeat_rows[0]||!repeat_rows[1]||!repeat_rows[2]||
        (independent_prefix_oracle&&!forced_frontier)) goto done;
     if(lie_sequence_create(model,&sequence,&error)!=LIE_OK || lie_sequence_configure(sequence,&generation,&error)!=LIE_OK) goto done;
-    if (restore_tokens) {
-        uint64_t retained = 0;
-        if (!restore_prompt(model, &sequence, &generation, prompt, restore_tokens, chunk, &retained, &error))
-            goto done;
-        number(report, "restored_prompt_tokens", restore_tokens);
-        number(report, "restored_prompt_state_bytes", retained);
-    }
+    lie_reasoning_format format;
+    lie_generation_constraints constraints = {0};
     if (require_reasoning_answer) {
-        lie_reasoning_format format;
         lie_reasoning_format_init(&format);
         if (lie_model_get_reasoning_format(model, &format, &error) != LIE_OK ||
             !format.supported || !format.close_marker[0]) goto done;
-        const lie_generation_constraints constraints = {
-            .format = require_reasoning_object ? LIE_FORMAT_JSON_OBJECT : LIE_FORMAT_TEXT,
-            .thinking = true, .required_answer_close = format.close_marker
-        };
-        if (lie_sequence_constrain(sequence, &constraints, &error) != LIE_OK) goto done;
+        constraints.format = require_reasoning_object ? LIE_FORMAT_JSON_OBJECT : LIE_FORMAT_TEXT;
+        constraints.thinking = true;
+        constraints.required_answer_close = format.close_marker;
+    }
+    if (restore_tokens) {
+        uint64_t retained = 0;
+        /* Configure the destination request before loading its cached prompt. */
+        if (!restore_prompt(model, &sequence, &generation, require_reasoning_answer ? &constraints : NULL,
+                            prompt, restore_tokens, chunk, &retained, &error)) goto done;
+        number(report, "restored_prompt_tokens", restore_tokens);
+        number(report, "restored_prompt_state_bytes", retained);
+    } else if (require_reasoning_answer && lie_sequence_constrain(sequence, &constraints, &error) != LIE_OK) {
+        goto done;
     }
     if(!prime(sequence,prompt,prompt_count,restore_tokens,prefix,prefix_count,(size_t)chunk,&error)) goto done;
     if(!frontier(sequence,initial,vocab,&error) || !blob(dir,"forced-frontier.f32",initial,vocab*sizeof(float),inventory)) goto done;

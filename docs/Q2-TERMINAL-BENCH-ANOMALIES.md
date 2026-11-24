@@ -1,6 +1,26 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Original Mini: anomaly and correction checklist
 
+## Two high-thinking empty replies recovered with a cached prompt
+
+The original Cython turn stopped before emitting a token. The scheduler turn
+closed its reasoning and emitted two whitespace bytes. Both controls repeated
+the empty endings on the .157 GPU. In both tasks the full 248,320 target
+scores matched the original saved row bit for bit after RAM prefix restore.
+
+| High-thinking turn | Cached prompt tokens | Additional tokens with the JSON object option | Visible answer | Original Harbor parser |
+|---|---:|---:|---:|---|
+| build-cython-ext, 21 | 28,672 | 177 | 554 bytes | Accepted, 2 commands |
+| llm-inference-batching-scheduler, 17 | 32,768 | 680 | 2,073 bytes | Accepted, 1 command |
+
+Both responses ended naturally. Harbor parsed both without warnings and the
+token-loop detector found zero episodes. The Cython pair used the recorded
+first-draw random state. The scheduler pair used seed 42 after replaying its
+42 original output tokens. Both proposed action lists differed from the next
+accepted native turn when compared with durations. The diagnostic executed
+zero commands and added zero scored tasks. TB-A02 remains open for full-suite
+validation. [Paired outputs, parser checks and release receipts](development/validation/mini-high-empty-object-r1363-2026-11-22.json).
+
 ## November 22 — The OpenSSL repeat passed all six verifier checks in four replies
 
 The same ROCm 10 Q2 medium MTP profile used for the latest regex trial

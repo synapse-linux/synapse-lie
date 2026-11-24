@@ -1,0 +1,143 @@
+{
+  "run": "halo-q2-mini-high-empty-object-20261122-r1363",
+  "plan_sha256": "63632892e0722bd46a0058a2a6f7747831895541bc9141eef8f16622d73548ae",
+  "binary_sha256": "1be25a224166f35e7493f28e0ae87368ebdea8d4085e45cae882e9c0f6e88694",
+  "source_plan_sha256": "e9d560175d2a55ffee54c105ae1a55fe8c6d2fecb25342fbce284f159bd09a2e",
+  "source_strong_sha256": "cdc1a1aee2aa044fad4e1e114d2ec56b0672dc8d7266091ab4b1ac2a8776378b",
+  "source_sampling_trace_sha256": "ae6df5ea6b0e9ca2c032de33999d352bbf8a8ac81b2a59b7f4b217fa1b1c4197",
+  "cpu_limit_c": 100,
+  "local_review_matches_remote": true,
+  "closure": {
+    "strong_sha256": "a1f7e8afb3328b49f948533f6a1cf1ba7f58605e0cc468b89d46f149c20d9e56",
+    "release_sha256": "28d8c89a4b16a5cc4c87f58463bcde98abc0fbb0d713e18b635041b3b1431254",
+    "released_at": "2026-11-22T01:42:20.708355+00:00",
+    "hashes": 58,
+    "review_sha256": "0a0cb40e51bd6767f2475a854bed380c686a4a17d49d9b09d9b5775bd165a978",
+    "empty_external_scans": 2
+  },
+  "rows": [
+    {
+      "task": "build-cython-ext",
+      "turn": 21,
+      "arm": "control",
+      "seed_basis": "saved_first_target_rng",
+      "prompt_tokens": 31184,
+      "restored_prompt_tokens": 28672,
+      "forced_output_tokens": 0,
+      "generated_tokens": 0,
+      "reasoning_bytes": 0,
+      "visible_bytes": 0,
+      "nonblank_visible": false,
+      "naturally_stopped": true,
+      "target_logits_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "target_matches_original": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "declared_complete": null,
+      "exact_repetition_episodes": 0,
+      "next_native_accepted_turn": 22,
+      "matches_next_native_commands_and_duration": null,
+      "next_native_command_count": 2
+    },
+    {
+      "task": "build-cython-ext",
+      "turn": 21,
+      "arm": "object",
+      "seed_basis": "saved_first_target_rng",
+      "prompt_tokens": 31184,
+      "restored_prompt_tokens": 28672,
+      "forced_output_tokens": 0,
+      "generated_tokens": 177,
+      "reasoning_bytes": 0,
+      "visible_bytes": 554,
+      "nonblank_visible": true,
+      "naturally_stopped": true,
+      "target_logits_sha256": "9967b66e20a3b5b59fe8937701642704be32447b37dfae9989436673764c4549",
+      "target_matches_original": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 2,
+      "declared_complete": false,
+      "exact_repetition_episodes": 0,
+      "next_native_accepted_turn": 22,
+      "matches_next_native_commands_and_duration": false,
+      "next_native_command_count": 2
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 17,
+      "arm": "control",
+      "seed_basis": "fixed_42",
+      "prompt_tokens": 39651,
+      "restored_prompt_tokens": 32768,
+      "forced_output_tokens": 42,
+      "generated_tokens": 0,
+      "reasoning_bytes": 167,
+      "visible_bytes": 2,
+      "nonblank_visible": false,
+      "naturally_stopped": true,
+      "target_logits_sha256": "cce392578c01b4e0a5c1ef81fa9dd84b36c39e3f9cd360533453e66ffaf79016",
+      "target_matches_original": true,
+      "parser_accepted": false,
+      "parser_warning": null,
+      "commands": 0,
+      "declared_complete": null,
+      "exact_repetition_episodes": 0,
+      "next_native_accepted_turn": 18,
+      "matches_next_native_commands_and_duration": null,
+      "next_native_command_count": 1
+    },
+    {
+      "task": "llm-inference-batching-scheduler",
+      "turn": 17,
+      "arm": "object",
+      "seed_basis": "fixed_42",
+      "prompt_tokens": 39651,
+      "restored_prompt_tokens": 32768,
+      "forced_output_tokens": 42,
+      "generated_tokens": 680,
+      "reasoning_bytes": 167,
+      "visible_bytes": 2073,
+      "nonblank_visible": true,
+      "naturally_stopped": true,
+      "target_logits_sha256": "cce392578c01b4e0a5c1ef81fa9dd84b36c39e3f9cd360533453e66ffaf79016",
+      "target_matches_original": true,
+      "parser_accepted": true,
+      "parser_warning": false,
+      "commands": 1,
+      "declared_complete": false,
+      "exact_repetition_episodes": 0,
+      "next_native_accepted_turn": 18,
+      "matches_next_native_commands_and_duration": false,
+      "next_native_command_count": 1
+    }
+  ],
+  "new_scored_tasks": 0,
+  "generated_commands_executed": 0,
+  "official_suite_score_changed": false,
+  "checks": {
+    "normal": {
+      "tests": [
+        "mtp-frontier-capture-contract",
+        "mtp-independent-prefix-review"
+      ],
+      "passed": 2,
+      "log_sha256": "97137b858f6783b64d16b0eb1b69180b74cc255d821ecfa95518330dc3dc117b"
+    },
+    "asan_ubsan": {
+      "tests": [
+        "mtp-frontier-capture-contract",
+        "mtp-independent-prefix-review"
+      ],
+      "passed": 2,
+      "log_sha256": "93ae7b9333387b009f35bae2b62ce6f5fe9d6a70973e857a0ae0a98899e3e8b5"
+    }
+  },
+  "analyzer_sha256": "02b0de8f37c35f20d2a1053ede91345f431f9aa516a9a9a97f613f8a24c79082",
+  "source": "Two empty high-thinking replies from the original suite, with the historical cached prompt lengths. Both arms used original weights, embedded MTP, and the same bounded sampler configuration for each pair.",
+  "limitations": [
+    "The scheduler used seed 42 on the physical 42-token prefix. Its original terminal choice occurred inside MTP verification.",
+    "Acceptance is a replay of the unchanged original Harbor parser. Benchmark rewards require an executed native trial."
+  ]
+}

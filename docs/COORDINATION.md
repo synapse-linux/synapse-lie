@@ -1,3 +1,10 @@
+## November 22 — High-thinking cached-prompt replay released
+
+R1363 ran four numerical continuations. Independent review passed and the
+keeper released the window at 01:42:20 UTC. The external check passed with
+two empty process scans. The local audit verified all 58 collected hashes.
+[Paired outputs, parser checks and release receipts](development/validation/mini-high-empty-object-r1363-2026-11-22.json).
+
 ## November 22 — OpenSSL bracket repeat released
 
 R1362 ran one original task and released the server after independent review

@@ -141,6 +141,18 @@ with tempfile.TemporaryDirectory(prefix='lie-mtp-frontier-') as directory:
             assert ids[:len(expected_ids)] == expected_ids[:len(ids)]
     assert (root/'physical-continuation-cold/continuation-output.i32').read_bytes() == (
         root/'physical-continuation-restored/continuation-output.i32').read_bytes()
+    guarded = dict(value, prefix_ids=[], chunk=2, continuation_only=True,
+                   continuation_max_tokens=8, require_reasoning_answer=True,
+                   require_reasoning_object=True)
+    for label, options in [('cold', guarded), ('restored', dict(guarded, restore_prompt_tokens=2))]:
+        case.write_text(json.dumps(options))
+        name = 'guarded-object-' + label
+        run(name, expected=0, sha=hashlib.sha256(case.read_bytes()).hexdigest(), continuation=True)
+        capture = json.loads((root/name/'capture.json').read_bytes())
+        assert capture['require_reasoning_object'] and capture['require_reasoning_answer']
+        assert capture.get('restored_prompt_tokens') == options.get('restore_prompt_tokens')
+    for artifact in ('forced-frontier.f32', 'continuation-output.i32'):
+        assert (root/'guarded-object-cold'/artifact).read_bytes() == (root/'guarded-object-restored'/artifact).read_bytes()
     delayed = root / 'physical-continuation-after-output-stop'
     before = json.loads((delayed / 'capture.json').read_bytes())
     arrived = before['new_warmup_tokens']
