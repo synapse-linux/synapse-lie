@@ -1,3 +1,21 @@
+## 2026-11-24 — Shared streamed-region execution ABI 2
+
+`lie_core_options.expert_stream` configures the explicitly enabled,
+core-owned expert cache. Rebuild callers that allocate this options
+structure. The ordinary resident executor options are unchanged.
+When streaming is requested, a capable provider accepts the versioned
+`lie_model_load_options` envelope. It publishes its source catalogue
+and resource budgets before initialization of resident operands.
+
+`lie_region_resources.max_window_keys` gives the provider's maximum
+number of routes per submission. The core copies the entire ordered key
+list and bounds its submissions by both cache and scratch capacity.
+After cancellation, a submitted window reaches `advance` only
+after numerical completion and last-consumer retirement. The provider
+retires any remaining local submission metadata and returns
+`LIE_CANCELLED`. The call releases its pinned input only after this
+transition. Explicit fault drains retain owners until proven retired.
+
 ## 2026-11-22 — Generation policy ABI 10
 
 `lie_generation_policy.recover_reasoning_eos` enables recovery after a natural

@@ -60,6 +60,8 @@ void lie_core_publish_outcome(lie_job *j, lie_job_finish finish, const char *mes
 void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
                        const char *message) {
   lie_job *j = w->jobs[index];
+  if (j->execution_ticket || (w->execution && j->executing))
+    abort(); /* The owner still retains numerical input or cache loans. */
   if(j->explicit_checkpoint && j->checkpoint_decode_started &&
      (finish==LIE_FINISH_STOP || finish==LIE_FINISH_LENGTH)) {
     uint64_t end=0;bool valid=lie_worker_clock_ns(&end);

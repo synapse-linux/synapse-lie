@@ -2,13 +2,16 @@
 #include "worker_internal.h"
 #include "diagnostics.h"
 #include "throughput.h"
+#include "core_expert_stream.h"
 #include <stdio.h>
 #include <stdlib.h>
 
 static void begin_prefill_call(lie_core *w, lie_job *j) {
     pthread_mutex_lock(&w->gate);
     if (w->dispatch) abort();
-    w->dispatch=j; j->executing=true;
+    if (!w->execution)
+        w->dispatch = j;
+    j->executing = true;
     w->info.executor_phase=j->replay_until>j->fed ? LIE_EXECUTOR_RESTORE : LIE_EXECUTOR_PREFILL;
     ++w->info.prefill_started;
     pthread_mutex_unlock(&w->gate);
@@ -18,7 +21,7 @@ static void record_prefill_call(lie_job *j, bool started_ok, uint64_t started,
     /* Read before taking the metadata gate: gate, token rendering, flow credit
      * stalls and other sessions are not part of these executor-call durations. */
     uint64_t ended=0; bool ended_ok=lie_worker_clock_ns(&ended);
-    bool prepared = j->preparation_ticket != 0;
+    bool prepared = j->preparation_timed || j->preparation_ticket != 0;
     if (prepared)
         lie_core_preparation_end(j, status, completed_input, ended, ended_ok);
     pthread_mutex_lock(&j->gate);
@@ -37,7 +40,7 @@ static void record_prefill_call(lie_job *j, bool started_ok, uint64_t started,
     pthread_mutex_unlock(&j->gate);
     lie_core *w=j->owner;
     pthread_mutex_lock(&w->gate);
-    if (w->dispatch!=j) abort();
+    if (!w->execution && w->dispatch!=j) abort();
     ++w->info.prefill_returned;
     if (!prepared) lie_throughput_record(&w->throughput.prefill,
                           completed_input,
@@ -59,6 +62,12 @@ static void record_prefill_call(lie_job *j, bool started_ok, uint64_t started,
         d->last_prefill_tokens=count;d->last_prefill_context=(uint32_t)j->fed;
         d->last_prefill_cached=j->info.cached_tokens;d->last_prefill_chunk=j->prefill.chunk_tokens;
         if(!valid)d->valid=false;
+        if(w->execution) {
+            /* These optional size/gap diagnostics assume serial synchronous
+             * service; do not present overlapping region wall time as that. */
+            d->valid=false;d->prefill.valid=false;d->prefill.scope=LIE_TIMING_PREPARED_PHASES;
+            d->prefill_sizes[bucket].valid=false;d->prefill_shapes[count==j->prefill.chunk_tokens?0:1].valid=false;
+        }
     }
     lie_worker_trace_job_locked(w,j,LIE_TRACE_PREFILL_END,status,
                       j->position+completed_input,completed_input,
@@ -169,8 +178,54 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
   }
 }
 
-void lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,
+static bool stream_prefill_call(lie_core *w,lie_job *j,size_t index,size_t add,lie_error *e) {
+  if(!j->execution_ticket) {
+    if(!j->preparation_timed && w->prefill_clock.serial==UINT64_MAX) {
+      snprintf(e->message,sizeof(e->message),"prefill_execution_identity_exhausted");
+      complete_prefill_call(w,j,index,add,LIE_BACKEND_FAILED,e);return true;
+    }
+    lie_region_call call={.phase=LIE_REGION_PREFILL,.rows=1,.sequences={j->sequence},
+        .prefix=j->prompt,.prefix_count=j->fed+add};
+    j->execution_clock_valid=lie_worker_clock_ns(&j->execution_started);
+    lie_status rc=lie_core_execution_begin(w->execution,&call,&j->execution_ticket,e);
+    if(rc==LIE_RESOURCE_LIMIT && !j->execution_ticket)return false;
+    if(!j->execution_ticket) {complete_prefill_call(w,j,index,add,rc,e);return true;}
+    j->execution_add=add;begin_prefill_call(w,j);
+    if(!j->preparation_timed) {
+      if(!lie_work_clock_begin(&w->prefill_clock,j->execution_started,j->execution_clock_valid,
+            &j->preparation_clock))abort();
+      j->preparation_timed=true;
+      pthread_mutex_lock(&w->gate);w->throughput.prefill.active=w->prefill_clock.info.active;pthread_mutex_unlock(&w->gate);
+    }
+    pthread_mutex_lock(&j->gate);j->info.prefill_timing_scope=LIE_TIMING_PREPARED_PHASES;pthread_mutex_unlock(&j->gate);
+    pthread_mutex_lock(&w->gate);
+    lie_worker_trace_job_locked(w,j,LIE_TRACE_PREFILL_BEGIN,LIE_OK,j->position,(uint32_t)add,0,true);
+    pthread_mutex_unlock(&w->gate);
+    if(rc!=LIE_OK)lie_worker_poison(w,e);
+    return true;
+  }
+  if(atomic_load(&j->cancel)||atomic_load(&w->stop))
+    (void)lie_core_execution_cancel(w->execution,j->execution_ticket,e);
+  uint32_t done=0,changed=0;lie_region_result result={0};
+  lie_status rc=lie_core_execution_step(w->execution,j->execution_ticket,&done,&changed,&result,e);
+  if(rc!=LIE_OK)lie_worker_poison(w,e);
+  if(!done)return changed!=0;
+  add=j->execution_add;j->execution_ticket=0;
+  if(rc==LIE_OK)rc=result.status;
+  if(rc==LIE_OK && result.position!=j->fed+add) {
+    snprintf(e->message,sizeof(e->message),"invalid_region_prefill_frontier");rc=LIE_BACKEND_FAILED;
+  }
+  record_prefill_call(j,j->execution_clock_valid,j->execution_started,(unsigned)add,rc==LIE_OK?(unsigned)add:0,rc);
+  lie_error release={0};
+  if(lie_core_preparation_release(j,rc,&release)!=LIE_OK) {
+    lie_core_append_lifecycle_error(e,&release,"preparation release","prefill_preparation_release_failed");rc=LIE_BACKEND_FAILED;
+  }
+  lie_worker_publish_attention_dispatch(w);lie_core_expert_stream_publish(w);
+  complete_prefill_call(w,j,index,add,rc,e);return true;
+}
+bool lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,
                               size_t add, lie_error *error) {
+  if(w->execution)return stream_prefill_call(w,j,index,add,error);
   lie_status rc = dispatch_prefill_call(w, j, add, error);
-  complete_prefill_call(w, j, index, add, rc, error);
+  complete_prefill_call(w, j, index, add, rc, error);return true;
 }

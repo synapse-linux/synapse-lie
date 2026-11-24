@@ -74,8 +74,17 @@ int main(int argc, char **argv) {
           "--mtp",
 #endif
           "--host", "127.0.0.1", "--port", aps, "--management-port", mps,
+#if defined(TEST_EXPERT_STREAM)
+          "--ssd-streaming", "--ssd-streaming-cache-experts", "2", "--ssd-streaming-cold",
+#endif
           "--context", "128", "--prefill-chunk", "4", "--prefill-capacity", "16", "--max-active", "2",
-          "--kv-cache-ram-mb", "1", "--kv-cache-min-tokens", "1",
+          "--kv-cache-ram-mb",
+#if defined(TEST_EXPERT_STREAM)
+          "0",
+#else
+          "1",
+#endif
+          "--kv-cache-min-tokens", "1",
           "--kv-cache-boundary-trim-tokens", "0", "--kv-cache-boundary-align-tokens", "0", "--kv-cache-capture-finish", "off", (char *)NULL);
     _exit(127);
   }
@@ -105,6 +114,9 @@ int main(int argc, char **argv) {
   require(json_object_get_boolean(nb_get(backend, "prefix_state")), "complete MTP state support missing");
   require(json_object_get_boolean(nb_get(backend, "mtp")) &&
           nb_number(backend, "max_decode_output_tokens") == 13, "MTP capability");
+#endif
+#if defined(TEST_EXPERT_STREAM)
+  require(json_object_is_type(backend, json_type_object), "backend metadata");
 #endif
   json_object_put(metadata);
   for (unsigned responses = 0; responses < 2; ++responses)
@@ -136,6 +148,9 @@ int main(int argc, char **argv) {
 #if defined(TEST_VISION)
       require(nb_number(o, "cached_tokens") == (responses || stream || budget == 19 ? 7 : 0), "vision prompt cache reuse lost");
       require(nb_number(o, "prompt_tokens") == 7, "image tokens lost in HTTP admission");
+#elif defined(TEST_EXPERT_STREAM)
+      require(nb_number(o, "cached_tokens") == 0 && nb_number(o, "prompt_tokens") == 4,
+              "unexpected streamed fixture prompt or prefix-cache reuse");
 #else
       require(nb_number(o, "cached_tokens") == (responses || stream || budget == 19 ? 4 : 0),
               "MTP prompt cache reuse lost");
@@ -154,6 +169,19 @@ int main(int argc, char **argv) {
       json_object_put(o);
       json_object_put(request);
     }
+#if defined(TEST_EXPERT_STREAM)
+  snprintf(health, sizeof(health), "http://127.0.0.1:%u/actuator/llm/expert-stream", mp);
+  nb_error stream_error = {0};
+  json_object *weights = nb_http_get(health, 1, &stream_error);
+  require(weights && json_object_get_boolean(nb_get(weights, "available")) &&
+          !strcmp(nb_string(weights, "owner"), "core") && nb_number(weights, "read_bytes") > 0 &&
+          nb_number(weights, "transfer_bytes") > 0 && nb_number(weights, "cache_slots") == 2,
+          "HTTP did not execute the shared core weight service");
+  json_object *phases = nb_get(weights, "phases");
+  require(nb_number(nb_get(phases, "prefill"), "windows") > 0 &&
+          nb_number(nb_get(phases, "decode"), "windows") > 0, "HTTP prefill/decode regions missing");
+  json_object_put(weights);
+#endif
   pid_t pid = owned;
   require(!kill(pid, SIGTERM), "graceful stop");
   int status = 0;

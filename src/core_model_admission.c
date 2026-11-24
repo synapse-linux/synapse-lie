@@ -2,14 +2,17 @@
 #include "worker_internal.h"
 #include "throughput.h"
 #include "work_clock.h"
+#include "core_expert_stream.h"
 #include <stdatomic.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
-/* Select the one provider composition before reading any model capabilities. */
+/* Admit common-core services before opening the selected numerical composition. */
 static lie_status open_model(lie_core *w, const lie_model_options *options,
                              lie_error *error) {
+  if (w->options.expert_stream.enabled)
+    return lie_core_expert_stream_open(w,options,error);
   if (w->steering_path)
     return lie_backend_open_steered(
         w->path, options, w->options.max_active, w->mtp_path,
@@ -263,6 +266,7 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
   if (rc != LIE_OK)
     snprintf(w->info.error, sizeof(w->info.error), "%s", error.message);
   pthread_mutex_unlock(&w->gate);
+  lie_core_expert_stream_publish(w);
   lie_worker_signal_fd(w->notice);
   *error_out = error;
 }

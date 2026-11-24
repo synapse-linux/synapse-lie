@@ -1,5 +1,13 @@
 # Actuator / Micrometer-inspired contract v1 (implemented subset)
 
+`/actuator/llm/expert-stream` and the bench `expert_stream` records
+share the core's admission and completed-call snapshot. An admitted
+streaming model reports slots, planned and occupied bytes, completed
+loads, file reads, copies, evictions and per-phase region/window counts.
+Unavailable counters are null. Reads of the snapshot do not advance file
+or device work. These counts are distinct from device throughput and
+kernel launch metrics.
+
 R872 adds Q8 matrix-plan policy14/observed route13 for weight-hint delivery.
 These provider-scoped IDs distinguish static selection and successful host
 submissions from the old CU leaf. Native MTP/batch/prefill observations remain

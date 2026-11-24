@@ -15,6 +15,7 @@
 #include "lie/throughput.h"
 #include "lie/preparation.h"
 #include "lie/prompt_budget.h"
+#include "lie/expert_stream_plan.h"
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -134,10 +135,30 @@ typedef struct {
     uint64_t prefix_cache_bytes; /* AUTO by default; zero disables snapshots. */
     lie_cache_policy cache_policy;
     lie_store_options ssd; /* Explicit directory enables; zero defaults off. */
+    lie_expert_stream_options expert_stream; /* Explicit opt-in, independent of prefix retention. */
 } lie_core_options;
 /* Live device-session retention and automatic RAM snapshot sizing are enabled
  * by default. Independent SSD persistence remains opt-in. */
 void lie_core_options_init(lie_core_options *);
+#define LIE_CORE_EXPERT_STREAM_INFO_ABI 2u
+typedef struct {
+    uint32_t abi_version,struct_bytes;
+    bool requested,available,ram_available; /* Availability, not simulated metrics. */
+    lie_expert_stream_options options;
+    char owner[16],priority[64]; /* Core ownership and policy identity, not labels. */
+    uint32_t priority_version,bundle_part_limit;
+    /* Owner-published summaries at admission/call completion, not live GPU
+     * counters or scrape-driven progress. All are unavailable when available0. */
+    uint32_t cache_slots,pinned_slots;
+    uint64_t cache_bytes,occupied_bytes,read_bytes,transfer_bytes,completed_loads,evictions;
+    uint64_t calls_started[2],calls_finished[2],regions[2],windows[2];
+} lie_core_expert_stream_info;
+void lie_core_expert_stream_info_init(lie_core_expert_stream_info *);
+/* Shared read-only configuration/capability view for server, bench and future
+ * direct clients. No model/device/file call or cache progress from the reader.
+ * available requires an admitted region-capable model.
+ * No model-family or HIP/CUDA type is exposed by this API. */
+lie_status lie_core_expert_stream_snapshot(lie_core *,lie_core_expert_stream_info *,lie_error *);
 typedef enum {
     LIE_CORE_OPTIONS_OK,
     LIE_CORE_OPTIONS_LIMITS,
@@ -145,7 +166,8 @@ typedef enum {
     LIE_CORE_OPTIONS_STORAGE,
     LIE_CORE_OPTIONS_MTP,
     LIE_CORE_OPTIONS_VISION,
-    LIE_CORE_OPTIONS_CACHE_POLICY
+    LIE_CORE_OPTIONS_CACHE_POLICY,
+    LIE_CORE_OPTIONS_EXPERT_STREAM
 } lie_core_options_problem;
 /* Shared startup gate for the server, native bench and core constructor.
  * Management-only servers may omit a model; dependent features still require

@@ -27,4 +27,7 @@ typedef struct {
 lie_status lie_inference_prepare(lie_inference_row *, size_t, unsigned,
                                  lie_inference_batch *, lie_error *);
 lie_status lie_inference_run(lie_inference_batch *, lie_error *);
+/* Same completed-frontier validation for resumable common-core execution.
+ * Outcomes follow selected row order; does not reserve/release flow credit. */
+lie_status lie_inference_complete(lie_inference_batch *,const lie_mtp_outcome *,size_t,lie_error *);
 #endif

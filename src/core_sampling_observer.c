@@ -14,6 +14,8 @@ static lie_status configure(lie_core *w, const lie_core_sampling_observer *obser
       observer->struct_bytes != sizeof(*observer) || !observer->observe ||
       !observer->max_events || observer->max_events > LIE_CORE_SAMPLING_MAX_EVENTS)))
     return refuse(e, LIE_INVALID, "invalid core sampling observer");
+  if (observer && w->options.expert_stream.enabled)
+    return refuse(e, LIE_UNSUPPORTED, "sampling observer requires synchronous decode dispatch");
   pthread_mutex_lock(&w->gate);
   lie_status rc = atomic_load(&w->stop) ? LIE_CANCELLED :
       w->info.state == LIE_FAILED ? LIE_BACKEND_FAILED : LIE_OK;

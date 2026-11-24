@@ -17,6 +17,8 @@
 #include "throughput.h"
 #include "diagnostics.h"
 #include "work_clock.h"
+#include "core_execution.h"
+#include "lie/inference.h"
 #include <pthread.h>
 #include <stdatomic.h>
 
@@ -69,7 +71,7 @@ struct lie_job {
   uint64_t preparation_ticket; /* Owner-only; zero disables the prepared path. */
   size_t preparation_count;
   lie_work_ticket preparation_clock;
-  bool preparation_timed;
+  bool preparation_timed, preparation_bound;
   lie_sequence *sequence; /* worker only */
   bool retirement_retained; /* Owner-only: pin host storage after close failure. */
   unsigned char cache_scope[32];
@@ -96,6 +98,9 @@ struct lie_job {
   uint64_t ssd_ticket;
   uint32_t position;   /* Last validated completed frontier; worker only. */
   uint64_t trace_id;   /* Immutable admission identity, independent of slot reuse. */
+  uint64_t execution_ticket,execution_started;
+  size_t execution_add;
+  bool execution_clock_valid;
   bool executing;      /* Protected by owner gate; cancellation observation. */
   bool output_blocked; /* Worker-owned, aggregate snapshot under owner gate. */
   uint64_t diagnostic_decode_end, diagnostic_service_end, diagnostic_blocked;
@@ -141,6 +146,15 @@ struct lie_core {
   unsigned preparing; /* Bounded admission copies, protected by gate. */
   int wake, notice;
   lie_model *model;
+  lie_core_execution *execution; /* Core-owned, vendor-neutral region executor. */
+  lie_core_expert_stream_info execution_info; /* Published under core gate. */
+  struct {
+    lie_inference_row rows[LIE_CORE_JOBS];
+    size_t indices[LIE_CORE_JOBS],count;
+    bool forced[LIE_CORE_JOBS],clock_valid;
+    lie_inference_batch batch;
+    uint64_t ticket,started;
+  } execution_decode;
   lie_retiring_sequence retiring_sequences[LIE_DECODE_MAX_ROWS]; /* Owner-only. */
   lie_core_retirement_info retirement; /* Published under core gate. */
   bool retirement_started, retirement_retry_requested; /* Core gate. */
@@ -281,7 +295,7 @@ void lie_core_schedule_owner_turn(lie_core *w, lie_schedule_mode mode,
                                   size_t *present);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                            lie_error *error);
-void lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,
+bool lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,
                               size_t add, lie_error *error);
 void lie_core_preparation_collect(lie_core *w);
 

@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-#define LIE_REGION_EXECUTION_ABI 1u
+#define LIE_REGION_EXECUTION_ABI 2u
 #define LIE_MODEL_LOAD_ABI 1u
 /* Additive, versioned load envelope. model MUST be the first member. Existing
  * resident callers keep sizeof(lie_model_options) and executor ABI6 unchanged.
@@ -45,12 +45,16 @@ typedef struct {
     uint32_t abi_version,struct_bytes;
     const lie_expert_source *catalogue;
     uint32_t source_count,part_count,max_keys,max_calls,minimum_live_bundles;
+    /* Maximum ordered keys in one submit, as priced in the provider's scratch.
+     * Zero permits a window as large as the complete region. */
+    uint32_t max_window_keys;
     lie_expert_topology topology;
     uint64_t model_domain;
     /* Metadata-only physical envelopes: complete fixed weights, model state,
      * scratch and runtime/OS reserves have already been priced in reserved.
-     * Core also reserves its configured RAM-prefix pool on UMA. Availability is
-     * a witnessed admission input, never a reservation/OOM or RSS guarantee. */
+     * Core also charges fixed RAM-prefix budgets on UMA. AUTO retains its
+     * capture-time room check. Availability is a witnessed admission input,
+     * never a reservation/OOM or RSS guarantee. */
     uint64_t recommended_bytes,available_bytes,reserved_bytes;
     uint64_t host_metadata_budget,host_staging_budget;
     lie_expert_cache_backend memory;
@@ -90,7 +94,9 @@ typedef struct {
     lie_status (*submit)(lie_model *,uint64_t,uint64_t serial,uint32_t start,
         uint32_t count,const lie_expert_view *,lie_error *);
     lie_status (*poll)(lie_model *,uint64_t,uint64_t serial,uint32_t start,uint32_t *done,lie_error *);
-    /* Only after numerical completion AND last-consumer cache retirement. */
+    /* Called after numerical completion and last-consumer cache retirement.
+     * After cancel, retire the submitted window without committing logical
+     * progress and return LIE_CANCELLED. */
     lie_status (*advance)(lie_model *,uint64_t,uint64_t serial,uint32_t start,uint32_t count,lie_error *);
     lie_status (*finish)(lie_model *,uint64_t,lie_region_result *,lie_error *);
     /* cancel is a latch, never completion/free. release follows actual retirement

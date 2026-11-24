@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "worker_internal.h"
 #include "core_clock.h"
+#include "core_expert_stream.h"
 #include <stdio.h>
 
 static void owner_mark_queue_start(lie_job *j) {
@@ -102,6 +103,13 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
   uint64_t cpu_started=lie_host_cpu_mark(host);
   wi = lie_core_owner_snapshot(w);
   lie_host_cpu_add(host,cpu_started,&host->snapshot_ns);
+  /* An accepted region call pins sequence, prompt and preparation ticket.
+   * Neither cancellation, captures nor steering can retire/mutate that frontier
+   * until numerical completion AND the last weight consumer have retired. */
+  if(w->execution && wi.state==LIE_FAILED)lie_core_expert_stream_collect(w);
+  if(j->execution_ticket)
+    return lie_core_prefill_execute(w,j,index,j->execution_add,&error);
+  if(w->execution && j->executing)return false; /* Shared decode call owns it. */
   if (j->preparation_ticket && (atomic_load(&j->cancel)||atomic_load(&w->stop)||wi.state==LIE_FAILED)) {
     lie_status retiring=wi.state==LIE_FAILED?LIE_BACKEND_FAILED:LIE_CANCELLED;
     if (lie_core_preparation_release(j,retiring,&error)!=LIE_OK) {

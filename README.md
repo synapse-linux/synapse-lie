@@ -3919,6 +3919,12 @@ Gufo still owns model execution and controller state. The current
 [backend roadmap](docs/BACKEND.md#current-roadmap) covers executor ownership,
 reactive prefetch, upstream improvements and the remaining qualification.
 
+The shared core offers opt-in SSD expert streaming for providers that
+implement the region API. Server and the core benchmark suites use the
+same admission and cache owner. The DeepSeek V4.1 provider binding and
+original-weight validation are in progress.
+[DeepSeek V4.1 integration](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 **Development status:** text inference is tested with Qwen3.8 Flash Next
 (Unsloth UD-Q4_K_XL) on AMD Strix Halo (`gfx1151`) and Strix Point (`gfx1150`).
 The Strix Halo Q4 wide-down port and the Antirez Q4 export have separate

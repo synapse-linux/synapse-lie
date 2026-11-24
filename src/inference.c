@@ -68,6 +68,14 @@ lie_status lie_inference_run(lie_inference_batch *batch,lie_error *e) {
     /* A failed executor call need not initialize any row. Do not validate
      * zero-filled outputs and overwrite the original backend error. */
     if(rc!=LIE_OK)return fail_selected_rows(batch,e);
+    return lie_inference_complete(batch,bursts,n,e);
+}
+lie_status lie_inference_complete(lie_inference_batch *batch,const lie_mtp_outcome *bursts,size_t n,lie_error *e) {
+    if(!batch || batch->count>LIE_DECODE_MAX_ROWS || batch->selected>batch->count ||
+       n!=batch->selected || (batch->count&&!batch->rows) || (n&&!bursts))return LIE_INVALID;
+    size_t selected=0;for(size_t i=0;i<batch->count;++i)selected+=batch->rows[i].selected;
+    if(selected!=n)return LIE_INVALID;
+    lie_status rc=LIE_OK;
     size_t k=0;
     for(size_t i=0;i<batch->count;++i)if(batch->rows[i].selected){
         lie_inference_row *r=&batch->rows[i];r->burst=bursts[k++];

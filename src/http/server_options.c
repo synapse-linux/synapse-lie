@@ -76,6 +76,14 @@ int lie_http_server_options_parse(int argc, char **argv,
   int timeout_ms = (int)(INFERENCE_TIMEOUT_NS / 1000000);
   for (int i = 1; i < argc; ++i) {
     const char *key = lie_cache_option_name(argv[i]);
+    lie_error stream_error = {0};
+    int stream_arg = lie_expert_stream_cli(&options.expert_stream, argc, argv, &i, &stream_error);
+    if (stream_arg < 0) {
+      fprintf(stderr, "%s\n", stream_error.message);
+      return 2;
+    }
+    if (stream_arg)
+      continue;
     int penalty_arg = lie_penalty_cli(
         &generation_policy.penalties, &generation_policy.frequency_penalty,
         &generation_policy.presence_penalty, key,
@@ -183,6 +191,7 @@ int lie_http_server_options_parse(int argc, char **argv,
            "in --debug-sampling-dir. Trace filters and trace limits apply only "
            "when writing a trace.");
       puts(lie_penalty_cli_help());
+      puts(lie_expert_stream_help());
       return 0;
     }
     if (!strcmp(key, "--config-dir") || !strcmp(key, "--profile")) {
@@ -405,6 +414,10 @@ int lie_http_server_options_parse(int argc, char **argv,
   }
   lie_core_options_problem core_problem =
       lie_core_options_check(&options, &prefill, true);
+  if (core_problem == LIE_CORE_OPTIONS_EXPERT_STREAM) {
+    fputs("Expert streaming requires --model and valid streaming options\n", stderr);
+    return 2;
+  }
   if (core_problem == LIE_CORE_OPTIONS_STORAGE) {
     fputs("KV disk persistence requires --model, an absolute --kv-disk-dir, "
           "--kv-disk-space-mb and --kv-disk-staging-mb\n",

@@ -9,6 +9,7 @@ void lie_core_options_init(lie_core_options *o) {
                             .max_active = 1,
                             .live_session_cache = true,
                             .prefix_cache_bytes = LIE_PREFIX_CACHE_DEFAULT_BYTES};
+    lie_expert_stream_options_init(&o->expert_stream);
     lie_cache_policy_init(&o->cache_policy);
     o->cache_policy.enabled = LIE_DS4_CACHE_POLICY != 0;
 }
@@ -57,5 +58,8 @@ lie_core_options_problem lie_core_options_check(const lie_core_options *o,
         return LIE_CORE_OPTIONS_VISION;
     if (!LIE_DS4_CACHE_POLICY && o->cache_policy.enabled)
         return LIE_CORE_OPTIONS_CACHE_POLICY;
+    if (lie_expert_stream_options_validate(&o->expert_stream,NULL)!=LIE_OK ||
+        (o->expert_stream.enabled && !o->model_path))
+        return LIE_CORE_OPTIONS_EXPERT_STREAM;
     return LIE_CORE_OPTIONS_OK;
 }

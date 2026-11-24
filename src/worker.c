@@ -12,6 +12,7 @@
 #include "diagnostics.h"
 #include "work_clock.h"
 #include "lie/preparation.h"
+#include "core_expert_stream.h"
 _Static_assert(LIE_CORE_JOBS==LIE_SCHEDULER_ROWS,"scheduler row capacity must match the core");
 _Static_assert(LIE_CORE_JOBS<=LIE_WORK_CLOCK_SLOTS,"preparation clock must fit all admitted jobs");
 #include "lie/reasoning.h"
@@ -58,9 +59,14 @@ void lie_worker_publish_attention_dispatch(lie_core *w) {
 }
 void lie_worker_poison(lie_core *w, const lie_error *error) {
     pthread_mutex_lock(&w->gate);
-    w->info.state=LIE_FAILED;
+    bool drive_retirement=w->execution && w->info.state!=LIE_FAILED;
+    w->info.state=LIE_FAILED;w->execution_info.available=false;
     snprintf(w->info.error,sizeof(w->info.error),"%s",error->message);
     pthread_mutex_unlock(&w->gate); lie_worker_signal_fd(w->notice);
+    /* The initiating region error may consume the last hardware notification.
+     * Schedule one failure-retirement turn; never wait for a nonexistent event
+     * or repeatedly self-wake while a failed drain retains concrete resources. */
+    if(drive_retirement)lie_worker_signal_fd(w->wake);
 }
 static void *work(void *arg) {
     lie_core *w=arg; lie_error error={0};
@@ -84,6 +90,7 @@ static void *work(void *arg) {
          * With zero retained work there is nothing to drain or poll. */
         if (w->preparation_progress_needed)
             lie_core_preparation_collect(w);
+        lie_core_expert_stream_collect(w);
         lie_host_cpu_add(&host,cpu_started,&host.prepare_ns);
         cpu_started=lie_host_cpu_mark(&host);
         progress=lie_core_ssd_collect(w); size_t present=0;
@@ -104,7 +111,7 @@ static void *work(void *arg) {
             pthread_mutex_unlock(&w->gate);
         }
         if (atomic_load(&w->stop) && !present && !store.pending &&
-            !w->preparation_outstanding) break;
+            !w->preparation_outstanding && lie_core_expert_stream_close(w)) break;
         if (progress) continue;
         if (lie_core_owner_wait(w,profile,profile_revision))
             w->preparation_progress_needed=true;
@@ -134,6 +141,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
     lie_attention_dispatch_info_init(&w->attention_dispatch);
     lie_kernel_plan_info_init(&w->kernel_plan);
     lie_core_retirement_info_init(&w->retirement);
+    lie_core_expert_stream_info_init(&w->execution_info);
     w->info.rope_profile=o->rope_profile;
     w->wake=w->notice=-1; w->options=*o; w->path=strdup(o->model_path);
     w->options.model_path=w->path;

@@ -97,7 +97,7 @@ lie_status lie_core_preparation_release(lie_job *j, lie_status status, lie_error
    * callback may retain independently owned I/O. A partially retired ticket
    * must not be sent to release again by cancellation or job retirement. */
   j->preparation_ticket = 0;
-  j->preparation_count = 0;
+  j->preparation_count = 0;j->preparation_bound=false;
   w->preparation_progress_needed = true;
   return rc;
 }
@@ -176,6 +176,7 @@ static bool bind_and_prefill(lie_core *w, lie_job *j, size_t index,
     lie_status (*bind)(lie_sequence *, uint64_t, lie_error *) =
         pending ? w->preparation.bind_pending : w->preparation.bind;
     rc = bind(j->sequence, j->preparation_ticket, error);
+    j->preparation_bound = rc == LIE_OK;
   }
   if (rc != LIE_OK) {
     if (!error->message[0])
@@ -198,8 +199,7 @@ static bool bind_and_prefill(lie_core *w, lie_job *j, size_t index,
                         error->message);
     return true;
   }
-  lie_core_prefill_execute(w, j, index, add, error);
-  return true;
+  return lie_core_prefill_execute(w, j, index, add, error);
 }
 
 /* Called only for a prepared job with remaining input, by the worker owner. */
@@ -213,7 +213,8 @@ bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
     lie_core_finish_job(w, index, LIE_FINISH_BACKEND, error->message);
     return true;
   }
-  if (w->preparation.submit) {
+  if(j->preparation_bound)add=j->preparation_count;
+  if (w->preparation.submit && !j->preparation_bound) {
     if (!j->preparation_ticket) {
       if (w->prefill_clock.serial == UINT64_MAX) {
         snprintf(error->message, sizeof(error->message),
@@ -279,6 +280,5 @@ bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
     }
     return bind_and_prefill(w, j, index, add, false, error);
   }
-  lie_core_prefill_execute(w, j, index, add, error);
-  return true;
+  return lie_core_prefill_execute(w, j, index, add, error);
 }

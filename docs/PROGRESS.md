@@ -1,3 +1,19 @@
+## November 24 — Shared executor for streamed weight regions
+
+The core again owns metadata-only admission, the SSD expert cache and
+ordered weight loans for both prefill and decode. The coordinator comes
+from LIE's earlier streaming implementation at `bf7ecac83`. Region ABI 2
+adds a provider limit on keys per submission, independent of how many
+bundles the cache can retain. After cancellation the core waits for the
+device and the last cache consumer before retiring the submitted window.
+Bench and server pass the same `--ssd-streaming` options to the same core.
+Thirty-nine host tests passed with ASan, UBSan and LeakSanitizer. The
+benchmark and HTTP fixtures verify both phases and exercise private
+file I/O. Product binaries built in the provider-unavailable configuration.
+The numerical DeepSeek model provider still needs to bind the chunk
+driver to these entry points.
+[DeepSeek V4.1 integration](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 chunk execution
 
 The C17 driver now orders embedding, two Engram reads, the 40

@@ -300,12 +300,15 @@ invalidates the sequence. Host tests exercise every stage and split
 window with a transport recorder and actual sparse-fixture Engram
 readers.
 
-The shared core still needs to allocate and drive generic cache loans
-with the region API. The provider must bind model and sequence
-lifetimes, poll both reader FDs, price and allocate host and device
-arenas and publish the shared bench/server entry points. The chunk
-driver provides no speculative, batched or visual path. Original
-weight inference and GPU numerical qualification remain open.
+The shared core owns metadata-only admission, cache sizing, ordered
+windows and retirement for bench and server. It copies the declared
+keys, bounds each window by cache capacity and provider scratch, and
+holds the loan through the device's final consumer event. Tests use a
+host transport with actual private file reads to exercise the contract.
+The DeepSeek provider still needs to bind model and sequence lifetimes,
+publish the reader and device readiness FD, and price and allocate the
+host and device arenas. The chunk driver provides a single text path.
+Original-weight inference and GPU numerical qualification remain open.
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

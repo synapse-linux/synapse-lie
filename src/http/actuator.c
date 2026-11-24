@@ -3,6 +3,7 @@
 #include <llhttp.h>
 #include "lie/tools.h"
 #include "../kernel_plan_json.h"
+#include "../expert_stream_json.h"
 #include "../output_json.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -34,6 +35,7 @@ static char *discovery(void) {
         {"prometheus", "/actuator/prometheus", false},
         {"llm", "/actuator/llm", false},
         {"llm-prefill", "/actuator/llm/prefill", false},
+        {"llm-expert-stream", "/actuator/llm/expert-stream", false},
         {"llm-kernel-plan", "/actuator/llm/kernel-plan", false},
         {"monitor", "/monitor", false},
     };
@@ -177,6 +179,19 @@ void lie_http_route_actuator(connection *c, char *query) {
       body = lie_http_json_text(j);
     } else if (!strcmp(view.url, "/actuator/llm")) {
       body = lie_http_llm_json(s);
+    } else if (!strcmp(view.url, "/actuator/llm/expert-stream")) {
+      lie_core_expert_stream_info info;
+      lie_core_expert_stream_info_init(&info);
+      if (!view.worker || lie_core_expert_stream_snapshot(view.worker, &info, NULL) != LIE_OK) {
+        lie_http_error_response(c, 503, "expert_stream_unavailable");
+        return;
+      }
+      json_object *projected = lie_expert_stream_json(&info);
+      if (!projected) {
+        lie_http_error_response(c, 500, "expert_stream_invalid");
+        return;
+      }
+      body = lie_http_json_text(projected);
     } else if (!strcmp(view.url, "/actuator/llm/kernel-plan")) {
       if(!view.worker){lie_http_error_response(c,503,"core_unavailable");return;}
       lie_kernel_plan_info plan;lie_kernel_plan_info_init(&plan);

@@ -65,7 +65,7 @@ static size_t collect_decode_rows(lie_core *w, const lie_core_owner_view *wi,
   for (size_t i = 0; i < LIE_CORE_JOBS; ++i) {
     lie_job *j = slots[i];
     uint64_t boundary = j ? lie_core_steering_boundary(j) : 0;
-    if (j && j->sequence && j->fed == j->tokens && !j->capture_pending &&
+    if (j && j->sequence && !j->executing && j->fed == j->tokens && !j->capture_pending &&
         !j->finish_pending && boundary > j->position &&
         !atomic_load(&j->cancel) && !atomic_load(&w->stop)) {
       indices[n] = i;
@@ -84,7 +84,18 @@ static size_t collect_decode_rows(lie_core *w, const lie_core_owner_view *wi,
 }
 
 
+bool lie_core_complete_decode_batch(lie_core *w,lie_inference_row *rows,const size_t *indices,
+    size_t n,bool *forced_rows,lie_inference_batch *batch,lie_status rc,lie_error *error) {
+  lie_core_decode_output output={0};
+  rc=lie_core_validate_decode_batch(w,rows,indices,n,forced_rows,&output,rc,error);
+  if(rc!=LIE_OK) {
+    if(!error->message[0])snprintf(error->message,sizeof(error->message),"executor_dispatch_failed");
+    lie_worker_poison(w,error);
+  }
+  return lie_core_publish_decode_batch(w,rows,indices,n,forced_rows,&output,rc,error,batch->selected>0);
+}
 bool lie_core_decode_ready(lie_core *w) {
+  if(w->execution_decode.ticket)return lie_core_stream_decode_step(w);
   lie_inference_row rows[LIE_CORE_JOBS] = {0};
   bool forced_rows[LIE_CORE_JOBS] = {0};
   size_t indices[LIE_CORE_JOBS];
@@ -103,18 +114,10 @@ bool lie_core_decode_ready(lie_core *w) {
     if (j->output_blocked != rows[i].blocked)
       lie_core_set_output_blocked(w, j, rows[i].blocked);
   }
+  if(rc==LIE_OK && batch.selected && w->execution)
+    return lie_core_stream_decode_begin(w,rows,indices,n,&batch,&wi,&error);
   if (rc == LIE_OK && batch.selected)
     rc = lie_core_dispatch_decode_batch(w, rows, indices, n, &batch, &wi,
                                forced_rows, &error);
-  lie_core_decode_output output = {0};
-  rc = lie_core_validate_decode_batch(w, rows, indices, n, forced_rows, &output,
-                             rc, &error);
-  if (rc != LIE_OK) {
-    if (!error.message[0])
-      snprintf(error.message, sizeof(error.message),
-               "executor_dispatch_failed");
-    lie_worker_poison(w, &error);
-  }
-  return lie_core_publish_decode_batch(w, rows, indices, n, forced_rows, &output,
-                              rc, &error, batch.selected > 0);
+  return lie_core_complete_decode_batch(w,rows,indices,n,forced_rows,&batch,rc,&error);
 }

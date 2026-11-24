@@ -28,9 +28,8 @@ static void trace_batch_locked(lie_core *w,const lie_inference_row *rows,
 
 /* The owner keeps every selected row marked executing through the one
  * numerical call and records timing before output validation begins. */
-lie_status lie_core_dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
+lie_status lie_core_setup_decode_batch(lie_core *w, lie_inference_row *rows,
                                         const size_t *indices, size_t n,
-                                        lie_inference_batch *batch,
                                         const lie_core_owner_view *wi,
                                         bool *forced_rows, lie_error *error) {
   lie_status rc = LIE_OK;
@@ -66,8 +65,10 @@ lie_status lie_core_dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
   }
   /* Setup failed before lie_inference_run: no executor call or per-row
    * duration exists to publish. The caller retires the prepared batch. */
-  if (rc != LIE_OK)
-    return rc;
+  return rc;
+}
+void lie_core_begin_decode_batch(lie_core *w,lie_inference_row *rows,const size_t *indices,
+                                 size_t n,const lie_inference_batch *batch) {
   pthread_mutex_lock(&w->gate);
   w->info.executor_phase = LIE_EXECUTOR_DECODE;
   ++w->info.decode_started;
@@ -82,12 +83,11 @@ lie_status lie_core_dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
   lie_scheduler_count(&w->scheduler,&w->scheduler.info.decode_dispatches);
   trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_BEGIN,LIE_OK,0,true);
   pthread_mutex_unlock(&w->gate);
-  uint64_t started = 0, ended = 0;
-  bool a = lie_worker_clock_ns(&started);
-  rc = w->sampling_observer.observe
-           ? lie_core_run_sampling_observed(w, rows, indices, n, batch,
-                                             forced_rows, error)
-           : lie_inference_run(batch, error);
+}
+
+void lie_core_end_decode_batch(lie_core *w, lie_inference_row *rows, const size_t *indices,
+                               size_t n, lie_status rc, uint64_t started, bool a) {
+  uint64_t ended = 0;
   bool b = lie_worker_clock_ns(&ended);
   /* A shared call's duration is attributed to every participating row.
    * These per-request durations overlap; never sum them as GPU elapsed. */
@@ -137,6 +137,7 @@ lie_status lie_core_dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
         j->diagnostic_decode_end=valid?ended:0;j->diagnostic_service_end=service;
       }
       if(!valid)d->valid=false;
+      if(w->execution) {d->valid=false;d->decode.valid=false;d->decode.scope=LIE_TIMING_PREPARED_PHASES;}
     }
   }
   trace_batch_locked(w,rows,indices,n,LIE_TRACE_DECODE_END,rc,
@@ -146,5 +147,18 @@ lie_status lie_core_dispatch_decode_batch(lie_core *w, lie_inference_row *rows,
     if (rows[i].selected)
       w->jobs[indices[i]]->executing = false;
   pthread_mutex_unlock(&w->gate);
+}
+lie_status lie_core_dispatch_decode_batch(lie_core *w,lie_inference_row *rows,
+    const size_t *indices,size_t n,lie_inference_batch *batch,const lie_core_owner_view *wi,
+    bool *forced_rows,lie_error *error) {
+  lie_status rc=lie_core_setup_decode_batch(w,rows,indices,n,wi,forced_rows,error);
+  if(rc!=LIE_OK)return rc;
+  lie_core_begin_decode_batch(w,rows,indices,n,batch);
+  uint64_t started=0;bool valid=lie_worker_clock_ns(&started);
+  rc = w->sampling_observer.observe
+           ? lie_core_run_sampling_observed(w, rows, indices, n, batch,
+                                             forced_rows, error)
+           : lie_inference_run(batch, error);
+  lie_core_end_decode_batch(w,rows,indices,n,rc,started,valid);
   return rc;
 }
