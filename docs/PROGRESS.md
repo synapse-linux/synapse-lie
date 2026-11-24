@@ -1,3 +1,20 @@
+## November 24 — DeepSeek V4.1 pair pooling and Qwen Q4 qualification
+
+DeepSeek now has a HIP stage for ratio-two KV compression. It derives
+compressed visibility from the physical token frontier, pools complete
+pairs at the upstream BF16 boundary and keeps the last even row and its
+scores for the next chunk. Pooling and carry update are ordered on the
+caller stream. The C17 binding checks buffer sizes, alignment and overlap.
+The pool and Engram sources compile for gfx1151. The full session graph
+and original-weight GPU qualification are still open.
+[Stage contract and pinned upstream](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
+The Qwen Antirez Q4 MXFP4 GPU fixture covers both prefill tile widths,
+two populated experts, an empty expert and partially filled tiles. Its
+CPU oracle checked 606,720 output positions and detected injected swaps
+and flushed subnormal values. The GPU executable was built locally.
+Device output and performance remain unmeasured.
+
 ## November 24 — Antirez Qwen Q4 MXFP4 tiled prefill
 
 The shared executor has an internal `LIE_QWEN_Q4_MXFP4_WIDE_DOWN=1`
