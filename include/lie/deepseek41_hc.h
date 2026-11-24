@@ -58,8 +58,8 @@ bool lie_deepseek41_hc_expand_bind(const lie_deepseek41_hc_expand_request *,
  * INITIAL is equivalent to the model's initial [1, 0, 0, 0] coefficients. */
 bool lie_hip_deepseek41_hc_prepare(const lie_deepseek41_hc_prepare_request *,
     const lie_deepseek41_hc_prepare_buffers *, void *stream);
-/* round_sum selects the BF16 boundary after adding shared + routed output
- * in batched FFN. A singleton can combine the two F32 values in expansion. */
+/* round_sum selects the BF16 boundary after adding shared + routed output.
+ * The ROCm V4.1 fallback uses it in both decode and prefill. */
 bool lie_hip_deepseek41_hc_expand(const lie_deepseek41_hc_expand_request *,
     const lie_deepseek41_hc_expand_buffers *, void *stream);
 #ifdef __cplusplus

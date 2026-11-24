@@ -2466,6 +2466,7 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_hc_attention.c
                                       src/models/deepseek41_router.c
                                       src/models/deepseek41_routed.c
+                                      src/models/deepseek41_ffn.c
                                       src/models/deepseek41_attention_project.c
                                       src/models/deepseek41_activation.c
                                       src/models/deepseek41_kv.c
@@ -2494,9 +2495,11 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
                                       kernels/hip/deepseek41_hc.hip
                                       kernels/hip/deepseek41_router.hip
                                       kernels/hip/deepseek41_routed.hip
+                                      kernels/hip/deepseek41_ffn.hip
                                       src/models/deepseek41_attention_layer_hip.c
                                       src/models/deepseek41_attention_project_hip.c
                                       src/models/deepseek41_hc_attention_hip.c
+                                      src/models/deepseek41_ffn_hip.c
                                       kernels/hip/deepseek41_activation.hip
                                       kernels/hip/deepseek41_kv.hip
                                       kernels/hip/deepseek41_kv_publish.hip)
@@ -2589,6 +2592,12 @@ if(BUILD_TESTING)
   target_link_libraries(test-deepseek41-routed PRIVATE lie_deepseek41_model)
   add_test(NAME c17-deepseek41-routed COMMAND test-deepseek41-routed)
   set_tests_properties(c17-deepseek41-routed PROPERTIES TIMEOUT 20)
+  add_executable(test-deepseek41-ffn tests/test_deepseek41_ffn.c src/models/deepseek41_ffn_hip.c)
+  target_include_directories(test-deepseek41-ffn PRIVATE src/models)
+  target_compile_options(test-deepseek41-ffn PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+  target_link_libraries(test-deepseek41-ffn PRIVATE lie_deepseek41_model)
+  add_test(NAME c17-deepseek41-ffn COMMAND test-deepseek41-ffn)
+  set_tests_properties(c17-deepseek41-ffn PROPERTIES TIMEOUT 20)
   add_executable(test-deepseek41-kv tests/test_deepseek41_kv.c)
   target_compile_options(test-deepseek41-kv PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
   target_link_libraries(test-deepseek41-kv PRIVATE lie_deepseek41_model)

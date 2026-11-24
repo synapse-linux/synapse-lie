@@ -203,11 +203,27 @@ Host tests compare the Q2_K addressing and affine decode over
 The byte totals are encoded operand demand from the header. Device
 traffic, prefill reuse and stage timings are unmeasured. The baseline
 uses the upstream compact streaming dispatch structure. Execution
-through the model session still needs the host route/loan lifecycle,
-the shared expert, the FFN residual update and the original-weight
-GPU baseline.
+through the model session still needs the host route/loan lifecycle
+and the original-weight GPU baseline.
 [Pinned DS4 pointer-table gate/up and Q2 down launch](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_moe_launch.cuh#L899).
 [Pinned DS4 F32 down accumulation](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_moe.cuh#L4382).
+
+The FFN composition consumes the attention residual and its split.
+It produces the new split, normalizes the collapsed input and queues
+routing. The shared Q8_0 expert uses the normalized input and can
+execute independently of the routed expert loan. Dense projections
+round gate and up to BF16, the pointwise stage applies clipped
+SwiGLU and rounds the middle, and down projection rounds its output.
+Expansion adds the shared and routed branches, rounds their sum,
+and updates the four residual channels. Both phases use this BF16
+sum boundary in the ROCm fallback. The 1017 header admitted
+all 120 shared Q8_0 tensors. The host recorder checks one and seven
+rows, early failure and cross-stage alias rejection. The HIP pointwise
+stage compiled for gfx1151 in wave32 with zero private segment.
+Current routing submission takes a complete borrowed route table.
+The session must support partial cache windows before full-model use.
+[Pinned DS4 shared expert and batch path](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L43201).
+[Pinned DS4 BF16 expansion fallback](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L981).
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

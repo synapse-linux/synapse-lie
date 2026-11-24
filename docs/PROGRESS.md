@@ -1,3 +1,17 @@
+## November 24 — DeepSeek V4.1 feed-forward graph
+
+The feed-forward graph now binds the original hyper-connection,
+router and shared expert tensors together. The shared Q8_0 expert
+uses BF16 boundaries for gate, up, the SwiGLU middle and down.
+The ROCm fallback also rounds the shared-plus-routed sum to BF16
+before expanding into the four residual channels, including during
+single-token decode. The host launch recorder covers both row counts,
+the router-to-expert buffer handoff and refusal before enqueue.
+The official 1017 header admitted all 120 shared expert tensors.
+The shared pointwise HIP kernel compiled for gfx1151. Streaming in
+partial expert windows, session ownership and device parity remain open.
+[Recorded source and stage boundaries](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 streamed expert computation
 
 The HIP routed stage consumes checked cache-loan device addresses in
