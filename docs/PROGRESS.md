@@ -1,3 +1,23 @@
+## November 24 — DeepSeek V4.1 in the public provider ABI
+
+`LIE_DEEPSEEK41_RUNTIME=ON` selects the native provider for both
+bench and server. It opens the 1017 catalogue, admits the GPU through
+the shared streaming core, and binds bounded prefill and decode calls
+to the same forward driver. The plain-text chat renderer follows the
+pinned DS4 server's system, user, assistant, EOS and thinking frames.
+The owner publishes token and KV frontiers after completion and
+preserves the committed frontier on stop or cancellation. It retires
+a cancelled sequence if its KV may have changed.
+
+The host fixture drove the actual public provider and shared worker
+with synthetic logits and real private sparse-file reads. It checked
+prefill, decode, EOS, forced tokens, cancellation and retirement.
+Both frontend compositions linked against the simulated transport
+and reported the pinned Antirez revision with devices masked.
+The complete HIP build and original-weight numerical run still need
+the gfx1151 target SDK and device.
+[DeepSeek V4.1 integration](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 HIP device owner
 
 The device owner exposes the original expert arenas through the
@@ -9,8 +29,8 @@ fixed tensors. One readiness descriptor multiplexes HIP completion
 and both readers. A failed fence retains buffers for checked retirement.
 The C17 HIP host code compiled. The host-only simulated transport
 passed its allocation, wake, event reuse and failed-drain checks.
-The public model and sequence wrappers still need to bind this owner
-to the region callbacks and complete original-weight GPU qualification.
+The public provider builds on this owner. Original-weight GPU
+qualification remains open.
 [Runtime resources](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
 
 ## November 24 — Shared executor for streamed weight regions

@@ -3921,8 +3921,9 @@ reactive prefetch, upstream improvements and the remaining qualification.
 
 The shared core offers opt-in SSD expert streaming for providers that
 implement the region API. Server and the core benchmark suites use the
-same admission and cache owner. The DeepSeek V4.1 provider binding and
-original-weight validation are in progress.
+same admission and cache owner. The DeepSeek V4.1 provider is selected
+with `LIE_DEEPSEEK41_RUNTIME=ON` and uses `--ssd-streaming` in both clients.
+Original-weight GPU validation is in progress.
 [DeepSeek V4.1 integration](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
 
 **Development status:** text inference is tested with Qwen3.8 Flash Next

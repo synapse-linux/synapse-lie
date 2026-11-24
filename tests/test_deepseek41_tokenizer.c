@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #define _POSIX_C_SOURCE 200809L
 #include "lie/deepseek41_tokenizer.h"
+#include "deepseek41_chat.h"
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -101,7 +102,7 @@ int main(void) {
     lie_error error={{0}};
     enum { BASE=256, AB=256, ABC=257, BOS=258, EOS=259, USER=260,
         ASSISTANT=261, THINK=262, END_THINK=263, DSML=264,
-        PUNCT_NL=265, SPACE_PUNCT=266, NUM2=267, NUM3=268, NUM4=269, VOCAB=270 };
+        PUNCT_NL=265, SPACE_PUNCT=266, NUM2=267, NUM3=268, NUM4=269, SYSTEM=270, VOCAB=271 };
     char storage[VOCAB][64]; const char *tokens[VOCAB]; unsigned char spell[4];
     for(unsigned i=0;i<BASE;++i){size_t n=byte_spelling(i,spell);memcpy(storage[i],spell,n);storage[i][n]=0;tokens[i]=storage[i];}
     strcpy(storage[AB],"ab");tokens[AB]=storage[AB];
@@ -113,6 +114,7 @@ int main(void) {
     strcpy(storage[THINK],"<think>");tokens[THINK]=storage[THINK];
     strcpy(storage[END_THINK],"</think>");tokens[END_THINK]=storage[END_THINK];
     strcpy(storage[DSML],"｜DSML｜");tokens[DSML]=storage[DSML];
+    strcpy(storage[SYSTEM],"<｜System｜>");tokens[SYSTEM]=storage[SYSTEM];
     unsigned char nl[4],space[4];size_t nl_bytes=byte_spelling('\n',nl),space_bytes=byte_spelling(' ',space);
     memcpy(storage[PUNCT_NL],">",1);memcpy(storage[PUNCT_NL]+1,nl,nl_bytes);storage[PUNCT_NL][1+nl_bytes]=0;tokens[PUNCT_NL]=storage[PUNCT_NL];
     memcpy(storage[SPACE_PUNCT],space,space_bytes);memcpy(storage[SPACE_PUNCT]+space_bytes,"!",1);storage[SPACE_PUNCT][space_bytes+1]=0;tokens[SPACE_PUNCT]=storage[SPACE_PUNCT];
@@ -206,6 +208,28 @@ int main(void) {
     CHECK(lie_deepseek41_tokenize_chat_sequence(tokenizer,&oversized,1,0,sequence,32,&n,&error)==LIE_RESOURCE_LIMIT&&n==0);
     CHECK(lie_deepseek41_tokenize_chat_sequence(tokenizer,&oversized,LIE_DEEPSEEK41_CHAT_MAX_MESSAGES+1u,0,sequence,32,&n,&error)==LIE_RESOURCE_LIMIT&&n==0);
     CHECK(lie_deepseek41_tokenize_chat_sequence(tokenizer,messages,4,2,sequence,32,&n,&error)==LIE_INVALID&&n==0);
+    const lie_chat_message turns[]={
+        {LIE_CHAT_SYSTEM,"abc",3}, {LIE_CHAT_USER,"abc",3},
+        {LIE_CHAT_USER,"abc",3}, {LIE_CHAT_ASSISTANT,"abc",3}, {LIE_CHAT_USER,"abc",3}
+    };
+    lie_chat_template request={.messages=turns,.count=sizeof(turns)/sizeof(turns[0])};
+    const int32_t ds4_plain[]={BOS,SYSTEM,ABC,USER,ABC,'\n','\n',ABC,ASSISTANT,
+                               END_THINK,ABC,EOS,USER,ABC,ASSISTANT,END_THINK};
+    CHECK(lie_deepseek41_chat_tokens(tokenizer,&request,sequence,32,&n,&error)==LIE_OK);
+    CHECK(n==sizeof(ds4_plain)/sizeof(ds4_plain[0])&&!memcmp(sequence,ds4_plain,sizeof(ds4_plain)));
+    request.reasoning.mode=LIE_THINKING_ON;request.reasoning.effort=LIE_REASONING_MEDIUM;
+    CHECK(lie_deepseek41_chat_tokens(tokenizer,&request,sequence,32,&n,&error)==LIE_OK);
+    CHECK(n==sizeof(ds4_plain)/sizeof(ds4_plain[0])&&!memcmp(sequence,ds4_plain,(n-1u)*sizeof(*sequence)));
+    CHECK(sequence[n-1u]==THINK);
+    request.reasoning.effort=LIE_REASONING_HIGH;
+    int32_t effort[256];
+    CHECK(lie_deepseek41_chat_tokens(tokenizer,&request,effort,256,&n,&error)==LIE_OK);
+    CHECK(effort[0]==BOS&&effort[1]==SYSTEM&&effort[2]=='R'&&effort[n-1u]==THINK);
+    const lie_chat_message literal_turn={LIE_CHAT_USER,tokens[SYSTEM],strlen(tokens[SYSTEM])};
+    request=(lie_chat_template){.messages=&literal_turn,.count=1u};
+    CHECK(lie_deepseek41_chat_tokens(tokenizer,&request,sequence,32,&n,&error)==LIE_OK);
+    CHECK(sequence[0]==BOS&&sequence[1]==USER&&sequence[n-2u]==ASSISTANT&&sequence[n-1u]==END_THINK);
+    for(size_t i=2;i+2u<n;++i)CHECK(sequence[i]>=0&&sequence[i]<256);
     const lie_prompt_span joined_content[]={{1,2}};
     CHECK(lie_deepseek41_tokenize_prompt(tokenizer,"abc",3,joined_content,1,0,3,sequence,32,&n,&error)==LIE_OK&&n==1&&sequence[0]==ABC);
     char rendered_prompt[128];size_t rendered_bytes=0;

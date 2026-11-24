@@ -24,6 +24,7 @@ typedef enum {
     LIE_DEEPSEEK41_TOKEN_THINK_START,
     LIE_DEEPSEEK41_TOKEN_THINK_END,
     LIE_DEEPSEEK41_TOKEN_DSML,
+    LIE_DEEPSEEK41_TOKEN_SYSTEM,
     LIE_DEEPSEEK41_TOKEN_SPECIAL_COUNT
 } lie_deepseek41_special_token;
 typedef enum {
@@ -58,7 +59,7 @@ bool lie_deepseek41_tokenizer_is_stop(const lie_deepseek41_tokenizer *, int32_t)
 bool lie_deepseek41_tokenizer_is_control(const lie_deepseek41_tokenizer *, int32_t);
 
 /* Tokenizes ordinary text or already-rendered chat. special=1 recognizes the
- * seven pinned V4.1 control spellings as their vocabulary IDs; special=0
+ * pinned V4.1 control spellings as their vocabulary IDs; special=0
  * treats them as literal UTF-8 input. Output publication is all-or-nothing;
  * sizing calls may pass NULL/0. Input is bounded at 32 MiB and one JoyAI
  * pre-tokenized piece at 64 KiB to bound ranked-BPE scratch. */

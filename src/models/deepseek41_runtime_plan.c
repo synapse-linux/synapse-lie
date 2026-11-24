@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "deepseek41_runtime.h"
+#include "lie/sampling.h"
 #include <pthread.h>
 #include <stdio.h>
 
@@ -50,14 +51,17 @@ lie_status lie_deepseek41_runtime_plan_make(const lie_deepseek41_config *config,
     const uint64_t owned_rows = LIE_DEEPSEEK41_ENGRAM_COUNT * (uint64_t)plan.engram.max_owned_bytes;
 
     /* The existing core adds its input/flow budget and expert cache staging.
-     * Charge the provider's future token history and retained logits as well. */
+     * Price the sequence with all dense sampling buffers enabled. */
+    const uint64_t sequence_bytes = (uint64_t)context * sizeof(int32_t) +
+        (uint64_t)LIE_DEEPSEEK41_VOCABULARY * (2u * sizeof(float) + sizeof(uint32_t) + sizeof(uint8_t) +
+            sizeof(lie_sampling_penalty) + sizeof(lie_sampling_probability));
     uint64_t bytes = 0;
     if (rc || !stack || stack > UINT64_MAX / workers || !plan.fixed_bytes || !plan.transfer_bytes ||
         !reserve(&bytes, plan.fixed_bytes) || !reserve(&bytes, plan.session.kv_bytes) ||
         !reserve(&bytes, plan.session.scratch_bytes) || !reserve(&bytes, plan.transfer_bytes) ||
         !reserve(&bytes, plan.blas_workspace_bytes) || !reserve(&bytes, LIE_DEEPSEEK41_RESIDENT_TRANSFER_BYTES) ||
         !reserve(&bytes, owned_rows) || !reserve(&bytes, (uint64_t)stack * workers) ||
-        !reserve(&bytes, (uint64_t)context * sizeof(int32_t) + LIE_DEEPSEEK41_VOCABULARY * sizeof(float)))
+        !reserve(&bytes, sequence_bytes))
         return refuse(e, LIE_RESOURCE_LIMIT, "DeepSeek V4.1 runtime budget is not representable");
     plan.reserved_bytes = bytes;
     *out = plan;

@@ -10,6 +10,7 @@
 #include "lie/deepseek41_session_layout.h"
 #include "deepseek41_expert_sources_internal.h"
 #include "deepseek41_runtime.h"
+#include "deepseek41_chat.h"
 #include <assert.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -83,12 +84,12 @@ static size_t gpt2_fixture_byte(unsigned b,unsigned char out[4]){
     out[0]=(unsigned char)(0xf0u|(cp>>18));out[1]=(unsigned char)(0x80u|((cp>>12)&63u));out[2]=(unsigned char)(0x80u|((cp>>6)&63u));out[3]=(unsigned char)(0x80u|(cp&63u));return 4;
 }
 static void tokenizer_arrays(fixture *f){
-    static const char *const special[]={"<｜begin▁of▁sentence｜>","<｜end▁of▁sentence｜>","<｜User｜>","<｜Assistant｜>","<think>","</think>","｜DSML｜"};
+    static const char *const special[]={"<｜begin▁of▁sentence｜>","<｜end▁of▁sentence｜>","<｜User｜>","<｜Assistant｜>","<think>","</think>","｜DSML｜","<｜System｜>"};
     scalar_string(f,"tokenizer.ggml.model","gpt2");scalar_string(f,"tokenizer.ggml.pre","joyai-llm");
     key(f,"tokenizer.ggml.tokens",LIE_GGUF_ARRAY);put_u32(f,LIE_GGUF_STRING);put_u64(f,TEST_DEEPSEEK41_VOCAB);
     for(unsigned byte=0;byte<256;++byte){unsigned char raw[4];char spelling[5];size_t n=gpt2_fixture_byte(byte,raw);memcpy(spelling,raw,n);spelling[n]=0;put_string(f,spelling);}
     for(size_t i=0;i<sizeof(special)/sizeof(special[0]);++i)put_string(f,special[i]);
-    for(uint32_t i=0;i<TEST_DEEPSEEK41_VOCAB-263u;++i){uint32_t n=i;char filler[4];for(unsigned d=0;d<3;++d){filler[d]=(char)(33u+n%94u);n/=94u;}filler[3]=0;put_string(f,filler);}
+    for(uint32_t i=0;i<TEST_DEEPSEEK41_VOCAB-256u-LIE_DEEPSEEK41_TOKEN_SPECIAL_COUNT;++i){uint32_t n=i;char filler[4];for(unsigned d=0;d<3;++d){filler[d]=(char)(33u+n%94u);n/=94u;}filler[3]=0;put_string(f,filler);}
     key(f,"tokenizer.ggml.merges",LIE_GGUF_ARRAY);put_u32(f,LIE_GGUF_STRING);put_u64(f,0);
 }
 static void build_metadata_internal(fixture *f,mutation m,int with_tokenizer){
@@ -686,6 +687,8 @@ static void test_fixed_resident(const lie_deepseek41_model_metadata *owner,
 #if LIE_DS41_DEVICE_FIXTURE
 void test_deepseek41_device_transport(const lie_deepseek41_model_metadata *,
     const lie_deepseek41_model_metadata_info *);
+void test_deepseek41_native_provider(const char *);
+void test_deepseek41_shared_core(const char *);
 #endif
 
 static void test_session_layout(const lie_deepseek41_model_metadata *owner,
@@ -974,6 +977,8 @@ static void test_model_metadata_owner(void){
     test_session_layout(owner, info.catalog, false);
 #if LIE_DS41_DEVICE_FIXTURE
     test_deepseek41_device_transport(owner, &info);
+    test_deepseek41_native_provider(path);
+    test_deepseek41_shared_core(path);
 #endif
     lie_row_reader_options row_options;
     lie_row_reader_options_init(&row_options);
@@ -1079,6 +1084,17 @@ int main(int argc, char **argv) {
         lie_deepseek41_model_metadata_info_init(&info);
         assert(lie_deepseek41_model_metadata_snapshot(owner, &info, &error) == LIE_OK);
         test_session_layout(owner, info.catalog, true);
+        lie_deepseek41_tokenizer *tokenizer = NULL;
+        assert(lie_deepseek41_model_tokenizer_open(owner, UINT64_C(64) * 1024u * 1024u, &tokenizer, &error) == LIE_OK);
+        const lie_chat_message turn = {LIE_CHAT_USER, "Hello", 5};
+        const lie_chat_template chat = {.messages = &turn, .count = 1u,
+            .reasoning = {.mode = LIE_THINKING_ON, .effort = LIE_REASONING_HIGH}};
+        int32_t ids[128];
+        size_t n = 0;
+        assert(lie_deepseek41_chat_tokens(tokenizer, &chat, ids, 128u, &n, &error) == LIE_OK && n > 5u);
+        assert(ids[1] == lie_deepseek41_tokenizer_special_id(tokenizer, LIE_DEEPSEEK41_TOKEN_SYSTEM) &&
+               ids[n - 1u] == lie_deepseek41_tokenizer_special_id(tokenizer, LIE_DEEPSEEK41_TOKEN_THINK_START));
+        lie_deepseek41_tokenizer_close(&tokenizer);
         lie_deepseek41_model_metadata_close(&owner);
     } else {
         run_metadata(VALID);

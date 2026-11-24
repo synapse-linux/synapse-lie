@@ -312,7 +312,7 @@ and host memory with the common host reserve. The plan includes a
 single sequence, a route window of up to 96 entries, fixed weights,
 scratch, pinned transfer buffers, the rocBLAS workspace and Engram
 reader budgets. At 1M/chunk2048 the original header plans
-19,927,759,104 bytes before core reservations and the expert cache,
+19,932,542,464 bytes before core reservations and the expert cache,
 including 101,682,432 bytes of pinned transfer storage. After the core
 allocates the expert cache, admission
 creates an upload stream and a compute stream, opens both readers
@@ -324,10 +324,26 @@ or release fails. ASan, UBSan and LeakSanitizer exercised this host
 lifecycle with simulated HIP and rocBLAS calls and private sparse
 Engram fixture files. The host object also compiled against ROCm.
 
-The public model and sequence wrappers still need to connect admission,
-tokenization, generated-token state and the region callbacks.
-The current allocation plan covers one text sequence. Original-weight
-inference and GPU numerical qualification remain open.
+The public provider is selected with `LIE_DEEPSEEK41_RUNTIME=ON` in a
+gfx1151 ROCm build. Both `synapse-lie-server` and `synapse-lie-bench`
+link the same C17 model and sequence implementation. Use
+`--ssd-streaming`, native RoPE and one active sequence with the
+original Flash-1017 GGUF. The benchmark entry points use `--suite core`
+or `--suite corpus-walk-core`. Provider build-info reports the
+official Antirez pin and native HIP ownership.
+
+Plain Chat and Responses requests use JoyAI BPE and the pinned DS4
+server's system, grouped user, assistant, EOS and thinking frames.
+Literal message text stays separate from vocabulary control sequences.
+The sequence binds LIE's dense sampler and tracks committed history,
+EOS, forced tokens and the RNG. Prefill or one accepted decode token
+commits its sequence after numerical work and all weight loans retire. The host fixture drove the public core with actual private
+sparse-file I/O and simulated HIP/rocBLAS and logits. A separate check
+verified the tokenizer and thinking prompt on only the original header.
+The complete ROCm link and inference with original weights remain open.
+The first provider supports one text sequence. Speculative generation,
+vision, DSML tools, DRY and serialized KV reuse are outside this path.
+[Pinned DS4 server renderer](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_server.c#L3384).
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

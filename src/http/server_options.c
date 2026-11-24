@@ -51,8 +51,12 @@ int lie_http_server_options_parse(int argc, char **argv,
   bool diagnostics=false,debug_pipeline=false,debug_loops=false,debug_completions=false;
   bool config_check=false, embedded_mtp=false;
   lie_loop_options loop_options;lie_loop_options_init(&loop_options);
+#if defined(LIE_DEEPSEEK41_PROVIDER)
+  const char *model_id = "deepseek-v4.1-flash";
+#else
   const char *model_id =
       lie_backend_is_synthetic() ? "cpu-test-fixture" : "qwen3.8-flash-next";
+#endif
   lie_worker_options options;
   lie_core_options_init(&options);
   lie_generation_policy generation_policy;

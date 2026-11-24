@@ -166,7 +166,7 @@ lie_status lie_deepseek41_tokenizer_open(const lie_gguf_file *file,
         lie_deepseek41_tokenizer **out, lie_error *error) {
     static const char *const special_names[LIE_DEEPSEEK41_TOKEN_SPECIAL_COUNT] = {
         "<｜begin▁of▁sentence｜>", "<｜end▁of▁sentence｜>", "<｜User｜>",
-        "<｜Assistant｜>", "<think>", "</think>", "｜DSML｜"
+        "<｜Assistant｜>", "<think>", "</think>", "｜DSML｜", "<｜System｜>"
     };
     if (error) error->message[0] = 0;
     if (!file || !out || *out || !memory_budget ||
