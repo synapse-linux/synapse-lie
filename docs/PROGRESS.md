@@ -1,3 +1,40 @@
+## November 24 — Gufo reference for Qwen Q4 routed prefill
+
+Gufo's official `main` was inspected at
+`c887222caf6c2e1eeeae8363d763d13dc4852399`. The LIE host catalogue bound
+all 144 routed tensors in each model from pinned GGUF directories and
+declared extents. The Unsloth check used all four shard directories from
+the Gufo benchmark revision `38bb39ee97821de2c9009abb7e93950eec396e66`.
+
+| Model | Gate and up | Down |
+|---|---|---|
+| Unsloth UD-Q4_K_XL, measured by Gufo | 47 layers Q4_K, 1 layer Q5_K | 43 layers Q5_1, 5 layers Q8_0 |
+| Antirez Q4, admitted by LIE | 48 layers Q4_K | 48 layers MXFP4 |
+
+Both use 10 of 512 experts per token, a `K=2560, M=640` gate/up and a
+`K=640, M=2560` down. The encoded routed rows for ten expert lookups across
+48 layers total 1,504,256,000 bytes for Unsloth and 1,302,528,000 bytes for
+Antirez. The counts exclude dense operators, KV traffic, scratch and cache
+effects. They describe stored rows, not measured memory traffic.
+
+LIE already pairs gate/up with 64- or 128-token tiles based on routing.
+Its Q5_1/Q8_0 WMMA down uses tiles up to 64 tokens. Gufo reuses one
+128-token tile map for both projections and reconstructs each down weight
+fragment once per wave. That is the candidate for wider Unsloth routed
+prefill. Antirez needs an MXFP4 loader that preserves its packed codes
+and scales before the same scheduling pattern can be evaluated.
+[Gufo dispatch and weight-format checks](https://github.com/gufo-org/gufo/blob/c887222caf6c2e1eeeae8363d763d13dc4852399/src/models/qwen38_flash_next/kernels/rocm/executor.cpp#L3664).
+
+Gufo published 1,801.01 PP / 28.29 TG tok/s on Strix Halo at zero prefix,
+approximately PP2048/TG128 AR, using HTTP and Gufo build `fec4759d`.
+LIE's archived result on that Unsloth revision was 1,635.95 PP / 25.95 TG
+tok/s from the direct bench. A matched test still needs the full original
+shards, equal input IDs, context, cache policy and throughput protocol,
+plus a separate trace that attributes time to routed down. The comparison
+here used metadata only.
+[Gufo benchmark](https://github.com/gufo-org/gufo/blob/c887222caf6c2e1eeeae8363d763d13dc4852399/docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md).
+[LIE's original Q4 benchmark](benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#original-ar-context-campaign--october-3).
+
 ## November 24 — DeepSeek V4.1 Flash-1017 catalogue and SSD ownership
 
 The official header passes the LIE metadata, tokenizer and expert source

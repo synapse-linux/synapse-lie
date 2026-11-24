@@ -35,7 +35,11 @@ entry points.
 
 ## Source references
 
-The official reference is [antirez/ds4 at b3f50180](https://github.com/antirez/ds4/tree/b3f50180ec2c7324892be1f50bc83555ccb8d5e7).
+On 2026-11-24, the official `antirez/ds4` repository advertised
+`refs/heads/main` as its default branch and both `HEAD` and
+`refs/heads/main` resolved to `b3f50180ec2c7324892be1f50bc83555ccb8d5e7`,
+the same revision used for this intake.
+[Official DS4 source at b3f50180](https://github.com/antirez/ds4/tree/b3f50180ec2c7324892be1f50bc83555ccb8d5e7).
 Its `ds4.c` describes the Flash configuration and disk-only Engram
 layout. The ROCm implementation includes the shared V4.1 device definitions
 from `ds4_deepseek41_cuda.cuh`. The IQ2 reference grid and earlier numerical
