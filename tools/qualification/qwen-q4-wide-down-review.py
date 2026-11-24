@@ -28,9 +28,9 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def phase(root, name):
+def phase(root, name, exit_codes=(0,)):
     status = json.loads((root / f"{name}-exit.json").read_text())
-    require(status["actual_exit_code"] == 0 and status["error"] is None, f"{name} failed")
+    require(status["actual_exit_code"] in exit_codes and status["error"] is None, f"{name} failed")
     return (root / f"{name}.stdout").read_text()
 
 
@@ -42,8 +42,37 @@ def output(root, filename, element_bytes, guard, report):
     return data
 
 
-def gufo(root, report):
-    phase(root, "gufo_q5_q8")
+def q8_midpoints(device, reference):
+    # Recompute disagreeing dots in units of 2**-12 using the fixture's
+    # deterministic row mapping and exact dyadic operands.
+    rows = {((slot * 67 + 11) % 236): (1 + (slot >= 171), (slot * 37 + 19) % 236)
+            for slot in range(236)}
+    count = 0
+    for index, ((actual,), (expected,)) in enumerate(
+            zip(struct.iter_unpack("<H", device), struct.iter_unpack("<H", reference))):
+        if actual == expected:
+            continue
+        require(abs(actual - expected) == 1 and expected & 1 == 0,
+                f"q8_0: non-adjacent or invalid reference at output {index}")
+        dst, channel = divmod(index, WIDTH)
+        expert, src = rows[dst]
+        numerator = 0
+        for k in range(640):
+            group, col = divmod(k, 32)
+            raw = (channel * 19 + expert * 41 + group * 29 + col * 53 + col // 3) & 255
+            code = raw if raw < 128 else raw - 256
+            activation = (0, 1, -2, 4, -8)[(src * 7 + k * 3 + k // 17) % 5]
+            numerator += code * activation * (1 << (2 - (expert + channel + group) % 3))
+        a, b = struct.unpack("<ee", struct.pack("<HH", actual, expected))
+        require(a + b == math.ldexp(numerator, -11),
+                f"q8_0: non-midpoint rounding difference at output {index}")
+        count += 1
+    return count
+
+
+def gufo(root, report, allow_q8_midpoints=False):
+    stdout = phase(root, "gufo_q5_q8", (0, 1) if allow_q8_midpoints else (0,))
+    midpoint_count = 0
     for kind in ("q5_1", "q8_0"):
         base = output(root, f"{kind}-reference.f16", 2, HALF_GUARD, report)
         require(all((word & 0x7c00) != 0x7c00
@@ -51,11 +80,21 @@ def gufo(root, report):
                 f"{kind}: nonfinite CPU reference")
         witnesses = tuple(struct.unpack_from("<H", base, 2 * i)[0] for i in HALF_OFFSETS)
         require(witnesses == HALF_WITNESSES[kind], f"{kind}: incorrect reference witnesses")
+        control = output(root, f"{kind}-bn64.f16", 2, HALF_GUARD, report)
+        candidate = output(root, f"{kind}-bn128.f16", 2, HALF_GUARD, report)
+        require(control == candidate, f"{kind}: BN64 / BN128 bit mismatch")
+        if kind == "q8_0" and allow_q8_midpoints:
+            midpoint_count = q8_midpoints(control, base)
+        else:
+            require(control == base, f"{kind}: device / CPU bit mismatch")
         for bn in (64, 128):
-            actual = output(root, f"{kind}-bn{bn}.f16", 2, HALF_GUARD, report)
-            if actual != base:
-                first = next(i for i, (a, b) in enumerate(zip(actual, base)) if a != b) // 2
-                raise ValueError(f"{kind} BN{bn}: first bit mismatch at output {first}")
+            differences = midpoint_count if kind == "q8_0" else 0
+            require(f"{kind} bn={bn} compared={ELEMENTS} bit_errors={differences}" in stdout.splitlines(),
+                    f"{kind} BN{bn}: native mismatch count disagrees with raw outputs")
+    status = json.loads((root / "gufo_q5_q8-exit.json").read_text())
+    require(status["actual_exit_code"] == int(midpoint_count != 0),
+            "Gufo native exit disagrees with recorded mismatches")
+    return midpoint_count
 
 
 def mxfp4(root, report):
@@ -87,18 +126,21 @@ def mxfp4(root, report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-shared-q8-midpoints", action="store_true",
+                        help="require exact device parity and verify each shared Q8 midpoint with integer dots")
     parser.add_argument("collection", type=Path)
     args = parser.parse_args()
     try:
         phase(args.collection, "preflight")
         hashes = {}
-        gufo(args.collection, hashes)
+        midpoints = gufo(args.collection, hashes, args.allow_shared_q8_midpoints)
         maximum = mxfp4(args.collection, hashes)
     except (OSError, ValueError, KeyError) as error:
         parser.exit(1, f"Qwen Q4 fixture review failed: {error}\n")
     print(json.dumps({
         "passed": True,
         "gufo_bit_exact_elements_per_arm": ELEMENTS,
+        "q8_shared_device_midpoints_vs_cpu": midpoints,
         "mxfp4_max_absolute_error": maximum,
         "artifact_sha256": hashes,
     }, sort_keys=True))

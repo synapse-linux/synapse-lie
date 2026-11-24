@@ -1,3 +1,27 @@
+## November 24 — Qwen Q4 numerical comparison on Strix Halo
+
+The qualification executable linked to the production HIP archive ran two
+synthetic device commands on the local `.155` gfx1151 under a 95 °C guard.
+BN64 and BN128 produced identical output arrays for Q5_1, Q8_0 and MXFP4.
+Q5_1 also matched the CPU oracle over all 606,720 half words per arm.
+MXFP4 passed the scaled error bounds in both arms, with maximum absolute
+error 0.001953125 and the negative subnormal witness intact.
+
+The native Q5_1/Q8_0 command exited 1 and the strict review retained that
+failure. The Q8_0 device arrays differ from CPU round-to-nearest-even at
+2,283 values. Independent integer-dot replay confirmed that every difference
+is one half-word step at an exact midpoint and is shared by both tile widths.
+The opt-in midpoint review passed and refused injected changes that made the
+tile widths disagree or introduced a common non-midpoint error. Both output
+row guards were preserved. Peak observed CPU/GPU temperatures were
+57.375/44 °C. Two external scans confirmed the fixture groups and KFD clients
+had exited.
+
+Plan SHA256 `481568d732580f02b42922a036f7c96eb58292cc1f1bbc39e25d505a6ba89d2b`.
+Closure SHA256 `5358e54ac91f05c7fadb16e24aa8914cb8653da3c133cceb5142b534d39655c7`.
+Midpoint review SHA256 `0ad995f71e958e3c0f0f4c00ee27ea022e2ccd9d21bcbf3a0aaf4f8d5afab29b`.
+Original-model inference and matched throughput for the new route are pending.
+
 ## November 24 — DeepSeek V4.1 resident session reuse
 
 The DeepSeek provider now reattaches a retained session through the
@@ -17,7 +41,7 @@ provider. Bench, server and the qualification tool embed the same
 BN128. Masked build-info and the CPU oracle passed. The standalone r2
 fixture used different instructions for these functions, so the next
 device comparison uses the fixture linked with the application archive.
-Numerical acceptance and throughput on the GPU are still pending.
+The later local comparison above records the device numerical results.
 
 DeepSeek V4.1 now fixes the HIP package's C++ target to gfx1151 in
 addition to the HIP compiler target. The two clients rebuilt locally and
