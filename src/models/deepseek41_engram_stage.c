@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/deepseek41_engram_stage.h"
+#include "deepseek41_device_internal.h"
 
 bool lie_deepseek41_engram_stage_plan_make(uint32_t rows, lie_deepseek41_engram_stage_plan *out) {
     if (!out || !rows || rows > 8192u)
@@ -39,22 +40,8 @@ bool lie_deepseek41_engram_stage_bind(uint32_t rows, const lie_deepseek41_engram
         _Alignof(float), _Alignof(uint16_t), _Alignof(float), _Alignof(float),
         _Alignof(float), _Alignof(float), _Alignof(uint16_t), 1
     };
-    uintptr_t start[LIE_ENGRAM_STAGE_FIELD_COUNT], end[LIE_ENGRAM_STAGE_FIELD_COUNT];
-    for (size_t i = 0; i < LIE_ENGRAM_STAGE_FIELD_COUNT; ++i) {
-        const lie_deepseek41_engram_span span = buffers->field[i];
-        start[i] = (uintptr_t)span.data;
-        if (!plan.bytes[i]) {
-            end[i] = start[i];
-            continue;
-        }
-        if (!span.data || span.bytes < plan.bytes[i] || start[i] % alignment[i] ||
-            start[i] > UINTPTR_MAX - plan.bytes[i])
-            return false;
-        end[i] = start[i] + plan.bytes[i];
-        for (size_t j = 0; j < i; ++j)
-            if (plan.bytes[j] && start[i] < end[j] && start[j] < end[i])
-                return false;
-    }
+    if (!lie_deepseek41_spans_valid(buffers->field, plan.bytes, alignment, LIE_ENGRAM_STAGE_FIELD_COUNT))
+        return false;
     *out = plan;
     return true;
 }

@@ -2,7 +2,7 @@
 #ifndef LIE_DEEPSEEK41_ENGRAM_STAGE_H
 #define LIE_DEEPSEEK41_ENGRAM_STAGE_H
 #include "lie/deepseek41_engram.h"
-#include "lie/gpu_launch.h"
+#include "lie/deepseek41_device.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -20,7 +20,7 @@ typedef enum {
     LIE_ENGRAM_STAGE_FIELD_COUNT
 } lie_deepseek41_engram_field;
 
-typedef struct { void *data; size_t bytes; } lie_deepseek41_engram_span;
+typedef lie_deepseek41_device_span lie_deepseek41_engram_span;
 typedef struct {
     /* Device pointers, in the order named by lie_deepseek41_engram_field. */
     lie_deepseek41_engram_span field[LIE_ENGRAM_STAGE_FIELD_COUNT];

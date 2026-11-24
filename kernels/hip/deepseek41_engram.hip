@@ -2,6 +2,7 @@
 // Projection layout and gate math adapted from antirez/ds4 b3f50180.
 // Copyright (c) 2026 The ds4.c authors. See third_party/ds4-spark-top5/LICENSE.
 #include "lie/deepseek41_engram_stage.h"
+#include "deepseek41_bf16.hpp"
 #include <hip/hip_fp16.h>
 #include <hip/hip_runtime.h>
 #include <rocblas/rocblas.h>
@@ -12,18 +13,12 @@ constexpr unsigned input_width = LIE_DEEPSEEK41_ENGRAM_INPUT;
 constexpr unsigned width = LIE_DEEPSEEK41_ENGRAM_HIDDEN;
 constexpr unsigned output_width = LIE_DEEPSEEK41_ENGRAM_OUTPUT;
 constexpr unsigned channels = LIE_DEEPSEEK41_ENGRAM_CHANNELS;
+using lie::deepseek41_hip::bf16;
 
 __device__ float wave_sum(float value) {
     for (int step = 16; step > 0; step >>= 1)
         value += __shfl_down(value, step, 32);
     return value;
-}
-
-__device__ float bf16(float value) {
-    uint32_t bits = __float_as_uint(value);
-    if ((bits & 0x7f800000u) != 0x7f800000u)
-        bits += 0x7fffu + ((bits >> 16) & 1u);
-    return __uint_as_float(bits & 0xffff0000u);
 }
 
 // DS4's shared-input singleton projection. Keep the float input and the

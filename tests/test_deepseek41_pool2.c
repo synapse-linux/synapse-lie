@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "deepseek41_pool2_reference.h"
+#include "lie/deepseek41_pool2.h"
 #include <assert.h>
 #include <math.h>
 #include <stdint.h>
@@ -93,6 +94,57 @@ static void test_invalid_inputs_are_nonmutating(void){
            next_scores[0]==original_next_scores&&pairs==8);
 }
 
+static void test_device_plan(void) {
+    lie_deepseek41_pool2_request request = {512, 0, 1};
+    lie_deepseek41_pool2_plan plan;
+    const lie_deepseek41_pool2_buffers buffers = {
+        .kv = {(void *)(uintptr_t)0x1000, 8192}, .scores = {(void *)(uintptr_t)0x3000, 8192},
+        .previous_kv = {(void *)(uintptr_t)0x5000, 2048},
+        .previous_scores = {(void *)(uintptr_t)0x5800, 2048},
+        .output = {(void *)(uintptr_t)0x6000, 4096}
+    };
+    lie_deepseek41_pool2_buffers no_output = buffers;
+    no_output.output = (lie_deepseek41_device_span){0};
+    assert(lie_deepseek41_pool2_bind(&request, &no_output, &plan));
+    assert(plan.output_at == 0 && plan.pairs == 0 && plan.pool.x == 0 &&
+           plan.carry.x == 2 && plan.carry_row == 0);
+    request.start = 1;
+    assert(lie_deepseek41_pool2_bind(&request, &buffers, &plan));
+    assert(plan.output_at == 0 && plan.pairs == 1 && plan.pool.x == 2 &&
+           plan.carry.x == 0 && plan.carry_row == UINT32_MAX);
+    assert(!lie_deepseek41_pool2_bind(&request, &no_output, &plan));
+    request.start = 7;
+    request.rows = 3;
+    assert(lie_deepseek41_pool2_bind(&request, &buffers, &plan));
+    assert(plan.output_at == 3 && plan.pairs == 2 && plan.pool.x == 4 &&
+           plan.carry.x == 2 && plan.carry_row == 1);
+    const lie_deepseek41_pool2_plan saved = plan;
+    lie_deepseek41_pool2_buffers alias = buffers;
+    alias.output = alias.previous_kv;
+    alias.output.bytes = 4096;
+    assert(!lie_deepseek41_pool2_bind(&request, &alias, &plan));
+    request.start = 1048575;
+    assert(!lie_deepseek41_pool2_plan_make(&request, &plan));
+    assert(plan.output_at == saved.output_at && plan.carry_row == saved.carry_row);
+    for (uint32_t start = 0; start < 8; ++start) {
+        for (uint32_t first = 1; first < 8; ++first) {
+            for (uint32_t second = 1; second < 8; ++second) {
+                const lie_deepseek41_pool2_request a = {512, start, first};
+                const lie_deepseek41_pool2_request b = {512, start + first, second};
+                const lie_deepseek41_pool2_request both = {512, start, first + second};
+                lie_deepseek41_pool2_plan p, q, combined;
+                assert(lie_deepseek41_pool2_plan_make(&a, &p));
+                assert(lie_deepseek41_pool2_plan_make(&b, &q));
+                assert(lie_deepseek41_pool2_plan_make(&both, &combined));
+                assert(q.output_at == p.output_at + p.pairs);
+                assert(combined.pairs == p.pairs + q.pairs && combined.output_at == p.output_at);
+                const uint32_t final_row = q.carry_row == UINT32_MAX ? p.carry_row : q.carry_row + first;
+                assert(combined.carry_row == final_row);
+            }
+        }
+    }
+}
+
 int main(void){
     test_even_start_pair_and_last_even_carry();
     test_odd_start_consumes_previous_and_carries_next_even_row();
@@ -101,6 +153,7 @@ int main(void){
     test_stable_softmax_and_bf16_rounding();
     test_bf16_round_to_even_at_pool_boundary();
     test_invalid_inputs_are_nonmutating();
+    test_device_plan();
     puts("DeepSeek V4.1 pool2 arithmetic oracle: ok; CPU reference only.");
     return 0;
 }

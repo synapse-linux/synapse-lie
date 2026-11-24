@@ -34,6 +34,18 @@ mask leaves the corresponding residuals untouched. The library is a
 device stage for the future model executor. Host tests and local
 gfx1151 compilation cover its current qualification.
 
+The same device library supplies ratio-two KV pooling through
+`lie_deepseek41_pool2.h`. Each output row combines two adjacent physical
+tokens using the original per-channel score-weighted pool and BF16
+rounding. The first token of an odd-frontier chunk combines with the
+previous even token's saved KV and score rows. The caller binds the
+output slice at `output_at` in its compressed cache. The stage updates
+carry after pooling on the same stream. The caller advances the physical
+frontier after completion. Host tests cover odd and even frontiers,
+chunk partitions and invalid device spans. Both HIP stages compiled
+locally for gfx1151.
+[Pinned DS4 pair pooling](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L417).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |

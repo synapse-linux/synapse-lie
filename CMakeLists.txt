@@ -2453,7 +2453,8 @@ target_compile_options(lie_deepseek41_tokenizer PRIVATE -Wall -Wextra -Wpedantic
 target_link_libraries(lie_deepseek41_tokenizer PUBLIC lie_gguf lie_byte_bpe lie_prompt)
 add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_engram.c
-                                      src/models/deepseek41_engram_stage.c)
+                                      src/models/deepseek41_engram_stage.c
+                                      src/models/deepseek41_pool2.c)
 target_include_directories(lie_deepseek41_model PUBLIC include)
 target_compile_features(lie_deepseek41_model PUBLIC c_std_17)
 target_compile_options(lie_deepseek41_model PRIVATE -Wall -Wextra -Wpedantic -Werror)
@@ -2467,7 +2468,8 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
   enable_language(HIP)
   find_package(hip REQUIRED)
   find_package(rocblas REQUIRED)
-  add_library(lie_deepseek41_hip STATIC kernels/hip/deepseek41_engram.hip)
+  add_library(lie_deepseek41_hip STATIC kernels/hip/deepseek41_engram.hip
+                                      kernels/hip/deepseek41_pool2.hip)
   set_target_properties(lie_deepseek41_hip PROPERTIES HIP_STANDARD 20 HIP_STANDARD_REQUIRED ON)
   target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model PRIVATE hip::host roc::rocblas)
 endif()
@@ -2503,7 +2505,7 @@ if(BUILD_TESTING)
   target_include_directories(test-deepseek41-pool2 PRIVATE tests include)
   target_compile_features(test-deepseek41-pool2 PRIVATE c_std_17)
   target_compile_options(test-deepseek41-pool2 PRIVATE -Wall -Wextra -Wpedantic -Werror -Wconversion -Wshadow -Wstrict-prototypes -ffp-contract=off -UNDEBUG)
-  target_link_libraries(test-deepseek41-pool2 PRIVATE m)
+  target_link_libraries(test-deepseek41-pool2 PRIVATE lie_deepseek41_model m)
   add_test(NAME c17-deepseek41-pool2-oracle COMMAND test-deepseek41-pool2)
   set_tests_properties(c17-deepseek41-pool2-oracle PROPERTIES TIMEOUT 20)
   add_executable(test-deepseek41-moe tests/test_deepseek41_moe.c tests/deepseek41_moe_reference.c)
