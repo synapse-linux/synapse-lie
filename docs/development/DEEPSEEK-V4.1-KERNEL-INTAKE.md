@@ -181,6 +181,34 @@ is the baseline route. Numeric GPU comparison and downstream expert
 execution are pending.
 [Pinned DS4 AMD selection](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_router.cuh#L1).
 
+The streaming routed stage binds the core cache loan to the exact
+IQ2_XXS gate/up and Q2_K down layout in the original 1017 file.
+The caller uploads one checked pointer triple per route and keeps
+both that table and the underlying loan live until device completion.
+The HIP stage quantizes each normalized row to Q8_K, uses packed
+signed integer dots for the paired IQ2_XXS projections, and applies
+upper gate clipping, symmetric up clipping and the route weight before
+down. The Q2_K kernel consumes the F32 middle. Its accumulator walks
+the six router slots in order before the final wave reduction.
+The real header passed the geometry for all 15,360 expert keys.
+Host tests compare the Q2_K addressing and affine decode over
+1,048,576 values to an independent scalar oracle.
+
+| Streaming stage | Original weight bytes per token per layer | gfx1151 compile evidence |
+|---|---:|---|
+| Q8_K input quantization | 0 | wave32, 1,280 B LDS |
+| IQ2_XXS gate/up for six experts | 36,495,360 | wave32, packed dot4 |
+| Q2_K down for six experts | 23,224,320 | wave32, F32 activation input |
+
+The byte totals are encoded operand demand from the header. Device
+traffic, prefill reuse and stage timings are unmeasured. The baseline
+uses the upstream compact streaming dispatch structure. Execution
+through the model session still needs the host route/loan lifecycle,
+the shared expert, the FFN residual update and the original-weight
+GPU baseline.
+[Pinned DS4 pointer-table gate/up and Q2 down launch](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_moe_launch.cuh#L899).
+[Pinned DS4 F32 down accumulation](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_moe.cuh#L4382).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |

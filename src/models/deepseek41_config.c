@@ -93,7 +93,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         return invalid(&r, "general.architecture");
 
     static const struct { const char *suffix; uint64_t value; } integers[] = {
-        {"vocab_size",129280}, {"hidden_size",LIE_DEEPSEEK41_HIDDEN}, {"moe_intermediate_size",2304},
+        {"vocab_size",129280}, {"hidden_size",LIE_DEEPSEEK41_HIDDEN}, {"moe_intermediate_size",LIE_DEEPSEEK41_EXPERT_WIDTH},
         {"num_hidden_layers",40}, {"num_attention_heads",64}, {"num_key_value_heads",1},
         {"head_dim",512}, {"qk_rope_head_dim",64}, {"q_lora_rank",1280},
         {"o_lora_rank",1024}, {"o_groups",8}, {"n_routed_experts",LIE_DEEPSEEK41_EXPERTS},
@@ -114,7 +114,8 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         if (exact_u64(&r,key,integers[i].value)!=LIE_OK) return LIE_INVALID;
     }
     static const struct { const char *suffix; float value; } floats[] = {
-        {"rms_norm_eps",LIE_DEEPSEEK41_RMS_EPSILON}, {"hc_eps",LIE_DEEPSEEK41_HC_EPSILON}, {"swiglu_limit",10.0f},
+        {"rms_norm_eps",LIE_DEEPSEEK41_RMS_EPSILON}, {"hc_eps",LIE_DEEPSEEK41_HC_EPSILON},
+        {"swiglu_limit",LIE_DEEPSEEK41_SWIGLU_LIMIT},
         {"routed_scaling_factor",LIE_DEEPSEEK41_ROUTED_SCALE}, {"rope_scaling.factor",16.0f},
         {"rope_scaling.beta_fast",32.0f}, {"rope_scaling.beta_slow",1.0f},
         {"rope_scaling.original_max_position_embeddings",65536.0f}
@@ -151,7 +152,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
 
     lie_deepseek41_config config = {
         .abi_version=LIE_DEEPSEEK41_CONFIG_ABI,.struct_bytes=sizeof(config),
-        .layers=40,.hidden=LIE_DEEPSEEK41_HIDDEN,.vocabulary=129280,.expert_width=2304,
+        .layers=40,.hidden=LIE_DEEPSEEK41_HIDDEN,.vocabulary=129280,.expert_width=LIE_DEEPSEEK41_EXPERT_WIDTH,
         .experts=LIE_DEEPSEEK41_EXPERTS,.experts_per_token=LIE_DEEPSEEK41_EXPERTS_PER_TOKEN,.shared_experts=1,
         .context=LIE_DEEPSEEK41_PHYSICAL_CONTEXT,.attention_heads=64,.kv_heads=1,.head_dim=512,
         .rotary_dim=64,.sliding_window=128,.query_rank=1280,.output_rank=1024,
@@ -161,7 +162,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         .candidate_topk_blocks=LIE_DEEPSEEK41_BLOCK_TOPK,
         .candidate_block_size=LIE_DEEPSEEK41_CANDIDATE_BLOCK,
         .rms_epsilon=LIE_DEEPSEEK41_RMS_EPSILON,.hyper_connection_epsilon=LIE_DEEPSEEK41_HC_EPSILON,
-        .swiglu_limit=10.0f,.routed_scaling=LIE_DEEPSEEK41_ROUTED_SCALE,.rope_theta=10000.0f,
+        .swiglu_limit=LIE_DEEPSEEK41_SWIGLU_LIMIT,.routed_scaling=LIE_DEEPSEEK41_ROUTED_SCALE,.rope_theta=10000.0f,
         .compressed_rope_theta=160000.0f,.rope_scale=16.0f,
         .rope_beta_fast=32.0f,.rope_beta_slow=1.0f,
         .rope_original_context=65536.0f,.norm_topk_prob=1

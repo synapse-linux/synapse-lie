@@ -1,3 +1,17 @@
+## November 24 — DeepSeek V4.1 streamed expert computation
+
+The HIP routed stage consumes checked cache-loan device addresses in
+token-major top-six order. The pinned AMD IQ2_XXS gate/up path uses
+Q8_K inputs and packed integer dots. SwiGLU applies route weights
+before the Q2_K down projection, which uses the F32 middle and
+accumulates slots in order. The original header matched the operand
+contract for all 15,360 expert keys. Host tests compare the actual
+Q2_K address mapping with an independent scalar decoder. The three
+kernels compile for wave32 with zero private segment. The runtime
+still needs to submit the loan table, combine the shared expert and
+qualify the complete FFN on device.
+[Original model device stages](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 MoE routing
 
 The routed feed-forward front end now binds the original F32 weighted
