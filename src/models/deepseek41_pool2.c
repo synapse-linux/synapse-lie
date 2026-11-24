@@ -4,10 +4,10 @@
 
 bool lie_deepseek41_pool2_plan_make(const lie_deepseek41_pool2_request *r,
                                    lie_deepseek41_pool2_plan *out) {
-    const uint32_t context = 1048576u;
     const uint32_t threads = 256u;
     if (!r || !out || !r->width || r->width > 8192u || !r->rows ||
-        r->start >= context || r->rows > context - r->start ||
+        r->start >= LIE_DEEPSEEK41_PHYSICAL_CONTEXT ||
+        r->rows > LIE_DEEPSEEK41_PHYSICAL_CONTEXT - r->start ||
         SIZE_MAX / sizeof(float) / r->width < r->rows)
         return false;
     const uint32_t pairs = (r->rows + (r->start & 1u)) / 2u;

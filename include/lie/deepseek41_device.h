@@ -4,5 +4,8 @@
 #include "lie/gpu_launch.h"
 #include <stddef.h>
 
+#define LIE_DEEPSEEK41_PHYSICAL_CONTEXT 1048576u
+#define LIE_DEEPSEEK41_CANDIDATE_BLOCK 8u
+
 typedef struct { void *data; size_t bytes; } lie_deepseek41_device_span;
 #endif

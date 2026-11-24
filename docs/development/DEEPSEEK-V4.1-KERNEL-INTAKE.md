@@ -46,6 +46,17 @@ chunk partitions and invalid device spans. Both HIP stages compiled
 locally for gfx1151.
 [Pinned DS4 pair pooling](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L417).
 
+The sparse index stage now scores groups of eight visible positions and
+filters index scores in place with the source layer's block mask. The
+newest visible group receives the upstream forced-selection score.
+Invisible positions and masked groups receive negative infinity, and
+the binding supports packed and padded mask rows. The gfx1151 source
+compiled locally. The C17 contract passed sanitizer tests for partial
+groups, mask stride, span aliasing and the model context boundary.
+The indexer graph must still perform block top-k, build the resulting
+mask and select the final compressed positions.
+[Pinned DS4 candidate scoring and filtering](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L454).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |
