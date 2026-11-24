@@ -35,6 +35,10 @@ two populated experts, an empty expert and partially filled tiles. Its
 CPU oracle checked 606,720 output positions and detected injected swaps
 and flushed subnormal values. The GPU executable was built locally.
 Device output and performance remain unmeasured.
+With the gfx1151 provider build configured, the fixture is available as
+the explicit CMake target `lie-qwen-q4-mxfp4-qualify`. It links the
+same routed launch wrapper as the server and bench. The target is
+excluded from default builds and device execution is manual.
 
 ## November 24 — Antirez Qwen Q4 MXFP4 tiled prefill
 

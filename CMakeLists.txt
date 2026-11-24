@@ -4715,6 +4715,16 @@ if(LIE_GUFO_RUNTIME)
     # to PIE; select the compatible executable link mode for this private tool.
     target_link_options(lie-attention-qualify PRIVATE "$<$<LINK_LANG_AND_ID:HIP,Clang>:-no-pie>")
     target_link_libraries(lie-attention-qualify PRIVATE lie_attention_fixture_plan lie_gufo PkgConfig::JSON OpenSSL::Crypto m)
+    if(LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+      # Build on request. The production routed wrapper comes from the same
+      # provider archive that bench and server use. Execution is manual.
+      add_executable(lie-qwen-q4-mxfp4-qualify EXCLUDE_FROM_ALL
+        tools/qualification/qwen-mxfp4-wide-down.cpp)
+      target_compile_features(lie-qwen-q4-mxfp4-qualify PRIVATE cxx_std_20)
+      target_include_directories(lie-qwen-q4-mxfp4-qualify PRIVATE include)
+      target_compile_options(lie-qwen-q4-mxfp4-qualify PRIVATE -fno-fast-math -ffp-contract=off)
+      target_link_libraries(lie-qwen-q4-mxfp4-qualify PRIVATE lie_gufo)
+    endif()
   endif()
   target_include_directories(synapse-lie-bench PRIVATE include)
   target_link_libraries(synapse-lie-bench PRIVATE lie_core lie_gufo PkgConfig::JSON OpenSSL::Crypto m)
