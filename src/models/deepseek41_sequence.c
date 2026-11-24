@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "deepseek41_executor_internal.h"
+#include "lie/live_session.h"
 #include <openssl/rand.h>
 #include <math.h>
 #include <stdlib.h>
@@ -25,7 +26,8 @@ static lie_sequence_frontier describe(const lie_sequence *s) {
 static lie_sequence_setup_state setup(const lie_sequence *s) {
     return (lie_sequence_setup_state){
         .position = s->frontier.position, .sampling_started = s->control.sampling_started,
-        .stopped = s->control.stopped, .prefill_chunk = s->control.prefill_chunk
+        .live_configuring = s->control.live_configuring, .stopped = s->control.stopped,
+        .prefill_chunk = s->control.prefill_chunk
     };
 }
 
@@ -86,6 +88,35 @@ lie_status lie_sequence_close(lie_sequence **ptr, lie_error *e) {
 void lie_sequence_cancel(lie_sequence *s) {
     if (s)
         atomic_store(&s->cancelled, true);
+}
+
+lie_status lie_sequence_live_check(lie_sequence *s, const int32_t *tokens, size_t count, lie_error *e) {
+    lie_status status = sequence_owner(s, e);
+    if (status != LIE_OK)
+        return status;
+    status = lie_sequence_check_live_admission(true, atomic_load(&s->cancelled), e);
+    if (status != LIE_OK)
+        return status;
+    if (s->model->call.id || s->frontier.busy)
+        return lie_deepseek41_error(e, LIE_INVALID, "DeepSeek V4.1 sequence still has a live call");
+    const uint32_t position = s->frontier.position;
+    const bool valid = s->frontier.usable && (!position || s->logits_valid);
+    return lie_sequence_check_live(valid, position, s->history, position, tokens, count, e);
+}
+
+lie_status lie_sequence_live_begin(lie_sequence *s, const int32_t *tokens, size_t count, lie_error *e) {
+    const lie_status status = lie_sequence_live_check(s, tokens, count, e);
+    if (status != LIE_OK)
+        return status;
+    lie_sampling_options_init(&s->sampling);
+    s->rng = 0u;
+    s->repeat_last_n = 0u;
+    if (s->generated)
+        memset(s->generated, 0, (size_t)vocabulary * sizeof(*s->generated));
+    if (s->bias)
+        memset(s->bias, 0, (size_t)vocabulary * sizeof(*s->bias));
+    lie_sequence_control_begin_live(&s->control);
+    return LIE_OK;
 }
 
 lie_status lie_sequence_configure(lie_sequence *s, const lie_generation_options *o, lie_error *e) {
@@ -430,6 +461,8 @@ static lie_status region_finish(lie_model *m, uint64_t id, lie_region_result *ou
                 .status = LIE_OK, .result = {.token = c->token, .emitted = 1u, .position = s->frontier.position}
             };
         }
+    } else if (c->prefill) {
+        lie_sequence_control_begin_prefill(&s->control);
     }
     c->finished = true;
     *out = result;

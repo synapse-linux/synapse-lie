@@ -348,6 +348,14 @@ The JSON file passed to `--tokens-file` contains physical JoyAI token
 IDs for this model. The server advertises the model as
 `deepseek-v4.1-flash` by default.
 
+The provider participates in the shared live session cache. A completed,
+idle sequence can serve a request that extends its exact physical token
+history in the same cache scope. The core keeps the KV ring, compressed
+KV, Engram history and last logits on the device owner. Reattachment
+resets request-local sampling, penalties, token bias and EOS state.
+The host fixture verifies a one-token append, an exact hit with zero
+prefill, and a different prompt that starts a fresh sequence.
+
 Plain Chat and Responses requests use JoyAI BPE and the pinned DS4
 server's system, grouped user, assistant, EOS and thinking frames.
 Literal message text stays separate from vocabulary control sequences.

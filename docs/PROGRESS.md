@@ -1,3 +1,14 @@
+## November 24 — DeepSeek V4.1 resident session reuse
+
+The DeepSeek provider now reattaches a retained session through the
+same C17 live-cache contract used by bench and server. It checks the
+full committed physical history and resets request-local generation
+state before the next request. The shared-core fixture verifies four
+sequential requests with prefill counts of 3, 1, 0 and 3, including an
+exact cache hit and eviction for an unrelated prompt. Both clients
+link the new capability. All 22 host tests passed, with GPU calls
+simulated in the lifecycle fixture.
+
 ## November 24 — Qwen Q4 full provider build
 
 The standard source and archive verifier passed for the Strix Halo

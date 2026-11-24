@@ -4,6 +4,7 @@
 #define _GNU_SOURCE
 #include "deepseek41_runtime.h"
 #include "lie/core.h"
+#include "lie/live_session.h"
 #include "lie/memory_live.h"
 #include <hip/hip_runtime_api.h>
 #include <rocblas/rocblas.h>
@@ -410,8 +411,10 @@ void test_deepseek41_native_provider(const char *path) {
     assert(lie_sequence_create(model, &s, &e) == LIE_OK);
     assert(lie_sequence_create(model, &peer, &e) == LIE_RESOURCE_LIMIT && !peer);
 
+    const lie_logit_bias bias = {.token = 'x', .bias = 3.0};
     lie_generation_options generation = {
-        .abi_version = LIE_GENERATION_ABI, .struct_bytes = sizeof(generation), .top_p = 1.0, .seed = 7
+        .abi_version = LIE_GENERATION_ABI, .struct_bytes = sizeof(generation), .top_p = 1.0, .seed = 7,
+        .frequency_penalty = 2.0, .logit_bias = &bias, .logit_bias_count = 1u
     };
     assert(lie_sequence_configure(s, &generation, &e) == LIE_OK);
     const int32_t prompt[] = {'a', 'b', 'c'};
@@ -447,6 +450,25 @@ void test_deepseek41_native_provider(const char *path) {
     word = run_call(model, &api, decode, view).decode[0].result;
     assert(word.emitted == 1u && word.token == 'y' && word.position == 5u && forwards == 4u);
 
+    const int32_t retained[] = {'a', 'b', 'c', 'x', 'y'};
+    assert(lie_sequence_live_begin(s, retained, 4u, &e) == LIE_BACKEND_FAILED);
+    float *scores = malloc(LIE_DEEPSEEK41_VOCABULARY * sizeof(*scores));
+    assert(scores);
+    size_t required = 0;
+    assert(lie_sequence_sampling_logits(s, scores, LIE_DEEPSEEK41_VOCABULARY, &required, &e) == LIE_OK);
+    assert(scores['x'] == 1.0f && scores[eos] == 42.0f);
+    assert(lie_sequence_live_begin(s, retained, 5u, &e) == LIE_OK);
+    generation.logit_bias = NULL;
+    generation.logit_bias_count = 0u;
+    assert(lie_sequence_configure(s, &generation, &e) == LIE_OK);
+    assert(lie_sequence_sampling_logits(s, scores, LIE_DEEPSEEK41_VOCABULARY, &required, &e) == LIE_OK);
+    assert(scores['x'] == 0.0f && scores[eos] == 42.0f);
+    free(scores);
+    prefill.prefix = retained;
+    prefill.prefix_count = 5u;
+    assert(run_call(model, &api, prefill, view).position == 5u && forwards == 4u);
+    assert(lie_sequence_configure(s, &generation, &e) == LIE_INVALID);
+
     assert(lie_sequence_force_next_token(s, 'z', &e) == LIE_OK);
     uint64_t id = 0;
     lie_region_region r;
@@ -463,7 +485,7 @@ void test_deepseek41_native_provider(const char *path) {
     poll_window(model, &api, id, r.serial, 0u);
     assert(api.advance(model, id, r.serial, 0u, 0u, &e) == LIE_CANCELLED);
     assert(api.release(model, id, &e) == LIE_OK && forwards == 4u);
-    size_t required = 0;
+    assert(lie_sequence_live_check(s, retained, 5u, &e) == LIE_CANCELLED);
     assert(lie_sequence_logits(s, NULL, 0, &required, &e) == LIE_INVALID);
     assert(lie_sequence_close(&s, &e) == LIE_OK && !s);
 
@@ -499,6 +521,34 @@ static void wait_notice(lie_core *core) {
     lie_core_drain(core);
 }
 
+static void run_core_request(lie_core *core, const int32_t *tokens, size_t count,
+                             unsigned cached, unsigned prefill) {
+    lie_core_request request;
+    lie_core_request_init(&request);
+    request.kind = LIE_INPUT_TOKENS;
+    request.tokens = tokens;
+    request.token_count = count;
+    request.max_tokens = 1u;
+    lie_job *job = NULL;
+    assert(lie_core_submit(core, &request, &job) == 0 && job);
+    lie_job_info info;
+    lie_job_snapshot(job, &info);
+    for (unsigned attempt = 0; !info.retired && attempt < 20u; ++attempt) {
+        wait_notice(core);
+        lie_job_snapshot(job, &info);
+    }
+    if (info.finish != LIE_FINISH_LENGTH || info.live_cached_tokens != cached ||
+        info.prefill_tokens != prefill)
+        fprintf(stderr, "DeepSeek core request expected cached=%u prefill=%u, got cached=%u prefill=%u: %s\n",
+                cached, prefill, info.live_cached_tokens, info.prefill_tokens, info.error);
+    assert(info.retired && info.finish == LIE_FINISH_LENGTH);
+    assert(info.live_cached_tokens == cached && info.prefill_tokens == prefill);
+    int32_t id = -1;
+    size_t emitted = 0;
+    assert(lie_job_output_tokens(job, &id, 1u, &emitted) == LIE_OK && emitted == 1u && id == 'x');
+    lie_job_release(job);
+}
+
 void test_deepseek41_shared_core(const char *path) {
     auto_complete = true;
     next_logit = 'x';
@@ -525,32 +575,18 @@ void test_deepseek41_shared_core(const char *path) {
     assert(state.state == LIE_READY && state.model.vocab_tokens == LIE_DEEPSEEK41_VOCABULARY);
 
     const int32_t prompt[] = {'a', 'b', 'c'};
-    lie_core_request request;
-    lie_core_request_init(&request);
-    request.kind = LIE_INPUT_TOKENS;
-    request.tokens = prompt;
-    request.token_count = sizeof(prompt) / sizeof(prompt[0]);
-    request.max_tokens = 1u;
-    lie_job *job = NULL;
-    assert(lie_core_submit(core, &request, &job) == 0 && job);
-    lie_job_info job_info;
-    lie_job_snapshot(job, &job_info);
-    for (unsigned attempt = 0; !job_info.retired && attempt < 20u; ++attempt) {
-        wait_notice(core);
-        lie_job_snapshot(job, &job_info);
-    }
-    if (job_info.finish != LIE_FINISH_LENGTH)
-        fprintf(stderr, "DeepSeek core fixture result: %s\n", job_info.error);
-    assert(job_info.retired && job_info.finish == LIE_FINISH_LENGTH && job_info.prefill_tokens == 3u);
-    int32_t id = -1;
-    size_t count = 0;
-    assert(lie_job_output_tokens(job, &id, 1u, &count) == LIE_OK && count == 1u && id == 'x');
+    const int32_t append[] = {'a', 'b', 'c', 'x', 'd'};
+    const int32_t exact[] = {'a', 'b', 'c', 'x', 'd', 'x'};
+    const int32_t distinct[] = {'a', 'b', 'z'};
+    run_core_request(core, prompt, 3u, 0u, 3u);
+    run_core_request(core, append, 5u, 4u, 1u);
+    run_core_request(core, exact, 6u, 6u, 0u);
+    run_core_request(core, distinct, 3u, 0u, 3u);
     lie_core_expert_stream_info stream;
     lie_core_expert_stream_info_init(&stream);
     assert(lie_core_expert_stream_snapshot(core, &stream, NULL) == LIE_OK && stream.available &&
-           stream.calls_finished[0] == 1u && stream.calls_finished[1] == 1u &&
+           stream.calls_finished[0] == 3u && stream.calls_finished[1] == 4u &&
            stream.cache_slots == 6u && stream.read_bytes && stream.transfer_bytes);
-    lie_job_release(job);
     lie_core_stop(core);
     lie_core_snapshot(core, &state);
     while (state.state != LIE_STOPPED) {
@@ -558,8 +594,8 @@ void test_deepseek41_shared_core(const char *path) {
         lie_core_snapshot(core, &state);
     }
     lie_core_destroy(core);
-    assert(forwards == 2u && batched_engram == LIE_DEEPSEEK41_ENGRAM_COUNT &&
-           route_readbacks == 2u * LIE_DEEPSEEK41_LAYERS &&
+    assert(forwards == 7u && batched_engram == 2u * LIE_DEEPSEEK41_ENGRAM_COUNT &&
+           route_readbacks == 7u * LIE_DEEPSEEK41_LAYERS &&
            !allocations && !streams && !events && !handles);
     auto_complete = false;
 }
