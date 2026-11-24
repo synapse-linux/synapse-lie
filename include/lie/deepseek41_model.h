@@ -2,6 +2,7 @@
 #ifndef LIE_DEEPSEEK41_MODEL_H
 #define LIE_DEEPSEEK41_MODEL_H
 #include "lie/deepseek41_expert_sources.h"
+#include "lie/deepseek41_engram.h"
 #include "lie/deepseek41_tokenizer.h"
 #ifdef __cplusplus
 extern "C" {
@@ -41,6 +42,12 @@ typedef struct {
  * The output is unchanged on failure. No payload I/O or mapping. */
 lie_status lie_deepseek41_model_weight_layout(const lie_deepseek41_model_metadata *,
     lie_deepseek41_weight_layout *, lie_error *);
+/* Creates readers for the two tables using the same pinned model inode.
+ * The per-table options supply the I/O mode and budgets. The owner overrides
+ * descriptor, offset, rows, elements and encoding. The Engram owner may
+ * outlive metadata. A partial owner on failed creation can only be closed. */
+lie_status lie_deepseek41_model_engram_open(const lie_deepseek41_model_metadata *,
+    const lie_row_reader_options *per_table, lie_deepseek41_engram **, lie_error *);
 /* Opens a separate immutable tokenizer owner from the already-admitted GGUF
  * metadata, using the pinned model config's vocabulary size. The tokenizer
  * copies its data and remains valid after metadata-owner close. No payload or

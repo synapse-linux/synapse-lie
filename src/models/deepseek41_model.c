@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/deepseek41_model.h"
+#include "deepseek41_engram_internal.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <unistd.h>
@@ -119,6 +120,20 @@ lie_status lie_deepseek41_model_tokenizer_open(const lie_deepseek41_model_metada
     if(status!=LIE_OK){lie_deepseek41_tokenizer_close(&tokenizer);return status;}
     *out=tokenizer;
     return LIE_OK;
+}
+
+lie_status lie_deepseek41_model_engram_open(const lie_deepseek41_model_metadata *owner,
+    const lie_row_reader_options *options, lie_deepseek41_engram **out, lie_error *error) {
+    if (error)
+        error->message[0] = 0;
+    if (!owner || !options || !out || *out ||
+        options->abi_version != LIE_ROW_READER_ABI || options->struct_bytes != sizeof(*options))
+        return fail(error, LIE_INVALID, "Invalid DeepSeek V4.1 Engram arguments");
+    lie_deepseek41_weight_layout layout;
+    lie_status status = lie_deepseek41_model_weight_layout(owner, &layout, error);
+    if (status != LIE_OK)
+        return status;
+    return lie_deepseek41_engram_create(owner->file, &owner->config, &layout, options, out, error);
 }
 
 void lie_deepseek41_model_metadata_close(lie_deepseek41_model_metadata **ptr){

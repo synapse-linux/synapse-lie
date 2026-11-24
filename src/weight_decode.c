@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/weight_decode.h"
 #include <float.h>
+#include <math.h>
+#include <pthread.h>
 #include <string.h>
 
 _Static_assert(sizeof(float) == 4 && FLT_RADIX == 2 && FLT_MANT_DIG == 24 &&
@@ -39,6 +41,47 @@ static uint16_t bf16(float value) {
     uint32_t bits;
     memcpy(&bits, &value, sizeof(bits));
     return (uint16_t)((bits + 0x7fffu + ((bits >> 16) & 1u)) >> 16);
+}
+
+/* DS4 Engram e4m3_e8m0_32_row264, pinned at antirez/ds4 b3f50180.
+ * Copyright (c) 2026 The ds4.c authors. See third_party/ds4-spark-top5/LICENSE.
+ * The lookup contains only format values, independent of model weights. */
+enum { E4M3_ROW_ELEMENTS = 256, E4M3_ROW_BYTES = 264 };
+static uint16_t e4m3_bf16[256][256];
+static pthread_once_t e4m3_once = PTHREAD_ONCE_INIT;
+
+static void init_e4m3(void) {
+    for (unsigned scale = 0; scale < 256; ++scale) {
+        for (unsigned code = 0; code < 256; ++code) {
+            uint16_t packed = UINT16_MAX;
+            if (scale != 255 && (code & 127u) != 127u) {
+                int exponent = (int)((code >> 3) & 15u);
+                unsigned mantissa = code & 7u;
+                float magnitude = exponent ? ldexpf((float)(8u + mantissa), exponent - 10)
+                                           : ldexpf((float)mantissa, -9);
+                float value = code & 128u ? -magnitude : magnitude;
+                packed = bf16(ldexpf(value, (int)scale - 127));
+                if ((packed & 0x7f80u) == 0x7f80u)
+                    packed = UINT16_MAX;
+            }
+            e4m3_bf16[scale][code] = packed;
+        }
+    }
+}
+
+static lie_weight_status decode_e4m3_row(const unsigned char *row, float *out) {
+    pthread_once(&e4m3_once, init_e4m3);
+    uint16_t packed[E4M3_ROW_ELEMENTS];
+    for (size_t i = 0; i < E4M3_ROW_ELEMENTS; ++i) {
+        packed[i] = e4m3_bf16[row[E4M3_ROW_ELEMENTS + i / 32]][row[i]];
+        if (packed[i] == UINT16_MAX)
+            return LIE_WEIGHT_NONFINITE;
+    }
+    for (size_t i = 0; i < E4M3_ROW_ELEMENTS; ++i) {
+        uint32_t bits = (uint32_t)packed[i] << 16;
+        memcpy(out + i, &bits, sizeof(bits));
+    }
+    return LIE_WEIGHT_OK;
 }
 
 lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
@@ -121,6 +164,8 @@ lie_weight_status lie_weight_row_bytes(lie_weight_encoding format, size_t n, siz
         result = n / 32 * 34;
     else if (format == LIE_WEIGHT_ENCODING_IQ4_NL && n % 32 == 0 && n / 32 <= SIZE_MAX / 18)
         result = n / 32 * 18;
+    else if (format == LIE_WEIGHT_ENCODING_E4M3_E8M0_ROW264 && n == E4M3_ROW_ELEMENTS)
+        result = E4M3_ROW_BYTES;
     else return LIE_WEIGHT_INVALID;
     *bytes = result; return LIE_WEIGHT_OK;
 }
@@ -159,6 +204,8 @@ lie_weight_status lie_weight_decode_f32(lie_weight_encoding format, const void *
             uint32_t bits = (uint32_t)read_half(p + i * 2) << 16;
             memcpy(out + i, &bits, sizeof(bits));
         }
+    } else if (format == LIE_WEIGHT_ENCODING_E4M3_E8M0_ROW264) {
+        return decode_e4m3_row(p, out);
     } else {
         /* GGML IQ4_NL codebook, same order and FP32 multiply as the pinned codec. */
         static const int8_t values[16] = {-127,-104,-83,-65,-49,-35,-22,-10,1,13,25,38,53,69,89,113};

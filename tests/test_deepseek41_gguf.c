@@ -49,6 +49,26 @@ static void array_u32(fixture *f,const char *k,const uint32_t *v,size_t n){key(f
 static void array_i32_bad(fixture *f,const char *k){key(f,k,LIE_GGUF_ARRAY);put_u32(f,LIE_GGUF_INT32);put_u64(f,4);put_u32(f,2);put_u32(f,8);put_u32(f,14);put_u32(f,UINT32_MAX);}
 
 #define TEST_DEEPSEEK41_VOCAB 129280u
+static void engram_arrays(fixture *f) {
+    static const uint64_t multipliers[] = {1,3,5,7,11,13,17,19};
+    uint32_t primes[48];
+    for (size_t j = 0; j < 48; ++j)
+        primes[j] = 16000001;
+    primes[23] = 384006168 - 23 * 16000001;
+    primes[47] = 384016682 - 23 * 16000001;
+    scalar_u32(f, "deepseek41.engram.pad_id", 99);
+    array_u32(f, "deepseek41.engram.primes", primes, 48);
+    key(f, "deepseek41.engram.multipliers", LIE_GGUF_ARRAY);
+    put_u32(f, LIE_GGUF_UINT64);
+    put_u64(f, 8);
+    for (size_t j = 0; j < 8; ++j)
+        put_u64(f, multipliers[j]);
+    key(f, "deepseek41.engram.token_map", LIE_GGUF_ARRAY);
+    put_u32(f, LIE_GGUF_UINT32);
+    put_u64(f, TEST_DEEPSEEK41_VOCAB);
+    for (uint32_t id = 0; id < TEST_DEEPSEEK41_VOCAB; ++id)
+        put_u32(f, id % 100u);
+}
 static int gpt2_fixture_visible(unsigned b){return (b>=33u&&b<=126u)||(b>=161u&&b<=172u)||b>=174u;}
 static size_t gpt2_fixture_byte(unsigned b,unsigned char out[4]){
     uint32_t cp=b;if(!gpt2_fixture_visible(b)){uint32_t n=0;for(unsigned i=0;i<b;++i)if(!gpt2_fixture_visible(i))++n;cp=256u+n;}
@@ -95,7 +115,7 @@ static void build_metadata_internal(fixture *f,mutation m,int with_tokenizer){
     if(m==NEGATIVE_ARRAY)array_i32_bad(f,"deepseek41.kv_source_layer_ids");else array_u32(f,"deepseek41.kv_source_layer_ids",kv,4);
     array_u32(f,"deepseek41.index_source_layer_ids",index,8);array_u32(f,"deepseek41.engram.layer_ids",eng_layers,2);
     array_u32(f,"deepseek41.engram.rows",eng_rows,2);array_u32(f,"deepseek41.compress_ratios",ratios,40);
-    if(with_tokenizer)tokenizer_arrays(f);
+    if(with_tokenizer){tokenizer_arrays(f);engram_arrays(f);}
     f->tensor_start=f->length;
     put_u64(f,10);put_bytes(f,"meta.probe",10);put_u32(f,1);put_u64(f,1);put_u32(f,LIE_GGUF_F32);put_u64(f,0);
     for(size_t i=0;i<8;++i)f->bytes[16+i]=(unsigned char)((uint64_t)f->metadata_count>>(8*i));
@@ -188,7 +208,20 @@ static void write_sparse_catalog_fixture(char path[64], bool misalign){
     fixture f;build_sparse_catalog_fixture(&f, misalign);strcpy(path,"/tmp/lie-deepseek41-model-XXXXXX");
     int fd=mkstemp(path);assert(fd>=0);size_t done=0;
     while(done<f.length){ssize_t n=write(fd,f.bytes+done,f.length-done);if(n<0&&errno==EINTR)continue;assert(n>0);done+=(size_t)n;}
-    assert(ftruncate(fd,(off_t)f.file_bytes)==0);assert(close(fd)==0);
+    assert(ftruncate(fd,(off_t)f.file_bytes)==0);
+    uint8_t encoded[2][LIE_DEEPSEEK41_ENGRAM_ROW_BYTES] = {{0}};
+    for (size_t t = 0; t < LIE_DEEPSEEK41_ENGRAM_COUNT; ++t) {
+        const size_t tensor = tensor_count - LIE_DEEPSEEK41_ENGRAM_COUNT + t;
+        const off_t offset = (off_t)(f.length + tensors[tensor].info.data_offset);
+        encoded[0][0] = t ? 0x40u : 0x38u;
+        encoded[0][1] = 0x80u;
+        encoded[0][33] = 0xb8u;
+        memset(encoded[0] + LIE_DEEPSEEK41_ENGRAM_WIDTH, 127, 8);
+        encoded[0][LIE_DEEPSEEK41_ENGRAM_WIDTH + 1] = 128;
+        encoded[1][255] = 0x7fu;
+        assert(pwrite(fd, encoded, sizeof(encoded), offset) == (ssize_t)sizeof(encoded));
+    }
+    assert(close(fd)==0);
 }
 
 static const lie_gguf_tensor_info *tensor_lookup(const void *context,const char *name,size_t *index){
@@ -483,6 +516,69 @@ static void test_expert_source_owner(const lie_deepseek41_config *config){
     lie_deepseek41_expert_sources_close(&sources);
 }
 
+static void test_engram_rows(lie_deepseek41_engram *engram) {
+    enum { TOKENS = 5, COLS = LIE_DEEPSEEK41_ENGRAM_COLUMNS };
+    static const uint32_t tokens[TOKENS] = {9,6,200,3,1};
+    static const uint8_t text[TOKENS] = {1,1,0,1,1};
+    static const uint32_t hashes[2][TOKENS][3] = {
+        {{288,207,634},{29,498,839},{330,165,528},{298,197,624},{8,487,850}},
+        {{1380,1015,1198},{55,1700,509},{326,2005,140},{1318,949,1260},{44,1727,486}}
+    };
+    lie_deepseek41_engram_history batch, split;
+    lie_deepseek41_engram_history_reset(&batch);
+    split = batch;
+    uint32_t rows[2][TOKENS][COLS], scratch[2][COLS];
+    uint32_t bad[TOKENS] = {9,6,200,3,TEST_DEEPSEEK41_VOCAB};
+    memset(rows, 0x5a, sizeof(rows));
+    assert(lie_deepseek41_engram_rows(engram, &batch, bad, text, TOKENS, &rows[0][0][0],
+                                    2 * TOKENS * COLS) == LIE_INVALID);
+    assert(rows[0][0][0] == UINT32_C(0x5a5a5a5a) && !memcmp(&batch, &split, sizeof(batch)));
+    assert(lie_deepseek41_engram_rows(engram, &batch, tokens, text, TOKENS, &rows[0][0][0],
+                                    2 * TOKENS * COLS - 1) == LIE_BUFFER_SMALL);
+    assert(lie_deepseek41_engram_rows(engram, &batch, tokens, text, TOKENS, &rows[0][0][0],
+                                    2 * TOKENS * COLS) == LIE_OK);
+    for (size_t i = 0; i < TOKENS; ++i) {
+        assert(lie_deepseek41_engram_rows(engram, &split, tokens + i, text + i, 1,
+                                        &scratch[0][0], 2 * COLS) == LIE_OK);
+        for (size_t t = 0; t < 2; ++t) {
+            assert(!memcmp(scratch[t], rows[t][i], sizeof(scratch[t])));
+            for (size_t c = 0; c < COLS; ++c)
+                assert(rows[t][i][c] == hashes[t][i][c / 8] + c * 16000001u);
+        }
+    }
+    assert(!memcmp(&batch, &split, sizeof(batch)));
+}
+
+static void test_engram_reader(lie_deepseek41_engram *engram) {
+    /* Both requests run after metadata close. Each reader owns the pinned inode. */
+    const uint32_t ids[] = {0,0};
+    float output[2 * LIE_DEEPSEEK41_ENGRAM_WIDTH] = {0};
+    for (uint32_t table = 0; table < 2; ++table) {
+        lie_row_reader *reader = lie_deepseek41_engram_reader(engram, table);
+        lie_row_ticket ticket;
+        lie_row_completion done;
+        assert(reader && lie_row_reader_admits(reader, 2));
+        assert(lie_row_reader_submit(reader, ids, 2, output, 2 * LIE_DEEPSEEK41_ENGRAM_WIDTH,
+                                    LIE_ROW_DEMAND, table, &ticket) == LIE_ROW_OK);
+        assert(lie_row_reader_wait(reader, ticket, &done) == LIE_ROW_OK &&
+               done.status == LIE_ROW_OK && done.tag == table);
+        assert(output[0] == (table ? 2.0f : 1.0f) && output[33] == -2.0f);
+        uint32_t negative_zero;
+        memcpy(&negative_zero, output + 1, sizeof(negative_zero));
+        assert(negative_zero == UINT32_C(0x80000000));
+        assert(!memcmp(output, output + LIE_DEEPSEEK41_ENGRAM_WIDTH, sizeof(output) / 2));
+        const uint32_t invalid = 1;
+        for (int i = 0; i < 2; ++i) {
+            assert(lie_row_reader_submit(reader, &invalid, 1, output, LIE_DEEPSEEK41_ENGRAM_WIDTH,
+                                        LIE_ROW_DEMAND, 9, &ticket) == LIE_ROW_OK);
+            assert(lie_row_reader_wait(reader, ticket, &done) == LIE_ROW_OK &&
+                   done.status == LIE_ROW_IO);
+            assert(output[0] == (table ? 2.0f : 1.0f) && output[33] == -2.0f);
+        }
+    }
+    assert(!lie_deepseek41_engram_reader(engram, 2));
+}
+
 static void test_model_metadata_owner(void){
     char path[64];write_sparse_catalog_fixture(path, false);lie_error error={{0}};
     lie_deepseek41_model_metadata *owner=NULL;
@@ -515,6 +611,14 @@ static void test_model_metadata_owner(void){
     assert(layout.engram[0].rows == info.config.engram_rows[0] &&
            layout.engram[1].rows == info.config.engram_rows[1]);
     assert(layout.engram[1].offset >= layout.engram[0].offset + layout.engram[0].bytes);
+    lie_row_reader_options row_options;
+    lie_row_reader_options_init(&row_options);
+    row_options.readers = 1;
+    row_options.cache_bytes = 4096;
+    row_options.io = LIE_ROW_BUFFERED;
+    lie_deepseek41_engram *engram = NULL;
+    assert(lie_deepseek41_model_engram_open(owner, &row_options, &engram, &error) == LIE_OK);
+    test_engram_rows(engram);
     char misaligned_path[64];
     write_sparse_catalog_fixture(misaligned_path, true);
     lie_deepseek41_model_metadata *misaligned = NULL;
@@ -523,6 +627,9 @@ static void test_model_metadata_owner(void){
     lie_deepseek41_weight_layout untouched_layout = layout;
     assert(lie_deepseek41_model_weight_layout(misaligned, &layout, &error) == LIE_INVALID);
     assert(!memcmp(&layout, &untouched_layout, sizeof(layout)));
+    lie_deepseek41_engram *rejected_engram = NULL;
+    assert(lie_deepseek41_model_engram_open(misaligned, &row_options, &rejected_engram,
+                                        &error) == LIE_INVALID && !rejected_engram);
     lie_deepseek41_model_metadata_close(&misaligned);
     assert(unlink(misaligned_path) == 0);
     deepseek_cache_transport transport={0};
@@ -556,6 +663,8 @@ static void test_model_metadata_owner(void){
     assert(!memcmp(&rejected,&untouched,sizeof(rejected)));
     lie_deepseek41_model_metadata_close(&owner);assert(!owner);
     lie_deepseek41_model_metadata_close(&owner);
+    test_engram_reader(engram);
+    assert(lie_deepseek41_engram_close(&engram, NULL) == LIE_ROW_OK && !engram);
     const char rendered_prompt[]="<｜User｜>abc";
     const size_t user_marker_bytes=strlen("<｜User｜>");
     const lie_prompt_span content_span={user_marker_bytes,3};

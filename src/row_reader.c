@@ -242,6 +242,9 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
 #else
     const unsigned char *encoded = buffer + (size_t)(offset - begin);
 #endif
+    if (lie_weight_decode_f32(r->options.encoding, encoded, r->info.row_bytes,
+                              r->options.elements, out, r->options.elements) != LIE_WEIGHT_OK)
+        return EIO;
     bool publish = r->cache_count != 0;
 #if LIE_ROW_PHASE_ADMISSION_DIAGNOSTIC || LIE_ROW_REQUEST_RETENTION_DIAGNOSTIC
     if (publish && admit_below && row >= admit_below) {
@@ -262,10 +265,7 @@ static int read_one(lie_row_reader *r, uint32_t row, float *out, void *scratch,
             atomic_flag_clear_explicit(&c->busy, memory_order_release);
         }
     }
-    return lie_weight_decode_f32(r->options.encoding, encoded, r->info.row_bytes,
-                                 r->options.elements, out, r->options.elements) == LIE_WEIGHT_OK
-               ? 0
-               : EIO;
+    return 0;
 }
 #if LIE_ROW_ASYNC_BATCH_DIAGNOSTIC
 _Static_assert((unsigned)READ_BATCH == (unsigned)LIE_ROW_ASYNC_WIDTH,
