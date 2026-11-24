@@ -2459,7 +2459,9 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_topk.c
                                       src/models/deepseek41_index_select.c
                                       src/models/deepseek41_attention.c
-                                      src/models/deepseek41_activation.c)
+                                      src/models/deepseek41_activation.c
+                                      src/models/deepseek41_kv.c
+                                      src/models/deepseek41_kv_publish.c)
 target_include_directories(lie_deepseek41_model PUBLIC include)
 target_compile_features(lie_deepseek41_model PUBLIC c_std_17)
 target_compile_options(lie_deepseek41_model PRIVATE -Wall -Wextra -Wpedantic -Werror)
@@ -2479,7 +2481,9 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
                                       kernels/hip/deepseek41_topk.hip
                                       kernels/hip/deepseek41_index_select.hip
                                       kernels/hip/deepseek41_attention.hip
-                                      kernels/hip/deepseek41_activation.hip)
+                                      kernels/hip/deepseek41_activation.hip
+                                      kernels/hip/deepseek41_kv.hip
+                                      kernels/hip/deepseek41_kv_publish.hip)
   set_target_properties(lie_deepseek41_hip PROPERTIES HIP_STANDARD 20 HIP_STANDARD_REQUIRED ON)
   target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model PRIVATE hip::host roc::rocblas)
 endif()
@@ -2533,6 +2537,11 @@ if(BUILD_TESTING)
   target_link_libraries(test-deepseek41-attention PRIVATE lie_deepseek41_model)
   add_test(NAME c17-deepseek41-attention-bounds COMMAND test-deepseek41-attention)
   set_tests_properties(c17-deepseek41-attention-bounds PROPERTIES TIMEOUT 20)
+  add_executable(test-deepseek41-kv tests/test_deepseek41_kv.c)
+  target_compile_options(test-deepseek41-kv PRIVATE -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+  target_link_libraries(test-deepseek41-kv PRIVATE lie_deepseek41_model)
+  add_test(NAME c17-deepseek41-kv-ring COMMAND test-deepseek41-kv)
+  set_tests_properties(c17-deepseek41-kv-ring PROPERTIES TIMEOUT 20)
   add_executable(test-deepseek41-moe tests/test_deepseek41_moe.c tests/deepseek41_moe_reference.c)
   target_include_directories(test-deepseek41-moe PRIVATE tests include)
   target_compile_features(test-deepseek41-moe PRIVATE c_std_17)

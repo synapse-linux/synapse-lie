@@ -1,3 +1,16 @@
+## November 24 — DeepSeek V4.1 raw and compressed KV publication
+
+The cache plan resolves raw rings, compressed owners and the layer that
+produces each selection. Raw prefill takes a chronological view before
+updating the ring. Compressed publication takes compressor projections,
+carries incomplete pairs across chunks, and publishes attention and
+index keys on the same stream. The compiled index projection uses
+F32 input, wave32, 26 VGPR and no private segment on gfx1151.
+Host coverage checks wraparound through 1M and confirms identical
+publication offsets across chunk boundaries. Session wiring and device
+numerical qualification remain open.
+[KV stage contracts](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 mixed attention and position transforms
 
 The DeepSeek HIP library now consumes the selected compressed keys and

@@ -94,12 +94,31 @@ strided RoPE stage supports both frequency tables, the inverse and
 an optional BF16 round of the full input before rotation. Rotation
 uses the pinned F32 phase and double trigonometric range reduction
 through the 1M physical limit. These stages accept device spans and
-a caller stream. Model tensor publication and session state still need
-a provider. Device compilation and host contracts passed. Original-weight
+a caller stream. Device compilation and host contracts passed. Original-weight
 GPU parity, the upstream tuned WMMA attention route and runtime timing
 remain open.
 [Pinned DS4 activation rounding](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L77).
 [Pinned DS4 RoPE](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L317).
+
+The KV layer plan assigns each of the 40 layers its own 128-row raw
+ring and allocates compressed KV and index caches by owner group
+(2, 8, 14 and 20). A separate index source can refresh the selected IDs
+while borrowing the same owner cache. The raw stage rotates and FP8-rounds
+each new key. Prefill reads the old ring in chronological order, appends
+the new keys in scratch and publishes the final ring after attention.
+Decode publishes the new raw key directly.
+
+The compressed publication stage accepts the original compressor projection
+outputs. It keeps the ratio-two carry and writes nothing to the compressed
+caches until a pair is available. The publication sequence applies RMS
+normalization, the F16 index projection with F32 input, RoPE at the first
+physical position of the compressed row, and the different FP4 rounding
+rules for index and attention keys. Both cache arrays use the same committed
+compressed frontier. HIP compilation and host checks cover the planned
+ring copies, grouped ownership and publication offsets for split batches.
+The model graph must supply the compressor projections and advance the
+device/session frontier after completion.
+[Pinned DS4 cache publication and staging](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42868).
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

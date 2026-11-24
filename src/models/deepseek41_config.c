@@ -114,7 +114,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         if (exact_u64(&r,key,integers[i].value)!=LIE_OK) return LIE_INVALID;
     }
     static const struct { const char *suffix; float value; } floats[] = {
-        {"rms_norm_eps",1.0e-20f}, {"hc_eps",1.0e-6f}, {"swiglu_limit",10.0f},
+        {"rms_norm_eps",LIE_DEEPSEEK41_RMS_EPSILON}, {"hc_eps",1.0e-6f}, {"swiglu_limit",10.0f},
         {"routed_scaling_factor",1.5f}, {"rope_scaling.factor",16.0f},
         {"rope_scaling.beta_fast",32.0f}, {"rope_scaling.beta_slow",1.0f},
         {"rope_scaling.original_max_position_embeddings",65536.0f}
@@ -160,7 +160,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         .hyper_connections=4,.sinkhorn_iterations=20,.candidate_source_layer=LIE_DEEPSEEK41_CANDIDATE_SOURCE_LAYER,
         .candidate_topk_blocks=LIE_DEEPSEEK41_BLOCK_TOPK,
         .candidate_block_size=LIE_DEEPSEEK41_CANDIDATE_BLOCK,
-        .rms_epsilon=1.0e-20f,.hyper_connection_epsilon=1.0e-6f,
+        .rms_epsilon=LIE_DEEPSEEK41_RMS_EPSILON,.hyper_connection_epsilon=1.0e-6f,
         .swiglu_limit=10.0f,.routed_scaling=1.5f,.rope_theta=10000.0f,
         .compressed_rope_theta=160000.0f,.rope_scale=16.0f,
         .rope_beta_fast=32.0f,.rope_beta_slow=1.0f,
