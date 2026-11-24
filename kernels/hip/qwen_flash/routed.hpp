@@ -46,7 +46,7 @@
 #endif
 #endif
 namespace lie::qwen_hip::routed {
-enum class WeightType:std::uint32_t {kQ5_1=LIE_GGUF_Q5_1,kQ8_0=LIE_GGUF_Q8_0,kQ2_K=LIE_GGUF_Q2_K,kQ4_K=LIE_GGUF_Q4_K,kQ5_K=LIE_GGUF_Q5_K,kIQ2_XXS=LIE_GGUF_IQ2_XXS};
+enum class WeightType:std::uint32_t {kQ5_1=LIE_GGUF_Q5_1,kQ8_0=LIE_GGUF_Q8_0,kQ2_K=LIE_GGUF_Q2_K,kQ4_K=LIE_GGUF_Q4_K,kQ5_K=LIE_GGUF_Q5_K,kIQ2_XXS=LIE_GGUF_IQ2_XXS,kMXFP4=LIE_GGUF_MXFP4};
 using scalar::kThreads;
 using scalar::Blocks;
 using scalar::SiluF;

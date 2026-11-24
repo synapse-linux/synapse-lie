@@ -6,7 +6,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "#include \"lie/qwen_attention.h\"",
-      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_moe_vector.h\""
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_moe_vector.h\"\n#include \"lie/hip_qwen_routed.h\""
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

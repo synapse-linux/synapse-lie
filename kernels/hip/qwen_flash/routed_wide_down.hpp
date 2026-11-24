@@ -6,7 +6,11 @@
 #ifndef LIE_HIP_QWEN_ROUTED_WIDE_DOWN_HPP
 #define LIE_HIP_QWEN_ROUTED_WIDE_DOWN_HPP
 #include "routed.hpp"
+#include "../packed_dot.hpp"
+#include "../quantized_codebooks.hpp"
+#include "../quantized_support.hpp"
 #include <algorithm>
+#include <type_traits>
 
 namespace lie::qwen_hip::routed {
 /// Lane i receives lane i ^ 16's value (XorLane(v, 16)) without tying the
@@ -39,7 +43,10 @@ __device__ __forceinline__ std::uint32_t SwapHalves(std::uint32_t v) {
 // not depend on the tile height or on the other rows in the pass.
 //
 // grid (ceil(m / 128), tiles): `tiles[y]` is expert | (128-token tile << 16).
-template<WeightType kType>
+// MXFP4 keeps its E8M0 scale outside the half operand. A K32 partial uses
+// the exact signed E2M1 codes, then contributes to the F32 accumulator with
+// the per-row scale. The F32 output reuses the original vector epilogue.
+template<WeightType kType, int BN = 128>
 __launch_bounds__(256) __global__
     void RoutedDownF16Kernel(const void* __restrict__ w,
                              const __half* __restrict__ x,
@@ -47,13 +54,16 @@ __launch_bounds__(256) __global__
                              const std::int32_t* __restrict__ pad_bounds,
                              const std::int32_t* __restrict__ rows_in,
                              const std::int32_t* __restrict__ rows_out,
-                             __half* __restrict__ out, std::size_t m,
+                             std::conditional_t<kType == WeightType::kMXFP4, float, __half>*
+                                 __restrict__ out, std::size_t m,
                              std::size_t k) {
-  constexpr int BN = 128;
   constexpr int BK = 2;  // K32 blocks per stage
   constexpr int kTokTiles = BN / 16;
   constexpr bool kQ5 = kType == WeightType::kQ5_1;
-  constexpr int kBlockBytes = kQ5 ? 24 : 34;
+  constexpr bool kMx = kType == WeightType::kMXFP4;
+  using Output = std::conditional_t<kMx, float, __half>;
+  static_assert(BN == 128 || (BN == 64 && kMx));
+  constexpr int kBlockBytes = kMx ? 17 : kQ5 ? 24 : 34;
   // Activation stage: [kb][16-element quarter][token][16 B], as in
   // RoutedF16GEMMKernel, one padding slot per quarter plane.
   constexpr int kActStride = BN + 1;
@@ -61,8 +71,10 @@ __launch_bounds__(256) __global__
   // Epilogue: half the tile's F16 results at a time, rows padded to keep
   // 16-byte alignment and spread the 2-byte writes across banks.
   constexpr int kOutStride = 128 + 8;
-  constexpr int kEpiTokens = 64;
-  constexpr int kEpiBytes = kEpiTokens * kOutStride * 2;
+  constexpr int kStoreRows = 16 / sizeof(Output);
+  constexpr int kStoreChunks = 128 / kStoreRows;
+  constexpr int kEpiTokens = kMx ? 32 : 64;
+  constexpr int kEpiBytes = kEpiTokens * kOutStride * sizeof(Output);
   constexpr int kLdsBytes = kActBytes > kEpiBytes ? kActBytes : kEpiBytes;
   __shared__ __attribute__((aligned(16))) std::uint8_t lds[kLdsBytes];
   auto* s_act = reinterpret_cast<uint4*>(lds);
@@ -135,6 +147,9 @@ __launch_bounds__(256) __global__
         w_high[S][b] = head.y;
         // The 24-byte stride leaves every other code panel only 8-byte aligned.
         __builtin_memcpy(&w_codes[S][b], blk + 8, 16);
+      } else if constexpr (kMx) {
+        w_head[S][b] = *blk;
+        __builtin_memcpy(&w_codes[S][b], blk + 1, 16);
       } else {
         w_head[S][b] = *reinterpret_cast<const std::uint16_t*>(blk);
         __builtin_memcpy(&w_codes[S][b], blk + 2 + (16 * f_c), 16);
@@ -159,7 +174,7 @@ __launch_bounds__(256) __global__
     for (int kb = 0; kb < BK; ++kb) {
       // This lane's K16 half of the row's block, as RoutedF16GEMMKernel
       // forms it: (scale, bias) = (d, 0) for Q8_0, (d, m) for Q5_1.
-      const std::uint32_t scale_bias =
+      const std::uint32_t scale_bias = kMx ? 0x3c00u :
           kQ5 ? w_head[S][kb] : (row_live ? w_head[S][kb] : 0U);
       const __half2 sb = __builtin_bit_cast(__half2, scale_bias);
       const __half2 scale2 = __low2half2(sb);
@@ -173,6 +188,10 @@ __launch_bounds__(256) __global__
         if constexpr (kQ5) {
           nib = ((words[i] >> (4U * f_c)) & 0x0F0F0F0FU) |
                 SpreadHighBits((w_high[S][kb] >> (16 * f_c + 4 * i)) & 0xFU);
+        } else if constexpr (kMx) {
+          const int2 pair = hip_quantized::get_int_from_table_16(
+              static_cast<int>(words[i]), hip_formats::kvalues_mxfp4);
+          nib = static_cast<std::uint32_t>(f_c ? pair.y : pair.x) ^ 0x80808080U;
         } else {
           nib = words[i] ^ 0x80808080U;
         }
@@ -187,6 +206,13 @@ __launch_bounds__(256) __global__
         peer[i] = SwapHalves(own[i]);
       const v16h a_lo = __builtin_bit_cast(v16h, own);
       const v16h a_hi = __builtin_bit_cast(v16h, peer);
+      v8f scales;
+      if constexpr (kMx) {
+        const float local = hip_support::ggml_hip_e8m0_to_fp32(w_head[S][kb]) * 0.5f;
+#pragma unroll
+        for (int i = 0; i < 8; ++i)
+          scales[i] = __shfl(local, 2 * i + half_id, 32);
+      }
 #pragma unroll
       for (int j = 0; j < kTokTiles; ++j) {
         // One token tile's LDS fragments live at a time (a compiler
@@ -204,8 +230,17 @@ __launch_bounds__(256) __global__
         v16h b_hi;
         __builtin_memcpy(&b_lo, &b[0], 32);
         __builtin_memcpy(&b_hi, &b[2], 32);
-        acc[j] = Wmma(a_lo, b_lo, acc[j]);
-        acc[j] = Wmma(a_hi, b_hi, acc[j]);
+        if constexpr (kMx) {
+          v8f partial{};
+          partial = Wmma(a_lo, b_lo, partial);
+          partial = Wmma(a_hi, b_hi, partial);
+#pragma unroll
+          for (int i = 0; i < 8; ++i)
+            acc[j][i] = fmaf(scales[i], partial[i], acc[j][i]);
+        } else {
+          acc[j] = Wmma(a_lo, b_lo, acc[j]);
+          acc[j] = Wmma(a_hi, b_hi, acc[j]);
+        }
       }
     }
   };
@@ -227,9 +262,9 @@ __launch_bounds__(256) __global__
       run_stage.template operator()<1>(kb0 + BK);
   }
 
-  // Lane (token n, rows 2i + half) holds acc[j][i]: stage F16 values per
-  // half tile, then store each token's 128 rows as 16-byte chunks.
-  __half* scratch = reinterpret_cast<__half*>(lds);
+  // Lane (token n, rows 2i + half) holds acc[j][i]. Stage the values
+  // and store each token's 128 rows as 16-byte chunks.
+  Output* scratch = reinterpret_cast<Output*>(lds);
 #pragma unroll
   for (int part = 0; part < BN / kEpiTokens; ++part) {
     if (part * (kEpiTokens / 16) >= live_tok_tiles)
@@ -240,29 +275,34 @@ __launch_bounds__(256) __global__
     for (int jj = 0; jj < kEpiTokens / 16; ++jj) {
       const int j = part * (kEpiTokens / 16) + jj;
 #pragma unroll
-      for (int i = 0; i < 8; ++i)
-        scratch[((jj * 16) + sub_lane) * kOutStride + (wave_id * 16) + (2 * i) +
-                half_id] = __float2half(acc[j][i]);
+      for (int i = 0; i < 8; ++i) {
+        const int slot = ((jj * 16) + sub_lane) * kOutStride + (wave_id * 16) +
+            (2 * i) + half_id;
+        if constexpr (kMx)
+          scratch[slot] = acc[j][i];
+        else
+          scratch[slot] = __float2half(acc[j][i]);
+      }
     }
     __syncthreads();
 #pragma unroll
-    for (int unit = 0; unit < kEpiTokens * 16 / 256; ++unit) {
+    for (int unit = 0; unit < kEpiTokens * kStoreChunks / 256; ++unit) {
       const int flat = (unit * 256) + tid;
-      const int tr = flat / 16;
-      const int chunk = flat % 16;
+      const int tr = flat / kStoreChunks;
+      const int chunk = flat % kStoreChunks;
       const int t = t_local + (part * kEpiTokens) + tr;
-      const int r = r_block + (chunk * 8);
+      const int r = r_block + (chunk * kStoreRows);
       if (t >= bucket_rows || r >= m_i)
         continue;
       const std::int32_t dst = rows_out[bucket_begin + t];
       if (dst < 0)
         continue;
-      const __half* src = scratch + (tr * kOutStride) + (chunk * 8);
-      __half* o = out + (static_cast<std::size_t>(dst) * m) + r;
-      if (m % 8 == 0) {
+      const Output* src = scratch + (tr * kOutStride) + chunk * kStoreRows;
+      Output* o = out + (static_cast<std::size_t>(dst) * m) + r;
+      if (m % kStoreRows == 0) {
         *reinterpret_cast<uint4*>(o) = *reinterpret_cast<const uint4*>(src);
       } else {
-        for (int e = 0; e < 8 && r + e < m_i; ++e)
+        for (int e = 0; e < kStoreRows && r + e < m_i; ++e)
           o[e] = src[e];
       }
     }

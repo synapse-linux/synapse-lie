@@ -123,6 +123,15 @@ bool enqueue(const lie_qwen_routed_request &r, const lie_qwen_routed_bindings &b
         }
 #endif
         return false;
+    case LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN:
+#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151
+        if constexpr (BN == 64 || BN == 128) {
+            hipLaunchKernelGGL((RoutedDownF16Kernel<WeightType::kMXFP4, BN>), grid, threads,
+                0, stream, b.weights, x, b.tiles, b.bounds, b.rows_in, b.rows_out, out, r.m, r.k);
+            return true;
+        }
+#endif
+        return false;
     case LIE_QWEN_ROUTED_F16:
         if constexpr (BN != 128) {
             switch (r.storage_type) {

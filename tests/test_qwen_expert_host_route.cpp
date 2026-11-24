@@ -121,6 +121,19 @@ int main() {
   ud_q4.down.storage_type = LIE_GGUF_MXFP4;
   CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, {true,true,false,false,
         LIE_QWEN_MOE_EPILOGUE_F16}, 128, 10));
+  for (const uint32_t rows : {64u, 128u}) {
+    const auto mx_dispatch = lie_qwen_moe_host_dispatch_select(&ud_q4, {}, 48, 12, 20);
+    CHECK(!mx_dispatch.wmma_experts);
+    CHECK(mx_dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_VEC4);
+    CHECK(lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, rows, 10));
+    CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, 48, 10));
+    ud_q4.prefill = false;
+    CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, rows, 10));
+    ud_q4.prefill = true;
+    ud_q4.gate.storage_type = LIE_GGUF_IQ2_XXS;
+    CHECK(!lie_qwen_moe_mxfp4_wide_down_eligible(&ud_q4, mx_dispatch, rows, 10));
+    ud_q4.gate.storage_type = LIE_GGUF_Q4_K;
+  }
   unsigned cases = 0;
   for (unsigned tokens : {1u, 8u, 9u, 32u, 33u, 64u})
     for (unsigned rows : {1u, 10u, 32u, 33u, 80u})

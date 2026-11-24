@@ -21,7 +21,8 @@ typedef enum {
     LIE_QWEN_ROUTED_Q2_SCALED_HALF_WAVE,
     /* Diagnostic only: exact Q2 down shape, qualified target required. */
     LIE_QWEN_ROUTED_Q2_SCALED_HALF_BANKS,
-    LIE_QWEN_ROUTED_F16_WIDE_DOWN
+    LIE_QWEN_ROUTED_F16_WIDE_DOWN,
+    LIE_QWEN_ROUTED_MXFP4_WIDE_DOWN
 } lie_qwen_routed_operation;
 typedef struct {
     lie_qwen_routed_operation operation;
@@ -47,7 +48,8 @@ typedef struct {
 } lie_qwen_routed_compact_plan;
 /* Refusal leaves output unchanged. No device data access or allocation.
  * Gated F16 retains the original64/128-only tile selection.
- * Ungated BN128 is the Q5_1/Q8_0 wide down projection, K640/M2560. */
+ * Wide down is K640/M2560. It uses F16 activations. Q5_1/Q8_0 stores F16
+ * at BN128. MXFP4 stores F32 at BN64 or BN128. */
 bool lie_qwen_routed_plan_make(const lie_qwen_routed_request *, lie_qwen_routed_plan *);
 /* Common exact-down shape gate; no numerical/phase selector or default change. */
 bool lie_qwen_routed_q2_down_diagnostic_eligible(const lie_qwen_routed_request *);

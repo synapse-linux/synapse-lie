@@ -23,9 +23,8 @@ bool lie_qwen_router_rows_candidate(uint32_t storage_type, uint32_t k,
 lie_qwen_experts_route lie_qwen_experts_route_select(
     const lie_qwen_experts_request *r) {
     if (!r) return LIE_QWEN_EXPERTS_VECTOR;
-    /* MXFP4 appears in the Q2 predictor down projection. Its owned vector
-     * path is admitted for all row counts until a separately qualified tiled
-     * variant exists. Never feed it to the Q4/Q8-only tiled switch. */
+    /* The Q2 predictor and Antirez Q4 use a vector down fallback. The
+     * independent paired-map diagnostic is selected by the MoE executor. */
     if (r->weight.storage_type == LIE_GGUF_MXFP4)
         return LIE_QWEN_EXPERTS_VECTOR;
     const bool tiled=lie_qwen_expert_matrix_rows(r->prefill,r->rows) &&
@@ -112,15 +111,25 @@ lie_qwen_moe_host_dispatch lie_qwen_moe_host_dispatch_select(
         d.epilogue = LIE_QWEN_MOE_EPILOGUE_VEC4;
     return d;
 }
-bool lie_qwen_moe_q4_wide_down_eligible(const lie_qwen_moe_host_request *r,
-    lie_qwen_moe_host_dispatch dispatch, uint32_t pair_rows, uint32_t pair_tiles) {
+static bool wide_down_geometry(const lie_qwen_moe_host_request *r,
+                              lie_qwen_moe_host_dispatch dispatch, uint32_t pair_tiles) {
     return r && r->prefill && r->tokens >= 1024 && r->hidden_size == 2560 &&
-        r->expert_ff == 640 && r->used == 10 && dispatch.wmma_experts &&
-        dispatch.pair_map && pair_rows == 128 && pair_tiles != 0 &&
+        r->expert_ff == 640 && r->used == 10 && dispatch.pair_map && pair_tiles != 0 &&
         r->gate.k == 2560 && r->gate.m == 640 && r->gate.experts == 512 &&
         r->up.k == 2560 && r->up.m == 640 && r->up.experts == 512 &&
-        r->down.k == 640 && r->down.m == 2560 && r->down.experts == 512 &&
+        r->down.k == 640 && r->down.m == 2560 && r->down.experts == 512;
+}
+bool lie_qwen_moe_q4_wide_down_eligible(const lie_qwen_moe_host_request *r,
+    lie_qwen_moe_host_dispatch dispatch, uint32_t pair_rows, uint32_t pair_tiles) {
+    return wide_down_geometry(r, dispatch, pair_tiles) && dispatch.wmma_experts && pair_rows == 128 &&
         (r->down.storage_type == LIE_GGUF_Q5_1 || r->down.storage_type == LIE_GGUF_Q8_0);
+}
+bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *r,
+    lie_qwen_moe_host_dispatch dispatch, uint32_t pair_rows, uint32_t pair_tiles) {
+    return wide_down_geometry(r, dispatch, pair_tiles) && (pair_rows == 64 || pair_rows == 128) &&
+        r->gate.storage_type == LIE_GGUF_Q4_K && r->up.storage_type == LIE_GGUF_Q4_K &&
+        r->down.storage_type == LIE_GGUF_MXFP4 &&
+        dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_VEC4;
 }
 static uint32_t block(uint32_t t) {
     switch (t) {

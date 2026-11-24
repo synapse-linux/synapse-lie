@@ -1,3 +1,36 @@
+## November 24 — Antirez Qwen Q4 MXFP4 tiled prefill
+
+The shared executor has an internal `LIE_QWEN_Q4_MXFP4_WIDE_DOWN=1`
+comparison for the original Antirez Q4 shapes. It reuses the selected
+64- or 128-token gate/up map at prefill, keeps the E8M0 weight scale
+outside the F16 WMMA operand and feeds the existing F32 epilogue.
+The baseline uses the F32 SwiGLU and MXFP4/Q8_1 vector down path.
+The candidate takes F16 activations from the paired gate/up kernel.
+
+On gfx1151, AMD Clang reports 137 and 185 VGPR for the two tile sizes,
+with 17,408 bytes of LDS, wave32 and zero spills in both. The existing
+Q5_1/Q8_0 wide kernels have identical normalized instructions and
+resource descriptors in the same compiler configuration. This verifies
+source composition and code generation. Device numerical and model
+qualification remain open.
+
+The 177,280,286,720-byte Antirez Q4 file is present on the Strix Halo host.
+Its first 12 MiB match the pinned header SHA256. The tensor directory
+places the 102,400,491,520-byte PLE table after about 74.9 GB of model data,
+so qualification must use the disk-backed PLE path. Host scratch and
+device admission still require an actual runtime budget check.
+
+## November 24 — DeepSeek V4.1 Engram GPU stage
+
+The new gfx1151 stage consumes the verified Engram rows. It projects the
+original F16 tensor with a shared-input GPU kernel for one token or
+rocBLAS for a batch. The reference BF16 rounding, per-channel gate and
+text-mask behavior apply before attention. Its C17 contract checks
+buffer sizes, alignment and aliasing before enqueue. Device code and host
+bindings compile. Original-weight GPU execution and full-model session
+integration remain open.
+[Engram stage and upstream provenance](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — Qwen Q4 Gufo wide-down port
 
 The shared HIP executor can select `RoutedDownF16Kernel` for the Unsloth

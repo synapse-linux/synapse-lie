@@ -9,12 +9,12 @@
 namespace lie::routed_reference {
 using hipStream_t=void*;
 struct __half {std::uint16_t value;};
-enum class WeightType:std::uint32_t {kQ5_1=7,kQ8_0=8,kQ2_K=10,kQ4_K=12,kQ5_K=13,kIQ2_XXS=16};
+enum class WeightType:std::uint32_t {kQ5_1=7,kQ8_0=8,kQ2_K=10,kQ4_K=12,kQ5_K=13,kIQ2_XXS=16,kMXFP4=39};
 struct dim3 {uint32_t x,y,z;dim3(uint32_t a=1,uint32_t b=1,uint32_t c=1):x(a),y(b),z(c){}};
 struct KernelTag {const char* kernel;uint32_t type,bm,bn,bk;bool pair,packed,scaled;};
 inline constexpr KernelTag RoutedQ2WaveStageKernel{"RoutedQ2WaveStageKernel",10,128,48,2,false,false,true};
-template<WeightType T>
-inline constexpr KernelTag RoutedDownF16Kernel{"RoutedDownF16Kernel",uint32_t(T),128,128,2,false,false,false};
+template<WeightType T,int BN=128>
+inline constexpr KernelTag RoutedDownF16Kernel{"RoutedDownF16Kernel",uint32_t(T),128,BN,2,false,false,false};
 template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>
 inline constexpr KernelTag RoutedF16GEMMKernel{"RoutedF16GEMMKernel",uint32_t(T),BM,BN,BK,Pair,Packed,Scaled};
 template<WeightType T,int BM,int BN,int BK,bool Pair=false,bool Packed=false,bool Scaled=false>

@@ -90,6 +90,9 @@ lie_qwen_moe_host_dispatch lie_qwen_moe_host_dispatch_select(
  * paired gate/up map at BN128. Decode and MXFP4 keep their original routes. */
 bool lie_qwen_moe_q4_wide_down_eligible(const lie_qwen_moe_host_request *,
     lie_qwen_moe_host_dispatch, uint32_t pair_rows, uint32_t pair_tiles);
+/* Opt-in Antirez Q4 prefill with the existing paired map and F32 epilogue. */
+bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *,
+    lie_qwen_moe_host_dispatch, uint32_t pair_rows, uint32_t pair_tiles);
 typedef enum {
     LIE_QWEN_MOE_VECTOR,
     LIE_QWEN_MOE_GROUP_SLOTS,
