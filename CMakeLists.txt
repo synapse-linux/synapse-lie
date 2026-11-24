@@ -2471,6 +2471,7 @@ add_library(lie_deepseek41_model STATIC src/models/deepseek41_model.c
                                       src/models/deepseek41_resident.c
                                       src/models/deepseek41_session_layout.c
                                       src/models/deepseek41_session_bind.c
+                                      src/models/deepseek41_forward.c
                                       src/models/deepseek41_attention_project.c
                                       src/models/deepseek41_activation.c
                                       src/models/deepseek41_kv.c
@@ -2507,12 +2508,13 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
                                       src/models/deepseek41_ffn_hip.c
                                       src/models/deepseek41_readout_hip.c
                                       src/models/deepseek41_resident_hip.c
+                                      src/models/deepseek41_forward_hip.c
                                       kernels/hip/deepseek41_activation.hip
                                       kernels/hip/deepseek41_kv.hip
                                       kernels/hip/deepseek41_kv_publish.hip)
   set_target_properties(lie_deepseek41_hip PROPERTIES HIP_STANDARD 20 HIP_STANDARD_REQUIRED ON)
   target_include_directories(lie_deepseek41_hip PRIVATE src/models)
-  target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model PRIVATE hip::host roc::rocblas)
+  target_link_libraries(lie_deepseek41_hip PUBLIC lie_deepseek41_model PRIVATE hip::host roc::rocblas lie_wake)
 endif()
 add_executable(deepseek41-gguf-inspect EXCLUDE_FROM_ALL tools/deepseek41-gguf-inspect.c)
 target_compile_features(deepseek41-gguf-inspect PRIVATE c_std_17)

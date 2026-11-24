@@ -284,9 +284,28 @@ The 1017 header dry run checked all 40 layers at the beginning and
 end of prefill and at single-token decode across six context
 configurations. The 1M/chunk2048/96-route plan uses 6,721,384,448 bytes
 of KV per sequence and 2,552,567,808 bytes of scratch per operation.
-These are layout extents. The host check did not allocate device
-memory. The model provider must allocate the arenas and drive the
-layer, cache-loan and operation state transitions.
+These are layout extents. The host check allocated no device memory.
+
+The C17 chunk driver now binds the layout for one text sequence. It
+starts both asynchronous Engram tickets with the embedding submission,
+then advances through attention and FFN preparation, ordered routed
+windows and FFN expansion for all 40 layers. The two Engram tensors
+are projected only at their designated layers. The HIP transport uses
+one caller-owned stream, reads back the routed IDs and sends a wake
+after recording each completion event. After the final row's logits
+return, finish commits the physical KV position and Engram history
+together. On partial failure the owner explicitly drains before
+releasing live spans. A discarded chunk that may have written KV
+invalidates the sequence. Host tests exercise every stage and split
+window with a transport recorder and actual sparse-fixture Engram
+readers.
+
+The shared core still needs to allocate and drive generic cache loans
+with the region API. The provider must bind model and sequence
+lifetimes, poll both reader FDs, price and allocate host and device
+arenas and publish the shared bench/server entry points. The chunk
+driver provides no speculative, batched or visual path. Original
+weight inference and GPU numerical qualification remain open.
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
@@ -308,9 +327,6 @@ oracles and a CPU cache transport. A later host comparison against
 `ds4_engram.c` used the official header to verify 48,768 row indices.
 An exhaustive codec comparison verified 64,210 valid code/scale pairs and
 1,326 refusals. The original model payload was not used by these checks.
-The model still needs a provider that connects the V4.1 attention and
-compression graph, the compiled Engram stage, routed regions and
-generated token state to the shared LIE model/session entry points.
 
 ## Source references
 

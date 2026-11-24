@@ -4,6 +4,7 @@
 #include "lie/deepseek41_engram_stage.h"
 #include "lie/deepseek41_experts.h"
 #include "lie/deepseek41_expert_sources.h"
+#include "lie/deepseek41_forward.h"
 #include "lie/deepseek41_model.h"
 #include "lie/deepseek41_resident.h"
 #include "lie/deepseek41_session_layout.h"
@@ -748,6 +749,175 @@ static void test_session_layout(const lie_deepseek41_model_metadata *owner,
     lie_deepseek41_resident_plan_close(&fixed);
 }
 
+typedef struct {
+    lie_expert_view view;
+    unsigned submitted[LIE_DS41_READOUT + 1u], engram_stages, polls;
+    bool fail_poll, fail_drain;
+} forward_recorder;
+
+static lie_status record_forward(void *ptr, const lie_deepseek41_forward_launch *l, lie_error *error) {
+    (void)error;
+    forward_recorder *r = ptr;
+    r->submitted[l->stage]++;
+    r->polls = 0;
+    switch (l->stage) {
+    case LIE_DS41_INPUT:
+        assert(l->tokens[0] == 9);
+        assert(l->embed.residual.data);
+        break;
+    case LIE_DS41_LAYER_PREPARE:
+        assert((l->engram_rows != NULL) == (l->request.layer == 1u || l->request.layer == 14u));
+        r->engram_stages += l->engram_rows != NULL;
+        for (uint32_t i = 0; i < l->request.rows * LIE_DEEPSEEK41_EXPERTS_PER_TOKEN; ++i)
+            l->selected[i] = (int32_t)((l->request.layer + i) % LIE_DEEPSEEK41_EXPERTS);
+        break;
+    case LIE_DS41_ROUTED:
+        for (uint32_t i = 0; i < l->count; ++i) {
+            assert((uintptr_t)l->slots[i].gate ==
+                   (uintptr_t)r->view.parts[0] + r->view.slots[i] * r->view.stride[0]);
+            assert((uintptr_t)l->slots[i].up ==
+                   (uintptr_t)r->view.parts[1] + r->view.slots[i] * r->view.stride[1]);
+            assert((uintptr_t)l->slots[i].down ==
+                   (uintptr_t)r->view.parts[2] + r->view.slots[i] * r->view.stride[2]);
+        }
+        break;
+    case LIE_DS41_LAYER_EXPAND:
+        assert(l->layer->ffn.output_residual.data);
+        break;
+    case LIE_DS41_READOUT:
+        assert(l->readout.logits.data);
+        l->logits[0] = 42.0f;
+        break;
+    }
+    return LIE_OK;
+}
+
+static lie_status poll_forward(void *ptr, bool *done, lie_error *error) {
+    (void)error;
+    forward_recorder *r = ptr;
+    if (r->fail_poll)
+        return LIE_BACKEND_FAILED;
+    *done = r->polls++ != 0u;
+    return LIE_OK;
+}
+
+static lie_status drain_forward(void *ptr, lie_error *error) {
+    (void)error;
+    return ((forward_recorder *)ptr)->fail_drain ? LIE_BACKEND_FAILED : LIE_OK;
+}
+
+static void complete_forward_window(lie_deepseek41_forward **op, uint64_t serial, uint32_t start,
+    uint32_t count, const lie_expert_view *view) {
+    assert(lie_deepseek41_forward_submit(*op, serial, start, count, view, NULL) == LIE_OK);
+    assert(lie_deepseek41_forward_advance(*op, serial, start, count, NULL) == LIE_INVALID);
+    assert(lie_deepseek41_forward_close(op, NULL) == LIE_INVALID && *op);
+    bool done = true;
+    assert(lie_deepseek41_forward_poll(*op, serial, start, &done, NULL) == LIE_OK && !done);
+    for (unsigned retry = 0; !done && retry < 1000u; ++retry) {
+        assert(lie_deepseek41_forward_poll(*op, serial, start, &done, NULL) == LIE_OK);
+        if (!done) {
+            const struct timespec delay = {0, 1000000};
+            (void)nanosleep(&delay, NULL);
+        }
+    }
+    assert(done);
+    assert(lie_deepseek41_forward_advance(*op, serial, start, count, NULL) == LIE_OK);
+}
+
+static void test_forward(const lie_deepseek41_model_metadata *owner,
+    const lie_deepseek41_model_metadata_info *info, const lie_deepseek41_engram *engram) {
+    enum { ROWS = 3u, CAPACITY = 4u, ROUTES = ROWS * LIE_DEEPSEEK41_EXPERTS_PER_TOKEN };
+    lie_deepseek41_resident_plan *fixed = NULL;
+    assert(lie_deepseek41_resident_plan_open(owner, &fixed, NULL) == LIE_OK);
+    const lie_deepseek41_gguf_catalog *catalog = info->catalog;
+    lie_deepseek41_session_layout layout;
+    assert(lie_deepseek41_session_layout_make(&catalog->config, 16u, ROWS, 1u, CAPACITY, &layout));
+    const uint32_t slots[] = {3u, 0u, 2u, 1u};
+    forward_recorder recorder = {
+        .view = {.slots = slots, .part_count = LIE_DEEPSEEK41_EXPERT_PARTS, .model_domain = info->model_domain}
+    };
+    lie_deepseek41_forward_config config = {
+        .catalog = catalog, .layout = &layout, .engram = engram, .model_domain = info->model_domain,
+        .arenas = {
+            .kv = {(void *)(uintptr_t)UINT64_C(0x10000000000), layout.kv_bytes},
+            .scratch = {(void *)(uintptr_t)UINT64_C(0x20000000000), layout.scratch_bytes},
+            .fixed = {fixed, {(void *)(uintptr_t)UINT64_C(0x30000000000),
+                             lie_deepseek41_resident_plan_sizes(fixed).arena_bytes}}
+        },
+        .device = {&recorder, 7u, record_forward, poll_forward, drain_forward}
+    };
+    lie_deepseek41_expert_operand_plan expert;
+    assert(lie_deepseek41_expert_plan(catalog, 0, &expert, NULL) == LIE_OK);
+    for (uint32_t i = 0; i < LIE_DEEPSEEK41_EXPERT_PARTS; ++i) {
+        recorder.view.parts[i] = (void *)(uintptr_t)(UINT64_C(0x40000000000) + i * UINT64_C(0x10000000000));
+        recorder.view.stride[i] = (expert.part[i].bytes + 255u) & ~UINT64_C(255);
+        config.expert_arena_bytes[i] = CAPACITY * recorder.view.stride[i];
+    }
+    const size_t host_bytes = lie_deepseek41_forward_host_bytes(ROWS, CAPACITY);
+    void *host = malloc(host_bytes);
+    assert(host);
+    const int32_t ids[ROWS] = {9, 6, 200};
+    lie_deepseek41_frontier frontier;
+    lie_deepseek41_frontier_init(&frontier);
+    lie_deepseek41_forward *op = NULL;
+    lie_region_region region;
+    assert(lie_deepseek41_forward_begin(&config, &frontier, ids, ROWS, true,
+                                        host, host_bytes - 1u, &op, NULL) == LIE_BUFFER_SMALL);
+    assert(!op && !frontier.busy);
+    assert(lie_deepseek41_forward_begin(&config, &frontier, ids, ROWS, true,
+                                        host, host_bytes, &op, NULL) == LIE_OK);
+    uint64_t serial = 1u;
+    assert(lie_deepseek41_forward_next(op, &region, NULL) == LIE_OK && region.serial == serial &&
+           !region.complete && !region.count && region.consumer_queue == 7u);
+    complete_forward_window(&op, serial++, 0u, 0u, NULL);
+    for (uint32_t layer = 0; layer < LIE_DEEPSEEK41_LAYERS; ++layer) {
+        complete_forward_window(&op, serial++, 0u, 0u, NULL);
+        for (uint32_t start = 0; start < ROUTES; start += CAPACITY) {
+            assert(lie_deepseek41_forward_next(op, &region, NULL) == LIE_OK &&
+                   region.serial == serial && !region.complete && region.count == ROUTES);
+            for (uint32_t i = 0; i < ROUTES; ++i)
+                assert(region.keys[i] == layer * LIE_DEEPSEEK41_EXPERTS +
+                       (layer + i) % LIE_DEEPSEEK41_EXPERTS);
+            recorder.view.count = ROUTES - start < CAPACITY ? ROUTES - start : CAPACITY;
+            complete_forward_window(&op, serial, start, recorder.view.count, &recorder.view);
+        }
+        ++serial;
+        complete_forward_window(&op, serial++, 0u, 0u, NULL);
+    }
+    complete_forward_window(&op, serial++, 0u, 0u, NULL);
+    assert(lie_deepseek41_forward_next(op, &region, NULL) == LIE_OK && region.serial == serial &&
+           region.complete && !region.keys && !region.count && !region.consumer_queue);
+    assert(recorder.submitted[LIE_DS41_INPUT] == 1u && recorder.submitted[LIE_DS41_READOUT] == 1u);
+    assert(recorder.submitted[LIE_DS41_LAYER_PREPARE] == LIE_DEEPSEEK41_LAYERS &&
+           recorder.submitted[LIE_DS41_LAYER_EXPAND] == LIE_DEEPSEEK41_LAYERS &&
+           recorder.submitted[LIE_DS41_ROUTED] == LIE_DEEPSEEK41_LAYERS * ((ROUTES + CAPACITY - 1u) / CAPACITY));
+    assert(recorder.engram_stages == LIE_DEEPSEEK41_ENGRAM_COUNT);
+    assert(frontier.position == 0u && frontier.busy);
+    const float *logits = NULL;
+    assert(lie_deepseek41_forward_finish(op, &logits, NULL) == LIE_OK && logits[0] == 42.0f);
+    assert(lie_deepseek41_forward_finish(op, &logits, NULL) == LIE_INVALID);
+    assert(lie_deepseek41_forward_close(&op, NULL) == LIE_OK && !op);
+    assert(frontier.position == ROWS && !frontier.busy && frontier.usable);
+    const lie_deepseek41_engram_history committed = frontier.history;
+
+    assert(lie_deepseek41_forward_begin(&config, &frontier, ids, 1u, false,
+                                        host, host_bytes, &op, NULL) == LIE_OK);
+    complete_forward_window(&op, 1u, 0u, 0u, NULL);
+    assert(lie_deepseek41_forward_submit(op, 2u, 0u, 0u, NULL, NULL) == LIE_OK);
+    recorder.fail_poll = recorder.fail_drain = true;
+    bool done = false;
+    assert(lie_deepseek41_forward_poll(op, 2u, 0u, &done, NULL) == LIE_BACKEND_FAILED);
+    assert(lie_deepseek41_forward_drain(op, NULL) == LIE_BACKEND_FAILED);
+    assert(lie_deepseek41_forward_close(&op, NULL) == LIE_INVALID && frontier.busy);
+    recorder.fail_drain = false;
+    assert(lie_deepseek41_forward_drain(op, NULL) == LIE_OK);
+    assert(lie_deepseek41_forward_close(&op, NULL) == LIE_OK && !op);
+    assert(frontier.position == ROWS && !frontier.busy && !frontier.usable);
+    assert(!memcmp(&committed, &frontier.history, sizeof(committed)));
+    free(host);
+    lie_deepseek41_resident_plan_close(&fixed);
+}
+
 static void test_model_metadata_owner(void){
     char path[64];write_sparse_catalog_fixture(path, false);lie_error error={{0}};
     lie_deepseek41_model_metadata *owner=NULL;
@@ -791,6 +961,7 @@ static void test_model_metadata_owner(void){
     lie_deepseek41_engram *engram = NULL;
     assert(lie_deepseek41_model_engram_open(owner, &row_options, &engram, &error) == LIE_OK);
     test_engram_rows(engram);
+    test_forward(owner, &info, engram);
     char misaligned_path[64];
     write_sparse_catalog_fixture(misaligned_path, true);
     lie_deepseek41_model_metadata *misaligned = NULL;
