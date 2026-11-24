@@ -147,10 +147,26 @@ F16 or Q8_0 weight bytes. Tuned prefill variants and numeric GPU
 qualification remain open. The bounded original 1017 header admitted
 395 active attention tensors across all 40 layers. The host recorder
 checked the projection order, optional layer roles and refusal before
-enqueue. The layer accepts the flat residual after hyper-connection
-collapse. Routed execution and session ownership remain provider work.
+enqueue. This entry point accepts the flat residual after hyper-connection
+collapse.
 [Pinned DS4 attention projections](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42839).
 [Pinned DS4 Q8 F32 projection](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_q8.cuh#L345).
+
+The hyper-connection attention entry point takes the four-channel
+residual and binds the F16 projection, F32 scales and F32 bias.
+Collapse uses the previous sublayer's pre coefficients or the model's
+initial coefficients. The new split uses the pinned 20 Sinkhorn
+iterations and feeds expansion and the next sublayer. Expansion
+rounds its output to BF16. A caller can use the same prepare and expand
+stages for FFN with its own tensors and shared plus routed output.
+Layer-zero Engram addition is supplied by the caller before attention.
+The official header admitted 80 weight triples across attention and FFN.
+Host tests cover the split, alias refusal and enqueue order. AMD Clang
+compiled the stage and ordered singleton F16 projection for gfx1151.
+GPU numeric comparison, the tuned batch projection, routed FFN and
+session ownership remain open.
+[Pinned DS4 AMD hyper-connections](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_hc.cuh#L6).
+[Pinned DS4 attention graph](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42706).
 
 | Official 1017 Q2 descriptor | Value |
 |---|---:|

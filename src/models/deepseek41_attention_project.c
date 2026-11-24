@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-#include "lie/deepseek41_attention_project.h"
+#include "deepseek41_attention_project_internal.h"
 #include "deepseek41_device_internal.h"
 
 static const size_t tensor_offsets[LIE_DEEPSEEK41_ATTN_WEIGHT_COUNT] = {
@@ -35,7 +35,7 @@ static bool weight_view(const lie_deepseek41_gguf_catalog *catalog,
     const lie_deepseek41_config *c = &catalog->config;
     const uint32_t h = c->hidden, k = c->query_rank, d = LIE_DEEPSEEK41_HEAD_WIDTH;
     const uint32_t index = LIE_DEEPSEEK41_INDEX_WIDTH, ih = LIE_DEEPSEEK41_INDEX_HEADS;
-    if (h != 5120u || k != 1280u || c->output_rank != 1024u || r->heads != LIE_DEEPSEEK41_HEADS ||
+    if (h != LIE_DEEPSEEK41_HIDDEN || k != 1280u || c->output_rank != 1024u || r->heads != LIE_DEEPSEEK41_HEADS ||
         c->output_groups != LIE_DEEPSEEK41_OUTPUT_GROUPS ||
         !lie_deepseek41_attention_layer_plan_make(c, r->layer, r->context, r->start,
                                                   r->rows, r->heads, r->prefill, layer))
@@ -109,12 +109,15 @@ static bool normalize(lie_deepseek41_attention_operator *out, uint32_t rows,
     return true;
 }
 
-bool lie_deepseek41_attention_project_bind(const lie_deepseek41_gguf_catalog *catalog,
+bool lie_deepseek41_attention_project_bind_live(const lie_deepseek41_gguf_catalog *catalog,
     const lie_deepseek41_attention_layer_request *r, const lie_deepseek41_attention_project_buffers *b,
+    const lie_deepseek41_device_span *live, size_t live_count,
     lie_deepseek41_attention_project_binding *out) {
     lie_deepseek41_attention_weight_view view;
     lie_deepseek41_attention_layer_plan layer;
-    if (!b || !out || !weight_view(catalog, r, &view, &layer))
+    enum { extra_spans = 9 };
+    if (!b || !out || live_count > extra_spans || (live_count && !live) ||
+        !weight_view(catalog, r, &view, &layer))
         return false;
     lie_deepseek41_attention_project_binding p = {.layer = b->layer};
     const lie_deepseek41_device_span *weights = b->weight;
@@ -168,8 +171,9 @@ bool lie_deepseek41_attention_project_bind(const lie_deepseek41_gguf_catalog *ca
         p.layer.index_queries, p.layer.index_weights
     };
     enum { activation_count = sizeof(activations) / sizeof(*activations) };
-    lie_deepseek41_device_span spans[activation_count + LIE_DEEPSEEK41_ATTN_WEIGHT_COUNT];
-    size_t bytes[activation_count + LIE_DEEPSEEK41_ATTN_WEIGHT_COUNT];
+    enum { stage_spans = activation_count + LIE_DEEPSEEK41_ATTN_WEIGHT_COUNT };
+    lie_deepseek41_device_span spans[stage_spans + extra_spans];
+    size_t bytes[stage_spans + extra_spans];
     for (size_t i = 0; i < activation_count; ++i) {
         spans[i] = activations[i];
         bytes[i] = activations[i].data ? activations[i].bytes : 0u;
@@ -180,8 +184,18 @@ bool lie_deepseek41_attention_project_bind(const lie_deepseek41_gguf_catalog *ca
             return false;
         bytes[activation_count + i] = view.tensor[i] ? (size_t)view.tensor[i]->data_bytes : 0u;
     }
-    if (!lie_deepseek41_spans_valid(spans, bytes, NULL, sizeof(spans) / sizeof(*spans)))
+    for (size_t i = 0; i < live_count; ++i) {
+        spans[stage_spans + i] = live[i];
+        bytes[stage_spans + i] = live[i].bytes;
+    }
+    if (!lie_deepseek41_spans_valid(spans, bytes, NULL, stage_spans + live_count))
         return false;
     *out = p;
     return true;
+}
+
+bool lie_deepseek41_attention_project_bind(const lie_deepseek41_gguf_catalog *catalog,
+    const lie_deepseek41_attention_layer_request *r, const lie_deepseek41_attention_project_buffers *b,
+    lie_deepseek41_attention_project_binding *out) {
+    return lie_deepseek41_attention_project_bind_live(catalog, r, b, NULL, 0, out);
 }

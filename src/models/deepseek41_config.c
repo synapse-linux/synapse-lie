@@ -93,7 +93,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         return invalid(&r, "general.architecture");
 
     static const struct { const char *suffix; uint64_t value; } integers[] = {
-        {"vocab_size",129280}, {"hidden_size",5120}, {"moe_intermediate_size",2304},
+        {"vocab_size",129280}, {"hidden_size",LIE_DEEPSEEK41_HIDDEN}, {"moe_intermediate_size",2304},
         {"num_hidden_layers",40}, {"num_attention_heads",64}, {"num_key_value_heads",1},
         {"head_dim",512}, {"qk_rope_head_dim",64}, {"q_lora_rank",1280},
         {"o_lora_rank",1024}, {"o_groups",8}, {"n_routed_experts",384},
@@ -103,7 +103,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         {"index_topk",LIE_DEEPSEEK41_POSITION_TOPK},
         {"candidate_source_layer_id",LIE_DEEPSEEK41_CANDIDATE_SOURCE_LAYER},
         {"candidate_topk_blocks",LIE_DEEPSEEK41_BLOCK_TOPK},
-        {"candidate_block_size",LIE_DEEPSEEK41_CANDIDATE_BLOCK}, {"hc_mult",4}, {"hc_sinkhorn_iters",20},
+        {"candidate_block_size",LIE_DEEPSEEK41_CANDIDATE_BLOCK}, {"hc_mult",LIE_DEEPSEEK41_HC_CHANNELS}, {"hc_sinkhorn_iters",LIE_DEEPSEEK41_HC_SINKHORN_ITERATIONS},
         {"rope_theta",10000}, {"compress_rope_theta",160000},
         {"engram.compressed_vocab_size",99092}
     };
@@ -114,7 +114,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         if (exact_u64(&r,key,integers[i].value)!=LIE_OK) return LIE_INVALID;
     }
     static const struct { const char *suffix; float value; } floats[] = {
-        {"rms_norm_eps",LIE_DEEPSEEK41_RMS_EPSILON}, {"hc_eps",1.0e-6f}, {"swiglu_limit",10.0f},
+        {"rms_norm_eps",LIE_DEEPSEEK41_RMS_EPSILON}, {"hc_eps",LIE_DEEPSEEK41_HC_EPSILON}, {"swiglu_limit",10.0f},
         {"routed_scaling_factor",1.5f}, {"rope_scaling.factor",16.0f},
         {"rope_scaling.beta_fast",32.0f}, {"rope_scaling.beta_slow",1.0f},
         {"rope_scaling.original_max_position_embeddings",65536.0f}
@@ -151,16 +151,16 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
 
     lie_deepseek41_config config = {
         .abi_version=LIE_DEEPSEEK41_CONFIG_ABI,.struct_bytes=sizeof(config),
-        .layers=40,.hidden=5120,.vocabulary=129280,.expert_width=2304,
+        .layers=40,.hidden=LIE_DEEPSEEK41_HIDDEN,.vocabulary=129280,.expert_width=2304,
         .experts=384,.experts_per_token=6,.shared_experts=1,
         .context=LIE_DEEPSEEK41_PHYSICAL_CONTEXT,.attention_heads=64,.kv_heads=1,.head_dim=512,
         .rotary_dim=64,.sliding_window=128,.query_rank=1280,.output_rank=1024,
         .output_groups=8,.index_heads=LIE_DEEPSEEK41_INDEX_HEADS,.index_head_dim=LIE_DEEPSEEK41_INDEX_WIDTH,
         .index_topk=LIE_DEEPSEEK41_POSITION_TOPK,
-        .hyper_connections=4,.sinkhorn_iterations=20,.candidate_source_layer=LIE_DEEPSEEK41_CANDIDATE_SOURCE_LAYER,
+        .hyper_connections=LIE_DEEPSEEK41_HC_CHANNELS,.sinkhorn_iterations=LIE_DEEPSEEK41_HC_SINKHORN_ITERATIONS,.candidate_source_layer=LIE_DEEPSEEK41_CANDIDATE_SOURCE_LAYER,
         .candidate_topk_blocks=LIE_DEEPSEEK41_BLOCK_TOPK,
         .candidate_block_size=LIE_DEEPSEEK41_CANDIDATE_BLOCK,
-        .rms_epsilon=LIE_DEEPSEEK41_RMS_EPSILON,.hyper_connection_epsilon=1.0e-6f,
+        .rms_epsilon=LIE_DEEPSEEK41_RMS_EPSILON,.hyper_connection_epsilon=LIE_DEEPSEEK41_HC_EPSILON,
         .swiglu_limit=10.0f,.routed_scaling=1.5f,.rope_theta=10000.0f,
         .compressed_rope_theta=160000.0f,.rope_scale=16.0f,
         .rope_beta_fast=32.0f,.rope_beta_slow=1.0f,

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-#include "lie/deepseek41_attention_project.h"
+#include "lie/deepseek41_hc_attention.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -46,6 +46,22 @@ bool lie_hip_deepseek41_attention_layer(const lie_deepseek41_config *config,
     assert(stream == &dispatches && lie_deepseek41_attention_layer_bind(config, r, b, &p));
     assert(dispatches > 6u && p.layer.refresh_selection);
     seen_attention = true;
+    return ++dispatches != fail_at;
+}
+
+bool lie_hip_deepseek41_hc_prepare(const lie_deepseek41_hc_prepare_request *r,
+    const lie_deepseek41_hc_prepare_buffers *b, void *stream) {
+    lie_deepseek41_hc_prepare_plan plan;
+    assert(stream == &dispatches && dispatches == 0u && r->previous == LIE_DEEPSEEK41_HC_SPLIT);
+    assert(lie_deepseek41_hc_prepare_bind(r, b, &plan) && plan.previous_stride == 24u);
+    return ++dispatches != fail_at;
+}
+
+bool lie_hip_deepseek41_hc_expand(const lie_deepseek41_hc_expand_request *r,
+    const lie_deepseek41_hc_expand_buffers *b, void *stream) {
+    lie_gpu_launch_grid grid;
+    assert(stream == &dispatches && dispatches == 14u && seen_attention && seen_grouped);
+    assert(!r->add && lie_deepseek41_hc_expand_bind(r, b, &grid));
     return ++dispatches != fail_at;
 }
 
@@ -111,6 +127,9 @@ static void dense_geometry(void) {
     r.type = LIE_GGUF_F16;
     assert(lie_deepseek41_dense_plan_make(&r, &p));
     assert(!p.shared_bytes && p.grid.threads == 256u);
+    r.rows = 1;
+    assert(lie_deepseek41_dense_plan_make(&r, &p));
+    assert(!p.shared_bytes && p.grid.threads == 32u && p.grid.x == r.outputs);
 }
 
 static void project_sequence(void) {
@@ -167,6 +186,37 @@ static void project_sequence(void) {
     b.low.bytes = 3u * 8192u * sizeof(float);
     assert(!lie_hip_deepseek41_attention_project(&catalog, &r, &b, &dispatches));
     assert(dispatches == 0);
+    b.low = geometry_span(3u * 8192u * sizeof(float));
+
+    catalog.config.hyper_connections = LIE_DEEPSEEK41_HC_CHANNELS;
+    catalog.config.sinkhorn_iterations = LIE_DEEPSEEK41_HC_SINKHORN_ITERATIONS;
+    lie_gguf_tensor_info hc_info[3];
+    tensor(&catalog.layers[2].hc_attn_fn, &hc_info[0], LIE_GGUF_F16, 20480u, 24u);
+    tensor(&catalog.layers[2].hc_attn_scale, &hc_info[1], LIE_GGUF_F32, 3u, 0);
+    tensor(&catalog.layers[2].hc_attn_base, &hc_info[2], LIE_GGUF_F32, 24u, 0);
+    const size_t residual_bytes = 3u * 20480u * sizeof(float);
+    const size_t split_bytes = 3u * 24u * sizeof(float);
+    lie_deepseek41_hc_attention_buffers hc = {
+        .attention = b, .output_residual = geometry_span(residual_bytes),
+        .hc = {
+            .residual = geometry_span(residual_bytes), .prior = geometry_span(split_bytes),
+            .flat_norm = geometry_span(residual_bytes), .mix = geometry_span(split_bytes),
+            .split = geometry_span(split_bytes), .collapsed = b.hidden,
+            .weights = {
+                geometry_span((size_t)hc_info[0].data_bytes),
+                geometry_span((size_t)hc_info[1].data_bytes),
+                geometry_span((size_t)hc_info[2].data_bytes)
+            }
+        }
+    };
+    seen_attention = false;
+    seen_grouped = false;
+    assert(lie_hip_deepseek41_hc_attention(&catalog, &r, &hc, &dispatches));
+    assert(dispatches == 15u);
+    dispatches = 0;
+    hc.hc.flat_norm.data = hc.attention.layer.query.data;
+    assert(!lie_hip_deepseek41_hc_attention(&catalog, &r, &hc, &dispatches));
+    assert(dispatches == 0);
 }
 
 static void real_catalog(const char *path) {
@@ -182,11 +232,14 @@ static void real_catalog(const char *path) {
             .layer = il, .context = 32768u, .start = 20000u, .rows = 3u, .heads = 64u, .prefill = true
         };
         assert(lie_deepseek41_attention_weights_view(&catalog, &r, &view));
+        lie_deepseek41_hc_weight_view hc;
+        assert(lie_deepseek41_hc_weights_view(&catalog, il, false, &hc));
+        assert(lie_deepseek41_hc_weights_view(&catalog, il, true, &hc));
         for (size_t i = 0; i < LIE_DEEPSEEK41_ATTN_WEIGHT_COUNT; ++i)
             active += view.tensor[i] != NULL;
     }
     assert(active == 395u);
-    printf("Original header: %u active attention tensors admitted across all 40 layers.\n", active);
+    printf("Original header: %u active attention tensors and 80 HC triples admitted across all 40 layers.\n", active);
     lie_gguf_close(&file);
 }
 

@@ -3926,7 +3926,8 @@ The Strix Halo Q4 wide-down port and the Antirez Q4 export have separate
 [DeepSeek V4.1 Flash-1017](docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md)
 has host integration for model metadata, tokenizer, expert sources and Engram.
 The HIP stages for Engram, raw and compressed KV publication, sparse
-attention, activation rounding and RoPE compile for gfx1151. The full device executor is in development.
+attention, hyper-connections, activation rounding and RoPE compile for
+gfx1151. The full device executor is in development.
 Original Q2/IQ2 weights also pass the current Strix Halo
 [functional checks](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/README.md#current-q2-and-native-walk-qualification--october-8),
 including incremental prefill, state restoration and two-user batch output parity.

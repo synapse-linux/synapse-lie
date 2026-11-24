@@ -1,3 +1,16 @@
+## November 24 — DeepSeek V4.1 hyper-connections in the attention graph
+
+The attention graph now takes the four-channel residual and the previous
+sublayer's split. It collapses the residual using the previous split and
+computes the next split with the official 20 Sinkhorn iterations. The
+attention result expands through the new split and rounds to BF16. The
+official 1017 header admitted all 80 attention and FFN weight triples.
+The gfx1151 kernels compiled in wave32 with zero private segment. Host
+tests cover the arithmetic and verify stream order and alias rejection.
+Full routed FFN, session integration and original-weight GPU parity
+remain open.
+[Original model device stages](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 original attention weight binding
 
 The attention layer now accepts the collapsed model residual and binds

@@ -24,7 +24,8 @@ bool lie_deepseek41_dense_plan_make(const lie_deepseek41_dense_request *r,
     const uint64_t weight = weight_row * r->groups * r->outputs;
     if (input > SIZE_MAX || output > SIZE_MAX || weight > SIZE_MAX)
         return false;
-    const uint32_t waves = r->inputs <= 8192u ? 32u : 8u;
+    const bool ordered = r->type == LIE_GGUF_F16 && r->rows == 1u && r->inputs > 8192u;
+    const uint32_t waves = ordered ? 1u : (r->inputs <= 8192u ? 32u : 8u);
     *out = (lie_deepseek41_dense_plan){
         .input_bytes = (size_t)input, .output_bytes = (size_t)output,
         .weight_bytes = (size_t)weight, .weight_row_bytes = (size_t)weight_row,

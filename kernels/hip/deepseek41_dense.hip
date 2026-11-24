@@ -63,6 +63,28 @@ __global__ void projection(float *output, const unsigned char *weights, const fl
         output[((size_t)token * r.groups + group) * r.outputs + column] = r.round_bf16 ? bf16(sum) : sum;
 }
 
+// Wide F16 singleton uses DS4's ordered contiguous chunks, not a wave tree.
+__global__ void projection_f16_ordered(float *output, const __half *weights, const float *input,
+                                       lie_deepseek41_dense_request r) {
+    __shared__ float partial[32];
+    const uint32_t group = blockIdx.z, unit = blockIdx.x, lane = threadIdx.x;
+    const uint32_t chunk = (r.inputs + 31u) / 32u;
+    const uint32_t begin = lane * chunk, end = min(r.inputs, begin + chunk);
+    const __half *w = weights + ((size_t)group * r.outputs + unit) * r.inputs;
+    const float *x = input + (size_t)group * r.inputs;
+    float sum = 0.0f;
+    for (uint32_t i = begin; i < end; ++i)
+        sum += __half2float(w[i]) * x[i];
+    partial[lane] = sum;
+    __syncthreads();
+    if (!lane) {
+        float total = 0.0f;
+        for (uint32_t i = 0; i < 32u; ++i)
+            total += partial[i];
+        output[(size_t)group * r.outputs + unit] = r.round_bf16 ? bf16(total) : total;
+    }
+}
+
 __global__ void rms_norm(float *output, const float *input, const float *weights,
                           lie_deepseek41_rms_request r) {
     __shared__ float sum[256];
@@ -96,6 +118,13 @@ extern "C" bool lie_hip_deepseek41_dense(const lie_deepseek41_dense_request *r,
     lie_deepseek41_dense_plan plan;
     if (!lie_deepseek41_dense_bind(r, b, &plan))
         return false;
+    const auto stream = static_cast<hipStream_t>(opaque);
+    if (plan.grid.threads == 32u) {
+        hipLaunchKernelGGL(projection_f16_ordered, dim3(plan.grid.x, 1, plan.grid.z), dim3(32),
+            0, stream, static_cast<float *>(b->output.data), static_cast<const __half *>(b->weights.data),
+            static_cast<const float *>(b->input.data), *r);
+        return hipGetLastError() == hipSuccess;
+    }
     using submission = decltype(&projection<LIE_GGUF_F32, true>);
     submission kernel;
     switch (r->type) {
@@ -105,7 +134,7 @@ extern "C" bool lie_hip_deepseek41_dense(const lie_deepseek41_dense_request *r,
     default: return false;
     }
     hipLaunchKernelGGL(kernel, dim3(plan.grid.x, plan.grid.y, plan.grid.z), dim3(plan.grid.threads),
-        plan.shared_bytes, static_cast<hipStream_t>(opaque), static_cast<float *>(b->output.data),
+        plan.shared_bytes, stream, static_cast<float *>(b->output.data),
         static_cast<const unsigned char *>(b->weights.data), static_cast<const float *>(b->input.data),
         *r, plan.weight_row_bytes);
     return hipGetLastError() == hipSuccess;
