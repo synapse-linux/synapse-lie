@@ -120,6 +120,24 @@ The model graph must supply the compressor projections and advance the
 device/session frontier after completion.
 [Pinned DS4 cache publication and staging](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42868).
 
+The index batch path runs RoPE, FP4/E8M0 query rounding, score calculation,
+and selection on slices of at most 32 rows. It reuses score and sorting
+scratch across slices and preserves the full batch's ID and mask strides.
+Rows with all visible keys use the upstream direct ID path during
+multi-token prefill. A one-token request keeps the score order even
+when it comes through prefill.
+[Pinned DS4 bounded index batch](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42925).
+
+The attention layer entry point takes projected inputs and runs the
+query transform, raw and compressed publication, index refresh when
+required, attention, inverse RoPE and raw ring retirement on one stream.
+It binds shared buffers once at the layer boundary and checks all active
+spans for overlap before enqueue. A CPU launch recorder checks order for
+owner, index-source and borrowing layers and refusal on a failed
+substage or cross-stage alias. The device code compiled for gfx1151.
+Tensor projection into the layer, output projection, routed execution,
+and session ownership remain provider work.
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |

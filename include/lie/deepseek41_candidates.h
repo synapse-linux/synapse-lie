@@ -49,6 +49,8 @@ typedef struct {
 /* The unmasked batch has 32 F32 queries of 128 elements per token, and
  * one F32 weight per query. A block mask is supported for a single row.
  * Queries and keys retain the range of the upstream FP4/E8M0 expansion. */
+bool lie_deepseek41_index_score_plan_make(const lie_deepseek41_candidate_rows *,
+    bool masked, lie_deepseek41_index_score_plan *out);
 bool lie_deepseek41_index_score_bind(const lie_deepseek41_candidate_rows *,
     const lie_deepseek41_index_score_buffers *, lie_deepseek41_index_score_plan *out);
 bool lie_hip_deepseek41_index_scores(const lie_deepseek41_candidate_rows *,

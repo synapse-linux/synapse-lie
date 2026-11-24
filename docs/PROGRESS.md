@@ -1,3 +1,15 @@
+## November 24 — DeepSeek V4.1 staged attention layer
+
+The projected-input layer entry point now runs the raw ring, compressed
+publication, index refresh, F32 attention and inverse RoPE on one stream.
+The indexer reuses scratch across 32-row slices, preserving absolute
+causality and the different singleton and batch ordering rules. A CPU
+launch recorder verifies stage order and refusal before enqueue on
+cross-stage buffer aliasing. Host coverage also checks both selection
+thresholds and the index scratch bound at the 1M frontier. Device
+numerics and full model serving remain open.
+[Device contracts and upstream sequence](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 raw and compressed KV publication
 
 The cache plan resolves raw rings, compressed owners and the layer that

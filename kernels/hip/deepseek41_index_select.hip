@@ -2,6 +2,7 @@
 // Index batch routing from antirez/ds4 b3f50180, ds4.c and ds4_deepseek41_cuda.cuh.
 // Copyright (c) 2026 The ds4.c authors. See third_party/ds4-spark-top5/LICENSE.
 #include "lie/deepseek41_index_select.h"
+#include "deepseek41_span.hpp"
 #include <hip/hip_runtime.h>
 
 namespace {
@@ -16,11 +17,7 @@ __global__ void select_visible(uint32_t *ids, lie_deepseek41_candidate_rows r) {
         ids[i] = col;
 }
 
-lie_deepseek41_device_span after(lie_deepseek41_device_span span, size_t bytes) {
-    if (!bytes)
-        return span;
-    return {static_cast<unsigned char *>(span.data) + bytes, span.bytes - bytes};
-}
+using lie::deepseek41_hip::after;
 
 lie_deepseek41_candidate_rows suffix(lie_deepseek41_candidate_rows r, uint32_t skip) {
     r.start += skip;
