@@ -112,6 +112,8 @@ source and archive hashes are verified before linking. The benchmark control
 uses a complete OFF provider, including its numerical/controller archives;
 mixing an OFF sampler with ON request-state layouts is rejected. Configure
 `-DLIE_GUFO_REFERENCE_BENCH=OFF` to build only LIE without this comparison control.
+The provider build helper uses Ninja by default. Pass
+`-DLIE_PROVIDER_BUILD_GENERATOR="Unix Makefiles"` on a host with Make.
 
 Original IQ2/Q2 Qwen storage support is default ON in the owned provider
 (`LIE_QWEN_Q2_FORMATS`). To disable it, pass `-DLIE_QWEN_Q2_FORMATS=OFF` to both

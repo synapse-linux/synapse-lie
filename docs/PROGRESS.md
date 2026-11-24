@@ -1,3 +1,18 @@
+## November 24 — Qwen Q4 full provider build
+
+The standard source and archive verifier passed for the Strix Halo
+provider. Bench, server and the qualification tool embed the same
+`gfx1151` code object for Q5_1 and Q8_0 at BN128 and MXFP4 at BN64 and
+BN128. Masked build-info and the CPU oracle passed. The standalone r2
+fixture used different instructions for these functions, so the next
+device comparison uses the fixture linked with the application archive.
+Numerical acceptance and throughput on the GPU are still pending.
+
+DeepSeek V4.1 now fixes the HIP package's C++ target to gfx1151 in
+addition to the HIP compiler target. The two clients rebuilt locally and
+all 22 host tests passed. The official Antirez main still matches
+`b3f50180`.
+
 ## November 24 — DeepSeek production launch contract and Q4 collection review
 
 The host device fixture links the same HIP archive as bench and server.

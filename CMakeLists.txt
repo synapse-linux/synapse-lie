@@ -2511,6 +2511,8 @@ if(LIE_DEEPSEEK41_HIP_KERNELS)
     message(FATAL_ERROR "The DeepSeek V4.1 HIP stage kernels target gfx1151")
   endif()
   set(CMAKE_HIP_ARCHITECTURES gfx1151)
+  # hip-config also resolves the target for its C++ consumers.
+  set(GPU_TARGETS gfx1151)
   enable_language(HIP)
   find_package(hip REQUIRED)
   find_package(rocblas REQUIRED)

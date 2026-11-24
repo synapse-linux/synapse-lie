@@ -8,6 +8,9 @@ string(LENGTH "${LABEL}" label_length)
 if(label_length GREATER 48 OR DEFINED ENV{SSH_CONNECTION})
   message(FATAL_ERROR "Local-only build requires a short exclusive label; remote builds require the lease runner")
 endif()
+if(NOT DEFINED LIE_PROVIDER_BUILD_GENERATOR)
+  set(LIE_PROVIDER_BUILD_GENERATOR Ninja)
+endif()
 if(NOT DEFINED LIE_GUFO_STATE_ACCESS)
   set(LIE_GUFO_STATE_ACCESS ON)
 endif()
@@ -154,7 +157,7 @@ function(run_recorded label)
     message(FATAL_ERROR "${label} failed (${result}); logs retained under ${out}")
   endif()
 endfunction()
-run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runtime" -B "${build}" -G Ninja
+run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runtime" -B "${build}" -G "${LIE_PROVIDER_BUILD_GENERATOR}"
   "-DGUFO_SOURCE=${source}" -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=OFF
   -DGUFO_BUILD_TOOLS=OFF -DENGINE_ENABLE_HIP=ON "-DCMAKE_HIP_ARCHITECTURES=${LIE_HIP_ARCHITECTURE}"
   "-DLIE_HIP_ARCHITECTURE=${LIE_HIP_ARCHITECTURE}"

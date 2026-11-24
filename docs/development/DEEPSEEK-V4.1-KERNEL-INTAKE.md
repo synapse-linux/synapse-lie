@@ -332,6 +332,22 @@ original Flash-1017 GGUF. The benchmark entry points use `--suite core`
 or `--suite corpus-walk-core`. Provider build-info reports the
 official Antirez pin and native HIP ownership.
 
+The first original-weight check uses a text GGUF on the GPU host and a
+single request through the core. With an admitted device, the following
+commands show the two product entry points.
+
+```sh
+synapse-lie-bench --suite core --ssd-streaming --model "$model" \
+  --tokens-file "$ids" --context 4096 --prefill-chunk 2048 --users 1 \
+  --tg 128 --repetitions 1 --kv-cache-ram-mb 0 --output "$report"
+synapse-lie-server --ssd-streaming --model "$model" --context 4096 \
+  --prefill-chunk 2048 --max-active 1 --host 127.0.0.1
+```
+
+The JSON file passed to `--tokens-file` contains physical JoyAI token
+IDs for this model. The server advertises the model as
+`deepseek-v4.1-flash` by default.
+
 Plain Chat and Responses requests use JoyAI BPE and the pinned DS4
 server's system, grouped user, assistant, EOS and thinking frames.
 Literal message text stays separate from vocabulary control sequences.
