@@ -2561,11 +2561,11 @@ if(BUILD_TESTING)
   set_tests_properties(c17-deepseek41-gguf-metadata PROPERTIES TIMEOUT 20)
   if(LIE_DEEPSEEK41_HIP_KERNELS)
     add_executable(test-deepseek41-device tests/test_deepseek41_gguf.c
-      tests/deepseek41_device_fake_hip.c src/models/deepseek41_device_hip.c)
+      tests/deepseek41_device_fake_hip.c)
     target_compile_definitions(test-deepseek41-device PRIVATE LIE_DS41_DEVICE_FIXTURE=1)
     target_compile_options(test-deepseek41-device PRIVATE -Wall -Wextra -Werror -UNDEBUG)
     target_include_directories(test-deepseek41-device PRIVATE src src/models)
-    target_link_libraries(test-deepseek41-device PRIVATE lie_core lie_deepseek41_executor
+    target_link_libraries(test-deepseek41-device PRIVATE lie_core lie_deepseek41_executor lie_deepseek41_hip
       lie_wake lie_memory_live hip::host roc::rocblas)
     add_test(NAME c17-deepseek41-device-owner COMMAND test-deepseek41-device)
     set_tests_properties(c17-deepseek41-device-owner PROPERTIES TIMEOUT 20 LABELS "host;not-inference")

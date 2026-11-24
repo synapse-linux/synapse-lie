@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
-/* Link the real device owner to host-only HIP/rocBLAS substitutes. The model
- * fixture is sparse. Synthetic logits drive the public sequence lifecycle. */
+/* Exercise the production HIP launch path with host-only HIP/rocBLAS
+ * substitutes. The model fixture is sparse and the logits are synthetic. */
 #define _GNU_SOURCE
 #include "deepseek41_runtime.h"
 #include "lie/core.h"
@@ -26,7 +26,7 @@ static size_t allocations, streams, events, handles;
 static bool fail_notify, fail_drain, auto_complete;
 static hipStream_t computation;
 static int32_t next_logit;
-static unsigned forwards;
+static unsigned forwards, enqueues, batched_engram, route_readbacks;
 static struct { void *address; size_t bytes; } device_ranges[16];
 
 hipError_t hipGetDevice(int *id) { *id = 0; return hipSuccess; }
@@ -144,11 +144,70 @@ hipError_t hipEventDestroy(hipEvent_t ev) {
     return hipSuccess;
 }
 hipError_t hipMemcpyAsync(void *dst, const void *src, size_t bytes, hipMemcpyKind kind, hipStream_t s) {
-    assert(s && kind == hipMemcpyHostToDevice && bytes);
-    if (!auto_complete) {
-        assert(bytes <= 64u);
-        memcpy(dst, src, bytes);
+    assert(dst && src && s && bytes);
+    if (kind == hipMemcpyDeviceToHost) {
+        assert(s == computation);
+        if (bytes == LIE_DEEPSEEK41_VOCABULARY * sizeof(float)) {
+            assert(enqueues >= LIE_DEEPSEEK41_LAYERS && (uint32_t)next_logit < LIE_DEEPSEEK41_VOCABULARY);
+            memset(dst, 0, bytes);
+            ((float *)dst)[next_logit] = 42.0f;
+            ++forwards;
+        } else {
+            assert(bytes % (LIE_DEEPSEEK41_EXPERTS_PER_TOKEN * sizeof(int32_t)) == 0);
+            ++route_readbacks;
+            int32_t *selected = dst;
+            for (size_t i = 0; i < bytes / sizeof(*selected); ++i)
+                selected[i] = (int32_t)(i % LIE_DEEPSEEK41_EXPERTS);
+        }
+    } else if (kind == hipMemcpyDeviceToDevice) {
+        assert(s == computation);
+    } else {
+        assert(kind == hipMemcpyHostToDevice);
+        if (s != computation && !auto_complete) {
+            assert(bytes <= 64u);
+            memcpy(dst, src, bytes);
+        }
     }
+    return hipSuccess;
+}
+
+hipError_t hipMemsetAsync(void *dst, int value, size_t bytes, hipStream_t s) {
+    assert(dst && value == 0 && bytes && s == computation);
+    return hipSuccess;
+}
+
+hipError_t hipGetLastError(void) { return hipSuccess; }
+
+static _Thread_local struct {
+    dim3 grid, block;
+    size_t shared;
+    hipStream_t stream;
+} config;
+
+hipError_t __hipPushCallConfiguration(dim3 grid, dim3 block, size_t shared, hipStream_t s) {
+    assert(!config.stream && s && s == computation);
+    config.grid = grid;
+    config.block = block;
+    config.shared = shared;
+    config.stream = s;
+    return hipSuccess;
+}
+
+hipError_t __hipPopCallConfiguration(dim3 *grid, dim3 *block, size_t *shared, hipStream_t *s) {
+    assert(config.stream && grid && block && shared && s);
+    *grid = config.grid;
+    *block = config.block;
+    *shared = config.shared;
+    *s = config.stream;
+    config.stream = NULL;
+    return hipSuccess;
+}
+
+hipError_t hipLaunchKernel(const void *fn, dim3 grid, dim3 block, void **args, size_t shared, hipStream_t s) {
+    (void)shared;
+    assert(fn && args && s && s == computation);
+    assert(grid.x && grid.y && grid.z && block.x && block.y && block.z);
+    ++enqueues;
     return hipSuccess;
 }
 hipError_t hipLaunchHostFunc(hipStream_t s, hipHostFn_t cb, void *arg) {
@@ -174,6 +233,33 @@ rocblas_status rocblas_set_workspace(rocblas_handle h, void *p, size_t bytes) {
     assert(h->stream && p && bytes);
     return rocblas_status_success;
 }
+rocblas_status rocblas_get_stream(rocblas_handle h, hipStream_t *s) {
+    assert(h && h->stream && s);
+    *s = h->stream;
+    return rocblas_status_success;
+}
+
+rocblas_status rocblas_get_pointer_mode(rocblas_handle h, rocblas_pointer_mode *mode) {
+    assert(h && mode);
+    *mode = rocblas_pointer_mode_host;
+    return rocblas_status_success;
+}
+
+rocblas_status rocblas_gemm_ex(rocblas_handle h, rocblas_operation op_a, rocblas_operation op_b,
+    rocblas_int m, rocblas_int n, rocblas_int k, const void *alpha, const void *a, rocblas_datatype type_a,
+    rocblas_int lda, const void *b, rocblas_datatype type_b, rocblas_int ldb, const void *beta,
+    const void *c, rocblas_datatype type_c, rocblas_int ldc, void *d, rocblas_datatype type_d,
+    rocblas_int ldd, rocblas_datatype compute, rocblas_gemm_algo algo, int32_t solution, uint32_t flags) {
+    assert(h && h->stream == computation && op_a == rocblas_operation_transpose && op_b == rocblas_operation_none);
+    assert(m == LIE_DEEPSEEK41_ENGRAM_OUTPUT && n > 1 && k == LIE_DEEPSEEK41_ENGRAM_INPUT);
+    assert(a && b && c && d == c && lda == k && ldb == k && ldc == m && ldd == m);
+    assert(alpha && *(const float *)alpha == 1.0f && beta && *(const float *)beta == 0.0f);
+    assert(type_a == rocblas_datatype_f16_r && type_b == type_a &&
+           type_c == rocblas_datatype_f32_r && type_d == type_c && compute == type_d);
+    assert(algo == rocblas_gemm_algo_standard && solution == 0 && flags == 0);
+    ++batched_engram;
+    return rocblas_status_success;
+}
 rocblas_status rocblas_destroy_handle(rocblas_handle h) {
     assert(h && handles);
     --handles;
@@ -189,44 +275,6 @@ lie_status lie_hip_deepseek41_resident_load(const lie_deepseek41_resident_plan *
     *out = (lie_deepseek41_resident_binding){p, arena};
     return LIE_OK;
 }
-static void forward_wake(void *notice) { lie_wake_signal(notice); }
-
-static lie_status forward_submit(void *context, const lie_deepseek41_forward_launch *l, lie_error *e) {
-    (void)e;
-    lie_deepseek41_forward_hip *h = context;
-    if (l->stage == LIE_DS41_LAYER_PREPARE)
-        for (uint32_t i = 0; i < l->request.rows * LIE_DEEPSEEK41_EXPERTS_PER_TOKEN; ++i)
-            l->selected[i] = (int32_t)(i % LIE_DEEPSEEK41_EXPERTS);
-    if (l->stage == LIE_DS41_READOUT) {
-        assert((uint32_t)next_logit < LIE_DEEPSEEK41_VOCABULARY);
-        memset(l->logits, 0, LIE_DEEPSEEK41_VOCABULARY * sizeof(*l->logits));
-        l->logits[next_logit] = 42.0f;
-        ++forwards;
-    }
-    assert(hipEventRecord(h->event, h->stream) == hipSuccess);
-    assert(hipLaunchHostFunc(h->stream, forward_wake, h->notice) == hipSuccess);
-    return LIE_OK;
-}
-
-static lie_status forward_poll(void *context, bool *done, lie_error *e) {
-    (void)e;
-    const lie_deepseek41_forward_hip *h = context;
-    *done = hipEventQuery(h->event) == hipSuccess;
-    return LIE_OK;
-}
-
-static lie_status forward_drain(void *context, lie_error *e) {
-    (void)e;
-    const lie_deepseek41_forward_hip *h = context;
-    return hipStreamSynchronize(h->stream) == hipSuccess ? LIE_OK : LIE_BACKEND_FAILED;
-}
-
-bool lie_hip_deepseek41_forward_device(lie_deepseek41_forward_hip *h, lie_deepseek41_forward_device *out) {
-    assert(h->stream == computation && h->event && h->rocblas && h->notice && out);
-    *out = (lie_deepseek41_forward_device){h, (uintptr_t)h->stream, forward_submit, forward_poll, forward_drain};
-    return true;
-}
-
 void test_deepseek41_device_transport(const lie_deepseek41_model_metadata *owner,
     const lie_deepseek41_model_metadata_info *info) {
     lie_error error = {0};
@@ -334,7 +382,7 @@ static lie_region_result run_call(lie_model *model, const lie_region_api *api, l
 
 void test_deepseek41_native_provider(const char *path) {
     lie_model_load_options load = {
-        .model = {LIE_EXECUTOR_ABI, sizeof(load), 32u, 4u, LIE_ROPE_NATIVE},
+        .model = {LIE_EXECUTOR_ABI, sizeof(load), 160u, 128u, LIE_ROPE_NATIVE},
         .abi_version = LIE_MODEL_LOAD_ABI, .struct_bytes = sizeof(load), .core_managed_weights = 1u
     };
     lie_model *model = NULL;
@@ -343,8 +391,8 @@ void test_deepseek41_native_provider(const char *path) {
     assert(lie_backend_open_batch(path, &load.model, 2u, &model, &e) == LIE_UNSUPPORTED && !model);
     assert(lie_backend_open_batch(path, &load.model, 1u, &model, &e) == LIE_OK && model && !allocations);
     lie_model_info info;
-    assert(lie_model_get_info(model, &info, &e) == LIE_OK && info.context_tokens == 32u &&
-           info.prefill_capacity == 4u && info.native_batch_capacity == 1u);
+    assert(lie_model_get_info(model, &info, &e) == LIE_OK && info.context_tokens == 160u &&
+           info.prefill_capacity == 128u && info.native_batch_capacity == 1u);
     lie_region_api api = {.abi_version = LIE_REGION_EXECUTION_ABI, .struct_bytes = sizeof(api)};
     lie_region_resources resources = {.abi_version = LIE_REGION_EXECUTION_ABI, .struct_bytes = sizeof(resources)};
     assert(lie_model_region_execution(model, &api, &resources, &e) == LIE_OK);
@@ -367,10 +415,11 @@ void test_deepseek41_native_provider(const char *path) {
     };
     assert(lie_sequence_configure(s, &generation, &e) == LIE_OK);
     const int32_t prompt[] = {'a', 'b', 'c'};
-    forwards = 0;
+    forwards = enqueues = batched_engram = route_readbacks = 0;
     next_logit = 'x';
     lie_region_call prefill = {.phase = LIE_REGION_PREFILL, .rows = 1u, .sequences = {s}, .prefix = prompt, .prefix_count = 2u};
     assert(run_call(model, &api, prefill, view).position == 2u);
+    assert(batched_engram == LIE_DEEPSEEK41_ENGRAM_COUNT);
     prefill.prefix_count = 3u;
     assert(run_call(model, &api, prefill, view).position == 3u && forwards == 2u);
     assert(run_call(model, &api, prefill, view).position == 3u && forwards == 2u);
@@ -418,6 +467,23 @@ void test_deepseek41_native_provider(const char *path) {
     assert(lie_sequence_logits(s, NULL, 0, &required, &e) == LIE_INVALID);
     assert(lie_sequence_close(&s, &e) == LIE_OK && !s);
 
+    /* Cross the 128-row raw ring with an odd compressed-cache frontier.
+     * The first chunk also requires multiple index and expert windows. */
+    assert(lie_sequence_create(model, &s, &e) == LIE_OK);
+    int32_t wrap[142];
+    for (size_t i = 0; i < sizeof(wrap) / sizeof(*wrap); ++i)
+        wrap[i] = prompt[i % (sizeof(prompt) / sizeof(*prompt))];
+    prefill.sequences[0] = s;
+    prefill.prefix = wrap;
+    prefill.prefix_count = 127u;
+    const unsigned before_routes = route_readbacks, before_engram = batched_engram;
+    assert(run_call(model, &api, prefill, view).position == 127u);
+    prefill.prefix_count = sizeof(wrap) / sizeof(*wrap);
+    assert(run_call(model, &api, prefill, view).position == prefill.prefix_count);
+    assert(route_readbacks - before_routes == 2u * LIE_DEEPSEEK41_LAYERS);
+    assert(batched_engram - before_engram == 2u * LIE_DEEPSEEK41_ENGRAM_COUNT);
+    assert(lie_sequence_close(&s, &e) == LIE_OK && !s);
+
     assert(api.drain(model, &e) == LIE_OK);
     for (unsigned i = 0; i < 2u; ++i)
         assert(b->release(b->context, staging[i], 1u, &e) == LIE_OK);
@@ -436,7 +502,7 @@ static void wait_notice(lie_core *core) {
 void test_deepseek41_shared_core(const char *path) {
     auto_complete = true;
     next_logit = 'x';
-    forwards = 0;
+    forwards = enqueues = batched_engram = route_readbacks = 0;
     lie_core_options options;
     lie_core_options_init(&options);
     options.model_path = path;
@@ -492,6 +558,8 @@ void test_deepseek41_shared_core(const char *path) {
         lie_core_snapshot(core, &state);
     }
     lie_core_destroy(core);
-    assert(forwards == 2u && !allocations && !streams && !events && !handles);
+    assert(forwards == 2u && batched_engram == LIE_DEEPSEEK41_ENGRAM_COUNT &&
+           route_readbacks == 2u * LIE_DEEPSEEK41_LAYERS &&
+           !allocations && !streams && !events && !handles);
     auto_complete = false;
 }

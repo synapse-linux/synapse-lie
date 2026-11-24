@@ -337,8 +337,12 @@ server's system, grouped user, assistant, EOS and thinking frames.
 Literal message text stays separate from vocabulary control sequences.
 The sequence binds LIE's dense sampler and tracks committed history,
 EOS, forced tokens and the RNG. Prefill or one accepted decode token
-commits its sequence after numerical work and all weight loans retire. The host fixture drove the public core with actual private
-sparse-file I/O and simulated HIP/rocBLAS and logits. A separate check
+commits its sequence after numerical work and all weight loans retire.
+The host fixture drove the public core with actual private sparse-file
+I/O and the production HIP launch wrappers, substituting HIP and
+rocBLAS device calls and supplying synthetic expert IDs and logits.
+It reached all 40 layers on each prefill chunk and decode call and
+crossed the raw KV ring on the second chunk. A separate check
 verified the tokenizer and thinking prompt on only the original header.
 Both Release executables now link against ROCm with embedded gfx1151
 code. Their GPU-masked build-info reports the same provider and pin.

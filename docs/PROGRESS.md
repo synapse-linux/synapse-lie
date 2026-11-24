@@ -1,3 +1,21 @@
+## November 24 — DeepSeek production launch contract and Q4 collection review
+
+The host device fixture links the same HIP archive as bench and server.
+It drives the original launch wrappers and substitutes only the device
+calls, weight upload, selected expert IDs and logits. Two prefill chunks
+cross the 128-row raw KV ring from an odd frontier, with 40 router
+readbacks per chunk, bounded expert windows and two batched Engram
+projections per chunk. Decode, EOS and in-flight cancellation also use
+the production launch path. All 22 DeepSeek host tests passed through
+the real ROCm build. The C launch paths also passed ASan and UBSan.
+No original-weight GPU result follows from this fixture.
+
+The offline Qwen Q4 reviewer compares every saved binary16 word for
+Q5_1 and Q8_0, checks the unused output row, and recomputes the MXFP4
+maximum error from the saved float outputs. Its CPU-only self-check
+accepts the generated references and catches an altered half word and
+a flushed subnormal. The frozen fixture run still needs GPU admission.
+
 ## November 24 — Real HIP link and Qwen Q4 numerical fixture
 
 The native DeepSeek V4.1 build enables the C++ linker for the two C17
@@ -35,8 +53,8 @@ with synthetic logits and real private sparse-file reads. It checked
 prefill, decode, EOS, forced tokens, cancellation and retirement.
 Both frontend compositions linked against the simulated transport
 and reported the pinned Antirez revision with devices masked.
-The complete HIP build and original-weight numerical run still need
-the gfx1151 target SDK and device.
+At this checkpoint the complete HIP link and original-weight numerical
+run were still pending.
 [DeepSeek V4.1 integration](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
 
 ## November 24 — DeepSeek V4.1 HIP device owner
