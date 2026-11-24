@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #define _POSIX_C_SOURCE 200809L
 #include "lie/deepseek41_gguf.h"
+#include "lie/deepseek41_engram_stage.h"
 #include "lie/deepseek41_experts.h"
 #include "lie/deepseek41_expert_sources.h"
 #include "lie/deepseek41_model.h"
@@ -579,6 +580,37 @@ static void test_engram_reader(lie_deepseek41_engram *engram) {
     assert(!lie_deepseek41_engram_reader(engram, 2));
 }
 
+static void test_engram_stage(const lie_deepseek41_gguf_catalog *catalog) {
+    lie_deepseek41_engram_stage_plan plan, unchanged;
+    assert(lie_deepseek41_engram_stage_plan_make(1, &plan));
+    for (unsigned i = 0; i < LIE_DEEPSEEK41_ENGRAM_COUNT; ++i) {
+        const lie_deepseek41_layer_tensors *layer = catalog->layers + catalog->config.engram_layers[i];
+        assert(plan.bytes[LIE_ENGRAM_PROJECTION] == layer->engram_kv.info->data_bytes);
+        assert(plan.bytes[LIE_ENGRAM_Q_NORM] == layer->engram_q_norm.info->data_bytes);
+        assert(plan.bytes[LIE_ENGRAM_K_NORM] == layer->engram_k_norm.info->data_bytes);
+    }
+    assert(plan.singleton.x == 800 && plan.singleton.threads == 1024);
+    assert(plan.gate.x == 1 && plan.gate.threads == 128 && !plan.bytes[LIE_ENGRAM_HALF_INPUT]);
+    assert(lie_deepseek41_engram_stage_plan_make(2048, &plan));
+    assert(plan.gate.x == 2048 && plan.convert.x == 49152);
+    assert(plan.bytes[LIE_ENGRAM_EMBEDDINGS] == 2048u * 24u * 256u * sizeof(float));
+    lie_deepseek41_engram_buffers buffers = {0};
+    uintptr_t address = 4096;
+    for (size_t i = 0; i < LIE_ENGRAM_STAGE_FIELD_COUNT; ++i) {
+        buffers.field[i] = (lie_deepseek41_engram_span){(void *)address, plan.bytes[i]};
+        address += (plan.bytes[i] + 4095u) & ~(uintptr_t)4095u;
+    }
+    assert(lie_deepseek41_engram_stage_bind(2048, &buffers, &plan));
+    unchanged = plan;
+    --buffers.field[LIE_ENGRAM_PROJECTED].bytes;
+    assert(!lie_deepseek41_engram_stage_bind(2048, &buffers, &plan));
+    ++buffers.field[LIE_ENGRAM_PROJECTED].bytes;
+    buffers.field[LIE_ENGRAM_RESIDUAL].data = buffers.field[LIE_ENGRAM_PROJECTED].data;
+    assert(!lie_deepseek41_engram_stage_bind(2048, &buffers, &plan));
+    assert(!lie_deepseek41_engram_stage_plan_make(8193, &plan));
+    assert(memcmp(&plan, &unchanged, sizeof(plan)) == 0);
+}
+
 static void test_model_metadata_owner(void){
     char path[64];write_sparse_catalog_fixture(path, false);lie_error error={{0}};
     lie_deepseek41_model_metadata *owner=NULL;
@@ -603,6 +635,7 @@ static void test_model_metadata_owner(void){
         !memcmp(info.catalog->token_embedding.info->name,"token_embd.weight",
             sizeof("token_embd.weight")-1u));
     assert(info.expert_sources.source_count==40u*384u&&info.expert_sources.part_count==3);
+    test_engram_stage(info.catalog);
     assert(info.expert_sources.file_bytes==info.gguf.file_bytes&&
         info.expert_sources.descriptor_metadata_bytes<UINT64_C(64)*1024u*1024u);
     lie_deepseek41_weight_layout layout = {0};

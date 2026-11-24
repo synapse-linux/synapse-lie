@@ -22,6 +22,18 @@ encoded row to 256 BF16-rounded values held in F32. Row I/O completion
 releases the reader borrow. The caller retains staging through device
 completion and commits history with the accepted token frontier.
 
+The `LIE_DEEPSEEK41_HIP_KERNELS` build adds the gfx1151
+`lie_deepseek41_hip` library. Its Engram stage takes a collected table's
+rows after upload. It borrows the respective layer's F16 projection, two
+F32 norm tensors, writable F32 residual and caller-owned scratch. The
+singleton follows the shared-input DS4 ROCm projection. Batched
+projection converts the staged input to F16 and uses the caller's
+stream-bound rocBLAS handle. The gate rounds projected keys, projected
+values and updated residuals at the upstream BF16 boundaries. The text
+mask leaves the corresponding residuals untouched. The library is a
+device stage for the future model executor. Host tests and local
+gfx1151 compilation cover its current qualification.
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |
@@ -42,8 +54,8 @@ oracles and a CPU cache transport. A later host comparison against
 `ds4_engram.c` used the official header to verify 48,768 row indices.
 An exhaustive codec comparison verified 64,210 valid code/scale pairs and
 1,326 refusals. The original model payload was not used by these checks.
-Device execution still needs a provider that connects the V4.1 attention
-and compression graph, Engram projection and gate, routed regions and
+The model still needs a provider that connects the V4.1 attention and
+compression graph, the compiled Engram stage, routed regions and
 generated token state to the shared LIE model/session entry points.
 
 ## Source references
@@ -58,6 +70,10 @@ layout. The ROCm implementation includes the shared V4.1 device definitions
 from `ds4_deepseek41_cuda.cuh`. Engram hashing and row expansion follow the
 [official Engram implementation](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_engram.c)
 under its [MIT license](../../third_party/ds4-spark-top5/LICENSE).
+The GPU stage follows the
+[`dsv41_engram_kernel`](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L375)
+and the `matmul_f16_f32_sharedx_warp_rows_w32_kernel` path in
+[`rocm/ds4_rocm_common.cuh`](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_common.cuh#L166).
 The IQ2 reference grid and earlier numerical oracles retain their original attribution to the local
 [MIT reference snapshot](../../third_party/ds4-spark-top5/reference/SOURCES.json).
 The [official Flash-1017 distribution](https://huggingface.co/antirez/deepseek-v4.1-flash-gguf/tree/9dcee51692e6540f697141fc98b097e3c96492a3)
