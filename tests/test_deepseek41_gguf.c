@@ -1,0 +1,598 @@
+/* SPDX-License-Identifier: MIT */
+#define _POSIX_C_SOURCE 200809L
+#include "lie/deepseek41_gguf.h"
+#include "lie/deepseek41_experts.h"
+#include "lie/deepseek41_expert_sources.h"
+#include "lie/deepseek41_model.h"
+#include "deepseek41_expert_sources_internal.h"
+#include <assert.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <poll.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <time.h>
+#include <sys/eventfd.h>
+
+typedef struct { void *pointer; uint32_t host; } deepseek_cache_allocation;
+typedef struct { uint32_t used, complete; } deepseek_cache_event;
+typedef struct {
+    deepseek_cache_allocation allocations[32];
+    deepseek_cache_event events[32];
+    uint32_t allocation_count, release_count, copy_count, consumer_count;
+} deepseek_cache_transport;
+
+typedef struct { unsigned char bytes[2u*1024u*1024u]; size_t length,tensor_start; uint32_t metadata_count; uint64_t file_bytes; } fixture;
+typedef enum { VALID, WRONG_ARCH, WRONG_SHAPE, NEGATIVE_ARRAY } mutation;
+typedef struct { char name[64]; lie_gguf_tensor_info info; } tensor_item;
+#define TENSOR_CAPACITY 2048u
+static tensor_item tensors[TENSOR_CAPACITY];
+static size_t tensor_count;
+static uint64_t synthetic_data_cursor;
+
+static const char *skip_tensor;
+static mutation tensor_mutation;
+
+static void put_bytes(fixture *f,const void *p,size_t n){assert(n<=sizeof(f->bytes)-f->length);memcpy(f->bytes+f->length,p,n);f->length+=n;}
+static void put_u32(fixture *f,uint32_t v){unsigned char b[4]={(unsigned char)v,(unsigned char)(v>>8),(unsigned char)(v>>16),(unsigned char)(v>>24)};put_bytes(f,b,4);}
+static void put_u64(fixture *f,uint64_t v){unsigned char b[8];for(unsigned i=0;i<8;++i)b[i]=(unsigned char)(v>>(8*i));put_bytes(f,b,8);}
+static void put_string(fixture *f,const char *s){size_t n=strlen(s);put_u64(f,n);put_bytes(f,s,n);}
+static void key(fixture *f,const char *k,uint32_t type){put_string(f,k);put_u32(f,type);++f->metadata_count;}
+static void scalar_u32(fixture *f,const char *k,uint32_t v){key(f,k,LIE_GGUF_UINT32);put_u32(f,v);}
+static void scalar_f32(fixture *f,const char *k,float v){uint32_t bits;memcpy(&bits,&v,sizeof(bits));key(f,k,LIE_GGUF_FLOAT32);put_u32(f,bits);}
+static void scalar_bool(fixture *f,const char *k,uint8_t v){key(f,k,LIE_GGUF_BOOL);put_bytes(f,&v,1);}
+static void scalar_string(fixture *f,const char *k,const char *v){key(f,k,LIE_GGUF_STRING);put_string(f,v);}
+static void array_u32(fixture *f,const char *k,const uint32_t *v,size_t n){key(f,k,LIE_GGUF_ARRAY);put_u32(f,LIE_GGUF_UINT32);put_u64(f,n);for(size_t i=0;i<n;++i)put_u32(f,v[i]);}
+static void array_i32_bad(fixture *f,const char *k){key(f,k,LIE_GGUF_ARRAY);put_u32(f,LIE_GGUF_INT32);put_u64(f,4);put_u32(f,2);put_u32(f,8);put_u32(f,14);put_u32(f,UINT32_MAX);}
+
+#define TEST_DEEPSEEK41_VOCAB 129280u
+static int gpt2_fixture_visible(unsigned b){return (b>=33u&&b<=126u)||(b>=161u&&b<=172u)||b>=174u;}
+static size_t gpt2_fixture_byte(unsigned b,unsigned char out[4]){
+    uint32_t cp=b;if(!gpt2_fixture_visible(b)){uint32_t n=0;for(unsigned i=0;i<b;++i)if(!gpt2_fixture_visible(i))++n;cp=256u+n;}
+    if(cp<=0x7fu){out[0]=(unsigned char)cp;return 1;}
+    if(cp<=0x7ffu){out[0]=(unsigned char)(0xc0u|(cp>>6));out[1]=(unsigned char)(0x80u|(cp&63u));return 2;}
+    if(cp<=0xffffu){out[0]=(unsigned char)(0xe0u|(cp>>12));out[1]=(unsigned char)(0x80u|((cp>>6)&63u));out[2]=(unsigned char)(0x80u|(cp&63u));return 3;}
+    out[0]=(unsigned char)(0xf0u|(cp>>18));out[1]=(unsigned char)(0x80u|((cp>>12)&63u));out[2]=(unsigned char)(0x80u|((cp>>6)&63u));out[3]=(unsigned char)(0x80u|(cp&63u));return 4;
+}
+static void tokenizer_arrays(fixture *f){
+    static const char *const special[]={"<｜begin▁of▁sentence｜>","<｜end▁of▁sentence｜>","<｜User｜>","<｜Assistant｜>","<think>","</think>","｜DSML｜"};
+    scalar_string(f,"tokenizer.ggml.model","gpt2");scalar_string(f,"tokenizer.ggml.pre","joyai-llm");
+    key(f,"tokenizer.ggml.tokens",LIE_GGUF_ARRAY);put_u32(f,LIE_GGUF_STRING);put_u64(f,TEST_DEEPSEEK41_VOCAB);
+    for(unsigned byte=0;byte<256;++byte){unsigned char raw[4];char spelling[5];size_t n=gpt2_fixture_byte(byte,raw);memcpy(spelling,raw,n);spelling[n]=0;put_string(f,spelling);}
+    for(size_t i=0;i<sizeof(special)/sizeof(special[0]);++i)put_string(f,special[i]);
+    for(uint32_t i=0;i<TEST_DEEPSEEK41_VOCAB-263u;++i){uint32_t n=i;char filler[4];for(unsigned d=0;d<3;++d){filler[d]=(char)(33u+n%94u);n/=94u;}filler[3]=0;put_string(f,filler);}
+    key(f,"tokenizer.ggml.merges",LIE_GGUF_ARRAY);put_u32(f,LIE_GGUF_STRING);put_u64(f,0);
+}
+static void build_metadata_internal(fixture *f,mutation m,int with_tokenizer){
+    memset(f,0,sizeof(*f));f->length=24;memcpy(f->bytes,"GGUF",4);f->bytes[4]=3;f->bytes[8]=1;
+    scalar_string(f,"general.architecture",m==WRONG_ARCH?"qwen4exp":"deepseek41");
+    static const struct{const char*k;uint32_t v;} ints[]={
+        {"vocab_size",129280},{"hidden_size",5120},{"moe_intermediate_size",2304},
+        {"num_hidden_layers",40},{"num_attention_heads",64},{"num_key_value_heads",1},
+        {"head_dim",512},{"qk_rope_head_dim",64},{"q_lora_rank",1280},{"o_lora_rank",1024},
+        {"o_groups",8},{"n_routed_experts",384},{"n_shared_experts",1},{"num_experts_per_tok",6},
+        {"max_position_embeddings",1048576},{"sliding_window",128},{"index_n_heads",32},
+        {"index_head_dim",128},{"index_topk",512},{"candidate_source_layer_id",20},
+        {"candidate_topk_blocks",2048},{"candidate_block_size",8},{"hc_mult",4},
+        {"hc_sinkhorn_iters",20},{"rope_theta",10000},{"compress_rope_theta",160000},
+        {"engram.compressed_vocab_size",99092}};
+    for(size_t i=0;i<sizeof(ints)/sizeof(ints[0]);++i){char k[96];snprintf(k,sizeof(k),"deepseek41.%s",ints[i].k);uint32_t v=ints[i].v;if(m==WRONG_SHAPE&&!strcmp(ints[i].k,"hidden_size"))++v;scalar_u32(f,k,v);}
+    static const struct{const char*k;float v;} floats[]={
+        {"rms_norm_eps",1e-20f},{"hc_eps",1e-6f},{"swiglu_limit",10},
+        {"routed_scaling_factor",1.5f},{"rope_scaling.factor",16},
+        {"rope_scaling.beta_fast",32},{"rope_scaling.beta_slow",1},
+        {"rope_scaling.original_max_position_embeddings",65536}};
+    for(size_t i=0;i<sizeof(floats)/sizeof(floats[0]);++i){char k[96];snprintf(k,sizeof(k),"deepseek41.%s",floats[i].k);scalar_f32(f,k,floats[i].v);}
+    scalar_string(f,"deepseek41.scoring_func","sqrtsoftplus");scalar_string(f,"deepseek41.hidden_act","silu");
+    scalar_string(f,"deepseek41.topk_method","noaux_tc");scalar_string(f,"deepseek41.engram.encoding","e4m3_e8m0_32_row264");
+    scalar_bool(f,"deepseek41.norm_topk_prob",1);
+    static const uint32_t kv[]={2,8,14,20},index[]={2,8,14,20,24,28,32,36};
+    static const uint32_t eng_layers[]={1,14},eng_rows[]={384006168,384016682};uint32_t ratios[40];
+    for(unsigned i=0;i<40;++i)ratios[i]=i<2?0:i<20?2:1;
+    if(m==NEGATIVE_ARRAY)array_i32_bad(f,"deepseek41.kv_source_layer_ids");else array_u32(f,"deepseek41.kv_source_layer_ids",kv,4);
+    array_u32(f,"deepseek41.index_source_layer_ids",index,8);array_u32(f,"deepseek41.engram.layer_ids",eng_layers,2);
+    array_u32(f,"deepseek41.engram.rows",eng_rows,2);array_u32(f,"deepseek41.compress_ratios",ratios,40);
+    if(with_tokenizer)tokenizer_arrays(f);
+    f->tensor_start=f->length;
+    put_u64(f,10);put_bytes(f,"meta.probe",10);put_u32(f,1);put_u64(f,1);put_u32(f,LIE_GGUF_F32);put_u64(f,0);
+    for(size_t i=0;i<8;++i)f->bytes[16+i]=(unsigned char)((uint64_t)f->metadata_count>>(8*i));
+    size_t data_offset=(f->length+31u)&~(size_t)31u;assert(data_offset+4<=sizeof(f->bytes));
+    memset(f->bytes+f->length,0,data_offset-f->length+4);f->length=data_offset+4;f->file_bytes=f->length;
+}
+static void build_metadata(fixture *f,mutation m){build_metadata_internal(f,m,0);}
+static void build_model_metadata(fixture *f){build_metadata_internal(f,VALID,1);}
+
+static void add_tensor(const char *name,uint32_t type,uint32_t rank,uint64_t d0,uint64_t d1,uint64_t d2){
+    assert(tensor_count<TENSOR_CAPACITY&&strlen(name)<sizeof(tensors[0].name));
+    tensor_item *item=&tensors[tensor_count++];memset(item,0,sizeof(*item));
+    strcpy(item->name,name);item->info.name=item->name;item->info.name_bytes=strlen(item->name);
+    item->info.type=type;item->info.rank=rank;item->info.dimensions[0]=d0;
+    item->info.dimensions[1]=d1;item->info.dimensions[2]=d2;
+    uint32_t elements=0,bytes=0;lie_error error={{0}};
+    assert(lie_gguf_type_geometry(type,&elements,&bytes,&error)==LIE_OK&&elements&&bytes&&d0%elements==0);
+    uint64_t extent=(d0/elements)*bytes;
+    if(rank>1)extent*=d1;
+    if(rank>2)extent*=d2;
+    synthetic_data_cursor=(synthetic_data_cursor+31u)&~UINT64_C(31);
+    item->info.data_offset=synthetic_data_cursor;item->info.data_bytes=extent;
+    assert(extent<=UINT64_MAX-synthetic_data_cursor-32u);
+    synthetic_data_cursor+=extent+32u;
+}
+static void add_layer_tensor(uint32_t layer,const char *suffix,uint32_t type,uint32_t rank,uint64_t d0,uint64_t d1,uint64_t d2){
+    char name[64];int n=snprintf(name,sizeof(name),"blk.%u.%s",layer,suffix);assert(n>0&&(size_t)n<sizeof(name));add_tensor(name,type,rank,d0,d1,d2);
+}
+static void make_tensor_inventory(mutation m,int omit_optional){
+    tensor_count=0;synthetic_data_cursor=32;skip_tensor=m==1?"blk.39.ffn_down_shexp.weight":NULL;tensor_mutation=m;
+    add_tensor("token_embd.weight",LIE_GGUF_F16,2,5120,129280,0);
+    add_tensor("output_norm.weight",LIE_GGUF_F32,1,5120,0,0);
+    add_tensor("output.weight",LIE_GGUF_Q4_0,2,5120,129280,0);
+    uint64_t hc_dim=5120u*4u,hc_mix=24u,q_dim=64u*512u,out_low=8u*1024u;
+    for(uint32_t i=0;i<40;++i){
+#define ADD(suffix,type,rank,d0,d1,d2) add_layer_tensor(i,suffix,type,rank,d0,d1,d2)
+        ADD("hc_attn_fn.weight",LIE_GGUF_F16,2,hc_dim,hc_mix,0);ADD("hc_attn_scale.weight",LIE_GGUF_F32,1,3,0,0);ADD("hc_attn_base.weight",LIE_GGUF_F32,1,hc_mix,0,0);
+        ADD("attn_norm.weight",LIE_GGUF_F32,1,5120,0,0);ADD("attn_q_a.weight",LIE_GGUF_Q4_0,2,5120,1280,0);ADD("attn_q_a_norm.weight",LIE_GGUF_F32,1,1280,0,0);
+        ADD("attn_q_b.weight",LIE_GGUF_Q4_K,2,1280,q_dim,0);ADD("attn_kv.weight",LIE_GGUF_Q8_0,2,5120,512,0);ADD("attn_kv_a_norm.weight",LIE_GGUF_F32,1,512,0,0);
+        ADD("attn_sinks.weight",LIE_GGUF_F32,1,64,0,0);ADD("attn_output_a.weight",LIE_GGUF_Q8_0,2,4096,out_low,0);ADD("attn_output_b.weight",LIE_GGUF_Q8_0,2,out_low,5120,0);
+        ADD("hc_ffn_fn.weight",LIE_GGUF_F16,2,hc_dim,hc_mix,0);ADD("hc_ffn_scale.weight",LIE_GGUF_F32,1,3,0,0);ADD("hc_ffn_base.weight",LIE_GGUF_F32,1,hc_mix,0,0);
+        ADD("ffn_norm.weight",LIE_GGUF_F32,1,5120,0,0);ADD("ffn_gate_inp.weight",LIE_GGUF_F32,2,5120,384,0);ADD("exp_probs_b.bias",LIE_GGUF_F32,1,384,0,0);
+        if(!omit_optional&&i==0)ADD("exp_probs_b_vl.bias",LIE_GGUF_F32,1,384,0,0);
+        ADD("ffn_gate_exps.weight",LIE_GGUF_IQ2_XXS,3,5120,2304,384);ADD("ffn_up_exps.weight",LIE_GGUF_IQ2_XXS,3,5120,2304,384);ADD("ffn_down_exps.weight",LIE_GGUF_Q2_K,3,2304,5120,384);
+        ADD("ffn_gate_shexp.weight",LIE_GGUF_Q4_0,2,5120,2304,0);ADD("ffn_up_shexp.weight",LIE_GGUF_Q4_K,2,5120,2304,0);ADD("ffn_down_shexp.weight",LIE_GGUF_Q8_0,2,2304,5120,0);
+        if(i==2||i==8||i==14||i==20){
+            ADD("attn_compressor_kv.weight",LIE_GGUF_F16,2,5120,512,0);ADD("attn_compressor_norm.weight",LIE_GGUF_F32,1,512,0,0);
+            if(i<20)ADD("attn_compressor_gate.weight",LIE_GGUF_F16,2,5120,512,0);
+            ADD("indexer.attn_k.weight",LIE_GGUF_F16,2,512,128,0);ADD("indexer.k_norm.weight",LIE_GGUF_F32,1,128,0,0);
+        }
+        if(i==2||i==8||i==14||i==20||i==24||i==28||i==32||i==36){ADD("indexer.attn_q_b.weight",LIE_GGUF_F16,2,1280,4096,0);ADD("indexer.proj.weight",LIE_GGUF_F16,2,5120,32,0);}
+        if(i==1||i==14){ADD("engram_kv.weight",LIE_GGUF_F16,2,6144,25600,0);ADD("engram_q_norm.weight",LIE_GGUF_F32,2,5120,4,0);ADD("engram_k_norm.weight",LIE_GGUF_F32,2,5120,4,0);}
+#undef ADD
+    }
+    add_tensor("blk.1.engram_embd.weight",LIE_GGUF_I8,2,264,384006168,0);
+    add_tensor("blk.14.engram_embd.weight",LIE_GGUF_I8,2,264,384016682,0);
+    if(m==2){for(size_t i=0;i<tensor_count;++i)if(!strcmp(tensors[i].name,"blk.0.attn_output_a.weight"))tensors[i].info.type=LIE_GGUF_F16;}
+    if(m==3){for(size_t i=0;i<tensor_count;++i)if(!strcmp(tensors[i].name,"blk.0.attn_q_b.weight"))tensors[i].info.dimensions[1]++;}
+}
+static void build_sparse_catalog_fixture(fixture *f, bool misalign){
+    build_model_metadata(f);f->length=f->tensor_start;make_tensor_inventory(VALID,0);
+    assert(tensor_count==1007u);
+    for(unsigned i=0;i<8;++i)f->bytes[8+i]=(unsigned char)((uint64_t)tensor_count>>(8*i));
+    size_t directory_end = f->length;
+    for (size_t i = 0; i < tensor_count; ++i)
+        directory_end += 24u + tensors[i].info.name_bytes + 8u * tensors[i].info.rank;
+    size_t data_start = (directory_end + 31u) & ~(size_t)31u;
+    const long page = sysconf(_SC_PAGESIZE);
+    assert(page > 32 && page % 32 == 0);
+    size_t first_engram = tensor_count - LIE_DEEPSEEK41_ENGRAM_COUNT;
+    uint64_t start = data_start + tensors[first_engram].info.data_offset;
+    uint64_t padding = ((uint64_t)page - start % (uint64_t)page) % (uint64_t)page;
+    if (misalign) padding += 32;
+    for (size_t i = first_engram; i < tensor_count; ++i)
+        tensors[i].info.data_offset += padding;
+    synthetic_data_cursor += padding;
+    for(size_t i=0;i<tensor_count;++i){
+        const lie_gguf_tensor_info *info=&tensors[i].info;
+        put_string(f,info->name);put_u32(f,info->rank);
+        for(uint32_t d=0;d<info->rank;++d)put_u64(f,info->dimensions[d]);
+        put_u32(f,info->type);put_u64(f,info->data_offset);
+    }
+    assert(f->length == directory_end);
+    size_t data_offset=data_start;
+    assert(data_offset<=sizeof(f->bytes)&&synthetic_data_cursor<=UINT64_MAX-data_offset);
+    memset(f->bytes+f->length,0,data_offset-f->length);f->length=data_offset;
+    f->file_bytes=(uint64_t)data_offset+synthetic_data_cursor;
+}
+static void write_sparse_catalog_fixture(char path[64], bool misalign){
+    fixture f;build_sparse_catalog_fixture(&f, misalign);strcpy(path,"/tmp/lie-deepseek41-model-XXXXXX");
+    int fd=mkstemp(path);assert(fd>=0);size_t done=0;
+    while(done<f.length){ssize_t n=write(fd,f.bytes+done,f.length-done);if(n<0&&errno==EINTR)continue;assert(n>0);done+=(size_t)n;}
+    assert(ftruncate(fd,(off_t)f.file_bytes)==0);assert(close(fd)==0);
+}
+
+static const lie_gguf_tensor_info *tensor_lookup(const void *context,const char *name,size_t *index){
+    (void)context;for(size_t i=0;i<tensor_count;++i)if(!strcmp(name,tensors[i].name)){
+        if(skip_tensor&&!strcmp(skip_tensor,name)){*index=SIZE_MAX;return NULL;}
+        *index=i;return &tensors[i].info;
+    }*index=SIZE_MAX;return NULL;
+}
+static void test_expert_source_plan(const lie_deepseek41_config *config);
+static void test_expert_source_owner(const lie_deepseek41_config *config);
+static void test_route_keys(const lie_deepseek41_config *config){
+    const uint32_t ids[6]={383,0,17,42,128,255};
+    uint32_t keys[6];lie_error error={{0}};
+    memset(keys,0x5a,sizeof(keys));
+    assert(lie_deepseek41_route_keys(config,2,ids,6,keys,6,&error)==LIE_OK);
+    const uint32_t expected[6]={1151,768,785,810,896,1023};
+    assert(memcmp(keys,expected,sizeof(keys))==0);
+    uint32_t before[6];memcpy(before,keys,sizeof(before));
+    assert(lie_deepseek41_route_keys(config,2,ids,6,keys,5,&error)==LIE_BUFFER_SMALL);
+    assert(memcmp(keys,before,sizeof(keys))==0);
+    assert(lie_deepseek41_route_keys(config,40,ids,6,keys,6,&error)==LIE_INVALID);
+    assert(memcmp(keys,before,sizeof(keys))==0);
+    assert(lie_deepseek41_route_keys(config,2,ids,5,keys,6,&error)==LIE_INVALID);
+    assert(memcmp(keys,before,sizeof(keys))==0);
+    uint32_t bad_ids[6]={383,0,17,42,128,384};
+    assert(lie_deepseek41_route_keys(config,2,bad_ids,6,keys,6,&error)==LIE_INVALID);
+    assert(memcmp(keys,before,sizeof(keys))==0);
+    uint32_t duplicate_ids[6]={383,0,17,42,128,17};
+    assert(lie_deepseek41_route_keys(config,2,duplicate_ids,6,keys,6,&error)==LIE_INVALID);
+    assert(memcmp(keys,before,sizeof(keys))==0);
+    lie_deepseek41_config incompatible=*config;
+    incompatible.experts=256;
+    assert(lie_deepseek41_route_keys(&incompatible,2,ids,6,keys,6,&error)==LIE_UNSUPPORTED);
+    assert(memcmp(keys,before,sizeof(keys))==0);
+    incompatible=*config;incompatible.abi_version++;
+    assert(lie_deepseek41_route_keys(&incompatible,2,ids,6,keys,6,&error)==LIE_INVALID);
+    assert(memcmp(keys,before,sizeof(keys))==0);
+}
+static void test_tensor_catalog(const lie_deepseek41_config *config){
+    lie_deepseek41_gguf_catalog catalog,original;lie_error error={{0}};
+    memset(&catalog,0x5a,sizeof(catalog));memcpy(&original,&catalog,sizeof(catalog));
+    lie_deepseek41_config wrong_config=*config;wrong_config.context++;
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,&wrong_config,&catalog,&error)==LIE_INVALID);
+    assert(!memcmp(&catalog,&original,sizeof(catalog)));
+    make_tensor_inventory(VALID,0);
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,config,&catalog,&error)==LIE_OK);
+    test_route_keys(config);
+    test_expert_source_plan(config);
+    test_expert_source_owner(config);
+    assert(catalog.abi_version==LIE_DEEPSEEK41_GGUF_ABI&&catalog.struct_bytes==sizeof(catalog));
+    assert(catalog.token_embedding.index==0&&catalog.output.index==2);
+    assert(catalog.layers[2].attn_compressor_gate.info&&catalog.layers[20].attn_compressor_gate.index==SIZE_MAX);
+    assert(catalog.layers[36].indexer_proj.info&&catalog.layers[14].engram_kv.info);
+    assert(catalog.layers[0].ffn_exp_probs_vl.info&&catalog.layers[1].ffn_exp_probs_vl.index==SIZE_MAX);
+    make_tensor_inventory(VALID,1);
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,config,&catalog,&error)==LIE_OK);
+    assert(catalog.layers[0].ffn_exp_probs_vl.index==SIZE_MAX);
+    make_tensor_inventory(1,0);memset(&catalog,0x5a,sizeof(catalog));memcpy(&original,&catalog,sizeof(catalog));
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,config,&catalog,&error)==LIE_INVALID);
+    assert(!memcmp(&catalog,&original,sizeof(catalog))&&strstr(error.message,"ffn_down_shexp"));
+    make_tensor_inventory(2,0);memset(&catalog,0x5a,sizeof(catalog));memcpy(&original,&catalog,sizeof(catalog));
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,config,&catalog,&error)==LIE_INVALID);
+    assert(!memcmp(&catalog,&original,sizeof(catalog))&&strstr(error.message,"attn_output_a"));
+    make_tensor_inventory(3,0);memset(&catalog,0x5a,sizeof(catalog));memcpy(&original,&catalog,sizeof(catalog));
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,config,&catalog,&error)==LIE_INVALID);
+    assert(!memcmp(&catalog,&original,sizeof(catalog))&&strstr(error.message,"attn_q_b"));
+}
+
+static void test_expert_source_plan(const lie_deepseek41_config *config){
+    make_tensor_inventory(VALID,0);lie_deepseek41_gguf_catalog catalog;lie_error error={{0}};
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,config,&catalog,&error)==LIE_OK);
+    const uint32_t key=2u*config->experts+(config->experts-1u);
+    lie_deepseek41_expert_operand_plan plan,untouched;memset(&plan,0x5a,sizeof(plan));memcpy(&untouched,&plan,sizeof(plan));
+    assert(lie_deepseek41_expert_plan(&catalog,key,&plan,&error)==LIE_OK);
+    memcpy(&untouched,&plan,sizeof(plan));
+    assert(plan.layer==2&&plan.expert==383&&plan.part_count==3);
+    const lie_deepseek41_tensor *parts[]={&catalog.layers[2].ffn_gate_exps,
+        &catalog.layers[2].ffn_up_exps,&catalog.layers[2].ffn_down_exps};
+    assert(plan.part[0].type==LIE_GGUF_IQ2_XXS&&plan.part[1].type==LIE_GGUF_IQ2_XXS&&
+           plan.part[2].type==LIE_GGUF_Q2_K);
+    for(unsigned i=0;i<3;++i){
+        const lie_gguf_tensor_info *tensor=parts[i]->info;
+        assert(plan.part[i].rows==tensor->dimensions[1]&&plan.part[i].columns==tensor->dimensions[0]);
+        assert(plan.part[i].bytes*config->experts==tensor->data_bytes);
+        assert(plan.part[i].offset==tensor->data_offset+(uint64_t)plan.expert*plan.part[i].bytes);
+    }
+    assert(plan.part[0].rows==2304&&plan.part[0].columns==5120&&
+           plan.part[2].rows==5120&&plan.part[2].columns==2304);
+    uint32_t slots[]={2};const uint64_t domain=UINT64_C(0x4151);
+    lie_expert_view view={.slots=slots,.count=1,.part_count=3,.model_domain=domain};
+    uint64_t arena_bytes[3];uintptr_t base[3]={UINT64_C(0x10000000),UINT64_C(0x20000000),UINT64_C(0x30000000)};
+    for(unsigned i=0;i<3;++i){
+        view.parts[i]=(void *)base[i];view.stride[i]=plan.part[i].bytes+256u;
+        arena_bytes[i]=(uint64_t)slots[0]*view.stride[i]+plan.part[i].bytes;
+    }
+    lie_deepseek41_expert_operand operand,operand_untouched;memset(&operand,0x5a,sizeof(operand));
+    memcpy(&operand_untouched,&operand,sizeof(operand));
+    assert(lie_deepseek41_expert_operand_project(&catalog,domain,key,&view,0,arena_bytes,&operand,&error)==LIE_OK);
+    memcpy(&operand_untouched,&operand,sizeof(operand));
+    assert(operand.layer==2&&operand.expert==383&&operand.slot==2);
+    for(unsigned i=0;i<3;++i){
+        assert((uintptr_t)operand.part[i]==base[i]+(uintptr_t)slots[0]*view.stride[i]);
+        assert(operand.format[i].type==plan.part[i].type&&operand.format[i].bytes==plan.part[i].bytes);
+    }
+    assert(lie_deepseek41_expert_operand_project(&catalog,domain+1,key,&view,0,arena_bytes,&operand,&error)==LIE_INVALID);
+    assert(!memcmp(&operand,&operand_untouched,sizeof(operand)));
+    assert(lie_deepseek41_expert_operand_project(&catalog,domain,key,&view,1,arena_bytes,&operand,&error)==LIE_INVALID);
+    assert(!memcmp(&operand,&operand_untouched,sizeof(operand)));
+    uint64_t saved_bytes=arena_bytes[0];arena_bytes[0]--;
+    assert(lie_deepseek41_expert_operand_project(&catalog,domain,key,&view,0,arena_bytes,&operand,&error)==LIE_INVALID);
+    assert(!memcmp(&operand,&operand_untouched,sizeof(operand)));arena_bytes[0]=saved_bytes;
+    uint64_t saved_stride=view.stride[0];view.stride[0]=plan.part[0].bytes-1;
+    assert(lie_deepseek41_expert_operand_project(&catalog,domain,key,&view,0,arena_bytes,&operand,&error)==LIE_INVALID);
+    assert(!memcmp(&operand,&operand_untouched,sizeof(operand)));view.stride[0]=saved_stride;
+    void *saved_part=view.parts[0];view.parts[0]=(void *)(UINTPTR_MAX-4u);
+    assert(lie_deepseek41_expert_operand_project(&catalog,domain,key,&view,0,arena_bytes,&operand,&error)==LIE_INVALID);
+    assert(!memcmp(&operand,&operand_untouched,sizeof(operand)));view.parts[0]=saved_part;
+    uint64_t saved_overflow_stride=view.stride[0];view.stride[0]=UINT64_MAX/2u+1u;
+    assert(lie_deepseek41_expert_operand_project(&catalog,domain,key,&view,0,arena_bytes,&operand,&error)==LIE_INVALID);
+    assert(!memcmp(&operand,&operand_untouched,sizeof(operand)));view.stride[0]=saved_overflow_stride;
+    lie_deepseek41_expert_operand_plan last;
+    assert(lie_deepseek41_expert_plan(&catalog,39u*384u+383u,&last,&error)==LIE_OK);
+    assert(last.layer==39&&last.expert==383&&last.part_count==3);
+    assert(lie_deepseek41_expert_plan(&catalog,40u*384u,&plan,&error)==LIE_INVALID);
+    assert(!memcmp(&plan,&untouched,sizeof(plan)));
+    lie_gguf_tensor_info *gate=(lie_gguf_tensor_info *)catalog.layers[2].ffn_gate_exps.info;
+    const uint64_t bytes=gate->data_bytes;gate->data_bytes--;
+    assert(lie_deepseek41_expert_plan(&catalog,key,&plan,&error)==LIE_INVALID);
+    assert(!memcmp(&plan,&untouched,sizeof(plan)));gate->data_bytes=bytes;
+    lie_gguf_tensor_info *up=(lie_gguf_tensor_info *)catalog.layers[2].ffn_up_exps.info;
+    const uint32_t up_type=up->type;up->type=LIE_GGUF_Q2_K;
+    assert(lie_deepseek41_expert_plan(&catalog,key,&plan,&error)==LIE_INVALID);
+    assert(!memcmp(&plan,&untouched,sizeof(plan)));up->type=up_type;
+    lie_gguf_tensor_info *down=(lie_gguf_tensor_info *)catalog.layers[2].ffn_down_exps.info;
+    const uint64_t offset=down->data_offset;down->data_offset=UINT64_MAX;
+    assert(lie_deepseek41_expert_plan(&catalog,key,&plan,&error)==LIE_INVALID);
+    assert(!memcmp(&plan,&untouched,sizeof(plan)));down->data_offset=offset;
+}
+
+static deepseek_cache_event *deepseek_cache_new_event(deepseek_cache_transport *t){
+    for(unsigned i=0;i<32;++i)if(!t->events[i].used){
+        t->events[i]=(deepseek_cache_event){.used=1,.complete=1};return &t->events[i];
+    }
+    assert(!"DeepSeek cache test event capacity exhausted");return NULL;
+}
+static lie_status deepseek_cache_allocate(void *context,uint64_t bytes,uint32_t host,
+    void **out,lie_error *error){
+    (void)error;deepseek_cache_transport *t=context;assert(bytes&&bytes<=SIZE_MAX);*out=NULL;
+    void *pointer=NULL;if(posix_memalign(&pointer,4096,(size_t)bytes)!=0)return LIE_RESOURCE_LIMIT;
+    memset(pointer,0,(size_t)bytes);
+    for(unsigned i=0;i<32;++i)if(!t->allocations[i].pointer){
+        t->allocations[i]=(deepseek_cache_allocation){pointer,host};*out=pointer;
+        ++t->allocation_count;return LIE_OK;
+    }
+    free(pointer);assert(!"DeepSeek cache test allocation capacity exhausted");return LIE_RESOURCE_LIMIT;
+}
+static lie_status deepseek_cache_release(void *context,void *pointer,uint32_t host,
+    lie_error *error){
+    (void)error;deepseek_cache_transport *t=context;
+    for(unsigned i=0;i<32;++i)if(t->allocations[i].pointer==pointer){
+        assert(t->allocations[i].host==host);free(pointer);
+        t->allocations[i]=(deepseek_cache_allocation){0};++t->release_count;return LIE_OK;
+    }
+    assert(!"Unknown DeepSeek cache test allocation");return LIE_INVALID;
+}
+static lie_status deepseek_cache_copy(void *context,void *device,const void *host,
+    size_t bytes,void **event,lie_error *error){
+    (void)error;deepseek_cache_transport *t=context;assert(bytes&&device&&host);
+    memcpy(device,host,bytes);*event=deepseek_cache_new_event(t);++t->copy_count;return LIE_OK;
+}
+static lie_status deepseek_cache_record(void *context,uintptr_t queue,void **event,
+    lie_error *error){
+    (void)error;deepseek_cache_transport *t=context;assert(queue);
+    *event=deepseek_cache_new_event(t);++t->consumer_count;return LIE_OK;
+}
+static lie_status deepseek_cache_poll(void *context,void *event,uint32_t *complete,
+    lie_error *error){
+    (void)context;(void)error;deepseek_cache_event *v=event;assert(v&&v->used&&complete);
+    *complete=v->complete;return LIE_OK;
+}
+static lie_status deepseek_cache_release_event(void *context,void **event,
+    lie_error *error){
+    (void)context;(void)error;deepseek_cache_event *v=*event;assert(v&&v->used&&v->complete);
+    *v=(deepseek_cache_event){0};*event=NULL;return LIE_OK;
+}
+static lie_status deepseek_cache_drain(void *context,lie_error *error){
+    (void)error;deepseek_cache_transport *t=context;
+    for(unsigned i=0;i<32;++i)if(t->events[i].used)t->events[i].complete=1;
+    return LIE_OK;
+}
+static lie_expert_cache_backend deepseek_cache_backend(deepseek_cache_transport *t){
+    return (lie_expert_cache_backend){.abi_version=LIE_EXPERT_CACHE_ABI,
+        .struct_bytes=sizeof(lie_expert_cache_backend),.context=t,
+        .allocate=deepseek_cache_allocate,.release=deepseek_cache_release,
+        .copy=deepseek_cache_copy,.record_consumer=deepseek_cache_record,
+        .poll=deepseek_cache_poll,.release_event=deepseek_cache_release_event,
+        .drain=deepseek_cache_drain};
+}
+
+static void test_expert_source_owner(const lie_deepseek41_config *config){
+    make_tensor_inventory(VALID,0);
+    lie_deepseek41_gguf_catalog catalog;lie_error error={{0}};
+    assert(lie_deepseek41_tensor_catalog_build(tensor_lookup,NULL,config,&catalog,&error)==LIE_OK);
+    for(uint32_t layer=0;layer<config->layers;++layer){
+        lie_deepseek41_tensor *routed[]={&catalog.layers[layer].ffn_gate_exps,
+            &catalog.layers[layer].ffn_up_exps,&catalog.layers[layer].ffn_down_exps};
+        for(unsigned part=0;part<3;++part)((lie_gguf_tensor_info *)routed[part]->info)->data_offset=0;
+    }
+    lie_gguf_stats stats={.version=3,.file_bytes=UINT64_C(1600000000)};
+    for(uint32_t layer=0;layer<config->layers;++layer){
+        lie_deepseek41_expert_operand_plan plan;
+        assert(lie_deepseek41_expert_plan(&catalog,layer*config->experts,&plan,&error)==LIE_OK);
+        for(unsigned part=0;part<3;++part){
+            uint64_t bytes=plan.part[part].bytes*config->experts;
+            assert(bytes<=UINT64_MAX-stats.encoded_tensor_bytes);
+            stats.encoded_tensor_bytes+=bytes;
+        }
+    }
+    stats.encoded_tensor_bytes+=4096;
+    char path[]="/tmp/lie-deepseek41-sources-XXXXXX";int fd=mkstemp(path);assert(fd>=0);
+    assert(ftruncate(fd,(off_t)stats.file_bytes)==0);assert(unlink(path)==0);
+    lie_deepseek41_expert_sources *sources=NULL;
+    const uint64_t domain=UINT64_C(0x44533431),budget=UINT64_C(64)*1024u*1024u;
+    assert(lie_deepseek41_expert_sources_build(&catalog,&stats,fd,domain,budget,&sources,&error)==LIE_OK);
+    lie_deepseek41_expert_sources_info info={0};
+    assert(lie_deepseek41_expert_sources_snapshot(sources,&info,&error)==LIE_OK);
+    assert(info.abi_version==LIE_DEEPSEEK41_EXPERT_SOURCES_ABI&&info.struct_bytes==sizeof(info));
+    assert(info.model_domain==domain&&info.file_bytes==stats.file_bytes);
+    assert(info.layers==40&&info.experts_per_layer==384&&info.top_k==6);
+    assert(info.source_count==40u*384u&&info.part_count==3&&info.representation_count==1);
+    assert(info.routed_encoded_bytes+info.other_encoded_bytes==stats.encoded_tensor_bytes);
+    assert(info.other_encoded_bytes==4096&&info.descriptor_metadata_bytes<budget);
+    const lie_expert_source *first=&info.sources[0],*last=&info.sources[info.source_count-1];
+    assert(first->layer==0&&first->expert==0&&first->representation==1);
+    assert(last->layer==39&&last->expert==383&&last->representation==1);
+    assert(info.representations[0].part[0].type==LIE_GGUF_IQ2_XXS);
+    assert(info.representations[0].part[1].type==LIE_GGUF_IQ2_XXS);
+    assert(info.representations[0].part[2].type==LIE_GGUF_Q2_K);
+    uint64_t expected_device_bytes=0;
+    for(unsigned part=0;part<3;++part){
+        const uint64_t bytes=info.representations[0].part[part].bytes;
+        assert(first->part[part].offset==0&&first->part[part].bytes==bytes);
+        assert(last->part[part].offset==UINT64_C(383)*bytes&&last->part[part].bytes==bytes);
+        assert(first->part[part].file==last->part[part].file);
+        const uint64_t stride=(bytes+15u)&~UINT64_C(15);
+        assert(stride<= (UINT64_MAX-expected_device_bytes)/6u);
+        expected_device_bytes+=6u*stride;
+    }
+    /* The V4.1 source owner feeds the existing common cache planner without
+     * adapting its three original encoded parts or changing the 384-expert key
+     * catalogue. Planning itself performs no cache, I/O or device work. */
+    lie_expert_cache_options cache={.abi_version=LIE_EXPERT_CACHE_ABI,
+        .struct_bytes=sizeof(cache),.slots=6,.max_requests=8,.max_routes=96,
+        .piece_bytes=64u*1024u,.part_count=info.part_count,
+        .topology=LIE_EXPERT_TOPOLOGY_UNIFIED,.model_domain=domain,
+        .metadata_budget_bytes=UINT64_C(64)*1024u*1024u,
+        .device_budget_bytes=UINT64_MAX,.staging_budget_bytes=UINT64_C(1)*1024u*1024u};
+    lie_expert_cache_sizes cache_sizes={0};
+    assert(lie_expert_cache_plan(&cache,info.sources,info.source_count,
+        &cache_sizes,&error)==LIE_OK);
+    assert(cache_sizes.device_bytes==expected_device_bytes);
+    assert(cache_sizes.metadata_bytes<cache.metadata_budget_bytes);
+    assert(cache_sizes.staging_bytes<cache.staging_budget_bytes);
+    const lie_expert_cache_sizes planned_cache_sizes=cache_sizes;
+    lie_expert_cache_sizes cache_untouched;memset(&cache_untouched,0x5a,sizeof(cache_untouched));
+    cache_sizes=cache_untouched;cache.device_budget_bytes=expected_device_bytes-1u;
+    assert(lie_expert_cache_plan(&cache,info.sources,info.source_count,
+        &cache_sizes,&error)==LIE_RESOURCE_LIMIT);
+    assert(!memcmp(&cache_sizes,&cache_untouched,sizeof(cache_sizes)));
+    cache.device_budget_bytes=UINT64_MAX;
+    cache.metadata_budget_bytes=planned_cache_sizes.metadata_bytes-1u;
+    assert(lie_expert_cache_plan(&cache,info.sources,info.source_count,
+        &cache_sizes,&error)==LIE_RESOURCE_LIMIT);
+    assert(!memcmp(&cache_sizes,&cache_untouched,sizeof(cache_sizes)));
+    cache.metadata_budget_bytes=UINT64_C(64)*1024u*1024u;
+    cache.staging_budget_bytes=planned_cache_sizes.staging_bytes-1u;
+    assert(lie_expert_cache_plan(&cache,info.sources,info.source_count,
+        &cache_sizes,&error)==LIE_RESOURCE_LIMIT);
+    assert(!memcmp(&cache_sizes,&cache_untouched,sizeof(cache_sizes)));
+    lie_gguf_stats short_encoded=stats;short_encoded.encoded_tensor_bytes=info.routed_encoded_bytes-1;
+    lie_deepseek41_expert_sources *too_short=NULL;
+    assert(lie_deepseek41_expert_sources_build(&catalog,&short_encoded,fd,domain,budget,
+        &too_short,&error)==LIE_INVALID&&!too_short);
+    lie_deepseek41_expert_sources *too_small=NULL;
+    assert(lie_deepseek41_expert_sources_build(&catalog,&stats,fd,domain,
+        info.descriptor_metadata_bytes-1,&too_small,&error)==LIE_RESOURCE_LIMIT&&!too_small);
+    lie_deepseek41_expert_sources *unchanged=sources;
+    assert(lie_deepseek41_expert_sources_build(&catalog,&stats,fd,domain,budget,&unchanged,&error)==LIE_INVALID&&unchanged==sources);
+    assert(close(fd)==0);
+    assert(lie_deepseek41_expert_sources_snapshot(sources,&info,&error)==LIE_OK);
+    lie_deepseek41_expert_sources_close(&sources);assert(!sources);
+    lie_deepseek41_expert_sources_close(&sources);
+}
+
+static void test_model_metadata_owner(void){
+    char path[64];write_sparse_catalog_fixture(path, false);lie_error error={{0}};
+    lie_deepseek41_model_metadata *owner=NULL;
+    assert(lie_deepseek41_model_metadata_open(path,UINT64_C(0x44533431),1,&owner,&error)==LIE_RESOURCE_LIMIT);
+    assert(!owner&&error.message[0]);
+    assert(lie_deepseek41_model_metadata_open(path,UINT64_C(0x44533431),
+        UINT64_C(64)*1024u*1024u,&owner,&error)==LIE_OK&&owner);
+    lie_deepseek41_model_metadata_info info;lie_deepseek41_model_metadata_info_init(&info);
+    assert(lie_deepseek41_model_metadata_snapshot(owner,&info,&error)==LIE_OK);
+    assert(info.abi_version==LIE_DEEPSEEK41_MODEL_METADATA_ABI&&info.struct_bytes==sizeof(info));
+    assert(info.model_domain==UINT64_C(0x44533431));
+    assert(info.config.hidden==5120&&info.config.layers==40&&info.config.experts==384);
+    assert(info.config.vocabulary==TEST_DEEPSEEK41_VOCAB);
+    assert(info.gguf.version==3&&info.gguf.tensor_count==1007&&info.catalog);
+    lie_deepseek41_tokenizer *tokenizer=NULL;
+    assert(lie_deepseek41_model_tokenizer_open(owner,1,&tokenizer,&error)==LIE_RESOURCE_LIMIT&&!tokenizer);
+    assert(lie_deepseek41_model_tokenizer_open(owner,UINT64_C(64)*1024u*1024u,
+        &tokenizer,&error)==LIE_OK&&tokenizer);
+    assert(lie_deepseek41_tokenizer_vocab_size(tokenizer)==TEST_DEEPSEEK41_VOCAB);
+    assert(info.catalog->token_embedding.info&&
+        info.catalog->token_embedding.info->name_bytes==strlen("token_embd.weight")&&
+        !memcmp(info.catalog->token_embedding.info->name,"token_embd.weight",
+            sizeof("token_embd.weight")-1u));
+    assert(info.expert_sources.source_count==40u*384u&&info.expert_sources.part_count==3);
+    assert(info.expert_sources.file_bytes==info.gguf.file_bytes&&
+        info.expert_sources.descriptor_metadata_bytes<UINT64_C(64)*1024u*1024u);
+    lie_deepseek41_weight_layout layout = {0};
+    assert(lie_deepseek41_model_weight_layout(owner, &layout, &error) == LIE_OK);
+    assert(layout.resident_limit == info.catalog->engram_embeddings[0].info->data_offset);
+    assert(layout.engram[0].rows == info.config.engram_rows[0] &&
+           layout.engram[1].rows == info.config.engram_rows[1]);
+    assert(layout.engram[1].offset >= layout.engram[0].offset + layout.engram[0].bytes);
+    char misaligned_path[64];
+    write_sparse_catalog_fixture(misaligned_path, true);
+    lie_deepseek41_model_metadata *misaligned = NULL;
+    assert(lie_deepseek41_model_metadata_open(misaligned_path, UINT64_C(0x44533431),
+        UINT64_C(64) * 1024u * 1024u, &misaligned, &error) == LIE_OK);
+    lie_deepseek41_weight_layout untouched_layout = layout;
+    assert(lie_deepseek41_model_weight_layout(misaligned, &layout, &error) == LIE_INVALID);
+    assert(!memcmp(&layout, &untouched_layout, sizeof(layout)));
+    lie_deepseek41_model_metadata_close(&misaligned);
+    assert(unlink(misaligned_path) == 0);
+    deepseek_cache_transport transport={0};
+    lie_region_resources admission={.abi_version=LIE_REGION_EXECUTION_ABI,
+        .struct_bytes=sizeof(admission),.max_keys=6,.max_calls=1,
+        .minimum_live_bundles=6,.topology=LIE_EXPERT_TOPOLOGY_UNIFIED,
+        .recommended_bytes=UINT64_C(1)<<30,.available_bytes=UINT64_C(1)<<30,
+        .host_metadata_budget=UINT64_C(64)*1024u*1024u,
+        .host_staging_budget=UINT64_C(128)*1024u*1024u,
+        .memory=deepseek_cache_backend(&transport)};
+    lie_region_resources bound={0},bound_untouched;
+    memset(&bound,0x5a,sizeof(bound));bound_untouched=bound;
+    assert(lie_deepseek41_region_resources_bind(&info.expert_sources,&admission,
+        &bound,&error)==LIE_OK);
+    assert(bound.catalogue==info.expert_sources.sources&&
+        bound.source_count==info.expert_sources.source_count&&
+        bound.model_domain==info.model_domain&&bound.part_count==3);
+    bound_untouched=bound;lie_deepseek41_expert_sources_info bad_sources=info.expert_sources;
+    --bad_sources.top_k;error=(lie_error){{0}};
+    assert(lie_deepseek41_region_resources_bind(&bad_sources,&admission,&bound,
+        &error)==LIE_INVALID);
+    assert(!memcmp(&bound,&bound_untouched,sizeof(bound)));
+    assert(!transport.allocation_count);
+    lie_deepseek41_model_metadata *same_owner=owner;
+    assert(lie_deepseek41_model_metadata_open(path,UINT64_C(0x44533431),
+        UINT64_C(64)*1024u*1024u,&owner,&error)==LIE_INVALID&&owner==same_owner);
+    lie_deepseek41_model_metadata_info untouched=info;untouched.abi_version=0;
+    untouched.model_domain=UINT64_C(0xaaaaaaaaaaaaaaaa);
+    lie_deepseek41_model_metadata_info rejected=untouched;
+    assert(lie_deepseek41_model_metadata_snapshot(owner,&rejected,&error)==LIE_INVALID);
+    assert(!memcmp(&rejected,&untouched,sizeof(rejected)));
+    lie_deepseek41_model_metadata_close(&owner);assert(!owner);
+    lie_deepseek41_model_metadata_close(&owner);
+    const char rendered_prompt[]="<｜User｜>abc";
+    const size_t user_marker_bytes=strlen("<｜User｜>");
+    const lie_prompt_span content_span={user_marker_bytes,3};
+    int32_t prompt_ids[8];size_t prompt_count=0;
+    assert(lie_deepseek41_tokenize_prompt(tokenizer,rendered_prompt,
+        sizeof(rendered_prompt)-1,&content_span,1,0,sizeof(rendered_prompt)-1,
+        prompt_ids,8,&prompt_count,&error)==LIE_OK);
+    assert(prompt_count==4&&prompt_ids[0]==lie_deepseek41_tokenizer_special_id(
+        tokenizer,LIE_DEEPSEEK41_TOKEN_USER));
+    assert(prompt_ids[1]=='a'&&prompt_ids[2]=='b'&&prompt_ids[3]=='c');
+    const lie_deepseek41_chat_message user_message={LIE_DEEPSEEK41_CHAT_USER,"abc",3};
+    int32_t sequence_ids[8];size_t sequence_count=0;
+    assert(lie_deepseek41_tokenize_chat_sequence(tokenizer,&user_message,1,1,
+        sequence_ids,8,&sequence_count,&error)==LIE_OK&&sequence_count==7);
+    assert(sequence_ids[0]==lie_deepseek41_tokenizer_special_id(tokenizer,LIE_DEEPSEEK41_TOKEN_BOS));
+    assert(sequence_ids[1]==lie_deepseek41_tokenizer_special_id(tokenizer,LIE_DEEPSEEK41_TOKEN_USER));
+    assert(sequence_ids[2]=='a'&&sequence_ids[3]=='b'&&sequence_ids[4]=='c');
+    assert(sequence_ids[5]==lie_deepseek41_tokenizer_special_id(tokenizer,LIE_DEEPSEEK41_TOKEN_ASSISTANT));
+    assert(sequence_ids[6]==lie_deepseek41_tokenizer_special_id(tokenizer,LIE_DEEPSEEK41_TOKEN_THINK_END));
+    int32_t token_ids[4];size_t token_count=0;
+    assert(lie_deepseek41_tokenize(tokenizer,"abc",3,0,token_ids,4,&token_count,&error)==LIE_OK);
+    assert(token_count==3&&token_ids[0]=='a'&&token_ids[1]=='b'&&token_ids[2]=='c');
+    lie_deepseek41_tokenizer_close(&tokenizer);assert(!tokenizer);
+    assert(unlink(path)==0);
+}
+
+static void write_all(int fd,const void*data,size_t bytes){const unsigned char*p=data;while(bytes){ssize_t n=write(fd,p,bytes);assert(n>0);p+=(size_t)n;bytes-=(size_t)n;}}
+static void run_metadata(mutation m){
+    fixture data;build_metadata(&data,m);char path[]="/tmp/lie-deepseek41-gguf-XXXXXX";int fd=mkstemp(path);assert(fd>=0);
+    write_all(fd,data.bytes,data.length);assert(close(fd)==0);lie_gguf_file*file=NULL;lie_error error={{0}};
+    assert(lie_gguf_open(path,&file,&error)==LIE_OK);lie_deepseek41_config config,original;memset(&config,0x5a,sizeof(config));memcpy(&original,&config,sizeof(config));
+    lie_status status=lie_deepseek41_gguf_config_read(file,&config,&error);
+    if(m==VALID){assert(status==LIE_OK&&config.hidden==5120&&config.layers==40&&config.engram_rows[1]==384016682&&config.compression_ratios[20]==1);test_tensor_catalog(&config);
+        lie_deepseek41_gguf_catalog catalog,untouched;memset(&catalog,0x5a,sizeof(catalog));memcpy(&untouched,&catalog,sizeof(catalog));
+        assert(lie_deepseek41_gguf_catalog_read(file,&catalog,&error)==LIE_INVALID);
+        assert(!memcmp(&catalog,&untouched,sizeof(catalog))&&strstr(error.message,"token_embd.weight"));
+    }else{assert(status==LIE_INVALID&&memcmp(&config,&original,sizeof(config))==0&&error.message[0]);}
+    lie_gguf_close(&file);assert(unlink(path)==0);
+}
+int main(void){run_metadata(VALID);run_metadata(WRONG_ARCH);run_metadata(WRONG_SHAPE);run_metadata(NEGATIVE_ARRAY);test_model_metadata_owner();puts("DeepSeek V4.1 metadata owner, routed catalogue and shared cache sizing: ok; no real model payload or inference.");return 0;}

@@ -1,3 +1,12 @@
+## November 24 — DeepSeek V4.1 Flash-1017 catalogue and SSD ownership
+
+The official header passes the LIE metadata, tokenizer and expert source
+contracts. The generic SSD expert cache can price the routed source data.
+The model describes both disk-only Engram regions and validates the bound
+that excludes them from the main weight mapping. Device provider and full
+inference qualification are pending.
+[Source pins, dimensions and tests](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — Antirez Qwen3.8 Flash Next Q4 admission
 
 Both the HIP catalogue and the shared Qwen4Exp trunk validator accept the
