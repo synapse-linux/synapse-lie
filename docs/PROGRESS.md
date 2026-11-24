@@ -1,3 +1,23 @@
+## November 24 — Q4 and DeepSeek original-model admission prerequisites
+
+The production core bench for each provider accepted the official GGUF
+metadata projection and reached its HIP device query. With the GPU masked,
+both commands exited 1 at that query and wrote no sample. The projections
+contain only the official metadata bytes and sparse placeholders. These
+runs check the product's startup path with the original catalogue.
+
+Read-only inspection found the fully allocated 177,280,286,720-byte
+Antirez Qwen Q4 file on `.157`. Its PLE table starts at relative offset
+74,868,770,080 and is served by a separate reader. File size alone cannot
+establish device memory fit. The four Unsloth UD-Q4_K_XL paths of the
+historical Gufo comparison are absent. The Antirez file needs its own
+MXFP4 OFF/ON comparison.
+
+The same inspection found the DeepSeek V4.1 vision sidecar. The 365,713,686,528-byte
+Flash-1017 text GGUF is still missing. The model filesystem had 216,572,358,656
+bytes available, 149,141,327,872 bytes below the text file size. The official
+Antirez `main` still advertised `b3f50180ec2c7324892be1f50bc83555ccb8d5e7`.
+
 ## November 24 — DeepSeek V4.1 pair pooling on Strix Halo
 
 The C17 qualification tool linked the production HIP archive and called
