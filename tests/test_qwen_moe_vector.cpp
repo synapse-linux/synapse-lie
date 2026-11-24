@@ -311,6 +311,28 @@ int main() {
                     ref::launches[0].tag.type == 39,
                 "MXFP4 predictor did not reach its numerical kernel");
         ++cases;
+        // Main-model Q4 has Q4_K gate/up and an MXFP4 routed down matrix.
+        // Down is called once per selected slot and must stay on the existing
+        // MXFP4 vector route even during prefill.
+        const lie_qwen_moe_vector_shape q4_main_down{
+            39, 640, 2560, 640, 1, 20, false, false};
+        lie_qwen_moe_vector_plan q4_down_plan{};
+        require(lie_qwen_moe_vector_plan_make(&q4_main_down, &q4_down_plan) &&
+                    q4_down_plan.count == 1 &&
+                    q4_down_plan.steps[0].operation == LIE_QWEN_MOE_VECTOR,
+                "Q4 main-model MXFP4 down did not select vector geometry");
+        const lie_qwen_experts_request q4_main_route{
+            {39, 640, 2560, 512}, 640, 1, 64, 640, true};
+        require(lie_qwen_experts_route_select(&q4_main_route) ==
+                    LIE_QWEN_EXPERTS_VECTOR,
+                "Q4 main-model MXFP4 down reached a Q4/Q8-only tiled path");
+        ref::launches.clear();
+        require(lie_hip_qwen_moe_vector(&q4_main_down, a, nullptr, packed, i,
+                                        nullptr, o, nullptr) &&
+                    ref::launches.size() == 1 &&
+                    ref::launches[0].tag.type == 39,
+                "Q4 main-model MXFP4 down did not reach its numerical kernel");
+        ++cases;
         for (uint32_t type : {7u, 8u, 10u, 12u, 13u, 16u})
             for (uint32_t k : {256u, 640u, 768u, 2560u})
                 for (uint32_t logical : {0u, 256u, 640u})

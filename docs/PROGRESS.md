@@ -1,3 +1,21 @@
+## November 24 — Antirez Qwen3.8 Flash Next Q4 admission
+
+Both the HIP catalogue and the shared Qwen4Exp trunk validator accept the
+official Q4 header and declared extent. The validator checks all 48 trunk
+layers, including Q4_K gate/up at 2,560 inputs and MXFP4 down at 640 inputs.
+The known Antirez export omits the mRoPE sections. The reader restores the
+original Qwen 11/11/10 split only for the identified export and PLE source.
+Q2 retains its 768-column padded down profile. Existing HIP selectors use
+the Q4 gate/up pair and MXFP4 vector down. Three focused CPU tests passed
+with ASan, UBSan and LeakSanitizer. Device execution and tiled MXFP4
+prefill benchmarks are pending.
+
+The header was checked without loading the weights, using a generated sparse
+file with the official size. Model revision `d600fe1a43d2e1cdcadb85144ce3142f66f9eefe`,
+size `177280286720` bytes. SHA256 of the 12-MiB downloaded prefix
+`dc461669bc8b70b86c9c4ca943aab71ea9efd0405fc404673e95f69cddff666f`.
+[Official model files](https://huggingface.co/antirez/qwen3.8-flash-next-gguf/tree/d600fe1a43d2e1cdcadb85144ce3142f66f9eefe).
+
 ## November 24 — Verified the two remaining high-thinking empty-reply cases
 
 The numerical diagnostic now applies the destination request’s output constraint

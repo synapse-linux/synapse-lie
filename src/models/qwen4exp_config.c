@@ -136,16 +136,22 @@ lie_status lie_qwen4exp_config_read(const lie_model_metadata *source, uint32_t f
         BAD("attention value length must match the supported key length");
     c.rope_dimension = U("rope.dimension_count");
     c.rope_freq_base = F("rope.freq_base", 10000000.0F);
-    /* Preserve only the recorded padded Q2 metadata extension, selected by
-     * the adapter's verified provider composition. No broad defaulting. */
+    /* The pinned Antirez exports omit the mRoPE sections. The original
+     * Qwen graph has 11/11/10 rotary pairs on the three axes. */
     uint64_t legacy_sections[4] = {11, 11, 10, 0};
-    int legacy_q2 = (flags & LIE_QWEN4EXP_PADDED_Q2) &&
-        equal_u32(&r, "ds4.qwen4.down.logical_input", 640) &&
-        equal_u32(&r, "ds4.qwen4.down.physical_input", 768) &&
+    const bool original_ple =
         equal_string(&r, "ds4.qwen4.ngram.source_repository", "Qwen/Qwen3.8-Flash-Next") &&
         equal_string(&r, "ds4.qwen4.ngram.source_revision", "de4b8e4d43b917e7706784d8bb445c9af86a3540");
+    const bool legacy_q2 = (flags & LIE_QWEN4EXP_PADDED_Q2) &&
+        equal_u32(&r, "ds4.qwen4.down.logical_input", 640) &&
+        equal_u32(&r, "ds4.qwen4.down.physical_input", 768);
+    const bool legacy_q4 =
+        find(&r, "ds4.qwen4.down.logical_input").kind == LIE_METADATA_ABSENT &&
+        find(&r, "ds4.qwen4.down.physical_input").kind == LIE_METADATA_ABSENT &&
+        equal_string(&r, "general.name", "Qwen3.8-Flash-Next Q40Routed (converted fast-pack)");
     lie_metadata_value sections;
-    if (legacy_q2 && find(&r, "qwen4exp.rope.dimension_sections").kind == LIE_METADATA_ABSENT) {
+    if (original_ple && (legacy_q2 || legacy_q4) &&
+        find(&r, "qwen4exp.rope.dimension_sections").kind == LIE_METADATA_ABSENT) {
         memset(&sections, 0, sizeof(sections));
         sections.kind = LIE_METADATA_U64_ARRAY; sections.count = 4;
         sections.value.unsigned_array = legacy_sections;

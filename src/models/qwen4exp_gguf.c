@@ -396,6 +396,133 @@ static lie_status parse_config(const lie_gguf_file *f,
     return LIE_OK;
 }
 
+static lie_status q4_profile_u64(lie_error *e, const char *field,
+                                uint64_t actual, uint64_t expected) {
+    if (actual == expected) return LIE_OK;
+    if (e)
+        snprintf(e->message, sizeof(e->message),
+                 "Qwen3.8 Q4 profile mismatch: %s=%llu (expected %llu)",
+                 field, (unsigned long long)actual,
+                 (unsigned long long)expected);
+    return LIE_UNSUPPORTED;
+}
+
+static lie_status q4_profile_f64(lie_error *e, const char *field,
+                                double actual, double low, double high) {
+    if (actual >= low && actual <= high) return LIE_OK;
+    if (e)
+        snprintf(e->message, sizeof(e->message),
+                 "Qwen3.8 Q4 profile mismatch: %s=%.9g (expected %.9g..%.9g)",
+                 field, actual, low, high);
+    return LIE_UNSUPPORTED;
+}
+
+static lie_status q4_profile_error(lie_error *e, const char *message) {
+    if (e)
+        snprintf(e->message, sizeof(e->message),
+                 "Qwen3.8 Q4 profile mismatch: %s", message);
+    return LIE_UNSUPPORTED;
+}
+
+static lie_status parse_q4_config(const lie_gguf_file *f,
+                                  lie_qwen4exp_config *c, lie_error *e) {
+    qwen_gguf_metadata_view adapter;
+    prepare_metadata_view(&adapter, f);
+    const lie_model_metadata metadata = {
+        .abi_version = LIE_MODEL_METADATA_ABI,
+        .struct_bytes = sizeof(lie_model_metadata),
+        .context = &adapter,
+        .find = gguf_metadata_find
+    };
+    lie_qwen4exp_config parsed;
+    lie_status s = lie_qwen4exp_config_read(
+        &metadata, LIE_QWEN4EXP_REQUIRE_TRUNK, &parsed, e);
+    if (s != LIE_OK) return s;
+
+    s = metadata_u32(f, "qwen4exp.vocab_size", &parsed.vocabulary, e);
+    if (s != LIE_OK) return s;
+    uint64_t ple_rows = 0;
+    s = lie_gguf_metadata_u64(f, "qwen4exp.ple.row_count", &ple_rows, e);
+    if (s != LIE_OK) return s;
+    uint32_t ple_row_dimension = 0;
+    s = metadata_u32(f, "qwen4exp.ple.row_dimension", &ple_row_dimension, e);
+    if (s != LIE_OK) return s;
+
+    const lie_metadata_value *ratios = &adapter.arrays[1].value;
+    lie_status profile = q4_profile_u64(e, "trunk_layers",
+        parsed.trunk_layers, LIE_QWEN4EXP_TRUNK_LAYERS);
+    if (profile != LIE_OK) return profile;
+    profile = q4_profile_u64(e, "stored_layers",
+        parsed.stored_layers, LIE_QWEN4EXP_TRUNK_LAYERS + 1);
+    if (profile != LIE_OK) return profile;
+    profile = q4_profile_u64(e, "predictor_layers", parsed.predictor_layers, 1);
+    if (profile != LIE_OK) return profile;
+    profile = q4_profile_u64(e, "context_length", parsed.context_length, 262144);
+    if (profile != LIE_OK) return profile;
+    if (!parsed.vocabulary)
+        return q4_profile_error(e, "vocabulary must be nonzero");
+    if (parsed.ple_eos >= parsed.vocabulary)
+        return q4_profile_error(e, "PLE EOS is not below vocabulary");
+    if (!parsed.ple_present)
+        return q4_profile_error(e, "PLE metadata is absent");
+#define Q4_U(field, value, expected) do { \
+    profile = q4_profile_u64(e, field, (uint64_t)(value), (uint64_t)(expected)); \
+    if (profile != LIE_OK) return profile; \
+} while (0)
+    Q4_U("down_logical_width", parsed.down_logical_width, 640);
+    Q4_U("down_physical_width", parsed.down_physical_width, 640);
+    Q4_U("full_attention_interval", parsed.full_attention_interval, 4);
+    Q4_U("full_attention_layers", parsed.full_attention_layers, 12);
+    Q4_U("recurrent_layers", parsed.recurrent_layers, 36);
+    Q4_U("compression_ratio", parsed.compression_ratio, 4);
+    Q4_U("ple_ngram_size", parsed.ple_ngram_size, 3);
+    Q4_U("ple_heads_per_ngram", parsed.ple_heads_per_ngram, 8);
+    Q4_U("ple_dimension", parsed.ple_dimension, 160);
+    Q4_U("ple_kernel", parsed.ple_kernel, 4);
+    Q4_U("ple_eos", parsed.ple_eos, 248044);
+#undef Q4_U
+    profile = q4_profile_f64(e, "rms_epsilon", parsed.rms_epsilon,
+                             0.999999e-6, 1.000001e-6);
+    if (profile != LIE_OK) return profile;
+    profile = q4_profile_f64(e, "rope_freq_base", parsed.rope_freq_base,
+                             9999999.999, 10000000.001);
+    if (profile != LIE_OK) return profile;
+    profile = q4_profile_u64(e, "ple_row_count", ple_rows, UINT64_C(320001536));
+    if (profile != LIE_OK) return profile;
+    if (parsed.ple_rows > ple_rows)
+        return q4_profile_error(e, "PLE logical head ranges exceed physical table rows");
+    parsed.ple_table_rows = ple_rows;
+    profile = q4_profile_u64(e, "ple_row_dimension", ple_row_dimension,
+                             parsed.ple_dimension);
+    if (profile != LIE_OK) return profile;
+    if (ratios->kind != LIE_METADATA_U64_ARRAY)
+        return q4_profile_error(e, "attention.compress_ratios is not an unsigned integer array");
+    profile = q4_profile_u64(e, "attention.compress_ratios.count",
+                             ratios->count, parsed.stored_layers);
+    if (profile != LIE_OK) return profile;
+    profile = q4_profile_u64(e, "attention.compress_ratios.predictor",
+                             ratios->value.unsigned_array[parsed.trunk_layers], 4);
+    if (profile != LIE_OK) return profile;
+    *c = parsed;
+    return LIE_OK;
+}
+
+lie_status lie_qwen4exp_gguf_q4_config_read(const lie_gguf_file *f,
+                                             lie_qwen4exp_config *out,
+                                             lie_error *e) {
+    if (!f || !out)
+        return fail(e, LIE_INVALID, "Invalid Qwen3.8 Q4 metadata admission arguments");
+    lie_status s = lie_gguf_file_check(f, e);
+    if (s != LIE_OK) return s;
+    lie_qwen4exp_config parsed;
+    s = parse_q4_config(f, &parsed, e);
+    if (s != LIE_OK) return s;
+    s = lie_gguf_file_check(f, e);
+    if (s != LIE_OK) return s;
+    *out = parsed;
+    return LIE_OK;
+}
+
 lie_status lie_qwen4exp_gguf_q2_config_read(const lie_gguf_file *f,
                                              lie_qwen4exp_config *out,
                                              lie_error *e) {
@@ -515,7 +642,7 @@ static lie_status bind_hc(const lie_gguf_file *f, uint32_t i,
 
 static lie_status bind_moe(const lie_gguf_file *f, uint32_t i,
                            const lie_qwen4exp_config *c,
-                           lie_qwen4exp_layer *l, lie_error *e) {
+                           lie_qwen4exp_layer *l, bool q4, lie_error *e) {
     lie_qwen4exp_tensor *refs[] = {
         &l->router, &l->gate_experts, &l->up_experts, &l->down_experts
     };
@@ -537,12 +664,15 @@ static lie_status bind_moe(const lie_gguf_file *f, uint32_t i,
         !shape_or_fail(&l->up_experts, 3, gate_up_dims, e,
                        "Qwen4Exp up dimensions differ") ||
         !shape_or_fail(&l->down_experts, 3, down_dims, e,
-                       "Qwen4Exp padded down dimensions differ"))
+                       "Qwen4Exp down dimensions differ"))
         return LIE_INVALID;
-    if (l->gate_experts.info->type != LIE_GGUF_IQ2_XXS ||
-        l->up_experts.info->type != LIE_GGUF_IQ2_XXS ||
-        l->down_experts.info->type != LIE_GGUF_Q2_K)
-        return fail(e, LIE_INVALID, "Qwen4Exp routed expert shapes or source quantization differ from Antirez Q2");
+    const uint32_t gate_up_type = q4 ? LIE_GGUF_Q4_K : LIE_GGUF_IQ2_XXS;
+    const uint32_t down_type = q4 ? LIE_GGUF_MXFP4 : LIE_GGUF_Q2_K;
+    if (l->gate_experts.info->type != gate_up_type ||
+        l->up_experts.info->type != gate_up_type ||
+        l->down_experts.info->type != down_type)
+        return fail(e, LIE_INVALID, q4 ? "Expected Q4_K gate/up and MXFP4 down" :
+                                        "Expected IQ2_XXS gate/up and Q2_K down");
     const lie_qwen4exp_tensor *router[] = {&l->router};
     lie_status s = dense_tensors_supported(router, 1, e);
     if (s != LIE_OK) return s;
@@ -710,8 +840,8 @@ static lie_status bind_ple(const lie_gguf_file *f, uint32_t i,
     return dense_tensors_supported(dense, sizeof(dense) / sizeof(dense[0]), e);
 }
 
-lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *f,
-                                      lie_qwen4exp_gguf **out, lie_error *e) {
+static lie_status open_trunk(const lie_gguf_file *f, bool q4,
+                             lie_qwen4exp_gguf **out, lie_error *e) {
     if (!f || !out || *out)
         return fail(e, LIE_INVALID, "Invalid Qwen4Exp GGUF binder arguments");
     lie_status s = lie_gguf_file_check(f, e);
@@ -719,7 +849,7 @@ lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *f,
     lie_qwen4exp_gguf *m = calloc(1, sizeof(*m));
     if (!m) return fail(e, LIE_RESOURCE_LIMIT, "Cannot allocate Qwen4Exp GGUF catalogue");
     m->file = f;
-    s = lie_qwen4exp_gguf_q2_config_read(f, &m->config, e);
+    s = q4 ? parse_q4_config(f, &m->config, e) : parse_config(f, &m->config, e);
     if (s != LIE_OK) goto failed;
     s = bind_global(f, m, e);
     if (s != LIE_OK) goto failed;
@@ -729,7 +859,7 @@ lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *f,
             ? LIE_QWEN4EXP_RECURRENT : LIE_QWEN4EXP_QSA_ATTENTION;
         s = bind_hc(f, i, &m->config, l, e); if (s != LIE_OK) goto failed;
         s = bind_branch(f, i, &m->config, l, e); if (s != LIE_OK) goto failed;
-        s = bind_moe(f, i, &m->config, l, e); if (s != LIE_OK) goto failed;
+        s = bind_moe(f, i, &m->config, l, q4, e); if (s != LIE_OK) goto failed;
         if (i == m->config.ple_layer) {
             s = bind_ple(f, i, &m->config, l, e);
             if (s != LIE_OK) goto failed;
@@ -742,6 +872,16 @@ lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *f,
 failed:
     free(m);
     return s;
+}
+
+lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *file,
+                                    lie_qwen4exp_gguf **out, lie_error *error) {
+    return open_trunk(file, false, out, error);
+}
+
+lie_status lie_qwen4exp_gguf_q4_open(const lie_gguf_file *file,
+                                    lie_qwen4exp_gguf **out, lie_error *error) {
+    return open_trunk(file, true, out, error);
 }
 
 lie_status lie_qwen4exp_ngram_options(const lie_qwen4exp_gguf *model,

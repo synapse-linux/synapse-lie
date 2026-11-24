@@ -53,8 +53,17 @@ typedef struct {
  * payload, and leaves *out unchanged on failure. */
 lie_status lie_qwen4exp_gguf_q2_config_read(const lie_gguf_file *,
                                              lie_qwen4exp_config *, lie_error *);
+/* Q4 geometry admission is deliberately separate from the Q2 profile. This
+ * metadata-only API establishes the model geometry only; it does not bind
+ * routed tensor types, weights, a provider, or an executable runtime. */
+lie_status lie_qwen4exp_gguf_q4_config_read(const lie_gguf_file *,
+                                             lie_qwen4exp_config *, lie_error *);
 lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *,
                                       lie_qwen4exp_gguf **, lie_error *);
+/* Antirez Q4 trunk catalogue. Validates encoded descriptors before any
+ * device bindings. The caller retains the GGUF file for the catalogue lifetime. */
+lie_status lie_qwen4exp_gguf_q4_open(const lie_gguf_file *,
+                                    lie_qwen4exp_gguf **, lie_error *);
 /* Map only the validated Qwen4Exp AR state geometry into LIE's shared text
  * state contract. This does not bind MLX weights or claim graph compatibility. */
 lie_status lie_qwen4exp_state_config(const lie_qwen4exp_gguf *,

@@ -128,16 +128,16 @@ lie_status lie_qwen_gguf_config_read(const lie_gguf_reader *source,
   c.rope_theta = f32(&r, "qwen4exp.rope.freq_base", 10000000.0F);
   {
     uint32_t logical = 0, physical = 0;
-    bool legacy = lie_gguf_metadata_as_u32(
-                      get(&r, "ds4.qwen4.down.logical_input"), &logical) &&
-                  logical == 640 &&
-                  lie_gguf_metadata_as_u32(
-                      get(&r, "ds4.qwen4.down.physical_input"), &physical) &&
-                  physical == 768 &&
-                  string_equals(&r, "ds4.qwen4.ngram.source_repository",
-                                "Qwen/Qwen3.8-Flash-Next") &&
-                  string_equals(&r, "ds4.qwen4.ngram.source_revision",
-                                "de4b8e4d43b917e7706784d8bb445c9af86a3540");
+    const bool original_ple =
+        string_equals(&r, "ds4.qwen4.ngram.source_repository", "Qwen/Qwen3.8-Flash-Next") &&
+        string_equals(&r, "ds4.qwen4.ngram.source_revision", "de4b8e4d43b917e7706784d8bb445c9af86a3540");
+    const bool padded_q2 = lie_gguf_metadata_as_u32(
+        get(&r, "ds4.qwen4.down.logical_input"), &logical) && logical == 640 &&
+        lie_gguf_metadata_as_u32(get(&r, "ds4.qwen4.down.physical_input"), &physical) && physical == 768;
+    const bool legacy_q4 =
+        !get(&r, "ds4.qwen4.down.logical_input") && !get(&r, "ds4.qwen4.down.physical_input") &&
+        string_equals(&r, "general.name", "Qwen3.8-Flash-Next Q40Routed (converted fast-pack)");
+    const bool legacy = original_ple && (padded_q2 || legacy_q4);
     uint64_t defaults[] = {11, 11, 10, 0};
     lie_gguf_meta_value fallback = {.kind = LIE_GGUF_META_U64S,
                                     .count = 4,

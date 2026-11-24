@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #define _POSIX_C_SOURCE 200809L
 #include "lie/qwen4exp_gguf.h"
+#include "lie/qwen_gguf_catalog.h"
 #include <assert.h>
 #include <fcntl.h>
 #include <stdint.h>
@@ -83,7 +84,7 @@ static void metadata_u64_array(fixture *f, const char *key,
     for (size_t i = 0; i < count; ++i) put_u64(f, values[i]);
 }
 
-static void metadata_fixture(fixture *f, uint32_t context_length) {
+static void metadata_fixture(fixture *f, uint32_t context_length, int q4_profile) {
     memset(f, 0, sizeof(*f));
     f->length = 24;
     memcpy(f->bytes, "GGUF", 4);
@@ -106,8 +107,12 @@ static void metadata_fixture(fixture *f, uint32_t context_length) {
     metadata_u32(f, "qwen4exp.attention.value_length", 256);
     metadata_u32(f, "qwen4exp.rope.dimension_count", 64);
     metadata_f32(f, "qwen4exp.rope.freq_base", 10000000.0f);
-    metadata_u32(f, "ds4.qwen4.down.logical_input", 640);
-    metadata_u32(f, "ds4.qwen4.down.physical_input", 768);
+    if (q4_profile) {
+        metadata_string(f, "general.name", "Qwen3.8-Flash-Next Q40Routed (converted fast-pack)");
+    } else {
+        metadata_u32(f, "ds4.qwen4.down.logical_input", 640);
+        metadata_u32(f, "ds4.qwen4.down.physical_input", 768);
+    }
     metadata_string(f, "ds4.qwen4.ngram.source_repository",
                     "Qwen/Qwen3.8-Flash-Next");
     metadata_string(f, "ds4.qwen4.ngram.source_revision",
@@ -175,7 +180,7 @@ static void write_all(int fd, const void *data, size_t bytes) {
 
 static void run_fixture(uint32_t context_length, int expected_success) {
     fixture data;
-    metadata_fixture(&data, context_length);
+    metadata_fixture(&data, context_length, 0);
     char path[] = "/tmp/lie-qwen4exp-metadata-XXXXXX";
     int fd = mkstemp(path);
     assert(fd >= 0);
@@ -214,9 +219,93 @@ static void run_fixture(uint32_t context_length, int expected_success) {
     assert(unlink(path) == 0);
 }
 
-int main(void) {
+static void run_q4_fixture(uint32_t context_length, int expected_success) {
+    fixture data;
+    metadata_fixture(&data, context_length, 1);
+    char path[] = "/tmp/lie-qwen4exp-q4-metadata-XXXXXX";
+    int fd = mkstemp(path);
+    assert(fd >= 0);
+    write_all(fd, data.bytes, data.length);
+    assert(close(fd) == 0);
+
+    lie_gguf_file *file = NULL;
+    lie_error error = {{0}};
+    assert(lie_gguf_open(path, &file, &error) == LIE_OK);
+    lie_qwen4exp_config config, original;
+    memset(&config, 0x5a, sizeof(config));
+    memcpy(&original, &config, sizeof(config));
+    lie_status status = lie_qwen4exp_gguf_q4_config_read(file, &config, &error);
+    if (expected_success) {
+        assert(status == LIE_OK);
+        assert(config.trunk_layers == 48 && config.stored_layers == 49);
+        assert(config.context_length == 262144 && config.vocabulary == 248046);
+        assert(config.ple_present && config.ple_layer == 2);
+        assert(config.down_logical_width == 640 && config.down_physical_width == 640);
+        assert(config.rope_sections[0] == 11 && config.rope_sections[1] == 11 &&
+               config.rope_sections[2] == 10 && config.rope_sections[3] == 0);
+        assert(config.ple_table_rows == UINT64_C(320001536));
+    } else {
+        assert(status == LIE_UNSUPPORTED);
+        assert(memcmp(&config, &original, sizeof(config)) == 0);
+        assert(strstr(error.message,
+                      "context_length=131072 (expected 262144)") != NULL);
+    }
+    lie_gguf_close(&file);
+    assert(unlink(path) == 0);
+}
+
+static int inspect_q4_artifact(const char *path) {
+    lie_gguf_file *file = NULL;
+    lie_error error = {{0}};
+    lie_status status = lie_gguf_open(path, &file, &error);
+    if (status != LIE_OK) {
+        fprintf(stderr, "Q4 GGUF catalog open refused: %s\n", error.message);
+        return 1;
+    }
+    lie_qwen4exp_config config = {0};
+    status = lie_qwen4exp_gguf_q4_config_read(file, &config, &error);
+    if (status != LIE_OK) {
+        fprintf(stderr, "Q4 metadata admission refused: %s\n", error.message);
+        lie_gguf_close(&file);
+        return 1;
+    }
+    if (config.trunk_layers != 48 || config.stored_layers != 49 ||
+        config.context_length != 262144 || config.down_logical_width != 640 ||
+        config.down_physical_width != 640) {
+        fprintf(stderr, "Q4 metadata profile differs from the supported geometry\n");
+        lie_gguf_close(&file);
+        return 1;
+    }
+    lie_qwen4exp_gguf *trunk = NULL;
+    status = lie_qwen4exp_gguf_q4_open(file, &trunk, &error);
+    lie_qwen4exp_gguf_close(&trunk);
+    lie_gguf_close(&file);
+    if (status != LIE_OK) {
+        fprintf(stderr, "Q4 trunk descriptor admission refused: %s\n", error.message);
+        return 1;
+    }
+    lie_gguf_reader *reader = NULL;
+    lie_qwen_gguf_catalog *catalog = NULL;
+    status = lie_gguf_reader_open(path, &reader, &error);
+    if (status == LIE_OK)
+        status = lie_qwen_gguf_catalog_bind(reader, NULL, &catalog, &error);
+    lie_qwen_gguf_catalog_close(&catalog);
+    if (reader && lie_gguf_reader_close(&reader, &error) != LIE_OK)
+        status = LIE_BACKEND_FAILED;
+    if (status != LIE_OK) {
+        fprintf(stderr, "Q4 HIP catalogue admission refused: %s\n", error.message);
+        return 1;
+    }
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    assert(argc == 1 || argc == 2);
     run_fixture(262144, 1);
     run_fixture(131072, 0);
-    puts("Qwen Q2 GGUF pre-device metadata adapter passed; no tensor payload read.");
+    run_q4_fixture(262144, 1);
+    run_q4_fixture(131072, 0);
+    if (argc == 2 && inspect_q4_artifact(argv[1]) != 0) return 1;
+    puts("Qwen Q2/Q4 GGUF pre-device metadata adapters passed; no tensor payload read.");
     return 0;
 }

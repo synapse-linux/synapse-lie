@@ -86,6 +86,26 @@ int main() {
   CHECK(!lie_qwen_moe_host_admit(nullptr).iq2_wmma);
   CHECK(lie_qwen_moe_host_dispatch_select(nullptr, {}, 48, 1, 1).epilogue ==
         LIE_QWEN_MOE_EPILOGUE_SCALAR);
+  const lie_qwen_gated_experts_request q4_gate_up{
+      {LIE_GGUF_Q4_K, 2560, 640, 512},
+      {LIE_GGUF_Q4_K, 2560, 640, 512}, 64, 10, true};
+  CHECK(lie_qwen_gated_experts_route_select(&q4_gate_up) ==
+        LIE_QWEN_GATED_EXPERTS_Q4_PAIR);
+  const lie_qwen_experts_request mxfp4_down{
+      {LIE_GGUF_MXFP4, 640, 2560, 512}, 640, 1, 64, 640, true};
+  CHECK(lie_qwen_experts_route_select(&mxfp4_down) ==
+        LIE_QWEN_EXPERTS_VECTOR);
+  const lie_qwen_moe_host_request mixed_q4{
+      {LIE_GGUF_Q4_K, 2560, 640, 512},
+      {LIE_GGUF_Q4_K, 2560, 640, 512},
+      {LIE_GGUF_MXFP4, 640, 2560, 512},
+      64, 10, 2560, 640, 4, 320, true, false, true};
+  const auto mixed_admission = lie_qwen_moe_host_admit(&mixed_q4);
+  const auto mixed_dispatch =
+      lie_qwen_moe_host_dispatch_select(&mixed_q4, mixed_admission, 64, 0, 10);
+  CHECK(!mixed_admission.iq2_wmma && !mixed_admission.compact_down);
+  CHECK(!mixed_dispatch.wmma_experts && !mixed_dispatch.generic_q2_down);
+  CHECK(mixed_dispatch.epilogue == LIE_QWEN_MOE_EPILOGUE_VEC4);
   unsigned cases = 0;
   for (unsigned tokens : {1u, 8u, 9u, 32u, 33u, 64u})
     for (unsigned rows : {1u, 10u, 32u, 33u, 80u})
