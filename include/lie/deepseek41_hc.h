@@ -27,6 +27,15 @@ typedef struct {
 } lie_deepseek41_hc_prepare_request;
 
 typedef struct {
+    lie_deepseek41_device_span residual, prior, collapsed;
+} lie_deepseek41_hc_collapse_buffers;
+
+typedef struct {
+    uint32_t prior_stride;
+    lie_gpu_launch_grid grid;
+} lie_deepseek41_hc_collapse_plan;
+
+typedef struct {
     lie_deepseek41_device_span residual, prior, flat_norm, mix, split, collapsed;
     lie_deepseek41_hc_weights weights;
 } lie_deepseek41_hc_prepare_buffers;
@@ -52,6 +61,10 @@ bool lie_deepseek41_hc_prepare_bind(const lie_deepseek41_hc_prepare_request *,
     const lie_deepseek41_hc_prepare_buffers *, lie_deepseek41_hc_prepare_plan *);
 bool lie_deepseek41_hc_expand_bind(const lie_deepseek41_hc_expand_request *,
     const lie_deepseek41_hc_expand_buffers *, lie_gpu_launch_grid *);
+bool lie_deepseek41_hc_collapse_bind(const lie_deepseek41_hc_prepare_request *,
+    const lie_deepseek41_hc_collapse_buffers *, lie_deepseek41_hc_collapse_plan *);
+bool lie_hip_deepseek41_hc_collapse(const lie_deepseek41_hc_prepare_request *,
+    const lie_deepseek41_hc_collapse_buffers *, void *stream);
 
 /* The new split is written for expansion and the next sublayer. The
  * collapsed BF16 result consumes the prior split's pre coefficients.

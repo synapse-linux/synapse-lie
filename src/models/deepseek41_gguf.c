@@ -194,7 +194,8 @@ static void catalog_clear_tensors(lie_deepseek41_gguf_catalog *catalog) {
 
 static int config_geometry_valid(const lie_deepseek41_config *c) {
     if(!c||c->abi_version!=LIE_DEEPSEEK41_CONFIG_ABI||c->struct_bytes!=sizeof(*c)||
-       c->layers!=40||c->hidden!=5120||c->vocabulary!=129280||c->expert_width!=2304||
+       c->layers!=LIE_DEEPSEEK41_LAYERS||c->hidden!=LIE_DEEPSEEK41_HIDDEN||
+       c->vocabulary!=LIE_DEEPSEEK41_VOCABULARY||c->expert_width!=LIE_DEEPSEEK41_EXPERT_WIDTH||
        c->experts!=384||c->experts_per_token!=6||c->shared_experts!=1||
        c->context!=1048576||c->sliding_window!=128||c->attention_heads!=64||
        c->kv_heads!=1||c->head_dim!=512||c->rotary_dim!=64||c->query_rank!=1280||

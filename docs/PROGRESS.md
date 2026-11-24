@@ -1,3 +1,18 @@
+## November 24 — DeepSeek V4.1 token embedding and logits
+
+The token-input stage gathers the original F16 row and broadcasts it
+to all four residual channels. A separate launch accepts already
+projected F32 visual rows. The readout uses the final FFN pre weights
+for BF16 collapse, applies the original F32 RMS weights with BF16
+output, and projects through the Q8_0 vocabulary head to F32 logits.
+It consumes either four packed pre coefficients or the full FFN split.
+The original header confirmed all three tensor formats. The host
+recorder checks stage order, early failure and cross-stage aliasing.
+The embedding and shared collapse kernels compiled for gfx1151.
+The provider must connect the device stages, fixed operands and
+session transitions to the common executor.
+[Token I/O and pinned upstream](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 partial expert windows
 
 The FFN can now consume ordered, compact cache-loan windows that

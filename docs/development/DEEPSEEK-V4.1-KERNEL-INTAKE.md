@@ -236,6 +236,27 @@ ordered uploads and retire each loan before the next window.
 [Pinned DS4 shared expert and batch path](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L43201).
 [Pinned DS4 BF16 expansion fallback](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L981).
 
+The input stage gathers the original F16 embedding for a physical
+token ID, widens to F32 and repeats it in all four channel-major
+residual planes. The HIP gather preserves the AMD batch fallback
+to token zero for an invalid ID. CPU session input must still validate
+token IDs before dispatch. Preprojected visual spans can repeat their
+F32 vectors through the same output layout. The provider and visual
+encoder own the image schedule and projections.
+
+Readout consumes the final FFN residual and its first four split
+coefficients, either packed or at stride 24. It reuses the HC
+collapse, then applies weighted RMS and the vocabulary head. The
+collapse and RMS retain BF16 boundaries and the head leaves logits in
+F32. The header check confirmed F16 embeddings (1,323,827,200 bytes),
+F32 RMS weights (20,480 bytes) and the Q8_0 vocabulary matrix
+(703,283,200 bytes). The recorder checks both readout strides and
+early refusal. Both embedding variants and collapse compiled in wave32.
+Original-weight execution, device numeric comparison and session
+integration remain open.
+[Pinned DS4 AMD token embedding](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_common.cuh#L84).
+[Pinned DS4 final readout](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42494).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |

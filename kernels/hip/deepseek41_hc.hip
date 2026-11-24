@@ -63,6 +63,21 @@ __global__ void expand(float *output, const float *residual, const float *split,
         output[at + (size_t)dst * width] = bf16(result);
     }
 }
+
+bool launch_collapse(const lie_deepseek41_hc_collapse_buffers &b, lie_gpu_launch_grid grid,
+    uint32_t stride, uint32_t rows, hipStream_t stream) {
+    hipLaunchKernelGGL(collapse, dim3(grid.x), dim3(grid.threads), 0, stream,
+        static_cast<float *>(b.collapsed.data), static_cast<const float *>(b.residual.data),
+        static_cast<const float *>(b.prior.data), stride, rows);
+    return hipGetLastError() == hipSuccess;
+}
+}
+
+extern "C" bool lie_hip_deepseek41_hc_collapse(const lie_deepseek41_hc_prepare_request *r,
+    const lie_deepseek41_hc_collapse_buffers *b, void *stream) {
+    lie_deepseek41_hc_collapse_plan p;
+    return lie_deepseek41_hc_collapse_bind(r, b, &p) &&
+           launch_collapse(*b, p.grid, p.prior_stride, r->rows, static_cast<hipStream_t>(stream));
 }
 
 extern "C" bool lie_hip_deepseek41_hc_prepare(const lie_deepseek41_hc_prepare_request *r,
@@ -86,10 +101,7 @@ extern "C" bool lie_hip_deepseek41_hc_prepare(const lie_deepseek41_hc_prepare_re
         r->rows);
     if (hipGetLastError() != hipSuccess)
         return false;
-    hipLaunchKernelGGL(collapse, dim3(p.collapse.x), dim3(p.collapse.threads), 0, stream,
-        static_cast<float *>(b->collapsed.data), static_cast<const float *>(b->residual.data),
-        static_cast<const float *>(b->prior.data), p.previous_stride, r->rows);
-    return hipGetLastError() == hipSuccess;
+    return launch_collapse({b->residual, b->prior, b->collapsed}, p.collapse, p.previous_stride, r->rows, stream);
 }
 
 extern "C" bool lie_hip_deepseek41_hc_expand(const lie_deepseek41_hc_expand_request *r,

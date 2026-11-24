@@ -93,7 +93,8 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
         return invalid(&r, "general.architecture");
 
     static const struct { const char *suffix; uint64_t value; } integers[] = {
-        {"vocab_size",129280}, {"hidden_size",LIE_DEEPSEEK41_HIDDEN}, {"moe_intermediate_size",LIE_DEEPSEEK41_EXPERT_WIDTH},
+        {"vocab_size",LIE_DEEPSEEK41_VOCABULARY}, {"hidden_size",LIE_DEEPSEEK41_HIDDEN},
+        {"moe_intermediate_size",LIE_DEEPSEEK41_EXPERT_WIDTH},
         {"num_hidden_layers",40}, {"num_attention_heads",64}, {"num_key_value_heads",1},
         {"head_dim",512}, {"qk_rope_head_dim",64}, {"q_lora_rank",1280},
         {"o_lora_rank",1024}, {"o_groups",8}, {"n_routed_experts",LIE_DEEPSEEK41_EXPERTS},
@@ -152,7 +153,7 @@ lie_status lie_deepseek41_config_read(const lie_model_metadata *source,
 
     lie_deepseek41_config config = {
         .abi_version=LIE_DEEPSEEK41_CONFIG_ABI,.struct_bytes=sizeof(config),
-        .layers=40,.hidden=LIE_DEEPSEEK41_HIDDEN,.vocabulary=129280,.expert_width=LIE_DEEPSEEK41_EXPERT_WIDTH,
+        .layers=40,.hidden=LIE_DEEPSEEK41_HIDDEN,.vocabulary=LIE_DEEPSEEK41_VOCABULARY,.expert_width=LIE_DEEPSEEK41_EXPERT_WIDTH,
         .experts=LIE_DEEPSEEK41_EXPERTS,.experts_per_token=LIE_DEEPSEEK41_EXPERTS_PER_TOKEN,.shared_experts=1,
         .context=LIE_DEEPSEEK41_PHYSICAL_CONTEXT,.attention_heads=64,.kv_heads=1,.head_dim=512,
         .rotary_dim=64,.sliding_window=128,.query_rank=1280,.output_rank=1024,
