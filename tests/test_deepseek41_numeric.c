@@ -39,4 +39,52 @@ static void test_refusal_is_nonmutating(void){
     assert(lie_deepseek41_activation_reference(x,32,32,1,LIE_DEEPSEEK41_FP4_E8M0,NULL)==LIE_INVALID);
     assert(!memcmp(x,original,sizeof(x)));
 }
-int main(void){test_bf16_round_to_even();test_fp8_e4m3_over_pow2_scale();test_fp4_e2m1_ties_and_scales();test_refusal_is_nonmutating();puts("DeepSeek V4.1 activation arithmetic oracle: ok; CPU reference only.");return 0;}
+static void test_device_plans(void) {
+    lie_deepseek41_activation_request a = {128u, 3u, LIE_DEEPSEEK41_FP4_E8M0};
+    lie_deepseek41_activation_plan activation;
+    assert(lie_deepseek41_activation_plan_make(&a, &activation));
+    assert(activation.block == 32u && activation.grid.x == 2u && activation.grid.threads == 256u);
+    assert(activation.bytes == 384u * sizeof(float));
+    a.format = LIE_DEEPSEEK41_FP4_E4M3;
+    assert(lie_deepseek41_activation_plan_make(&a, &activation));
+    assert(activation.block == 16u && activation.grid.x == 3u);
+    a.width = 127u;
+    assert(!lie_deepseek41_activation_plan_make(&a, &activation));
+    assert(activation.block == 16u && activation.grid.x == 3u);
+    float aligned[32];
+    const lie_deepseek41_device_span span = {aligned, sizeof(aligned)};
+    assert(lie_deepseek41_activation_span_valid(span, sizeof(aligned)));
+    assert(!lie_deepseek41_activation_span_valid(span, sizeof(aligned) + sizeof(float)));
+
+    lie_deepseek41_rope_request r = {
+        .width = 512u, .heads = 32u, .rows = 2u,
+        .start = LIE_DEEPSEEK41_PHYSICAL_CONTEXT - 3u, .stride = 2u,
+        .inverse = true, .round_before_rotation = true
+    };
+    lie_deepseek41_rope_plan linear, compressed;
+    assert(lie_deepseek41_rope_plan_make(&r, &linear));
+    assert(linear.grid.x == 8u && linear.round.x == 128u);
+    assert(linear.bytes == 32768u * sizeof(float));
+    assert(linear.frequencies[0] == 1.0f);
+    assert(fabsf(linear.frequencies[8] - 0.1f) < 1e-7f);
+    r.compressed = true;
+    r.round_before_rotation = false;
+    assert(lie_deepseek41_rope_plan_make(&r, &compressed));
+    assert(compressed.grid.x == linear.grid.x && compressed.round.x == 0u);
+    assert(compressed.frequencies[0] == 1.0f);
+    assert(compressed.frequencies[8] < linear.frequencies[8]);
+    assert(fabsf(compressed.frequencies[31] - powf(160000.0f, -31.0f / 32.0f) / 16.0f) < 1e-12f);
+    r.stride = 3u;
+    assert(!lie_deepseek41_rope_plan_make(&r, &compressed));
+    assert(compressed.grid.x == 8u && compressed.round.x == 0u);
+}
+
+int main(void) {
+    test_bf16_round_to_even();
+    test_fp8_e4m3_over_pow2_scale();
+    test_fp4_e2m1_ties_and_scales();
+    test_refusal_is_nonmutating();
+    test_device_plans();
+    puts("DeepSeek V4.1 activation arithmetic and launch contracts: ok (host only).");
+    return 0;
+}

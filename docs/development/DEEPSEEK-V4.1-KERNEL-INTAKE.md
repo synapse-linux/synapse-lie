@@ -79,6 +79,28 @@ an independent full sort.
 [Pinned DS4 top-k](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_indexer.cuh#L969).
 [Pinned DS4 prefill index sequence](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42972).
 
+The mixed attention stage consumes the selected IDs and the last
+128 raw vectors per token. It preserves the source ring, causal
+compressed frontier, sink contribution and AMD F32 accumulation
+orders for raw, contiguous and indexed attention. Indexed prefill sorts
+the IDs by position and fills the unused short-row suffix without
+reading it. The single-token decode path keeps score order. The model's
+BF16 output boundary remains an explicit step in the device graph.
+[Pinned DS4 attention](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_attention.cuh#L773).
+
+The separate activation stage ports the original BF16, FP8 E8M0,
+FP4 E8M0 and FP4 E4M3 rounding rules for F32-backed activations. The
+strided RoPE stage supports both frequency tables, the inverse and
+an optional BF16 round of the full input before rotation. Rotation
+uses the pinned F32 phase and double trigonometric range reduction
+through the 1M physical limit. These stages accept device spans and
+a caller stream. Model tensor publication and session state still need
+a provider. Device compilation and host contracts passed. Original-weight
+GPU parity, the upstream tuned WMMA attention route and runtime timing
+remain open.
+[Pinned DS4 activation rounding](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L77).
+[Pinned DS4 RoPE](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4_deepseek41_cuda.cuh#L317).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |

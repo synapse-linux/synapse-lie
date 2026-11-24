@@ -1,3 +1,20 @@
+## November 24 — DeepSeek V4.1 mixed attention and position transforms
+
+The DeepSeek HIP library now consumes the selected compressed keys and
+the raw KV window for causal F32 attention. It keeps the decode order,
+sorts prefill IDs by key position and includes the attention sink in the
+softmax denominator. The library also supplies BF16 output rounding,
+the three DS4 activation quantization formats in F32 storage, and
+strided forward or inverse RoPE.
+
+On gfx1151 the four compiled F32 attention kernels use wave32 with no
+private segment. AMD Clang reports 26 VGPR for single-token attention,
+70 for contiguous prefill and 73 for indexed prefill. Host tests cover
+the physical context limit, ring wrap, the 512-key threshold, disjoint
+device spans and launch geometry. The full session graph, upstream
+WMMA option and original-weight parity remain open.
+[Device stage details](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 device stages and Qwen Q4 qualification
 
 DeepSeek now has a HIP stage for ratio-two KV compression. It derives
