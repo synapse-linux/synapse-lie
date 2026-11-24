@@ -1,3 +1,15 @@
+## November 24 — DeepSeek V4.1 MoE routing
+
+The routed feed-forward front end now binds the original F32 weighted
+RMS, router projection and text or visual selection bias across all
+40 layers. Each wave selects six out of 384 experts, with smaller
+expert IDs winning ties. The normalized mix weights use unbiased
+probabilities and the original 1.5 scale. The router kernel compiled
+for gfx1151 in wave32 with zero private segment. Host coverage verifies the
+original descriptor shapes, partial blocks and invalid spans. The
+routed expert dispatcher and GPU numeric comparison remain open.
+[Original model device stages](development/DEEPSEEK-V4.1-KERNEL-INTAKE.md).
+
 ## November 24 — DeepSeek V4.1 hyper-connections in the attention graph
 
 The attention graph now takes the four-channel residual and the previous

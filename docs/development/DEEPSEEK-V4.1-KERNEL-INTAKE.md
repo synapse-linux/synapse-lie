@@ -168,6 +168,19 @@ session ownership remain open.
 [Pinned DS4 AMD hyper-connections](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_hc.cuh#L6).
 [Pinned DS4 attention graph](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L42706).
 
+The text and visual MoE router use the bound F32 bias tensors from
+the original GGUF. The front end applies weighted RMS with BF16 output,
+projects to F32 logits and uses one wave per token for biased
+top-six selection. The mix weights use unbiased square-root softplus
+probabilities, the upstream denominator floor and its 1.5 scale.
+Equal scores prefer the lower expert ID. A mixed batch can split into
+contiguous rows sharing the same bias. The header test checked text
+weights and the optional visual bias at all 40 layers. Local gfx1151
+compilation emitted wave32 and zero private segment. The LIE projection
+is the baseline route. Numeric GPU comparison and downstream expert
+execution are pending.
+[Pinned DS4 AMD selection](https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/rocm/ds4_rocm_router.cuh#L1).
+
 | Official 1017 Q2 descriptor | Value |
 |---|---:|
 | File size declared by the distribution | 365,713,686,528 bytes |
